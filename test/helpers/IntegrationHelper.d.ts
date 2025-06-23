@@ -1,21 +1,21 @@
-type ISerializedGameState = import('../../server/game/Interfaces').ISerializedGameState;
-type PhaseName = import('../../server/game/core/Constants').PhaseName;
-type IBaseCard = import('../../server/game/core/card/BaseCard').IBaseCard;
-type ILeaderCard = import('../../server/game/core/card/propertyMixins/LeaderProperties').ILeaderCard;
-type Card = import('../../server/game/core/card/Card').Card;
-type DeckBuilder = import('./DeckBuilder').DeckBuilder;
-type CardWithDamageProperty = import('../../server/game/core/card/CardTypes').CardWithDamageProperty;
-type Game = import('../../server/game/core/Game');
-type Player = import('../../server/game/core/Player');
-type GameFlowWrapper = import('./GameFlowWrapper');
-type PlayerInteractionWrapper = import('./PlayerInteractionWrapper');
+// type ISerializedGameState = import('../../server/game/Interfaces').ISerializedGameState;
+// type PhaseName = import('../../server/game/core/Constants').PhaseName;
+// type IBaseCard = import('../../server/game/core/card/BaseCard').IBaseCard;
+// type ILeaderCard = import('../../server/game/core/card/propertyMixins/LeaderProperties').ILeaderCard;
+// type Card = import('../../server/game/core/card/Card').Card;
+// type DeckBuilder = import('./DeckBuilder').DeckBuilder;
+// type CardWithDamageProperty = import('../../server/game/core/card/CardTypes').CardWithDamageProperty;
+// type Game = import('../../server/game/core/Game');
+// type Player = import('../../server/game/core/Player');
+// type GameFlowWrapper = import('./GameFlowWrapper');
+// type PlayerInteractionWrapper = import('./PlayerInteractionWrapper');
 
-declare let integration: (definitions: ((contextRef: SwuTestContextRef) => void) | (() => void)) => void;
+declare let integration: (definitions: ((contextRef: LorcanaTestContextRef) => void) | (() => void)) => void;
 
-interface SwuTestContextRef {
-    context: SwuTestContext;
+interface LorcanaTestContextRef {
+    context: LorcanaTestContext;
     snapshotId?: number;
-    setupTestAsync: (options?: SwuSetupTestOptions) => Promise;
+    setupTestAsync: (options?: LorcanaSetupTestOptions) => Promise;
 
     buildImportAllCardsTools: () => {
         deckBuilder: DeckBuilder;
@@ -24,7 +24,7 @@ interface SwuTestContextRef {
     };
 }
 
-interface SwuTestContext {
+interface LorcanaTestContext {
     flow: GameFlowWrapper;
     game: Game;
     player1Object: Player;
@@ -33,10 +33,6 @@ interface SwuTestContext {
     player2Name: string;
     player1: PlayerInteractionWrapper;
     player2: PlayerInteractionWrapper;
-    p1Base: IBaseCard;
-    p1Leader: ILeaderCard;
-    p2Base: IBaseCard;
-    p2Leader: ILeaderCard;
     snapshotId?: number;
 
     ignoreUnresolvedActionPhasePrompts: boolean;
@@ -68,7 +64,7 @@ interface PlayerInfo {
     username: string;
 }
 
-interface SwuSetupTestOptions extends ISerializedGameState {
+interface LorcanaSetupTestOptions extends ISerializedGameState {
     autoSingleTarget?: boolean;
     phaseTransitionHandler?: (phase: PhaseName) => void;
     testUndo?: boolean;

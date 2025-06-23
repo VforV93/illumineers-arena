@@ -4,11 +4,9 @@ Implementation of the Lorcana game rules, based on the [Forceteki](https://githu
 
 ### Contributing
 
-For details on how to get started adding cards, see the [wiki](https://github.com/SWU-Karabast/forceteki/wiki).
 
 ## Development Quickstart
 
-Follow these instructions to get to the point of being able to run the [unit tests](./test/server/) locally.
 
 #### Required Software
 
@@ -23,37 +21,9 @@ The following demonstrates how to install dependencies and also some sample comm
 # install node dependencies
 npm install
 
-# run once to download card definition files
-# NOTE: TWI cards are currently being filtered out
-npm run get-cards
 
-# run this to transpile (build) the code. the 'npm test' command will automatically run it's own build script.
-# rm -r build/  # needed if files are added / deleted / renamed between builds
-npm run build
-
-# run this to build and start the server. If you don't have an .env file, it'll create one.
-npm run dev
-
-# run code linter (recommend configuring this automatically with Visual Studio Code)
-npm run lint
-npm run lint-verbose
-
-# runs tsc and executes tests
-npm test
-
-# run all tests in parallel for higher speed
-# NOTE: there is a known issue with this method, see below
-npm run test-parallel
-
-# run a specific test file only
-npm test test/server/cards/01_SOR/leaders/LukeSkywalkerFaithfulFriend.spec.js
-npm test **/LukeSkywalkerFaithfulFriend.spec.js # use path globbing (may look different depending on your shell)
-
-# re-run a specific test file w/o rebuilding the server folder or copying the card json unless they are missing from the build folder.
-npm run test-fast test/server/cards/01_SOR/leaders/LukeSkywalkerFaithfulFriend.spec.js
+# TODO
 ```
-
-**Known issue with `test-parallel`**: in some cases when a test fails using `npm run test-parallel`, there will be a json stringify and it will not explain which test failed, only which suite. In this case you must re-run the tests using the standard `npm test` to determine the specifics.
 
 ### Linting
 
@@ -74,10 +44,3 @@ Once you have vscode set up, use the `Debug All Jasmine Tests` profile or open a
 - See our [Debugging Guide](https://github.com/SWU-Karabast/forceteki/wiki/Debugging-Guide) for detailed guides on debugging cards
 
 ### Mobile Testing and Custom Environment
-
-For testing on mobile devices connected to your local network:
-
-1. Edit `.env` and add ADDITIONAL_CORS_ORIGINS="http://your-local-ip:3000"
-2. Restart the development server for the Back-End
-3. Update the Front-End with its instructions to allow mobile local connections
-4. Connect to your-local-ip:3000 on the web browser of your mobile device

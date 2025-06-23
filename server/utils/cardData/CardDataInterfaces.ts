@@ -1,9 +1,9 @@
 export interface ICardMapEntry {
     id: string;
-    title: string;
+    name: string;
     subtitle?: string;
     internalName: string;
-    cost?: number;
+    ink_cost: number;
 }
 
 export type ICardMapJson = ICardMapEntry[];
@@ -14,29 +14,46 @@ export interface ISetCode {
     number: number;
 }
 
+export enum CardType {
+    Character = 'character',
+    Item = 'item',
+    Action = 'action',
+    Song = 'song'
+}
+
+export enum InkColor {
+    Amber = 'amber',
+    Amethyst = 'amethyst',
+    Emerald = 'emerald',
+    Ruby = 'ruby',
+    Sapphire = 'sapphire',
+    Steel = 'steel',
+}
+
+export enum Rarity {
+    Common = 'common',
+    Uncommon = 'uncommon',
+    Rare = 'rare',
+    SuperRare = 'super_rare',
+    Legendary = 'legendary'
+}
+
 export interface ICardDataJson {
-    title: string;
-    backSideTitle?: string;
+    name: string;
     subtitle?: string;
-    cost?: number;
-    hp?: number;
-    upgradeHp?: number;
-    power?: number;
-    upgradePower?: number;
-    text?: string;
-    pilotText?: string;
-    deployBox?: string;
-    epicAction?: string;
-    unique: boolean;
-    rules?: string;
+    type: CardType;
+    ink_cost: number;
+    ink_convertible: boolean;
+    ink_colors: InkColor[];
+    strength?: number;
+    willpower?: number;
+    quest_value?: number;
+    abilities?: string[];
+    subtypes?: string[];
+    rules_text: string;
+    flavor_text: string;
+    rarity: Rarity;
     id: string;
-    aspects: string[];
-    backSideAspects?: string[];
-    traits: string[];
-    backSideTraits?: string[];
-    arena?: string;
-    keywords?: string[];
-    types: string[];
     setId: ISetCode;
     internalName: string;
 }

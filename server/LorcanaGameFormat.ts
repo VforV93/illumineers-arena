@@ -1,4 +1,4 @@
-export enum SwuGameFormat {
+export enum LorcanaGameFormat {
     Constructed = 'constructed',
     NextSetPreview = 'nextSetPreview'
 }

@@ -6,3 +6,17 @@ export enum PhaseName {
     Set = 'set',
     Draw = 'draw'
 }
+
+export enum Ability {
+    Bodyguard = 'bodyguard',
+    Challanger = 'challanger',
+    Evasive = 'evasive',
+    Reckless = 'reckless',
+    Resist = 'resist',
+    Rush = 'rush',
+    Shift = 'shift',
+    Singer = 'singer',
+    Support = 'support',
+    Vanish = 'vanish',
+    Ward = 'ward'
+}

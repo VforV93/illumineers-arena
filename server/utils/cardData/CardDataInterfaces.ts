@@ -2,7 +2,7 @@ export interface ICardMapEntry {
     id: string;
     name: string;
     subtitle?: string;
-    internalName: string;
+    internal_name: string;
     ink_cost: number;
 }
 
@@ -18,7 +18,7 @@ export enum CardType {
     Character = 'character',
     Item = 'item',
     Action = 'action',
-    Song = 'song'
+    Song = 'song',
 }
 
 export enum InkColor {
@@ -54,6 +54,6 @@ export interface ICardDataJson {
     flavor_text: string;
     rarity: Rarity;
     id: string;
-    setId: ISetCode;
-    internalName: string;
+    set_id: ISetCode;
+    internal_name: string;
 }

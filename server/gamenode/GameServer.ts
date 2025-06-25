@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import http from 'http';
 import express from 'express';
 import cors from 'cors';
@@ -5,7 +7,15 @@ import type { DefaultEventsMap, Socket as IOSocket } from 'socket.io';
 import { Server as IOServer } from 'socket.io';
 
 import { logger } from '../logger';
+import type Socket from '../socket';
 import * as env from '../env';
+import type { CardDataGetter } from '../utils/cardData/CardDataGetter';
+import * as Contract from '../game/core/utils/Contract';
+import { LocalFolderCardDataGetter } from '../utils/cardData/LocalFolderCardDataGetter';
+import { DeckValidator } from '../utils/deck/DeckValidator';
+import type { LorcanaGameFormat } from '../LorcanaGameFormat';
+import type { IDecklistInternal } from '../utils/deck/DeckInterfaces';
+
 
 /**
  * Represents additional Socket types we can leverage these later.
@@ -14,7 +24,7 @@ import * as env from '../env';
 interface SocketData {
     manualDisconnect?: boolean;
     forceDisconnect?: boolean;
-    user?: any;
+    user?: any;  // TODO: add User class
 }
 
 enum UserRole {
@@ -28,19 +38,56 @@ interface ILobbyMapping {
 }
 
 export class GameServer {
-    public static createAsync(): Promise<GameServer> {
+    public static async createAsync(): Promise<GameServer> {
+        let cardDataGetter: CardDataGetter;
+        const testGameBuilder: any = null;
+        const folderRoot = path.resolve(__dirname, '../../test/json');
+
         console.log('SETUP: Initiating server start.');
         console.log('SETUP: Card data downloaded.');
 
-        return Promise.resolve(new GameServer());
+        if (process.env.ENVIRONMENT === 'development') {
+            // testGameBuilder = this.getTestGameBuilder();
+            cardDataGetter = await LocalFolderCardDataGetter.createAsync(folderRoot);
+        } else {
+            throw new Error('Remote card data getter not implemented yet');
+            // cardDataGetter = await GameServer.buildRemoteCardDataGetter();
+        }
+        console.log('SETUP: Card data downloaded.');
+
+        return new GameServer(
+            cardDataGetter,
+            await DeckValidator.createAsync(cardDataGetter),
+            testGameBuilder
+        );
+    }
+
+    private static getTestGameBuilder() {
+        const testDirPath = path.resolve(__dirname, '../../test');
+        const gameStateBuilderPath = path.resolve(__dirname, '../../test/helpers/GameStateBuilder.js');
+
+        Contract.assertTrue(fs.existsSync(testDirPath), `Test data directory not found at ${testDirPath}, please run 'npm run get-cards'`);
+        Contract.assertTrue(fs.existsSync(gameStateBuilderPath), `Test tools file not found at ${gameStateBuilderPath}`);
+
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
+        const gameStateBuilderClass = require(gameStateBuilderPath);
+        return new gameStateBuilderClass();
     }
 
     private readonly lobbies = new Map<string, any>();
     private readonly playerMatchmakingDisconnectedTime = new Map<string, Date>();
     private readonly userLobbyMap = new Map<string, ILobbyMapping>();
     private readonly io: IOServer;
+    private readonly cardDataGetter: CardDataGetter;
+    private readonly deckValidator: DeckValidator;
+    private readonly testGameBuilder?: any;
+    // private readonly queue: QueueHandler = new QueueHandler(); // TODO: Implement QueueHandler
 
-    private constructor() {
+    private constructor(
+        cardDataGetter: CardDataGetter,
+        deckValidator: DeckValidator,
+        testGameBuilder?: any
+    ) {
         const app = express();
         app.use(express.json());
         const server = http.createServer(app);
@@ -140,44 +187,52 @@ export class GameServer {
                 logger.error('GameServer: Error in socket connection:', err);
             }
         });
+
+        this.cardDataGetter = cardDataGetter;
+        this.testGameBuilder = testGameBuilder;
+        this.deckValidator = deckValidator;
+        // this.bugReportHandler = new BugReportHandler();  TODO implement this
+        // set up queue heartbeat once a second
+        // setInterval(() => this.queue.sendHeartbeat(), 1000); // TODO: Re-enable when QueueHandler is implemented
     }
 
     private setupAppRoutes(app: express.Application) {
         app.get('/api/get-unimplemented', (req, res, next) => {
             try {
-                return res.json([]);
+                return res.json(this.deckValidator.getUnimplementedCards());
             } catch (err) {
                 logger.error('GameServer (get-unimplemented) Server error: ', err);
                 next(err);
             }
         });
 
-        app.get('/api/ongoing-games', (_, res, next) => {
-            try {
-                return res.json(this.getOngoingGamesData());
-            } catch (err) {
-                logger.error('GameServer (ongoing-games) Server Error: ', err);
-                next(err);
-            }
-        });
+        // app.get('/api/ongoing-games', (_, res, next) => {
+        //     try {
+        //         return res.json(this.getOngoingGamesData());
+        //     } catch (err) {
+        //         logger.error('GameServer (ongoing-games) Server Error: ', err);
+        //         next(err);
+        //     }
+        // });
 
-        app.get('/api/available-lobbies', (_, res, next) => {
-            try {
-                return res.json([]);
-            } catch (err) {
-                logger.error('GameServer (available-lobbies) Server error: ', err);
-                next(err);
-            }
-        });
+        // app.get('/api/available-lobbies', (_, res, next) => {
+        //     try {
+        //         return res.json([]);
+        //     } catch (err) {
+        //         logger.error('GameServer (available-lobbies) Server error: ', err);
+        //         next(err);
+        //     }
+        // });
 
-        app.get('/api/test-game-setups', (_, res, next) => {
-            try {
-                return res.json([]);
-            } catch (err) {
-                logger.error('GameServer: Error in test-game=setups:', err);
-                next(err);
-            }
-        });
+        // app.get('/api/test-game-setups', (_, res, next) => {
+        //     try {
+        //         return res.json([]);
+        //     } catch (err) {
+        //         logger.error('GameServer: Error in test-game=setups:', err);
+        //         next(err);
+        //     }
+        // });
+
 
         app.get('/api/health', (_, res, next) => {
             try {
@@ -227,6 +282,24 @@ export class GameServer {
         return this.userLobbyMap.get(userId)?.lobbyId;
     }
 
+    // method for validating the deck via API
+    private async processDeckValidation(
+        deck: IDecklistInternal,
+        format: LorcanaGameFormat,
+        res: express.Response,
+        onValid: () => Promise<void> | void
+    ): Promise<void> {
+        const validationResults = this.deckValidator.validateInternalDeck(deck, format);  // TODO: support the LorcanaDbDeck
+        if (Object.keys(validationResults).length > 0) {
+            res.status(400).json({
+                success: false,
+                errors: validationResults,
+            });
+            return;
+        }
+        await onValid();
+    }
+
     private getOngoingGamesData() {
         return {
             numberOfOngoingGames: 0,
@@ -234,8 +307,14 @@ export class GameServer {
         };
     }
 
-    public registerDisconnect(socket: any, userId: string) {
-        // Empty implementation
+    public registerDisconnect(socket: Socket, userId: string) {
+        if (socket.eventContainsListener('disconnect')) {
+            socket.removeEventsListeners(['disconnect']);
+        }
+
+        socket.registerEvent('disconnect', () => {
+            this.onSocketDisconnected(socket.socket, userId);
+        });
     }
 
     public onConnectionAsync(ioSocket: IOSocket<DefaultEventsMap, DefaultEventsMap, DefaultEventsMap, SocketData>): Promise<void> {

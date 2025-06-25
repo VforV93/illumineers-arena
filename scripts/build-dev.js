@@ -16,7 +16,7 @@ fs.mkdirSync('./build/server', { recursive: true });
 // Run TypeScript compilation
 runCommand('tsc');
 
-// runCommand('cpy ./test/json/ ./build/');
+runCommand('cpy ./test/json/ ./build/');
 runCommand('cpy ./test/helpers/ ./build/');
 runCommand('cpy ./card-data-version.txt ./build/server/');
 

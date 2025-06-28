@@ -231,7 +231,7 @@ export class DeckValidator {
 
         // all the keywards require explicit implementation TODO: maybe some not!!!
         const abilities = cardData.abilities;
-        if (abilities !== null || abilities.length !== 0) {
+        if (abilities !== null || abilities ? abilities.length : [].length !== 0) {
             return true;
         }
 

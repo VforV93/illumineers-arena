@@ -1,0 +1,27 @@
+{
+  "name": "Horace",
+  "subtitle": "No-Good Scoundrel",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Well, they ain't in here, Jasper.",
+  "set_id": {
+    "set": "TFC",
+    "number": "79"
+  },
+  "rarity": "common",
+  "id": "79_204_TFC",
+  "internal_name": "horace_no-good scoundrel"
+}

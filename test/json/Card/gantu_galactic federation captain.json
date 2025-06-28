@@ -1,0 +1,28 @@
+{
+  "name": "Gantu",
+  "subtitle": "Galactic Federation Captain",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Alien",
+    "Captain"
+  ],
+  "rules_text": "UNDER ARREST Characters with cost 2 or less can't challenge your characters.",
+  "flavor_text": "Relax, enjoy the trip. . . and don't get any ideas!",
+  "set_id": {
+    "set": "TFC",
+    "number": "178"
+  },
+  "rarity": "legendary",
+  "id": "178_204_TFC",
+  "internal_name": "gantu_galactic federation captain"
+}

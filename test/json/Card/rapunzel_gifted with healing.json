@@ -1,0 +1,28 @@
+{
+  "name": "Rapunzel",
+  "subtitle": "Gifted with Healing",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 5,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "GLEAM AND GLOW When you play this character, remove up to 3 damage from one of your characters. Draw a card for each 1 damage removed this way.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "TFC",
+    "number": "18"
+  },
+  "rarity": "legendary",
+  "id": "18_204_TFC",
+  "internal_name": "rapunzel_gifted with healing"
+}

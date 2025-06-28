@@ -1,0 +1,27 @@
+{
+  "name": "Pumbaa",
+  "subtitle": "Friendly Warthog",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "You gotta put your behind in your past.",
+  "set_id": {
+    "set": "TFC",
+    "number": "17"
+  },
+  "rarity": "common",
+  "id": "17_204_TFC",
+  "internal_name": "pumbaa_friendly warthog"
+}

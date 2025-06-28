@@ -1,0 +1,24 @@
+{
+  "name": "Vicious Betrayal",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Chosen character gets +2 this turn. If a Villain character is chosen, they get +3 instead.",
+  "flavor_text": "A true king takes matters into his own claws. —Scar",
+  "set_id": {
+    "set": "TFC",
+    "number": "100"
+  },
+  "rarity": "common",
+  "id": "100_204_TFC",
+  "internal_name": "vicious betrayal"
+}

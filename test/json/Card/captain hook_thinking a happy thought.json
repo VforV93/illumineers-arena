@@ -1,0 +1,32 @@
+{
+  "name": "Captain Hook",
+  "subtitle": "Thinking a Happy Thought",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "abilities": [
+    "Shift",
+    "Challenger"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain",
+    "Pirate",
+    "Captain"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Captain Hook.) Challenger +3 (While challenging, this character gets +3.) STOLEN DUST Characters with cost 3 or less can't challenge this character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "TFC",
+    "number": "175"
+  },
+  "rarity": "rare",
+  "id": "175_204_TFC",
+  "internal_name": "captain hook_thinking a happy thought"
+}

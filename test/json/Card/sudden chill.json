@@ -1,0 +1,26 @@
+{
+  "name": "Sudden Chill",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 2 or more can to sing this song for free.) Each opponent chooses and discards a card.",
+  "flavor_text": "Cruella De Vil, Cruella De Vil If she doesn't scare you, no evil thing will",
+  "set_id": {
+    "set": "TFC",
+    "number": "98"
+  },
+  "rarity": "common",
+  "id": "98_204_TFC",
+  "internal_name": "sudden chill"
+}

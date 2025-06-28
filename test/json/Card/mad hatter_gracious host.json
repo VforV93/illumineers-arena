@@ -1,0 +1,26 @@
+{
+  "name": "Mad Hatter",
+  "subtitle": "Gracious Host",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 3,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "TEA PARTY Whenever this character is challenged, you may draw a card.",
+  "flavor_text": "Mad Hatter: Would you like a little more tea? Alice: I haven't had any yet, so I can't very well take more.",
+  "set_id": {
+    "set": "TFC",
+    "number": "86"
+  },
+  "rarity": "uncommon",
+  "id": "86_204_TFC",
+  "internal_name": "mad hatter_gracious host"
+}

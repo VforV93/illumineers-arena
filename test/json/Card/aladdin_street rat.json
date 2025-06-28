@@ -1,0 +1,27 @@
+{
+  "name": "Aladdin",
+  "subtitle": "Street Rat",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "IMPROVISE When you play this character, each opponent loses 1 lore.",
+  "flavor_text": "It can be hard to tell the difference between a diamond in the rough and someone who's just, well, rough.",
+  "set_id": {
+    "set": "TFC",
+    "number": "105"
+  },
+  "rarity": "common",
+  "id": "105_204_TFC",
+  "internal_name": "aladdin_street rat"
+}

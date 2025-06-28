@@ -1,0 +1,26 @@
+{
+  "name": "Grab Your Sword",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 5 or more can to sing this song for free.) Deal 2 damage to each opposing character.",
+  "flavor_text": "We don't like What we don't understand In fact, it scares us",
+  "set_id": {
+    "set": "TFC",
+    "number": "198"
+  },
+  "rarity": "rare",
+  "id": "198_204_TFC",
+  "internal_name": "grab your sword"
+}

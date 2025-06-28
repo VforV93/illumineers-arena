@@ -1,0 +1,29 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Brave Little Tailor",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 4,
+  "abilities": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "When defeat looms and victory hangs by a thread, a hero bolts to the rescue, patching things up through shear determination.",
+  "set_id": {
+    "set": "TFC",
+    "number": "115"
+  },
+  "rarity": "legendary",
+  "id": "115_204_TFC",
+  "internal_name": "mickey mouse_brave little tailor"
+}

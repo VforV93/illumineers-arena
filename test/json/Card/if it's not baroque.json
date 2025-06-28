@@ -1,0 +1,24 @@
+{
+  "name": "If it's Not Baroque",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Return an item card from your discard to your hand.",
+  "flavor_text": ". . . Don't fix it.",
+  "set_id": {
+    "set": "TFC",
+    "number": "162"
+  },
+  "rarity": "rare",
+  "id": "162_204_TFC",
+  "internal_name": "if it's not baroque"
+}

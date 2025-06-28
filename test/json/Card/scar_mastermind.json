@@ -1,0 +1,27 @@
+{
+  "name": "Scar",
+  "subtitle": "Mastermind",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 5,
+  "willpower": 4,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "INSIDIOUS PLOT When you play this character, chosen opposing character gets –5 this turn.",
+  "flavor_text": "The best plans involve a little danger. Just not for me.",
+  "set_id": {
+    "set": "TFC",
+    "number": "158"
+  },
+  "rarity": "rare",
+  "id": "158_204_TFC",
+  "internal_name": "scar_mastermind"
+}

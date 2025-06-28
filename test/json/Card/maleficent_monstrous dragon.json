@@ -1,0 +1,28 @@
+{
+  "name": "Maleficent",
+  "subtitle": "Monstrous Dragon",
+  "type": "character",
+  "ink_cost": 9,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 7,
+  "willpower": 5,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Dragon"
+  ],
+  "rules_text": "DRAGON FIRE When you play this character, you may banish chosen character.",
+  "flavor_text": "The ninth Rule of Villainy: When all else fails, turn into a dragon.",
+  "set_id": {
+    "set": "TFC",
+    "number": "113"
+  },
+  "rarity": "legendary",
+  "id": "113_204_TFC",
+  "internal_name": "maleficent_monstrous dragon"
+}

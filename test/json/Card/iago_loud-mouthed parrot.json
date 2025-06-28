@@ -1,0 +1,27 @@
+{
+  "name": "Iago",
+  "subtitle": "Loud-Mouthed Parrot",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "YOU GOT A PROBLEM? — Chosen character gains Reckless during their next turn. (They can't quest and must challenge if able.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "TFC",
+    "number": "80"
+  },
+  "rarity": "rare",
+  "id": "80_204_TFC",
+  "internal_name": "iago_loud-mouthed parrot"
+}

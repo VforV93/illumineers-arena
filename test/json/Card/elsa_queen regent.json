@@ -1,0 +1,29 @@
+{
+  "name": "Elsa",
+  "subtitle": "Queen Regent",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "",
+  "flavor_text": "I never knew what I was capable of.",
+  "set_id": {
+    "set": "TFC",
+    "number": "40"
+  },
+  "rarity": "common",
+  "id": "40_204_TFC",
+  "internal_name": "elsa_queen regent"
+}

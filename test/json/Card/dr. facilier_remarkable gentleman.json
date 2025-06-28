@@ -1,0 +1,28 @@
+{
+  "name": "Dr. Facilier",
+  "subtitle": "Remarkable Gentleman",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "DREAMS MADE REAL Whenever you play a song, you may look at the top 2 cards of your deck. Put one on the top of your deck and the other on the bottom.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "TFC",
+    "number": "39"
+  },
+  "rarity": "rare",
+  "id": "39_204_TFC",
+  "internal_name": "dr. facilier_remarkable gentleman"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "You Have Forgotten Me",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Each opponent chooses and discards 2 cards.",
+  "flavor_text": "You are more than what you have become. —Mufasa",
+  "set_id": {
+    "set": "TFC",
+    "number": "31"
+  },
+  "rarity": "uncommon",
+  "id": "31_204_TFC",
+  "internal_name": "you have forgotten me"
+}

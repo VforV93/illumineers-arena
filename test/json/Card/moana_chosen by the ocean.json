@@ -1,0 +1,28 @@
+{
+  "name": "Moana",
+  "subtitle": "Chosen by the Ocean",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 6,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "THIS IS NOT WHO YOU ARE When you play this character, you may banish chosen character named Te Kā.",
+  "flavor_text": "You know who you are.",
+  "set_id": {
+    "set": "TFC",
+    "number": "117"
+  },
+  "rarity": "uncommon",
+  "id": "117_204_TFC",
+  "internal_name": "moana_chosen by the ocean"
+}

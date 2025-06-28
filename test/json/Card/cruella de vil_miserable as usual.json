@@ -1,0 +1,27 @@
+{
+  "name": "Cruella De Vil",
+  "subtitle": "Miserable as Usual",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "YOU'LL BE SORRY! When this character is challenged and banished, you may return chosen character to their player's hand.",
+  "flavor_text": "When she stops by, misery is company.",
+  "set_id": {
+    "set": "TFC",
+    "number": "72"
+  },
+  "rarity": "rare",
+  "id": "72_204_TFC",
+  "internal_name": "cruella de vil_miserable as usual"
+}

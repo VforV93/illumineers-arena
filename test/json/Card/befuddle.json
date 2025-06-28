@@ -1,0 +1,24 @@
+{
+  "name": "Befuddle",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Return chosen character or item with cost 2 or less to their player's hand.",
+  "flavor_text": "Never be afraid to have your mind boggled now and then.",
+  "set_id": {
+    "set": "TFC",
+    "number": "62"
+  },
+  "rarity": "uncommon",
+  "id": "62_204_TFC",
+  "internal_name": "befuddle"
+}

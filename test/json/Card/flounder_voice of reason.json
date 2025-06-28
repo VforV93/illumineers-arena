@@ -1,0 +1,27 @@
+{
+  "name": "Flounder",
+  "subtitle": "Voice of Reason",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Excitement. . . adventure. . . danger lurking around every cor— AAAAAGGH!",
+  "set_id": {
+    "set": "TFC",
+    "number": "145"
+  },
+  "rarity": "common",
+  "id": "145_204_TFC",
+  "internal_name": "flounder_voice of reason"
+}

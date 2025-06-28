@@ -1,0 +1,30 @@
+{
+  "name": "Genie",
+  "subtitle": "Powers Unleashed",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 3,
+  "abilities": [
+    "Shift",
+    "Evasive"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero"
+  ],
+  "rules_text": "Shift 6 (You may pay 6 to play this on top of one of your characters named Genie.) Evasive (Only characters with Evasive can challenge this character.) PHENOMENAL COSMIC POWER! Whenever this character quests, you may play an action with cost 5 or less for free.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "TFC",
+    "number": "76"
+  },
+  "rarity": "rare",
+  "id": "76_204_TFC",
+  "internal_name": "genie_powers unleashed"
+}

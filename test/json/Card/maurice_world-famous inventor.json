@@ -1,0 +1,28 @@
+{
+  "name": "Maurice",
+  "subtitle": "World-Famous Inventor",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 7,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Mentor",
+    "Inventor"
+  ],
+  "rules_text": "GIVE IT A TRY Whenever this character quests, you pay 2 less for the next item you play this turn. IT WORKS! Whenever you play an item, you may draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "TFC",
+    "number": "152"
+  },
+  "rarity": "rare",
+  "id": "152_204_TFC",
+  "internal_name": "maurice_world-famous inventor"
+}

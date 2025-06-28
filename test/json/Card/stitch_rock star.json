@@ -1,0 +1,30 @@
+{
+  "name": "Stitch",
+  "subtitle": "Rock Star",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 3,
+  "abilities": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Alien"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Stitch.) ADORING FANS Whenever you play a character with cost 2 or less, you may exert them to draw a card.",
+  "flavor_text": "The best part about a beachside concert is that there's always room for one more.",
+  "set_id": {
+    "set": "TFC",
+    "number": "23"
+  },
+  "rarity": "super",
+  "id": "23_204_TFC",
+  "internal_name": "stitch_rock star"
+}

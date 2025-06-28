@@ -1,0 +1,26 @@
+{
+  "name": "Part of Your World",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can to sing this song for free.) Return a character card from your discard to your hand.",
+  "flavor_text": "What would I give If I could live out of these waters?",
+  "set_id": {
+    "set": "TFC",
+    "number": "30"
+  },
+  "rarity": "rare",
+  "id": "30_204_TFC",
+  "internal_name": "part of your world"
+}

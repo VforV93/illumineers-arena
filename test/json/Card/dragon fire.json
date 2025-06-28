@@ -1,0 +1,24 @@
+{
+  "name": "Dragon Fire",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Banish chosen character.",
+  "flavor_text": "Rare is the hero who can withstand a dragon's wrath.",
+  "set_id": {
+    "set": "TFC",
+    "number": "130"
+  },
+  "rarity": "uncommon",
+  "id": "130_204_TFC",
+  "internal_name": "dragon fire"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Beast's Mirror",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "SHOW ME , 3 — If you have no cards in your hand, draw a card.",
+  "flavor_text": "Ashamed of his monstrous form, the Beast concealed himself inside his castle, with a magic mirror as his only window to the outside world.",
+  "set_id": {
+    "set": "TFC",
+    "number": "201"
+  },
+  "rarity": "common",
+  "id": "201_204_TFC",
+  "internal_name": "beast's mirror"
+}

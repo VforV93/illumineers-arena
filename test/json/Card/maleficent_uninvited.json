@@ -1,0 +1,28 @@
+{
+  "name": "Maleficent",
+  "subtitle": "Uninvited",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 3,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "",
+  "flavor_text": "She had no invitation—and needed no introduction.",
+  "set_id": {
+    "set": "TFC",
+    "number": "151"
+  },
+  "rarity": "rare",
+  "id": "151_204_TFC",
+  "internal_name": "maleficent_uninvited"
+}

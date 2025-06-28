@@ -1,0 +1,27 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "True Friend",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "As long as he's around, newcomers to the Great Illuminary will always get a warm welcome.",
+  "set_id": {
+    "set": "TFC",
+    "number": "12"
+  },
+  "rarity": "uncommon",
+  "id": "12_204_TFC",
+  "internal_name": "mickey mouse_true friend"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Pascal",
+  "subtitle": "Rapunzel's Companion",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "CAMOUFLAGE While you have another character in play, this character gains Evasive. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "A true friend is always there for you, whether you can see them or not.",
+  "set_id": {
+    "set": "TFC",
+    "number": "53"
+  },
+  "rarity": "uncommon",
+  "id": "53_204_TFC",
+  "internal_name": "pascal_rapunzel's companion"
+}

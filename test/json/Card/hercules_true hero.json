@@ -1,0 +1,30 @@
+{
+  "name": "Hercules",
+  "subtitle": "True Hero",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "abilities": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "You gotta admit, that was pretty heroic.",
+  "set_id": {
+    "set": "TFC",
+    "number": "181"
+  },
+  "rarity": "common",
+  "id": "181_204_TFC",
+  "internal_name": "hercules_true hero"
+}

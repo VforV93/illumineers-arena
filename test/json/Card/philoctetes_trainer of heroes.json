@@ -1,0 +1,29 @@
+{
+  "name": "Philoctetes",
+  "subtitle": "Trainer of Heroes",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 1,
+  "quest_value": 1,
+  "abilities": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Mentor"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "Ya gotta be the best to train the best. And I train the best!",
+  "set_id": {
+    "set": "TFC",
+    "number": "156"
+  },
+  "rarity": "common",
+  "id": "156_204_TFC",
+  "internal_name": "philoctetes_trainer of heroes"
+}

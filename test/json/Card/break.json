@@ -1,0 +1,24 @@
+{
+  "name": "Break",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Banish chosen item.",
+  "flavor_text": "No one throws a tantrum like a beast.",
+  "set_id": {
+    "set": "TFC",
+    "number": "196"
+  },
+  "rarity": "common",
+  "id": "196_204_TFC",
+  "internal_name": "break"
+}

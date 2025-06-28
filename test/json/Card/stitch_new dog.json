@@ -1,0 +1,28 @@
+{
+  "name": "Stitch",
+  "subtitle": "New Dog",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Alien"
+  ],
+  "rules_text": "",
+  "flavor_text": "Lilo: David! I got a new dog! David: Auwe!... You sure it's a dog? Lilo: Uh-huh. He used to be a collie before he got ran over.",
+  "set_id": {
+    "set": "TFC",
+    "number": "22"
+  },
+  "rarity": "common",
+  "id": "22_204_TFC",
+  "internal_name": "stitch_new dog"
+}

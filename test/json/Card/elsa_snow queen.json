@@ -1,0 +1,29 @@
+{
+  "name": "Elsa",
+  "subtitle": "Snow Queen",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "FREEZE — Exert chosen opposing character.",
+  "flavor_text": "Recreated by magical ink, Elsa found herself in an entirely new world. Fortunately, ice works the same way everywhere.",
+  "set_id": {
+    "set": "TFC",
+    "number": "41"
+  },
+  "rarity": "uncommon",
+  "id": "41_204_TFC",
+  "internal_name": "elsa_snow queen"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Peter Pan",
+  "subtitle": "Fearless Fighter",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "abilities": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.)",
+  "flavor_text": "Nobody calls Pan a coward and lives! I'll fight you man-to-man, with one hand behind my back.",
+  "set_id": {
+    "set": "TFC",
+    "number": "119"
+  },
+  "rarity": "common",
+  "id": "119_204_TFC",
+  "internal_name": "peter pan_fearless fighter"
+}

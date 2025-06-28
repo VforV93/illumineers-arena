@@ -1,0 +1,24 @@
+{
+  "name": "Ransack",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Draw 2 cards, then choose and discard 2 cards.",
+  "flavor_text": "Who has time to read labels?",
+  "set_id": {
+    "set": "TFC",
+    "number": "199"
+  },
+  "rarity": "uncommon",
+  "id": "199_204_TFC",
+  "internal_name": "ransack"
+}

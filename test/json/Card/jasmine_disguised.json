@@ -1,0 +1,27 @@
+{
+  "name": "Jasmine",
+  "subtitle": "Disguised",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Princess"
+  ],
+  "rules_text": "",
+  "flavor_text": "Try to understand. I've never done a thing on my own. I've never had any real friends.. . . I've never even been outside the palace walls.",
+  "set_id": {
+    "set": "TFC",
+    "number": "148"
+  },
+  "rarity": "common",
+  "id": "148_204_TFC",
+  "internal_name": "jasmine_disguised"
+}

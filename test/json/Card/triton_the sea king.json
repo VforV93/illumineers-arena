@@ -1,0 +1,27 @@
+{
+  "name": "Triton",
+  "subtitle": "The Sea King",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 5,
+  "willpower": 9,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "King"
+  ],
+  "rules_text": "",
+  "flavor_text": "Isn't ‘Because I said so' enough of a reason?",
+  "set_id": {
+    "set": "TFC",
+    "number": "160"
+  },
+  "rarity": "uncommon",
+  "id": "160_204_TFC",
+  "internal_name": "triton_the sea king"
+}

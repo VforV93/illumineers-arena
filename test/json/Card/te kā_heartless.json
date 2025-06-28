@@ -1,0 +1,28 @@
+{
+  "name": "Te Kā",
+  "subtitle": "Heartless",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Deity"
+  ],
+  "rules_text": "SEEK THE HEART During your turn, whenever this character banishes another character in a challenge, you gain 2 lore.",
+  "flavor_text": "Maui: Ever defeat a lava monster? Moana: No. Have you?",
+  "set_id": {
+    "set": "TFC",
+    "number": "192"
+  },
+  "rarity": "legendary",
+  "id": "192_204_TFC",
+  "internal_name": "te kā_heartless"
+}

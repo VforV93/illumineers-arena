@@ -1,0 +1,28 @@
+{
+  "name": "Tinker Bell",
+  "subtitle": "Tiny Tactician",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Fairy"
+  ],
+  "rules_text": "BATTLE PLANS — Draw a card, then choose and discard a card.",
+  "flavor_text": "Sometimes all you need is a little tactical genius.",
+  "set_id": {
+    "set": "TFC",
+    "number": "194"
+  },
+  "rarity": "common",
+  "id": "194_204_TFC",
+  "internal_name": "tinker bell_tiny tactician"
+}

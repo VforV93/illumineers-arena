@@ -1,0 +1,27 @@
+{
+  "name": "Megara",
+  "subtitle": "Pulling the Strings",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "WONDER BOY When you play this character, chosen character gets +2 this turn.",
+  "flavor_text": "A deal's a deal. But falling in love was never supposed to be part of it.",
+  "set_id": {
+    "set": "TFC",
+    "number": "87"
+  },
+  "rarity": "common",
+  "id": "87_204_TFC",
+  "internal_name": "megara_pulling the strings"
+}

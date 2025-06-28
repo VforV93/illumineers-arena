@@ -1,0 +1,28 @@
+{
+  "name": "Mr. Smee",
+  "subtitle": "Loyal First Mate",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Pirate"
+  ],
+  "rules_text": "",
+  "flavor_text": "Mr. Smee is a kind, gentle soul who lives to bring comfort and aid to a twisted old villain. Now, what good is kindness like that? —Peter Pan",
+  "set_id": {
+    "set": "TFC",
+    "number": "15"
+  },
+  "rarity": "common",
+  "id": "15_204_TFC",
+  "internal_name": "mr. smee_loyal first mate"
+}

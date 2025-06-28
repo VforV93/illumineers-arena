@@ -1,0 +1,30 @@
+{
+  "name": "Goofy",
+  "subtitle": "Musketeer",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 1,
+  "abilities": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Musketeer"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) AND TWO FOR TEA! When you play this character, you may remove up to 2 damage from each of your Musketeer characters.",
+  "flavor_text": "En gawrsh!",
+  "set_id": {
+    "set": "TFC",
+    "number": "4"
+  },
+  "rarity": "uncommon",
+  "id": "4_204_TFC",
+  "internal_name": "goofy_musketeer"
+}

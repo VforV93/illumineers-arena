@@ -1,0 +1,30 @@
+{
+  "name": "Ariel",
+  "subtitle": "Spectacular Singer",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "abilities": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Singer 5 (This character counts as cost 5 to sing songs.) MUSICAL DEBUT When you play this character, look at the top 4 cards of your deck. You may reveal a song card and put it into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "TFC",
+    "number": "2"
+  },
+  "rarity": "super",
+  "id": "2_204_TFC",
+  "internal_name": "ariel_spectacular singer"
+}

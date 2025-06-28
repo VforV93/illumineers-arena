@@ -1,0 +1,30 @@
+{
+  "name": "Aurora",
+  "subtitle": "Dreaming Guardian",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 2,
+  "abilities": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Aurora.) PROTECTIVE EMBRACE Your other characters gain Ward. (Opponents can't choose them except to challenge.)",
+  "flavor_text": "As the princess slumbered, her power awoke.",
+  "set_id": {
+    "set": "TFC",
+    "number": "139"
+  },
+  "rarity": "super",
+  "id": "139_204_TFC",
+  "internal_name": "aurora_dreaming guardian"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Aladdin",
+  "subtitle": "Cornered Swordsman",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "Oh ho! So the street rat found a sword <and> a backbone! —Razoul",
+  "set_id": {
+    "set": "TFC",
+    "number": "171"
+  },
+  "rarity": "common",
+  "id": "171_204_TFC",
+  "internal_name": "aladdin_cornered swordsman"
+}

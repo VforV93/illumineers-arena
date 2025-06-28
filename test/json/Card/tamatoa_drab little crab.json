@@ -1,0 +1,26 @@
+{
+  "name": "Tamatoa",
+  "subtitle": "Drab Little Crab",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn"
+  ],
+  "rules_text": "",
+  "flavor_text": "Someday, I'll grow up to be the most crabulous crustacean the world has ever seen!",
+  "set_id": {
+    "set": "TFC",
+    "number": "92"
+  },
+  "rarity": "uncommon",
+  "id": "92_204_TFC",
+  "internal_name": "tamatoa_drab little crab"
+}

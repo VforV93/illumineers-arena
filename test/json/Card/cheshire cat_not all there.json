@@ -1,0 +1,26 @@
+{
+  "name": "Cheshire Cat",
+  "subtitle": "Not All There",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 0,
+  "willpower": 3,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "LOSE SOMETHING? When this character is challenged and banished, banish the challenging character.",
+  "flavor_text": "You may have noticed that I'm not all there myself.",
+  "set_id": {
+    "set": "TFC",
+    "number": "71"
+  },
+  "rarity": "uncommon",
+  "id": "71_204_TFC",
+  "internal_name": "cheshire cat_not all there"
+}

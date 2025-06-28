@@ -1,0 +1,27 @@
+{
+  "name": "Robin Hood",
+  "subtitle": "Unrivaled Archer",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "FEED THE POOR When you play this character, if an opponent has more cards in their hand than you, draw a card. GOOD SHOT During your turn, this character gains Evasive. (They can challenge characters with Evasive.)",
+  "flavor_text": "We never rob. We just sort of borrow a bit from those who can afford it.",
+  "set_id": {
+    "set": "TFC",
+    "number": "157"
+  },
+  "rarity": "super",
+  "id": "157_204_TFC",
+  "internal_name": "robin hood_unrivaled archer"
+}

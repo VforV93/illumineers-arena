@@ -1,0 +1,28 @@
+{
+  "name": "Prince Phillip",
+  "subtitle": "Dragonslayer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "HEROISM When this character challenges and is banished, you may banish the challenged character.",
+  "flavor_text": "The road to true love may be barred by still many more dangers, which you alone will have to face. —Flora",
+  "set_id": {
+    "set": "TFC",
+    "number": "16"
+  },
+  "rarity": "uncommon",
+  "id": "16_204_TFC",
+  "internal_name": "prince phillip_dragonslayer"
+}

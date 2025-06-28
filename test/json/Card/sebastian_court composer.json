@@ -1,0 +1,29 @@
+{
+  "name": "Sebastian",
+  "subtitle": "Court Composer",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "abilities": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Singer 4 (This character counts as cost 4 to sing songs.)",
+  "flavor_text": "I should be writing symphonies, not tagging along after some headstrong teenager.",
+  "set_id": {
+    "set": "TFC",
+    "number": "19"
+  },
+  "rarity": "common",
+  "id": "19_204_TFC",
+  "internal_name": "sebastian_court composer"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Poisoned Apple",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "TAKE A BITE. . . 1 , Banish this item — Exert chosen character. If a Princess character is chosen, banish her instead.",
+  "flavor_text": "One taste of the poisoned apple, and the victim's eyes will close forever.... —The Queen",
+  "set_id": {
+    "set": "TFC",
+    "number": "134"
+  },
+  "rarity": "rare",
+  "id": "134_204_TFC",
+  "internal_name": "poisoned apple"
+}

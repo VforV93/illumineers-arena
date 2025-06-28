@@ -1,0 +1,28 @@
+{
+  "name": "Maleficent",
+  "subtitle": "Biding Her Time",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "",
+  "flavor_text": "One mustn't rush these things, or the greatest plan might come to nothing.",
+  "set_id": {
+    "set": "TFC",
+    "number": "48"
+  },
+  "rarity": "rare",
+  "id": "48_204_TFC",
+  "internal_name": "maleficent_biding her time"
+}

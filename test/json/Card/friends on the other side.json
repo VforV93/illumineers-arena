@@ -1,0 +1,26 @@
+{
+  "name": "Friends on the Other Side",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can to sing this song for free.) Draw 2 cards.",
+  "flavor_text": "The cards, the cards the cards will tell...",
+  "set_id": {
+    "set": "TFC",
+    "number": "64"
+  },
+  "rarity": "common",
+  "id": "64_204_TFC",
+  "internal_name": "friends on the other side"
+}

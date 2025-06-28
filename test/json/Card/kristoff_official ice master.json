@@ -1,0 +1,27 @@
+{
+  "name": "Kristoff",
+  "subtitle": "Official Ice Master",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Kristoff: You want to talk about a supply and demand problem? I sell ice for a living. Anna: Ooh, that's a rough business to be in right now. I mean, that is really—ah, mm. That's unfortunate.",
+  "set_id": {
+    "set": "TFC",
+    "number": "182"
+  },
+  "rarity": "common",
+  "id": "182_204_TFC",
+  "internal_name": "kristoff_official ice master"
+}

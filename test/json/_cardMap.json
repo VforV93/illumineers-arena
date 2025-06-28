@@ -1,0 +1,2246 @@
+[
+  {
+    "id": "1_204_TFC",
+    "internal_name": "ariel_on human legs",
+    "name": "Ariel",
+    "subtitle": "On Human Legs",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "2_204_TFC",
+    "internal_name": "ariel_spectacular singer",
+    "name": "Ariel",
+    "subtitle": "Spectacular Singer",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "3_204_TFC",
+    "internal_name": "cinderella_gentle and kind",
+    "name": "Cinderella",
+    "subtitle": "Gentle and Kind",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "4_204_TFC",
+    "internal_name": "goofy_musketeer",
+    "name": "Goofy",
+    "subtitle": "Musketeer",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "5_204_TFC",
+    "internal_name": "hades_king of olympus",
+    "name": "Hades",
+    "subtitle": "King of Olympus",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 8
+  },
+  {
+    "id": "6_204_TFC",
+    "internal_name": "hades_lord of the underworld",
+    "name": "Hades",
+    "subtitle": "Lord of the Underworld",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "7_204_TFC",
+    "internal_name": "heihei_boat snack",
+    "name": "HeiHei",
+    "subtitle": "Boat Snack",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "8_204_TFC",
+    "internal_name": "lefou_bumbler",
+    "name": "LeFou",
+    "subtitle": "Bumbler",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "9_204_TFC",
+    "internal_name": "lilo_making a wish",
+    "name": "Lilo",
+    "subtitle": "Making a Wish",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "10_204_TFC",
+    "internal_name": "maximus_palace horse",
+    "name": "Maximus",
+    "subtitle": "Palace Horse",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "11_204_TFC",
+    "internal_name": "maximus_relentless pursuer",
+    "name": "Maximus",
+    "subtitle": "Relentless Pursuer",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "12_204_TFC",
+    "internal_name": "mickey mouse_true friend",
+    "name": "Mickey Mouse",
+    "subtitle": "True Friend",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "13_204_TFC",
+    "internal_name": "minnie mouse_beloved princess",
+    "name": "Minnie Mouse",
+    "subtitle": "Beloved Princess",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "14_204_TFC",
+    "internal_name": "moana_of motunui",
+    "name": "Moana",
+    "subtitle": "Of Motunui",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "15_204_TFC",
+    "internal_name": "mr. smee_loyal first mate",
+    "name": "Mr. Smee",
+    "subtitle": "Loyal First Mate",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "16_204_TFC",
+    "internal_name": "prince phillip_dragonslayer",
+    "name": "Prince Phillip",
+    "subtitle": "Dragonslayer",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "17_204_TFC",
+    "internal_name": "pumbaa_friendly warthog",
+    "name": "Pumbaa",
+    "subtitle": "Friendly Warthog",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "18_204_TFC",
+    "internal_name": "rapunzel_gifted with healing",
+    "name": "Rapunzel",
+    "subtitle": "Gifted with Healing",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "19_204_TFC",
+    "internal_name": "sebastian_court composer",
+    "name": "Sebastian",
+    "subtitle": "Court Composer",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "20_204_TFC",
+    "internal_name": "simba_protective cub",
+    "name": "Simba",
+    "subtitle": "Protective Cub",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "21_204_TFC",
+    "internal_name": "stitch_carefree surfer",
+    "name": "Stitch",
+    "subtitle": "Carefree Surfer",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "22_204_TFC",
+    "internal_name": "stitch_new dog",
+    "name": "Stitch",
+    "subtitle": "New Dog",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "23_204_TFC",
+    "internal_name": "stitch_rock star",
+    "name": "Stitch",
+    "subtitle": "Rock Star",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "24_204_TFC",
+    "internal_name": "timon_grub rustler",
+    "name": "Timon",
+    "subtitle": "Grub Rustler",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "25_204_TFC",
+    "internal_name": "be our guest",
+    "name": "Be Our Guest",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "26_204_TFC",
+    "internal_name": "control your temper!",
+    "name": "Control Your Temper!",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "27_204_TFC",
+    "internal_name": "hakuna matata",
+    "name": "Hakuna Matata",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "28_204_TFC",
+    "internal_name": "healing glow",
+    "name": "Healing Glow",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "29_204_TFC",
+    "internal_name": "just in time",
+    "name": "Just in Time",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "30_204_TFC",
+    "internal_name": "part of your world",
+    "name": "Part of Your World",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "31_204_TFC",
+    "internal_name": "you have forgotten me",
+    "name": "You Have Forgotten Me",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "32_204_TFC",
+    "internal_name": "dinglehopper",
+    "name": "Dinglehopper",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "33_204_TFC",
+    "internal_name": "lantern",
+    "name": "Lantern",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "34_204_TFC",
+    "internal_name": "ursula's shell necklace",
+    "name": "Ursula's Shell Necklace",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "35_204_TFC",
+    "internal_name": "anna_heir to arendelle",
+    "name": "Anna",
+    "subtitle": "Heir to Arendelle",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "36_204_TFC",
+    "internal_name": "archimedes_highly educated owl",
+    "name": "Archimedes",
+    "subtitle": "Highly Educated Owl",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "37_204_TFC",
+    "internal_name": "dr. facilier_agent provocateur",
+    "name": "Dr. Facilier",
+    "subtitle": "Agent Provocateur",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "38_204_TFC",
+    "internal_name": "dr. facilier_charlatan",
+    "name": "Dr. Facilier",
+    "subtitle": "Charlatan",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "39_204_TFC",
+    "internal_name": "dr. facilier_remarkable gentleman",
+    "name": "Dr. Facilier",
+    "subtitle": "Remarkable Gentleman",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "40_204_TFC",
+    "internal_name": "elsa_queen regent",
+    "name": "Elsa",
+    "subtitle": "Queen Regent",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "41_204_TFC",
+    "internal_name": "elsa_snow queen",
+    "name": "Elsa",
+    "subtitle": "Snow Queen",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "42_204_TFC",
+    "internal_name": "elsa_spirit of winter",
+    "name": "Elsa",
+    "subtitle": "Spirit of Winter",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 8
+  },
+  {
+    "id": "43_204_TFC",
+    "internal_name": "flotsam_ursula's spy",
+    "name": "Flotsam",
+    "subtitle": "Ursula's Spy",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "44_204_TFC",
+    "internal_name": "jafar_keeper of secrets",
+    "name": "Jafar",
+    "subtitle": "Keeper of Secrets",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "45_204_TFC",
+    "internal_name": "jafar_wicked sorcerer",
+    "name": "Jafar",
+    "subtitle": "Wicked Sorcerer",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "46_204_TFC",
+    "internal_name": "jetsam_ursula's spy",
+    "name": "Jetsam",
+    "subtitle": "Ursula's Spy",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "47_204_TFC",
+    "internal_name": "magic broom_bucket brigade",
+    "name": "Magic Broom",
+    "subtitle": "Bucket Brigade",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "48_204_TFC",
+    "internal_name": "maleficent_biding her time",
+    "name": "Maleficent",
+    "subtitle": "Biding Her Time",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "49_204_TFC",
+    "internal_name": "maleficent_sorceress",
+    "name": "Maleficent",
+    "subtitle": "Sorceress",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "50_204_TFC",
+    "internal_name": "marshmallow_persistent guardian",
+    "name": "Marshmallow",
+    "subtitle": "Persistent Guardian",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "51_204_TFC",
+    "internal_name": "mickey mouse_wayward sorcerer",
+    "name": "Mickey Mouse",
+    "subtitle": "Wayward Sorcerer",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "52_204_TFC",
+    "internal_name": "olaf_friendly snowman",
+    "name": "Olaf",
+    "subtitle": "Friendly Snowman",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "53_204_TFC",
+    "internal_name": "pascal_rapunzel's companion",
+    "name": "Pascal",
+    "subtitle": "Rapunzel's Companion",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "54_204_TFC",
+    "internal_name": "rafiki_mysterious sage",
+    "name": "Rafiki",
+    "subtitle": "Mysterious Sage",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "55_204_TFC",
+    "internal_name": "sven_official ice deliverer",
+    "name": "Sven",
+    "subtitle": "Official Ice Deliverer",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "56_204_TFC",
+    "internal_name": "the queen_wicked and vain",
+    "name": "The Queen",
+    "subtitle": "Wicked and Vain",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "57_204_TFC",
+    "internal_name": "the wardrobe_belle's confidant",
+    "name": "The Wardrobe",
+    "subtitle": "Belle's Confidant",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "58_204_TFC",
+    "internal_name": "tinker bell_peter pan's ally",
+    "name": "Tinker Bell",
+    "subtitle": "Peter Pan's Ally",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "59_204_TFC",
+    "internal_name": "ursula_power hungry",
+    "name": "Ursula",
+    "subtitle": "Power Hungry",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "60_204_TFC",
+    "internal_name": "yzma_alchemist",
+    "name": "Yzma",
+    "subtitle": "Alchemist",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "61_204_TFC",
+    "internal_name": "zeus_god of lightning",
+    "name": "Zeus",
+    "subtitle": "God of Lightning",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "62_204_TFC",
+    "internal_name": "befuddle",
+    "name": "Befuddle",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "63_204_TFC",
+    "internal_name": "freeze",
+    "name": "Freeze",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "64_204_TFC",
+    "internal_name": "friends on the other side",
+    "name": "Friends on the Other Side",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "65_204_TFC",
+    "internal_name": "reflection",
+    "name": "Reflection",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "66_204_TFC",
+    "internal_name": "magic mirror",
+    "name": "Magic Mirror",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "67_204_TFC",
+    "internal_name": "ursula's cauldron",
+    "name": "Ursula's Cauldron",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "68_204_TFC",
+    "internal_name": "white rabbit's pocket watch",
+    "name": "White Rabbit's Pocket Watch",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "69_204_TFC",
+    "internal_name": "aladdin_prince ali",
+    "name": "Aladdin",
+    "subtitle": "Prince Ali",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "70_204_TFC",
+    "internal_name": "beast_wolfsbane",
+    "name": "Beast",
+    "subtitle": "Wolfsbane",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "71_204_TFC",
+    "internal_name": "cheshire cat_not all there",
+    "name": "Cheshire Cat",
+    "subtitle": "Not All There",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "72_204_TFC",
+    "internal_name": "cruella de vil_miserable as usual",
+    "name": "Cruella De Vil",
+    "subtitle": "Miserable as Usual",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "73_204_TFC",
+    "internal_name": "duke of weselton_opportunistic official",
+    "name": "Duke of Weselton",
+    "subtitle": "Opportunistic Official",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "74_204_TFC",
+    "internal_name": "flynn rider_charming rogue",
+    "name": "Flynn Rider",
+    "subtitle": "Charming Rogue",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "75_204_TFC",
+    "internal_name": "genie_on the job",
+    "name": "Genie",
+    "subtitle": "On the Job",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "76_204_TFC",
+    "internal_name": "genie_powers unleashed",
+    "name": "Genie",
+    "subtitle": "Powers Unleashed",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 8
+  },
+  {
+    "id": "77_204_TFC",
+    "internal_name": "genie_the ever impressive",
+    "name": "Genie",
+    "subtitle": "The Ever Impressive",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "78_204_TFC",
+    "internal_name": "hans_scheming prince",
+    "name": "Hans",
+    "subtitle": "Scheming Prince",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "79_204_TFC",
+    "internal_name": "horace_no-good scoundrel",
+    "name": "Horace",
+    "subtitle": "No-Good Scoundrel",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "80_204_TFC",
+    "internal_name": "iago_loud-mouthed parrot",
+    "name": "Iago",
+    "subtitle": "Loud-Mouthed Parrot",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "81_204_TFC",
+    "internal_name": "jasper_common crook",
+    "name": "Jasper",
+    "subtitle": "Common Crook",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "82_204_TFC",
+    "internal_name": "john silver_alien pirate",
+    "name": "John Silver",
+    "subtitle": "Alien Pirate",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "83_204_TFC",
+    "internal_name": "jumba jookiba_renegade scientist",
+    "name": "Jumba Jookiba",
+    "subtitle": "Renegade Scientist",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "84_204_TFC",
+    "internal_name": "kuzco_temperamental emperor",
+    "name": "Kuzco",
+    "subtitle": "Temperamental Emperor",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "85_204_TFC",
+    "internal_name": "lady tremaine_wicked stepmother",
+    "name": "Lady Tremaine",
+    "subtitle": "Wicked Stepmother",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "86_204_TFC",
+    "internal_name": "mad hatter_gracious host",
+    "name": "Mad Hatter",
+    "subtitle": "Gracious Host",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "87_204_TFC",
+    "internal_name": "megara_pulling the strings",
+    "name": "Megara",
+    "subtitle": "Pulling the Strings",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "88_204_TFC",
+    "internal_name": "mickey mouse_artful rogue",
+    "name": "Mickey Mouse",
+    "subtitle": "Artful Rogue",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "89_204_TFC",
+    "internal_name": "mickey mouse_steamboat pilot",
+    "name": "Mickey Mouse",
+    "subtitle": "Steamboat Pilot",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "90_204_TFC",
+    "internal_name": "mother gothel_selfish manipulator",
+    "name": "Mother Gothel",
+    "subtitle": "Selfish Manipulator",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "91_204_TFC",
+    "internal_name": "peter pan_never landing",
+    "name": "Peter Pan",
+    "subtitle": "Never Landing",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "92_204_TFC",
+    "internal_name": "tamatoa_drab little crab",
+    "name": "Tamatoa",
+    "subtitle": "Drab Little Crab",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "93_204_TFC",
+    "internal_name": "tinker bell_most helpful",
+    "name": "Tinker Bell",
+    "subtitle": "Most Helpful",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "94_204_TFC",
+    "internal_name": "do it again!",
+    "name": "Do It Again!",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "95_204_TFC",
+    "internal_name": "mother knows best",
+    "name": "Mother Knows Best",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "96_204_TFC",
+    "internal_name": "stampede",
+    "name": "Stampede",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "97_204_TFC",
+    "internal_name": "steal from the rich",
+    "name": "Steal from the Rich",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "98_204_TFC",
+    "internal_name": "sudden chill",
+    "name": "Sudden Chill",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "99_204_TFC",
+    "internal_name": "the beast is mine!",
+    "name": "The Beast is Mine!",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "100_204_TFC",
+    "internal_name": "vicious betrayal",
+    "name": "Vicious Betrayal",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "101_204_TFC",
+    "internal_name": "dr. facilier's cards",
+    "name": "Dr. Facilier's Cards",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "102_204_TFC",
+    "internal_name": "stolen scimitar",
+    "name": "Stolen Scimitar",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "103_204_TFC",
+    "internal_name": "abu_mischievous monkey",
+    "name": "Abu",
+    "subtitle": "Mischievous Monkey",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "104_204_TFC",
+    "internal_name": "aladdin_heroic outlaw",
+    "name": "Aladdin",
+    "subtitle": "Heroic Outlaw",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "105_204_TFC",
+    "internal_name": "aladdin_street rat",
+    "name": "Aladdin",
+    "subtitle": "Street Rat",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "106_204_TFC",
+    "internal_name": "captain_colonel's lieutenant",
+    "name": "Captain",
+    "subtitle": "Colonel's Lieutenant",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "107_204_TFC",
+    "internal_name": "captain hook_ruthless pirate",
+    "name": "Captain Hook",
+    "subtitle": "Ruthless Pirate",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "108_204_TFC",
+    "internal_name": "donald duck_boisterous fowl",
+    "name": "Donald Duck",
+    "subtitle": "Boisterous Fowl",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "109_204_TFC",
+    "internal_name": "elsa_ice surfer",
+    "name": "Elsa",
+    "subtitle": "Ice Surfer",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "110_204_TFC",
+    "internal_name": "gaston_arrogant hunter",
+    "name": "Gaston",
+    "subtitle": "Arrogant Hunter",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "111_204_TFC",
+    "internal_name": "goofy_daredevil",
+    "name": "Goofy",
+    "subtitle": "Daredevil",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "112_204_TFC",
+    "internal_name": "lefou_instigator",
+    "name": "LeFou",
+    "subtitle": "Instigator",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "113_204_TFC",
+    "internal_name": "maleficent_monstrous dragon",
+    "name": "Maleficent",
+    "subtitle": "Monstrous Dragon",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 9
+  },
+  {
+    "id": "114_204_TFC",
+    "internal_name": "maui_hero to all",
+    "name": "Maui",
+    "subtitle": "Hero to All",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "115_204_TFC",
+    "internal_name": "mickey mouse_brave little tailor",
+    "name": "Mickey Mouse",
+    "subtitle": "Brave Little Tailor",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 8
+  },
+  {
+    "id": "116_204_TFC",
+    "internal_name": "minnie mouse_always classy",
+    "name": "Minnie Mouse",
+    "subtitle": "Always Classy",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "117_204_TFC",
+    "internal_name": "moana_chosen by the ocean",
+    "name": "Moana",
+    "subtitle": "Chosen by the Ocean",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "118_204_TFC",
+    "internal_name": "mulan_imperial soldier",
+    "name": "Mulan",
+    "subtitle": "Imperial Soldier",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "119_204_TFC",
+    "internal_name": "peter pan_fearless fighter",
+    "name": "Peter Pan",
+    "subtitle": "Fearless Fighter",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "120_204_TFC",
+    "internal_name": "pongo_ol' rascal",
+    "name": "Pongo",
+    "subtitle": "Ol' Rascal",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "121_204_TFC",
+    "internal_name": "rapunzel_letting down her hair",
+    "name": "Rapunzel",
+    "subtitle": "Letting Down Her Hair",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "122_204_TFC",
+    "internal_name": "scar_fiery usurper",
+    "name": "Scar",
+    "subtitle": "Fiery Usurper",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "123_204_TFC",
+    "internal_name": "scar_shameless firebrand",
+    "name": "Scar",
+    "subtitle": "Shameless Firebrand",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 8
+  },
+  {
+    "id": "124_204_TFC",
+    "internal_name": "sergeant tibbs_courageous cat",
+    "name": "Sergeant Tibbs",
+    "subtitle": "Courageous Cat",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "125_204_TFC",
+    "internal_name": "stitch_abomination",
+    "name": "Stitch",
+    "subtitle": "Abomination",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "126_204_TFC",
+    "internal_name": "te kā_the burning one",
+    "name": "Te Kā",
+    "subtitle": "The Burning One",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "127_204_TFC",
+    "internal_name": "tigger_wonderful thing",
+    "name": "Tigger",
+    "subtitle": "Wonderful Thing",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "128_204_TFC",
+    "internal_name": "be prepared",
+    "name": "Be Prepared",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "129_204_TFC",
+    "internal_name": "cut to the chase",
+    "name": "Cut to the Chase",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "130_204_TFC",
+    "internal_name": "dragon fire",
+    "name": "Dragon Fire",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "131_204_TFC",
+    "internal_name": "fan the flames",
+    "name": "Fan the Flames",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "132_204_TFC",
+    "internal_name": "he's got a sword!",
+    "name": "He's Got a Sword!",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "133_204_TFC",
+    "internal_name": "tangle",
+    "name": "Tangle",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "134_204_TFC",
+    "internal_name": "poisoned apple",
+    "name": "Poisoned Apple",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "135_204_TFC",
+    "internal_name": "shield of virtue",
+    "name": "Shield of Virtue",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "136_204_TFC",
+    "internal_name": "sword of truth",
+    "name": "Sword of Truth",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "137_204_TFC",
+    "internal_name": "ariel_whoseit collector",
+    "name": "Ariel",
+    "subtitle": "Whoseit Collector",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "138_204_TFC",
+    "internal_name": "aurora_briar rose",
+    "name": "Aurora",
+    "subtitle": "Briar Rose",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "139_204_TFC",
+    "internal_name": "aurora_dreaming guardian",
+    "name": "Aurora",
+    "subtitle": "Dreaming Guardian",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "140_204_TFC",
+    "internal_name": "aurora_regal princess",
+    "name": "Aurora",
+    "subtitle": "Regal Princess",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "141_204_TFC",
+    "internal_name": "belle_inventive engineer",
+    "name": "Belle",
+    "subtitle": "Inventive Engineer",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "142_204_TFC",
+    "internal_name": "belle_strange but special",
+    "name": "Belle",
+    "subtitle": "Strange but Special",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "143_204_TFC",
+    "internal_name": "chief tui_respected leader",
+    "name": "Chief Tui",
+    "subtitle": "Respected Leader",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "144_204_TFC",
+    "internal_name": "donald duck_strutting his stuff",
+    "name": "Donald Duck",
+    "subtitle": "Strutting His Stuff",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "145_204_TFC",
+    "internal_name": "flounder_voice of reason",
+    "name": "Flounder",
+    "subtitle": "Voice of Reason",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "146_204_TFC",
+    "internal_name": "gramma tala_storyteller",
+    "name": "Gramma Tala",
+    "subtitle": "Storyteller",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "147_204_TFC",
+    "internal_name": "hades_infernal schemer",
+    "name": "Hades",
+    "subtitle": "Infernal Schemer",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "148_204_TFC",
+    "internal_name": "jasmine_disguised",
+    "name": "Jasmine",
+    "subtitle": "Disguised",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "149_204_TFC",
+    "internal_name": "jasmine_queen of agrabah",
+    "name": "Jasmine",
+    "subtitle": "Queen of Agrabah",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "150_204_TFC",
+    "internal_name": "maleficent_sinister visitor",
+    "name": "Maleficent",
+    "subtitle": "Sinister Visitor",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "151_204_TFC",
+    "internal_name": "maleficent_uninvited",
+    "name": "Maleficent",
+    "subtitle": "Uninvited",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "152_204_TFC",
+    "internal_name": "maurice_world-famous inventor",
+    "name": "Maurice",
+    "subtitle": "World-Famous Inventor",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "153_204_TFC",
+    "internal_name": "merlin_self-appointed mentor",
+    "name": "Merlin",
+    "subtitle": "Self-Appointed Mentor",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "154_204_TFC",
+    "internal_name": "mickey mouse_detective",
+    "name": "Mickey Mouse",
+    "subtitle": "Detective",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "155_204_TFC",
+    "internal_name": "mufasa_king of the pride lands",
+    "name": "Mufasa",
+    "subtitle": "King of the Pride Lands",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "156_204_TFC",
+    "internal_name": "philoctetes_trainer of heroes",
+    "name": "Philoctetes",
+    "subtitle": "Trainer of Heroes",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "157_204_TFC",
+    "internal_name": "robin hood_unrivaled archer",
+    "name": "Robin Hood",
+    "subtitle": "Unrivaled Archer",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "158_204_TFC",
+    "internal_name": "scar_mastermind",
+    "name": "Scar",
+    "subtitle": "Mastermind",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "159_204_TFC",
+    "internal_name": "tamatoa_so shiny!",
+    "name": "Tamatoa",
+    "subtitle": "So Shiny!",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 8
+  },
+  {
+    "id": "160_204_TFC",
+    "internal_name": "triton_the sea king",
+    "name": "Triton",
+    "subtitle": "The Sea King",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "161_204_TFC",
+    "internal_name": "develop your brain",
+    "name": "Develop Your Brain",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "162_204_TFC",
+    "internal_name": "if it's not baroque",
+    "name": "If it's Not Baroque",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "163_204_TFC",
+    "internal_name": "let it go",
+    "name": "Let It Go",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "164_204_TFC",
+    "internal_name": "one jump ahead",
+    "name": "One Jump Ahead",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "165_204_TFC",
+    "internal_name": "work together",
+    "name": "Work Together",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "166_204_TFC",
+    "internal_name": "coconut basket",
+    "name": "Coconut Basket",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "167_204_TFC",
+    "internal_name": "eye of the fates",
+    "name": "Eye of the Fates",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "168_204_TFC",
+    "internal_name": "fishbone quill",
+    "name": "Fishbone Quill",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "169_204_TFC",
+    "internal_name": "magic golden flower",
+    "name": "Magic Golden Flower",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "170_204_TFC",
+    "internal_name": "scepter of arendelle",
+    "name": "Scepter of Arendelle",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "171_204_TFC",
+    "internal_name": "aladdin_cornered swordsman",
+    "name": "Aladdin",
+    "subtitle": "Cornered Swordsman",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "172_204_TFC",
+    "internal_name": "beast_hardheaded",
+    "name": "Beast",
+    "subtitle": "Hardheaded",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "173_204_TFC",
+    "internal_name": "captain hook_captain of the jolly roger",
+    "name": "Captain Hook",
+    "subtitle": "Captain of the Jolly Roger",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "174_204_TFC",
+    "internal_name": "captain hook_forceful duelist",
+    "name": "Captain Hook",
+    "subtitle": "Forceful Duelist",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "175_204_TFC",
+    "internal_name": "captain hook_thinking a happy thought",
+    "name": "Captain Hook",
+    "subtitle": "Thinking a Happy Thought",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "176_204_TFC",
+    "internal_name": "cerberus_three-headed dog",
+    "name": "Cerberus",
+    "subtitle": "Three-Headed Dog",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "177_204_TFC",
+    "internal_name": "donald duck_musketeer",
+    "name": "Donald Duck",
+    "subtitle": "Musketeer",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "178_204_TFC",
+    "internal_name": "gantu_galactic federation captain",
+    "name": "Gantu",
+    "subtitle": "Galactic Federation Captain",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 8
+  },
+  {
+    "id": "179_204_TFC",
+    "internal_name": "goons_maleficent's underlings",
+    "name": "Goons",
+    "subtitle": "Maleficent's Underlings",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "180_204_TFC",
+    "internal_name": "hans_thirteenth in line",
+    "name": "Hans",
+    "subtitle": "Thirteenth in Line",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "181_204_TFC",
+    "internal_name": "hercules_true hero",
+    "name": "Hercules",
+    "subtitle": "True Hero",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "182_204_TFC",
+    "internal_name": "kristoff_official ice master",
+    "name": "Kristoff",
+    "subtitle": "Official Ice Master",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "183_204_TFC",
+    "internal_name": "kronk_right-hand man",
+    "name": "Kronk",
+    "subtitle": "Right-Hand Man",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "184_204_TFC",
+    "internal_name": "lilo_galactic hero",
+    "name": "Lilo",
+    "subtitle": "Galactic Hero",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "185_204_TFC",
+    "internal_name": "maui_demigod",
+    "name": "Maui",
+    "subtitle": "Demigod",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 8
+  },
+  {
+    "id": "186_204_TFC",
+    "internal_name": "mickey mouse_musketeer",
+    "name": "Mickey Mouse",
+    "subtitle": "Musketeer",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "187_204_TFC",
+    "internal_name": "prince eric_dashing and brave",
+    "name": "Prince Eric",
+    "subtitle": "Dashing and Brave",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "188_204_TFC",
+    "internal_name": "simba_future king",
+    "name": "Simba",
+    "subtitle": "Future King",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "189_204_TFC",
+    "internal_name": "simba_returned king",
+    "name": "Simba",
+    "subtitle": "Returned King",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "190_204_TFC",
+    "internal_name": "simba_rightful heir",
+    "name": "Simba",
+    "subtitle": "Rightful Heir",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "191_204_TFC",
+    "internal_name": "starkey_hook's henchman",
+    "name": "Starkey",
+    "subtitle": "Hook's Henchman",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "192_204_TFC",
+    "internal_name": "te kā_heartless",
+    "name": "Te Kā",
+    "subtitle": "Heartless",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "193_204_TFC",
+    "internal_name": "tinker bell_giant fairy",
+    "name": "Tinker Bell",
+    "subtitle": "Giant Fairy",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "194_204_TFC",
+    "internal_name": "tinker bell_tiny tactician",
+    "name": "Tinker Bell",
+    "subtitle": "Tiny Tactician",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "195_204_TFC",
+    "internal_name": "a whole new world",
+    "name": "A Whole New World",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "196_204_TFC",
+    "internal_name": "break",
+    "name": "Break",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "197_204_TFC",
+    "internal_name": "fire the cannons!",
+    "name": "Fire the Cannons!",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "198_204_TFC",
+    "internal_name": "grab your sword",
+    "name": "Grab Your Sword",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "199_204_TFC",
+    "internal_name": "ransack",
+    "name": "Ransack",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "200_204_TFC",
+    "internal_name": "smash",
+    "name": "Smash",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "201_204_TFC",
+    "internal_name": "beast's mirror",
+    "name": "Beast's Mirror",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "202_204_TFC",
+    "internal_name": "frying pan",
+    "name": "Frying Pan",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "203_204_TFC",
+    "internal_name": "musketeer tabard",
+    "name": "Musketeer Tabard",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "204_204_TFC",
+    "internal_name": "plasma blaster",
+    "name": "Plasma Blaster",
+    "subtitle": "",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3
+  }
+]

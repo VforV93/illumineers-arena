@@ -1,0 +1,28 @@
+{
+  "name": "Aurora",
+  "subtitle": "Briar Rose",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "DISARMING BEAUTY When you play this character, chosen character gets –2 this turn.",
+  "flavor_text": "There was something strange about that voice. Too beautiful to be real... —Prince Phillip",
+  "set_id": {
+    "set": "TFC",
+    "number": "138"
+  },
+  "rarity": "common",
+  "id": "138_204_TFC",
+  "internal_name": "aurora_briar rose"
+}

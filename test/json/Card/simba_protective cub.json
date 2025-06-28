@@ -1,0 +1,30 @@
+{
+  "name": "Simba",
+  "subtitle": "Protective Cub",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "abilities": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "Courage comes in all sizes.",
+  "set_id": {
+    "set": "TFC",
+    "number": "20"
+  },
+  "rarity": "common",
+  "id": "20_204_TFC",
+  "internal_name": "simba_protective cub"
+}

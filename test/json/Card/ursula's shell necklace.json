@@ -1,0 +1,24 @@
+{
+  "name": "Ursula's Shell Necklace",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "NOW, SING! Whenever you play a song, you may pay 1 to draw a card.",
+  "flavor_text": "Singing is a lovely pastime... if you've got the voice for it. —Ursula",
+  "set_id": {
+    "set": "TFC",
+    "number": "34"
+  },
+  "rarity": "rare",
+  "id": "34_204_TFC",
+  "internal_name": "ursula's shell necklace"
+}

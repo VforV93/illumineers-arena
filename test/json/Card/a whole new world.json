@@ -1,0 +1,26 @@
+{
+  "name": "A Whole New World",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 5 or more can to sing this song for free.) Each player discards their hand and draws 7 cards.",
+  "flavor_text": "Shining, shimmering, splendid. . .",
+  "set_id": {
+    "set": "TFC",
+    "number": "195"
+  },
+  "rarity": "super",
+  "id": "195_204_TFC",
+  "internal_name": "a whole new world"
+}

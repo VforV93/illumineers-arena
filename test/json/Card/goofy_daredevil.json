@@ -1,0 +1,29 @@
+{
+  "name": "Goofy",
+  "subtitle": "Daredevil",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "abilities": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "Sometimes you gotta give it the ol' jump and hyuck.",
+  "set_id": {
+    "set": "TFC",
+    "number": "111"
+  },
+  "rarity": "common",
+  "id": "111_204_TFC",
+  "internal_name": "goofy_daredevil"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Coconut Basket",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "CONSIDER THE COCONUT Whenever you play a character, you may remove up to 2 damage from chosen character.",
+  "flavor_text": "The coconut is a versatile gift from the gods, used to make nearly everything—including baskets to carry more coconuts.",
+  "set_id": {
+    "set": "TFC",
+    "number": "166"
+  },
+  "rarity": "uncommon",
+  "id": "166_204_TFC",
+  "internal_name": "coconut basket"
+}

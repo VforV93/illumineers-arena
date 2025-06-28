@@ -1,0 +1,30 @@
+{
+  "name": "Maximus",
+  "subtitle": "Palace Horse",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 1,
+  "abilities": [
+    "Bodyguard",
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "TFC",
+    "number": "10"
+  },
+  "rarity": "super",
+  "id": "10_204_TFC",
+  "internal_name": "maximus_palace horse"
+}

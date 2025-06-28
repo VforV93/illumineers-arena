@@ -1,0 +1,29 @@
+{
+  "name": "Aladdin",
+  "subtitle": "Heroic Outlaw",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "abilities": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero"
+  ],
+  "rules_text": "Shift 5 (You may pay 5 to play this on top of one of your characters named Aladdin.) DARING EXPLOIT During your turn, whenever this character banishes another character in a challenge, you gain 2 lore and each opponent loses 2 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "TFC",
+    "number": "104"
+  },
+  "rarity": "super",
+  "id": "104_204_TFC",
+  "internal_name": "aladdin_heroic outlaw"
+}

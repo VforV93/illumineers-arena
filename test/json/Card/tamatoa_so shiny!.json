@@ -1,0 +1,27 @@
+{
+  "name": "Tamatoa",
+  "subtitle": "So Shiny!",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 5,
+  "willpower": 8,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "WHAT HAVE WE HERE? When you play this character and whenever he quests, you may return an item card from your discard to your hand. GLAM This character gets +1 for each item you have in play.",
+  "flavor_text": "Watch me dazzle like a diamond in the rough!",
+  "set_id": {
+    "set": "TFC",
+    "number": "159"
+  },
+  "rarity": "super",
+  "id": "159_204_TFC",
+  "internal_name": "tamatoa_so shiny!"
+}

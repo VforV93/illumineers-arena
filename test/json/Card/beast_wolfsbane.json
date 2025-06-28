@@ -1,0 +1,30 @@
+{
+  "name": "Beast",
+  "subtitle": "Wolfsbane",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "abilities": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.) ROAR When you play this character, exert all opposing damaged characters.",
+  "flavor_text": "I'll take on all of you if I have to!",
+  "set_id": {
+    "set": "TFC",
+    "number": "70"
+  },
+  "rarity": "legendary",
+  "id": "70_204_TFC",
+  "internal_name": "beast_wolfsbane"
+}

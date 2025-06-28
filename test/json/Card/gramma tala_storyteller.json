@@ -1,0 +1,27 @@
+{
+  "name": "Gramma Tala",
+  "subtitle": "Storyteller",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor"
+  ],
+  "rules_text": "I WILL BE WITH YOU When this character is banished, you may put this card into your inkwell facedown and exerted.",
+  "flavor_text": "Moana: Is there something you want to tell me? Gramma Tala: Is there something you want to hear?",
+  "set_id": {
+    "set": "TFC",
+    "number": "146"
+  },
+  "rarity": "uncommon",
+  "id": "146_204_TFC",
+  "internal_name": "gramma tala_storyteller"
+}

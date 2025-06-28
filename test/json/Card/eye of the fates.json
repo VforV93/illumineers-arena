@@ -1,0 +1,24 @@
+{
+  "name": "Eye of the Fates",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "SEE THE FUTURE — Chosen character gets +1 this turn.",
+  "flavor_text": "You can change the future once you know what you're looking at.",
+  "set_id": {
+    "set": "TFC",
+    "number": "167"
+  },
+  "rarity": "uncommon",
+  "id": "167_204_TFC",
+  "internal_name": "eye of the fates"
+}

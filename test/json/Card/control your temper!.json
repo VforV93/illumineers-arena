@@ -1,0 +1,24 @@
+{
+  "name": "Control Your Temper!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Chosen character gets –2 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "TFC",
+    "number": "26"
+  },
+  "rarity": "common",
+  "id": "26_204_TFC",
+  "internal_name": "control your temper!"
+}

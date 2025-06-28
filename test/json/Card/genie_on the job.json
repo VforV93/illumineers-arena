@@ -1,0 +1,29 @@
+{
+  "name": "Genie",
+  "subtitle": "On the Job",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "abilities": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) DISAPPEAR When you play this character, you may return chosen character to their player's hand.",
+  "flavor_text": "Can your friends go ‘Abracadabra, let 'er rip' and then make the sucker disappear?",
+  "set_id": {
+    "set": "TFC",
+    "number": "75"
+  },
+  "rarity": "super",
+  "id": "75_204_TFC",
+  "internal_name": "genie_on the job"
+}

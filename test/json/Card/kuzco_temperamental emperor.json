@@ -1,0 +1,29 @@
+{
+  "name": "Kuzco",
+  "subtitle": "Temperamental Emperor",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 3,
+  "abilities": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "King"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.) NO TOUCHY! When this character is challenged and banished, you may banish the challenging character.",
+  "flavor_text": "I asked for emerald and that is clearly jade! What is wrong with you people?",
+  "set_id": {
+    "set": "TFC",
+    "number": "84"
+  },
+  "rarity": "rare",
+  "id": "84_204_TFC",
+  "internal_name": "kuzco_temperamental emperor"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Steamboat Pilot",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Captain"
+  ],
+  "rules_text": "",
+  "flavor_text": "On rivers throughout the Inklands, the little steamboat's whistle answers the cheery tunes of its pilot.",
+  "set_id": {
+    "set": "TFC",
+    "number": "89"
+  },
+  "rarity": "common",
+  "id": "89_204_TFC",
+  "internal_name": "mickey mouse_steamboat pilot"
+}

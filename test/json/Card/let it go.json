@@ -1,0 +1,26 @@
+{
+  "name": "Let It Go",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 5 or more can to sing this song for free.) Put chosen character into their player's inkwell facedown and exerted.",
+  "flavor_text": "It's time to see what I can do To test the limits and break through",
+  "set_id": {
+    "set": "TFC",
+    "number": "163"
+  },
+  "rarity": "rare",
+  "id": "163_204_TFC",
+  "internal_name": "let it go"
+}

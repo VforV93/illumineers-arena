@@ -1,0 +1,24 @@
+{
+  "name": "Scepter of Arendelle",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "COMMAND — Chosen character gains Support this turn. (Whenever they quest, you may add their to another chosen character's this turn.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "TFC",
+    "number": "170"
+  },
+  "rarity": "uncommon",
+  "id": "170_204_TFC",
+  "internal_name": "scepter of arendelle"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Tangle",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Each opponent loses 1 lore.",
+  "flavor_text": "Stay right there! I mean, you don't have a choice, I guess. But still! Don't move! —Rapunzel",
+  "set_id": {
+    "set": "TFC",
+    "number": "133"
+  },
+  "rarity": "common",
+  "id": "133_204_TFC",
+  "internal_name": "tangle"
+}

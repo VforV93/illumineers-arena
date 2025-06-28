@@ -1,0 +1,30 @@
+{
+  "name": "John Silver",
+  "subtitle": "Alien Pirate",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Alien",
+    "Pirate",
+    "Captain"
+  ],
+  "rules_text": "PICK YOUR FIGHTS When you play this character and whenever he quests, chosen opposing character gains Reckless during their next turn. (They can't quest and must challenge if able.)",
+  "flavor_text": "Don't be too put off by this. . . hunk of hardware.",
+  "set_id": {
+    "set": "TFC",
+    "number": "82"
+  },
+  "rarity": "legendary",
+  "id": "82_204_TFC",
+  "internal_name": "john silver_alien pirate"
+}

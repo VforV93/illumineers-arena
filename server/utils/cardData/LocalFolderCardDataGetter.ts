@@ -7,7 +7,7 @@ import type { ICardDataJson, ICardMapJson } from './CardDataInterfaces';
 
 export class LocalFolderCardDataGetter extends CardDataGetter {
     public static async createAsync(folderRoot: string, isDevelopment = true): Promise<LocalFolderCardDataGetter> {
-        // LocalFolderCardDataGetter.validateFolderContents(folderRoot, isDevelopment);
+        // LocalFolderCardDataGetter.validateFolderContents(folderRoot, isDevelopment);  TODO: to be implemented
 
         const cardMap: ICardMapJson = await LocalFolderCardDataGetter.readFileAsync(folderRoot, CardDataGetter.cardMapFileName) as ICardMapJson;
 

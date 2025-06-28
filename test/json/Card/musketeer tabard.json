@@ -1,0 +1,24 @@
+{
+  "name": "Musketeer Tabard",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "ALL FOR ONE AND ONE FOR ALL Whenever one of your characters with Bodyguard is banished, you may draw a card.",
+  "flavor_text": "There's no such thing as a lone musketeer.",
+  "set_id": {
+    "set": "TFC",
+    "number": "203"
+  },
+  "rarity": "rare",
+  "id": "203_204_TFC",
+  "internal_name": "musketeer tabard"
+}

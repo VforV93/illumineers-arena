@@ -1,0 +1,26 @@
+{
+  "name": "Hakuna Matata",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 4 or more can to sing this song for free.) Remove up to 3 damage from each of your characters.",
+  "flavor_text": "What a wonderful phrase!",
+  "set_id": {
+    "set": "TFC",
+    "number": "27"
+  },
+  "rarity": "common",
+  "id": "27_204_TFC",
+  "internal_name": "hakuna matata"
+}

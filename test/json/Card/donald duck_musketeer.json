@@ -1,0 +1,30 @@
+{
+  "name": "Donald Duck",
+  "subtitle": "Musketeer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "abilities": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Musketeer"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) STAY ALERT! During your turn, your Musketeer characters gain Evasive. (They can challenge characters with Evasive.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "TFC",
+    "number": "177"
+  },
+  "rarity": "uncommon",
+  "id": "177_204_TFC",
+  "internal_name": "donald duck_musketeer"
+}

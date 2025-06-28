@@ -1,0 +1,28 @@
+{
+  "name": "Ursula",
+  "subtitle": "Power Hungry",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 8,
+  "quest_value": 3,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "IT'S TOO EASY! When you play this character, each opponent loses 1 lore. You may draw a card for each 1 lore lost this way.",
+  "flavor_text": "The first Rule of Villainy: If you're going to be evil, you've got to have STYLE.",
+  "set_id": {
+    "set": "TFC",
+    "number": "59"
+  },
+  "rarity": "legendary",
+  "id": "59_204_TFC",
+  "internal_name": "ursula_power hungry"
+}

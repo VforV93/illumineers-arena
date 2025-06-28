@@ -1,0 +1,28 @@
+{
+  "name": "Belle",
+  "subtitle": "Strange but Special",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "READ A BOOK During your turn, you may put an additional card from your hand into your inkwell facedown. MY FAVORITE PART! While you have 10 or more cards in your inkwell, this character gets +4.",
+  "flavor_text": "Far-off places, daring sword fights, magic spells, a prince in disguise...",
+  "set_id": {
+    "set": "TFC",
+    "number": "142"
+  },
+  "rarity": "legendary",
+  "id": "142_204_TFC",
+  "internal_name": "belle_strange but special"
+}

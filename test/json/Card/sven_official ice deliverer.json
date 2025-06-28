@@ -1,0 +1,27 @@
+{
+  "name": "Sven",
+  "subtitle": "Official Ice Deliverer",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 5,
+  "willpower": 7,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Reindeer comin' through! —Kristoff",
+  "set_id": {
+    "set": "TFC",
+    "number": "55"
+  },
+  "rarity": "uncommon",
+  "id": "55_204_TFC",
+  "internal_name": "sven_official ice deliverer"
+}

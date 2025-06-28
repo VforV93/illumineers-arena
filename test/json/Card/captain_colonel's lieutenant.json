@@ -1,0 +1,28 @@
+{
+  "name": "Captain",
+  "subtitle": "Colonel's Lieutenant",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 6,
+  "willpower": 5,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Captain"
+  ],
+  "rules_text": "",
+  "flavor_text": "Barking signal. It's an alert. Report to the Colonel at once!",
+  "set_id": {
+    "set": "TFC",
+    "number": "106"
+  },
+  "rarity": "uncommon",
+  "id": "106_204_TFC",
+  "internal_name": "captain_colonel's lieutenant"
+}

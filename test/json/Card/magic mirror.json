@@ -1,0 +1,24 @@
+{
+  "name": "Magic Mirror",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "SPEAK! , 4 — Draw a card.",
+  "flavor_text": "What wouldst thou know, my Queen?",
+  "set_id": {
+    "set": "TFC",
+    "number": "66"
+  },
+  "rarity": "rare",
+  "id": "66_204_TFC",
+  "internal_name": "magic mirror"
+}

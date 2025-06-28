@@ -1,0 +1,30 @@
+{
+  "name": "Jafar",
+  "subtitle": "Wicked Sorcerer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "abilities": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "Challenger +3 (While challenging, this character gets +3.)",
+  "flavor_text": "Enough skulking about. It's time to show that sniveling sultan what a sorcerer can do.",
+  "set_id": {
+    "set": "TFC",
+    "number": "45"
+  },
+  "rarity": "common",
+  "id": "45_204_TFC",
+  "internal_name": "jafar_wicked sorcerer"
+}

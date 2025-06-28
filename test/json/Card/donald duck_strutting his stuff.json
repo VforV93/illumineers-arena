@@ -1,0 +1,30 @@
+{
+  "name": "Donald Duck",
+  "subtitle": "Strutting His Stuff",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 2,
+  "abilities": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Inventor"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "Walk smarter, not harder.",
+  "set_id": {
+    "set": "TFC",
+    "number": "144"
+  },
+  "rarity": "common",
+  "id": "144_204_TFC",
+  "internal_name": "donald duck_strutting his stuff"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Cinderella",
+  "subtitle": "Gentle and Kind",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 2,
+  "abilities": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Singer 5 (This character counts as cost 5 to sing songs.) A WONDERFUL DREAM — Remove up to 3 damage from chosen Princess character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "TFC",
+    "number": "3"
+  },
+  "rarity": "uncommon",
+  "id": "3_204_TFC",
+  "internal_name": "cinderella_gentle and kind"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Maleficent",
+  "subtitle": "Sinister Visitor",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "",
+  "flavor_text": "The princess shall indeed grow in grace and beauty, beloved by all who know her. But before the sun sets on her sixteenth birthday, she shall prick her finger on the spindle of a spinning wheel.. . .",
+  "set_id": {
+    "set": "TFC",
+    "number": "150"
+  },
+  "rarity": "common",
+  "id": "150_204_TFC",
+  "internal_name": "maleficent_sinister visitor"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Lilo",
+  "subtitle": "Galactic Hero",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 2,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "Space. That's where aliens come from. And also tourists!",
+  "set_id": {
+    "set": "TFC",
+    "number": "184"
+  },
+  "rarity": "uncommon",
+  "id": "184_204_TFC",
+  "internal_name": "lilo_galactic hero"
+}

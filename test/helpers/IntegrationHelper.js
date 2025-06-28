@@ -57,7 +57,7 @@ global.integration = function (definitions) {
 
             this.setupTestAsync = newContext.setupTestAsync = setupGameStateWrapperAsync;
 
-            // // used only for the "import all cards" test
+            // used only for the "import all cards" test
             // contextRef.buildImportAllCardsTools = () => ({
             //     deckBuilder: new DeckBuilder(gameStateBuilder.cardDataGetter),
             //     implementedCardsCtors: cards,

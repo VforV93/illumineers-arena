@@ -1,0 +1,30 @@
+{
+  "name": "Merlin",
+  "subtitle": "Self-Appointed Mentor",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [
+    "Support"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Mentor",
+    "Sorcerer"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "What a mess! What a medieval muddle! We'll have to modernize it.",
+  "set_id": {
+    "set": "TFC",
+    "number": "153"
+  },
+  "rarity": "common",
+  "id": "153_204_TFC",
+  "internal_name": "merlin_self-appointed mentor"
+}

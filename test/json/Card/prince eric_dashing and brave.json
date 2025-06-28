@@ -1,0 +1,30 @@
+{
+  "name": "Prince Eric",
+  "subtitle": "Dashing and Brave",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "abilities": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Challenger +2 (While challenging, this character gets +2.)",
+  "flavor_text": "I lost her once! I'm not gonna lose her again!",
+  "set_id": {
+    "set": "TFC",
+    "number": "187"
+  },
+  "rarity": "common",
+  "id": "187_204_TFC",
+  "internal_name": "prince eric_dashing and brave"
+}

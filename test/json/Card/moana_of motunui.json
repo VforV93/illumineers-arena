@@ -1,0 +1,28 @@
+{
+  "name": "Moana",
+  "subtitle": "Of Motunui",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 6,
+  "quest_value": 3,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "WE CAN FIX IT Whenever this character quests, you may ready your other Princess characters. They can't quest for the rest of this turn.",
+  "flavor_text": "I am Moana of Motunui. You will board my boat, sail across the sea, and restore the heart of Te Fiti.",
+  "set_id": {
+    "set": "TFC",
+    "number": "14"
+  },
+  "rarity": "rare",
+  "id": "14_204_TFC",
+  "internal_name": "moana_of motunui"
+}

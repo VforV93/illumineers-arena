@@ -1,0 +1,28 @@
+{
+  "name": "Starkey",
+  "subtitle": "Hook's Henchman",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Pirate"
+  ],
+  "rules_text": "AYE AYE, CAPTAIN While you have a Captain character in play, this character gets +1.",
+  "flavor_text": "A pirate must be tough, loyal, and strong. Smart doesn't even make the list.",
+  "set_id": {
+    "set": "TFC",
+    "number": "191"
+  },
+  "rarity": "uncommon",
+  "id": "191_204_TFC",
+  "internal_name": "starkey_hook's henchman"
+}

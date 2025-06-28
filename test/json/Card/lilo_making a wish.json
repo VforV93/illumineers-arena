@@ -1,0 +1,27 @@
+{
+  "name": "Lilo",
+  "subtitle": "Making a Wish",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "A falling star. . . I have to make a wish!",
+  "set_id": {
+    "set": "TFC",
+    "number": "9"
+  },
+  "rarity": "rare",
+  "id": "9_204_TFC",
+  "internal_name": "lilo_making a wish"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Do It Again!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Return an action card from your discard to your hand.",
+  "flavor_text": "... Then scrub the terrace, sweep the halls and the stairs, clean the chimneys. And of course there's the mending, and the sewing, and the laundry. . . —Lady Tremaine",
+  "set_id": {
+    "set": "TFC",
+    "number": "94"
+  },
+  "rarity": "rare",
+  "id": "94_204_TFC",
+  "internal_name": "do it again!"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Wayward Sorcerer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Sorcerer"
+  ],
+  "rules_text": "ANIMATE BROOM You pay 1 less to play Broom characters. CEASELESS WORKER Whenever one of your Broom characters is banished in a challenge, you may return that card to your hand.",
+  "flavor_text": "He always goes for the clean sweep.",
+  "set_id": {
+    "set": "TFC",
+    "number": "51"
+  },
+  "rarity": "super",
+  "id": "51_204_TFC",
+  "internal_name": "mickey mouse_wayward sorcerer"
+}

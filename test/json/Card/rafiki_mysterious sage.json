@@ -1,0 +1,30 @@
+{
+  "name": "Rafiki",
+  "subtitle": "Mysterious Sage",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "abilities": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Mentor",
+    "Sorcerer"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.)",
+  "flavor_text": "The past can hurt. But the way I see it, you can either run from it or learn from it.",
+  "set_id": {
+    "set": "TFC",
+    "number": "54"
+  },
+  "rarity": "uncommon",
+  "id": "54_204_TFC",
+  "internal_name": "rafiki_mysterious sage"
+}

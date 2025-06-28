@@ -1,0 +1,28 @@
+{
+  "name": "The Queen",
+  "subtitle": "Wicked and Vain",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Queen"
+  ],
+  "rules_text": "I SUMMON THEE — Draw a card.",
+  "flavor_text": "Sublime beauty matched with peerless cunning. Is there any question who is fairest?",
+  "set_id": {
+    "set": "TFC",
+    "number": "56"
+  },
+  "rarity": "super",
+  "id": "56_204_TFC",
+  "internal_name": "the queen_wicked and vain"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Shield of Virtue",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "FIREPROOF , 3 — Ready chosen character. They can't quest for the rest of this turn.",
+  "flavor_text": "Arm thyself with this enchanted Shield of Virtue and this mighty Sword of Truth, for these weapons of righteousness will triumph over evil. —Flora",
+  "set_id": {
+    "set": "TFC",
+    "number": "135"
+  },
+  "rarity": "uncommon",
+  "id": "135_204_TFC",
+  "internal_name": "shield of virtue"
+}

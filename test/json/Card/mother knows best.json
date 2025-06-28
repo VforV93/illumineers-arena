@@ -1,0 +1,26 @@
+{
+  "name": "Mother Knows Best",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can to sing this song for free.) Return chosen character to their player's hand.",
+  "flavor_text": "One way or another Something will go wrong, I swear",
+  "set_id": {
+    "set": "TFC",
+    "number": "95"
+  },
+  "rarity": "uncommon",
+  "id": "95_204_TFC",
+  "internal_name": "mother knows best"
+}

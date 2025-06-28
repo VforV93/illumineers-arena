@@ -1,0 +1,28 @@
+{
+  "name": "Stitch",
+  "subtitle": "Abomination",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 3,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Alien"
+  ],
+  "rules_text": "",
+  "flavor_text": "His destructive programming is taking effect. He will be irresistibly drawn to large cities, where he will back up sewers, reverse street signs, and steal everyone's left shoe. —Jumba Jookiba",
+  "set_id": {
+    "set": "TFC",
+    "number": "125"
+  },
+  "rarity": "rare",
+  "id": "125_204_TFC",
+  "internal_name": "stitch_abomination"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Aladdin",
+  "subtitle": "Prince Ali",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "abilities": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "Fabulously wealthy. Practically untouchable. Genuinely inauthentic.",
+  "set_id": {
+    "set": "TFC",
+    "number": "69"
+  },
+  "rarity": "common",
+  "id": "69_204_TFC",
+  "internal_name": "aladdin_prince ali"
+}

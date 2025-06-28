@@ -1,0 +1,28 @@
+{
+  "name": "Anna",
+  "subtitle": "Heir to Arendelle",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Queen"
+  ],
+  "rules_text": "LOVING HEART When you play this character, if you have a character named Elsa in play, choose an opposing character. The chosen character doesn't ready at the start of their next turn.",
+  "flavor_text": "Two sisters, one mind.",
+  "set_id": {
+    "set": "TFC",
+    "number": "35"
+  },
+  "rarity": "uncommon",
+  "id": "35_204_TFC",
+  "internal_name": "anna_heir to arendelle"
+}

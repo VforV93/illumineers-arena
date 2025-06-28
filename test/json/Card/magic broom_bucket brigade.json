@@ -1,0 +1,27 @@
+{
+  "name": "Magic Broom",
+  "subtitle": "Bucket Brigade",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Broom"
+  ],
+  "rules_text": "SWEEP When you play this character, you may shuffle a card from any discard into its player's deck.",
+  "flavor_text": "In the immense story-forge known as the Great Illuminary, there is always work to be done.",
+  "set_id": {
+    "set": "TFC",
+    "number": "47"
+  },
+  "rarity": "common",
+  "id": "47_204_TFC",
+  "internal_name": "magic broom_bucket brigade"
+}

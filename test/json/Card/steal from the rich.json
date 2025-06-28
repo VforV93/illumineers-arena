@@ -1,0 +1,24 @@
+{
+  "name": "Steal from the Rich",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Whenever one of your characters quests this turn, each opponent loses 1 lore.",
+  "flavor_text": "Wonder how much ol' Prince John spent on all those fancy locks. —Little John",
+  "set_id": {
+    "set": "TFC",
+    "number": "97"
+  },
+  "rarity": "rare",
+  "id": "97_204_TFC",
+  "internal_name": "steal from the rich"
+}

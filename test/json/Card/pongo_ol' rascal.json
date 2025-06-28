@@ -1,0 +1,29 @@
+{
+  "name": "Pongo",
+  "subtitle": "Ol' Rascal",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "abilities": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "At first I had no particular plan, just anything to attract attention. You know, stir things up a bit.",
+  "set_id": {
+    "set": "TFC",
+    "number": "120"
+  },
+  "rarity": "common",
+  "id": "120_204_TFC",
+  "internal_name": "pongo_ol' rascal"
+}

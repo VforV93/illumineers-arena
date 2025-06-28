@@ -1,0 +1,27 @@
+{
+  "name": "Jasper",
+  "subtitle": "Common Crook",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "PUPPYNAPPING Whenever this character quests, chosen opposing character can't quest during their next turn.",
+  "flavor_text": "Now, look here, Horace, I warned you about thinkin'.",
+  "set_id": {
+    "set": "TFC",
+    "number": "81"
+  },
+  "rarity": "uncommon",
+  "id": "81_204_TFC",
+  "internal_name": "jasper_common crook"
+}

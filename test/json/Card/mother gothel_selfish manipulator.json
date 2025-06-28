@@ -1,0 +1,27 @@
+{
+  "name": "Mother Gothel",
+  "subtitle": "Selfish Manipulator",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "SKIP THE DRAMA, STAY WITH MAMA While this character is exerted, opposing characters can't quest.",
+  "flavor_text": "Great. Now <I'm> the bad guy.",
+  "set_id": {
+    "set": "TFC",
+    "number": "90"
+  },
+  "rarity": "super",
+  "id": "90_204_TFC",
+  "internal_name": "mother gothel_selfish manipulator"
+}

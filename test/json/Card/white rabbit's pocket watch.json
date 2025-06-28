@@ -1,0 +1,24 @@
+{
+  "name": "White Rabbit's Pocket Watch",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "I'M LATE! , 1 — Chosen character gains Rush this turn. (They can challenge the turn they're played.)",
+  "flavor_text": "No wonder you're late. Why, this watch is exactly two days slow. —The Mad Hatter",
+  "set_id": {
+    "set": "TFC",
+    "number": "68"
+  },
+  "rarity": "rare",
+  "id": "68_204_TFC",
+  "internal_name": "white rabbit's pocket watch"
+}

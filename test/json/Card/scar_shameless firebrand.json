@@ -1,0 +1,30 @@
+{
+  "name": "Scar",
+  "subtitle": "Shameless Firebrand",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 1,
+  "abilities": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain",
+    "King"
+  ],
+  "rules_text": "Shift 6 (You may pay 6 to play this on top of one of your characters named Scar.) ROUSING SPEECH When you play this character, ready your characters with cost 3 or less. They can't quest for the rest of this turn.",
+  "flavor_text": "The time has come to take what is ours!",
+  "set_id": {
+    "set": "TFC",
+    "number": "123"
+  },
+  "rarity": "rare",
+  "id": "123_204_TFC",
+  "internal_name": "scar_shameless firebrand"
+}

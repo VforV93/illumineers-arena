@@ -1,0 +1,28 @@
+{
+  "name": "Maleficent",
+  "subtitle": "Sorceress",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "CAST MY SPELL! When you play this character, you may draw a card.",
+  "flavor_text": "You dare challenge <me>? Fool, my magic is more powerful than you could possibly imagine!",
+  "set_id": {
+    "set": "TFC",
+    "number": "49"
+  },
+  "rarity": "common",
+  "id": "49_204_TFC",
+  "internal_name": "maleficent_sorceress"
+}

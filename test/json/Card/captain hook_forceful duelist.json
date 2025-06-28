@@ -1,0 +1,31 @@
+{
+  "name": "Captain Hook",
+  "subtitle": "Forceful Duelist",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "abilities": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Pirate",
+    "Captain"
+  ],
+  "rules_text": "Challenger +2 (While challenging, this character gets +2.)",
+  "flavor_text": "He loves to make light of a foe's predicament.",
+  "set_id": {
+    "set": "TFC",
+    "number": "174"
+  },
+  "rarity": "common",
+  "id": "174_204_TFC",
+  "internal_name": "captain hook_forceful duelist"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Kronk",
+  "subtitle": "Right-Hand Man",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Oh yeah. It's all coming together!",
+  "set_id": {
+    "set": "TFC",
+    "number": "183"
+  },
+  "rarity": "uncommon",
+  "id": "183_204_TFC",
+  "internal_name": "kronk_right-hand man"
+}

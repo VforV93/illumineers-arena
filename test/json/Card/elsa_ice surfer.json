@@ -1,0 +1,29 @@
+{
+  "name": "Elsa",
+  "subtitle": "Ice Surfer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "THAT'S NO BLIZZARD Whenever you play a character named Anna, ready this character. This character can't quest for the rest of this turn.",
+  "flavor_text": "My sister has always been there for me. I need to be there for her.",
+  "set_id": {
+    "set": "TFC",
+    "number": "109"
+  },
+  "rarity": "common",
+  "id": "109_204_TFC",
+  "internal_name": "elsa_ice surfer"
+}

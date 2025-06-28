@@ -1,0 +1,27 @@
+{
+  "name": "Lady Tremaine",
+  "subtitle": "Wicked Stepmother",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 5,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain"
+  ],
+  "rules_text": "DO IT AGAIN! When you play this character, you may return an action card from your discard to your hand.",
+  "flavor_text": "If your chores are done, then clearly you don't have enough of them.",
+  "set_id": {
+    "set": "TFC",
+    "number": "85"
+  },
+  "rarity": "rare",
+  "id": "85_204_TFC",
+  "internal_name": "lady tremaine_wicked stepmother"
+}

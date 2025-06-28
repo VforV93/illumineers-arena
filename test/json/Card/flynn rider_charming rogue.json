@@ -1,0 +1,28 @@
+{
+  "name": "Flynn Rider",
+  "subtitle": "Charming Rogue",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "HERE COMES THE SMOLDER Whenever this character is challenged, the challenging player chooses and discards a card.",
+  "flavor_text": "I didn't want to have to do this, but you leave me no choice.. . .",
+  "set_id": {
+    "set": "TFC",
+    "number": "74"
+  },
+  "rarity": "uncommon",
+  "id": "74_204_TFC",
+  "internal_name": "flynn rider_charming rogue"
+}

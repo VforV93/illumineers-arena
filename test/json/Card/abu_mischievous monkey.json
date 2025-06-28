@@ -1,0 +1,27 @@
+{
+  "name": "Abu",
+  "subtitle": "Mischievous Monkey",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Someday, Abu, things are gonna change. We'll be rich, live in a palace, and never have any problems at all. —Aladdin",
+  "set_id": {
+    "set": "TFC",
+    "number": "103"
+  },
+  "rarity": "common",
+  "id": "103_204_TFC",
+  "internal_name": "abu_mischievous monkey"
+}

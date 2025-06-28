@@ -1,0 +1,30 @@
+{
+  "name": "Simba",
+  "subtitle": "Returned King",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 2,
+  "abilities": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "King"
+  ],
+  "rules_text": "Challenger +4 (While challenging, this character gets +4.) POUNCE During your turn, this character gains Evasive. (They can challenge characters with Evasive.)",
+  "flavor_text": "I'll do whatever it takes to save my kingdom.",
+  "set_id": {
+    "set": "TFC",
+    "number": "189"
+  },
+  "rarity": "rare",
+  "id": "189_204_TFC",
+  "internal_name": "simba_returned king"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Captain Hook",
+  "subtitle": "Ruthless Pirate",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "abilities": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Pirate",
+    "Captain"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.) YOU COWARD! While this character is exerted, opposing characters with Evasive gain Reckless. (They can't quest and must challenge if able.)",
+  "flavor_text": "You wouldn't dare fight old Hook man-to-man!",
+  "set_id": {
+    "set": "TFC",
+    "number": "107"
+  },
+  "rarity": "rare",
+  "id": "107_204_TFC",
+  "internal_name": "captain hook_ruthless pirate"
+}

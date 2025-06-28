@@ -1,0 +1,31 @@
+{
+  "name": "Elsa",
+  "subtitle": "Spirit of Winter",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 3,
+  "abilities": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "Shift 6 (You may pay 6 to play this on top of one of your characters named Elsa.) DEEP FREEZE When you play this character, exert up to 2 chosen characters. They can't ready at the start of their next turn.",
+  "flavor_text": "Ice is stronger than you may think.",
+  "set_id": {
+    "set": "TFC",
+    "number": "42"
+  },
+  "rarity": "legendary",
+  "id": "42_204_TFC",
+  "internal_name": "elsa_spirit of winter"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Marshmallow",
+  "subtitle": "Persistent Guardian",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "DURABLE When this character is banished in a challenge, you may return this card to your hand.",
+  "flavor_text": "Hey! We were just talking about you! All good things, all good things. —Olaf",
+  "set_id": {
+    "set": "TFC",
+    "number": "50"
+  },
+  "rarity": "super",
+  "id": "50_204_TFC",
+  "internal_name": "marshmallow_persistent guardian"
+}

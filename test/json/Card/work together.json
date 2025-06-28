@@ -1,0 +1,24 @@
+{
+  "name": "Work Together",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Chosen character gains Support this turn. (Whenever they quest, you may add their to another chosen character's this turn.)",
+  "flavor_text": "Pacha: Put your whole back into it! Kuzco: This <is> my whole back!",
+  "set_id": {
+    "set": "TFC",
+    "number": "165"
+  },
+  "rarity": "common",
+  "id": "165_204_TFC",
+  "internal_name": "work together"
+}

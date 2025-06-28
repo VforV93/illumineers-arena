@@ -1,0 +1,24 @@
+{
+  "name": "Smash",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Deal 3 damage to chosen character.",
+  "flavor_text": "Go away!",
+  "set_id": {
+    "set": "TFC",
+    "number": "200"
+  },
+  "rarity": "uncommon",
+  "id": "200_204_TFC",
+  "internal_name": "smash"
+}

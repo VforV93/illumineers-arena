@@ -1,0 +1,28 @@
+{
+  "name": "Mufasa",
+  "subtitle": "King of the Pride Lands",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 3,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "King"
+  ],
+  "rules_text": "",
+  "flavor_text": "A king must care for all of the creatures in his kingdom, no matter their size.",
+  "set_id": {
+    "set": "TFC",
+    "number": "155"
+  },
+  "rarity": "common",
+  "id": "155_204_TFC",
+  "internal_name": "mufasa_king of the pride lands"
+}

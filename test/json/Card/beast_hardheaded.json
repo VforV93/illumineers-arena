@@ -1,0 +1,28 @@
+{
+  "name": "Beast",
+  "subtitle": "Hardheaded",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "BREAK When you play this character, you may banish chosen item.",
+  "flavor_text": "She'll never see me as anything. . . but a monster.",
+  "set_id": {
+    "set": "TFC",
+    "number": "172"
+  },
+  "rarity": "uncommon",
+  "id": "172_204_TFC",
+  "internal_name": "beast_hardheaded"
+}

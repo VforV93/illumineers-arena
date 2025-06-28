@@ -1,0 +1,29 @@
+{
+  "name": "Flotsam",
+  "subtitle": "Ursula's Spy",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "abilities": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.) DEXTEROUS LUNGE Your characters named Jetsam gain Rush.",
+  "flavor_text": "We know someone who can help you. . . for a price.",
+  "set_id": {
+    "set": "TFC",
+    "number": "43"
+  },
+  "rarity": "rare",
+  "id": "43_204_TFC",
+  "internal_name": "flotsam_ursula's spy"
+}

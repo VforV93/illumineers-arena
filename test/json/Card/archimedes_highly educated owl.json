@@ -1,0 +1,27 @@
+{
+  "name": "Archimedes",
+  "subtitle": "Highly Educated Owl",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Flying is not merely some crude, mechanical process. It is a delicate art. Purely aesthetic. Poetry of motion. And the best way to learn it is to do it!",
+  "set_id": {
+    "set": "TFC",
+    "number": "36"
+  },
+  "rarity": "common",
+  "id": "36_204_TFC",
+  "internal_name": "archimedes_highly educated owl"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Ariel",
+  "subtitle": "Whoseit Collector",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "LOOK AT THIS STUFF Whenever you play an item, you may ready this character.",
+  "flavor_text": "You want thingamabobs? I got twenty.",
+  "set_id": {
+    "set": "TFC",
+    "number": "137"
+  },
+  "rarity": "rare",
+  "id": "137_204_TFC",
+  "internal_name": "ariel_whoseit collector"
+}

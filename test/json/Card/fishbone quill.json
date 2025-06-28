@@ -1,0 +1,24 @@
+{
+  "name": "Fishbone Quill",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "GO AHEAD AND SIGN — Put any card from your hand into your inkwell facedown.",
+  "flavor_text": "If you want to cross the bridge, my sweet, you've got to pay the toll. —Ursula",
+  "set_id": {
+    "set": "TFC",
+    "number": "168"
+  },
+  "rarity": "rare",
+  "id": "168_204_TFC",
+  "internal_name": "fishbone quill"
+}

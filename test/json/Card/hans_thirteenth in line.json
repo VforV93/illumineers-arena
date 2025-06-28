@@ -1,0 +1,28 @@
+{
+  "name": "Hans",
+  "subtitle": "Thirteenth in Line",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Prince"
+  ],
+  "rules_text": "STAGE A LITTLE ACCIDENT Whenever this character quests, you may deal 1 damage to chosen character.",
+  "flavor_text": "Tired of being last, he decided to cut the line.",
+  "set_id": {
+    "set": "TFC",
+    "number": "180"
+  },
+  "rarity": "super",
+  "id": "180_204_TFC",
+  "internal_name": "hans_thirteenth in line"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Chief Tui",
+  "subtitle": "Respected Leader",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 3,
+  "abilities": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "King"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "You can always rely on the strength of those who love you.",
+  "set_id": {
+    "set": "TFC",
+    "number": "143"
+  },
+  "rarity": "uncommon",
+  "id": "143_204_TFC",
+  "internal_name": "chief tui_respected leader"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Fan the Flames",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Ready chosen character. They can't quest for the rest of this turn.",
+  "flavor_text": "Pretty words can move a crowd, but so can ugly ones.",
+  "set_id": {
+    "set": "TFC",
+    "number": "131"
+  },
+  "rarity": "uncommon",
+  "id": "131_204_TFC",
+  "internal_name": "fan the flames"
+}

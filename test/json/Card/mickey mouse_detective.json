@@ -1,0 +1,28 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Detective",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "GET A CLUE When you play this character, you may put the top card of your deck into your inkwell facedown and exerted.",
+  "flavor_text": "Wherever the seaweed had come from, Mickey was sure of one thing: something fishy was going on.",
+  "set_id": {
+    "set": "TFC",
+    "number": "154"
+  },
+  "rarity": "common",
+  "id": "154_204_TFC",
+  "internal_name": "mickey mouse_detective"
+}

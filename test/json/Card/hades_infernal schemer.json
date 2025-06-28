@@ -1,0 +1,28 @@
+{
+  "name": "Hades",
+  "subtitle": "Infernal Schemer",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Deity"
+  ],
+  "rules_text": "IS THERE A DOWNSIDE TO THIS? When you play this character, you may put chosen opposing character into their player's inkwell facedown.",
+  "flavor_text": "He's gotta have a weakness, because everybody's got a weakness.",
+  "set_id": {
+    "set": "TFC",
+    "number": "147"
+  },
+  "rarity": "legendary",
+  "id": "147_204_TFC",
+  "internal_name": "hades_infernal schemer"
+}

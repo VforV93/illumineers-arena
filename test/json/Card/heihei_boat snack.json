@@ -1,0 +1,29 @@
+{
+  "name": "HeiHei",
+  "subtitle": "Boat Snack",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "abilities": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "Sometimes, our strengths lie beneath the surface. Far beneath, in some cases.. . . —Moana",
+  "set_id": {
+    "set": "TFC",
+    "number": "7"
+  },
+  "rarity": "common",
+  "id": "7_204_TFC",
+  "internal_name": "heihei_boat snack"
+}

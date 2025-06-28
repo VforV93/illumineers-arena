@@ -1,0 +1,26 @@
+{
+  "name": "Donald Duck",
+  "subtitle": "Boisterous Fowl",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "",
+  "flavor_text": "Who you callin' boisterous, buster?",
+  "set_id": {
+    "set": "TFC",
+    "number": "108"
+  },
+  "rarity": "uncommon",
+  "id": "108_204_TFC",
+  "internal_name": "donald duck_boisterous fowl"
+}

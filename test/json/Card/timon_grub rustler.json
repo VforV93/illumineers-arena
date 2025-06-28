@@ -1,0 +1,27 @@
+{
+  "name": "Timon",
+  "subtitle": "Grub Rustler",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "TASTES LIKE CHICKEN When you play this character, you may remove up to 1 damage from chosen character.",
+  "flavor_text": "There's all manner of tasty treats in the world—ya just gotta know where to look.",
+  "set_id": {
+    "set": "TFC",
+    "number": "24"
+  },
+  "rarity": "common",
+  "id": "24_204_TFC",
+  "internal_name": "timon_grub rustler"
+}

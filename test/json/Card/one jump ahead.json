@@ -1,0 +1,26 @@
+{
+  "name": "One Jump Ahead",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 2 or more can to sing this song for free.) Put the top card of your deck into your inkwell facedown and exerted.",
+  "flavor_text": "Gotta eat to live, gotta steal to eat— Tell you all about it when I got the time",
+  "set_id": {
+    "set": "TFC",
+    "number": "164"
+  },
+  "rarity": "uncommon",
+  "id": "164_204_TFC",
+  "internal_name": "one jump ahead"
+}

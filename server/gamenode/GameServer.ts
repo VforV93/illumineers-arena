@@ -206,6 +206,15 @@ export class GameServer {
             }
         });
 
+        app.get('/api/get-card-map', (req, res, next) => {
+            try {
+                return res.json(Array.from(this.cardDataGetter.cardMap.values()));
+            } catch (err) {
+                logger.error('GameServer (get-unimplemented) Server error: ', err);
+                next(err);
+            }
+        });
+
         // app.get('/api/ongoing-games', (_, res, next) => {
         //     try {
         //         return res.json(this.getOngoingGamesData());

@@ -427,12 +427,12 @@ export class GameServer {
             }
 
             // there can be a race condition where two users hit `join-lobby` at the same time, so we need to check if the lobby is filled already
-            if (lobby.isFilled() && !lobby.hasPlayer(user.getId())) {
-                logger.warn(`GameServer: Lobby is full for user ${user.getId()}, disconnecting`);
-                ioSocket.emit('connection_error', 'Lobby is full');
-                this.userLobbyMap.delete(user.getId());
-                return;
-            }
+            // if (lobby.isFilled() && !lobby.hasPlayer(user.getId())) {
+            //     logger.warn(`GameServer: Lobby is full for user ${user.getId()}, disconnecting`);
+            //     ioSocket.emit('connection_error', 'Lobby is full');
+            //     this.userLobbyMap.delete(user.getId());
+            //     return;
+            // }
 
             // we get the user from the lobby since this way we can be sure it's the correct one.
             const socket = new Socket(ioSocket);

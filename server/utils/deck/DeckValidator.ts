@@ -6,6 +6,7 @@ import * as EnumHelpers from '../../game/core/utils/EnumHelpers';
 import type { IDeckValidationFailures } from './DeckInterfaces';
 import { DeckValidationFailureReason, type IDecklistInternal, type ILorcanaDbCardEntry } from './DeckInterfaces';
 import { LorcanaGameFormat } from '../../LorcanaGameFormat';
+import { Card } from '../../game/core/card/Card';
 
 enum LorcanaSet {
     TFC = 'tfc'
@@ -56,7 +57,7 @@ export class DeckValidator {
                 set: EnumHelpers.checkConvertToEnum(cardData.set_id.set, LorcanaSet)[0],
                 ink_colors: cardData.ink_colors,
                 banned: bannedCards.has(cardData.id),
-                implemented: !overrideNotImplementedCardIds.has(cardData.id) && (!DeckValidator.checkHasNonAbilityRulesText(cardData) || implementedCardIds.has(cardData.id)),
+                implemented: !overrideNotImplementedCardIds.has(cardData.id) && (!Card.checkHasNonKeywordRulesText(cardData) || implementedCardIds.has(cardData.id)),
                 max_copies_of_card_override: maxCopiesOfCards.get(cardData.id) as number | undefined
             };
 
@@ -199,7 +200,7 @@ export class DeckValidator {
 
     private getCardCheckData(set_code: string): ICardCheckData {
         // slightly confusing - the SWUDB format calls the set code the "id" but we use it to mean the numerical card id
-        const cardId = this.setCodeToId.get(set_code);
+        const cardId = set_code; // this.setCodeToId.get(set_code);
         return this.cardData.get(cardId);
     }
 
@@ -221,20 +222,5 @@ export class DeckValidator {
             default:
                 throw new Error(`Unexpected card type: ${type}`);
         }
-    }
-
-    public static checkHasNonAbilityRulesText(cardData: ICardDataJson) {
-        const rulesText = cardData.rules_text;
-        if (rulesText !== null && rulesText !== '') {
-            return true;
-        }
-
-        // all the keywards require explicit implementation TODO: maybe some not!!!
-        const abilities = cardData.abilities;
-        if (abilities !== null || abilities ? abilities.length : [].length !== 0) {
-            return true;
-        }
-
-        return false;
     }
 }

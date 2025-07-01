@@ -4,6 +4,7 @@ type InkColor = import('../../server/utils/cardData/CardDataInterfaces').InkColo
 type Rarity = import('../../server/utils/cardData/CardDataInterfaces').Rarity;
 type LorcanaGameFormat = import('../../server/utils/cardData/CardDataInterfaces').LorcanaGameFormat;
 type DeckValidator = import('../../server/utils/deck/DeckValidator').DeckValidator;
+type Helpers = import('../../server/game/core/utils/Helpers');
 type Card = import('../../server/game/core/card/Card');
 
 declare let integration: (definitions: ((contextRef: LorcanaTestContextRef) => void) | (() => void)) => void;
@@ -36,6 +37,7 @@ interface LorcanaTestContext {
     deckValidator: DeckValidator;
     snapshotId?: number;
 
+    Helpers: Helpers;
     Card: Card;
 
     // To account for any dynamically added cards or objects, we have a free-form accessor.

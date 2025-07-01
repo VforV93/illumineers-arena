@@ -7,15 +7,21 @@ import type { DefaultEventsMap, Socket as IOSocket } from 'socket.io';
 import { Server as IOServer } from 'socket.io';
 
 import { logger } from '../logger';
-import type Socket from '../socket';
+import * as Helpers from '../game/core/utils/Helpers';
+
+import { Lobby, MatchType } from './Lobby';
+import Socket from '../socket';
+import type { User } from '../utils/user/User';
 import * as env from '../env';
+import type { Deck } from '../utils/deck/Deck';
 import type { CardDataGetter } from '../utils/cardData/CardDataGetter';
 import * as Contract from '../game/core/utils/Contract';
 import { LocalFolderCardDataGetter } from '../utils/cardData/LocalFolderCardDataGetter';
 import { DeckValidator } from '../utils/deck/DeckValidator';
 import type { LorcanaGameFormat } from '../LorcanaGameFormat';
 import type { IDecklistInternal } from '../utils/deck/DeckInterfaces';
-
+import { authMiddleware } from '../middleware/AuthMiddleWare';
+import { UserFactory } from '../utils/user/UserFactory';
 
 /**
  * Represents additional Socket types we can leverage these later.
@@ -24,7 +30,7 @@ import type { IDecklistInternal } from '../utils/deck/DeckInterfaces';
 interface SocketData {
     manualDisconnect?: boolean;
     forceDisconnect?: boolean;
-    user?: any;  // TODO: add User class
+    user?: User;
 }
 
 enum UserRole {
@@ -81,6 +87,7 @@ export class GameServer {
     private readonly cardDataGetter: CardDataGetter;
     private readonly deckValidator: DeckValidator;
     private readonly testGameBuilder?: any;
+    private readonly userFactory: UserFactory = new UserFactory();
     // private readonly queue: QueueHandler = new QueueHandler(); // TODO: Implement QueueHandler
 
     private constructor(
@@ -157,7 +164,7 @@ export class GameServer {
                     }
                 // Case 2: No token - create anonymous user
                 } else {
-                    user = { id: 'anonymous', username: 'Anonymous', authenticated: false };
+                    user = this.userFactory.createAnonymousUserFromQuery(socket.handshake.query);
                 }
                 // we check if we have an actual user
                 if (user) {
@@ -172,9 +179,9 @@ export class GameServer {
             }
         });
         // Currently for IOSockets we can use DefaultEventsMap but later we can customize these.
-        this.io.on('connection', (socket: IOSocket<DefaultEventsMap, DefaultEventsMap, DefaultEventsMap, SocketData>) => {
+        this.io.on('connection', async (socket: IOSocket<DefaultEventsMap, DefaultEventsMap, DefaultEventsMap, SocketData>) => {
             try {
-                this.onConnectionAsync(socket);
+                await this.onConnectionAsync(socket);
                 socket.on('manualDisconnect', () => {
                     try {
                         socket.data.manualDisconnect = true;
@@ -215,32 +222,59 @@ export class GameServer {
             }
         });
 
-        // app.get('/api/ongoing-games', (_, res, next) => {
-        //     try {
-        //         return res.json(this.getOngoingGamesData());
-        //     } catch (err) {
-        //         logger.error('GameServer (ongoing-games) Server Error: ', err);
-        //         next(err);
-        //     }
-        // });
+        app.post('/api/create-lobby', authMiddleware(), async (req, res, next) => {
+            try {
+                const { deck, format, isPrivate, lobbyName } = req.body;
+                const user = req.user;
+                // Check if the user is already in a lobby
+                if (!this.canUserJoinNewLobby(user.getId())) {
+                    // TODO shouldn't return 403
+                    logger.error(`GameServer (create-lobby): Error in create-lobby User ${user.getId()} attempted to create a different lobby while already being in a lobby`);
+                    return res.status(403).json({
+                        success: false,
+                        message: 'User is already in a lobby'
+                    });
+                }
+                await this.processDeckValidation(deck, format, res, () => {
+                    this.createLobby(lobbyName, user, deck, format, isPrivate);
+                    res.status(200).json({ success: true });
+                });
+            } catch (err) {
+                logger.error('GameServer (create-lobby) Server error:', err);
+                next(err);
+            }
+        });
 
-        // app.get('/api/available-lobbies', (_, res, next) => {
-        //     try {
-        //         return res.json([]);
-        //     } catch (err) {
-        //         logger.error('GameServer (available-lobbies) Server error: ', err);
-        //         next(err);
-        //     }
-        // });
+        app.post('/api/join-lobby', authMiddleware(), (req, res, next) => {
+            try {
+                const { lobbyId } = req.body;
+                const user = req.user;
 
-        // app.get('/api/test-game-setups', (_, res, next) => {
-        //     try {
-        //         return res.json([]);
-        //     } catch (err) {
-        //         logger.error('GameServer: Error in test-game=setups:', err);
-        //         next(err);
-        //     }
-        // });
+                if (!this.canUserJoinNewLobby(user.getId())) {
+                    logger.error(`GameServer (join-lobby): Error in join-lobby User ${user.getId()} attempted to join a different lobby while already being in a lobby`);
+                    return res.status(403).json({
+                        success: false,
+                        message: 'User is already in a lobby'
+                    });
+                }
+                const lobby = this.lobbies.get(lobbyId);
+                if (!lobby) {
+                    logger.error(`GameServer (join-lobby): Error in join-lobby User ${user.getId()} attempted to join a lobby that doesn't exist`);
+                    return res.status(404).json({ success: false, message: 'Lobby not found' });
+                }
+
+                if (lobby.isFilled()) {
+                    return res.status(400).json({ success: false, message: 'Lobby is full' });
+                }
+
+                // Add the user to the lobby
+                this.userLobbyMap.set(user.getId(), { lobbyId: lobby.id, role: UserRole.Player });
+                return res.status(200).json({ success: true });
+            } catch (err) {
+                logger.error('GameServer (join-lobby) Server error:', err);
+                next(err);
+            }
+        });
 
 
         app.get('/api/health', (_, res, next) => {
@@ -316,6 +350,40 @@ export class GameServer {
         };
     }
 
+    /**
+     * Creates a new lobby for the given user. If no user is provided and
+     * the lobby is private, a default user is created.
+     *
+     * @param {string} lobbyName - The name of the lobby to create.
+     * @param {User | string} user - The user creating the lobby. If string(id) is passed in for a private lobby, a default user is created with that id.
+     * @param {Deck} deck - The deck used by this user.
+     * @param {boolean} isPrivate - Whether or not this lobby is private.
+     * @returns {string} The ID of the user who owns and created the newly created lobby.
+     */
+    private createLobby(lobbyName: string, user: User, deck: Deck, format: LorcanaGameFormat, isPrivate: boolean) {
+        if (!user) {
+            throw new Error('User must be provided to create a lobby');
+        }
+        if (!isPrivate && typeof user === 'string') {
+            throw new Error('User must be provided for public lobbies');
+        }
+
+        // set default user if anonymous user is supplied for private lobbies
+        const lobby = new Lobby(
+            lobbyName,
+            isPrivate ? MatchType.Private : MatchType.Custom,
+            format,
+            this.cardDataGetter,
+            this.deckValidator,
+            this,
+            this.testGameBuilder
+        );
+        this.lobbies.set(lobby.id, lobby);
+        lobby.createLobbyUser(user, deck);
+        lobby.setLobbyOwner(user.getId());
+        this.userLobbyMap.set(user.getId(), { lobbyId: lobby.id, role: UserRole.Player });
+    }
+
     public registerDisconnect(socket: Socket, userId: string) {
         if (socket.eventContainsListener('disconnect')) {
             socket.removeEventsListeners(['disconnect']);
@@ -326,8 +394,10 @@ export class GameServer {
         });
     }
 
-    public onConnectionAsync(ioSocket: IOSocket<DefaultEventsMap, DefaultEventsMap, DefaultEventsMap, SocketData>): Promise<void> {
-        const user = ioSocket.data.user as any;
+    public async onConnectionAsync(ioSocket: IOSocket<DefaultEventsMap, DefaultEventsMap, DefaultEventsMap, SocketData>): Promise<void> {
+        const user = ioSocket.data.user as User;
+        const requestedLobby = JSON.parse(Helpers.getSingleOrThrow(ioSocket.handshake.query.lobby));
+        const isSpectator = ioSocket.handshake.query.spectator === 'true';
 
         if (!ioSocket.data.user) {
             logger.warn(`GameServer: socket connected with no user${!!ioSocket.data.user ? ' id' : ''}, disconnecting`);
@@ -335,13 +405,131 @@ export class GameServer {
             return Promise.resolve();
         }
 
+        const lobbyUserEntry = this.userLobbyMap.get(user.getId());
+
+        // 1. If user is already in a lobby
+        if (lobbyUserEntry) {
+            // we check the role if it is correct
+            if (lobbyUserEntry.role !== UserRole.Player) {
+                logger.warn(`GameServer: User ${user.getId()} tried to join lobby with ${lobbyUserEntry.role} instead of ${UserRole.Player}, disconnecting`);
+                ioSocket.disconnect();
+                return Promise.resolve();
+            }
+            const lobbyId = lobbyUserEntry.lobbyId;
+            const lobby = this.lobbies.get(lobbyId);
+
+            if (!lobby) {
+                this.userLobbyMap.delete(user.getId());
+                logger.warn(`GameServer: Found no lobby for user ${user.getId()}, disconnecting`);
+                ioSocket.emit('connection_error', 'Lobby does not exist');
+                ioSocket.disconnect();
+                return Promise.resolve();
+            }
+
+            // there can be a race condition where two users hit `join-lobby` at the same time, so we need to check if the lobby is filled already
+            if (lobby.isFilled() && !lobby.hasPlayer(user.getId())) {
+                logger.warn(`GameServer: Lobby is full for user ${user.getId()}, disconnecting`);
+                ioSocket.emit('connection_error', 'Lobby is full');
+                this.userLobbyMap.delete(user.getId());
+                return;
+            }
+
+            // we get the user from the lobby since this way we can be sure it's the correct one.
+            const socket = new Socket(ioSocket);
+
+            try {
+                await lobby.addLobbyUserAsync(user, socket);
+            } catch (err) {
+                this.userLobbyMap.delete(user.getId());
+                ioSocket.emit('connection_error', 'Error connecting to lobby');
+                ioSocket.disconnect();
+                throw err;
+            }
+
+            socket.send('connectedUser', user.getId());
+
+            // If a user refreshes while they are matched with another player in the queue they lose the requeue listener
+            // this is why we reinitialize the requeue listener
+            if (lobby.gameType === MatchType.Quick) {
+                if (!socket.eventContainsListener('requeue')) {
+                    const lobbyUser = lobby.users.find((u) => u.id === user.getId());
+                    socket.registerEvent('requeue', () => this.requeueUser(socket, lobby.format, user, lobbyUser.deck.getDecklist()));
+                }
+            }
+
+            this.registerDisconnect(socket, user.getId());
+            return Promise.resolve();
+        }
+
+        // 2. If user connected to the lobby via a link.
+        if (requestedLobby?.lobbyId) {
+            const lobby = this.lobbies.get(requestedLobby.lobbyId);
+            if (!lobby) {
+                logger.warn(`GameServer: No lobby with this link for user ${user.getId()}, disconnecting`);
+                ioSocket.disconnect();
+                return Promise.resolve();
+            }
+
+            // // check if the lobby is full
+            // if (lobby.isFilled() || lobby.hasOngoingGame()) {
+            //     logger.warn(`GameServer: Requested lobby ${requestedLobby.lobbyId} is full or already in game, disconnecting user ${user.getId()}`);
+            //     ioSocket.disconnect();
+            //     return Promise.resolve();
+            // }
+
+            const socket = new Socket(ioSocket);
+
+            // check if user is already in a lobby
+            if (!this.canUserJoinNewLobby(user.getId())) {
+                logger.warn(`GameServer: User ${user.getId()} is already in a different lobby, disconnecting`);
+                ioSocket.disconnect();
+                return Promise.resolve();
+            }
+            // anonymous user joining existing game
+            /* if (!user.username) {
+                const newUser = { username: 'Player2', id: user.id };
+                await lobby.addLobbyUserAsync(newUser, socket);
+                this.userLobbyMap.set(newUser.id, { lobbyId: lobby.id, role: UserRole.Player });
+                this.registerDisconnect(socket, user.id);
+                return Promise.resolve();
+           }*/
+
+            await lobby.addLobbyUserAsync(user, socket);
+            this.userLobbyMap.set(user.getId(), { lobbyId: lobby.id, role: UserRole.Player });
+            this.registerDisconnect(socket, user.getId());
+            return Promise.resolve();
+        }
+
         // A user should not get here
         ioSocket.emit('connection_error', 'Connection error, please try again');
         ioSocket.disconnect();
         // this can happen when someone tries to reconnect to the game but are out of the mapping TODO make a notification for the player
-        logger.error(`GameServer: Error state when connecting to lobby/game, ${user.id} disconnecting`);
+        logger.error(`GameServer: Error state when connecting to lobby/game, ${user.getId()} disconnecting`);
 
         return Promise.resolve();
+    }
+
+    /**
+     * requeues the user and removes them from the previous lobby. If the lobby is empty, it cleans it up.
+     */
+    public requeueUser(socket: Socket, format: LorcanaGameFormat, user: User, deck: any) {
+        try {
+            const userLobbyMapEntry = this.userLobbyMap.get(user.getId());
+            if (userLobbyMapEntry) {
+                const lobbyId = userLobbyMapEntry.lobbyId;
+                this.userLobbyMap.delete(user.getId());
+
+                const lobby = this.lobbies.get(lobbyId);
+                this.removeUserMaybeCleanupLobby(lobby, user.getId());
+            }
+
+            // add user to queue
+            // this.queue.addPlayer(format, { user, deck, socket });
+
+            // this.matchmakeAllQueuesAsync();
+        } catch (err) {
+            logger.error('GameServer: Error in requeueUser:', err);
+        }
     }
 
     private removeUserMaybeCleanupLobby(lobby: any | null, userId: string) {

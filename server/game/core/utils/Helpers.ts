@@ -1,3 +1,4 @@
+import * as Contract from './Contract';
 
 export const isDevelopment = () => process.env.ENVIRONMENT === 'development';
 
@@ -7,4 +8,15 @@ export function asArray<T>(val: T | T[]): T[] {
     }
 
     return Array.isArray(val) ? val : [val];
+}
+
+export function getSingleOrThrow<T>(val: T | T[]): T {
+    Contract.assertNotNullLike(val);
+
+    if (!Array.isArray(val)) {
+        return val;
+    }
+
+    Contract.assertArraySize(val, 1);
+    return val[0];
 }

@@ -36,6 +36,7 @@ global.integration = function (definitions) {
             contextRef.context = newContext;
 
             gameStateBuilder.attachTestInfoToObj(newContext);
+            newContext.Helpers = require('../../server/game/core/utils/Helpers');
             newContext.Card = require('../../server/game/core/card/Card').Card;
 
             /**

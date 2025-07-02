@@ -1,3 +1,5 @@
+import type { CardType, InkColor, Rarity } from '../../game/core/Constants';
+
 export interface ICardMapEntry {
     id: string;
     name: string;
@@ -12,30 +14,6 @@ export type ICardMap = Map<string, ICardMapEntry>;
 export interface ISetCode {
     set: string;
     number: number;
-}
-
-export enum CardType {
-    Character = 'character',
-    Item = 'item',
-    Action = 'action',
-    Song = 'song',
-}
-
-export enum InkColor {
-    Amber = 'amber',
-    Amethyst = 'amethyst',
-    Emerald = 'emerald',
-    Ruby = 'ruby',
-    Sapphire = 'sapphire',
-    Steel = 'steel',
-}
-
-export enum Rarity {
-    Common = 'common',
-    Uncommon = 'uncommon',
-    Rare = 'rare',
-    SuperRare = 'super_rare',
-    Legendary = 'legendary'
 }
 
 export interface ICardDataJson {

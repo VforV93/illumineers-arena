@@ -4,11 +4,18 @@ import type { CardDataGetter } from '../utils/cardData/CardDataGetter';
 import type { DeckValidator } from '../utils/deck/DeckValidator';
 import type { GameServer } from './GameServer';
 import * as Contract from '../game/core/utils/Contract';
+import fs from 'fs';
+import path from 'path';
 import { v4 as uuid } from 'uuid';
 import { Deck } from '../utils/deck/Deck';
 import type { User } from '../utils/user/User';
+import type { IUser } from '../Settings';
+import { getUserWithDefaultsSet } from '../Settings';
 import type { IDeckValidationFailures } from '../utils/deck/DeckInterfaces';
+import { ScoreType } from '../utils/deck/DeckInterfaces';
+import type { GameConfiguration } from '../game/core/GameInterfaces';
 import { logger } from '../logger';
+import { GameMode } from '../GameMode';
 
 interface LobbySpectator {
     id: string;
@@ -29,14 +36,17 @@ interface LobbyUser extends LobbySpectator {
 interface PlayerDetails {
     user: User;
     deckID: string;
-    leaderID: string;
-    baseID: string;
 }
 
 export enum MatchType {
     Custom = 'Custom',
     Private = 'Private',
     Quick = 'Quick',
+}
+
+export interface RematchRequest {
+    initiator?: string;
+    mode: 'reset' | 'regular';
 }
 
 export class Lobby {
@@ -46,6 +56,7 @@ export class Lobby {
     private readonly connectionLink?: string;
     private readonly cardDataGetter: CardDataGetter;
     private readonly deckValidator: DeckValidator;
+    private readonly testGameBuilder?: any;
     private readonly server: GameServer;
     private readonly lobbyCreateTime: Date = new Date();
 
@@ -55,7 +66,7 @@ export class Lobby {
     private lobbyOwnerId: string;
     public gameType: MatchType;
     public gameFormat: LorcanaGameFormat;
-    // private rematchRequest?: RematchRequest = null;
+    private rematchRequest?: RematchRequest = null;
     private userLastActivity = new Map<string, Date>();
     private matchingCountdownText?: string;
     private matchingCountdownTimeoutHandle?: NodeJS.Timeout;
@@ -93,12 +104,64 @@ export class Lobby {
         return this._id;
     }
 
+    public get name(): string {
+        return this._lobbyName;
+    }
+
     public get format(): LorcanaGameFormat {
         return this.gameFormat;
     }
 
-    public setLobbyOwner(id: string): void {
-        this.lobbyOwnerId = id;
+    public getLobbyState(): any {
+        return {
+            id: this._id,
+            lobbyName: this._lobbyName,
+            users: this.users.map((u) => ({
+                id: u.id,
+                username: u.username,
+                state: u.state,
+                ready: u.ready,
+                deck: u.deck?.getDecklist(),
+                reportedBugs: u.reportedBugs,
+                deckErrors: u.deckValidationErrors,
+                importDeckErrors: u.importDeckValidationErrors,
+                unimplementedCards: this.deckValidator.getUnimplementedCardsInDeck(u.deck?.getDecklist()),
+                minDeckSize: 60,  // u.deck?.base.id ? this.deckValidator.getMinimumSideboardedDeckSize(u.deck?.base.id) : 50,
+            })),
+            spectators: {},  // Not supported yet
+            gameOngoing: null,  // !!this.game,
+            gameChat: null,  // this.gameChat,
+            lobbyOwnerId: this.lobbyOwnerId,
+            isPrivate: this.isPrivate,
+            connectionLink: this.connectionLink,
+            gameType: this.gameType,
+            gameFormat: this.gameFormat,
+            rematchRequest: this.rematchRequest,
+            matchingCountdownText: this.matchingCountdownText
+        };
+    }
+
+    public getLastActivityForUser(userId: string): Date | null {
+        return this.userLastActivity.get(userId);
+    }
+
+    private createLobbyLink(): string {
+        return process.env.ENVIRONMENT === 'development'
+            ? `http://localhost:3000/lobby?lobbyId=${this._id}`
+            : `https://karabast.net/lobby?lobbyId=${this._id}`;
+    }
+
+    private updateUserLastActivity(id: string): void {
+        const now = new Date();
+        this.userLastActivity.set(id, now);
+
+        // if (this.game) {
+        //     this.game.onPlayerAction(id);
+        // }
+    }
+
+    public hasPlayer(id: string) {
+        return this.users.some((u) => u.id === id);
     }
 
     public createLobbyUser(user: User, decklist = null): void {
@@ -124,76 +187,6 @@ export class Lobby {
         this.updateUserLastActivity(user.getId());
     }
 
-    private createLobbyLink(): string {
-        return process.env.ENVIRONMENT === 'development'
-            ? `http://localhost:3000/lobby?lobbyId=${this._id}`
-            : `https://karabast.net/lobby?lobbyId=${this._id}`;
-    }
-
-    private updateUserLastActivity(id: string): void {
-        const now = new Date();
-        this.userLastActivity.set(id, now);
-
-        // if (this.game) {
-        //     this.game.onPlayerAction(id);
-        // }
-    }
-
-    public isFilled(): boolean {
-        return this.users.length >= 2;
-    }
-
-    public getLobbyState(): any {
-        return {
-            id: this._id,
-            lobbyName: this._lobbyName,
-            users: this.users.map((u) => ({
-                id: u.id,
-                username: u.username,
-                state: u.state,
-                ready: u.ready,
-                deck: u.deck?.getDecklist(),
-                reportedBugs: u.reportedBugs,
-                deckErrors: u.deckValidationErrors,
-                importDeckErrors: u.importDeckValidationErrors,
-                unimplementedCards: this.deckValidator.getUnimplementedCardsInDeck(u.deck?.getDecklist()),
-                minDeckSize: 60,  // u.deck?.base.id ? this.deckValidator.getMinimumSideboardedDeckSize(u.deck?.base.id) : 50,
-            })),
-            spectators: {},
-            gameOngoing: null,  // !!this.game,
-            gameChat: null,  // this.gameChat,
-            lobbyOwnerId: this.lobbyOwnerId,
-            isPrivate: this.isPrivate,
-            connectionLink: this.connectionLink,
-            gameType: this.gameType,
-            gameFormat: this.gameFormat,
-            rematchRequest: null,  // this.rematchRequest,
-            matchingCountdownText: this.matchingCountdownText
-        };
-    }
-
-    public sendLobbyState(): void {
-        for (const user of this.users) {
-            if (user.state === 'connected' && user.socket) {
-                user.socket.send('lobbystate', this.getLobbyState());
-            }
-        }
-    }
-
-    private async onLobbyMessage(socket: Socket, command: string, ...args): Promise<void> {
-        try {
-            if (!this[command] || typeof this[command] !== 'function') {
-                throw new Error(`Incorrect command or command format expected function but got: ${command}`);
-            }
-
-            this.updateUserLastActivity(socket.user.getId());
-            await this[command](socket, ...args);
-            this.sendLobbyState();
-        } catch (error) {
-            logger.error('Lobby: error processing lobby message', { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
-        }
-    }
-
     private checkUpdateSocket(user: LobbyUser | LobbySpectator, socket: Socket): void {
         // clean up disconnect handlers on the old socket before removing it
         if (user.socket && user.socket.id !== socket.id) {
@@ -203,42 +196,7 @@ export class Lobby {
         user.socket = socket;
     }
 
-    public removeUser(id: string): void {
-        const user = this.users.find((u) => u.id === id);
-        // if (user) {
-        //     this.gameChat.addMessage(`${user.username} has left the lobby`);
-        // } else {
-        //     return;
-        // }
-
-        if (!user) {
-            return;
-        }
-
-        if (this.lobbyOwnerId === id) {
-            const newOwner = this.users.find((u) => u.id !== id);
-            this.lobbyOwnerId = newOwner?.id;
-        }
-        this.users = this.users.filter((u) => u.id !== id);
-        logger.info(`Lobby: removing user ${user.username}, id: ${user.id}. User list size = ${this.users.length}`, { lobbyId: this.id, userName: user.username, userId: user.id });
-
-        // if (this.game) {
-        //     this.game.addMessage('{0} has left the game', this.game.getPlayerById(id));
-        //     const winner = this.users.find((u) => u.id !== id);
-        //     if (winner) {
-        //         this.game.endGame(this.game.getPlayerById(winner.id), `${user.username} has conceded`);
-        //     }
-        //     this.sendGameState(this.game);
-        // }
-
-        // if (!this.game) {
-        //     this.checkIncrementUsersLeftCount();
-        // }
-
-        this.sendLobbyState();
-    }
-
-    public addLobbyUserAsync(user: User, socket: Socket): Promise<void> {
+    public async addLobbyUserAsync(user: User, socket: Socket): Promise<void> {
         const existingUser = this.users.find((u) => u.id === user.getId());
 
         Contract.assertFalse(!existingUser && this.isFilled(), `Attempting to add user ${user.getId()} to lobby ${this.id}, but the lobby already has ${this.users.length} users`);
@@ -284,9 +242,9 @@ export class Lobby {
                 );
             }
 
-            // if (this.matchingCountdownTimeoutHandle == null) {
-            //     await this.quickLobbyCountdownAsync();
-            // }
+            if (this.matchingCountdownTimeoutHandle == null) {
+                await this.quickLobbyCountdownAsync();
+            }
 
             this.sendLobbyState();
 
@@ -303,5 +261,597 @@ export class Lobby {
         this.sendLobbyState();
 
         return Promise.resolve();
+    }
+
+    private quickLobbyCountdownAsync(remainingSeconds = 5) {
+        if (remainingSeconds > -1) {
+            this.matchingCountdownText = `Starts in ${remainingSeconds}`;
+        } else if (remainingSeconds > -4) {
+            this.matchingCountdownText = 'Waiting for opponent to connect...';
+
+            if (this.users.length === 2 && this.users.every((u) => u.state === 'connected')) {
+                this.sendLobbyState();
+                return null; // this.onStartGameAsync();
+            }
+        } else {
+            logger.warn('Lobby: both users failed to connect within 3s, removing lobby and requeuing users', { lobbyId: this.id });
+            this.server.removeLobby(this);
+            return Promise.resolve();
+        }
+
+        this.matchingCountdownTimeoutHandle =
+            this.buildSafeTimeout(() => this.quickLobbyCountdownAsync(remainingSeconds - 1), 1000, 'Lobby: error during quick lobby countdown');
+
+        this.sendLobbyState();
+        return Promise.resolve();
+    }
+
+    private setReadyStatus(socket: Socket, ...args) {
+        Contract.assertTrue(args.length === 1 && typeof args[0] === 'boolean', 'Ready status arguments aren\'t boolean or present');
+        const currentUser = this.users.find((u) => u.id === socket.user.getId());
+        if (!currentUser) {
+            return;
+        }
+        currentUser.ready = args[0];
+        logger.info(`Lobby: user ${currentUser.username} set ready status: ${args[0]}`, { lobbyId: this.id, userName: currentUser.username, userId: currentUser.id });
+        // this.gameChat.addAlert(AlertType.ReadyStatus, `${currentUser.username} is ${args[0] ? 'ready to start' : 'not ready to start'}`);
+        this.updateUserLastActivity(currentUser.id);
+    }
+
+    private sendChatMessage(socket: Socket, ...args) {
+        const existingUser = this.users.find((u) => u.id === socket.user.getId());
+        Contract.assertNotNullLike(existingUser, `Unable to find user with id ${socket.user.getId()} in lobby ${this.id}`);
+        Contract.assertTrue(args.length === 1 && typeof args[0] === 'string', 'Chat message arguments are not present or not of type string');
+        if (!existingUser) {
+            return;
+        }
+
+        logger.info(`Lobby: user ${existingUser.username} sent chat message: ${args[0]}`, { lobbyId: this.id, userName: existingUser.username, userId: existingUser.id });
+        // this.gameChat.addChatMessage(existingUser, args[0]);
+        this.sendLobbyState();
+    }
+
+    private requestRematch(socket: Socket, ...args: any[]): void {
+        // Expect the rematch mode to be passed as the first argument: 'reset' or 'regular'
+        Contract.assertTrue(args.length === 1, 'Expected rematch mode argument but argument length is: ' + args.length);
+        const mode = args[0];
+        Contract.assertTrue(mode === 'reset' || mode === 'regular', 'Invalid rematch mode, expected reset or regular but receieved: ' + mode);
+
+        const user = this.getUser(socket.user.getId());
+
+        // Set the rematch request property (allow only one request at a time)
+        if (!this.rematchRequest) {
+            this.rematchRequest = {
+                initiator: user.id,
+                mode,
+            };
+            logger.info(`Lobby: user ${socket.user.getId()} requested a rematch (${mode})`, { lobbyId: this.id, userName: user.username, userId: user.id });
+            // this.game.addAlert(AlertType.Notification, `${user.username} has requested a ${mode === 'reset' ? 'quick' : ''} rematch!`);
+        }
+        this.sendLobbyState();
+    }
+
+    private rematch() {
+        // Clear the rematch request and reset the game.
+        this.rematchRequest = null;
+        // this.game = null;
+        if (this.gameType === MatchType.Quick) {
+            this.gameType = MatchType.Custom;
+        }
+        // Clear the 'ready' state for all users.
+        this.users.forEach((user) => {
+            user.ready = false;
+        });
+        this.sendLobbyState();
+    }
+
+    private changeDeck(socket: Socket, ...args) {
+        const activeUser = this.users.find((u) => u.id === socket.user.getId());
+
+        // we check if the deck is valid.
+        activeUser.importDeckValidationErrors = this.deckValidator.validateInternalDeck(args[0], this.gameFormat);
+
+        // if the deck doesn't have any errors set it as active.
+        if (Object.keys(activeUser.importDeckValidationErrors).length === 0) {
+            activeUser.deck = new Deck(args[0], this.cardDataGetter);
+            activeUser.deckValidationErrors = this.deckValidator.validateInternalDeck(activeUser.deck.getDecklist(),
+                this.gameFormat);
+            activeUser.importDeckValidationErrors = null;
+        }
+        logger.info(`Lobby: user ${activeUser.username} changing deck`, { lobbyId: this.id, userName: activeUser.username, userId: activeUser.id });
+
+        this.updateUserLastActivity(activeUser.id);
+    }
+
+    private getUser(id: string) {
+        const user = this.users.find((u) => u.id === id);
+        Contract.assertNotNullLike(user, `Unable to find user with id ${id} in lobby ${this.id}`);
+        return user;
+    }
+
+    public setUserDisconnected(id: string, socketId: string): void {
+        const user = this.users.find((u) => u.id === id);
+        if (user) {
+            if (user.socket.id !== socketId) {
+                return;
+            }
+
+            user.state = 'disconnected';
+            logger.info(`Lobby: setting user ${user.username} to disconnected on socket id ${socketId}`, { lobbyId: this.id, userName: user.username, userId: user.id });
+        }
+
+        // const spectator = this.spectators.find((u) => u.id === id);
+        // if (spectator) {
+        //     if (spectator.socket.id !== socketId) {
+        //         return;
+        //     }
+
+        //     spectator.state = 'disconnected';
+        //     logger.info(`Lobby: setting spectator ${spectator.username} to disconnected on socket id ${socketId}`, { lobbyId: this.id, userName: spectator.username, userId: spectator.id });
+        // }
+    }
+
+    public hasOngoingGame(): boolean {
+        return false;  // this.game !== undefined;
+    }
+
+    public setLobbyOwner(id: string): void {
+        this.lobbyOwnerId = id;
+    }
+
+    public getGamePreview() {
+        // if (!this.game) {
+        //     return null;
+        // }
+        return null;  // TODO: to remove once game implemented
+        try {
+            if (this.users.length !== 2) {
+                return null;
+            }
+            const player1 = this.users[0];
+            const player2 = this.users[1];
+
+            return {
+                id: this.id,
+                isPrivate: this.isPrivate,
+            };
+        } catch (error) {
+            logger.error('Lobby: error retrieving lobby game data',
+                { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
+            return null;
+        }
+    }
+
+    public isDisconnected(id: string, socketId: string): boolean {
+        const user = this.users.find((u) => u.id === id);
+        if (user) {
+            return user.socket?.id === socketId && user.state === 'disconnected';
+        }
+        return true;
+        // TODO: implement spectator check
+        // const spectator = this.spectators.find((u) => u.id === id);
+        // return spectator.socket?.id === socketId && spectator?.state === 'disconnected';
+    }
+
+    public isFilled(): boolean {
+        return this.users.length >= 2;
+    }
+
+    public hasConnectedPlayer(): boolean {
+        return this.users.some((u) => u.state === 'connected');
+    }
+
+    public removeUser(id: string): void {
+        const user = this.users.find((u) => u.id === id);
+        // if (user) {
+        //     this.gameChat.addMessage(`${user.username} has left the lobby`);
+        // } else {
+        //     return;
+        // }
+
+        if (!user) {
+            return;
+        }
+
+        if (this.lobbyOwnerId === id) {
+            const newOwner = this.users.find((u) => u.id !== id);
+            this.lobbyOwnerId = newOwner?.id;
+        }
+        this.users = this.users.filter((u) => u.id !== id);
+        logger.info(`Lobby: removing user ${user.username}, id: ${user.id}. User list size = ${this.users.length}`, { lobbyId: this.id, userName: user.username, userId: user.id });
+
+        // if (this.game) {
+        //     this.game.addMessage('{0} has left the game', this.game.getPlayerById(id));
+        //     const winner = this.users.find((u) => u.id !== id);
+        //     if (winner) {
+        //         this.game.endGame(this.game.getPlayerById(winner.id), `${user.username} has conceded`);
+        //     }
+        //     this.sendGameState(this.game);
+        // }
+
+        // if (!this.game) {
+        this.checkIncrementUsersLeftCount();
+        // }
+
+        this.sendLobbyState();
+    }
+
+    private checkIncrementUsersLeftCount() {
+        this.usersLeftCount++;
+        if (this.usersLeftCount > 4) {
+            const minutesSinceLobbyCreation = Math.floor((new Date().getTime() - this.lobbyCreateTime.getTime()) / 1000 / 60);
+
+            if (minutesSinceLobbyCreation >= 5) {
+                logger.warn(`Lobby: cleaning lobby ${this.id} after more than 5 minutes of inactivity and 5 users left`, { lobbyId: this.id });
+                this.server.removeLobby(this, 'Lobby timed out');
+            }
+        }
+    }
+
+    public isEmpty(): boolean {
+        return this.users.length === 0;
+    }
+
+    public cleanLobby(): void {
+        // this.game = null;
+        this.users = [];
+        // this.spectators = [];
+        logger.info('Lobby: cleaning lobby', { lobbyId: this.id });
+    }
+
+    public startTestGameAsync(filename: string) {
+        throw new Error('Test games are not supported yet');
+        const testJSONPath = path.resolve(__dirname, `../../../test/gameSetups/${filename}`);
+        Contract.assertTrue(fs.existsSync(testJSONPath), `Test game setup file ${testJSONPath} doesn't exist`);
+
+        const setupData = JSON.parse(fs.readFileSync(testJSONPath, 'utf8'));
+        if (setupData.autoSingleTarget == null) {
+            setupData.autoSingleTarget = false;
+        }
+
+        Contract.assertNotNullLike(this.testGameBuilder, `Attempting to start a test game from file ${filename} but local test tools were not found`);
+
+        // TODO to address this a refactor and change router to lobby
+        // eslint-disable-next-line
+        const router = this;
+
+        // const game: Game = await this.testGameBuilder.setUpTestGameAsync(
+        //     setupData,
+        //     this.cardDataGetter,
+        //     router,
+        //     { id: 'exe66', username: 'Order66' },
+        //     { id: 'th3w4y', username: 'ThisIsTheWay' }
+        // );
+
+        // this.game = game;
+    }
+
+
+    private onStartGameAsync() {
+        try {
+            this.rematchRequest = null;
+            throw new Error('Game starting is not supported yet');
+            // const game = new Game(this.buildGameSettings(), { router: this });
+            // this.game = game;
+            // game.started = true;
+
+            // logger.info(`Lobby: starting game id: ${game.id}`, { lobbyId: this.id });
+
+            // // Give each user the standard disconnect handler (longer timeout than during matchmaking)
+            // this.users.forEach((user) => {
+            //     this.server.registerDisconnect(user.socket, user.id);
+            // });
+
+            // // For each user, if they have a deck, select it in the game
+            // this.users.forEach((user) => {
+            //     if (user.deck) {
+            //         game.selectDeck(user.id, user.deck);
+            //         this.playersDetails.push({
+            //             user: user.socket.user,
+            //             deckID: user.deck.id,
+            //         });
+            //     }
+            // });
+
+            // await game.initialiseAsync();
+
+            // this.sendGameState(game);
+        } catch (error) {
+            if (this.gameType === MatchType.Quick) {
+                logger.error(
+                    'Lobby: error attempting to start matchmaking lobby, cancelling and requeueing users',
+                    { error: { message: error.message, stack: error.stack }, lobbyId: this.id }
+                );
+                this.matchmakingFailed(error);
+            }
+        }
+    }
+
+    private matchmakingFailed(error?: Error) {
+        this.server.removeLobby(this);
+
+        for (const user of this.users) {
+            // this will end up resolving to a call to GameServer.requeueUser, putting them back in the queue
+            user.socket.send('matchmakingFailed', error.message);
+        }
+    }
+
+    private buildGameSettings(): GameConfiguration {
+        const players: IUser[] = this.users.map((user) =>
+            getUserWithDefaultsSet({
+                id: user.id,
+                username: user.username,
+                settings: {
+                    optionSettings: {
+                        autoSingleTarget: false,
+                    }
+                }
+            })
+        );
+
+        return {
+            id: '0001',
+            name: 'Test Game',
+            allowSpectators: false,
+            owner: 'Order66',
+            gameMode: GameMode.Premier,
+            players,
+            cardDataGetter: this.cardDataGetter,
+            useActionTimer: this.gameType === MatchType.Quick || this.gameType === MatchType.Custom,
+            pushUpdate: () => this.sendGameState(null),  // this.game TODO: change here once game is implemented
+            buildSafeTimeout: (callback: () => void, delayMs: number, errorMessage: string) =>
+                this.buildSafeTimeout(callback, delayMs, errorMessage),
+            userTimeoutDisconnect: (userId: string) => this.userTimeoutDisconnect(userId),
+        };
+    }
+
+    private userTimeoutDisconnect(userId: string) {
+        const socket = this.users.find((u) => u.id === userId)?.socket;
+
+        Contract.assertNotNullLike(socket, `Unable to find socket for user ${userId} in lobby ${this.id} while attempting to disconnect`);
+
+        socket.socket.data.forceDisconnect = true;
+
+        socket.send('inactiveDisconnect');
+        socket.disconnect();
+
+        this.server.handleIntentionalDisconnect(userId, false, this);
+
+        logger.info(`Lobby: user ${userId} was disconnected due to inactivity`, { lobbyId: this.id, userId });
+    }
+
+    private async onLobbyMessage(socket: Socket, command: string, ...args): Promise<void> {
+        try {
+            if (!this[command] || typeof this[command] !== 'function') {
+                throw new Error(`Incorrect command or command format expected function but got: ${command}`);
+            }
+
+            this.updateUserLastActivity(socket.user.getId());
+            await this[command](socket, ...args);
+            this.sendLobbyState();
+        } catch (error) {
+            logger.error('Lobby: error processing lobby message', { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
+        }
+    }
+
+    private onGameMessage(socket: Socket, command: string, ...args): Promise<void> {
+        try {
+            this.gameMessageErrorCount = 0;
+
+            // if (!this.game) {  // TODO: not implemented yet
+            return Promise.resolve();
+            // }
+
+            // this.updateUserLastActivity(socket.user.getId());
+
+            // // if (command === 'leavegame') {
+            // //     return this.onLeaveGame(socket);
+            // // }
+
+            // if (!this.game[command] || typeof this.game[command] !== 'function') {
+            //     return;
+            // }
+
+            // await this.game[command](socket.user.getId(), ...args);
+
+            // this.game.continue();
+
+            // this.sendGameState(this.game);
+        } catch (error) {
+            logger.error('Game: error processing game message', { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
+            return Promise.resolve();
+        }
+    }
+
+    public handleMatchmakingDisconnect() {
+        if (this.gameType !== MatchType.Quick) {
+            logger.error('Lobby: attempting to use quick lobby disconnect on non-quick lobby', { lobbyId: this.id });
+            return;
+        }
+
+        // if (this.game) {
+        //     return;
+        // }
+
+        if (this.matchingCountdownTimeoutHandle) {
+            clearTimeout(this.matchingCountdownTimeoutHandle);
+        }
+
+        this.matchingCountdownText = 'Opponent has disconnected, re-entering queue';
+        this.sendLobbyState();
+
+        this.buildSafeTimeout(() => {
+            for (const user of this.users) {
+                logger.error(`Lobby: requeueing user ${user.id} after matched user disconnected`);
+                this.server.requeueUser(user.socket, this.format, user.socket.user, { ...user.deck?.getDecklist(), deckID: user.deck?.id });
+                user.socket.send('matchmakingFailed', 'Player disconnected');
+            }
+
+            this.server.removeLobby(this);
+        },
+        2000, 'Lobby: error requeueing user after disconnect');
+    }
+
+    private buildSafeTimeout(callback: () => void, delayMs: number, errorMessage: string): NodeJS.Timeout {
+        const timeout = setTimeout(() => {
+            try {
+                callback();
+            } catch (error) {
+                logger.error(errorMessage, { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
+            }
+        }, delayMs);
+        return timeout;
+    }
+
+    // TODO: Review this to make sure we're getting the info we need for debugging
+    // TODO game should be type Game!
+    public handleError(game: any, error: Error, severeGameMessage = false) {
+        logger.error('Game: handleError', { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
+
+        let maxErrorCountExceeded = false;
+
+        this.gameMessageErrorCount++;
+        if (this.gameMessageErrorCount > 100) {
+            logger.error('Game: too many errors for request, halting', { lobbyId: this.id });
+            severeGameMessage = true;
+            maxErrorCountExceeded = true;
+        }
+
+        // const gameState = game.getState();
+        // const debugData: any = {};
+
+        // if (e.message.includes('Maximum call stack')) {
+        //     // debugData.badSerializaton = detectBinary(gameState);
+        // } else {
+        //     debugData.game = gameState;
+        //     debugData.game.players = undefined;
+
+        //     debugData.messages = game.messages;
+        //     debugData.game.messages = undefined;
+
+        //     debugData.pipeline = game.pipeline.getDebugInfo();
+        //     // debugData.effectEngine = game.effectEngine.getDebugInfo();
+
+        //     for (const player of game.getPlayers()) {
+        //         debugData[player.name] = player.getState(player);
+        //     }
+        // }
+
+        if (game && severeGameMessage) {
+            game.addMessage(
+                `A Server error has occured processing your game state, apologies.  Your game may now be in an inconsistent state, or you may be able to continue. The error has been logged. If this happens again, please take a screenshot and reach out in the Illumineers-arena discord (game id ${this.id})`,
+            );
+        }
+
+        if (maxErrorCountExceeded) {
+            // send game state so that the message can be seen
+            // this.sendGameState(this.game); todo: REMOVE THIS ONCE gAME IS IMPLEMENTED
+
+            // this is ugly since we're probably within an exception handler currently, but if we get here it's already crisis
+            throw new Error('Maximum error count exceeded');
+        }
+    }
+
+    /**
+     * Private method to update a players stats
+     */
+    private updatePlayerStatsAsync(playerUser: PlayerDetails, opponentPlayerUser: PlayerDetails, score: ScoreType) {
+        throw new Error('updatePlayerStatsAsync not implemented yet');
+    }
+
+    // TODO: type Game
+    private async endGameUpdateStatsAsync(game: any): Promise<void> {
+        try {
+            // Only update stats if the game has a winner
+            if (!game.winner || !game.finishedAt) {
+                return;
+            }
+
+            logger.info(`Lobby ${this.id}: Updating deck stats for game ${game.id}`);
+
+            // Get the players from the game
+            const players = game.getPlayers();
+            if (players.length !== 2) {
+                logger.warn(`Lobby ${this.id}: Cannot update stats for game with ${players.length} players`);
+                return;
+            }
+
+            const [player1, player2] = players;
+
+            // Determine the winner and loser
+            let winner, loser;
+            if (game.winner.includes(player1.name)) {
+                winner = player1;
+                loser = player2;
+            } else if (game.winner.includes(player2.name)) {
+                winner = player2;
+                loser = player1;
+            }
+
+            // If we have a draw (or couldn't determine winner/loser), set as draw
+            const isDraw = !winner || !loser || game.winner.length > 1;
+
+            // set winner/loser state
+            const player1Score = isDraw ? ScoreType.Draw : winner === player1 ? ScoreType.Win : ScoreType.Lose;
+            const player2Score = isDraw ? ScoreType.Draw : winner === player1 ? ScoreType.Lose : ScoreType.Win;
+
+            // Get the user & deck information for each player
+            const player1User = this.playersDetails.find((u) => u.user.getId() === player1.id);
+            const player2User = this.playersDetails.find((u) => u.user.getId() === player2.id);
+
+            if (!player1User) {
+                logger.error(`Lobby ${this.id}: Missing deck information (${player1User.deckID}) for player1 ${player1.id}`);
+                return;
+            }
+            if (!player2User) {
+                logger.error(`Lobby ${this.id}: Missing deck information (${player2User.deckID}) for player2 ${player2.id}`);
+                return;
+            }
+            // if (this.game.roundNumber > 1) {
+            await this.updatePlayerStatsAsync(player1User, player2User, player1Score);
+            await this.updatePlayerStatsAsync(player2User, player1User, player2Score);
+            // }
+
+            logger.info(`Lobby ${this.id}: Successfully updated deck stats for game ${game.id}`);
+        } catch (error) {
+            logger.error(`Lobby ${this.id}: Error updating deck stats:`, error);
+        }
+    }
+
+    private sendGameStateToSpectator(socket: Socket, spectatorId: string): void {
+        // if (this.game) {
+        //     socket.send('gamestate', this.game.getState(spectatorId));
+        // }
+        throw new Error('sendGameStateToSpectator not implemented');
+    }
+
+    // TODO: type Game
+    public sendGameState(game: any): void {
+        // we check here if the game ended and update the stats.
+        if (game.winner && game.finishedAt && !game.statsUpdated) {
+            // Update deck stats asynchronously
+            game.statsUpdated = true;
+            this.endGameUpdateStatsAsync(game).catch((error) => {
+                logger.error(`Lobby ${this.id}: Failed to update deck stats:`, error);
+            });
+        }
+        for (const user of this.users) {
+            if (user.state === 'connected' && user.socket) {
+                user.socket.send('gamestate', game.getState(user.id));
+            }
+        }
+        // for (const user of this.spectators) {
+        //     if (user.socket) {
+        //         user.socket.send('gamestate', game.getState(user.id));
+        //     }
+        // }
+    }
+
+    public sendLobbyState(): void {
+        for (const user of this.users) {
+            if (user.state === 'connected' && user.socket) {
+                user.socket.send('lobbystate', this.getLobbyState());
+            }
+        }
     }
 }

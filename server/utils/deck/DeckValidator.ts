@@ -1,7 +1,8 @@
 import type { CardDataGetter } from '../cardData/CardDataGetter';
 import { cards, overrideNotImplementedCards } from '../../game/cards/Index';
-import type { ISetCode, ICardDataJson, InkColor } from '../cardData/CardDataInterfaces';
-import { CardType } from '../cardData/CardDataInterfaces';
+import type { ISetCode, ICardDataJson } from '../cardData/CardDataInterfaces';
+import type { InkColor } from '../../game/core/Constants';
+import { CardType } from '../../game/core/Constants';
 import * as EnumHelpers from '../../game/core/utils/EnumHelpers';
 import type { IDeckValidationFailures } from './DeckInterfaces';
 import { DeckValidationFailureReason, type IDecklistInternal, type ILorcanaDbCardEntry } from './DeckInterfaces';

@@ -8,6 +8,12 @@ export interface IInternalCardEntry extends ILorcanaDbCardEntry {
     cost?: number;
 }
 
+export enum ScoreType {
+    Draw = 'Draw',
+    Win = 'Win',
+    Lose = 'Lose'
+}
+
 export interface IDecklistInternal {
     deck: IInternalCardEntry[];
     deckID?: string;

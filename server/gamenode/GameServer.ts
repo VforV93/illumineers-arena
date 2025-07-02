@@ -532,6 +532,17 @@ export class GameServer {
         }
     }
 
+    public removeLobby(lobby: Lobby, errorMessage?: string) {
+        this.lobbies.delete(lobby.id);
+
+        for (const user of lobby.users) {
+            this.userLobbyMap.delete(user.id);
+            user.socket?.send('connection_error', errorMessage);
+        }
+
+        lobby.cleanLobby();
+    }
+
     private removeUserMaybeCleanupLobby(lobby: any | null, userId: string) {
         // Empty implementation
     }
@@ -540,8 +551,10 @@ export class GameServer {
         // Empty implementation
     }
 
-    public handleIntentionalDisconnect(id: string, wasManualDisconnect: boolean, lobby?: any) {
-        // Empty implementation
+    public handleIntentionalDisconnect(id: string, wasManualDisconnect: boolean, lobby?: Lobby) {
+        // this.queue.removePlayer(id, wasManualDisconnect ? 'Player disconnect' : 'Force disconnect');
+        this.userLobbyMap.delete(id);
+        this.removeUserMaybeCleanupLobby(lobby, id);
     }
 
     public onSocketDisconnected(

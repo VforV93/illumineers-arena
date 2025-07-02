@@ -1,5 +1,6 @@
 import type { IOngoingEffectSourceState } from '../ongoingEffect/OngoingEffectSource';
-import type { CardType, ICardDataJson } from '../../../utils/cardData/CardDataInterfaces';
+import type { ICardDataJson } from '../../../utils/cardData/CardDataInterfaces';
+import type { CardType } from '../Constants';
 import type { KeywordInstance } from '../ability/KeywordInstance';
 import type { Subtype } from '../Constants';
 import * as Contract from '../utils/Contract';

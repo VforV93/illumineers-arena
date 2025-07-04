@@ -6,6 +6,7 @@ const { DeckValidationFailureReason } = require('../../server/utils/deck/DeckInt
 const { CardType } = require('../../server/game/core/Constants');
 const { InkColor } = require('../../server/game/core/Constants');
 const { Rarity } = require('../../server/game/core/Constants');
+const { QueuedPlayerState } = require('../../server/gamenode/QueueHandler');
 
 class GameStateBuilder {
     constructor() {
@@ -36,6 +37,7 @@ class GameStateBuilder {
         toObj.CardType = CardType;
         toObj.InkColor = InkColor;
         toObj.Rarity = Rarity;
+        toObj.QueuedPlayerState = QueuedPlayerState;
         toObj.LorcanaGameFormat = LorcanaGameFormat;
         toObj.deckValidator = this.deckValidator;
         toObj.DeckValidator = DeckValidator;

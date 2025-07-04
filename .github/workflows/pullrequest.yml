@@ -21,6 +21,11 @@ jobs:
   test:
     if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
+    env:
+      ENVIRONMENT: 'development'
+      GAME_NODE_HOST: 'localhost'
+      GAME_NODE_NAME: 'test1'
+      GAME_NODE_SOCKET_IO_PORT: '9500'
     steps:
         - uses: actions/checkout@v4
         - uses: actions/setup-node@v4

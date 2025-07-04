@@ -22,6 +22,8 @@ import type { LorcanaGameFormat } from '../LorcanaGameFormat';
 import type { IDecklistInternal } from '../utils/deck/DeckInterfaces';
 import { authMiddleware } from '../middleware/AuthMiddleWare';
 import { UserFactory } from '../utils/user/UserFactory';
+import type { QueuedPlayer } from './QueueHandler';
+import { QueueHandler } from './QueueHandler';
 
 /**
  * Represents additional Socket types we can leverage these later.
@@ -88,7 +90,7 @@ export class GameServer {
     private readonly deckValidator: DeckValidator;
     private readonly testGameBuilder?: any;
     private readonly userFactory: UserFactory = new UserFactory();
-    // private readonly queue: QueueHandler = new QueueHandler(); // TODO: Implement QueueHandler
+    private readonly queue: QueueHandler = new QueueHandler();
 
     private constructor(
         cardDataGetter: CardDataGetter,
@@ -200,7 +202,7 @@ export class GameServer {
         this.deckValidator = deckValidator;
         // this.bugReportHandler = new BugReportHandler();  TODO implement this
         // set up queue heartbeat once a second
-        // setInterval(() => this.queue.sendHeartbeat(), 1000); // TODO: Re-enable when QueueHandler is implemented
+        setInterval(() => this.queue.sendHeartbeat(), 1000);
     }
 
     private setupAppRoutes(app: express.Application) {
@@ -306,9 +308,18 @@ export class GameServer {
             const previousRole = this.userLobbyMap.get(userId)?.role;
             const previousLobby = this.lobbies.get(previousLobbyForUser);
             if (previousLobby) {
+                const userLastActivity = previousLobby.getLastActivityForUser(userId);
+
                 if (previousRole === UserRole.Player) {
-                    logger.info(`GameServer: user ${userId} blocked from joining due to still being in lobby ${previousLobby.id}`);
-                    return false;
+                    if (userLastActivity == null) {
+                        return true;
+                    }
+
+                    const elapsedSeconds = Math.floor((Date.now() - userLastActivity.getTime()) / 1000);
+                    if (elapsedSeconds < 60) {
+                        logger.info(`GameServer: user ${userId} blocked from joining due to still being in lobby ${previousLobby.id}`);
+                        return false;
+                    }
                 }
 
                 this.userLobbyMap.delete(userId);
@@ -316,6 +327,10 @@ export class GameServer {
             } else {
                 this.userLobbyMap.delete(userId);
             }
+        }
+
+        if (this.queue.findPlayer(userId)) {
+            this.queue.removePlayer(userId, 'User made an API call for creating / joining / queueing');
         }
 
         return true;
@@ -416,7 +431,7 @@ export class GameServer {
                 return Promise.resolve();
             }
             const lobbyId = lobbyUserEntry.lobbyId;
-            const lobby = this.lobbies.get(lobbyId);
+            const lobby: Lobby = this.lobbies.get(lobbyId);
 
             if (!lobby) {
                 this.userLobbyMap.delete(user.getId());
@@ -427,12 +442,12 @@ export class GameServer {
             }
 
             // there can be a race condition where two users hit `join-lobby` at the same time, so we need to check if the lobby is filled already
-            // if (lobby.isFilled() && !lobby.hasPlayer(user.getId())) {
-            //     logger.warn(`GameServer: Lobby is full for user ${user.getId()}, disconnecting`);
-            //     ioSocket.emit('connection_error', 'Lobby is full');
-            //     this.userLobbyMap.delete(user.getId());
-            //     return;
-            // }
+            if (lobby.isFilled() && !lobby.hasPlayer(user.getId())) {
+                logger.warn(`GameServer: Lobby is full for user ${user.getId()}, disconnecting`);
+                ioSocket.emit('connection_error', 'Lobby is full');
+                this.userLobbyMap.delete(user.getId());
+                return;
+            }
 
             // we get the user from the lobby since this way we can be sure it's the correct one.
             const socket = new Socket(ioSocket);
@@ -500,11 +515,141 @@ export class GameServer {
             return Promise.resolve();
         }
 
+        // 3. if they are not in the lobby they could be in a queue
+        const queueEntry = this.queue.findPlayer(user.getId());
+        if (queueEntry) {
+            const queuedPlayer = queueEntry.player;
+
+            const socket = new Socket(ioSocket);
+
+            // if there is an older socket, clean it up first
+            if (queuedPlayer.socket && queuedPlayer.socket.id !== socket.id) {
+                queuedPlayer.socket.removeEventsListeners(['disconnect']);
+                queuedPlayer.socket.disconnect();
+            }
+            queuedPlayer.socket = socket;
+
+            // handle queue-specific events and add lobby disconnect
+            queuedPlayer.socket.registerEvent('disconnect', () => this.onQueueSocketDisconnected(socket, queueEntry.player));
+
+            this.queue.connectPlayer(user.getId(), queuedPlayer.socket);
+
+            return this.matchmakeAllQueuesAsync();
+        }
+
         // A user should not get here
         ioSocket.emit('connection_error', 'Connection error, please try again');
         ioSocket.disconnect();
         // this can happen when someone tries to reconnect to the game but are out of the mapping TODO make a notification for the player
         logger.error(`GameServer: Error state when connecting to lobby/game, ${user.getId()} disconnecting`);
+
+        return Promise.resolve();
+    }
+
+    /**
+     * Put a user into the queue array. They always start with a null socket.
+     */
+    private enterQueue(format: LorcanaGameFormat, user: User, deck: any): boolean {
+        this.queue.addPlayer(
+            format,
+            {
+                user,
+                deck,
+                socket: null
+            }
+        );
+
+        return true;
+    }
+
+    private async matchmakeAllQueuesAsync(): Promise<void> {
+        const formatsWithMatches = this.queue.findReadyFormats();
+
+        for (const format of formatsWithMatches) {
+            // track exceptions to avoid getting stuck in a loop
+            let exceptionCount = 0;
+
+            while (true) {
+                let matchedPlayers: [QueuedPlayer, QueuedPlayer];
+
+                // try-catch here so that all matchmaking doesn't halt on a single failure
+                try {
+                    matchedPlayers = this.queue.getNextMatchPair(format);
+                    if (!matchedPlayers) {
+                        break;
+                    }
+
+                    await this.matchmakeQueuePlayersAsync(format, matchedPlayers);
+                } catch (error) {
+                    logger.error(
+                        `GameServer: Error matchmaking players ${matchedPlayers?.map((p) => p?.user?.getId()).join(', ')} for format ${format}`,
+                        { error: { message: error.message, stack: error.stack } }
+                    );
+
+                    exceptionCount++;
+
+                    if (exceptionCount > 10) {
+                        // TODO: should we flush the queue here?
+                        logger.error(`GameServer: Too many exceptions in matchmaking for format ${format}, moving to next queue`);
+                        break;
+                    }
+                }
+            }
+        }
+
+        return Promise.resolve();
+    }
+
+    /**
+     * Matchmake two users in a queue
+     */
+    private async matchmakeQueuePlayersAsync(format: LorcanaGameFormat, [p1, p2]: [QueuedPlayer, QueuedPlayer]): Promise<void> {
+        Contract.assertFalse(p1.user.getId() === p2.user.getId(), 'Cannot matchmake the same user');
+        // Create a new Lobby
+        const lobby = new Lobby(
+            'Quick Game',
+            MatchType.Quick,
+            format,
+            this.cardDataGetter,
+            this.deckValidator,
+            this
+        );
+
+        this.lobbies.set(lobby.id, lobby);
+
+        // Create the 2 lobby users
+        lobby.createLobbyUser(p1.user, p1.deck);
+        lobby.createLobbyUser(p2.user, p2.deck);
+
+        // Save user => lobby mapping
+        this.userLobbyMap.set(p1.user.getId(), { lobbyId: lobby.id, role: UserRole.Player });
+        this.userLobbyMap.set(p2.user.getId(), { lobbyId: lobby.id, role: UserRole.Player });
+
+        // Attach their sockets to the lobby (if they exist)
+        await this.setupQueueSocketAsync(p1, lobby, format);
+        await this.setupQueueSocketAsync(p2, lobby, format);
+
+        // this needs to be here since we only send start game via the LobbyOwner.
+        lobby.setLobbyOwner(p1.user.getId());
+        lobby.sendLobbyState();
+
+        logger.info(`GameServer: Matched players ${p1.user.getId()} and ${p2.user.getId()} in lobby ${lobby.id}.`);
+
+        return Promise.resolve();
+    }
+
+    private async setupQueueSocketAsync(player: QueuedPlayer, lobby: Lobby, format: LorcanaGameFormat): Promise<void> {
+        const socket = player?.socket;
+        if (!socket) {
+            return Promise.resolve();
+        }
+
+        await lobby.addLobbyUserAsync(player.user, socket);
+        socket.registerEvent('disconnect', () => this.onQueueSocketDisconnected(socket.socket, player));
+
+        if (!socket.eventContainsListener('requeue')) {
+            socket.registerEvent('requeue', () => this.requeueUser(socket, format, player.user, player.deck));
+        }
 
         return Promise.resolve();
     }

@@ -14,3 +14,5 @@ class Game extends EventEmitter {
         };
     }
 }
+
+module.exports = Game;

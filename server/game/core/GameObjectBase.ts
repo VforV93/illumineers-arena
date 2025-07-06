@@ -1,3 +1,4 @@
+import type Game from './Game';
 import * as Contract from './utils/Contract';
 import * as Helpers from './utils/Helpers';
 
@@ -39,7 +40,7 @@ export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjec
     }
 
     public constructor(
-        public game  // : Game  TODO: Add Game file!
+        public game: Game
     ) {
         // @ts-expect-error state is a generic object that is defined by the deriving classes, it's essentially w/e the children want it to be.
         this.state = {};
@@ -91,6 +92,8 @@ export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjec
 
     /** Shortcut to get the Game Object from a Ref */
     public getObject<T extends GameObjectBase>(ref: GameObjectRef<T>): T {
-        return this.game.gameObjectManager.get(ref);
+        console.log('this.game.gameObjectManager.get(ref); is missing');
+        // return this.game.gameObjectManager.get(ref);
+        return null;
     }
 }

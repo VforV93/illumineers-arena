@@ -20,3 +20,7 @@ export function getSingleOrThrow<T>(val: T | T[]): T {
     Contract.assertArraySize(val, 1);
     return val[0];
 }
+
+export function capitalize(value: string): string {
+    return value.charAt(0).toUpperCase() + value.slice(1);
+}

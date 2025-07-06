@@ -16,6 +16,53 @@ export enum DeckZoneDestination {
     DeckBottom = 'deckBottom'
 }
 
+export enum EffectName {
+    AbilityRestrictions = 'abilityRestrictions',
+    AdditionalPlayCost = 'additionalPlaycost',
+    AdditionalTriggerCost = 'additionalTriggercost',
+    Blank = 'blank',
+    CanAttackReadyCharacters = 'canAttackReadyCharacters',
+    CanBeTriggeredByOpponent = 'canBeTriggeredByOpponent',
+    CannotBeDefeatedByDamage = 'cannotBeDefeatedByDamage',  // ??? And what this used for?
+    CanPlayFromDiscard = 'canPlayFromDiscard',
+    ChangeType = 'changeType',  // ??? is this constructed or limited?
+    CostAdjuster = 'costAdjuster',
+    DelayedEffect = 'delayedEffect',
+    DoesNotReady = 'doesNotReady',
+    EntersPlayExerted = 'entersPlayExerted',
+    GainAbility = 'gainAbility',
+    GainKeyword = 'gainKeyword',
+    GainSubtype = 'gainSubtype',  // it was Trait
+    LoseKeyword = 'loseKeyword',
+    LoseSubtype = 'loseSubtype',
+    ModifyWillpower = 'modifyWillpoer',
+    ModifyStrength = 'modifyStrength',
+    ModifyStats = 'modifyStats',  // ??? what are the stats? And what this used for?
+    MultiplyNumericKeyword = 'multiplyNumericKeyword',
+    MustAttack = 'mustAttack',
+    MustBeChosen = 'mustBeChosen',
+    NoMulligan = 'noMulligan',  // ??? what this is used for?
+    PrintedAttributesOverride = 'printedAttributesOverride',  // ??? what this is used for?
+    SetStrength = 'setStrength',
+    ShowTopCard = 'showTopCard',
+    SuppressEffects = 'suppressEffects',  // ??? what this is used for?
+    UnlessActionCost = 'unlessActionCost',  // ??? what this is used for?
+
+    // "cannot" effects
+    CannotApplyLastingEffects = 'cannotApplyLastingEffects',
+    CannotAttack = 'cannotAttack',
+    CannotQuest = 'cannotQuest',
+}
+
+export enum Duration {
+    Custom = 'custom',  // ??? what this is used for?
+    Persistent = 'persistent',
+    UntilEndOfAttack = 'untilEndOfAttack',
+    UntilEndOfTurn = 'untilEndOfTurn',
+    UntilStartOfNextTurn = 'untilStartOfNextTurn',
+    WhileSourceInPlay = 'whileSourceInPlay'  // FIXME: Shouldn't be just 'WhileInPlay'
+}
+
 export enum PhaseName {
     Ready = 'ready',
     Set = 'set',
@@ -99,7 +146,65 @@ export enum Subtype {
     Villain = 'villain'
 }
 
-export enum StateWatcherName {
+// TODO: these could stand to be reorganized and cleaned up a bit
+// TODO: fix restrictions on players not being recognized by PlayerTargetResolver
+export enum AbilityRestriction {
+
+    /** Restricts a card from being declared as an attacker */
+    Attack = 'attack',
+
+    /** Restricts a card from being declared as an attack target */
+    BeAttacked = 'beAttacked',
+
+    /** Restricts a player's ability to play characters */
+    PlayCharacter = 'playCharacter',
+
+    /** Restricts a player's ability to play items */
+    PlayItem = 'playItem',
+
+    /** Restricts a player's ability to play actions */
+    PlayAction = 'playAction',
+
+    /** Restricts a player's ability to play songs */
+    PlaySong = 'playSong',
+
+    /** Restricts a player's ability to put a certain card or type of card into play */
+    PutIntoPlay = 'putIntoPlay',
+
+    /** Restricts a card from being played. Typically used for Action cards, see {@link AbilityRestriction.PutIntoPlay} for other card types */
+    Play = 'play',
+
+    /** Restricts a card or card type from being able to enter play. Typically used for non-events. See {@link AbilityRestriction.Play} for action cards */
+    EnterPlay = 'enterPlay',
+
+    /** Restricts a game object from being targetable by abilities */
+    AbilityTarget = 'abilityTarget',
+
+    BeHealed = 'beHealed',
+    Exert = 'exert',
+    InitiateKeywords = 'initiateKeywords',
+    Ready = 'ready',
+    DoesNotReadyDuringReadyPhase = 'doesNotReadyDuringReadyPhase',
+    ReceiveDamage = 'receiveDamage',
+    MouveDamage = 'mouveDamage',
+    TriggerAbilities = 'triggerAbilities',
+    BeBanished = 'beBanished',
+    ReturnToHand = 'returnToHand',
+}
+
+// Action became Exert
+// Song added
+export enum AbilityType {
+    Exert = 'exert',
+    Constant = 'constant',
+    DelayedEffect = 'delayedEffect',
+    Event = 'event',  // TODO: rename to Action
+    Song = 'song',  // not sure if this is needed
+    ReplacementEffect = 'replacementEffect',
+    Triggered = 'triggered',
+}
+
+export enum StateWatcherName {  // TODO: remap Phase to Turn
     AttacksThisPhase = 'attacksThisPhase',
     CardsDiscardedThisPhase = 'cardsDiscardedThisPhase',
     CardsDrawnThisPhase = 'cardsDrawnThisPhase',

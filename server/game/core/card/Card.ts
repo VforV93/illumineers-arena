@@ -343,4 +343,25 @@ export class Card<T extends ICardState = ICardState> {
     public toString() {
         return this.internalName;
     }
+
+    // ******************************************* TMP METHODS *******************************************
+    /**
+     * Card should extend other classes making this inheriting more methods.
+     * For now, I add here methods that will be inherited from other classes but still not implemented.
+     */
+    public isUnit(): boolean {
+        return false;
+    }
+
+    public isInPlay(): boolean {
+        return false;
+    }
+
+    public isUpgrade(): boolean {
+        return false;
+    }
+
+    public refreshWhileInPlayKeywordAbilityEffects(): void {
+        // TODO: implement
+    }
 }

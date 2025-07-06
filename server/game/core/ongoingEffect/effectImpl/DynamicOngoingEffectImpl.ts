@@ -1,11 +1,12 @@
 // import type { AbilityContext } from '../../ability/AbilityContext';
+import type { AbilityContext } from '../../ability/AbilityContext';
 import type { EffectName } from '../../Constants';
 import { GameObject } from '../../GameObject';
 import { OngoingEffectValueWrapper } from './OngoingEffectValueWrapper';
 import StaticOngoingEffectImpl from './StaticOngoingEffectImpl';
 
-export type CalculateOngoingEffect<TValue> = (target: any, context: any) => TValue;  // : AbilityContext
-export type CalculateOngoingEffectValueWrapper<TValue> = (target: any, context: any) => TValue | OngoingEffectValueWrapper<TValue>;  // : AbilityContext
+export type CalculateOngoingEffect<TValue> = (target: any, context: AbilityContext) => TValue;
+export type CalculateOngoingEffectValueWrapper<TValue> = (target: any, context: AbilityContext) => TValue | OngoingEffectValueWrapper<TValue>;
 
 // TODO: eventually this will subclass OngoingEffectImpl directly
 export default class DynamicOngoingEffectImpl<TValue> extends StaticOngoingEffectImpl<TValue> {
@@ -47,7 +48,7 @@ export default class DynamicOngoingEffectImpl<TValue> extends StaticOngoingEffec
         return value.getValue();
     }
 
-    private recalculateValue(target, context: any): OngoingEffectValueWrapper<TValue> {  // : AbilityContext
+    private recalculateValue(target, context: AbilityContext): OngoingEffectValueWrapper<TValue> {
         const value = this.calculate(target, context);
 
         if (value instanceof OngoingEffectValueWrapper) {

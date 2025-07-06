@@ -11,9 +11,20 @@ export enum ZoneName {
     Bag = 'bag'
 }
 
+export enum WildcardZoneName {
+    Any = 'any',
+}
+
+export type ZoneFilter = ZoneName | WildcardZoneName;
+
 export enum DeckZoneDestination {
     DeckTop = 'deckTop',
     DeckBottom = 'deckBottom'
+}
+
+export enum PlayType {
+    PlayFromHand = 'playFromHand',
+    PlayFromOutOfPlay = 'playFromOutOfPlay',  // TODO: Should add a PlayFromDiscard?
 }
 
 export enum EffectName {
@@ -61,6 +72,14 @@ export enum Duration {
     UntilEndOfTurn = 'untilEndOfTurn',
     UntilStartOfNextTurn = 'untilStartOfNextTurn',
     WhileSourceInPlay = 'whileSourceInPlay'  // FIXME: Shouldn't be just 'WhileInPlay'
+}
+
+export enum Stage {
+    Cost = 'cost',
+    Effect = 'effect',
+    PreTarget = 'preTarget',
+    Target = 'target',
+    Trigger = 'trigger'
 }
 
 export enum PhaseName {
@@ -144,6 +163,53 @@ export enum Subtype {
     Tigger = 'tigger',
     Titian = 'titan',
     Villain = 'villain'
+}
+
+// TODO: start removing these if they aren't used
+export enum EventName {
+    OnAbilityResolved = 'onAbilityResolved',
+    OnAbilityResolverInitiated = 'onAbilityResolverInitiated',
+    OnActionTaken = 'onActionTaken',
+    OnAttackCompleted = 'onAttackCompleted',
+    OnAttackDamageResolved = 'onAttackDamageResolved',
+    OnAttackDeclared = 'onAttackDeclared',
+    OnCardAbilityInitiated = 'onCardAbilityInitiated',
+    OnCardAbilityTriggered = 'onCardAbilityTriggered',
+    OnCardBanished = 'onCardBanished',
+    OnCardExerted = 'onCardExerted',
+    OnCardLeavesPlay = 'onCardLeavesPlay',
+    OnCardMoved = 'onCardMoved',
+    OnCardPlayed = 'onCardPlayed',
+    OnCardReadied = 'onCardReadied',
+    OnCardInked = 'onCardInked',
+    OnCardReturnedToHand = 'onCardReturnedToHand',
+    OnCardRevealed = 'onCardRevealed',
+    OnCardDiscarded = 'onCardDiscarded',
+    OnCardsDiscardedFromHand = 'onCardsDiscardedFromHand',
+    OnCardsDrawn = 'onCardsDrawn',
+    OnDamageDealt = 'onDamageDealt',
+    OnDamageHealed = 'onDamageHealed',
+    OnDeckSearch = 'onDeckSearch',
+    OnDeckShuffled = 'onDeckShuffled',
+    OnDiscardFromDeck = 'onDiscardFromDeck',
+    OnEffectApplied = 'onEffectApplied',
+    OnEntireHandDiscarded = 'onEntireHandDiscarded',
+    OnExertInk = 'onExertInk',
+    OnIndirectDamageDealtToPlayer = 'onIndirectDamageDealtToPlayer', // Moved damage?
+    OnInitiateAbilityEffects = 'onInitiateAbilityEffects',
+    OnLookAtCard = 'onLookAtCard',
+    OnLookMoveDeckCardsTopOrBottom = 'onLookMoveDeckCardsTopOrBottom',
+    OnPassActionPhasePriority = 'onPassActionPhasePriority',
+    OnBeginTurn = 'onBeginTurn',
+    OnTurnEnded = 'onTurnEnded',
+    OnTurnEndedCleanup = 'onTurnEndedCleanup',
+    OnTurnStarted = 'onTurnStarted',
+    OnReadyInks = 'onReadyInks',
+    OnSet = 'onSet',
+    OnCharactersEntersPlay = 'onCharactersEntersPlay',
+    OnItemsEntersPlay = 'onItemsEntersPlay',
+    OnUseWhenBanished = 'onUseWhenBanished',
+    OnUseWhenPlayed = 'onUseWhenPlayed',
 }
 
 // TODO: these could stand to be reorganized and cleaned up a bit

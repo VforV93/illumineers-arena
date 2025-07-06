@@ -1,11 +1,11 @@
-// import type { AbilityContext } from '../../ability/AbilityContext'; TODO to be implemented
+import type { AbilityContext } from '../../ability/AbilityContext';
 import type { FormatMessage } from '../../chat/GameChat';
 import type { Duration, EffectName } from '../../Constants';
 
 export abstract class OngoingEffectImpl<TValue> {
     public duration?: Duration = null;
     public isConditional = false;
-    protected context?: any = null;  // :AbilityContext
+    protected context?: AbilityContext = null;
 
     public constructor(public readonly type: EffectName) {
     }
@@ -20,7 +20,7 @@ export abstract class OngoingEffectImpl<TValue> {
     public abstract unapply(target): void;
     public abstract recalculate(target): boolean;
 
-    public setContext(context: any): void {  // : AbilityContext
+    public setContext(context: AbilityContext): void {
         this.context = context;
     }
 

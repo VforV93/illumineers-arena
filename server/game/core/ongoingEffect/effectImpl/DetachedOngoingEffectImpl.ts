@@ -1,4 +1,4 @@
-// import type { AbilityContext } from '../../ability/AbilityContext';
+import type { AbilityContext } from '../../ability/AbilityContext';
 import type { EffectName } from '../../Constants';
 import { OngoingEffectImpl } from './OngoingEffectImpl';
 
@@ -34,7 +34,7 @@ export default class DetachedOngoingEffectImpl<TValue> extends OngoingEffectImpl
         return false;
     }
 
-    public override setContext(context: any) {  // : AbilityContext
+    public override setContext(context: AbilityContext) {
         super.setContext(context);
         for (const state of Object.values(this.state)) {
             if (state.context) {

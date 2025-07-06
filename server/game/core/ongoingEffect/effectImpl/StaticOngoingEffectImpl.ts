@@ -2,6 +2,7 @@ import { OngoingEffectValueWrapper } from './OngoingEffectValueWrapper';
 import type { EffectName } from '../../Constants';
 // import type { AbilityContext } from '../../ability/AbilityContext';
 import { OngoingEffectImpl } from './OngoingEffectImpl';
+import type { AbilityContext } from '../../ability/AbilityContext';
 
 
 export default class StaticOngoingEffectImpl<TValue> extends OngoingEffectImpl<TValue> {
@@ -39,7 +40,7 @@ export default class StaticOngoingEffectImpl<TValue> extends OngoingEffectImpl<T
         return false;
     }
 
-    public override setContext(context: any) {  // : AbilityContext
+    public override setContext(context: AbilityContext) {
         super.setContext(context);
         this.valueWrapper.setContext(context);
     }

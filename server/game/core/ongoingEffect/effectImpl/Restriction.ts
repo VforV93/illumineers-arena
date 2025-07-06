@@ -1,4 +1,4 @@
-// import type { AbilityContext } from '../../ability/AbilityContext';
+import type { AbilityContext } from '../../ability/AbilityContext';
 // import type { Player } from '../../Player';
 import { OngoingEffectValueWrapper } from './OngoingEffectValueWrapper';
 import type { Card } from '../../card/Card';
@@ -11,14 +11,14 @@ export interface RestrictionProperties {
     type: string;
     cannot?: string;
     applyingPlayer?: any; // :Player
-    restrictedActionCondition?: (context: any) => boolean;  // : AbilityContext
+    restrictedActionCondition?: (context: AbilityContext) => boolean;
     source?: Card;
     params?: any;
 }
 
 export class Restriction extends OngoingEffectValueWrapper<Restriction> {
     public readonly type: string;
-    public restrictedActionCondition?: (context: any) => boolean;  // : AbilityContext
+    public restrictedActionCondition?: (context: AbilityContext) => boolean;
     public applyingPlayer?: any; // : Player
     public params?: any;
 
@@ -55,7 +55,7 @@ export class Restriction extends OngoingEffectValueWrapper<Restriction> {
         return this;
     }
 
-    public isMatch(type: string, context: any) {  // : AbilityContext
+    public isMatch(type: string, context: AbilityContext) {
         if (this.type === 'leavePlay') {
             return leavePlayTypes.has(type) && this.checkCondition(context);
         }
@@ -63,11 +63,11 @@ export class Restriction extends OngoingEffectValueWrapper<Restriction> {
         return (!this.type || this.type === type) && this.checkCondition(context);
     }
 
-    public checkCondition(context: any) {  // : AbilityContext
+    public checkCondition(context: AbilityContext) {
         return this.checkRestriction(this.restrictedActionCondition, context);
     }
 
-    public checkRestriction(restriction: ((context: any) => boolean) | undefined, context: any) {  // : AbilityContext
+    public checkRestriction(restriction: ((context: AbilityContext) => boolean) | undefined, context: AbilityContext) {
         if (!restriction) {
             return true;
         } else if (!context) {

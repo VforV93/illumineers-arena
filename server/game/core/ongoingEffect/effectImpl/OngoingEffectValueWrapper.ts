@@ -1,9 +1,9 @@
-// import type { AbilityContext } from '../../ability/AbilityContext';
+import type { AbilityContext } from '../../ability/AbilityContext';
 import type { FormatMessage } from '../../chat/GameChat';
 
 export class OngoingEffectValueWrapper<TValue> {
     private value: TValue;
-    public context?: any; // : AbilityContext
+    public context?: AbilityContext;
     public effectDescription?: FormatMessage;
 
     public constructor(value: TValue, effectDescription?: FormatMessage | string) {
@@ -17,7 +17,7 @@ export class OngoingEffectValueWrapper<TValue> {
         }
     }
 
-    public setContext(context: any): void {  // : AbilityContext
+    public setContext(context: AbilityContext): void {
         this.context = context;
     }
 

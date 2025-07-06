@@ -1,4 +1,29 @@
-import type { KeywordName } from './core/Constants';
+import type { AbilityContext } from './core/ability/AbilityContext';
+import type { Card } from './core/card/Card';
+import type { Duration, KeywordName, ZoneFilter } from './core/Constants';
+import { type EventName } from './core/Constants';
+import type { DelayedEffectType } from './core/gameSystems/DelayedEffectSystem';
+
+// ********************************************** EXPORTED TYPES **********************************************
+export interface IOngoingEffectProps<TTarget> {
+    targetZoneFilter?: ZoneFilter;
+    sourceZoneFilter?: ZoneFilter | ZoneFilter[];
+    targetCardTypeFilter?: any;
+    matchTarget?: TTarget | ((target: TTarget, context: AbilityContext) => boolean);
+    duration?: Duration;
+    condition?: (context: AbilityContext) => boolean;
+    until?: WhenType;
+    ability?: any;  // PlayerOrCardAbility
+    target?: TTarget | TTarget[];
+    cannotBeCancelled?: boolean;
+    optional?: boolean;
+    delayedEffectType?: DelayedEffectType;
+    isLastingEffect?: boolean;
+}
+
+export type WhenType<TSource extends Card = Card> = {
+    [EventNameValue in EventName]?: (event: any, context?: any) => boolean;  // TriggeredAbilityContext<TSource>
+};
 
 // /** Ability types with gain contdition */ NEXT TO BE IMPLEMENTED
 // export type IConstantAbilityPropsWithGainCondition<TSource extends IUpgradeCard, TTarget extends Card> = IConstantAbilityProps<TTarget> & IGainCondition<TSource>;

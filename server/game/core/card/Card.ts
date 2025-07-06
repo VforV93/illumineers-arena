@@ -346,7 +346,7 @@ export class Card<T extends ICardState = ICardState> {
 
     // ******************************************* TMP METHODS *******************************************
     /**
-     * Card should exetend other classes making this inheriting more methods.
+     * Card should extend other classes making this inheriting more methods.
      * For now, I add here methods that will be inherited from other classes but still not implemented.
      */
     public isUnit(): boolean {

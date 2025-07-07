@@ -70,6 +70,10 @@ export class Card<T extends ICardState = ICardState> {
     protected disableOnAttackCheck = false;
     protected disableWhenPlayedCheck = false;
     protected disableWhenPlayedUsingSmuggleCheck = false;
+
+
+    protected readonly zone = null;  // to make public get zoneName() work
+
     // protected triggeredAbilities: TriggeredAbility[] = [];
 
     // protected get hiddenForController() {
@@ -128,13 +132,14 @@ export class Card<T extends ICardState = ICardState> {
         return this._id;
     }
 
-    // public get controller(): Player {
-    //     return this.game.gameObjectManager.get(this.state.controllerRef);
-    // }
+    public get controller(): any {  // : Player
+        // return this.game.gameObjectManager.get(this.state.controllerRef);
+        return null;
+    }
 
-    // protected set controller(value: Player) {
-    //     this.state.controllerRef = value.getRef();
-    // }
+    protected set controller(value: any) {  // : Player
+        // this.state.controllerRef = value.getRef();
+    }
 
     // public get facedown(): boolean {
     //     return false;  // this.state.facedown;
@@ -205,9 +210,9 @@ export class Card<T extends ICardState = ICardState> {
     //     this.state.zone = zone?.getRef();
     // }
 
-    // public get zoneName(): ZoneName {
-    //     return this.zone?.name;
-    // }
+    public get zoneName(): any {  // : ZoneName
+        return this.zone?.name;
+    }
 
     public get isImplemented(): boolean {
         // We consider a card "implemented" if it doesn't require any implementation
@@ -363,5 +368,9 @@ export class Card<T extends ICardState = ICardState> {
 
     public refreshWhileInPlayKeywordAbilityEffects(): void {
         // TODO: implement
+    }
+
+    public canBeTargeted(context: any, selectedCards: any) {  // coming from GameObject
+        return false;
     }
 }

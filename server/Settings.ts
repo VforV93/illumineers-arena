@@ -3,7 +3,8 @@ import type { PhaseName } from './game/core/Constants';
 const defaultWindows = {
     ready: true,
     set: true,
-    draw: true
+    draw: true,
+    main: true
 };
 
 const defaultSettings = {

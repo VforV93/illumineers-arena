@@ -7,12 +7,12 @@ export enum ZoneName {
     Deck = 'deck',
     Hand = 'hand',
     Inkwell = 'inkwell',
-    Discard = 'discard',
-    Bag = 'bag'
+    Discard = 'discard'
 }
 
 export enum WildcardZoneName {
     Any = 'any',
+    Bag = 'bag'  // I'm not sure how to implement this still
 }
 
 export type ZoneFilter = ZoneName | WildcardZoneName;
@@ -82,18 +82,63 @@ export enum Stage {
     Trigger = 'trigger'
 }
 
+export enum RelativePlayer {
+    Self = 'self',
+    Opponent = 'opponent'
+}
+
+export enum WildcardRelativePlayer {
+    Any = 'any'
+}
+
+export type RelativePlayerFilter = RelativePlayer | WildcardRelativePlayer;
+
+export enum StandardTriggeredAbilityType {
+    OnAttack = 'onAttack',
+    WhenDefeated = 'whenDefeated',
+    WhenPlayed = 'whenPlayed',
+    WhenPlayedUsingSmuggle = 'whenPlayedUsingSmuggle',
+}
+
+export enum TargetMode {  // All necessary for us? FIXME
+    AutoSingle = 'autoSingle',
+    BetweenVariable = 'betweenVariable',
+    DropdownList = 'dropdownList',
+    Exactly = 'exactly',
+    ExactlyVariable = 'exactlyVariable',
+    MaxStat = 'maxStat',
+    MultiplePlayers = 'multiplePlayers',
+    Player = 'player',
+    Select = 'select',
+    Single = 'single',
+    Unlimited = 'unlimited',
+    UpTo = 'upTo',
+    UpToVariable = 'upToVariable'
+}
+
 export enum PhaseName {
     Ready = 'ready',
     Set = 'set',
-    Draw = 'draw'
+    Draw = 'draw',
+    Main = 'main'
 }
 
 export enum CardType {
     Character = 'character',
     Item = 'item',
+    Location = 'location',
     Action = 'action',
     Song = 'song',
 }
+
+export enum WildcardCardType {
+    Any = 'any',
+    ActionNoSong = 'actionNoSong',
+    /** Any card type that can be played from hand */
+    Playable = 'playable',
+}
+
+export type CardTypeFilter = CardType | WildcardCardType;
 
 export enum InkColor {
     Amber = 'amber',

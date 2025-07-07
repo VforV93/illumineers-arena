@@ -1,6 +1,11 @@
 const EventEmitter = require('events');
 
 class Game extends EventEmitter {
+    get allCards() {
+        // return this.state.allCards.map((x) => this.getCard(x));
+        return [];
+    }
+
     constructor(details, options) {
         super();
 

@@ -1,6 +1,15 @@
+import type { CardTypeFilter } from '../Constants';
+import { CardType } from '../Constants';
+import { WildcardCardType, WildcardZoneName, type ZoneFilter, type ZoneName } from '../Constants';
 import * as Helpers from './Helpers';
 
-// convert a set of strings to map to an enum type, throw if any of them is not a legal value
+/**
+ * Convert a set of strings to map to an enum type, throw if any of them is not a legal value
+ * @param values - The string or array of strings to convert
+ * @param enumObj - The enum object to convert against
+ * @returns Array of enum values that match the input strings
+ * @throws Error if any input string doesn't match an enum value
+ */
 export function checkConvertToEnum<T>(values: string | string[], enumObj: T): T[keyof T][] {
     const result: T[keyof T][] = [];
 
@@ -16,3 +25,64 @@ export function checkConvertToEnum<T>(values: string | string[], enumObj: T): T[
 
     return result;
 }
+
+// return true if the card zone matches one of the allowed zone filters
+export const cardZoneMatches = (cardZone: ZoneName, zoneFilter: ZoneFilter | ZoneFilter[]) => {
+    if (!Array.isArray(zoneFilter)) {
+        zoneFilter = [zoneFilter];
+    }
+
+    return zoneFilter.some((allowedZone) => {
+        switch (allowedZone) {
+            case WildcardZoneName.Any:
+                return true;
+            // case WildcardZoneName.AnyArena:
+            //     return isArena(cardZone);
+            // case WildcardZoneName.AnyAttackable:
+            //     return isAttackableZone(cardZone);
+            default:
+                return cardZone === allowedZone;
+        }
+    });
+};
+
+// return true if the card zone matches one of the allowed zone filters
+export const cardTypeMatches = (cardType: CardType, cardTypeFilter: CardTypeFilter | CardTypeFilter[]) => {
+    if (!Array.isArray(cardTypeFilter)) { // TODO: replace this with helper function!
+        cardTypeFilter = [cardTypeFilter];
+    }
+
+    return cardTypeFilter.some((allowedCardType) => {
+        switch (allowedCardType) {
+            case WildcardCardType.Any:
+                return true;
+            case WildcardCardType.ActionNoSong:
+                return isActionNoSong(cardType);
+            case CardType.Action:
+                return isAction(cardType);
+            default:
+                return cardType === allowedCardType;
+        }
+    });
+};
+
+
+export const isActionNoSong = (cardType: CardTypeFilter) => {
+    switch (cardType) {
+        case CardType.Action:
+            return true;
+        default:
+            return false;
+    }
+};
+
+export const isAction = (cardType: CardTypeFilter) => {
+    switch (cardType) {
+        case CardType.Action:
+        case CardType.Song:
+            return true;
+        default:
+            return false;
+    }
+};
+

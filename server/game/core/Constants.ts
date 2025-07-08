@@ -350,6 +350,13 @@ export enum GameStateChangeRequired {
     MustFullyResolve = 'mustFullyResolve',
 }
 
+export enum SubStepCheck {
+    None = 'none',
+    /** ifYouDoNot is a special case which needs to ignore SubStep checks, but then and ifYouDo will do this check. */
+    ThenIfYouDo = 'thenIfYouDo',
+    All = 'all'
+}
+
 export enum AlertType {
     Notification = 'notification',
     Warning = 'warning',

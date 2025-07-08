@@ -1,3 +1,13 @@
+
+export enum PromptType {  // TODO: clean this up
+    // Initiative = 'initiative',
+    Ink = 'ink',
+    ActionWindow = 'actionWindow',
+    DisplayCards = 'displayCards',
+    // DistributeAmongTargets = 'distributeAmongTargets',
+    TriggerWindow = 'triggerWindow',
+}
+
 export enum StatefulPromptType {
     MoveDamage = 'moveDamage',
 }

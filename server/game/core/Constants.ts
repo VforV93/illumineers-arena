@@ -255,6 +255,31 @@ export enum EventName {
     OnUseWhenPlayed = 'onUseWhenPlayed',
 }
 
+/**
+ * Meta-events are infrastructure events that exist to facilitate game events.
+ * Abilities cannot trigger on them because they don't exist in the Lorcana rules, they're just
+ * to help us execute the game rules correctly.
+ */
+export enum MetaEventName {
+    AttackSteps = 'attackSteps',
+    Conditional = 'conditional',
+    ChooseModalEffects = 'ChooseModalEffects',
+    MoveDamage = 'moveDamage',
+    ExecuteHandler = 'executeHandler',
+    InitiateAttack = 'initiateAttack',
+    GameLost = 'gameLost',
+    NoAction = 'noAction',
+    Optional = 'optional',
+    PayCardPrintedCost = 'payCardPrintedCost',
+    PlayCard = 'playCard',
+    RandomSelection = 'randomSelection',
+    ReplacementEffect = 'replacementEffect',
+    SelectCard = 'selectCard',
+    SelectPlayer = 'selectPlayer',
+    Sequential = 'sequential',
+    Simultaneous = 'simultaneous',
+}
+
 // TODO: these could stand to be reorganized and cleaned up a bit
 // TODO: fix restrictions on players not being recognized by PlayerTargetResolver
 export enum AbilityRestriction {

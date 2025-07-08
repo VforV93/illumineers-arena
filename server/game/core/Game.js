@@ -1,6 +1,7 @@
 const EventEmitter = require('events');
 const Contract = require('./utils/Contract.js');
 const { AbilityContext } = require('./ability/AbilityContext.js');
+const { EventWindow } = require('./event/EventWindow.js');
 
 class Game extends EventEmitter {
     #debug;
@@ -16,6 +17,9 @@ class Game extends EventEmitter {
 
     constructor(details, options) {
         super();
+
+        /** @type { EventWindow } */
+        this.currentEventWindow = null;
 
         this.state = {
             initialFirstPlayer: null,
@@ -55,6 +59,7 @@ class Game extends EventEmitter {
         // } else {
         //     this.queueStep(new HandlerMenuPrompt(this, player, properties));
         // }
+        throw new Error('promptWithHandlerMenu: to be implemented');
     }
 
     /**
@@ -64,6 +69,7 @@ class Game extends EventEmitter {
      */
     queueSimpleStep(handler, stepName) {
         // this.pipeline.queueStep(new SimpleStep(this, handler, stepName));
+        throw new Error('queueSimpleStep: to be implemented');
     }
 
     /**
@@ -75,7 +81,33 @@ class Game extends EventEmitter {
     resolveAbility(context, ignoredRequirements = []) {
         let resolver = null;  // new AbilityResolver(this, context, false, null, null, ignoredRequirements);
         // this.queueStep(resolver);
+        throw new Error('resolveAbility: to be implemented');
         return resolver;
+    }
+
+    resolveGameState(hasChanged = false, events = []) {
+        // first go through and enable / disabled abilities for cards that have been moved in or out of the arena
+        for (const movedCard of this.movedCards) {
+            movedCard.resolveAbilitiesForNewZone();
+        }
+        this.movedCards = [];
+        throw new Error('resolveGameState: to be implemented');
+        // if (events.length > 0) {
+        //     // check for any delayed effects which need to fire
+        //     this.ongoingEffectEngine.checkDelayedEffects(events);
+        // }
+
+        // // check for a game state change (recalculating attack stats if necessary)
+        // if (
+        //     // (!this.currentAttack && this.ongoingEffectEngine.resolveEffects(hasChanged)) ||
+        //     this.ongoingEffectEngine.resolveEffects(hasChanged) || hasChanged
+        // ) {
+        //     this.checkWinCondition();
+        //     // if the state has changed, check for:
+
+        //     // - any defeated units
+        //     this.findAnyCardsInPlay((card) => card.isUnit()).forEach((card) => card.checkDefeatedByOngoingEffect());
+        // }
     }
 }
 

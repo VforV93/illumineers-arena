@@ -26,6 +26,11 @@ export function checkConvertToEnum<T>(values: string | string[], enumObj: T): T[
     return result;
 }
 
+// return true if the passed value is a member of the given enum type (case-sensitive)
+export function isEnumValue<T>(value: string, enumObj: T): boolean {
+    return Object.values(enumObj).indexOf(value) >= 0;
+}
+
 // return true if the card zone matches one of the allowed zone filters
 export const cardZoneMatches = (cardZone: ZoneName, zoneFilter: ZoneFilter | ZoneFilter[]) => {
     if (!Array.isArray(zoneFilter)) {

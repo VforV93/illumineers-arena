@@ -1,3 +1,4 @@
+import type { GamePipeline } from '../GamePipeline';
 import type { Card } from '../card/Card';
 // import type { Player } from '../Player';
 import type { IStatefulPromptResults } from './PromptInterfaces';
@@ -8,7 +9,7 @@ export interface IStep {
     onPerCardMenuCommand(player: any, arg: string, cardUuid: string, uuid: string, method: string): boolean;  // : Player
     onStatefulPromptResults(player: any, results: IStatefulPromptResults, uuid: string): boolean;  // : Player
     getDebugInfo(): string;
-    pipeline?: any;  // : GamePipeline
+    pipeline?: GamePipeline;
     queueStep?(step: IStep): void;
     cancelStep?(): void;
     isComplete?(): boolean;

@@ -46,8 +46,7 @@ export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjec
         this.state = {};
         // All state defaults *must* happen before registration, so we can't rely on the derived constructor to set the defaults as register will already be called.
         this.setupDefaultState();
-        console.log('this.game.gameObjectManager.register(this); is missing');
-        // this.game.gameObjectManager.register(this);
+        this.game.gameObjectManager.register(this);
     }
 
     /** A overridable method so a child can set defaults for it's state. Always ensure to call super.onSetupGameState() as the first line if you do override this.  */
@@ -92,8 +91,6 @@ export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjec
 
     /** Shortcut to get the Game Object from a Ref */
     public getObject<T extends GameObjectBase>(ref: GameObjectRef<T>): T {
-        console.log('this.game.gameObjectManager.get(ref); is missing');
-        // return this.game.gameObjectManager.get(ref);
-        return null;
+        return this.game.gameObjectManager.get(ref);
     }
 }

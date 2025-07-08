@@ -22,6 +22,11 @@ export enum DeckZoneDestination {
     DeckBottom = 'deckBottom'
 }
 
+export enum SnapshotType {
+    Player = 'player',
+    Turn = 'turn'
+}
+
 export enum PlayType {
     PlayFromHand = 'playFromHand',
     PlayFromOutOfPlay = 'playFromOutOfPlay',  // TODO: Should add a PlayFromDiscard?

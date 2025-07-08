@@ -1,10 +1,17 @@
+const { Player } = require('./Player.js');
 const EventEmitter = require('events');
 const Contract = require('./utils/Contract.js');
 const { AbilityContext } = require('./ability/AbilityContext.js');
 const { EventWindow } = require('./event/EventWindow.js');
+const { GameStateManager } = require('./GameStateManager.js');
 
 class Game extends EventEmitter {
     #debug;
+
+
+    get roundNumber() {
+        return this.state.roundNumber;
+    }
 
     get allCards() {
         // return this.state.allCards.map((x) => this.getCard(x));
@@ -17,6 +24,9 @@ class Game extends EventEmitter {
 
     constructor(details, options) {
         super();
+        this.playersAndSpectators = {};
+
+        this.gameObjectManager = new GameStateManager(this);
 
         /** @type { EventWindow } */
         this.currentEventWindow = null;
@@ -34,6 +44,24 @@ class Game extends EventEmitter {
     }
 
     /**
+     * Checks if a player is a spectator
+     * param {Player | Spectator} player  TODO: fix this
+     * @returns {player is Spectator}
+     */
+    isSpectator(player) {
+        return false;  // player.constructor === Spectator;
+    }
+
+    /**
+     * Checks if a player is a player
+     * param {Player | Spectator} player  TODO: fix this
+     * @returns {player is Player}
+     */
+    isPlayer(player) {
+        return !this.isSpectator(player);
+    }
+
+    /**
      * Reports error from the game engine back to the router
      * @param {Error} e
      */
@@ -43,6 +71,27 @@ class Game extends EventEmitter {
 
     getActivePlayer() {
         return null;  // this.currentPhase === PhaseName.Action ? this.actionPhaseActivePlayer : this.initiativePlayer;
+    }
+
+    /**
+     * Get all players (not spectators) in the game
+     * @returns {Player[]}
+     */
+    getPlayers() {
+        return Object.values(this.playersAndSpectators).filter((player) => this.isPlayer(player));
+    }
+
+    /**
+     * Gets a player other than the one passed (usually their opponent)
+     * @param {Player} player
+     * @returns {Player}
+     */
+    getOtherPlayer(player) {
+        var otherPlayer = this.getPlayers().find((p) => {
+            return p.name !== player.name;
+        });
+
+        return otherPlayer;
     }
 
     /**

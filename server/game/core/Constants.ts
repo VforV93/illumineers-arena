@@ -172,7 +172,6 @@ export enum KeywordName {
 }
 
 export enum Subtype {
-    Action = 'action',
     Alien = 'alien',
     Ally = 'ally',
     Broom = 'broom',
@@ -202,7 +201,6 @@ export enum Subtype {
     Racer = 'racer',
     Robot = 'robot',
     Seven_Dwarfs = 'seven_dwarfs',
-    Song = 'song',
     Sorcerer = 'sorcerer',
     Storyborn = 'storyborn',
     Tigger = 'tigger',

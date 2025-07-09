@@ -1,8 +1,13 @@
 import type { AbilityContext } from './core/ability/AbilityContext';
 import type { Card } from './core/card/Card';
+import type { RelativePlayer, RelativePlayerFilter } from './core/Constants';
+import { type CardTypeFilter, type EventName } from './core/Constants';
 import type { Duration, KeywordName, ZoneFilter } from './core/Constants';
-import { type EventName } from './core/Constants';
-import type { DelayedEffectType } from './core/gameSystems/DelayedEffectSystem';
+import type Game from './core/Game';
+import type { DelayedEffectType } from './gameSystems/DelayedEffectSystem';
+import type { Player } from './core/Player';
+import type { OngoingCardEffect } from './core/ongoingEffect/OngoingCardEffect';
+import type { OngoingPlayerEffect } from './core/ongoingEffect/OngoingPlayerEffect';
 
 // ********************************************** EXPORTED TYPES **********************************************
 export interface IOngoingEffectProps<TTarget> {
@@ -37,6 +42,48 @@ export type WhenType<TSource extends Card = Card> = {
 //   IActionAbilityPropsWithType<TSource> |
 //   IConstantAbilityPropsWithType<TSource> |
 //   IReplacementEffectAbilityPropsWithType<TSource>;
+
+/** Interface definition for addConstantAbility */
+export interface IConstantAbilityProps<TSource extends Card = Card> {
+    title: string;
+    sourceZoneFilter?: ZoneFilter | ZoneFilter[];
+
+    /** A handler to enable or disable the ability's effects depending on game context */
+    condition?: (context: AbilityContext<TSource>) => boolean;
+
+    /** A handler to determine if a specific card is impacted by the ability effect */
+    matchTarget?: (card: Card, context?: AbilityContext<TSource>) => boolean;
+    targetController?: RelativePlayerFilter;
+    targetZoneFilter?: ZoneFilter;
+    targetCardTypeFilter?: CardTypeFilter | CardTypeFilter[];
+    cardName?: string;
+    uuid?: string;
+    ongoingEffect: IOngoingEffectGenerator | IOngoingEffectGenerator[];
+    createCopies?: boolean;
+    abilityIdentifier?: string;
+}
+
+export interface IOngoingPlayerEffectProps extends IOngoingEffectProps<Player> {
+    targetController?: RelativePlayerFilter;
+}
+
+export interface IOngoingCardEffectProps extends IOngoingEffectProps<Card> {
+    targetController?: RelativePlayer;
+}
+
+export type IOngoingCardOrPlayerEffectProps<TTarget extends Card | Player> = TTarget extends Card ? IOngoingCardEffectProps : IOngoingPlayerEffectProps;
+export type IOngoingCardOrPlayerEffect<TTarget extends Card | Player> = TTarget extends Card ? OngoingCardEffect : OngoingPlayerEffect;
+
+export type IOngoingCardOrPlayerEffectGenerator<TTarget extends Card | Player> = (game: Game, source: Card, props: IOngoingCardOrPlayerEffectProps<TTarget>) => IOngoingCardOrPlayerEffect<TTarget>;
+export type IOngoingCardEffectGenerator = IOngoingCardOrPlayerEffectGenerator<Card>;
+export type IOngoingPlayerEffectGenerator = IOngoingCardOrPlayerEffectGenerator<Player>;
+export type IOngoingEffectGenerator = IOngoingCardEffectGenerator | IOngoingPlayerEffectGenerator;
+
+export type IOngoingEffectFactory<TTarget> = IOngoingEffectProps<TTarget> & {
+    ongoingEffect: any; // IOngoingEffectGenerator | IOngoingEffectGenerator[]
+};
+
+// ********************************************** INTERNAL TYPES **********************************************
 
 interface IKeywordPropertiesBase {
     keyword: KeywordName;

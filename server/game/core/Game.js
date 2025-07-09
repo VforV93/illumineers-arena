@@ -2,8 +2,11 @@ const { Player } = require('./Player.js');
 const EventEmitter = require('events');
 const Contract = require('./utils/Contract.js');
 const { AbilityContext } = require('./ability/AbilityContext.js');
-const { EventWindow } = require('./event/EventWindow.js');
+const { EventWindow, TriggerHandlingMode } = require('./event/EventWindow.js');
 const { GameStateManager } = require('./GameStateManager.js');
+const { OngoingEffectEngine } = require('./ongoingEffect/OngoingEffectEngine.js');
+const { GamePipeline } = require('./GamePipeline.js');
+const { Card } = require('./card/Card.js');
 
 class Game extends EventEmitter {
     #debug;
@@ -24,6 +27,11 @@ class Game extends EventEmitter {
 
     constructor(details, options) {
         super();
+
+        this.ongoingEffectEngine = new OngoingEffectEngine(this);
+
+        this.pipeline = new GamePipeline();
+
         this.playersAndSpectators = {};
 
         this.gameObjectManager = new GameStateManager(this);
@@ -40,7 +48,20 @@ class Game extends EventEmitter {
             allCards: []
         };
 
+        this.playZone = null;  // new PlayZone(this, ZoneName.Play); TODO: to be implemented
+
         this.router = options.router;
+    }
+
+    /**
+     * Adds a message to the in-game chat e.g 'Robin draws 1 card'
+     * @param {String} message to display (can include {i} references to args)
+     * @param {Array} args to match the references in @string
+     */
+    addMessage() {
+        // @ ts-expect-error  TODO: re introduce this once gameChat is here
+        // this.gameChat.addMessage(...arguments);
+        console.log(...arguments);
     }
 
     /**
@@ -95,6 +116,41 @@ class Game extends EventEmitter {
     }
 
     /**
+     * Adds a step to the pipeline queue
+     * @template {import('./gameSteps/IStep.js').IStep} TStep
+     * @param {TStep} step
+     * @returns {TStep}
+     */
+    queueStep(step) {
+        this.pipeline.queueStep(step);
+        return step;
+    }
+
+    /**
+     * Creates an EventWindow which will open windows for each kind of triggered
+     * ability which can respond any passed events, and execute their handlers.
+     * @param events
+     * @param {TriggerHandlingMode} triggerHandlingMode
+     * @returns {EventWindow}
+     */
+    openEventWindow(events, triggerHandlingMode = TriggerHandlingMode.PassesTriggersToParentWindow) {
+        if (!Array.isArray(events)) {
+            events = [events];
+        }
+        return this.queueStep(new EventWindow(this, events, triggerHandlingMode));
+    }
+
+    /**
+     * Returns all cards which matching the passed predicated function from either players arenas
+     * @param {(card: Card) => boolean} predicate - card => Boolean
+     * @returns {Array} Array of DrawCard objects
+     */
+    findAnyCardsInPlay(predicate = () => true) {
+        // return this.allArenas.getCards({ condition: predicate });  we don;t have many arenas
+        return this.playZone.getCards({ condition: predicate });
+    }
+
+    /**
      * Prompts a player with a multiple choice menu
      * param {Player} player  TODO fix here
      * @param {Object} properties - see handlermenuprompt.js
@@ -132,6 +188,14 @@ class Game extends EventEmitter {
         // this.queueStep(resolver);
         throw new Error('resolveAbility: to be implemented');
         return resolver;
+    }
+
+    /**
+     * @param {Player} player
+     * @returns {AbilityContext}
+     */
+    getFrameworkContext(player = null) {
+        return new AbilityContext({ game: this, player: player });
     }
 
     resolveGameState(hasChanged = false, events = []) {

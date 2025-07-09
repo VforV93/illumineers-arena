@@ -1,6 +1,6 @@
 import type { CardTypeFilter } from '../Constants';
-import { CardType } from '../Constants';
-import { WildcardCardType, WildcardZoneName, type ZoneFilter, type ZoneName } from '../Constants';
+import { CardType, RelativePlayer } from '../Constants';
+import { WildcardCardType, WildcardZoneName, ZoneName, type ZoneFilter } from '../Constants';
 import * as Helpers from './Helpers';
 
 /**
@@ -31,6 +31,19 @@ export function isEnumValue<T>(value: string, enumObj: T): boolean {
     return Object.values(enumObj).indexOf(value) >= 0;
 }
 
+export const isHiddenFromOpponent = (zone: ZoneFilter, zoneController: RelativePlayer) => {
+    switch (zone) {
+        case ZoneName.Hand:
+        case ZoneName.Inkwell:
+            // TODO: switching this to be 'zoneController === RelativePlayer.Self' breaks a lot of tests for some reason
+            return zoneController !== RelativePlayer.Opponent;
+        case ZoneName.Deck:
+            return true;
+        default:
+            return false;
+    }
+};
+
 // return true if the card zone matches one of the allowed zone filters
 export const cardZoneMatches = (cardZone: ZoneName, zoneFilter: ZoneFilter | ZoneFilter[]) => {
     if (!Array.isArray(zoneFilter)) {
@@ -43,7 +56,7 @@ export const cardZoneMatches = (cardZone: ZoneName, zoneFilter: ZoneFilter | Zon
                 return true;
             // case WildcardZoneName.AnyArena:
             //     return isArena(cardZone);
-            // case WildcardZoneName.AnyAttackable:
+            // case WildcardZoneName.AnyAttackable:  TODO: is this ok???
             //     return isAttackableZone(cardZone);
             default:
                 return cardZone === allowedZone;

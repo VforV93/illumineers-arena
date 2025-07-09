@@ -1,9 +1,11 @@
 import type { IOngoingEffectSourceState } from '../ongoingEffect/OngoingEffectSource';
 import type { ICardDataJson } from '../../../utils/cardData/CardDataInterfaces';
-import type { CardType } from '../Constants';
+import { EffectName, type CardType } from '../Constants';
 import type { KeywordInstance } from '../ability/KeywordInstance';
 import type { Subtype } from '../Constants';
 import * as Contract from '../utils/Contract';
+import type { IConstantAbility } from '../ongoingEffect/IConstantAbility';
+import { OngoingEffectSource } from '../ongoingEffect/OngoingEffectSource';
 
 export interface ICardState extends IOngoingEffectSourceState {
     facedown: boolean;
@@ -32,7 +34,7 @@ export interface ISetId {
  * or {@link Card.canBeExhausted} to confirm that the card has the expected properties and then cast
  * to the specific card type or one of the union types in `CardTypes.js` as needed.
  */
-export class Card<T extends ICardState = ICardState> {
+export class Card<T extends ICardState = ICardState> extends OngoingEffectSource<T> {
     public static checkHasNonKeywordRulesText(cardData: ICardDataJson) {
         const rulesText = cardData.rules_text;
         if (rulesText !== null && rulesText !== '') {
@@ -65,7 +67,7 @@ export class Card<T extends ICardState = ICardState> {
     protected readonly backsidePrintedSubtype: Set<Subtype>;
 
     // protected actionAbilities: ActionAbility[] = [];
-    // protected constantAbilities: IConstantAbility[] = [];
+    protected constantAbilities: IConstantAbility[] = [];
     protected disableWhenDefeatedCheck = false;
     protected disableOnAttackCheck = false;
     protected disableWhenPlayedCheck = false;
@@ -128,10 +130,6 @@ export class Card<T extends ICardState = ICardState> {
         return this._backSideTitle;
     }
 
-    public get id() {
-        return this._id;
-    }
-
     public get controller(): any {  // : Player
         // return this.game.gameObjectManager.get(this.state.controllerRef);
         return null;
@@ -181,7 +179,7 @@ export class Card<T extends ICardState = ICardState> {
     }
 
     /** @deprecated use title instead**/
-    public get name() {
+    public override get name() {
         return this.title;
     }
 
@@ -224,6 +222,7 @@ export class Card<T extends ICardState = ICardState> {
         public readonly owner: any,
         private readonly cardData: ICardDataJson
     ) {
+        super(owner.game, cardData.name);
         this.validateCardData(cardData);
 
         const implementationId = this.getImplementationId();
@@ -238,7 +237,7 @@ export class Card<T extends ICardState = ICardState> {
         this._subtitle = cardData.subtitle === '' ? null : cardData.subtitle;
         this._title = cardData.name;
 
-        this._id = cardData.id;
+        this.id = cardData.id;
         // this.canBeUpgrade = cardData.upgradeHp != null && cardData.upgradePower != null;
         // this.printedSubtype = new Set(EnumHelpers.checkConvertToEnum(cardData.traits, Subtype));
         // this.backsidePrintedSubtype = new Set(EnumHelpers.checkConvertToEnum(cardData.backSideTraits, Subtype));
@@ -294,13 +293,13 @@ export class Card<T extends ICardState = ICardState> {
     //     return this.isBlank() ? epicActionAbilities : deduplicatedActionAbilities;
     // }
 
-    // /**
-    //  * `SWU 7.3.1`: A constant ability is always in effect while the card it is on is in play. Constant abilities
-    //  * don’t have any special text styling
-    //  */
-    // public getConstantAbilities(): IConstantAbility[] {
-    //     return this.constantAbilities;
-    // }
+    /**
+     * `SWU 7.3.1`: A constant ability is always in effect while the card it is on is in play. Constant abilities
+     * don’t have any special text styling
+     */
+    public getConstantAbilities(): IConstantAbility[] {
+        return this.constantAbilities;
+    }
 
     // /**
     //  * Any actions that a player could legally invoke with this card as the source. This includes "default"
@@ -345,8 +344,22 @@ export class Card<T extends ICardState = ICardState> {
     protected initializeStateForAbilitySetup() {
     }
 
-    public toString() {
+    public override toString() {
         return this.internalName;
+    }
+
+    // ******************************************* CARD TYPE HELPERS *******************************************
+    /**
+     * Returns true if the card is a type that can be put into play and considered "in play."
+     * The returned type set is equivalent to {@link InPlayCard}.
+     */
+    public canBeInPlay(): boolean { //  this is IInPlayCard {  TODO fix this
+        return false;
+    }
+
+    // *************************************** EFFECT HELPERS ***************************************
+    public isBlank(): boolean {
+        return this.hasOngoingEffect(EffectName.Blank);
     }
 
     // ******************************************* TMP METHODS *******************************************
@@ -368,9 +381,5 @@ export class Card<T extends ICardState = ICardState> {
 
     public refreshWhileInPlayKeywordAbilityEffects(): void {
         // TODO: implement
-    }
-
-    public canBeTargeted(context: any, selectedCards: any) {  // coming from GameObject
-        return false;
     }
 }

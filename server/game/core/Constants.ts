@@ -76,7 +76,7 @@ export enum Duration {
     UntilEndOfAttack = 'untilEndOfAttack',
     UntilEndOfTurn = 'untilEndOfTurn',
     UntilStartOfNextTurn = 'untilStartOfNextTurn',
-    WhileSourceInPlay = 'whileSourceInPlay'  // FIXME: Shouldn't be just 'WhileInPlay'
+    WhileSourceInPlay = 'whileSourceInPlay'
 }
 
 export enum Stage {

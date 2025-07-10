@@ -1,6 +1,6 @@
 import type { AbilityContext } from './core/ability/AbilityContext';
 import type { Card } from './core/card/Card';
-import type { RelativePlayer, RelativePlayerFilter } from './core/Constants';
+import type { AbilityType, RelativePlayer, RelativePlayerFilter } from './core/Constants';
 import { type CardTypeFilter, type EventName } from './core/Constants';
 import type { Duration, KeywordName, ZoneFilter } from './core/Constants';
 import type Game from './core/Game';
@@ -8,6 +8,11 @@ import type { DelayedEffectType } from './gameSystems/DelayedEffectSystem';
 import type { Player } from './core/Player';
 import type { OngoingCardEffect } from './core/ongoingEffect/OngoingCardEffect';
 import type { OngoingPlayerEffect } from './core/ongoingEffect/OngoingPlayerEffect';
+import type { DeckZone } from './core/zone/DeckZone';
+import type { HandZone } from './core/zone/HandZone';
+import type { InkwellZone } from './core/zone/InkwellZone';
+import type { PlayZone } from './core/zone/PlayZone';
+import type { DiscardZone } from './core/zone/DiscardZone';
 
 // ********************************************** EXPORTED TYPES **********************************************
 export interface IOngoingEffectProps<TTarget> {
@@ -146,6 +151,12 @@ export type IKeywordProperties =
   | IVanishKeywordProperties
   | IWardKeywordProperties;
 
+export type Zone =
+  | DeckZone
+  | DiscardZone
+  | HandZone
+  | InkwellZone
+  | PlayZone;
 
 /** List of keywords that don't have any additional parameters */
 export type NonParameterKeywordName =

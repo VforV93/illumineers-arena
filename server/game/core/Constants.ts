@@ -27,6 +27,13 @@ export enum SnapshotType {
     Turn = 'turn'
 }
 
+/**
+ * Helper type used when a passed ZoneName represents a move destination.
+ * Used to account for moving to top or bottom of deck.
+ */
+export type MoveZoneDestination = Exclude<ZoneName, ZoneName.Deck> | DeckZoneDestination.DeckBottom | DeckZoneDestination.DeckTop;
+
+
 export enum PlayType {
     PlayFromHand = 'playFromHand',
     PlayFromOutOfPlay = 'playFromOutOfPlay',  // TODO: Should add a PlayFromDiscard?
@@ -58,7 +65,7 @@ export enum EffectName {
     MustAttack = 'mustAttack',
     MustBeChosen = 'mustBeChosen',
     NoMulligan = 'noMulligan',  // ??? what this is used for?
-    PrintedAttributesOverride = 'printedAttributesOverride',  // ??? what this is used for?
+    PrintedAttributesOverride = 'printedAttributesOverride',
     SetStrength = 'setStrength',
     ShowTopCard = 'showTopCard',
     SuppressEffects = 'suppressEffects',  // ??? what this is used for?

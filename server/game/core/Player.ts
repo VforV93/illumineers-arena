@@ -133,10 +133,6 @@ export class Player extends GameObject<IPlayerState> {
 
     public async prepareDecksAsync() {
         const preparedDecklist = []; // await this.decklistNames.buildCardsAsync(this, this.game.cardDataGetter);
-
-        // this.state.base = preparedDecklist.base;
-        // this.state.leader = preparedDecklist.leader;
-
         // this.deckZone.initialize(preparedDecklist.deckCards.map((x) => this.game.getCard(x)));
 
         // set up playable zones now that all relevant zones are created
@@ -193,7 +189,6 @@ export class Player extends GameObject<IPlayerState> {
                 // we don't get the deck summary here, as it is not needed in the UI
             },
             disconnected: this.disconnected,
-            hasInitiative: false, // this.hasInitiative(),
             availableResources: 0, // this.readyResourceCount,
             id: this.state.id,
             left: this.left,

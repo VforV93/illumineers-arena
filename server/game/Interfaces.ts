@@ -42,7 +42,11 @@ export type WhenType<TSource extends Card = Card> = {
 // export type IActionAbilityPropsWithGainCondition<TSource extends IUpgradeCard, TTarget extends Card> = IActionAbilityProps<TTarget> & IGainCondition<TSource>;
 // export type IReplacementEffectAbilityPropsWithGainCondition<TSource extends IUpgradeCard, TTarget extends Card> = IReplacementEffectAbilityProps<TTarget> & IGainCondition<TSource>;
 
-// export type IAbilityPropsWithType<TSource extends Card = Card> =
+export type IConstantAbilityPropsWithType<TSource extends Card = Card> = IConstantAbilityProps<TSource> & {
+    type: AbilityType.Constant;
+};
+
+export type IAbilityPropsWithType<TSource extends Card = Card> = IConstantAbilityPropsWithType<TSource>;
 //   ITriggeredAbilityPropsWithType<TSource> |
 //   IActionAbilityPropsWithType<TSource> |
 //   IConstantAbilityPropsWithType<TSource> |
@@ -94,11 +98,15 @@ interface IKeywordPropertiesBase {
     keyword: KeywordName;
 }
 
+interface INumericKeywordProperties extends IKeywordPropertiesBase {
+    amount: number;
+}
+
 interface IBodyguardKeywordProperties extends IKeywordPropertiesBase {
     keyword: KeywordName.Bodyguard;
 }
 
-interface IChallangerKeywordProperties extends IKeywordPropertiesBase {
+interface IChallangerKeywordProperties extends INumericKeywordProperties {
     keyword: KeywordName.Challanger;
 }
 
@@ -110,7 +118,7 @@ interface IRecklessKeywordProperties extends IKeywordPropertiesBase {
     keyword: KeywordName.Reckless;
 }
 
-interface IResistKeywordProperties extends IKeywordPropertiesBase {
+interface IResistKeywordProperties extends INumericKeywordProperties {
     keyword: KeywordName.Resist;
 }
 
@@ -122,7 +130,7 @@ interface IShiftKeywordProperties extends IKeywordPropertiesBase {
     keyword: KeywordName.Shift;
 }
 
-interface ISingerKeywordProperties extends IKeywordPropertiesBase {
+interface ISingerKeywordProperties extends INumericKeywordProperties {
     keyword: KeywordName.Singer;
 }
 

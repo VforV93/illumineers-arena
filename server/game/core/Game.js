@@ -1,5 +1,7 @@
-const { Player } = require('./Player.js');
 const EventEmitter = require('events');
+const seedrandom = require('seedrandom');
+
+const { Player } = require('./Player.js');
 const Contract = require('./utils/Contract.js');
 const { AbilityContext } = require('./ability/AbilityContext.js');
 const { EventWindow, TriggerHandlingMode } = require('./event/EventWindow.js');
@@ -40,13 +42,14 @@ class Game extends EventEmitter {
         this.currentEventWindow = null;
 
         this.state = {
-            initialFirstPlayer: null,
+            initialFirstPlayer: null,  // TODO: rename this to decide first player
             initiativePlayer: null,
             actionPhaseActivePlayer: null,
             roundNumber: 0,
-            isInitiativeClaimed: false,
             allCards: []
         };
+
+        this.randomGenerator = seedrandom();
 
         this.playZone = null;  // new PlayZone(this, ZoneName.Play); TODO: to be implemented
 

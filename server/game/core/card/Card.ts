@@ -1,11 +1,18 @@
 import type { IOngoingEffectSourceState } from '../ongoingEffect/OngoingEffectSource';
 import type { ICardDataJson } from '../../../utils/cardData/CardDataInterfaces';
-import { EffectName, type CardType } from '../Constants';
+import { EffectName, RelativePlayer, type CardType } from '../Constants';
 import type { KeywordInstance } from '../ability/KeywordInstance';
-import type { Subtype } from '../Constants';
+import type { KeywordName, Subtype } from '../Constants';
+import { ZoneName } from '../Constants';
 import * as Contract from '../utils/Contract';
 import type { IConstantAbility } from '../ongoingEffect/IConstantAbility';
 import { OngoingEffectSource } from '../ongoingEffect/OngoingEffectSource';
+import { getPrintedAttributesOverride } from '../ongoingEffect/effectImpl/PrintedAttributesOverride';
+import * as KeywordHelpers from '../ability/KeywordHelpers';
+import type { Zone } from '../../Interfaces';
+import type { GameObjectRef } from '../GameObjectBase';
+import * as EnumHelpers from '../utils/EnumHelpers';
+import type { IPlayableCard } from './baseClasses/PlayableCard';
 
 export interface ICardState extends IOngoingEffectSourceState {
     facedown: boolean;
@@ -15,7 +22,7 @@ export interface ICardState extends IOngoingEffectSourceState {
     id: string;  // TODO: move this
     // controllerRef: GameObjectRef<Player>;  TODO: to be implemented
 
-    // zone: GameObjectRef<Zone> | null;
+    zone: GameObjectRef<Zone> | null;
     // movedFromZone: ZoneName | null;
     nextAbilityIdx: number;
 }
@@ -63,8 +70,8 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     protected readonly hasNonKeywordAbilityText: boolean;
     protected readonly hasImplementationFile: boolean;
     protected readonly printedKeywords: KeywordInstance[];
-    protected readonly printedSubtype: Set<Subtype>;
-    protected readonly backsidePrintedSubtype: Set<Subtype>;
+    protected readonly printedSubtypes: Set<Subtype>;
+    protected readonly backsidePrintedSubtypes: Set<Subtype>;
 
     // protected actionAbilities: ActionAbility[] = [];
     protected constantAbilities: IConstantAbility[] = [];
@@ -72,9 +79,6 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     protected disableOnAttackCheck = false;
     protected disableWhenPlayedCheck = false;
     protected disableWhenPlayedUsingSmuggleCheck = false;
-
-
-    protected readonly zone = null;  // to make public get zoneName() work
 
     // protected triggeredAbilities: TriggeredAbility[] = [];
 
@@ -148,9 +152,9 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return this._internalName;
     }
 
-    // public get keywords(): KeywordInstance[] {
-    //     return this.getKeywords();
-    // }
+    public get keywords(): KeywordInstance[] {
+        return this.getKeywords();
+    }
 
     public get subtitle(): string {
         // if (this.hasOngoingEffect(EffectName.PrintedAttributesOverride)) {
@@ -187,9 +191,9 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return this.cardData.set_id;
     }
 
-    // public get traits(): Set<Subtype> {
-    //     return this.getTraits();
-    // }
+    public get subtypes(): Set<Subtype> {
+        return this.getSubtypes();
+    }
 
     public get type(): CardType {
         return this.getType();
@@ -200,13 +204,13 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return this.printedType;
     }
 
-    // public get zone(): Zone | null {
-    //     return this.state.zone ? this.game.gameObjectManager.get(this.state.zone) : null;
-    // }
+    public get zone(): Zone | null {
+        return this.state.zone ? this.game.gameObjectManager.get(this.state.zone) : null;
+    }
 
-    // protected set zone(zone: Zone | null) {
-    //     this.state.zone = zone?.getRef();
-    // }
+    protected set zone(zone: Zone | null) {
+        this.state.zone = zone?.getRef();
+    }
 
     public get zoneName(): any {  // : ZoneName
         return this.zone?.name;
@@ -357,9 +361,147 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return false;
     }
 
+    public isPlayable(): this is IPlayableCard {
+        return false;
+    }
+
+    // ******************************************* KEYWORD HELPERS *******************************************
+    public hasSomeKeyword(keywords: Set<KeywordName> | KeywordName | KeywordName[]): boolean {
+        return this.hasSome(keywords, this.keywords.map((keyword) => keyword.name));
+    }
+
+    /** Helper method for {@link Card.keywords} */
+    protected getKeywords() {
+        let keywordInstances = [...this.printedKeywords];
+        const gainKeywordEffects = this.getOngoingEffects().filter((ongoingEffect) => ongoingEffect.type === EffectName.GainKeyword);
+
+        for (const effect of gainKeywordEffects) {
+            const keywordProps = effect.getValue(this);
+
+            if (Array.isArray(keywordProps)) {
+                for (const props of keywordProps) {
+                    keywordInstances.push(KeywordHelpers.keywordFromProperties(props, this));
+                }
+            } else {
+                keywordInstances.push(KeywordHelpers.keywordFromProperties(keywordProps, this));
+            }
+        }
+
+        keywordInstances = keywordInstances.filter((instance) => !instance.isBlank);
+
+        return keywordInstances;
+    }
+
     // *************************************** EFFECT HELPERS ***************************************
     public isBlank(): boolean {
         return this.hasOngoingEffect(EffectName.Blank);
+    }
+
+    // ******************************************* TRAIT HELPERS *******************************************
+    // ******************************************* SUBTYPE HELPERS *******************************************
+    public hasSomeSubtype(subtypes: Set<Subtype> | Subtype | Subtype[]): boolean {
+        return this.hasSome(subtypes, this.subtypes);
+    }
+
+    /** Helper method for {@link Card.subtypes} */
+    private getSubtypes() {
+        const subtypes = this.getPrintedSubtypes();
+
+        for (const gainedSubtype of this.getOngoingEffectValues(EffectName.GainSubtype)) {
+            subtypes.add(gainedSubtype);
+        }
+        for (const lostSubtype of this.getOngoingEffectValues(EffectName.LoseSubtype)) {
+            subtypes.delete(lostSubtype);
+        }
+
+        return subtypes;
+    }
+
+    protected getPrintedSubtypes(): Set<Subtype> {
+        if (this.hasOngoingEffect(EffectName.PrintedAttributesOverride)) {
+            const override = getPrintedAttributesOverride('printedSubtype', this.getOngoingEffectValues(EffectName.PrintedAttributesOverride));
+            if (override != null) {
+                return new Set(override);
+            }
+        }
+
+        return new Set(this.printedSubtypes);
+    }
+
+    // ******************************************* ZONE MANAGEMENT *******************************************
+    public initializeZone(zone: Zone) {
+        Contract.assertIsNullLike(this.state.zone, `Attempting to initialize zone for card ${this.internalName} to ${zone.name} but it is already set`);
+
+        this.zone = zone;
+
+        this.initializeForStartZone();
+        this.initializeForCurrentZone(null);
+    }
+
+    protected initializeForStartZone(): void {
+        this.controller = this.owner;
+    }
+
+    /**
+     * Deals with the engine effects of entering a new zone, making sure all statuses are set with legal values.
+     * If a card should have a different status on entry (e.g., readied instead of exhausted), call this method first
+     * and then update the card state(s) as needed.
+     *
+     * Subclass methods should override this and call the super method to ensure all statuses are set correctly.
+     */
+    protected initializeForCurrentZone(prevZone?: ZoneName) {
+        this.state.hiddenForOpponent = EnumHelpers.isHiddenFromOpponent(this.zoneName, RelativePlayer.Self);
+
+        switch (this.zoneName) {
+            case ZoneName.Play:
+                this.state.facedown = false;
+                this.state.hiddenForController = false;
+                break;
+
+            case ZoneName.Inkwell:
+                this.state.facedown = true;
+                this.state.hiddenForController = false;
+                break;
+
+            case ZoneName.Deck:
+                this.state.facedown = true;
+                this.state.hiddenForController = true;
+                break;
+
+            case ZoneName.Hand:
+                this.state.facedown = false;
+                this.state.hiddenForController = false;
+                break;
+            case ZoneName.Discard:
+                this.state.facedown = false;
+                this.state.hiddenForController = false;
+                break;
+
+            default:
+                Contract.fail(`Unknown zone enum value: ${this.zoneName}`);
+        }
+    }
+
+    // ******************************************* MISC *******************************************
+    private hasSome<T>(valueOrValuesToCheck: T | Set<T> | T[], cardValues: Set<T> | T[]): boolean {
+        const valuesToCheck = this.asSetOrArray(valueOrValuesToCheck);
+        const cardValuesContains = Array.isArray(cardValues)
+            ? (value: T) => cardValues.includes(value)
+            : (value: T) => cardValues.has(value);
+
+        for (const value of valuesToCheck) {
+            if (cardValuesContains(value)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private asSetOrArray<T>(valueOrValuesToCheck: T | Set<T> | T[]): Set<T> | T[] {
+        if (!(valueOrValuesToCheck instanceof Set) && !(valueOrValuesToCheck instanceof Array)) {
+            return [valueOrValuesToCheck];
+        }
+        return valueOrValuesToCheck;
     }
 
     // ******************************************* TMP METHODS *******************************************

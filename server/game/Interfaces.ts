@@ -1,6 +1,6 @@
 import type { AbilityContext } from './core/ability/AbilityContext';
 import type { Card } from './core/card/Card';
-import type { RelativePlayer, RelativePlayerFilter } from './core/Constants';
+import type { AbilityType, RelativePlayer, RelativePlayerFilter } from './core/Constants';
 import { type CardTypeFilter, type EventName } from './core/Constants';
 import type { Duration, KeywordName, ZoneFilter } from './core/Constants';
 import type Game from './core/Game';
@@ -8,6 +8,11 @@ import type { DelayedEffectType } from './gameSystems/DelayedEffectSystem';
 import type { Player } from './core/Player';
 import type { OngoingCardEffect } from './core/ongoingEffect/OngoingCardEffect';
 import type { OngoingPlayerEffect } from './core/ongoingEffect/OngoingPlayerEffect';
+import type { DeckZone } from './core/zone/DeckZone';
+import type { HandZone } from './core/zone/HandZone';
+import type { InkwellZone } from './core/zone/InkwellZone';
+import type { PlayZone } from './core/zone/PlayZone';
+import type { DiscardZone } from './core/zone/DiscardZone';
 
 // ********************************************** EXPORTED TYPES **********************************************
 export interface IOngoingEffectProps<TTarget> {
@@ -37,7 +42,11 @@ export type WhenType<TSource extends Card = Card> = {
 // export type IActionAbilityPropsWithGainCondition<TSource extends IUpgradeCard, TTarget extends Card> = IActionAbilityProps<TTarget> & IGainCondition<TSource>;
 // export type IReplacementEffectAbilityPropsWithGainCondition<TSource extends IUpgradeCard, TTarget extends Card> = IReplacementEffectAbilityProps<TTarget> & IGainCondition<TSource>;
 
-// export type IAbilityPropsWithType<TSource extends Card = Card> =
+export type IConstantAbilityPropsWithType<TSource extends Card = Card> = IConstantAbilityProps<TSource> & {
+    type: AbilityType.Constant;
+};
+
+export type IAbilityPropsWithType<TSource extends Card = Card> = IConstantAbilityPropsWithType<TSource>;
 //   ITriggeredAbilityPropsWithType<TSource> |
 //   IActionAbilityPropsWithType<TSource> |
 //   IConstantAbilityPropsWithType<TSource> |
@@ -89,11 +98,15 @@ interface IKeywordPropertiesBase {
     keyword: KeywordName;
 }
 
+interface INumericKeywordProperties extends IKeywordPropertiesBase {
+    amount: number;
+}
+
 interface IBodyguardKeywordProperties extends IKeywordPropertiesBase {
     keyword: KeywordName.Bodyguard;
 }
 
-interface IChallangerKeywordProperties extends IKeywordPropertiesBase {
+interface IChallangerKeywordProperties extends INumericKeywordProperties {
     keyword: KeywordName.Challanger;
 }
 
@@ -105,7 +118,7 @@ interface IRecklessKeywordProperties extends IKeywordPropertiesBase {
     keyword: KeywordName.Reckless;
 }
 
-interface IResistKeywordProperties extends IKeywordPropertiesBase {
+interface IResistKeywordProperties extends INumericKeywordProperties {
     keyword: KeywordName.Resist;
 }
 
@@ -117,7 +130,7 @@ interface IShiftKeywordProperties extends IKeywordPropertiesBase {
     keyword: KeywordName.Shift;
 }
 
-interface ISingerKeywordProperties extends IKeywordPropertiesBase {
+interface ISingerKeywordProperties extends INumericKeywordProperties {
     keyword: KeywordName.Singer;
 }
 
@@ -146,6 +159,12 @@ export type IKeywordProperties =
   | IVanishKeywordProperties
   | IWardKeywordProperties;
 
+export type Zone =
+  | DeckZone
+  | DiscardZone
+  | HandZone
+  | InkwellZone
+  | PlayZone;
 
 /** List of keywords that don't have any additional parameters */
 export type NonParameterKeywordName =

@@ -1,7 +1,77 @@
 import * as Helpers from '../utils/Helpers';
-import type { KeywordNameOrProperties } from '../../Interfaces';
+import type { IKeywordProperties, KeywordNameOrProperties } from '../../Interfaces';
 import { KeywordName } from '../Constants';
+import * as Contract from '../utils/Contract';
+import type { Card } from '../card/Card';
+import { KeywordInstance, KeywordWithNumericValue } from './KeywordInstance';
+import * as EnumHelpers from '../utils/EnumHelpers';
 
+export function parseKeywords(
+    card: Card,
+    expectedKeywordsRaw: string[],
+    cardText: string,
+): KeywordInstance[] {
+    const expectedKeywords = EnumHelpers.checkConvertToEnum(expectedKeywordsRaw, KeywordName);
+
+    const keywords: KeywordInstance[] = [];
+
+    for (const keywordName of expectedKeywords) {
+        if (isNumericType[keywordName]) {
+            const keywordValueOrNull = parseNumericKeywordValueIfEnabled(keywordName, cardText, card.internalName);
+            if (keywordValueOrNull != null) {
+                keywords.push(new KeywordWithNumericValue(keywordName, card, keywordValueOrNull));
+            }
+        } else { // default case is a keyword with no params
+            if (isKeywordEnabled(keywordName, cardText, card.internalName)) {
+                keywords.push(new KeywordInstance(keywordName, card));
+            }
+        }
+    }
+
+    return keywords;
+}
+
+export function keywordFromProperties(properties: IKeywordProperties, card: Card) {
+    switch (properties.keyword) {
+        case KeywordName.Challanger:
+        case KeywordName.Resist:
+        case KeywordName.Singer:
+            return new KeywordWithNumericValue(properties.keyword, card, properties.amount);
+
+            // case KeywordName.Bounty:  // not sure which keyword should have implementation
+            //     return new BountyKeywordInstance(properties.keyword, card, properties.ability);
+
+            // case KeywordName.Coordinate:  // not sure which keyword should have implementation
+            //     return new KeywordWithAbilityDefinition(properties.keyword, card, properties.ability);
+
+        case KeywordName.Bodyguard:
+        case KeywordName.Evasive:
+        case KeywordName.Reckless:
+        case KeywordName.Rush:
+        case KeywordName.Shift:
+        case KeywordName.Support:
+        case KeywordName.Vanish:
+        case KeywordName.Ward:
+            return new KeywordInstance(properties.keyword, card);
+
+        default:
+            throw new Error(`Keyword '${(properties as any).keyword}' is not implemented yet`);
+    }
+}
+
+export const isNumericType: Record<KeywordName, boolean> = {
+    [KeywordName.Bodyguard]: false,
+    [KeywordName.Challanger]: true,
+    [KeywordName.Evasive]: false,
+    [KeywordName.Reckless]: false,
+    [KeywordName.Resist]: true,
+    [KeywordName.Rush]: false,
+    [KeywordName.Shift]: false,
+    [KeywordName.Singer]: true,
+    [KeywordName.Support]: false,
+    [KeywordName.Vanish]: false,
+    [KeywordName.Ward]: false,
+};
 
 export const hasWhileInPlayAbility: Record<KeywordName, boolean> = {
     [KeywordName.Bodyguard]: false,
@@ -18,6 +88,90 @@ export const hasWhileInPlayAbility: Record<KeywordName, boolean> = {
     // [KeywordName.Hidden]: true, I leave this as an example in SWU, Hidden units can't be attacked the turn they are played.
     // There are no abilities that require to be refreshed during the game.
 };
+
+/**
+ * Checks if the specific keyword is "enabled" in the text, i.e., if it is on by default
+ * or is enabled as part of an ability effect.
+ *
+ * Should not be used for "numeric" keywords like raid and restore, see {@link parseNumericKeywordValueIfEnabled}.
+ *
+ * @returns null if the keyword is not enabled, or the numeric value if enabled
+ */
+function isKeywordEnabled(keyword: KeywordName, cardText: string, cardName: string): boolean {
+    const regex = getRegexForKeyword(keyword);
+    const matchIter = cardText.matchAll(regex);
+
+    const match = matchIter.next();
+    if (match.done) {
+        return false;
+    }
+
+    if (matchIter.next().done !== true) {
+        throw new Error(`Expected to match at most one instance of enabled keyword ${keyword} in card ${cardName}, but found multiple`);
+    }
+
+    return true;
+}
+
+/**
+ * Checks if the specific keyword is "enabled" in the text, i.e., if it is on by default
+ * or is enabled as part of an ability effect. Only checks for "numeric" keywords, meaning
+ * keywords that have a numberic value like "Challanger 2" or "Resist 1".
+ *
+ * @returns null if the keyword is not enabled, or the numeric value if enabled
+ */
+function parseNumericKeywordValueIfEnabled(keyword: KeywordName, cardText: string, cardName: string): number | null {
+    Contract.assertTrue([KeywordName.Challanger, KeywordName.Resist, KeywordName.Singer, KeywordName.Support].includes(keyword));
+
+    const regex = getRegexForKeyword(keyword);
+    const matchIter = cardText.matchAll(regex);
+
+    const match = matchIter.next();
+    if (match.done) {
+        return null;
+    }
+
+    if (matchIter.next().done !== true) {
+        throw new Error(`Expected to match at most one instance of enabled keyword ${keyword} in card ${cardName}, but found multiple`);
+    }
+
+    // regex capture group will be numeric keyword value
+    return Number(match.value[1]);
+}
+
+function getRegexForKeyword(keyword: KeywordName) {
+    // these regexes check that the keyword is starting on its own line, indicating that it's not part of an ability text.
+    // For numeric keywords, the regex also grabs the numeric value after the keyword as a capture group.
+    // For Smuggle, this also captures the aspects that are part of the Smuggle cost.
+    // Does not capture any ability text for Bounty or Coordinate since that must provided explicitly in the card implementation.
+
+    switch (keyword) {
+        case KeywordName.Bodyguard:
+            return /(?:^|\s)Bodyguard(?=\s*\()/g;
+        case KeywordName.Challanger:
+            return /(?:^|\s)Challanger\s*\+\s*(\d+) (?=\s*\()/g;
+        case KeywordName.Evasive:
+            return /(?:^|\s)Evasive(?=\s*\()/g;
+        case KeywordName.Reckless:
+            return /(?:^|\s)Reckless(?=\s*\()/g;
+        case KeywordName.Resist:
+            return /(?:^|\s)Resist\s*\+\s*(\d+) (?=\s*\()/g;
+        case KeywordName.Rush:
+            return /(?:^|\s)Rush(?=\s*\()/g;
+        case KeywordName.Shift:
+            return /(?:^|\s)Shift(?=\s*\()/g;
+        case KeywordName.Singer:
+            return /(?:^|\s)Singer\s*\+\s*(\d+) (?=\s*\()/g;
+        case KeywordName.Support:
+            return /(?:^|\s)Support(?=\s*\()/g;
+        case KeywordName.Vanish:
+            return /(?:^|\s)Vanish(?=\s*\()/g;
+        case KeywordName.Ward:
+            return /(?:^|\s)Ward(?=\s*\()/g;
+        default:
+            throw new Error(`Keyword '${keyword}' is not implemented yet`);
+    }
+}
 
 export function keywordDescription(keyword: KeywordNameOrProperties): string {
     if (typeof keyword === 'string') {

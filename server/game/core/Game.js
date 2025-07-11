@@ -171,6 +171,28 @@ class Game extends EventEmitter {
     }
 
     /**
+     * Prompts a player with a menu for selecting a string from a list of options
+     * @param {Player} player
+     * param {import('./gameSteps/prompts/DropdownListPrompt.js').IDropdownListPromptProperties} properties
+     */
+    promptWithDropdownListMenu(player, properties) {
+        Contract.assertNotNullLike(player);
+
+        this.queueStep(null);  // new DropdownListPrompt(this, player, properties)  TODO: put this back once DropdownListPrompt is implemented
+    }
+
+    /**
+     * Prompts a player to click a card
+     * @param {Player} player
+     * @param {import('./gameSteps/PromptInterfaces.js').ISelectCardPromptProperties} properties - see selectcardprompt.js
+     */
+    promptForSelect(player, properties) {
+        Contract.assertNotNullLike(player);
+
+        this.queueStep(null);  //  new SelectCardPrompt(this, player, properties)  TODO: put this back once SelectCardPrompt is implemented
+    }
+
+    /**
      * Creates a step which calls a handler function
      * @param {() => void} handler - () => void
      * @param {string} stepName

@@ -1,5 +1,8 @@
 import type seedrandom from 'seedrandom';
 import * as Contract from './Contract';
+import type { CardTypeFilter } from '../Constants';
+import { CardType, ZoneName } from '../Constants';
+import * as EnumHelpers from './EnumHelpers';
 
 /* Randomize array in-place using Durstenfeld shuffle algorithm */
 export function shuffleArray<T>(array: T[], randomGenerator: seedrandom): void {
@@ -50,4 +53,41 @@ export function shuffle<T>(array: T[], randomGenerator: seedrandom): T[] {
         [shuffleArray[i], shuffleArray[j]] = [shuffleArray[j], shuffleArray[i]];
     }
     return shuffleArray;
+}
+
+
+export function defaultLegalZonesForCardTypeFilter(cardTypeFilter: CardTypeFilter) {
+    const cardTypes = EnumHelpers.getCardTypesForFilter(cardTypeFilter);
+
+    const zones = new Set<ZoneName>();
+
+    cardTypes.forEach((cardType) => {
+        const legalZones = defaultLegalZonesForCardType(cardType);
+        legalZones.forEach((zone) => zones.add(zone));
+    });
+
+    return Array.from(zones);
+}
+
+export function defaultLegalZonesForCardType(cardType: CardType) {
+    const drawCardZones = [
+        ZoneName.Hand,
+        ZoneName.Deck,
+        ZoneName.Discard,
+        ZoneName.Inkwell,
+        ZoneName.Play,
+    ];
+
+    switch (cardType) {
+        case CardType.Character:
+        case CardType.Item:
+        case CardType.Location:
+            return [ZoneName.Play];
+        case CardType.Action:
+        case CardType.Song:
+            return drawCardZones;
+        default:
+            Contract.fail(`Unknown card type: ${cardType}`);
+            return null;
+    }
 }

@@ -1,6 +1,7 @@
 import type { CardTypeFilter } from '../Constants';
 import { CardType, RelativePlayer } from '../Constants';
 import { WildcardCardType, WildcardZoneName, ZoneName, type ZoneFilter } from '../Constants';
+import type { Player } from '../Player';
 import * as Helpers from './Helpers';
 
 /**
@@ -104,3 +105,21 @@ export const isAction = (cardType: CardTypeFilter) => {
     }
 };
 
+export const asRelativePlayer = (player: Player, otherPlayer: Player): RelativePlayer => {
+    return player === otherPlayer ? RelativePlayer.Self : RelativePlayer.Opponent;
+};
+
+export const getCardTypesForFilter = (cardTypeFilter: CardTypeFilter): CardType[] => {
+    switch (cardTypeFilter) {
+        case WildcardCardType.Any:
+            return [CardType.Character, CardType.Item, CardType.Location, CardType.Action, CardType.Song];
+        case WildcardCardType.ActionNoSong:
+            return [CardType.Action];
+        case WildcardCardType.NonCharacter:
+            return [CardType.Action, CardType.Item, CardType.Location, CardType.Song];
+        case WildcardCardType.Playable:
+            return [CardType.Action, CardType.Character, CardType.Item, CardType.Location, CardType.Song];
+        default:
+            return [cardTypeFilter];
+    }
+};

@@ -3,7 +3,12 @@ import type { Card } from './core/card/Card';
 import type { CardTypeFilter, GameStateChangeRequired, RelativePlayer, RelativePlayerFilter, TargetMode, ZoneFilter } from './core/Constants';
 
 // ********************************************** EXPORTED TYPES **********************************************
-export type ICardTargetResolver<TContext extends AbilityContext> = ICardExactlyUpToTargetResolver<TContext>;
+export type ICardTargetResolver<TContext extends AbilityContext> =
+  | ICardExactlyUpToTargetResolver<TContext>
+  | ICardExactlyUpToVariableTargetResolver<TContext>
+  | ICardBetweenVariableTargetResolver<TContext>
+  | ICardMaxStatTargetResolver<TContext>
+  | ICardSingleUnlimitedTargetResolver<TContext>;
 
 export type IActionTargetResolver<TContext extends AbilityContext = AbilityContext> = ICardTargetResolver<TContext>;
 
@@ -12,18 +17,18 @@ export type IActionTargetsResolverInner<TContext extends AbilityContext = Abilit
 
 export type IActionTargetsResolver<TContext extends AbilityContext = AbilityContext> = Record<string, IActionTargetsResolverInner<TContext>>;
 
-export interface ITargetResolverBase<TContext extends AbilityContext> {
-    activePromptTitle?: ((context: TContext) => string) | string;
-    waitingPromptTitle?: string;
-    appendToDefaultTitle?: string;
+export interface ISelectTargetResolver<TContext extends AbilityContext> extends ITargetResolverBase<TContext> {
+    mode: TargetMode.Select;
+    choices: IChoicesInterface | ((context: TContext) => IChoicesInterface);
+    condition?: (context: TContext) => boolean;
+    checkTarget?: boolean;
+    showUnresolvable?: boolean;
+}
 
-    // TODO: allow this be a concrete player object as well as a RelativePlayer enum
-    /** Selects which player is choosing the target (defaults to the player controlling the source card) */
-    choosingPlayer?: ((context: TContext) => RelativePlayer) | RelativePlayer;
-    hideIfNoLegalTargets?: boolean;
-    immediateEffect?: any;  // : GameSystem<TContext>;
-    dependsOn?: string;
-    mustChangeGameState?: GameStateChangeRequired;
+export interface IDropdownListTargetResolver<TContext extends AbilityContext> extends ITargetResolverBase<TContext> {
+    mode: TargetMode.DropdownList;
+    options: string[] | ((context: TContext) => string[]);
+    condition?: (context: AbilityContext) => boolean;
 }
 
 export interface ITargetResolverBase<TContext extends AbilityContext> {
@@ -39,6 +44,14 @@ export interface ITargetResolverBase<TContext extends AbilityContext> {
     dependsOn?: string;
     mustChangeGameState?: GameStateChangeRequired;
 }
+
+export interface IPlayerTargetResolver<TContext extends AbilityContext> extends ITargetResolverBase<TContext> {
+    mode: TargetMode.Player | TargetMode.MultiplePlayers;
+    effectChoices?: (relativePlayer: RelativePlayer, context: TContext) => string;
+    immediateEffect?: any;  // PlayerTargetSystem<TContext> | AggregateSystem<TContext>;
+}
+
+export type IChoicesInterface<TContext extends AbilityContext = AbilityContext> = Record<string, ((context: TContext) => boolean) | any>;  // : GameSystem<TContext>
 
 // ********************************************** INTERNAL TYPES **********************************************
 interface ICardTargetResolverBase<TContext extends AbilityContext> extends ITargetResolverBase<TContext> {
@@ -54,5 +67,34 @@ interface ICardExactlyUpToTargetResolver<TContext extends AbilityContext> extend
     mode: TargetMode.Exactly | TargetMode.UpTo;
     canChooseNoCards?: boolean;
     numCards: number;
+    multiSelectCardCondition?: (card: Card, selectedCards: Card[], context?: TContext) => boolean;
+}
+
+interface ICardExactlyUpToVariableTargetResolver<TContext extends AbilityContext> extends ICardTargetResolverBase<TContext> {
+    mode: TargetMode.ExactlyVariable | TargetMode.UpToVariable;
+    numCardsFunc: (context: TContext) => number;
+    canChooseNoCards?: boolean;
+    multiSelectCardCondition?: (card: Card, selectedCards: Card[], context?: TContext) => boolean;
+}
+
+interface ICardBetweenVariableTargetResolver<TContext extends AbilityContext> extends ICardTargetResolverBase<TContext> {
+    mode: TargetMode.BetweenVariable;
+    minNumCardsFunc: (context: TContext) => number;
+    maxNumCardsFunc: (context: TContext) => number;
+    useSingleSelectModeFunc?: (card: Card, selectedCards: Card[], context?: TContext) => boolean;
+    multiSelectCardCondition?: (card: Card, selectedCards: Card[], context?: TContext) => boolean;
+}
+
+interface ICardMaxStatTargetResolver<TContext extends AbilityContext> extends ICardTargetResolverBase<TContext> {
+    mode: TargetMode.MaxStat;
+    numCards: number;
+    cardStat: (card: Card) => number;
+    maxStat: () => number;
+    canChooseNoCards?: boolean;
+}
+
+interface ICardSingleUnlimitedTargetResolver<TContext extends AbilityContext> extends ICardTargetResolverBase<TContext> {
+    mode?: TargetMode.Single | TargetMode.Unlimited;
+    canChooseNoCards?: boolean;
     multiSelectCardCondition?: (card: Card, selectedCards: Card[], context?: TContext) => boolean;
 }

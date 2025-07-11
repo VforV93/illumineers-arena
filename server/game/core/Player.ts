@@ -3,6 +3,11 @@ import type { IGameObjectState } from './GameObject';
 import { GameObject } from './GameObject';
 import type Game from './Game';
 import type { IUser } from '../../Settings';
+import { StandardActionTimer } from './actionTimer/StandardActionTimer';
+import { PlayerTimeRemainingStatus, type IActionTimer } from './actionTimer/IActionTimer';
+import type { Card } from './card/Card';
+import { AlertType } from './Constants';
+import { NoopActionTimer } from './actionTimer/NoopActionTimer';
 
 export interface IPlayerState extends IGameObjectState {
     // handZone: GameObjectRef<HandZone>;
@@ -76,6 +81,7 @@ export class Player extends GameObject<IPlayerState> {
     }
 
     private canTakeActionsThisPhase: null;
+    public readonly actionTimer: IActionTimer;
     private limitedPlayed: number;
 
     private costAdjusters: any[];
@@ -101,6 +107,28 @@ export class Player extends GameObject<IPlayerState> {
         this.socket = null;
         this.disconnected = false;
         this.left = false;
+
+        if (useTimer) {
+            this.actionTimer = new StandardActionTimer(
+                60,
+                this,
+                this.game,
+                () => this.game.onActionTimerExpired(this),
+                (promptUuid: string, playerActionId: number) => this.checkPlayerTimeoutConditions(promptUuid, playerActionId)
+            );
+            this.actionTimer.addSpecificTimeHandler(20,
+                (updateTimerStatusHandler) => {
+                    updateTimerStatusHandler(PlayerTimeRemainingStatus.Warning);
+                    this.game.addAlert(AlertType.Warning, '{0} has 20 seconds remaining to take an action before being kicked for inactivity', this);
+                });
+            this.actionTimer.addSpecificTimeHandler(10,
+                (updateTimerStatusHandler) => {
+                    updateTimerStatusHandler(PlayerTimeRemainingStatus.Danger);
+                    this.game.addAlert(AlertType.Danger, '{0} has 10 seconds remaining to take an action before being kicked for inactivity', this);
+                });
+        } else {
+            this.actionTimer = new NoopActionTimer();
+        }
 
         this.canTakeActionsThisPhase = null;
         // this.state.handZone = new HandZone(game, this).getRef();
@@ -129,6 +157,12 @@ export class Player extends GameObject<IPlayerState> {
 
     public incrementActionId() {
         this._lastActionId++;
+    }
+
+    private checkPlayerTimeoutConditions(promptUuid: string, playerActionId: number) {
+        return this.game.currentOpenPrompt.uuid === promptUuid &&
+          playerActionId === this._lastActionId &&
+          this.game.winner == null;
     }
 
     public async prepareDecksAsync() {
@@ -164,6 +198,22 @@ export class Player extends GameObject<IPlayerState> {
 
     public getDecklist(): any { // IDeckList
         return this.state.decklist;
+    }
+
+
+    /**
+     * @param {Card[]} cards
+     */
+    public setSelectableCards(cards: Card[]) {
+        this.promptState.setSelectableCards(cards);
+    }
+
+    public setPrompt(prompt) {
+        this.promptState.setPrompt(prompt);
+    }
+
+    public cancelPrompt() {
+        this.promptState.cancelPrompt();
     }
 
     public getStateSummary(activePlayer) {

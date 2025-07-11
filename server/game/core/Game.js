@@ -9,6 +9,10 @@ const { GameStateManager } = require('./GameStateManager.js');
 const { OngoingEffectEngine } = require('./ongoingEffect/OngoingEffectEngine.js');
 const { GamePipeline } = require('./GamePipeline.js');
 const { Card } = require('./card/Card.js');
+const { AlertType } = require('./Constants.js');
+const { Spectator } = require('../../Spectator.js');
+const { GameChat } = require('./chat/GameChat.js');
+const GameOverPrompt = require('./gameSteps/prompts/GameOverPrompt.js');
 
 class Game extends EventEmitter {
     #debug;
@@ -32,14 +36,20 @@ class Game extends EventEmitter {
 
         this.ongoingEffectEngine = new OngoingEffectEngine(this);
 
+        this.gameChat = new GameChat(details.pushUpdate);
+
         this.pipeline = new GamePipeline();
 
         this.playersAndSpectators = {};
 
         this.gameObjectManager = new GameStateManager(this);
 
+        this.userTimeoutDisconnect = details.userTimeoutDisconnect;
+
         /** @type { EventWindow } */
         this.currentEventWindow = null;
+        this.currentOpenPrompt = null;
+        this.buildSafeTimeoutHandler = details.buildSafeTimeout;
 
         this.state = {
             initialFirstPlayer: null,  // TODO: rename this to decide first player
@@ -68,13 +78,25 @@ class Game extends EventEmitter {
     }
 
     /**
-     * Checks if a player is a spectator
-     * param {Player | Spectator} player  TODO: fix this
-     * @returns {player is Spectator}
-     */
+         * Checks if a player is a spectator
+         * param {Player | Spectator} player  TODO: fix this
+         * @returns {player is Spectator}
+         */
     isSpectator(player) {
         return false;  // player.constructor === Spectator;
     }
+
+    /**
+     * Build a timeout that will log an error on failure and not crash the server process
+     * @param {() => void} callback function to call when timeout hits
+     * @param {number} delayMs
+     * @param {string} errorMessage message to log on error (error details will be added automatically)
+     * @returns {NodeJS.Timeout} reference to timeout object
+     */
+    buildSafeTimeout(callback, delayMs, errorMessage) {
+        return this.buildSafeTimeoutHandler(callback, delayMs, errorMessage);
+    }
+
 
     /**
      * Checks if a player is a player
@@ -91,6 +113,16 @@ class Game extends EventEmitter {
      */
     reportError(e, severeGameMessage = false) {
         this.router.handleError(this, e, severeGameMessage);
+    }
+
+    /**
+     * Adds a message to in-game chat with a graphical icon
+     * @param {AlertType} type
+     * @param {String} message to display (can include {i} references to args)
+     * @param {Array} args to match the references in @string
+     */
+    addAlert(type, message, ...args) {
+        this.gameChat.addAlert(type, message, ...args);
     }
 
     getActivePlayer() {
@@ -153,9 +185,58 @@ class Game extends EventEmitter {
         return this.playZone.getCards({ condition: predicate });
     }
 
+    /** @param {Player} player */
+    onActionTimerExpired(player) {
+        player.opponent.actionTimer.stop();
+
+        this.userTimeoutDisconnect(player.id);
+        this.addAlert(AlertType.Danger, '{0} has been removed due to inactivity.', player);
+        return null;
+    }
+
+    /**
+     * Display message declaring victory for one player, and record stats for
+     * the game
+     * @param {Player | Player[]} winner
+     * @param {String} reason
+     */
+    endGame(winner, reason) {
+        if (this.winner) {
+            // A winner has already been determined. This means the players have chosen to continue playing after game end. Do not trigger the game end again.
+            return;
+        }
+
+        for (const player of this.getPlayers()) {
+            player.actionTimer.stop();
+        }
+
+        /**
+         * TODO we currently set the winner here as to send the winner via gameState.
+         * TODO this will likely change when we decide on how the popup will look like separately
+         * TODO from the preference popup
+         */
+        if (Array.isArray(winner)) {
+            this.winner = winner.map((w) => w.name);
+            this.addMessage('The game ends in a draw');
+        } else {
+            this.winner = [winner.name];
+            this.addMessage('{0} has won the game', winner);
+        }
+        this.finishedAt = new Date();
+        this.gameEndReason = reason;
+        // this.router.gameWon(this, reason, winner);
+        // TODO Tests failed since this.router doesn't exist for them we use an if statement to unblock.
+        // TODO maybe later on we could have a check here if the environment test?
+        if (typeof this.router.sendGameState === 'function') {
+            this.router.sendGameState(this); // call the function if it exists
+        } else {
+            this.queueStep(new GameOverPrompt(this, winner));
+        }
+    }
+
     /**
      * Prompts a player with a multiple choice menu
-     * param {Player} player  TODO fix here
+     * @param {Player} player
      * @param {Object} properties - see handlermenuprompt.js
      */
     promptWithHandlerMenu(player, properties) {
@@ -201,6 +282,7 @@ class Game extends EventEmitter {
         // this.pipeline.queueStep(new SimpleStep(this, handler, stepName));
         throw new Error('queueSimpleStep: to be implemented');
     }
+
 
     /**
      * Resolves a card ability

@@ -1,8 +1,16 @@
 import type { AbilityContext } from '../ability/AbilityContext';
-import type { Card } from '../card/Card';
+import type { Card, ISetId } from '../card/Card';
 import type { BaseCardSelector } from '../cardSelector/BaseCardSelector';
 import type { OngoingEffectSource } from '../ongoingEffect/OngoingEffectSource';
 import type { Player } from '../Player';
+
+export enum DisplayCardSelectionState {
+    Selectable = 'selectable',
+    Selected = 'selected',
+    Unselectable = 'unselectable',
+    Invalid = 'invalid',
+    ViewOnly = 'viewOnly'
+}
 
 export enum PromptType {  // TODO: clean this up
     // Initiative = 'initiative',
@@ -18,6 +26,15 @@ export interface IButton {
     arg: string;
     command?: string;
     disabled?: boolean;
+}
+
+export interface IDisplayCard {
+    cardUuid: string;
+    setId: ISetId;
+    internalName: string;
+    selectionState: DisplayCardSelectionState;
+    displayText?: string;
+    selectionOrder?: number;
 }
 
 export enum StatefulPromptType {
@@ -45,6 +62,15 @@ export interface IDistributeAmongTargetsPromptResults {
         uuid: string;
         amount: number;
     }[];
+}
+
+export interface IDistributeAmongTargetsPromptData {
+    type: DistributePromptType;
+    amount: number;
+    isIndirectDamage: boolean;
+    canDistributeLess: boolean;
+    canChooseNoTargets: boolean;
+    maxTargets?: number;
 }
 
 export interface ISelectCardPromptProperties extends IPromptPropertiesBase {

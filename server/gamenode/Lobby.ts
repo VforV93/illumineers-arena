@@ -430,7 +430,7 @@ export class Lobby {
         return true;
         // TODO: implement spectator check
         // const spectator = this.spectators.find((u) => u.id === id);
-        // return spectator.socket?.id === socketId && spectator?.state === 'disconnected';
+        // return spectator?.socket?.id === socketId && spectator?.state === 'disconnected';
     }
 
     public isFilled(): boolean {

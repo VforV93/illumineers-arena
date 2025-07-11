@@ -145,9 +145,10 @@ export enum CardType {
 
 export enum WildcardCardType {
     Any = 'any',
-    ActionNoSong = 'actionNoSong',
+    ActionNoSong = 'actionNoSong',  // Maybe can be removed and Action means, action no song by default.
+    NonCharacter = 'nonCharacter',
     /** Any card type that can be played from hand */
-    Playable = 'playable',
+    Playable = 'playable',  // All the card types can be played, maybe remove this?
 }
 
 export type CardTypeFilter = CardType | WildcardCardType;

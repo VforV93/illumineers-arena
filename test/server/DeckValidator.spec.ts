@@ -1,21 +1,21 @@
 
 const validDeck = {
     deck: [
-        { id: '1_204_TFC', count: 4, internalName: 'ariel_on human legs' },
-        { id: '2_204_TFC', count: 4, internalName: 'ariel_spectacular singer' },
-        { id: '4_204_TFC', count: 4, internalName: 'goofy_musketeer' },
-        { id: '9_204_TFC', count: 4, internalName: 'lilo_making a wish' },
-        { id: '27_204_TFC', count: 4, internalName: 'hakuna matata' },
-        { id: '33_204_TFC', count: 4, internalName: 'lantern' },
-        { id: '48_204_TFC', count: 4, internalName: 'maleficent_biding her time' },
-        { id: '49_204_TFC', count: 4, internalName: 'maleficent_sorceress' },
-        { id: '53_204_TFC', count: 4, internalName: 'pascal_rapunzel\'s companion' },
-        { id: '60_204_TFC', count: 4, internalName: 'yzma_alchemist' },
-        { id: '61_204_TFC', count: 4, internalName: 'zeus_god of lightning' },
-        { id: '62_204_TFC', count: 4, internalName: 'befuddle' },
-        { id: '64_204_TFC', count: 4, internalName: 'friends on the other side' },
-        { id: '66_204_TFC', count: 4, internalName: 'magic mirror' },
-        { id: '68_204_TFC', count: 4, internalName: 'white rabbit\'s pocket watch' }
+        { id: '1_TFC', count: 4, internalName: 'ariel_on human legs' },
+        { id: '2_TFC', count: 4, internalName: 'ariel_spectacular singer' },
+        { id: '4_TFC', count: 4, internalName: 'goofy_musketeer' },
+        { id: '9_TFC', count: 4, internalName: 'lilo_making a wish' },
+        { id: '27_TFC', count: 4, internalName: 'hakuna matata' },
+        { id: '33_TFC', count: 4, internalName: 'lantern' },
+        { id: '48_TFC', count: 4, internalName: 'maleficent_biding her time' },
+        { id: '49_TFC', count: 4, internalName: 'maleficent_sorceress' },
+        { id: '53_TFC', count: 4, internalName: 'pascal_rapunzel\'s companion' },
+        { id: '60_TFC', count: 4, internalName: 'yzma_alchemist' },
+        { id: '61_TFC', count: 4, internalName: 'zeus_god of lightning' },
+        { id: '62_TFC', count: 4, internalName: 'befuddle' },
+        { id: '64_TFC', count: 4, internalName: 'friends on the other side' },
+        { id: '66_TFC', count: 4, internalName: 'magic mirror' },
+        { id: '68_TFC', count: 4, internalName: 'white rabbit\'s pocket watch' }
     ]
 };
 
@@ -52,13 +52,13 @@ describe('DeckValidator tests', function() {
             const { context } = contextRef;
 
             const deckWithTooManyCopies = validDeck;
-            deckWithTooManyCopies.deck[0] = { id: '1_204_TFC', count: 5, internalName: 'ariel_on human legs' };
+            deckWithTooManyCopies.deck[0] = { id: '1_TFC', count: 5, internalName: 'ariel_on human legs' };
 
             const result = context.deckValidator.validateInternalDeck(deckWithTooManyCopies, context.LorcanaGameFormat.Constructed);
 
             expect(result[context.deckValidationFailureReason.TooManyCopiesOfCard]).toBeDefined();
             expect(result[context.deckValidationFailureReason.TooManyCopiesOfCard].length).toBe(1);
-            expect(result[context.deckValidationFailureReason.TooManyCopiesOfCard][0].card.id).toBe('1_204_TFC');
+            expect(result[context.deckValidationFailureReason.TooManyCopiesOfCard][0].card.id).toBe('1_TFC');
             expect(result[context.deckValidationFailureReason.TooManyCopiesOfCard][0].maxCopies).toBe(4);
             expect(result[context.deckValidationFailureReason.TooManyCopiesOfCard][0].actualCopies).toBe(5);
         });
@@ -67,20 +67,20 @@ describe('DeckValidator tests', function() {
             const { context } = contextRef;
 
             const deckNotValid = validDeck;
-            deckNotValid.deck[0] = { id: '999_204_TFC', count: 4, internalName: 'unknown_card' };
+            deckNotValid.deck[0] = { id: '999_TFC', count: 4, internalName: 'unknown_card' };
 
             const result = context.deckValidator.validateInternalDeck(deckNotValid, context.LorcanaGameFormat.Constructed);
 
             expect(result[context.deckValidationFailureReason.UnknownCardId]).toBeDefined();
             expect(result[context.deckValidationFailureReason.UnknownCardId].length).toBe(1);
-            expect(result[context.deckValidationFailureReason.UnknownCardId][0].id).toBe('999_204_TFC');
+            expect(result[context.deckValidationFailureReason.UnknownCardId][0].id).toBe('999_TFC');
         });
 
         it('should reject deck with negative card counts', function() {
             const { context } = contextRef;
 
             const deckWithNegativeCounts = validDeck;
-            deckWithNegativeCounts.deck[0] = { id: '1_204_TFC', count: -1, internalName: 'ariel_on human legs' };
+            deckWithNegativeCounts.deck[0] = { id: '1_TFC', count: -1, internalName: 'ariel_on human legs' };
 
             const result = context.deckValidator.validateInternalDeck(deckWithNegativeCounts, context.LorcanaGameFormat.Constructed);
             expect(result[context.deckValidationFailureReason.InvalidDeckData]).toBe(true);
@@ -90,7 +90,7 @@ describe('DeckValidator tests', function() {
             const { context } = contextRef;
 
             const deckWithTooManyColors = validDeck;
-            deckWithTooManyColors.deck[0] = { id: '115_204_TFC', count: 4, internalName: 'mickey mouse_brave little tailor' };  // Ruby
+            deckWithTooManyColors.deck[0] = { id: '115_TFC', count: 4, internalName: 'mickey mouse_brave little tailor' };  // Ruby
 
             const result = context.deckValidator.validateInternalDeck(deckWithTooManyColors, context.LorcanaGameFormat.Constructed);
             expect(result[context.deckValidationFailureReason.TooManyInkColors]).toBeDefined();
@@ -124,10 +124,10 @@ describe('DeckValidator tests', function() {
 
             const invalidDeck = {
                 deck: [
-                    { id: '1_204_TFC', count: 5, internalName: 'ariel_on human legs' }, // Too many copies
-                    { id: '999_204_TFC', count: 4, internalName: 'unknown_card' }, // Unknown card
-                    { id: '3_204_TFC', count: 4, internalName: 'ariel_spectacular singer' },
-                    { id: '4_204_TFC', count: 4, internalName: 'goofy_musketeer' }
+                    { id: '1_TFC', count: 5, internalName: 'ariel_on human legs' }, // Too many copies
+                    { id: '999_TFC', count: 4, internalName: 'unknown_card' }, // Unknown card
+                    { id: '3_TFC', count: 4, internalName: 'ariel_spectacular singer' },
+                    { id: '4_TFC', count: 4, internalName: 'goofy_musketeer' }
                 ]
             };
 
@@ -168,8 +168,8 @@ describe('DeckValidator tests', function() {
 
             const validDeck = {
                 deck: [
-                    { id: '1_204_TFC', count: 4, internalName: 'ariel_on human legs' },
-                    { id: '2_204_TFC', count: 4, internalName: 'ariel_spectacular singer' }
+                    { id: '1_TFC', count: 4, internalName: 'ariel_on human legs' },
+                    { id: '2_TFC', count: 4, internalName: 'ariel_spectacular singer' }
                 ]
             };
 

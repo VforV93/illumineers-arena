@@ -1,0 +1,236 @@
+// import { resourceCard } from '../../gameSystems/GameSystemLibrary';
+import type { IActionTargetResolver } from '../../TargetInterfaces';
+import type { Card } from '../card/Card';
+import type { InkColor, CardType } from '../Constants';
+import { EffectName, EventName, PhaseName, PlayType } from '../Constants';
+import type { ICost } from '../cost/ICost';
+import type { AbilityContext } from './AbilityContext';
+import { PlayerAction } from './PlayerAction';
+import { TriggerHandlingMode } from '../event/EventWindow.js';
+// import type { CostAdjuster } from '../cost/CostAdjuster';
+import * as Helpers from '../utils/Helpers';
+import * as Contract from '../utils/Contract';
+// import { PlayCardResourceCost } from '../../costs/PlayCardResourceCost';
+import { GameEvent } from '../event/GameEvent';
+// import { ExploitCostAdjuster } from '../../abilities/keyword/exploit/ExploitCostAdjuster';
+import type Game from '../Game';
+import type { Player } from '../Player';
+
+export interface IPlayCardActionPropertiesBase {
+    playType: PlayType;
+    title?: string;
+    triggerHandlingMode?: TriggerHandlingMode;
+    costAdjusters?: any | any[];  // : CostAdjuster | CostAdjuster[]
+    targetResolver?: IActionTargetResolver;
+    additionalCosts?: ICost[];
+    // exploitValue?: number;
+    canPlayFromAnyZone?: boolean;
+    attachTargetCondition?: (attachTarget: Card, context: AbilityContext) => boolean;
+}
+
+interface IStandardPlayActionProperties extends IPlayCardActionPropertiesBase {
+    playType: PlayType.PlayFromHand | PlayType.PlayFromOutOfPlay;
+}
+
+export interface IAlternatePlayActionProperties extends IPlayCardActionPropertiesBase {
+    alternatePlayActionResourceCost: number;
+    alternatePlayActionAspects: InkColor[];
+    appendAlternatePlayActionKeywordToTitle?: boolean;
+}
+
+export type IPlayCardActionProperties = IStandardPlayActionProperties;
+
+export type PlayCardContext = AbilityContext & { onPlayCardSource: any };
+
+export abstract class PlayCardAction extends PlayerAction {
+    public readonly costAdjusters: any[];  //  : CostAdjuster[]
+    // public readonly exploitValue?: number;  TODO: no exploit in Lorcana
+    public readonly playType: PlayType;
+    public readonly canPlayFromAnyZone: boolean;
+
+    protected readonly playCost: any;  //  : PlayCardResourceCost;
+
+    protected readonly createdWithProperties: IPlayCardActionProperties;
+
+    public constructor(game: Game, card: Card, properties: IPlayCardActionProperties) {
+        Contract.assertTrue(card.hasCost());
+
+        const propertiesWithDefaults = {
+            title: `Play ${card.title}`,
+            playType: PlayType.PlayFromHand,
+            triggerHandlingMode: TriggerHandlingMode.ResolvesTriggers,
+            additionalCosts: [],
+            ...properties,
+            costAdjusters: Helpers.asArray(properties.costAdjusters)
+        };
+
+        // Contract.assertFalse(   TODO: no exploit in Lorcana but sing a song cost?
+        //     Helpers.asArray(propertiesWithDefaults.costAdjusters).some(((adjuster) => adjuster && adjuster.isExploit())),
+        //     `PlayCardAction for ${card.internalName} has an exploit adjuster already included in properties`
+        // );
+
+        // if (!!properties.exploitValue) {  TODO: no exploit in Lorcana but sing a song cost?
+        //     propertiesWithDefaults = Helpers.mergeArrayProperty(
+        //         propertiesWithDefaults, 'costAdjusters', [new ExploitCostAdjuster(card.game, card, { exploitKeywordAmount: properties.exploitValue })]
+        //     );
+        // }
+
+        // let cost: number;
+        // let inkcolors: InkColor[];
+        const appendToTitle: boolean = null;
+        // if (properties.playType === PlayType.Piloting || properties.playType === PlayType.Smuggle) {   // TODO: implemented here something about Sing song card?
+        //     cost = properties.alternatePlayActionResourceCost;
+        //     inkcolors = properties.alternatePlayActionAspects;
+        //     appendToTitle = properties.appendAlternatePlayActionKeywordToTitle;
+        // } else {
+        const cost = card.cost;
+        const inkcolors = card.aspects;
+        // }
+
+        const playCost = null;  //  new PlayCardResourceCost(propertiesWithDefaults.playType, cost, inkcolors);  TODO
+
+        super(
+            game,
+            card,
+            PlayCardAction.getTitle(propertiesWithDefaults.title, propertiesWithDefaults.playType, appendToTitle),
+            propertiesWithDefaults.additionalCosts.concat(playCost),
+            propertiesWithDefaults.targetResolver,
+            propertiesWithDefaults.triggerHandlingMode
+        );
+
+        this.playType = propertiesWithDefaults.playType;
+        this.playCost = playCost;
+        this.costAdjusters = Helpers.asArray(propertiesWithDefaults.costAdjusters);
+        // this.exploitValue = properties.exploitValue;  No exploit in Lorcana
+        this.createdWithProperties = { ...properties };
+        this.canPlayFromAnyZone = !!properties.canPlayFromAnyZone;
+    }
+
+    // protected usesExploit(context: AbilityContext<ICardWithCostProperty>) {  TODO: change this to isSing?
+    //     return this.playCost.usesExploit(context);
+    // }
+
+    private static getTitle(title: string, playType: PlayType, appendToTitle: boolean = true): string {
+        const updatedTitle = title;
+
+        switch (playType) {
+            case PlayType.PlayFromHand:
+            case PlayType.PlayFromOutOfPlay:
+                break;
+            default:
+                Contract.fail(`Unknown play type: ${playType}`);
+        }
+
+        return updatedTitle;
+    }
+
+    public abstract clone(overrideProperties: Partial<IPlayCardActionProperties>): PlayCardAction;
+
+    public override meetsRequirements(context = this.createContext(), ignoredRequirements: string[] = []): string {
+        if (
+            !ignoredRequirements.includes('phase') &&
+            context.game.currentPhase !== PhaseName.Main
+        ) {
+            return 'main';  // it was phase TODO remove this comment
+        }
+        if (
+            !ignoredRequirements.includes('zone') && !this.canPlayFromAnyZone &&
+            !context.player.isCardInPlayableZone(context.source, this.playType)
+        ) {
+            return 'zone';
+        }
+        if (
+            !ignoredRequirements.includes('cannotTrigger') &&
+            !context.source.canPlay(context, this.playType)
+        ) {
+            return 'cannotTrigger';
+        }
+        // if (PlayType.Piloting === this.playType && !context.source.hasSomeKeyword(KeywordName.Piloting)) {  TODO: here something for sure about Song
+        //     return 'pilotingKeyword';
+        // }
+        // if (PlayType.Smuggle === this.playType && !context.source.hasSomeKeyword(KeywordName.Smuggle)) {
+        //     return 'smuggleKeyword';
+        // }
+        return super.meetsRequirements(context, ignoredRequirements);
+    }
+
+    public override getContextProperties(player: Player, event: any) {
+        return {
+            ...super.getContextProperties(player, event),
+            costAspects: this.card.aspects,
+            playType: this.playType,
+        };
+    }
+
+    public override isPlayCardAbility(): this is PlayCardAction {
+        return true;
+    }
+
+    public override getAdjustedCost(context) {
+        const inkCost = this.getCosts(context).find((cost) => cost.isInkCost());
+        // return inkCost ? inkCost.getAdjustedCost(context) : 0; // TODO: enable this once ResourceCost(or InkCost) is implemented
+        return 0;
+    }
+
+    public override getCosts(context) {
+        const costs = super.getCosts(context);
+        if (context.player.hasOngoingEffect(EffectName.AdditionalPlayCost)) {
+            const additionalPlayCosts = context.player
+                .getOngoingEffectValues(EffectName.AdditionalPlayCost)
+                .map((effect) => effect(context))
+                // filter out any undefined or null cost
+                .filter((cost) => cost);
+            return costs.concat(additionalPlayCosts);
+        }
+        return costs;
+    }
+
+    // protected addSmuggleEvent(events: any[], context: PlayCardContext) {  // TODO: add event from a playcardaction :/ ??? Smuggle doesn't exist in Lorcana
+    //     if (context.player.drawDeck.length === 0) {
+    //         return;
+    //     }
+
+    //     Contract.assertTrue(this.card.canBeExerted(), `${this.card.title} cannot be smuggled!`);
+
+    //     const smuggleEvent = resourceCard({
+    //         target: context.player.getTopCardOfDeck(),
+    //         readyResource: !this.card.exerted,
+    //     }).generateEvent(context);
+
+    //     events.push(smuggleEvent);
+    // }
+
+    protected generateOnPlayEvent(context: PlayCardContext, additionalProps: any = {}) {
+        const handler = () => {
+            this.logPlayCardEvent(context);
+            if (additionalProps.handler) {
+                additionalProps.handler();
+            }
+        };
+
+        return new GameEvent(EventName.OnCardPlayed, context, {
+            player: context.player,
+            card: context.source,
+            originalZone: context.source.zoneName,
+            originallyOnTopOfDeck:
+                        context.player && context.player.drawDeck && context.player.drawDeck[0] === context.source,
+            onPlayCardSource: context.onPlayCardSource,
+            playType: context.playType,
+            cardTypeWhenInPlay: this.getCardTypeWhenInPlay(context.source, context.playType),
+            costs: context.costs,
+            ...additionalProps,
+            handler
+        });
+    }
+
+    /** This is used for overriding a card's type when it hits the board, such as Pilots played as upgrades */
+    public getCardTypeWhenInPlay(card: Card, playType: PlayType): CardType {
+        return card.type;
+    }
+
+    private logPlayCardEvent(context: any): void {
+        if (context.playType === PlayType.PlayFromHand) {
+            context.game.clientUIProperties.lastPlayedCard = context.source.cardData.setId;
+        }
+    }
+}

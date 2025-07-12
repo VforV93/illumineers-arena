@@ -1,8 +1,9 @@
 import type { IOngoingEffectSourceState } from '../ongoingEffect/OngoingEffectSource';
 import type { ICardDataJson } from '../../../utils/cardData/CardDataInterfaces';
-import { EffectName, RelativePlayer, type CardType } from '../Constants';
+import { AbilityRestriction, CardType, EffectName, RelativePlayer } from '../Constants';
 import type { KeywordInstance } from '../ability/KeywordInstance';
 import type { KeywordName, Subtype } from '../Constants';
+import { InkColor } from '../Constants';
 import { ZoneName } from '../Constants';
 import * as Contract from '../utils/Contract';
 import type { IConstantAbility } from '../ongoingEffect/IConstantAbility';
@@ -12,7 +13,10 @@ import * as KeywordHelpers from '../ability/KeywordHelpers';
 import type { Zone } from '../../Interfaces';
 import type { GameObjectRef } from '../GameObjectBase';
 import * as EnumHelpers from '../utils/EnumHelpers';
-import type { IPlayableCard } from './baseClasses/PlayableCard';
+import type { ICardWithExertProperty, IPlayableCard } from './baseClasses/PlayableCard';
+import type { ICardWithCostProperty } from './propertyMixins/Cost';
+import type { AbilityContext } from '../ability/AbilityContext';
+import type { ICardWithActionAbilities } from './propertyMixins/EffectAbilityRegistration';
 
 export interface ICardState extends IOngoingEffectSourceState {
     facedown: boolean;
@@ -38,7 +42,7 @@ export interface ISetId {
  * The base class for all card types. Any shared properties among all cards will be present here.
  *
  * To access properties / methods of specific subclass types, use check methods such as {@link Card.isUnit}
- * or {@link Card.canBeExhausted} to confirm that the card has the expected properties and then cast
+ * or {@link Card.canBeExerted} to confirm that the card has the expected properties and then cast
  * to the specific card type or one of the union types in `CardTypes.js` as needed.
  */
 export class Card<T extends ICardState = ICardState> extends OngoingEffectSource<T> {
@@ -57,7 +61,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return false;
     }
 
-    // Aspect not used!
+    protected readonly _inkColors: InkColor[] = [];
     protected readonly _backSideTitle?: string;
     protected readonly _internalName: string;
     protected readonly _subtitle?: string;
@@ -115,16 +119,16 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     }
 
     // ******************************************** PROPERTY GETTERS ********************************************
-    // public get aspects(): Aspect[] {
-    //     if (this.hasOngoingEffect(EffectName.PrintedAttributesOverride)) {
-    //         const override = getPrintedAttributesOverride('aspects', this.getOngoingEffectValues(EffectName.PrintedAttributesOverride));
-    //         if (override != null) {
-    //             return override;
-    //         }
-    //     }
+    public get aspects(): InkColor[] {
+        if (this.hasOngoingEffect(EffectName.PrintedAttributesOverride)) {
+            const override = getPrintedAttributesOverride('aspects', this.getOngoingEffectValues(EffectName.PrintedAttributesOverride));
+            if (override != null) {
+                return override;
+            }
+        }
 
-    //     return this._aspects;
-    // }
+        return this._inkColors;
+    }
 
     // public get backSideAspects(): Aspect[] {
     //     return this._backSideAspects;
@@ -212,7 +216,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         this.state.zone = zone?.getRef();
     }
 
-    public get zoneName(): any {  // : ZoneName
+    public get zoneName(): ZoneName {
         return this.zone?.name;
     }
 
@@ -237,6 +241,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
         this.hasNonKeywordAbilityText = Card.checkHasNonKeywordRulesText(cardData);
 
+        this._inkColors = EnumHelpers.checkConvertToEnum(cardData.ink_colors, InkColor);
         this._internalName = cardData.internal_name;
         this._subtitle = cardData.subtitle === '' ? null : cardData.subtitle;
         this._title = cardData.name;
@@ -353,6 +358,26 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     }
 
     // ******************************************* CARD TYPE HELPERS *******************************************
+    public isAction(): boolean {  //  : this is IEventCard  Fix this
+        return this.type === CardType.Action;
+    }
+
+    public isSong(): boolean {  //  : this isISongCard  Fix this
+        return this.type === CardType.Song;
+    }
+
+    public isCharacter(): boolean {  //  : this is ICharacterCard  Fix this
+        return this.type === CardType.Character;
+    }
+
+    public isItem(): boolean {  //  : this is IItemCard  Fix this
+        return this.type === CardType.Item;
+    }
+
+    public isLocation(): boolean {  //  : this is ILocationCard  Fix this
+        return this.type === CardType.Location;
+    }
+
     /**
      * Returns true if the card is a type that can be put into play and considered "in play."
      * The returned type set is equivalent to {@link InPlayCard}.
@@ -362,6 +387,39 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     }
 
     public isPlayable(): this is IPlayableCard {
+        return false;
+    }
+
+    public hasCost(): this is ICardWithCostProperty {
+        return false;
+    }
+
+    /**
+     * Returns true if the card is a type that can legally have triggered abilities.
+     */
+    public canRegisterActionAbilities(): this is ICardWithActionAbilities {
+        return false;
+    }
+
+    /**
+     * Returns true if the card is a type that can legally have triggered abilities.
+     */
+    public canRegisterTriggeredAbilities(): boolean {  //  : this is ICardWithTriggeredAbilities  TODO: fix this
+        return false;
+    }
+
+    /**
+     * Returns true if the card is in a zone where it can legally be exerted.
+     * The returned type set is equivalent to {@link CardWithExertProperty}.
+     */
+    public canBeExerted(): this is ICardWithExertProperty {
+        return false;
+    }
+
+    /**
+     * Returns true if the card is a type that can legally have pre-enter play abilities.
+     */
+    public canRegisterPreEnterPlayAbilities(): boolean {  //  : this is ICardWithPreEnterPlayAbilities
         return false;
     }
 
@@ -395,6 +453,17 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     // *************************************** EFFECT HELPERS ***************************************
     public isBlank(): boolean {
         return this.hasOngoingEffect(EffectName.Blank);
+    }
+
+    public canTriggerAbilities(context: AbilityContext, ignoredRequirements = []): boolean {
+        return (
+            (ignoredRequirements.includes('triggeringRestrictions') ||
+              !this.hasRestriction(AbilityRestriction.TriggerAbilities, context))
+        );
+    }
+
+    public canInitiateKeywords(context: AbilityContext): boolean {
+        return !this.facedown && !this.hasRestriction(AbilityRestriction.InitiateKeywords, context);
     }
 
     // ******************************************* TRAIT HELPERS *******************************************
@@ -502,6 +571,18 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
             return [valueOrValuesToCheck];
         }
         return valueOrValuesToCheck;
+    }
+
+    // TODO: should we break this out into variants for event (Play) vs other (EnterPlay)?
+    public canPlay(context, type) {
+        return (
+            !this.hasRestriction(type, context) &&
+            !context.player.hasRestriction(type, context) &&
+            !this.hasRestriction(AbilityRestriction.Play, context) &&
+            !context.player.hasRestriction(AbilityRestriction.Play, context) &&
+            !this.hasRestriction(AbilityRestriction.EnterPlay, context) &&
+            !context.player.hasRestriction(AbilityRestriction.EnterPlay, context)
+        );
     }
 
     // ******************************************* TMP METHODS *******************************************

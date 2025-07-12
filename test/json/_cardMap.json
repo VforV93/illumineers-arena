@@ -1,6 +1,6 @@
 [
   {
-    "id": "1_204_TFC",
+    "id": "1_TFC",
     "internal_name": "ariel_on human legs",
     "name": "Ariel",
     "subtitle": "On Human Legs",
@@ -11,7 +11,7 @@
     "ink_cost": 4
   },
   {
-    "id": "2_204_TFC",
+    "id": "2_TFC",
     "internal_name": "ariel_spectacular singer",
     "name": "Ariel",
     "subtitle": "Spectacular Singer",
@@ -22,7 +22,7 @@
     "ink_cost": 3
   },
   {
-    "id": "3_204_TFC",
+    "id": "3_TFC",
     "internal_name": "cinderella_gentle and kind",
     "name": "Cinderella",
     "subtitle": "Gentle and Kind",
@@ -33,7 +33,7 @@
     "ink_cost": 4
   },
   {
-    "id": "4_204_TFC",
+    "id": "4_TFC",
     "internal_name": "goofy_musketeer",
     "name": "Goofy",
     "subtitle": "Musketeer",
@@ -44,7 +44,7 @@
     "ink_cost": 5
   },
   {
-    "id": "5_204_TFC",
+    "id": "5_TFC",
     "internal_name": "hades_king of olympus",
     "name": "Hades",
     "subtitle": "King of Olympus",
@@ -55,7 +55,7 @@
     "ink_cost": 8
   },
   {
-    "id": "6_204_TFC",
+    "id": "6_TFC",
     "internal_name": "hades_lord of the underworld",
     "name": "Hades",
     "subtitle": "Lord of the Underworld",
@@ -66,7 +66,7 @@
     "ink_cost": 4
   },
   {
-    "id": "7_204_TFC",
+    "id": "7_TFC",
     "internal_name": "heihei_boat snack",
     "name": "HeiHei",
     "subtitle": "Boat Snack",
@@ -77,7 +77,7 @@
     "ink_cost": 1
   },
   {
-    "id": "8_204_TFC",
+    "id": "8_TFC",
     "internal_name": "lefou_bumbler",
     "name": "LeFou",
     "subtitle": "Bumbler",
@@ -88,7 +88,7 @@
     "ink_cost": 2
   },
   {
-    "id": "9_204_TFC",
+    "id": "9_TFC",
     "internal_name": "lilo_making a wish",
     "name": "Lilo",
     "subtitle": "Making a Wish",
@@ -99,7 +99,7 @@
     "ink_cost": 1
   },
   {
-    "id": "10_204_TFC",
+    "id": "10_TFC",
     "internal_name": "maximus_palace horse",
     "name": "Maximus",
     "subtitle": "Palace Horse",
@@ -110,7 +110,7 @@
     "ink_cost": 5
   },
   {
-    "id": "11_204_TFC",
+    "id": "11_TFC",
     "internal_name": "maximus_relentless pursuer",
     "name": "Maximus",
     "subtitle": "Relentless Pursuer",
@@ -121,7 +121,7 @@
     "ink_cost": 3
   },
   {
-    "id": "12_204_TFC",
+    "id": "12_TFC",
     "internal_name": "mickey mouse_true friend",
     "name": "Mickey Mouse",
     "subtitle": "True Friend",
@@ -132,7 +132,7 @@
     "ink_cost": 3
   },
   {
-    "id": "13_204_TFC",
+    "id": "13_TFC",
     "internal_name": "minnie mouse_beloved princess",
     "name": "Minnie Mouse",
     "subtitle": "Beloved Princess",
@@ -143,7 +143,7 @@
     "ink_cost": 2
   },
   {
-    "id": "14_204_TFC",
+    "id": "14_TFC",
     "internal_name": "moana_of motunui",
     "name": "Moana",
     "subtitle": "Of Motunui",
@@ -154,7 +154,7 @@
     "ink_cost": 5
   },
   {
-    "id": "15_204_TFC",
+    "id": "15_TFC",
     "internal_name": "mr. smee_loyal first mate",
     "name": "Mr. Smee",
     "subtitle": "Loyal First Mate",
@@ -165,7 +165,7 @@
     "ink_cost": 3
   },
   {
-    "id": "16_204_TFC",
+    "id": "16_TFC",
     "internal_name": "prince phillip_dragonslayer",
     "name": "Prince Phillip",
     "subtitle": "Dragonslayer",
@@ -176,7 +176,7 @@
     "ink_cost": 4
   },
   {
-    "id": "17_204_TFC",
+    "id": "17_TFC",
     "internal_name": "pumbaa_friendly warthog",
     "name": "Pumbaa",
     "subtitle": "Friendly Warthog",
@@ -187,7 +187,7 @@
     "ink_cost": 4
   },
   {
-    "id": "18_204_TFC",
+    "id": "18_TFC",
     "internal_name": "rapunzel_gifted with healing",
     "name": "Rapunzel",
     "subtitle": "Gifted with Healing",
@@ -198,7 +198,7 @@
     "ink_cost": 4
   },
   {
-    "id": "19_204_TFC",
+    "id": "19_TFC",
     "internal_name": "sebastian_court composer",
     "name": "Sebastian",
     "subtitle": "Court Composer",
@@ -209,7 +209,7 @@
     "ink_cost": 2
   },
   {
-    "id": "20_204_TFC",
+    "id": "20_TFC",
     "internal_name": "simba_protective cub",
     "name": "Simba",
     "subtitle": "Protective Cub",
@@ -220,7 +220,7 @@
     "ink_cost": 2
   },
   {
-    "id": "21_204_TFC",
+    "id": "21_TFC",
     "internal_name": "stitch_carefree surfer",
     "name": "Stitch",
     "subtitle": "Carefree Surfer",
@@ -231,7 +231,7 @@
     "ink_cost": 7
   },
   {
-    "id": "22_204_TFC",
+    "id": "22_TFC",
     "internal_name": "stitch_new dog",
     "name": "Stitch",
     "subtitle": "New Dog",
@@ -242,7 +242,7 @@
     "ink_cost": 1
   },
   {
-    "id": "23_204_TFC",
+    "id": "23_TFC",
     "internal_name": "stitch_rock star",
     "name": "Stitch",
     "subtitle": "Rock Star",
@@ -253,7 +253,7 @@
     "ink_cost": 6
   },
   {
-    "id": "24_204_TFC",
+    "id": "24_TFC",
     "internal_name": "timon_grub rustler",
     "name": "Timon",
     "subtitle": "Grub Rustler",
@@ -264,7 +264,7 @@
     "ink_cost": 1
   },
   {
-    "id": "25_204_TFC",
+    "id": "25_TFC",
     "internal_name": "be our guest",
     "name": "Be Our Guest",
     "subtitle": "",
@@ -275,7 +275,7 @@
     "ink_cost": 2
   },
   {
-    "id": "26_204_TFC",
+    "id": "26_TFC",
     "internal_name": "control your temper!",
     "name": "Control Your Temper!",
     "subtitle": "",
@@ -286,7 +286,7 @@
     "ink_cost": 1
   },
   {
-    "id": "27_204_TFC",
+    "id": "27_TFC",
     "internal_name": "hakuna matata",
     "name": "Hakuna Matata",
     "subtitle": "",
@@ -297,7 +297,7 @@
     "ink_cost": 4
   },
   {
-    "id": "28_204_TFC",
+    "id": "28_TFC",
     "internal_name": "healing glow",
     "name": "Healing Glow",
     "subtitle": "",
@@ -308,7 +308,7 @@
     "ink_cost": 1
   },
   {
-    "id": "29_204_TFC",
+    "id": "29_TFC",
     "internal_name": "just in time",
     "name": "Just in Time",
     "subtitle": "",
@@ -319,7 +319,7 @@
     "ink_cost": 3
   },
   {
-    "id": "30_204_TFC",
+    "id": "30_TFC",
     "internal_name": "part of your world",
     "name": "Part of Your World",
     "subtitle": "",
@@ -330,7 +330,7 @@
     "ink_cost": 3
   },
   {
-    "id": "31_204_TFC",
+    "id": "31_TFC",
     "internal_name": "you have forgotten me",
     "name": "You Have Forgotten Me",
     "subtitle": "",
@@ -341,7 +341,7 @@
     "ink_cost": 4
   },
   {
-    "id": "32_204_TFC",
+    "id": "32_TFC",
     "internal_name": "dinglehopper",
     "name": "Dinglehopper",
     "subtitle": "",
@@ -352,7 +352,7 @@
     "ink_cost": 1
   },
   {
-    "id": "33_204_TFC",
+    "id": "33_TFC",
     "internal_name": "lantern",
     "name": "Lantern",
     "subtitle": "",
@@ -363,7 +363,7 @@
     "ink_cost": 2
   },
   {
-    "id": "34_204_TFC",
+    "id": "34_TFC",
     "internal_name": "ursula's shell necklace",
     "name": "Ursula's Shell Necklace",
     "subtitle": "",
@@ -374,7 +374,7 @@
     "ink_cost": 3
   },
   {
-    "id": "35_204_TFC",
+    "id": "35_TFC",
     "internal_name": "anna_heir to arendelle",
     "name": "Anna",
     "subtitle": "Heir to Arendelle",
@@ -385,7 +385,7 @@
     "ink_cost": 4
   },
   {
-    "id": "36_204_TFC",
+    "id": "36_TFC",
     "internal_name": "archimedes_highly educated owl",
     "name": "Archimedes",
     "subtitle": "Highly Educated Owl",
@@ -396,7 +396,7 @@
     "ink_cost": 1
   },
   {
-    "id": "37_204_TFC",
+    "id": "37_TFC",
     "internal_name": "dr. facilier_agent provocateur",
     "name": "Dr. Facilier",
     "subtitle": "Agent Provocateur",
@@ -407,7 +407,7 @@
     "ink_cost": 7
   },
   {
-    "id": "38_204_TFC",
+    "id": "38_TFC",
     "internal_name": "dr. facilier_charlatan",
     "name": "Dr. Facilier",
     "subtitle": "Charlatan",
@@ -418,7 +418,7 @@
     "ink_cost": 2
   },
   {
-    "id": "39_204_TFC",
+    "id": "39_TFC",
     "internal_name": "dr. facilier_remarkable gentleman",
     "name": "Dr. Facilier",
     "subtitle": "Remarkable Gentleman",
@@ -429,7 +429,7 @@
     "ink_cost": 3
   },
   {
-    "id": "40_204_TFC",
+    "id": "40_TFC",
     "internal_name": "elsa_queen regent",
     "name": "Elsa",
     "subtitle": "Queen Regent",
@@ -440,7 +440,7 @@
     "ink_cost": 4
   },
   {
-    "id": "41_204_TFC",
+    "id": "41_TFC",
     "internal_name": "elsa_snow queen",
     "name": "Elsa",
     "subtitle": "Snow Queen",
@@ -451,7 +451,7 @@
     "ink_cost": 3
   },
   {
-    "id": "42_204_TFC",
+    "id": "42_TFC",
     "internal_name": "elsa_spirit of winter",
     "name": "Elsa",
     "subtitle": "Spirit of Winter",
@@ -462,7 +462,7 @@
     "ink_cost": 8
   },
   {
-    "id": "43_204_TFC",
+    "id": "43_TFC",
     "internal_name": "flotsam_ursula's spy",
     "name": "Flotsam",
     "subtitle": "Ursula's Spy",
@@ -473,7 +473,7 @@
     "ink_cost": 5
   },
   {
-    "id": "44_204_TFC",
+    "id": "44_TFC",
     "internal_name": "jafar_keeper of secrets",
     "name": "Jafar",
     "subtitle": "Keeper of Secrets",
@@ -484,7 +484,7 @@
     "ink_cost": 4
   },
   {
-    "id": "45_204_TFC",
+    "id": "45_TFC",
     "internal_name": "jafar_wicked sorcerer",
     "name": "Jafar",
     "subtitle": "Wicked Sorcerer",
@@ -495,7 +495,7 @@
     "ink_cost": 4
   },
   {
-    "id": "46_204_TFC",
+    "id": "46_TFC",
     "internal_name": "jetsam_ursula's spy",
     "name": "Jetsam",
     "subtitle": "Ursula's Spy",
@@ -506,7 +506,7 @@
     "ink_cost": 4
   },
   {
-    "id": "47_204_TFC",
+    "id": "47_TFC",
     "internal_name": "magic broom_bucket brigade",
     "name": "Magic Broom",
     "subtitle": "Bucket Brigade",
@@ -517,7 +517,7 @@
     "ink_cost": 2
   },
   {
-    "id": "48_204_TFC",
+    "id": "48_TFC",
     "internal_name": "maleficent_biding her time",
     "name": "Maleficent",
     "subtitle": "Biding Her Time",
@@ -528,7 +528,7 @@
     "ink_cost": 1
   },
   {
-    "id": "49_204_TFC",
+    "id": "49_TFC",
     "internal_name": "maleficent_sorceress",
     "name": "Maleficent",
     "subtitle": "Sorceress",
@@ -539,7 +539,7 @@
     "ink_cost": 3
   },
   {
-    "id": "50_204_TFC",
+    "id": "50_TFC",
     "internal_name": "marshmallow_persistent guardian",
     "name": "Marshmallow",
     "subtitle": "Persistent Guardian",
@@ -550,7 +550,7 @@
     "ink_cost": 6
   },
   {
-    "id": "51_204_TFC",
+    "id": "51_TFC",
     "internal_name": "mickey mouse_wayward sorcerer",
     "name": "Mickey Mouse",
     "subtitle": "Wayward Sorcerer",
@@ -561,7 +561,7 @@
     "ink_cost": 4
   },
   {
-    "id": "52_204_TFC",
+    "id": "52_TFC",
     "internal_name": "olaf_friendly snowman",
     "name": "Olaf",
     "subtitle": "Friendly Snowman",
@@ -572,7 +572,7 @@
     "ink_cost": 1
   },
   {
-    "id": "53_204_TFC",
+    "id": "53_TFC",
     "internal_name": "pascal_rapunzel's companion",
     "name": "Pascal",
     "subtitle": "Rapunzel's Companion",
@@ -583,7 +583,7 @@
     "ink_cost": 1
   },
   {
-    "id": "54_204_TFC",
+    "id": "54_TFC",
     "internal_name": "rafiki_mysterious sage",
     "name": "Rafiki",
     "subtitle": "Mysterious Sage",
@@ -594,7 +594,7 @@
     "ink_cost": 3
   },
   {
-    "id": "55_204_TFC",
+    "id": "55_TFC",
     "internal_name": "sven_official ice deliverer",
     "name": "Sven",
     "subtitle": "Official Ice Deliverer",
@@ -605,7 +605,7 @@
     "ink_cost": 6
   },
   {
-    "id": "56_204_TFC",
+    "id": "56_TFC",
     "internal_name": "the queen_wicked and vain",
     "name": "The Queen",
     "subtitle": "Wicked and Vain",
@@ -616,7 +616,7 @@
     "ink_cost": 5
   },
   {
-    "id": "57_204_TFC",
+    "id": "57_TFC",
     "internal_name": "the wardrobe_belle's confidant",
     "name": "The Wardrobe",
     "subtitle": "Belle's Confidant",
@@ -627,7 +627,7 @@
     "ink_cost": 3
   },
   {
-    "id": "58_204_TFC",
+    "id": "58_TFC",
     "internal_name": "tinker bell_peter pan's ally",
     "name": "Tinker Bell",
     "subtitle": "Peter Pan's Ally",
@@ -638,7 +638,7 @@
     "ink_cost": 5
   },
   {
-    "id": "59_204_TFC",
+    "id": "59_TFC",
     "internal_name": "ursula_power hungry",
     "name": "Ursula",
     "subtitle": "Power Hungry",
@@ -649,7 +649,7 @@
     "ink_cost": 7
   },
   {
-    "id": "60_204_TFC",
+    "id": "60_TFC",
     "internal_name": "yzma_alchemist",
     "name": "Yzma",
     "subtitle": "Alchemist",
@@ -660,7 +660,7 @@
     "ink_cost": 2
   },
   {
-    "id": "61_204_TFC",
+    "id": "61_TFC",
     "internal_name": "zeus_god of lightning",
     "name": "Zeus",
     "subtitle": "God of Lightning",
@@ -671,7 +671,7 @@
     "ink_cost": 4
   },
   {
-    "id": "62_204_TFC",
+    "id": "62_TFC",
     "internal_name": "befuddle",
     "name": "Befuddle",
     "subtitle": "",
@@ -682,7 +682,7 @@
     "ink_cost": 1
   },
   {
-    "id": "63_204_TFC",
+    "id": "63_TFC",
     "internal_name": "freeze",
     "name": "Freeze",
     "subtitle": "",
@@ -693,7 +693,7 @@
     "ink_cost": 2
   },
   {
-    "id": "64_204_TFC",
+    "id": "64_TFC",
     "internal_name": "friends on the other side",
     "name": "Friends on the Other Side",
     "subtitle": "",
@@ -704,7 +704,7 @@
     "ink_cost": 3
   },
   {
-    "id": "65_204_TFC",
+    "id": "65_TFC",
     "internal_name": "reflection",
     "name": "Reflection",
     "subtitle": "",
@@ -715,7 +715,7 @@
     "ink_cost": 1
   },
   {
-    "id": "66_204_TFC",
+    "id": "66_TFC",
     "internal_name": "magic mirror",
     "name": "Magic Mirror",
     "subtitle": "",
@@ -726,7 +726,7 @@
     "ink_cost": 2
   },
   {
-    "id": "67_204_TFC",
+    "id": "67_TFC",
     "internal_name": "ursula's cauldron",
     "name": "Ursula's Cauldron",
     "subtitle": "",
@@ -737,7 +737,7 @@
     "ink_cost": 2
   },
   {
-    "id": "68_204_TFC",
+    "id": "68_TFC",
     "internal_name": "white rabbit's pocket watch",
     "name": "White Rabbit's Pocket Watch",
     "subtitle": "",
@@ -748,7 +748,7 @@
     "ink_cost": 3
   },
   {
-    "id": "69_204_TFC",
+    "id": "69_TFC",
     "internal_name": "aladdin_prince ali",
     "name": "Aladdin",
     "subtitle": "Prince Ali",
@@ -759,7 +759,7 @@
     "ink_cost": 2
   },
   {
-    "id": "70_204_TFC",
+    "id": "70_TFC",
     "internal_name": "beast_wolfsbane",
     "name": "Beast",
     "subtitle": "Wolfsbane",
@@ -770,7 +770,7 @@
     "ink_cost": 5
   },
   {
-    "id": "71_204_TFC",
+    "id": "71_TFC",
     "internal_name": "cheshire cat_not all there",
     "name": "Cheshire Cat",
     "subtitle": "Not All There",
@@ -781,7 +781,7 @@
     "ink_cost": 3
   },
   {
-    "id": "72_204_TFC",
+    "id": "72_TFC",
     "internal_name": "cruella de vil_miserable as usual",
     "name": "Cruella De Vil",
     "subtitle": "Miserable as Usual",
@@ -792,7 +792,7 @@
     "ink_cost": 2
   },
   {
-    "id": "73_204_TFC",
+    "id": "73_TFC",
     "internal_name": "duke of weselton_opportunistic official",
     "name": "Duke of Weselton",
     "subtitle": "Opportunistic Official",
@@ -803,7 +803,7 @@
     "ink_cost": 1
   },
   {
-    "id": "74_204_TFC",
+    "id": "74_TFC",
     "internal_name": "flynn rider_charming rogue",
     "name": "Flynn Rider",
     "subtitle": "Charming Rogue",
@@ -814,7 +814,7 @@
     "ink_cost": 2
   },
   {
-    "id": "75_204_TFC",
+    "id": "75_TFC",
     "internal_name": "genie_on the job",
     "name": "Genie",
     "subtitle": "On the Job",
@@ -825,7 +825,7 @@
     "ink_cost": 6
   },
   {
-    "id": "76_204_TFC",
+    "id": "76_TFC",
     "internal_name": "genie_powers unleashed",
     "name": "Genie",
     "subtitle": "Powers Unleashed",
@@ -836,7 +836,7 @@
     "ink_cost": 8
   },
   {
-    "id": "77_204_TFC",
+    "id": "77_TFC",
     "internal_name": "genie_the ever impressive",
     "name": "Genie",
     "subtitle": "The Ever Impressive",
@@ -847,7 +847,7 @@
     "ink_cost": 2
   },
   {
-    "id": "78_204_TFC",
+    "id": "78_TFC",
     "internal_name": "hans_scheming prince",
     "name": "Hans",
     "subtitle": "Scheming Prince",
@@ -858,7 +858,7 @@
     "ink_cost": 4
   },
   {
-    "id": "79_204_TFC",
+    "id": "79_TFC",
     "internal_name": "horace_no-good scoundrel",
     "name": "Horace",
     "subtitle": "No-Good Scoundrel",
@@ -869,7 +869,7 @@
     "ink_cost": 3
   },
   {
-    "id": "80_204_TFC",
+    "id": "80_TFC",
     "internal_name": "iago_loud-mouthed parrot",
     "name": "Iago",
     "subtitle": "Loud-Mouthed Parrot",
@@ -880,7 +880,7 @@
     "ink_cost": 3
   },
   {
-    "id": "81_204_TFC",
+    "id": "81_TFC",
     "internal_name": "jasper_common crook",
     "name": "Jasper",
     "subtitle": "Common Crook",
@@ -891,7 +891,7 @@
     "ink_cost": 3
   },
   {
-    "id": "82_204_TFC",
+    "id": "82_TFC",
     "internal_name": "john silver_alien pirate",
     "name": "John Silver",
     "subtitle": "Alien Pirate",
@@ -902,7 +902,7 @@
     "ink_cost": 6
   },
   {
-    "id": "83_204_TFC",
+    "id": "83_TFC",
     "internal_name": "jumba jookiba_renegade scientist",
     "name": "Jumba Jookiba",
     "subtitle": "Renegade Scientist",
@@ -913,7 +913,7 @@
     "ink_cost": 5
   },
   {
-    "id": "84_204_TFC",
+    "id": "84_TFC",
     "internal_name": "kuzco_temperamental emperor",
     "name": "Kuzco",
     "subtitle": "Temperamental Emperor",
@@ -924,7 +924,7 @@
     "ink_cost": 5
   },
   {
-    "id": "85_204_TFC",
+    "id": "85_TFC",
     "internal_name": "lady tremaine_wicked stepmother",
     "name": "Lady Tremaine",
     "subtitle": "Wicked Stepmother",
@@ -935,7 +935,7 @@
     "ink_cost": 6
   },
   {
-    "id": "86_204_TFC",
+    "id": "86_TFC",
     "internal_name": "mad hatter_gracious host",
     "name": "Mad Hatter",
     "subtitle": "Gracious Host",
@@ -946,7 +946,7 @@
     "ink_cost": 5
   },
   {
-    "id": "87_204_TFC",
+    "id": "87_TFC",
     "internal_name": "megara_pulling the strings",
     "name": "Megara",
     "subtitle": "Pulling the Strings",
@@ -957,7 +957,7 @@
     "ink_cost": 2
   },
   {
-    "id": "88_204_TFC",
+    "id": "88_TFC",
     "internal_name": "mickey mouse_artful rogue",
     "name": "Mickey Mouse",
     "subtitle": "Artful Rogue",
@@ -968,7 +968,7 @@
     "ink_cost": 7
   },
   {
-    "id": "89_204_TFC",
+    "id": "89_TFC",
     "internal_name": "mickey mouse_steamboat pilot",
     "name": "Mickey Mouse",
     "subtitle": "Steamboat Pilot",
@@ -979,7 +979,7 @@
     "ink_cost": 3
   },
   {
-    "id": "90_204_TFC",
+    "id": "90_TFC",
     "internal_name": "mother gothel_selfish manipulator",
     "name": "Mother Gothel",
     "subtitle": "Selfish Manipulator",
@@ -990,7 +990,7 @@
     "ink_cost": 6
   },
   {
-    "id": "91_204_TFC",
+    "id": "91_TFC",
     "internal_name": "peter pan_never landing",
     "name": "Peter Pan",
     "subtitle": "Never Landing",
@@ -1001,7 +1001,7 @@
     "ink_cost": 3
   },
   {
-    "id": "92_204_TFC",
+    "id": "92_TFC",
     "internal_name": "tamatoa_drab little crab",
     "name": "Tamatoa",
     "subtitle": "Drab Little Crab",
@@ -1012,7 +1012,7 @@
     "ink_cost": 2
   },
   {
-    "id": "93_204_TFC",
+    "id": "93_TFC",
     "internal_name": "tinker bell_most helpful",
     "name": "Tinker Bell",
     "subtitle": "Most Helpful",
@@ -1023,7 +1023,7 @@
     "ink_cost": 4
   },
   {
-    "id": "94_204_TFC",
+    "id": "94_TFC",
     "internal_name": "do it again!",
     "name": "Do It Again!",
     "subtitle": "",
@@ -1034,7 +1034,7 @@
     "ink_cost": 3
   },
   {
-    "id": "95_204_TFC",
+    "id": "95_TFC",
     "internal_name": "mother knows best",
     "name": "Mother Knows Best",
     "subtitle": "",
@@ -1045,7 +1045,7 @@
     "ink_cost": 3
   },
   {
-    "id": "96_204_TFC",
+    "id": "96_TFC",
     "internal_name": "stampede",
     "name": "Stampede",
     "subtitle": "",
@@ -1056,7 +1056,7 @@
     "ink_cost": 1
   },
   {
-    "id": "97_204_TFC",
+    "id": "97_TFC",
     "internal_name": "steal from the rich",
     "name": "Steal from the Rich",
     "subtitle": "",
@@ -1067,7 +1067,7 @@
     "ink_cost": 5
   },
   {
-    "id": "98_204_TFC",
+    "id": "98_TFC",
     "internal_name": "sudden chill",
     "name": "Sudden Chill",
     "subtitle": "",
@@ -1078,7 +1078,7 @@
     "ink_cost": 2
   },
   {
-    "id": "99_204_TFC",
+    "id": "99_TFC",
     "internal_name": "the beast is mine!",
     "name": "The Beast is Mine!",
     "subtitle": "",
@@ -1089,7 +1089,7 @@
     "ink_cost": 3
   },
   {
-    "id": "100_204_TFC",
+    "id": "100_TFC",
     "internal_name": "vicious betrayal",
     "name": "Vicious Betrayal",
     "subtitle": "",
@@ -1100,7 +1100,7 @@
     "ink_cost": 1
   },
   {
-    "id": "101_204_TFC",
+    "id": "101_TFC",
     "internal_name": "dr. facilier's cards",
     "name": "Dr. Facilier's Cards",
     "subtitle": "",
@@ -1111,7 +1111,7 @@
     "ink_cost": 2
   },
   {
-    "id": "102_204_TFC",
+    "id": "102_TFC",
     "internal_name": "stolen scimitar",
     "name": "Stolen Scimitar",
     "subtitle": "",
@@ -1122,7 +1122,7 @@
     "ink_cost": 2
   },
   {
-    "id": "103_204_TFC",
+    "id": "103_TFC",
     "internal_name": "abu_mischievous monkey",
     "name": "Abu",
     "subtitle": "Mischievous Monkey",
@@ -1133,7 +1133,7 @@
     "ink_cost": 3
   },
   {
-    "id": "104_204_TFC",
+    "id": "104_TFC",
     "internal_name": "aladdin_heroic outlaw",
     "name": "Aladdin",
     "subtitle": "Heroic Outlaw",
@@ -1144,7 +1144,7 @@
     "ink_cost": 7
   },
   {
-    "id": "105_204_TFC",
+    "id": "105_TFC",
     "internal_name": "aladdin_street rat",
     "name": "Aladdin",
     "subtitle": "Street Rat",
@@ -1155,7 +1155,7 @@
     "ink_cost": 3
   },
   {
-    "id": "106_204_TFC",
+    "id": "106_TFC",
     "internal_name": "captain_colonel's lieutenant",
     "name": "Captain",
     "subtitle": "Colonel's Lieutenant",
@@ -1166,7 +1166,7 @@
     "ink_cost": 5
   },
   {
-    "id": "107_204_TFC",
+    "id": "107_TFC",
     "internal_name": "captain hook_ruthless pirate",
     "name": "Captain Hook",
     "subtitle": "Ruthless Pirate",
@@ -1177,7 +1177,7 @@
     "ink_cost": 7
   },
   {
-    "id": "108_204_TFC",
+    "id": "108_TFC",
     "internal_name": "donald duck_boisterous fowl",
     "name": "Donald Duck",
     "subtitle": "Boisterous Fowl",
@@ -1188,7 +1188,7 @@
     "ink_cost": 2
   },
   {
-    "id": "109_204_TFC",
+    "id": "109_TFC",
     "internal_name": "elsa_ice surfer",
     "name": "Elsa",
     "subtitle": "Ice Surfer",
@@ -1199,7 +1199,7 @@
     "ink_cost": 4
   },
   {
-    "id": "110_204_TFC",
+    "id": "110_TFC",
     "internal_name": "gaston_arrogant hunter",
     "name": "Gaston",
     "subtitle": "Arrogant Hunter",
@@ -1210,7 +1210,7 @@
     "ink_cost": 2
   },
   {
-    "id": "111_204_TFC",
+    "id": "111_TFC",
     "internal_name": "goofy_daredevil",
     "name": "Goofy",
     "subtitle": "Daredevil",
@@ -1221,7 +1221,7 @@
     "ink_cost": 5
   },
   {
-    "id": "112_204_TFC",
+    "id": "112_TFC",
     "internal_name": "lefou_instigator",
     "name": "LeFou",
     "subtitle": "Instigator",
@@ -1232,7 +1232,7 @@
     "ink_cost": 2
   },
   {
-    "id": "113_204_TFC",
+    "id": "113_TFC",
     "internal_name": "maleficent_monstrous dragon",
     "name": "Maleficent",
     "subtitle": "Monstrous Dragon",
@@ -1243,7 +1243,7 @@
     "ink_cost": 9
   },
   {
-    "id": "114_204_TFC",
+    "id": "114_TFC",
     "internal_name": "maui_hero to all",
     "name": "Maui",
     "subtitle": "Hero to All",
@@ -1254,7 +1254,7 @@
     "ink_cost": 5
   },
   {
-    "id": "115_204_TFC",
+    "id": "115_TFC",
     "internal_name": "mickey mouse_brave little tailor",
     "name": "Mickey Mouse",
     "subtitle": "Brave Little Tailor",
@@ -1265,7 +1265,7 @@
     "ink_cost": 8
   },
   {
-    "id": "116_204_TFC",
+    "id": "116_TFC",
     "internal_name": "minnie mouse_always classy",
     "name": "Minnie Mouse",
     "subtitle": "Always Classy",
@@ -1276,7 +1276,7 @@
     "ink_cost": 1
   },
   {
-    "id": "117_204_TFC",
+    "id": "117_TFC",
     "internal_name": "moana_chosen by the ocean",
     "name": "Moana",
     "subtitle": "Chosen by the Ocean",
@@ -1287,7 +1287,7 @@
     "ink_cost": 5
   },
   {
-    "id": "118_204_TFC",
+    "id": "118_TFC",
     "internal_name": "mulan_imperial soldier",
     "name": "Mulan",
     "subtitle": "Imperial Soldier",
@@ -1298,7 +1298,7 @@
     "ink_cost": 5
   },
   {
-    "id": "119_204_TFC",
+    "id": "119_TFC",
     "internal_name": "peter pan_fearless fighter",
     "name": "Peter Pan",
     "subtitle": "Fearless Fighter",
@@ -1309,7 +1309,7 @@
     "ink_cost": 3
   },
   {
-    "id": "120_204_TFC",
+    "id": "120_TFC",
     "internal_name": "pongo_ol' rascal",
     "name": "Pongo",
     "subtitle": "Ol' Rascal",
@@ -1320,7 +1320,7 @@
     "ink_cost": 4
   },
   {
-    "id": "121_204_TFC",
+    "id": "121_TFC",
     "internal_name": "rapunzel_letting down her hair",
     "name": "Rapunzel",
     "subtitle": "Letting Down Her Hair",
@@ -1331,7 +1331,7 @@
     "ink_cost": 6
   },
   {
-    "id": "122_204_TFC",
+    "id": "122_TFC",
     "internal_name": "scar_fiery usurper",
     "name": "Scar",
     "subtitle": "Fiery Usurper",
@@ -1342,7 +1342,7 @@
     "ink_cost": 4
   },
   {
-    "id": "123_204_TFC",
+    "id": "123_TFC",
     "internal_name": "scar_shameless firebrand",
     "name": "Scar",
     "subtitle": "Shameless Firebrand",
@@ -1353,7 +1353,7 @@
     "ink_cost": 8
   },
   {
-    "id": "124_204_TFC",
+    "id": "124_TFC",
     "internal_name": "sergeant tibbs_courageous cat",
     "name": "Sergeant Tibbs",
     "subtitle": "Courageous Cat",
@@ -1364,7 +1364,7 @@
     "ink_cost": 1
   },
   {
-    "id": "125_204_TFC",
+    "id": "125_TFC",
     "internal_name": "stitch_abomination",
     "name": "Stitch",
     "subtitle": "Abomination",
@@ -1375,7 +1375,7 @@
     "ink_cost": 6
   },
   {
-    "id": "126_204_TFC",
+    "id": "126_TFC",
     "internal_name": "te kā_the burning one",
     "name": "Te Kā",
     "subtitle": "The Burning One",
@@ -1386,7 +1386,7 @@
     "ink_cost": 6
   },
   {
-    "id": "127_204_TFC",
+    "id": "127_TFC",
     "internal_name": "tigger_wonderful thing",
     "name": "Tigger",
     "subtitle": "Wonderful Thing",
@@ -1397,7 +1397,7 @@
     "ink_cost": 6
   },
   {
-    "id": "128_204_TFC",
+    "id": "128_TFC",
     "internal_name": "be prepared",
     "name": "Be Prepared",
     "subtitle": "",
@@ -1408,7 +1408,7 @@
     "ink_cost": 7
   },
   {
-    "id": "129_204_TFC",
+    "id": "129_TFC",
     "internal_name": "cut to the chase",
     "name": "Cut to the Chase",
     "subtitle": "",
@@ -1419,7 +1419,7 @@
     "ink_cost": 2
   },
   {
-    "id": "130_204_TFC",
+    "id": "130_TFC",
     "internal_name": "dragon fire",
     "name": "Dragon Fire",
     "subtitle": "",
@@ -1430,7 +1430,7 @@
     "ink_cost": 5
   },
   {
-    "id": "131_204_TFC",
+    "id": "131_TFC",
     "internal_name": "fan the flames",
     "name": "Fan the Flames",
     "subtitle": "",
@@ -1441,7 +1441,7 @@
     "ink_cost": 1
   },
   {
-    "id": "132_204_TFC",
+    "id": "132_TFC",
     "internal_name": "he's got a sword!",
     "name": "He's Got a Sword!",
     "subtitle": "",
@@ -1452,7 +1452,7 @@
     "ink_cost": 1
   },
   {
-    "id": "133_204_TFC",
+    "id": "133_TFC",
     "internal_name": "tangle",
     "name": "Tangle",
     "subtitle": "",
@@ -1463,7 +1463,7 @@
     "ink_cost": 2
   },
   {
-    "id": "134_204_TFC",
+    "id": "134_TFC",
     "internal_name": "poisoned apple",
     "name": "Poisoned Apple",
     "subtitle": "",
@@ -1474,7 +1474,7 @@
     "ink_cost": 3
   },
   {
-    "id": "135_204_TFC",
+    "id": "135_TFC",
     "internal_name": "shield of virtue",
     "name": "Shield of Virtue",
     "subtitle": "",
@@ -1485,7 +1485,7 @@
     "ink_cost": 1
   },
   {
-    "id": "136_204_TFC",
+    "id": "136_TFC",
     "internal_name": "sword of truth",
     "name": "Sword of Truth",
     "subtitle": "",
@@ -1496,7 +1496,7 @@
     "ink_cost": 4
   },
   {
-    "id": "137_204_TFC",
+    "id": "137_TFC",
     "internal_name": "ariel_whoseit collector",
     "name": "Ariel",
     "subtitle": "Whoseit Collector",
@@ -1507,7 +1507,7 @@
     "ink_cost": 4
   },
   {
-    "id": "138_204_TFC",
+    "id": "138_TFC",
     "internal_name": "aurora_briar rose",
     "name": "Aurora",
     "subtitle": "Briar Rose",
@@ -1518,7 +1518,7 @@
     "ink_cost": 4
   },
   {
-    "id": "139_204_TFC",
+    "id": "139_TFC",
     "internal_name": "aurora_dreaming guardian",
     "name": "Aurora",
     "subtitle": "Dreaming Guardian",
@@ -1529,7 +1529,7 @@
     "ink_cost": 5
   },
   {
-    "id": "140_204_TFC",
+    "id": "140_TFC",
     "internal_name": "aurora_regal princess",
     "name": "Aurora",
     "subtitle": "Regal Princess",
@@ -1540,7 +1540,7 @@
     "ink_cost": 2
   },
   {
-    "id": "141_204_TFC",
+    "id": "141_TFC",
     "internal_name": "belle_inventive engineer",
     "name": "Belle",
     "subtitle": "Inventive Engineer",
@@ -1551,7 +1551,7 @@
     "ink_cost": 3
   },
   {
-    "id": "142_204_TFC",
+    "id": "142_TFC",
     "internal_name": "belle_strange but special",
     "name": "Belle",
     "subtitle": "Strange but Special",
@@ -1562,7 +1562,7 @@
     "ink_cost": 4
   },
   {
-    "id": "143_204_TFC",
+    "id": "143_TFC",
     "internal_name": "chief tui_respected leader",
     "name": "Chief Tui",
     "subtitle": "Respected Leader",
@@ -1573,7 +1573,7 @@
     "ink_cost": 7
   },
   {
-    "id": "144_204_TFC",
+    "id": "144_TFC",
     "internal_name": "donald duck_strutting his stuff",
     "name": "Donald Duck",
     "subtitle": "Strutting His Stuff",
@@ -1584,7 +1584,7 @@
     "ink_cost": 5
   },
   {
-    "id": "145_204_TFC",
+    "id": "145_TFC",
     "internal_name": "flounder_voice of reason",
     "name": "Flounder",
     "subtitle": "Voice of Reason",
@@ -1595,7 +1595,7 @@
     "ink_cost": 1
   },
   {
-    "id": "146_204_TFC",
+    "id": "146_TFC",
     "internal_name": "gramma tala_storyteller",
     "name": "Gramma Tala",
     "subtitle": "Storyteller",
@@ -1606,7 +1606,7 @@
     "ink_cost": 2
   },
   {
-    "id": "147_204_TFC",
+    "id": "147_TFC",
     "internal_name": "hades_infernal schemer",
     "name": "Hades",
     "subtitle": "Infernal Schemer",
@@ -1617,7 +1617,7 @@
     "ink_cost": 7
   },
   {
-    "id": "148_204_TFC",
+    "id": "148_TFC",
     "internal_name": "jasmine_disguised",
     "name": "Jasmine",
     "subtitle": "Disguised",
@@ -1628,7 +1628,7 @@
     "ink_cost": 3
   },
   {
-    "id": "149_204_TFC",
+    "id": "149_TFC",
     "internal_name": "jasmine_queen of agrabah",
     "name": "Jasmine",
     "subtitle": "Queen of Agrabah",
@@ -1639,7 +1639,7 @@
     "ink_cost": 5
   },
   {
-    "id": "150_204_TFC",
+    "id": "150_TFC",
     "internal_name": "maleficent_sinister visitor",
     "name": "Maleficent",
     "subtitle": "Sinister Visitor",
@@ -1650,7 +1650,7 @@
     "ink_cost": 4
   },
   {
-    "id": "151_204_TFC",
+    "id": "151_TFC",
     "internal_name": "maleficent_uninvited",
     "name": "Maleficent",
     "subtitle": "Uninvited",
@@ -1661,7 +1661,7 @@
     "ink_cost": 5
   },
   {
-    "id": "152_204_TFC",
+    "id": "152_TFC",
     "internal_name": "maurice_world-famous inventor",
     "name": "Maurice",
     "subtitle": "World-Famous Inventor",
@@ -1672,7 +1672,7 @@
     "ink_cost": 6
   },
   {
-    "id": "153_204_TFC",
+    "id": "153_TFC",
     "internal_name": "merlin_self-appointed mentor",
     "name": "Merlin",
     "subtitle": "Self-Appointed Mentor",
@@ -1683,7 +1683,7 @@
     "ink_cost": 4
   },
   {
-    "id": "154_204_TFC",
+    "id": "154_TFC",
     "internal_name": "mickey mouse_detective",
     "name": "Mickey Mouse",
     "subtitle": "Detective",
@@ -1694,7 +1694,7 @@
     "ink_cost": 3
   },
   {
-    "id": "155_204_TFC",
+    "id": "155_TFC",
     "internal_name": "mufasa_king of the pride lands",
     "name": "Mufasa",
     "subtitle": "King of the Pride Lands",
@@ -1705,7 +1705,7 @@
     "ink_cost": 6
   },
   {
-    "id": "156_204_TFC",
+    "id": "156_TFC",
     "internal_name": "philoctetes_trainer of heroes",
     "name": "Philoctetes",
     "subtitle": "Trainer of Heroes",
@@ -1716,7 +1716,7 @@
     "ink_cost": 2
   },
   {
-    "id": "157_204_TFC",
+    "id": "157_TFC",
     "internal_name": "robin hood_unrivaled archer",
     "name": "Robin Hood",
     "subtitle": "Unrivaled Archer",
@@ -1727,7 +1727,7 @@
     "ink_cost": 6
   },
   {
-    "id": "158_204_TFC",
+    "id": "158_TFC",
     "internal_name": "scar_mastermind",
     "name": "Scar",
     "subtitle": "Mastermind",
@@ -1738,7 +1738,7 @@
     "ink_cost": 6
   },
   {
-    "id": "159_204_TFC",
+    "id": "159_TFC",
     "internal_name": "tamatoa_so shiny!",
     "name": "Tamatoa",
     "subtitle": "So Shiny!",
@@ -1749,7 +1749,7 @@
     "ink_cost": 8
   },
   {
-    "id": "160_204_TFC",
+    "id": "160_TFC",
     "internal_name": "triton_the sea king",
     "name": "Triton",
     "subtitle": "The Sea King",
@@ -1760,7 +1760,7 @@
     "ink_cost": 7
   },
   {
-    "id": "161_204_TFC",
+    "id": "161_TFC",
     "internal_name": "develop your brain",
     "name": "Develop Your Brain",
     "subtitle": "",
@@ -1771,7 +1771,7 @@
     "ink_cost": 1
   },
   {
-    "id": "162_204_TFC",
+    "id": "162_TFC",
     "internal_name": "if it's not baroque",
     "name": "If it's Not Baroque",
     "subtitle": "",
@@ -1782,7 +1782,7 @@
     "ink_cost": 3
   },
   {
-    "id": "163_204_TFC",
+    "id": "163_TFC",
     "internal_name": "let it go",
     "name": "Let It Go",
     "subtitle": "",
@@ -1793,7 +1793,7 @@
     "ink_cost": 5
   },
   {
-    "id": "164_204_TFC",
+    "id": "164_TFC",
     "internal_name": "one jump ahead",
     "name": "One Jump Ahead",
     "subtitle": "",
@@ -1804,7 +1804,7 @@
     "ink_cost": 2
   },
   {
-    "id": "165_204_TFC",
+    "id": "165_TFC",
     "internal_name": "work together",
     "name": "Work Together",
     "subtitle": "",
@@ -1815,7 +1815,7 @@
     "ink_cost": 1
   },
   {
-    "id": "166_204_TFC",
+    "id": "166_TFC",
     "internal_name": "coconut basket",
     "name": "Coconut Basket",
     "subtitle": "",
@@ -1826,7 +1826,7 @@
     "ink_cost": 2
   },
   {
-    "id": "167_204_TFC",
+    "id": "167_TFC",
     "internal_name": "eye of the fates",
     "name": "Eye of the Fates",
     "subtitle": "",
@@ -1837,7 +1837,7 @@
     "ink_cost": 4
   },
   {
-    "id": "168_204_TFC",
+    "id": "168_TFC",
     "internal_name": "fishbone quill",
     "name": "Fishbone Quill",
     "subtitle": "",
@@ -1848,7 +1848,7 @@
     "ink_cost": 3
   },
   {
-    "id": "169_204_TFC",
+    "id": "169_TFC",
     "internal_name": "magic golden flower",
     "name": "Magic Golden Flower",
     "subtitle": "",
@@ -1859,7 +1859,7 @@
     "ink_cost": 1
   },
   {
-    "id": "170_204_TFC",
+    "id": "170_TFC",
     "internal_name": "scepter of arendelle",
     "name": "Scepter of Arendelle",
     "subtitle": "",
@@ -1870,7 +1870,7 @@
     "ink_cost": 1
   },
   {
-    "id": "171_204_TFC",
+    "id": "171_TFC",
     "internal_name": "aladdin_cornered swordsman",
     "name": "Aladdin",
     "subtitle": "Cornered Swordsman",
@@ -1881,7 +1881,7 @@
     "ink_cost": 2
   },
   {
-    "id": "172_204_TFC",
+    "id": "172_TFC",
     "internal_name": "beast_hardheaded",
     "name": "Beast",
     "subtitle": "Hardheaded",
@@ -1892,7 +1892,7 @@
     "ink_cost": 5
   },
   {
-    "id": "173_204_TFC",
+    "id": "173_TFC",
     "internal_name": "captain hook_captain of the jolly roger",
     "name": "Captain Hook",
     "subtitle": "Captain of the Jolly Roger",
@@ -1903,7 +1903,7 @@
     "ink_cost": 4
   },
   {
-    "id": "174_204_TFC",
+    "id": "174_TFC",
     "internal_name": "captain hook_forceful duelist",
     "name": "Captain Hook",
     "subtitle": "Forceful Duelist",
@@ -1914,7 +1914,7 @@
     "ink_cost": 1
   },
   {
-    "id": "175_204_TFC",
+    "id": "175_TFC",
     "internal_name": "captain hook_thinking a happy thought",
     "name": "Captain Hook",
     "subtitle": "Thinking a Happy Thought",
@@ -1925,7 +1925,7 @@
     "ink_cost": 5
   },
   {
-    "id": "176_204_TFC",
+    "id": "176_TFC",
     "internal_name": "cerberus_three-headed dog",
     "name": "Cerberus",
     "subtitle": "Three-Headed Dog",
@@ -1936,7 +1936,7 @@
     "ink_cost": 5
   },
   {
-    "id": "177_204_TFC",
+    "id": "177_TFC",
     "internal_name": "donald duck_musketeer",
     "name": "Donald Duck",
     "subtitle": "Musketeer",
@@ -1947,7 +1947,7 @@
     "ink_cost": 4
   },
   {
-    "id": "178_204_TFC",
+    "id": "178_TFC",
     "internal_name": "gantu_galactic federation captain",
     "name": "Gantu",
     "subtitle": "Galactic Federation Captain",
@@ -1958,7 +1958,7 @@
     "ink_cost": 8
   },
   {
-    "id": "179_204_TFC",
+    "id": "179_TFC",
     "internal_name": "goons_maleficent's underlings",
     "name": "Goons",
     "subtitle": "Maleficent's Underlings",
@@ -1969,7 +1969,7 @@
     "ink_cost": 1
   },
   {
-    "id": "180_204_TFC",
+    "id": "180_TFC",
     "internal_name": "hans_thirteenth in line",
     "name": "Hans",
     "subtitle": "Thirteenth in Line",
@@ -1980,7 +1980,7 @@
     "ink_cost": 4
   },
   {
-    "id": "181_204_TFC",
+    "id": "181_TFC",
     "internal_name": "hercules_true hero",
     "name": "Hercules",
     "subtitle": "True Hero",
@@ -1991,7 +1991,7 @@
     "ink_cost": 3
   },
   {
-    "id": "182_204_TFC",
+    "id": "182_TFC",
     "internal_name": "kristoff_official ice master",
     "name": "Kristoff",
     "subtitle": "Official Ice Master",
@@ -2002,7 +2002,7 @@
     "ink_cost": 3
   },
   {
-    "id": "183_204_TFC",
+    "id": "183_TFC",
     "internal_name": "kronk_right-hand man",
     "name": "Kronk",
     "subtitle": "Right-Hand Man",
@@ -2013,7 +2013,7 @@
     "ink_cost": 6
   },
   {
-    "id": "184_204_TFC",
+    "id": "184_TFC",
     "internal_name": "lilo_galactic hero",
     "name": "Lilo",
     "subtitle": "Galactic Hero",
@@ -2024,7 +2024,7 @@
     "ink_cost": 3
   },
   {
-    "id": "185_204_TFC",
+    "id": "185_TFC",
     "internal_name": "maui_demigod",
     "name": "Maui",
     "subtitle": "Demigod",
@@ -2035,7 +2035,7 @@
     "ink_cost": 8
   },
   {
-    "id": "186_204_TFC",
+    "id": "186_TFC",
     "internal_name": "mickey mouse_musketeer",
     "name": "Mickey Mouse",
     "subtitle": "Musketeer",
@@ -2046,7 +2046,7 @@
     "ink_cost": 6
   },
   {
-    "id": "187_204_TFC",
+    "id": "187_TFC",
     "internal_name": "prince eric_dashing and brave",
     "name": "Prince Eric",
     "subtitle": "Dashing and Brave",
@@ -2057,7 +2057,7 @@
     "ink_cost": 2
   },
   {
-    "id": "188_204_TFC",
+    "id": "188_TFC",
     "internal_name": "simba_future king",
     "name": "Simba",
     "subtitle": "Future King",
@@ -2068,7 +2068,7 @@
     "ink_cost": 1
   },
   {
-    "id": "189_204_TFC",
+    "id": "189_TFC",
     "internal_name": "simba_returned king",
     "name": "Simba",
     "subtitle": "Returned King",
@@ -2079,7 +2079,7 @@
     "ink_cost": 7
   },
   {
-    "id": "190_204_TFC",
+    "id": "190_TFC",
     "internal_name": "simba_rightful heir",
     "name": "Simba",
     "subtitle": "Rightful Heir",
@@ -2090,7 +2090,7 @@
     "ink_cost": 5
   },
   {
-    "id": "191_204_TFC",
+    "id": "191_TFC",
     "internal_name": "starkey_hook's henchman",
     "name": "Starkey",
     "subtitle": "Hook's Henchman",
@@ -2101,7 +2101,7 @@
     "ink_cost": 5
   },
   {
-    "id": "192_204_TFC",
+    "id": "192_TFC",
     "internal_name": "te kā_heartless",
     "name": "Te Kā",
     "subtitle": "Heartless",
@@ -2112,7 +2112,7 @@
     "ink_cost": 6
   },
   {
-    "id": "193_204_TFC",
+    "id": "193_TFC",
     "internal_name": "tinker bell_giant fairy",
     "name": "Tinker Bell",
     "subtitle": "Giant Fairy",
@@ -2123,7 +2123,7 @@
     "ink_cost": 6
   },
   {
-    "id": "194_204_TFC",
+    "id": "194_TFC",
     "internal_name": "tinker bell_tiny tactician",
     "name": "Tinker Bell",
     "subtitle": "Tiny Tactician",
@@ -2134,7 +2134,7 @@
     "ink_cost": 3
   },
   {
-    "id": "195_204_TFC",
+    "id": "195_TFC",
     "internal_name": "a whole new world",
     "name": "A Whole New World",
     "subtitle": "",
@@ -2145,7 +2145,7 @@
     "ink_cost": 5
   },
   {
-    "id": "196_204_TFC",
+    "id": "196_TFC",
     "internal_name": "break",
     "name": "Break",
     "subtitle": "",
@@ -2156,7 +2156,7 @@
     "ink_cost": 2
   },
   {
-    "id": "197_204_TFC",
+    "id": "197_TFC",
     "internal_name": "fire the cannons!",
     "name": "Fire the Cannons!",
     "subtitle": "",
@@ -2167,7 +2167,7 @@
     "ink_cost": 1
   },
   {
-    "id": "198_204_TFC",
+    "id": "198_TFC",
     "internal_name": "grab your sword",
     "name": "Grab Your Sword",
     "subtitle": "",
@@ -2178,7 +2178,7 @@
     "ink_cost": 5
   },
   {
-    "id": "199_204_TFC",
+    "id": "199_TFC",
     "internal_name": "ransack",
     "name": "Ransack",
     "subtitle": "",
@@ -2189,7 +2189,7 @@
     "ink_cost": 2
   },
   {
-    "id": "200_204_TFC",
+    "id": "200_TFC",
     "internal_name": "smash",
     "name": "Smash",
     "subtitle": "",
@@ -2200,7 +2200,7 @@
     "ink_cost": 3
   },
   {
-    "id": "201_204_TFC",
+    "id": "201_TFC",
     "internal_name": "beast's mirror",
     "name": "Beast's Mirror",
     "subtitle": "",
@@ -2211,7 +2211,7 @@
     "ink_cost": 2
   },
   {
-    "id": "202_204_TFC",
+    "id": "202_TFC",
     "internal_name": "frying pan",
     "name": "Frying Pan",
     "subtitle": "",
@@ -2222,7 +2222,7 @@
     "ink_cost": 2
   },
   {
-    "id": "203_204_TFC",
+    "id": "203_TFC",
     "internal_name": "musketeer tabard",
     "name": "Musketeer Tabard",
     "subtitle": "",
@@ -2233,7 +2233,7 @@
     "ink_cost": 4
   },
   {
-    "id": "204_204_TFC",
+    "id": "204_TFC",
     "internal_name": "plasma blaster",
     "name": "Plasma Blaster",
     "subtitle": "",
@@ -2242,5 +2242,137 @@
       "steel"
     ],
     "ink_cost": 3
+  },
+  {
+    "id": "205_TFC",
+    "internal_name": "hades_king of olympus",
+    "name": "Hades",
+    "subtitle": "King of Olympus",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 8
+  },
+  {
+    "id": "206_TFC",
+    "internal_name": "stitch_carefree surfer",
+    "name": "Stitch",
+    "subtitle": "Carefree Surfer",
+    "set": "TFC",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "207_TFC",
+    "internal_name": "elsa_spirit of winter",
+    "name": "Elsa",
+    "subtitle": "Spirit of Winter",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 8
+  },
+  {
+    "id": "208_TFC",
+    "internal_name": "mickey mouse_wayward sorcerer",
+    "name": "Mickey Mouse",
+    "subtitle": "Wayward Sorcerer",
+    "set": "TFC",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "209_TFC",
+    "internal_name": "genie_on the job",
+    "name": "Genie",
+    "subtitle": "On the Job",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "210_TFC",
+    "internal_name": "mickey mouse_artful rogue",
+    "name": "Mickey Mouse",
+    "subtitle": "Artful Rogue",
+    "set": "TFC",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "211_TFC",
+    "internal_name": "aladdin_heroic outlaw",
+    "name": "Aladdin",
+    "subtitle": "Heroic Outlaw",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "212_TFC",
+    "internal_name": "maui_hero to all",
+    "name": "Maui",
+    "subtitle": "Hero to All",
+    "set": "TFC",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "213_TFC",
+    "internal_name": "aurora_dreaming guardian",
+    "name": "Aurora",
+    "subtitle": "Dreaming Guardian",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "214_TFC",
+    "internal_name": "belle_strange but special",
+    "name": "Belle",
+    "subtitle": "Strange but Special",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "215_TFC",
+    "internal_name": "simba_returned king",
+    "name": "Simba",
+    "subtitle": "Returned King",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "216_TFC",
+    "internal_name": "tinker bell_giant fairy",
+    "name": "Tinker Bell",
+    "subtitle": "Giant Fairy",
+    "set": "TFC",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 6
   }
 ]

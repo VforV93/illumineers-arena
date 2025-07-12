@@ -48,6 +48,7 @@ class Game extends EventEmitter {
 
         /** @type { EventWindow } */
         this.currentEventWindow = null;
+        this.currentPhase = null;
         this.currentOpenPrompt = null;
         this.buildSafeTimeoutHandler = details.buildSafeTimeout;
 

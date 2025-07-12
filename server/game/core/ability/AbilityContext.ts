@@ -4,11 +4,12 @@ import { Stage } from '../Constants';
 import type Game from '../Game';
 import type { Card } from '../card/Card';
 import type { IOngoingEffectProps } from '../../Interfaces';
+import type { Player } from '../Player';
 
 export interface IAbilityContextProperties {
     game: Game;
     source?: any;
-    player?: any;  // Player
+    player?: Player;
     ability?: any;  // PlayerOrCardAbility
     ongoingEffect?: IOngoingEffectProps<any>;
     costs?: any;

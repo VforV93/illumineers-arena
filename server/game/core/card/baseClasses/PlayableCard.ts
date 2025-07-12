@@ -1,5 +1,5 @@
 import type { Card } from '../Card';
-import type { ICardWithCostProperty } from '../propertyMicins/Cost';
+import type { ICardWithCostProperty } from '../propertyMixins/Cost';
 
 
 export interface ICardWithExertProperty extends Card {

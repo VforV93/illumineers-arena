@@ -107,9 +107,9 @@ export type RelativePlayerFilter = RelativePlayer | WildcardRelativePlayer;
 
 export enum StandardTriggeredAbilityType {
     OnAttack = 'onAttack',
-    WhenDefeated = 'whenDefeated',
+    WhenBanished = 'whenBanished',
     WhenPlayed = 'whenPlayed',
-    WhenPlayedUsingSmuggle = 'whenPlayedUsingSmuggle',
+    WhenPlayedUsingSmuggle = 'whenPlayedUsingSmuggle',  // When played differently???
 }
 
 export enum TargetMode {  // All necessary for us? FIXME

@@ -1,6 +1,6 @@
 import type { AbilityContext } from './core/ability/AbilityContext';
 import type { Card } from './core/card/Card';
-import type { AbilityType, RelativePlayer, RelativePlayerFilter } from './core/Constants';
+import type { AbilityType, CardType, PhaseName, RelativePlayer, RelativePlayerFilter, StandardTriggeredAbilityType } from './core/Constants';
 import { type CardTypeFilter, type EventName } from './core/Constants';
 import type { Duration, KeywordName, ZoneFilter } from './core/Constants';
 import type Game from './core/Game';
@@ -13,8 +13,34 @@ import type { HandZone } from './core/zone/HandZone';
 import type { InkwellZone } from './core/zone/InkwellZone';
 import type { PlayZone } from './core/zone/PlayZone';
 import type { DiscardZone } from './core/zone/DiscardZone';
+import type { IActionTargetResolver, IActionTargetsResolver, ITriggeredAbilityTargetResolver, ITriggeredAbilityTargetsResolver } from './TargetInterfaces';
+import type { FormatMessage } from './core/chat/GameChat';
+import type { IInitiateAttackProperties } from './gameSystems/InitiateAttackSystem';
+import type { ICost } from './core/cost/ICost';
+import type { TriggeredAbilityContext } from './core/ability/TriggeredAbilityContext';
+import type { GameEvent } from './core/event/GameEvent';
 
 // ********************************************** EXPORTED TYPES **********************************************
+
+/** Interface definition for addActionAbility */
+export type ITriggeredAbilityProps<TSource extends Card = Card> = ITriggeredAbilityWhenProps<TSource> | ITriggeredAbilityAggregateWhenProps<TSource>;
+export type IReplacementEffectAbilityProps<TSource extends Card = Card> = IReplacementEffectAbilityWhenProps<TSource> | IReplacementEffectAbilityAggregateWhenProps<TSource>;
+
+export type IEffectAbilityProps<TSource extends Card = Card> = Exclude<IAbilityPropsWithSystems<AbilityContext<TSource>>, 'optional'> & {
+    condition?: (context?: AbilityContext<TSource>) => boolean;
+    cost?: ICost<AbilityContext<TSource>> | ICost<AbilityContext<TSource>>[] |
+      ((context: AbilityContext<TSource>) => ICost<AbilityContext<TSource>> | ICost<AbilityContext<TSource>>[]);
+
+    /**
+     * If true, any player can trigger the ability. If false, only the card's controller can trigger it.
+     */
+    anyPlayer?: boolean;
+    phase?: PhaseName | 'any';
+
+    // If true, the action will not be automatically triggered when it's the only one available.
+    requiresConfirmation?: boolean;
+};
+
 export interface IOngoingEffectProps<TTarget> {
     targetZoneFilter?: ZoneFilter;
     sourceZoneFilter?: ZoneFilter | ZoneFilter[];
@@ -32,14 +58,14 @@ export interface IOngoingEffectProps<TTarget> {
 }
 
 export type WhenType<TSource extends Card = Card> = {
-    [EventNameValue in EventName]?: (event: any, context?: any) => boolean;  // TriggeredAbilityContext<TSource>
+    [EventNameValue in EventName]?: (event: any, context?: TriggeredAbilityContext<TSource>) => boolean;
 };
 
 // /** Ability types with gain contdition */ NEXT TO BE IMPLEMENTED
 // export type IConstantAbilityPropsWithGainCondition<TSource extends IUpgradeCard, TTarget extends Card> = IConstantAbilityProps<TTarget> & IGainCondition<TSource>;
 // export type ITriggeredAbilityPropsWithGainCondition<TSource extends IUpgradeCard, TTarget extends Card> = ITriggeredAbilityProps<TTarget> & IGainCondition<TSource>;
 // export type ITriggeredAbilityBasePropsWithGainCondition<TSource extends IUpgradeCard, TTarget extends Card> = ITriggeredAbilityBaseProps<TTarget> & IGainCondition<TSource>;
-// export type IActionAbilityPropsWithGainCondition<TSource extends IUpgradeCard, TTarget extends Card> = IActionAbilityProps<TTarget> & IGainCondition<TSource>;
+// export type IEffectAbilityPropsWithGainCondition<TSource extends IUpgradeCard, TTarget extends Card> = IEffectAbilityProps<TTarget> & IGainCondition<TSource>;
 // export type IReplacementEffectAbilityPropsWithGainCondition<TSource extends IUpgradeCard, TTarget extends Card> = IReplacementEffectAbilityProps<TTarget> & IGainCondition<TSource>;
 
 export type IConstantAbilityPropsWithType<TSource extends Card = Card> = IConstantAbilityProps<TSource> & {
@@ -48,9 +74,24 @@ export type IConstantAbilityPropsWithType<TSource extends Card = Card> = IConsta
 
 export type IAbilityPropsWithType<TSource extends Card = Card> = IConstantAbilityPropsWithType<TSource>;
 //   ITriggeredAbilityPropsWithType<TSource> |
-//   IActionAbilityPropsWithType<TSource> |
+//   IEffectAbilityPropsWithType<TSource> |
 //   IConstantAbilityPropsWithType<TSource> |
 //   IReplacementEffectAbilityPropsWithType<TSource>;
+
+// exported for use in situations where we need to exclude "when" and "aggregateWhen"
+export type ITriggeredAbilityBaseProps<TSource extends Card = Card> = IAbilityPropsWithSystems<TriggeredAbilityContext<TSource>> & {
+    collectiveTrigger?: boolean;
+    targetResolver?: ITriggeredAbilityTargetResolver<TriggeredAbilityContext<TSource>>;
+    targetResolvers?: ITriggeredAbilityTargetsResolver<TriggeredAbilityContext<TSource>>;
+    immediateEffect?: any;  //  : GameSystem<TriggeredAbilityContext<TSource>>
+    handler?: (context: TriggeredAbilityContext) => void;
+    then?: ((context?: TriggeredAbilityContext<TSource>) => IThenAbilityPropsWithSystems<TriggeredAbilityContext<TSource>>) | IThenAbilityPropsWithSystems<TriggeredAbilityContext<TSource>>;
+    ifYouDo?: ((context?: TriggeredAbilityContext<TSource>) => IAbilityPropsWithSystems<TriggeredAbilityContext<TSource>>) | IAbilityPropsWithSystems<TriggeredAbilityContext<TSource>>;
+    ifYouDoNot?: ((context?: TriggeredAbilityContext<TSource>) => IAbilityPropsWithSystems<TriggeredAbilityContext<TSource>>) | IAbilityPropsWithSystems<TriggeredAbilityContext<TSource>>;
+};
+
+/** Interface definition for setEventAbility */
+export type IActionAbilityProps<TSource extends Card = Card> = IAbilityPropsWithSystems<AbilityContext<TSource>>;
 
 /** Interface definition for addConstantAbility */
 export interface IConstantAbilityProps<TSource extends Card = Card> {
@@ -80,6 +121,10 @@ export interface IOngoingCardEffectProps extends IOngoingEffectProps<Card> {
     targetController?: RelativePlayer;
 }
 
+export type WhenTypeOrStandard<TSource extends Card = Card> = WhenType<TSource> & {
+    [StandardTriggeredAbilityTypeValue in StandardTriggeredAbilityType]?: true;
+};
+
 export type IOngoingCardOrPlayerEffectProps<TTarget extends Card | Player> = TTarget extends Card ? IOngoingCardEffectProps : IOngoingPlayerEffectProps;
 export type IOngoingCardOrPlayerEffect<TTarget extends Card | Player> = TTarget extends Card ? OngoingCardEffect : OngoingPlayerEffect;
 
@@ -92,7 +137,92 @@ export type IOngoingEffectFactory<TTarget> = IOngoingEffectProps<TTarget> & {
     ongoingEffect: any; // IOngoingEffectGenerator | IOngoingEffectGenerator[]
 };
 
+export type IThenAbilityPropsWithSystems<TContext extends AbilityContext> = IAbilityPropsWithSystems<TContext> & {
+    thenCondition?: (context?: TContext) => boolean;
+};
+
+export type IIfYouDoAbilityPropsWithSystems<TContext extends AbilityContext> = IAbilityPropsWithSystems<TContext> & {
+    ifYouDoCondition?: (context?: TContext) => boolean;
+};
+
+// TODO: since many of the files that use this are JS, it's hard to know if it's fully correct.
+// for example, there's ambiguity between IAbilityProps and ITriggeredAbilityProps at the level of PlayerOrCardAbility
+/** Base interface for triggered and action ability definitions */
+export interface IAbilityProps<TContext extends AbilityContext> {
+    title: string;
+    zoneFilter?: ZoneFilter | ZoneFilter[];
+    limit?: any;
+    cardName?: string;
+
+    /**
+     * Indicates if triggering the ability is optional (in which case the player will be offered the
+     * 'Pass' button on resolution) or if it is mandatory
+     */
+    optional?: boolean;
+
+    /**
+     * If optional is true, indicates which player will make the choice to resolve the optional ability (defaults to RelativePlayer.Self)
+     */
+    playerChoosingOptional?: RelativePlayer;
+
+    /**
+     * Override the default 'Pass' button text
+     */
+    optionalButtonTextOverride?: string;
+
+    /** Indicates which player can activate this ability (e.g. for Bounty abilities, it is the opponent) */
+    // TODO: Update this property's interaction with SubSteps (then/ifYouDo) and the card A New Adventure
+    canBeTriggeredBy?: RelativePlayerFilter;
+
+    /** If this is a gained ability, gives the source card that is giving the ability */
+    gainAbilitySource?: Card;
+
+    printedAbility?: boolean;
+    cannotTargetFirst?: boolean;
+    effect?: string;
+    effectArgs?: EffectArg | ((context: TContext) => EffectArg);
+    then?: ((context?: TContext) => IThenAbilityPropsWithSystems<TContext>) | IThenAbilityPropsWithSystems<TContext>;
+    ifYouDo?: ((context?: TContext) => IIfYouDoAbilityPropsWithSystems<TContext>) | IIfYouDoAbilityPropsWithSystems<TContext>;
+    ifYouDoNot?: ((context?: TContext) => IAbilityPropsWithSystems<TContext>) | IAbilityPropsWithSystems<TContext>;
+}
+
+export interface IAbilityPropsWithSystems<TContext extends AbilityContext> extends IAbilityProps<TContext> {
+    targetResolver?: IActionTargetResolver<TContext>;
+    targetResolvers?: IActionTargetsResolver<TContext>;
+    immediateEffect?: any;  //  : GameSystem<TContext>;
+    handler?: (context: TContext) => void;
+
+    /**
+     * Indicates that an attack should be triggered from a friendly unit.
+     * Shorthand for `AbilityHelper.immediateEffects.attack(AttackSelectionMode.SelectAttackerAndTarget)`.
+     * Can either be an {@link IInitiateAttackProperties} property object or a function that creates one from
+     * an {@link AbilityContext}.
+     */
+    initiateAttack?: IInitiateAttackProperties | ((context: TContext) => IInitiateAttackProperties);
+
+}
 // ********************************************** INTERNAL TYPES **********************************************
+interface IReplacementEffectAbilityBaseProps<TSource extends Card = Card> extends Omit<ITriggeredAbilityBaseProps<TSource>,
+        'immediateEffect' | 'targetResolver' | 'targetResolvers' | 'handler'
+> {
+    replaceWith?: null;  // IReplacementEffectSystemProperties<TriggeredAbilityContext<TSource>>;  TODO
+}
+
+type ITriggeredAbilityWhenProps<TSource extends Card> = ITriggeredAbilityBaseProps<TSource> & {
+    when: WhenTypeOrStandard<TSource>;
+};
+
+type ITriggeredAbilityAggregateWhenProps<TSource extends Card> = ITriggeredAbilityBaseProps<TSource> & {
+    aggregateWhen: (events: GameEvent[], context: TriggeredAbilityContext) => boolean;
+};
+
+interface IReplacementEffectAbilityWhenProps<TSource extends Card> extends IReplacementEffectAbilityBaseProps<TSource> {
+    when: WhenType<TSource>;
+}
+
+interface IReplacementEffectAbilityAggregateWhenProps<TSource extends Card> extends IReplacementEffectAbilityBaseProps<TSource> {
+    aggregateWhen: (events: GameEvent[], context: TriggeredAbilityContext) => boolean;
+}
 
 interface IKeywordPropertiesBase {
     keyword: KeywordName;
@@ -165,6 +295,16 @@ export type Zone =
   | HandZone
   | InkwellZone
   | PlayZone;
+
+
+export type EffectArg =
+  | number
+  | string
+  | RelativePlayer
+  | Card
+  | FormatMessage
+  | { id: string; label: string; name: string; facedown: boolean; type: CardType }
+  | EffectArg[];
 
 /** List of keywords that don't have any additional parameters */
 export type NonParameterKeywordName =

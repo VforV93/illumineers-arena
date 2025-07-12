@@ -1,4 +1,5 @@
 import type { AbilityContext } from './core/ability/AbilityContext';
+import type { TriggeredAbilityContext } from './core/ability/TriggeredAbilityContext';
 import type { Card } from './core/card/Card';
 import type { CardTypeFilter, GameStateChangeRequired, RelativePlayer, RelativePlayerFilter, TargetMode, ZoneFilter } from './core/Constants';
 
@@ -10,7 +11,25 @@ export type ICardTargetResolver<TContext extends AbilityContext> =
   | ICardMaxStatTargetResolver<TContext>
   | ICardSingleUnlimitedTargetResolver<TContext>;
 
-export type IActionTargetResolver<TContext extends AbilityContext = AbilityContext> = ICardTargetResolver<TContext>;
+export type IActionTargetResolver<TContext extends AbilityContext = AbilityContext> =
+  | ICardTargetResolver<TContext>
+  | ISelectTargetResolver<TContext>
+  | IDropdownListTargetResolver<TContext>
+  | IPlayerTargetResolver<TContext>;
+
+export type ITriggeredAbilityTargetResolver<TContext extends TriggeredAbilityContext = TriggeredAbilityContext> =
+  | ICardTargetResolver<TContext>
+  | ISelectTargetResolver<TContext>
+  | IDropdownListTargetResolver<TContext>
+  | IPlayerTargetResolver<TContext>;
+
+export type ITriggeredAbilityTargetsResolverInner<TContext extends TriggeredAbilityContext = TriggeredAbilityContext> =
+  | ICardTargetsResolver<TContext>
+  | ISelectTargetResolver<TContext>
+  | IDropdownListTargetResolver<TContext>
+  | IPlayerTargetResolver<TContext>;
+
+export type ITriggeredAbilityTargetsResolver<TContext extends TriggeredAbilityContext = TriggeredAbilityContext> = Record<string, ITriggeredAbilityTargetsResolverInner<TContext>>;
 
 export type ICardTargetsResolver<TContext extends AbilityContext> = ICardTargetResolver<TContext> & { optional?: boolean };
 export type IActionTargetsResolverInner<TContext extends AbilityContext = AbilityContext> = ICardTargetsResolver<TContext>;

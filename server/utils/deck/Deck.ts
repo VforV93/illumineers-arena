@@ -1,6 +1,19 @@
 import type { CardDataGetter } from '../cardData/CardDataGetter';
 import type { IDecklistInternal, IInternalCardEntry, ILorcanaDbCardEntry } from './DeckInterfaces';
 import * as Contract from '../../game/core/utils/Contract';
+import type { GameObjectRef } from '../../game/core/GameObjectBase';
+import type { IPlayableCard } from '../../game/core/card/baseClasses/PlayableCard';
+import type { Card } from '../../game/core/card/Card';
+
+export interface IDeckList {
+    deckCards: GameObjectRef<IPlayableCard>[];
+    outOfPlayCards: any[];
+    outsideTheGameCards: GameObjectRef<Card>[];
+    // tokens: GameObjectRef<ITokenCard>[];
+    // base: GameObjectRef<IBaseCard> | undefined;
+    // leader: GameObjectRef<ILeaderCard> | undefined;
+    allCards: GameObjectRef<Card>[];
+}
 
 export class Deck {
     private static buildDecklistEntry(cardId: string, count: number, cardDataGetter: CardDataGetter): IInternalCardEntry {

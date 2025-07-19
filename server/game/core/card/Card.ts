@@ -1,8 +1,8 @@
 import type { IOngoingEffectSourceState } from '../ongoingEffect/OngoingEffectSource';
 import type { ICardDataJson } from '../../../utils/cardData/CardDataInterfaces';
-import { AbilityRestriction, CardType, EffectName, RelativePlayer } from '../Constants';
-import type { KeywordInstance } from '../ability/KeywordInstance';
-import type { KeywordName, Subtype } from '../Constants';
+import { AbilityRestriction, CardType, DeckZoneDestination, Duration, EffectName, EventName, RelativePlayer, WildcardRelativePlayer, WildcardZoneName } from '../Constants';
+import type { KeywordInstance, KeywordWithCostValues } from '../ability/KeywordInstance';
+import type { KeywordName, MoveZoneDestination, Subtype } from '../Constants';
 import { InkColor } from '../Constants';
 import { ZoneName } from '../Constants';
 import * as Contract from '../utils/Contract';
@@ -10,13 +10,26 @@ import type { IConstantAbility } from '../ongoingEffect/IConstantAbility';
 import { OngoingEffectSource } from '../ongoingEffect/OngoingEffectSource';
 import { getPrintedAttributesOverride } from '../ongoingEffect/effectImpl/PrintedAttributesOverride';
 import * as KeywordHelpers from '../ability/KeywordHelpers';
-import type { Zone } from '../../Interfaces';
+import type { IConstantAbilityProps, IEffectAbilityProps, ITriggeredAbilityProps, Zone } from '../../Interfaces';
 import type { GameObjectRef } from '../GameObjectBase';
 import * as EnumHelpers from '../utils/EnumHelpers';
 import type { ICardWithExertProperty, IPlayableCard } from './baseClasses/PlayableCard';
 import type { ICardWithCostProperty } from './propertyMixins/Cost';
 import type { AbilityContext } from '../ability/AbilityContext';
 import type { ICardWithActionAbilities } from './propertyMixins/EffectAbilityRegistration';
+import type { Player } from '../Player';
+import type { ICardWithDamageProperty } from './propertyMixins/Damage';
+import type { PlayerOrCardAbility } from '../ability/PlayerOrCardAbility';
+import { EffectAbility } from '../ability/EffectAbility';
+import TriggeredAbility from '../ability/TriggeredAbility';
+import { v4 as uuidv4 } from 'uuid';
+import type { ICardWithConstantAbilities } from './propertyMixins/ConstantAbilityRegistration';
+import type { ICharacterCard } from './propertyMixins/CharacterProperties';
+import type { IInPlayCard } from './baseClasses/InPlayCard';
+import type { CardAbility } from '../ability/CardAbility';
+
+// required for mixins to be based on this class
+export type CardConstructor<T extends ICardState = ICardState> = new (...args: any[]) => Card<T>;
 
 export interface ICardState extends IOngoingEffectSourceState {
     facedown: boolean;
@@ -24,11 +37,17 @@ export interface ICardState extends IOngoingEffectSourceState {
     hiddenForOpponent: boolean;
 
     id: string;  // TODO: move this
-    // controllerRef: GameObjectRef<Player>;  TODO: to be implemented
+    controllerRef: GameObjectRef<Player>;
 
     zone: GameObjectRef<Zone> | null;
-    // movedFromZone: ZoneName | null;
+    movedFromZone: ZoneName | null;
     nextAbilityIdx: number;
+}
+
+export enum InitializeCardStateOption {
+    Initialize = 'initialize',
+    DoNotInitialize = 'doNotInitialize',
+    ForceInitialize = 'forceInitialize'
 }
 
 
@@ -77,30 +96,29 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     protected readonly printedSubtypes: Set<Subtype>;
     protected readonly backsidePrintedSubtypes: Set<Subtype>;
 
-    // protected actionAbilities: ActionAbility[] = [];
+    protected effectAbilities: EffectAbility[] = [];
     protected constantAbilities: IConstantAbility[] = [];
     protected disableWhenDefeatedCheck = false;
     protected disableOnAttackCheck = false;
     protected disableWhenPlayedCheck = false;
     protected disableWhenPlayedUsingSmuggleCheck = false;
+    protected triggeredAbilities: TriggeredAbility[] = [];
 
-    // protected triggeredAbilities: TriggeredAbility[] = [];
+    protected get hiddenForController() {
+        return this.state.hiddenForController;
+    }
 
-    // protected get hiddenForController() {
-    //     return this.state.hiddenForController;
-    // }
+    protected get hiddenForOpponent() {
+        return this.state.hiddenForOpponent;
+    }
 
-    // protected get hiddenForOpponent() {
-    //     return this.state.hiddenForOpponent;
-    // }
+    protected get movedFromZone() {
+        return this.state.movedFromZone;
+    }
 
-    // protected get movedFromZone() {
-    //     return this.state.movedFromZone;
-    // }
-
-    // protected set movedFromZone(value: ZoneName | null) {
-    //     this.state.movedFromZone = value;
-    // }
+    protected set movedFromZone(value: ZoneName | null) {
+        this.state.movedFromZone = value;
+    }
 
     // eslint-disable-next-line @typescript-eslint/class-literal-property-style
     protected get overrideNotImplemented(): boolean {
@@ -119,7 +137,18 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     }
 
     // ******************************************** PROPERTY GETTERS ********************************************
-    public get aspects(): InkColor[] {
+    public get aspects(): InkColor[] {  // TODO: remove this later!!!
+        if (this.hasOngoingEffect(EffectName.PrintedAttributesOverride)) {
+            const override = getPrintedAttributesOverride('aspects', this.getOngoingEffectValues(EffectName.PrintedAttributesOverride));
+            if (override != null) {
+                return override;
+            }
+        }
+
+        return this._inkColors;
+    }
+
+    public get inkColors(): InkColor[] {
         if (this.hasOngoingEffect(EffectName.PrintedAttributesOverride)) {
             const override = getPrintedAttributesOverride('aspects', this.getOngoingEffectValues(EffectName.PrintedAttributesOverride));
             if (override != null) {
@@ -138,13 +167,12 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return this._backSideTitle;
     }
 
-    public get controller(): any {  // : Player
-        // return this.game.gameObjectManager.get(this.state.controllerRef);
-        return null;
+    public get controller(): Player {
+        return this.game.gameObjectManager.get(this.state.controllerRef);
     }
 
-    protected set controller(value: any) {  // : Player
-        // this.state.controllerRef = value.getRef();
+    protected set controller(value: Player) {
+        this.state.controllerRef = value.getRef();
     }
 
     // public get facedown(): boolean {
@@ -227,7 +255,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
     // *********************************************** CONSTRUCTOR ***********************************************
     public constructor(
-        public readonly owner: any,
+        public readonly owner: Player,
         private readonly cardData: ICardDataJson
     ) {
         super(owner.game, cardData.name);
@@ -277,30 +305,30 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
 
     // ******************************************* ABILITY GETTERS *******************************************
-    // /**
-    //  * `SWU 7.2.1`: An action ability is an ability indicated by the bolded word “Action.” Most action
-    //  * abilities have a cost in brackets that must be paid in order to use the ability.
-    //  */
-    // public getActionAbilities(): ActionAbility[] {
-    //     const deduplicatedActionAbilities: ActionAbility[] = [];
+    /**
+     * `SWU 7.2.1`: An action ability is an ability indicated by the bolded word “Action.” Most action
+     * abilities have a cost in brackets that must be paid in order to use the ability.
+     */
+    public getExertAbilities(): EffectAbility[] {
+        const deduplicatedActionAbilities: EffectAbility[] = [];
 
-    //     // Add any gained action abilities, deduplicating by any identical gained action abilities from
-    //     // the same source card (e.g., two Heroic Resolve actions)
-    //     const seenCardNameSources = new Set<string>();
-    //     for (const action of this.actionAbilities) {
-    //         if (action.printedAbility) {
-    //             deduplicatedActionAbilities.push(action);
-    //         } else if (!seenCardNameSources.has(action.gainAbilitySource.internalName)) {
-    //             deduplicatedActionAbilities.push(action);
-    //             seenCardNameSources.add(action.gainAbilitySource.internalName);
-    //         }
-    //     }
+        // Add any gained action abilities, deduplicating by any identical gained action abilities from
+        // the same source card (e.g., two Heroic Resolve actions)
+        const seenCardNameSources = new Set<string>();
+        for (const action of this.effectAbilities) {
+            if (action.printedAbility) {
+                deduplicatedActionAbilities.push(action);
+            } else if (!seenCardNameSources.has(action.gainAbilitySource.internalName)) {
+                deduplicatedActionAbilities.push(action);
+                seenCardNameSources.add(action.gainAbilitySource.internalName);
+            }
+        }
 
-    //     const epicActionAbilities = deduplicatedActionAbilities
-    //         .filter((action) => action.isEpicAction);
+        const epicActionAbilities = deduplicatedActionAbilities
+            .filter((action) => action.isEpicAction);
 
-    //     return this.isBlank() ? epicActionAbilities : deduplicatedActionAbilities;
-    // }
+        return this.isBlank() ? epicActionAbilities : deduplicatedActionAbilities;
+    }
 
     /**
      * `SWU 7.3.1`: A constant ability is always in effect while the card it is on is in play. Constant abilities
@@ -310,13 +338,13 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return this.constantAbilities;
     }
 
-    // /**
-    //  * Any actions that a player could legally invoke with this card as the source. This includes "default"
-    //  * actions such as playing a card or attacking, as well as any action abilities from card text.
-    //  */
-    // public getActions(): PlayerOrCardAbility[] {
-    //     return this.getActionAbilities();
-    // }
+    /**
+     * Any actions that a player could legally invoke with this card as the source. This includes "default"
+     * actions such as playing a card or attacking, as well as any action abilities from card text.
+     */
+    public getExerts(): PlayerOrCardAbility[] {
+        return this.getExertAbilities();
+    }
 
 
     private validateCardData(cardData: ICardDataJson) {
@@ -345,6 +373,12 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return null;
     }
 
+    protected unpackConstructorArgs(...args: any[]): [Player, ICardDataJson] {
+        Contract.assertArraySize(args, 2);
+
+        return [args[0] as Player, args[1] as ICardDataJson];
+    }
+
     // eslint-disable-next-line @typescript-eslint/no-empty-function
     protected setupStateWatchers(registrar) {
     }
@@ -357,6 +391,47 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return this.internalName;
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-empty-function
+    protected validateCardAbilities(abilities: TriggeredAbility[], cardText?: string) {
+    }
+
+    // ******************************************* ABILITY HELPERS *******************************************
+    // this was renamed from createActionAbility to createEffectAbility
+    public createEffectAbility<TSource extends Card = this>(properties: IEffectAbilityProps<TSource>): EffectAbility {
+        return new EffectAbility(this.game, this, Object.assign(this.buildGeneralAbilityProps('action'), properties));
+    }
+
+    public createConstantAbility<TSource extends Card = this>(properties: IConstantAbilityProps<TSource>): IConstantAbility {
+        const sourceZoneFilter = properties.sourceZoneFilter || ZoneName.Play;
+
+        return {
+            duration: Duration.Persistent,
+            sourceZoneFilter,
+            ...properties,
+            ...this.buildGeneralAbilityProps('constant'),
+            uuid: uuidv4()
+        };
+    }
+
+    protected createTriggeredAbility<TSource extends Card = this>(properties: ITriggeredAbilityProps<TSource>): TriggeredAbility {
+        return new TriggeredAbility(this.game, this, Object.assign(this.buildGeneralAbilityProps('triggered'), properties));
+    }
+
+    protected buildGeneralAbilityProps(abilityTypeDescriptor: string) {
+        return {
+            cardName: this.title,
+
+            // example: "wampa_triggered_0"
+            abilityIdentifier: `${this.internalName}_${abilityTypeDescriptor}_${this.getNextEffectIdx()}`,
+        };
+    }
+
+    /** Increments the ability index counter used for adding an index number to an ability's ID */
+    private getNextEffectIdx() {
+        this.state.nextAbilityIdx++;
+        return this.state.nextAbilityIdx - 1;
+    }
+
     // ******************************************* CARD TYPE HELPERS *******************************************
     public isAction(): boolean {  //  : this is IEventCard  Fix this
         return this.type === CardType.Action;
@@ -366,7 +441,11 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return this.type === CardType.Song;
     }
 
-    public isCharacter(): boolean {  //  : this is ICharacterCard  Fix this
+    public isCharacter(): this is ICharacterCard {  //  : this is ICharacterCard  Fix this
+        return this.type === CardType.Character;
+    }
+
+    public isUnit(): this is ICharacterCard {
         return this.type === CardType.Character;
     }
 
@@ -382,7 +461,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
      * Returns true if the card is a type that can be put into play and considered "in play."
      * The returned type set is equivalent to {@link InPlayCard}.
      */
-    public canBeInPlay(): boolean { //  this is IInPlayCard {  TODO fix this
+    public canBeInPlay(): this is IInPlayCard {
         return false;
     }
 
@@ -397,7 +476,14 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     /**
      * Returns true if the card is a type that can legally have triggered abilities.
      */
-    public canRegisterActionAbilities(): this is ICardWithActionAbilities {
+    public canRegisterActionAbilities(): this is ICardWithActionAbilities {  // TODO: should be named EffectAvility or exert ability!!!
+        return false;
+    }
+
+    /**
+     * Returns true if the card is a type that can legally have triggered abilities.
+     */
+    public canRegisterConstantAbilities(): this is ICardWithConstantAbilities {
         return false;
     }
 
@@ -405,6 +491,11 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
      * Returns true if the card is a type that can legally have triggered abilities.
      */
     public canRegisterTriggeredAbilities(): boolean {  //  : this is ICardWithTriggeredAbilities  TODO: fix this
+        return false;
+    }
+
+    /** Returns true if the card is of a type that can legally be damaged. Note that the card might still be in a zone where damage is not legal. */
+    public canBeDamaged(): this is ICardWithDamageProperty {
         return false;
     }
 
@@ -448,6 +539,15 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         keywordInstances = keywordInstances.filter((instance) => !instance.isBlank);
 
         return keywordInstances;
+    }
+
+    public getKeywordsWithCostValues(keywordName: KeywordName): KeywordWithCostValues[] {
+        const keywords = this.getKeywords().filter((keyword) => keyword.valueOf() === keywordName);
+
+        const keywordsWithoutCostValues = keywords.filter((keyword) => !keyword.hasCostValue());
+        Contract.assertTrue(keywordsWithoutCostValues.length === 0, 'Found at least one keyword with missing cost values');
+
+        return keywords as KeywordWithCostValues[];
     }
 
     // *************************************** EFFECT HELPERS ***************************************
@@ -498,6 +598,76 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     }
 
     // ******************************************* ZONE MANAGEMENT *******************************************
+    /**
+     * Moves a card to a new zone, optionally resetting the card's controller back to its owner.
+     *
+     * @param targetZoneName Zone to move to
+     */
+    public moveTo(targetZoneName: MoveZoneDestination, initializeCardState: InitializeCardStateOption = InitializeCardStateOption.Initialize) {
+        Contract.assertNotNullLike(this.state.zone, `Attempting to move card ${this.internalName} before initializing zone`);
+
+        const prevZone = this.zoneName;
+        const resetController = EnumHelpers.zoneMoveRequiresControllerReset(prevZone, targetZoneName);
+
+        // if we're moving to deck top / bottom, don't bother checking if we're already in the zone
+        if (!([DeckZoneDestination.DeckBottom, DeckZoneDestination.DeckTop] as MoveZoneDestination[]).includes(targetZoneName)) {
+            const originalZone = this.zone;
+            const moveToZone = (resetController ? this.owner : this.controller)
+                .getZone(EnumHelpers.asConcreteZone(targetZoneName));
+
+            if (originalZone === moveToZone) {
+                // in ForceInitialize mode, we need to reinitialize the card even if it hasn't moved (e.g. ejected pilot)
+                if (initializeCardState === InitializeCardStateOption.ForceInitialize) {
+                    this.initializeForCurrentZone(this.zoneName);
+                }
+
+                return;
+            }
+        }
+
+        this.removeFromCurrentZone();
+
+        if (resetController) {
+            this.controller = this.owner;
+        }
+
+        this.addSelfToZone(targetZoneName);
+
+        this.postMoveSteps(prevZone, initializeCardState);
+    }
+
+    protected removeFromCurrentZone() {
+        // if (this.zone.name === ZoneName.Base) {
+        //     if (this.isLeader()) {
+        //         this.zone.removeLeader();
+        //     } else if (this.isForceToken()) {
+        //         this.zone.removeForceToken();
+        //     } else {
+        //         Contract.fail(`Attempting to move card ${this.internalName} from ${this.zone}`);
+        //     }
+        // } else {
+        this.zone.removeCard(this);
+        // }
+    }
+
+    protected postMoveSteps(movedFromZone: ZoneName, initializeCardState: InitializeCardStateOption = InitializeCardStateOption.Initialize) {
+        if (initializeCardState === InitializeCardStateOption.Initialize || initializeCardState === InitializeCardStateOption.ForceInitialize) {  // TODO: fixupdate this
+            this.initializeForCurrentZone(movedFromZone);
+        }
+
+        this.game.emitEvent(EventName.OnCardMoved, null, {
+            card: this,
+            originalZone: movedFromZone,
+            newZone: this.zoneName
+        });
+
+        this.registerMove(movedFromZone);
+    }
+
+    protected registerMove(movedFromZone: ZoneName) {
+        this.game.registerMovedCard(this);
+    }
+
     public initializeZone(zone: Zone) {
         Contract.assertIsNullLike(this.state.zone, `Attempting to initialize zone for card ${this.internalName} to ${zone.name} but it is already set`);
 
@@ -510,6 +680,140 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     protected initializeForStartZone(): void {
         this.controller = this.owner;
     }
+
+    private addSelfToZone(zoneName: MoveZoneDestination) {
+        switch (zoneName) {
+            case DeckZoneDestination.DeckBottom:
+            case DeckZoneDestination.DeckTop:
+                this.zone = this.owner.deckZone;
+                Contract.assertTrue(this.isPlayable());
+                this.zone.addCard(this, zoneName);
+                break;
+
+            case ZoneName.Discard:
+                this.zone = this.owner.discardZone;
+                Contract.assertTrue(this.isPlayable());
+                this.zone.addCard(this);
+                break;
+
+            case ZoneName.Play:
+                this.zone = this.game.playZone;
+                Contract.assertTrue(this.canBeInPlay());
+                this.zone.addCard(this);
+                break;
+            case ZoneName.Hand:
+                this.zone = this.owner.handZone;
+                Contract.assertTrue(this.isPlayable());
+                this.zone.addCard(this);
+                break;
+
+                // case ZoneName.OutsideTheGame:
+                //     this.zone = this.owner.outsideTheGameZone;
+                //     Contract.assertTrue(this.isToken() || this.isPlayable());
+                //     this.zone.addCard(this);
+                //     break;
+
+            case ZoneName.Inkwell:
+                this.zone = this.controller.resourceZone;
+                Contract.assertTrue(this.isPlayable());
+                this.zone.addCard(this);
+                break;
+
+            default:
+                Contract.fail(`Unknown zone enum value: ${zoneName}`);
+        }
+    }
+
+    /**
+     * Updates the card's abilities for its current zone after being moved.
+     * Called from {@link Game.resolveGameState} after event resolution.
+     */
+    public resolveAbilitiesForNewZone() {
+        // TODO: do we need to consider a case where a card is moved from one arena to another,
+        // where we maybe wouldn't reset events / effects / limits?
+        this.updateActionAbilitiesForZone(this.movedFromZone, this.zoneName);
+        this.updateTriggeredAbilitiesForZone(this.movedFromZone, this.zoneName);
+        this.updateConstantAbilityEffects(this.movedFromZone, this.zoneName);
+        this.updateKeywordAbilityEffects(this.movedFromZone, this.zoneName);
+
+        this.movedFromZone = null;
+    }
+
+    // Should be renamed to updateEffect... TODO
+    protected updateActionAbilitiesForZone(from: ZoneName, to: ZoneName) {
+        this.updateActionAbilitiesForZoneInternal(this.effectAbilities, from, to);
+    }
+
+    // Should be renamed to updateEffect... TODO
+    protected updateActionAbilitiesForZoneInternal(actionAbilities: EffectAbility[], from: ZoneName, to: ZoneName) {
+        if (!EnumHelpers.isPlay(from) || !EnumHelpers.isPlay(to)) {
+            for (const action of actionAbilities) {
+                if (action.limit) {
+                    action.limit.reset();
+                }
+            }
+        }
+    }
+
+    protected updateTriggeredAbilitiesForZone(from: ZoneName, to: ZoneName) {
+        this.updateTriggeredAbilityEventsInternal(this.triggeredAbilities, from, to);
+    }
+
+    protected updateTriggeredAbilityEventsInternal(triggeredAbilities: TriggeredAbility[], from: ZoneName, to: ZoneName) {
+        if (!EnumHelpers.isPlay(from) || !EnumHelpers.isPlay(to)) {
+            for (const triggeredAbility of triggeredAbilities) {
+                if (triggeredAbility.limit) {
+                    triggeredAbility.limit.reset();
+                }
+            }
+        }
+
+        for (const triggeredAbility of triggeredAbilities) {
+            if (EnumHelpers.cardZoneMatches(to, triggeredAbility.zoneFilter) && !EnumHelpers.cardZoneMatches(from, triggeredAbility.zoneFilter)) {
+                triggeredAbility.registerEvents();
+            } else if (!EnumHelpers.cardZoneMatches(to, triggeredAbility.zoneFilter) && EnumHelpers.cardZoneMatches(from, triggeredAbility.zoneFilter)) {
+                triggeredAbility.unregisterEvents();
+            }
+        }
+    }
+
+    protected updateConstantAbilityEffects(from: ZoneName, to: ZoneName) {
+        this.updateConstantAbilityEffectsInternal(this.constantAbilities, from, to);
+    }
+
+    protected updateConstantAbilityEffectsInternal(constantAbilities: IConstantAbility[], from: ZoneName, to: ZoneName, allowIdempotentUnregistration = false) {
+        if (!EnumHelpers.isPlay(to) || from === ZoneName.Discard) {
+            this.removeLastingEffects();
+        }
+
+        for (const constantAbility of constantAbilities) {
+            if (constantAbility.sourceZoneFilter === WildcardZoneName.Any) {
+                continue;
+            }
+            if (
+                !EnumHelpers.cardZoneMatches(from, constantAbility.sourceZoneFilter) &&
+                EnumHelpers.cardZoneMatches(to, constantAbility.sourceZoneFilter)
+            ) {
+                constantAbility.registeredEffects = this.addEffectToEngine(constantAbility);
+            } else if (
+                EnumHelpers.cardZoneMatches(from, constantAbility.sourceZoneFilter) &&
+                !EnumHelpers.cardZoneMatches(to, constantAbility.sourceZoneFilter)
+            ) {
+                const registeredEffects = constantAbility.registeredEffects;
+                if (!registeredEffects) {
+                    Contract.assertTrue(allowIdempotentUnregistration, `Attempting to unregister effects for constant ability ${constantAbility.title} on ${this.internalName} but it is not registered`);
+                    continue;
+                }
+
+                this.removeEffectFromEngine(constantAbility.registeredEffects);
+                constantAbility.registeredEffects = [];
+            }
+        }
+    }
+
+    /** Register / un-register the effects for any abilities from keywords */
+    // eslint-disable-next-line @typescript-eslint/no-empty-function
+    protected updateKeywordAbilityEffects(from: ZoneName, to: ZoneName) { }
 
     /**
      * Deals with the engine effects of entering a new zone, making sure all statuses are set with legal values.
@@ -552,6 +856,70 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     }
 
     // ******************************************* MISC *******************************************
+    public override isCard(): this is Card {
+        return true;
+    }
+
+    protected assertPropertyEnabledForZone(propertyVal: any, propertyName: string) {
+        Contract.assertNotNullLike(propertyVal, this.buildPropertyDisabledForZoneStr(propertyName));
+    }
+
+    protected assertPropertyEnabledForZoneBoolean(enabled: boolean, propertyName: string) {
+        Contract.assertTrue(enabled, this.buildPropertyDisabledForZoneStr(propertyName));
+    }
+
+    private buildPropertyDisabledForZoneStr(propertyName: string) {
+        return `Attempting to read property '${propertyName}' on '${this.internalName}' but it is in zone '${this.zoneName}' where the property does not apply`;
+    }
+
+    public isResource() {  // TODO: remove this
+        return this.zoneName === ZoneName.Inkwell;
+    }
+
+    public isInk() {
+        return this.zoneName === ZoneName.Inkwell;
+    }
+
+    // TODO: should we break this out into variants for event (Play) vs other (EnterPlay)?
+    public canPlay(context, type) {
+        return (
+            !this.hasRestriction(type, context) &&
+            !context.player.hasRestriction(type, context) &&
+            !this.hasRestriction(AbilityRestriction.Play, context) &&
+            !context.player.hasRestriction(AbilityRestriction.Play, context) &&
+            !this.hasRestriction(AbilityRestriction.EnterPlay, context) &&
+            !context.player.hasRestriction(AbilityRestriction.EnterPlay, context)
+        );
+    }
+
+    /** @deprecated Copied from L5R, not yet updated for SWU rules */
+    public anotherUniqueInPlay(player) {
+        return (
+            this.unique &&
+            this.game.allCards.some(
+                (card: any) =>
+                    card.isInPlay() &&
+                    card.title === this.title &&
+                    card !== this &&
+                    (card.owner === player || card.controller === player || card.owner === this.owner)
+            )
+        );
+    }
+
+    /** @deprecated Copied from L5R, not yet updated for SWU rules */
+    public anotherUniqueInPlayControlledBy(player) {
+        return (
+            this.unique &&
+            this.game.allCards.some(
+                (card: any) =>
+                    card.isInPlay() &&
+                    card.title === this.title &&
+                    card !== this &&
+                    card.controller === player
+            )
+        );
+    }
+
     private hasSome<T>(valueOrValuesToCheck: T | Set<T> | T[], cardValues: Set<T> | T[]): boolean {
         const valuesToCheck = this.asSetOrArray(valueOrValuesToCheck);
         const cardValuesContains = Array.isArray(cardValues)
@@ -573,16 +941,85 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return valueOrValuesToCheck;
     }
 
-    // TODO: should we break this out into variants for event (Play) vs other (EnterPlay)?
-    public canPlay(context, type) {
-        return (
-            !this.hasRestriction(type, context) &&
-            !context.player.hasRestriction(type, context) &&
-            !this.hasRestriction(AbilityRestriction.Play, context) &&
-            !context.player.hasRestriction(AbilityRestriction.Play, context) &&
-            !this.hasRestriction(AbilityRestriction.EnterPlay, context) &&
-            !context.player.hasRestriction(AbilityRestriction.EnterPlay, context)
-        );
+    public getModifiedAbilityLimitMax(player: Player, ability: CardAbility, max: number): number {
+        const effects = this.getOngoingEffects().filter((effect) => effect.type === EffectName.IncreaseLimitOnAbilities);
+        let total = max;
+        effects.forEach((effect) => {
+            const value = effect.getValue(this);
+            const applyingPlayer = value.applyingPlayer || effect.context.player;
+            const targetAbility = value.targetAbility;
+            if ((!targetAbility || targetAbility === ability) && applyingPlayer === player) {
+                total++;
+            }
+        });
+
+        return total;
+    }
+
+    // TODO: Clean this up and review rules for visibility. We can probably reduce this down to arity 1
+    /*
+    * This is the infomation for each card that is sent to the client.
+    */
+    public getSummary(activePlayer: Player): any {
+        const isActivePlayer = activePlayer === this.controller;
+        const selectionState = activePlayer.getCardSelectionState(this);
+
+        // If it is not the active player and in opposing hand or deck - return facedown card
+        if (this.zone.hiddenForPlayers === WildcardRelativePlayer.Any || (!isActivePlayer && this.zone.hiddenForPlayers === RelativePlayer.Opponent)) {
+            const state = {
+                controllerId: this.controller.id,
+                ownerId: this.owner.id,
+                zone: this.zoneName,
+                uuid: isActivePlayer ? this.uuid : undefined
+            };
+            return { ...state, ...selectionState };
+        }
+
+        const state = {
+            id: this.cardData.id,
+            setId: this.setId,
+            controllerId: this.controller.id,
+            ownerId: this.owner.id,
+            inkcolors: this.inkColors,
+            zone: this.zoneName,
+            name: this.cardData.name,
+            power: this.cardData.strength,
+            willpower: this.cardData.willpower,
+            unimplemented: !this.isImplemented || undefined,    // don't bother sending "unimplemented: false" to the client
+            type: this.type,
+            uuid: this.uuid,
+            printedType: this.printedType,
+            ...selectionState
+        };
+
+        return state;
+    }
+
+    public getCardState(): any {
+        return {
+            internalName: this.internalName,
+            controllerId: this.controller.id,
+            type: this.type
+        };
+    }
+
+    public override getShortSummaryForControls(activePlayer: Player): any {
+        if (!this.isHiddenForPlayer(activePlayer)) {
+            return { hidden: true };
+        }
+        return super.getShortSummaryForControls(activePlayer);
+    }
+
+    private isHiddenForPlayer(player: Player) {
+        switch (player) {
+            case this.controller:
+                return this.state.hiddenForController;
+            case this.controller.opponent:
+                return this.state.hiddenForOpponent;
+            default:
+                Contract.fail(`Unknown player: ${player}`);
+                return false;
+        }
     }
 
     // ******************************************* TMP METHODS *******************************************
@@ -590,19 +1027,16 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
      * Card should extend other classes making this inheriting more methods.
      * For now, I add here methods that will be inherited from other classes but still not implemented.
      */
-    public isUnit(): boolean {
-        return false;
-    }
-
-    public isInPlay(): boolean {
-        return false;
-    }
 
     public isUpgrade(): boolean {
         return false;
     }
 
-    public refreshWhileInPlayKeywordAbilityEffects(): void {
-        // TODO: implement
+    public isLeader(): boolean {
+        return false;
+    }
+
+    public isForceToken(): boolean {
+        return false;
     }
 }

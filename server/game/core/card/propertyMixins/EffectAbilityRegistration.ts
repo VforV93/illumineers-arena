@@ -1,7 +1,48 @@
 import type { IEffectAbilityProps } from '../../../Interfaces';
-
+import type { EffectAbility } from '../../ability/EffectAbility';
+import type { CardConstructor, ICardState } from '../Card';
+import * as Contract from '../../utils/Contract';
 
 export interface ICardWithActionAbilities {
     addGainedActionAbility(properties: IEffectAbilityProps): string;
     removeGainedActionAbility(removeAbilityUuid: string): void;
+}
+
+/** Mixin function that adds the ability to register action abilities to a base card class. */
+export function WithActionAbilities<TBaseClass extends CardConstructor<TState>, TState extends ICardState>(BaseClass: TBaseClass) {
+    return class WithActionAbilities extends BaseClass {
+        protected addActionAbility(properties: IEffectAbilityProps<this>): EffectAbility {
+            const ability = this.createEffectAbility(properties);
+            this.effectAbilities.push(ability);
+            return ability;
+        }
+
+        public override canRegisterActionAbilities(): this is ICardWithActionAbilities {
+            return true;
+        }
+
+        // ******************************************** ABILITY STATE MANAGEMENT ********************************************
+        /**
+             * Adds a dynamically gained effect ability to the card. Used for "gain ability" effects.
+             *
+             * Duplicates of the same gained effect from duplicates of the same source card can be added,
+             * but only one will be presented to the user as an available action.
+             *
+             * @returns The uuid of the created effect ability
+        */
+        public addGainedActionAbility(properties: IEffectAbilityProps): string {
+            const addedAbility = this.createEffectAbility(properties);
+            this.effectAbilities.push(addedAbility);
+
+            return addedAbility.uuid;
+        }
+
+        /** Removes a dynamically gained action ability */
+        public removeGainedActionAbility(removeAbilityUuid: string): void {
+            const updatedAbilityList = this.effectAbilities.filter((ability) => ability.uuid !== removeAbilityUuid);
+            Contract.assertEqual(updatedAbilityList.length, this.effectAbilities.length - 1, `Expected to find one instance of gained action ability to remove but instead found ${this.effectAbilities.length - updatedAbilityList.length}`);
+
+            this.effectAbilities = updatedAbilityList;
+        }
+    };
 }

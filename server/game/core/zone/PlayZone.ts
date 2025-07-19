@@ -1,6 +1,7 @@
 // import type { IInPlayCard } from '../card/baseClasses/InPlayCard'; TODO change these once propertyMicins and InPlayCard are implemented.
 // import type { IUnitCard } from '../card/propertyMixins/UnitProperties';
 // import type { UpgradeCard } from '../card/UpgradeCard';
+import type { IInPlayCard } from '../card/baseClasses/InPlayCard';
 import { ZoneName } from '../Constants';
 import { CardType } from '../Constants';
 import type Game from '../Game';
@@ -14,7 +15,7 @@ export interface IPlayZoneCardFilterProperties extends IZoneCardFilterProperties
 }
 
 // export abstract class ConcreteOrMetaArenaZone<TState extends IZoneState<IInPlayCard> = IZoneState<IInPlayCard>> extends SimpleZone<IInPlayCard, TState> {
-export abstract class PlayZone<TState extends IZoneState<any> = IZoneState<any>> extends SimpleZone<any, TState> {
+export class PlayZone<TState extends IZoneState<IInPlayCard> = IZoneState<IInPlayCard>> extends SimpleZone<IInPlayCard, TState> {
     public override readonly hiddenForPlayers: null;
     public override readonly name: ZoneName.Play;
     public override readonly owner: Game;
@@ -25,10 +26,10 @@ export abstract class PlayZone<TState extends IZoneState<any> = IZoneState<any>>
         this.name = ZoneName.Play;
     }
 
-    public override getCards(filter?: IPlayZoneCardFilterProperties): any[] {  // IInPlayCard
+    public override getCards(filter?: IPlayZoneCardFilterProperties): IInPlayCard[] {
         const filterFn = this.buildFilterFn(filter);
 
-        let cards: any[] = this.cards;  // : IInPlayCard
+        let cards: IInPlayCard[] = this.cards;
         if (filter?.controller) {
             cards = cards.filter((card) => card.controller === filter.controller);
         }

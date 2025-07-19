@@ -57,9 +57,7 @@ export interface IOngoingEffectProps<TTarget> {
     isLastingEffect?: boolean;
 }
 
-export type WhenType<TSource extends Card = Card> = {
-    [EventNameValue in EventName]?: (event: any, context?: TriggeredAbilityContext<TSource>) => boolean;
-};
+export type WhenType<TSource extends Card = Card> = Partial<Record<EventName, (event: any, context?: TriggeredAbilityContext<TSource>) => boolean>>;
 
 // /** Ability types with gain contdition */ NEXT TO BE IMPLEMENTED
 // export type IConstantAbilityPropsWithGainCondition<TSource extends IUpgradeCard, TTarget extends Card> = IConstantAbilityProps<TTarget> & IGainCondition<TSource>;
@@ -68,15 +66,28 @@ export type WhenType<TSource extends Card = Card> = {
 // export type IEffectAbilityPropsWithGainCondition<TSource extends IUpgradeCard, TTarget extends Card> = IEffectAbilityProps<TTarget> & IGainCondition<TSource>;
 // export type IReplacementEffectAbilityPropsWithGainCondition<TSource extends IUpgradeCard, TTarget extends Card> = IReplacementEffectAbilityProps<TTarget> & IGainCondition<TSource>;
 
+export type ITriggeredAbilityPropsWithType<TSource extends Card = Card> = ITriggeredAbilityProps<TSource> & {
+    type: AbilityType.Triggered;
+};
+
+// This was IActionAbilityPropsWithType ... IActionAbilityProps! Now converted to Effect because Action is a specific card in Lorcana
+export type IEffectAbilityPropsWithType<TSource extends Card = Card> = IEffectAbilityProps<TSource> & {
+    type: AbilityType.Effect;
+};
+
 export type IConstantAbilityPropsWithType<TSource extends Card = Card> = IConstantAbilityProps<TSource> & {
     type: AbilityType.Constant;
 };
 
-export type IAbilityPropsWithType<TSource extends Card = Card> = IConstantAbilityPropsWithType<TSource>;
-//   ITriggeredAbilityPropsWithType<TSource> |
-//   IEffectAbilityPropsWithType<TSource> |
-//   IConstantAbilityPropsWithType<TSource> |
-//   IReplacementEffectAbilityPropsWithType<TSource>;
+export type IReplacementEffectAbilityPropsWithType<TSource extends Card = Card> = IReplacementEffectAbilityProps<TSource> & {
+    type: AbilityType.ReplacementEffect;
+};
+
+export type IAbilityPropsWithType<TSource extends Card = Card> =  // IConstantAbilityPropsWithType<TSource>;
+  ITriggeredAbilityPropsWithType<TSource> |
+  IEffectAbilityPropsWithType<TSource> |
+  IConstantAbilityPropsWithType<TSource> |
+  IReplacementEffectAbilityPropsWithType<TSource>;
 
 // exported for use in situations where we need to exclude "when" and "aggregateWhen"
 export type ITriggeredAbilityBaseProps<TSource extends Card = Card> = IAbilityPropsWithSystems<TriggeredAbilityContext<TSource>> & {
@@ -121,9 +132,7 @@ export interface IOngoingCardEffectProps extends IOngoingEffectProps<Card> {
     targetController?: RelativePlayer;
 }
 
-export type WhenTypeOrStandard<TSource extends Card = Card> = WhenType<TSource> & {
-    [StandardTriggeredAbilityTypeValue in StandardTriggeredAbilityType]?: true;
-};
+export type WhenTypeOrStandard<TSource extends Card = Card> = WhenType<TSource> & Partial<Record<StandardTriggeredAbilityType, true>>;
 
 export type IOngoingCardOrPlayerEffectProps<TTarget extends Card | Player> = TTarget extends Card ? IOngoingCardEffectProps : IOngoingPlayerEffectProps;
 export type IOngoingCardOrPlayerEffect<TTarget extends Card | Player> = TTarget extends Card ? OngoingCardEffect : OngoingPlayerEffect;
@@ -289,6 +298,8 @@ export type IKeywordProperties =
   | IVanishKeywordProperties
   | IWardKeywordProperties;
 
+export type KeywordNameOrProperties = IKeywordProperties | NonParameterKeywordName;
+
 export type Zone =
   | DeckZone
   | DiscardZone
@@ -317,4 +328,7 @@ export type NonParameterKeywordName =
   | KeywordName.Vanish
   | KeywordName.Ward;
 
-export type KeywordNameOrProperties = IKeywordProperties | NonParameterKeywordName;
+export type NumericKeywordName =
+  | KeywordName.Challanger
+  | KeywordName.Resist
+  | KeywordName.Singer;

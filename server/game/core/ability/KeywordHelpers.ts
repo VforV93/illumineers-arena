@@ -1,10 +1,12 @@
 import * as Helpers from '../utils/Helpers';
 import type { IKeywordProperties, KeywordNameOrProperties } from '../../Interfaces';
+import type { PlayType } from '../Constants';
 import { KeywordName } from '../Constants';
 import * as Contract from '../utils/Contract';
 import type { Card } from '../card/Card';
 import { KeywordInstance, KeywordWithNumericValue } from './KeywordInstance';
 import * as EnumHelpers from '../utils/EnumHelpers';
+import type { PlayCardAction } from './PlayCardAction';
 
 export function parseKeywords(
     card: Card,
@@ -171,6 +173,31 @@ function getRegexForKeyword(keyword: KeywordName) {
         default:
             throw new Error(`Keyword '${keyword}' is not implemented yet`);
     }
+}
+
+export function getCheapestPlayAction<TAbility extends PlayCardAction>(playType: PlayType, actions: TAbility[]): PlayCardAction | null {
+    const nonMatchingActions = actions.filter((action) => action.playType !== playType);
+    Contract.assertTrue(nonMatchingActions.length === 0, `Found at least one action that is not a ${playType} play action`);
+
+    if (actions.length === 0) {
+        return null;
+    }
+    if (actions.length === 1) {
+        return actions[0];
+    }
+
+    let cheapestAction = null;
+    let cheapestAmount = Infinity;
+    for (const action of actions) {
+        Contract.assertTrue(action.isPlayCardAbility());
+        const cost = action.getAdjustedCost(action.createContext());
+        if (cost < cheapestAmount) {
+            cheapestAmount = cost;
+            cheapestAction = action;
+        }
+    }
+
+    return cheapestAction;
 }
 
 export function keywordDescription(keyword: KeywordNameOrProperties): string {

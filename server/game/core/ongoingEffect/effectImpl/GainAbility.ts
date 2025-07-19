@@ -1,21 +1,21 @@
-// import type { IAbilityPropsWithType } from '../../../Interfaces';  not ready to be implemented
-// import type { InPlayCard } from '../../card/baseClasses/InPlayCard';
+import type { IAbilityPropsWithType } from '../../../Interfaces';
+import type { InPlayCard } from '../../card/baseClasses/InPlayCard';
 import type { Card } from '../../card/Card';
 import type { FormatMessage } from '../../chat/GameChat';
 import { AbilityType } from '../../Constants';
 import * as Contract from '../../utils/Contract';
 import { OngoingEffectValueWrapper } from './OngoingEffectValueWrapper';
 
-export class GainAbility extends OngoingEffectValueWrapper<any> {  // IAbilityPropsWithType
+export class GainAbility extends OngoingEffectValueWrapper<IAbilityPropsWithType> {
     public readonly abilityType: AbilityType;
-    public readonly properties: any;  // IAbilityPropsWithType;
+    public readonly properties: IAbilityPropsWithType;
 
     private abilityIdentifier: string;
-    private abilityUuidByTargetCard = new Map<any, string>();  // <InPlayCard, string>();
+    private abilityUuidByTargetCard = new Map<InPlayCard, string>();
     private gainAbilitySource: Card;
     private source: Card;
 
-    private static abilityDescription?(props: any): string {  // : IAbilityPropsWithType
+    private static abilityDescription?(props: IAbilityPropsWithType): string {
         if (props.type === AbilityType.Triggered && 'when' in props) {
             const triggers: string[] = [];
             if (props.when.whenPlayed) {
@@ -27,8 +27,8 @@ export class GainAbility extends OngoingEffectValueWrapper<any> {  // IAbilityPr
             if (props.when.onAttack) {
                 triggers.push('On Attack');
             }
-            if (props.when.whenDefeated) {
-                triggers.push('When Defeated');
+            if (props.when.whenBanished) {
+                triggers.push('When Banished');
             }
             if (triggers.length === 0) {
                 return undefined;
@@ -38,7 +38,7 @@ export class GainAbility extends OngoingEffectValueWrapper<any> {  // IAbilityPr
         return undefined;
     }
 
-    public constructor(gainedAbilityProps: any) {  // : IAbilityPropsWithType
+    public constructor(gainedAbilityProps: IAbilityPropsWithType) {  // : IAbilityPropsWithType
         const abilityDescription = GainAbility.abilityDescription(gainedAbilityProps);
         let effectDescription: FormatMessage | undefined;
         if (abilityDescription) {
@@ -71,7 +71,7 @@ export class GainAbility extends OngoingEffectValueWrapper<any> {  // IAbilityPr
         this.gainAbilitySource = this.source;
     }
 
-    public override apply(target: any) {  // : InPlayCard
+    public override apply(target: InPlayCard) {  // : InPlayCard
         Contract.assertNotNullLike(this.gainAbilitySource, 'gainAbility.apply() called before gainAbility.setContext()');
         Contract.assertDoesNotHaveKey(this.abilityUuidByTargetCard, target, `Attempting to apply gain ability effect '${this.abilityIdentifier}' to card ${target.internalName} twice`);
 
@@ -79,7 +79,7 @@ export class GainAbility extends OngoingEffectValueWrapper<any> {  // IAbilityPr
 
         let gainedAbilityUuid: string;
         switch (properties.type) {
-            case AbilityType.Exert:
+            case AbilityType.Effect:
                 gainedAbilityUuid = target.addGainedActionAbility(properties);  // TODO: rename to addGainedExertAbility
                 break;
 
@@ -106,7 +106,7 @@ export class GainAbility extends OngoingEffectValueWrapper<any> {  // IAbilityPr
         Contract.assertMapHasKey(this.abilityUuidByTargetCard, target, `Attempting to unapply gain ability effect "${this.abilityIdentifier}" from card ${target.internalName} but it is not applied`);
 
         switch (this.abilityType) {
-            case AbilityType.Exert:
+            case AbilityType.Effect:
                 target.removeGainedActionAbility(this.abilityUuidByTargetCard.get(target));  // TODO: rename to removeGainedExertAbility
                 break;
 

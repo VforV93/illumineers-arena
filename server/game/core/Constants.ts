@@ -12,10 +12,15 @@ export enum ZoneName {
 
 export enum WildcardZoneName {
     Any = 'any',
+    AnyPlay = 'anyPlay',
+    Item = 'item',
+    Location = 'location',
     Bag = 'bag'  // I'm not sure how to implement this still
 }
 
 export type ZoneFilter = ZoneName | WildcardZoneName;
+
+export type Play = ZoneName.Play | WildcardZoneName.Item | WildcardZoneName.Location;
 
 export enum DeckZoneDestination {
     DeckTop = 'deckTop',
@@ -39,41 +44,75 @@ export enum PlayType {
     PlayFromOutOfPlay = 'playFromOutOfPlay',  // TODO: Should add a PlayFromDiscard?
 }
 
+export enum StatType {
+    Willpower = 'willpower',
+    Strength = 'strength'
+}
+
 export enum EffectName {
     AbilityRestrictions = 'abilityRestrictions',
+    AdditionalAction = 'additionalActions',
+    AdditionalActionAfterWindowCompleted = 'additionalActionsAfterWindowCompleted',
     AdditionalPlayCost = 'additionalPlaycost',
     AdditionalTriggerCost = 'additionalTriggercost',
+    AssignIndirectDamageDealtToOpponents = 'assignIndirectDamageDealtToOpponents',
+    AssignIndirectDamageDealtByUnit = 'assignIndirectDamageDealtByUnit',
     Blank = 'blank',
-    CanAttackReadyCharacters = 'canAttackReadyCharacters',
+    CanAttackGroundArenaFromSpaceArena = 'canAttackGroundArenaFromSpaceArena',
+    CanAttackSpaceArenaFromGroundArena = 'canAttackSpaceArenaFromGroundArena',
+    CanAttackMultipleUnitsSimultaneously = 'canAttackMultipleUnitsSimultaneously',
     CanBeTriggeredByOpponent = 'canBeTriggeredByOpponent',
+    CanBePlayedWithPilotingIgnoringPilotLimit = 'canBePlayedWithPilotingIgnoringPilotLimit',
     CannotBeDefeatedByDamage = 'cannotBeDefeatedByDamage',  // ??? And what this used for?
     CanPlayFromDiscard = 'canPlayFromDiscard',
     ChangeType = 'changeType',  // ??? is this constructed or limited?
     CostAdjuster = 'costAdjuster',
     DelayedEffect = 'delayedEffect',
     DoesNotReady = 'doesNotReady',
-    EntersPlayExerted = 'entersPlayExerted',
+    DealsDamageBeforeDefender = 'dealsDamageBeforeDefender',
+    EntersPlayReady = 'entersPlayReady',
     GainAbility = 'gainAbility',
     GainKeyword = 'gainKeyword',
-    GainSubtype = 'gainSubtype',  // it was Trait
+    GainTrait = 'gainTrait',
+    IncreaseLimitOnAbilities = 'increaseLimitOnAbilities',
+    IsClonedUnit = 'isClonedUnit',
+    IsLeader = 'isLeader',
     LoseKeyword = 'loseKeyword',
-    LoseSubtype = 'loseSubtype',
-    ModifyWillpower = 'modifyWillpoer',
-    ModifyStrength = 'modifyStrength',
-    ModifyStats = 'modifyStats',  // ??? what are the stats? And what this used for?
+    LoseTrait = 'loseTrait',
+    ModifyHp = 'modifyHp',
+    ModifyIndirectDamage = 'modifyIndirectDamage',
+    ModifyPilotLimit = 'modifyPilotLimit',
+    ModifyStartingHandSize = 'modifyStartingHandSize',
+    ModifyPower = 'modifyPower',
+    ModifyStats = 'modifyStats', // ??? what are the stats? And what this used for?
     MultiplyNumericKeyword = 'multiplyNumericKeyword',
     MustAttack = 'mustAttack',
     MustBeChosen = 'mustBeChosen',
     NoMulligan = 'noMulligan',  // ??? what this is used for?
     PrintedAttributesOverride = 'printedAttributesOverride',
-    SetStrength = 'setStrength',
+    SetPower = 'setPower',
     ShowTopCard = 'showTopCard',
     SuppressEffects = 'suppressEffects',  // ??? what this is used for?
+    TakeControl = 'takeControl',
+    TokenUnitsEnterPlayReady = 'tokenUnitsEnterPlayReady',
     UnlessActionCost = 'unlessActionCost',  // ??? what this is used for?
+    UpgradeHpModifier = 'upgradeHpModifier',
+    UpgradePowerModifier = 'upgradePowerModifier',
 
     // "cannot" effects
     CannotApplyLastingEffects = 'cannotApplyLastingEffects',
+    CannotAttackBase = 'cannotAttackBase',
     CannotAttack = 'cannotAttack',
+
+    // Added for Lorcana, nothing above was removed!!!
+    CanAttackReadyCharacters = 'canAttackReadyCharacters',
+    EntersPlayExerted = 'entersPlayExerted',
+    GainSubtype = 'gainSubtype',  // it was Trait
+    LoseSubtype = 'loseSubtype',
+    ModifyWillpower = 'modifyWillpoer',
+    ModifyStrength = 'modifyStrength',
+    SetStrength = 'setStrength',
+
     CannotQuest = 'cannotQuest',
 }
 
@@ -342,7 +381,7 @@ export enum AbilityRestriction {
 // Action became Exert
 // Song added
 export enum AbilityType {
-    Exert = 'exert',
+    Effect = 'effect',  // It was Action in SWU, it can have exert as cost in Lorcana.
     Constant = 'constant',
     DelayedEffect = 'delayedEffect',
     Event = 'event',  // TODO: rename to Action

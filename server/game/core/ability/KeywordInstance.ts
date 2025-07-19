@@ -1,5 +1,6 @@
 import type { IAbilityPropsWithType } from '../../Interfaces';
 import type { Card } from '../card/Card';
+import type { InkColor } from '../Constants';
 import { EffectName, RelativePlayer, type KeywordName } from '../Constants';
 import * as Contract from '../utils/Contract';
 import * as EnumHelpers from '../utils/EnumHelpers';
@@ -73,6 +74,7 @@ export class KeywordWithCostValues extends KeywordInstance {
         name: KeywordName,
         card: Card,
         public readonly cost: number,
+        public readonly inkColors: InkColor[],
         public readonly additionalCosts: boolean,
     ) {
         super(name, card);

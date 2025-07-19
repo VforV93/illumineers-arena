@@ -17,7 +17,7 @@ export interface IUser {
     username: string;
     id: string;
     blockList: string[];
-    promptedActionWindows: { [key in PhaseName]: boolean };
+    promptedActionWindows: Record<PhaseName, boolean>;
     settings: Partial<{
         optionSettings: Partial<{
             autoSingleTarget: boolean;

@@ -92,7 +92,13 @@ export function defaultLegalZonesForCardType(cardType: CardType) {
     }
 }
 
-function mergeProperty<TPropertySet extends { [key in TPropName]?: TMergeProperty }, TMergeProperty, TPropName extends string>(
+export function hasSomeMatch(text: string, regex: RegExp) {
+    const matchIter = text.matchAll(regex);
+    const match = matchIter.next();
+    return !match.done;
+}
+
+function mergeProperty<TPropertySet extends Partial<Record<TPropName, TMergeProperty>>, TMergeProperty, TPropName extends string>(
     propertySet: TPropertySet,
     newPropName: TPropName,
     newPropValue: TMergeProperty,
@@ -114,7 +120,15 @@ function mergeProperty<TPropertySet extends { [key in TPropName]?: TMergePropert
     return { ...propertySet, [newPropName]: mergeFn(oldPropValue, newPropValue) };
 }
 
-export function mergeArrayProperty<TPropertySet extends { [key in TPropName]?: any[] }, TPropName extends string>(
+export function mergeNumericProperty<TPropertySet extends Partial<Record<TPropName, number>>, TPropName extends string>(
+    propertySet: TPropertySet,
+    newPropName: TPropName,
+    newPropValue: number
+): TPropertySet {
+    return mergeProperty(propertySet, newPropName, newPropValue, (oldValue, newValue) => oldValue + newValue);
+}
+
+export function mergeArrayProperty<TPropertySet extends Partial<Record<TPropName, any[]>>, TPropName extends string>(
     propertySet: TPropertySet,
     newPropName: TPropName,
     newPropValue: any[]

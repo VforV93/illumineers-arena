@@ -1,5 +1,5 @@
-import type { CardTypeFilter } from '../Constants';
-import { CardType, RelativePlayer } from '../Constants';
+import type { CardTypeFilter, MoveZoneDestination } from '../Constants';
+import { CardType, DeckZoneDestination, RelativePlayer } from '../Constants';
 import { WildcardCardType, WildcardZoneName, ZoneName, type ZoneFilter } from '../Constants';
 import type { Player } from '../Player';
 import * as Helpers from './Helpers';
@@ -32,6 +32,18 @@ export function isEnumValue<T>(value: string, enumObj: T): boolean {
     return Object.values(enumObj).indexOf(value) >= 0;
 }
 
+export const isPlay = (zone: ZoneFilter): zone is ZoneName.Play | WildcardZoneName.Item | WildcardZoneName.Location | WildcardZoneName.AnyPlay => {
+    switch (zone) {
+        case ZoneName.Play:
+        case WildcardZoneName.Item:
+        case WildcardZoneName.Location:
+        case WildcardZoneName.AnyPlay:
+            return true;
+        default:
+            return false;
+    }
+};
+
 export const isHiddenFromOpponent = (zone: ZoneFilter, zoneController: RelativePlayer) => {
     switch (zone) {
         case ZoneName.Hand:
@@ -63,6 +75,18 @@ export const cardZoneMatches = (cardZone: ZoneName, zoneFilter: ZoneFilter | Zon
                 return cardZone === allowedZone;
         }
     });
+};
+
+/** Converts a MoveZoneDestination to a ZoneName by converting deck move zones to ZoneName.Deck */
+export const asConcreteZone = (zoneName: ZoneName | MoveZoneDestination): ZoneName => {
+    return zoneName === DeckZoneDestination.DeckBottom || zoneName === DeckZoneDestination.DeckTop
+        ? ZoneName.Deck
+        : zoneName;
+};
+
+export const zoneMoveRequiresControllerReset = (prevZone: ZoneName, nextZone: MoveZoneDestination): boolean => {
+    const nextZoneName = asConcreteZone(nextZone);
+    return (isPlay(prevZone) || prevZone === ZoneName.Inkwell) && !(isPlay(nextZoneName) || nextZoneName === ZoneName.Inkwell);
 };
 
 // return true if the card zone matches one of the allowed zone filters

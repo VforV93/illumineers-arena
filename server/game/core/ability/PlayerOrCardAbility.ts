@@ -66,7 +66,7 @@ export abstract class PlayerOrCardAbility {
         return this.canBeTriggeredBy === RelativePlayer.Self ? this.card.controller : this.card.controller.opponent;
     }
 
-    public constructor(game: Game, card: Card, properties: IPlayerOrCardAbilityProps<AbilityContext>, type = AbilityType.Exert) {
+    public constructor(game: Game, card: Card, properties: IPlayerOrCardAbilityProps<AbilityContext>, type = AbilityType.Effect) {
         Contract.assertStringValue(properties.title);
 
         const hasImmediateEffect = properties.immediateEffect != null;
@@ -104,7 +104,7 @@ export abstract class PlayerOrCardAbility {
         if (properties.triggerHandlingMode != null) {
             this.triggerHandlingMode = properties.triggerHandlingMode;
         } else {
-            this.triggerHandlingMode = [AbilityType.Triggered, AbilityType.Exert].includes(this.type)
+            this.triggerHandlingMode = [AbilityType.Triggered, AbilityType.Effect].includes(this.type)
                 ? TriggerHandlingMode.ResolvesTriggers
                 : TriggerHandlingMode.PassesTriggersToParentWindow;
         }
@@ -385,7 +385,7 @@ export abstract class PlayerOrCardAbility {
     public executeHandler(context: AbilityContext) {}
 
     public isExert() {
-        return this.type === AbilityType.Exert;
+        return this.type === AbilityType.Effect;
     }
 
     public isTriggeredAbility() {

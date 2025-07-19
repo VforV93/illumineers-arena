@@ -14,10 +14,12 @@ const logFormatter = winston.format.printf((info) => {
         // Pull out the error if it's present
         const { error, ...otherFields } = rest;
         if (error && typeof error === 'object') {
-            if (error.stack) {
-                errorOutput = `\n${error.stack}`;
+            // Type guard to check if error has Error-like properties
+            const errorObj = error as { stack?: string; name?: string; message?: string };
+            if (errorObj.stack) {
+                errorOutput = `\n${errorObj.stack}`;
             } else {
-                errorOutput = `\n${error.name || 'Error'}: ${error.message}`;
+                errorOutput = `\n${errorObj.name || 'Error'}: ${errorObj.message}`;
             }
         }
 
@@ -27,7 +29,7 @@ const logFormatter = winston.format.printf((info) => {
     }
 
     // Stack from the root error (if not nested under "error")
-    if (stack && !meta.includes(stack)) {
+    if (stack && typeof stack === 'string' && !meta.includes(stack)) {
         errorOutput += `\n${stack}`;
     }
 

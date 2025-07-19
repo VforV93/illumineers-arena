@@ -19,7 +19,7 @@ import type { IAbilityPropsWithSystems } from '../../Interfaces.js';
 export class CardAbilityStep extends PlayerOrCardAbility {
     private handler: (context: AbilityContext) => void;
 
-    public constructor(game: Game, card: Card, properties, type = AbilityType.Exert) {
+    public constructor(game: Game, card: Card, properties, type = AbilityType.Effect) {
         Contract.assertFalse(
             properties.targetResolvers != null && properties.initiateAttack != null,
             'Cannot create ability with targetResolvers and initiateAttack properties'

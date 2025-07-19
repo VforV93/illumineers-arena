@@ -87,7 +87,7 @@ export class OngoingCardEffect extends OngoingEffect<Card> {
             return [this.context.source];
         } else if (this.targetZoneFilter === WildcardZoneName.Any) {
             return this.game.allCards;
-        } else if (this.targetZoneFilter === ZoneName.Play) {  // EnumHelpers.isArena(this.targetZoneFilter) maybe not needed
+        } else if (EnumHelpers.isPlay(this.targetZoneFilter)) {  // EnumHelpers.isArena(this.targetZoneFilter) maybe not needed
             return this.game.findAnyCardsInPlay();
         }
         return this.game.allCards;

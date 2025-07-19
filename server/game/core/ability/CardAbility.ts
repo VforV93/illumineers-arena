@@ -18,7 +18,7 @@ export abstract class CardAbility extends CardAbilityStep {
     public readonly zoneFilter: ZoneFilter | ZoneFilter[];
     public readonly printedAbility: boolean;
 
-    public constructor(game: Game, card: Card, properties, type = AbilityType.Exert) {
+    public constructor(game: Game, card: Card, properties, type = AbilityType.Effect) {
         super(game, card, properties, type);
 
         this.limit = properties.limit || AbilityLimit.unlimited();
@@ -179,7 +179,7 @@ export abstract class CardAbility extends CardAbilityStep {
     }
 
     public override isActivatedAbility() {
-        return [AbilityType.Exert, AbilityType.Event, AbilityType.Triggered].includes(this.type);
+        return [AbilityType.Effect, AbilityType.Event, AbilityType.Triggered].includes(this.type);
     }
 
     public override isCardAbility(): this is CardAbility {

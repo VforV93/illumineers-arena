@@ -1,10 +1,11 @@
 import type EventEmitter from 'events';
 import { EventName } from '../Constants';
 import type { Player } from '../Player';
+import type { CardAbility } from './CardAbility';
 // import type { CardAbility } from './CardAbility';
 
 export interface IAbilityLimit {
-    ability?: any;  // : CardAbility
+    ability?: CardAbility;
     currentUser: null | string;
     clone(): IAbilityLimit;
     isRepeatable(): boolean;
@@ -17,7 +18,7 @@ export interface IAbilityLimit {
 }
 
 export class UnlimitedAbilityLimit implements IAbilityLimit {
-    public ability?: any;  // : CardAbility
+    public ability?: CardAbility;
     public currentUser: null | string = null;
     private useCount = new Map<string, number>();
 
@@ -65,7 +66,7 @@ export class UnlimitedAbilityLimit implements IAbilityLimit {
 }
 
 export class PerGameAbilityLimit implements IAbilityLimit {
-    public ability?: any;  // : CardAbility
+    public ability?: CardAbility;
     public currentUser: null | string = null;
     private useCount = new Map<string, number>();
 

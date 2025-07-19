@@ -9,10 +9,12 @@ const { GameStateManager } = require('./GameStateManager.js');
 const { OngoingEffectEngine } = require('./ongoingEffect/OngoingEffectEngine.js');
 const { GamePipeline } = require('./GamePipeline.js');
 const { Card } = require('./card/Card.js');
-const { AlertType } = require('./Constants.js');
+const { AlertType, ZoneName } = require('./Constants.js');
 const { Spectator } = require('../../Spectator.js');
 const { GameChat } = require('./chat/GameChat.js');
 const GameOverPrompt = require('./gameSteps/prompts/GameOverPrompt.js');
+const { PlayZone } = require('./zone/PlayZone.js');
+const { GameEvent } = require('./event/GameEvent.js');
 
 class Game extends EventEmitter {
     #debug;
@@ -60,9 +62,15 @@ class Game extends EventEmitter {
             allCards: []
         };
 
+        this.stateWatcherRegistrar = null;  //  new StateWatcherRegistrar(this);
+        this.movedCards = [];
+
         this.randomGenerator = seedrandom();
 
-        this.playZone = null;  // new PlayZone(this, ZoneName.Play); TODO: to be implemented
+        /** type {AbilityResolver | null} */  // TODO: fix this
+        this.currentAbilityResolver = null;
+
+        this.playZone = new PlayZone(this);
 
         this.router = options.router;
     }
@@ -160,6 +168,17 @@ class Game extends EventEmitter {
     queueStep(step) {
         this.pipeline.queueStep(step);
         return step;
+    }
+
+    /**
+     * Directly emits an event to all listeners (does NOT open an event window)
+     * @param {String} eventName
+     * @param {AbilityContext} context - Uses getFrameworkContext() to populate if null
+     * @param {Object} params - parameters for this event
+     */
+    emitEvent(eventName, context = null, params = {}) {
+        let event = new GameEvent(eventName, context ?? this.getFrameworkContext(), params);
+        this.emit(event.name, event);
     }
 
     /**
@@ -329,6 +348,15 @@ class Game extends EventEmitter {
         //     // - any defeated units
         //     this.findAnyCardsInPlay((card) => card.isUnit()).forEach((card) => card.checkDefeatedByOngoingEffect());
         // }
+    }
+
+    /**
+     * Registers that a card has been moved to a different zone and therefore requires updating in the
+     * next call to resolveGameState
+     * @param {Card} card
+     */
+    registerMovedCard(card) {
+        this.movedCards.push(card);
     }
 }
 

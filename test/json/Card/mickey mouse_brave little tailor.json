@@ -10,7 +10,7 @@
   "strength": 5,
   "willpower": 5,
   "quest_value": 4,
-  "abilities": [
+  "keywords": [
     "Evasive"
   ],
   "subtypes": [

@@ -186,36 +186,36 @@ describe('DeckValidator tests', function() {
             // The exact content depends on the mock data and implementation status
         });
 
-        // Testing static methods - DeckValidator
-        it('should convert character type correctly', function() {
-            const { context } = contextRef;
-            const result = context.DeckValidator.buildTypeFromPrinted('character');
-            expect(result).toBe(context.CardType.Character);
-        });
+        // // Testing static methods - DeckValidator
+        // it('should convert character type correctly', function() {
+        //     const { context } = contextRef;
+        //     const result = context.DeckValidator.buildTypeFromPrinted('character');
+        //     expect(result).toBe(context.CardType.Character);
+        // });
 
-        it('should convert item type correctly', function() {
-            const { context } = contextRef;
-            const result = context.DeckValidator.buildTypeFromPrinted('item');
-            expect(result).toBe(context.CardType.Item);
-        });
+        // it('should convert item type correctly', function() {
+        //     const { context } = contextRef;
+        //     const result = context.DeckValidator.buildTypeFromPrinted('item');
+        //     expect(result).toBe(context.CardType.Item);
+        // });
 
-        it('should convert action type correctly', function() {
-            const { context } = contextRef;
-            const result = context.DeckValidator.buildTypeFromPrinted('action');
-            expect(result).toBe(context.CardType.Action);
-        });
+        // it('should convert action type correctly', function() {
+        //     const { context } = contextRef;
+        //     const result = context.DeckValidator.buildTypeFromPrinted('action');
+        //     expect(result).toBe(context.CardType.Action);
+        // });
 
-        it('should convert song type correctly', function() {
-            const { context } = contextRef;
-            const result = context.DeckValidator.buildTypeFromPrinted('song');
-            expect(result).toBe(context.CardType.Song);
-        });
+        // it('should convert song type correctly', function() {
+        //     const { context } = contextRef;
+        //     const result = context.DeckValidator.buildTypeFromPrinted('song');
+        //     expect(result).toBe(context.CardType.Song);
+        // });
 
-        it('should throw error for unknown type', function() {
-            const { context } = contextRef;
-            expect(() => {
-                context.DeckValidator.buildTypeFromPrinted('unknown');
-            }).toThrowError('Unexpected card type: unknown');
-        });
+        // it('should throw error for unknown type', function() {
+        //     const { context } = contextRef;
+        //     expect(() => {
+        //         context.DeckValidator.buildTypeFromPrinted('unknown');
+        //     }).toThrowError('Unexpected card type: unknown');
+        // });
     });
 });

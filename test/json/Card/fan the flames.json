@@ -10,7 +10,7 @@
   "strength": null,
   "willpower": null,
   "quest_value": null,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "Ready chosen character. They can't quest for the rest of this turn.",
   "flavor_text": "Pretty words can move a crowd, but so can ugly ones.",

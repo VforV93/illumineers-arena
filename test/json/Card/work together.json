@@ -10,7 +10,7 @@
   "strength": null,
   "willpower": null,
   "quest_value": null,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "Chosen character gains Support this turn. (Whenever they quest, you may add their to another chosen character's this turn.)",
   "flavor_text": "Pacha: Put your whole back into it! Kuzco: This <is> my whole back!",

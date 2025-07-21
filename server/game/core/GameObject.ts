@@ -100,10 +100,10 @@ export abstract class GameObject<T extends IGameObjectState = IGameObjectState> 
             // We haven't paid the cost yet, so figure out what it will cost to play this so we can know how much fate we'll have available for targeting
             let resourceCost = 0;
             // TODO: set this again as before(remove space after @) when ability is not typed `any` in context!!!
-            // @ ts-expect-error
+            // @ts-expect-error
             if (context.ability.getAdjustedCost) {
                 // we only want to consider the ability cost, not the card cost
-                // @ ts-expect-error
+                // @ts-expect-error
                 resourceCost = context.ability.getAdjustedCost(context);
             }
 

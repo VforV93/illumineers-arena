@@ -5,6 +5,7 @@ import type Game from '../Game';
 import type { Card } from '../card/Card';
 import type { IOngoingEffectProps } from '../../Interfaces';
 import type { Player } from '../Player';
+import type { PlayerOrCardAbility } from './PlayerOrCardAbility';
 
 export interface IAbilityContextProperties {
     game: Game;
@@ -30,8 +31,8 @@ export interface IAbilityContextProperties {
 export class AbilityContext<TSource extends Card = Card> {
     public game: Game;
     public source: TSource;
-    public player: any;  // Player
-    public ability?: any;  // PlayerOrCardAbility
+    public player: Player;
+    public ability?: PlayerOrCardAbility;
     public ongoingEffect?: IOngoingEffectProps<any>;
     public costs: any;
     public targets: any;

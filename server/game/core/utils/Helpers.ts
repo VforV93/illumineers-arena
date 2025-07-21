@@ -92,6 +92,26 @@ export function defaultLegalZonesForCardType(cardType: CardType) {
     }
 }
 
+/**
+ * Splits an array into two based on a condition applied to each element.
+ */
+export function splitArray<T>(ara: T[], condition: (item: T) => boolean) {
+    const results = {
+        trueAra: [] as T[],
+        falseAra: [] as T[]
+    };
+
+    for (const item of ara) {
+        if (condition(item)) {
+            results.trueAra.push(item);
+        } else {
+            results.falseAra.push(item);
+        }
+    }
+
+    return results;
+}
+
 export function hasSomeMatch(text: string, regex: RegExp) {
     const matchIter = text.matchAll(regex);
     const match = matchIter.next();
@@ -135,3 +155,5 @@ export function mergeArrayProperty<TPropertySet extends Partial<Record<TPropName
 ): TPropertySet {
     return mergeProperty(propertySet, newPropName, newPropValue, (oldValue, newValue) => oldValue.concat(newValue));
 }
+
+export type DistributiveOmit<T, K extends keyof T> = T extends any ? Omit<T, K> : never;

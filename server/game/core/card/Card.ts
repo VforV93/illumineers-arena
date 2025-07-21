@@ -714,7 +714,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
                 //     break;
 
             case ZoneName.Inkwell:
-                this.zone = this.controller.resourceZone;
+                this.zone = this.controller.inkwellZone;
                 Contract.assertTrue(this.isPlayable());
                 this.zone.addCard(this);
                 break;

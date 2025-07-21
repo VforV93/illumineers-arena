@@ -106,7 +106,7 @@ export default class TriggeredAbility extends CardAbility {
         for (const player of this.game.getPlayers()) {
             const context = this.createContext(player, event);
             if (
-                // this.card.getTriggeredAbilities().includes(this) &&  TODO: put this back once TriggeredAbilityRegistration.ts is implemented in propertyMixins
+                this.card.getTriggeredAbilities().includes(this) &&
                 this.isTriggeredByEvent(event, context) &&
                 this.meetsRequirements(context) === '' &&
                 !this.eventsTriggeredFor.includes(event)
@@ -238,7 +238,7 @@ export default class TriggeredAbility extends CardAbility {
             const context = this.createContext(player, events);
             if (
                 this.card.canRegisterTriggeredAbilities() &&
-                // this.card.getTriggeredAbilities().includes(this) &&  TODO: put this back once TriggeredAbilityRegistration.ts is implemented in propertyMixins
+                this.card.getTriggeredAbilities().includes(this) &&
                 this.aggregateWhen(events, context) &&
                 this.meetsRequirements(context) === ''
             ) {

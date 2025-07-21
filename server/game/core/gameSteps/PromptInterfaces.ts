@@ -1,5 +1,6 @@
+import type { ISetId } from '../../Interfaces';
 import type { AbilityContext } from '../ability/AbilityContext';
-import type { Card, ISetId } from '../card/Card';
+import type { Card } from '../card/Card';
 import type { BaseCardSelector } from '../cardSelector/BaseCardSelector';
 import type { OngoingEffectSource } from '../ongoingEffect/OngoingEffectSource';
 import type { Player } from '../Player';

@@ -126,11 +126,11 @@ export abstract class OngoingEffect<TTarget extends GameObject> {
             return true;
         }
 
-        // TODO: ReEnable this once Card will extend InPlayCard and disableOngoingEffectsForDefeat is there!
-        // // disable ongoing effects if the card is queued up to be defeated (e.g. due to combat or unique rule)
-        // if ((this.source.isUnit() || this.source.isUpgrade()) && this.source.isInPlay() && this.source.disableOngoingEffectsForDefeat) {
-        //     return false;
-        // }
+        // disable ongoing effects if the card is queued up to be defeated (e.g. due to combat or unique rule)
+        // TODO: ((this.source.isCharacter() || this.source.isUpgrade())  Add `isUpgrade` or anything related to that
+        if ((this.source.isCharacter()) && this.source.isInPlay() && this.source.disableOngoingEffectsForDefeat) {
+            return false;
+        }
 
         if (!this.source.getConstantAbilities().some((effect) => effect.registeredEffects && effect.registeredEffects.includes(this))) {
             return false;

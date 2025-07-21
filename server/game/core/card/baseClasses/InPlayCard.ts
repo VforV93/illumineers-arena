@@ -211,6 +211,7 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
 
     public isAttached(): boolean {
         // TODO: I think we can't check this here because we need to be able to check if this is attached in some places like the getType method
+        // Something similar to check if something was shifted on
         // this.assertIsUpgrade();
         return !!this.state.parentCard;
     }

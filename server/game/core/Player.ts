@@ -22,6 +22,7 @@ import type { AbilityContext } from './ability/AbilityContext';
 import type { IGetMatchingCostAdjusterProperties, IRunCostAdjustmentProperties } from './cost/CostInterfaces';
 import { CostAdjustType, type CostAdjuster, type ICanAdjustProperties } from './cost/CostAdjuster';
 import type { ICardWithExertProperty } from './card/baseClasses/PlayableCard';
+import type { PlayableZone } from './PlayableZone';
 
 export interface IPlayerState extends IGameObjectState {
     handZone: GameObjectRef<HandZone>;
@@ -40,9 +41,6 @@ export class Player extends GameObject<IPlayerState> {
     public socket: any;
     public disconnected: boolean;
     public left: boolean;
-    private playableZones: any[]; // TODO: fix any
-    private decklistNames: Deck | null;
-    public promptState: any;  // : PlayerPromptState
 
     // TODO: Convert all Zones to Refs and let the GameStateManager keep them there alone?
     public get handZone(): HandZone {
@@ -74,7 +72,7 @@ export class Player extends GameObject<IPlayerState> {
         this.state.passedActionPhase = value;
     }
 
-    public get decklist(): any { // IDeckList
+    public get decklist(): IDeckList {
         return this.state.decklist;
     }
 
@@ -95,6 +93,7 @@ export class Player extends GameObject<IPlayerState> {
     }
 
     private canTakeActionsThisPhase: null;
+    private decklistNames: Deck | null;
     public readonly actionTimer: IActionTimer;
     private limitedPlayed: number;
 
@@ -104,7 +103,9 @@ export class Player extends GameObject<IPlayerState> {
 
     public optionSettings: Partial<{ autoSingleTarget: boolean }>;
     private resetTimerAtEndOfRound: boolean;
+    public promptState: any;  // : PlayerPromptState
     public opponent: Player;
+    private playableZones: PlayableZone[];
     private noTimer: boolean;
     private _lastActionId = 0;
 
@@ -441,10 +442,6 @@ export class Player extends GameObject<IPlayerState> {
         return this.inkwellZone.readyInkCount;
     }
 
-
-    public getDecklist(): IDeckList {
-        return this.state.decklist;
-    }
 
     /**
      * Exhaust the specified number of resources

@@ -2,7 +2,8 @@ import type { IOngoingEffectSourceState } from '../ongoingEffect/OngoingEffectSo
 import type { ICardDataJson } from '../../../utils/cardData/CardDataInterfaces';
 import { AbilityRestriction, CardType, DeckZoneDestination, Duration, EffectName, EventName, RelativePlayer, WildcardRelativePlayer, WildcardZoneName } from '../Constants';
 import type { KeywordInstance, KeywordWithCostValues } from '../ability/KeywordInstance';
-import type { KeywordName, MoveZoneDestination, Subtype } from '../Constants';
+import type { KeywordName, MoveZoneDestination } from '../Constants';
+import { Subtype } from '../Constants';
 import { InkColor } from '../Constants';
 import { ZoneName } from '../Constants';
 import * as Contract from '../utils/Contract';
@@ -10,7 +11,7 @@ import type { IConstantAbility } from '../ongoingEffect/IConstantAbility';
 import { OngoingEffectSource } from '../ongoingEffect/OngoingEffectSource';
 import { getPrintedAttributesOverride } from '../ongoingEffect/effectImpl/PrintedAttributesOverride';
 import * as KeywordHelpers from '../ability/KeywordHelpers';
-import type { IConstantAbilityProps, IEffectAbilityProps, ITriggeredAbilityProps, Zone } from '../../Interfaces';
+import type { IConstantAbilityProps, IEffectAbilityProps, ISetId, ITriggeredAbilityProps, Zone } from '../../Interfaces';
 import type { GameObjectRef } from '../GameObjectBase';
 import * as EnumHelpers from '../utils/EnumHelpers';
 import type { ICardWithExertProperty, IPlayableCard } from './baseClasses/PlayableCard';
@@ -27,6 +28,8 @@ import type { ICardWithConstantAbilities } from './propertyMixins/ConstantAbilit
 import type { ICharacterCard } from './propertyMixins/CharacterProperties';
 import type { IInPlayCard } from './baseClasses/InPlayCard';
 import type { CardAbility } from '../ability/CardAbility';
+import type { ICardWithTriggeredAbilities } from './propertyMixins/TriggeredAbilityRegistration';
+import type { ICardWithPreEnterPlayAbilities } from './propertyMixins/PreEnterPlayAbilityRegistration';
 
 // required for mixins to be based on this class
 export type CardConstructor<T extends ICardState = ICardState> = new (...args: any[]) => Card<T>;
@@ -36,7 +39,6 @@ export interface ICardState extends IOngoingEffectSourceState {
     hiddenForController: boolean;
     hiddenForOpponent: boolean;
 
-    id: string;  // TODO: move this
     controllerRef: GameObjectRef<Player>;
 
     zone: GameObjectRef<Zone> | null;
@@ -48,13 +50,6 @@ export enum InitializeCardStateOption {
     Initialize = 'initialize',
     DoNotInitialize = 'doNotInitialize',
     ForceInitialize = 'forceInitialize'
-}
-
-
-// TODO: move to Interfaces.ts
-export interface ISetId {
-    set: string;
-    number: number;
 }
 
 /**
@@ -72,8 +67,8 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         }
 
         // all the keywards require explicit implementation TODO: maybe some not!!!
-        const abilities = cardData.abilities;
-        if (abilities !== null || abilities ? abilities.length : [].length !== 0) {
+        const keywords = cardData.keywords;
+        if (keywords !== null || keywords ? keywords.length : [].length !== 0) {
             return true;
         }
 
@@ -89,7 +84,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     protected readonly _unique: boolean;
     protected readonly _printedType: CardType;
 
-    protected readonly canBeUpgrade: boolean;
+    // protected readonly canBeUpgrade: boolean;
     protected readonly hasNonKeywordAbilityText: boolean;
     protected readonly hasImplementationFile: boolean;
     protected readonly printedKeywords: KeywordInstance[];
@@ -276,28 +271,14 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
         this.id = cardData.id;
         // this.canBeUpgrade = cardData.upgradeHp != null && cardData.upgradePower != null;
-        // this.printedSubtype = new Set(EnumHelpers.checkConvertToEnum(cardData.traits, Subtype));
+        this.printedSubtypes = new Set(EnumHelpers.checkConvertToEnum(cardData.subtypes, Subtype));
         // this.backsidePrintedSubtype = new Set(EnumHelpers.checkConvertToEnum(cardData.backSideTraits, Subtype));
 
-        // // TODO: add validation that if the card has the Piloting trait, the right cardData properties are set
-        // this.printedKeywords = KeywordHelpers.parseKeywords(
-        //     this,
-        //     cardData.keywords,
-        //     this.printedType === CardType.Leader ? cardData.deployBox : cardData.text,
-        //     cardData.pilotText
-        // );
-
-        // // repeat keyword parsing for pilot ability text if present
-        // if (this.printedType === CardType.Leader) {
-        //     this.printedKeywords.push(
-        //         ...KeywordHelpers.parseKeywords(
-        //             this,
-        //             cardData.keywords,
-        //             cardData.text,
-        //             cardData.pilotText
-        //         )
-        //     );
-        // }
+        this.printedKeywords = KeywordHelpers.parseKeywords(
+            this,
+            cardData.keywords,
+            cardData.rules_text
+        );
 
         this.setupStateWatchers(this.owner.game.stateWatcherRegistrar);
         this.initializeStateForAbilitySetup();
@@ -344,6 +325,22 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
      */
     public getExerts(): PlayerOrCardAbility[] {
         return this.getExertAbilities();
+    }
+
+    // **************************************** INITIALIZATION HELPERS ****************************************
+    public static buildTypeFromPrinted(type: string): CardType {
+        switch (type) {
+            case 'character':
+                return CardType.Character;
+            case 'item':
+                return CardType.Item;
+            case 'action':
+                return CardType.Action;
+            case 'song':
+                return CardType.Song;
+            default:
+                throw new Error(`Unexpected card type: ${type}`);
+        }
     }
 
 
@@ -441,7 +438,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return this.type === CardType.Song;
     }
 
-    public isCharacter(): this is ICharacterCard {  //  : this is ICharacterCard  Fix this
+    public isCharacter(): this is ICharacterCard {
         return this.type === CardType.Character;
     }
 
@@ -476,7 +473,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     /**
      * Returns true if the card is a type that can legally have triggered abilities.
      */
-    public canRegisterActionAbilities(): this is ICardWithActionAbilities {  // TODO: should be named EffectAvility or exert ability!!!
+    public canRegisterActionAbilities(): this is ICardWithActionAbilities {  // TODO: should be named EffectAbility or exert ability!!!
         return false;
     }
 
@@ -490,7 +487,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     /**
      * Returns true if the card is a type that can legally have triggered abilities.
      */
-    public canRegisterTriggeredAbilities(): boolean {  //  : this is ICardWithTriggeredAbilities  TODO: fix this
+    public canRegisterTriggeredAbilities(): this is ICardWithTriggeredAbilities {
         return false;
     }
 
@@ -510,7 +507,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     /**
      * Returns true if the card is a type that can legally have pre-enter play abilities.
      */
-    public canRegisterPreEnterPlayAbilities(): boolean {  //  : this is ICardWithPreEnterPlayAbilities
+    public canRegisterPreEnterPlayAbilities(): this is ICardWithPreEnterPlayAbilities {
         return false;
     }
 
@@ -870,10 +867,6 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
     private buildPropertyDisabledForZoneStr(propertyName: string) {
         return `Attempting to read property '${propertyName}' on '${this.internalName}' but it is in zone '${this.zoneName}' where the property does not apply`;
-    }
-
-    public isResource() {  // TODO: remove this
-        return this.zoneName === ZoneName.Inkwell;
     }
 
     public isInk() {

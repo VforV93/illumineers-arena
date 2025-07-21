@@ -41,6 +41,7 @@ class Game extends EventEmitter {
         this.gameChat = new GameChat(details.pushUpdate);
 
         this.pipeline = new GamePipeline();
+        this.id = details.id;
 
         this.playersAndSpectators = {};
 

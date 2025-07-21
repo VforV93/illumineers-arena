@@ -13,7 +13,7 @@ export interface ICardWithDamageProperty extends ICardWithPrintedWillpowerProper
     get activeAttack(): any;  //  : Attack  TODO
     get damage(): number;
     get remainingHp(): number;
-    addDamage(amount: number, source: any): number;  //  : IDamageSource  TODO
+    addDamage(amount: number, source: IDamageSource): number;
     removeDamage(amount: number): number;
 }
 

@@ -85,7 +85,7 @@ export class KeywordWithCostValues extends KeywordInstance {
     }
 }
 
-// TODO: maybe we don;t need this?
+// TODO: maybe we don't need this?
 export class KeywordWithAbilityDefinition<TSource extends Card = Card> extends KeywordInstance {
     private _abilityProps?: IAbilityPropsWithType<TSource> = null;
 

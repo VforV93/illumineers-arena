@@ -10,6 +10,7 @@ import * as Contract from '../../utils/Contract';
 import * as EnumHelpers from '../../utils/EnumHelpers';
 import * as Helpers from '../../utils/Helpers';
 import { isArray } from 'underscore';
+import type { GameSystem } from '../../gameSystem/GameSystem';
 // import { AggregateSystem } from '../../gameSystem/AggregateSystem';
 // import type { GameSystem } from '../../gameSystem/GameSystem';
 
@@ -149,7 +150,7 @@ export class PlayerTargetResolver extends TargetResolver<IPlayerTargetResolver<A
         return eventName;
     }
 
-    private flattenInnerSystems(system: any, context: AbilityContext): any[] {  //  : GameSystem  : GameSystem[]
+    private flattenInnerSystems(system: GameSystem, context: AbilityContext): GameSystem[] {
         // if (system instanceof AggregateSystem) {  TODO: include this once AggregateSystem is implemented
         //     return system.getInnerSystems(system.generatePropertiesFromContext(context)).flatMap((innerSystem) => this.flattenInnerSystems(innerSystem, context));
         // }

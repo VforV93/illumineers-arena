@@ -26,7 +26,7 @@ export interface ICardDataJson {
     strength?: number;
     willpower?: number;
     quest_value?: number;
-    abilities?: string[];
+    keywords?: string[];
     subtypes?: string[];
     rules_text: string;
     flavor_text: string;

@@ -8,6 +8,7 @@ import { SelectChoice } from './SelectChoice';
 import { Stage } from '../../Constants';
 import type { Player } from '../../Player';
 import type { IPassAbilityHandler } from '../../gameSteps/AbilityResolver';
+import type { GameSystem } from '../../gameSystem/GameSystem';
 
 /** Target resolver for selecting between multiple prompted choices due to an effect */
 export class SelectTargetResolver extends TargetResolver<ISelectTargetResolver<AbilityContext>> {
@@ -50,7 +51,7 @@ export class SelectTargetResolver extends TargetResolver<ISelectTargetResolver<A
         }
     }
 
-    public override getGameSystems(context: AbilityContext): any | any[] {  //  : GameSystem | GameSystem[]
+    public override getGameSystems(context: AbilityContext): GameSystem | GameSystem[] {
         if (!context.selects[this.name]) {
             return [];
         }

@@ -5,10 +5,11 @@ import { TargetResolver } from './TargetResolver';
 import { SelectChoice } from './SelectChoice';
 import type { Player } from '../../Player';
 import * as Helpers from '../../utils/Helpers';
+import type { PlayerOrCardAbility } from '../PlayerOrCardAbility';
 
 /** Target resolver for selecting from a list of strings and passing the choice to a GameSystem */
 export class DropdownListTargetResolver extends TargetResolver<IDropdownListTargetResolver<AbilityContext>> {
-    public constructor(name: string, properties: IDropdownListTargetResolver<AbilityContext>, ability: any) {  //  : PlayerOrCardAbility
+    public constructor(name: string, properties: IDropdownListTargetResolver<AbilityContext>, ability: PlayerOrCardAbility) {
         super(name, properties, ability);
     }
 

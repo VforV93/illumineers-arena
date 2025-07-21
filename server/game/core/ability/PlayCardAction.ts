@@ -15,12 +15,14 @@ import { GameEvent } from '../event/GameEvent';
 // import { ExploitCostAdjuster } from '../../abilities/keyword/exploit/ExploitCostAdjuster';
 import type Game from '../Game';
 import type { Player } from '../Player';
+import type { CostAdjuster } from '../cost/CostAdjuster';
+import type { PlayCardInkCost } from '../../costs/PlayCardInkCost';
 
 export interface IPlayCardActionPropertiesBase {
     playType: PlayType;
     title?: string;
     triggerHandlingMode?: TriggerHandlingMode;
-    costAdjusters?: any | any[];  // : CostAdjuster | CostAdjuster[]
+    costAdjusters?: CostAdjuster | CostAdjuster[];
     targetResolver?: IActionTargetResolver;
     additionalCosts?: ICost[];
     // exploitValue?: number;
@@ -43,12 +45,12 @@ export type IPlayCardActionProperties = IStandardPlayActionProperties;
 export type PlayCardContext = AbilityContext & { onPlayCardSource: any };
 
 export abstract class PlayCardAction extends PlayerAction {
-    public readonly costAdjusters: any[];  //  : CostAdjuster[]
+    public readonly costAdjusters: CostAdjuster[];
     // public readonly exploitValue?: number;  TODO: no exploit in Lorcana
     public readonly playType: PlayType;
     public readonly canPlayFromAnyZone: boolean;
 
-    protected readonly playCost: any;  //  : PlayCardResourceCost;
+    protected readonly playCost: PlayCardInkCost;
 
     protected readonly createdWithProperties: IPlayCardActionProperties;
 

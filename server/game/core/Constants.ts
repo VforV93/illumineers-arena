@@ -49,6 +49,11 @@ export enum StatType {
     Strength = 'strength'
 }
 
+export enum DamageType {
+    Challenge = 'challenge',
+    Ability = 'ability',
+}
+
 export enum EffectName {
     AbilityRestrictions = 'abilityRestrictions',
     AdditionalAction = 'additionalActions',

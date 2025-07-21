@@ -1,8 +1,8 @@
+import type { InkCost } from '../../costs/InkCost';
 import type { AbilityContext } from '../ability/AbilityContext';
-// import type { GameSystem } from '../gameSystem/GameSystem';
 import type { GameEvent } from '../event/GameEvent';
+import type { GameSystem } from '../gameSystem/GameSystem';
 import type { Player } from '../Player.js';
-// import type { ResourceCost } from '../../costs/ResourceCost';
 
 export interface ICostResult {
     canCancel: boolean;
@@ -15,7 +15,7 @@ export interface ICostResult {
 export interface ICost<TContext extends AbilityContext = AbilityContext> {
     canPay(context: TContext): boolean;
 
-    gameSystem?: any;  //  : GameSystem<TContext>;
+    gameSystem?: GameSystem<TContext>;
     activePromptTitle?: string;
 
     selectCardName?(player: Player, cardName: string, context: TContext): boolean;
@@ -34,5 +34,5 @@ export interface ICost<TContext extends AbilityContext = AbilityContext> {
     payEvents?(context: TContext): GameEvent[];
     pay?(context: TContext): void;
 
-    isInkCost(): this is any;  // : ResourceCost;  TODO: make this InkCost
+    isInkCost(): this is InkCost;
 }

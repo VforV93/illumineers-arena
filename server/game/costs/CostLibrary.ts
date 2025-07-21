@@ -1,0 +1,121 @@
+import type { AbilityContext } from '../core/ability/AbilityContext';
+import type { ICost } from '../core/cost/ICost';
+// import { MetaActionCost } from '../core/cost/MetaActionCost';
+import type { InPlayCard } from '../core/card/baseClasses/InPlayCard';
+import type { IAttackableCard } from '../core/card/CardInterfaces';
+// import type { CardTargetSystem } from '../core/gameSystem/CardTargetSystem';
+// import { DefeatCardSystem } from '../gameSystems/DefeatCardSystem';
+// import { DiscardSpecificCardSystem } from '../gameSystems/DiscardSpecificCardSystem';
+// import { DamageSystem } from '../gameSystems/DamageSystem';
+// import { MoveCardSystem } from '../gameSystems/MoveCardSystem';
+// import { SelectCardSystem, type ISelectCardProperties } from '../gameSystems/SelectCardSystem';
+// import { ExhaustSystem } from '../gameSystems/ExhaustSystem';
+// import { UseTheForceSystem } from '../gameSystems/UseTheForceSystem';
+import type { DistributiveOmit } from '../core/utils/Helpers';
+import { AbilityInkCost } from './AbilityInkCost';
+
+type SelectCostProperties<TContext extends AbilityContext = AbilityContext> = DistributiveOmit<any, 'immediateEffect'>;  // ISelectCardProperties<TContext>
+
+// TODO: we need to update the various cost generators to automatically inject { isCost: true } using additionalProperties so we don't have
+// to do it explicitly in each method. However, that requires doing a pass to make sure that additionalProperties is being respected everywhere.
+function getSelectCost<TContext extends AbilityContext = AbilityContext>(
+    immediateEffect: any,  //  :CardTargetSystem<TContext>,
+    properties: SelectCostProperties<TContext>,
+    activePromptTitle: string
+) {
+    // return new MetaActionCost<TContext>(
+    //     new SelectCardSystem({ immediateEffect, ...properties, isCost: true }),
+    //     activePromptTitle
+    // );
+    throw new Error('CostLibrary.getSelectCost is not implemented');
+}
+
+/**
+ * Cost in which a player must pay a resource cost to activate an ability. Can be reduced by specific effects such as Starhawk.
+ * IMPORTANT: this must be used _only_ for the cost part of an ability, not an effect.
+ * For example, it should not be used for In Debt to Crimson Dawn.
+ */
+export function abilityActivationResourceCost<TContext extends AbilityContext = AbilityContext>(amount: number): ICost<TContext> {
+    return new AbilityInkCost(amount);
+}
+
+/**
+ * Cost that will exhaust the card that initiated the ability.
+ */
+export function exhaustSelf<TContext extends AbilityContext = AbilityContext>(): ICost<TContext> {
+    // return new GameSystemCost<TContext>(new ExhaustSystem<TContext>({ isCost: true }));
+    throw new Error('CostLibrary.exhaustSelf is not implemented');
+}
+
+/**
+ * Cost that will exhaust a unit
+ */
+export function exhaustFriendlyUnit<TContext extends AbilityContext = AbilityContext>(): ICost<TContext> {  // TODO: make this Exert!
+    // return getSelectCost(new ExhaustSystem<TContext>({ isCost: true }), { controller: RelativePlayer.Self, cardTypeFilter: CardType.Character }, 'Choose a unit to exhaust');
+    throw new Error('CostLibrary.exhaustFriendlyUnit is not implemented');
+}
+// TODO: maybe add ExertFriendlyItem???
+
+/**
+ * Cost that requires defeating a card that matches the passed condition
+ * predicate function.
+ */
+export function defeat<TContext extends AbilityContext = AbilityContext>(properties: SelectCostProperties<TContext>): ICost<TContext> {
+    // return getSelectCost(new DefeatCardSystem<TContext>({ isCost: true }), properties, 'Choose a card to defeat');
+    throw new Error('CostLibrary.defeat is not implemented');
+}
+
+/**
+ * Cost that requires defeating a specific card.
+ */
+export function defeatSpecific<TContext extends AbilityContext = AbilityContext>(target: InPlayCard): ICost<TContext> {
+    // return new GameSystemCost<TContext>(new DefeatCardSystem<TContext>({ target, isCost: true }));
+    throw new Error('CostLibrary.defeatSpecific is not implemented');
+}
+
+/**
+ * Cost that requires defeating the card that initiated the ability
+ */
+export function defeatSelf<TContext extends AbilityContext = AbilityContext>(): ICost<TContext> {
+    // return new GameSystemCost<TContext>(new DefeatCardSystem<TContext>({ isCost: true }));
+    throw new Error('CostLibrary.defeatSelf is not implemented');
+}
+
+export function useTheForce<TContext extends AbilityContext = AbilityContext>(): ICost<TContext> {
+    // return new GameSystemCost<TContext>(new UseTheForceSystem<TContext>({ isCost: true }));
+    throw new Error('CostLibrary.useTheForce is not implemented');
+}
+
+/**
+ * Cost that requires discard a card from hand that matches the passed condition predicate function.
+ */
+export function discardCardFromOwnHand<TContext extends AbilityContext = AbilityContext>(properties: SelectCostProperties<TContext> = {}): ICost<TContext> {
+    // return getSelectCost(new DiscardSpecificCardSystem<TContext>({ isCost: true }), { ...properties, zoneFilter: ZoneName.Hand, controller: RelativePlayer.Self }, 'Choose a card to discard');
+    throw new Error('CostLibrary.discardCardFromOwnHand is not implemented');
+}
+
+/**
+ * Cost that requires dealing the given amount of damage to a card that matches
+ * the passed condition predicate function.
+ */
+export function dealDamage<TContext extends AbilityContext = AbilityContext>(amount: number, properties: SelectCostProperties<TContext>): ICost<TContext> {
+    // return getSelectCost(new DamageSystem<TContext>({ type: DamageType.Ability, amount: amount, isCost: true }), properties, `Choose a card to deal ${amount} damage to`);
+    throw new Error('CostLibrary.dealDamage is not implemented');
+}
+
+/**
+ * Cost that requires dealing the given amount of damage to the specified target.
+ */
+export function dealDamageSpecific<TContext extends AbilityContext = AbilityContext>(amount: number, target: IAttackableCard): ICost<TContext> {
+    // return new GameSystemCost<TContext>(new DamageSystem<TContext>({ type: DamageType.Ability, amount: amount, target, isCost: true }));
+    throw new Error('CostLibrary.dealDamageSpecific is not implemented');
+}
+
+/**
+ * Cost that will return to hand from the play area the card that initiated the ability
+ */
+export function returnSelfToHandFromPlay<TContext extends AbilityContext = AbilityContext>(): ICost<TContext> {
+    // return new GameSystemCost<TContext>(new MoveCardSystem({ isCost: true, destination: ZoneName.Hand }));
+    throw new Error('CostLibrary.returnSelfToHandFromPlay is not implemented');
+}
+

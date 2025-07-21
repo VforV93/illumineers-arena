@@ -10,7 +10,7 @@
   "strength": null,
   "willpower": null,
   "quest_value": null,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "Return chosen character or item with cost 2 or less to their player's hand.",
   "flavor_text": "Never be afraid to have your mind boggled now and then.",

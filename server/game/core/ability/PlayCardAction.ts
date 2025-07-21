@@ -16,7 +16,7 @@ import { GameEvent } from '../event/GameEvent';
 import type Game from '../Game';
 import type { Player } from '../Player';
 import type { CostAdjuster } from '../cost/CostAdjuster';
-import type { PlayCardInkCost } from '../../costs/PlayCardInkCost';
+import { PlayCardInkCost } from '../../costs/PlayCardInkCost';
 
 export interface IPlayCardActionPropertiesBase {
     playType: PlayType;
@@ -89,7 +89,7 @@ export abstract class PlayCardAction extends PlayerAction {
         const inkcolors = card.aspects;
         // }
 
-        const playCost = null;  //  new PlayCardResourceCost(propertiesWithDefaults.playType, cost, inkcolors);  TODO
+        const playCost = new PlayCardInkCost(propertiesWithDefaults.playType, cost);
 
         super(
             game,
@@ -170,8 +170,7 @@ export abstract class PlayCardAction extends PlayerAction {
 
     public override getAdjustedCost(context) {
         const inkCost = this.getCosts(context).find((cost) => cost.isInkCost());
-        // return inkCost ? inkCost.getAdjustedCost(context) : 0; // TODO: enable this once ResourceCost(or InkCost) is implemented
-        return 0;
+        return inkCost ? inkCost.getAdjustedCost(context) : 0;
     }
 
     public override getCosts(context) {

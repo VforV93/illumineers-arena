@@ -1,7 +1,6 @@
-// import type { IInPlayCard } from '../card/baseClasses/InPlayCard'; TODO change these once propertyMicins and InPlayCard are implemented.
-// import type { IUnitCard } from '../card/propertyMixins/UnitProperties';
 // import type { UpgradeCard } from '../card/UpgradeCard';
 import type { IInPlayCard } from '../card/baseClasses/InPlayCard';
+import type { ICharacterCard } from '../card/propertyMixins/CharacterProperties';
 import { ZoneName } from '../Constants';
 import { CardType } from '../Constants';
 import type Game from '../Game';
@@ -41,11 +40,13 @@ export class PlayZone<TState extends IZoneState<IInPlayCard> = IZoneState<IInPla
         return super.hasSomeCard(filter);
     }
 
-    public getCharacterCards(filter?: Omit<IPlayZoneCardFilterProperties, 'type'>): any[] {  //  : IUnitCard -> ICharacterCard
-        return this.getCards({ ...filter, type: CardType.Character }) as any[];  // : IUnitCard -> ICharacterCard
+    public getCharacterCards(filter?: Omit<IPlayZoneCardFilterProperties, 'type'>): ICharacterCard[] {
+        return this.getCards({ ...filter, type: CardType.Character }) as ICharacterCard[];
     }
 
     public getItemCards(filter?: Omit<IPlayZoneCardFilterProperties, 'type'>): any[] {  // : UpgradeCard -> IItemCard
         return this.getCards({ ...filter, type: CardType.Item }) as any[];  // UpgradeCard -> IItemCard
     }
+
+    // TODO add getLocationCards?
 }

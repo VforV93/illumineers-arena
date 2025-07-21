@@ -10,7 +10,7 @@
   "strength": null,
   "willpower": null,
   "quest_value": null,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "Chosen character gains Rush this turn. (They can challenge the turn they're played.)",
   "flavor_text": "Surprise!",

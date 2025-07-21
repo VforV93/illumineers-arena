@@ -88,8 +88,7 @@ export abstract class CardAbility extends CardAbilityStep {
 
     public getAdjustedCost(context: AbilityContext) {
         const inkCost = this.getCosts(context).find((cost) => cost.isInkCost());
-        // return inkCost ? inkCost.getAdjustedCost(context) : 0; // TODO: enable this once ResourceCost(or InkCost) is implemented
-        return 0;
+        return inkCost ? inkCost.getAdjustedCost(context) : 0;
     }
 
     protected isInValidZone(context) {

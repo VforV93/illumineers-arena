@@ -2,7 +2,7 @@ import type { CardDataGetter } from '../cardData/CardDataGetter';
 import { cards, overrideNotImplementedCards } from '../../game/cards/Index';
 import type { ISetCode, ICardDataJson } from '../cardData/CardDataInterfaces';
 import type { InkColor } from '../../game/core/Constants';
-import { CardType } from '../../game/core/Constants';
+import type { CardType } from '../../game/core/Constants';
 import * as EnumHelpers from '../../game/core/utils/EnumHelpers';
 import type { IDeckValidationFailures } from './DeckInterfaces';
 import { DeckValidationFailureReason, type IDecklistInternal, type ILorcanaDbCardEntry } from './DeckInterfaces';
@@ -54,7 +54,7 @@ export class DeckValidator {
             const cardCheckData: ICardCheckData = {
                 set_id: cardData.set_id,
                 name_and_subtitle: `${cardData.name}${cardData.subtitle ? `, ${cardData.subtitle}` : ''}`,
-                type: DeckValidator.buildTypeFromPrinted(cardData.type),
+                type: Card.buildTypeFromPrinted(cardData.type),
                 set: EnumHelpers.checkConvertToEnum(cardData.set_id.set, LorcanaSet)[0],
                 ink_colors: cardData.ink_colors,
                 banned: bannedCards.has(cardData.id),
@@ -207,21 +207,5 @@ export class DeckValidator {
 
     private getTotalCardCount(card_list: ILorcanaDbCardEntry[]): number {
         return card_list.reduce((sum, card) => sum + card.count, 0);
-    }
-
-    // TODO: this should be moved to Card.ts once its added
-    public static buildTypeFromPrinted(type: string): CardType {
-        switch (type) {
-            case 'character':
-                return CardType.Character;
-            case 'item':
-                return CardType.Item;
-            case 'action':
-                return CardType.Action;
-            case 'song':
-                return CardType.Song;
-            default:
-                throw new Error(`Unexpected card type: ${type}`);
-        }
     }
 }

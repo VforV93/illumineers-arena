@@ -10,7 +10,7 @@
   "strength": 5,
   "willpower": 5,
   "quest_value": 2,
-  "abilities": [
+  "keywords": [
     "Shift"
   ],
   "subtypes": [

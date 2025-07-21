@@ -9,6 +9,7 @@ import { TriggerHandlingMode } from '../event/EventWindow';
 import * as Contract from '../utils/Contract';
 import type { GameObject } from '../GameObject';
 import * as EnumHelpers from '../utils/EnumHelpers';
+import type { ICharacterCard } from '../card/propertyMixins/CharacterProperties';
 
 export type PlayerOrCard = Player | Card;
 
@@ -22,7 +23,7 @@ export interface ILastKnownInformation {
     willpower?: number;
     type?: CardType;
     damage?: number;
-    parentCard?: any;  //  : IUnitCard;
+    parentCard?: ICharacterCard;  //  : IUnitCard;
     // upgrades?: IUpgradeCard[];  TODO: maybe to remove
 }
 

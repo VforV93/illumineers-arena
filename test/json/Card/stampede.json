@@ -10,7 +10,7 @@
   "strength": null,
   "willpower": null,
   "quest_value": null,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "Deal 2 damage to chosen damaged character.",
   "flavor_text": "A wildebeest stampede is like a raging river: best experienced from a distance.",

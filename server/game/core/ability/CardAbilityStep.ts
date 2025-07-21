@@ -11,6 +11,7 @@ import type { GameEvent } from '../event/GameEvent.js';
 import type { Player } from '../Player.js';
 import type { AbilityContext } from './AbilityContext.js';
 import type { IAbilityPropsWithSystems } from '../../Interfaces.js';
+import type { GameSystem } from '../gameSystem/GameSystem.js';
 
 /**
  * Represents one step from a card's text ability. Checks are simpler than for a
@@ -98,7 +99,7 @@ export class CardAbilityStep extends PlayerOrCardAbility {
         }
     }
 
-    protected getGameSystems(context: AbilityContext): any[] {  //  : GameSystem[]
+    protected getGameSystems(context: AbilityContext): GameSystem[] {
         // if we are using target resolvers, get the legal system(s) and return them
         if (this.targetResolvers.length > 0) {
             return this.targetResolvers.reduce((array, target) => array.concat(target.getGameSystems(context)), []);

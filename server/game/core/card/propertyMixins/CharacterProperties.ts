@@ -439,7 +439,7 @@ export function WithUnitProperties<TBaseClass extends InPlayCardConstructor<TSta
             });
         }
 
-        public addPilotingGainKeywordTargetingAttached(properties: any) {  //  : IKeywordPropertiesWithGainCondition<this>
+        public addPilotingGainKeywordTargetingAttached(properties: any) {  //  : IKeywordPropertiesWithGainCondition<this>  maybe to remove!
             throw new Error('CharacterProperties.addPilotingGainKeywordTargetingAttached: not implemented');
             // const { gainCondition, ...gainedKeywordProperties } = properties;
 
@@ -450,7 +450,7 @@ export function WithUnitProperties<TBaseClass extends InPlayCardConstructor<TSta
             // });
         }
 
-        public addPilotingGainAbilityTargetingAttached(properties: any) {  //  : IAbilityPropsWithGainCondition<this, IUnitCard>
+        public addPilotingGainAbilityTargetingAttached(properties: any) {  //  : IAbilityPropsWithGainCondition<this, IUnitCard>  maybe to remove!
             throw new Error('CharacterProperties.addPilotingGainAbilityTargetingAttached: not implemented');
             // const { gainCondition, ...gainedAbilityProperties } = properties;
 

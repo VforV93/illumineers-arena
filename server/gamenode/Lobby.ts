@@ -16,6 +16,7 @@ import { ScoreType } from '../utils/deck/DeckInterfaces';
 import type { GameConfiguration } from '../game/core/GameInterfaces';
 import { logger } from '../logger';
 import { GameMode } from '../GameMode';
+import type Game from '../game/core/Game';
 
 interface LobbySpectator {
     id: string;
@@ -759,8 +760,7 @@ export class Lobby {
         throw new Error('updatePlayerStatsAsync not implemented yet');
     }
 
-    // TODO: type Game
-    private async endGameUpdateStatsAsync(game: any): Promise<void> {
+    private async endGameUpdateStatsAsync(game: Game): Promise<void> {
         try {
             // Only update stats if the game has a winner
             if (!game.winner || !game.finishedAt) {

@@ -9,7 +9,7 @@ export default class ReplacementEffectAbility extends TriggeredAbility {
     public constructor(game: Game, card: Card, properties: IReplacementEffectAbilityProps) {
         const { replaceWith: cancelProps, ...otherProps } = properties;
         const triggeredAbilityProps: ITriggeredAbilityProps =
-            Object.assign(otherProps, { immediateEffect: {} });  //  new ReplacementEffectSystem(cancelProps)  TODO
+            Object.assign(otherProps, { immediateEffect: null });  //  new ReplacementEffectSystem(cancelProps)  TODO
 
         super(game, card, triggeredAbilityProps, AbilityType.ReplacementEffect);
     }

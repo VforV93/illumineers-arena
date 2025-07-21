@@ -19,6 +19,8 @@ import type { IInitiateAttackProperties } from './gameSystems/InitiateAttackSyst
 import type { ICost } from './core/cost/ICost';
 import type { TriggeredAbilityContext } from './core/ability/TriggeredAbilityContext';
 import type { GameEvent } from './core/event/GameEvent';
+import type { GameSystem } from './core/gameSystem/GameSystem';
+import type { PlayerOrCardAbility } from './core/ability/PlayerOrCardAbility';
 
 // ********************************************** EXPORTED TYPES **********************************************
 
@@ -49,7 +51,7 @@ export interface IOngoingEffectProps<TTarget> {
     duration?: Duration;
     condition?: (context: AbilityContext) => boolean;
     until?: WhenType;
-    ability?: any;  // PlayerOrCardAbility
+    ability?: PlayerOrCardAbility;
     target?: TTarget | TTarget[];
     cannotBeCancelled?: boolean;
     optional?: boolean;
@@ -94,7 +96,7 @@ export type ITriggeredAbilityBaseProps<TSource extends Card = Card> = IAbilityPr
     collectiveTrigger?: boolean;
     targetResolver?: ITriggeredAbilityTargetResolver<TriggeredAbilityContext<TSource>>;
     targetResolvers?: ITriggeredAbilityTargetsResolver<TriggeredAbilityContext<TSource>>;
-    immediateEffect?: any;  //  : GameSystem<TriggeredAbilityContext<TSource>>
+    immediateEffect?: GameSystem<TriggeredAbilityContext<TSource>>;
     handler?: (context: TriggeredAbilityContext) => void;
     then?: ((context?: TriggeredAbilityContext<TSource>) => IThenAbilityPropsWithSystems<TriggeredAbilityContext<TSource>>) | IThenAbilityPropsWithSystems<TriggeredAbilityContext<TSource>>;
     ifYouDo?: ((context?: TriggeredAbilityContext<TSource>) => IAbilityPropsWithSystems<TriggeredAbilityContext<TSource>>) | IAbilityPropsWithSystems<TriggeredAbilityContext<TSource>>;
@@ -154,6 +156,11 @@ export type IIfYouDoAbilityPropsWithSystems<TContext extends AbilityContext> = I
     ifYouDoCondition?: (context?: TContext) => boolean;
 };
 
+export interface ISetId {
+    set: string;
+    number: number;
+}
+
 // TODO: since many of the files that use this are JS, it's hard to know if it's fully correct.
 // for example, there's ambiguity between IAbilityProps and ITriggeredAbilityProps at the level of PlayerOrCardAbility
 /** Base interface for triggered and action ability definitions */
@@ -198,7 +205,7 @@ export interface IAbilityProps<TContext extends AbilityContext> {
 export interface IAbilityPropsWithSystems<TContext extends AbilityContext> extends IAbilityProps<TContext> {
     targetResolver?: IActionTargetResolver<TContext>;
     targetResolvers?: IActionTargetsResolver<TContext>;
-    immediateEffect?: any;  //  : GameSystem<TContext>;
+    immediateEffect?: GameSystem<TContext>;
     handler?: (context: TContext) => void;
 
     /**

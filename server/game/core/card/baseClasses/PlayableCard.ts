@@ -12,6 +12,7 @@ import { EffectName, PlayType, WildcardRelativePlayer, WildcardZoneName, ZoneNam
 import { KeywordWithNumericValue } from '../../ability/KeywordInstance';
 import type { IAbilityPropsWithSystems, IConstantAbilityProps, IOngoingEffectGenerator, NumericKeywordName } from '../../../Interfaces';
 import type { AbilityContext } from '../../ability/AbilityContext';
+import type { IIncreaseOrDecreaseCostAdjusterProperties } from '../../cost/CostAdjuster';
 
 
 export type IPlayCardActionOverrides = Omit<IPlayCardActionPropertiesBase, 'playType'>;
@@ -19,7 +20,7 @@ export type IPlayCardActionOverrides = Omit<IPlayCardActionPropertiesBase, 'play
 // required for mixins to be based on this class
 export type PlayableCardConstructor<T extends IPlayableCardState = IPlayableCardState> = new (...args: any[]) => PlayableCard<T>;
 
-export interface IDecreaseCostAbilityProps<TSource extends Card = Card> {  //  TODO include this again extends Omit<IIncreaseOrDecreaseCostAdjusterProperties, 'cardTypeFilter' | 'match' | 'costAdjustType'> {
+export interface IDecreaseCostAbilityProps<TSource extends Card = Card> extends Omit<IIncreaseOrDecreaseCostAdjusterProperties, 'cardTypeFilter' | 'match' | 'costAdjustType'> {
     title: string;
     condition?: (context: AbilityContext<TSource>) => boolean;
 }
@@ -32,9 +33,9 @@ export interface ICardWithExertProperty extends Card {
 }
 
 export interface IPlayableCard extends ICardWithExertProperty {
-    getPlayCardActions(propertyOverrides?: any): any[];  // : IPlayCardActionOverrides  : PlayCardAction[]
-    getPlayCardFromOutOfPlayActions(propertyOverrides?: any);  // : IPlayCardActionOverrides
-    buildPlayCardAction(properties: any): any;  // : IPlayCardActionProperties   : PlayCardAction
+    getPlayCardActions(propertyOverrides?: IPlayCardActionOverrides): PlayCardAction[];
+    getPlayCardFromOutOfPlayActions(propertyOverrides?: IPlayCardActionOverrides);
+    buildPlayCardAction(properties: IPlayCardActionProperties): PlayCardAction;
 }
 
 export interface IPlayableCardState extends ICardState {
@@ -50,12 +51,12 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
     protected preEnterPlayAbilities: PreEnterPlayAbility[] = [];
 
     public get exerted(): boolean {
-        this.assertPropertyEnabledForZone(this.state.exerted, 'exhausted');
+        this.assertPropertyEnabledForZone(this.state.exerted, 'exerted');
         return this.state.exerted;
     }
 
     public set exerted(val: boolean) {
-        this.assertPropertyEnabledForZone(this.state.exerted, 'exhausted');
+        this.assertPropertyEnabledForZone(this.state.exerted, 'exerted');
         this.state.exerted = val;
     }
 
@@ -285,7 +286,7 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
     }
 
     /** Create constant ability props on the card that decreases its cost under the given condition */
-    protected generateDecreaseCostAbilityProps(properties: any): IConstantAbilityProps {  //  : IDecreaseCostAbilityProps<this>
+    protected generateDecreaseCostAbilityProps(properties: IDecreaseCostAbilityProps<this>): IConstantAbilityProps {
         throw new Error('PlayableCard.generateDecreaseCostAbilityProps Not implemented');
         // const { title, condition, ...otherProps } = properties;
 
@@ -301,7 +302,7 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
 
 
     /** Create constant ability props on the card that decreases its cost under the given condition */
-    protected generateIgnoreAllAspectPenaltiesAbilityProps(properties: any): IConstantAbilityProps {  //  : IIgnoreAllAspectPenaltiesProps<this>
+    protected generateIgnoreAllAspectPenaltiesAbilityProps(properties: any): IConstantAbilityProps {  //  : IIgnoreAllAspectPenaltiesProps<this>  maybe to remove!
         throw new Error('PlayableCard.generateIgnoreAllAspectPenaltiesAbilityProps Not implemented');
         // const { title, condition, ...otherProps } = properties;
 
@@ -317,7 +318,7 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
 
 
     /** Create constant ability props on the card that decreases its cost under the given condition */
-    protected generateIgnoreSpecificAspectPenaltiesAbilityProps(properties: any): IConstantAbilityProps {  //  : IIgnoreSpecificAspectPenaltyProps<this>
+    protected generateIgnoreSpecificAspectPenaltiesAbilityProps(properties: any): IConstantAbilityProps {  //  : IIgnoreSpecificAspectPenaltyProps<this>  maybe to remove!
         throw new Error('PlayableCard.generateIgnoreSpecificAspectPenaltiesAbilityProps Not implemented');
         // const { title, ignoredAspect, condition, ...otherProps } = properties;
 

@@ -1,4 +1,5 @@
 // import type { Card } from './card/Card';
+import type { Card } from './card/Card';
 import { SnapshotType } from './Constants';
 import type Game from './Game';
 import type { GameObjectBase, GameObjectRef, IGameObjectBaseState } from './GameObjectBase';
@@ -20,7 +21,7 @@ export interface IGameState {
     initialFirstPlayer: GameObjectRef<Player> | null;
     initiativePlayer: GameObjectRef<Player> | null;
     actionPhaseActivePlayer: GameObjectRef<Player> | null;
-    allCards: GameObjectRef<any>[];  // Card  TODO: put this when Card will extend OngoingEffectSource
+    allCards: GameObjectRef<Card>[];
 }
 
 const maxPlayerSnapshots = 2; // 2 for current and previous turns.

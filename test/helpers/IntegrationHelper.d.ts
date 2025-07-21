@@ -38,13 +38,13 @@ interface LorcanaTestContext {
 
     LorcanaGameFormat: typeof LorcanaGameFormat;
     DeckValidator: typeof DeckValidator;
+    Card: typeof Card;
 
     deckValidationFailureReason: DeckValidationFailureReason;
     deckValidator: DeckValidator;
     snapshotId?: number;
 
     Helpers: Helpers;
-    Card: Card;
     MockSocket: typeof MockSocket;
     user1: MockUser;
     user2: MockUser;

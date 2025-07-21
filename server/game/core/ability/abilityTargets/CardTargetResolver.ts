@@ -16,12 +16,14 @@ import type { ISelectCardPromptProperties } from '../../gameSteps/PromptInterfac
 import { SelectCardMode } from '../../gameSteps/PromptInterfaces';
 import type { BaseCardSelector } from '../../cardSelector/BaseCardSelector';
 import type { IPassAbilityHandler } from '../../gameSteps/AbilityResolver';
+import type { GameSystem } from '../../gameSystem/GameSystem';
+import type { PlayerOrCardAbility } from '../PlayerOrCardAbility';
 
 /**
  * Target resolver for selecting cards for the target of an effect.
  */
 export class CardTargetResolver extends TargetResolver<ICardTargetsResolver<AbilityContext>> {
-    private immediateEffect: any;  //  : GameSystem;
+    private immediateEffect: GameSystem;
     private selector: BaseCardSelector<AbilityContext>;
 
     private static choosingFromHiddenPrompt = '\n(because you are choosing from a hidden zone you may choose nothing)';
@@ -34,7 +36,7 @@ export class CardTargetResolver extends TargetResolver<ICardTargetsResolver<Abil
         return zoneArray.length > 0 && zoneArray.every((zone) => EnumHelpers.isHiddenFromOpponent(zone, controller));
     }
 
-    public constructor(name: string, properties: ICardTargetResolver<AbilityContext>, ability: any = null) {  //  :  PlayerOrCardAbility
+    public constructor(name: string, properties: ICardTargetResolver<AbilityContext>, ability: PlayerOrCardAbility = null) {
         super(name, properties, ability);
 
         if (this.properties.mode === TargetMode.UpTo || this.properties.mode === TargetMode.UpToVariable) {

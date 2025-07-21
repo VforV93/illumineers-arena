@@ -10,7 +10,7 @@
   "strength": 2,
   "willpower": 2,
   "quest_value": 1,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [
     "Storyborn",
     "Hero"

@@ -1,4 +1,5 @@
 import type Game from './Game';
+import type { Player } from './Player';
 // import type { Player } from './Player';
 import type { Card } from './card/Card';
 import type { IStep } from './gameSteps/IStep';
@@ -96,7 +97,7 @@ export class GamePipeline {
         this.pipeline.length = 0;
     }
 
-    public handleCardClicked(player: any, card: Card) {  // : Player
+    public handleCardClicked(player: Player, card: Card) {
         if (this.pipeline.length > 0) {
             const step = this.getCurrentStep();
             if (step.onCardClicked(player, card) !== false) {
@@ -107,7 +108,7 @@ export class GamePipeline {
         return false;
     }
 
-    public handleMenuCommand(player: any, arg: string, uuid: string, method: string) {  // : Player
+    public handleMenuCommand(player: Player, arg: string, uuid: string, method: string) {
         if (this.pipeline.length === 0) {
             return false;
         }
@@ -116,7 +117,7 @@ export class GamePipeline {
         return step.onMenuCommand(player, arg, uuid, method) !== false;
     }
 
-    public handlePerCardMenuCommand(player: any, arg: string, cardUuid: string, uuid: string, method: string) {  // : Player
+    public handlePerCardMenuCommand(player: Player, arg: string, cardUuid: string, uuid: string, method: string) {
         if (this.pipeline.length === 0) {
             return false;
         }
@@ -125,7 +126,7 @@ export class GamePipeline {
         return step.onPerCardMenuCommand(player, arg, cardUuid, uuid, method) !== false;
     }
 
-    public handleStatefulPromptResults(player: any, results: IStatefulPromptResults, uuid: string) {  // : Player
+    public handleStatefulPromptResults(player: Player, results: IStatefulPromptResults, uuid: string) {
         if (this.pipeline.length === 0) {
             return false;
         }

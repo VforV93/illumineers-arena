@@ -2,6 +2,7 @@ import type { ISetId } from '../../Interfaces';
 import type { AbilityContext } from '../ability/AbilityContext';
 import type { Card } from '../card/Card';
 import type { BaseCardSelector } from '../cardSelector/BaseCardSelector';
+import type { GameSystem } from '../gameSystem/GameSystem';
 import type { OngoingEffectSource } from '../ongoingEffect/OngoingEffectSource';
 import type { Player } from '../Player';
 
@@ -83,7 +84,7 @@ export interface ISelectCardPromptProperties extends IPromptPropertiesBase {
     cardCondition?: (card: Card, context?: AbilityContext) => boolean;
     context?: AbilityContext;
     hideIfNoLegalTargets?: boolean;
-    immediateEffect?: any;  // : GameSystem;
+    immediateEffect?: GameSystem;
     mustSelect?: Card[];
     onCancel?: (player: Player) => void;
     onMenuCommand?: (arg: string) => boolean;

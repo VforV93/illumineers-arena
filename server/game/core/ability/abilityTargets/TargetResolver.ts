@@ -6,6 +6,8 @@ import * as Contract from '../../utils/Contract';
 import { RelativePlayer, Stage } from '../../Constants';
 import type { Player } from '../../Player';
 import type { IPassAbilityHandler } from '../../gameSteps/AbilityResolver';
+import type { PlayerOrCardAbility } from '../PlayerOrCardAbility';
+import type { GameSystem } from '../../gameSystem/GameSystem';
 
 export interface ITargetResult {
     canIgnoreAllCosts?: boolean;
@@ -25,7 +27,7 @@ export abstract class TargetResolver<TProps extends ITargetResolverBase<AbilityC
     protected dependentTarget = null;
     protected dependentCost = null;
 
-    public constructor(public name: string, protected properties: TProps, ability: any = null) {  // : PlayerOrCardAbility
+    public constructor(public name: string, protected properties: TProps, ability: PlayerOrCardAbility = null) {
         if (this.properties.dependsOn) {
             this.dependsOnOtherTarget = true;
             Contract.assertNotNullLike(ability);
@@ -122,7 +124,7 @@ export abstract class TargetResolver<TProps extends ITargetResolverBase<AbilityC
         return playerProp === RelativePlayer.Opponent ? context.player.opponent : context.player;
     }
 
-    public getGameSystems(context: AbilityContext): any | any[] {  // : GameSystem | GameSystem[]
+    public getGameSystems(context: AbilityContext): GameSystem | GameSystem[] {
         return this.properties.immediateEffect ? [this.properties.immediateEffect] : [];
     }
 }

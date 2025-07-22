@@ -1,33 +1,33 @@
-// import type { Player } from '../../Player';
-// import type { GameEvent } from '../../event/GameEvent';
-// import type { EventWindow } from '../../event/EventWindow';
 import { AbilityType, SubStepCheck } from '../../Constants';
 import * as Contract from '../../utils/Contract';
 import type { TriggeredAbilityContext } from '../../ability/TriggeredAbilityContext';
-// import type TriggeredAbility from '../../ability/TriggeredAbility';
 import type { Card } from '../../card/Card';
 import { TriggeredAbilityWindowTitle } from './TriggeredAbilityWindowTitle';
 import { BaseStep } from '../BaseStep';
 import type Game from '../../Game';
 import { PromptType } from '../PromptInterfaces';
+import type { Player } from '../../Player';
+import type TriggeredAbility from '../../ability/TriggeredAbility';
+import type { GameEvent } from '../../event/GameEvent';
+import type { EventWindow } from '../../event/EventWindow';
 
 
 export abstract class TriggerWindowBase extends BaseStep {
     /** Triggered effects / abilities that have not yet been resolved, organized by owning player */
-    protected unresolved = new Map<any, TriggeredAbilityContext[]>();  // Map<Player, TriggeredAbilityContext[]>
+    protected unresolved = new Map<Player, TriggeredAbilityContext[]>();
 
     /** Already resolved effects / abilities */
-    protected resolved: { ability: any; event: any }[] = [];  // : { ability: TriggeredAbility; event: GameEvent }[]
+    protected resolved: { ability: TriggeredAbility; event: GameEvent }[] = [];
 
     /** Chosen order of players to resolve in (SWU 7.6.10), null if not yet chosen */
-    private resolvePlayerOrder?: any[] = null;  // : Player[]
+    private resolvePlayerOrder?: Player[] = null;
 
     /** The events that were triggered as part of this window */
-    protected triggeringEvents: any[] = [];  // : GameEvent[]
+    protected triggeringEvents: GameEvent[] = [];
 
     protected choosePlayerResolutionOrderComplete = false;
 
-    public get currentlyResolvingPlayer(): any | null {  // : Player
+    public get currentlyResolvingPlayer(): Player | null {
         return this.resolvePlayerOrder?.[0] ?? null;
     }
 
@@ -38,7 +38,7 @@ export abstract class TriggerWindowBase extends BaseStep {
     public constructor(
         game: Game,
         protected readonly triggerAbilityType: AbilityType.Triggered | AbilityType.ReplacementEffect | AbilityType.DelayedEffect,
-        private readonly eventWindow?: any  // : EventWindow
+        private readonly eventWindow?: EventWindow
     ) {
         super(game);
 
@@ -47,7 +47,7 @@ export abstract class TriggerWindowBase extends BaseStep {
         }
     }
 
-    public addTriggeringEvents(newEvents: any[] = []) {  // : GameEvent[]
+    public addTriggeringEvents(newEvents: GameEvent[] = []) {
         for (const event of newEvents) {
             if (!this.triggeringEvents.includes(event)) {
                 this.triggeringEvents.push(event);
@@ -196,7 +196,7 @@ export abstract class TriggerWindowBase extends BaseStep {
         return `${context.ability.title}: ${context.event.card.title}`;
     }
 
-    private isMultiSelectAbility(abilitiesToResolve: TriggeredAbilityContext[], resolvedAbilities: any[]) {  // : TriggeredAbility
+    private isMultiSelectAbility(abilitiesToResolve: TriggeredAbilityContext[], resolvedAbilities: TriggeredAbility[]) {
         const uniqueAbilities = new Set([
             ...abilitiesToResolve.map((context) => context.ability),
             ...resolvedAbilities
@@ -307,8 +307,8 @@ export abstract class TriggerWindowBase extends BaseStep {
     protected cleanUpTriggers() {
         // remove any triggered abilities from cancelled events
         // this is necessary because we trigger abilities before any events in the window are executed, so if any were cancelled at execution time we need to clean up
-        const preCleanupTriggers: [any, TriggeredAbilityContext<Card>[]][] = [...this.unresolved];  // : [Player, TriggeredAbilityContext<Card>[]]
-        this.unresolved = new Map<any, TriggeredAbilityContext[]>();  // : Map<Player, TriggeredAbilityContext[]>
+        const preCleanupTriggers: [Player, TriggeredAbilityContext<Card>[]][] = [...this.unresolved];
+        this.unresolved = new Map<Player, TriggeredAbilityContext[]>();
 
         for (const [player, triggeredAbilities] of preCleanupTriggers) {
             const cleanedAbilities = this.triggerAbilityType === AbilityType.Triggered

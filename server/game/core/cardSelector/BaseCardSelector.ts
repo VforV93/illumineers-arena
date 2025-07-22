@@ -3,6 +3,8 @@ import { CardType, RelativePlayer, WildcardCardType, WildcardRelativePlayer, Wil
 import type { Card } from '../card/Card';
 import * as Helpers from '../utils/Helpers';
 import * as EnumHelpers from '../utils/EnumHelpers';
+import type { Player } from '../Player';
+import type Game from '../Game';
 
 export interface IBaseCardSelectorProperties<TContext> {
     mode: Extract<TargetMode, TargetMode.AutoSingle | TargetMode.BetweenVariable | TargetMode.Exactly | TargetMode.ExactlyVariable | TargetMode.MaxStat | TargetMode.Single | TargetMode.Unlimited | TargetMode.UpTo | TargetMode.UpToVariable>;
@@ -130,16 +132,22 @@ export abstract class BaseCardSelector<TContext extends AbilityContext> {
         return possibleCards;
     }
 
-    // FIXME: still Player and Game missing
-    public getCardsForPlayerZones(zone: ZoneFilter, player: any, game: any) {  // : Player, : Game
+    public getCardsForPlayerZones(zone: ZoneFilter, player: Player, game: Game) {
         let cards: Card[] = [];
         switch (zone) {
             case WildcardZoneName.Any:
                 // TODO: is this ever a case we should have? this would allow targeting deck, discard, etc.
                 throw Error('WildcardZoneName.Any is currently not supported for card selectors');
-            case ZoneName.Play:
-                cards = player.getCardsInPlay();  // TODO: this is something new we need to add!
-                break;
+            case WildcardZoneName.AnyPlay:
+            case WildcardZoneName.Item:
+            case WildcardZoneName.Location:
+            case WildcardZoneName.Bag:
+                // TODO: Refactor ZoneFilter!!!
+                throw Error('WildcardZoneName.Any is currently not supported for card selectors');
+            // case ZoneName.Play: TODO: can work with default `getCardsInZone`
+            //     cards = player.getCardsInPlay();  // TODO: this is something new we need to add!
+            //     break;
+            // TODO: Maybe add different filter if we want to get Item, Location from play?
             default:
                 cards = player.getCardsInZone(zone);
                 break;

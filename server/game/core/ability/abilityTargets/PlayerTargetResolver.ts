@@ -11,13 +11,13 @@ import * as EnumHelpers from '../../utils/EnumHelpers';
 import * as Helpers from '../../utils/Helpers';
 import { isArray } from 'underscore';
 import type { GameSystem } from '../../gameSystem/GameSystem';
+import type { PlayerOrCardAbility } from '../PlayerOrCardAbility';
 // import { AggregateSystem } from '../../gameSystem/AggregateSystem';
-// import type { GameSystem } from '../../gameSystem/GameSystem';
 
 // This currently assumes that every player will always be a legal target for any effect it's given.
 // TODO: Make a PlayerSelector class(see the use of property "selector" in CardTargetResolver) to help determine target legality. Use it to replace placeholder override functions below.
 export class PlayerTargetResolver extends TargetResolver<IPlayerTargetResolver<AbilityContext>> {
-    public constructor(name: string, properties: IPlayerTargetResolver<AbilityContext>, ability: any) {  // : PlayerOrCardAbility
+    public constructor(name: string, properties: IPlayerTargetResolver<AbilityContext>, ability: PlayerOrCardAbility) {
         super(name, properties, ability);
 
         if (this.properties.immediateEffect) {

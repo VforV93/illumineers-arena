@@ -6,6 +6,9 @@ import type { Card } from '../card/Card';
 import type { IOngoingEffectProps } from '../../Interfaces';
 import type { Player } from '../Player';
 import type { PlayerOrCardAbility } from './PlayerOrCardAbility';
+import type { GameSystem } from '../gameSystem/GameSystem';
+import { OngoingEffectSource } from '../ongoingEffect/OngoingEffectSource';
+import type { TriggeredAbilityContext } from './TriggeredAbilityContext';
 
 export interface IAbilityContextProperties {
     game: Game;
@@ -43,15 +46,15 @@ export class AbilityContext<TSource extends Card = Card> {
     public target: any;
     public select: string;
     public subResolution = false;
-    public choosingPlayerOverride: any = null;  // : Player
-    public gameActionsResolutionChain: any = [];  // GameSystem[]
+    public choosingPlayerOverride: Player = null;
+    public gameActionsResolutionChain: GameSystem[] = [];
     public playType?: PlayType;
     public cardStateWhenInitiated: any = null;
     public selectedPromptCards: Card[] = [];
 
     public constructor(properties: IAbilityContextProperties) {
         this.game = properties.game;
-        this.source = properties.source;  // || new OngoingEffectSource(this.game);
+        this.source = properties.source || new OngoingEffectSource(this.game);
         this.player = properties.player;
         this.ability = properties.ability;
         this.costs = properties.costs || {};
@@ -74,7 +77,7 @@ export class AbilityContext<TSource extends Card = Card> {
         return this.events.flatMap((event) => event.resolvedEvents);
     }
 
-    public isTriggered() {  // : this is TriggeredAbilityContext<TSource>
+    public isTriggered(): this is TriggeredAbilityContext<TSource> {
         return false;
     }
 

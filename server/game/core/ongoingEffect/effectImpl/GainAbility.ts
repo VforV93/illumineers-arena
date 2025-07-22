@@ -38,7 +38,7 @@ export class GainAbility extends OngoingEffectValueWrapper<IAbilityPropsWithType
         return undefined;
     }
 
-    public constructor(gainedAbilityProps: IAbilityPropsWithType) {  // : IAbilityPropsWithType
+    public constructor(gainedAbilityProps: IAbilityPropsWithType) {
         const abilityDescription = GainAbility.abilityDescription(gainedAbilityProps);
         let effectDescription: FormatMessage | undefined;
         if (abilityDescription) {
@@ -71,7 +71,7 @@ export class GainAbility extends OngoingEffectValueWrapper<IAbilityPropsWithType
         this.gainAbilitySource = this.source;
     }
 
-    public override apply(target: InPlayCard) {  // : InPlayCard
+    public override apply(target: InPlayCard) {
         Contract.assertNotNullLike(this.gainAbilitySource, 'gainAbility.apply() called before gainAbility.setContext()');
         Contract.assertDoesNotHaveKey(this.abilityUuidByTargetCard, target, `Attempting to apply gain ability effect '${this.abilityIdentifier}' to card ${target.internalName} twice`);
 
@@ -102,7 +102,7 @@ export class GainAbility extends OngoingEffectValueWrapper<IAbilityPropsWithType
         this.abilityUuidByTargetCard.set(target, gainedAbilityUuid);
     }
 
-    public override unapply(target: any) {  // : InPlayCard
+    public override unapply(target: InPlayCard) {
         Contract.assertMapHasKey(this.abilityUuidByTargetCard, target, `Attempting to unapply gain ability effect "${this.abilityIdentifier}" from card ${target.internalName} but it is not applied`);
 
         switch (this.abilityType) {

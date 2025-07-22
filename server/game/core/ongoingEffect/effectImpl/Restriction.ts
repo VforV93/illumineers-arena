@@ -1,16 +1,16 @@
 import type { AbilityContext } from '../../ability/AbilityContext';
-// import type { Player } from '../../Player';
 import { OngoingEffectValueWrapper } from './OngoingEffectValueWrapper';
 import type { Card } from '../../card/Card';
 import type { FormatMessage } from '../../chat/GameChat';
 import { AbilityRestriction } from '../../Constants';
+import type { Player } from '../../Player';
 
 const leavePlayTypes = new Set(['discardFromPlay', 'returnToHand', 'returnToDeck', 'removeFromGame']);
 
 export interface RestrictionProperties {
     type: string;
     cannot?: string;
-    applyingPlayer?: any; // :Player
+    applyingPlayer?: Player;
     restrictedActionCondition?: (context: AbilityContext) => boolean;
     source?: Card;
     params?: any;
@@ -19,7 +19,7 @@ export interface RestrictionProperties {
 export class Restriction extends OngoingEffectValueWrapper<Restriction> {
     public readonly type: string;
     public restrictedActionCondition?: (context: AbilityContext) => boolean;
-    public applyingPlayer?: any; // : Player
+    public applyingPlayer?: Player;
     public params?: any;
 
     private static restrictionDescription?(type: string): FormatMessage {

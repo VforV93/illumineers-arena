@@ -2,6 +2,7 @@ import type { AbilityContext } from './core/ability/AbilityContext';
 import type { TriggeredAbilityContext } from './core/ability/TriggeredAbilityContext';
 import type { Card } from './core/card/Card';
 import type { CardTypeFilter, GameStateChangeRequired, RelativePlayer, RelativePlayerFilter, TargetMode, ZoneFilter } from './core/Constants';
+import type { GameSystem } from './core/gameSystem/GameSystem';
 
 // ********************************************** EXPORTED TYPES **********************************************
 export type ICardTargetResolver<TContext extends AbilityContext> =
@@ -59,7 +60,7 @@ export interface ITargetResolverBase<TContext extends AbilityContext> {
     /** Selects which player is choosing the target (defaults to the player controlling the source card) */
     choosingPlayer?: ((context: TContext) => RelativePlayer) | RelativePlayer;
     hideIfNoLegalTargets?: boolean;
-    immediateEffect?: any;  // : GameSystem<TContext>;
+    immediateEffect?: GameSystem<TContext>;
     dependsOn?: string;
     mustChangeGameState?: GameStateChangeRequired;
 }
@@ -70,7 +71,7 @@ export interface IPlayerTargetResolver<TContext extends AbilityContext> extends 
     immediateEffect?: any;  // PlayerTargetSystem<TContext> | AggregateSystem<TContext>;
 }
 
-export type IChoicesInterface<TContext extends AbilityContext = AbilityContext> = Record<string, ((context: TContext) => boolean) | any>;  // : GameSystem<TContext>
+export type IChoicesInterface<TContext extends AbilityContext = AbilityContext> = Record<string, ((context: TContext) => boolean) | GameSystem<TContext>>;
 
 // ********************************************** INTERNAL TYPES **********************************************
 interface ICardTargetResolverBase<TContext extends AbilityContext> extends ITargetResolverBase<TContext> {

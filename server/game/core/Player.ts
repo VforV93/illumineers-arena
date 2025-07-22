@@ -221,6 +221,30 @@ export class Player extends GameObject<IPlayerState> {
     }
 
     /**
+     * @param {ZoneName} zoneName
+     * @returns {Card[]}
+     */
+    public getCardsInZone(zoneName: ZoneName): Card[] {
+        switch (zoneName) {
+            case ZoneName.Hand:
+                return this.handZone.cards;
+            case ZoneName.Deck:
+                Contract.assertNotNullLike(this.deckZone);
+                return this.deckZone.cards;
+            case ZoneName.Discard:
+                return this.discardZone.cards;
+            case ZoneName.Inkwell:
+                return this.inkwellZone.cards;
+            // case ZoneName.OutsideTheGame:
+            //     return this.outsideTheGameZone.cards;
+            case ZoneName.Play:
+                return this.game.playZone.getCards({ controller: this });
+            default:
+                Contract.fail(`Unknown zone: ${zoneName}`);
+        }
+    }
+
+    /**
      * Checks whether the passed card is in a legal zone for the passed type of play
      * @param {Card} card
      * @param {PlayType} [playingType]

@@ -7,10 +7,10 @@ import * as EnumHelpers from '../utils/EnumHelpers';
 import type { Card } from '../card/Card';
 import type Game from '../Game';
 import type { FormatMessage, MsgArg } from '../chat/GameChat';
-// import type { GameSystem } from '../gameSystem/GameSystem';
 import * as ChatHelpers from '../chat/ChatHelpers';
 import { CardAbilityStep } from './CardAbilityStep';
 import type { AbilityContext } from './AbilityContext';
+import type { GameSystem } from '../gameSystem/GameSystem';
 
 export abstract class CardAbility extends CardAbilityStep {
     public readonly abilityIdentifier: string;
@@ -146,7 +146,7 @@ export abstract class CardAbility extends CardAbilityStep {
         let effectArgs = [];
         let extraArgs = null;
         if (!effectMessage) {
-            const gameActions: any[] = this.getGameSystems(context).filter((gameSystem: any) => gameSystem.hasLegalTarget(context));  // : GameSystem  GameSystem
+            const gameActions: GameSystem[] = this.getGameSystems(context).filter((gameSystem: GameSystem) => gameSystem.hasLegalTarget(context));
             if (gameActions.length === 1) {
                 [effectMessage, extraArgs] = gameActions[0].getEffectMessage(context);
             } else if (gameActions.length > 1) {

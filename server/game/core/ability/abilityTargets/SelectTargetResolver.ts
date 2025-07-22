@@ -9,10 +9,11 @@ import { Stage } from '../../Constants';
 import type { Player } from '../../Player';
 import type { IPassAbilityHandler } from '../../gameSteps/AbilityResolver';
 import type { GameSystem } from '../../gameSystem/GameSystem';
+import type { PlayerOrCardAbility } from '../PlayerOrCardAbility';
 
 /** Target resolver for selecting between multiple prompted choices due to an effect */
 export class SelectTargetResolver extends TargetResolver<ISelectTargetResolver<AbilityContext>> {
-    public constructor(name: string, properties: ISelectTargetResolver<AbilityContext>, ability: any) {  // : PlayerOrCardAbility
+    public constructor(name: string, properties: ISelectTargetResolver<AbilityContext>, ability: PlayerOrCardAbility) {
         super(name, properties, ability);
     }
 

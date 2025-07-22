@@ -1,7 +1,7 @@
 import { ReplacementEffectContext } from '../../ability/ReplacementEffectContext';
 import type { TriggeredAbilityContext } from '../../ability/TriggeredAbilityContext';
 import { AbilityType } from '../../Constants';
-// import type { EventWindow } from '../../event/EventWindow';
+import type { EventWindow } from '../../event/EventWindow';
 import type Game from '../../Game';
 // import type { Player } from '../../Player';
 import { TriggerWindowBase } from './TriggerWindowBase';
@@ -13,7 +13,7 @@ export class ReplacementEffectWindow extends TriggerWindowBase {
 
     public constructor(
         game: Game,
-        eventWindow?: any  // : EventWindow
+        eventWindow?: EventWindow
     ) {
         super(game, AbilityType.ReplacementEffect, eventWindow);
     }

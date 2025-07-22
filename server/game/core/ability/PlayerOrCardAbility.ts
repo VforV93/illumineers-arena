@@ -24,6 +24,7 @@ import type { PlayCardAction } from './PlayCardAction.js';
 import type { CardAbilityStep } from './CardAbilityStep.js';
 import type { CardAbility } from './CardAbility.js';
 import type { EffectAbility } from './EffectAbility.js';
+import type { GameSystem } from '../gameSystem/GameSystem.js';
 
 export type IPlayerOrCardAbilityProps<TContext extends AbilityContext> = IAbilityPropsWithSystems<TContext> & {
     triggerHandlingMode?: TriggerHandlingMode;
@@ -51,7 +52,7 @@ export abstract class PlayerOrCardAbility {
     public readonly game: Game;
     public readonly type: AbilityType;
     public readonly optional: boolean;
-    public readonly immediateEffect?: any;  // : GameSystem
+    public readonly immediateEffect?: GameSystem;
     public readonly canBeTriggeredBy: RelativePlayerFilter;
     public readonly playerChoosingOptional: RelativePlayer;
     public readonly optionalButtonTextOverride?: string;

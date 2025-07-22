@@ -2,7 +2,6 @@ import type EventEmitter from 'events';
 import { EventName } from '../Constants';
 import type { Player } from '../Player';
 import type { CardAbility } from './CardAbility';
-// import type { CardAbility } from './CardAbility';
 
 export interface IAbilityLimit {
     ability?: CardAbility;

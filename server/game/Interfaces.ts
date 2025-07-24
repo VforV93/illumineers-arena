@@ -156,11 +156,6 @@ export type IIfYouDoAbilityPropsWithSystems<TContext extends AbilityContext> = I
     ifYouDoCondition?: (context?: TContext) => boolean;
 };
 
-export interface ISetId {
-    set: string;
-    number: number;
-}
-
 // TODO: since many of the files that use this are JS, it's hard to know if it's fully correct.
 // for example, there's ambiguity between IAbilityProps and ITriggeredAbilityProps at the level of PlayerOrCardAbility
 /** Base interface for triggered and action ability definitions */
@@ -217,6 +212,18 @@ export interface IAbilityPropsWithSystems<TContext extends AbilityContext> exten
     initiateAttack?: IInitiateAttackProperties | ((context: TContext) => IInitiateAttackProperties);
 
 }
+
+
+export interface IClientUIProperties {
+    lastPlayedCard?: ISetId;
+}
+
+export interface ISetId {
+    set: string;
+    number: number;
+}
+
+
 // ********************************************** INTERNAL TYPES **********************************************
 interface IReplacementEffectAbilityBaseProps<TSource extends Card = Card> extends Omit<ITriggeredAbilityBaseProps<TSource>,
         'immediateEffect' | 'targetResolver' | 'targetResolvers' | 'handler'
@@ -313,6 +320,11 @@ export type Zone =
   | HandZone
   | InkwellZone
   | PlayZone;
+
+export interface IStateListenerProperties<TState> {
+    when: WhenType;
+    update: (currentState: TState, event: any) => TState;
+}
 
 
 export type EffectArg =

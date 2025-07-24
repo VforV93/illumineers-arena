@@ -36,7 +36,7 @@ export class GainKeyword extends OngoingEffectValueWrapper<IKeywordProperties | 
     }
 
     private refreshWhileInPlayKeywordAbilityEffects(target: Card): void {
-        if (!target.isUnit() || !target.isInPlay()) {
+        if (!target.isCharacter() || !target.isInPlay()) {
             return;
         }
 

@@ -19,8 +19,8 @@ import type { ICardWithCostProperty } from '../propertyMixins/Cost';
 import { WithCost } from '../propertyMixins/Cost';
 import type { ICardWithActionAbilities } from '../propertyMixins/EffectAbilityRegistration';
 import type { ICardWithTriggeredAbilities } from '../propertyMixins/TriggeredAbilityRegistration';
-import type { IDecreaseCostAbilityProps, IPlayableCardState } from './PlayableCard';
-import { PlayableCard, type IPlayableCard } from './PlayableCard';
+import type { IDecreaseCostAbilityProps, IPlayableCardNoCost, IPlayableCardState } from './PlayableCard';
+import { PlayableCard } from './PlayableCard';
 
 const InPlayCardParent = WithAllAbilityTypes(WithCost(PlayableCard));
 
@@ -35,7 +35,7 @@ export interface IInPlayCardState extends IPlayableCardState {
     parentCard: GameObjectRef<ICharacterCard> | null;
 }
 
-export interface IInPlayCard extends IPlayableCard, ICardWithCostProperty, ICardWithActionAbilities, ICardWithConstantAbilities, ICardWithTriggeredAbilities {
+export interface IInPlayCard extends IPlayableCardNoCost, ICardWithCostProperty, ICardWithActionAbilities, ICardWithConstantAbilities, ICardWithTriggeredAbilities {
     readonly printedUpgradeHp: number;
     readonly printedUpgradePower: number;
     get disableOngoingEffectsForDefeat(): boolean;

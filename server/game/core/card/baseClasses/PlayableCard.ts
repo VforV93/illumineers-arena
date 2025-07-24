@@ -7,12 +7,13 @@ import { Card } from '../Card';
 import * as Contract from '../../utils/Contract';
 import * as KeywordHelpers from '../../ability/KeywordHelpers';
 import type { IAlternatePlayActionProperties, IPlayCardActionProperties, IPlayCardActionPropertiesBase, PlayCardAction } from '../../ability/PlayCardAction';
-import type { KeywordName } from '../../Constants';
+import type { InkColor, KeywordName } from '../../Constants';
 import { EffectName, PlayType, WildcardRelativePlayer, WildcardZoneName, ZoneName } from '../../Constants';
 import { KeywordWithNumericValue } from '../../ability/KeywordInstance';
 import type { IAbilityPropsWithSystems, IConstantAbilityProps, IOngoingEffectGenerator, NumericKeywordName } from '../../../Interfaces';
 import type { AbilityContext } from '../../ability/AbilityContext';
 import type { IIncreaseOrDecreaseCostAdjusterProperties } from '../../cost/CostAdjuster';
+import type { ICardWithCostProperty } from '../propertyMixins/Cost';
 
 
 export type IPlayCardActionOverrides = Omit<IPlayCardActionPropertiesBase, 'playType'>;
@@ -25,6 +26,17 @@ export interface IDecreaseCostAbilityProps<TSource extends Card = Card> extends 
     condition?: (context: AbilityContext<TSource>) => boolean;
 }
 
+export interface IIgnoreAllAspectPenaltiesProps<TSource extends Card = Card> extends Omit<any, 'cardTypeFilter' | 'match' | 'costAdjustType'> { // IIgnoreAllAspectsCostAdjusterProperties
+    title: string;
+    condition?: (context: AbilityContext<TSource>) => boolean;
+}
+
+export interface IIgnoreSpecificAspectPenaltyProps<TSource extends Card = Card> extends Omit<any, 'cardTypeFilter' | 'match' | 'costAdjustType'> { // IIgnoreSpecificAspectsCostAdjusterProperties
+    title: string;
+    ignoredAspect: InkColor;
+    condition?: (context: AbilityContext<TSource>) => boolean;
+}
+
 export interface ICardWithExertProperty extends Card {
     get exerted(): boolean;
     set exerted(value: boolean);
@@ -32,7 +44,10 @@ export interface ICardWithExertProperty extends Card {
     ready();
 }
 
-export interface IPlayableCard extends ICardWithExertProperty {
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface IPlayableCardNoCost extends ICardWithExertProperty {}
+
+export interface IPlayableCard extends IPlayableCardNoCost, ICardWithCostProperty {
     getPlayCardActions(propertyOverrides?: IPlayCardActionOverrides): PlayCardAction[];
     getPlayCardFromOutOfPlayActions(propertyOverrides?: IPlayCardActionOverrides);
     buildPlayCardAction(properties: IPlayCardActionProperties): PlayCardAction;
@@ -47,7 +62,7 @@ export interface IPlayableCardState extends ICardState {
  * Implements the basic pieces for a card to be able to be played (non-leader) or deployed (leader),
  * as well as exhausted status.
  */
-export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> extends Card<T> implements IPlayableCard {
+export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> extends Card<T> implements IPlayableCardNoCost {
     protected preEnterPlayAbilities: PreEnterPlayAbility[] = [];
 
     public get exerted(): boolean {
@@ -190,7 +205,7 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
         this.state.exerted = false;
     }
 
-    public override canBeExerted(): this is IPlayableCard {
+    public override canBeExerted(): this is IPlayableCardNoCost {
         return true;
     }
 
@@ -204,7 +219,7 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
             exerted: this.state.exerted };
     }
 
-    protected setExhaustEnabled(enabledStatus: boolean) {
+    protected setExertEnabled(enabledStatus: boolean) {
         this.state.exerted = enabledStatus ? true : null;
     }
 
@@ -287,50 +302,50 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
 
     /** Create constant ability props on the card that decreases its cost under the given condition */
     protected generateDecreaseCostAbilityProps(properties: IDecreaseCostAbilityProps<this>): IConstantAbilityProps {
+        const { title, condition, ...otherProps } = properties;
+
+        const costAdjusterProps: any = { // ICostAdjusterProperties
+            ...this.buildCostAdjusterGenericProperties(),
+            costAdjustType: 'decrease', // CostAdjustType.Decrease,
+            ...otherProps
+        };
+
         throw new Error('PlayableCard.generateDecreaseCostAbilityProps Not implemented');
-        // const { title, condition, ...otherProps } = properties;
-
-        // const costAdjusterProps: ICostAdjusterProperties = {
-        //     ...this.buildCostAdjusterGenericProperties(),
-        //     costAdjustType: CostAdjustType.Decrease,
-        //     ...otherProps
-        // };
-
-        // const effect = OngoingEffectLibrary.decreaseCost(costAdjusterProps);
-        // return this.buildCostAdjusterAbilityProps(condition, title, effect);
+        const effect = null; // OngoingEffectLibrary.decreaseCost(costAdjusterProps);  TODO
+        return this.buildCostAdjusterAbilityProps(condition, title, effect);
     }
 
 
     /** Create constant ability props on the card that decreases its cost under the given condition */
     protected generateIgnoreAllAspectPenaltiesAbilityProps(properties: any): IConstantAbilityProps {  //  : IIgnoreAllAspectPenaltiesProps<this>  maybe to remove!
+        const { title, condition, ...otherProps } = properties;
+
         throw new Error('PlayableCard.generateIgnoreAllAspectPenaltiesAbilityProps Not implemented');
-        // const { title, condition, ...otherProps } = properties;
+        const costAdjusterProps: any = { // ICostAdjusterProperties  TODO
+            ...this.buildCostAdjusterGenericProperties(),
+            costAdjustType: 'ignoreAllAspects', // CostAdjustType.IgnoreAllAspects,
+            ...otherProps
+        };
 
-        // const costAdjusterProps: ICostAdjusterProperties = {
-        //     ...this.buildCostAdjusterGenericProperties(),
-        //     costAdjustType: CostAdjustType.IgnoreAllAspects,
-        //     ...otherProps
-        // };
-
-        // const effect = OngoingEffectLibrary.ignoreAllAspectPenalties(costAdjusterProps);
-        // return this.buildCostAdjusterAbilityProps(condition, title, effect);
+        const effect = null; // OngoingEffectLibrary.ignoreAllAspectPenalties(costAdjusterProps);
+        return this.buildCostAdjusterAbilityProps(condition, title, effect);
     }
 
 
     /** Create constant ability props on the card that decreases its cost under the given condition */
     protected generateIgnoreSpecificAspectPenaltiesAbilityProps(properties: any): IConstantAbilityProps {  //  : IIgnoreSpecificAspectPenaltyProps<this>  maybe to remove!
+        const { title, ignoredAspect, condition, ...otherProps } = properties;
+
         throw new Error('PlayableCard.generateIgnoreSpecificAspectPenaltiesAbilityProps Not implemented');
-        // const { title, ignoredAspect, condition, ...otherProps } = properties;
+        const costAdjusterProps: any = { // ICostAdjusterProperties
+            ...this.buildCostAdjusterGenericProperties(),
+            costAdjustType: 'ignoreSpecificAspects', // CostAdjustType.IgnoreSpecificAspects,
+            ignoredAspect: ignoredAspect,
+            ...otherProps
+        };
 
-        // const costAdjusterProps: ICostAdjusterProperties = {
-        //     ...this.buildCostAdjusterGenericProperties(),
-        //     costAdjustType: CostAdjustType.IgnoreSpecificAspects,
-        //     ignoredAspect: ignoredAspect,
-        //     ...otherProps
-        // };
-
-        // const effect = OngoingEffectLibrary.ignoreSpecificAspectPenalties(costAdjusterProps);
-        // return this.buildCostAdjusterAbilityProps(condition, title, effect);
+        const effect = null; // OngoingEffectLibrary.ignoreSpecificAspectPenalties(costAdjusterProps);
+        return this.buildCostAdjusterAbilityProps(condition, title, effect);
     }
 
     protected createPreEnterPlayAbility<TSource extends Card = this>(properties: IAbilityPropsWithSystems<AbilityContext<TSource>>): PreEnterPlayAbility {

@@ -1,6 +1,5 @@
 import type Game from './Game';
 import type { Player } from './Player';
-// import type { Player } from './Player';
 import type { Card } from './card/Card';
 import type { IStep } from './gameSteps/IStep';
 import type { IStatefulPromptResults } from './gameSteps/PromptInterfaces';
@@ -40,7 +39,7 @@ export class GamePipeline {
             if (game.isDebugPipeline) {
                 // Intended to be used when manually testing a single unit test.
                 // Can be used to determine when a pipeline has an unexpected branch.
-                console.log(currentStep.getDebugInfo());
+                console.log(this.pipeline.length, currentStep.getDebugInfo());
             }
 
             // Explicitly check for a return of false - if no return values is

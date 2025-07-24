@@ -44,7 +44,7 @@ export class EffectAbility extends CardAbility {
     public constructor(game: Game, card: Card, properties: IEffectAbilityProps) {
         super(game, card, properties);
 
-        this.phase = properties.phase ?? PhaseName.Ready;  // Action
+        this.phase = properties.phase ?? PhaseName.Action;  //  TODO PhaseName.Main
         this.condition = properties.condition;
         this.requiresConfirmation = properties.requiresConfirmation ?? false;
 

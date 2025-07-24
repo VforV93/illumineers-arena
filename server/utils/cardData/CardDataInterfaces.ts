@@ -15,7 +15,6 @@ export interface ISetCode {
     set: string;
     number: number;
 }
-
 export interface ICardDataJson {
     name: string;
     subtitle?: string;
@@ -23,9 +22,9 @@ export interface ICardDataJson {
     ink_cost: number;
     ink_convertible: boolean;
     ink_colors: InkColor[];
-    strength?: number;
-    willpower?: number;
-    quest_value?: number;
+    strength?: number | null;  //  TODO: remove this when the fields are missing from the jsons
+    willpower?: number | null;
+    quest_value?: number | null;
     keywords?: string[];
     subtypes?: string[];
     rules_text: string;

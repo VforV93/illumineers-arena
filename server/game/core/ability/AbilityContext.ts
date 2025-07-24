@@ -14,7 +14,7 @@ export interface IAbilityContextProperties {
     game: Game;
     source?: any;
     player?: Player;
-    ability?: any;  // PlayerOrCardAbility
+    ability?: PlayerOrCardAbility;
     ongoingEffect?: IOngoingEffectProps<any>;
     costs?: any;
     targets?: any;

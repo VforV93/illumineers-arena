@@ -24,7 +24,9 @@ export class OngoingEffectEngine {
         this.events = new EventRegistrar(game, this);
         this.events.register([
             EventName.OnAttackCompleted,
-            EventName.OnTurnEnded
+            EventName.OnPhaseEnded,
+            EventName.OnRoundEnded,
+            // EventName.OnTurnEnded
         ]);
     }
 
@@ -193,8 +195,14 @@ export class OngoingEffectEngine {
         this.effectsChangedSinceLastCheck = this.unapplyAndRemove((effect) => effect.duration === Duration.UntilEndOfAttack);
     }
 
+    //  TODO: To remove?
+    private onPhaseEnded() {
+        this.effectsChangedSinceLastCheck = this.unapplyAndRemove((effect) => effect.duration === Duration.UntilEndOfPhase);
+    }
+
     private onRoundEnded() {
-        this.effectsChangedSinceLastCheck = this.unapplyAndRemove((effect) => effect.duration === Duration.UntilEndOfTurn);
+        this.effectsChangedSinceLastCheck = this.unapplyAndRemove((effect) => effect.duration === Duration.UntilEndOfRound);
+        // this.effectsChangedSinceLastCheck = this.unapplyAndRemove((effect) => effect.duration === Duration.UntilEndOfTurn);
     }
 
     private registerCustomDurationEvents(effect: OngoingEffect<any>) {

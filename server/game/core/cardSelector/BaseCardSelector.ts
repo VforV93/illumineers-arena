@@ -139,6 +139,10 @@ export abstract class BaseCardSelector<TContext extends AbilityContext> {
                 // TODO: is this ever a case we should have? this would allow targeting deck, discard, etc.
                 throw Error('WildcardZoneName.Any is currently not supported for card selectors');
             case WildcardZoneName.AnyPlay:
+            case ZoneName.Play:
+                throw Error('ZoneName.Play is currently not supported for card selectors');
+                // cards = player.getCardsInPlay();
+                // break;
             case WildcardZoneName.Item:
             case WildcardZoneName.Location:
             case WildcardZoneName.Bag:

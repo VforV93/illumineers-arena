@@ -3,7 +3,7 @@ import type { CardType, InkColor, Subtype } from '../../Constants';
 export interface PrintedAttributesOverride {
     title?: string;
     subtitle?: string;
-    aspects?: InkColor[];
+    inkColors?: InkColor[];
     printedType?: CardType;
     printedCost?: number;
     printedStrength?: number;

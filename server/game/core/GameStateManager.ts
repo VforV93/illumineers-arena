@@ -21,6 +21,7 @@ export interface IGameState {
     initialFirstPlayer: GameObjectRef<Player> | null;
     initiativePlayer: GameObjectRef<Player> | null;
     actionPhaseActivePlayer: GameObjectRef<Player> | null;
+    isInitiativeClaimed: boolean;
     allCards: GameObjectRef<Card>[];
 }
 

@@ -127,7 +127,7 @@ export default class TriggeredAbility extends CardAbility {
         for (const [trigger, value] of Object.entries(when)) {
             if (typeof value === 'boolean') {
                 switch (trigger) {
-                    case StandardTriggeredAbilityType.WhenBanished:
+                    case StandardTriggeredAbilityType.WhenBanished:  //  TODO: It was different, Defeated
                         updatedWhen[EventName.OnCardBanished] = (event, context) => event.card === context.source;
                         break;
                     case StandardTriggeredAbilityType.OnAttack:

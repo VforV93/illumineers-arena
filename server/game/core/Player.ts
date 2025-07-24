@@ -6,27 +6,27 @@ import type { IUser } from '../../Settings';
 import { StandardActionTimer } from './actionTimer/StandardActionTimer';
 import { PlayerTimeRemainingStatus, type IActionTimer } from './actionTimer/IActionTimer';
 import type { Card } from './card/Card';
-import { PlayType } from './Constants';
-import { AlertType, EffectName, RelativePlayer, WildcardRelativePlayer, ZoneName } from './Constants';
+import { AlertType, EffectName, PlayType, RelativePlayer, WildcardRelativePlayer, ZoneName } from './Constants';
 import { NoopActionTimer } from './actionTimer/NoopActionTimer';
-import type { Deck, IDeckList } from '../../utils/deck/Deck';
-import type { HandZone } from './zone/HandZone';
-import type { GameObjectRef } from './GameObjectBase';
-import type { InkwellZone } from './zone/InkwellZone';
-import type { DiscardZone } from './zone/DiscardZone';
-import type { DeckZone } from './zone/DeckZone';
-import type { ZoneAbstract } from './zone/ZoneAbstract';
-import * as Contract from './utils/Contract';
-import type { IInPlayCard } from './card/baseClasses/InPlayCard';
 import type { AbilityContext } from './ability/AbilityContext';
+import { DeckZone } from './zone/DeckZone';
+import type { GameObjectRef } from './GameObjectBase';
+import { PlayerPromptState } from './PlayerPromptState';
+import * as Contract from './utils/Contract';
+import { HandZone } from './zone/HandZone';
+import { DiscardZone } from './zone/DiscardZone';
+import type { ICardWithExertProperty } from './card/baseClasses/PlayableCard';
+import { PlayableZone } from './PlayableZone';
+import type { Deck, IDeckList } from '../../utils/deck/Deck';
+import type { ZoneAbstract } from './zone/ZoneAbstract';
+import { InkwellZone } from './zone/InkwellZone';
+import type { IInPlayCard } from './card/baseClasses/InPlayCard';
 import type { IGetMatchingCostAdjusterProperties, IRunCostAdjustmentProperties } from './cost/CostInterfaces';
 import { CostAdjustType, type CostAdjuster, type ICanAdjustProperties } from './cost/CostAdjuster';
-import type { ICardWithExertProperty } from './card/baseClasses/PlayableCard';
-import type { PlayableZone } from './PlayableZone';
 
 export interface IPlayerState extends IGameObjectState {
     handZone: GameObjectRef<HandZone>;
-    InkwellZone: GameObjectRef<InkwellZone>;
+    inkwellZone: GameObjectRef<InkwellZone>;
     discardZone: GameObjectRef<DiscardZone>;
     // outsideTheGameZone: GameObjectRef<OutsideTheGameZone>;
     deckZone: GameObjectRef<DeckZone>;
@@ -48,7 +48,7 @@ export class Player extends GameObject<IPlayerState> {
     }
 
     public get inkwellZone(): InkwellZone {
-        return this.game.gameObjectManager.get(this.state.InkwellZone);
+        return this.game.gameObjectManager.get(this.state.inkwellZone);
     }
 
     public get discardZone(): DiscardZone {
@@ -103,7 +103,7 @@ export class Player extends GameObject<IPlayerState> {
 
     public optionSettings: Partial<{ autoSingleTarget: boolean }>;
     private resetTimerAtEndOfRound: boolean;
-    public promptState: any;  // : PlayerPromptState
+    public promptState: PlayerPromptState;
     public opponent: Player;
     private playableZones: PlayableZone[];
     private noTimer: boolean;
@@ -125,7 +125,7 @@ export class Player extends GameObject<IPlayerState> {
 
         if (useTimer) {
             this.actionTimer = new StandardActionTimer(
-                60,
+                60 * 60 * 24,
                 this,
                 this.game,
                 () => this.game.onActionTimerExpired(this),
@@ -146,13 +146,13 @@ export class Player extends GameObject<IPlayerState> {
         }
 
         this.canTakeActionsThisPhase = null;
-        // this.state.handZone = new HandZone(game, this).getRef();
-        // this.state.resourceZone = new ResourceZone(game, this).getRef();
-        // this.state.discardZone = new DiscardZone(game, this).getRef();
+        this.state.handZone = new HandZone(game, this).getRef();
+        this.state.inkwellZone = new InkwellZone(game, this).getRef();
+        this.state.discardZone = new DiscardZone(game, this).getRef();
         // mainly used for staging tokens when they are created / removed
         // this.state.outsideTheGameZone = new OutsideTheGameZone(game, this).getRef();
         // this.state.baseZone = null;
-        // this.state.deckZone = new DeckZone(game, this).getRef();
+        this.state.deckZone = new DeckZone(game, this).getRef();
 
         this.limitedPlayed = 0;
         this.playableZones = [];
@@ -167,7 +167,7 @@ export class Player extends GameObject<IPlayerState> {
         this.optionSettings = user.settings.optionSettings;
         this.resetTimerAtEndOfRound = false;
 
-        this.promptState = null;  // new PlayerPromptState(this);
+        this.promptState = new PlayerPromptState(this);
     }
 
     /**
@@ -211,34 +211,10 @@ export class Player extends GameObject<IPlayerState> {
                 return this.discardZone;
             case ZoneName.Inkwell:
                 return this.inkwellZone;
-            // case ZoneName.OutsideTheGame:
-            //     return this.outsideTheGameZone;
+            case ZoneName.OutsideTheGame:
+                throw new Error('Player.getZone:OutsideTheGame- Not implemented');
             case ZoneName.Play:
                 return this.game.playZone;
-            default:
-                Contract.fail(`Unknown zone: ${zoneName}`);
-        }
-    }
-
-    /**
-     * @param {ZoneName} zoneName
-     * @returns {Card[]}
-     */
-    public getCardsInZone(zoneName: ZoneName): Card[] {
-        switch (zoneName) {
-            case ZoneName.Hand:
-                return this.handZone.cards;
-            case ZoneName.Deck:
-                Contract.assertNotNullLike(this.deckZone);
-                return this.deckZone.cards;
-            case ZoneName.Discard:
-                return this.discardZone.cards;
-            case ZoneName.Inkwell:
-                return this.inkwellZone.cards;
-            // case ZoneName.OutsideTheGame:
-            //     return this.outsideTheGameZone.cards;
-            case ZoneName.Play:
-                return this.game.playZone.getCards({ controller: this });
             default:
                 Contract.fail(`Unknown zone: ${zoneName}`);
         }
@@ -282,30 +258,54 @@ export class Player extends GameObject<IPlayerState> {
     }
 
     public async prepareDecksAsync() {
-        throw new Error('Not implemented');
-        const preparedDecklist = []; // await this.decklistNames.buildCardsAsync(this, this.game.cardDataGetter);
-        // this.deckZone.initialize(preparedDecklist.deckCards.map((x) => this.game.getCard(x)));
+        const preparedDecklist = await this.decklistNames.buildCardsAsync(this, this.game.cardDataGetter);
+        const _cards = preparedDecklist.deckCards.map((x) => this.game.getCard(x));
+        this.deckZone.initialize(_cards);
 
         // set up playable zones now that all relevant zones are created
         // STATE: This _is_ OK for now, as the gameObject references are still kept, but ideally these would also be changed to Refs in the future.
         /** @type {PlayableZone[]} */
-        this.playableZones = [];
-        //     new PlayableZone(PlayType.PlayFromHand, this.handZone),
-        //     new PlayableZone(PlayType.Piloting, this.handZone),
-        //     new PlayableZone(PlayType.Smuggle, this.resourceZone),
-        //     new PlayableZone(PlayType.Piloting, this.deckZone), // TODO: interaction with Ezra
-        //     new PlayableZone(PlayType.PlayFromOutOfPlay, this.deckZone),
-        //     new PlayableZone(PlayType.Piloting, this.discardZone), // TODO: interactions with Fine Addition
-        //     new PlayableZone(PlayType.PlayFromOutOfPlay, this.discardZone),
-        // ];
+        this.playableZones = [
+            new PlayableZone(PlayType.PlayFromHand, this.handZone),
+            //     new PlayableZone(PlayType.Piloting, this.handZone),
+            //     new PlayableZone(PlayType.Smuggle, this.resourceZone),
+            //     new PlayableZone(PlayType.Piloting, this.deckZone), // TODO: interaction with Ezra
+            new PlayableZone(PlayType.PlayFromOutOfPlay, this.deckZone),
+            //     new PlayableZone(PlayType.Piloting, this.discardZone), // TODO: interactions with Fine Addition
+            new PlayableZone(PlayType.PlayFromOutOfPlay, this.discardZone),
+        ];
 
-        this.state.decklist = null;  // preparedDecklist
-        await null; // TODO: fix
+        this.state.decklist = preparedDecklist;
+    }
+
+    /**
+     * Draws the passed number of cards from the top of the deck into this players hand, shuffling if necessary
+     * @param {number} numCards
+     */
+    public drawCardsToHand(numCards: number) {
+        for (const card of this.drawDeck.slice(0, numCards)) {
+            card.moveTo(ZoneName.Hand);
+        }
+    }
+
+    public getStartingHandSize() {
+        const startingHandSize = 7;
+        return startingHandSize;
+    }
+
+    /**
+     * Shuffles the deck, displaying a message in chat
+     * @param {AbilityContext} context
+     */
+    public shuffleDeck(context: AbilityContext = null) {
+        this.game.addMessage('{0} is shuffling their deck', this);
+        this.deckZone.shuffle(this.game.randomGenerator);
     }
 
     public async initialiseAsync() {
         this.opponent = this.game.getOtherPlayer(this);
         await this.prepareDecksAsync();
+        console.log('initialiseAsync');
         // this.game.generateToken(this, TokenCardName.Force);
     }
 
@@ -438,6 +438,23 @@ export class Player extends GameObject<IPlayerState> {
         });
     }
 
+
+    //  TODO: make this reset for MainPhase?
+    /**
+     * Called at the start of the Action Phase.  Resets some of the single round parameters
+     */
+    public resetForActionPhase() {
+        if (this.resetTimerAtEndOfRound) {
+            this.noTimer = false;
+        }
+        this.passedActionPhase = false;
+    }
+
+
+    /**
+     * Called by the game when the game starts, sets the players decklist
+     * @param {Deck} deck
+     */
     public selectDeck(deck: Deck) {
         this.decklistNames = deck;
     }
@@ -451,7 +468,7 @@ export class Player extends GameObject<IPlayerState> {
         return this.discardZone.cards;
     }
 
-    public get inkwell() {
+    public get inks() {
         return this.inkwellZone.cards;
     }
 
@@ -460,12 +477,21 @@ export class Player extends GameObject<IPlayerState> {
     }
 
     /**
-     * Returns the number of resources available to spend
+     * Returns the number of inks available to spend
      */
     public get readyInksCount() {
         return this.inkwellZone.readyInkCount;
     }
 
+    /**
+     * Moves a card from its current zone to the resource zone
+     * @param {import('./card/baseClasses/PlayableOrDeployableCard').ICardWithExhaustProperty} card BaseCard
+     * @param {boolean} exert Whether to exert the card. True by default.
+     */
+    public resourceCard(card: ICardWithExertProperty, exert: boolean = true) {
+        card.moveTo(ZoneName.Inkwell);
+        card.exerted = exert;
+    }
 
     /**
      * Exhaust the specified number of resources
@@ -491,13 +517,14 @@ export class Player extends GameObject<IPlayerState> {
      */
     public exertInksInList(inks: ICardWithExertProperty[], count: number): number {
         if (count < inks.length) {
-            inks.slice(0, count).forEach((resource) => resource.exhaust());
+            inks.slice(0, count).forEach((resource) => resource.exert());
             return count;
         }
 
-        inks.forEach((ink) => ink.exhaust());  // TODO: still need to finish Exhaust -> Exert "conversion"
+        inks.forEach((ink) => ink.exert());  // TODO: still need to finish Exhaust -> Exert "conversion"
         return inks.length;
     }
+
 
     /**
      * @param {Card[]} cards
@@ -519,6 +546,14 @@ export class Player extends GameObject<IPlayerState> {
 
     public currentPrompt() {
         return this.promptState.getState();
+    }
+
+    /**
+     * Sets the passed cards as selected
+     * @param {Card[]} cards
+     */
+    public setSelectedCards(cards: Card[]) {
+        this.promptState.setSelectedCards(cards);
     }
 
     public setPrompt(prompt) {
@@ -547,6 +582,43 @@ export class Player extends GameObject<IPlayerState> {
         );
     }
 
+    /**
+     * @param {ZoneName} zoneName
+     * @returns {Card[]}
+     */
+    public getCardsInZone(zoneName: ZoneName): Card[] {
+        switch (zoneName) {
+            case ZoneName.Hand:
+                return this.handZone.cards;
+            case ZoneName.Deck:
+                Contract.assertNotNullLike(this.deckZone);
+                return this.deckZone.cards;
+            case ZoneName.Discard:
+                return this.discardZone.cards;
+            case ZoneName.Inkwell:
+                return this.inkwellZone.cards;
+            // case ZoneName.OutsideTheGame:
+            //     return this.outsideTheGameZone.cards;
+            case ZoneName.Play:
+                return this.game.playZone.getCards({ controller: this });
+            default:
+                Contract.fail(`Unknown zone: ${zoneName}`);
+        }
+    }
+
+    /**
+     * @param {ZoneName} zone
+     * @param {Player} activePlayer
+     */
+    public getSummaryForZone(zone: ZoneName, activePlayer: Player) {
+        Contract.assertFalse(zone === ZoneName.Deck, 'getSummaryForZone should not be called for the deck as it is not used in the UI');
+
+        return this.getCardsInZone(zone)?.map((card) => {
+            return card.getSummary(activePlayer);
+        }) ?? [];
+    }
+
+
     public getStateSummary(activePlayer) {
         console.log('getStateSummary');
         const isActivePlayer = activePlayer === this;
@@ -554,28 +626,26 @@ export class Player extends GameObject<IPlayerState> {
         const { ...safeUser } = this.user;
 
         let isActionPhaseActivePlayer = null;
-        if (this.game.state.actionPhaseActivePlayer != null) {
-            isActionPhaseActivePlayer = this.game.state.actionPhaseActivePlayer === this;
+        if (this.game.actionPhaseActivePlayer != null) {
+            isActionPhaseActivePlayer = this.game.actionPhaseActivePlayer === this;
         }
 
         const summary = {
             cardPiles: {
-                hand: null, // this.getSummaryForZone(ZoneName.Hand, activePlayer),
-                outsideTheGame: null, // this.getSummaryForZone(ZoneName.OutsideTheGame, activePlayer),
-                capturedZone: null, // this.getSummaryForZone(ZoneName.Capture, activePlayer),
-                resources: null, // this.getSummaryForZone(ZoneName.Resource, activePlayer),
-                groundArena: null, // this.getSummaryForZone(ZoneName.GroundArena, activePlayer),
-                spaceArena: null, // this.getSummaryForZone(ZoneName.SpaceArena, activePlayer),
-                discard: null, // this.getSummaryForZone(ZoneName.Discard, activePlayer),
+                hand: this.getSummaryForZone(ZoneName.Hand, activePlayer),
+                outsideTheGame: [], // this.getSummaryForZone(ZoneName.OutsideTheGame, activePlayer),
+                inkwell: this.getSummaryForZone(ZoneName.Inkwell, activePlayer),
+                play: this.getSummaryForZone(ZoneName.Play, activePlayer),
+                discard: this.getSummaryForZone(ZoneName.Discard, activePlayer),
                 // we don't get the deck summary here, as it is not needed in the UI
             },
             disconnected: this.disconnected,
             availableResources: 0, // this.readyResourceCount,
-            id: this.state.id,
+            id: this.id,
             left: this.left,
             name: this.name,
             // optionSettings: this.optionSettings,
-            // phase: this.game.currentPhase,  NO phases in lorcana TODO remove this??
+            phase: this.game.currentPhase,  //  TODO NO phases in lorcana TODO remove this??
             promptedActionWindows: this.promptedActionWindows,
             // stats: this.getStats(),
             user: safeUser,

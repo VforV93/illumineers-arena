@@ -86,7 +86,7 @@ export abstract class PlayCardAction extends PlayerAction {
         //     appendToTitle = properties.appendAlternatePlayActionKeywordToTitle;
         // } else {
         const cost = card.cost;
-        const inkcolors = card.aspects;
+        const inkcolors = card.inkColors;
         // }
 
         const playCost = new PlayCardInkCost(propertiesWithDefaults.playType, cost);
@@ -131,9 +131,9 @@ export abstract class PlayCardAction extends PlayerAction {
     public override meetsRequirements(context = this.createContext(), ignoredRequirements: string[] = []): string {
         if (
             !ignoredRequirements.includes('phase') &&
-            context.game.currentPhase !== PhaseName.Main
+            context.game.currentPhase !== PhaseName.Action  //  TODO: make this Main?
         ) {
-            return 'main';  // it was phase TODO remove this comment
+            return 'phase';  //  make this main?
         }
         if (
             !ignoredRequirements.includes('zone') && !this.canPlayFromAnyZone &&
@@ -159,7 +159,7 @@ export abstract class PlayCardAction extends PlayerAction {
     public override getContextProperties(player: Player, event: any) {
         return {
             ...super.getContextProperties(player, event),
-            costAspects: this.card.aspects,
+            costAspects: this.card.inkColors,
             playType: this.playType,
         };
     }

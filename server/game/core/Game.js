@@ -9,28 +9,90 @@ const { GameStateManager } = require('./GameStateManager.js');
 const { OngoingEffectEngine } = require('./ongoingEffect/OngoingEffectEngine.js');
 const { GamePipeline } = require('./GamePipeline.js');
 const { Card } = require('./card/Card.js');
-const { AlertType, ZoneName } = require('./Constants.js');
+const { AlertType, EventName } = require('./Constants.js');
 const { Spectator } = require('../../Spectator.js');
 const { GameChat } = require('./chat/GameChat.js');
 const GameOverPrompt = require('./gameSteps/prompts/GameOverPrompt.js');
 const { PlayZone } = require('./zone/PlayZone.js');
 const { GameEvent } = require('./event/GameEvent.js');
+const { StateWatcherRegistrar } = require('./stateWatcher/StateWatcherRegistrar.js');
+const { SimpleStep } = require('./gameSteps/SimpleStep.js');
+const { SetupPhase } = require('./gameSteps/phases/SetupPhase.js');
+const HandlerMenuPrompt = require('./gameSteps/prompts/HandlerMenuPrompt.js');
+const HandlerMenuMultipleSelectionPrompt = require('./gameSteps/prompts/HandlerMenuMultipleSelectionPrompt.js');
+const { GameObjectBase } = require('./GameObjectBase.js');
+const Helpers = require('./utils/Helpers.js');
+
 
 class Game extends EventEmitter {
     #debug;
+    #experimental;
+
+    /** @returns { Player | null } */
+    get actionPhaseActivePlayer() {
+        return this.gameObjectManager.get(this.state.actionPhaseActivePlayer);
+    }
+
+    /**
+     * @argument {Player | null} value
+     */
+    set actionPhaseActivePlayer(value) {
+        this.state.actionPhaseActivePlayer = value?.getRef();
+    }
 
 
     get roundNumber() {
         return this.state.roundNumber;
     }
 
+    set roundNumber(value) {
+        Contract.assertNonNegative(value, 'Round Number must be non-zero: ' + value);
+        this.state.roundNumber = value;
+    }
+
     get allCards() {
-        // return this.state.allCards.map((x) => this.getCard(x));
-        return [];
+        return this.state.allCards.map((x) => this.getCard(x));
+    }
+
+    /** @returns { Player | null } */
+    get initiativePlayer() {
+        return this.gameObjectManager.get(this.state.initiativePlayer);
+    }
+
+    //  TODO: remove this
+    get isInitiativeClaimed() {
+        return this.state.isInitiativeClaimed;
+    }
+
+    set isInitiativeClaimed(value) {
+        this.state.isInitiativeClaimed = value;
+    }
+
+    /** @returns { Player | null } */
+    get initialFirstPlayer() {
+        return this.gameObjectManager.get(this.state.initialFirstPlayer);
+    }
+
+    /**
+     * @argument {Player | null} value
+     */
+    set initialFirstPlayer(value) {
+        this.state.initialFirstPlayer = value?.getRef();
+    }
+
+    /**
+     * @argument {Player | null} value
+     */
+    set initiativePlayer(value) {
+        this.state.initiativePlayer = value?.getRef();
     }
 
     get isDebugPipeline() {
         return this.#debug.pipeline;
+    }
+
+    get isUndoEnabled() {
+        return this.#experimental.undo;
     }
 
     constructor(details, options) {
@@ -42,6 +104,12 @@ class Game extends EventEmitter {
 
         this.pipeline = new GamePipeline();
         this.id = details.id;
+        this.name = details.name;
+
+        this.owner = details.owner;
+
+        this.started = false;
+        this.statsUpdated = false;
 
         this.playersAndSpectators = {};
 
@@ -49,24 +117,50 @@ class Game extends EventEmitter {
 
         this.userTimeoutDisconnect = details.userTimeoutDisconnect;
 
+        // Debug flags, intended only for manual testing, and should always be false. Use the debug methods to temporarily flag these on.
+        this.#debug = { pipeline: true };
+        this.#experimental = { undo: false };
+
+        this.manualMode = false;
+        this.gameMode = details.gameMode;
+
         /** @type { EventWindow } */
         this.currentEventWindow = null;
         this.currentPhase = null;
         this.currentOpenPrompt = null;
         this.buildSafeTimeoutHandler = details.buildSafeTimeout;
 
+        /** @type { import('./GameStateManager.js').IGameState } */
         this.state = {
             initialFirstPlayer: null,  // TODO: rename this to decide first player
             initiativePlayer: null,
             actionPhaseActivePlayer: null,
             roundNumber: 0,
+            isInitiativeClaimed: false,  //  TODO: remove this?
             allCards: []
         };
 
-        this.stateWatcherRegistrar = null;  //  new StateWatcherRegistrar(this);
+        this.stateWatcherRegistrar = new StateWatcherRegistrar(this);
         this.movedCards = [];
-
         this.randomGenerator = seedrandom();
+        this.cardDataGetter = details.cardDataGetter;
+
+        /** @type {import('../Interfaces').IClientUIProperties} */
+        this.clientUIProperties = {};
+
+        details.players.forEach((player) => {
+            this.playersAndSpectators[player.id] = new Player(
+                player.id,
+                player,
+                this,
+                details.useActionTimer ?? false
+            );
+        });
+
+        details.spectators?.forEach((spectator) => {
+            this.playersAndSpectators[spectator.id] = new Spectator(spectator.id, spectator);
+        });
+
 
         /** type {AbilityResolver | null} */  // TODO: fix this
         this.currentAbilityResolver = null;
@@ -148,6 +242,20 @@ class Game extends EventEmitter {
     }
 
     /**
+     * @param {string} playerId
+     * @returns {Player}
+     */
+    getPlayerById(playerId) {
+        Contract.assertHasProperty(this.playersAndSpectators, playerId);
+
+        let player = this.playersAndSpectators[playerId];
+        Contract.assertNotNullLike(player, `Player with id ${playerId} not found`);
+        Contract.assertTrue(this.isPlayer(player), `Player ${player.name} is a spectator`);
+
+        return player;
+    }
+
+    /**
      * Gets a player other than the one passed (usually their opponent)
      * @param {Player} player
      * @returns {Player}
@@ -216,6 +324,28 @@ class Game extends EventEmitter {
     }
 
     /**
+     * This function is called from the client whenever a card is clicked
+     * @param {String} sourcePlayerId - id of the clicking player
+     * @param {String} cardId - uuid of the card clicked
+     */
+    cardClicked(sourcePlayerId, cardId) {
+        var player = this.getPlayerById(sourcePlayerId);
+
+        if (!player) {
+            return;
+        }
+
+        var card = this.findAnyCardInAnyList(cardId);
+
+        if (!card) {
+            return;
+        }
+
+        // Check to see if the current step in the pipeline is waiting for input
+        this.pipeline.handleCardClicked(player, card);
+    }
+
+    /**
      * Display message declaring victory for one player, and record stats for
      * the game
      * @param {Player | Player[]} winner
@@ -255,6 +385,26 @@ class Game extends EventEmitter {
         }
     }
 
+    selectDeck(playerId, deck) {
+        let player = this.getPlayerById(playerId);
+        if (player) {
+            player.selectDeck(deck);
+        }
+    }
+
+    /**
+     * Called when a player clicks Shuffle Deck on the conflict deck menu in
+     * the client
+     * @param {String} playerId
+     * @param {AbilityContext} context
+     */
+    shuffleDeck(playerId, context = null) {
+        let player = this.getPlayerById(playerId);
+        if (player) {
+            player.shuffleDeck(context);
+        }
+    }
+
     /**
      * Prompts a player with a multiple choice menu
      * @param {Player} player
@@ -263,13 +413,21 @@ class Game extends EventEmitter {
     promptWithHandlerMenu(player, properties) {
         Contract.assertNotNullLike(player);
 
-        // TODO: implement this
-        // if (properties.multiSelect) {
-        //     this.queueStep(new HandlerMenuMultipleSelectionPrompt(this, player, properties));
-        // } else {
-        //     this.queueStep(new HandlerMenuPrompt(this, player, properties));
-        // }
-        throw new Error('promptWithHandlerMenu: to be implemented');
+        if (properties.multiSelect) {
+            this.queueStep(new HandlerMenuMultipleSelectionPrompt(this, player, properties));
+        } else {
+            this.queueStep(new HandlerMenuPrompt(this, player, properties));
+        }
+    }
+
+    /**
+     *  @param {Player} player
+     *  param {import('./gameSteps/PromptInterfaces.js').IDisplayCardsBasicPromptProperties} properties
+     */
+    promptDisplayCardsBasic(player, properties) {
+        Contract.assertNotNullLike(player);
+        throw new Error('Game.promptDisplayCardsBasic: to be implemented');
+        //  this.queueStep(new DisplayCardsBasicPrompt(this, player, properties));  TODO: put this back once DisplayCardsBasicPrompt is implemented
     }
 
     /**
@@ -295,13 +453,155 @@ class Game extends EventEmitter {
     }
 
     /**
+     * Prompt for distributing healing or damage among target cards.
+     * Response data must be returned via {@link Game.statefulPromptResults}.
+     *
+     * param {import('./gameSteps/PromptInterfaces.js').IDistributeAmongTargetsPromptProperties} properties
+     */
+    promptDistributeAmongTargets(player, properties) {
+        Contract.assertNotNullLike(player);
+        throw new Error('promptDistributeAmongTargets: to be implemented');
+        // this.queueStep(new DistributeAmongTargetsPrompt(this, player, properties));  TODO
+    }
+
+    /**
+     * This function is called by the client whenever a player clicks a button
+     * in a prompt
+     * @param {String} playerId
+     * @param {String} arg - arg property of the button clicked
+     * @param {String} uuid - unique identifier of the prompt clicked
+     * @param {String} method - method property of the button clicked
+     * @returns {Boolean} this indicates to the server whether the received input is legal or not
+     */
+    menuButton(playerId, arg, uuid, method) {
+        var player = this.getPlayerById(playerId);
+
+        // check to see if the current step in the pipeline is waiting for input
+        return this.pipeline.handleMenuCommand(player, arg, uuid, method);
+    }
+
+    /**
+     * This function is called by the client whenever a player clicks a "per card" button
+     * in a prompt (e.g. Inferno Four prompt). See {@link DisplayCardsWithButtonsPrompt}.
+     * @param {String} playerId
+     * @param {String} arg - arg property of the button clicked
+     * @param {String} uuid - unique identifier of the prompt clicked
+     * @param {String} method - method property of the button clicked
+     * @returns {Boolean} this indicates to the server whether the received input is legal or not
+     */
+    perCardMenuButton(playerId, arg, cardUuid, uuid, method) {
+        var player = this.getPlayerById(playerId);
+
+        // check to see if the current step in the pipeline is waiting for input
+        return this.pipeline.handlePerCardMenuCommand(player, arg, cardUuid, uuid, method);
+    }
+
+    /**
+     * Gets the results of a "stateful" prompt from the frontend. This is for more
+     * involved prompts such as distributing damage / healing that require the frontend
+     * to gather some state and send back, instead of just individual clicks.
+     * @param {import('./gameSteps/PromptInterfaces.js').IStatefulPromptResults} result
+     * @param {String} uuid - unique identifier of the prompt clicked
+     */
+    statefulPromptResults(playerId, result, uuid) {
+        var player = this.getPlayerById(playerId);
+
+        // check to see if the current step in the pipeline is waiting for input
+        return this.pipeline.handleStatefulPromptResults(player, result, uuid);
+    }
+
+    /**
+     * This function is called by the client when a player clicks an action window
+     * toggle in the settings menu
+     * @param {String} playerId
+     * @param {String} windowName - the name of the action window being toggled
+     * @param {Boolean} toggle - the new setting of the toggle
+     */
+    togglePromptedActionWindow(playerId, windowName, toggle) {
+        var player = this.getPlayerById(playerId);
+        if (!player) {
+            return;
+        }
+
+        player.promptedActionWindows[windowName] = toggle;
+    }
+
+    /**
+     * This function is called by the client when a player clicks an option setting
+     * toggle in the settings menu
+     * @param {String} playerId
+     * @param {String} settingName - the name of the setting being toggled
+     * @param {Boolean} toggle - the new setting of the toggle
+     */
+    toggleOptionSetting(playerId, settingName, toggle) {
+        var player = this.getPlayerById(playerId);
+        if (!player) {
+            return;
+        }
+
+        player.optionSettings[settingName] = toggle;
+    }
+
+    toggleManualMode(playerName) {
+        throw new Error('Game.toggleManualMode: to be implemented');
+        // this.chatCommands.manual(playerName);
+    }
+
+    /*
+     * Sets up Player objects, creates allCards, starts the game pipeline
+     */
+    async initialiseAsync() {
+        await Promise.all(this.getPlayers().map((player) => player.initialiseAsync()));
+
+        this.state.allCards = this.getPlayers().reduce(
+            (cards, player) => {
+                return cards.concat(player.decklist.allCards);
+            },
+            []
+        );
+
+        this.resolveGameState(true);
+        this.pipeline.initialise([new SetupPhase(this), new SimpleStep(this, () => this.beginRound(), 'beginRound')]);
+
+        this.playStarted = true;
+        this.startedAt = new Date();
+
+        this.continue();
+    }
+
+    /*
+     * Adds each of the game's main phases to the pipeline
+     * @returns {undefined}
+     */
+    beginRound() {
+        // this.roundNumber++;
+        this.actionPhaseActivePlayer = this.initiativePlayer;
+        this.createEventAndOpenWindow(EventName.OnBeginRound, null, {}, TriggerHandlingMode.ResolvesTriggers);
+        // this.queueStep(new ActionPhase(this));  TODO
+        // this.queueStep(new RegroupPhase(this));
+        this.queueSimpleStep(() => this.roundEnded(), 'roundEnded');
+        // Remove the recursive call that was causing infinite loop
+        // this.queueSimpleStep(() => this.beginRound(), 'beginRound');
+    }
+
+    roundEnded() {
+        this.createEventAndOpenWindow(EventName.OnRoundEnded, null, {}, TriggerHandlingMode.ResolvesTriggers);
+
+        // // at end of round, any tokens (except the Force tokens) in outsideTheGameZone are removed completely  TODO???
+        // for (const player of this.getPlayers()) {
+        //     for (const token of player.outsideTheGameZone.cards.filter((card) => card.isToken() && !card.isForceToken())) {
+        //         this.removeTokenFromPlay(token);
+        //     }
+        // }
+    }
+
+    /**
      * Creates a step which calls a handler function
      * @param {() => void} handler - () => void
      * @param {string} stepName
      */
     queueSimpleStep(handler, stepName) {
-        // this.pipeline.queueStep(new SimpleStep(this, handler, stepName));
-        throw new Error('queueSimpleStep: to be implemented');
+        this.pipeline.queueStep(new SimpleStep(this, handler, stepName));
     }
 
 
@@ -319,6 +619,24 @@ class Game extends EventEmitter {
     }
 
     /**
+     * Creates a game GameEvent, and opens a window for it.
+     * @param {String} eventName
+     * @param {AbilityContext} context - context for this event. Uses getFrameworkContext() to populate if null
+     * @param {Object} params - parameters for this event
+     * @param {TriggerHandlingMode} triggerHandlingMode - whether the EventWindow should make its own TriggeredAbilityWindow to resolve
+     * after its events and any nested events
+     * @param {(event: GameEvent) => void} handler - (GameEvent + params) => undefined
+     * returns {GameEvent} - this allows the caller to track GameEvent.resolved and
+     * tell whether or not the handler resolved successfully
+     */
+    createEventAndOpenWindow(eventName, context = null, params = {}, triggerHandlingMode = TriggerHandlingMode.PassesTriggersToParentWindow, handler = () => undefined) {
+        let event = new GameEvent(eventName, context ?? this.getFrameworkContext(), params, handler);
+        this.openEventWindow([event], triggerHandlingMode);
+        return event;
+    }
+
+
+    /**
      * @param {Player} player
      * @returns {AbilityContext}
      */
@@ -332,11 +650,11 @@ class Game extends EventEmitter {
             movedCard.resolveAbilitiesForNewZone();
         }
         this.movedCards = [];
-        throw new Error('resolveGameState: to be implemented');
-        // if (events.length > 0) {
-        //     // check for any delayed effects which need to fire
-        //     this.ongoingEffectEngine.checkDelayedEffects(events);
-        // }
+
+        if (events.length > 0) {
+            // check for any delayed effects which need to fire
+            this.ongoingEffectEngine.checkDelayedEffects(events);
+        }
 
         // // check for a game state change (recalculating attack stats if necessary)
         // if (
@@ -351,6 +669,10 @@ class Game extends EventEmitter {
         // }
     }
 
+    continue() {
+        this.pipeline.continue(this);
+    }
+
     /**
      * Registers that a card has been moved to a different zone and therefore requires updating in the
      * next call to resolveGameState
@@ -359,6 +681,265 @@ class Game extends EventEmitter {
     registerMovedCard(card) {
         this.movedCards.push(card);
     }
+
+    /**
+     * @template {GameObjectBase} T
+     * @param {import('./GameObjectBase.js').GameObjectRef<T>} gameRef
+     * @returns {T | null}
+     */
+    getCard(gameRef) {
+        return this.gameObjectManager.get(gameRef);
+    }
+
+    // /*
+    //  * This information is sent to the client
+    //  */
+    getState(notInactivePlayerId) {
+        let activePlayer = this.playersAndSpectators[notInactivePlayerId];  // || new AnonymousSpectator();
+        let playerState = {};
+        if (this.started) {
+            for (const player of this.getPlayers()) {
+                playerState[player.id] = player.getStateSummary(activePlayer);
+            }
+
+            const gameState = {
+                playerUpdate: activePlayer.name,
+                id: this.id,
+                manualMode: this.manualMode,
+                name: this.name,
+                owner: this.owner,
+                players: playerState,
+                phase: this.currentPhase,
+                messages: this.gameChat.messages,
+                initiativeClaimed: this.isInitiativeClaimed,
+                clientUIProperties: this.clientUIProperties,
+                spectators: null,
+                // this.getSpectators().map((spectator) => {
+                //     return {
+                //         id: spectator.id,
+                //         name: spectator.name
+                //     };
+                // }),
+                started: this.started,
+                gameMode: this.gameMode,
+                winner: this.winner ? this.winner : undefined, // TODO comment once we clarify how to display endgame screen
+            };
+
+            // // clean out any properies that are null or undefined to reduce the message size
+            Helpers.deleteEmptyPropertiesRecursiveInPlace(gameState);
+
+            return gameState;
+        }
+        return {};
+    }
+
+    join(socketId, user) {
+        if (this.started || this.getPlayers().length === 2) {
+            return false;
+        }
+
+        this.playersAndSpectators[user.username] = new Player(socketId, user, this);
+
+        return true;
+    }
+
+    // --- AUTO-GENERATED STUBS FOR MISSING METHODS ---
+
+
+    get messages() {
+        throw new Error('messages: not implemented');
+    }
+
+    getLogMessages() {
+        throw new Error('getLogMessages: not implemented');
+    }
+
+    hasPlayerNotInactive(playerName) {
+        throw new Error('hasPlayerNotInactive: not implemented');
+    }
+
+    getAllCapturedCards(player) {
+        throw new Error('getAllCapturedCards: not implemented');
+    }
+
+    getPlayerByName(playerName) {
+        throw new Error('getPlayerByName: not implemented');
+    }
+
+    getPlayersInInitiativeOrder() {
+        throw new Error('getPlayersInInitiativeOrder: not implemented');
+    }
+
+    getPlayersAndSpectators() {
+        throw new Error('getPlayersAndSpectators: not implemented');
+    }
+
+    getSpectators() {
+        throw new Error('getSpectators: not implemented');
+    }
+
+    rotateActivePlayer() {
+        throw new Error('rotateActivePlayer: not implemented');
+    }
+
+    setRandomSeed(seed) {
+        throw new Error('setRandomSeed: not implemented');
+    }
+
+    findAnyCardInPlayByUuid(cardId) {
+        throw new Error('findAnyCardInPlayByUuid: not implemented');
+    }
+
+    /**
+     * Returns the card with matching uuid from anywhere in the game
+     * @param {String} cardId
+     * @returns BaseCard
+     */
+    findAnyCardInAnyList(cardId) {
+        return this.allCards.find((card) => card.uuid === cardId);
+    }
+
+    findAnyCardsInAnyList(predicate) {
+        throw new Error('findAnyCardsInAnyList: not implemented');
+    }
+
+    isTraitInPlay(trait) {
+        throw new Error('isTraitInPlay: not implemented');
+    }
+
+    getArenaCards(filter) {
+        throw new Error('getArenaCards: not implemented');
+    }
+
+    getArenaUnits(filter) {
+        throw new Error('getArenaUnits: not implemented');
+    }
+
+    getArenaUpgrades(filter) {
+        throw new Error('getArenaUpgrades: not implemented');
+    }
+
+    hasSomeArenaCard(filter) {
+        throw new Error('hasSomeArenaCard: not implemented');
+    }
+
+    hasSomeArenaUnit(filter) {
+        throw new Error('hasSomeArenaUnit: not implemented');
+    }
+
+    getArena(arenaName) {
+        throw new Error('getArena: not implemented');
+    }
+
+    get actions() {
+        throw new Error('actions: not implemented');
+    }
+
+    restartAllActionTimers() {
+        throw new Error('restartAllActionTimers: not implemented');
+    }
+
+    onPlayerAction(playerId) {
+        throw new Error('onPlayerAction: not implemented');
+    }
+
+
+    changeStat(playerId, stat, value) {
+        throw new Error('changeStat: not implemented');
+    }
+
+    chat(playerId, message) {
+        throw new Error('chat: not implemented');
+    }
+
+    concede(playerId) {
+        throw new Error('concede: not implemented');
+    }
+
+    promptWithMenu(player, contextObj, properties) {
+        throw new Error('promptWithMenu: not implemented');
+    }
+
+    promptDisplayCardsWithButtons(player, properties) {
+        throw new Error('promptDisplayCardsWithButtons: not implemented');
+    }
+
+    promptDisplayCardsForSelection(player, properties) {
+        throw new Error('promptDisplayCardsForSelection: not implemented');
+    }
+
+    watch(socketId, user) {
+        throw new Error('watch: not implemented');
+    }
+
+    leave(playerName) {
+        throw new Error('leave: not implemented');
+    }
+
+    disconnect(playerName) {
+        throw new Error('disconnect: not implemented');
+    }
+
+    failedConnect(playerName) {
+        throw new Error('failedConnect: not implemented');
+    }
+
+    reconnect(socket, playerName) {
+        throw new Error('reconnect: not implemented');
+    }
+
+    removeCostAdjusterFromAll(costAdjuster) {
+        throw new Error('removeCostAdjusterFromAll: not implemented');
+    }
+
+    checkUniqueRule() {
+        throw new Error('checkUniqueRule: not implemented');
+    }
+
+    takeSnapshot() {
+        throw new Error('takeSnapshot: not implemented');
+    }
+
+    rollbackToSnapshot(snapshotId) {
+        throw new Error('rollbackToSnapshot: not implemented');
+    }
+
+    debug(settings, fcn) {
+        throw new Error('debug: not implemented');
+    }
+
+    debugPipeline(fcn) {
+        throw new Error('debugPipeline: not implemented');
+    }
+
+    enableUndo(fcn) {
+        throw new Error('enableUndo: not implemented');
+    }
+
+    captureGameState(reportingPlayer) {
+        throw new Error('captureGameState: not implemented');
+    }
+
+    filterCardFromList(removeCard, list) {
+        throw new Error('filterCardFromList: not implemented');
+    }
+
+    initialiseTokens(tokenCardsData) {
+        throw new Error('initialiseTokens: not implemented');
+    }
+
+    checkTokenDataProvided(tokenTypeNames, tokenCardsData) {
+        throw new Error('checkTokenDataProvided: not implemented');
+    }
+
+    generateToken(player, tokenName, additionalProperties) {
+        throw new Error('generateToken: not implemented');
+    }
+
+    removeTokenFromPlay(token) {
+        throw new Error('removeTokenFromPlay: not implemented');
+    }
+    // --- END AUTO-GENERATED STUBS ---
 }
 
 module.exports = Game;

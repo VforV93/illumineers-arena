@@ -6,7 +6,7 @@ import type { Player } from './core/Player';
 /* eslint @stylistic/lines-around-comment: off */
 
 // ********************************************** EXPORTED TYPES **********************************************
-export type IDamageSource = IDamagedOrDefeatedByAttack | IDamagedOrDefeatedByAbility;  // TODO: rename to `...OrBanishedBy...`
+export type IDamageSource = IDamagedOrDefeatedByAttack | IDamagedOrDefeatedByAbility;  // TODO: rename to `...OrBanishedByChallenge`
 export type IDefeatSource = IDamagedOrDefeatedByAttack | IDamagedOrDefeatedByAbility | IDefeatedByUniqueRule | IDefeatedByFramework;
 
 export enum DamageSourceType {

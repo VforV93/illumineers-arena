@@ -165,6 +165,14 @@ export class EpicActionLimit extends PerGameAbilityLimit {
     public override reset() {}
 }
 
+export function perPhase(max: number) {  //  TODO: To remove and use perTurn
+    return new RepeatableAbilityLimit(max, new Set([EventName.OnPhaseEnded]));
+}
+
+export function perRound(max: number) {  //  TODO: To remove and use perTurn
+    return new RepeatableAbilityLimit(max, new Set([EventName.OnRoundEnded]));
+}
+
 export function repeatable(max: number, eventName: EventName) {
     return new RepeatableAbilityLimit(max, new Set([eventName]));
 }

@@ -27,7 +27,7 @@ export class ActionAbility extends CardAbility {
             return 'zone';
         }
 
-        if (!ignoredRequirements.includes('phase') && this.game.currentPhase !== PhaseName.Main) {
+        if (!ignoredRequirements.includes('phase') && this.game.currentPhase !== PhaseName.Action) {  //  TODO PhaseName.Main
             return 'phase';
         }
 

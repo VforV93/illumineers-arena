@@ -1,7 +1,6 @@
 import type { Card } from '../card/Card';
 import { AbilityContext, type IAbilityContextProperties } from './AbilityContext';
 import type TriggeredAbility from './TriggeredAbility';
-// import type TriggeredAbility from './TriggeredAbility';
 
 export interface ITriggeredAbilityContextProperties extends IAbilityContextProperties {
     // TODO: rename this to "triggeringEvent"

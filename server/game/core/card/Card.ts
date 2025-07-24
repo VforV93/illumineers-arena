@@ -30,6 +30,7 @@ import type { IInPlayCard } from './baseClasses/InPlayCard';
 import type { CardAbility } from '../ability/CardAbility';
 import type { ICardWithTriggeredAbilities } from './propertyMixins/TriggeredAbilityRegistration';
 import type { ICardWithPreEnterPlayAbilities } from './propertyMixins/PreEnterPlayAbilityRegistration';
+import type { IActionCard } from './ActionCard';
 
 // required for mixins to be based on this class
 export type CardConstructor<T extends ICardState = ICardState> = new (...args: any[]) => Card<T>;
@@ -51,6 +52,7 @@ export enum InitializeCardStateOption {
     DoNotInitialize = 'doNotInitialize',
     ForceInitialize = 'forceInitialize'
 }
+
 
 /**
  * The base class for all card types. Any shared properties among all cards will be present here.
@@ -83,8 +85,9 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     protected readonly _id: string;
     protected readonly _unique: boolean;
     protected readonly _printedType: CardType;
+    protected readonly _inkable: boolean;
 
-    // protected readonly canBeUpgrade: boolean;
+    protected readonly canBeUpgrade: boolean;
     protected readonly hasNonKeywordAbilityText: boolean;
     protected readonly hasImplementationFile: boolean;
     protected readonly printedKeywords: KeywordInstance[];
@@ -132,20 +135,20 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     }
 
     // ******************************************** PROPERTY GETTERS ********************************************
-    public get aspects(): InkColor[] {  // TODO: remove this later!!!
-        if (this.hasOngoingEffect(EffectName.PrintedAttributesOverride)) {
-            const override = getPrintedAttributesOverride('aspects', this.getOngoingEffectValues(EffectName.PrintedAttributesOverride));
-            if (override != null) {
-                return override;
-            }
-        }
+    // public get aspects(): InkColor[] {  // TODO: remove this later!!!
+    //     if (this.hasOngoingEffect(EffectName.PrintedAttributesOverride)) {
+    //         const override = getPrintedAttributesOverride('aspects', this.getOngoingEffectValues(EffectName.PrintedAttributesOverride));
+    //         if (override != null) {
+    //             return override;
+    //         }
+    //     }
 
-        return this._inkColors;
-    }
+    //     return this._inkColors;
+    // }
 
     public get inkColors(): InkColor[] {
         if (this.hasOngoingEffect(EffectName.PrintedAttributesOverride)) {
-            const override = getPrintedAttributesOverride('aspects', this.getOngoingEffectValues(EffectName.PrintedAttributesOverride));
+            const override = getPrintedAttributesOverride('inkColors', this.getOngoingEffectValues(EffectName.PrintedAttributesOverride));
             if (override != null) {
                 return override;
             }
@@ -209,6 +212,10 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return this._unique;
     }
 
+    public get inkable(): boolean {
+        return this._inkable;
+    }
+
     /** @deprecated use title instead**/
     public override get name() {
         return this.title;
@@ -268,8 +275,11 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         this._internalName = cardData.internal_name;
         this._subtitle = cardData.subtitle === '' ? null : cardData.subtitle;
         this._title = cardData.name;
+        this._printedType = Card.buildTypeFromPrinted(cardData.type);
 
+        this.controller = owner;
         this.id = cardData.id;
+        this._inkable = cardData.ink_convertible;
         // this.canBeUpgrade = cardData.upgradeHp != null && cardData.upgradePower != null;
         this.printedSubtypes = new Set(EnumHelpers.checkConvertToEnum(cardData.subtypes, Subtype));
         // this.backsidePrintedSubtype = new Set(EnumHelpers.checkConvertToEnum(cardData.backSideTraits, Subtype));
@@ -328,21 +338,24 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     }
 
     // **************************************** INITIALIZATION HELPERS ****************************************
-    public static buildTypeFromPrinted(type: string): CardType {
-        switch (type) {
+    public static buildTypeFromPrinted(printedType: string): CardType {
+        Contract.assertNonEmpty([printedType], 'No card types provided');
+
+        switch (printedType) {
+            case 'action':
+                return CardType.Action;
             case 'character':
                 return CardType.Character;
             case 'item':
                 return CardType.Item;
-            case 'action':
-                return CardType.Action;
+            case 'location':
+                return CardType.Location;
             case 'song':
                 return CardType.Song;
             default:
-                throw new Error(`Unexpected card type: ${type}`);
+                throw new Error(`Unexpected card type: ${printedType}`);
         }
     }
-
 
     private validateCardData(cardData: ICardDataJson) {
         Contract.assertNotNullLike(cardData, 'Card data is null');
@@ -430,7 +443,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     }
 
     // ******************************************* CARD TYPE HELPERS *******************************************
-    public isAction(): boolean {  //  : this is IEventCard  Fix this
+    public isAction(): this is IActionCard {  //  : this is IEventCard  Fix this
         return this.type === CardType.Action;
     }
 
@@ -463,7 +476,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     }
 
     public isPlayable(): this is IPlayableCard {
-        return false;
+        return true;
     }
 
     public hasCost(): this is ICardWithCostProperty {
@@ -648,7 +661,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     }
 
     protected postMoveSteps(movedFromZone: ZoneName, initializeCardState: InitializeCardStateOption = InitializeCardStateOption.Initialize) {
-        if (initializeCardState === InitializeCardStateOption.Initialize || initializeCardState === InitializeCardStateOption.ForceInitialize) {  // TODO: fixupdate this
+        if (initializeCardState === InitializeCardStateOption.Initialize || initializeCardState === InitializeCardStateOption.ForceInitialize) {  //  TODO: fixupdate this
             this.initializeForCurrentZone(movedFromZone);
         }
 
@@ -973,10 +986,10 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
             setId: this.setId,
             controllerId: this.controller.id,
             ownerId: this.owner.id,
-            inkcolors: this.inkColors,
+            inkColors: this.inkColors,
             zone: this.zoneName,
             name: this.cardData.name,
-            power: this.cardData.strength,
+            strength: this.cardData.strength,
             willpower: this.cardData.willpower,
             unimplemented: !this.isImplemented || undefined,    // don't bother sending "unimplemented: false" to the client
             type: this.type,

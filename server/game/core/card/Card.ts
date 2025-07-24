@@ -14,7 +14,6 @@ import * as KeywordHelpers from '../ability/KeywordHelpers';
 import type { IConstantAbilityProps, IEffectAbilityProps, ISetId, ITriggeredAbilityProps, Zone } from '../../Interfaces';
 import type { GameObjectRef } from '../GameObjectBase';
 import * as EnumHelpers from '../utils/EnumHelpers';
-import type { ICardWithExertProperty, IPlayableCard } from './baseClasses/PlayableCard';
 import type { ICardWithCostProperty } from './propertyMixins/Cost';
 import type { AbilityContext } from '../ability/AbilityContext';
 import type { ICardWithActionAbilities } from './propertyMixins/EffectAbilityRegistration';
@@ -31,11 +30,13 @@ import type { CardAbility } from '../ability/CardAbility';
 import type { ICardWithTriggeredAbilities } from './propertyMixins/TriggeredAbilityRegistration';
 import type { ICardWithPreEnterPlayAbilities } from './propertyMixins/PreEnterPlayAbilityRegistration';
 import type { IActionCard } from './ActionCard';
+import type { IPlayableCard, IPlayableCardNoCost } from './baseClasses/PlayableCard';
 
 // required for mixins to be based on this class
 export type CardConstructor<T extends ICardState = ICardState> = new (...args: any[]) => Card<T>;
 
 export interface ICardState extends IOngoingEffectSourceState {
+
     facedown: boolean;
     hiddenForController: boolean;
     hiddenForOpponent: boolean;
@@ -198,12 +199,12 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     }
 
     public get title(): string {
-        // if (this.hasOngoingEffect(EffectName.PrintedAttributesOverride)) {
-        //     const override = getPrintedAttributesOverride('title', this.getOngoingEffectValues(EffectName.PrintedAttributesOverride));
-        //     if (override != null) {
-        //         return override;
-        //     }
-        // }
+        if (this.hasOngoingEffect(EffectName.PrintedAttributesOverride)) {
+            const override = getPrintedAttributesOverride('title', this.getOngoingEffectValues(EffectName.PrintedAttributesOverride));
+            if (override != null) {
+                return override;
+            }
+        }
 
         return this._title;
     }
@@ -364,6 +365,12 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         Contract.assertNotNullLike(cardData.type, `Card ${cardData.name} is missing property 'type'`);
     }
 
+    protected unpackConstructorArgs(...args: any[]): [Player, ICardDataJson] {
+        Contract.assertArraySize(args, 2);
+
+        return [args[0] as Player, args[1] as ICardDataJson];
+    }
+
     /**
      * If this is a subclass implementation of a specific card, validate that it matches the provided card data
      */
@@ -381,12 +388,6 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
      */
     protected getImplementationId(): null | { internalName: string; id: string } {
         return null;
-    }
-
-    protected unpackConstructorArgs(...args: any[]): [Player, ICardDataJson] {
-        Contract.assertArraySize(args, 2);
-
-        return [args[0] as Player, args[1] as ICardDataJson];
     }
 
     // eslint-disable-next-line @typescript-eslint/no-empty-function
@@ -432,12 +433,12 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
             cardName: this.title,
 
             // example: "wampa_triggered_0"
-            abilityIdentifier: `${this.internalName}_${abilityTypeDescriptor}_${this.getNextEffectIdx()}`,
+            abilityIdentifier: `${this.internalName}_${abilityTypeDescriptor}_${this.getNextAbilityIdx()}`,
         };
     }
 
     /** Increments the ability index counter used for adding an index number to an ability's ID */
-    private getNextEffectIdx() {
+    private getNextAbilityIdx() {
         this.state.nextAbilityIdx++;
         return this.state.nextAbilityIdx - 1;
     }
@@ -447,7 +448,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return this.type === CardType.Action;
     }
 
-    public isSong(): boolean {  //  : this isISongCard  Fix this
+    public isSong(): this is IActionCard {  //  : this isISongCard  Fix this
         return this.type === CardType.Song;
     }
 
@@ -513,7 +514,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
      * Returns true if the card is in a zone where it can legally be exerted.
      * The returned type set is equivalent to {@link CardWithExertProperty}.
      */
-    public canBeExerted(): this is ICardWithExertProperty {
+    public canBeExerted(): this is IPlayableCardNoCost {
         return false;
     }
 
@@ -678,6 +679,41 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         this.game.registerMovedCard(this);
     }
 
+
+    protected updateConstantAbilityEffectsInternal(constantAbilities: IConstantAbility[], from: ZoneName, to: ZoneName, allowIdempotentUnregistration = false) {
+        if (!(to === ZoneName.Play) || from === ZoneName.Discard) {  // || from === ZoneName.Capture
+            this.removeLastingEffects();
+        }
+
+        for (const constantAbility of constantAbilities) {
+            if (constantAbility.sourceZoneFilter === WildcardZoneName.Any) {
+                continue;
+            }
+            if (
+                !EnumHelpers.cardZoneMatches(from, constantAbility.sourceZoneFilter) &&
+                EnumHelpers.cardZoneMatches(to, constantAbility.sourceZoneFilter)
+            ) {
+                constantAbility.registeredEffects = this.addEffectToEngine(constantAbility);
+            } else if (
+                EnumHelpers.cardZoneMatches(from, constantAbility.sourceZoneFilter) &&
+                !EnumHelpers.cardZoneMatches(to, constantAbility.sourceZoneFilter)
+            ) {
+                const registeredEffects = constantAbility.registeredEffects;
+                if (!registeredEffects) {
+                    Contract.assertTrue(allowIdempotentUnregistration, `Attempting to unregister effects for constant ability ${constantAbility.title} on ${this.internalName} but it is not registered`);
+                    continue;
+                }
+
+                this.removeEffectFromEngine(constantAbility.registeredEffects);
+                constantAbility.registeredEffects = [];
+            }
+        }
+    }
+
+    /** Register / un-register the effects for any abilities from keywords */
+    // eslint-disable-next-line @typescript-eslint/no-empty-function
+    protected updateKeywordAbilityEffects(from: ZoneName, to: ZoneName) { }
+
     public initializeZone(zone: Zone) {
         Contract.assertIsNullLike(this.state.zone, `Attempting to initialize zone for card ${this.internalName} to ${zone.name} but it is already set`);
 
@@ -743,7 +779,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         // where we maybe wouldn't reset events / effects / limits?
         this.updateActionAbilitiesForZone(this.movedFromZone, this.zoneName);
         this.updateTriggeredAbilitiesForZone(this.movedFromZone, this.zoneName);
-        this.updateConstantAbilityEffects(this.movedFromZone, this.zoneName);
+        this.updateConstantAbilityEffects(this.movedFromZone, this.zoneName);  // Check if it returns an error in console
         this.updateKeywordAbilityEffects(this.movedFromZone, this.zoneName);
 
         this.movedFromZone = null;
@@ -791,43 +827,9 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         this.updateConstantAbilityEffectsInternal(this.constantAbilities, from, to);
     }
 
-    protected updateConstantAbilityEffectsInternal(constantAbilities: IConstantAbility[], from: ZoneName, to: ZoneName, allowIdempotentUnregistration = false) {
-        if (!EnumHelpers.isPlay(to) || from === ZoneName.Discard) {
-            this.removeLastingEffects();
-        }
-
-        for (const constantAbility of constantAbilities) {
-            if (constantAbility.sourceZoneFilter === WildcardZoneName.Any) {
-                continue;
-            }
-            if (
-                !EnumHelpers.cardZoneMatches(from, constantAbility.sourceZoneFilter) &&
-                EnumHelpers.cardZoneMatches(to, constantAbility.sourceZoneFilter)
-            ) {
-                constantAbility.registeredEffects = this.addEffectToEngine(constantAbility);
-            } else if (
-                EnumHelpers.cardZoneMatches(from, constantAbility.sourceZoneFilter) &&
-                !EnumHelpers.cardZoneMatches(to, constantAbility.sourceZoneFilter)
-            ) {
-                const registeredEffects = constantAbility.registeredEffects;
-                if (!registeredEffects) {
-                    Contract.assertTrue(allowIdempotentUnregistration, `Attempting to unregister effects for constant ability ${constantAbility.title} on ${this.internalName} but it is not registered`);
-                    continue;
-                }
-
-                this.removeEffectFromEngine(constantAbility.registeredEffects);
-                constantAbility.registeredEffects = [];
-            }
-        }
-    }
-
-    /** Register / un-register the effects for any abilities from keywords */
-    // eslint-disable-next-line @typescript-eslint/no-empty-function
-    protected updateKeywordAbilityEffects(from: ZoneName, to: ZoneName) { }
-
     /**
      * Deals with the engine effects of entering a new zone, making sure all statuses are set with legal values.
-     * If a card should have a different status on entry (e.g., readied instead of exhausted), call this method first
+     * If a card should have a different status on entry (e.g., readied instead of exerted), call this method first
      * and then update the card state(s) as needed.
      *
      * Subclass methods should override this and call the super method to ensure all statuses are set correctly.
@@ -1028,12 +1030,21 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         }
     }
 
+    public isResource() {
+        throw new Error('isResource to be removed');
+    }
+
+    public isInkwell() {
+        return this.zoneName === ZoneName.Inkwell;
+    }
+
     // ******************************************* TMP METHODS *******************************************
     /**
      * Card should extend other classes making this inheriting more methods.
      * For now, I add here methods that will be inherited from other classes but still not implemented.
      */
 
+    //  TODO try to remove these
     public isUpgrade(): boolean {
         return false;
     }

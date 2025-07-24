@@ -7,7 +7,8 @@ export enum ZoneName {
     Deck = 'deck',
     Hand = 'hand',
     Inkwell = 'inkwell',
-    Discard = 'discard'
+    Discard = 'discard',
+    OutsideTheGame = 'outsideTheGame',
 }
 
 export enum WildcardZoneName {
@@ -127,7 +128,9 @@ export enum Duration {
     UntilEndOfAttack = 'untilEndOfAttack',
     UntilEndOfTurn = 'untilEndOfTurn',
     UntilStartOfNextTurn = 'untilStartOfNextTurn',
-    WhileSourceInPlay = 'whileSourceInPlay'
+    WhileSourceInPlay = 'whileSourceInPlay',
+    UntilEndOfPhase = 'UntilEndOfPhase',
+    UntilEndOfRound = 'UntilEndOfRound'
 }
 
 export enum Stage {
@@ -172,11 +175,15 @@ export enum TargetMode {  // All necessary for us? FIXME
     UpToVariable = 'upToVariable'
 }
 
+
 export enum PhaseName {
-    Ready = 'ready',
-    Set = 'set',
-    Draw = 'draw',
-    Main = 'main'
+    Setup = 'setup',
+    Action = 'action',
+    Regroup = 'regroup',
+    // Ready = 'ready',
+    // Set = 'set',
+    // Draw = 'draw',
+    // Main = 'main'
 }
 
 export enum CardType {
@@ -262,7 +269,9 @@ export enum Subtype {
     Storyborn = 'storyborn',
     Tigger = 'tigger',
     Titian = 'titan',
-    Villain = 'villain'
+    Villain = 'villain',
+
+    Song = 'song'  // Song cards are type `Action`, subtype `Song`
 }
 
 // TODO: start removing these if they aren't used
@@ -273,9 +282,12 @@ export enum EventName {
     OnAttackCompleted = 'onAttackCompleted',
     OnAttackDamageResolved = 'onAttackDamageResolved',
     OnAttackDeclared = 'onAttackDeclared',
+    OnBeginRound = 'onBeginRound',
+    OnBountyCollected = 'onBountyCollected',
     OnCardAbilityInitiated = 'onCardAbilityInitiated',
     OnCardAbilityTriggered = 'onCardAbilityTriggered',
-    OnCardBanished = 'onCardBanished',
+    OnCardCaptured = 'onCardCaptured',
+    OnCardDefeated = 'onCardDefeated',
     OnCardExerted = 'onCardExerted',
     OnCardLeavesPlay = 'onCardLeavesPlay',
     OnCardMoved = 'onCardMoved',
@@ -287,6 +299,7 @@ export enum EventName {
     OnCardDiscarded = 'onCardDiscarded',
     OnCardsDiscardedFromHand = 'onCardsDiscardedFromHand',
     OnCardsDrawn = 'onCardsDrawn',
+    OnClaimInitiative = 'onClaimInitiative',
     OnDamageDealt = 'onDamageDealt',
     OnDamageHealed = 'onDamageHealed',
     OnDeckSearch = 'onDeckSearch',
@@ -294,12 +307,33 @@ export enum EventName {
     OnDiscardFromDeck = 'onDiscardFromDeck',
     OnEffectApplied = 'onEffectApplied',
     OnEntireHandDiscarded = 'onEntireHandDiscarded',
-    OnExertInk = 'onExertInk',
+    OnExhaustResources = 'onExhaustResources',  // should be removed
     OnIndirectDamageDealtToPlayer = 'onIndirectDamageDealtToPlayer', // Moved damage?
     OnInitiateAbilityEffects = 'onInitiateAbilityEffects',
     OnLookAtCard = 'onLookAtCard',
     OnLookMoveDeckCardsTopOrBottom = 'onLookMoveDeckCardsTopOrBottom',
     OnPassActionPhasePriority = 'onPassActionPhasePriority',
+    OnPhaseCreated = 'onPhaseCreated',
+    OnPhaseEnded = 'onPhaseEnded',
+    OnPhaseEndedCleanup = 'onPhaseEndedCleanup',
+    OnPhaseStarted = 'onPhaseStarted',
+    OnReadyResources = 'onReadyResources',
+    OnRescue = 'onRescue',
+    OnRegroupPhaseReadyCards = 'onRegroupPhaseReadyCards',
+    OnRoundEnded = 'onRoundEnded',
+    OnRoundEndedCleanup = 'onRoundEndedCleanup',
+    OnStatusTokenDiscarded = 'onStatusTokenDiscarded',
+    OnStatusTokenGained = 'onStatusTokenGained',
+    OnStatusTokenMoved = 'onStatusTokenMoved',
+    OnTakeControl = 'onTakeControl',
+    OnTokensCreated = 'OnTokensCreated',
+    OnUnitEntersPlay = 'onUnitEntersPlay',
+    OnUpgradeAttached = 'onUpgradeAttached',
+    OnUpgradeUnattached = 'onUpgradeUnattached',
+    OnUseWhenDefeated = 'onUseWhenDefeated',
+    OnUseWhenPlayed = 'onUseWhenPlayed',
+    OnCardBanished = 'onCardBanished',
+    OnExertInk = 'onExertInk',
     OnBeginTurn = 'onBeginTurn',
     OnTurnEnded = 'onTurnEnded',
     OnTurnEndedCleanup = 'onTurnEndedCleanup',
@@ -309,7 +343,6 @@ export enum EventName {
     OnCharactersEntersPlay = 'onCharactersEntersPlay',
     OnItemsEntersPlay = 'onItemsEntersPlay',
     OnUseWhenBanished = 'onUseWhenBanished',
-    OnUseWhenPlayed = 'onUseWhenPlayed',
 }
 
 /**

@@ -157,3 +157,43 @@ export function mergeArrayProperty<TPropertySet extends Partial<Record<TPropName
 }
 
 export type DistributiveOmit<T, K extends keyof T> = T extends any ? Omit<T, K> : never;
+
+
+export function upperCaseFirstLetter(str: string): string {
+    return str.charAt(0).toUpperCase() + str.slice(1);
+}
+
+export function randomItem<T>(array: T[], randomGenerator: seedrandom): undefined | T {
+    const j = Math.floor(randomGenerator() * array.length);
+    return array[j];
+}
+
+/**
+ * Recurses through an object's properties and removes any properties that are null or undefined.
+ * This is an _in-place_ operation, meaning it modifies the original object.
+ */
+export function deleteEmptyPropertiesRecursiveInPlace(obj) {
+    deleteEmptyPropertiesRecursiveInPlaceInternal(obj, []);
+}
+
+function deleteEmptyPropertiesRecursiveInPlaceInternal(obj, visited) {
+    if (obj == null || visited.includes(obj)) {
+        return;
+    }
+
+    visited.push(obj);
+
+    const keysToDelete = [];
+    for (const key in obj) {
+        if (obj[key] == null) {
+            keysToDelete.push(key);
+        } else if (obj[key] instanceof Object) {
+            deleteEmptyPropertiesRecursiveInPlaceInternal(obj[key], visited);
+        }
+    }
+
+    for (const key of keysToDelete) {
+        // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
+        delete obj[key];
+    }
+}

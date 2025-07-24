@@ -28,7 +28,7 @@ export interface IDecreaseCostAbilityProps<TSource extends Card = Card> extends 
 export interface ICardWithExertProperty extends Card {
     get exerted(): boolean;
     set exerted(value: boolean);
-    exhaust();
+    exert();
     ready();
 }
 
@@ -180,13 +180,13 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
         Contract.fail('This method should be overridden by the subclass');
     }
 
-    public exhaust() {
-        this.assertPropertyEnabledForZone(this.state.exerted, 'exhausted');
+    public exert() {
+        this.assertPropertyEnabledForZone(this.state.exerted, 'exerted');
         this.state.exerted = true;
     }
 
     public ready() {
-        this.assertPropertyEnabledForZone(this.state.exerted, 'exhausted');
+        this.assertPropertyEnabledForZone(this.state.exerted, 'exerted');
         this.state.exerted = false;
     }
 
@@ -196,12 +196,12 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
 
     public override getSummary(activePlayer: Player) {
         return { ...super.getSummary(activePlayer),
-            exhausted: this.state.exerted };
+            exerted: this.state.exerted };
     }
 
     public override getCardState(): any {
         return { ...super.getCardState(),
-            exhausted: this.state.exerted };
+            exerted: this.state.exerted };
     }
 
     protected setExhaustEnabled(enabledStatus: boolean) {

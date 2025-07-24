@@ -3,6 +3,7 @@ import { OngoingEffectValueWrapper } from './OngoingEffectValueWrapper';
 import * as Helpers from '../../utils/Helpers';
 import * as KeywordHelpers from '../../ability/KeywordHelpers';
 import type { Card } from '../../card/Card';
+import type { ICharacterCard } from '../../card/propertyMixins/CharacterProperties';
 import type { FormatMessage } from '../../chat/GameChat';
 
 export class GainKeyword extends OngoingEffectValueWrapper<IKeywordProperties | IKeywordProperties[]> {
@@ -43,7 +44,8 @@ export class GainKeyword extends OngoingEffectValueWrapper<IKeywordProperties | 
         const keywordProps = Helpers.asArray(this.getValue());
 
         if (keywordProps.some((props) => KeywordHelpers.hasWhileInPlayAbility[props.keyword])) {
-            target.refreshWhileInPlayKeywordAbilityEffects();
+            // Safe to cast: target.isCharacter() ensures this is a character card which implements IUnitCard
+            (target as unknown as ICharacterCard).refreshWhileInPlayKeywordAbilityEffects(); // todo da rivedere
         }
     }
 }

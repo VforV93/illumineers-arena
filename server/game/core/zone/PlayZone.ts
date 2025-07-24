@@ -1,8 +1,7 @@
 // import type { UpgradeCard } from '../card/UpgradeCard';
 import type { IInPlayCard } from '../card/baseClasses/InPlayCard';
 import type { ICharacterCard } from '../card/propertyMixins/CharacterProperties';
-import { ZoneName } from '../Constants';
-import { CardType } from '../Constants';
+import { CardType, ZoneName } from '../Constants';
 import type Game from '../Game';
 import type { Player } from '../Player';
 import type { IZoneState } from './SimpleZone';
@@ -11,13 +10,13 @@ import type { IZoneCardFilterProperties } from './ZoneAbstract';
 
 export interface IPlayZoneCardFilterProperties extends IZoneCardFilterProperties {
     controller?: Player;
+    // playSomething?: ZoneName.Play | ZoneName.Location | ZoneName.Item;
 }
 
 // export abstract class ConcreteOrMetaArenaZone<TState extends IZoneState<IInPlayCard> = IZoneState<IInPlayCard>> extends SimpleZone<IInPlayCard, TState> {
 export class PlayZone<TState extends IZoneState<IInPlayCard> = IZoneState<IInPlayCard>> extends SimpleZone<IInPlayCard, TState> {
     public override readonly hiddenForPlayers: null;
     public override readonly name: ZoneName.Play;
-    public override readonly owner: Game;
 
     public constructor(owner: Game) {
         super(owner);

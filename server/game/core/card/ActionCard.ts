@@ -2,7 +2,7 @@ import type { ICardWithCostProperty } from './propertyMixins/Cost';
 import { WithCost } from './propertyMixins/Cost';
 import { WithStandardAbilitySetup } from './propertyMixins/StandardAbilitySetup';
 import type { ICardCanChangeControllers } from './CardInterfaces';
-import type { IDecreaseCostAbilityProps } from './baseClasses/PlayableCard';
+import type { IDecreaseCostAbilityProps, IPlayableCardNoCost } from './baseClasses/PlayableCard';
 import { PlayableCard, type IPlayableCard } from './baseClasses/PlayableCard';
 import type { Player } from '../Player';
 import type { ICardDataJson } from '../../../utils/cardData/CardDataInterfaces';
@@ -16,7 +16,7 @@ import type { IActionAbilityProps } from '../../Interfaces';
 const ActionCardParent = WithCost(WithStandardAbilitySetup(PlayableCard));
 
 // It was IEventCard
-export interface IActionCard extends IPlayableCard, ICardCanChangeControllers, ICardWithCostProperty {
+export interface IActionCard extends IPlayableCardNoCost, ICardCanChangeControllers, ICardWithCostProperty {
     getEventAbility(): ActionAbility;  //  It was EventAbility;
 }
 
@@ -92,11 +92,11 @@ export class ActionCard extends ActionCardParent {
         // Action cards can only be exhausted when resourced
         switch (this.zoneName) {
             case ZoneName.Inkwell:
-                this.setExhaustEnabled(true);
+                this.setExertEnabled(true);
                 break;
 
             default:
-                this.setExhaustEnabled(false);
+                this.setExertEnabled(false);
                 break;
         }
     }

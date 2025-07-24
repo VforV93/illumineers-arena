@@ -23,6 +23,7 @@ export interface IGameState {
     actionPhaseActivePlayer: GameObjectRef<Player> | null;
     isInitiativeClaimed: boolean;
     allCards: GameObjectRef<Card>[];
+    actionNumber: number;
 }
 
 const maxPlayerSnapshots = 2; // 2 for current and previous turns.

@@ -16,7 +16,7 @@ import { ScoreType } from '../utils/deck/DeckInterfaces';
 import type { GameConfiguration } from '../game/core/GameInterfaces';
 import { logger } from '../logger';
 import { GameMode } from '../GameMode';
-import type Game from '../game/core/Game';
+import Game from '../game/core/Game';
 
 interface LobbySpectator {
     id: string;
@@ -61,7 +61,7 @@ export class Lobby {
     private readonly server: GameServer;
     private readonly lobbyCreateTime: Date = new Date();
 
-    // private game?: Game;
+    private game?: Game;
     public users: LobbyUser[] = [];
     // public spectators: LobbySpectator[] = [];
     private lobbyOwnerId: string;
@@ -130,7 +130,7 @@ export class Lobby {
                 minDeckSize: 60,  // u.deck?.base.id ? this.deckValidator.getMinimumSideboardedDeckSize(u.deck?.base.id) : 50,
             })),
             spectators: {},  // Not supported yet
-            gameOngoing: null,  // !!this.game,
+            gameOngoing: !!this.game,
             gameChat: null,  // this.gameChat,
             lobbyOwnerId: this.lobbyOwnerId,
             isPrivate: this.isPrivate,
@@ -207,7 +207,7 @@ export class Lobby {
             socket.removeEventsListeners(['game', 'lobby']);
         }
 
-        // socket.registerEvent('game', (socket, command, ...args) => this.onGameMessage(socket, command, ...args));
+        socket.registerEvent('game', (socket, command, ...args) => this.onGameMessage(socket, command, ...args));
         socket.registerEvent('lobby', (socket, command, ...args) => this.onLobbyMessage(socket, command, ...args));
 
         if (existingUser) {
@@ -272,7 +272,7 @@ export class Lobby {
 
             if (this.users.length === 2 && this.users.every((u) => u.state === 'connected')) {
                 this.sendLobbyState();
-                return null; // this.onStartGameAsync();
+                return this.onStartGameAsync();
             }
         } else {
             logger.warn('Lobby: both users failed to connect within 3s, removing lobby and requeuing users', { lobbyId: this.id });
@@ -528,35 +528,34 @@ export class Lobby {
     }
 
 
-    private onStartGameAsync() {
+    private async onStartGameAsync() {
         try {
             this.rematchRequest = null;
-            throw new Error('Game starting is not supported yet');
-            // const game = new Game(this.buildGameSettings(), { router: this });
-            // this.game = game;
-            // game.started = true;
+            const game = new Game(this.buildGameSettings(), { router: this });
+            this.game = game;
+            game.started = true;
 
-            // logger.info(`Lobby: starting game id: ${game.id}`, { lobbyId: this.id });
+            logger.info(`Lobby: starting game id: ${game.id}`, { lobbyId: this.id });
 
-            // // Give each user the standard disconnect handler (longer timeout than during matchmaking)
-            // this.users.forEach((user) => {
-            //     this.server.registerDisconnect(user.socket, user.id);
-            // });
+            // Give each user the standard disconnect handler (longer timeout than during matchmaking)
+            this.users.forEach((user) => {
+                this.server.registerDisconnect(user.socket, user.id);
+            });
 
-            // // For each user, if they have a deck, select it in the game
-            // this.users.forEach((user) => {
-            //     if (user.deck) {
-            //         game.selectDeck(user.id, user.deck);
-            //         this.playersDetails.push({
-            //             user: user.socket.user,
-            //             deckID: user.deck.id,
-            //         });
-            //     }
-            // });
+            // For each user, if they have a deck, select it in the game
+            this.users.forEach((user) => {
+                if (user.deck) {
+                    game.selectDeck(user.id, user.deck);
+                    this.playersDetails.push({
+                        user: user.socket.user,
+                        deckID: user.deck.id,
+                    });
+                }
+            });
 
-            // await game.initialiseAsync();
+            await game.initialiseAsync();
 
-            // this.sendGameState(game);
+            this.sendGameState(game);
         } catch (error) {
             if (this.gameType === MatchType.Quick) {
                 logger.error(
@@ -599,7 +598,7 @@ export class Lobby {
             players,
             cardDataGetter: this.cardDataGetter,
             useActionTimer: this.gameType === MatchType.Quick || this.gameType === MatchType.Custom,
-            pushUpdate: () => this.sendGameState(null),  // this.game TODO: change here once game is implemented
+            pushUpdate: () => this.sendGameState(this.game),
             buildSafeTimeout: (callback: () => void, delayMs: number, errorMessage: string) =>
                 this.buildSafeTimeout(callback, delayMs, errorMessage),
             userTimeoutDisconnect: (userId: string) => this.userTimeoutDisconnect(userId),
@@ -635,29 +634,29 @@ export class Lobby {
         }
     }
 
-    private onGameMessage(socket: Socket, command: string, ...args): Promise<void> {
+    private async onGameMessage(socket: Socket, command: string, ...args): Promise<void> {
         try {
             this.gameMessageErrorCount = 0;
 
-            // if (!this.game) {  // TODO: not implemented yet
-            return Promise.resolve();
+            if (!this.game) {
+                return Promise.resolve();
+            }
+
+            this.updateUserLastActivity(socket.user.getId());
+
+            // if (command === 'leavegame') {
+            //     return this.onLeaveGame(socket);
             // }
 
-            // this.updateUserLastActivity(socket.user.getId());
+            if (!this.game[command] || typeof this.game[command] !== 'function') {
+                return;
+            }
 
-            // // if (command === 'leavegame') {
-            // //     return this.onLeaveGame(socket);
-            // // }
+            await this.game[command](socket.user.getId(), ...args);
 
-            // if (!this.game[command] || typeof this.game[command] !== 'function') {
-            //     return;
-            // }
+            this.game.continue();
 
-            // await this.game[command](socket.user.getId(), ...args);
-
-            // this.game.continue();
-
-            // this.sendGameState(this.game);
+            this.sendGameState(this.game);
         } catch (error) {
             logger.error('Game: error processing game message', { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
             return Promise.resolve();
@@ -825,8 +824,7 @@ export class Lobby {
         throw new Error('sendGameStateToSpectator not implemented');
     }
 
-    // TODO: type Game
-    public sendGameState(game: any): void {
+    public sendGameState(game: Game): void {
         // we check here if the game ended and update the stats.
         if (game.winner && game.finishedAt && !game.statsUpdated) {
             // Update deck stats asynchronously

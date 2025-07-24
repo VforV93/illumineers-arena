@@ -1,15 +1,19 @@
 import type { CardDataGetter } from '../cardData/CardDataGetter';
 import type { IDecklistInternal, IInternalCardEntry, ILorcanaDbCardEntry } from './DeckInterfaces';
+import * as CardHelpers from '../../game/core/card/CardHelpers';
 import * as Contract from '../../game/core/utils/Contract';
+import type { Player } from '../../game/core/Player';
 import type { GameObjectRef } from '../../game/core/GameObjectBase';
 import type { IPlayableCard } from '../../game/core/card/baseClasses/PlayableCard';
 import type { Card } from '../../game/core/card/Card';
+
+import { cards } from '../../game/cards/Index';
 
 export interface IDeckList {
     deckCards: GameObjectRef<IPlayableCard>[];
     outOfPlayCards: any[];
     outsideTheGameCards: GameObjectRef<Card>[];
-    // tokens: GameObjectRef<ITokenCard>[];
+    // tokens: GameObjectRef<ITokenCard>[];  TODO remove this
     // base: GameObjectRef<IBaseCard> | undefined;
     // leader: GameObjectRef<ILeaderCard> | undefined;
     allCards: GameObjectRef<Card>[];
@@ -47,6 +51,33 @@ export class Deck {
         };
     }
 
+    public async buildCardsAsync(player: Player, cardDataGetter: CardDataGetter): Promise<IDeckList> {
+        const result: IDeckList = {
+            deckCards: [],
+            outOfPlayCards: [],
+            outsideTheGameCards: [],
+            allCards: []
+        };
+
+        // TODO: get all card data at once to reduce async calls
+
+        // deck
+        for (const [cardSetCode, count] of this.deckCards ?? []) {
+            console.log('cardSetCode', cardSetCode);
+            const cardCopies = await this.buildCardsFromSetCodeAsync(cardSetCode, player, cardDataGetter, count);
+
+            for (const cardCopy of cardCopies) {
+                console.log('cardCopy', cardCopy.internalName, cardCopy.isPlayable());
+                Contract.assertTrue(cardCopy.isPlayable(), `Card ${cardCopy.internalName} cannot be in the deck`);
+                result.deckCards.push(cardCopy.getRef());
+            }
+        }
+        console.log('result.deckCards', result.deckCards);
+        result.allCards.push(...result.deckCards);
+
+        return result;
+    }
+
     private convertMapToCardList(cardsMap: Map<string, number>): IInternalCardEntry[] {
         const cardList: IInternalCardEntry[] = [];
         for (const [id, count] of cardsMap.entries()) {
@@ -75,5 +106,28 @@ export class Deck {
         }
 
         return cardsMap;
+    }
+
+    private async buildCardsFromSetCodeAsync(
+        setCode: string,
+        player: Player,
+        cardDataGetter: CardDataGetter,
+        count: number
+    ) {
+        if (count === 0) {
+            return [];
+        }
+
+        // TODO: use Object.freeze() to make card data immutable
+        const cardData = await cardDataGetter.getCardBySetCodeAsync(setCode);
+        const generatedCards: Card[] = [];
+
+        for (let i = 0; i < count; i++) {
+            const CardConstructor = cards.get(cardData.id) ?? CardHelpers.createUnimplementedCard;
+            const card: Card = new CardConstructor(player, cardData);
+            generatedCards.push(card);
+        }
+
+        return generatedCards;
     }
 }

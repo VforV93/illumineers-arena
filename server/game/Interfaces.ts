@@ -312,8 +312,6 @@ export type IKeywordProperties =
   | IVanishKeywordProperties
   | IWardKeywordProperties;
 
-export type KeywordNameOrProperties = IKeywordProperties | NonParameterKeywordName;
-
 export type Zone =
   | DeckZone
   | DiscardZone
@@ -347,7 +345,9 @@ export type NonParameterKeywordName =
   | KeywordName.Vanish
   | KeywordName.Ward;
 
+export type KeywordNameOrProperties = IKeywordProperties | NonParameterKeywordName;
+
 export type NumericKeywordName =
   | KeywordName.Challanger
-  | KeywordName.Resist
-  | KeywordName.Singer;
+  | KeywordName.Singer
+  | KeywordName.Resist;

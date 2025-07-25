@@ -23,7 +23,8 @@ export function createUnimplementedCard(owner: Player, cardData: ICardDataJson):
         case CardType.Song:
             return new ActionCard(owner, cardData);
         case CardType.Item:
-            return new CharacterCard(owner, cardData);
+            // return new CharacterCard(owner, cardData);  TODO: implement ItemCard
+            return new ActionCard(owner, cardData);
         default:
             throw new Error(`Unexpected card type: ${cardType}`);
     }

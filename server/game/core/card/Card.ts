@@ -54,7 +54,6 @@ export enum InitializeCardStateOption {
     ForceInitialize = 'forceInitialize'
 }
 
-
 /**
  * The base class for all card types. Any shared properties among all cards will be present here.
  *
@@ -661,71 +660,6 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         // }
     }
 
-    protected postMoveSteps(movedFromZone: ZoneName, initializeCardState: InitializeCardStateOption = InitializeCardStateOption.Initialize) {
-        if (initializeCardState === InitializeCardStateOption.Initialize || initializeCardState === InitializeCardStateOption.ForceInitialize) {  //  TODO: fixupdate this
-            this.initializeForCurrentZone(movedFromZone);
-        }
-
-        this.game.emitEvent(EventName.OnCardMoved, null, {
-            card: this,
-            originalZone: movedFromZone,
-            newZone: this.zoneName
-        });
-
-        this.registerMove(movedFromZone);
-    }
-
-    protected registerMove(movedFromZone: ZoneName) {
-        this.game.registerMovedCard(this);
-    }
-
-
-    protected updateConstantAbilityEffectsInternal(constantAbilities: IConstantAbility[], from: ZoneName, to: ZoneName, allowIdempotentUnregistration = false) {
-        if (!(to === ZoneName.Play) || from === ZoneName.Discard) {  // || from === ZoneName.Capture
-            this.removeLastingEffects();
-        }
-
-        for (const constantAbility of constantAbilities) {
-            if (constantAbility.sourceZoneFilter === WildcardZoneName.Any) {
-                continue;
-            }
-            if (
-                !EnumHelpers.cardZoneMatches(from, constantAbility.sourceZoneFilter) &&
-                EnumHelpers.cardZoneMatches(to, constantAbility.sourceZoneFilter)
-            ) {
-                constantAbility.registeredEffects = this.addEffectToEngine(constantAbility);
-            } else if (
-                EnumHelpers.cardZoneMatches(from, constantAbility.sourceZoneFilter) &&
-                !EnumHelpers.cardZoneMatches(to, constantAbility.sourceZoneFilter)
-            ) {
-                const registeredEffects = constantAbility.registeredEffects;
-                if (!registeredEffects) {
-                    Contract.assertTrue(allowIdempotentUnregistration, `Attempting to unregister effects for constant ability ${constantAbility.title} on ${this.internalName} but it is not registered`);
-                    continue;
-                }
-
-                this.removeEffectFromEngine(constantAbility.registeredEffects);
-                constantAbility.registeredEffects = [];
-            }
-        }
-    }
-
-    /** Register / un-register the effects for any abilities from keywords */
-    // eslint-disable-next-line @typescript-eslint/no-empty-function
-    protected updateKeywordAbilityEffects(from: ZoneName, to: ZoneName) { }
-
-    public initializeZone(zone: Zone) {
-        Contract.assertIsNullLike(this.state.zone, `Attempting to initialize zone for card ${this.internalName} to ${zone.name} but it is already set`);
-
-        this.zone = zone;
-
-        this.initializeForStartZone();
-        this.initializeForCurrentZone(null);
-    }
-
-    protected initializeForStartZone(): void {
-        this.controller = this.owner;
-    }
 
     private addSelfToZone(zoneName: MoveZoneDestination) {
         switch (zoneName) {
@@ -768,6 +702,24 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
             default:
                 Contract.fail(`Unknown zone enum value: ${zoneName}`);
         }
+    }
+
+    protected postMoveSteps(movedFromZone: ZoneName, initializeCardState: InitializeCardStateOption = InitializeCardStateOption.Initialize) {
+        if (initializeCardState === InitializeCardStateOption.Initialize || initializeCardState === InitializeCardStateOption.ForceInitialize) {  //  TODO: fixupdate this
+            this.initializeForCurrentZone(movedFromZone);
+        }
+
+        this.game.emitEvent(EventName.OnCardMoved, null, {
+            card: this,
+            originalZone: movedFromZone,
+            newZone: this.zoneName
+        });
+
+        this.registerMove(movedFromZone);
+    }
+
+    protected registerMove(movedFromZone: ZoneName) {
+        this.game.registerMovedCard(this);
     }
 
     /**
@@ -825,6 +777,53 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
     protected updateConstantAbilityEffects(from: ZoneName, to: ZoneName) {
         this.updateConstantAbilityEffectsInternal(this.constantAbilities, from, to);
+    }
+
+    protected updateConstantAbilityEffectsInternal(constantAbilities: IConstantAbility[], from: ZoneName, to: ZoneName, allowIdempotentUnregistration = false) {
+        if (!(to === ZoneName.Play) || from === ZoneName.Discard) {  // || from === ZoneName.Capture
+            this.removeLastingEffects();
+        }
+
+        for (const constantAbility of constantAbilities) {
+            if (constantAbility.sourceZoneFilter === WildcardZoneName.Any) {
+                continue;
+            }
+            if (
+                !EnumHelpers.cardZoneMatches(from, constantAbility.sourceZoneFilter) &&
+                EnumHelpers.cardZoneMatches(to, constantAbility.sourceZoneFilter)
+            ) {
+                constantAbility.registeredEffects = this.addEffectToEngine(constantAbility);
+            } else if (
+                EnumHelpers.cardZoneMatches(from, constantAbility.sourceZoneFilter) &&
+                !EnumHelpers.cardZoneMatches(to, constantAbility.sourceZoneFilter)
+            ) {
+                const registeredEffects = constantAbility.registeredEffects;
+                if (!registeredEffects) {
+                    Contract.assertTrue(allowIdempotentUnregistration, `Attempting to unregister effects for constant ability ${constantAbility.title} on ${this.internalName} but it is not registered`);
+                    continue;
+                }
+
+                this.removeEffectFromEngine(constantAbility.registeredEffects);
+                constantAbility.registeredEffects = [];
+            }
+        }
+    }
+
+    /** Register / un-register the effects for any abilities from keywords */
+    // eslint-disable-next-line @typescript-eslint/no-empty-function
+    protected updateKeywordAbilityEffects(from: ZoneName, to: ZoneName) { }
+
+    public initializeZone(zone: Zone) {
+        Contract.assertIsNullLike(this.state.zone, `Attempting to initialize zone for card ${this.internalName} to ${zone.name} but it is already set`);
+
+        this.zone = zone;
+
+        this.initializeForStartZone();
+        this.initializeForCurrentZone(null);
+    }
+
+    protected initializeForStartZone(): void {
+        this.controller = this.owner;
     }
 
     /**
@@ -886,18 +885,6 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
     public isInk() {
         return this.zoneName === ZoneName.Inkwell;
-    }
-
-    // TODO: should we break this out into variants for event (Play) vs other (EnterPlay)?
-    public canPlay(context, type) {
-        return (
-            !this.hasRestriction(type, context) &&
-            !context.player.hasRestriction(type, context) &&
-            !this.hasRestriction(AbilityRestriction.Play, context) &&
-            !context.player.hasRestriction(AbilityRestriction.Play, context) &&
-            !this.hasRestriction(AbilityRestriction.EnterPlay, context) &&
-            !context.player.hasRestriction(AbilityRestriction.EnterPlay, context)
-        );
     }
 
     /** @deprecated Copied from L5R, not yet updated for SWU rules */
@@ -1036,6 +1023,18 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
     public isInkwell() {
         return this.zoneName === ZoneName.Inkwell;
+    }
+
+    // TODO: should we break this out into variants for event (Play) vs other (EnterPlay)?
+    public canPlay(context, type) {
+        return (
+            !this.hasRestriction(type, context) &&
+            !context.player.hasRestriction(type, context) &&
+            !this.hasRestriction(AbilityRestriction.Play, context) &&
+            !context.player.hasRestriction(AbilityRestriction.Play, context) &&
+            !this.hasRestriction(AbilityRestriction.EnterPlay, context) &&
+            !context.player.hasRestriction(AbilityRestriction.EnterPlay, context)
+        );
     }
 
     // ******************************************* TMP METHODS *******************************************

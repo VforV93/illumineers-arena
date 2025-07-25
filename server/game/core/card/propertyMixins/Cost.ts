@@ -8,7 +8,6 @@ export interface ICardWithCostProperty extends Card {
     get cost(): number;
 }
 
-
 /** Mixin function that adds the `cost` property to a base class. */
 export function WithCost<TBaseClass extends CardConstructor>(BaseClass: TBaseClass) {
     return class WithCost extends BaseClass implements ICardWithCostProperty {

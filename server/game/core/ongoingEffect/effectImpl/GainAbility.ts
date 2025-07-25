@@ -107,7 +107,7 @@ export class GainAbility extends OngoingEffectValueWrapper<IAbilityPropsWithType
 
         switch (this.abilityType) {
             case AbilityType.Effect:
-                target.removeGainedActionAbility(this.abilityUuidByTargetCard.get(target));  // TODO: rename to removeGainedExertAbility
+                target.removeGainedActionAbility(this.abilityUuidByTargetCard.get(target));  // TODO: rename to removeGainedEffectAbility
                 break;
 
             case AbilityType.Constant:

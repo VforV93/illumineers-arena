@@ -6,7 +6,6 @@ import type { Player } from '../../game/core/Player';
 import type { GameObjectRef } from '../../game/core/GameObjectBase';
 import type { IPlayableCard } from '../../game/core/card/baseClasses/PlayableCard';
 import type { Card } from '../../game/core/card/Card';
-
 import { cards } from '../../game/cards/Index';
 
 export interface IDeckList {

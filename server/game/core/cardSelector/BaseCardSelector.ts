@@ -140,9 +140,8 @@ export abstract class BaseCardSelector<TContext extends AbilityContext> {
                 throw Error('WildcardZoneName.Any is currently not supported for card selectors');
             case WildcardZoneName.AnyPlay:
             case ZoneName.Play:
-                throw Error('ZoneName.Play is currently not supported for card selectors');
-                // cards = player.getCardsInPlay();
-                // break;
+                cards = player.getPlayCards();
+                break;
             case WildcardZoneName.Item:
             case WildcardZoneName.Location:
             case WildcardZoneName.Bag:

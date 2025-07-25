@@ -15,6 +15,7 @@ export interface ISetCode {
     set: string;
     number: number;
 }
+
 export interface ICardDataJson {
     name: string;
     subtitle?: string;

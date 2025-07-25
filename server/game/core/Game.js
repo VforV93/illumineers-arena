@@ -13,7 +13,6 @@ const { AlertType, EventName } = require('./Constants.js');
 const { Spectator } = require('../../Spectator.js');
 const { GameChat } = require('./chat/GameChat.js');
 const GameOverPrompt = require('./gameSteps/prompts/GameOverPrompt.js');
-const { PlayZone } = require('./zone/PlayZone.js');
 const { GameEvent } = require('./event/GameEvent.js');
 const { StateWatcherRegistrar } = require('./stateWatcher/StateWatcherRegistrar.js');
 const { SimpleStep } = require('./gameSteps/SimpleStep.js');
@@ -27,6 +26,7 @@ const { GameObjectBase } = require('./GameObjectBase.js');
 const Helpers = require('./utils/Helpers.js');
 const { ActionWindow } = require('./gameSteps/ActionWindow.js');
 const { RegroupPhase } = require('./gameSteps/phases/RegroupPhase.js');
+const { PlayZone } = require('./zone/PlayZone.js');
 
 
 class Game extends EventEmitter {
@@ -51,7 +51,7 @@ class Game extends EventEmitter {
     }
 
     set roundNumber(value) {
-        Contract.assertNonNegative(value, 'Round Number must be non-zero: ' + value);
+        Contract.assertNonNegative(value, 'Round number must be non-negative: ' + value);
         this.state.roundNumber = value;
     }
 
@@ -335,7 +335,6 @@ class Game extends EventEmitter {
      * @returns {Array} Array of DrawCard objects
      */
     findAnyCardsInPlay(predicate = () => true) {
-        // return this.allArenas.getCards({ condition: predicate });  we don't have many arenas
         return this.playZone.getCards({ condition: predicate });
     }
 
@@ -696,17 +695,17 @@ class Game extends EventEmitter {
             this.ongoingEffectEngine.checkDelayedEffects(events);
         }
 
-        // // check for a game state change (recalculating attack stats if necessary)
-        // if (
-        //     // (!this.currentAttack && this.ongoingEffectEngine.resolveEffects(hasChanged)) ||
-        //     this.ongoingEffectEngine.resolveEffects(hasChanged) || hasChanged
-        // ) {
-        //     this.checkWinCondition();
-        //     // if the state has changed, check for:
+        // check for a game state change (recalculating attack stats if necessary)
+        if (
+            // (!this.currentAttack && this.ongoingEffectEngine.resolveEffects(hasChanged)) ||
+            this.ongoingEffectEngine.resolveEffects(hasChanged) || hasChanged
+        ) {
+            // this.checkWinCondition();  TODO this should not be commented
+            // if the state has changed, check for:
 
-        //     // - any defeated units
-        //     this.findAnyCardsInPlay((card) => card.isUnit()).forEach((card) => card.checkDefeatedByOngoingEffect());
-        // }
+            // - any defeated units
+            this.findAnyCardsInPlay((card) => card.isUnit()).forEach((card) => card.checkDefeatedByOngoingEffect());
+        }
     }
 
     continue() {
@@ -728,6 +727,15 @@ class Game extends EventEmitter {
      * @returns {T | null}
      */
     getCard(gameRef) {
+        return this.gameObjectManager.get(gameRef);
+    }
+
+    /**
+ * @template {GameObjectBase} T
+ * @param {import('./GameObjectBase.js').GameObjectRef<T>} gameRef
+ * @returns {T | null}
+ */
+    getFromRef(gameRef) {
         return this.gameObjectManager.get(gameRef);
     }
 

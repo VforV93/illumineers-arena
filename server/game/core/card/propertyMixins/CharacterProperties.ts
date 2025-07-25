@@ -16,10 +16,10 @@ import type { IConstantAbility } from '../../ongoingEffect/IConstantAbility';
 import TriggeredAbility from '../../ability/TriggeredAbility';
 import type { PlayerOrCardAbility } from '../../ability/PlayerOrCardAbility';
 import { DefeatSourceType, type IDamageSource } from '../../../IDamageOrDefeatSource';
-import type { IOngoingCardEffect } from '../../ongoingEffect/IOngoingCardEffect';
 import StatsModifierWrapper from '../../ongoingEffect/effectImpl/StatsModifierWrapper';
 import type { AbilityContext } from '../../ability/AbilityContext';
 import * as EnumHelpers from '../../utils/EnumHelpers';
+import type { OngoingCardEffect } from '../../ongoingEffect/OngoingCardEffect';
 
 export interface IUnitPropertiesCardState extends IInPlayCardState {
     // defaultArenaInternal: Arena;
@@ -31,10 +31,10 @@ export interface IUnitPropertiesCardState extends IInPlayCardState {
 export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, ICardWithPrintedStrengthProperty {
     get defaultArena(): ZoneName.Play;  // TODO: remove this later!!!
     get capturedUnits(): ICharacterCard[];
-    get captureZone(): any;  // TODO: remove this later!!!
+    // get captureZone(): any;  // TODO: remove this later!!!
     get lastPlayerToModifyHp(): Player;
     get isClone(): boolean;
-    readonly upgrades: any[];  // TODO: remove this later!!!
+    // readonly upgrades: any[];  // TODO: remove this later!!!
     getCaptor(): ICharacterCard | null;
     isAttacking(): boolean;
     isCaptured(): boolean;
@@ -69,16 +69,16 @@ export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, IC
  * - the {@link InitiateAttackAction} ability so that the card can attack
  * - the ability to have attached upgrades
  */
-export function WithUnitProperties<TBaseClass extends InPlayCardConstructor<TState>, TState extends IInPlayCardState>(BaseClass: TBaseClass) {
+export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor<TState>, TState extends IInPlayCardState>(BaseClass: TBaseClass) {
     // create a "base" class that has the damage, hp, and power properties from other mixins
     const StatsAndDamageClass = WithDamage(WithPrintedPower(BaseClass));
 
-    return class AsUnit extends (StatsAndDamageClass as typeof StatsAndDamageClass & InPlayCardConstructor<TState & IUnitPropertiesCardState>) implements ICharacterCard {
+    return class AsCharacter extends (StatsAndDamageClass as typeof StatsAndDamageClass & InPlayCardConstructor<TState & IUnitPropertiesCardState>) implements ICharacterCard {
         public static registerRulesListeners(game: Game) {
             // register listeners for when-played keyword abilities (see comment in EventWindow.ts for explanation of 'postResolve')
             game.on(EventName.OnCharactersEntersPlay + ':postResolve', (event) => {
                 const card = event.card as Card;
-                if (card.isUnit()) {
+                if (card.isCharacter()) {
                     card.checkRegisterWhenPlayedKeywordAbilities(event);
                 }
             });
@@ -86,7 +86,7 @@ export function WithUnitProperties<TBaseClass extends InPlayCardConstructor<TSta
             // register listeners for on-attack keyword abilities
             game.on(EventName.OnAttackDeclared, (event) => {
                 const card = event.attack.attacker as Card;
-                if (card.isUnit()) {
+                if (card.isCharacter()) {
                     card.checkRegisterOnAttackKeywordAbilities(event);
                 }
             });
@@ -94,7 +94,7 @@ export function WithUnitProperties<TBaseClass extends InPlayCardConstructor<TSta
             // register listeners for on-defeat keyword abilities | OnCardDefeated -> OnCardBanished
             game.on(EventName.OnCardBanished + ':preResolve', (event) => {
                 const card = event.card as Card;
-                if (card.zoneName !== ZoneName.Inkwell && card.isUnit()) {
+                if (card.zoneName !== ZoneName.Inkwell && card.isCharacter()) {
                     card.checkRegisterWhenDefeatedKeywordAbilities(event);
                 }
             });
@@ -888,15 +888,15 @@ export function WithUnitProperties<TBaseClass extends InPlayCardConstructor<TSta
         }
 
         // TODO: add a summary method that logs these modifiers (i.e., the names, amounts, etc.)
-        private getStatModifiers(exclusions: (string[] | ((effect: IOngoingCardEffect) => boolean)) = []): StatsModifierWrapper[] {
-            let rawEffects: IOngoingCardEffect[];
+        private getStatModifiers(exclusions: (string[] | ((effect: OngoingCardEffect) => boolean)) = []): StatsModifierWrapper[] {
+            let rawEffects: OngoingCardEffect[];
             if (typeof exclusions === 'function') {
                 rawEffects = this.getOngoingEffects().filter((effect) => !exclusions(effect));
             } else {
                 rawEffects = this.getOngoingEffects().filter((effect) => !exclusions.includes(effect.type));
             }
 
-            const modifierEffects: IOngoingCardEffect[] = rawEffects.filter((effect) => effect.type === EffectName.ModifyStats);
+            const modifierEffects: OngoingCardEffect[] = rawEffects.filter((effect) => effect.type === EffectName.ModifyStats);
             const wrappedStatsModifiers = modifierEffects.map((modifierEffect) => StatsModifierWrapper.fromEffect(modifierEffect, this));
 
             // TODO: do we need this?
@@ -1041,7 +1041,7 @@ export function WithUnitProperties<TBaseClass extends InPlayCardConstructor<TSta
 
             return {
                 ...super.getSummary(activePlayer),
-                parentCardId: this.getCaptor()?.uuid,
+                parentCardId: null,  // this.getCaptor()?.uuid,  TODO: remove this later.
             };
         }
 
@@ -1055,7 +1055,7 @@ export function WithUnitProperties<TBaseClass extends InPlayCardConstructor<TSta
             }
         }
 
-        public override addOngoingEffect(ongoingEffect: IOngoingCardEffect): void {
+        public override addOngoingEffect(ongoingEffect: OngoingCardEffect): void {
             if (ongoingEffect.type === EffectName.ModifyStats && ongoingEffect?.getValue(this)?.hp !== 0) {
                 this.lastPlayerToModifyHp = ongoingEffect.context.source.controller;
                 this.expiredLastingEffectChangedRemainingHp = false;
@@ -1063,7 +1063,7 @@ export function WithUnitProperties<TBaseClass extends InPlayCardConstructor<TSta
             super.addOngoingEffect(ongoingEffect);
         }
 
-        public override removeOngoingEffect(ongoingEffect: IOngoingCardEffect): void {
+        public override removeOngoingEffect(ongoingEffect: OngoingCardEffect): void {
             if (ongoingEffect.type === EffectName.ModifyStats && ongoingEffect?.getValue(this)?.hp !== 0) {
                 if (this.game.currentAbilityResolver?.context?.player) {
                     this.lastPlayerToModifyHp = this.game.currentAbilityResolver.context.player;

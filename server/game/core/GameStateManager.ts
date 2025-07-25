@@ -1,4 +1,3 @@
-// import type { Card } from './card/Card';
 import type { Card } from './card/Card';
 import { SnapshotType } from './Constants';
 import type Game from './Game';

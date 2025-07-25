@@ -23,6 +23,7 @@ import { InkwellZone } from './zone/InkwellZone';
 import type { IInPlayCard } from './card/baseClasses/InPlayCard';
 import type { IGetMatchingCostAdjusterProperties, IRunCostAdjustmentProperties } from './cost/CostInterfaces';
 import { CostAdjustType, type CostAdjuster, type ICanAdjustProperties } from './cost/CostAdjuster';
+import type { IPlayZoneCardFilterProperties } from './zone/PlayZone';
 
 export interface IPlayerState extends IGameObjectState {
     handZone: GameObjectRef<HandZone>;
@@ -163,7 +164,11 @@ export class Player extends GameObject<IPlayerState> {
         /** @type {CostAdjuster[]} */
         this.costAdjusters = [];
         this.abilityMaxByIdentifier = {}; // This records max limits for abilities
-
+        this.promptedActionWindows = user.promptedActionWindows || {
+            // these flags represent phase settings
+            action: true,
+            regroup: true
+        };
         this.optionSettings = user.settings.optionSettings;
         this.resetTimerAtEndOfRound = false;
 
@@ -183,8 +188,8 @@ export class Player extends GameObject<IPlayerState> {
         );
     }
 
-    public getArenaCards() { //  filter: IAllArenasForPlayerCardFilterProperties = {}
-        return this.game.playZone.getCards({ controller: this });
+    public getArenaCards(filter: IPlayZoneCardFilterProperties = {}) {
+        return this.game.playZone.getCards({ ...filter, controller: this });
     }
 
     public incrementActionId() {
@@ -218,30 +223,6 @@ export class Player extends GameObject<IPlayerState> {
             default:
                 Contract.fail(`Unknown zone: ${zoneName}`);
         }
-    }
-
-    /**
-     * Checks whether the passed card is in a legal zone for the passed type of play
-     * @param {Card} card
-     * @param {PlayType} [playingType]
-     */
-    public isCardInPlayableZone(card: Card, playingType: PlayType = null) {
-        // Check if card can be legally played by this player out of discard from an ongoing effect
-        if (
-            playingType === PlayType.PlayFromOutOfPlay &&
-            card.zoneName === ZoneName.Discard &&
-            card.hasOngoingEffect(EffectName.CanPlayFromDiscard)
-        ) {
-            return card
-                .getOngoingEffectValues(EffectName.CanPlayFromDiscard)
-                .map((value) => value.player ?? card.owner)
-                .includes(this);
-        }
-
-        // Default to checking if there is a zone that matches play type and includes the card
-        return this.playableZones.some(
-            (zone) => (!playingType || zone.playingType === playingType) && zone.includes(card)
-        );
     }
 
     /**
@@ -468,7 +449,7 @@ export class Player extends GameObject<IPlayerState> {
         return this.discardZone.cards;
     }
 
-    public get inks() {
+    public get inkwell() {
         return this.inkwellZone.cards;
     }
 
@@ -484,8 +465,15 @@ export class Player extends GameObject<IPlayerState> {
     }
 
     /**
+     * Returns the number of exerted resources
+     */
+    public get exertedInkCount() {
+        return this.inkwellZone.exertedInkCount;
+    }
+
+    /**
      * Moves a card from its current zone to the resource zone
-     * @param {import('./card/baseClasses/PlayableOrDeployableCard').ICardWithExhaustProperty} card BaseCard
+     * @param {import('./card/baseClasses/PlayableOrDeployableCard').ICardWithExertProperty} card BaseCard
      * @param {boolean} exert Whether to exert the card. True by default.
      */
     public resourceCard(card: ICardWithExertProperty, exert: boolean = true) {
@@ -523,6 +511,30 @@ export class Player extends GameObject<IPlayerState> {
 
         inks.forEach((ink) => ink.exert());  // TODO: still need to finish Exhaust -> Exert "conversion"
         return inks.length;
+    }
+
+    /**
+ * If possible, exert the given resource and ready another one instead
+ * @param {import('./card/baseClasses/PlayableOrDeployableCard').ICardWithExertProperty} resource
+ */
+    public swapInkReadyState(resource: ICardWithExertProperty) {
+        Contract.assertTrue(resource.zoneName === ZoneName.Inkwell, 'Tried to exert a ink that is not in the inkwell zone');
+
+        // The resource is already exerted, do nothing
+        if (resource.exerted) {
+            return;
+        }
+
+        // Find an exerted resource to ready and swap the status
+        const exertedResource = this.inkwell.find((card) => card.exerted);
+        if (exertedResource) {
+            resource.exert();
+            exertedResource.exert();
+        }
+    }
+
+    public getDecklist(): IDeckList {
+        return this.state.decklist;
     }
 
 
@@ -640,7 +652,7 @@ export class Player extends GameObject<IPlayerState> {
                 // we don't get the deck summary here, as it is not needed in the UI
             },
             disconnected: this.disconnected,
-            availableResources: 0, // this.readyResourceCount,
+            availableResources: this.readyInksCount,
             id: this.id,
             left: this.left,
             name: this.name,
@@ -653,7 +665,7 @@ export class Player extends GameObject<IPlayerState> {
             canUndo: this.game.gameObjectManager.canUndo(this),
             isActionPhaseActivePlayer,
             clock: undefined,
-            numCardsInDeck: 0, // this.drawDeck?.length,
+            numCardsInDeck: this.drawDeck?.length ?? 0,
         };
 
         // if (this.showDeck) {
@@ -666,5 +678,36 @@ export class Player extends GameObject<IPlayerState> {
         // }
 
         return summary;
+    }
+
+    /**
+     * Checks whether the passed card is in a legal zone for the passed type of play
+     * @param {Card} card
+     * @param {PlayType} [playingType]
+     */
+    public isCardInPlayableZone(card: Card, playingType: PlayType = null) {
+        // Check if card can be legally played by this player out of discard from an ongoing effect
+        if (
+            playingType === PlayType.PlayFromOutOfPlay &&
+            card.zoneName === ZoneName.Discard &&
+            card.hasOngoingEffect(EffectName.CanPlayFromDiscard)
+        ) {
+            return card
+                .getOngoingEffectValues(EffectName.CanPlayFromDiscard)
+                .map((value) => value.player ?? card.owner)
+                .includes(this);
+        }
+
+        // Default to checking if there is a zone that matches play type and includes the card
+        return this.playableZones.some(
+            (zone) => (!playingType || zone.playingType === playingType) && zone.includes(card)
+        );
+    }
+
+    /**
+     * Called at the end of the Action Phase.  Resets some of the single round parameters
+     */
+    public cleanupFromActionPhase() {
+        this.passedActionPhase = null;
     }
 }

@@ -13,9 +13,6 @@ export interface IDeckList {
     deckCards: GameObjectRef<IPlayableCard>[];
     outOfPlayCards: any[];
     outsideTheGameCards: GameObjectRef<Card>[];
-    // tokens: GameObjectRef<ITokenCard>[];  TODO remove this
-    // base: GameObjectRef<IBaseCard> | undefined;
-    // leader: GameObjectRef<ILeaderCard> | undefined;
     allCards: GameObjectRef<Card>[];
 }
 

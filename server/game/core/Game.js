@@ -18,10 +18,15 @@ const { GameEvent } = require('./event/GameEvent.js');
 const { StateWatcherRegistrar } = require('./stateWatcher/StateWatcherRegistrar.js');
 const { SimpleStep } = require('./gameSteps/SimpleStep.js');
 const { SetupPhase } = require('./gameSteps/phases/SetupPhase.js');
+const { ZoneName, WildcardZoneName, PhaseName } = require('./Constants.js');
+
+const { ActionPhase } = require('./gameSteps/phases/ActionPhase.js');
 const HandlerMenuPrompt = require('./gameSteps/prompts/HandlerMenuPrompt.js');
 const HandlerMenuMultipleSelectionPrompt = require('./gameSteps/prompts/HandlerMenuMultipleSelectionPrompt.js');
 const { GameObjectBase } = require('./GameObjectBase.js');
 const Helpers = require('./utils/Helpers.js');
+const { ActionWindow } = require('./gameSteps/ActionWindow.js');
+const { RegroupPhase } = require('./gameSteps/phases/RegroupPhase.js');
 
 
 class Game extends EventEmitter {
@@ -95,6 +100,16 @@ class Game extends EventEmitter {
         return this.#experimental.undo;
     }
 
+    // TODO is this never used?
+    get actionNumber() {
+        return this.state.actionNumber;
+    }
+
+    set actionNumber(value) {
+        Contract.assertNonNegative(value, 'Action number must be non-negative: ' + value);
+        this.state.actionNumber = value;
+    }
+
     constructor(details, options) {
         super();
 
@@ -121,6 +136,10 @@ class Game extends EventEmitter {
         this.#debug = { pipeline: true };
         this.#experimental = { undo: false };
 
+        /** @type { ActionWindow | null } */
+        this.currentActionWindow = null;
+
+
         this.manualMode = false;
         this.gameMode = details.gameMode;
 
@@ -136,8 +155,9 @@ class Game extends EventEmitter {
             initiativePlayer: null,
             actionPhaseActivePlayer: null,
             roundNumber: 0,
-            isInitiativeClaimed: false,  //  TODO: remove this?
-            allCards: []
+            isInitiativeClaimed: false,
+            allCards: [],
+            actionNumber: -1
         };
 
         this.stateWatcherRegistrar = new StateWatcherRegistrar(this);
@@ -166,6 +186,11 @@ class Game extends EventEmitter {
         this.currentAbilityResolver = null;
 
         this.playZone = new PlayZone(this);
+
+        // details.spectators?.forEach((spectator) => {
+        //     this.playersAndSpectators[spectator.id] = new Spectator(spectator.id, spectator);
+        // });
+
 
         this.router = options.router;
     }
@@ -280,17 +305,6 @@ class Game extends EventEmitter {
     }
 
     /**
-     * Directly emits an event to all listeners (does NOT open an event window)
-     * @param {String} eventName
-     * @param {AbilityContext} context - Uses getFrameworkContext() to populate if null
-     * @param {Object} params - parameters for this event
-     */
-    emitEvent(eventName, context = null, params = {}) {
-        let event = new GameEvent(eventName, context ?? this.getFrameworkContext(), params);
-        this.emit(event.name, event);
-    }
-
-    /**
      * Creates an EventWindow which will open windows for each kind of triggered
      * ability which can respond any passed events, and execute their handlers.
      * @param events
@@ -305,12 +319,23 @@ class Game extends EventEmitter {
     }
 
     /**
+    * Creates a "sub-window" for events which will have priority resolution and
+    * be resolved immediately after the currently resolving set of events, preceding
+    * the next steps of any ability being resolved.
+    *
+    * Typically used for defeat events.
+    */
+    addSubwindowEvents(events) {
+        this.currentEventWindow.addSubwindowEvents(events);
+    }
+
+    /**
      * Returns all cards which matching the passed predicated function from either players arenas
      * @param {(card: Card) => boolean} predicate - card => Boolean
      * @returns {Array} Array of DrawCard objects
      */
     findAnyCardsInPlay(predicate = () => true) {
-        // return this.allArenas.getCards({ condition: predicate });  we don;t have many arenas
+        // return this.allArenas.getCards({ condition: predicate });  we don't have many arenas
         return this.playZone.getCards({ condition: predicate });
     }
 
@@ -543,7 +568,6 @@ class Game extends EventEmitter {
     }
 
     toggleManualMode(playerName) {
-        throw new Error('Game.toggleManualMode: to be implemented');
         // this.chatCommands.manual(playerName);
     }
 
@@ -574,14 +598,14 @@ class Game extends EventEmitter {
      * @returns {undefined}
      */
     beginRound() {
-        // this.roundNumber++;
+        this.roundNumber++;
         this.actionPhaseActivePlayer = this.initiativePlayer;
         this.createEventAndOpenWindow(EventName.OnBeginRound, null, {}, TriggerHandlingMode.ResolvesTriggers);
-        // this.queueStep(new ActionPhase(this));  TODO
-        // this.queueStep(new RegroupPhase(this));
+        this.queueStep(new ActionPhase(this, () => this.getNextActionNumber() /* , this.snapshotManager */)); // TODO
+        this.queueStep(new RegroupPhase(this));
         this.queueSimpleStep(() => this.roundEnded(), 'roundEnded');
         // Remove the recursive call that was causing infinite loop
-        // this.queueSimpleStep(() => this.beginRound(), 'beginRound');
+        this.queueSimpleStep(() => this.beginRound(), 'beginRound');
     }
 
     roundEnded() {
@@ -595,6 +619,11 @@ class Game extends EventEmitter {
         // }
     }
 
+    getNextActionNumber() {
+        this.actionNumber++;
+        return this.actionNumber;
+    }
+
     /**
      * Creates a step which calls a handler function
      * @param {() => void} handler - () => void
@@ -602,6 +631,7 @@ class Game extends EventEmitter {
      */
     queueSimpleStep(handler, stepName) {
         this.pipeline.queueStep(new SimpleStep(this, handler, stepName));
+        // throw new Error('queueSimpleStep: to be implemented');
     }
 
 
@@ -635,6 +665,16 @@ class Game extends EventEmitter {
         return event;
     }
 
+    /**
+     * Directly emits an event to all listeners (does NOT open an event window)
+     * @param {String} eventName
+     * @param {AbilityContext} context - Uses getFrameworkContext() to populate if null
+     * @param {Object} params - parameters for this event
+     */
+    emitEvent(eventName, context = null, params = {}) {
+        let event = new GameEvent(eventName, context ?? this.getFrameworkContext(), params);
+        this.emit(event.name, event);
+    }
 
     /**
      * @param {Player} player
@@ -745,7 +785,6 @@ class Game extends EventEmitter {
 
     // --- AUTO-GENERATED STUBS FOR MISSING METHODS ---
 
-
     get messages() {
         throw new Error('messages: not implemented');
     }
@@ -778,8 +817,26 @@ class Game extends EventEmitter {
         throw new Error('getSpectators: not implemented');
     }
 
+    /**
+     * Checks who the next legal active player for the action phase should be and updates @member {activePlayer}. If none available, sets it to null.
+     */
     rotateActivePlayer() {
-        throw new Error('rotateActivePlayer: not implemented');
+        Contract.assertTrue(this.currentPhase === PhaseName.Action, `rotateActivePlayer can only be called during the action phase, instead called during ${this.currentPhase}`);
+        if (!this.actionPhaseActivePlayer.opponent.passedActionPhase) {
+            this.createEventAndOpenWindow(
+                EventName.OnPassActionPhasePriority,
+                null,
+                { player: this.actionPhaseActivePlayer, actionWindow: this },
+                TriggerHandlingMode.ResolvesTriggers,
+                () => {
+                    this.actionPhaseActivePlayer = this.actionPhaseActivePlayer.opponent;
+                }
+            );
+        } else if (this.actionPhaseActivePlayer.passedActionPhase) {
+            this.actionPhaseActivePlayer = null;
+        }
+
+        // by default, if the opponent has passed and the active player has not, they remain the active player and play continues
     }
 
     setRandomSeed(seed) {
@@ -807,6 +864,7 @@ class Game extends EventEmitter {
         throw new Error('isTraitInPlay: not implemented');
     }
 
+    //  TODO: do not use this, ise getPlayCards
     getArenaCards(filter) {
         throw new Error('getArenaCards: not implemented');
     }
@@ -819,14 +877,20 @@ class Game extends EventEmitter {
         throw new Error('getArenaUpgrades: not implemented');
     }
 
+    // TODO: do not use this, use hasSomePlayCard
     hasSomeArenaCard(filter) {
         throw new Error('hasSomeArenaCard: not implemented');
+    }
+
+    hasSomePlayCard(filter) {
+        return this.playZone.hasSomeCard(filter);
     }
 
     hasSomeArenaUnit(filter) {
         throw new Error('hasSomeArenaUnit: not implemented');
     }
 
+    // TODO: No need of this, just get the playzone
     getArena(arenaName) {
         throw new Error('getArena: not implemented');
     }

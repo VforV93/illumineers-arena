@@ -1006,7 +1006,7 @@ export function WithUnitProperties<TBaseClass extends InPlayCardConstructor<TSta
         protected override updateStateOnAttach() {
             this.setActiveAttackEnabled(false);
             this.setDamageEnabled(false);
-            this.setExhaustEnabled(false);
+            this.setExertEnabled(false);
             this.setUpgradesEnabled(false);
             this.setCaptureZoneEnabled(false);
         }

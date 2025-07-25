@@ -304,9 +304,9 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
     protected generateDecreaseCostAbilityProps(properties: IDecreaseCostAbilityProps<this>): IConstantAbilityProps {
         const { title, condition, ...otherProps } = properties;
 
-        const costAdjusterProps: any = { // ICostAdjusterProperties
+        const costAdjusterProps: any = { //  : ICostAdjusterProperties
             ...this.buildCostAdjusterGenericProperties(),
-            costAdjustType: 'decrease', // CostAdjustType.Decrease,
+            costAdjustType: 'decrease', //  : CostAdjustType.Decrease,
             ...otherProps
         };
 

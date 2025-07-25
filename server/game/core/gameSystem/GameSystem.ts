@@ -9,9 +9,10 @@ import { TriggerHandlingMode } from '../event/EventWindow';
 import * as Contract from '../utils/Contract';
 import type { GameObject } from '../GameObject';
 import * as EnumHelpers from '../utils/EnumHelpers';
+// import type { ILastKnownInformation } from '../../gameSystems/DefeatCardSystem'; manca defeatCardSystem.ts
+import type { MsgArg } from '../chat/GameChat';
 import type { ICharacterCard } from '../card/propertyMixins/CharacterProperties';
 
-export type PlayerOrCard = Player | Card;
 
 /** Records the "last known information" of a card before it left the arena, in case ability text needs to refer back to it. See SWU 8.12. */
 export interface ILastKnownInformation {
@@ -26,6 +27,9 @@ export interface ILastKnownInformation {
     parentCard?: ICharacterCard;  //  : IUnitCard;
     // upgrades?: IUpgradeCard[];  TODO: maybe to remove
 }
+
+
+export type PlayerOrCard = Player | Card;
 
 export interface IGameSystemProperties {
     target?: PlayerOrCard | PlayerOrCard[];
@@ -128,7 +132,7 @@ export abstract class GameSystem<TContext extends AbilityContext = AbilityContex
     }
 
     protected buildLastKnownInformation(card: Card): ILastKnownInformation {
-        if (!EnumHelpers.isPlay(card.zoneName)) {  //  TODO: check this! it was !== ZoneName.ground && ... ZoneName.space
+        if (!EnumHelpers.isPlay(card.zoneName)) {
             return {
                 card,
                 title: card.title,
@@ -138,7 +142,7 @@ export abstract class GameSystem<TContext extends AbilityContext = AbilityContex
         }
         Contract.assertTrue(card.canBeInPlay());
 
-        if (card.isCharacter()) {
+        if (card.isCharacter() && !card.isAttached()) {
             return {
                 card,
                 title: card.title,
@@ -152,13 +156,22 @@ export abstract class GameSystem<TContext extends AbilityContext = AbilityContex
             };
         }
 
-        // TODO: maybe to do something about Item?
+        // TODO: non so se è giusto
+        if (card.isItem()) {
+            return {
+                card,
+                title: card.title,
+                controller: card.controller,
+                arena: card.zoneName
+            };
+        }
+
         // if (card.isUpgrade()) {
         //     return {
         //         card,
         //         title: card.title,
-        //         strength: card.getStrength(),
-        //         willpower: card.getWillpower(),
+        //         power: card.getPower(),
+        //         hp: card.getHp(),
         //         type: card.type,
         //         arena: card.zoneName,
         //         controller: card.controller,
@@ -197,12 +210,18 @@ export abstract class GameSystem<TContext extends AbilityContext = AbilityContex
 
     public getCostMessage?(context: TContext): [string, any[]] {
         const { target } = this.generatePropertiesFromContext(context);
-        return [this.costDescription, [target]];
+        return [this.costDescription, [this.getTargetMessage(target, context)]];
     }
 
     public getEffectMessage(context: TContext, additionalProperties: Partial<TProperties> = {}): [string, any[]] {
         const { target } = this.generatePropertiesFromContext(context, additionalProperties);
-        return [this.effectDescription, [target]];
+        return [this.effectDescription, [this.getTargetMessage(target, context)]];
+    }
+
+    public getTargetMessage(targets: PlayerOrCard | PlayerOrCard[], context: TContext): MsgArg[] {
+        return Helpers.asArray(targets).map((target) => {
+            return target;
+        });
     }
 
     // TODO: is there a type we can provide for 'target'? Is it more than just players and cards?

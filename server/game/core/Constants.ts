@@ -223,7 +223,7 @@ export enum Rarity {
 
 export enum KeywordName {
     Bodyguard = 'bodyguard',
-    Challanger = 'challanger',
+    Challenger = 'challenger',
     Evasive = 'evasive',
     Reckless = 'reckless',
     Resist = 'resist',

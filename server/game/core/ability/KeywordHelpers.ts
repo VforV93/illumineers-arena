@@ -35,7 +35,7 @@ export function parseKeywords(
 
 export function keywordFromProperties(properties: IKeywordProperties, card: Card) {
     switch (properties.keyword) {
-        case KeywordName.Challanger:
+        case KeywordName.Challenger:
         case KeywordName.Resist:
         case KeywordName.Singer:
             return new KeywordWithNumericValue(properties.keyword, card, properties.amount);
@@ -63,7 +63,7 @@ export function keywordFromProperties(properties: IKeywordProperties, card: Card
 
 export const isNumericType: Record<KeywordName, boolean> = {
     [KeywordName.Bodyguard]: false,
-    [KeywordName.Challanger]: true,
+    [KeywordName.Challenger]: true,
     [KeywordName.Evasive]: false,
     [KeywordName.Reckless]: false,
     [KeywordName.Resist]: true,
@@ -77,7 +77,7 @@ export const isNumericType: Record<KeywordName, boolean> = {
 
 export const hasWhileInPlayAbility: Record<KeywordName, boolean> = {
     [KeywordName.Bodyguard]: false,
-    [KeywordName.Challanger]: false,
+    [KeywordName.Challenger]: false,
     [KeywordName.Evasive]: false,
     [KeywordName.Reckless]: false,
     [KeywordName.Resist]: false,
@@ -118,12 +118,12 @@ function isKeywordEnabled(keyword: KeywordName, cardText: string, cardName: stri
 /**
  * Checks if the specific keyword is "enabled" in the text, i.e., if it is on by default
  * or is enabled as part of an ability effect. Only checks for "numeric" keywords, meaning
- * keywords that have a numberic value like "Challanger 2" or "Resist 1".
+ * keywords that have a numberic value like "Challenger 2" or "Resist 1".
  *
  * @returns null if the keyword is not enabled, or the numeric value if enabled
  */
 function parseNumericKeywordValueIfEnabled(keyword: KeywordName, cardText: string, cardName: string): number | null {
-    Contract.assertTrue([KeywordName.Challanger, KeywordName.Resist, KeywordName.Singer, KeywordName.Support].includes(keyword));
+    Contract.assertTrue([KeywordName.Challenger, KeywordName.Resist, KeywordName.Singer, KeywordName.Support].includes(keyword));
 
     const regex = getRegexForKeyword(keyword);
     const matchIter = cardText.matchAll(regex);
@@ -150,8 +150,8 @@ function getRegexForKeyword(keyword: KeywordName) {
     switch (keyword) {
         case KeywordName.Bodyguard:
             return /(?:^|\s)Bodyguard(?=\s*\()/g;
-        case KeywordName.Challanger:
-            return /(?:^|\s)Challanger\s*\+\s*(\d+) (?=\s*\()/g;
+        case KeywordName.Challenger:
+            return /(?:^|\s)Challenger\s*\+\s*(\d+) (?=\s*\()/g;
         case KeywordName.Evasive:
             return /(?:^|\s)Evasive(?=\s*\()/g;
         case KeywordName.Reckless:

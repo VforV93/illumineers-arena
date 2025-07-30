@@ -56,7 +56,7 @@ export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, IC
     unattachUpgrade(upgrade, event);
     canAttachPilot(pilot: ICharacterCard): boolean;
     attachUpgrade(upgrade);
-    getNumericKeywordTotal(keywordName: KeywordName.Challanger | KeywordName.Resist | KeywordName.Singer): number | null;
+    getNumericKeywordTotal(keywordName: KeywordName.Challenger | KeywordName.Resist | KeywordName.Singer): number | null;
     getMaxUnitAttackLimit(): number;
 }
 

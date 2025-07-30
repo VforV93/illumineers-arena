@@ -259,8 +259,8 @@ interface IBodyguardKeywordProperties extends IKeywordPropertiesBase {
     keyword: KeywordName.Bodyguard;
 }
 
-interface IChallangerKeywordProperties extends INumericKeywordProperties {
-    keyword: KeywordName.Challanger;
+interface IChallengerKeywordProperties extends INumericKeywordProperties {
+    keyword: KeywordName.Challenger;
 }
 
 interface IEvasiveKeywordProperties extends IKeywordPropertiesBase {
@@ -301,7 +301,7 @@ interface IWardKeywordProperties extends IKeywordPropertiesBase {
 
 export type IKeywordProperties =
   | IBodyguardKeywordProperties
-  | IChallangerKeywordProperties
+  | IChallengerKeywordProperties
   | IEvasiveKeywordProperties
   | IRecklessKeywordProperties
   | IResistKeywordProperties
@@ -348,6 +348,6 @@ export type NonParameterKeywordName =
 export type KeywordNameOrProperties = IKeywordProperties | NonParameterKeywordName;
 
 export type NumericKeywordName =
-  | KeywordName.Challanger
+  | KeywordName.Challenger
   | KeywordName.Singer
   | KeywordName.Resist;

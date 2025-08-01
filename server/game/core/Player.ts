@@ -636,7 +636,7 @@ export class Player extends GameObject<IPlayerState> {
                 // we don't get the deck summary here, as it is not needed in the UI
             },
             disconnected: this.disconnected,
-            availableResources: this.readyInksCount,
+            availableInk: this.readyInksCount,
             id: this.id,
             left: this.left,
             name: this.name,

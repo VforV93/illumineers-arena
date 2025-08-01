@@ -39,9 +39,9 @@ export abstract class InkCost<TCard extends Card = Card> implements ICost<Abilit
     }
 
     public resolve(context: AbilityContext<TCard>, result: ICostResult): void {
-        const availableResources = context.player.readyInksCount;
+        const availableInk = context.player.readyInksCount;
         const adjustedCost = this.getAdjustedCost(context);
-        if (adjustedCost > availableResources) {
+        if (adjustedCost > availableInk) {
             result.cancelled = true;
             return;
         }

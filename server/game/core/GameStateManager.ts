@@ -18,9 +18,7 @@ export interface IGameSnapshot {
 export interface IGameState {
     roundNumber: number;
     initialFirstPlayer: GameObjectRef<Player> | null;
-    initiativePlayer: GameObjectRef<Player> | null;
     actionPhaseActivePlayer: GameObjectRef<Player> | null;
-    isInitiativeClaimed: boolean;
     allCards: GameObjectRef<Card>[];
     actionNumber: number;
 }

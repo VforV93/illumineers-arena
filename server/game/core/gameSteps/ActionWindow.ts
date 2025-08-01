@@ -191,8 +191,12 @@ export class ActionWindow extends UiPrompt {
                 this.pass();
                 return true;
 
-            case 'claimInitiative':
+                /* case 'claimInitiative':
                 this.claimInitiative();
+                return true; */
+
+            case 'ink':
+                this.ink();
                 return true;
 
             default:
@@ -236,6 +240,12 @@ export class ActionWindow extends UiPrompt {
 
         // // Calls this.complete()
         // this.pass(false);
+    }
+
+    public ink() {
+        this.game.addMessage('{0} inks a card', this.activePlayer);
+        this.game.inkCardPhase();
+        this.complete();
     }
 
     public override complete() {

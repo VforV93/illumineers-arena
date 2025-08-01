@@ -2,7 +2,7 @@ import { EventName, PhaseName } from '../../Constants';
 import type Game from '../../Game';
 import { Phase } from './Phase';
 import { SimpleStep } from '../SimpleStep';
-import { VariableResourcePrompt } from '../prompts/VariableResourcePrompt';
+// import { VariableResourcePrompt } from '../prompts/VariableResourcePrompt';
 import { GameEvent } from '../../event/GameEvent';
 import * as GameSystemLibrary from '../../../gameSystems/GameSystemLibrary';
 import { DrawSystem } from '../../../gameSystems/DrawSystem';
@@ -14,7 +14,7 @@ export class RegroupPhase extends Phase {
         super(game, PhaseName.Regroup);
         this.initialise([
             new SimpleStep(game, () => this.drawOne(), 'drawOne'),
-            new VariableResourcePrompt(game, 0, 1),
+            // new VariableResourcePrompt(game, 0, 1),
             new SimpleStep(game, () => this.readyAllCards(), 'readyAllCards'),
             new SimpleStep(game, () => this.endPhase(), 'endPhase')
         ]);

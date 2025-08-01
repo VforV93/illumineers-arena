@@ -35,10 +35,10 @@ export class SetupPhase extends Phase {
             choices: ['Yourself', 'Opponent'],
             handlers: [
                 () => {
-                    this.game.initiativePlayer = firstPlayer;
+                    this.game.initialFirstPlayer = firstPlayer;
                 },
                 () => {
-                    this.game.initiativePlayer = firstPlayer.opponent;
+                    this.game.initialFirstPlayer = firstPlayer.opponent;
                 }
             ]
         });

@@ -281,7 +281,7 @@ export class ActionWindow extends UiPrompt {
 
     // IMPORTANT: the below code is referenced in the debugging guide (docs/debugging-guide.md). If you make changes here, make sure to update that document as well.
     private getCardLegalActions(card: Card, player: Player) {
-        const actions = []; // TODO: card.getActions();
+        const actions = card.getActions();
         const legalActions = actions.filter((action) => action.meetsRequirements(action.createContext(player)) === '');
         return legalActions;
     }

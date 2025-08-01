@@ -333,9 +333,10 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         }
 
         // ***************************************** ABILITY HELPERS *****************************************
-        public override getExerts(): PlayerOrCardAbility[] {
-            throw new Error('CharacterProperties.getExerts: not implemented');
-            // const exertAbilities = super.getExerts().concat(new InitiateAttackAction(this.game, this));
+        public override getActions(): PlayerOrCardAbility[] {
+            // throw new Error('CharacterProperties.getEffects: not implemented');
+
+            const actions = super.getActions();// .concat(new InitiateAttackAction(this.game, this));
 
             // // If this unit must attack and an attack action is available, return just that action.
             // // This is used by cards such as Give In to Your Anger
@@ -343,7 +344,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             //     return exertAbilities.filter((action) => action.isAttackAction());
             // }
 
-            // return exertAbilities;
+            return actions;
         }
 
         protected addOnAttackAbility(properties: Omit<ITriggeredAbilityProps<this>, 'when' | 'aggregateWhen'>): void {

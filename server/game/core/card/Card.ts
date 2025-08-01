@@ -333,8 +333,8 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
      * Any actions that a player could legally invoke with this card as the source. This includes "default"
      * actions such as playing a card or attacking, as well as any action abilities from card text.
      */
-    public getExerts(): PlayerOrCardAbility[] {
-        return this.getExertAbilities();
+    public getActions(): PlayerOrCardAbility[] {
+        return this.getEffectAbilities();
     }
 
     // **************************************** INITIALIZATION HELPERS ****************************************

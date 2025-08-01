@@ -80,8 +80,8 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
         super(owner, cardData);
     }
 
-    public override getExerts(): PlayerOrCardAbility[] {
-        return super.getExerts()
+    public override getActions(): PlayerOrCardAbility[] {
+        return super.getActions()
             .concat(this.getPlayCardActions());
     }
 

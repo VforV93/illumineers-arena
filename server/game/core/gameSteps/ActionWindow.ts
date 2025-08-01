@@ -149,8 +149,8 @@ export class ActionWindow extends UiPrompt {
         const buttons: IButton[] = [
             { text: 'Pass', arg: 'pass', disabled: mustTakeCardAction },
         ];
-        if (!this.game.isInitiativeClaimed) {
-            buttons.push({ text: 'Claim Initiative', arg: 'claimInitiative', disabled: mustTakeCardAction });
+        if (this.activePlayer.numInkableCards > 0) {
+            buttons.push({ text: 'Ink', arg: 'ink', disabled: mustTakeCardAction });
         }
         if (this.game.manualMode) {
             buttons.unshift({ text: 'Manual Action', arg: 'manual', disabled: mustTakeCardAction });

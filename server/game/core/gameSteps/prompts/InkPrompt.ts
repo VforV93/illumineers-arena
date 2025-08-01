@@ -116,7 +116,7 @@ export class InkPrompt extends AllPlayerPrompt {
             for (const card of this.selectedCards[player.name]) {
                 player.resourceCard(card, false);
             }
-            this.game.addMessage('{0} has resourced {1} {2} from hand', player, this.selectedCards[player.name].length, this.selectedCards[player.name].length === 1 ? 'card' : 'cards');
+            player.numInkableCards -= this.selectedCards[player.name].length;
         } else {
             this.game.addMessage('{0} has not resourced any cards', player);
         }

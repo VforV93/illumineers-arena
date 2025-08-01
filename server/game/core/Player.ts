@@ -33,6 +33,7 @@ export interface IPlayerState extends IGameObjectState {
     deckZone: GameObjectRef<DeckZone>;
     passedActionPhase: boolean;
     decklist: IDeckList;
+    numInkableCards: number;
 }
 
 export class Player extends GameObject<IPlayerState> {
@@ -154,6 +155,7 @@ export class Player extends GameObject<IPlayerState> {
         // this.state.outsideTheGameZone = new OutsideTheGameZone(game, this).getRef();
         // this.state.baseZone = null;
         this.state.deckZone = new DeckZone(game, this).getRef();
+        this.state.numInkableCards = 1;
 
         this.limitedPlayed = 0;
         this.playableZones = [];
@@ -451,6 +453,14 @@ export class Player extends GameObject<IPlayerState> {
         return this.inkwellZone.exertedInkCount;
     }
 
+    public get numInkableCards() {
+        return this.state.numInkableCards;
+    }
+
+    public set numInkableCards(value: number) {
+        this.state.numInkableCards = value;
+    }
+
     /**
      * Moves a card from its current zone to the resource zone
      * @param {import('./card/baseClasses/PlayableOrDeployableCard').ICardWithExertProperty} card BaseCard
@@ -707,6 +717,7 @@ export class Player extends GameObject<IPlayerState> {
             this.noTimer = false;
         }
         this.passedActionPhase = false;
+        this.numInkableCards = 1;
     }
 
     /**

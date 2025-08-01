@@ -1,4 +1,4 @@
 export interface StatsModifier {
-    hp: number;
-    power: number;
+    strength: number;
+    willpower: number;
 }

@@ -47,7 +47,8 @@ export enum PlayType {
 
 export enum StatType {
     Willpower = 'willpower',
-    Strength = 'strength'
+    Strength = 'strength',
+    QuestValue = 'questValue'
 }
 
 export enum DamageType {

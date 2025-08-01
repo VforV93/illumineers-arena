@@ -20,6 +20,7 @@ import StatsModifierWrapper from '../../ongoingEffect/effectImpl/StatsModifierWr
 import type { AbilityContext } from '../../ability/AbilityContext';
 import * as EnumHelpers from '../../utils/EnumHelpers';
 import type { OngoingCardEffect } from '../../ongoingEffect/OngoingCardEffect';
+import { WithPrintedQuestValue, type ICardWithPrintedQuestValueProperty } from './PrintedQuestValue';
 
 export interface IUnitPropertiesCardState extends IInPlayCardState {
     // defaultArenaInternal: Arena;
@@ -28,7 +29,7 @@ export interface IUnitPropertiesCardState extends IInPlayCardState {
     // upgrades: GameObjectRef<IUpgradeCard>[] | null;
 }
 
-export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, ICardWithPrintedStrengthProperty {
+export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, ICardWithPrintedStrengthProperty, ICardWithPrintedQuestValueProperty {
     get defaultArena(): ZoneName.Play;  // TODO: remove this later!!!
     get capturedUnits(): ICharacterCard[];
     // get captureZone(): any;  // TODO: remove this later!!!
@@ -71,7 +72,7 @@ export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, IC
  */
 export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor<TState>, TState extends IInPlayCardState>(BaseClass: TBaseClass) {
     // create a "base" class that has the damage, hp, and power properties from other mixins
-    const StatsAndDamageClass = WithDamage(WithPrintedPower(BaseClass));
+    const StatsAndDamageClass = WithDamage(WithPrintedPower(WithPrintedQuestValue(BaseClass)));
 
     return class AsCharacter extends (StatsAndDamageClass as typeof StatsAndDamageClass & InPlayCardConstructor<TState & IUnitPropertiesCardState>) implements ICharacterCard {
         public static registerRulesListeners(game: Game) {
@@ -256,6 +257,10 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
         public override getStrength(): number {
             return this.getModifiedStatValue(StatType.Strength);
+        }
+
+        public override getQuestValue(): number {
+            return this.getModifiedStatValue(StatType.QuestValue);
         }
 
         public override isUnit(): this is ICharacterCard {

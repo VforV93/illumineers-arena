@@ -980,6 +980,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
             name: this.cardData.name,
             strength: this.cardData.strength,
             willpower: this.cardData.willpower,
+            questValue: this.cardData.quest_value,
             unimplemented: !this.isImplemented || undefined,    // don't bother sending "unimplemented: false" to the client
             type: this.type,
             uuid: this.uuid,

@@ -5,7 +5,6 @@ import { SimpleStep } from '../SimpleStep';
 import { PhaseName } from '../../Constants';
 import { PromptType } from '../PromptInterfaces';
 // import { MulliganPrompt } from '../prompts/MulliganPrompt';
-import { InkPrompt } from '../prompts/InkPrompt';
 import { MulliganPrompt } from '../prompts/MulliganPrompt';
 
 export class SetupPhase extends Phase {
@@ -18,7 +17,7 @@ export class SetupPhase extends Phase {
             new SimpleStep(game, () => this.drawStartingHands(), 'drawStartingHands'),
             // new OldMulliganPrompt(game),
             new MulliganPrompt(game),
-            new InkPrompt(game, 1),
+            // new InkPrompt(game, 1),
 
             // there aren't clear game rules yet for resolving events that trigger during the setup step, so we skip the event window here
             new SimpleStep(game, () => this.endPhase(true), 'endPhase')

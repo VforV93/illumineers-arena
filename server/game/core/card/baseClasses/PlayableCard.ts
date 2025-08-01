@@ -206,7 +206,8 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
 
     // can't do abstract due to mixins
     public buildPlayCardAction(properties: IPlayCardActionProperties): PlayCardAction {
-        Contract.fail('This method should be overridden by the subclass');
+        // Contract.fail('This method should be overridden by the subclass');
+        return null;
     }
 
     public exert() {

@@ -27,6 +27,7 @@ const Helpers = require('./utils/Helpers.js');
 const { ActionWindow } = require('./gameSteps/ActionWindow.js');
 const { RegroupPhase } = require('./gameSteps/phases/RegroupPhase.js');
 const { PlayZone } = require('./zone/PlayZone.js');
+const { VariableResourcePrompt } = require('./gameSteps/prompts/VariableResourcePrompt.js');
 
 
 class Game extends EventEmitter {
@@ -238,7 +239,7 @@ class Game extends EventEmitter {
     }
 
     getActivePlayer() {
-        return null;  // this.currentPhase === PhaseName.Action ? this.actionPhaseActivePlayer : this.initiativePlayer;
+        return this.currentPhase === PhaseName.Action ? this.actionPhaseActivePlayer : this.initialFirstPlayer;
     }
 
     /**

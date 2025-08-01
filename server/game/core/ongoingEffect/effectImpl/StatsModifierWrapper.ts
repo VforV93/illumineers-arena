@@ -51,13 +51,13 @@ export default class StatsModifierWrapper {
     }
 
     public static fromPrintedValues(card: Card, overrides = false) {
-        Contract.assertHasProperty(card, 'getPrintedHp');
-        Contract.assertHasProperty(card, 'getPrintedPower');
+        Contract.assertHasProperty(card, 'getPrintedStrength');
+        Contract.assertHasProperty(card, 'getPrintedWillpower');
 
         const description = card.isUpgrade() ? `${card.name} bonus` : `${card.name} base`; // TODO: update the logic here
 
-        let hp: number;
-        let power: number;
+        let strength: number;
+        let willpower: number;
         if (card.isUpgrade()) {
             // if (card.printedUpgradeHp == null && card.printedUpgradePower == null) {
             //     hp = 0;
@@ -72,15 +72,15 @@ export default class StatsModifierWrapper {
             //     power = card.printedUpgradePower;
             // }
 
-            hp = 0;
-            power = 0;
+            strength = 0;
+            willpower = 0;
         } else {
-            hp = card.getPrintedHp();
-            power = card.getPrintedPower();
+            strength = card.getPrintedStrength();
+            willpower = card.getPrintedWillpower();
         }
 
         return new this(
-            { hp, power },
+            { strength, willpower },
             description,
             overrides,
             this.getCardType(card)
@@ -93,7 +93,7 @@ export default class StatsModifierWrapper {
             signDisplay: 'always',
         };
         // Ensure that we show -0 if one of the values is zero and other is negative (e.g. -2/-0 instead of -2/+0)
-        const zero = (modifier.power < 0 && modifier.hp <= 0) || (modifier.power <= 0 && modifier.hp < 0) ? -0 : 0;
-        return (modifier.power || zero).toLocaleString(locale, options) + '/' + (modifier.hp || zero).toLocaleString(locale, options);
+        const zero = (modifier.strength < 0 && modifier.willpower <= 0) || (modifier.strength <= 0 && modifier.willpower < 0) ? -0 : 0;
+        return (modifier.strength || zero).toLocaleString(locale, options) + '/' + (modifier.willpower || zero).toLocaleString(locale, options);
     }
 }

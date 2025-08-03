@@ -3,10 +3,10 @@ import type Game from '../../Game';
 import type { Player } from '../../Player';
 import type { IPlayerPromptStateProperties } from '../../PlayerPromptState';
 import * as Contract from '../../utils/Contract';
-import { AllPlayerPrompt } from './AllPlayerPrompt';
 import { PromptType, SelectCardMode } from '../PromptInterfaces';
+import { SinglePlayerPrompt } from './SinglePlayerPrompt';
 
-export class InkPrompt extends AllPlayerPrompt {
+export class InkPrompt extends SinglePlayerPrompt {
     protected selectedCards = new Map<string, Card[]>();
     protected selectableCards = new Map<string, Card[]>();
     protected playersDone = new Map<string, boolean>();
@@ -15,14 +15,12 @@ export class InkPrompt extends AllPlayerPrompt {
         game: Game,
         private readonly nCardsToResource: number
     ) {
-        super(game);
-        for (const player of game.getPlayers()) {
-            this.selectedCards[player.name] = [];
-            this.playersDone[player.name] = false;
-        }
+        super(game, game.getActivePlayer());
+        this.selectedCards[this.player.name] = [];
+        this.playersDone[this.player.name] = false;
     }
 
-    public override completionCondition(player: Player) {
+    public completionCondition(player: Player) {
         return this.playersDone[player.name];
     }
 
@@ -37,15 +35,13 @@ export class InkPrompt extends AllPlayerPrompt {
     }
 
     protected override highlightSelectableCards() {
-        this.game.getPlayers().forEach((player) => {
-            // cards are only selectable until we've selected as many as allowed
-            if (!this.selectableCards[player.name] && !this.completionCondition(player)) {
-                this.selectableCards[player.name] = player.hand.filter((card) => card.inkable);
-            } else if (this.completionCondition(player)) {
-                this.selectableCards[player.name] = [];
-            }
-            player.setSelectableCards(this.selectableCards[player.name]);
-        });
+        // cards are only selectable until we've selected as many as allowed
+        if (!this.selectableCards[this.player.name] && !this.completionCondition(this.player)) {
+            this.selectableCards[this.player.name] = this.player.hand.filter((card) => card.inkable);
+        } else if (this.completionCondition(this.player)) {
+            this.selectableCards[this.player.name] = [];
+        }
+        this.player.setSelectableCards(this.selectableCards[this.player.name]);
     }
 
     public override activePromptInternal(): IPlayerPromptStateProperties {
@@ -111,20 +107,20 @@ export class InkPrompt extends AllPlayerPrompt {
         Contract.fail(`Unexpected menu command: '${arg}'`);
     }
 
-    protected resourceSelectedCards(player: Player) {
+    protected InkSelectedCards(player: Player) {
         if (this.selectedCards[player.name].length > 0) {
             for (const card of this.selectedCards[player.name]) {
                 player.resourceCard(card, false);
             }
-            this.game.addMessage('{0} has resourced {1} {2} from hand', player, this.selectedCards[player.name].length, this.selectedCards[player.name].length === 1 ? 'card' : 'cards');
+            player.numInkableCards -= this.selectedCards[player.name].length;
+            this.game.addMessage('{0} has inked {1} {2} from hand', player, this.selectedCards[player.name].length, this.selectedCards[player.name].length === 1 ? 'card' : 'cards');
         } else {
-            this.game.addMessage('{0} has not resourced any cards', player);
+            this.game.addMessage('{0} has not inked any cards', player);
         }
     }
 
     public override complete() {
-        this.game.getPlayers().forEach((player) => this.resourceSelectedCards(player));
-
+        this.InkSelectedCards(this.player);
         return super.complete();
     }
 }

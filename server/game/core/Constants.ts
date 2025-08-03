@@ -47,7 +47,8 @@ export enum PlayType {
 
 export enum StatType {
     Willpower = 'willpower',
-    Strength = 'strength'
+    Strength = 'strength',
+    QuestValue = 'questValue'
 }
 
 export enum DamageType {
@@ -223,7 +224,7 @@ export enum Rarity {
 
 export enum KeywordName {
     Bodyguard = 'bodyguard',
-    Challanger = 'challanger',
+    Challenger = 'challenger',
     Evasive = 'evasive',
     Reckless = 'reckless',
     Resist = 'resist',

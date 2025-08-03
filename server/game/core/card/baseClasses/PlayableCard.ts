@@ -40,6 +40,9 @@ export interface IIgnoreSpecificAspectPenaltyProps<TSource extends Card = Card> 
 export interface ICardWithExertProperty extends Card {
     get exerted(): boolean;
     set exerted(value: boolean);
+    get freshInk(): boolean;
+    set freshInk(value: boolean);
+    makeFreshInk();
     exert();
     ready();
 }
@@ -55,6 +58,7 @@ export interface IPlayableCard extends IPlayableCardNoCost, ICardWithCostPropert
 
 export interface IPlayableCardState extends ICardState {
     exerted: boolean | null;
+    freshInk: boolean | null;
 }
 
 /**
@@ -75,13 +79,23 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
         this.state.exerted = val;
     }
 
+    public get freshInk(): boolean {
+        this.assertPropertyEnabledForZone(this.state.freshInk, 'freshInk');
+        return this.state.freshInk;
+    }
+
+    public set freshInk(val: boolean) {
+        this.assertPropertyEnabledForZone(this.state.freshInk, 'freshInk');
+        this.state.freshInk = val;
+    }
+
     // see Card constructor for list of expected args
     public constructor(owner: Player, cardData: ICardDataJson) {
         super(owner, cardData);
     }
 
-    public override getExerts(): PlayerOrCardAbility[] {
-        return super.getExerts()
+    public override getActions(): PlayerOrCardAbility[] {
+        return super.getActions()
             .concat(this.getPlayCardActions());
     }
 
@@ -192,12 +206,18 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
 
     // can't do abstract due to mixins
     public buildPlayCardAction(properties: IPlayCardActionProperties): PlayCardAction {
-        Contract.fail('This method should be overridden by the subclass');
+        // Contract.fail('This method should be overridden by the subclass');
+        return null;
     }
 
     public exert() {
         this.assertPropertyEnabledForZone(this.state.exerted, 'exerted');
         this.state.exerted = true;
+    }
+
+    public makeFreshInk() {
+        this.assertPropertyEnabledForZone(this.state.freshInk, 'freshInk');
+        this.state.freshInk = true;
     }
 
     public ready() {
@@ -211,16 +231,22 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
 
     public override getSummary(activePlayer: Player) {
         return { ...super.getSummary(activePlayer),
-            exerted: this.state.exerted };
+            exerted: this.state.exerted,
+            freshInk: this.state.freshInk };
     }
 
     public override getCardState(): any {
         return { ...super.getCardState(),
-            exerted: this.state.exerted };
+            exerted: this.state.exerted,
+            freshInk: this.state.freshInk };
     }
 
     protected setExertEnabled(enabledStatus: boolean) {
         this.state.exerted = enabledStatus ? true : null;
+    }
+
+    protected setFreshInkEnabled(enabledStatus: boolean) {
+        this.state.freshInk = enabledStatus ? true : null;
     }
 
     /**

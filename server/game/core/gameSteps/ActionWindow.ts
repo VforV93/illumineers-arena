@@ -149,8 +149,8 @@ export class ActionWindow extends UiPrompt {
         const buttons: IButton[] = [
             { text: 'Pass', arg: 'pass', disabled: mustTakeCardAction },
         ];
-        if (!this.game.isInitiativeClaimed) {
-            buttons.push({ text: 'Claim Initiative', arg: 'claimInitiative', disabled: mustTakeCardAction });
+        if (this.activePlayer.numInkableCards > 0) {
+            buttons.push({ text: 'Ink', arg: 'ink', disabled: mustTakeCardAction });
         }
         if (this.game.manualMode) {
             buttons.unshift({ text: 'Manual Action', arg: 'manual', disabled: mustTakeCardAction });
@@ -191,8 +191,12 @@ export class ActionWindow extends UiPrompt {
                 this.pass();
                 return true;
 
-            case 'claimInitiative':
+                /* case 'claimInitiative':
                 this.claimInitiative();
+                return true; */
+
+            case 'ink':
+                this.ink();
                 return true;
 
             default:
@@ -238,6 +242,12 @@ export class ActionWindow extends UiPrompt {
         // this.pass(false);
     }
 
+    public ink() {
+        this.game.addMessage('{0} inks a card', this.activePlayer);
+        this.game.inkCardPhase();
+        this.complete();
+    }
+
     public override complete() {
         this.game.emitEvent(EventName.OnActionTaken, null, { player: this.activePlayer });
 
@@ -281,7 +291,7 @@ export class ActionWindow extends UiPrompt {
 
     // IMPORTANT: the below code is referenced in the debugging guide (docs/debugging-guide.md). If you make changes here, make sure to update that document as well.
     private getCardLegalActions(card: Card, player: Player) {
-        const actions = []; // TODO: card.getActions();
+        const actions = card.getActions();
         const legalActions = actions.filter((action) => action.meetsRequirements(action.createContext(player)) === '');
         return legalActions;
     }

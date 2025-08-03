@@ -20,6 +20,7 @@ import StatsModifierWrapper from '../../ongoingEffect/effectImpl/StatsModifierWr
 import type { AbilityContext } from '../../ability/AbilityContext';
 import * as EnumHelpers from '../../utils/EnumHelpers';
 import type { OngoingCardEffect } from '../../ongoingEffect/OngoingCardEffect';
+import { WithPrintedQuestValue, type ICardWithPrintedQuestValueProperty } from './PrintedQuestValue';
 
 export interface IUnitPropertiesCardState extends IInPlayCardState {
     // defaultArenaInternal: Arena;
@@ -28,7 +29,7 @@ export interface IUnitPropertiesCardState extends IInPlayCardState {
     // upgrades: GameObjectRef<IUpgradeCard>[] | null;
 }
 
-export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, ICardWithPrintedStrengthProperty {
+export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, ICardWithPrintedStrengthProperty, ICardWithPrintedQuestValueProperty {
     get defaultArena(): ZoneName.Play;  // TODO: remove this later!!!
     get capturedUnits(): ICharacterCard[];
     // get captureZone(): any;  // TODO: remove this later!!!
@@ -56,7 +57,7 @@ export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, IC
     unattachUpgrade(upgrade, event);
     canAttachPilot(pilot: ICharacterCard): boolean;
     attachUpgrade(upgrade);
-    getNumericKeywordTotal(keywordName: KeywordName.Challanger | KeywordName.Resist | KeywordName.Singer): number | null;
+    getNumericKeywordTotal(keywordName: KeywordName.Challenger | KeywordName.Resist | KeywordName.Singer): number | null;
     getMaxUnitAttackLimit(): number;
 }
 
@@ -71,7 +72,7 @@ export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, IC
  */
 export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor<TState>, TState extends IInPlayCardState>(BaseClass: TBaseClass) {
     // create a "base" class that has the damage, hp, and power properties from other mixins
-    const StatsAndDamageClass = WithDamage(WithPrintedPower(BaseClass));
+    const StatsAndDamageClass = WithDamage(WithPrintedPower(WithPrintedQuestValue(BaseClass)));
 
     return class AsCharacter extends (StatsAndDamageClass as typeof StatsAndDamageClass & InPlayCardConstructor<TState & IUnitPropertiesCardState>) implements ICharacterCard {
         public static registerRulesListeners(game: Game) {
@@ -258,6 +259,10 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             return this.getModifiedStatValue(StatType.Strength);
         }
 
+        public override getQuestValue(): number {
+            return this.getModifiedStatValue(StatType.QuestValue);
+        }
+
         public override isUnit(): this is ICharacterCard {
             return this.state.parentCard == null;
         }
@@ -333,9 +338,10 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         }
 
         // ***************************************** ABILITY HELPERS *****************************************
-        public override getExerts(): PlayerOrCardAbility[] {
-            throw new Error('CharacterProperties.getExerts: not implemented');
-            // const exertAbilities = super.getExerts().concat(new InitiateAttackAction(this.game, this));
+        public override getActions(): PlayerOrCardAbility[] {
+            // throw new Error('CharacterProperties.getEffects: not implemented');
+
+            const actions = super.getActions();// .concat(new InitiateAttackAction(this.game, this));
 
             // // If this unit must attack and an attack action is available, return just that action.
             // // This is used by cards such as Give In to Your Anger
@@ -343,7 +349,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             //     return exertAbilities.filter((action) => action.isAttackAction());
             // }
 
-            // return exertAbilities;
+            return actions;
         }
 
         protected addOnAttackAbility(properties: Omit<ITriggeredAbilityProps<this>, 'when' | 'aggregateWhen'>): void {

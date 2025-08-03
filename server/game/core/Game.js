@@ -27,6 +27,7 @@ const Helpers = require('./utils/Helpers.js');
 const { ActionWindow } = require('./gameSteps/ActionWindow.js');
 const { RegroupPhase } = require('./gameSteps/phases/RegroupPhase.js');
 const { PlayZone } = require('./zone/PlayZone.js');
+const { VariableResourcePrompt } = require('./gameSteps/prompts/VariableResourcePrompt.js');
 
 
 class Game extends EventEmitter {
@@ -59,18 +60,10 @@ class Game extends EventEmitter {
         return this.state.allCards.map((x) => this.getCard(x));
     }
 
-    /** @returns { Player | null } */
-    get initiativePlayer() {
-        return this.gameObjectManager.get(this.state.initiativePlayer);
-    }
-
-    //  TODO: remove this
-    get isInitiativeClaimed() {
-        return this.state.isInitiativeClaimed;
-    }
-
-    set isInitiativeClaimed(value) {
-        this.state.isInitiativeClaimed = value;
+    inkCardPhase() {
+        this.queueSimpleStep(() => {
+            this.queueStep(new VariableResourcePrompt(this, 0, 1));
+        }, 'inkCardPhase');
     }
 
     /** @returns { Player | null } */
@@ -83,13 +76,6 @@ class Game extends EventEmitter {
      */
     set initialFirstPlayer(value) {
         this.state.initialFirstPlayer = value?.getRef();
-    }
-
-    /**
-     * @argument {Player | null} value
-     */
-    set initiativePlayer(value) {
-        this.state.initiativePlayer = value?.getRef();
     }
 
     get isDebugPipeline() {
@@ -152,10 +138,8 @@ class Game extends EventEmitter {
         /** @type { import('./GameStateManager.js').IGameState } */
         this.state = {
             initialFirstPlayer: null,  // TODO: rename this to decide first player
-            initiativePlayer: null,
             actionPhaseActivePlayer: null,
             roundNumber: 0,
-            isInitiativeClaimed: false,
             allCards: [],
             actionNumber: -1
         };
@@ -255,7 +239,7 @@ class Game extends EventEmitter {
     }
 
     getActivePlayer() {
-        return null;  // this.currentPhase === PhaseName.Action ? this.actionPhaseActivePlayer : this.initiativePlayer;
+        return this.currentPhase === PhaseName.Action ? this.actionPhaseActivePlayer : this.initialFirstPlayer;
     }
 
     /**
@@ -598,7 +582,7 @@ class Game extends EventEmitter {
      */
     beginRound() {
         this.roundNumber++;
-        this.actionPhaseActivePlayer = this.initiativePlayer;
+        this.actionPhaseActivePlayer = this.initialFirstPlayer;
         this.createEventAndOpenWindow(EventName.OnBeginRound, null, {}, TriggerHandlingMode.ResolvesTriggers);
         this.queueStep(new ActionPhase(this, () => this.getNextActionNumber() /* , this.snapshotManager */)); // TODO
         this.queueStep(new RegroupPhase(this));
@@ -759,7 +743,6 @@ class Game extends EventEmitter {
                 players: playerState,
                 phase: this.currentPhase,
                 messages: this.gameChat.messages,
-                initiativeClaimed: this.isInitiativeClaimed,
                 clientUIProperties: this.clientUIProperties,
                 spectators: null,
                 // this.getSpectators().map((spectator) => {

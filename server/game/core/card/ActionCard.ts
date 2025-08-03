@@ -41,7 +41,6 @@ export class ActionCard extends ActionCardParent {
     }
 
     public override buildPlayCardAction(properties: IPlayCardActionProperties) {
-        throw new Error('ActionCard.buildPlayCardAction: to be implemented');
         // return new PlayEventAction(this.game, this, properties);
         return null;
     }

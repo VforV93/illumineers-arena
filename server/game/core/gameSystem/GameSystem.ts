@@ -22,6 +22,7 @@ export interface ILastKnownInformation {
     arena: ZoneName;
     strength?: number;
     willpower?: number;
+    questValue?: number;
     type?: CardType;
     damage?: number;
     parentCard?: ICharacterCard;  //  : IUnitCard;
@@ -148,6 +149,7 @@ export abstract class GameSystem<TContext extends AbilityContext = AbilityContex
                 title: card.title,
                 strength: card.getStrength(),
                 willpower: card.getWillpower(),
+                questValue: card.getQuestValue(),
                 type: card.type,
                 arena: card.zoneName,
                 controller: card.controller,

@@ -57,7 +57,7 @@ export enum InitializeCardStateOption {
 /**
  * The base class for all card types. Any shared properties among all cards will be present here.
  *
- * To access properties / methods of specific subclass types, use check methods such as {@link Card.isUnit}
+ * To access properties / methods of specific subclass types, use check methods such as {@link Card.isCharacter}
  * or {@link Card.canBeExerted} to confirm that the card has the expected properties and then cast
  * to the specific card type or one of the union types in `CardTypes.js` as needed.
  */
@@ -300,7 +300,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
      * `SWU 7.2.1`: An action ability is an ability indicated by the bolded word “Action.” Most action
      * abilities have a cost in brackets that must be paid in order to use the ability.
      */
-    public getExertAbilities(): EffectAbility[] {
+    public getEffectAbilities(): EffectAbility[] {
         const deduplicatedActionAbilities: EffectAbility[] = [];
 
         // Add any gained action abilities, deduplicating by any identical gained action abilities from
@@ -333,8 +333,8 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
      * Any actions that a player could legally invoke with this card as the source. This includes "default"
      * actions such as playing a card or attacking, as well as any action abilities from card text.
      */
-    public getExerts(): PlayerOrCardAbility[] {
-        return this.getExertAbilities();
+    public getActions(): PlayerOrCardAbility[] {
+        return this.getEffectAbilities();
     }
 
     // **************************************** INITIALIZATION HELPERS ****************************************
@@ -980,6 +980,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
             name: this.cardData.name,
             strength: this.cardData.strength,
             willpower: this.cardData.willpower,
+            questValue: this.cardData.quest_value,
             unimplemented: !this.isImplemented || undefined,    // don't bother sending "unimplemented: false" to the client
             type: this.type,
             uuid: this.uuid,

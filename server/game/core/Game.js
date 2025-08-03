@@ -18,6 +18,7 @@ const { StateWatcherRegistrar } = require('./stateWatcher/StateWatcherRegistrar.
 const { SimpleStep } = require('./gameSteps/SimpleStep.js');
 const { SetupPhase } = require('./gameSteps/phases/SetupPhase.js');
 const { ZoneName, WildcardZoneName, PhaseName } = require('./Constants.js');
+const { AbilityResolver } = require('./gameSteps/AbilityResolver');
 
 const { ActionPhase } = require('./gameSteps/phases/ActionPhase.js');
 const HandlerMenuPrompt = require('./gameSteps/prompts/HandlerMenuPrompt.js');
@@ -25,7 +26,7 @@ const HandlerMenuMultipleSelectionPrompt = require('./gameSteps/prompts/HandlerM
 const { GameObjectBase } = require('./GameObjectBase.js');
 const Helpers = require('./utils/Helpers.js');
 const { ActionWindow } = require('./gameSteps/ActionWindow.js');
-const { RegroupPhase } = require('./gameSteps/phases/RegroupPhase.js');
+const { RegroupPhase } = require('./gameSteps/phases/RegroupPhase');
 const { PlayZone } = require('./zone/PlayZone.js');
 const { VariableResourcePrompt } = require('./gameSteps/prompts/VariableResourcePrompt.js');
 
@@ -622,12 +623,11 @@ class Game extends EventEmitter {
      * Resolves a card ability
      * @param {AbilityContext} context - see AbilityContext.js
      * @param {string[]} [ignoredRequirements=[]]
-     * returns {AbilityResolver}
+     * @returns {AbilityResolver}
      */
     resolveAbility(context, ignoredRequirements = []) {
-        let resolver = null;  // new AbilityResolver(this, context, false, null, null, ignoredRequirements);
-        // this.queueStep(resolver);
-        throw new Error('resolveAbility: to be implemented');
+        let resolver = new AbilityResolver(this, context, false, null, null, ignoredRequirements);
+        this.queueStep(resolver);
         return resolver;
     }
 

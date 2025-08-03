@@ -1,7 +1,6 @@
 import type { ICardWithCostProperty } from './propertyMixins/Cost';
 import { WithCost } from './propertyMixins/Cost';
 import { WithStandardAbilitySetup } from './propertyMixins/StandardAbilitySetup';
-import type { ICardCanChangeControllers } from './CardInterfaces';
 import type { IDecreaseCostAbilityProps, IPlayableCardNoCost } from './baseClasses/PlayableCard';
 import { PlayableCard, type IPlayableCard } from './baseClasses/PlayableCard';
 import type { Player } from '../Player';
@@ -16,7 +15,7 @@ import type { IActionAbilityProps } from '../../Interfaces';
 const ActionCardParent = WithCost(WithStandardAbilitySetup(PlayableCard));
 
 // It was IEventCard
-export interface IActionCard extends IPlayableCardNoCost, ICardCanChangeControllers, ICardWithCostProperty {
+export interface IActionCard extends IPlayableCardNoCost, ICardWithCostProperty {
     getEventAbility(): ActionAbility;  //  It was EventAbility;
 }
 
@@ -26,7 +25,7 @@ export class ActionCard extends ActionCardParent {
 
     public constructor(owner: Player, cardData: ICardDataJson) {
         super(owner, cardData);
-        // Contract.assertEqual(this.printedType, CardType.Action);
+        // Contract.assertEqual(this.printedType, CardType.Action); TODO enable this
 
         // Contract.assertFalse(this.hasImplementationFile && !this._eventAbility, 'Event card\'s ability was not initialized');
 

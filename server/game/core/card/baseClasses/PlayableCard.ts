@@ -273,59 +273,6 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
         return keywordValueTotal > 0 ? keywordValueTotal : null;
     }
 
-
-    /**
-     * The passed player takes control of this card. If `moveTo` is provided, the card will be moved to that zone under the
-     * player's control. If not, it will move to the same zone type it currently occupies but under the new controller.
-     *
-     * For example, if the card is current in the resource zone and `moveTo` is not provided, it will move to the new
-     * controller's resource zone.
-     *
-     * If `newController` is the same as the current controller, nothing happens.
-     *
-     * @returns true if the controller was changed, false if it was the same
-     */
-    // Doesn't exist in lorcana  TO REMOVE!
-    public takeControl(newController: Player, moveTo: ZoneName = null): boolean {
-        throw new Error('PlayableCard.takeControl Not implemented');
-        // if (newController === this.controller) {
-        //     return false;
-        // }
-
-        // this.controller = newController;
-
-        // const moveDestination = moveTo || this.zone.name;
-
-        // Contract.assertTrue(
-        //     moveDestination === ZoneName.SpaceArena || moveDestination === ZoneName.GroundArena || moveDestination === ZoneName.Resource,
-        //     `Attempting to take control of card ${this.internalName} for player ${newController.name} in invalid zone: ${moveDestination}`
-        // );
-
-        // // if we're changing controller and staying in play, tell the arena to update our controller
-        // if (this.zone.name === ZoneName.GroundArena || this.zone.name === ZoneName.SpaceArena) {
-        //     // if we're staying in the same arena, no move needed
-        //     if (moveDestination === this.zoneName) {
-        //         // register this transition with the engine so it can do uniqueness check if needed
-        //         this.registerMove(this.zone.name);
-        //     } else {
-        //         this.moveTo(moveDestination);
-        //     }
-        // } else {
-        //     this.moveTo(moveDestination);
-        // }
-
-        // // update the context of all constant abilities so they are aware of the new controller
-        // for (const constantAbility of this.getConstantAbilities()) {
-        //     if (constantAbility.registeredEffects) {
-        //         for (const effect of constantAbility.registeredEffects) {
-        //             effect.refreshContext();
-        //         }
-        //     }
-        // }
-
-        // return true;
-    }
-
     /** Create constant ability props on the card that decreases its cost under the given condition */
     protected generateDecreaseCostAbilityProps(properties: IDecreaseCostAbilityProps<this>): IConstantAbilityProps {
         const { title, condition, ...otherProps } = properties;

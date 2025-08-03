@@ -408,6 +408,7 @@ export enum AbilityRestriction {
     Exert = 'exert',
     InitiateKeywords = 'initiateKeywords',
     Ready = 'ready',
+    Dry = 'dry',
     DoesNotReadyDuringReadyPhase = 'doesNotReadyDuringReadyPhase',
     ReceiveDamage = 'receiveDamage',
     MouveDamage = 'mouveDamage',

@@ -181,7 +181,7 @@ export enum PhaseName {
     Action = 'action',
     Regroup = 'regroup',
     // Ready = 'ready',
-    // Set = 'set',
+    Set = 'set',
     // Draw = 'draw',
     // Main = 'main'
 }
@@ -320,6 +320,7 @@ export enum EventName {
     OnReadyResources = 'onReadyResources',
     OnRescue = 'onRescue',
     OnRegroupPhaseReadyCards = 'onRegroupPhaseReadyCards',
+    OnSetPhaseDryCards = 'onSetPhaseDryCards',
     OnRoundEnded = 'onRoundEnded',
     OnRoundEndedCleanup = 'onRoundEndedCleanup',
     OnStatusTokenDiscarded = 'onStatusTokenDiscarded',
@@ -410,6 +411,7 @@ export enum AbilityRestriction {
     Ready = 'ready',
     Dry = 'dry',
     DoesNotReadyDuringReadyPhase = 'doesNotReadyDuringReadyPhase',
+    DoesNotReadyDuringRegroup = 'doesNotReadyDuringRegroup',
     ReceiveDamage = 'receiveDamage',
     MouveDamage = 'mouveDamage',
     TriggerAbilities = 'triggerAbilities',

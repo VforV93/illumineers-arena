@@ -29,6 +29,7 @@ const { ActionWindow } = require('./gameSteps/ActionWindow.js');
 const { RegroupPhase } = require('./gameSteps/phases/RegroupPhase');
 const { PlayZone } = require('./zone/PlayZone.js');
 const { VariableResourcePrompt } = require('./gameSteps/prompts/VariableResourcePrompt.js');
+const { SetPhase } = require('./gameSteps/phases/SetPhase.js');
 
 
 class Game extends EventEmitter {
@@ -583,10 +584,15 @@ class Game extends EventEmitter {
      */
     beginRound() {
         this.roundNumber++;
+        if (this.actionPhaseActivePlayer == null) {
         this.actionPhaseActivePlayer = this.initialFirstPlayer;
+        }
+        this.actionPhaseActivePlayer.passedActionPhase = false;
+
         this.createEventAndOpenWindow(EventName.OnBeginRound, null, {}, TriggerHandlingMode.ResolvesTriggers);
         this.queueStep(new ActionPhase(this, () => this.getNextActionNumber() /* , this.snapshotManager */)); // TODO
         this.queueStep(new RegroupPhase(this));
+        this.queueStep(new SetPhase(this));
         this.queueSimpleStep(() => this.roundEnded(), 'roundEnded');
         // Remove the recursive call that was causing infinite loop
         this.queueSimpleStep(() => this.beginRound(), 'beginRound');

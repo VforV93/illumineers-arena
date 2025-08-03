@@ -21,7 +21,7 @@ export class PlayCharacterAction extends PlayCardAction {
     public constructor(game: Game, card: Card, properties: IPlayCharacterActionProperties) {
         super(game, card, properties);
 
-        // default to true
+        // default to false
         this.entersExerted = !!properties.entersExerted;
     }
 

@@ -147,3 +147,12 @@ export const getCardTypesForFilter = (cardTypeFilter: CardTypeFilter): CardType[
             return [cardTypeFilter];
     }
 };
+
+export const asConcretePlayer = (player: Player | RelativePlayer, contextPlayer: Player): Player => {
+    if (player === RelativePlayer.Self) {
+        return contextPlayer;
+    } else if (player === RelativePlayer.Opponent) {
+        return contextPlayer.opponent;
+    }
+    return player;
+};

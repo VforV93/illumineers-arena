@@ -30,7 +30,7 @@ export interface IUnitPropertiesCardState extends IInPlayCardState {
 }
 
 export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, ICardWithPrintedStrengthProperty, ICardWithPrintedQuestValueProperty {
-    get defaultArena(): ZoneName.Play;  // TODO: remove this later!!!
+    get defaultZone(): ZoneName.Play;
     get capturedUnits(): ICharacterCard[];
     // get captureZone(): any;  // TODO: remove this later!!!
     get lastPlayerToModifyHp(): Player;
@@ -39,7 +39,7 @@ export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, IC
     getCaptor(): ICharacterCard | null;
     isAttacking(): boolean;
     isCaptured(): boolean;
-    isUpgraded(): boolean;
+    isUpgraded(): boolean;  // TODO: make this isShifted?
     hasExperience(): boolean;
     hasShield(): boolean;
     effectsPreventAttack(target: Card);
@@ -152,8 +152,8 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             throw new Error('CharacterProperties.upgrades: not implemented');
         }
 
-        public get defaultArena(): ZoneName.Play {
-            throw new Error('CharacterProperties.defaultArena: not implemented');
+        public get defaultZone(): ZoneName.Play {
+            return ZoneName.Play; // TODO: remove this later!!!
         }
 
         public get isClone(): boolean {
@@ -214,8 +214,8 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         }
 
         public override isUpgrade(): boolean {
-            // return this.state.parentCard != null;
-            throw new Error('CharacterProperties.isUpgrade: not implemented');
+            return this.state.parentCard != null;
+            // throw new Error('CharacterProperties.isUpgrade: not implemented');
         }
 
         // ****************************************** CONSTRUCTOR ******************************************
@@ -567,7 +567,9 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
             this._whileInPlayKeywordAbilities = [];
 
-            throw new Error('CharacterProperties.registerWhileInPlayKeywordAbilityEffects: not implemented');
+            // TODO: implement this after OngoingEffectLibrary!
+            // throw new Error('CharacterProperties.registerWhileInPlayKeywordAbilityEffects: not implemented');
+
             // for (const keywordInstance of this.getCoordinateAbilities()) {
             //     const gainedAbilityProps = keywordInstance.abilityProps;
 
@@ -837,7 +839,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         }
 
         protected checkDefeated(source: IDamageSource | DefeatSourceType.FrameworkEffect) {
-            throw new Error('CharacterProperties.checkDefeated: not implemented');
+            return;  // TODO: remove this
             // // if this card can't be defeated by damage (e.g. Chirrut), skip the check
             // if (this.hasOngoingEffect(EffectName.CannotBeDefeatedByDamage)) {
             //     return;

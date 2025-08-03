@@ -28,6 +28,8 @@ export class PutIntoPlaySystem<TContext extends AbilityContext = AbilityContext>
 
         if (event.entersExerted) {
             event.card.exert();
+        } else {
+            event.card.ready();
         }
 
         event.card.makeFreshInk();

@@ -26,7 +26,7 @@ const HandlerMenuMultipleSelectionPrompt = require('./gameSteps/prompts/HandlerM
 const { GameObjectBase } = require('./GameObjectBase.js');
 const Helpers = require('./utils/Helpers.js');
 const { ActionWindow } = require('./gameSteps/ActionWindow.js');
-const { RegroupPhase } = require('./gameSteps/phases/RegroupPhase.js');
+const { RegroupPhase } = require('./gameSteps/phases/RegroupPhase');
 const { PlayZone } = require('./zone/PlayZone.js');
 const { VariableResourcePrompt } = require('./gameSteps/prompts/VariableResourcePrompt.js');
 

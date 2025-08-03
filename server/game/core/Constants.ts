@@ -100,7 +100,6 @@ export enum EffectName {
     SetPower = 'setPower',
     ShowTopCard = 'showTopCard',
     SuppressEffects = 'suppressEffects',  // ??? what this is used for?
-    TakeControl = 'takeControl',
     TokenUnitsEnterPlayReady = 'tokenUnitsEnterPlayReady',
     UnlessActionCost = 'unlessActionCost',  // ??? what this is used for?
     UpgradeHpModifier = 'upgradeHpModifier',

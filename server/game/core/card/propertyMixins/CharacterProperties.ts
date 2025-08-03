@@ -423,17 +423,6 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             // }
         }
 
-        public override takeControl(newController: Player, moveTo: ZoneName = null) {  //  .SpaceArena | ZoneName.GroundArena | ZoneName.Resource
-            throw new Error('CharacterProperties.takeControl: not implemented');
-            const changedController = super.takeControl(newController, moveTo);
-
-            if (changedController && this.isInPlay() && this.canHaveActiveAttack() && this.activeAttack) {
-                this.activeAttack.unitChangedController(this);
-            }
-
-            return changedController;
-        }
-
         protected addPilotingConstantAbilityTargetingAttached(properties: Pick<IConstantAbilityProps<this>, 'title' | 'condition' | 'ongoingEffect'>) {
             this.addPilotingAbility({
                 type: AbilityType.Constant,

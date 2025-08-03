@@ -4,8 +4,7 @@ import { Phase } from './Phase';
 import { SimpleStep } from '../SimpleStep';
 import { PhaseName } from '../../Constants';
 import { PromptType } from '../PromptInterfaces';
-// import { MulliganPrompt } from '../prompts/MulliganPrompt';
-import { MulliganPrompt } from '../prompts/MulliganPrompt';
+import { SequentialMulliganStep } from '../SequentialMulliganStep';
 
 export class SetupPhase extends Phase {
     public constructor(game: Game) {
@@ -15,8 +14,7 @@ export class SetupPhase extends Phase {
         this.pipeline.initialise([
             new SimpleStep(game, () => this.chooseFirstPlayer(), 'chooseFirstPlayer'),
             new SimpleStep(game, () => this.drawStartingHands(), 'drawStartingHands'),
-            // new OldMulliganPrompt(game),
-            new MulliganPrompt(game),
+            new SequentialMulliganStep(game),
             // new InkPrompt(game, 1),
 
             // there aren't clear game rules yet for resolving events that trigger during the setup step, so we skip the event window here
@@ -29,8 +27,8 @@ export class SetupPhase extends Phase {
 
         this.game.promptWithHandlerMenu(firstPlayer, {
             promptType: PromptType.Initiative,
-            activePromptTitle: 'You won the flip. Choose the player to start with initiative:',
-            source: 'Choose Initiative Player',
+            activePromptTitle: 'You won the flip. Choose the player to start:',
+            source: 'Choose First Player',
             choices: ['Yourself', 'Opponent'],
             handlers: [
                 () => {

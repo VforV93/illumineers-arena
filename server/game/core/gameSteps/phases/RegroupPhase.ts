@@ -1,4 +1,4 @@
-import { EventName, PhaseName } from '../../Constants';
+import { AbilityRestriction, EventName, PhaseName } from '../../Constants';
 import type Game from '../../Game';
 import { Phase } from './Phase';
 import { SimpleStep } from '../SimpleStep';
@@ -35,7 +35,7 @@ export class RegroupPhase extends Phase {
         const cardsToReady: ICardWithExertProperty[] = [];
 
         for (const player of this.game.getPlayers()) {
-            cardsToReady.push(...player.getPlayCards({ condition: (card) => true /* !card.hasRestriction(AbilityRestriction.DoesNotReadyDuringRegroup) */ }));
+            cardsToReady.push(...player.getPlayCards({ condition: (card) => !card.hasRestriction(AbilityRestriction.DoesNotReadyDuringRegroup) }));  // TODO: rename this to ...DuringReadyPhase
             cardsToReady.push(...player.inkwell);
         }
 

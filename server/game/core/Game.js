@@ -585,7 +585,7 @@ class Game extends EventEmitter {
     beginRound() {
         this.roundNumber++;
         if (this.actionPhaseActivePlayer == null) {
-        this.actionPhaseActivePlayer = this.initialFirstPlayer;
+            this.actionPhaseActivePlayer = this.initialFirstPlayer;
         }
         this.actionPhaseActivePlayer.passedActionPhase = false;
 
@@ -819,19 +819,20 @@ class Game extends EventEmitter {
      */
     rotateActivePlayer() {
         Contract.assertTrue(this.currentPhase === PhaseName.Action, `rotateActivePlayer can only be called during the action phase, instead called during ${this.currentPhase}`);
-        if (!this.actionPhaseActivePlayer.opponent.passedActionPhase) {
-            this.createEventAndOpenWindow(
-                EventName.OnPassActionPhasePriority,
-                null,
-                { player: this.actionPhaseActivePlayer, actionWindow: this },
-                TriggerHandlingMode.ResolvesTriggers,
-                () => {
-                    this.actionPhaseActivePlayer = this.actionPhaseActivePlayer.opponent;
-                }
-            );
-        } else if (this.actionPhaseActivePlayer.passedActionPhase) {
-            this.actionPhaseActivePlayer = null;
-        }
+        // if (!this.actionPhaseActivePlayer.opponent.passedActionPhase) {
+        this.createEventAndOpenWindow(
+            EventName.OnPassActionPhasePriority,
+            null,
+            { player: this.actionPhaseActivePlayer, actionWindow: this },
+            TriggerHandlingMode.ResolvesTriggers,
+            () => {
+                this.actionPhaseActivePlayer = this.actionPhaseActivePlayer.opponent;
+            }
+        );
+        // }
+        // else if (this.actionPhaseActivePlayer.passedActionPhase) {
+        //     this.actionPhaseActivePlayer = null;
+        // }
 
         // by default, if the opponent has passed and the active player has not, they remain the active player and play continues
     }

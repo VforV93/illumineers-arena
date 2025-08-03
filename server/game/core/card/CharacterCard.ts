@@ -7,6 +7,9 @@ import type { IPlayableCard } from './baseClasses/PlayableCard';
 import type { ICharacterCard } from './propertyMixins/CharacterProperties';
 import { WithCharacterProperties } from './propertyMixins/CharacterProperties';
 import * as Contract from '../utils/Contract';
+import type { IPlayCardActionProperties } from '../ability/PlayCardAction';
+import { PlayCharacterAction } from '../../actions/PlayCharacterAction';
+
 
 const CharacterCardParent = WithCharacterProperties(WithStandardAbilitySetup(InPlayCard));
 
@@ -14,12 +17,18 @@ export class CharacterCardInternal extends CharacterCardParent implements IChara
     public constructor(owner: Player, cardData: ICardDataJson) {
         super(owner, cardData);
 
-        // superclasses check that we are a unit, check here that we are a non-leader unit
         Contract.assertEqual(this.printedType, CardType.Character);
     }
 
     public override isPlayable(): this is IPlayableCard {
         return true;
+    }
+
+    public override buildPlayCardAction(properties: IPlayCardActionProperties) {
+        // if (properties.playType === PlayType.Piloting) {
+        //     return new PlayUpgradeAction(this.game, this, properties);
+        // }
+        return new PlayCharacterAction(this.game, this, properties);
     }
 
 
@@ -28,25 +37,28 @@ export class CharacterCardInternal extends CharacterCardParent implements IChara
 
         switch (this.zoneName) {
             case ZoneName.Play:
-                // this.setActiveAttackEnabled(true);
-                // this.setDamageEnabled(true);
+                this.setActiveAttackEnabled(true);
+                this.setDamageEnabled(true);
                 this.setExertEnabled(true);
+                this.setFreshInkEnabled(true);
                 // this.setUpgradesEnabled(true);
                 // this.setCaptureZoneEnabled(true);
                 break;
 
             case ZoneName.Inkwell:
-                // this.setActiveAttackEnabled(false);
-                // this.setDamageEnabled(false);
+                this.setActiveAttackEnabled(false);
+                this.setDamageEnabled(false);
                 this.setExertEnabled(true);
+                this.setFreshInkEnabled(false);
                 // this.setUpgradesEnabled(false);
                 // this.setCaptureZoneEnabled(false);
                 break;
 
             default:
-                // this.setActiveAttackEnabled(false);
-                // this.setDamageEnabled(false);
+                this.setActiveAttackEnabled(false);
+                this.setDamageEnabled(false);
                 this.setExertEnabled(false);
+                this.setFreshInkEnabled(false);
                 // this.setUpgradesEnabled(false);
                 // this.setCaptureZoneEnabled(false);
                 break;

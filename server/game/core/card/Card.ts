@@ -518,8 +518,13 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     }
 
     /**
-     * Returns true if the card is a type that can legally have pre-enter play abilities.
+     * Returns true if the card is in a zone where it can legally be dried.
+     * The returned type set is equivalent to {@link CardWithExertProperty}.  TODO maybe make this CardWithExertDryProperty
      */
+    public canBeDried(): this is IPlayableCardNoCost {
+        return false;
+    }
+
     public canRegisterPreEnterPlayAbilities(): this is ICardWithPreEnterPlayAbilities {
         return false;
     }

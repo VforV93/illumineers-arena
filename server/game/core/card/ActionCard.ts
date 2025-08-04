@@ -53,6 +53,14 @@ export class ActionCard extends ActionCardParent {
         return true;
     }
 
+    public override canBeExerted(): this is IPlayableCardNoCost {
+        return false;
+    }
+
+    public override canBeDried(): this is IPlayableCardNoCost {
+        return false;
+    }
+
     /** Ability of event card when played. Will be a "blank" ability with no effect if this card is disabled by an effect. */
     public getEventAbility(): ActionAbility {  //  TODO: to rename to getActionAbility
         throw new Error('ActionCard.getEventAbility: to be implemented');

@@ -225,6 +225,11 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
         this.state.exerted = false;
     }
 
+    public dry() {
+        this.assertPropertyEnabledForZone(this.state.freshInk, 'freshInk');
+        this.state.freshInk = false;
+    }
+
     public override canBeExerted(): this is IPlayableCardNoCost {
         return true;
     }

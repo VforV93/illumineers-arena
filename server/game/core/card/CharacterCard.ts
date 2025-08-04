@@ -3,7 +3,7 @@ import type { Player } from '../Player';
 import { WithStandardAbilitySetup } from './propertyMixins/StandardAbilitySetup';
 import { CardType, ZoneName } from '../Constants';
 import { InPlayCard } from './baseClasses/InPlayCard';
-import type { IPlayableCard } from './baseClasses/PlayableCard';
+import type { IPlayableCard, IPlayableCardNoCost } from './baseClasses/PlayableCard';
 import type { ICharacterCard } from './propertyMixins/CharacterProperties';
 import { WithCharacterProperties } from './propertyMixins/CharacterProperties';
 import * as Contract from '../utils/Contract';
@@ -20,15 +20,23 @@ export class CharacterCardInternal extends CharacterCardParent implements IChara
         Contract.assertEqual(this.printedType, CardType.Character);
     }
 
-    public override isPlayable(): this is IPlayableCard {
-        return true;
-    }
-
     public override buildPlayCardAction(properties: IPlayCardActionProperties) {
         // if (properties.playType === PlayType.Piloting) {
         //     return new PlayUpgradeAction(this.game, this, properties);
         // }
         return new PlayCharacterAction(this.game, this, properties);
+    }
+
+    public override isPlayable(): this is IPlayableCard {
+        return true;
+    }
+
+    public override canBeExerted(): this is IPlayableCardNoCost {
+        return true;
+    }
+
+    public override canBeDried(): this is IPlayableCardNoCost {
+        return true;
     }
 
 

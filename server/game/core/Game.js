@@ -29,6 +29,7 @@ const { ActionWindow } = require('./gameSteps/ActionWindow.js');
 const { RegroupPhase } = require('./gameSteps/phases/RegroupPhase');
 const { PlayZone } = require('./zone/PlayZone.js');
 const { VariableResourcePrompt } = require('./gameSteps/prompts/VariableResourcePrompt.js');
+const { SetPhase } = require('./gameSteps/phases/SetPhase.js');
 
 
 class Game extends EventEmitter {
@@ -583,10 +584,15 @@ class Game extends EventEmitter {
      */
     beginRound() {
         this.roundNumber++;
-        this.actionPhaseActivePlayer = this.initialFirstPlayer;
+        if (this.actionPhaseActivePlayer == null) {
+            this.actionPhaseActivePlayer = this.initialFirstPlayer;
+        }
+        this.actionPhaseActivePlayer.passedActionPhase = false;
+
         this.createEventAndOpenWindow(EventName.OnBeginRound, null, {}, TriggerHandlingMode.ResolvesTriggers);
         this.queueStep(new ActionPhase(this, () => this.getNextActionNumber() /* , this.snapshotManager */)); // TODO
         this.queueStep(new RegroupPhase(this));
+        this.queueStep(new SetPhase(this));
         this.queueSimpleStep(() => this.roundEnded(), 'roundEnded');
         // Remove the recursive call that was causing infinite loop
         this.queueSimpleStep(() => this.beginRound(), 'beginRound');
@@ -813,19 +819,20 @@ class Game extends EventEmitter {
      */
     rotateActivePlayer() {
         Contract.assertTrue(this.currentPhase === PhaseName.Action, `rotateActivePlayer can only be called during the action phase, instead called during ${this.currentPhase}`);
-        if (!this.actionPhaseActivePlayer.opponent.passedActionPhase) {
-            this.createEventAndOpenWindow(
-                EventName.OnPassActionPhasePriority,
-                null,
-                { player: this.actionPhaseActivePlayer, actionWindow: this },
-                TriggerHandlingMode.ResolvesTriggers,
-                () => {
-                    this.actionPhaseActivePlayer = this.actionPhaseActivePlayer.opponent;
-                }
-            );
-        } else if (this.actionPhaseActivePlayer.passedActionPhase) {
-            this.actionPhaseActivePlayer = null;
-        }
+        // if (!this.actionPhaseActivePlayer.opponent.passedActionPhase) {
+        this.createEventAndOpenWindow(
+            EventName.OnPassActionPhasePriority,
+            null,
+            { player: this.actionPhaseActivePlayer, actionWindow: this },
+            TriggerHandlingMode.ResolvesTriggers,
+            () => {
+                this.actionPhaseActivePlayer = this.actionPhaseActivePlayer.opponent;
+            }
+        );
+        // }
+        // else if (this.actionPhaseActivePlayer.passedActionPhase) {
+        //     this.actionPhaseActivePlayer = null;
+        // }
 
         // by default, if the opponent has passed and the active player has not, they remain the active player and play continues
     }

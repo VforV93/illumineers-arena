@@ -1,4 +1,4 @@
-import { EventName, PhaseName } from '../../Constants';
+import { AbilityRestriction, EventName, PhaseName } from '../../Constants';
 import type Game from '../../Game';
 import { Phase } from './Phase';
 import { SimpleStep } from '../SimpleStep';
@@ -21,23 +21,22 @@ export class RegroupPhase extends Phase {
     }
 
     private drawOne() {
-        for (const player of this.game.getPlayers()) {
-            // create a single event for drawing cards step
-            new DrawSystem({ amount: 1 }).resolve(
-                player,
-                this.game.getFrameworkContext(),
-                TriggerHandlingMode.ResolvesTriggers
-            );
-        }
+        const player = this.game.actionPhaseActivePlayer;
+
+        // create a single event for drawing cards step
+        new DrawSystem({ amount: 1 }).resolve(
+            player,
+            this.game.getFrameworkContext(),
+            TriggerHandlingMode.ResolvesTriggers
+        );
     }
 
     private readyAllCards() {
         const cardsToReady: ICardWithExertProperty[] = [];
 
-        for (const player of this.game.getPlayers()) {
-            cardsToReady.push(...player.getPlayCards({ condition: (card) => true /* !card.hasRestriction(AbilityRestriction.DoesNotReadyDuringRegroup) */ }));
-            cardsToReady.push(...player.inkwell);
-        }
+        const player = this.game.actionPhaseActivePlayer;
+        cardsToReady.push(...player.getPlayCards({ condition: (card) => !card.hasRestriction(AbilityRestriction.DoesNotReadyDuringRegroup) }));  // TODO: rename this to ...DuringReadyPhase
+        cardsToReady.push(...player.inkwell);
 
         // create a single event for the ready cards step as well as individual events for readying each card
         const events = [new GameEvent(EventName.OnRegroupPhaseReadyCards, this.game.getFrameworkContext(), {})];

@@ -1,4 +1,4 @@
-import { EffectName, PhaseName } from '../../Constants';
+import { PhaseName } from '../../Constants';
 import type Game from '../../Game';
 import { Phase } from './Phase';
 import { SimpleStep } from '../SimpleStep';
@@ -59,18 +59,21 @@ export class ActionPhase extends Phase {
     }
 
     private rotateActiveQueueNextAction() {
+        const currentActivePlayerPaased = this.game.actionPhaseActivePlayer?.passedActionPhase;
         // breaks the action loop if both players have passed
         this.game.queueSimpleStep(() => {
-            const activePlayer = this.game.getActivePlayer();
-            if (activePlayer && activePlayer.hasOngoingEffect(EffectName.AdditionalAction)) {
-                activePlayer.removeOngoingEffects(EffectName.AdditionalAction);
-            } else {
+            // const activePlayer = this.game.getActivePlayer();
+            // if (activePlayer && activePlayer.hasOngoingEffect(EffectName.AdditionalAction)) {
+            //     activePlayer.removeOngoingEffects(EffectName.AdditionalAction);
+            // } else {
+            if (currentActivePlayerPaased) {
                 this.game.rotateActivePlayer();
             }
+            // }
         }, 'rotateActivePlayer');
 
         this.game.queueSimpleStep(() => {
-            if (this.game.actionPhaseActivePlayer !== null) {
+            if (!currentActivePlayerPaased) {  //  !== null
                 this.game.queueSimpleStep(() => this.queueNextAction(), 'queueNextAction');
             }
         }, 'check active player queue next action');

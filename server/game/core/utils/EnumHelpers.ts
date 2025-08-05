@@ -129,6 +129,15 @@ export const isAction = (cardType: CardTypeFilter) => {
     }
 };
 
+export const isCharacter = (cardType: CardTypeFilter) => {
+    switch (cardType) {
+        case CardType.Character:
+            return true;
+        default:
+            return false;
+    }
+};
+
 export const asRelativePlayer = (player: Player, otherPlayer: Player): RelativePlayer => {
     return player === otherPlayer ? RelativePlayer.Self : RelativePlayer.Opponent;
 };

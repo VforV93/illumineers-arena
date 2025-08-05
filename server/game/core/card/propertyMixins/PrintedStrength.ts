@@ -10,7 +10,7 @@ export interface ICardWithPrintedStrengthProperty extends Card {
 }
 
 /** Mixin function that adds the `printedPower` property to a base class. */
-export function WithPrintedPower<TBaseClass extends CardConstructor<TState>, TState extends ICardState>(BaseClass: TBaseClass) {
+export function WithPrintedStrength<TBaseClass extends CardConstructor<TState>, TState extends ICardState>(BaseClass: TBaseClass) {
     return class WithPrintedPower extends (BaseClass as TBaseClass & CardConstructor<TState>) {
         public readonly printedPower: number;
 

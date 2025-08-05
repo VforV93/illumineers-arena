@@ -44,11 +44,6 @@ export class ActionCard extends ActionCardParent {
         return null;
     }
 
-    //  TODO: can be ommited?
-    // public override canChangeController(): this is ICardCanChangeControllers {
-    //     return true;
-    // }
-
     public override isPlayable(): this is IPlayableCard {
         return true;
     }

@@ -8,7 +8,7 @@ import type { IInPlayCard, IInPlayCardState, InPlayCardConstructor } from '../ba
 import type { Card } from '../Card';
 import { InitializeCardStateOption } from '../Card';
 import { WithDamage, type ICardWithDamageProperty } from './Damage';
-import { WithPrintedPower, type ICardWithPrintedStrengthProperty } from './PrintedStrength';
+import { WithPrintedStrength, type ICardWithPrintedStrengthProperty } from './PrintedStrength';
 import * as Contract from '../../utils/Contract';
 import type { IAbilityPropsWithType, IConstantAbilityProps, ITriggeredAbilityBaseProps, ITriggeredAbilityProps, WhenTypeOrStandard, Zone } from '../../../Interfaces';
 import type { ActionAbility } from '../../ability/ActionAbility';
@@ -22,7 +22,7 @@ import * as EnumHelpers from '../../utils/EnumHelpers';
 import type { OngoingCardEffect } from '../../ongoingEffect/OngoingCardEffect';
 import { WithPrintedQuestValue, type ICardWithPrintedQuestValueProperty } from './PrintedQuestValue';
 
-export interface IUnitPropertiesCardState extends IInPlayCardState {
+export interface ICharacterPropertiesCardState extends IInPlayCardState {
     // defaultArenaInternal: Arena;
     // captureZone: GameObjectRef<CaptureZone> | null;
     lastPlayerToModifyHp?: GameObjectRef<Player>;
@@ -58,23 +58,23 @@ export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, IC
     canAttachPilot(pilot: ICharacterCard): boolean;
     attachUpgrade(upgrade);
     getNumericKeywordTotal(keywordName: KeywordName.Challenger | KeywordName.Resist | KeywordName.Singer): number | null;
-    getMaxUnitAttackLimit(): number;
+    getMaxCharacterAttackLimit(): number;
 }
 
 
 /**
- * Mixin function that adds the standard properties for a unit (leader or non-leader) to a base class.
+ * Mixin function that adds the standard properties for a character to a base class.
  * Specifically it gains:
- * - hp, damage, and power (from the corresponding mixins {@link WithPrintedHp}, {@link WithDamage}, and {@link WithPrintedPower})
- * - the ability for hp and power to be modified by effects
+ * - Willpower, damage, and strength (from the corresponding mixins {@link WithPrintedWillpower}, {@link WithDamage}, and {@link WithPrintedStrength})
+ * - the ability for willpower and strength to be modified by effects
  * - the {@link InitiateAttackAction} ability so that the card can attack
  * - the ability to have attached upgrades
  */
 export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor<TState>, TState extends IInPlayCardState>(BaseClass: TBaseClass) {
     // create a "base" class that has the damage, hp, and power properties from other mixins
-    const StatsAndDamageClass = WithDamage(WithPrintedPower(WithPrintedQuestValue(BaseClass)));
+    const StatsAndDamageClass = WithDamage(WithPrintedStrength(WithPrintedQuestValue(BaseClass)));
 
-    return class AsCharacter extends (StatsAndDamageClass as typeof StatsAndDamageClass & InPlayCardConstructor<TState & IUnitPropertiesCardState>) implements ICharacterCard {
+    return class AsCharacter extends (StatsAndDamageClass as typeof StatsAndDamageClass & InPlayCardConstructor<TState & ICharacterPropertiesCardState>) implements ICharacterCard {
         public static registerRulesListeners(game: Game) {
             // register listeners for when-played keyword abilities (see comment in EventWindow.ts for explanation of 'postResolve')
             game.on(EventName.OnCharactersEntersPlay + ':postResolve', (event) => {
@@ -1008,7 +1008,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             this.setCaptureZoneEnabled(false);
         }
 
-        public getMaxUnitAttackLimit(): number {
+        public getMaxCharacterAttackLimit(): number {
             let attackLimit = 1;
             if (this.hasOngoingEffect(EffectName.CanAttackMultipleUnitsSimultaneously)) {
                 for (const ongoingEffect of this.getOngoingEffectValues(EffectName.CanAttackMultipleUnitsSimultaneously)) {
@@ -1031,8 +1031,8 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                     hp: this.getWillpower(),
                     // sentinel: hasSentinel,
                     // hidden: isHidden,
-                    isAttacker: this.isInPlay() && this.isUnit() && (this.isAttacking() || this.controller.getAttackerHighlightingState(this)),
-                    isDefender: this.isInPlay() && this.isUnit() && this.isDefending(),
+                    isAttacker: this.isInPlay() && this.isCharacter() && (this.isAttacking() || this.controller.getAttackerHighlightingState(this)),
+                    isDefender: this.isInPlay() && this.isCharacter() && this.isDefending(),
                 };
             }
 

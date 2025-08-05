@@ -9,10 +9,11 @@ import type { IAttackableCard } from '../core/card/CardInterfaces';
 // import { DamageSystem } from '../gameSystems/DamageSystem';
 // import { MoveCardSystem } from '../gameSystems/MoveCardSystem';
 // import { SelectCardSystem, type ISelectCardProperties } from '../gameSystems/SelectCardSystem';
-// import { ExhaustSystem } from '../gameSystems/ExhaustSystem';
+import { ExertSystem } from '../gameSystems/ExertSystem';
 // import { UseTheForceSystem } from '../gameSystems/UseTheForceSystem';
 import type { DistributiveOmit } from '../core/utils/Helpers';
 import { AbilityInkCost } from './AbilityInkCost';
+import { GameSystemCost } from '../core/cost/GameSystemCost';
 
 type SelectCostProperties<TContext extends AbilityContext = AbilityContext> = DistributiveOmit<any, 'immediateEffect'>;  // ISelectCardProperties<TContext>
 
@@ -43,8 +44,7 @@ export function abilityActivationResourceCost<TContext extends AbilityContext = 
  * Cost that will exhaust the card that initiated the ability.
  */
 export function exhaustSelf<TContext extends AbilityContext = AbilityContext>(): ICost<TContext> {
-    // return new GameSystemCost<TContext>(new ExhaustSystem<TContext>({ isCost: true }));
-    throw new Error('CostLibrary.exhaustSelf is not implemented');
+    return new GameSystemCost<TContext>(new ExertSystem<TContext>({ isCost: true }));
 }
 
 /**

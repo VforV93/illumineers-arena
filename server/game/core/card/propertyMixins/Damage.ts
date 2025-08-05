@@ -4,13 +4,14 @@ import type { Player } from '../../Player';
 import * as Contract from '../../utils/Contract';
 import type { Card, CardConstructor, ICardState } from '../Card';
 import { WithPrintedWillpower, type ICardWithPrintedWillpowerProperty } from './PrintedWillpower';
+import type { Attack } from '../../attack/Attack';
 
 
 export interface ICardWithDamageProperty extends ICardWithPrintedWillpowerProperty {
-    setActiveAttack(attack: any);  //  : Attack  TODO
+    setActiveAttack(attack: Attack);
     unsetActiveAttack();
     isDefending(): boolean;
-    get activeAttack(): any;  //  : Attack  TODO
+    get activeAttack(): Attack;
     get damage(): number;
     get remainingHp(): number;
     addDamage(amount: number, source: IDamageSource): number;
@@ -34,14 +35,14 @@ export function WithDamage<TBaseClass extends CardConstructor<TState>, TState ex
 
     return class WithDamage extends (WillpowerClass as typeof WillpowerClass & CardConstructor<TState & IWithDamageState>) implements ICardWithDamageProperty {
         // STATE TODO: How do we handle full objects? This would need to be saved as a activeAttackRef (likely it's UUID)
-        private _activeAttack?: any = null;  //  : Attack  TODO
+        private _activeAttack?: Attack = null;
 
         protected override setupDefaultState() {
             super.setupDefaultState();
             this.state.attackEnabled = false;
         }
 
-        public setActiveAttack(attack: any) {  //  : Attack  TODO
+        public setActiveAttack(attack: Attack) {
             Contract.assertNotNullLike(attack);
             this.assertPropertyEnabledForZoneBoolean(this.state.attackEnabled, 'activeAttack');
             this._activeAttack = attack;

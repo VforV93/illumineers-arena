@@ -20,7 +20,10 @@ import StatsModifierWrapper from '../../ongoingEffect/effectImpl/StatsModifierWr
 import type { AbilityContext } from '../../ability/AbilityContext';
 import * as EnumHelpers from '../../utils/EnumHelpers';
 import type { OngoingCardEffect } from '../../ongoingEffect/OngoingCardEffect';
-import { WithPrintedQuestValue, type ICardWithPrintedQuestValueProperty } from './PrintedQuestValue';
+import type { ICardWithPrintedQuestValueProperty } from './PrintedQuestValue';
+import { WithPrintedQuestValue } from './PrintedQuestValue';
+import { InitiateAttackAction } from '../../../actions/InitiateAttackAction';
+import { FrameworkDefeatCardSystem } from '../../../gameSystems/FrameworkDefeatCardSystem';
 
 export interface ICharacterPropertiesCardState extends IInPlayCardState {
     // defaultArenaInternal: Arena;
@@ -339,15 +342,14 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
         // ***************************************** ABILITY HELPERS *****************************************
         public override getActions(): PlayerOrCardAbility[] {
-            // throw new Error('CharacterProperties.getEffects: not implemented');
+            const actions = super.getActions().concat(new InitiateAttackAction(this.game, this));
 
-            const actions = super.getActions();// .concat(new InitiateAttackAction(this.game, this));
-
-            // // If this unit must attack and an attack action is available, return just that action.
-            // // This is used by cards such as Give In to Your Anger
-            // if (this.hasOngoingEffect(EffectName.MustAttack) && exertAbilities.some((action) => action.isAttackAction() && action.meetsRequirements() === '')) {
-            //     return exertAbilities.filter((action) => action.isAttackAction());
-            // }
+            // TODO: change this!!! Reckless is different in lorcana
+            // If this unit must attack and an attack action is available, return just that action.
+            // This is used by cards such as Give In to Your Anger
+            if (this.hasOngoingEffect(EffectName.MustAttack) && actions.some((action) => action.isAttackAction() && action.meetsRequirements() === '')) {
+                return actions.filter((action) => action.isAttackAction());
+            }
 
             return actions;
         }
@@ -839,39 +841,38 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         }
 
         protected checkDefeated(source: IDamageSource | DefeatSourceType.FrameworkEffect) {
-            return;  // TODO: remove this
-            // // if this card can't be defeated by damage (e.g. Chirrut), skip the check
+            // // if this card can't be defeated by damage (e.g. Chirrut), skip the check  TODO enable this!
             // if (this.hasOngoingEffect(EffectName.CannotBeDefeatedByDamage)) {
             //     return;
             // }
 
-            // if (this.damage >= this.getWillpower() && !this.state.pendingDefeat) {
-            //     const defeatEvent = new FrameworkDefeatCardSystem({
-            //         target: this,
-            //         defeatSource: source,
-            //         defeatedByExpiringLastingEffect: this.expiredLastingEffectChangedRemainingHp,
-            //     }).generateEvent(
-            //         this.game.getFrameworkContext(typeof source === 'object' ? source.player : null)
-            //     );
+            if (this.damage >= this.getWillpower() && !this.state.pendingDefeat) {
+                const defeatEvent = new FrameworkDefeatCardSystem({
+                    target: this,
+                    defeatSource: source,
+                    defeatedByExpiringLastingEffect: this.expiredLastingEffectChangedRemainingHp,
+                }).generateEvent(
+                    this.game.getFrameworkContext(typeof source === 'object' ? source.player : null)
+                );
 
-            //     // add defeat event to window
-            //     this.game.addSubwindowEvents(defeatEvent);
+                // add defeat event to window
+                this.game.addSubwindowEvents(defeatEvent);
 
-            //     this.game.queueSimpleStep(() => {
-            //         const responsiblePlayer = (defeatEvent as any).defeatSource?.player;
-            //         if (responsiblePlayer) {
-            //             this.game.addMessage('{0}\'s {1} is defeated by {2} due to having no remaining HP', this.controller, this, responsiblePlayer);
-            //         } else {
-            //             this.game.addMessage('{0}\'s {1} is defeated due to having no remaining HP', this.controller, this);
-            //         }
-            //     }, `Log defeat message for ${this.internalName}`);
+                this.game.queueSimpleStep(() => {
+                    const responsiblePlayer = (defeatEvent as any).defeatSource?.player;
+                    if (responsiblePlayer) {
+                        this.game.addMessage('{0}\'s {1} is defeated by {2} due to having no remaining HP', this.controller, this, responsiblePlayer);
+                    } else {
+                        this.game.addMessage('{0}\'s {1} is defeated due to having no remaining HP', this.controller, this);
+                    }
+                }, `Log defeat message for ${this.internalName}`);
 
-            //     // mark that this unit has a defeat pending so that other effects targeting it will not resolve
-            //     this.state.pendingDefeat = true;
-            // }
+                // mark that this unit has a defeat pending so that other effects targeting it will not resolve
+                this.state.pendingDefeat = true;
+            }
 
-            // // Reset the flag becuase at this point we already know if the unit was defeated or not
-            // this.expiredLastingEffectChangedRemainingHp = false;
+            // Reset the flag becuase at this point we already know if the unit was defeated or not
+            this.expiredLastingEffectChangedRemainingHp = false;
         }
 
         private getModifiedStatValue(statType: StatType, floor = true, excludeModifiers: string[] = []) {

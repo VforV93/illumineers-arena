@@ -44,6 +44,16 @@ export const isPlay = (zone: ZoneFilter): zone is ZoneName.Play | WildcardZoneNa
     }
 };
 
+export const isAttackableZone = (zone: ZoneFilter) => {
+    switch (zone) {
+        case ZoneName.Play:
+        case WildcardZoneName.Location:
+            return true;
+        default:
+            return false;
+    }
+};
+
 export const isHiddenFromOpponent = (zone: ZoneFilter, zoneController: RelativePlayer) => {
     switch (zone) {
         case ZoneName.Hand:

@@ -59,6 +59,10 @@ export interface IOngoingEffectProps<TTarget> {
     isLastingEffect?: boolean;
 }
 
+export interface IStateListenerResetProperties {
+    when: WhenType;
+}
+
 export type WhenType<TSource extends Card = Card> = Partial<Record<EventName, (event: any, context?: TriggeredAbilityContext<TSource>) => boolean>>;
 
 // /** Ability types with gain contdition */ NEXT TO BE IMPLEMENTED

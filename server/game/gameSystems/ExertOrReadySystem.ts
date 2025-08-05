@@ -5,9 +5,9 @@ import * as EnumHelpers from '../core/utils/EnumHelpers';
 import { CardTargetSystem, type ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface IExhaustOrReadyProperties extends ICardTargetSystemProperties {}
+export interface IExertOrReadyProperties extends ICardTargetSystemProperties {}
 
-export abstract class ExhaustOrReadySystem<TContext extends AbilityContext = AbilityContext, TProperties extends IExhaustOrReadyProperties = IExhaustOrReadyProperties> extends CardTargetSystem<TContext, TProperties> {
+export abstract class ExertOrReadySystem<TContext extends AbilityContext = AbilityContext, TProperties extends IExertOrReadyProperties = IExertOrReadyProperties> extends CardTargetSystem<TContext, TProperties> {
     protected override readonly targetTypeFilter = [CardType.Character, CardType.Item];
 
     public override canAffectInternal(card: Card, context: TContext, additionalProperties: Partial<TProperties> = {}, mustChangeGameState = GameStateChangeRequired.None): boolean {
@@ -17,10 +17,6 @@ export abstract class ExhaustOrReadySystem<TContext extends AbilityContext = Abi
         ) {
             return false;
         }
-
-        // if ((card.isUpgrade() || card.isEvent()) && card.zoneName !== ZoneName.Inkwell) {
-        //     return false;
-        // }
 
         if (!card.canBeExerted()) {
             return false;

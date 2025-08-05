@@ -6,7 +6,7 @@ import type { IUser } from '../../Settings';
 import { StandardActionTimer } from './actionTimer/StandardActionTimer';
 import { PlayerTimeRemainingStatus, type IActionTimer } from './actionTimer/IActionTimer';
 import type { Card } from './card/Card';
-import { AlertType, EffectName, PlayType, RelativePlayer, WildcardRelativePlayer, ZoneName } from './Constants';
+import { AlertType, CardType, EffectName, PlayType, RelativePlayer, WildcardRelativePlayer, ZoneName } from './Constants';
 import { NoopActionTimer } from './actionTimer/NoopActionTimer';
 import type { AbilityContext } from './ability/AbilityContext';
 import { DeckZone } from './zone/DeckZone';
@@ -207,6 +207,11 @@ export class Player extends GameObject<IPlayerState> {
         return this.game.currentOpenPrompt.uuid === promptUuid &&
           playerActionId === this._lastActionId &&
           this.game.winner == null;
+    }
+
+
+    public hasSomeCharacterInPlay(filter: IPlayZoneCardFilterProperties = {}): boolean {
+        return this.game.playZone.hasSomeCard({ ...filter, type: CardType.Character, controller: this });
     }
 
     /**
@@ -544,12 +549,20 @@ export class Player extends GameObject<IPlayerState> {
         return this.promptState.getState();
     }
 
+    public get selectedCards() {
+        return this.promptState.selectedCards;
+    }
+
     /**
      * Sets the passed cards as selected
      * @param {Card[]} cards
      */
     public setSelectedCards(cards: Card[]) {
         this.promptState.setSelectedCards(cards);
+    }
+
+    public clearSelectedCards() {
+        this.promptState.clearSelectedCards();
     }
 
     public setPrompt(prompt) {

@@ -2,14 +2,14 @@ import type { AbilityContext } from '../core/ability/AbilityContext';
 import type { ICardWithExertProperty } from '../core/card/baseClasses/PlayableCard';
 import type { Card } from '../core/card/Card';
 import { AbilityRestriction, EventName, GameStateChangeRequired } from '../core/Constants';
-import type { IExhaustOrReadyProperties } from './ExhaustOrReadySystem';
-import { ExhaustOrReadySystem } from './ExhaustOrReadySystem';
+import type { IExertOrReadyProperties } from './ExertOrReadySystem';
+import { ExertOrReadySystem } from './ExertOrReadySystem';
 
-export interface IReadySystemProperties extends IExhaustOrReadyProperties {
+export interface IReadySystemProperties extends IExertOrReadyProperties {
     isRegroupPhaseReadyStep?: boolean;
 }
 
-export class ReadySystem<TContext extends AbilityContext = AbilityContext> extends ExhaustOrReadySystem<TContext, IReadySystemProperties> {
+export class ReadySystem<TContext extends AbilityContext = AbilityContext> extends ExertOrReadySystem<TContext, IReadySystemProperties> {
     public override readonly name = 'ready';
     public override readonly eventName = EventName.OnCardReadied;
     public override readonly costDescription = 'readying {0}';

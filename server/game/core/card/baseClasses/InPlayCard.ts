@@ -230,7 +230,7 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
      */
     public canAttach(targetCard: Card, context: AbilityContext, controller: Player = this.controller): boolean {
         this.checkIsAttachable();
-        if (!targetCard.isUnit() || (this.attachCondition && !this.attachCondition(targetCard))) {
+        if (!targetCard.isCharacter() || (this.attachCondition && !this.attachCondition(targetCard))) {
             return false;
         }
 

@@ -22,7 +22,7 @@ export enum DefeatSourceType {
     UniqueRule = 'uniqueRule'
 }
 
-export enum ExhaustSourceType {
+export enum ExertSourceType {
     Cost = 'cost',
     Ability = 'ability'
 }
@@ -53,9 +53,9 @@ export interface IDefeatedByFramework extends IDamageOrDefeatSourceBase {
     type: DefeatSourceType.FrameworkEffect;
 }
 
-export interface IExhaustSource {
+export interface IExertSource {
     player: Player;
-    type: ExhaustSourceType;
+    type: ExertSourceType;
 }
 
 // ********************************************** INTERNAL TYPES **********************************************

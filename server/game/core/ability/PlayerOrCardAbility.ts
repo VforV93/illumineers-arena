@@ -25,6 +25,7 @@ import type { CardAbilityStep } from './CardAbilityStep.js';
 import type { CardAbility } from './CardAbility.js';
 import type { EffectAbility } from './EffectAbility.js';
 import type { GameSystem } from '../gameSystem/GameSystem.js';
+import type { InitiateAttackAction } from '../../actions/InitiateAttackAction.js';
 
 export type IPlayerOrCardAbilityProps<TContext extends AbilityContext> = IAbilityPropsWithSystems<TContext> & {
     triggerHandlingMode?: TriggerHandlingMode;
@@ -191,7 +192,7 @@ export abstract class PlayerOrCardAbility {
 
         // for actions, the only requirement to be legal to activate is that something changes game state. so if there's a resolvable cost, that's enough (see SWU 6.2.C)
         // TODO: add a card with an action that has no cost (e.g. Han red or Fennec) and confirm that the action is not legal to activate when there are no targets
-        if (this.isExert()) {
+        if (this.isEffect()) {
             if (this.getCosts(context).length > 0) {
                 return '';
             }
@@ -385,7 +386,7 @@ export abstract class PlayerOrCardAbility {
     // eslint-disable-next-line @typescript-eslint/no-empty-function
     public executeHandler(context: AbilityContext) {}
 
-    public isExert() {
+    public isEffect() {
         return this.type === AbilityType.Effect;
     }
 
@@ -419,7 +420,7 @@ export abstract class PlayerOrCardAbility {
         return false;
     }
 
-    public isAttackAction(): this is any {  //  InitiateAttackAction  TODO
+    public isAttackAction(): this is InitiateAttackAction {
         return false;
     }
 
@@ -428,7 +429,7 @@ export abstract class PlayerOrCardAbility {
         return false;
     }
 
-    public isActionAbility(): this is EffectAbility {
+    public isActionAbility(): this is EffectAbility {  // TODO: rename this to isEffectAbility
         return false;
     }
 }

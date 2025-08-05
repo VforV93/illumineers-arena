@@ -13,7 +13,7 @@ import { PlayCharacterAction } from '../../actions/PlayCharacterAction';
 
 const CharacterCardParent = WithCharacterProperties(WithStandardAbilitySetup(InPlayCard));
 
-export class CharacterCardInternal extends CharacterCardParent implements ICharacterCard {  //  ICardCanChangeControllers  TODO to remove?
+export class CharacterCardInternal extends CharacterCardParent implements ICharacterCard {
     public constructor(owner: Player, cardData: ICardDataJson) {
         super(owner, cardData);
 

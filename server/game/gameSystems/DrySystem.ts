@@ -3,10 +3,10 @@ import type { ICardWithExertProperty } from '../core/card/baseClasses/PlayableCa
 import type { Card } from '../core/card/Card';
 import { AbilityRestriction, CardType, EventName, GameStateChangeRequired, ZoneName } from '../core/Constants';
 import { CardTargetSystem } from '../core/gameSystem/CardTargetSystem';
-import type { IExhaustOrReadyProperties } from './ExhaustOrReadySystem';
+import type { IExertOrReadyProperties } from './ExertOrReadySystem';
 import * as EnumHelpers from '../core/utils/EnumHelpers';
 
-export interface IDrySystemProperties extends IExhaustOrReadyProperties {
+export interface IDrySystemProperties extends IExertOrReadyProperties {
     isSetPhaseDryStep?: boolean;
 }
 

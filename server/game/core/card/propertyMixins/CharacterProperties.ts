@@ -8,7 +8,7 @@ import type { IInPlayCard, IInPlayCardState, InPlayCardConstructor } from '../ba
 import type { Card } from '../Card';
 import { InitializeCardStateOption } from '../Card';
 import { WithDamage, type ICardWithDamageProperty } from './Damage';
-import { WithPrintedPower, type ICardWithPrintedStrengthProperty } from './PrintedStrength';
+import { WithPrintedStrength, type ICardWithPrintedStrengthProperty } from './PrintedStrength';
 import * as Contract from '../../utils/Contract';
 import type { IAbilityPropsWithType, IConstantAbilityProps, ITriggeredAbilityBaseProps, ITriggeredAbilityProps, WhenTypeOrStandard, Zone } from '../../../Interfaces';
 import type { ActionAbility } from '../../ability/ActionAbility';
@@ -20,9 +20,12 @@ import StatsModifierWrapper from '../../ongoingEffect/effectImpl/StatsModifierWr
 import type { AbilityContext } from '../../ability/AbilityContext';
 import * as EnumHelpers from '../../utils/EnumHelpers';
 import type { OngoingCardEffect } from '../../ongoingEffect/OngoingCardEffect';
-import { WithPrintedQuestValue, type ICardWithPrintedQuestValueProperty } from './PrintedQuestValue';
+import type { ICardWithPrintedQuestValueProperty } from './PrintedQuestValue';
+import { WithPrintedQuestValue } from './PrintedQuestValue';
+import { InitiateAttackAction } from '../../../actions/InitiateAttackAction';
+import { FrameworkDefeatCardSystem } from '../../../gameSystems/FrameworkDefeatCardSystem';
 
-export interface IUnitPropertiesCardState extends IInPlayCardState {
+export interface ICharacterPropertiesCardState extends IInPlayCardState {
     // defaultArenaInternal: Arena;
     // captureZone: GameObjectRef<CaptureZone> | null;
     lastPlayerToModifyHp?: GameObjectRef<Player>;
@@ -58,23 +61,23 @@ export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, IC
     canAttachPilot(pilot: ICharacterCard): boolean;
     attachUpgrade(upgrade);
     getNumericKeywordTotal(keywordName: KeywordName.Challenger | KeywordName.Resist | KeywordName.Singer): number | null;
-    getMaxUnitAttackLimit(): number;
+    getMaxCharacterAttackLimit(): number;
 }
 
 
 /**
- * Mixin function that adds the standard properties for a unit (leader or non-leader) to a base class.
+ * Mixin function that adds the standard properties for a character to a base class.
  * Specifically it gains:
- * - hp, damage, and power (from the corresponding mixins {@link WithPrintedHp}, {@link WithDamage}, and {@link WithPrintedPower})
- * - the ability for hp and power to be modified by effects
+ * - Willpower, damage, and strength (from the corresponding mixins {@link WithPrintedWillpower}, {@link WithDamage}, and {@link WithPrintedStrength})
+ * - the ability for willpower and strength to be modified by effects
  * - the {@link InitiateAttackAction} ability so that the card can attack
  * - the ability to have attached upgrades
  */
 export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor<TState>, TState extends IInPlayCardState>(BaseClass: TBaseClass) {
     // create a "base" class that has the damage, hp, and power properties from other mixins
-    const StatsAndDamageClass = WithDamage(WithPrintedPower(WithPrintedQuestValue(BaseClass)));
+    const StatsAndDamageClass = WithDamage(WithPrintedStrength(WithPrintedQuestValue(BaseClass)));
 
-    return class AsCharacter extends (StatsAndDamageClass as typeof StatsAndDamageClass & InPlayCardConstructor<TState & IUnitPropertiesCardState>) implements ICharacterCard {
+    return class AsCharacter extends (StatsAndDamageClass as typeof StatsAndDamageClass & InPlayCardConstructor<TState & ICharacterPropertiesCardState>) implements ICharacterCard {
         public static registerRulesListeners(game: Game) {
             // register listeners for when-played keyword abilities (see comment in EventWindow.ts for explanation of 'postResolve')
             game.on(EventName.OnCharactersEntersPlay + ':postResolve', (event) => {
@@ -339,15 +342,14 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
         // ***************************************** ABILITY HELPERS *****************************************
         public override getActions(): PlayerOrCardAbility[] {
-            // throw new Error('CharacterProperties.getEffects: not implemented');
+            const actions = super.getActions().concat(new InitiateAttackAction(this.game, this));
 
-            const actions = super.getActions();// .concat(new InitiateAttackAction(this.game, this));
-
-            // // If this unit must attack and an attack action is available, return just that action.
-            // // This is used by cards such as Give In to Your Anger
-            // if (this.hasOngoingEffect(EffectName.MustAttack) && exertAbilities.some((action) => action.isAttackAction() && action.meetsRequirements() === '')) {
-            //     return exertAbilities.filter((action) => action.isAttackAction());
-            // }
+            // TODO: change this!!! Reckless is different in lorcana
+            // If this unit must attack and an attack action is available, return just that action.
+            // This is used by cards such as Give In to Your Anger
+            if (this.hasOngoingEffect(EffectName.MustAttack) && actions.some((action) => action.isAttackAction() && action.meetsRequirements() === '')) {
+                return actions.filter((action) => action.isAttackAction());
+            }
 
             return actions;
         }
@@ -839,39 +841,38 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         }
 
         protected checkDefeated(source: IDamageSource | DefeatSourceType.FrameworkEffect) {
-            return;  // TODO: remove this
-            // // if this card can't be defeated by damage (e.g. Chirrut), skip the check
+            // // if this card can't be defeated by damage (e.g. Chirrut), skip the check  TODO enable this!
             // if (this.hasOngoingEffect(EffectName.CannotBeDefeatedByDamage)) {
             //     return;
             // }
 
-            // if (this.damage >= this.getWillpower() && !this.state.pendingDefeat) {
-            //     const defeatEvent = new FrameworkDefeatCardSystem({
-            //         target: this,
-            //         defeatSource: source,
-            //         defeatedByExpiringLastingEffect: this.expiredLastingEffectChangedRemainingHp,
-            //     }).generateEvent(
-            //         this.game.getFrameworkContext(typeof source === 'object' ? source.player : null)
-            //     );
+            if (this.damage >= this.getWillpower() && !this.state.pendingDefeat) {
+                const defeatEvent = new FrameworkDefeatCardSystem({
+                    target: this,
+                    defeatSource: source,
+                    defeatedByExpiringLastingEffect: this.expiredLastingEffectChangedRemainingHp,
+                }).generateEvent(
+                    this.game.getFrameworkContext(typeof source === 'object' ? source.player : null)
+                );
 
-            //     // add defeat event to window
-            //     this.game.addSubwindowEvents(defeatEvent);
+                // add defeat event to window
+                this.game.addSubwindowEvents(defeatEvent);
 
-            //     this.game.queueSimpleStep(() => {
-            //         const responsiblePlayer = (defeatEvent as any).defeatSource?.player;
-            //         if (responsiblePlayer) {
-            //             this.game.addMessage('{0}\'s {1} is defeated by {2} due to having no remaining HP', this.controller, this, responsiblePlayer);
-            //         } else {
-            //             this.game.addMessage('{0}\'s {1} is defeated due to having no remaining HP', this.controller, this);
-            //         }
-            //     }, `Log defeat message for ${this.internalName}`);
+                this.game.queueSimpleStep(() => {
+                    const responsiblePlayer = (defeatEvent as any).defeatSource?.player;
+                    if (responsiblePlayer) {
+                        this.game.addMessage('{0}\'s {1} is defeated by {2} due to having no remaining HP', this.controller, this, responsiblePlayer);
+                    } else {
+                        this.game.addMessage('{0}\'s {1} is defeated due to having no remaining HP', this.controller, this);
+                    }
+                }, `Log defeat message for ${this.internalName}`);
 
-            //     // mark that this unit has a defeat pending so that other effects targeting it will not resolve
-            //     this.state.pendingDefeat = true;
-            // }
+                // mark that this unit has a defeat pending so that other effects targeting it will not resolve
+                this.state.pendingDefeat = true;
+            }
 
-            // // Reset the flag becuase at this point we already know if the unit was defeated or not
-            // this.expiredLastingEffectChangedRemainingHp = false;
+            // Reset the flag becuase at this point we already know if the unit was defeated or not
+            this.expiredLastingEffectChangedRemainingHp = false;
         }
 
         private getModifiedStatValue(statType: StatType, floor = true, excludeModifiers: string[] = []) {
@@ -1008,7 +1009,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             this.setCaptureZoneEnabled(false);
         }
 
-        public getMaxUnitAttackLimit(): number {
+        public getMaxCharacterAttackLimit(): number {
             let attackLimit = 1;
             if (this.hasOngoingEffect(EffectName.CanAttackMultipleUnitsSimultaneously)) {
                 for (const ongoingEffect of this.getOngoingEffectValues(EffectName.CanAttackMultipleUnitsSimultaneously)) {
@@ -1031,8 +1032,8 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                     hp: this.getWillpower(),
                     // sentinel: hasSentinel,
                     // hidden: isHidden,
-                    isAttacker: this.isInPlay() && this.isUnit() && (this.isAttacking() || this.controller.getAttackerHighlightingState(this)),
-                    isDefender: this.isInPlay() && this.isUnit() && this.isDefending(),
+                    isAttacker: this.isInPlay() && this.isCharacter() && (this.isAttacking() || this.controller.getAttackerHighlightingState(this)),
+                    isDefender: this.isInPlay() && this.isCharacter() && this.isDefending(),
                 };
             }
 

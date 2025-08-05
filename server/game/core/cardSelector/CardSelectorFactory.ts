@@ -8,9 +8,12 @@ import type { AbilityContext } from '../ability/AbilityContext';
 import type { BaseCardSelector } from './BaseCardSelector';
 import * as Contract from '../utils/Contract';
 import type { ICardTargetResolver } from '../../TargetInterfaces';
+import type { IBetweenVariableXYCardSelectorProperties } from './BetweenVariableXYCardSelector';
+import { BetweenVariableXYCardSelector } from './BetweenVariableXYCardSelector';
 
 export function create<TContext extends AbilityContext>(
-    properties: ISingleCardSelectorProperties<TContext> |
+    properties: IBetweenVariableXYCardSelectorProperties<TContext> |
+      ISingleCardSelectorProperties<TContext> |
       IUpToVariableXCardSelectorProperties<TContext> |
       ICardTargetResolver<TContext>
 ): BaseCardSelector<TContext> {
@@ -21,6 +24,8 @@ export function create<TContext extends AbilityContext>(
     switch (properties.mode) {
         case TargetMode.AutoSingle:
             return new SingleCardSelector(properties);
+        case TargetMode.BetweenVariable:
+            return new BetweenVariableXYCardSelector(properties);
         case TargetMode.Single:
             return new SingleCardSelector({ ...properties, mode: TargetMode.Single });
         case TargetMode.UpToVariable:

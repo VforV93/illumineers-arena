@@ -30,6 +30,7 @@ const { RegroupPhase } = require('./gameSteps/phases/RegroupPhase');
 const { PlayZone } = require('./zone/PlayZone.js');
 const { VariableResourcePrompt } = require('./gameSteps/prompts/VariableResourcePrompt.js');
 const { SetPhase } = require('./gameSteps/phases/SetPhase.js');
+const { SelectCardPrompt } = require('./gameSteps/prompts/SelectCardPrompt.js');
 
 
 class Game extends EventEmitter {
@@ -133,6 +134,7 @@ class Game extends EventEmitter {
 
         /** @type { EventWindow } */
         this.currentEventWindow = null;
+        this.currentAttack = null;
         this.currentPhase = null;
         this.currentOpenPrompt = null;
         this.buildSafeTimeoutHandler = details.buildSafeTimeout;
@@ -459,7 +461,7 @@ class Game extends EventEmitter {
     promptForSelect(player, properties) {
         Contract.assertNotNullLike(player);
 
-        this.queueStep(null);  //  new SelectCardPrompt(this, player, properties)  TODO: put this back once SelectCardPrompt is implemented
+        this.queueStep(new SelectCardPrompt(this, player, properties));
     }
 
     /**
@@ -621,7 +623,6 @@ class Game extends EventEmitter {
      */
     queueSimpleStep(handler, stepName) {
         this.pipeline.queueStep(new SimpleStep(this, handler, stepName));
-        // throw new Error('queueSimpleStep: to be implemented');
     }
 
 
@@ -694,7 +695,7 @@ class Game extends EventEmitter {
             // if the state has changed, check for:
 
             // - any defeated units
-            this.findAnyCardsInPlay((card) => card.isUnit()).forEach((card) => card.checkDefeatedByOngoingEffect());
+            this.findAnyCardsInPlay((card) => card.isCharacter()).forEach((card) => card.checkDefeatedByOngoingEffect());
         }
     }
 

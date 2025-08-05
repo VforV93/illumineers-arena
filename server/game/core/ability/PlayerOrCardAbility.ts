@@ -25,6 +25,7 @@ import type { CardAbilityStep } from './CardAbilityStep.js';
 import type { CardAbility } from './CardAbility.js';
 import type { EffectAbility } from './EffectAbility.js';
 import type { GameSystem } from '../gameSystem/GameSystem.js';
+import type { InitiateAttackAction } from '../../actions/InitiateAttackAction.js';
 
 export type IPlayerOrCardAbilityProps<TContext extends AbilityContext> = IAbilityPropsWithSystems<TContext> & {
     triggerHandlingMode?: TriggerHandlingMode;
@@ -419,7 +420,7 @@ export abstract class PlayerOrCardAbility {
         return false;
     }
 
-    public isAttackAction(): this is any {  //  InitiateAttackAction  TODO
+    public isAttackAction(): this is InitiateAttackAction {
         return false;
     }
 
@@ -428,7 +429,7 @@ export abstract class PlayerOrCardAbility {
         return false;
     }
 
-    public isActionAbility(): this is EffectAbility {
+    public isActionAbility(): this is EffectAbility {  // TODO: rename this to isEffectAbility
         return false;
     }
 }

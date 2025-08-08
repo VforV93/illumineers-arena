@@ -144,6 +144,8 @@ export abstract class GameSystem<TContext extends AbilityContext = AbilityContex
         Contract.assertTrue(card.canBeInPlay());
 
         if (card.isCharacter() && !card.isAttached()) {
+            Contract.assertTrue(card.hasQuestValue());
+
             return {
                 card,
                 title: card.title,

@@ -37,5 +37,9 @@ export function WithPrintedQuestValue<TBaseClass extends CardConstructor>(BaseCl
             }
             return this.printedQuestValue;
         }
+
+        public override hasQuestValue(): this is ICardWithPrintedQuestValueProperty {
+            return true;
+        }
     };
 }

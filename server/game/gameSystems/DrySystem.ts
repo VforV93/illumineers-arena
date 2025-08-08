@@ -1,5 +1,4 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
-import type { ICardWithExertProperty } from '../core/card/baseClasses/PlayableCard';
 import type { Card } from '../core/card/Card';
 import { AbilityRestriction, CardType, EventName, GameStateChangeRequired, ZoneName } from '../core/Constants';
 import { CardTargetSystem } from '../core/gameSystem/CardTargetSystem';
@@ -38,7 +37,7 @@ export class DrySystem<TContext extends AbilityContext = AbilityContext, TProper
 
         const { isCost } = this.generatePropertiesFromContext(context);
 
-        if ((isCost || mustChangeGameState !== GameStateChangeRequired.None) && !(card as ICardWithExertProperty).freshInk) {
+        if ((isCost || mustChangeGameState !== GameStateChangeRequired.None) && !(card.hasFreshInk() && card.isFreshInk)) {
             return false;
         }
 

@@ -53,11 +53,13 @@ export default class StatsModifierWrapper {
     public static fromPrintedValues(card: Card, overrides = false) {
         Contract.assertHasProperty(card, 'getPrintedStrength');
         Contract.assertHasProperty(card, 'getPrintedWillpower');
+        Contract.assertHasProperty(card, 'getPrintedQuestValue');
 
         const description = card.isUpgrade() ? `${card.name} bonus` : `${card.name} base`; // TODO: update the logic here
 
         let strength: number;
         let willpower: number;
+        let lore: number;
         if (card.isUpgrade()) {
             // if (card.printedUpgradeHp == null && card.printedUpgradePower == null) {
             //     hp = 0;
@@ -74,13 +76,15 @@ export default class StatsModifierWrapper {
 
             strength = 0;
             willpower = 0;
+            lore = 0;
         } else {
             strength = card.getPrintedStrength();
             willpower = card.getPrintedWillpower();
+            lore = card.getPrintedQuestValue();
         }
 
         return new this(
-            { strength, willpower },
+            { strength, willpower, lore },
             description,
             overrides,
             this.getCardType(card)

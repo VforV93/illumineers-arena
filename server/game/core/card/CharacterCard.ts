@@ -9,6 +9,7 @@ import { WithCharacterProperties } from './propertyMixins/CharacterProperties';
 import * as Contract from '../utils/Contract';
 import type { IPlayCardActionProperties } from '../ability/PlayCardAction';
 import { PlayCharacterAction } from '../../actions/PlayCharacterAction';
+import type { ICardWithPrintedQuestValueProperty } from './propertyMixins/PrintedQuestValue';
 
 
 const CharacterCardParent = WithCharacterProperties(WithStandardAbilitySetup(InPlayCard));
@@ -36,6 +37,10 @@ export class CharacterCardInternal extends CharacterCardParent implements IChara
     }
 
     public override canBeDried(): this is IPlayableCardNoCost {
+        return true;
+    }
+
+    public override hasQuestValue(): this is ICardWithPrintedQuestValueProperty {
         return true;
     }
 

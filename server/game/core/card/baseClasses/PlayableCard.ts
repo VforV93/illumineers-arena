@@ -40,9 +40,6 @@ export interface IIgnoreSpecificAspectPenaltyProps<TSource extends Card = Card> 
 export interface ICardWithExertProperty extends Card {
     get exerted(): boolean;
     set exerted(value: boolean);
-    get freshInk(): boolean;
-    set freshInk(value: boolean);
-    makeFreshInk();
     exert();
     ready();
 }
@@ -58,7 +55,6 @@ export interface IPlayableCard extends IPlayableCardNoCost, ICardWithCostPropert
 
 export interface IPlayableCardState extends ICardState {
     exerted: boolean | null;
-    freshInk: boolean | null;
 }
 
 /**
@@ -77,16 +73,6 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
     public set exerted(val: boolean) {
         this.assertPropertyEnabledForZone(this.state.exerted, 'exerted');
         this.state.exerted = val;
-    }
-
-    public get freshInk(): boolean {
-        this.assertPropertyEnabledForZone(this.state.freshInk, 'freshInk');
-        return this.state.freshInk;
-    }
-
-    public set freshInk(val: boolean) {
-        this.assertPropertyEnabledForZone(this.state.freshInk, 'freshInk');
-        this.state.freshInk = val;
     }
 
     // see Card constructor for list of expected args
@@ -215,19 +201,10 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
         this.state.exerted = true;
     }
 
-    public makeFreshInk() {
-        this.assertPropertyEnabledForZone(this.state.freshInk, 'freshInk');
-        this.state.freshInk = true;
-    }
 
     public ready() {
         this.assertPropertyEnabledForZone(this.state.exerted, 'exerted');
         this.state.exerted = false;
-    }
-
-    public dry() {
-        this.assertPropertyEnabledForZone(this.state.freshInk, 'freshInk');
-        this.state.freshInk = false;
     }
 
     public override canBeExerted(): this is IPlayableCardNoCost {
@@ -236,23 +213,18 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
 
     public override getSummary(activePlayer: Player) {
         return { ...super.getSummary(activePlayer),
-            exerted: this.state.exerted,
-            freshInk: this.state.freshInk };
+            exerted: this.state.exerted };
     }
 
     public override getCardState(): any {
         return { ...super.getCardState(),
-            exerted: this.state.exerted,
-            freshInk: this.state.freshInk };
+            exerted: this.state.exerted };
     }
 
     protected setExertEnabled(enabledStatus: boolean) {
         this.state.exerted = enabledStatus ? true : null;
     }
 
-    protected setFreshInkEnabled(enabledStatus: boolean) {
-        this.state.freshInk = enabledStatus ? true : null;
-    }
 
     /**
      * For the "numeric" keywords (e.g. Raid), finds all instances of that keyword that are active

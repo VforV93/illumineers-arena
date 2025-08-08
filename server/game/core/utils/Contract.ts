@@ -142,6 +142,13 @@ export function assertNonNegative(val: number, message?: string): asserts val is
     }
 }
 
+export function assertInteger(val: number, message?: string): asserts val is NonNullable<number> {
+    assertNotNullLikeOrNan(val);
+    if (!Number.isInteger(val)) {
+        contractCheckImpl.fail(message ?? `Expected ${val} to be an integer`);
+    }
+}
+
 export function fail(message: string): never {
     contractCheckImpl.fail(message);
 }

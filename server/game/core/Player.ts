@@ -34,6 +34,7 @@ export interface IPlayerState extends IGameObjectState {
     passedActionPhase: boolean;
     decklist: IDeckList;
     numInkableCards: number;
+    lore: number;
 }
 
 export class Player extends GameObject<IPlayerState> {
@@ -124,6 +125,7 @@ export class Player extends GameObject<IPlayerState> {
         this.socket = null;
         this.disconnected = false;
         this.left = false;
+        this.state.lore = 0;
 
         if (useTimer) {
             this.actionTimer = new StandardActionTimer(
@@ -466,6 +468,11 @@ export class Player extends GameObject<IPlayerState> {
         this.state.numInkableCards = value;
     }
 
+    public get lore() {
+        return this.state.lore;
+    }
+
+
     /**
      * Moves a card from its current zone to the resource zone
      * @param {import('./card/baseClasses/PlayableOrDeployableCard').ICardWithExertProperty} card BaseCard
@@ -506,6 +513,15 @@ export class Player extends GameObject<IPlayerState> {
 
         inks.forEach((ink) => ink.exert());  // TODO: still need to finish Exhaust -> Exert "conversion"
         return inks.length;
+    }
+
+    /**
+     * Adds the given amount of lore to the player
+     * @param amount Must be an integer
+     */
+    public addLore(amount: number): void {
+        Contract.assertInteger(amount, 'Lore amount must be an integer');
+        this.state.lore = Math.max(0, this.state.lore + amount);
     }
 
     /**
@@ -663,6 +679,7 @@ export class Player extends GameObject<IPlayerState> {
             isActionPhaseActivePlayer,
             clock: undefined,
             numCardsInDeck: this.drawDeck?.length ?? 0,
+            lore: this.lore,
         };
 
         // if (this.showDeck) {

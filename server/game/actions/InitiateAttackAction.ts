@@ -57,6 +57,9 @@ export class InitiateAttackAction extends PlayerAction {
         if (!this.targetResolvers[0].hasLegalTarget(context)) {
             return 'target';
         }
+        if (context.source.isCharacter() && context.source.hasFreshInk() && context.source.isFreshInk) {
+            return 'freshInk';
+        }
 
         return super.meetsRequirements(context, ignoredRequirements);
     }

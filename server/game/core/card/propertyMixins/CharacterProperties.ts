@@ -24,6 +24,8 @@ import type { ICardWithPrintedQuestValueProperty } from './PrintedQuestValue';
 import { WithPrintedQuestValue } from './PrintedQuestValue';
 import { InitiateAttackAction } from '../../../actions/InitiateAttackAction';
 import { FrameworkDefeatCardSystem } from '../../../gameSystems/FrameworkDefeatCardSystem';
+import type { ICardWithFreshInkProperty } from './FreshInk';
+import { WithFreshInk } from './FreshInk';
 
 export interface ICharacterPropertiesCardState extends IInPlayCardState {
     // defaultArenaInternal: Arena;
@@ -32,7 +34,7 @@ export interface ICharacterPropertiesCardState extends IInPlayCardState {
     // upgrades: GameObjectRef<IUpgradeCard>[] | null;
 }
 
-export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, ICardWithPrintedStrengthProperty, ICardWithPrintedQuestValueProperty {
+export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, ICardWithPrintedStrengthProperty, ICardWithPrintedQuestValueProperty, ICardWithFreshInkProperty {
     get defaultZone(): ZoneName.Play;
     get capturedUnits(): ICharacterCard[];
     // get captureZone(): any;  // TODO: remove this later!!!
@@ -75,7 +77,7 @@ export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, IC
  */
 export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor<TState>, TState extends IInPlayCardState>(BaseClass: TBaseClass) {
     // create a "base" class that has the damage, hp, and power properties from other mixins
-    const StatsAndDamageClass = WithDamage(WithPrintedStrength(WithPrintedQuestValue(BaseClass)));
+    const StatsAndDamageClass = WithFreshInk(WithDamage(WithPrintedStrength(WithPrintedQuestValue(BaseClass))));
 
     return class AsCharacter extends (StatsAndDamageClass as typeof StatsAndDamageClass & InPlayCardConstructor<TState & ICharacterPropertiesCardState>) implements ICharacterCard {
         public static registerRulesListeners(game: Game) {
@@ -282,6 +284,11 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             // this.state.captureZone = zone?.getRef();
             throw new Error('CharacterProperties.setCaptureZoneEnabled: not implemented');
         }
+
+        protected setFreshInkEnabled(enabledStatus: boolean) {
+            this.state.freshInk = enabledStatus ? true : null;
+        }
+
 
         protected override setDamageEnabled(enabledStatus: boolean): void {
             super.setDamageEnabled(enabledStatus);
@@ -1030,6 +1037,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                     ...super.getSummary(activePlayer),
                     power: this.getStrength(),
                     hp: this.getWillpower(),
+                    freshInk: this.state.freshInk,
                     // sentinel: hasSentinel,
                     // hidden: isHidden,
                     isAttacker: this.isInPlay() && this.isCharacter() && (this.isAttacking() || this.controller.getAttackerHighlightingState(this)),
@@ -1039,6 +1047,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
             return {
                 ...super.getSummary(activePlayer),
+                freshInk: this.state.freshInk,
                 parentCardId: null,  // this.getCaptor()?.uuid,  TODO: remove this later.
             };
         }
@@ -1047,6 +1056,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             if (this.isInPlay()) {
                 return {
                     ...super.getCardState(),
+                    freshInk: this.state.freshInk,
                     upgrades: [], // this.upgrades, TODO: remove this later!  Maybe add here a shift array?
                     capturedUnits: [] // this.capturedUnits
                 };

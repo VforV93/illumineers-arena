@@ -31,6 +31,7 @@ import type { ICardWithTriggeredAbilities } from './propertyMixins/TriggeredAbil
 import type { ICardWithPreEnterPlayAbilities } from './propertyMixins/PreEnterPlayAbilityRegistration';
 import type { IActionCard } from './ActionCard';
 import type { IPlayableCard, IPlayableCardNoCost } from './baseClasses/PlayableCard';
+import type { ICardWithFreshInkProperty } from './propertyMixins/FreshInk';
 
 // required for mixins to be based on this class
 export type CardConstructor<T extends ICardState = ICardState> = new (...args: any[]) => Card<T>;
@@ -480,6 +481,10 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     }
 
     public hasCost(): this is ICardWithCostProperty {
+        return false;
+    }
+
+    public hasFreshInk(): this is ICardWithFreshInkProperty {
         return false;
     }
 

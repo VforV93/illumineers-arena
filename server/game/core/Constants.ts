@@ -48,12 +48,17 @@ export enum PlayType {
 export enum StatType {
     Willpower = 'willpower',
     Strength = 'strength',
-    QuestValue = 'questValue'
+    QuestValue = 'lore'
 }
 
 export enum DamageType {
     Challenge = 'challenge',
     Ability = 'ability',
+}
+
+export enum GainLoreType {
+    Quest = 'quest',
+    Other = 'other',  // TODO: make this more specific?
 }
 
 export enum EffectName {
@@ -120,6 +125,7 @@ export enum EffectName {
     SetStrength = 'setStrength',
 
     CannotQuest = 'cannotQuest',
+    AdditionalQuestCost = 'additionalQuestCost',
 }
 
 export enum Duration {
@@ -345,6 +351,9 @@ export enum EventName {
     OnCharactersEntersPlay = 'onCharactersEntersPlay',
     OnItemsEntersPlay = 'onItemsEntersPlay',
     OnUseWhenBanished = 'onUseWhenBanished',
+
+    OnQuest = 'onQuest',
+    OnGainLore = 'onGainLore',
 }
 
 /**
@@ -411,6 +420,8 @@ export enum AbilityRestriction {
     InitiateKeywords = 'initiateKeywords',
     Ready = 'ready',
     Dry = 'dry',
+    Quest = 'quest',
+    GainLore = 'gainLore',
     DoesNotReadyDuringReadyPhase = 'doesNotReadyDuringReadyPhase',
     DoesNotReadyDuringRegroup = 'doesNotReadyDuringRegroup',
     ReceiveDamage = 'receiveDamage',

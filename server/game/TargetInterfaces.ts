@@ -3,6 +3,7 @@ import type { TriggeredAbilityContext } from './core/ability/TriggeredAbilityCon
 import type { Card } from './core/card/Card';
 import type { CardTypeFilter, GameStateChangeRequired, RelativePlayer, RelativePlayerFilter, TargetMode, ZoneFilter } from './core/Constants';
 import type { GameSystem } from './core/gameSystem/GameSystem';
+import type { PlayerTargetSystem } from './core/gameSystem/PlayerTargetSystem';
 
 // ********************************************** EXPORTED TYPES **********************************************
 export type ICardTargetResolver<TContext extends AbilityContext> =
@@ -68,7 +69,7 @@ export interface ITargetResolverBase<TContext extends AbilityContext> {
 export interface IPlayerTargetResolver<TContext extends AbilityContext> extends ITargetResolverBase<TContext> {
     mode: TargetMode.Player | TargetMode.MultiplePlayers;
     effectChoices?: (relativePlayer: RelativePlayer, context: TContext) => string;
-    immediateEffect?: any;  // PlayerTargetSystem<TContext> | AggregateSystem<TContext>;
+    immediateEffect?: PlayerTargetSystem<TContext>;  //  TODO:  | AggregateSystem<TContext>;
 }
 
 export type IChoicesInterface<TContext extends AbilityContext = AbilityContext> = Record<string, ((context: TContext) => boolean) | GameSystem<TContext>>;

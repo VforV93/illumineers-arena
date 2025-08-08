@@ -24,6 +24,7 @@ import type { ICardWithPrintedQuestValueProperty } from './PrintedQuestValue';
 import { WithPrintedQuestValue } from './PrintedQuestValue';
 import { InitiateAttackAction } from '../../../actions/InitiateAttackAction';
 import { FrameworkDefeatCardSystem } from '../../../gameSystems/FrameworkDefeatCardSystem';
+import { QuestAction } from '../../../actions/QuestAction';
 import type { ICardWithFreshInkProperty } from './FreshInk';
 import { WithFreshInk } from './FreshInk';
 
@@ -349,7 +350,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
         // ***************************************** ABILITY HELPERS *****************************************
         public override getActions(): PlayerOrCardAbility[] {
-            const actions = super.getActions().concat(new InitiateAttackAction(this.game, this));
+            const actions = super.getActions().concat([new InitiateAttackAction(this.game, this), new QuestAction(this.game, this, {})]);
 
             // TODO: change this!!! Reckless is different in lorcana
             // If this unit must attack and an attack action is available, return just that action.

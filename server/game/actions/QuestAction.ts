@@ -1,0 +1,133 @@
+import type { AbilityContext } from '../core/ability/AbilityContext';
+import { PlayerAction } from '../core/ability/PlayerAction';
+import type { Card } from '../core/card/Card';
+import { AbilityRestriction, EffectName, EventName, GainLoreType, PhaseName } from '../core/Constants';
+import type { CostAdjuster } from '../core/cost/CostAdjuster';
+import type { ICost } from '../core/cost/ICost';
+import { TriggerHandlingMode } from '../core/event/EventWindow';
+import { GameEvent } from '../core/event/GameEvent';
+import type Game from '../core/Game';
+import * as Contract from '../core/utils/Contract.js';
+import { GainLoreSystem } from '../gameSystems/GainLoreSystem';
+import * as Helpers from '../core/utils/Helpers';
+import type { IActionTargetResolver } from '../TargetInterfaces';
+import { exhaustSelf } from '../costs/CostLibrary';
+import * as EnumHelpers from '../core/utils/EnumHelpers';
+
+export interface IQuestActionProperties {
+    title?: string;
+    triggerHandlingMode?: TriggerHandlingMode;
+    costAdjusters?: CostAdjuster | CostAdjuster[];
+    targetResolver?: IActionTargetResolver;
+    additionalCosts?: ICost[];
+}
+
+export type QuestContext = AbilityContext;  //  & { onQuestCardSource: CharacterCard }
+
+/**
+ * Implements the action for a player to quest with a character.
+ */
+export class QuestAction extends PlayerAction {
+    public readonly costAdjusters: CostAdjuster[];
+
+    public constructor(game: Game, card: Card, properties: IQuestActionProperties) {
+        const propertiesWithDefaults = {
+            title: `Questing by ${card.title}`,
+            triggerHandlingMode: TriggerHandlingMode.ResolvesTriggers,
+            additionalCosts: [],
+            ...properties,
+            costAdjusters: Helpers.asArray(properties.costAdjusters)
+        };
+
+        super(
+            game,
+            card,
+            propertiesWithDefaults.title,
+            propertiesWithDefaults.additionalCosts.concat(exhaustSelf()),
+            propertiesWithDefaults.targetResolver,
+            propertiesWithDefaults.triggerHandlingMode
+        );
+
+        this.costAdjusters = Helpers.asArray(propertiesWithDefaults.costAdjusters);
+    }
+
+    public override executeHandler(context: QuestContext): void {
+        Contract.assertTrue(context.source.isCharacter());
+        Contract.assertTrue(context.source.hasQuestValue());
+
+        const props = {
+            type: GainLoreType.Quest,
+            controller: context.player,
+            loreAmount: context.source.getQuestValue()
+        };
+
+        const events = [
+            new GainLoreSystem(props).generateEvent(context),
+            this.generateOnQuestEvent(context)
+        ];
+
+        context.game.openEventWindow(events);
+    }
+
+    protected generateOnQuestEvent(context: QuestContext, additionalProps: any = {}) {
+        const handler = () => {
+            if (additionalProps.handler) {
+                additionalProps.handler();
+            }
+        };
+
+        return new GameEvent(EventName.OnQuest, context, {
+            player: context.player,
+            card: context.source,
+            originalZone: context.source.zoneName,
+            handler
+        });
+    }
+
+    public override meetsRequirements(context = this.createContext(), ignoredRequirements: string[] = []): string {
+        if (context.player !== context.source.controller) {
+            return 'player';
+        }
+        if (
+            !ignoredRequirements.includes('zone') &&
+            !EnumHelpers.isPlay(context.source.zoneName)
+        ) {
+            return 'zone';
+        }
+        if (
+            context.player.hasRestriction(AbilityRestriction.Quest, context) ||
+            context.source.hasRestriction(AbilityRestriction.Quest, context)
+        ) {
+            return 'restriction';
+        }
+        if (
+            !ignoredRequirements.includes('phase') &&
+            context.game.currentPhase !== PhaseName.Action
+        ) {
+            return 'phase';
+        }
+        if (
+            !ignoredRequirements.includes('cannotTrigger') &&
+            !context.source.canQuest(context)
+        ) {
+            return 'cannotTrigger';
+        }
+        if (context.source.isCharacter() && context.source.hasFreshInk() && context.source.isFreshInk) {
+            return 'freshInk';
+        }
+        return super.meetsRequirements(context, ignoredRequirements);
+    }
+
+    public override getCosts(context) {
+        const costs = super.getCosts(context);
+        if (context.player.hasOngoingEffect(EffectName.AdditionalQuestCost)) {
+            const additionalQuestCosts = context.player
+                .getOngoingEffectValues(EffectName.AdditionalQuestCost)
+                .map((effect) => effect(context))
+                // filter out any undefined or null cost
+                .filter((cost) => cost);
+            return costs.concat(additionalQuestCosts);
+        }
+        return costs;
+    }
+}

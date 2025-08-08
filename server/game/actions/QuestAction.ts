@@ -32,7 +32,7 @@ export class QuestAction extends PlayerAction {
 
     public constructor(game: Game, card: Card, properties: IQuestActionProperties) {
         const propertiesWithDefaults = {
-            title: `Questing by ${card.title}`,
+            title: 'Quest',
             triggerHandlingMode: TriggerHandlingMode.ResolvesTriggers,
             additionalCosts: [],
             ...properties,

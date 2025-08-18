@@ -1,4 +1,10 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
+import type { IFrameworkDefeatCardProperties } from './FrameworkDefeatCardSystem';
+import { FrameworkDefeatCardSystem } from './FrameworkDefeatCardSystem';
+import type IPutIntoPlayShiftProperties from './PutIntoPlayShiftSystem';
+import { PutIntoPlayShiftSystem } from './PutIntoPlayShiftSystem';
+import type { IPutIntoPlayProperties } from './PutIntoPlaySystem';
+import { PutIntoPlaySystem } from './PutIntoPlaySystem';
 import type { IReadySystemProperties } from './ReadySystem';
 import { ReadySystem } from './ReadySystem';
 
@@ -9,9 +15,20 @@ type PropsFactory<Props, TContext extends AbilityContext = AbilityContext> = Pro
 /* eslint @stylistic/lines-around-comment: off */
 
 
+export function frameworkDefeat<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IFrameworkDefeatCardProperties, TContext>) {
+    return new FrameworkDefeatCardSystem<TContext>(propertyFactory);
+}
+
 // /**
 //  * default status = ordinary
 //  */
+export function putIntoPlay<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IPutIntoPlayProperties, TContext> = {}) {
+    return new PutIntoPlaySystem<TContext>(propertyFactory);
+}
+
+export function putIntoPlayShift<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IPutIntoPlayShiftProperties, TContext> = {}) {
+    return new PutIntoPlayShiftSystem<TContext>(propertyFactory);
+}
 // export function opponentPutIntoPlay(propertyFactory: PropsFactory<OpponentPutIntoPlayProperties> = {}) {
 //     return new OpponentPutIntoPlayAction(propertyFactory, false);
 // }

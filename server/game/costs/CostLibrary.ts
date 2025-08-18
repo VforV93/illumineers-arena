@@ -14,21 +14,25 @@ import { ExertSystem } from '../gameSystems/ExertSystem';
 import type { DistributiveOmit } from '../core/utils/Helpers';
 import { AbilityInkCost } from './AbilityInkCost';
 import { GameSystemCost } from '../core/cost/GameSystemCost';
+import { RelativePlayer, ZoneName } from '../core/Constants';
+import { DiscardSpecificCardSystem } from '../gameSystems/DiscardSpecificCardSystem';
+import { MetaActionCost } from '../core/cost/MetaActionCost';
+import { SelectCardSystem } from '../gameSystems/SelectCardSystem';
+import type { CardTargetSystem } from '../core/gameSystem/CardTargetSystem';
 
 type SelectCostProperties<TContext extends AbilityContext = AbilityContext> = DistributiveOmit<any, 'immediateEffect'>;  // ISelectCardProperties<TContext>
 
 // TODO: we need to update the various cost generators to automatically inject { isCost: true } using additionalProperties so we don't have
 // to do it explicitly in each method. However, that requires doing a pass to make sure that additionalProperties is being respected everywhere.
 function getSelectCost<TContext extends AbilityContext = AbilityContext>(
-    immediateEffect: any,  //  :CardTargetSystem<TContext>,
+    immediateEffect: CardTargetSystem<TContext>,
     properties: SelectCostProperties<TContext>,
     activePromptTitle: string
 ) {
-    // return new MetaActionCost<TContext>(
-    //     new SelectCardSystem({ immediateEffect, ...properties, isCost: true }),
-    //     activePromptTitle
-    // );
-    throw new Error('CostLibrary.getSelectCost is not implemented');
+    return new MetaActionCost<TContext>(
+        new SelectCardSystem({ immediateEffect, ...properties, isCost: true }),
+        activePromptTitle
+    );
 }
 
 /**
@@ -90,8 +94,7 @@ export function useTheForce<TContext extends AbilityContext = AbilityContext>():
  * Cost that requires discard a card from hand that matches the passed condition predicate function.
  */
 export function discardCardFromOwnHand<TContext extends AbilityContext = AbilityContext>(properties: SelectCostProperties<TContext> = {}): ICost<TContext> {
-    // return getSelectCost(new DiscardSpecificCardSystem<TContext>({ isCost: true }), { ...properties, zoneFilter: ZoneName.Hand, controller: RelativePlayer.Self }, 'Choose a card to discard');
-    throw new Error('CostLibrary.discardCardFromOwnHand is not implemented');
+    return getSelectCost(new DiscardSpecificCardSystem<TContext>({ isCost: true }), { ...properties, zoneFilter: ZoneName.Hand, controller: RelativePlayer.Self }, 'Choose a card to discard');
 }
 
 /**

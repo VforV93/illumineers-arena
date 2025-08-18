@@ -25,8 +25,8 @@ export interface ILastKnownInformation {
     questValue?: number;
     type?: CardType;
     damage?: number;
-    parentCard?: ICharacterCard;  //  : IUnitCard;
-    // upgrades?: IUpgradeCard[];  TODO: maybe to remove
+    parentCard?: ICharacterCard;
+    shiftedCharacters?: ICharacterCard[];
 }
 
 
@@ -143,7 +143,7 @@ export abstract class GameSystem<TContext extends AbilityContext = AbilityContex
         }
         Contract.assertTrue(card.canBeInPlay());
 
-        if (card.isCharacter() && !card.isAttached()) {
+        if (card.isCharacter() && !card.isShifted()) {
             Contract.assertTrue(card.hasQuestValue());
 
             return {
@@ -156,7 +156,7 @@ export abstract class GameSystem<TContext extends AbilityContext = AbilityContex
                 arena: card.zoneName,
                 controller: card.controller,
                 damage: card.damage,
-                // upgrades: card.upgrades
+                shiftedCharacters: card.shiftedCharacterCards
             };
         }
 

@@ -21,6 +21,7 @@ import type { TriggeredAbilityContext } from './core/ability/TriggeredAbilityCon
 import type { GameEvent } from './core/event/GameEvent';
 import type { GameSystem } from './core/gameSystem/GameSystem';
 import type { PlayerOrCardAbility } from './core/ability/PlayerOrCardAbility';
+import type { ShiftZone } from './core/zone/Shift';
 
 // ********************************************** EXPORTED TYPES **********************************************
 
@@ -321,7 +322,8 @@ export type Zone =
   | DiscardZone
   | HandZone
   | InkwellZone
-  | PlayZone;
+  | PlayZone
+  | ShiftZone;
 
 export interface IStateListenerProperties<TState> {
     when: WhenType;

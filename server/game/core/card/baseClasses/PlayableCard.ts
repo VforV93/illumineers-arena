@@ -5,9 +5,9 @@ import type { Player } from '../../Player';
 import type { ICardState } from '../Card';
 import { Card } from '../Card';
 import * as Contract from '../../utils/Contract';
-import * as KeywordHelpers from '../../ability/KeywordHelpers';
-import type { IAlternatePlayActionProperties, IPlayCardActionProperties, IPlayCardActionPropertiesBase, PlayCardAction } from '../../ability/PlayCardAction';
-import type { InkColor, KeywordName } from '../../Constants';
+import type { IPlayCardActionProperties, IPlayCardActionPropertiesBase, PlayCardAction } from '../../ability/PlayCardAction';
+import type { InkColor } from '../../Constants';
+import { CardType, KeywordName, RelativePlayer, TargetMode } from '../../Constants';
 import { EffectName, PlayType, WildcardRelativePlayer, WildcardZoneName, ZoneName } from '../../Constants';
 import { KeywordWithNumericValue } from '../../ability/KeywordInstance';
 import type { IAbilityPropsWithSystems, IConstantAbilityProps, IOngoingEffectGenerator, NumericKeywordName } from '../../../Interfaces';
@@ -96,9 +96,9 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
 
         if (this.zoneName === ZoneName.Hand) {
             playCardActions = playCardActions.concat(this.buildPlayCardActions(PlayType.PlayFromHand, propertyOverrides));
-            // if (this.hasSomeKeyword(KeywordName.Piloting)) {  TODO remove this later!!!
-            //     playCardActions = playCardActions.concat(this.buildPlayCardActions(PlayType.Piloting, propertyOverrides));
-            // }
+            if (this.hasSomeKeyword(KeywordName.Shift)) {
+                playCardActions = playCardActions.concat(this.buildPlayCardActions(PlayType.PlayFromHandShift, propertyOverrides));
+            }
         }
 
         // TODO remove this later!!!
@@ -154,9 +154,16 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
         //     if (this.hasSomeKeyword(KeywordName.Smuggle)) {
         //         defaultPlayAction = this.buildCheapestAlternatePlayAction(propertyOverridesWithExploit, KeywordName.Smuggle, playType);
         //     }
-        // } else {
-        defaultPlayAction = this.buildPlayCardAction({ ...propertyOverrides, playType });
-        // }
+        if (playType === PlayType.PlayFromHandShift) {
+            if (this.hasSomeKeyword(KeywordName.Shift)) {
+                const shiftKeyword = this.getKeywordsWithCostValues(KeywordName.Shift)[0];  // TODO: only one Shift keyword
+                defaultPlayAction = this.buildPlayCardAction({ ...propertyOverrides, playType, cardSubtype: shiftKeyword.targetCardSubtype, alternatePlayActionInkCost: shiftKeyword.inkcost,
+                    targetMode: TargetMode.Single, // attachTargetCondition: (attachTarget: Card, context: AbilityContext) => attachTarget.type === CardType.Character,
+                    targetResolver: { mode: TargetMode.Single, cardTypeFilter: CardType.Character, controller: RelativePlayer.Self } });
+            }
+        } else {
+            defaultPlayAction = this.buildPlayCardAction({ ...propertyOverrides, playType });
+        }
 
         // if there's not a basic play action available for the requested play type, return nothing
         if (defaultPlayAction == null) {
@@ -172,22 +179,22 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
     protected buildCheapestAlternatePlayAction(propertyOverrides: IPlayCardActionOverrides = null, keyword: KeywordName, playType: PlayType) {
         Contract.assertTrue(this.hasSomeKeyword(keyword));
 
-        // find all keywords, filtering out any with additional ability costs as those will be implemented manually (e.g. First Light)
-        const keywords = this.getKeywordsWithCostValues(keyword)
-            .filter((keyword) => !keyword.additionalCosts);
+        // TODO: is this needed?
+        // // find all keywords, filtering out any with additional ability costs as those will be implemented manually (e.g. First Light)
+        // const keywords = this.getKeywordsWithCostValues(keyword)
+        //     .filter((keyword) => !keyword.additionalCosts);
 
-        const alternatePlayActions = keywords.map((keywordWithCostValue) => {
-            const alternateActionProps: IAlternatePlayActionProperties = {  // TODO: rename this to inkColors?
-                ...propertyOverrides,
-                playType: playType,
-                alternatePlayActionResourceCost: keywordWithCostValue.cost,
-                alternatePlayActionAspects: keywordWithCostValue.inkColors
-            };
+        // const alternatePlayActions = keywords.map((keywordWithCostValue) => {
+        //     const alternateActionProps: IAlternatePlayActionProperties = {  // TODO: rename this to inkColors?
+        //         ...propertyOverrides,
+        //         playType: playType,
+        //         alternatePlayActionInkCost: keywordWithCostValue.inkcost
+        //     };
 
-            return this.buildPlayCardAction(alternateActionProps);
-        });
+        //     return this.buildPlayCardAction(alternateActionProps);
+        // });
 
-        return KeywordHelpers.getCheapestPlayAction(playType, alternatePlayActions);
+        // return KeywordHelpers.getCheapestPlayAction(playType, alternatePlayActions);
     }
 
     // can't do abstract due to mixins

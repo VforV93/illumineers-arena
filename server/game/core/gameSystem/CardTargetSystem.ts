@@ -9,10 +9,9 @@ import * as EnumHelpers from '../utils/EnumHelpers';
 import * as Helpers from '../utils/Helpers';
 import * as Contract from '../utils/Contract';
 import type { GameObject } from '../GameObject';
-// import type { IUnitCard } from '../card/propertyMixins/UnitProperties';
 import type { IPlayableCardNoCost } from '../card/baseClasses/PlayableCard';
-// import type { IUpgradeCard } from '../card/CardInterfaces';
-// import { DefeatSourceType } from '../../IDamageOrDefeatSource';
+import type { ICharacterCard } from '../card/propertyMixins/CharacterProperties';
+import { DefeatSourceType } from '../../IDamageOrDefeatSource';
 
 export interface ICardTargetSystemProperties extends IGameSystemProperties {
     target?: Card | Card[];
@@ -166,9 +165,9 @@ export abstract class CardTargetSystem<TContext extends AbilityContext = Ability
     public override canAffectInternal(card: Card, context: TContext, additionalProperties: Partial<TProperties> = {}, mustChangeGameState = GameStateChangeRequired.None): boolean {
         // if a unit is pending defeat (damage >= hp but defeat not yet resolved), always return canAffect() = false unless
         // we're the system that is enacting the defeat
-        // if (card.isUnit() && card.isInPlay() && card.pendingDefeat) {
-        //     return false;
-        // }
+        if (card.isCharacter() && card.isInPlay() && card.pendingDefeat) {
+            return false;
+        }
 
         return super.canAffectInternal(card, context, additionalProperties, mustChangeGameState);
     }
@@ -199,15 +198,15 @@ export abstract class CardTargetSystem<TContext extends AbilityContext = Ability
 
             this.addLastKnownInformationToEvent(onCardLeavesPlayEvent, card);
 
-            const contingentEvents = [onCardLeavesPlayEvent];
+            let contingentEvents = [onCardLeavesPlayEvent];
 
-            // if (card.isUnit()) {
-            //     // add events to defeat any upgrades attached to this card and free any captured units. the events will
-            //     // be added as "contingent events" in the event window, so they'll resolve in the same window but after the primary event
-            //     contingentEvents = contingentEvents.concat(this.buildUnitCleanupContingentEvents(card, context, event, attachedUpgradeOverrideHandler));
-            // }
+            if (card.isCharacter()) {  // TODO: used this strategy to defeat the shifted character? -> NO! it counts as 1 defeat event
+                // add events to defeat any upgrades attached to this card and free any captured units. the events will
+                // be added as "contingent events" in the event window, so they'll resolve in the same window but after the primary event
+                contingentEvents = contingentEvents.concat(this.buildUnitCleanupContingentEvents(card, context, event, attachedUpgradeOverrideHandler));
+            }
 
-            if (card.isUpgrade()) {
+            if (card.isUpgrade()) {  // TODO: remove this????
                 contingentEvents.push(
                     new GameEvent(
                         EventName.OnUpgradeUnattached,
@@ -224,38 +223,37 @@ export abstract class CardTargetSystem<TContext extends AbilityContext = Ability
         });
     }
 
-    protected buildUnitCleanupContingentEvents(card: any, context: TContext, event: any, attachedUpgradeOverrideHandler?: AttachedUpgradeOverrideHandler): any[] { // TODO: fix any --> IUnitCard
+    protected buildUnitCleanupContingentEvents(card: ICharacterCard, context: TContext, event: any, attachedUpgradeOverrideHandler?: AttachedUpgradeOverrideHandler): any[] {
         const contingentEvents = [];
-        // contingentEvents = contingentEvents.concat(this.generateRemoveUpgradeEvents(card, context, event, attachedUpgradeOverrideHandler));
+        // contingentEvents = contingentEvents.concat(this.generateRemoveShiftecCharactersEvents(card, context, event, attachedUpgradeOverrideHandler));  Maybe to remove, I don't have to trigger defeat events for shifted cards, it counts as one
         // contingentEvents = contingentEvents.concat(this.generateRescueEvents(card, context, event));
         return contingentEvents;
     }
 
-    // private generateRemoveUpgradeEvents(card: IUnitCard, context: TContext, event: any, attachedUpgradeOverrideHandler?: AttachedUpgradeOverrideHandler): any[] {
-    //     const removeUpgradeEvents = [];
+    private generateRemoveShiftecCharactersEvents(card: ICharacterCard, context: TContext, event: any, attachedUpgradeOverrideHandler?: AttachedUpgradeOverrideHandler): any[] {
+        const removeShiftedCharactersEvents = [];
 
-    //     for (const upgrade of card.upgrades) {
-    //         let removeUpgradeEvent: GameEvent = null;
+        for (const shiftedCharacter of card.shiftedCharacterCards) {
+            let removeShiftedCharactersEvent: GameEvent = null;
 
-    //         if (attachedUpgradeOverrideHandler) {
-    //             removeUpgradeEvent = attachedUpgradeOverrideHandler(upgrade, context)?.generateEvent(context);
-    //         }
+            if (attachedUpgradeOverrideHandler) {
+                removeShiftedCharactersEvent = attachedUpgradeOverrideHandler(shiftedCharacter, context)?.generateEvent(context);
+            }
 
-    //         // if no override, the default behavior is to defeat the attachment
-    //         if (!removeUpgradeEvent) {
-    //             removeUpgradeEvent = context.game.actions
-    //                 .frameworkDefeat({ target: upgrade, defeatSource: DefeatSourceType.FrameworkEffect })
-    //                 .generateEvent(context.game.getFrameworkContext());
-    //         }
+            // if no override, the default behavior is to defeat the attachment
+            if (!removeShiftedCharactersEvent) {
+                removeShiftedCharactersEvent = context.game.actions
+                    .frameworkDefeat({ target: shiftedCharacter, defeatSource: DefeatSourceType.FrameworkEffect })
+                    .generateEvent(context.game.getFrameworkContext());
+            }
 
-    //         removeUpgradeEvent.order = event.order - 1;
+            removeShiftedCharactersEvent.order = event.order - 1;
+            removeShiftedCharactersEvent.isContingent = true;
+            removeShiftedCharactersEvents.push(removeShiftedCharactersEvent);
+        }
 
-    //         removeUpgradeEvent.isContingent = true;
-    //         removeUpgradeEvents.push(removeUpgradeEvent);
-    //     }
-
-    //     return removeUpgradeEvents;
-    // }
+        return removeShiftedCharactersEvents;
+    }
 
     // private generateRescueEvents(card: IUnitCard, context: TContext, event: any): any[] {
     //     const rescueEvents = [];
@@ -286,7 +284,7 @@ export abstract class CardTargetSystem<TContext extends AbilityContext = Ability
     protected leavesPlayEventHandler(card: IPlayableCardNoCost, destination: ZoneName, context: TContext, defaultMoveAction: () => void): void {
         // Attached upgrades should be unattached before move
         // if (card.isUpgrade()) {
-        //     Contract.assertTrue(card.isAttached(), `Attempting to unattach upgrade card ${card} due to leaving play but it is already unattached.`);
+        //     Contract.assertTrue(card.isShifted(), `Attempting to unattach upgrade card ${card} due to leaving play but it is already unattached.`);
         //     card.unattach();
         // }
 

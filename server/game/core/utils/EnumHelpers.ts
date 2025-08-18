@@ -1,6 +1,6 @@
-import type { CardTypeFilter, MoveZoneDestination } from '../Constants';
-import { CardType, DeckZoneDestination, RelativePlayer } from '../Constants';
-import { WildcardCardType, WildcardZoneName, ZoneName, type ZoneFilter } from '../Constants';
+import type { CardTypeFilter, MoveZoneDestination, Subtype } from '../Constants';
+import { CardType, DeckZoneDestination, RelativePlayer, WildcardSubtype } from '../Constants';
+import { WildcardCardType, WildcardZoneName, ZoneName, type ZoneFilter, type SubtypeFilter } from '../Constants';
 import type { Player } from '../Player';
 import * as Helpers from './Helpers';
 
@@ -117,6 +117,26 @@ export const cardTypeMatches = (cardType: CardType, cardTypeFilter: CardTypeFilt
                 return cardType === allowedCardType;
         }
     });
+};
+
+// write here a function similar to cardTypeMatches, but for SubtypeFilter
+export const subtypeMatches = (cardSubtypes: Set<Subtype>, subtypeFilter: SubtypeFilter | SubtypeFilter[]) => {
+    if (!Array.isArray(subtypeFilter)) {
+        subtypeFilter = [subtypeFilter];
+    }
+
+    const cardSubtypesArray = Array.from(cardSubtypes);
+
+    return cardSubtypesArray.some((cardSubtype) =>
+        subtypeFilter.some((allowedSubtype) => {
+            switch (allowedSubtype) {
+                case WildcardSubtype.Any:
+                    return true;
+                default:
+                    return cardSubtype === allowedSubtype;
+            }
+        })
+    );
 };
 
 

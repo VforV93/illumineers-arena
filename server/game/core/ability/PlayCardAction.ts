@@ -1,22 +1,24 @@
 // import { resourceCard } from '../../gameSystems/GameSystemLibrary';
 import type { IActionTargetResolver } from '../../TargetInterfaces';
 import type { Card } from '../card/Card';
-import type { InkColor, CardType } from '../Constants';
-import { EffectName, EventName, PhaseName, PlayType } from '../Constants';
+import type { CardType, CardTypeFilter, SubtypeFilter, TargetMode } from '../Constants';
+import { EffectName, EventName, KeywordName, PhaseName, PlayType, RelativePlayer, ZoneName } from '../Constants';
 import type { ICost } from '../cost/ICost';
 import type { AbilityContext } from './AbilityContext';
 import { PlayerAction } from './PlayerAction';
 import { TriggerHandlingMode } from '../event/EventWindow.js';
-// import type { CostAdjuster } from '../cost/CostAdjuster';
 import * as Helpers from '../utils/Helpers';
 import * as Contract from '../utils/Contract';
-// import { PlayCardResourceCost } from '../../costs/PlayCardResourceCost';
 import { GameEvent } from '../event/GameEvent';
 // import { ExploitCostAdjuster } from '../../abilities/keyword/exploit/ExploitCostAdjuster';
 import type Game from '../Game';
 import type { Player } from '../Player';
 import type { CostAdjuster } from '../cost/CostAdjuster';
 import { PlayCardInkCost } from '../../costs/PlayCardInkCost';
+import { MetaActionCost } from '../cost/MetaActionCost';
+import { SelectCardSystem } from '../../gameSystems/SelectCardSystem';
+import { DiscardSpecificCardSystem } from '../../gameSystems/DiscardSpecificCardSystem';
+import { cardTypeMatches } from '../utils/EnumHelpers';
 
 export interface IPlayCardActionPropertiesBase {
     playType: PlayType;
@@ -25,7 +27,6 @@ export interface IPlayCardActionPropertiesBase {
     costAdjusters?: CostAdjuster | CostAdjuster[];
     targetResolver?: IActionTargetResolver;
     additionalCosts?: ICost[];
-    // exploitValue?: number;
     canPlayFromAnyZone?: boolean;
     attachTargetCondition?: (attachTarget: Card, context: AbilityContext) => boolean;
 }
@@ -35,12 +36,18 @@ interface IStandardPlayActionProperties extends IPlayCardActionPropertiesBase {
 }
 
 export interface IAlternatePlayActionProperties extends IPlayCardActionPropertiesBase {
-    alternatePlayActionResourceCost: number;
-    alternatePlayActionAspects: InkColor[];
+    alternatePlayActionInkCost: number;
     appendAlternatePlayActionKeywordToTitle?: boolean;
 }
 
-export type IPlayCardActionProperties = IStandardPlayActionProperties;
+export interface IShiftPlayActionProperties extends IAlternatePlayActionProperties {
+    playType: PlayType.PlayFromHandShift;
+    cardSubtype: SubtypeFilter;
+    targetMode: TargetMode.Single;
+    discardCardTypeFilter?: CardTypeFilter;
+}
+
+export type IPlayCardActionProperties = IStandardPlayActionProperties | IShiftPlayActionProperties;
 
 export type PlayCardContext = AbilityContext & { onPlayCardSource: any };
 
@@ -77,19 +84,22 @@ export abstract class PlayCardAction extends PlayerAction {
         //     );
         // }
 
-        // let cost: number;
-        // let inkcolors: InkColor[];
-        const appendToTitle: boolean = null;
-        // if (properties.playType === PlayType.Piloting || properties.playType === PlayType.Smuggle) {   // TODO: implemented here something about Sing song card?
-        //     cost = properties.alternatePlayActionResourceCost;
-        //     inkcolors = properties.alternatePlayActionAspects;
-        //     appendToTitle = properties.appendAlternatePlayActionKeywordToTitle;
-        // } else {
-        const cost = card.cost;
-        const inkcolors = card.inkColors;
-        // }
+        let appendToTitle: boolean = null;
+        let playCost;
 
-        const playCost = new PlayCardInkCost(propertiesWithDefaults.playType, cost);
+        if (properties.playType === PlayType.PlayFromHandShift) {
+            if (properties.discardCardTypeFilter) {
+                const immediateEffect = new DiscardSpecificCardSystem({ isCost: true });
+                playCost = (
+                    new MetaActionCost(new SelectCardSystem({ immediateEffect, ...properties, cardCondition: (selCard: Card) => ((selCard !== card) && (cardTypeMatches(selCard.type, properties.discardCardTypeFilter))), zoneFilter: ZoneName.Hand, controller: RelativePlayer.Self, isCost: true }), 'Choose a card to discard for the Shift')
+                );
+            } else {
+                playCost = new PlayCardInkCost(propertiesWithDefaults.playType, properties.alternatePlayActionInkCost);
+            }
+            appendToTitle = properties.appendAlternatePlayActionKeywordToTitle;
+        } else {
+            playCost = new PlayCardInkCost(propertiesWithDefaults.playType, card.cost);
+        }
 
         super(
             game,
@@ -113,11 +123,14 @@ export abstract class PlayCardAction extends PlayerAction {
     // }
 
     private static getTitle(title: string, playType: PlayType, appendToTitle: boolean = true): string {
-        const updatedTitle = title;
+        let updatedTitle = title;
 
         switch (playType) {
             case PlayType.PlayFromHand:
             case PlayType.PlayFromOutOfPlay:
+                break;
+            case PlayType.PlayFromHandShift:
+                updatedTitle = `${title} with Shift`;
                 break;
             default:
                 Contract.fail(`Unknown play type: ${playType}`);
@@ -146,6 +159,9 @@ export abstract class PlayCardAction extends PlayerAction {
             !context.source.canPlay(context, this.playType)
         ) {
             return 'cannotTrigger';
+        }
+        if (PlayType.PlayFromHandShift === this.playType && !context.source.hasSomeKeyword(KeywordName.Shift)) {
+            return 'shiftKeyword';
         }
         // if (PlayType.Piloting === this.playType && !context.source.hasSomeKeyword(KeywordName.Piloting)) {  TODO: here something for sure about Song
         //     return 'pilotingKeyword';
@@ -233,5 +249,9 @@ export abstract class PlayCardAction extends PlayerAction {
         if (context.playType === PlayType.PlayFromHand) {
             context.game.clientUIProperties.lastPlayedCard = context.source.cardData.setId;
         }
+    }
+
+    public isShiftPlayAction(properties: IPlayCardActionProperties): properties is IShiftPlayActionProperties {
+        return properties.playType === PlayType.PlayFromHandShift;
     }
 }

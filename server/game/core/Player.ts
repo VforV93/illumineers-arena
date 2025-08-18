@@ -250,6 +250,7 @@ export class Player extends GameObject<IPlayerState> {
         /** @type {PlayableZone[]} */
         this.playableZones = [
             new PlayableZone(PlayType.PlayFromHand, this.handZone),
+            new PlayableZone(PlayType.PlayFromHandShift, this.handZone),
             //     new PlayableZone(PlayType.Piloting, this.handZone),
             //     new PlayableZone(PlayType.Smuggle, this.resourceZone),
             //     new PlayableZone(PlayType.Piloting, this.deckZone), // TODO: interaction with Ezra
@@ -375,7 +376,7 @@ export class Player extends GameObject<IPlayerState> {
                 // if (context.stage === Stage.Cost && !context.target && context.source.isUpgrade()) {
                 //     const upgrade = context.source;
                 //     return context.game.getArenaUnits()
-                //         .filter((unit) => upgrade.canAttach(unit, context, this))
+                //         .filter((unit) => upgrade.canShift(unit, context, this))
                 //         .some((unit) => adjuster.canAdjust(upgrade, context, { attachTarget: unit, ...canAdjustProps }));
                 // }
 
@@ -626,6 +627,8 @@ export class Player extends GameObject<IPlayerState> {
             //     return this.outsideTheGameZone.cards;
             case ZoneName.Play:
                 return this.game.playZone.getCards({ controller: this });
+            case ZoneName.Shift:
+                return this.game.getAllShiftedCards(this);
             default:
                 Contract.fail(`Unknown zone: ${zoneName}`);
         }
@@ -661,6 +664,7 @@ export class Player extends GameObject<IPlayerState> {
                 outsideTheGame: [], // this.getSummaryForZone(ZoneName.OutsideTheGame, activePlayer),
                 inkwell: this.getSummaryForZone(ZoneName.Inkwell, activePlayer),
                 play: this.getSummaryForZone(ZoneName.Play, activePlayer),
+                shift: this.getSummaryForZone(ZoneName.Shift, activePlayer),
                 discard: this.getSummaryForZone(ZoneName.Discard, activePlayer),
                 // we don't get the deck summary here, as it is not needed in the UI
             },

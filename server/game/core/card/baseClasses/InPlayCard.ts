@@ -46,10 +46,7 @@ export interface IInPlayCard extends IPlayableCardNoCost, ICardWithCostProperty,
     isInPlay(): boolean;
     registerPendingUniqueDefeat();
     checkUnique();
-    attachTo(newParentCard: ICharacterCard, newController?: Player);
-    isAttached(): boolean;
-    unattach(event?: any);
-    canAttach(targetCard: Card, context: AbilityContext, controller?: Player): boolean;
+    checkIsShiftable(): void;
 }
 
 /**
@@ -154,8 +151,8 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
         this.state.disableOngoingEffectsForDefeat = enabledStatus ? false : null;
     }
 
-    public checkIsAttachable(): void {
-        throw new Error(`Card ${this.internalName} may not be attached`);
+    public checkIsShiftable(): void {
+        throw new Error(`Card ${this.internalName} may not be shifted`);
     }
 
     public assertIsUpgrade(): void {
@@ -171,71 +168,10 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
         return this.printedUpgradePower;
     }
 
-    public attachTo(newParentCard: ICharacterCard, newController?: Player) {
-        throw new Error('InPlayCard.attachTo: Not implemented');
-        // this.checkIsAttachable();
-        // Contract.assertTrue(newParentCard.isCharacter());
-
-        // // this assert needed for type narrowing or else the moveTo fails
-        // Contract.assertTrue(newParentCard.zoneName === ZoneName.Play);
-
-        // if (this.state.parentCard) {
-        //     this.unattach();
-        // }
-
-        // if (newController && newController !== this.controller) {
-        //     this.takeControl(newController, newParentCard.zoneName);
-        // } else {
-        //     this.moveTo(
-        //         newParentCard.zoneName,
-        //         EnumHelpers.isPlay(this.zoneName) ? InitializeCardStateOption.DoNotInitialize : InitializeCardStateOption.Initialize
-        //     );
-        // }
-
-        // this.updateStateOnAttach();
-
-        // if (this.isUnit() && this.hasSomeSubtype(Trait.Pilot)) {
-        //     Contract.assertTrue(newParentCard.canAttachPilot(this));
-        // } else if (this.attachCondition) {
-        //     Contract.assertTrue(this.attachCondition(newParentCard));
-        // }
-
-        // newParentCard.attachUpgrade(this);
-
-        // this.parentCard = newParentCard;
-    }
-
-    protected updateStateOnAttach() {
+    protected updateStateOnShift() {
         return;
     }
 
-    public isAttached(): boolean {
-        // TODO: I think we can't check this here because we need to be able to check if this is attached in some places like the getType method
-        // Something similar to check if something was shifted on
-        // this.assertIsUpgrade();
-        return !!this.state.parentCard;
-    }
-
-    public unattach(event = null) {
-        Contract.assertNotNullLike(this.state.parentCard, 'Attempting to unattach upgrade when already unattached');
-        this.assertIsUpgrade();
-
-        this.parentCard.unattachUpgrade(this, event);
-        this.parentCard = null;
-    }
-
-    /**
-     * Checks whether the passed card meets any attachment restrictions for this card. Upgrade
-     * implementations must override this if they have specific attachment conditions.
-     */
-    public canAttach(targetCard: Card, context: AbilityContext, controller: Player = this.controller): boolean {
-        this.checkIsAttachable();
-        if (!targetCard.isCharacter() || (this.attachCondition && !this.attachCondition(targetCard))) {
-            return false;
-        }
-
-        return true;
-    }
 
     /**
      * This is required because a gainCondition call can happen after an upgrade is discarded,

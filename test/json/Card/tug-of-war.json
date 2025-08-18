@@ -1,0 +1,24 @@
+{
+  "name": "Tug-of-War",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Choose one: • Deal 1 damage to each opposing character without Evasive. • Deal 3 damage to each opposing character with Evasive.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "196"
+  },
+  "rarity": "rare",
+  "id": "196_SSK",
+  "internal_name": "tug-of-war"
+}

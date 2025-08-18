@@ -1,0 +1,27 @@
+{
+  "name": "Maid Marian",
+  "subtitle": "Lady of the Lists",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Princess"
+  ],
+  "rules_text": "IF IT PLEASES THE LADY When you play this character, chosen opposing character gets -5 until the start of your next turn.",
+  "flavor_text": "And who might you be, my knight and champion?",
+  "set_id": {
+    "set": "SSK",
+    "number": "22"
+  },
+  "rarity": "uncommon",
+  "id": "22_SSK",
+  "internal_name": "maid marian_lady of the lists"
+}

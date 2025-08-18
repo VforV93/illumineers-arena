@@ -1,0 +1,31 @@
+{
+  "name": "King Candy",
+  "subtitle": "Sweet Abomination",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "abilities": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain",
+    "King",
+    "Racer"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named King Candy.) CHANGING THE CODE When you play this character, you may draw 2 cards, then put a card from your hand on the bottom of your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "154"
+  },
+  "rarity": "uncommon",
+  "id": "154_SSK",
+  "internal_name": "king candy_sweet abomination"
+}

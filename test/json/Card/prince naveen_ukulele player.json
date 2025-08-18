@@ -1,0 +1,30 @@
+{
+  "name": "Prince Naveen",
+  "subtitle": "Ukulele Player",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "abilities": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Singer 6 (This character counts as cost 6 to sing songs.) IT'S BEAUTIFUL, NO? When you play this character, you may play a song with cost 6 or less for free.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "3"
+  },
+  "rarity": "legendary",
+  "id": "3_SSK",
+  "internal_name": "prince naveen_ukulele player"
+}

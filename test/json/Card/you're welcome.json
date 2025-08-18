@@ -1,0 +1,26 @@
+{
+  "name": "You're Welcome",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 4 or more can to sing this song for free.) Shuffle chosen character, item, or location into their player's deck. That player draws 2 cards.",
+  "flavor_text": "I make everything happen!",
+  "set_id": {
+    "set": "SSK",
+    "number": "96"
+  },
+  "rarity": "uncommon",
+  "id": "96_SSK",
+  "internal_name": "you're welcome"
+}

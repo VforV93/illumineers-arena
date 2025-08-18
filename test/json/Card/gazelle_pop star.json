@@ -1,0 +1,29 @@
+{
+  "name": "Gazelle",
+  "subtitle": "Pop Star",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "abilities": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Singer 5 (This character counts as cost 5 to sing songs.)",
+  "flavor_text": "Good evening, Lorcana! We're here tonight to celebrate what's possible when we stand together as one.",
+  "set_id": {
+    "set": "SSK",
+    "number": "11"
+  },
+  "rarity": "common",
+  "id": "11_SSK",
+  "internal_name": "gazelle_pop star"
+}

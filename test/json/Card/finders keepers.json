@@ -1,0 +1,24 @@
+{
+  "name": "Finders Keepers",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Draw 3 cards.",
+  "flavor_text": "Three wishes, comin' right up! —Iago",
+  "set_id": {
+    "set": "SSK",
+    "number": "60"
+  },
+  "rarity": "uncommon",
+  "id": "60_SSK",
+  "internal_name": "finders keepers"
+}

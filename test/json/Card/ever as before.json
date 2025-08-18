@@ -1,0 +1,26 @@
+{
+  "name": "Ever as Before",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 2 or more can to sing this song for free.) Remove up to 2 damage from any number of chosen characters.",
+  "flavor_text": "Ever just as sure As the sun will rise",
+  "set_id": {
+    "set": "SSK",
+    "number": "162"
+  },
+  "rarity": "common",
+  "id": "162_SSK",
+  "internal_name": "ever as before"
+}

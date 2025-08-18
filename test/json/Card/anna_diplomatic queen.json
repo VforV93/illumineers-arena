@@ -1,0 +1,28 @@
+{
+  "name": "Anna",
+  "subtitle": "Diplomatic Queen",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Queen"
+  ],
+  "rules_text": "ROYAL RESOLUTION When you play this character, you may pay 2 to choose one: • Each opponent chooses and discards a card. • Chosen character gets +2 this turn. • Banish chosen damaged character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "85"
+  },
+  "rarity": "legendary",
+  "id": "85_SSK",
+  "internal_name": "anna_diplomatic queen"
+}

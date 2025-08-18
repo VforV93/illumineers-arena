@@ -2244,134 +2244,2257 @@
     "ink_cost": 3
   },
   {
-    "id": "205_TFC",
-    "internal_name": "hades_king of olympus",
-    "name": "Hades",
-    "subtitle": "King of Olympus",
-    "set": "TFC",
+    "id": "1_SSK",
+    "internal_name": "koda_talkative cub",
+    "name": "Koda",
+    "subtitle": "Talkative Cub",
+    "set": "SSK",
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 8
+    "ink_cost": 2
   },
   {
-    "id": "206_TFC",
-    "internal_name": "stitch_carefree surfer",
-    "name": "Stitch",
-    "subtitle": "Carefree Surfer",
-    "set": "TFC",
+    "id": "2_SSK",
+    "internal_name": "nala_mischievous cub",
+    "name": "Nala",
+    "subtitle": "Mischievous Cub",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "3_SSK",
+    "internal_name": "prince naveen_ukulele player",
+    "name": "Prince Naveen",
+    "subtitle": "Ukulele Player",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "4_SSK",
+    "internal_name": "rutt_northern moose",
+    "name": "Rutt",
+    "subtitle": "Northern Moose",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "5_SSK",
+    "internal_name": "kenai_big brother",
+    "name": "Kenai",
+    "subtitle": "Big Brother",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "6_SSK",
+    "internal_name": "vanellope von schweetz_sugar rush champ",
+    "name": "Vanellope von Schweetz",
+    "subtitle": "Sugar Rush Champ",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "7_SSK",
+    "internal_name": "tuke_northern moose",
+    "name": "Tuke",
+    "subtitle": "Northern Moose",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "8_SSK",
+    "internal_name": "lilo_junior cake decorator",
+    "name": "Lilo",
+    "subtitle": "Junior Cake Decorator",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "9_SSK",
+    "internal_name": "vanellope von schweetz_candy mechanic",
+    "name": "Vanellope von Schweetz",
+    "subtitle": "Candy Mechanic",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "10_SSK",
+    "internal_name": "fix-it felix, jr._trusty builder",
+    "name": "Fix-It Felix, Jr.",
+    "subtitle": "Trusty Builder",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "11_SSK",
+    "internal_name": "gazelle_pop star",
+    "name": "Gazelle",
+    "subtitle": "Pop Star",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "12_SSK",
+    "internal_name": "fix-it felix, jr._niceland steward",
+    "name": "Fix-It Felix, Jr.",
+    "subtitle": "Niceland Steward",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "13_SSK",
+    "internal_name": "kristoff_reindeer keeper",
+    "name": "Kristoff",
+    "subtitle": "Reindeer Keeper",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 9
+  },
+  {
+    "id": "14_SSK",
+    "internal_name": "mirabel madrigal_family gatherer",
+    "name": "Mirabel Madrigal",
+    "subtitle": "Family Gatherer",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "15_SSK",
+    "internal_name": "minnie mouse_drum major",
+    "name": "Minnie Mouse",
+    "subtitle": "Drum Major",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "16_SSK",
+    "internal_name": "daisy duck_donald's date",
+    "name": "Daisy Duck",
+    "subtitle": "Donald's Date",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "17_SSK",
+    "internal_name": "fix-it felix, jr._delighted sightseer",
+    "name": "Fix-It Felix, Jr.",
+    "subtitle": "Delighted Sightseer",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "18_SSK",
+    "internal_name": "moana_determined explorer",
+    "name": "Moana",
+    "subtitle": "Determined Explorer",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "19_SSK",
+    "internal_name": "vanellope von schweetz_sugar rush princess",
+    "name": "Vanellope von Schweetz",
+    "subtitle": "Sugar Rush Princess",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "20_SSK",
+    "internal_name": "alan-a-dale_rockin' rooster",
+    "name": "Alan-a-Dale",
+    "subtitle": "Rockin' Rooster",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "21_SSK",
+    "internal_name": "wreck-it ralph_admiral underpants",
+    "name": "Wreck-It Ralph",
+    "subtitle": "Admiral Underpants",
+    "set": "SSK",
     "ink_colors": [
       "amber"
     ],
     "ink_cost": 7
   },
   {
-    "id": "207_TFC",
-    "internal_name": "elsa_spirit of winter",
-    "name": "Elsa",
-    "subtitle": "Spirit of Winter",
-    "set": "TFC",
+    "id": "22_SSK",
+    "internal_name": "maid marian_lady of the lists",
+    "name": "Maid Marian",
+    "subtitle": "Lady of the Lists",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "23_SSK",
+    "internal_name": "sven_reindeer steed",
+    "name": "Sven",
+    "subtitle": "Reindeer Steed",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "24_SSK",
+    "internal_name": "minnie mouse_compassionate friend",
+    "name": "Minnie Mouse",
+    "subtitle": "Compassionate Friend",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "25_SSK",
+    "internal_name": "try everything",
+    "name": "Try Everything",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "26_SSK",
+    "internal_name": "healing touch",
+    "name": "Healing Touch",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "27_SSK",
+    "internal_name": "revive",
+    "name": "Revive",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "28_SSK",
+    "internal_name": "blast from your past",
+    "name": "Blast from Your Past",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "29_SSK",
+    "internal_name": "invited to the ball",
+    "name": "Invited to the Ball",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "30_SSK",
+    "internal_name": "healing decanter",
+    "name": "Healing Decanter",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "31_SSK",
+    "internal_name": "queen's sensor core",
+    "name": "Queen's Sensor Core",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "32_SSK",
+    "internal_name": "amber chromicon",
+    "name": "Amber Chromicon",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "33_SSK",
+    "internal_name": "rapunzel's tower_secluded prison",
+    "name": "Rapunzel's Tower",
+    "subtitle": "Secluded Prison",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "34_SSK",
+    "internal_name": "pride lands_jungle oasis",
+    "name": "Pride Lands",
+    "subtitle": "Jungle Oasis",
+    "set": "SSK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "35_SSK",
+    "internal_name": "maleficent_formidable queen",
+    "name": "Maleficent",
+    "subtitle": "Formidable Queen",
+    "set": "SSK",
     "ink_colors": [
       "amethyst"
     ],
     "ink_cost": 8
   },
   {
-    "id": "208_TFC",
-    "internal_name": "mickey mouse_wayward sorcerer",
-    "name": "Mickey Mouse",
-    "subtitle": "Wayward Sorcerer",
-    "set": "TFC",
+    "id": "36_SSK",
+    "internal_name": "the nokk_mythical spirit",
+    "name": "The Nokk",
+    "subtitle": "Mythical Spirit",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "37_SSK",
+    "internal_name": "cogsworth_illuminary watchman",
+    "name": "Cogsworth",
+    "subtitle": "Illuminary Watchman",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "38_SSK",
+    "internal_name": "merlin_turtle",
+    "name": "Merlin",
+    "subtitle": "Turtle",
+    "set": "SSK",
     "ink_colors": [
       "amethyst"
     ],
     "ink_cost": 4
   },
   {
-    "id": "209_TFC",
-    "internal_name": "genie_on the job",
+    "id": "39_SSK",
+    "internal_name": "archimedes_exasperated owl",
+    "name": "Archimedes",
+    "subtitle": "Exasperated Owl",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "40_SSK",
+    "internal_name": "bruni_fire salamander",
+    "name": "Bruni",
+    "subtitle": "Fire Salamander",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "41_SSK",
+    "internal_name": "earth giant_living mountain",
+    "name": "Earth Giant",
+    "subtitle": "Living Mountain",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "42_SSK",
+    "internal_name": "gale_wind spirit",
+    "name": "Gale",
+    "subtitle": "Wind Spirit",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "43_SSK",
+    "internal_name": "white rabbit_royal herald",
+    "name": "White Rabbit",
+    "subtitle": "Royal Herald",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "44_SSK",
+    "internal_name": "madam mim_elephant",
+    "name": "Madam Mim",
+    "subtitle": "Elephant",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "45_SSK",
+    "internal_name": "luisa madrigal_entertaining muscle",
+    "name": "Luisa Madrigal",
+    "subtitle": "Entertaining Muscle",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "46_SSK",
+    "internal_name": "anna_mystical majesty",
+    "name": "Anna",
+    "subtitle": "Mystical Majesty",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "47_SSK",
+    "internal_name": "archimedes_electrified owl",
+    "name": "Archimedes",
+    "subtitle": "Electrified Owl",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "48_SSK",
+    "internal_name": "elsa_the fifth spirit",
+    "name": "Elsa",
+    "subtitle": "The Fifth Spirit",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "49_SSK",
+    "internal_name": "genie_main attraction",
     "name": "Genie",
-    "subtitle": "On the Job",
-    "set": "TFC",
+    "subtitle": "Main Attraction",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "50_SSK",
+    "internal_name": "olaf_happy passenger",
+    "name": "Olaf",
+    "subtitle": "Happy Passenger",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 9
+  },
+  {
+    "id": "51_SSK",
+    "internal_name": "maleficent_vexed partygoer",
+    "name": "Maleficent",
+    "subtitle": "Vexed Partygoer",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "52_SSK",
+    "internal_name": "monstro_whale of a whale",
+    "name": "Monstro",
+    "subtitle": "Whale of a Whale",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "53_SSK",
+    "internal_name": "magica de spell_cruel sorceress",
+    "name": "Magica De Spell",
+    "subtitle": "Cruel Sorceress",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "54_SSK",
+    "internal_name": "maleficent_vengeful sorceress",
+    "name": "Maleficent",
+    "subtitle": "Vengeful Sorceress",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "55_SSK",
+    "internal_name": "rafiki_shaman duelist",
+    "name": "Rafiki",
+    "subtitle": "Shaman Duelist",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "56_SSK",
+    "internal_name": "anna_eager acolyte",
+    "name": "Anna",
+    "subtitle": "Eager Acolyte",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "57_SSK",
+    "internal_name": "king of hearts_monarch of wonderland",
+    "name": "King of Hearts",
+    "subtitle": "Monarch of Wonderland",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "58_SSK",
+    "internal_name": "camilo madrigal_family copycat",
+    "name": "Camilo Madrigal",
+    "subtitle": "Family Copycat",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "59_SSK",
+    "internal_name": "hypnotic strength",
+    "name": "Hypnotic Strength",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "60_SSK",
+    "internal_name": "finders keepers",
+    "name": "Finders Keepers",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "61_SSK",
+    "internal_name": "we know the way",
+    "name": "We Know the Way",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "62_SSK",
+    "internal_name": "gathering knowledge and wisdom",
+    "name": "Gathering Knowledge and Wisdom",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "63_SSK",
+    "internal_name": "magical aid",
+    "name": "Magical Aid",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "64_SSK",
+    "internal_name": "retrosphere",
+    "name": "Retrosphere",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "65_SSK",
+    "internal_name": "half hexwell crown",
+    "name": "Half Hexwell Crown",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "66_SSK",
+    "internal_name": "amethyst chromicon",
+    "name": "Amethyst Chromicon",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "67_SSK",
+    "internal_name": "elsa's ice palace_place of solitude",
+    "name": "Elsa's Ice Palace",
+    "subtitle": "Place of Solitude",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "68_SSK",
+    "internal_name": "the library_a gift for belle",
+    "name": "The Library",
+    "subtitle": "A Gift for Belle",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "69_SSK",
+    "internal_name": "robin hood_timely contestant",
+    "name": "Robin Hood",
+    "subtitle": "Timely Contestant",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 9
+  },
+  {
+    "id": "70_SSK",
+    "internal_name": "shenzi_scar's accomplice",
+    "name": "Shenzi",
+    "subtitle": "Scar's Accomplice",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "71_SSK",
+    "internal_name": "little john_camp cook",
+    "name": "Little John",
+    "subtitle": "Camp Cook",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "72_SSK",
+    "internal_name": "zazu_advisor to mufasa",
+    "name": "Zazu",
+    "subtitle": "Advisor to Mufasa",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "73_SSK",
+    "internal_name": "ulf_mime",
+    "name": "Ulf",
+    "subtitle": "Mime",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "74_SSK",
+    "internal_name": "ed_laughing hyena",
+    "name": "Ed",
+    "subtitle": "Laughing Hyena",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "75_SSK",
+    "internal_name": "flora_good fairy",
+    "name": "Flora",
+    "subtitle": "Good Fairy",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "76_SSK",
+    "internal_name": "merryweather_good fairy",
+    "name": "Merryweather",
+    "subtitle": "Good Fairy",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "77_SSK",
+    "internal_name": "robin hood_archery contestant",
+    "name": "Robin Hood",
+    "subtitle": "Archery Contestant",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "78_SSK",
+    "internal_name": "fauna_good fairy",
+    "name": "Fauna",
+    "subtitle": "Good Fairy",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "79_SSK",
+    "internal_name": "iago_fake flamingo",
+    "name": "Iago",
+    "subtitle": "Fake Flamingo",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "80_SSK",
+    "internal_name": "banzai_gluttonous predator",
+    "name": "Banzai",
+    "subtitle": "Gluttonous Predator",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "81_SSK",
+    "internal_name": "ed_hysterical partygoer",
+    "name": "Ed",
+    "subtitle": "Hysterical Partygoer",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "82_SSK",
+    "internal_name": "scroop_odious mutineer",
+    "name": "Scroop",
+    "subtitle": "Odious Mutineer",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "83_SSK",
+    "internal_name": "prince phillip_swordsman of the realm",
+    "name": "Prince Phillip",
+    "subtitle": "Swordsman of the Realm",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "84_SSK",
+    "internal_name": "clarabelle_light on her hooves",
+    "name": "Clarabelle",
+    "subtitle": "Light on Her Hooves",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "85_SSK",
+    "internal_name": "anna_diplomatic queen",
+    "name": "Anna",
+    "subtitle": "Diplomatic Queen",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "86_SSK",
+    "internal_name": "clarabelle_clumsy guest",
+    "name": "Clarabelle",
+    "subtitle": "Clumsy Guest",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "87_SSK",
+    "internal_name": "banzai_taunting hyena",
+    "name": "Banzai",
+    "subtitle": "Taunting Hyena",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "88_SSK",
+    "internal_name": "robin hood_sneaky sleuth",
+    "name": "Robin Hood",
+    "subtitle": "Sneaky Sleuth",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "89_SSK",
+    "internal_name": "mother gothel_conceited manipulator",
+    "name": "Mother Gothel",
+    "subtitle": "Conceited Manipulator",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "90_SSK",
+    "internal_name": "clarabelle_contented wallflower",
+    "name": "Clarabelle",
+    "subtitle": "Contented Wallflower",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "91_SSK",
+    "internal_name": "shenzi_head hyena",
+    "name": "Shenzi",
+    "subtitle": "Head Hyena",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "92_SSK",
+    "internal_name": "mother gothel_unwavering schemer",
+    "name": "Mother Gothel",
+    "subtitle": "Unwavering Schemer",
+    "set": "SSK",
     "ink_colors": [
       "emerald"
     ],
     "ink_cost": 6
   },
   {
-    "id": "210_TFC",
-    "internal_name": "mickey mouse_artful rogue",
-    "name": "Mickey Mouse",
-    "subtitle": "Artful Rogue",
-    "set": "TFC",
+    "id": "93_SSK",
+    "internal_name": "scar_vengeful lion",
+    "name": "Scar",
+    "subtitle": "Vengeful Lion",
+    "set": "SSK",
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 7
+    "ink_cost": 4
   },
   {
-    "id": "211_TFC",
-    "internal_name": "aladdin_heroic outlaw",
-    "name": "Aladdin",
-    "subtitle": "Heroic Outlaw",
-    "set": "TFC",
+    "id": "94_SSK",
+    "internal_name": "hypnotic deduction",
+    "name": "Hypnotic Deduction",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "95_SSK",
+    "internal_name": "night howler rage",
+    "name": "Night Howler Rage",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "96_SSK",
+    "internal_name": "you're welcome",
+    "name": "You're Welcome",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "97_SSK",
+    "internal_name": "remember who you are",
+    "name": "Remember Who You Are",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "98_SSK",
+    "internal_name": "prince john's mirror",
+    "name": "Prince John's Mirror",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "99_SSK",
+    "internal_name": "obscurosphere",
+    "name": "Obscurosphere",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "100_SSK",
+    "internal_name": "emerald chromicon",
+    "name": "Emerald Chromicon",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "101_SSK",
+    "internal_name": "sherwood forest_outlaw hideaway",
+    "name": "Sherwood Forest",
+    "subtitle": "Outlaw Hideaway",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "102_SSK",
+    "internal_name": "tropical rainforest_jaguar lair",
+    "name": "Tropical Rainforest",
+    "subtitle": "Jaguar Lair",
+    "set": "SSK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "103_SSK",
+    "internal_name": "taffyta muttonfudge_ruthless rival",
+    "name": "Taffyta Muttonfudge",
+    "subtitle": "Ruthless Rival",
+    "set": "SSK",
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 7
+    "ink_cost": 2
   },
   {
-    "id": "212_TFC",
-    "internal_name": "maui_hero to all",
-    "name": "Maui",
-    "subtitle": "Hero to All",
-    "set": "TFC",
+    "id": "104_SSK",
+    "internal_name": "wreck-it ralph_demolition dude",
+    "name": "Wreck-It Ralph",
+    "subtitle": "Demolition Dude",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "105_SSK",
+    "internal_name": "maximus_team champion",
+    "name": "Maximus",
+    "subtitle": "Team Champion",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "106_SSK",
+    "internal_name": "turbo_royal hack",
+    "name": "Turbo",
+    "subtitle": "Royal Hack",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "107_SSK",
+    "internal_name": "donald duck_pie slinger",
+    "name": "Donald Duck",
+    "subtitle": "Pie Slinger",
+    "set": "SSK",
     "ink_colors": [
       "ruby"
     ],
     "ink_cost": 5
   },
   {
-    "id": "213_TFC",
-    "internal_name": "aurora_dreaming guardian",
-    "name": "Aurora",
-    "subtitle": "Dreaming Guardian",
-    "set": "TFC",
+    "id": "108_SSK",
+    "internal_name": "rancis fluggerbutter_chocolate charger",
+    "name": "Rancis Fluggerbutter",
+    "subtitle": "Chocolate Charger",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "109_SSK",
+    "internal_name": "scar_betrayer",
+    "name": "Scar",
+    "subtitle": "Betrayer",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "110_SSK",
+    "internal_name": "snowanna rainbeau_cool competitor",
+    "name": "Snowanna Rainbeau",
+    "subtitle": "Cool Competitor",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "111_SSK",
+    "internal_name": "daisy duck_spotless food-fighter",
+    "name": "Daisy Duck",
+    "subtitle": "Spotless Food-Fighter",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "112_SSK",
+    "internal_name": "mickey mouse_enthusiastic dancer",
+    "name": "Mickey Mouse",
+    "subtitle": "Enthusiastic Dancer",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "113_SSK",
+    "internal_name": "ratigan_raging rat",
+    "name": "Ratigan",
+    "subtitle": "Raging Rat",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "114_SSK",
+    "internal_name": "taffyta muttonfudge_crowd favorite",
+    "name": "Taffyta Muttonfudge",
+    "subtitle": "Crowd Favorite",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "115_SSK",
+    "internal_name": "denahi_avenging brother",
+    "name": "Denahi",
+    "subtitle": "Avenging Brother",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "116_SSK",
+    "internal_name": "pete_steamboat rival",
+    "name": "Pete",
+    "subtitle": "Steamboat Rival",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "117_SSK",
+    "internal_name": "taffyta muttonfudge_sour speedster",
+    "name": "Taffyta Muttonfudge",
+    "subtitle": "Sour Speedster",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "118_SSK",
+    "internal_name": "robin hood_sharpshooter",
+    "name": "Robin Hood",
+    "subtitle": "Sharpshooter",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "119_SSK",
+    "internal_name": "gaston_pure paragon",
+    "name": "Gaston",
+    "subtitle": "Pure Paragon",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 9
+  },
+  {
+    "id": "120_SSK",
+    "internal_name": "pete_pastry chomper",
+    "name": "Pete",
+    "subtitle": "Pastry Chomper",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "121_SSK",
+    "internal_name": "arthur_novice sparrow",
+    "name": "Arthur",
+    "subtitle": "Novice Sparrow",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "122_SSK",
+    "internal_name": "donald duck_daisy's date",
+    "name": "Donald Duck",
+    "subtitle": "Daisy's Date",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "123_SSK",
+    "internal_name": "ratigan_party crasher",
+    "name": "Ratigan",
+    "subtitle": "Party Crasher",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "124_SSK",
+    "internal_name": "vanellope von schweetz_random roster racer",
+    "name": "Vanellope von Schweetz",
+    "subtitle": "Random Roster Racer",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "125_SSK",
+    "internal_name": "simba_adventurous successor",
+    "name": "Simba",
+    "subtitle": "Adventurous Successor",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "126_SSK",
+    "internal_name": "minnie mouse_dazzling dancer",
+    "name": "Minnie Mouse",
+    "subtitle": "Dazzling Dancer",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "127_SSK",
+    "internal_name": "break free",
+    "name": "Break Free",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "128_SSK",
+    "internal_name": "evil comes prepared",
+    "name": "Evil Comes Prepared",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "129_SSK",
+    "internal_name": "don't let the frostbite bite",
+    "name": "Don't Let the Frostbite Bite",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "130_SSK",
+    "internal_name": "glimmer vs glimmer",
+    "name": "Glimmer vs Glimmer",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "131_SSK",
+    "internal_name": "who's with me?",
+    "name": "Who's With Me?",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "132_SSK",
+    "internal_name": "potion of might",
+    "name": "Potion of Might",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "133_SSK",
+    "internal_name": "the sword released",
+    "name": "The Sword Released",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "134_SSK",
+    "internal_name": "ruby chromicon",
+    "name": "Ruby Chromicon",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "135_SSK",
+    "internal_name": "sugar rush speedway_starting line",
+    "name": "Sugar Rush Speedway",
+    "subtitle": "Starting Line",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "136_SSK",
+    "internal_name": "ratigan's party_seedy back room",
+    "name": "Ratigan's Party",
+    "subtitle": "Seedy Back Room",
+    "set": "SSK",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "137_SSK",
+    "internal_name": "king candy_sovereign of sugar",
+    "name": "King Candy",
+    "subtitle": "Sovereign of Sugar",
+    "set": "SSK",
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 5
+    "ink_cost": 1
   },
   {
-    "id": "214_TFC",
-    "internal_name": "belle_strange but special",
-    "name": "Belle",
-    "subtitle": "Strange but Special",
-    "set": "TFC",
+    "id": "138_SSK",
+    "internal_name": "chaca_impressive daughter",
+    "name": "Chaca",
+    "subtitle": "Impressive Daughter",
+    "set": "SSK",
     "ink_colors": [
       "sapphire"
     ],
     "ink_cost": 4
   },
   {
-    "id": "215_TFC",
-    "internal_name": "simba_returned king",
+    "id": "139_SSK",
+    "internal_name": "the queen_cruelest of all",
+    "name": "The Queen",
+    "subtitle": "Cruelest of All",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "140_SSK",
+    "internal_name": "scrooge mcduck_afficionado of antiquities",
+    "name": "Scrooge McDuck",
+    "subtitle": "Afficionado of Antiquities",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "141_SSK",
+    "internal_name": "prince john_opportunistic briber",
+    "name": "Prince John",
+    "subtitle": "Opportunistic Briber",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "142_SSK",
+    "internal_name": "merlin_back from bermuda",
+    "name": "Merlin",
+    "subtitle": "Back from Bermuda",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "143_SSK",
+    "internal_name": "pacha_emperor's guide",
+    "name": "Pacha",
+    "subtitle": "Emperor's Guide",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "144_SSK",
+    "internal_name": "the queen_fairest of all",
+    "name": "The Queen",
+    "subtitle": "Fairest of All",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "145_SSK",
+    "internal_name": "sheriff of nottingham_bushel britches",
+    "name": "Sheriff of Nottingham",
+    "subtitle": "Bushel Britches",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 9
+  },
+  {
+    "id": "146_SSK",
+    "internal_name": "chicha_dedicated mother",
+    "name": "Chicha",
+    "subtitle": "Dedicated Mother",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "147_SSK",
+    "internal_name": "prince john_gold lover",
+    "name": "Prince John",
+    "subtitle": "Gold Lover",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "148_SSK",
+    "internal_name": "the queen_crown of the council",
+    "name": "The Queen",
+    "subtitle": "Crown of the Council",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "149_SSK",
+    "internal_name": "kuzco_selfish emperor",
+    "name": "Kuzco",
+    "subtitle": "Selfish Emperor",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "150_SSK",
+    "internal_name": "mufasa_ruler of pride rock",
+    "name": "Mufasa",
+    "subtitle": "Ruler of Pride Rock",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 8
+  },
+  {
+    "id": "151_SSK",
+    "internal_name": "ludwig von drake_self-proclaimed genius",
+    "name": "Ludwig von Drake",
+    "subtitle": "Self-Proclaimed Genius",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "152_SSK",
+    "internal_name": "minnie mouse_quick-thinking inventor",
+    "name": "Minnie Mouse",
+    "subtitle": "Quick-Thinking Inventor",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "153_SSK",
+    "internal_name": "basil_practiced detective",
+    "name": "Basil",
+    "subtitle": "Practiced Detective",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "154_SSK",
+    "internal_name": "king candy_sweet abomination",
+    "name": "King Candy",
+    "subtitle": "Sweet Abomination",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "155_SSK",
+    "internal_name": "donald duck_focused flatfoot",
+    "name": "Donald Duck",
+    "subtitle": "Focused Flatfoot",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "156_SSK",
+    "internal_name": "tanana_wise woman",
+    "name": "Tanana",
+    "subtitle": "Wise Woman",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "157_SSK",
+    "internal_name": "tipo_growing son",
+    "name": "Tipo",
+    "subtitle": "Growing Son",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "158_SSK",
+    "internal_name": "belle_of the ball",
+    "name": "Belle",
+    "subtitle": "Of the Ball",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "159_SSK",
+    "internal_name": "merlin_intellectual visionary",
+    "name": "Merlin",
+    "subtitle": "Intellectual Visionary",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "160_SSK",
+    "internal_name": "vision of the future",
+    "name": "Vision of the Future",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "161_SSK",
+    "internal_name": "royal tantrum",
+    "name": "Royal Tantrum",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "162_SSK",
+    "internal_name": "ever as before",
+    "name": "Ever as Before",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "163_SSK",
+    "internal_name": "hide away",
+    "name": "Hide Away",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "164_SSK",
+    "internal_name": "all funned out",
+    "name": "All Funned Out",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "165_SSK",
+    "internal_name": "medal of heroes",
+    "name": "Medal of Heroes",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "166_SSK",
+    "internal_name": "basil's magnifying glass",
+    "name": "Basil's Magnifying Glass",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "167_SSK",
+    "internal_name": "merlin's carpetbag",
+    "name": "Merlin's Carpetbag",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "168_SSK",
+    "internal_name": "sapphire chromicon",
+    "name": "Sapphire Chromicon",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "169_SSK",
+    "internal_name": "the great illuminary_radiant ballroom",
+    "name": "The Great Illuminary",
+    "subtitle": "Radiant Ballroom",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "170_SSK",
+    "internal_name": "merlin's cottage_the wizard's home",
+    "name": "Merlin's Cottage",
+    "subtitle": "The Wizard's Home",
+    "set": "SSK",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "171_SSK",
+    "internal_name": "stitch_team underdog",
+    "name": "Stitch",
+    "subtitle": "Team Underdog",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "172_SSK",
+    "internal_name": "jafar_tyrannical hypnotist",
+    "name": "Jafar",
+    "subtitle": "Tyrannical Hypnotist",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "173_SSK",
+    "internal_name": "simba_lost prince",
     "name": "Simba",
-    "subtitle": "Returned King",
-    "set": "TFC",
+    "subtitle": "Lost Prince",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "174_SSK",
+    "internal_name": "rudy_groove disrupter",
+    "name": "Rudy",
+    "subtitle": "Groove Disrupter",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "175_SSK",
+    "internal_name": "royal guard_bovine protector",
+    "name": "Royal Guard",
+    "subtitle": "Bovine Protector",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "176_SSK",
+    "internal_name": "mickey mouse_food fight defender",
+    "name": "Mickey Mouse",
+    "subtitle": "Food Fight Defender",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "177_SSK",
+    "internal_name": "sleepy_sluggish knight",
+    "name": "Sleepy",
+    "subtitle": "Sluggish Knight",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "178_SSK",
+    "internal_name": "kronk_unlicensed investigator",
+    "name": "Kronk",
+    "subtitle": "Unlicensed Investigator",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "179_SSK",
+    "internal_name": "heihei_protective rooster",
+    "name": "HeiHei",
+    "subtitle": "Protective Rooster",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "180_SSK",
+    "internal_name": "sneezy_noisy knight",
+    "name": "Sneezy",
+    "subtitle": "Noisy Knight",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "181_SSK",
+    "internal_name": "dopey_knight apprentice",
+    "name": "Dopey",
+    "subtitle": "Knight Apprentice",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "182_SSK",
+    "internal_name": "namaari_resolute daughter",
+    "name": "Namaari",
+    "subtitle": "Resolute Daughter",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 9
+  },
+  {
+    "id": "183_SSK",
+    "internal_name": "snow white_fair-hearted",
+    "name": "Snow White",
+    "subtitle": "Fair-Hearted",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "184_SSK",
+    "internal_name": "yzma_unjustly treated",
+    "name": "Yzma",
+    "subtitle": "Unjustly Treated",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "185_SSK",
+    "internal_name": "kronk_head of security",
+    "name": "Kronk",
+    "subtitle": "Head of Security",
+    "set": "SSK",
     "ink_colors": [
       "steel"
     ],
     "ink_cost": 7
   },
   {
-    "id": "216_TFC",
-    "internal_name": "tinker bell_giant fairy",
-    "name": "Tinker Bell",
-    "subtitle": "Giant Fairy",
-    "set": "TFC",
+    "id": "186_SSK",
+    "internal_name": "grumpy_skeptical knight",
+    "name": "Grumpy",
+    "subtitle": "Skeptical Knight",
+    "set": "SSK",
     "ink_colors": [
       "steel"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "187_SSK",
+    "internal_name": "pete_wrestling champ",
+    "name": "Pete",
+    "subtitle": "Wrestling Champ",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "188_SSK",
+    "internal_name": "sir ector_castle lord",
+    "name": "Sir Ector",
+    "subtitle": "Castle Lord",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "189_SSK",
+    "internal_name": "bashful_adoring knight",
+    "name": "Bashful",
+    "subtitle": "Adoring Knight",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "190_SSK",
+    "internal_name": "arthur_wart",
+    "name": "Arthur",
+    "subtitle": "Wart",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "191_SSK",
+    "internal_name": "happy_lively knight",
+    "name": "Happy",
+    "subtitle": "Lively Knight",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "192_SSK",
+    "internal_name": "simba_son of mufasa",
+    "name": "Simba",
+    "subtitle": "Son of Mufasa",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "193_SSK",
+    "internal_name": "doc_bold knight",
+    "name": "Doc",
+    "subtitle": "Bold Knight",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "194_SSK",
+    "internal_name": "arthur_king victorious",
+    "name": "Arthur",
+    "subtitle": "King Victorious",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 7
+  },
+  {
+    "id": "195_SSK",
+    "internal_name": "pete_games referee",
+    "name": "Pete",
+    "subtitle": "Games Referee",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "196_SSK",
+    "internal_name": "tug-of-war",
+    "name": "Tug-of-War",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 5
+  },
+  {
+    "id": "197_SSK",
+    "internal_name": "when will my life begin?",
+    "name": "When Will My Life Begin?",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "198_SSK",
+    "internal_name": "duck for cover!",
+    "name": "Duck for Cover!",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "199_SSK",
+    "internal_name": "food fight!",
+    "name": "Food Fight!",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "200_SSK",
+    "internal_name": "shield of arendelle",
+    "name": "Shield of Arendelle",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 1
+  },
+  {
+    "id": "201_SSK",
+    "internal_name": "plate armor",
+    "name": "Plate Armor",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 4
+  },
+  {
+    "id": "202_SSK",
+    "internal_name": "steel chromicon",
+    "name": "Steel Chromicon",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 6
+  },
+  {
+    "id": "203_SSK",
+    "internal_name": "bad-anon_villain support center",
+    "name": "Bad-Anon",
+    "subtitle": "Villain Support Center",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3
+  },
+  {
+    "id": "204_SSK",
+    "internal_name": "seven dwarfs' mine_secure fortress",
+    "name": "Seven Dwarfs' Mine",
+    "subtitle": "Secure Fortress",
+    "set": "SSK",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2
+  },
+  {
+    "id": "223_SSK",
+    "internal_name": "half hexwell crown",
+    "name": "Half Hexwell Crown",
+    "subtitle": "",
+    "set": "SSK",
+    "ink_colors": [
+      "amethyst"
     ],
     "ink_cost": 6
   }

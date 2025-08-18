@@ -1,0 +1,28 @@
+{
+  "name": "Fauna",
+  "subtitle": "Good Fairy",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 7,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Fairy"
+  ],
+  "rules_text": "",
+  "flavor_text": "The secret to a good cake is combining everything just right. Every ingredient is important, but the magic is in how they work together.",
+  "set_id": {
+    "set": "SSK",
+    "number": "78"
+  },
+  "rarity": "common",
+  "id": "78_SSK",
+  "internal_name": "fauna_good fairy"
+}

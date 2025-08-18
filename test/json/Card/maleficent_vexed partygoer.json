@@ -1,0 +1,28 @@
+{
+  "name": "Maleficent",
+  "subtitle": "Vexed Partygoer",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 0,
+  "willpower": 4,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "WHAT AN AWKWARD SITUATION Whenever this character quests, you may choose and discard a card to return chosen character, item, or location with cost 3 or less to their player's hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "51"
+  },
+  "rarity": "uncommon",
+  "id": "51_SSK",
+  "internal_name": "maleficent_vexed partygoer"
+}

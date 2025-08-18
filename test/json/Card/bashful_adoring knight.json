@@ -1,0 +1,29 @@
+{
+  "name": "Bashful",
+  "subtitle": "Adoring Knight",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Knight",
+    "Seven Dwarfs"
+  ],
+  "rules_text": "IMPRESS THE PRINCESS While you have a character named Snow White in play, this character gains Bodyguard. (An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "189"
+  },
+  "rarity": "uncommon",
+  "id": "189_SSK",
+  "internal_name": "bashful_adoring knight"
+}

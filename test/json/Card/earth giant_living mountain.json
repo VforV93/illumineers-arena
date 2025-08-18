@@ -1,0 +1,27 @@
+{
+  "name": "Earth Giant",
+  "subtitle": "Living Mountain",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "UNEARTHED When you play this character, each opponent draws a card.",
+  "flavor_text": "Who woke up the big guy?",
+  "set_id": {
+    "set": "SSK",
+    "number": "41"
+  },
+  "rarity": "common",
+  "id": "41_SSK",
+  "internal_name": "earth giant_living mountain"
+}

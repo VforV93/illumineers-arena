@@ -1,0 +1,28 @@
+{
+  "name": "Banzai",
+  "subtitle": "Taunting Hyena",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Hyena"
+  ],
+  "rules_text": "HERE KITTY, KITTY, KITTY When you play this character, you may exert chosen damaged character.",
+  "flavor_text": "What do we got here, a little snack pack?",
+  "set_id": {
+    "set": "SSK",
+    "number": "87"
+  },
+  "rarity": "common",
+  "id": "87_SSK",
+  "internal_name": "banzai_taunting hyena"
+}

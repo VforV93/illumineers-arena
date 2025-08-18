@@ -1,0 +1,27 @@
+{
+  "name": "Chaca",
+  "subtitle": "Impressive Daughter",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Look, look! My tooth is even looser today!",
+  "set_id": {
+    "set": "SSK",
+    "number": "138"
+  },
+  "rarity": "common",
+  "id": "138_SSK",
+  "internal_name": "chaca_impressive daughter"
+}

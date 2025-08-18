@@ -1,0 +1,29 @@
+{
+  "name": "Olaf",
+  "subtitle": "Happy Passenger",
+  "type": "character",
+  "ink_cost": 9,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 3,
+  "abilities": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "CLEAR THE PATH For each exerted character opponents have in play, you pay 1 less to play this character. Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "50"
+  },
+  "rarity": "rare",
+  "id": "50_SSK",
+  "internal_name": "olaf_happy passenger"
+}

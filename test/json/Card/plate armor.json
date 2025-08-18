@@ -1,0 +1,24 @@
+{
+  "name": "Plate Armor",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "WELL CRAFTED — Chosen character gains Resist +2 until the start of your next turn. (Damage dealt to them is reduced by 2.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "201"
+  },
+  "rarity": "rare",
+  "id": "201_SSK",
+  "internal_name": "plate armor"
+}

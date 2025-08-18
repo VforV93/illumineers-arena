@@ -1,0 +1,29 @@
+{
+  "name": "Gaston",
+  "subtitle": "Pure Paragon",
+  "type": "character",
+  "ink_cost": 9,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 10,
+  "willpower": 6,
+  "quest_value": 2,
+  "abilities": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Villain"
+  ],
+  "rules_text": "A MAN AMONG MEN! For each damaged character you have in play, you pay 2 less to play this character. Rush (This character can challenge the turn they're played.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "119"
+  },
+  "rarity": "rare",
+  "id": "119_SSK",
+  "internal_name": "gaston_pure paragon"
+}

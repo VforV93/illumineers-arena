@@ -1,0 +1,27 @@
+{
+  "name": "The Nokk",
+  "subtitle": "Mythical Spirit",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "TURNING TIDES When you play this character, you may move up to 2 damage counters from chosen character to chosen opposing character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "36"
+  },
+  "rarity": "common",
+  "id": "36_SSK",
+  "internal_name": "the nokk_mythical spirit"
+}

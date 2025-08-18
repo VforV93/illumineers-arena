@@ -1,0 +1,28 @@
+{
+  "name": "Luisa Madrigal",
+  "subtitle": "Entertaining Muscle",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 8,
+  "quest_value": 3,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "",
+  "flavor_text": "This is just a warm-up, folks! Wait 'til you see the big finale!",
+  "set_id": {
+    "set": "SSK",
+    "number": "45"
+  },
+  "rarity": "rare",
+  "id": "45_SSK",
+  "internal_name": "luisa madrigal_entertaining muscle"
+}

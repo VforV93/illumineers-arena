@@ -1,0 +1,27 @@
+{
+  "name": "Kuzco",
+  "subtitle": "Selfish Emperor",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "King"
+  ],
+  "rules_text": "OUTPLACEMENT When you play this character, you may put chosen item or location into its player's inkwell facedown and exerted. BY INVITE ONLY 4 — Your other characters gain Resist +1 until the start of your next turn. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "149"
+  },
+  "rarity": "super",
+  "id": "149_SSK",
+  "internal_name": "kuzco_selfish emperor"
+}

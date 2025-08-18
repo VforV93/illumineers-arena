@@ -1,0 +1,24 @@
+{
+  "name": "Medal of Heroes",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "CONGRATULATIONS, SOLDIER , 2 , Banish this item — Chosen character of yours gets +2 this turn.",
+  "flavor_text": "You have etched in the rock of virtue a legacy beyond compare. —General Hologram",
+  "set_id": {
+    "set": "SSK",
+    "number": "165"
+  },
+  "rarity": "common",
+  "id": "165_SSK",
+  "internal_name": "medal of heroes"
+}

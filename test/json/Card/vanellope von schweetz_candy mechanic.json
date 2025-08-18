@@ -1,0 +1,29 @@
+{
+  "name": "Vanellope von Schweetz",
+  "subtitle": "Candy Mechanic",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess",
+    "Racer"
+  ],
+  "rules_text": "YOU'VE GOT TO PAY TO PLAY Whenever this character quests, chosen opposing character gets -1 until the start of your next turn.",
+  "flavor_text": "I'll take whatever you've got . . . as long as it's got sugar in it.",
+  "set_id": {
+    "set": "SSK",
+    "number": "9"
+  },
+  "rarity": "common",
+  "id": "9_SSK",
+  "internal_name": "vanellope von schweetz_candy mechanic"
+}

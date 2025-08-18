@@ -1,0 +1,29 @@
+{
+  "name": "Sheriff of Nottingham",
+  "subtitle": "Bushel Britches",
+  "type": "character",
+  "ink_cost": 9,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 5,
+  "willpower": 9,
+  "quest_value": 4,
+  "abilities": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "EVERY LITTLE BIT HELPS For each item you have in play, you pay 1 less to play this character. Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "145"
+  },
+  "rarity": "rare",
+  "id": "145_SSK",
+  "internal_name": "sheriff of nottingham_bushel britches"
+}

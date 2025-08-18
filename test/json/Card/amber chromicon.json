@@ -1,0 +1,24 @@
+{
+  "name": "Amber Chromicon",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "AMBER LIGHT — Remove up to 1 damage from each of your characters.",
+  "flavor_text": "Comfort the weak and weary. —Inscription",
+  "set_id": {
+    "set": "SSK",
+    "number": "32"
+  },
+  "rarity": "uncommon",
+  "id": "32_SSK",
+  "internal_name": "amber chromicon"
+}

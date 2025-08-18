@@ -1,0 +1,24 @@
+{
+  "name": "Food Fight!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Your characters gain \", 1 — Deal 1 damage to chosen character\" this turn.",
+  "flavor_text": "Gawrsh, who ordered the... upside-down CAA-AA-AKE?",
+  "set_id": {
+    "set": "SSK",
+    "number": "199"
+  },
+  "rarity": "uncommon",
+  "id": "199_SSK",
+  "internal_name": "food fight!"
+}

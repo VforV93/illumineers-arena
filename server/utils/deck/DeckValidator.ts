@@ -10,10 +10,11 @@ import { LorcanaGameFormat } from '../../LorcanaGameFormat';
 import { Card } from '../../game/core/card/Card';
 
 enum LorcanaSet {
-    TFC = 'tfc'
+    TFC = 'tfc',
+    SSK = 'ssk',
 }
 
-const legalSets = [LorcanaSet.TFC];
+const legalSets = [LorcanaSet.TFC, LorcanaSet.SSK];
 
 const bannedCards = new Map([]);
 

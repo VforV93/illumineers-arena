@@ -1,0 +1,29 @@
+{
+  "name": "Robin Hood",
+  "subtitle": "Sneaky Sleuth",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 1,
+  "abilities": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Robin Hood.) CLEVER PLAN This character gets +1 for each opposing damaged character in play.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "88"
+  },
+  "rarity": "uncommon",
+  "id": "88_SSK",
+  "internal_name": "robin hood_sneaky sleuth"
+}

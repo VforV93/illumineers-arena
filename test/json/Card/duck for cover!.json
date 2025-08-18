@@ -1,0 +1,24 @@
+{
+  "name": "Duck for Cover!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Chosen character gains Resist +1 and Evasive this turn. (Damage dealt to them is reduced by 1. They can challenge characters with Evasive.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "198"
+  },
+  "rarity": "common",
+  "id": "198_SSK",
+  "internal_name": "duck for cover!"
+}

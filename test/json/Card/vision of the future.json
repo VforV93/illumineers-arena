@@ -1,0 +1,24 @@
+{
+  "name": "Vision of the Future",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Look at the top 5 cards of your deck. Put one into your hand and the rest on the bottom of your deck in any order.",
+  "flavor_text": "We must repair the Illuminary before it's too late. And we'll need these devices, these chromicons, to fix it.",
+  "set_id": {
+    "set": "SSK",
+    "number": "160"
+  },
+  "rarity": "common",
+  "id": "160_SSK",
+  "internal_name": "vision of the future"
+}

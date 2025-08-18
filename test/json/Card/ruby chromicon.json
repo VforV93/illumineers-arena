@@ -1,0 +1,24 @@
+{
+  "name": "Ruby Chromicon",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "RUBY LIGHT — Chosen character gets +1 this turn.",
+  "flavor_text": "Leave fear behind. —Inscription",
+  "set_id": {
+    "set": "SSK",
+    "number": "134"
+  },
+  "rarity": "uncommon",
+  "id": "134_SSK",
+  "internal_name": "ruby chromicon"
+}

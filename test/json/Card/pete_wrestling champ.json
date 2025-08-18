@@ -1,0 +1,27 @@
+{
+  "name": "Pete",
+  "subtitle": "Wrestling Champ",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain"
+  ],
+  "rules_text": "RE-PETE – Reveal the top card of your deck. If it's a character card named Pete, you may play it for free.",
+  "flavor_text": "He'll have you seeing double.",
+  "set_id": {
+    "set": "SSK",
+    "number": "187"
+  },
+  "rarity": "rare",
+  "id": "187_SSK",
+  "internal_name": "pete_wrestling champ"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Hypnotic Deduction",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Draw 3 cards, then put 2 cards from your hand on the top of your deck in any order.",
+  "flavor_text": "A security device! Easily defeated, of course. Once I make room for the crown, I . . . can . . . bring . . . it . . . to . . . him.",
+  "set_id": {
+    "set": "SSK",
+    "number": "94"
+  },
+  "rarity": "common",
+  "id": "94_SSK",
+  "internal_name": "hypnotic deduction"
+}

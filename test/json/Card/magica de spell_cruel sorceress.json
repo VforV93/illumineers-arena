@@ -1,0 +1,28 @@
+{
+  "name": "Magica De Spell",
+  "subtitle": "Cruel Sorceress",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "PLAYING WITH POWER During opponents' turns, if an effect would cause you to discard one or more cards from your hand, you don't discard.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "53"
+  },
+  "rarity": "rare",
+  "id": "53_SSK",
+  "internal_name": "magica de spell_cruel sorceress"
+}

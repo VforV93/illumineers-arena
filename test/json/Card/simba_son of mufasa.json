@@ -1,0 +1,30 @@
+{
+  "name": "Simba",
+  "subtitle": "Son of Mufasa",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 1,
+  "abilities": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "King"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Simba.) FEARSOME ROAR When you play this character, you may banish chosen item or location.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "192"
+  },
+  "rarity": "uncommon",
+  "id": "192_SSK",
+  "internal_name": "simba_son of mufasa"
+}

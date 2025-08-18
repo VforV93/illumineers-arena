@@ -1,0 +1,24 @@
+{
+  "name": "Royal Tantrum",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Banish any number of your items, then draw a card for each item banished this way.",
+  "flavor_text": "I am King! King! King!",
+  "set_id": {
+    "set": "SSK",
+    "number": "161"
+  },
+  "rarity": "rare",
+  "id": "161_SSK",
+  "internal_name": "royal tantrum"
+}

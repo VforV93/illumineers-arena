@@ -1,0 +1,24 @@
+{
+  "name": "The Sword Released",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "POWER APPOINTED At the start of your turn, if you have a character in play with more than each opposing character in play, each opponent loses 1 lore and you gain lore equal to the lore lost.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "133"
+  },
+  "rarity": "rare",
+  "id": "133_SSK",
+  "internal_name": "the sword released"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Clarabelle",
+  "subtitle": "Light on Her Hooves",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 5,
+  "willpower": 6,
+  "quest_value": 2,
+  "abilities": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally"
+  ],
+  "rules_text": "Shift 5 (You may pay 5 to play this on top of one of your characters named Clarabelle.) KEEP IN STEP At the end of your turn, if chosen opponent has more cards in their hand than you, you may draw cards until you have the same number.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "84"
+  },
+  "rarity": "legendary",
+  "id": "84_SSK",
+  "internal_name": "clarabelle_light on her hooves"
+}

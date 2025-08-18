@@ -1,0 +1,27 @@
+{
+  "name": "Kenai",
+  "subtitle": "Big Brother",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "BROTHERS FOREVER While this character is exerted, your characters named Koda can't be challenged.",
+  "flavor_text": "You have to look after your little brother, no matter how big a pain he is. —Kenai",
+  "set_id": {
+    "set": "SSK",
+    "number": "5"
+  },
+  "rarity": "common",
+  "id": "5_SSK",
+  "internal_name": "kenai_big brother"
+}

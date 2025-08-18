@@ -1,0 +1,30 @@
+{
+  "name": "Jafar",
+  "subtitle": "Tyrannical Hypnotist",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 0,
+  "willpower": 7,
+  "quest_value": 2,
+  "abilities": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "Challenger +7 (While challenging, this character gets +7.) INTIMIDATING GAZE Opposing characters with cost 4 or less can't challenge.",
+  "flavor_text": "No one will keep me from the broken crown!",
+  "set_id": {
+    "set": "SSK",
+    "number": "172"
+  },
+  "rarity": "legendary",
+  "id": "172_SSK",
+  "internal_name": "jafar_tyrannical hypnotist"
+}

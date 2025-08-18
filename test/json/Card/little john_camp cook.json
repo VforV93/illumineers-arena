@@ -1,0 +1,27 @@
+{
+  "name": "Little John",
+  "subtitle": "Camp Cook",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 0,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "You're in for a real treat, Rob. Tonight's house special is my famous outlaw grub. Made from the finest whatever we could find!",
+  "set_id": {
+    "set": "SSK",
+    "number": "71"
+  },
+  "rarity": "uncommon",
+  "id": "71_SSK",
+  "internal_name": "little john_camp cook"
+}

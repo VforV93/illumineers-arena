@@ -1,0 +1,29 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Food Fight Defender",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "abilities": [
+    "Resist"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Resist +1 (Damage dealt to this character is reduced by 1.)",
+  "flavor_text": "Underestimating him is a recipe for disaster.",
+  "set_id": {
+    "set": "SSK",
+    "number": "176"
+  },
+  "rarity": "common",
+  "id": "176_SSK",
+  "internal_name": "mickey mouse_food fight defender"
+}

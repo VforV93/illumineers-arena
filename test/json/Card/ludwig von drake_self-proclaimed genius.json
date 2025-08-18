@@ -1,0 +1,27 @@
+{
+  "name": "Ludwig von Drake",
+  "subtitle": "Self-Proclaimed Genius",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 3,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "So you see, there's a dark void at the edge of Lorcana. A complete absence of electromagnetic radiation! What's it made of? I don't know! The light's just gone. Kaput!",
+  "set_id": {
+    "set": "SSK",
+    "number": "151"
+  },
+  "rarity": "uncommon",
+  "id": "151_SSK",
+  "internal_name": "ludwig von drake_self-proclaimed genius"
+}

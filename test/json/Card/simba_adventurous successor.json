@@ -1,0 +1,28 @@
+{
+  "name": "Simba",
+  "subtitle": "Adventurous Successor",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "I LAUGH IN THE FACE OF DANGER When you play this character, chosen character gets +2 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "125"
+  },
+  "rarity": "common",
+  "id": "125_SSK",
+  "internal_name": "simba_adventurous successor"
+}

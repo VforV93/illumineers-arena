@@ -1,0 +1,29 @@
+{
+  "name": "Fix-It Felix, Jr.",
+  "subtitle": "Niceland Steward",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 1,
+  "abilities": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Fix-It Felix, Jr.) BUILDING TOGETHER Your locations get +2.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "12"
+  },
+  "rarity": "uncommon",
+  "id": "12_SSK",
+  "internal_name": "fix-it felix, jr._niceland steward"
+}

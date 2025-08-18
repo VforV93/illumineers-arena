@@ -1,0 +1,29 @@
+{
+  "name": "Archimedes",
+  "subtitle": "Exasperated Owl",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "abilities": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "Hmph. What does an owl have to do to get a little peace and quiet around here?",
+  "set_id": {
+    "set": "SSK",
+    "number": "39"
+  },
+  "rarity": "common",
+  "id": "39_SSK",
+  "internal_name": "archimedes_exasperated owl"
+}

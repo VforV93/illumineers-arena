@@ -1,0 +1,24 @@
+{
+  "name": "Elsa's Ice Palace",
+  "subtitle": "Place of Solitude",
+  "type": "location",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": null,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "ETERNAL WINTER When you play this location, choose an exerted character. While this location is in play, that character can't ready at the start of their turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "67"
+  },
+  "rarity": "rare",
+  "id": "67_SSK",
+  "internal_name": "elsa's ice palace_place of solitude"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Pete",
+  "subtitle": "Games Referee",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain"
+  ],
+  "rules_text": "BLOW THE WHISTLE When you play this character, opponents can't play actions until the start of your next turn.",
+  "flavor_text": "It ain't cheatin' if you're the one makin' the rules.",
+  "set_id": {
+    "set": "SSK",
+    "number": "195"
+  },
+  "rarity": "uncommon",
+  "id": "195_SSK",
+  "internal_name": "pete_games referee"
+}

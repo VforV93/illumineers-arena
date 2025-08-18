@@ -1,0 +1,27 @@
+{
+  "name": "Clarabelle",
+  "subtitle": "Contented Wallflower",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "ONE STEP BEHIND When you play this character, if an opponent has more cards in their hand than you, you may draw a card.",
+  "flavor_text": "Golly! Those dancers can really moo-ve!",
+  "set_id": {
+    "set": "SSK",
+    "number": "90"
+  },
+  "rarity": "uncommon",
+  "id": "90_SSK",
+  "internal_name": "clarabelle_contented wallflower"
+}

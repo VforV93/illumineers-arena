@@ -1,0 +1,27 @@
+{
+  "name": "Nala",
+  "subtitle": "Mischievous Cub",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 0,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "The Lorcana Hide-and-Seek Championship was hers for the taking.",
+  "set_id": {
+    "set": "SSK",
+    "number": "2"
+  },
+  "rarity": "uncommon",
+  "id": "2_SSK",
+  "internal_name": "nala_mischievous cub"
+}

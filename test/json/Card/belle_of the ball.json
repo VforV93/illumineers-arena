@@ -1,0 +1,30 @@
+{
+  "name": "Belle",
+  "subtitle": "Of the Ball",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "abilities": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.) USHERED INTO THE PARTY When you play this character, your other characters gain Ward until the start of your next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "158"
+  },
+  "rarity": "rare",
+  "id": "158_SSK",
+  "internal_name": "belle_of the ball"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Evil Comes Prepared",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Ready chosen character of yours. They can't quest for the rest of this turn. If a Villain character is chosen, gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "128"
+  },
+  "rarity": "common",
+  "id": "128_SSK",
+  "internal_name": "evil comes prepared"
+}

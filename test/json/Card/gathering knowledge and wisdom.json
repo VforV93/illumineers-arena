@@ -1,0 +1,24 @@
+{
+  "name": "Gathering Knowledge and Wisdom",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Gain 2 lore.",
+  "flavor_text": "Just think! All this knowledge was under our noses the whole time. We only had to look in the right place.",
+  "set_id": {
+    "set": "SSK",
+    "number": "62"
+  },
+  "rarity": "common",
+  "id": "62_SSK",
+  "internal_name": "gathering knowledge and wisdom"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Sugar Rush Speedway",
+  "subtitle": "Starting Line",
+  "type": "location",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": null,
+  "willpower": 5,
+  "quest_value": 0,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "ON YOUR MARKS! Once per turn, you may chosen character here and deal them 1 damage to move them to another location for free.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "135"
+  },
+  "rarity": "rare",
+  "id": "135_SSK",
+  "internal_name": "sugar rush speedway_starting line"
+}

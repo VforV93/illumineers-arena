@@ -1,0 +1,30 @@
+{
+  "name": "Shenzi",
+  "subtitle": "Scar's Accomplice",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "abilities": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Hyena"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) EASY PICKINGS While challenging a damaged character, this character gets +2.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "70"
+  },
+  "rarity": "uncommon",
+  "id": "70_SSK",
+  "internal_name": "shenzi_scar's accomplice"
+}

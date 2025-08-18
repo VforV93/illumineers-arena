@@ -1,0 +1,24 @@
+{
+  "name": "Obscurosphere",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "EXTRACT OF EMERALD 2 , Banish this item — Your characters gain Ward until the start of your next turn. (Opponents can't choose them except to challenge.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "99"
+  },
+  "rarity": "common",
+  "id": "99_SSK",
+  "internal_name": "obscurosphere"
+}

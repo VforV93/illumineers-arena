@@ -1,0 +1,29 @@
+{
+  "name": "Zazu",
+  "subtitle": "Advisor to Mufasa",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 2,
+  "abilities": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "Oh, I guess one quick spin through the lights won't hurt.",
+  "set_id": {
+    "set": "SSK",
+    "number": "72"
+  },
+  "rarity": "common",
+  "id": "72_SSK",
+  "internal_name": "zazu_advisor to mufasa"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Dopey",
+  "subtitle": "Knight Apprentice",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Knight",
+    "Seven Dwarfs"
+  ],
+  "rules_text": "STRONGER TOGETHER When you play this character, if you have another Knight character in play, you may deal 1 damage to chosen character or location.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "181"
+  },
+  "rarity": "common",
+  "id": "181_SSK",
+  "internal_name": "dopey_knight apprentice"
+}

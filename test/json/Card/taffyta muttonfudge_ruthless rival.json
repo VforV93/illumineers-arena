@@ -1,0 +1,28 @@
+{
+  "name": "Taffyta Muttonfudge",
+  "subtitle": "Ruthless Rival",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Racer"
+  ],
+  "rules_text": "",
+  "flavor_text": "There's not a glimmer that can keep up with me. You might as well quit now.",
+  "set_id": {
+    "set": "SSK",
+    "number": "103"
+  },
+  "rarity": "uncommon",
+  "id": "103_SSK",
+  "internal_name": "taffyta muttonfudge_ruthless rival"
+}

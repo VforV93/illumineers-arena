@@ -1,0 +1,27 @@
+{
+  "name": "Koda",
+  "subtitle": "Talkative Cub",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "TELL EVERYBODY During opponents' turns, you can't lose lore.",
+  "flavor_text": "I mean, I don't want to brag or nothing, but I got some moves.",
+  "set_id": {
+    "set": "SSK",
+    "number": "1"
+  },
+  "rarity": "rare",
+  "id": "1_SSK",
+  "internal_name": "koda_talkative cub"
+}

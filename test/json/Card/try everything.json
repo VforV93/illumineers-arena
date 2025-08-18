@@ -1,0 +1,26 @@
+{
+  "name": "Try Everything",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 4 or more can to sing this song for free.) Remove up to 3 damage from chosen character and ready them. They can't quest or challenge for the rest of this turn.",
+  "flavor_text": "I want to try even though I could fail",
+  "set_id": {
+    "set": "SSK",
+    "number": "25"
+  },
+  "rarity": "uncommon",
+  "id": "25_SSK",
+  "internal_name": "try everything"
+}

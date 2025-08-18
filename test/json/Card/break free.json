@@ -1,0 +1,24 @@
+{
+  "name": "Break Free",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Deal 1 damage to chosen character of yours. They gain Rush and get +1 this turn. (They can challenge the turn they're played.)",
+  "flavor_text": "Tink darted from the shattered lantern in the blink of an eye.",
+  "set_id": {
+    "set": "SSK",
+    "number": "127"
+  },
+  "rarity": "common",
+  "id": "127_SSK",
+  "internal_name": "break free"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Namaari",
+  "subtitle": "Resolute Daughter",
+  "type": "character",
+  "ink_cost": 9,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 3,
+  "abilities": [
+    "Resist"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Princess"
+  ],
+  "rules_text": "I DON'T HAVE ANY OTHER CHOICE For each opposing character banished in a challenge this turn, you pay 2 less to play this character. Resist +3 (Damage dealt to this character is reduced by 3.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "182"
+  },
+  "rarity": "rare",
+  "id": "182_SSK",
+  "internal_name": "namaari_resolute daughter"
+}

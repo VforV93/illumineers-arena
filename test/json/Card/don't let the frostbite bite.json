@@ -1,0 +1,26 @@
+{
+  "name": "Don't Let the Frostbite Bite",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 7 or more can to sing this song for free.) Ready all your characters. They can't quest for the rest of this turn.",
+  "flavor_text": "Let's call it a night",
+  "set_id": {
+    "set": "SSK",
+    "number": "129"
+  },
+  "rarity": "rare",
+  "id": "129_SSK",
+  "internal_name": "don't let the frostbite bite"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Robin Hood",
+  "subtitle": "Timely Contestant",
+  "type": "character",
+  "ink_cost": 9,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 4,
+  "abilities": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "TAG ME IN! For each 1 damage on opposing characters, you pay 1 less to play this character. Ward (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "69"
+  },
+  "rarity": "rare",
+  "id": "69_SSK",
+  "internal_name": "robin hood_timely contestant"
+}

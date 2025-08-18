@@ -1,0 +1,26 @@
+{
+  "name": "When Will My Life Begin?",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can to sing this song for free.) Chosen character can't challenge during their next turn. Draw a card.",
+  "flavor_text": "Stuck in the same place I've always been...",
+  "set_id": {
+    "set": "SSK",
+    "number": "197"
+  },
+  "rarity": "common",
+  "id": "197_SSK",
+  "internal_name": "when will my life begin?"
+}

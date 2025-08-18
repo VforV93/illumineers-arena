@@ -1,0 +1,29 @@
+{
+  "name": "Fix-It Felix, Jr.",
+  "subtitle": "Trusty Builder",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "Golly, this place is going to take some real fixing!",
+  "set_id": {
+    "set": "SSK",
+    "number": "10"
+  },
+  "rarity": "common",
+  "id": "10_SSK",
+  "internal_name": "fix-it felix, jr._trusty builder"
+}

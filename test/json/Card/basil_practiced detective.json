@@ -1,0 +1,30 @@
+{
+  "name": "Basil",
+  "subtitle": "Practiced Detective",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "abilities": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "This case is as good as solved! —Basil",
+  "set_id": {
+    "set": "SSK",
+    "number": "153"
+  },
+  "rarity": "common",
+  "id": "153_SSK",
+  "internal_name": "basil_practiced detective"
+}

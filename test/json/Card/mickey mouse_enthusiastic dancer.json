@@ -1,0 +1,27 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Enthusiastic Dancer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "PERFECT PARTNERS While you have a character named Minnie Mouse in play, this character gets +2.",
+  "flavor_text": "He loves to share the spotlight with a star like Minnie.",
+  "set_id": {
+    "set": "SSK",
+    "number": "112"
+  },
+  "rarity": "common",
+  "id": "112_SSK",
+  "internal_name": "mickey mouse_enthusiastic dancer"
+}

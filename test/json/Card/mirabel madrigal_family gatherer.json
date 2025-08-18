@@ -1,0 +1,28 @@
+{
+  "name": "Mirabel Madrigal",
+  "subtitle": "Family Gatherer",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 5,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Madrigal"
+  ],
+  "rules_text": "NOT WITHOUT MY FAMILY You can't play this character unless you have 5 or more characters in play.",
+  "flavor_text": "There's nothing we can't accomplish together!",
+  "set_id": {
+    "set": "SSK",
+    "number": "14"
+  },
+  "rarity": "legendary",
+  "id": "14_SSK",
+  "internal_name": "mirabel madrigal_family gatherer"
+}

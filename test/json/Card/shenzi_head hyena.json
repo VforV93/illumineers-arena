@@ -1,0 +1,28 @@
+{
+  "name": "Shenzi",
+  "subtitle": "Head Hyena",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Hyena"
+  ],
+  "rules_text": "STICK AROUND FOR DINNER This character gets +1 for each other Hyena character you have in play. WHAT HAVE WE GOT HERE? Whenever one of your Hyena characters challenges a damaged character, gain 2 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "91"
+  },
+  "rarity": "rare",
+  "id": "91_SSK",
+  "internal_name": "shenzi_head hyena"
+}

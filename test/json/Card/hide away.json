@@ -1,0 +1,24 @@
+{
+  "name": "Hide Away",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Put chosen item or location into its player's inkwell facedown and exerted.",
+  "flavor_text": "Fauna: Oh my! We dropped some... Merryweather: You mean <you> dropped some!",
+  "set_id": {
+    "set": "SSK",
+    "number": "163"
+  },
+  "rarity": "uncommon",
+  "id": "163_SSK",
+  "internal_name": "hide away"
+}

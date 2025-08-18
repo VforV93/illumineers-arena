@@ -1,0 +1,24 @@
+{
+  "name": "Queen's Sensor Core",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "SYMBOL OF NOBILITY At the start of your turn, if you have a Princess or Queen character in play, gain 1 lore. ROYAL SEARCH , 2 — Reveal the top card of your deck. If it's a Princess or Queen character card, you may put it into your hand. Otherwise, put it on the top of your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "31"
+  },
+  "rarity": "rare",
+  "id": "31_SSK",
+  "internal_name": "queen's sensor core"
+}

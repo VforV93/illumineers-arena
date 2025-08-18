@@ -1,0 +1,28 @@
+{
+  "name": "Rancis Fluggerbutter",
+  "subtitle": "Chocolate Charger",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Racer"
+  ],
+  "rules_text": "",
+  "flavor_text": "Ingredients: Butter, sugar, unsweetened chocolate, vanilla, and arrogance.",
+  "set_id": {
+    "set": "SSK",
+    "number": "108"
+  },
+  "rarity": "common",
+  "id": "108_SSK",
+  "internal_name": "rancis fluggerbutter_chocolate charger"
+}

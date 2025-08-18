@@ -1,0 +1,26 @@
+{
+  "name": "Denahi",
+  "subtitle": "Avenging Brother",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 7,
+  "willpower": 5,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "",
+  "flavor_text": "You'll pay for what you've done! I'll track you all the way to the Azurite Sea if I have to!",
+  "set_id": {
+    "set": "SSK",
+    "number": "115"
+  },
+  "rarity": "rare",
+  "id": "115_SSK",
+  "internal_name": "denahi_avenging brother"
+}

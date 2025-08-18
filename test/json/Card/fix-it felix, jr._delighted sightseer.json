@@ -1,0 +1,27 @@
+{
+  "name": "Fix-It Felix, Jr.",
+  "subtitle": "Delighted Sightseer",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "OH, MY LAND! When you play this character, if you have a location in play, draw a card.",
+  "flavor_text": "I don't think I've ever seen anything as sweet as this.",
+  "set_id": {
+    "set": "SSK",
+    "number": "17"
+  },
+  "rarity": "common",
+  "id": "17_SSK",
+  "internal_name": "fix-it felix, jr._delighted sightseer"
+}

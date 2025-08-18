@@ -1,0 +1,27 @@
+{
+  "name": "Genie",
+  "subtitle": "Main Attraction",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "PHENOMENAL SHOWMAN While this character is exerted, opposing characters can't ready at the start of their turn.",
+  "flavor_text": "Keep your eyes on me, folks! It's time for a little prestidigitation!",
+  "set_id": {
+    "set": "SSK",
+    "number": "49"
+  },
+  "rarity": "legendary",
+  "id": "49_SSK",
+  "internal_name": "genie_main attraction"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Flora",
+  "subtitle": "Good Fairy",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Fairy"
+  ],
+  "rules_text": "FIDDLE FADDLE While being challenged, this character gets +2.",
+  "flavor_text": "Don't fuss, dear! A flick of the wrist will turn these briars into something beautiful.",
+  "set_id": {
+    "set": "SSK",
+    "number": "75"
+  },
+  "rarity": "common",
+  "id": "75_SSK",
+  "internal_name": "flora_good fairy"
+}

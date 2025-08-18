@@ -1,0 +1,24 @@
+{
+  "name": "Rapunzel's Tower",
+  "subtitle": "Secluded Prison",
+  "type": "location",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": null,
+  "willpower": 8,
+  "quest_value": 0,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "SAFE AND SOUND Characters get +3 while here.",
+  "flavor_text": "It's a scary world out there. —Mother Gothel",
+  "set_id": {
+    "set": "SSK",
+    "number": "33"
+  },
+  "rarity": "uncommon",
+  "id": "33_SSK",
+  "internal_name": "rapunzel's tower_secluded prison"
+}

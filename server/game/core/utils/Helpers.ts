@@ -40,6 +40,20 @@ export function getSingleOrThrow<T>(val: T | T[]): T {
     return val[0];
 }
 
+export function getRandomArrayElements(array: any[], nValues: number, randomGenerator: seedrandom) {
+    Contract.assertTrue(nValues <= array.length, `Attempting to retrieve ${nValues} random elements from an array of length ${array.length}`);
+
+    const chosenItems = [];
+    for (let i = 0; i < nValues; i++) {
+        const index = Math.floor(randomGenerator() * array.length);
+        const choice = array.splice(index, 1)[0];
+
+        chosenItems.push(choice);
+    }
+
+    return chosenItems;
+}
+
 export function capitalize(value: string): string {
     return value.charAt(0).toUpperCase() + value.slice(1);
 }

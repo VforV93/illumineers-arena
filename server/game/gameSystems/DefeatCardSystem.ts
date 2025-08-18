@@ -79,6 +79,11 @@ export class DefeatCardSystem<TContext extends AbilityContext = AbilityContext, 
         // } else if (card.isDeployableLeader() && card.deployed) {
         //     card.undeploy();
         // }
+        } else if (card.isCharacter() && card.isInPlay()) {
+            for (const shiftedCharacter of card.shiftedCharacterCards) {
+                shiftedCharacter.moveTo(ZoneName.Discard);
+            }
+            card.moveTo(ZoneName.Discard);
         } else {
             card.moveTo(ZoneName.Discard);
         }

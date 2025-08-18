@@ -13,6 +13,7 @@ const { AlertType, EventName } = require('./Constants.js');
 const { Spectator } = require('../../Spectator.js');
 const { GameChat } = require('./chat/GameChat.js');
 const GameOverPrompt = require('./gameSteps/prompts/GameOverPrompt.js');
+const GameSystems = require('../gameSystems/GameSystemLibrary.js');
 const { GameEvent } = require('./event/GameEvent.js');
 const { StateWatcherRegistrar } = require('./stateWatcher/StateWatcherRegistrar.js');
 const { SimpleStep } = require('./gameSteps/SimpleStep.js');
@@ -799,6 +800,16 @@ class Game extends EventEmitter {
         throw new Error('getAllCapturedCards: not implemented');
     }
 
+    /**
+     * Get all players currently shifted cards
+     * @param {Player} player
+     * @returns {Array}
+     */
+    getAllShiftedCards(player) {
+        return this.findAnyCardsInPlay((card) => card.isCharacter() && card.owner === player)
+            .flatMap((card) => (card.shiftZone.cards));
+    }
+
     getPlayerByName(playerName) {
         throw new Error('getPlayerByName: not implemented');
     }
@@ -895,7 +906,7 @@ class Game extends EventEmitter {
     }
 
     get actions() {
-        throw new Error('actions: not implemented');
+        return GameSystems;
     }
 
     restartAllActionTimers() {

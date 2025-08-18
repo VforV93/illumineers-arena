@@ -1,0 +1,30 @@
+{
+  "name": "Turbo",
+  "subtitle": "Royal Hack",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "abilities": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Racer"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.) GAME JUMP This character also counts as being named King Candy for Shift.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "106"
+  },
+  "rarity": "uncommon",
+  "id": "106_SSK",
+  "internal_name": "turbo_royal hack"
+}

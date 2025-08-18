@@ -1,0 +1,31 @@
+{
+  "name": "Archimedes",
+  "subtitle": "Electrified Owl",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 2,
+  "abilities": [
+    "Shift",
+    "Evasive",
+    "Challenger"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Archimedes.) Evasive (Only characters with Evasive can challenge this character.) Challenger +3 (While challenging, this character gets +3.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "47"
+  },
+  "rarity": "uncommon",
+  "id": "47_SSK",
+  "internal_name": "archimedes_electrified owl"
+}

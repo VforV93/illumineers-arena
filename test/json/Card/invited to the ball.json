@@ -1,0 +1,24 @@
+{
+  "name": "Invited to the Ball",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Reveal the top 2 cards of your deck. Put revealed character cards into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "29"
+  },
+  "rarity": "uncommon",
+  "id": "29_SSK",
+  "internal_name": "invited to the ball"
+}

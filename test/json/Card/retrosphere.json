@@ -1,0 +1,24 @@
+{
+  "name": "Retrosphere",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "EXTRACT OF AMETHYST 2 , Banish this item — Return chosen character, item, or location with cost 3 or less to their player's hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "64"
+  },
+  "rarity": "common",
+  "id": "64_SSK",
+  "internal_name": "retrosphere"
+}

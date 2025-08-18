@@ -1,0 +1,24 @@
+{
+  "name": "Tropical Rainforest",
+  "subtitle": "Jaguar Lair",
+  "type": "location",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": null,
+  "willpower": 6,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "SNACK TIME Opposing damaged characters gain Reckless. (They can't quest and must challenge if able.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "102"
+  },
+  "rarity": "uncommon",
+  "id": "102_SSK",
+  "internal_name": "tropical rainforest_jaguar lair"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Sir Ector",
+  "subtitle": "Castle Lord",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 7,
+  "willpower": 10,
+  "quest_value": 3,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Knight"
+  ],
+  "rules_text": "",
+  "flavor_text": "Well, by Jove. Don't just stand there. Raise a glass to my son Kay . . . and may we be rid of the trickster wizard Marvin, or whatever his blasted name was.",
+  "set_id": {
+    "set": "SSK",
+    "number": "188"
+  },
+  "rarity": "rare",
+  "id": "188_SSK",
+  "internal_name": "sir ector_castle lord"
+}

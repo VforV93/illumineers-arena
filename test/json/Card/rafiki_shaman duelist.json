@@ -1,0 +1,30 @@
+{
+  "name": "Rafiki",
+  "subtitle": "Shaman Duelist",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 2,
+  "abilities": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Sorcerer"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.) SURPRISING SKILL When you play this character, he gains Challenger +4 this turn. (They get +4 while challenging.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "55"
+  },
+  "rarity": "rare",
+  "id": "55_SSK",
+  "internal_name": "rafiki_shaman duelist"
+}

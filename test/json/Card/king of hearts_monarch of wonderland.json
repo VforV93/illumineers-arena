@@ -1,0 +1,28 @@
+{
+  "name": "King of Hearts",
+  "subtitle": "Monarch of Wonderland",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "King"
+  ],
+  "rules_text": "PLEASING THE QUEEN — Chosen exerted character can't ready at the start of their next turn.",
+  "flavor_text": "By order of the king. You heard what she said!",
+  "set_id": {
+    "set": "SSK",
+    "number": "57"
+  },
+  "rarity": "uncommon",
+  "id": "57_SSK",
+  "internal_name": "king of hearts_monarch of wonderland"
+}

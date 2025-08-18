@@ -1,0 +1,24 @@
+{
+  "name": "Revive",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Play a character with cost 5 or less from your discard for free.",
+  "flavor_text": "Not all that is lost is gone forever.",
+  "set_id": {
+    "set": "SSK",
+    "number": "27"
+  },
+  "rarity": "rare",
+  "id": "27_SSK",
+  "internal_name": "revive"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Ed",
+  "subtitle": "Hysterical Partygoer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 3,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Hyena"
+  ],
+  "rules_text": "ROWDY GUEST Damaged characters can't challenge this character.",
+  "flavor_text": "As far as he's concerned, there's no such thing as bad taste.",
+  "set_id": {
+    "set": "SSK",
+    "number": "81"
+  },
+  "rarity": "uncommon",
+  "id": "81_SSK",
+  "internal_name": "ed_hysterical partygoer"
+}

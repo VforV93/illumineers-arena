@@ -1,0 +1,30 @@
+{
+  "name": "Taffyta Muttonfudge",
+  "subtitle": "Sour Speedster",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "abilities": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally",
+    "Racer"
+  ],
+  "rules_text": "Shift 2 (You may pay 2 to play this on top of one of your characters named Taffyta Muttonfudge.) NEW ROSTER Once per turn, when this character moves to a location, gain 2 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "117"
+  },
+  "rarity": "uncommon",
+  "id": "117_SSK",
+  "internal_name": "taffyta muttonfudge_sour speedster"
+}

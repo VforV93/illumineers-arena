@@ -1,0 +1,24 @@
+{
+  "name": "Healing Touch",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Remove up to 4 damage from chosen character. Draw a card.",
+  "flavor_text": "The heart is not so easily changed, but the head can be persuaded. —Grand Pabbie",
+  "set_id": {
+    "set": "SSK",
+    "number": "26"
+  },
+  "rarity": "common",
+  "id": "26_SSK",
+  "internal_name": "healing touch"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Sven",
+  "subtitle": "Reindeer Steed",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "REINDEER GAMES When you play this character, you may ready chosen character. They can't quest or challenge for the rest of this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "23"
+  },
+  "rarity": "uncommon",
+  "id": "23_SSK",
+  "internal_name": "sven_reindeer steed"
+}

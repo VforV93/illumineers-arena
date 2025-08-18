@@ -1,0 +1,29 @@
+{
+  "name": "Rutt",
+  "subtitle": "Northern Moose",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "Let's find some nice twigs, eh? I could use a snack!",
+  "set_id": {
+    "set": "SSK",
+    "number": "4"
+  },
+  "rarity": "common",
+  "id": "4_SSK",
+  "internal_name": "rutt_northern moose"
+}

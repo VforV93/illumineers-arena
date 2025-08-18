@@ -1,0 +1,27 @@
+{
+  "name": "Tuke",
+  "subtitle": "Northern Moose",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "I'd love a snack, but I'm kinda tied up right now.",
+  "set_id": {
+    "set": "SSK",
+    "number": "7"
+  },
+  "rarity": "common",
+  "id": "7_SSK",
+  "internal_name": "tuke_northern moose"
+}

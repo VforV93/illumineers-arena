@@ -1,0 +1,24 @@
+{
+  "name": "Bad-Anon",
+  "subtitle": "Villain Support Center",
+  "type": "location",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": null,
+  "willpower": 7,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "THERE'S NO ONE I'D RATHER BE THAN ME Villain characters gain \", 3 — Play a character with the same name as this character for free\" while here.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "203"
+  },
+  "rarity": "rare",
+  "id": "203_SSK",
+  "internal_name": "bad-anon_villain support center"
+}

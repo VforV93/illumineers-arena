@@ -1,0 +1,27 @@
+{
+  "name": "Pete",
+  "subtitle": "Steamboat Rival",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "SCRAM! When you play this character, if you have another character named Pete in play, you may banish chosen opposing character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "116"
+  },
+  "rarity": "super",
+  "id": "116_SSK",
+  "internal_name": "pete_steamboat rival"
+}

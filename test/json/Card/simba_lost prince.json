@@ -1,0 +1,28 @@
+{
+  "name": "Simba",
+  "subtitle": "Lost Prince",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "FACE THE PAST During your turn, whenever this character banishes another character in a challenge, you may draw a card.",
+  "flavor_text": "This is my kingdom. If I don't fight for it, who will?",
+  "set_id": {
+    "set": "SSK",
+    "number": "173"
+  },
+  "rarity": "common",
+  "id": "173_SSK",
+  "internal_name": "simba_lost prince"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Magical Aid",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Chosen character gains Challenger +3 and \"When this character is banished in a challenge, return this card to your hand\" this turn. (They get +3 while challenging.)",
+  "flavor_text": "You've got some power in your corner now! —Genie",
+  "set_id": {
+    "set": "SSK",
+    "number": "63"
+  },
+  "rarity": "uncommon",
+  "id": "63_SSK",
+  "internal_name": "magical aid"
+}

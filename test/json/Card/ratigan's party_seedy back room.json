@@ -1,0 +1,24 @@
+{
+  "name": "Ratigan's Party",
+  "subtitle": "Seedy Back Room",
+  "type": "location",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": null,
+  "willpower": 7,
+  "quest_value": 0,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "MISFITS' REVELRY While you have a damaged character here, this location gets +2.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "136"
+  },
+  "rarity": "uncommon",
+  "id": "136_SSK",
+  "internal_name": "ratigan's party_seedy back room"
+}

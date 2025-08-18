@@ -1,0 +1,24 @@
+{
+  "name": "Remember Who You Are",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "If chosen opponent has more cards in their hand than you, draw cards until you have the same number.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "97"
+  },
+  "rarity": "rare",
+  "id": "97_SSK",
+  "internal_name": "remember who you are"
+}

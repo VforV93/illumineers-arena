@@ -1,0 +1,24 @@
+{
+  "name": "Who's With Me?",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Your characters get +2 this turn. Whenever one of your characters with Reckless challenges another character this turn, gain 2 lore.",
+  "flavor_text": "Don't forget, the purple unicorn is mine!",
+  "set_id": {
+    "set": "SSK",
+    "number": "131"
+  },
+  "rarity": "super",
+  "id": "131_SSK",
+  "internal_name": "who's with me?"
+}

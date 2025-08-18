@@ -1,0 +1,24 @@
+{
+  "name": "Potion of Might",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "VILE CONCOCTION 1 , Banish this item — Chosen character gets +3 this turn. If a Villain character is chosen, they get +4 instead.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "132"
+  },
+  "rarity": "common",
+  "id": "132_SSK",
+  "internal_name": "potion of might"
+}

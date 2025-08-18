@@ -1,0 +1,24 @@
+{
+  "name": "Sherwood Forest",
+  "subtitle": "Outlaw Hideaway",
+  "type": "location",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": null,
+  "willpower": 7,
+  "quest_value": 0,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "FOREST HOME Your characters named Robin Hood may move here for free. FAMILIAR TERRAIN Characters gain Ward and \", 1 — Deal 2 damage to chosen damaged character\" while here. (Opponents can't choose them except to challenge.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "101"
+  },
+  "rarity": "rare",
+  "id": "101_SSK",
+  "internal_name": "sherwood forest_outlaw hideaway"
+}

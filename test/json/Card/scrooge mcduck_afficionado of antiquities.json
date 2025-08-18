@@ -1,0 +1,27 @@
+{
+  "name": "Scrooge McDuck",
+  "subtitle": "Afficionado of Antiquities",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "The secret room should be right here! Ach, I cannot believe I paid a whole penny for this map.",
+  "set_id": {
+    "set": "SSK",
+    "number": "140"
+  },
+  "rarity": "rare",
+  "id": "140_SSK",
+  "internal_name": "scrooge mcduck_afficionado of antiquities"
+}

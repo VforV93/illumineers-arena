@@ -1,0 +1,29 @@
+{
+  "name": "Kronk",
+  "subtitle": "Unlicensed Investigator",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "Challenger +1 (While challenging, this character gets +1.)",
+  "flavor_text": "Maybe <this> one's a chromicon. Probably not. I really should have paid more attention when that wizard guy was talking...",
+  "set_id": {
+    "set": "SSK",
+    "number": "178"
+  },
+  "rarity": "common",
+  "id": "178_SSK",
+  "internal_name": "kronk_unlicensed investigator"
+}

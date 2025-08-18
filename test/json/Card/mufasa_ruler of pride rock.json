@@ -1,0 +1,28 @@
+{
+  "name": "Mufasa",
+  "subtitle": "Ruler of Pride Rock",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 9,
+  "quest_value": 4,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "King"
+  ],
+  "rules_text": "A DELICATE BALANCE When you play this character, exert all cards in your inkwell, then return 2 cards at random from your inkwell to your hand. EVERYTHING THE LIGHT TOUCHES Whenever this character quests, ready all cards in your inkwell.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "150"
+  },
+  "rarity": "legendary",
+  "id": "150_SSK",
+  "internal_name": "mufasa_ruler of pride rock"
+}

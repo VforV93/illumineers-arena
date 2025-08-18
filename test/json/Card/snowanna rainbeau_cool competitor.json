@@ -1,0 +1,30 @@
+{
+  "name": "Snowanna Rainbeau",
+  "subtitle": "Cool Competitor",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Racer"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.)",
+  "flavor_text": "When it comes to racing, she never gets cold feet.",
+  "set_id": {
+    "set": "SSK",
+    "number": "110"
+  },
+  "rarity": "common",
+  "id": "110_SSK",
+  "internal_name": "snowanna rainbeau_cool competitor"
+}

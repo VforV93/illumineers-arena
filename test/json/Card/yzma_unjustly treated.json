@@ -1,0 +1,28 @@
+{
+  "name": "Yzma",
+  "subtitle": "Unjustly Treated",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "I'M WARNING YOU! During your turn, whenever one of your characters banishes a character in a challenge, you may deal 1 damage to chosen character.",
+  "flavor_text": "What do you mean, 'not on the list'?! I told you to <always> put me on the list!",
+  "set_id": {
+    "set": "SSK",
+    "number": "184"
+  },
+  "rarity": "rare",
+  "id": "184_SSK",
+  "internal_name": "yzma_unjustly treated"
+}

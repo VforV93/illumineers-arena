@@ -1,0 +1,27 @@
+{
+  "name": "Ulf",
+  "subtitle": "Mime",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "SILENT PERFORMANCE This character can't to sing songs.",
+  "flavor_text": "His performances are unspeakably good.",
+  "set_id": {
+    "set": "SSK",
+    "number": "73"
+  },
+  "rarity": "common",
+  "id": "73_SSK",
+  "internal_name": "ulf_mime"
+}

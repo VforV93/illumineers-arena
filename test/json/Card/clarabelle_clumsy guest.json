@@ -1,0 +1,27 @@
+{
+  "name": "Clarabelle",
+  "subtitle": "Clumsy Guest",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "BUTTERFINGERS When you play this character, you may pay 2 to banish chosen item.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "86"
+  },
+  "rarity": "common",
+  "id": "86_SSK",
+  "internal_name": "clarabelle_clumsy guest"
+}

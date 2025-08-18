@@ -1,0 +1,24 @@
+{
+  "name": "Seven Dwarfs' Mine",
+  "subtitle": "Secure Fortress",
+  "type": "location",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": null,
+  "willpower": 6,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "MOUNTAIN DEFENSE During your turn, the first time you move a character here, you may deal 1 damage to chosen character. If the moved character is a Knight, deal 2 damage instead.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "204"
+  },
+  "rarity": "uncommon",
+  "id": "204_SSK",
+  "internal_name": "seven dwarfs' mine_secure fortress"
+}

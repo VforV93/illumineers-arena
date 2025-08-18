@@ -1,0 +1,24 @@
+{
+  "name": "Merlin's Cottage",
+  "subtitle": "The Wizard's Home",
+  "type": "location",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": null,
+  "willpower": 7,
+  "quest_value": 0,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "KNOWLEDGE IS POWER Each player plays with the top card of their deck face up.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "170"
+  },
+  "rarity": "uncommon",
+  "id": "170_SSK",
+  "internal_name": "merlin's cottage_the wizard's home"
+}

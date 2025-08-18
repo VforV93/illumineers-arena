@@ -1,0 +1,29 @@
+{
+  "name": "Kristoff",
+  "subtitle": "Reindeer Keeper",
+  "type": "character",
+  "ink_cost": 9,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 7,
+  "quest_value": 3,
+  "abilities": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "SONG OF THE HERD For each song card in your discard, you pay 1 less to play this character. Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "13"
+  },
+  "rarity": "rare",
+  "id": "13_SSK",
+  "internal_name": "kristoff_reindeer keeper"
+}

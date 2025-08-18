@@ -1,0 +1,28 @@
+{
+  "name": "Donald Duck",
+  "subtitle": "Focused Flatfoot",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "BAFFLING MYSTERY When you play this character, you may put the top card of your deck into your inkwell facedown and exerted.",
+  "flavor_text": "There's just gotta be one of those chromi-thingies around here somewhere!",
+  "set_id": {
+    "set": "SSK",
+    "number": "155"
+  },
+  "rarity": "common",
+  "id": "155_SSK",
+  "internal_name": "donald duck_focused flatfoot"
+}

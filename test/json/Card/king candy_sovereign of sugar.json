@@ -1,0 +1,29 @@
+{
+  "name": "King Candy",
+  "subtitle": "Sovereign of Sugar",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "King",
+    "Racer"
+  ],
+  "rules_text": "",
+  "flavor_text": "My sweet subjects, I can without a pinch of hesitation assure you that I have never been so happy.",
+  "set_id": {
+    "set": "SSK",
+    "number": "137"
+  },
+  "rarity": "common",
+  "id": "137_SSK",
+  "internal_name": "king candy_sovereign of sugar"
+}

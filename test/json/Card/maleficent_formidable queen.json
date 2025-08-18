@@ -1,0 +1,31 @@
+{
+  "name": "Maleficent",
+  "subtitle": "Formidable Queen",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 7,
+  "willpower": 7,
+  "quest_value": 2,
+  "abilities": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "Shift 6 (You may pay 6 to play this on top of one of your characters named Maleficent.) LISTEN WELL, ALL OF YOU When you play this character, for each of your characters named Maleficent in play, return a chosen opposing character, item, or location with cost 3 or less to their player's hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "35"
+  },
+  "rarity": "super",
+  "id": "35_SSK",
+  "internal_name": "maleficent_formidable queen"
+}

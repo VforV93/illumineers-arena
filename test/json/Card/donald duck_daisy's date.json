@@ -1,0 +1,27 @@
+{
+  "name": "Donald Duck",
+  "subtitle": "Daisy's Date",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "PLUCKY PLAY Whenever this character challenges another character, each opponent loses 1 lore.",
+  "flavor_text": "He keeps his eye on the prize.",
+  "set_id": {
+    "set": "SSK",
+    "number": "122"
+  },
+  "rarity": "common",
+  "id": "122_SSK",
+  "internal_name": "donald duck_daisy's date"
+}

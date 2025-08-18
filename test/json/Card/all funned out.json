@@ -1,0 +1,24 @@
+{
+  "name": "All Funned Out",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Put chosen character of yours into your inkwell facedown and exerted.",
+  "flavor_text": "Pretty pathetic, huh?",
+  "set_id": {
+    "set": "SSK",
+    "number": "164"
+  },
+  "rarity": "uncommon",
+  "id": "164_SSK",
+  "internal_name": "all funned out"
+}

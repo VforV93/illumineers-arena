@@ -1,0 +1,27 @@
+{
+  "name": "Minnie Mouse",
+  "subtitle": "Dazzling Dancer",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "DANCE-OFF Whenever this character or one of your characters named Mickey Mouse challenges another character, gain 1 lore.",
+  "flavor_text": "She doesn't seek the spotlight—the spotlight seeks her.",
+  "set_id": {
+    "set": "SSK",
+    "number": "126"
+  },
+  "rarity": "uncommon",
+  "id": "126_SSK",
+  "internal_name": "minnie mouse_dazzling dancer"
+}

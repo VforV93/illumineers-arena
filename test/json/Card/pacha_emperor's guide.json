@@ -1,0 +1,27 @@
+{
+  "name": "Pacha",
+  "subtitle": "Emperor's Guide",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 0,
+  "willpower": 4,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "HELPFUL SUPPLIES At the start of your turn, If you have an item in play, gain 1 lore. PERFECT DIRECTIONS At the start of your turn, if you have a location in play, gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "143"
+  },
+  "rarity": "uncommon",
+  "id": "143_SSK",
+  "internal_name": "pacha_emperor's guide"
+}

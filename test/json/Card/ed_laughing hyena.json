@@ -1,0 +1,28 @@
+{
+  "name": "Ed",
+  "subtitle": "Laughing Hyena",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Hyena"
+  ],
+  "rules_text": "CAUSE A PANIC When you play this character, you may deal 2 damage to chosen damaged character.",
+  "flavor_text": "A-heh, heh, heh, heh, heh, hee, hee, heeeee.",
+  "set_id": {
+    "set": "SSK",
+    "number": "74"
+  },
+  "rarity": "common",
+  "id": "74_SSK",
+  "internal_name": "ed_laughing hyena"
+}

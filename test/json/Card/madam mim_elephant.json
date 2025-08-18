@@ -1,0 +1,28 @@
+{
+  "name": "Madam Mim",
+  "subtitle": "Elephant",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 7,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "A LITTLE GAME When you play this character, banish her or return another chosen character of yours to your hand. SNEAKY MOVE At the start of your turn, you may move up to 2 damage counters from this character to chosen opposing character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "44"
+  },
+  "rarity": "super",
+  "id": "44_SSK",
+  "internal_name": "madam mim_elephant"
+}

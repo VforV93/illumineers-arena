@@ -1,0 +1,24 @@
+{
+  "name": "Pride Lands",
+  "subtitle": "Jungle Oasis",
+  "type": "location",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": null,
+  "willpower": 8,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "OUR HUMBLE HOME While you have 3 or more characters here, you may banish this location to play a character from your discard for free.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "34"
+  },
+  "rarity": "rare",
+  "id": "34_SSK",
+  "internal_name": "pride lands_jungle oasis"
+}

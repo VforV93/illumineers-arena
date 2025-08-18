@@ -1,0 +1,27 @@
+{
+  "name": "Robin Hood",
+  "subtitle": "Sharpshooter",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "MY GREATEST PERFORMANCE Whenever this character quests, look at the top 4 cards of your deck. You may reveal an action card with cost 6 or less and play it for free. Put the rest in your discard.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "118"
+  },
+  "rarity": "legendary",
+  "id": "118_SSK",
+  "internal_name": "robin hood_sharpshooter"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Minnie Mouse",
+  "subtitle": "Drum Major",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "abilities": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Minnie Mouse.) PARADE ORDER When you play this character, if you used Shift to play her, you may search your deck for a character card and reveal that card to all players. Shuffle your deck and put that card on top of it.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "15"
+  },
+  "rarity": "super",
+  "id": "15_SSK",
+  "internal_name": "minnie mouse_drum major"
+}

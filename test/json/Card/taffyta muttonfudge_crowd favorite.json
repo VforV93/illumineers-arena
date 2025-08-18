@@ -1,0 +1,28 @@
+{
+  "name": "Taffyta Muttonfudge",
+  "subtitle": "Crowd Favorite",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Racer"
+  ],
+  "rules_text": "SHOWSTOPPER When you play this character, if you have a location in play, each opponent loses 1 lore.",
+  "flavor_text": "Never lose sight of where you're going. Second place.",
+  "set_id": {
+    "set": "SSK",
+    "number": "114"
+  },
+  "rarity": "common",
+  "id": "114_SSK",
+  "internal_name": "taffyta muttonfudge_crowd favorite"
+}

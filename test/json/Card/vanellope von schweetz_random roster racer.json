@@ -1,0 +1,31 @@
+{
+  "name": "Vanellope von Schweetz",
+  "subtitle": "Random Roster Racer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "abilities": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess",
+    "Racer"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.) PIXLEXIA When you play this character, she gains Evasive until the start of your next turn. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "124"
+  },
+  "rarity": "rare",
+  "id": "124_SSK",
+  "internal_name": "vanellope von schweetz_random roster racer"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Vanellope von Schweetz",
+  "subtitle": "Sugar Rush Champ",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess",
+    "Racer"
+  ],
+  "rules_text": "",
+  "flavor_text": "Look, the code may say I'm a princess, but I know who I really am....",
+  "set_id": {
+    "set": "SSK",
+    "number": "6"
+  },
+  "rarity": "common",
+  "id": "6_SSK",
+  "internal_name": "vanellope von schweetz_sugar rush champ"
+}

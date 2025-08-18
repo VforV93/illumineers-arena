@@ -1,0 +1,29 @@
+{
+  "name": "Bruni",
+  "subtitle": "Fire Salamander",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "abilities": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) PARTING GIFT When this character is banished, you may draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "40"
+  },
+  "rarity": "uncommon",
+  "id": "40_SSK",
+  "internal_name": "bruni_fire salamander"
+}

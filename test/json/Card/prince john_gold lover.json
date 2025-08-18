@@ -1,0 +1,28 @@
+{
+  "name": "Prince John",
+  "subtitle": "Gold Lover",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Prince"
+  ],
+  "rules_text": "BEAUTIFUL, LOVELY TAXES — Play an item from your hand or discard with cost 5 or less for free, exerted.",
+  "flavor_text": "A villainous schemer from day to night.",
+  "set_id": {
+    "set": "SSK",
+    "number": "147"
+  },
+  "rarity": "super",
+  "id": "147_SSK",
+  "internal_name": "prince john_gold lover"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Scar",
+  "subtitle": "Vengeful Lion",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 2,
+  "quest_value": 1,
+  "abilities": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.) LIFE'S NOT FAIR, IS IT? Whenever one of your characters challenges a damaged character, you may draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "93"
+  },
+  "rarity": "rare",
+  "id": "93_SSK",
+  "internal_name": "scar_vengeful lion"
+}

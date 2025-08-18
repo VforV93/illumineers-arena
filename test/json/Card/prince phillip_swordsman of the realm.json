@@ -1,0 +1,28 @@
+{
+  "name": "Prince Phillip",
+  "subtitle": "Swordsman of the Realm",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 9,
+  "quest_value": 3,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "SLAYER OF DRAGONS When you play this character, banish chosen opposing Dragon character. PRESSING THE ADVANTAGE Whenever he challenges a damaged character, ready this character after the challenge.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "83"
+  },
+  "rarity": "super",
+  "id": "83_SSK",
+  "internal_name": "prince phillip_swordsman of the realm"
+}

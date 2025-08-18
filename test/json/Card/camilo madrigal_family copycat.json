@@ -1,0 +1,28 @@
+{
+  "name": "Camilo Madrigal",
+  "subtitle": "Family Copycat",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 7,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "IMITATE Whenever this character quests, you may gain lore equal to the of chosen other character of yours. Return that character to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "58"
+  },
+  "rarity": "legendary",
+  "id": "58_SSK",
+  "internal_name": "camilo madrigal_family copycat"
+}

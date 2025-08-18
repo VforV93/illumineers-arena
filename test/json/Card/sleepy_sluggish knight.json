@@ -1,0 +1,31 @@
+{
+  "name": "Sleepy",
+  "subtitle": "Sluggish Knight",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 0,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Knight",
+    "Seven Dwarfs"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "177"
+  },
+  "rarity": "uncommon",
+  "id": "177_SSK",
+  "internal_name": "sleepy_sluggish knight"
+}

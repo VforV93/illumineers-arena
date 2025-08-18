@@ -1,0 +1,29 @@
+{
+  "name": "Iago",
+  "subtitle": "Fake Flamingo",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) IN DISGUISE Whenever this character quests, you pay 2 less for the next action you play this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "79"
+  },
+  "rarity": "rare",
+  "id": "79_SSK",
+  "internal_name": "iago_fake flamingo"
+}

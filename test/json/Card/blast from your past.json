@@ -1,0 +1,26 @@
+{
+  "name": "Blast from Your Past",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 6 or more can to sing this song for free.) Name a card. Return all character cards with that name from your discard to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "28"
+  },
+  "rarity": "super",
+  "id": "28_SSK",
+  "internal_name": "blast from your past"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Glimmer vs Glimmer",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "Banish chosen character of yours to banish chosen character.",
+  "flavor_text": "Hades: Listen, kid. If I'm gettin' banished back to the lorebook, you're going with me. Hercules: We'll see about that.",
+  "set_id": {
+    "set": "SSK",
+    "number": "130"
+  },
+  "rarity": "uncommon",
+  "id": "130_SSK",
+  "internal_name": "glimmer vs glimmer"
+}

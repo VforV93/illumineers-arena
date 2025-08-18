@@ -1,0 +1,24 @@
+{
+  "name": "The Great Illuminary",
+  "subtitle": "Radiant Ballroom",
+  "type": "location",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": null,
+  "willpower": 9,
+  "quest_value": 0,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "WARM WELCOME Characters with Support get +1 and +2 while here.",
+  "flavor_text": "Every surface glows with the joy of celebration.",
+  "set_id": {
+    "set": "SSK",
+    "number": "169"
+  },
+  "rarity": "rare",
+  "id": "169_SSK",
+  "internal_name": "the great illuminary_radiant ballroom"
+}

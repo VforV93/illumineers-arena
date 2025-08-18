@@ -71,7 +71,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         }
 
         // all the keywards require explicit implementation TODO: maybe some not!!!
-        const keywords = cardData.keywords;
+        const keywords = cardData.keywords ?? null;
         if (keywords !== null || keywords ? keywords.length : [].length !== 0) {
             return true;
         }

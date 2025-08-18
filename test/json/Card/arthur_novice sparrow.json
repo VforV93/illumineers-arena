@@ -1,0 +1,29 @@
+{
+  "name": "Arthur",
+  "subtitle": "Novice Sparrow",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 0,
+  "abilities": [
+    "Reckless"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Reckless (This character can't quest and must challenge each turn if able.)",
+  "flavor_text": "Hold it, boy. Not so fast. —Merlin",
+  "set_id": {
+    "set": "SSK",
+    "number": "121"
+  },
+  "rarity": "uncommon",
+  "id": "121_SSK",
+  "internal_name": "arthur_novice sparrow"
+}

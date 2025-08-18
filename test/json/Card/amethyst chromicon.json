@@ -1,0 +1,24 @@
+{
+  "name": "Amethyst Chromicon",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "AMETHYST LIGHT — Each player may draw a card.",
+  "flavor_text": "Seek not power for its own sake. —Inscription",
+  "set_id": {
+    "set": "SSK",
+    "number": "66"
+  },
+  "rarity": "uncommon",
+  "id": "66_SSK",
+  "internal_name": "amethyst chromicon"
+}

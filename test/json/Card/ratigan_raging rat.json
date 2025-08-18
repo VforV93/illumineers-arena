@@ -1,0 +1,27 @@
+{
+  "name": "Ratigan",
+  "subtitle": "Raging Rat",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 1,
+  "willpower": 5,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain"
+  ],
+  "rules_text": "NOTHING CAN STAND IN MY WAY While this character has damage, he gets +2.",
+  "flavor_text": "The world's most diabolical genius should never suffer such indignities!",
+  "set_id": {
+    "set": "SSK",
+    "number": "113"
+  },
+  "rarity": "common",
+  "id": "113_SSK",
+  "internal_name": "ratigan_raging rat"
+}

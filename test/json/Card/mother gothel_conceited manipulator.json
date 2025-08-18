@@ -1,0 +1,27 @@
+{
+  "name": "Mother Gothel",
+  "subtitle": "Conceited Manipulator",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "MOTHER KNOWS BEST When you play this character, you may pay 3 to return chosen character to their player's hand.",
+  "flavor_text": "A beautiful lady never stands meekly at the back of the line.",
+  "set_id": {
+    "set": "SSK",
+    "number": "89"
+  },
+  "rarity": "uncommon",
+  "id": "89_SSK",
+  "internal_name": "mother gothel_conceited manipulator"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Steel Chromicon",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "STEEL LIGHT — Deal 1 damage to chosen character.",
+  "flavor_text": "Strong in will, strong in battle. —Inscription",
+  "set_id": {
+    "set": "SSK",
+    "number": "202"
+  },
+  "rarity": "uncommon",
+  "id": "202_SSK",
+  "internal_name": "steel chromicon"
+}

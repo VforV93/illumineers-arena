@@ -1,0 +1,27 @@
+{
+  "name": "Maximus",
+  "subtitle": "Team Champion",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "ROYALLY BIG REWARDS At the end of your turn, if you have any characters in play with 5 or more, gain 2 lore. If you have any in play with 10 or more, gain 5 lore instead.",
+  "flavor_text": "It's easy to get carried away when it comes to tug-of-war.",
+  "set_id": {
+    "set": "SSK",
+    "number": "105"
+  },
+  "rarity": "super",
+  "id": "105_SSK",
+  "internal_name": "maximus_team champion"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Gale",
+  "subtitle": "Wind Spirit",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "RECURRING GUST When this character is banished in a challenge, return this card to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "42"
+  },
+  "rarity": "common",
+  "id": "42_SSK",
+  "internal_name": "gale_wind spirit"
+}

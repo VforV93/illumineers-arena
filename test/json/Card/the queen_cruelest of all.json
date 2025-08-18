@@ -1,0 +1,31 @@
+{
+  "name": "The Queen",
+  "subtitle": "Cruelest of All",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 0,
+  "willpower": 4,
+  "quest_value": 1,
+  "abilities": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "She'd seen what the ink could do for other glimmers. What could it do for her?",
+  "set_id": {
+    "set": "SSK",
+    "number": "139"
+  },
+  "rarity": "common",
+  "id": "139_SSK",
+  "internal_name": "the queen_cruelest of all"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Pete",
+  "subtitle": "Pastry Chomper",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "",
+  "flavor_text": "His half-baked scheme to whisk away the food almost worked. But in the end, he got his just desserts.",
+  "set_id": {
+    "set": "SSK",
+    "number": "120"
+  },
+  "rarity": "common",
+  "id": "120_SSK",
+  "internal_name": "pete_pastry chomper"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "We Know the Way",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can to sing this song for free.) Shuffle chosen card from your discard into your deck. Reveal the top card of your deck. If it has the same name as the chosen card, you may play the revealed card for free. Otherwise, put it into your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "61"
+  },
+  "rarity": "rare",
+  "id": "61_SSK",
+  "internal_name": "we know the way"
+}

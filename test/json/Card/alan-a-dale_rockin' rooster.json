@@ -1,0 +1,27 @@
+{
+  "name": "Alan-a-Dale",
+  "subtitle": "Rockin' Rooster",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "FAN FAVORITE Whenever you play a song, gain 1 lore.",
+  "flavor_text": "Thank you! Now here's a little ditty for our floodborn friends that we call 'Martin and the Flood.'",
+  "set_id": {
+    "set": "SSK",
+    "number": "20"
+  },
+  "rarity": "uncommon",
+  "id": "20_SSK",
+  "internal_name": "alan-a-dale_rockin' rooster"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Merryweather",
+  "subtitle": "Good Fairy",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Fairy"
+  ],
+  "rules_text": "RAY OF HOPE When you play this character, you may pay 1 to give chosen character +2 this turn.",
+  "flavor_text": "The most beautiful color is blue!",
+  "set_id": {
+    "set": "SSK",
+    "number": "76"
+  },
+  "rarity": "common",
+  "id": "76_SSK",
+  "internal_name": "merryweather_good fairy"
+}

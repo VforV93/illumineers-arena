@@ -1,0 +1,31 @@
+{
+  "name": "Scroop",
+  "subtitle": "Odious Mutineer",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 2,
+  "abilities": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Alien",
+    "Pirate"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) DO SAY HELLO TO MR. ARROW When you play this character, you may pay 3 to banish chosen damaged character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "82"
+  },
+  "rarity": "super",
+  "id": "82_SSK",
+  "internal_name": "scroop_odious mutineer"
+}

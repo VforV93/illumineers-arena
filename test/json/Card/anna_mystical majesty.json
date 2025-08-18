@@ -1,0 +1,31 @@
+{
+  "name": "Anna",
+  "subtitle": "Mystical Majesty",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "abilities": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Anna.) EXCEPTIONAL POWER When you play this character, exert all opposing characters.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "46"
+  },
+  "rarity": "rare",
+  "id": "46_SSK",
+  "internal_name": "anna_mystical majesty"
+}

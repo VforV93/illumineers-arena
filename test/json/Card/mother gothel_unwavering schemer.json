@@ -1,0 +1,29 @@
+{
+  "name": "Mother Gothel",
+  "subtitle": "Unwavering Schemer",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 2,
+  "abilities": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Mother Gothel.) THE WORLD IS DARK When you play this character, each opponent chooses one of their characters and returns that card to their hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "92"
+  },
+  "rarity": "super",
+  "id": "92_SSK",
+  "internal_name": "mother gothel_unwavering schemer"
+}

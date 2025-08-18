@@ -1,0 +1,29 @@
+{
+  "name": "HeiHei",
+  "subtitle": "Protective Rooster",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "abilities": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "Who's the boat snack now?!",
+  "set_id": {
+    "set": "SSK",
+    "number": "179"
+  },
+  "rarity": "common",
+  "id": "179_SSK",
+  "internal_name": "heihei_protective rooster"
+}

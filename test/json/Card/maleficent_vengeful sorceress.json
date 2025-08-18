@@ -1,0 +1,28 @@
+{
+  "name": "Maleficent",
+  "subtitle": "Vengeful Sorceress",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "",
+  "flavor_text": "Evidently my invitation was lost. How dreadful. Here, let me help with the decorations...",
+  "set_id": {
+    "set": "SSK",
+    "number": "54"
+  },
+  "rarity": "common",
+  "id": "54_SSK",
+  "internal_name": "maleficent_vengeful sorceress"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Sapphire Chromicon",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "POWERING UP This item enters play exerted. SAPPHIRE LIGHT , 2 , Banish one of your items — Gain 2 lore.",
+  "flavor_text": "Knowledge is eternal. —Inscription",
+  "set_id": {
+    "set": "SSK",
+    "number": "168"
+  },
+  "rarity": "uncommon",
+  "id": "168_SSK",
+  "internal_name": "sapphire chromicon"
+}

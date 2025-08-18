@@ -1,0 +1,24 @@
+{
+  "name": "Healing Decanter",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "RENEWING ESSENCE — Remove up to 2 damage from chosen character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "30"
+  },
+  "rarity": "common",
+  "id": "30_SSK",
+  "internal_name": "healing decanter"
+}

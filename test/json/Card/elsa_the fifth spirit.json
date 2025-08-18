@@ -1,0 +1,32 @@
+{
+  "name": "Elsa",
+  "subtitle": "The Fifth Spirit",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "abilities": [
+    "Rush",
+    "Evasive"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.) Evasive (Only characters with Evasive can challenge this character.) CRYSTALLIZE When you play this character, exert chosen opposing character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "48"
+  },
+  "rarity": "super",
+  "id": "48_SSK",
+  "internal_name": "elsa_the fifth spirit"
+}

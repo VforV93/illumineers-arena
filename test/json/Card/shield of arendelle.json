@@ -1,0 +1,24 @@
+{
+  "name": "Shield of Arendelle",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": null,
+  "willpower": null,
+  "quest_value": null,
+  "abilities": [],
+  "subtypes": [],
+  "rules_text": "DEFLECT Banish this item — Chosen character gains Resist +1 until the start of your next turn. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "200"
+  },
+  "rarity": "common",
+  "id": "200_SSK",
+  "internal_name": "shield of arendelle"
+}

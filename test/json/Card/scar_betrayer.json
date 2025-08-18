@@ -1,0 +1,27 @@
+{
+  "name": "Scar",
+  "subtitle": "Betrayer",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 6,
+  "willpower": 3,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "LONG LIVE THE KING When you play this character, you may banish chosen character named Mufasa.",
+  "flavor_text": "The second Rule of Villainy: Never settle for second place.",
+  "set_id": {
+    "set": "SSK",
+    "number": "109"
+  },
+  "rarity": "uncommon",
+  "id": "109_SSK",
+  "internal_name": "scar_betrayer"
+}

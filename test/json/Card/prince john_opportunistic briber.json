@@ -1,0 +1,28 @@
+{
+  "name": "Prince John",
+  "subtitle": "Opportunistic Briber",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 5,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Prince"
+  ],
+  "rules_text": "TAXES NEVER FAIL ME Whenever you play an item, this character gets +2 this turn.",
+  "flavor_text": "Of <course> I'm on the list. Check under 'PJ.'",
+  "set_id": {
+    "set": "SSK",
+    "number": "141"
+  },
+  "rarity": "common",
+  "id": "141_SSK",
+  "internal_name": "prince john_opportunistic briber"
+}

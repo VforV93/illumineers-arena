@@ -1,0 +1,31 @@
+{
+  "name": "Vanellope von Schweetz",
+  "subtitle": "Sugar Rush Princess",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "abilities": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Princess",
+    "Racer"
+  ],
+  "rules_text": "Shift 2 (You may pay 2 to play this on top of one of your characters named Vanellope von Schweetz.) I HEREBY DECREE Whenever you play another Princess character, all opposing characters get -1 until the start of your next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "19"
+  },
+  "rarity": "rare",
+  "id": "19_SSK",
+  "internal_name": "vanellope von schweetz_sugar rush princess"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Merlin",
+  "subtitle": "Intellectual Visionary",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 7,
+  "quest_value": 2,
+  "abilities": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Mentor",
+    "Sorcerer"
+  ],
+  "rules_text": "Shift 5 (You may pay 5 to play this on top of one of your characters named Merlin.) OVERDEVELOPED BRAIN When you play this character, if you used Shift to play him, you may search your deck for any card, put that card into your hand, then shuffle your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "SSK",
+    "number": "159"
+  },
+  "rarity": "legendary",
+  "id": "159_SSK",
+  "internal_name": "merlin_intellectual visionary"
+}

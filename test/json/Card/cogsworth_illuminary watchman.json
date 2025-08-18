@@ -1,0 +1,27 @@
+{
+  "name": "Cogsworth",
+  "subtitle": "Illuminary Watchman",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 1,
+  "abilities": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "TIME TO MOVE IT! When you play this character, chosen character gains Rush this turn. (They can challenge the turn they're played.)",
+  "flavor_text": "Step to it! Time is of the essence.",
+  "set_id": {
+    "set": "SSK",
+    "number": "37"
+  },
+  "rarity": "common",
+  "id": "37_SSK",
+  "internal_name": "cogsworth_illuminary watchman"
+}

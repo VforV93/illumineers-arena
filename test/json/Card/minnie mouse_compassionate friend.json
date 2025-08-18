@@ -1,0 +1,27 @@
+{
+  "name": "Minnie Mouse",
+  "subtitle": "Compassionate Friend",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 5,
+  "quest_value": 2,
+  "abilities": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "PATCH THEM UP Whenever this character quests, you may remove up to 2 damage from chosen character.",
+  "flavor_text": "Oh my! Is that part of the Illuminary? I have to go help!",
+  "set_id": {
+    "set": "SSK",
+    "number": "24"
+  },
+  "rarity": "common",
+  "id": "24_SSK",
+  "internal_name": "minnie mouse_compassionate friend"
+}

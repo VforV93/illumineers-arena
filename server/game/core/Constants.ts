@@ -4,6 +4,7 @@
 
 export enum ZoneName {
     Play = 'play',
+    Shift = 'shift',
     Deck = 'deck',
     Hand = 'hand',
     Inkwell = 'inkwell',
@@ -42,6 +43,7 @@ export type MoveZoneDestination = Exclude<ZoneName, ZoneName.Deck> | DeckZoneDes
 
 export enum PlayType {
     PlayFromHand = 'playFromHand',
+    PlayFromHandShift = 'playFromHandShift',
     PlayFromOutOfPlay = 'playFromOutOfPlay',  // TODO: Should add a PlayFromDiscard?
 }
 
@@ -241,6 +243,13 @@ export enum KeywordName {
     Ward = 'ward'
 }
 
+export enum KeywordShiftType {
+    Default = 'default',
+    Puppy = 'puppy',
+    Universal = 'universal',
+    Discard = 'discard',
+}
+
 export enum Subtype {
     Alien = 'alien',
     Ally = 'ally',
@@ -279,6 +288,12 @@ export enum Subtype {
 
     Song = 'song'  // Song cards are type `Action`, subtype `Song`
 }
+
+export enum WildcardSubtype {
+    Any = 'any',
+}
+
+export type SubtypeFilter = Subtype | WildcardSubtype;
 
 // TODO: start removing these if they aren't used
 export enum EventName {
@@ -405,6 +420,7 @@ export enum AbilityRestriction {
 
     /** Restricts a player's ability to put a certain card or type of card into play */
     PutIntoPlay = 'putIntoPlay',
+    PutIntoPlayShift = 'putIntoPlayShift',
 
     /** Restricts a card from being played. Typically used for Action cards, see {@link AbilityRestriction.PutIntoPlay} for other card types */
     Play = 'play',

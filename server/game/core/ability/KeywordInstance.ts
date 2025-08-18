@@ -1,9 +1,12 @@
 import type { IAbilityPropsWithType } from '../../Interfaces';
 import type { Card } from '../card/Card';
-import type { InkColor } from '../Constants';
-import { EffectName, RelativePlayer, type KeywordName } from '../Constants';
+import { WildcardSubtype } from '../Constants';
+import type { SubtypeFilter, CardTypeFilter } from '../Constants';
+import { Subtype } from '../Constants';
+import { CardType, EffectName, KeywordShiftType, RelativePlayer, type KeywordName } from '../Constants';
 import * as Contract from '../utils/Contract';
 import * as EnumHelpers from '../utils/EnumHelpers';
+import type { IKeywordShiftResult } from './KeywordHelpers';
 
 export class KeywordInstance {
     public readonly name: KeywordName;
@@ -73,15 +76,50 @@ export class KeywordWithCostValues extends KeywordInstance {
     public constructor(
         name: KeywordName,
         card: Card,
-        public readonly cost: number,
-        public readonly inkColors: InkColor[],
+        public readonly inkcost: number,
         public readonly additionalCosts: boolean,
+        public readonly discardCardTypeFilter?: CardTypeFilter,
+        public readonly targetCardName?: string,
+        public readonly targetCardSubtype?: SubtypeFilter,
     ) {
         super(name, card);
     }
 
     public override hasCostValue(): this is KeywordWithCostValues {
         return true;
+    }
+
+    // TODO: test this
+    public static getKeywordWithCostValuesFromShiftParams(keywordName: KeywordName, card: Card, params: IKeywordShiftResult): KeywordWithCostValues {
+        const { value, type } = params;
+        let inkcost = 0;
+        let discardCardTypeFilter: CardTypeFilter | null = null;
+        let targetCardName: string | null = null;
+        let targetCardSubtype: SubtypeFilter | null = null;
+        const additionalCosts = false;
+
+        switch (type) {
+            case KeywordShiftType.Discard:
+                discardCardTypeFilter = EnumHelpers.checkConvertToEnum(String(value), CardType)[0];
+                targetCardName = card.title;
+                break;
+            case KeywordShiftType.Universal:
+                inkcost = Number(value);
+                targetCardSubtype = WildcardSubtype.Any;
+                break;
+            case KeywordShiftType.Puppy:
+                inkcost = Number(value);
+                targetCardSubtype = Subtype.Puppy;
+                break;
+            case KeywordShiftType.Default:
+                inkcost = Number(value);
+                targetCardName = card.title;
+                break;
+            default:
+                Contract.fail(`Invalid keyword shift type: ${type}`);
+        }
+
+        return new KeywordWithCostValues(keywordName, card, inkcost, additionalCosts, discardCardTypeFilter, targetCardName, targetCardSubtype);
     }
 }
 

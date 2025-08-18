@@ -1,10 +1,11 @@
 import * as Helpers from '../utils/Helpers';
 import type { IKeywordProperties, KeywordNameOrProperties } from '../../Interfaces';
 import type { PlayType } from '../Constants';
+import { KeywordShiftType } from '../Constants';
 import { KeywordName } from '../Constants';
 import * as Contract from '../utils/Contract';
 import type { Card } from '../card/Card';
-import { KeywordInstance, KeywordWithNumericValue } from './KeywordInstance';
+import { KeywordInstance, KeywordWithCostValues, KeywordWithNumericValue } from './KeywordInstance';
 import * as EnumHelpers from '../utils/EnumHelpers';
 import type { PlayCardAction } from './PlayCardAction';
 
@@ -22,6 +23,11 @@ export function parseKeywords(
             const keywordValueOrNull = parseNumericKeywordValueIfEnabled(keywordName, cardText, card.internalName);
             if (keywordValueOrNull != null) {
                 keywords.push(new KeywordWithNumericValue(keywordName, card, keywordValueOrNull));
+            }
+        } else if (keywordName === KeywordName.Shift) {
+            const keywordShiftValueParsed = parseKeywordShiftIfEnabled(cardText, card.internalName);
+            if (keywordShiftValueParsed != null) {
+                keywords.push(KeywordWithCostValues.getKeywordWithCostValuesFromShiftParams(KeywordName.Shift, card, keywordShiftValueParsed));
             }
         } else { // default case is a keyword with no params
             if (isKeywordEnabled(keywordName, cardText, card.internalName)) {
@@ -91,6 +97,11 @@ export const hasWhileInPlayAbility: Record<KeywordName, boolean> = {
     // There are no abilities that require to be refreshed during the game.
 };
 
+export interface IKeywordShiftResult {
+    value: number | string;
+    type: KeywordShiftType;
+}
+
 /**
  * Checks if the specific keyword is "enabled" in the text, i.e., if it is on by default
  * or is enabled as part of an ability effect.
@@ -141,7 +152,51 @@ function parseNumericKeywordValueIfEnabled(keyword: KeywordName, cardText: strin
     return Number(match.value[1]);
 }
 
-function getRegexForKeyword(keyword: KeywordName) {
+// TODO: test this
+export function parseKeywordShiftIfEnabled(cardText: string, cardName: string): IKeywordShiftResult | null {
+    const regex = getRegexForKeyword(KeywordName.Shift);
+    const regexPuppy = getRegexForKeyword(KeywordName.Shift, KeywordShiftType.Puppy);
+    const regexUniversal = getRegexForKeyword(KeywordName.Shift, KeywordShiftType.Universal);
+    const regexDiscard = getRegexForKeyword(KeywordName.Shift, KeywordShiftType.Discard);
+
+    const matchIter = cardText.matchAll(regex);
+    const matchPuppyIter = cardText.matchAll(regexPuppy);
+    const matchUniversalIter = cardText.matchAll(regexUniversal);
+    const matchDiscardIter = cardText.matchAll(regexDiscard);
+
+    const match = matchIter.next();
+    const matchPuppy = matchPuppyIter.next();
+    const matchUniversal = matchUniversalIter.next();
+    const matchDiscard = matchDiscardIter.next();
+
+    if (match.done && matchPuppy.done && matchUniversal.done && matchDiscard.done) {
+        return null;
+    }
+
+    if (matchIter.next().done !== true || matchPuppyIter.next().done !== true || matchUniversalIter.next().done !== true || matchDiscardIter.next().done !== true) {
+        throw new Error(`Expected to match at most one instance of enabled keyword ${KeywordName.Shift} in card ${cardName}, but found multiple`);
+    }
+
+    if (matchUniversal.value) {
+        const result: IKeywordShiftResult = { value: Number(matchUniversal.value[1]), type: KeywordShiftType.Universal };
+        return result;
+    }
+
+    if (matchPuppy.value) {
+        const result: IKeywordShiftResult = { value: Number(matchPuppy.value[1]), type: KeywordShiftType.Puppy };
+        return result;
+    }
+
+    if (matchDiscard.value) {
+        const result: IKeywordShiftResult = { value: String(matchDiscard.value[1]), type: KeywordShiftType.Discard };
+        return result;
+    }
+
+    const result: IKeywordShiftResult = { value: Number(match.value[1]), type: KeywordShiftType.Default };
+    return result;
+}
+
+function getRegexForKeyword(keyword: KeywordName, shiftType?: KeywordShiftType) {
     // these regexes check that the keyword is starting on its own line, indicating that it's not part of an ability text.
     // For numeric keywords, the regex also grabs the numeric value after the keyword as a capture group.
     // For Smuggle, this also captures the aspects that are part of the Smuggle cost.
@@ -161,7 +216,16 @@ function getRegexForKeyword(keyword: KeywordName) {
         case KeywordName.Rush:
             return /(?:^|\s)Rush(?=\s*\()/g;
         case KeywordName.Shift:
-            return /(?:^|\s)Shift(?=\s*\()/g;
+            switch (shiftType) {
+                case KeywordShiftType.Puppy:
+                    return /\bPuppy\s+Shift\s*(\d+)/g;
+                case KeywordShiftType.Universal:
+                    return /\bUniversal\s+Shift\s*(\d+)/g;
+                case KeywordShiftType.Discard:
+                    return /\bShift:\s*Discard\s+(?:an|a)\s+(action|item|character|song|location)\s+card$/g;
+                default:
+                    return /\bShift\s*(\d+)/g;
+            }
         case KeywordName.Singer:
             return /(?:^|\s)Singer\s*\+\s*(\d+) (?=\s*\()/g;
         case KeywordName.Support:

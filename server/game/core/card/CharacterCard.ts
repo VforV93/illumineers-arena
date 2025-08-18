@@ -1,7 +1,7 @@
 import type { ICardDataJson } from '../../../utils/cardData/CardDataInterfaces';
 import type { Player } from '../Player';
 import { WithStandardAbilitySetup } from './propertyMixins/StandardAbilitySetup';
-import { CardType, ZoneName } from '../Constants';
+import { CardType, PlayType, ZoneName } from '../Constants';
 import { InPlayCard } from './baseClasses/InPlayCard';
 import type { IPlayableCard, IPlayableCardNoCost } from './baseClasses/PlayableCard';
 import type { ICharacterCard } from './propertyMixins/CharacterProperties';
@@ -10,6 +10,10 @@ import * as Contract from '../utils/Contract';
 import type { IPlayCardActionProperties } from '../ability/PlayCardAction';
 import { PlayCharacterAction } from '../../actions/PlayCharacterAction';
 import type { ICardWithPrintedQuestValueProperty } from './propertyMixins/PrintedQuestValue';
+import { PlayShiftCharacterAction } from '../../actions/PlayShiftCharacterAction';
+import type { Card } from './Card';
+import type { AbilityContext } from '../ability/AbilityContext';
+import { subtypeMatches } from '../utils/EnumHelpers';
 
 
 const CharacterCardParent = WithCharacterProperties(WithStandardAbilitySetup(InPlayCard));
@@ -22,9 +26,11 @@ export class CharacterCardInternal extends CharacterCardParent implements IChara
     }
 
     public override buildPlayCardAction(properties: IPlayCardActionProperties) {
-        // if (properties.playType === PlayType.Piloting) {
-        //     return new PlayUpgradeAction(this.game, this, properties);
-        // }
+        if (properties.playType === PlayType.PlayFromHandShift) {
+            // properties.cardSubtype !== null ==> SubtypeFilter.Puppy or Any(Universal shift)
+            const _attachTargetCondition = (attachTarget: Card, context: AbilityContext) => (properties.cardSubtype ? subtypeMatches(attachTarget.subtypes, properties.cardSubtype) : attachTarget.title === context.source.title); // properties.targetCardName
+            return new PlayShiftCharacterAction(this.game, this, { ...properties, attachTargetCondition: _attachTargetCondition });
+        }
         return new PlayCharacterAction(this.game, this, properties);
     }
 
@@ -54,6 +60,7 @@ export class CharacterCardInternal extends CharacterCardParent implements IChara
                 this.setDamageEnabled(true);
                 this.setExertEnabled(true);
                 this.setFreshInkEnabled(true);
+                this.setShiftZoneEnabled(true);
                 // this.setUpgradesEnabled(true);
                 // this.setCaptureZoneEnabled(true);
                 break;
@@ -63,6 +70,7 @@ export class CharacterCardInternal extends CharacterCardParent implements IChara
                 this.setDamageEnabled(false);
                 this.setExertEnabled(true);
                 this.setFreshInkEnabled(false);
+                this.setShiftZoneEnabled(false);
                 // this.setUpgradesEnabled(false);
                 // this.setCaptureZoneEnabled(false);
                 break;
@@ -72,15 +80,12 @@ export class CharacterCardInternal extends CharacterCardParent implements IChara
                 this.setDamageEnabled(false);
                 this.setExertEnabled(false);
                 this.setFreshInkEnabled(false);
+                this.setShiftZoneEnabled(false);
                 // this.setUpgradesEnabled(false);
                 // this.setCaptureZoneEnabled(false);
                 break;
         }
     }
-
-    // public override checkIsAttachable(): void {
-    //     Contract.assertTrue(this.hasSomeTrait(Trait.Pilot));
-    // }
 }
 
 /** used for derived implementations classes. */

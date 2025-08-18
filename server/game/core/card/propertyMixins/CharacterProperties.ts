@@ -27,11 +27,14 @@ import { FrameworkDefeatCardSystem } from '../../../gameSystems/FrameworkDefeatC
 import { QuestAction } from '../../../actions/QuestAction';
 import type { ICardWithFreshInkProperty } from './FreshInk';
 import { WithFreshInk } from './FreshInk';
+import type { CharacterCard } from '../CharacterCard';
+import { ShiftZone } from '../../zone/Shift';
 
 export interface ICharacterPropertiesCardState extends IInPlayCardState {
     // defaultArenaInternal: Arena;
     // captureZone: GameObjectRef<CaptureZone> | null;
     lastPlayerToModifyHp?: GameObjectRef<Player>;
+    shiftZone: GameObjectRef<ShiftZone> | null;
     // upgrades: GameObjectRef<IUpgradeCard>[] | null;
 }
 
@@ -41,11 +44,14 @@ export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, IC
     // get captureZone(): any;  // TODO: remove this later!!!
     get lastPlayerToModifyHp(): Player;
     get isClone(): boolean;
-    // readonly upgrades: any[];  // TODO: remove this later!!!
+    get shiftZone(): ShiftZone;
+    get shiftedCharacterCards(): ICharacterCard[];
+
     getCaptor(): ICharacterCard | null;
     isAttacking(): boolean;
     isCaptured(): boolean;
     isUpgraded(): boolean;  // TODO: make this isShifted?
+    isShifted(): boolean;
     hasExperience(): boolean;
     hasShield(): boolean;
     effectsPreventAttack(target: Card);
@@ -62,9 +68,13 @@ export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, IC
     refreshWhileInPlayKeywordAbilityEffects();
     unattachUpgrade(upgrade, event);
     canAttachPilot(pilot: ICharacterCard): boolean;
-    attachUpgrade(upgrade);
+    unshiftCharacter(character, event);
+    shiftCharacter(character);
     getNumericKeywordTotal(keywordName: KeywordName.Challenger | KeywordName.Resist | KeywordName.Singer): number | null;
     getMaxCharacterAttackLimit(): number;
+
+    shiftTo(newParentCard: ICharacterCard, newController?: Player);  // this will be shift to
+    canShift(targetCard: Card, context: AbilityContext, controller?: Player): boolean;
 }
 
 
@@ -106,6 +116,8 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                 }
             });
 
+            // TODO: add listeners for when-shift(have a card under) keyword abilities
+
             // // register listeners for on-capture keyword abilities  NO CAPTURE IN Lorcana
             // game.on(EventName.OnCardCaptured, (event) => {
             //     const card = event.card as Card;
@@ -146,16 +158,13 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             return null;
         }
 
-        public get captureZone() {  // TODO maybe convert the capture Zone to shift zone!?
-            // this.assertPropertyEnabledForZone(this.state.captureZone, 'captureZone');
-            // return this.game.gameObjectManager.get(this.state.captureZone);
-            throw new Error('CharacterProperties.captureZone: not implemented');
+        public get shiftZone() {
+            this.assertPropertyEnabledForZone(this.state.shiftZone, 'shiftZone');
+            return this.game.gameObjectManager.get(this.state.shiftZone);
         }
 
-        public get upgrades(): any {  // IUpgradeCard[]
-            // this.assertPropertyEnabledForZone(this.state.upgrades, 'upgrades');
-            // return this.state.upgrades.map((x) => this.game.gameObjectManager.get(x));
-            throw new Error('CharacterProperties.upgrades: not implemented');
+        public get shiftedCharacterCards(): ICharacterCard[] {
+            return this.shiftZone.cards;
         }
 
         public get defaultZone(): ZoneName.Play {
@@ -190,12 +199,19 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             throw new Error('CharacterProperties.isUpgraded: not implemented');
         }
 
+        public isShifted(): boolean {
+            // return this.state.shiftedCharacterCard != null;
+            return this.zoneName === ZoneName.Shift;
+        }
+
         public hasExperience(): boolean {
-            return this.upgrades.some((card) => card.isExperience());
+            throw new Error('CharacterProperties.hasExperience: not implemented');
+            // return this.upgrades.some((card) => card.isExperience());
         }
 
         public hasShield(): boolean {
-            return this.upgrades.some((card) => card.isShield());
+            throw new Error('CharacterProperties.hasShield: not implemented');
+            // return this.upgrades.some((card) => card.isShield());
         }
 
         public hasSentinel(): boolean {
@@ -298,6 +314,11 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         protected setUpgradesEnabled(enabledStatus: boolean) {
             // this.state.upgrades = enabledStatus ? [] : null;
             throw new Error('CharacterProperties.setUpgradesEnabled: not implemented');
+        }
+
+        protected setShiftZoneEnabled(enabledStatus: boolean) {
+            const zone = enabledStatus ? new ShiftZone(this.game, this.owner, this) : null;
+            this.state.shiftZone = zone?.getRef();
         }
 
         // ***************************************** MISC HELPERS *****************************************
@@ -414,7 +435,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             throw new Error('CharacterProprieties.addPilotingAbility: Not implemented');
             // TODO: no piloting in lorcana, use something similar to Shift?
 
-            // this.checkIsAttachable();
+            // this.checkIsShiftable();
             // switch (properties.type) {
             //     case AbilityType.Action:
             //         this.pilotingActionAbilities.push(this.createActionAbility(properties));
@@ -906,7 +927,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             const wrappedStatsModifiers = modifierEffects.map((modifierEffect) => StatsModifierWrapper.fromEffect(modifierEffect, this));
 
             // TODO: do we need this?
-            // if (!this.isAttached()) {
+            // if (!this.isShifted()) {
             //     // add stat bonuses from attached upgrades
             //     this.upgrades.forEach((upgrade) => wrappedStatsModifiers.push(StatsModifierWrapper.fromPrintedValues(upgrade)));
 
@@ -926,9 +947,12 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         }
 
 
-        public override checkIsAttachable(): void {
-            throw new Error('Should not call this - call overriding methods');
-        }
+        // public override checkIsShiftable(): void {
+        //     throw new Error('Should not call this - call overriding methods');
+        // }
+
+        // eslint-disable-next-line @typescript-eslint/no-empty-function
+        public override checkIsShiftable(): void { }
 
         /**
          *  This should only be called if a unit is a Pilot or has some other ability that lets it attach as an upgrade
@@ -937,8 +961,14 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
          * @param {Player} controller The controller of this card
          * @returns True if this is allowed to attach to the targetCard; false otherwise
          */
-        public override canAttach(targetCard: Card, context: AbilityContext, controller: Player = this.controller): boolean {  // TODO: maybe convert this to canShift?
-            throw new Error('CharacterProperties.canAttach: not implemented');
+        public canShift(targetCard: Card, context: AbilityContext, controller: Player = this.controller): boolean {  // TODO: maybe convert this to canShift?
+            this.checkIsShiftable();
+            if (!targetCard.isCharacter() || (this.attachCondition && !this.attachCondition(targetCard))) {
+                return false;
+            }
+
+            return true;
+
             // Contract.assertTrue(this.canBeUpgrade);
             // if (targetCard.isUnit()) {
             //     if (context.playType === PlayType.Piloting && this.hasSomeKeyword(KeywordName.Piloting)) {
@@ -993,28 +1023,87 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             // }
         }
 
-        /**
-         * Add the passed card to this card's upgrade list. Upgrade must already be moved to the correct arena.
-         */
-        public attachUpgrade(upgrade: any) {  //  : IUpgradeCard
-            throw new Error('CharacterProperties.attachUpgrade: not implemented');
-            // this.assertPropertyEnabledForZone(this.state.upgrades, 'upgrades');
-            // Contract.assertEqual(upgrade.zoneName, this.zoneName);
-            // Contract.assertTrue(this.zone.hasCard(upgrade));
 
-            // this.state.upgrades.push(upgrade.getRef());
-
-            // if (upgrade.getPrintedHp() !== 0) {
-            //     this.lastPlayerToModifyHp = upgrade.controller;
-            // }
+        public unshiftCharacter(character: ICharacterCard, event: GameEvent) {
+            throw new Error('CharacterProperties.unshiftCharacter: not implemented');
+            // this.assertPropertyEnabledForZone(this.state.shiftedCharacterCard, 'shiftedCharacterCard');
+            // this.state.shiftedCharacterCard = undefined;
         }
 
-        protected override updateStateOnAttach() {
+
+        /**
+         * Add the passed Character card to this card's shiftingCharacterCard. The Shifting and Shifter must be in the same Zone(PlayZone).
+         * @param {ICharacterCard} character The shifting character card.
+         */
+        public shiftCharacter(character: ICharacterCard) {
+            this.assertPropertyEnabledForZone(this.state.shiftZone, 'shiftZone');
+            Contract.assertEqual(character.zoneName, this.zoneName);
+            Contract.assertTrue(this.zone.hasCard(character));
+
+            const prevZone = this.zoneName;
+            (character as CharacterCard).removeFromCurrentZone();
+            this.shiftZone.addCard(character);
+            (character as CharacterCard).zone = this.shiftZone;
+
+            // this.postMoveSteps(prevZone); // No need to trigger any post as Shift zone is not a real/concrete zone
+            // Disable shiftedCharacterCard - Maybe no need as the shifted character moves to the shift zone(not in play!)
+        }
+
+        public shiftTo(shiftedCharacterCard: ICharacterCard) {
+            // this - is Aladdin Heroic Outlaw
+            // newParentCard/shiftedCharacterCard is Aladdin Street Rat
+            shiftedCharacterCard.checkIsShiftable();
+            Contract.assertTrue(shiftedCharacterCard.isCharacter());
+
+            // this assert needed for type narrowing or else the moveTo fails
+            Contract.assertTrue(shiftedCharacterCard.zoneName === ZoneName.Play);
+
+            // if (shiftedCharacterCard.state.parentCard) {  // shouldn't happen!
+            //     this.unattach();
+            // }
+
+            this.moveTo(
+                shiftedCharacterCard.zoneName,
+                EnumHelpers.isPlay(this.zoneName) ? InitializeCardStateOption.DoNotInitialize : InitializeCardStateOption.Initialize
+            );
+
+            this.state.exerted = shiftedCharacterCard.exerted;
+            this.state.freshInk = shiftedCharacterCard.isFreshInk;
+            this.state.damage = shiftedCharacterCard.damage;
+
+            // TODO: copy actionAbilities, constantAbilities and triggeredAbilities from shiftedCharacterCard to this
+            // by distinghuish them with:
+            // 1. Having gainAbilitySource pointing to the card that gave them the ability and/or
+            // 2. Having printedAbility false
+
+            // console.log((shiftedCharacterCard as CharacterCard).triggeredAbilities[0].gainAbilitySource);
+            // console.log(this.triggeredAbilities[0].gainAbilitySource);
+            // console.log(this.effectAbilities[0].gainAbilitySource);
+            for (const character of shiftedCharacterCard.shiftZone?.cards ?? []) {
+                (character as CharacterCard).removeFromCurrentZone();
+                this.shiftZone.addCard(character);
+                (character as CharacterCard).zone = this.shiftZone;
+                (character as CharacterCard).parentCard = this;
+            }
+
+            (shiftedCharacterCard as CharacterCard).updateStateOnShift();
+
+            if (this.attachCondition) {
+                Contract.assertTrue(this.attachCondition(shiftedCharacterCard));
+            }
+
+            this.shiftCharacter(shiftedCharacterCard);
+
+            (shiftedCharacterCard as CharacterCard).parentCard = this;
+        }
+
+        protected override updateStateOnShift() {
             this.setActiveAttackEnabled(false);
             this.setDamageEnabled(false);
             this.setExertEnabled(false);
-            this.setUpgradesEnabled(false);
-            this.setCaptureZoneEnabled(false);
+            // this.setUpgradesEnabled(false);
+            // this.setCaptureZoneEnabled(false);
+            this.setShiftZoneEnabled(false);
         }
 
         public getMaxCharacterAttackLimit(): number {
@@ -1041,6 +1130,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                     freshInk: this.state.freshInk,
                     // sentinel: hasSentinel,
                     // hidden: isHidden,
+                    shiftedCharacterIds: this.shiftedCharacterCards?.map((card) => card.uuid) || undefined,
                     isAttacker: this.isInPlay() && this.isCharacter() && (this.isAttacking() || this.controller.getAttackerHighlightingState(this)),
                     isDefender: this.isInPlay() && this.isCharacter() && this.isDefending(),
                 };
@@ -1058,8 +1148,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                 return {
                     ...super.getCardState(),
                     freshInk: this.state.freshInk,
-                    upgrades: [], // this.upgrades, TODO: remove this later!  Maybe add here a shift array?
-                    capturedUnits: [] // this.capturedUnits
+                    shiftedCharacters: this.shiftedCharacterCards || undefined
                 };
             }
         }

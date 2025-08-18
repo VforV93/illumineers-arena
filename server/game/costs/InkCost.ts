@@ -68,7 +68,7 @@ export abstract class InkCost<TCard extends Card = Card> implements ICost<Abilit
 
     protected getExhaustResourceEvent(context: AbilityContext<TCard>): GameEvent {
         return new GameEvent(EventName.OnExertInk, context, { amount: this.getAdjustedCost(context) }, (event) => {
-            const amount = this.getAdjustedCost(context);
+            const amount = this.getAdjustedCost(context); // or event.amount
             context.costs.resources = amount;
 
             event.context.player.markUsedAdjusters(context.playType, event.context.source, context, event.context.target);

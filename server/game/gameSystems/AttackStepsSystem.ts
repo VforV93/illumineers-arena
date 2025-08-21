@@ -143,7 +143,7 @@ export class AttackStepsSystem<TContext extends AbilityContext = AbilityContext>
         const canAttackReadyCharacters = properties.attacker.hasOngoingEffect(EffectName.CanAttackReadyCharacters);
         const targetIsCharacter = targetCard.isCharacter();
         const targetExertedCharacter = targetIsCharacter && targetCard.exerted;
-        const targetControllerHasBodyguard = targetCard.controller.hasSomeCharacterInPlay({ keyword: KeywordName.Bodyguard });
+        const targetControllerHasBodyguard = targetCard.controller.hasSomePlayCharacter({ keyword: KeywordName.Bodyguard });
         const targetBodyguard = targetCard.hasSomeKeyword(KeywordName.Bodyguard);
 
         // const canTargetGround = attackerZone === ZoneName.GroundArena || context.source.hasOngoingEffect(EffectName.CanAttackGroundArenaFromSpaceArena) || this.attackerGainsEffect(targetCard, context, EffectName.CanAttackGroundArenaFromSpaceArena, additionalProperties);

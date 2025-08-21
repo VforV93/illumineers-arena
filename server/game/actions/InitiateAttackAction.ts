@@ -1,6 +1,6 @@
 import type { AbilityContext } from '../core/ability/AbilityContext.js';
 import { PlayerAction } from '../core/ability/PlayerAction.js';
-import { AbilityRestriction, TargetMode, ZoneName } from '../core/Constants.js';
+import { AbilityRestriction, TargetMode, WildcardZoneName } from '../core/Constants.js';
 import * as EnumHelpers from '../core/utils/EnumHelpers.js';
 import { exhaustSelf } from '../costs/CostLibrary.js';
 import type { Card } from '../core/card/Card';
@@ -35,7 +35,7 @@ export class InitiateAttackAction extends PlayerAction {
             useSingleSelectModeFunc: (attacker: ICharacterCard, possibleTargets: Card[]) => (attacker.getMaxCharacterAttackLimit() === 1 || possibleTargets.length === 1 || possibleTargets.some((card) => card.isLocation()) && possibleTargets.filter((card) => card.isCharacter()).length === 1), // todo: prima era (attacker.getMaxUnitAttackLimit() === 1 || possibleTargets.length === 1 || possibleTargets.some((card) => card.isBase()) && possibleTargets.filter((card) => card.isUnit()).length === 1),
             multiSelectCardCondition: (card: Card, selectedCards: Card[]) => true, // todo: prima era (card.isBase() ? selectedCards.length === 0 : !selectedCards.some((card) => card.isBase())),
             immediateEffect: new AttackStepsSystem(Object.assign({}, attackProperties, { attacker: card })),
-            zoneFilter: ZoneName.Play, // WildcardZoneName.AnyAttackable,
+            zoneFilter: WildcardZoneName.AnyAttackable,
             attackTargetingHighlightAttacker: card,
             activePromptTitle: 'Choose a target for attack'
         });

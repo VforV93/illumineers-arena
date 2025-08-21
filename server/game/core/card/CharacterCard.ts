@@ -55,7 +55,7 @@ export class CharacterCardInternal extends CharacterCardParent implements IChara
         super.initializeForCurrentZone(prevZone);
 
         switch (this.zoneName) {
-            case ZoneName.Play:
+            case ZoneName.Character:
                 this.setActiveAttackEnabled(true);
                 this.setDamageEnabled(true);
                 this.setExertEnabled(true);

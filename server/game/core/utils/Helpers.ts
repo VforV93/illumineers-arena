@@ -89,14 +89,15 @@ export function defaultLegalZonesForCardType(cardType: CardType) {
         ZoneName.Deck,
         ZoneName.Discard,
         ZoneName.Inkwell,
-        ZoneName.Play,
+        ZoneName.Character,
+        ZoneName.Location,
+        ZoneName.Item,
     ];
 
     switch (cardType) {
         case CardType.Character:
         case CardType.Item:
         case CardType.Location:
-            return [ZoneName.Play];
         case CardType.Action:
         case CardType.Song:
             return drawCardZones;

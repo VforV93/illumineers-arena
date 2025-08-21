@@ -1,0 +1,35 @@
+import type { IInPlayCard } from '../card/baseClasses/InPlayCard';
+import type { ICharacterCard } from '../card/propertyMixins/CharacterProperties';
+import { CardType } from '../Constants';
+import type Game from '../Game';
+import type { Player } from '../Player';
+import type { IZoneState } from './SimpleZone';
+import { SimpleZone } from './SimpleZone';
+import type { IZoneCardFilterProperties } from './ZoneAbstract';
+
+export interface ICMPlayZoneCardFilterProperties extends IZoneCardFilterProperties {
+    controller?: Player;
+}
+
+export abstract class ConcreteOrMetaPlayZone<TState extends IZoneState<IInPlayCard> = IZoneState<IInPlayCard>> extends SimpleZone<IInPlayCard, TState> {
+    public override readonly hiddenForPlayers: null;
+    public override readonly owner: Game;
+
+    public abstract override getCards(filter?: ICMPlayZoneCardFilterProperties): IInPlayCard[];
+
+    public override hasSomeCard(filter: ICMPlayZoneCardFilterProperties): boolean {
+        return super.hasSomeCard(filter);
+    }
+
+    public getCharacterCards(filter?: Omit<ICMPlayZoneCardFilterProperties, 'type'>): ICharacterCard[] {
+        return this.getCards({ ...filter, type: CardType.Character }) as ICharacterCard[];
+    }
+
+    public getLocationCards(filter?: Omit<ICMPlayZoneCardFilterProperties, 'type'>): any[] {  // ILocationCard
+        return this.getCards({ ...filter, type: CardType.Location }) as any[];  // ILocationCard
+    }
+
+    public getItemCards(filter?: Omit<ICMPlayZoneCardFilterProperties, 'type'>): any[] {  // : UpgradeCard -> IItemCard
+        return this.getCards({ ...filter, type: CardType.Item }) as any[];  // UpgradeCard -> IItemCard
+    }
+}

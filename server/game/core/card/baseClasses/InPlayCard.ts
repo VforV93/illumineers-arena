@@ -3,7 +3,8 @@ import type { IConstantAbilityProps, ITriggeredAbilityBaseProps, WhenTypeOrStand
 import type { AbilityContext } from '../../ability/AbilityContext';
 import type TriggeredAbility from '../../ability/TriggeredAbility';
 import * as CardSelectorFactory from '../../cardSelector/CardSelectorFactory';
-import { CardType, RelativePlayer, StandardTriggeredAbilityType, TargetMode, ZoneName } from '../../Constants';
+import type { ZoneName } from '../../Constants';
+import { CardType, RelativePlayer, StandardTriggeredAbilityType, TargetMode, WildcardZoneName } from '../../Constants';
 import type { GameObjectRef } from '../../GameObjectBase';
 import type { ISelectCardPromptProperties } from '../../gameSteps/PromptInterfaces';
 import { SelectCardMode } from '../../gameSteps/PromptInterfaces';
@@ -294,7 +295,7 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
         const selector = CardSelectorFactory.create({
             mode: TargetMode.Exactly,
             numCards: numUniqueDuplicatesInPlay,
-            zoneFilter: ZoneName.Play,
+            zoneFilter: WildcardZoneName.AnyPlay,
             controller: RelativePlayer.Self,
             cardCondition: (card: InPlayCard) =>
                 card.unique && card.title === this.title && card.subtitle === this.subtitle && !card.pendingDefeat,

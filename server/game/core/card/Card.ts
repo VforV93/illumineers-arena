@@ -414,7 +414,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     }
 
     public createConstantAbility<TSource extends Card = this>(properties: IConstantAbilityProps<TSource>): IConstantAbility {
-        const sourceZoneFilter = properties.sourceZoneFilter || ZoneName.Play;
+        const sourceZoneFilter = properties.sourceZoneFilter || WildcardZoneName.AnyPlay;
 
         return {
             duration: Duration.Persistent,
@@ -691,11 +691,24 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
                 this.zone.addCard(this);
                 break;
 
-            case ZoneName.Play:
-                this.zone = this.game.playZone;
+            case ZoneName.Character:
+                this.zone = this.game.characterZone;
                 Contract.assertTrue(this.canBeInPlay());
                 this.zone.addCard(this);
                 break;
+
+            case ZoneName.Location:
+                this.zone = this.game.locationZone;
+                Contract.assertTrue(this.canBeInPlay());
+                this.zone.addCard(this);
+                break;
+
+            case ZoneName.Item:
+                this.zone = this.game.itemZone;
+                Contract.assertTrue(this.canBeInPlay());
+                this.zone.addCard(this);
+                break;
+
             case ZoneName.Hand:
                 this.zone = this.owner.handZone;
                 Contract.assertTrue(this.isPlayable());
@@ -795,7 +808,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     }
 
     protected updateConstantAbilityEffectsInternal(constantAbilities: IConstantAbility[], from: ZoneName, to: ZoneName, allowIdempotentUnregistration = false) {
-        if (!(to === ZoneName.Play) || from === ZoneName.Discard) {  // || from === ZoneName.Capture
+        if (!EnumHelpers.isPlay(to) || from === ZoneName.Discard) {  // || from === ZoneName.Capture
             this.removeLastingEffects();
         }
 
@@ -852,14 +865,16 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         this.state.hiddenForOpponent = EnumHelpers.isHiddenFromOpponent(this.zoneName, RelativePlayer.Self);
 
         switch (this.zoneName) {
-            case ZoneName.Play:
+            case ZoneName.Character:
+            case ZoneName.Location:
+            case ZoneName.Item:
                 this.state.facedown = false;
                 this.state.hiddenForController = false;
                 break;
 
             case ZoneName.Inkwell:
                 this.state.facedown = true;
-                this.state.hiddenForController = false;
+                this.state.hiddenForController = true;
                 break;
 
             case ZoneName.Deck:

@@ -6,7 +6,8 @@ import type { IUser } from '../../Settings';
 import { StandardActionTimer } from './actionTimer/StandardActionTimer';
 import { PlayerTimeRemainingStatus, type IActionTimer } from './actionTimer/IActionTimer';
 import type { Card } from './card/Card';
-import { AlertType, CardType, EffectName, PlayType, RelativePlayer, WildcardRelativePlayer, ZoneName } from './Constants';
+import type { ZoneFilter } from './Constants';
+import { AlertType, CardType, EffectName, PlayType, RelativePlayer, WildcardRelativePlayer, WildcardZoneName, ZoneName } from './Constants';
 import { NoopActionTimer } from './actionTimer/NoopActionTimer';
 import type { AbilityContext } from './ability/AbilityContext';
 import { DeckZone } from './zone/DeckZone';
@@ -24,6 +25,10 @@ import type { IInPlayCard } from './card/baseClasses/InPlayCard';
 import type { IGetMatchingCostAdjusterProperties, IRunCostAdjustmentProperties } from './cost/CostInterfaces';
 import { CostAdjustType, type CostAdjuster, type ICanAdjustProperties } from './cost/CostAdjuster';
 import type { IPlayZoneCardFilterProperties } from './zone/PlayZone';
+
+export type IPlayForPlayerCardFilterProperties = Omit<IPlayZoneCardFilterProperties, 'controller'>;
+export type IPlayForPlayerSpecificTypeCardFilterProperties = Omit<IPlayForPlayerCardFilterProperties, 'type'>;
+
 
 export interface IPlayerState extends IGameObjectState {
     handZone: GameObjectRef<HandZone>;
@@ -187,20 +192,6 @@ export class Player extends GameObject<IPlayerState> {
         return true;
     }
 
-    /**
-     * Returns a card in play under this player's control which matches (for uniqueness) the passed card
-     * @param {import('./card/baseClasses/InPlayCard').IInPlayCard} card
-     * @returns {import('./card/baseClasses/InPlayCard').IInPlayCard[]} Duplicates of passed card (does not check unique status)
-     */
-    public getDuplicatesInPlay(card: IInPlayCard): IInPlayCard[] {
-        return this.getPlayCards().filter((otherCard) =>
-            otherCard.title === card.title &&
-            otherCard.subtitle === card.subtitle &&
-            otherCard !== card
-        );
-    }
-
-
     public incrementActionId() {
         this._lastActionId++;
     }
@@ -212,8 +203,60 @@ export class Player extends GameObject<IPlayerState> {
     }
 
 
-    public hasSomeCharacterInPlay(filter: IPlayZoneCardFilterProperties = {}): boolean {
+    public getPlayCards(filter: IPlayForPlayerCardFilterProperties = {}) {
+        return this.game.playZone.getCards({ ...filter, controller: this });
+    }
+
+    /**
+     * @param { IPlayForPlayerSpecificTypeCardFilterProperties } filter
+     */
+    public getPlayCharacters(filter: IPlayForPlayerSpecificTypeCardFilterProperties = {}) {
+        return this.game.playZone.getCharacterCards({ ...filter, controller: this });
+    }
+
+    /**
+     * @param { IPlayForPlayerSpecificTypeCardFilterProperties } filter
+     */
+    public getPlayLocations(filter: IPlayForPlayerSpecificTypeCardFilterProperties = {}) {
+        return this.game.playZone.getLocationCards({ ...filter, controller: this });
+    }
+
+    /**
+     * @param { IPlayForPlayerSpecificTypeCardFilterProperties } filter
+     */
+    public getPlayItems(filter: IPlayForPlayerSpecificTypeCardFilterProperties = {}) {
+        return this.game.playZone.getItemCards({ ...filter, controller: this });
+    }
+
+
+    public hasSomePlayCard(filter: IPlayForPlayerCardFilterProperties) {
+        return this.game.playZone.hasSomeCard({ ...filter, controller: this });
+    }
+
+    public hasSomePlayCharacter(filter: IPlayForPlayerSpecificTypeCardFilterProperties = {}): boolean {
         return this.game.playZone.hasSomeCard({ ...filter, type: CardType.Character, controller: this });
+    }
+
+    public hasSomePlayLocation(filter: IPlayForPlayerSpecificTypeCardFilterProperties = {}): boolean {
+        return this.game.playZone.hasSomeCard({ ...filter, type: CardType.Location, controller: this });
+    }
+
+    public hasSomePlayItem(filter: IPlayForPlayerSpecificTypeCardFilterProperties = {}): boolean {
+        return this.game.playZone.hasSomeCard({ ...filter, type: CardType.Item, controller: this });
+    }
+
+
+    /**
+     * Returns a card in play under this player's control which matches (for uniqueness) the passed card
+     * @param {import('./card/baseClasses/InPlayCard').IInPlayCard} card
+     * @returns {import('./card/baseClasses/InPlayCard').IInPlayCard[]} Duplicates of passed card (does not check unique status)
+     */
+    public getDuplicatesInPlay(card: IInPlayCard): IInPlayCard[] {
+        return this.getPlayCards().filter((otherCard) =>
+            otherCard.title === card.title &&
+            otherCard.subtitle === card.subtitle &&
+            otherCard !== card
+        );
     }
 
     /**
@@ -283,8 +326,12 @@ export class Player extends GameObject<IPlayerState> {
                 return this.discardZone;
             case ZoneName.Inkwell:
                 return this.inkwellZone;
-            case ZoneName.Play:
-                return this.game.playZone;
+            case ZoneName.Character:
+                return this.game.characterZone;
+            case ZoneName.Location:
+                return this.game.locationZone;
+            case ZoneName.Item:
+                return this.game.itemZone;
             case ZoneName.OutsideTheGame:
                 throw new Error('Player.getZone:OutsideTheGame- Not implemented');
             default:
@@ -375,7 +422,7 @@ export class Player extends GameObject<IPlayerState> {
                 // // TODO: Make this work with Piloting
                 // if (context.stage === Stage.Cost && !context.target && context.source.isUpgrade()) {
                 //     const upgrade = context.source;
-                //     return context.game.getArenaUnits()
+                //     return context.game.getArenaUnits()  getPlayCharacters??
                 //         .filter((unit) => upgrade.canShift(unit, context, this))
                 //         .some((unit) => adjuster.canAdjust(upgrade, context, { attachTarget: unit, ...canAdjustProps }));
                 // }
@@ -612,7 +659,7 @@ export class Player extends GameObject<IPlayerState> {
      * @param {ZoneName} zoneName
      * @returns {Card[]}
      */
-    public getCardsInZone(zoneName: ZoneName): Card[] {
+    public getCardsInZone(zoneName: ZoneFilter): Card[] {
         switch (zoneName) {
             case ZoneName.Hand:
                 return this.handZone.cards;
@@ -625,7 +672,13 @@ export class Player extends GameObject<IPlayerState> {
                 return this.inkwellZone.cards;
             // case ZoneName.OutsideTheGame:
             //     return this.outsideTheGameZone.cards;
-            case ZoneName.Play:
+            case ZoneName.Character:
+                return this.game.characterZone.getCards({ controller: this });
+            case ZoneName.Location:
+                return this.game.locationZone.getCards({ controller: this });
+            case ZoneName.Item:
+                return this.game.itemZone.getCards({ controller: this });
+            case WildcardZoneName.AnyPlay:
                 return this.game.playZone.getCards({ controller: this });
             case ZoneName.Shift:
                 return this.game.getAllShiftedCards(this);
@@ -638,7 +691,7 @@ export class Player extends GameObject<IPlayerState> {
      * @param {ZoneName} zone
      * @param {Player} activePlayer
      */
-    public getSummaryForZone(zone: ZoneName, activePlayer: Player) {
+    public getSummaryForZone(zone: ZoneFilter, activePlayer: Player) {
         Contract.assertFalse(zone === ZoneName.Deck, 'getSummaryForZone should not be called for the deck as it is not used in the UI');
 
         return this.getCardsInZone(zone)?.map((card) => {
@@ -663,7 +716,10 @@ export class Player extends GameObject<IPlayerState> {
                 hand: this.getSummaryForZone(ZoneName.Hand, activePlayer),
                 outsideTheGame: [], // this.getSummaryForZone(ZoneName.OutsideTheGame, activePlayer),
                 inkwell: this.getSummaryForZone(ZoneName.Inkwell, activePlayer),
-                play: this.getSummaryForZone(ZoneName.Play, activePlayer),
+                play: this.getSummaryForZone(WildcardZoneName.AnyPlay, activePlayer),  // TO REMOVE
+                character: this.getSummaryForZone(ZoneName.Character, activePlayer),
+                location: this.getSummaryForZone(ZoneName.Location, activePlayer),
+                item: this.getSummaryForZone(ZoneName.Item, activePlayer),
                 shift: this.getSummaryForZone(ZoneName.Shift, activePlayer),
                 discard: this.getSummaryForZone(ZoneName.Discard, activePlayer),
                 // we don't get the deck summary here, as it is not needed in the UI
@@ -759,9 +815,5 @@ export class Player extends GameObject<IPlayerState> {
      */
     public cleanupFromActionPhase() {
         this.passedActionPhase = null;
-    }
-
-    public getPlayCards(filter: IPlayZoneCardFilterProperties = {}) {
-        return this.game.playZone.getCards({ ...filter, controller: this });
     }
 }

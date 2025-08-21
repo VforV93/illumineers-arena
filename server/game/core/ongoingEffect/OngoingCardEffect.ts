@@ -1,6 +1,6 @@
 import { OngoingEffect } from './OngoingEffect';
 import type { CardTypeFilter, ZoneFilter } from '../Constants';
-import { RelativePlayer, WildcardZoneName, EffectName, ZoneName, CardType } from '../Constants';
+import { RelativePlayer, WildcardZoneName, EffectName, CardType } from '../Constants';
 import * as EnumHelpers from '../utils/EnumHelpers';
 import * as Contract from '../utils/Contract';
 import * as Helpers from '../utils/Helpers';
@@ -35,7 +35,7 @@ export class OngoingCardEffect extends OngoingEffect<Card> {
         if (!properties.targetZoneFilter) {
             this.targetZoneFilter = properties.sourceZoneFilter === WildcardZoneName.Any
                 ? WildcardZoneName.Any
-                : ZoneName.Play;
+                : WildcardZoneName.AnyPlay;
         } else {
             this.targetZoneFilter = properties.targetZoneFilter;
         }

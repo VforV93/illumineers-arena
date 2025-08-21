@@ -1,51 +1,67 @@
 // import type { UpgradeCard } from '../card/UpgradeCard';
 import type { IInPlayCard } from '../card/baseClasses/InPlayCard';
-import type { ICharacterCard } from '../card/propertyMixins/CharacterProperties';
-import { CardType, ZoneName } from '../Constants';
+import type { ZoneName } from '../Constants';
+import { WildcardZoneName } from '../Constants';
 import type Game from '../Game';
-import type { Player } from '../Player';
-import type { IZoneState } from './SimpleZone';
-import { SimpleZone } from './SimpleZone';
-import type { IZoneCardFilterProperties } from './ZoneAbstract';
+import type { CharacterZone } from './CharacterZone';
+import { ConcreteOrMetaPlayZone, type ICMPlayZoneCardFilterProperties } from './ConcreteOrMetaPlayZone';
+import type { ConcretePlayZone } from './ConcretePlayZone';
+import type { ItemZone } from './ItemZone';
+import type { LocationZone } from './LocationZone';
 
-export interface IPlayZoneCardFilterProperties extends IZoneCardFilterProperties {
-    controller?: Player;
-    // playSomething?: ZoneName.Play | ZoneName.Location | ZoneName.Item;
+export interface IPlayZoneCardFilterProperties extends ICMPlayZoneCardFilterProperties {
+    arena?: ZoneName.Character | ZoneName.Location | ZoneName.Item | WildcardZoneName.AnyPlay;
 }
 
-// export abstract class ConcreteOrMetaArenaZone<TState extends IZoneState<IInPlayCard> = IZoneState<IInPlayCard>> extends SimpleZone<IInPlayCard, TState> {
-export class PlayZone<TState extends IZoneState<IInPlayCard> = IZoneState<IInPlayCard>> extends SimpleZone<IInPlayCard, TState> {
-    public override readonly hiddenForPlayers: null;
-    public override readonly name: ZoneName.Play;
+export type IPlaySpecificTypeCardFilterProperties = Omit<IPlayZoneCardFilterProperties, 'type'>;
 
-    public constructor(owner: Game) {
+export class PlayZone extends ConcreteOrMetaPlayZone {
+    public override readonly hiddenForPlayers: null;
+    public override readonly name: WildcardZoneName.AnyPlay;
+
+    private characterZone: CharacterZone;
+    private locationZone: LocationZone;
+    private itemZone: ItemZone;
+
+    public constructor(owner: Game, characterZone: CharacterZone, locationZone: LocationZone, itemZone: ItemZone) {
         super(owner);
 
-        this.name = ZoneName.Play;
+        this.hiddenForPlayers = null;
+        this.name = WildcardZoneName.AnyPlay;
+
+        this.characterZone = characterZone;
+        this.locationZone = locationZone;
+        this.itemZone = itemZone;
+    }
+
+
+    private get zones(): ConcretePlayZone[] {
+        return [this.characterZone, this.locationZone, this.itemZone];
+    }
+
+    public override get cards(): IInPlayCard[] {
+        return this.zones.flatMap((arena) => arena.cards);
+    }
+
+    public override get count() {
+        let cardCount = 0;
+        this.zones.forEach((zone) => cardCount += zone.count);
+        return cardCount;
     }
 
     public override getCards(filter?: IPlayZoneCardFilterProperties): IInPlayCard[] {
-        const filterFn = this.buildFilterFn(filter);
+        let cards: IInPlayCard[] = [];
 
-        let cards: IInPlayCard[] = this.cards;
-        if (filter?.controller) {
-            cards = cards.filter((card) => card.controller === filter.controller);
+        for (const zone of this.zones) {
+            if (!filter?.arena || filter.arena === WildcardZoneName.AnyPlay || filter.arena === zone.name) {
+                cards = cards.concat(zone.getCards(filter));
+            }
         }
 
-        return cards.filter(filterFn);
+        return cards;
     }
 
     public override hasSomeCard(filter: IPlayZoneCardFilterProperties): boolean {
         return super.hasSomeCard(filter);
     }
-
-    public getCharacterCards(filter?: Omit<IPlayZoneCardFilterProperties, 'type'>): ICharacterCard[] {
-        return this.getCards({ ...filter, type: CardType.Character }) as ICharacterCard[];
-    }
-
-    public getItemCards(filter?: Omit<IPlayZoneCardFilterProperties, 'type'>): any[] {  // : UpgradeCard -> IItemCard
-        return this.getCards({ ...filter, type: CardType.Item }) as any[];  // UpgradeCard -> IItemCard
-    }
-
-    // TODO add getLocationCards?
 }

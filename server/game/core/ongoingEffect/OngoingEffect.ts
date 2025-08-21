@@ -2,7 +2,7 @@ import type { IOngoingEffectProps, WhenType } from '../../Interfaces';
 import type { AbilityContext } from '../ability/AbilityContext';
 import type { Card } from '../card/Card';
 import type { ZoneFilter } from '../Constants';
-import { Duration, EffectName, ZoneName } from '../Constants';
+import { Duration, EffectName, WildcardZoneName } from '../Constants';
 import type Game from '../Game';
 import type { GameObject } from '../GameObject';
 import { GameObjectBase, type GameObjectRef, type IGameObjectBaseState } from '../GameObjectBase';
@@ -74,7 +74,7 @@ export abstract class OngoingEffect<TTarget extends GameObject = GameObject, TSt
         this.duration = properties.duration;
         this.until = properties.until || {};
         this.condition = properties.condition || (() => true);
-        this.sourceZoneFilter = properties.sourceZoneFilter || ZoneName.Play;  //  || WildcardZoneName.AnyArena;  I'm not sure we want to have a default?
+        this.sourceZoneFilter = properties.sourceZoneFilter || WildcardZoneName.AnyPlay;
         this.impl = effectImpl;
         this.ongoingEffect = properties;
         this.refreshContext();

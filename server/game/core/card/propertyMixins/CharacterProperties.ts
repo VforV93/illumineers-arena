@@ -1,4 +1,4 @@
-import type { CardType, MoveZoneDestination } from '../../Constants';
+import type { CardType, MoveZoneDestination, Play } from '../../Constants';
 import { AbilityRestriction, AbilityType, EffectName, EventName, StandardTriggeredAbilityType, StatType, WildcardRelativePlayer, ZoneName, type KeywordName } from '../../Constants';
 import type { GameEvent } from '../../event/GameEvent';
 import type Game from '../../Game';
@@ -39,7 +39,7 @@ export interface ICharacterPropertiesCardState extends IInPlayCardState {
 }
 
 export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, ICardWithPrintedStrengthProperty, ICardWithPrintedQuestValueProperty, ICardWithFreshInkProperty {
-    get defaultZone(): ZoneName.Play;
+    get defaultZone(): Play;
     get capturedUnits(): ICharacterCard[];
     // get captureZone(): any;  // TODO: remove this later!!!
     get lastPlayerToModifyHp(): Player;
@@ -167,8 +167,8 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             return this.shiftZone.cards;
         }
 
-        public get defaultZone(): ZoneName.Play {
-            return ZoneName.Play; // TODO: remove this later!!!
+        public get defaultZone(): Play {
+            return ZoneName.Character; // TODO: remove this later!!!
         }
 
         public get isClone(): boolean {
@@ -607,7 +607,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             // TODO: implement this after OngoingEffectLibrary!
             // const coordinateKeywordAbilityProps: IConstantAbilityProps = {
             //     title: `Coordinate: ${gainedAbilityProps.title}`,
-            //     condition: (context) => context.player.getArenaUnits().length >= 3 && !keywordInstance.isBlank,
+            //     condition: (context) => context.player.getArenaUnits().length >= 3 && !keywordInstance.isBlank,  //getPlayCharacters??
             //     ongoingEffect: OngoingEffectLibrary.gainAbility(gainedAbilityProps)
             // };
 
@@ -1056,7 +1056,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             Contract.assertTrue(shiftedCharacterCard.isCharacter());
 
             // this assert needed for type narrowing or else the moveTo fails
-            Contract.assertTrue(shiftedCharacterCard.zoneName === ZoneName.Play);
+            Contract.assertTrue(shiftedCharacterCard.zoneName === ZoneName.Character);
 
             // if (shiftedCharacterCard.state.parentCard) {  // shouldn't happen!
             //     this.unattach();

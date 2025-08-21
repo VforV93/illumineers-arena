@@ -98,7 +98,7 @@ export abstract class BaseCardSelector<TContext extends AbilityContext> {
     }
 
     protected buildZoneFilter(property?: ZoneFilter | ZoneFilter[]) {
-        const zoneFilter = property || ZoneName.Play || [];
+        const zoneFilter = property || WildcardZoneName.AnyAttackable || [];
         if (!Array.isArray(zoneFilter)) {
             return [zoneFilter];
         }
@@ -139,11 +139,15 @@ export abstract class BaseCardSelector<TContext extends AbilityContext> {
                 // TODO: is this ever a case we should have? this would allow targeting deck, discard, etc.
                 throw Error('WildcardZoneName.Any is currently not supported for card selectors');
             case WildcardZoneName.AnyPlay:
-            case ZoneName.Play:
                 cards = player.getPlayCards();
                 break;
-            case WildcardZoneName.Item:
-            case WildcardZoneName.Location:
+            case WildcardZoneName.AnyAttackable:
+                cards = [].concat(player.getPlayCharacters());
+                cards = cards.concat(player.getPlayLocations());
+                break;
+            case ZoneName.Item:
+            case ZoneName.Location:
+            case ZoneName.Character:
             case WildcardZoneName.Bag:
                 // TODO: Refactor ZoneFilter!!!
                 throw Error('WildcardZoneName.Any is currently not supported for card selectors');

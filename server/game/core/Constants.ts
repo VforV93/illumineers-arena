@@ -4,6 +4,9 @@
 
 export enum ZoneName {
     Play = 'play',
+    Character = 'character',
+    Item = 'item',
+    Location = 'location',
     Shift = 'shift',
     Deck = 'deck',
     Hand = 'hand',
@@ -15,14 +18,16 @@ export enum ZoneName {
 export enum WildcardZoneName {
     Any = 'any',
     AnyPlay = 'anyPlay',
-    Item = 'item',
-    Location = 'location',
+
+    /** Any zone that is a valid attack target - an Character or Location */
+    AnyAttackable = 'anyAttackable',
+
     Bag = 'bag'  // I'm not sure how to implement this still
 }
 
 export type ZoneFilter = ZoneName | WildcardZoneName;
 
-export type Play = ZoneName.Play | WildcardZoneName.Item | WildcardZoneName.Location;
+export type Play = ZoneName.Character | ZoneName.Location | ZoneName.Item;
 
 export enum DeckZoneDestination {
     DeckTop = 'deckTop',

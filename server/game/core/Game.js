@@ -32,6 +32,9 @@ const { PlayZone } = require('./zone/PlayZone.js');
 const { VariableResourcePrompt } = require('./gameSteps/prompts/VariableResourcePrompt.js');
 const { SetPhase } = require('./gameSteps/phases/SetPhase.js');
 const { SelectCardPrompt } = require('./gameSteps/prompts/SelectCardPrompt.js');
+const { CharacterZone } = require('./zone/CharacterZone.js');
+const { LocationZone } = require('./zone/LocationZone.js');
+const { ItemZone } = require('./zone/ItemZone.js');
 
 
 class Game extends EventEmitter {
@@ -174,7 +177,10 @@ class Game extends EventEmitter {
         /** type {AbilityResolver | null} */  // TODO: fix this
         this.currentAbilityResolver = null;
 
-        this.playZone = new PlayZone(this);
+        this.characterZone = new CharacterZone(this);
+        this.locationZone = new LocationZone(this);
+        this.itemZone = new ItemZone(this);
+        this.playZone = new PlayZone(this, this.characterZone, this.locationZone, this.itemZone);
 
         // details.spectators?.forEach((spectator) => {
         //     this.playersAndSpectators[spectator.id] = new Spectator(spectator.id, spectator);
@@ -875,13 +881,15 @@ class Game extends EventEmitter {
     }
 
     //  TODO: do not use this, ise getPlayCards
-    getArenaCards(filter) {
+    getArenaCards(filter) {  // getPlayCards?
         throw new Error('getArenaCards: not implemented');
     }
 
-    getArenaUnits(filter) {
+    getArenaUnits(filter) {  // getPlayCharacters?
         throw new Error('getArenaUnits: not implemented');
     }
+
+    // add getPlayLocations and getPlayItems??
 
     getArenaUpgrades(filter) {
         throw new Error('getArenaUpgrades: not implemented');

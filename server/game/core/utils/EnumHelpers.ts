@@ -32,11 +32,11 @@ export function isEnumValue<T>(value: string, enumObj: T): boolean {
     return Object.values(enumObj).indexOf(value) >= 0;
 }
 
-export const isPlay = (zone: ZoneFilter): zone is ZoneName.Play | WildcardZoneName.Item | WildcardZoneName.Location | WildcardZoneName.AnyPlay => {
+export const isPlay = (zone: ZoneFilter): zone is ZoneName.Character | ZoneName.Location | ZoneName.Item | WildcardZoneName.AnyPlay => {
     switch (zone) {
-        case ZoneName.Play:
-        case WildcardZoneName.Item:
-        case WildcardZoneName.Location:
+        case ZoneName.Character:
+        case ZoneName.Location:
+        case ZoneName.Item:
         case WildcardZoneName.AnyPlay:
             return true;
         default:
@@ -46,8 +46,8 @@ export const isPlay = (zone: ZoneFilter): zone is ZoneName.Play | WildcardZoneNa
 
 export const isAttackableZone = (zone: ZoneFilter) => {
     switch (zone) {
-        case ZoneName.Play:
-        case WildcardZoneName.Location:
+        case ZoneName.Character:
+        case ZoneName.Location:
             return true;
         default:
             return false;
@@ -77,10 +77,10 @@ export const cardZoneMatches = (cardZone: ZoneName, zoneFilter: ZoneFilter | Zon
         switch (allowedZone) {
             case WildcardZoneName.Any:
                 return true;
-            // case WildcardZoneName.AnyArena:
-            //     return isArena(cardZone);
-            // case WildcardZoneName.AnyAttackable:  TODO: is this ok???
-            //     return isAttackableZone(cardZone);
+            case WildcardZoneName.AnyPlay:
+                return isPlay(cardZone);
+            case WildcardZoneName.AnyAttackable:
+                return isAttackableZone(cardZone);
             default:
                 return cardZone === allowedZone;
         }

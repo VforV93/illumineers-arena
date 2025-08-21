@@ -1,5 +1,5 @@
 import type { ZoneFilter } from '../Constants';
-import { AbilityType, ZoneName, RelativePlayer, WildcardRelativePlayer } from '../Constants';
+import { AbilityType, ZoneName, RelativePlayer, WildcardRelativePlayer, WildcardZoneName } from '../Constants';
 import * as Contract from '../utils/Contract';
 import * as AbilityLimit from './AbilityLimit';
 import * as Helpers from '../utils/Helpers';
@@ -44,7 +44,7 @@ export abstract class CardAbility extends CardAbilityStep {
         }
 
         if (card.isCharacter() || card.isItem() || card.isLocation()) {
-            return ZoneName.Play;
+            return WildcardZoneName.AnyPlay;
         }
 
         Contract.fail(`Unknown card type for card: ${card.internalName}`);

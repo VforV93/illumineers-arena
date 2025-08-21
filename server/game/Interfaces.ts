@@ -11,7 +11,6 @@ import type { OngoingPlayerEffect } from './core/ongoingEffect/OngoingPlayerEffe
 import type { DeckZone } from './core/zone/DeckZone';
 import type { HandZone } from './core/zone/HandZone';
 import type { InkwellZone } from './core/zone/InkwellZone';
-import type { PlayZone } from './core/zone/PlayZone';
 import type { DiscardZone } from './core/zone/DiscardZone';
 import type { IActionTargetResolver, IActionTargetsResolver, ITriggeredAbilityTargetResolver, ITriggeredAbilityTargetsResolver } from './TargetInterfaces';
 import type { FormatMessage } from './core/chat/GameChat';
@@ -22,6 +21,9 @@ import type { GameEvent } from './core/event/GameEvent';
 import type { GameSystem } from './core/gameSystem/GameSystem';
 import type { PlayerOrCardAbility } from './core/ability/PlayerOrCardAbility';
 import type { ShiftZone } from './core/zone/Shift';
+import type { CharacterZone } from './core/zone/CharacterZone';
+import type { ItemZone } from './core/zone/ItemZone';
+import type { LocationZone } from './core/zone/LocationZone';
 
 // ********************************************** EXPORTED TYPES **********************************************
 
@@ -322,7 +324,9 @@ export type Zone =
   | DiscardZone
   | HandZone
   | InkwellZone
-  | PlayZone
+  | CharacterZone
+  | LocationZone
+  | ItemZone
   | ShiftZone;
 
 export interface IStateListenerProperties<TState> {

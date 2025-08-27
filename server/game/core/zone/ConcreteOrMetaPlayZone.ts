@@ -1,5 +1,6 @@
 import type { IInPlayCard } from '../card/baseClasses/InPlayCard';
 import type { ICharacterCard } from '../card/propertyMixins/CharacterProperties';
+import type { ILocationCard } from '../card/propertyMixins/LocationProperties';
 import { CardType } from '../Constants';
 import type Game from '../Game';
 import type { Player } from '../Player';
@@ -25,8 +26,8 @@ export abstract class ConcreteOrMetaPlayZone<TState extends IZoneState<IInPlayCa
         return this.getCards({ ...filter, type: CardType.Character }) as ICharacterCard[];
     }
 
-    public getLocationCards(filter?: Omit<ICMPlayZoneCardFilterProperties, 'type'>): any[] {  // ILocationCard
-        return this.getCards({ ...filter, type: CardType.Location }) as any[];  // ILocationCard
+    public getLocationCards(filter?: Omit<ICMPlayZoneCardFilterProperties, 'type'>): ILocationCard[] {
+        return this.getCards({ ...filter, type: CardType.Location }) as ILocationCard[];
     }
 
     public getItemCards(filter?: Omit<ICMPlayZoneCardFilterProperties, 'type'>): any[] {  // : UpgradeCard -> IItemCard

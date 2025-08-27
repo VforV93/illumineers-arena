@@ -10,6 +10,7 @@
   "strength": null,
   "willpower": 8,
   "quest_value": 0,
+  "move_cost": 1,
   "abilities": [],
   "subtypes": [],
   "rules_text": "SAFE AND SOUND Characters get +3 while here.",

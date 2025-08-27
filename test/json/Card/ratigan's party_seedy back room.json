@@ -10,6 +10,7 @@
   "strength": null,
   "willpower": 7,
   "quest_value": 0,
+  "move_cost": 1,
   "abilities": [],
   "subtypes": [],
   "rules_text": "MISFITS' REVELRY While you have a damaged character here, this location gets +2.",

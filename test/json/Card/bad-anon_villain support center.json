@@ -10,6 +10,7 @@
   "strength": null,
   "willpower": 7,
   "quest_value": 1,
+  "move_cost": 2,
   "abilities": [],
   "subtypes": [],
   "rules_text": "THERE'S NO ONE I'D RATHER BE THAN ME Villain characters gain \", 3 — Play a character with the same name as this character for free\" while here.",

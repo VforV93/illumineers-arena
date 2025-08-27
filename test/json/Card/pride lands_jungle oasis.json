@@ -10,6 +10,7 @@
   "strength": null,
   "willpower": 8,
   "quest_value": 1,
+  "move_cost": 2,
   "abilities": [],
   "subtypes": [],
   "rules_text": "OUR HUMBLE HOME While you have 3 or more characters here, you may banish this location to play a character from your discard for free.",

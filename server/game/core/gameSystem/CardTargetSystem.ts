@@ -43,7 +43,7 @@ export abstract class CardTargetSystem<TContext extends AbilityContext = Ability
 
     public override queueGenerateEventGameSteps(events: GameEvent[], context: TContext, additionalProperties: Partial<TProperties> = {}): void {
         let { target } = this.generatePropertiesFromContext(context, additionalProperties);
-        target = this.processTargets(target as any, context); // TODO: remove as any
+        target = this.processTargets(target, context);
         for (const card of Helpers.asArray(target)) {
             let allCostsPaid = true;
             const additionalCosts = card
@@ -165,7 +165,7 @@ export abstract class CardTargetSystem<TContext extends AbilityContext = Ability
     public override canAffectInternal(card: Card, context: TContext, additionalProperties: Partial<TProperties> = {}, mustChangeGameState = GameStateChangeRequired.None): boolean {
         // if a unit is pending defeat (damage >= hp but defeat not yet resolved), always return canAffect() = false unless
         // we're the system that is enacting the defeat
-        if (card.isCharacter() && card.isInPlay() && card.pendingDefeat) {
+        if (card.isCharacter() && card.isInPlay() && card.pendingDefeat) {  // TODO: fix this!!!!
             return false;
         }
 

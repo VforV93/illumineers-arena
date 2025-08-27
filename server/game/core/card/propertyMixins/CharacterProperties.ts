@@ -22,19 +22,22 @@ import * as EnumHelpers from '../../utils/EnumHelpers';
 import type { OngoingCardEffect } from '../../ongoingEffect/OngoingCardEffect';
 import type { ICardWithPrintedQuestValueProperty } from './PrintedQuestValue';
 import { WithPrintedQuestValue } from './PrintedQuestValue';
-import { InitiateAttackAction } from '../../../actions/InitiateAttackAction';
 import { FrameworkDefeatCardSystem } from '../../../gameSystems/FrameworkDefeatCardSystem';
-import { QuestAction } from '../../../actions/QuestAction';
 import type { ICardWithFreshInkProperty } from './FreshInk';
 import { WithFreshInk } from './FreshInk';
 import type { CharacterCard } from '../CharacterCard';
 import { ShiftZone } from '../../zone/Shift';
+import type { ILocationCard } from './LocationProperties';
+import { MoveToLocationAction } from '../../../actions/MoveToLocationAction';
+import { InitiateAttackAction } from '../../../actions/InitiateAttackAction';
+import { QuestAction } from '../../../actions/QuestAction';
 
 export interface ICharacterPropertiesCardState extends IInPlayCardState {
     // defaultArenaInternal: Arena;
     // captureZone: GameObjectRef<CaptureZone> | null;
     lastPlayerToModifyHp?: GameObjectRef<Player>;
     shiftZone: GameObjectRef<ShiftZone> | null;
+    parentLocation: GameObjectRef<ILocationCard> | null;
     // upgrades: GameObjectRef<IUpgradeCard>[] | null;
 }
 
@@ -46,6 +49,7 @@ export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, IC
     get isClone(): boolean;
     get shiftZone(): ShiftZone;
     get shiftedCharacterCards(): ICharacterCard[];
+    get parentLocation(): ILocationCard | null;
 
     getCaptor(): ICharacterCard | null;
     isAttacking(): boolean;
@@ -73,8 +77,11 @@ export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, IC
     getNumericKeywordTotal(keywordName: KeywordName.Challenger | KeywordName.Resist | KeywordName.Singer): number | null;
     getMaxCharacterAttackLimit(): number;
 
-    shiftTo(newParentCard: ICharacterCard, newController?: Player);  // this will be shift to
+    shiftTo(newParentCard: ICharacterCard, newController?: Player);
     canShift(targetCard: Card, context: AbilityContext, controller?: Player): boolean;
+    isInLocation(location: ILocationCard): boolean;
+    moveToLocation(location: ILocationCard);
+    removeFromLocation();
 }
 
 
@@ -93,7 +100,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
     return class AsCharacter extends (StatsAndDamageClass as typeof StatsAndDamageClass & InPlayCardConstructor<TState & ICharacterPropertiesCardState>) implements ICharacterCard {
         public static registerRulesListeners(game: Game) {
             // register listeners for when-played keyword abilities (see comment in EventWindow.ts for explanation of 'postResolve')
-            game.on(EventName.OnCharactersEntersPlay + ':postResolve', (event) => {
+            game.on(EventName.OnCharacterEntersPlay + ':postResolve', (event) => {
                 const card = event.card as Card;
                 if (card.isCharacter()) {
                     card.checkRegisterWhenPlayedKeywordAbilities(event);
@@ -176,6 +183,15 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             throw new Error('CharacterProperties.isClone: not implemented');
         }
 
+        public get parentLocation(): ILocationCard | null {
+            Contract.assertTrue(this.isInPlay());
+            return this.game.gameObjectManager.get(this.state.parentLocation);
+        }
+
+        private set parentLocation(value: ILocationCard) {
+            this.state.parentLocation = value?.getRef();
+        }
+
         public getCaptor(): ICharacterCard | null {
             throw new Error('CharacterProperties.getCaptor: not implemented');
             // if (this.zone.name !== ZoneName.Capture) {
@@ -238,6 +254,10 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         public override isUpgrade(): boolean {
             return this.state.parentCard != null;
             // throw new Error('CharacterProperties.isUpgrade: not implemented');
+        }
+
+        public isInLocation(location: ILocationCard): boolean {
+            return this.parentLocation?.uuid === location.getRef().uuid;
         }
 
         // ****************************************** CONSTRUCTOR ******************************************
@@ -372,6 +392,12 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         // ***************************************** ABILITY HELPERS *****************************************
         public override getActions(): PlayerOrCardAbility[] {
             const actions = super.getActions().concat([new InitiateAttackAction(this.game, this), new QuestAction(this.game, this, {})]);
+
+            const _targetCondition = (attachTarget: Card, context: AbilityContext) => {
+                return attachTarget.isLocation() && attachTarget.isInPlay() && !(context.source.isCharacter() && context.source.isInLocation(attachTarget));
+            };
+            actions.push(new MoveToLocationAction(this.game, this, { title: 'MoveToLocationTitle', targetCondition: _targetCondition, originalReadyInksCount: this.game.actionPhaseActivePlayer.readyInksCount }););
+
 
             // TODO: change this!!! Reckless is different in lorcana
             // If this unit must attack and an attack action is available, return just that action.
@@ -926,7 +952,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             const modifierEffects: OngoingCardEffect[] = rawEffects.filter((effect) => effect.type === EffectName.ModifyStats);
             const wrappedStatsModifiers = modifierEffects.map((modifierEffect) => StatsModifierWrapper.fromEffect(modifierEffect, this));
 
-            // TODO: do we need this?
+            // TODO: ENABLE THIS FOR CHALLENGER!!!  and check ability coming from location if inside/outside
             // if (!this.isShifted()) {
             //     // add stat bonuses from attached upgrades
             //     this.upgrades.forEach((upgrade) => wrappedStatsModifiers.push(StatsModifierWrapper.fromPrintedValues(upgrade)));
@@ -946,10 +972,6 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             return wrappedStatsModifiers;
         }
 
-
-        // public override checkIsShiftable(): void {
-        //     throw new Error('Should not call this - call overriding methods');
-        // }
 
         // eslint-disable-next-line @typescript-eslint/no-empty-function
         public override checkIsShiftable(): void { }
@@ -1070,6 +1092,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             this.state.exerted = shiftedCharacterCard.exerted;
             this.state.freshInk = shiftedCharacterCard.isFreshInk;
             this.state.damage = shiftedCharacterCard.damage;
+            this.parentLocation = shiftedCharacterCard.parentLocation;
 
             // TODO: copy actionAbilities, constantAbilities and triggeredAbilities from shiftedCharacterCard to this
             // by distinghuish them with:
@@ -1093,8 +1116,20 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             }
 
             this.shiftCharacter(shiftedCharacterCard);
-
             (shiftedCharacterCard as CharacterCard).parentCard = this;
+        }
+
+        public moveToLocation(location: ILocationCard) {
+            Contract.assertTrue(location.isLocation());
+
+            this.parentLocation = location;
+            location.addCharacter(this);
+        }
+
+        public removeFromLocation() {
+            Contract.assertTrue(this.parentLocation != null);
+            this.parentLocation.removeCharacter(this);
+            this.parentLocation = null;
         }
 
         protected override updateStateOnShift() {
@@ -1131,6 +1166,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                     // sentinel: hasSentinel,
                     // hidden: isHidden,
                     shiftedCharacterIds: this.shiftedCharacterCards?.map((card) => card.uuid) || undefined,
+                    parentLocationId: this.parentLocation?.uuid,
                     isAttacker: this.isInPlay() && this.isCharacter() && (this.isAttacking() || this.controller.getAttackerHighlightingState(this)),
                     isDefender: this.isInPlay() && this.isCharacter() && this.isDefending(),
                 };
@@ -1139,7 +1175,6 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             return {
                 ...super.getSummary(activePlayer),
                 freshInk: this.state.freshInk,
-                parentCardId: null,  // this.getCaptor()?.uuid,  TODO: remove this later.
             };
         }
 

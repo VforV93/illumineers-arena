@@ -8,7 +8,7 @@ import { CardTargetSystem, type ICardTargetSystemProperties } from '../core/game
 export interface IExertOrReadyProperties extends ICardTargetSystemProperties {}
 
 export abstract class ExertOrReadySystem<TContext extends AbilityContext = AbilityContext, TProperties extends IExertOrReadyProperties = IExertOrReadyProperties> extends CardTargetSystem<TContext, TProperties> {
-    protected override readonly targetTypeFilter = [CardType.Character, CardType.Item];
+    protected override readonly targetTypeFilter = [CardType.Character, CardType.Location, CardType.Item, CardType.Action];
 
     public override canAffectInternal(card: Card, context: TContext, additionalProperties: Partial<TProperties> = {}, mustChangeGameState = GameStateChangeRequired.None): boolean {
         if (

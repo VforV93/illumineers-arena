@@ -48,9 +48,6 @@ export class ActionCard extends ActionCardParent {
         return true;
     }
 
-    public override canBeExerted(): this is IPlayableCardNoCost {
-        return false;
-    }
 
     public override canBeDried(): this is IPlayableCardNoCost {
         return false;

@@ -26,6 +26,7 @@ export interface ICardDataJson {
     strength?: number | null;  //  TODO: remove this when the fields are missing from the jsons
     willpower?: number | null;
     quest_value?: number | null;
+    move_cost?: number | null;
     keywords?: string[];
     subtypes?: string[];
     rules_text: string;

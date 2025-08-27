@@ -149,7 +149,7 @@ export class AttackStepsSystem<TContext extends AbilityContext = AbilityContext>
         // const canTargetGround = attackerZone === ZoneName.GroundArena || context.source.hasOngoingEffect(EffectName.CanAttackGroundArenaFromSpaceArena) || this.attackerGainsEffect(targetCard, context, EffectName.CanAttackGroundArenaFromSpaceArena, additionalProperties);
         // const canTargetSpace = attackerZone === ZoneName.SpaceArena || context.source.hasOngoingEffect(EffectName.CanAttackSpaceArenaFromGroundArena) || this.attackerGainsEffect(targetCard, context, EffectName.CanAttackSpaceArenaFromGroundArena, additionalProperties);
         if (
-            !((targetCard.zoneName === attackerZone) && EnumHelpers.isPlay(attackerZone))
+            !(EnumHelpers.isAttackableZone(targetCard.zoneName) && EnumHelpers.isPlay(attackerZone))
         ) {
             return false; // can only attack same from same zone(in Play)
         }

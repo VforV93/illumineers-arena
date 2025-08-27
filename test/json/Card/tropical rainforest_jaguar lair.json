@@ -10,6 +10,7 @@
   "strength": null,
   "willpower": 6,
   "quest_value": 1,
+  "move_cost": 1,
   "abilities": [],
   "subtypes": [],
   "rules_text": "SNACK TIME Opposing damaged characters gain Reckless. (They can't quest and must challenge if able.)",

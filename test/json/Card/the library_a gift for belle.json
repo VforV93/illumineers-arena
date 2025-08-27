@@ -10,6 +10,7 @@
   "strength": null,
   "willpower": 8,
   "quest_value": 1,
+  "move_cost": 1,
   "abilities": [],
   "subtypes": [],
   "rules_text": "LOST IN A BOOK Whenever a character is banished while here, you may draw a card.",

@@ -3,6 +3,7 @@ import type { ICost } from '../core/cost/ICost';
 // import { MetaActionCost } from '../core/cost/MetaActionCost';
 import type { InPlayCard } from '../core/card/baseClasses/InPlayCard';
 import type { IAttackableCard } from '../core/card/CardInterfaces';
+import type { ICardWithCostProperty } from '../core/card/propertyMixins/Cost';
 // import type { CardTargetSystem } from '../core/gameSystem/CardTargetSystem';
 // import { DefeatCardSystem } from '../gameSystems/DefeatCardSystem';
 // import { DiscardSpecificCardSystem } from '../gameSystems/DiscardSpecificCardSystem';
@@ -14,7 +15,7 @@ import { ExertSystem } from '../gameSystems/ExertSystem';
 import type { DistributiveOmit } from '../core/utils/Helpers';
 import { AbilityInkCost } from './AbilityInkCost';
 import { GameSystemCost } from '../core/cost/GameSystemCost';
-import { RelativePlayer, ZoneName } from '../core/Constants';
+import { AbilityType, RelativePlayer, ZoneName } from '../core/Constants';
 import { DiscardSpecificCardSystem } from '../gameSystems/DiscardSpecificCardSystem';
 import { MetaActionCost } from '../core/cost/MetaActionCost';
 import { SelectCardSystem } from '../gameSystems/SelectCardSystem';
@@ -40,8 +41,8 @@ function getSelectCost<TContext extends AbilityContext = AbilityContext>(
  * IMPORTANT: this must be used _only_ for the cost part of an ability, not an effect.
  * For example, it should not be used for In Debt to Crimson Dawn.
  */
-export function abilityActivationResourceCost<TContext extends AbilityContext = AbilityContext>(amount: number): ICost<TContext> {
-    return new AbilityInkCost(amount);
+export function abilityActivationResourceCost<TContext extends AbilityContext<ICardWithCostProperty> = AbilityContext<ICardWithCostProperty>>(amount: number): ICost<TContext> {
+    return new AbilityInkCost(AbilityType.Effect, amount);
 }
 
 /**

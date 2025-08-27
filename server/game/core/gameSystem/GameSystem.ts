@@ -23,9 +23,11 @@ export interface ILastKnownInformation {
     strength?: number;
     willpower?: number;
     questValue?: number;
+    moveCost?: number;
     type?: CardType;
     damage?: number;
     parentCard?: ICharacterCard;
+    charactersIn?: ICharacterCard[];
     shiftedCharacters?: ICharacterCard[];
 }
 
@@ -160,6 +162,20 @@ export abstract class GameSystem<TContext extends AbilityContext = AbilityContex
             };
         }
 
+        if (card.isLocation()) {
+            return {
+                card,
+                title: card.title,
+                willpower: card.getWillpower(),
+                questValue: card.getQuestValue(),
+                moveCost: card.getMoveCost(),
+                type: card.type,
+                arena: card.zoneName,
+                controller: card.controller,
+                damage: card.damage,
+                charactersIn: card.charactersIn,
+            };
+        }
         // TODO: non so se è giusto
         if (card.isItem()) {
             return {

@@ -1,6 +1,8 @@
 import { DrySystem } from '../../../gameSystems/DrySystem';
+import { GainLoreSystem } from '../../../gameSystems/GainLoreSystem';
 import type { ICardWithExertProperty } from '../../card/baseClasses/PlayableCard';
-import { PhaseName } from '../../Constants';
+import type { ILocationCard } from '../../card/propertyMixins/LocationProperties';
+import { GainLoreType, PhaseName } from '../../Constants';
 import { TriggerHandlingMode } from '../../event/EventWindow';
 import type Game from '../../Game';
 import { SimpleStep } from '../SimpleStep';
@@ -11,9 +13,23 @@ export class SetPhase extends Phase {
     public constructor(game: Game) {
         super(game, PhaseName.Regroup);
         this.initialise([
+            new SimpleStep(game, () => this.gainLoreFromLocations(), 'gainLoreFromLocations'),
             new SimpleStep(game, () => this.dryAllCards(), 'dryAllCards'),
             new SimpleStep(game, () => this.endPhase(), 'endPhase')
         ]);
+    }
+
+
+    private gainLoreFromLocations() {
+        const locationsToGainLore: ILocationCard[] = [];
+        const player = this.game.actionPhaseActivePlayer;
+        locationsToGainLore.push(...player.getPlayLocations());
+
+        const events = [];
+        for (const location of locationsToGainLore) {
+            events.push(new GainLoreSystem({ type: GainLoreType.Location, loreAmount: location.getQuestValue(), target: player }).generateEvent(this.game.getFrameworkContext(), { target: player }));
+        }
+        this.game.queueSimpleStep(() => this.game.openEventWindow(events, TriggerHandlingMode.ResolvesTriggers), 'open event window for gaining quests from locations');
     }
 
     private dryAllCards() {

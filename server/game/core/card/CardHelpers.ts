@@ -5,6 +5,7 @@ import { Card } from './Card';
 import type { ICardDataJson } from '../../../utils/cardData/CardDataInterfaces';
 import { ActionCard } from './ActionCard';
 import { CharacterCard } from './CharacterCard';
+import { LocationCard } from './LocationCard';
 
 
 /**
@@ -20,6 +21,8 @@ export function createUnimplementedCard(owner: Player, cardData: ICardDataJson):
             return new ActionCard(owner, cardData);
         case CardType.Character:
             return new CharacterCard(owner, cardData);
+        case CardType.Location:
+            return new LocationCard(owner, cardData);
         case CardType.Song:
             return new ActionCard(owner, cardData);
         case CardType.Item:

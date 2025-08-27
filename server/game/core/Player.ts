@@ -523,7 +523,7 @@ export class Player extends GameObject<IPlayerState> {
 
     /**
      * Moves a card from its current zone to the resource zone
-     * @param {import('./card/baseClasses/PlayableOrDeployableCard').ICardWithExertProperty} card BaseCard
+     * @param {import('./card/baseClasses/PlayableCard').ICardWithExertProperty} card BaseCard
      * @param {boolean} exert Whether to exert the card. True by default.
      */
     public resourceCard(card: ICardWithExertProperty, exert: boolean = true) {
@@ -534,7 +534,7 @@ export class Player extends GameObject<IPlayerState> {
     /**
      * Exhaust the specified number of resources
      * @param {number} count
-     * @param {import('./card/baseClasses/PlayableOrDeployableCard').ICardWithExhaustProperty[]} [priorityResources=[]]
+     * @param {import('./card/baseClasses/PlayableCard').ICardWithExhaustProperty[]} [priorityResources=[]]
      */
     // TODO: Create an ExhaustResourcesSystem
     public exertInks(count: number, priorityResources: ICardWithExertProperty[] = []) {
@@ -549,7 +549,7 @@ export class Player extends GameObject<IPlayerState> {
 
     /**
      * Returns how many resources were readied
-     * @param {import('./card/baseClasses/PlayableOrDeployableCard').ICardWithExhaustProperty[]} inks
+     * @param {import('./card/baseClasses/PlayableCard').ICardWithExhaustProperty[]} inks
      * @param {number} count
      * @returns {number}
      */
@@ -574,7 +574,7 @@ export class Player extends GameObject<IPlayerState> {
 
     /**
  * If possible, exert the given resource and ready another one instead
- * @param {import('./card/baseClasses/PlayableOrDeployableCard').ICardWithExertProperty} resource
+ * @param {import('./card/baseClasses/PlayableCard').ICardWithExertProperty} resource
  */
     public swapInkReadyState(resource: ICardWithExertProperty) {
         Contract.assertTrue(resource.zoneName === ZoneName.Inkwell, 'Tried to exert a ink that is not in the inkwell zone');

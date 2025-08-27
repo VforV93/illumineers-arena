@@ -55,7 +55,8 @@ export enum PlayType {
 export enum StatType {
     Willpower = 'willpower',
     Strength = 'strength',
-    QuestValue = 'lore'
+    QuestValue = 'lore',
+    MoveCost = 'moveCost',
 }
 
 export enum DamageType {
@@ -65,6 +66,7 @@ export enum DamageType {
 
 export enum GainLoreType {
     Quest = 'quest',
+    Location = 'location',
     Other = 'other',  // TODO: make this more specific?
 }
 
@@ -355,7 +357,6 @@ export enum EventName {
     OnStatusTokenMoved = 'onStatusTokenMoved',
     OnTakeControl = 'onTakeControl',
     OnTokensCreated = 'OnTokensCreated',
-    OnUnitEntersPlay = 'onUnitEntersPlay',
     OnUpgradeAttached = 'onUpgradeAttached',
     OnUpgradeUnattached = 'onUpgradeUnattached',
     OnUseWhenDefeated = 'onUseWhenDefeated',
@@ -368,12 +369,15 @@ export enum EventName {
     OnTurnStarted = 'onTurnStarted',
     OnReadyInks = 'onReadyInks',
     OnSet = 'onSet',
-    OnCharactersEntersPlay = 'onCharactersEntersPlay',
+    OnUnitEntersPlay = 'onUnitEntersPlay',
+    OnCharacterEntersPlay = 'onCharacterEntersPlay',
+    OnCharacterEntersLocation = 'onCharacterEntersLocation',
     OnItemsEntersPlay = 'onItemsEntersPlay',
     OnUseWhenBanished = 'onUseWhenBanished',
 
     OnQuest = 'onQuest',
     OnGainLore = 'onGainLore',
+    OnCharacterMovesToLocation = 'onCharacterMovesToLocation',
 }
 
 /**
@@ -414,6 +418,9 @@ export enum AbilityRestriction {
     /** Restricts a player's ability to play characters */
     PlayCharacter = 'playCharacter',
 
+    /** Restricts a player's ability to play locations */
+    PlayLocation = 'PlayLocation',
+
     /** Restricts a player's ability to play items */
     PlayItem = 'playItem',
 
@@ -450,6 +457,7 @@ export enum AbilityRestriction {
     TriggerAbilities = 'triggerAbilities',
     BeBanished = 'beBanished',
     ReturnToHand = 'returnToHand',
+    MoveToLocation = 'MoveToLocation',
 }
 
 // Action became Exert
@@ -462,6 +470,7 @@ export enum AbilityType {
     Song = 'song',  // not sure if this is needed
     ReplacementEffect = 'replacementEffect',
     Triggered = 'triggered',
+    MoveToLocation = 'moveToLocation',
 }
 
 export enum StateWatcherName {  // TODO: remap Phase to Turn

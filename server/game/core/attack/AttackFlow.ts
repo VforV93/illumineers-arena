@@ -105,9 +105,9 @@ export class AttackFlow extends BaseStepWithPipeline {
                 }, 'check and queue event for defender damage');
             } else {
                 // normal attack
-                // if (inPlayTargets.some((target) => !target.isBase())) {
-                damageEvents.push(this.createDefenderDamageEvent());
-                // }
+                if (inPlayTargets.some((target) => !target.isLocation())) {
+                    damageEvents.push(this.createDefenderDamageEvent());
+                }
                 this.context.game.openEventWindow(damageEvents);
             }
         }
@@ -169,7 +169,7 @@ export class AttackFlow extends BaseStepWithPipeline {
 
     private checkUnsetActiveAttack(card: IAttackableCard) {
         // isUnit() check needed for pilots that may have become attached during the attack
-        if (EnumHelpers.isPlay(card.zoneName) && card.isCharacter()) {
+        if ((EnumHelpers.isPlay(card.zoneName) && card.isCharacter()) || (EnumHelpers.isPlay(card.zoneName) && card.isLocation())) {
             card.unsetActiveAttack();
         }
     }

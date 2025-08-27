@@ -1,0 +1,60 @@
+import type { AbilityContext } from '../core/ability/AbilityContext';
+import type { Card } from '../core/card/Card';
+import type { CharacterCard } from '../core/card/CharacterCard';
+import { AbilityRestriction, CardType, EventName, type CardTypeFilter } from '../core/Constants';
+import { CardTargetSystem, type ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
+import * as Contract from '../core/utils/Contract';
+
+export interface IMoveToLocationProperties<TContext extends AbilityContext = AbilityContext> extends ICardTargetSystemProperties {
+    title?: string;
+    targetCondition?: (card: Card, context: TContext) => boolean;
+    message?: string;
+    originalReadyInksCount?: number;
+}
+
+
+export class MoveToLocationSystem<TContext extends AbilityContext = AbilityContext> extends CardTargetSystem<TContext, IMoveToLocationProperties> {
+    public override readonly name = 'MoveToLocation';
+    public override readonly eventName = EventName.OnCharacterMovesToLocation;
+    public override readonly costDescription = 'moving {0} into Location';
+
+    protected override readonly targetTypeFilter: CardTypeFilter[] = [CardType.Location, CardType.Character];
+
+    public override eventHandler(event): void {
+        const character = event.fromCharacter;
+        const location = event.toLocation;
+
+        Contract.assertTrue(character.isCharacter());
+        Contract.assertTrue(location.isLocation());
+
+        (character as CharacterCard).moveToLocation(location);
+    }
+
+    public override getEffectMessage(context: TContext): [string, any[]] {
+        const { target } = this.generatePropertiesFromContext(context);
+        return ['moving {0}', [target]];
+    }
+
+    public override canAffectInternal(card: Card, context: TContext): boolean {
+        const props = this.generatePropertiesFromContext(context);
+
+        if (!card.isLocation() || props.originalReadyInksCount < card.getMoveCost()) {
+            return false;
+        } else if (!super.canAffectInternal(card, context)) {
+            return false;
+        } else if (context.source.hasRestriction(AbilityRestriction.MoveToLocation, context)) {
+            return false;
+        } else if (context.player.hasRestriction(AbilityRestriction.MoveToLocation, context)) {
+            return false;
+        }
+
+        return true;
+    }
+
+    protected override addPropertiesToEvent(event, card: Card, context: TContext, additionalProperties: any): void {
+        super.addPropertiesToEvent(event, card, context, additionalProperties);
+
+        event.toLocation = card;
+        event.fromCharacter = context.source;
+    }
+}

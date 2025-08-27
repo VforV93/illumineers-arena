@@ -16,7 +16,7 @@ export class PutIntoPlaySystem<TContext extends AbilityContext = AbilityContext>
     public override readonly eventName = EventName.OnUnitEntersPlay;
     public override readonly costDescription = 'putting {0} into play';
 
-    protected override readonly targetTypeFilter = [CardType.Character];
+    protected override readonly targetTypeFilter = [CardType.Character, CardType.Location];
     protected override defaultProperties: IPutIntoPlayProperties = {
         controller: RelativePlayer.Self,
         overrideZone: null,
@@ -32,7 +32,9 @@ export class PutIntoPlaySystem<TContext extends AbilityContext = AbilityContext>
             event.card.ready();
         }
 
-        event.card.makeFreshInk();
+        if (event.card.type === CardType.Character) {
+            event.card.makeFreshInk();
+        }
     }
 
     public override getEffectMessage(context: TContext): [string, any[]] {

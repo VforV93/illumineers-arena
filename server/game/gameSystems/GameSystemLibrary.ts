@@ -1,6 +1,8 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import type { IFrameworkDefeatCardProperties } from './FrameworkDefeatCardSystem';
 import { FrameworkDefeatCardSystem } from './FrameworkDefeatCardSystem';
+import type { IMoveToLocationProperties } from './MoveToLocationSystem';
+import { MoveToLocationSystem } from './MoveToLocationSystem';
 import type IPutIntoPlayShiftProperties from './PutIntoPlayShiftSystem';
 import { PutIntoPlayShiftSystem } from './PutIntoPlayShiftSystem';
 import type { IPutIntoPlayProperties } from './PutIntoPlaySystem';
@@ -29,6 +31,11 @@ export function putIntoPlay<TContext extends AbilityContext = AbilityContext>(pr
 export function putIntoPlayShift<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IPutIntoPlayShiftProperties, TContext> = {}) {
     return new PutIntoPlayShiftSystem<TContext>(propertyFactory);
 }
+
+export function moveToLocation<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IMoveToLocationProperties, TContext> = {}) {
+    return new MoveToLocationSystem<TContext>(propertyFactory);
+}
+
 // export function opponentPutIntoPlay(propertyFactory: PropsFactory<OpponentPutIntoPlayProperties> = {}) {
 //     return new OpponentPutIntoPlayAction(propertyFactory, false);
 // }

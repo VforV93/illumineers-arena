@@ -396,7 +396,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             const _targetCondition = (attachTarget: Card, context: AbilityContext) => {
                 return attachTarget.isLocation() && attachTarget.isInPlay() && !(context.source.isCharacter() && context.source.isInLocation(attachTarget));
             };
-            actions.push(new MoveToLocationAction(this.game, this, { title: 'MoveToLocationTitle', targetCondition: _targetCondition, originalReadyInksCount: this.game.actionPhaseActivePlayer.readyInksCount }););
+            actions.push(new MoveToLocationAction(this.game, this, { title: 'MoveToLocationTitle', targetCondition: _targetCondition, originalReadyInksCount: this.game.actionPhaseActivePlayer.readyInksCount }));
 
 
             // TODO: change this!!! Reckless is different in lorcana

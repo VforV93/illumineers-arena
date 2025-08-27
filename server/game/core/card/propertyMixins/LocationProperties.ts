@@ -1,0 +1,226 @@
+import { FrameworkDefeatCardSystem } from '../../../gameSystems/FrameworkDefeatCardSystem';
+import type { IDamageSource } from '../../../IDamageOrDefeatSource';
+import { DefeatSourceType } from '../../../IDamageOrDefeatSource';
+import type { Zone } from '../../../Interfaces';
+import type { MoveZoneDestination, Play } from '../../Constants';
+import { EffectName, StatType, ZoneName } from '../../Constants';
+import type Game from '../../Game';
+import type { GameObjectRef } from '../../GameObjectBase';
+import StatsModifierWrapper from '../../ongoingEffect/effectImpl/StatsModifierWrapper';
+import type { OngoingCardEffect } from '../../ongoingEffect/OngoingCardEffect';
+import type { Player } from '../../Player';
+import type { IInPlayCard, IInPlayCardState, InPlayCardConstructor } from '../baseClasses/InPlayCard';
+import { InitializeCardStateOption } from '../Card';
+import type { ICharacterCard } from './CharacterProperties';
+import { WithDamage, type ICardWithDamageProperty } from './Damage';
+import type { ICardWithPrintedMoveCostProperty } from './PrintedMoveCost';
+import { WithPrintedMoveCost } from './PrintedMoveCost';
+import { WithPrintedQuestValue, type ICardWithPrintedQuestValueProperty } from './PrintedQuestValue';
+import * as Contract from '../../utils/Contract';
+
+
+export interface ILocationPropertiesCardState extends IInPlayCardState {
+    charactersIn: GameObjectRef<ICharacterCard>[] | null;
+}
+
+export interface ILocationCard extends IInPlayCard, ICardWithDamageProperty, ICardWithPrintedMoveCostProperty, ICardWithPrintedQuestValueProperty {
+    get defaultZone(): Play;
+    readonly charactersIn: ICharacterCard[];
+    addCharacter(character: ICharacterCard);
+    removeCharacter(character: ICharacterCard);
+}
+
+
+export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<TState>, TState extends IInPlayCardState>(BaseClass: TBaseClass) {
+    // create a "base" class that has the damage, hp, and power properties from other mixins
+    const StatsAndDamageClass = WithDamage(WithPrintedMoveCost(WithPrintedQuestValue(BaseClass)));
+
+    return class AsLocation extends (StatsAndDamageClass as typeof StatsAndDamageClass & InPlayCardConstructor<TState & ILocationPropertiesCardState>) implements ILocationCard {
+        public static registerRulesListeners(game: Game) {
+            // register listeners also here like CharacterProperties?
+        }
+
+        // ************************************* FIELDS AND PROPERTIES *************************************
+
+        private expiredLastingEffectChangedRemainingHp = false;
+
+        public get defaultZone(): ZoneName.Location {
+            return ZoneName.Location;
+        }
+
+        public get charactersIn(): ICharacterCard[] {
+            this.assertPropertyEnabledForZone(this.state.charactersIn, 'charactersIn');
+            return this.state.charactersIn.map((x) => this.game.gameObjectManager.get(x));
+        }
+
+        public addCharacter(character: ICharacterCard) {
+            Contract.assertTrue(character.isCharacter());
+            this.state.charactersIn.push(character.getRef());
+        }
+
+        public removeCharacter(character: ICharacterCard) {
+            Contract.assertTrue(character.isCharacter());
+            this.state.charactersIn = this.state.charactersIn.filter((x) => x.uuid !== character.uuid);
+        }
+
+        // ****************************************** CONSTRUCTOR ******************************************
+        public constructor(...args: any[]) {
+            super(...args);
+            const [Player, cardData] = this.unpackConstructorArgs(...args);
+
+            // this._cardsPlayedThisWatcher = AbilityHelper.stateWatchers.cardsPlayedThisPhase(this.owner.game.stateWatcherRegistrar, this);  ???
+        }
+
+        protected override setupDefaultState() {
+            super.setupDefaultState();
+            this.state.charactersIn = null;
+        }
+
+        // ****************************************** PROPERTY HELPERS ******************************************
+        public override getWillpower(): number {
+            return this.getModifiedStatValue(StatType.Willpower);
+        }
+
+        public override getMoveCost(): number {
+            return this.getModifiedStatValue(StatType.MoveCost);
+        }
+
+        public override getQuestValue(): number {
+            return this.getModifiedStatValue(StatType.QuestValue);
+        }
+
+        protected setCharactersInEnabled(enabledStatus: boolean) {
+            this.state.charactersIn = enabledStatus ? [] : null;
+        }
+
+        // ***************************************** MISC HELPERS *****************************************
+
+
+        public override moveTo(targetZoneName: MoveZoneDestination, initializeCardState: InitializeCardStateOption = InitializeCardStateOption.Initialize) {
+            const preMoveZone = this.zoneName;
+
+            super.moveTo(targetZoneName, initializeCardState);
+
+            // if (this.zoneName === preMoveZone && EnumHelpers.isPlay(this.zoneName)) {
+            //     this.updateStateOnDetach();
+            // }
+        }
+
+        // ***************************************** ABILITY HELPERS *****************************************
+
+        // ***************************************** STAT HELPERS *****************************************
+        public override addDamage(amount: number, source: IDamageSource): number {
+            const damageAdded = super.addDamage(amount, source);
+
+            if (damageAdded > 0) {
+                this.expiredLastingEffectChangedRemainingHp = false;
+            }
+
+            this.checkDefeated(source);
+
+            return damageAdded;
+        }
+
+        /** Checks if the location has been defeated due to an ongoing effect such as Willpower reduction */
+        public checkDefeatedByOngoingEffect() {
+            this.checkDefeated(DefeatSourceType.FrameworkEffect);
+        }
+
+        protected checkDefeated(source: IDamageSource | DefeatSourceType.FrameworkEffect) {
+            // // if this card can't be defeated by damage (e.g. Chirrut), skip the check  TODO enable this!
+            // if (this.hasOngoingEffect(EffectName.CannotBeDefeatedByDamage)) {
+            //     return;
+            // }
+
+            if (this.damage >= this.getWillpower() && !this.state.pendingDefeat) {
+                const defeatEvent = new FrameworkDefeatCardSystem({
+                    target: this,
+                    defeatSource: source,
+                    defeatedByExpiringLastingEffect: this.expiredLastingEffectChangedRemainingHp,
+                }).generateEvent(
+                    this.game.getFrameworkContext(typeof source === 'object' ? source.player : null)
+                );
+
+                // add defeat event to window
+                this.game.addSubwindowEvents(defeatEvent);
+
+                this.game.queueSimpleStep(() => {
+                    const responsiblePlayer = (defeatEvent as any).defeatSource?.player;
+                    if (responsiblePlayer) {
+                        this.game.addMessage('{0}\'s {1} is banished by {2} due to having no remaining Willpower', this.controller, this, responsiblePlayer);
+                    } else {
+                        this.game.addMessage('{0}\'s {1} is banished due to having no remaining Willpower', this.controller, this);
+                    }
+                }, `Log defeat message for ${this.internalName}`);
+
+                // mark that this location has a banish pending so that other effects targeting it will not resolve
+                this.state.pendingDefeat = true;
+            }
+
+            // Reset the flag becuase at this point we already know if the location was defeated or not
+            this.expiredLastingEffectChangedRemainingHp = false;
+        }
+
+        private getModifiedStatValue(statType: StatType, floor = true, excludeModifiers: string[] = []) {
+            const wrappedModifiers = this.getStatModifiers(excludeModifiers);
+
+            const baseStatValue = StatsModifierWrapper.fromPrintedValues(this);
+
+            const stat = wrappedModifiers.reduce((total, wrappedModifier) => total + wrappedModifier.modifier[statType], baseStatValue.modifier[statType]);
+
+            return floor ? Math.max(0, stat) : stat;
+        }
+
+        private getStatModifiers(exclusions: (string[] | ((effect: OngoingCardEffect) => boolean)) = []): StatsModifierWrapper[] {
+            let rawEffects: OngoingCardEffect[];
+            if (typeof exclusions === 'function') {
+                rawEffects = this.getOngoingEffects().filter((effect) => !exclusions(effect));
+            } else {
+                rawEffects = this.getOngoingEffects().filter((effect) => !exclusions.includes(effect.type));
+            }
+
+            const modifierEffects: OngoingCardEffect[] = rawEffects.filter((effect) => effect.type === EffectName.ModifyStats);
+            const wrappedStatsModifiers = modifierEffects.map((modifierEffect) => StatsModifierWrapper.fromEffect(modifierEffect, this));
+
+            return wrappedStatsModifiers;
+        }
+
+
+        // ***************************************** ----- ----- ----- *****************************************
+        public override getSummary(activePlayer: Player) {
+            if (this.isInPlay()) {
+                return {
+                    ...super.getSummary(activePlayer),
+                    hp: this.getWillpower(),
+                    moveCost: this.getMoveCost(),
+                    charactersInIds: this.charactersIn?.map((card) => card.uuid) || undefined,
+                    isDefender: this.isInPlay() && this.isDefending(),
+                };
+            }
+
+            return {
+                ...super.getSummary(activePlayer),
+                parentCardId: null,  // this.getCaptor()?.uuid,  TODO: remove this later.
+            };
+        }
+
+        public override getCardState(): any {
+            if (this.isInPlay()) {
+                return {
+                    ...super.getCardState(),
+                    charactersIn: this.charactersIn || undefined
+                };
+            }
+        }
+
+        protected override afterSetState(oldState) {
+            super.afterSetState(oldState);
+            // STATE: I don't wholly trust this covers all cases, but it's a good start at least.
+            if (oldState.zone?.uuid !== this.state.zone.uuid) {
+                const oldZone = this.game.gameObjectManager.get<Zone>(oldState.zone);
+                this.movedFromZone = oldZone?.name;
+                this.resolveAbilitiesForNewZone();
+            }
+        }
+    };
+}

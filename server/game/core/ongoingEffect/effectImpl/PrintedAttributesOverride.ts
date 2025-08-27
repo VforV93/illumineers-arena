@@ -9,6 +9,7 @@ export interface PrintedAttributesOverride {
     printedStrength?: number;
     printedWillpower?: number;
     printedQuestValue?: number;
+    printedMoveCost?: number;
     printedSubtype?: Set<Subtype>;
 }
 

@@ -51,40 +51,31 @@ export default class StatsModifierWrapper {
     }
 
     public static fromPrintedValues(card: Card, overrides = false) {
-        Contract.assertHasProperty(card, 'getPrintedStrength');
         Contract.assertHasProperty(card, 'getPrintedWillpower');
         Contract.assertHasProperty(card, 'getPrintedQuestValue');
 
-        const description = card.isUpgrade() ? `${card.name} bonus` : `${card.name} base`; // TODO: update the logic here
+        const description = `${card.title} base`;
 
         let strength: number;
         let willpower: number;
         let lore: number;
-        if (card.isUpgrade()) {
-            // if (card.printedUpgradeHp == null && card.printedUpgradePower == null) {
-            //     hp = 0;
-            //     power = 0;
-            // } else {
-            //     Contract.assertTrue(
-            //         card.printedUpgradeHp != null && card.printedUpgradePower != null,
-            //         `Found incomplete printed upgrade stats. hp: ${card.printedUpgradeHp}, power: ${card.printedUpgradePower}`
-            //     );
+        let moveCost: number;
 
-            //     hp = card.printedUpgradeHp;
-            //     power = card.printedUpgradePower;
-            // }
-
+        if (card.isLocation()) {
             strength = 0;
-            willpower = 0;
-            lore = 0;
+            willpower = card.getPrintedWillpower();
+            lore = card.getPrintedQuestValue();
+            moveCost = card.getPrintedMoveCost();
         } else {
+            Contract.assertHasProperty(card, 'getPrintedStrength');
+
             strength = card.getPrintedStrength();
             willpower = card.getPrintedWillpower();
             lore = card.getPrintedQuestValue();
         }
 
         return new this(
-            { strength, willpower, lore },
+            { strength, willpower, lore, moveCost },
             description,
             overrides,
             this.getCardType(card)

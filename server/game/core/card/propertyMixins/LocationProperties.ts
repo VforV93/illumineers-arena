@@ -200,7 +200,7 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
 
             return {
                 ...super.getSummary(activePlayer),
-                parentCardId: null,  // this.getCaptor()?.uuid,  TODO: remove this later.
+                moveCost: this.getMoveCost(),
             };
         }
 

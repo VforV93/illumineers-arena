@@ -7,11 +7,10 @@
   "ink_colors": [
     "steel"
   ],
-  "strength": null,
   "willpower": 6,
   "quest_value": 1,
   "move_cost": 2,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "MOUNTAIN DEFENSE During your turn, the first time you move a character here, you may deal 1 damage to chosen character. If the moved character is a Knight, deal 2 damage instead.",
   "flavor_text": "",

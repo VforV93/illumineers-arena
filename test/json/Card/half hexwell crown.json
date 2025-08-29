@@ -7,10 +7,7 @@
   "ink_colors": [
     "amethyst"
   ],
-  "strength": null,
-  "willpower": null,
-  "quest_value": null,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "AN UNEXPECTED FIND , 2 — Draw a card. A PERILOUS POWER , 2 , Discard a card — Exert chosen character.",
   "flavor_text": "The broken crown holds dark and mysterious powers.",

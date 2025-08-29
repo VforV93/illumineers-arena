@@ -7,10 +7,7 @@
   "ink_colors": [
     "steel"
   ],
-  "strength": null,
-  "willpower": null,
-  "quest_value": null,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "Choose one: • Deal 1 damage to each opposing character without Evasive. • Deal 3 damage to each opposing character with Evasive.",
   "flavor_text": "",

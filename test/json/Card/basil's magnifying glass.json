@@ -7,10 +7,7 @@
   "ink_colors": [
     "sapphire"
   ],
-  "strength": null,
-  "willpower": null,
-  "quest_value": null,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "FIND WHAT'S HIDDEN , 2 — Look at the top 3 cards of your deck. You may reveal an item card and put it into your hand. Put the rest on the bottom of your deck in any order.",
   "flavor_text": "I say, a piece of the Hexwell Crown! —Basil",

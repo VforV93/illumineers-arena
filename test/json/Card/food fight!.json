@@ -7,10 +7,7 @@
   "ink_colors": [
     "steel"
   ],
-  "strength": null,
-  "willpower": null,
-  "quest_value": null,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "Your characters gain \", 1 — Deal 1 damage to chosen character\" this turn.",
   "flavor_text": "Gawrsh, who ordered the... upside-down CAA-AA-AKE?",

@@ -7,11 +7,10 @@
   "ink_colors": [
     "ruby"
   ],
-  "strength": null,
   "willpower": 5,
   "quest_value": 0,
   "move_cost": 0,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "ON YOUR MARKS! Once per turn, you may chosen character here and deal them 1 damage to move them to another location for free.",
   "flavor_text": "",

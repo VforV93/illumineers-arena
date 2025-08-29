@@ -7,9 +7,6 @@
   "ink_colors": [
     "sapphire"
   ],
-  "strength": null,
-  "willpower": null,
-  "quest_value": null,
   "keywords": [],
   "subtypes": [],
   "rules_text": "COMMAND — Chosen character gains Support this turn. (Whenever they quest, you may add their to another chosen character's this turn.)",

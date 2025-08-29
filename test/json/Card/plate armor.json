@@ -7,10 +7,7 @@
   "ink_colors": [
     "steel"
   ],
-  "strength": null,
-  "willpower": null,
-  "quest_value": null,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "WELL CRAFTED — Chosen character gains Resist +2 until the start of your next turn. (Damage dealt to them is reduced by 2.)",
   "flavor_text": "",

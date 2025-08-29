@@ -7,10 +7,7 @@
   "ink_colors": [
     "sapphire"
   ],
-  "strength": null,
-  "willpower": null,
-  "quest_value": null,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "Banish any number of your items, then draw a card for each item banished this way.",
   "flavor_text": "I am King! King! King!",

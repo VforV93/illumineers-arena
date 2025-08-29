@@ -7,10 +7,7 @@
   "ink_colors": [
     "steel"
   ],
-  "strength": null,
-  "willpower": null,
-  "quest_value": null,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "STEEL LIGHT — Deal 1 damage to chosen character.",
   "flavor_text": "Strong in will, strong in battle. —Inscription",

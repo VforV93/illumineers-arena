@@ -10,7 +10,7 @@
   "strength": 10,
   "willpower": 6,
   "quest_value": 2,
-  "abilities": [
+  "keywords": [
     "Rush"
   ],
   "subtypes": [

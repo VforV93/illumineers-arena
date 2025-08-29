@@ -10,7 +10,7 @@
   "strength": 0,
   "willpower": 4,
   "quest_value": 1,
-  "abilities": [
+  "keywords": [
     "Ward"
   ],
   "subtypes": [

@@ -10,7 +10,7 @@
   "strength": 1,
   "willpower": 2,
   "quest_value": 2,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [
     "Storyborn",
     "Ally"

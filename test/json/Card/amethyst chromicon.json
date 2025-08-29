@@ -7,10 +7,7 @@
   "ink_colors": [
     "amethyst"
   ],
-  "strength": null,
-  "willpower": null,
-  "quest_value": null,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "AMETHYST LIGHT — Each player may draw a card.",
   "flavor_text": "Seek not power for its own sake. —Inscription",

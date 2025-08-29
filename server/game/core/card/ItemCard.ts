@@ -1,0 +1,49 @@
+import type { ICardDataJson } from '../../../utils/cardData/CardDataInterfaces';
+import { PlayItemAction } from '../../actions/PlayItemAction';
+import type { IPlayCardActionProperties } from '../ability/PlayCardAction';
+import { ZoneName } from '../Constants';
+import type { Player } from '../Player';
+import { InPlayCard } from './baseClasses/InPlayCard';
+import type { IPlayableCard, IPlayableCardNoCost } from './baseClasses/PlayableCard';
+import type { IItemCard } from './propertyMixins/ItemProperties';
+import { WithItemProperties } from './propertyMixins/ItemProperties';
+import { WithStandardAbilitySetup } from './propertyMixins/StandardAbilitySetup';
+
+
+const ItemCardParent = WithItemProperties(WithStandardAbilitySetup(InPlayCard));
+
+export class ItemCardInternal extends ItemCardParent implements IItemCard {
+    public constructor(owner: Player, cardData: ICardDataJson) {
+        super(owner, cardData);
+    }
+
+    public override buildPlayCardAction(properties: IPlayCardActionProperties) {
+        return new PlayItemAction(this.game, this, properties);
+    }
+
+    protected override initializeForCurrentZone(prevZone?: ZoneName): void {
+        super.initializeForCurrentZone(prevZone);
+
+        switch (this.zoneName) {
+            case ZoneName.Item:
+            case ZoneName.Inkwell:
+                this.setExertEnabled(true);
+                break;
+            default:
+                this.setExertEnabled(false);
+                break;
+        }
+    }
+
+    public override isPlayable(): this is IPlayableCard {
+        return true;
+    }
+
+    public override canBeExerted(): this is IPlayableCardNoCost {
+        return true;
+    }
+}
+
+export class ItemCard extends ItemCardInternal {
+    protected override state: never;
+}

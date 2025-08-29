@@ -34,6 +34,7 @@ import type { IPlayableCard, IPlayableCardNoCost } from './baseClasses/PlayableC
 import type { ICardWithPrintedQuestValueProperty } from './propertyMixins/PrintedQuestValue';
 import type { ICardWithFreshInkProperty } from './propertyMixins/FreshInk';
 import type { ILocationCard } from './propertyMixins/LocationProperties';
+import type { IItemCard } from './propertyMixins/ItemProperties';
 
 // required for mixins to be based on this class
 export type CardConstructor<T extends ICardState = ICardState> = new (...args: any[]) => Card<T>;
@@ -462,7 +463,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return this.type === CardType.Character;
     }
 
-    public isItem(): boolean {  //  : this is IItemCard  Fix this
+    public isItem(): this is IItemCard {
         return this.type === CardType.Item;
     }
 

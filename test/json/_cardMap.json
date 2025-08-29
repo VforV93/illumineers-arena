@@ -4486,16 +4486,5 @@
       "steel"
     ],
     "ink_cost": 2
-  },
-  {
-    "id": "223_SSK",
-    "internal_name": "half hexwell crown",
-    "name": "Half Hexwell Crown",
-    "subtitle": "",
-    "set": "SSK",
-    "ink_colors": [
-      "amethyst"
-    ],
-    "ink_cost": 6
   }
 ]

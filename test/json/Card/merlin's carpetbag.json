@@ -7,10 +7,7 @@
   "ink_colors": [
     "sapphire"
   ],
-  "strength": null,
-  "willpower": null,
-  "quest_value": null,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "HOCKETY POCKETY , 1 — Return an item card from your discard to your hand.",
   "flavor_text": "What a way to pack! —Arthur",

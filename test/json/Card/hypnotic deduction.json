@@ -7,10 +7,7 @@
   "ink_colors": [
     "emerald"
   ],
-  "strength": null,
-  "willpower": null,
-  "quest_value": null,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "Draw 3 cards, then put 2 cards from your hand on the top of your deck in any order.",
   "flavor_text": "A security device! Easily defeated, of course. Once I make room for the crown, I . . . can . . . bring . . . it . . . to . . . him.",

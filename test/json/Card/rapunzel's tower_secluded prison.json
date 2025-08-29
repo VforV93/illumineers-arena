@@ -7,11 +7,10 @@
   "ink_colors": [
     "amber"
   ],
-  "strength": null,
   "willpower": 8,
   "quest_value": 0,
   "move_cost": 1,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "SAFE AND SOUND Characters get +3 while here.",
   "flavor_text": "It's a scary world out there. —Mother Gothel",

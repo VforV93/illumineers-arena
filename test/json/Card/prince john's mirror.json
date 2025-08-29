@@ -7,10 +7,7 @@
   "ink_colors": [
     "emerald"
   ],
-  "strength": null,
-  "willpower": null,
-  "quest_value": null,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "YOU LOOK REGAL If you have a character named Prince John in play, you pay 1 less to play this item. A FEELING OF POWER At the end of each opponent's turn, if they have more than 3 cards in their hand, they discard until they have 3 cards in their hand.",
   "flavor_text": "",

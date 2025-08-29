@@ -7,9 +7,6 @@
   "ink_colors": [
     "emerald"
   ],
-  "strength": null,
-  "willpower": null,
-  "quest_value": null,
   "keywords": [],
   "subtypes": [],
   "rules_text": "Whenever one of your characters quests this turn, each opponent loses 1 lore.",

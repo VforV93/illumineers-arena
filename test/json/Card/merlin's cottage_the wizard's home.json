@@ -7,11 +7,10 @@
   "ink_colors": [
     "sapphire"
   ],
-  "strength": null,
   "willpower": 7,
   "quest_value": 0,
   "move_cost": 1,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "KNOWLEDGE IS POWER Each player plays with the top card of their deck face up.",
   "flavor_text": "",

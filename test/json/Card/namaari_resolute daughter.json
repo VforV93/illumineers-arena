@@ -10,7 +10,7 @@
   "strength": 5,
   "willpower": 5,
   "quest_value": 3,
-  "abilities": [
+  "keywords": [
     "Resist"
   ],
   "subtypes": [

@@ -7,9 +7,6 @@
   "ink_colors": [
     "amber"
   ],
-  "strength": null,
-  "willpower": null,
-  "quest_value": null,
   "keywords": [],
   "subtypes": [],
   "rules_text": "Remove up to 2 damage from chosen character.",

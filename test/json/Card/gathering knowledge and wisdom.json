@@ -7,10 +7,7 @@
   "ink_colors": [
     "amethyst"
   ],
-  "strength": null,
-  "willpower": null,
-  "quest_value": null,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "Gain 2 lore.",
   "flavor_text": "Just think! All this knowledge was under our noses the whole time. We only had to look in the right place.",

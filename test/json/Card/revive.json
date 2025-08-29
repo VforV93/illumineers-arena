@@ -7,10 +7,7 @@
   "ink_colors": [
     "amber"
   ],
-  "strength": null,
-  "willpower": null,
-  "quest_value": null,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "Play a character with cost 5 or less from your discard for free.",
   "flavor_text": "Not all that is lost is gone forever.",

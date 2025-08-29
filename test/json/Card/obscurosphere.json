@@ -7,10 +7,7 @@
   "ink_colors": [
     "emerald"
   ],
-  "strength": null,
-  "willpower": null,
-  "quest_value": null,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "EXTRACT OF EMERALD 2 , Banish this item — Your characters gain Ward until the start of your next turn. (Opponents can't choose them except to challenge.)",
   "flavor_text": "",

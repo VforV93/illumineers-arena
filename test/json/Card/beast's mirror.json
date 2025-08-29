@@ -7,9 +7,6 @@
   "ink_colors": [
     "steel"
   ],
-  "strength": null,
-  "willpower": null,
-  "quest_value": null,
   "keywords": [],
   "subtypes": [],
   "rules_text": "SHOW ME , 3 — If you have no cards in your hand, draw a card.",

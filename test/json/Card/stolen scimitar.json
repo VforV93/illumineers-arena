@@ -7,9 +7,6 @@
   "ink_colors": [
     "emerald"
   ],
-  "strength": null,
-  "willpower": null,
-  "quest_value": null,
   "keywords": [],
   "subtypes": [],
   "rules_text": "SLASH — Chosen character gets +1 this turn. If a character named Aladdin is chosen, he gets +2 instead.",

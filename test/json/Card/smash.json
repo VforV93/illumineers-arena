@@ -7,9 +7,6 @@
   "ink_colors": [
     "steel"
   ],
-  "strength": null,
-  "willpower": null,
-  "quest_value": null,
   "keywords": [],
   "subtypes": [],
   "rules_text": "Deal 3 damage to chosen character.",

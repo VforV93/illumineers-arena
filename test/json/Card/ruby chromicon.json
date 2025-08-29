@@ -7,10 +7,7 @@
   "ink_colors": [
     "ruby"
   ],
-  "strength": null,
-  "willpower": null,
-  "quest_value": null,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "RUBY LIGHT — Chosen character gets +1 this turn.",
   "flavor_text": "Leave fear behind. —Inscription",

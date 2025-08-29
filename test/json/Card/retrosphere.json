@@ -7,10 +7,7 @@
   "ink_colors": [
     "amethyst"
   ],
-  "strength": null,
-  "willpower": null,
-  "quest_value": null,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "EXTRACT OF AMETHYST 2 , Banish this item — Return chosen character, item, or location with cost 3 or less to their player's hand.",
   "flavor_text": "",

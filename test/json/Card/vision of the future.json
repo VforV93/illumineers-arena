@@ -7,10 +7,7 @@
   "ink_colors": [
     "sapphire"
   ],
-  "strength": null,
-  "willpower": null,
-  "quest_value": null,
-  "abilities": [],
+  "keywords": [],
   "subtypes": [],
   "rules_text": "Look at the top 5 cards of your deck. Put one into your hand and the rest on the bottom of your deck in any order.",
   "flavor_text": "We must repair the Illuminary before it's too late. And we'll need these devices, these chromicons, to fix it.",

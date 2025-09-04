@@ -83,6 +83,9 @@ export class DefeatCardSystem<TContext extends AbilityContext = AbilityContext, 
             for (const shiftedCharacter of card.shiftedCharacterCards) {
                 shiftedCharacter.moveTo(ZoneName.Discard);
             }
+            if (card.parentLocation !== null) {
+                card.removeFromLocation();
+            }
             card.moveTo(ZoneName.Discard);
         } else {
             card.moveTo(ZoneName.Discard);

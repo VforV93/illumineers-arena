@@ -1127,7 +1127,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         }
 
         public removeFromLocation() {
-            Contract.assertTrue(this.parentLocation != null);
+            Contract.assertTrue(this.parentLocation !== null);
             this.parentLocation.removeCharacter(this);
             this.parentLocation = null;
         }

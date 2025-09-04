@@ -28,6 +28,7 @@ export interface ILocationCard extends IInPlayCard, ICardWithDamageProperty, ICa
     readonly charactersIn: ICharacterCard[];
     addCharacter(character: ICharacterCard);
     removeCharacter(character: ICharacterCard);
+    emptyLocation();
 }
 
 
@@ -61,6 +62,12 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
         public removeCharacter(character: ICharacterCard) {
             Contract.assertTrue(character.isCharacter());
             this.state.charactersIn = this.state.charactersIn.filter((x) => x.uuid !== character.uuid);
+        }
+
+        public emptyLocation() {
+            for (const character of this.charactersIn) {
+                character.removeFromLocation();
+            }
         }
 
         // ****************************************** CONSTRUCTOR ******************************************

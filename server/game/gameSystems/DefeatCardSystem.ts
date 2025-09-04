@@ -87,6 +87,9 @@ export class DefeatCardSystem<TContext extends AbilityContext = AbilityContext, 
                 card.removeFromLocation();
             }
             card.moveTo(ZoneName.Discard);
+        } else if (card.isLocation()) {
+            card.emptyLocation();
+            card.moveTo(ZoneName.Discard);
         } else {
             card.moveTo(ZoneName.Discard);
         }

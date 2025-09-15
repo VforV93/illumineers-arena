@@ -18,7 +18,7 @@ import type { CardDataGetter } from '../utils/cardData/CardDataGetter';
 import * as Contract from '../game/core/utils/Contract';
 import { LocalFolderCardDataGetter } from '../utils/cardData/LocalFolderCardDataGetter';
 import { DeckValidator } from '../utils/deck/DeckValidator';
-import type { LorcanaGameFormat } from '../LorcanaGameFormat';
+import { LorcanaGameFormat } from '../LorcanaGameFormat';
 import type { IDecklistInternal } from '../utils/deck/DeckInterfaces';
 import { authMiddleware } from '../middleware/AuthMiddleWare';
 import { UserFactory } from '../utils/user/UserFactory';
@@ -48,14 +48,15 @@ interface ILobbyMapping {
 export class GameServer {
     public static async createAsync(): Promise<GameServer> {
         let cardDataGetter: CardDataGetter;
-        const testGameBuilder: any = null;
+        let testGameBuilder: any = null;
         const folderRoot = path.resolve(__dirname, '../../test/json');
 
         console.log('SETUP: Initiating server start.');
         console.log('SETUP: Card data downloaded.');
 
         if (process.env.ENVIRONMENT === 'development') {
-            // testGameBuilder = this.getTestGameBuilder();
+            testGameBuilder = this.getTestGameBuilder();
+
             cardDataGetter = await LocalFolderCardDataGetter.createAsync(folderRoot);
         } else {
             throw new Error('Remote card data getter not implemented yet');
@@ -287,6 +288,27 @@ export class GameServer {
                 next(err);
             }
         });
+
+        app.get('/api/test-game-setups', (_, res, next) => {
+            try {
+                const testSetupFilenames = this.getTestSetupGames();
+                return res.json(testSetupFilenames);
+            } catch (err) {
+                logger.error('GameServer: Error in test-game=setups:', err);
+                next(err);
+            }
+        });
+
+        app.post('/api/start-test-game', async (req, res, next) => {
+            const { filename } = req.body;
+            try {
+                await this.startTestGame(filename);
+                return res.status(200).json({ success: true });
+            } catch (err) {
+                logger.error('GameServer: Error in start-test=game:', err);
+                next(err);
+            }
+        });
     }
 
     private canUserJoinNewLobby(userId: string) {
@@ -397,6 +419,38 @@ export class GameServer {
         lobby.createLobbyUser(user, deck);
         lobby.setLobbyOwner(user.getId());
         this.userLobbyMap.set(user.getId(), { lobbyId: lobby.id, role: UserRole.Player });
+    }
+
+    private async startTestGame(filename: string) {
+        const lobby = new Lobby(
+            'Test Game',
+            MatchType.Custom,
+            LorcanaGameFormat.Infinity,
+            this.cardDataGetter,
+            this.deckValidator,
+            this,
+            this.testGameBuilder
+        );
+        this.lobbies.set(lobby.id, lobby);
+        const order66 = this.userFactory.createAnonymousUser('exe66', 'Order66');
+        const theWay = this.userFactory.createAnonymousUser('th3w4y', 'ThisIsTheWay');
+        lobby.createLobbyUser(order66);
+        lobby.createLobbyUser(theWay);
+        this.userLobbyMap.set(order66.id, { lobbyId: lobby.id, role: UserRole.Player });
+        this.userLobbyMap.set(theWay.id, { lobbyId: lobby.id, role: UserRole.Player });
+        await lobby.startTestGameAsync(filename);
+    }
+
+    private getTestSetupGames() {
+        const testGamesDirPath = path.resolve(__dirname, '../../../test/gameSetups');
+        if (!fs.existsSync(testGamesDirPath)) {
+            return [];
+        }
+
+        return fs.readdirSync(testGamesDirPath).filter((file) => {
+            const filePath = path.join(testGamesDirPath, file);
+            return fs.lstatSync(filePath).isFile();
+        });
     }
 
     public registerDisconnect(socket: Socket, userId: string) {

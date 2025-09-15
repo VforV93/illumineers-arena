@@ -11,6 +11,7 @@ type MockSocket = import('./Mocks').MockSocket;
 type MockUser = import('./Mocks').MockUser;
 type QueueHandler = import('../../server/gamenode/QueueHandler').QueueHandler;
 type PlayerInteractionWrapper = import('./PlayerInteractionWrapper.js').PlayerInteractionWrapper;
+type ISerializedGameState = import('../../server/game/Interfaces').ISerializedGameState;
 
 declare let integration: (definitions: ((contextRef: LorcanaTestContextRef) => void) | (() => void)) => void;
 
@@ -19,9 +20,10 @@ interface PlayerInfo {
     username: string;
 }
 
-interface LorcanaSetupTestOptions {
+interface LorcanaSetupTestOptions extends ISerializedGameState {
     autoSingleTarget?: boolean;
     phaseTransitionHandler?: (phase: PhaseName) => void;
+    testUndo?: boolean;
     [field: string]: any;
 }
 

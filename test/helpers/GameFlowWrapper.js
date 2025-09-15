@@ -1,0 +1,167 @@
+const Game = require('../../server/game/core/Game.js');
+const Settings = require('../../server/Settings.js');
+const { GameMode } = require('../../server/GameMode.js');
+const { PlayerInteractionWrapper } = require('./PlayerInteractionWrapper.js');
+const Util = require('./Util.js');
+
+class GameFlowWrapper {
+    /**
+     * @param {any} router
+     * @param {PlayerInfo} player1Info
+     * @param {PlayerInfo} player2Info
+     */
+    constructor(cardDataGetter, router, player1Info, player2Info) {
+        /** @type {import('../../server/game/core/GameInterfaces.js').GameConfiguration} */
+        var details = {
+            name: `${player1Info.username}'s game`,
+            id: 12345,
+            owner: player1Info.username,
+            saveGameId: 12345,
+            gameMode: GameMode.Constructed,
+            players: [
+                Settings.getUserWithDefaultsSet(player1Info),
+                Settings.getUserWithDefaultsSet(player2Info),
+            ],
+            cardDataGetter,
+            pushUpdate: () => true,
+            buildSafeTimeout: () => undefined,
+            userTimeoutDisconnect: () => undefined,
+        };
+
+        this.game = new Game(details, { router });
+        this.game.started = true;
+
+        this.player1Id = player1Info.id;
+        this.player2Id = player2Info.id;
+
+        this.player1 = new PlayerInteractionWrapper(this.game, this.game.getPlayerById(this.player1Id), this);
+        this.player2 = new PlayerInteractionWrapper(this.game, this.game.getPlayerById(this.player2Id), this);
+        this.allPlayers = [this.player1, this.player2];
+    }
+
+    startGameAsync() {
+        return this.game.initialiseAsync();
+    }
+
+    /**
+     * Moves through phases, until a certain one is reached
+     * @param {String} endphase - phase in which to end
+     */
+    advancePhases(endphase, transitionHandler = () => undefined) {
+        if (!endphase) {
+            return;
+        }
+
+        while (this.game.currentPhase !== endphase) {
+            this.nextPhase(transitionHandler);
+        }
+    }
+
+    /**
+     * Moves to the next phase of the game
+     */
+    nextPhase(transitionHandler = () => undefined) {
+        switch (this.game.currentPhase) {
+            case 'setup':
+                this.skipSetupPhase();
+                break;
+            case 'action':
+                this.moveToRegroupPhase();
+                break;
+            case 'regroup':
+                // During regroup there are no prompts, so we just move to the next phase
+                break;
+            default:
+                throw new TestSetupError(`Unknown current phase: ${this.game.currentPhase}`);
+        }
+
+        transitionHandler(this.game.currentPhase);
+    }
+
+    /**
+     * Pass any remaining player actions
+     */
+    moveToRegroupPhase() {
+        this.guardCurrentPhase('action');
+        this.noMoreActions();
+        this.guardCurrentPhase('regroup');
+    }
+
+    /**
+     * Both players pass for the rest of the action window
+     */
+    noMoreActions() {
+        this.eachPlayerStartingWithPrompted((player) => {
+            if (player.player.passedActionPhase === false) {
+                player.clickPrompt('Pass');
+            }
+        });
+    }
+
+    /**
+     * Skips setup phase with defaults
+     */
+    skipSetupPhase() {
+        const startingPlayer = (!!this.game.initialFirstPlayer ? this.allPlayers.find((playerWrapper) => playerWrapper.player.id === this.game.initialFirstPlayer.id) : this.player1) || this.player1;
+        this.selectInitiativePlayer(startingPlayer);
+        this.keepStartingHand();
+    }
+
+    selectInitiativePlayer(player) {
+        var promptedPlayer = this.getPromptedPlayer('You won the flip. Choose the player to start:');
+        if (player === promptedPlayer) {
+            promptedPlayer.clickPrompt('Yourself');
+        } else {
+            promptedPlayer.clickPrompt('Opponent');
+        }
+    }
+
+    getPromptedPlayer(title) {
+        var promptedPlayer = this.allPlayers.find((p) => p.hasPrompt(title));
+
+        if (!promptedPlayer) {
+            var promptString = this.allPlayers.map((player) => player.name + ': ' + Util.formatPrompt(player.currentPrompt(), player.currentActionTargets)).join('\n\n');
+            throw new TestSetupError(`No players are being prompted with '${title}'. Current prompts are:\n\n${promptString}`);
+        }
+
+        return promptedPlayer;
+    }
+
+    /**
+     * Keeps hand during prompt for conflict mulligan
+     */
+    keepStartingHand() {
+        this.guardCurrentPhase('setup');
+        this.allPlayersInInitiativeOrder().forEach((player) => player.clickPrompt('Done'));
+    }
+
+    /**
+     * Asserts that the game is in the expected phase
+     */
+    guardCurrentPhase(phase) {
+        if (this.game.currentPhase !== phase) {
+            throw new TestSetupError(`Expected to be in the ${phase} phase but actually was ${this.game.currentPhase}`);
+        }
+    }
+
+    allPlayersInInitiativeOrder() {
+        return [...this.allPlayers].sort((playerWrapper) => (this.game.initialFirstPlayer.id === playerWrapper.player.id ? -1 : 1));
+    }
+
+    /**
+     * Executes a function for each player, starting with the one prompted for action
+     * @param {Function} handler - function of a player to be executed
+     */
+    eachPlayerStartingWithPrompted(handler) {
+        const playerPromptStateToSortOrder = (player) => {
+            return player.hasPrompt('Waiting for opponent to take an action or pass') ? 1 : 0;
+        };
+
+        var playersInPromptedOrder = [...this.allPlayers].sort((playerA, playerB) =>
+            playerPromptStateToSortOrder(playerA) - playerPromptStateToSortOrder(playerB)
+        );
+        playersInPromptedOrder.forEach((player) => handler(player));
+    }
+}
+
+module.exports = GameFlowWrapper;

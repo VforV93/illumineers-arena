@@ -95,7 +95,7 @@ export class Lobby {
         this.isPrivate = lobbyGameType === MatchType.Private;
         this.gameType = lobbyGameType;
         this.cardDataGetter = cardDataGetter;
-        // this.testGameBuilder = testGameBuilder;
+        this.testGameBuilder = testGameBuilder;
         this.deckValidator = deckValidator;
         this.gameFormat = lobbyGameFormat;
         this.server = gameServer;
@@ -229,11 +229,11 @@ export class Lobby {
 
         this.updateUserLastActivity(user.getId());
 
-        // // if the game is already going, send game state and stop here
-        // if (this.game) {
-        //     this.sendGameState(this.game);
-        //     return Promise.resolve();
-        // }
+        // if the game is already going, send game state and stop here
+        if (this.game) {
+            this.sendGameState(this.game);
+            return Promise.resolve();
+        }
 
         if (this.gameType === MatchType.Quick) {
             if (!socket.eventContainsListener('requeue')) {
@@ -500,8 +500,7 @@ export class Lobby {
         logger.info('Lobby: cleaning lobby', { lobbyId: this.id });
     }
 
-    public startTestGameAsync(filename: string) {
-        throw new Error('Test games are not supported yet');
+    public async startTestGameAsync(filename: string) {
         const testJSONPath = path.resolve(__dirname, `../../../test/gameSetups/${filename}`);
         Contract.assertTrue(fs.existsSync(testJSONPath), `Test game setup file ${testJSONPath} doesn't exist`);
 
@@ -516,15 +515,15 @@ export class Lobby {
         // eslint-disable-next-line
         const router = this;
 
-        // const game: Game = await this.testGameBuilder.setUpTestGameAsync(
-        //     setupData,
-        //     this.cardDataGetter,
-        //     router,
-        //     { id: 'exe66', username: 'Order66' },
-        //     { id: 'th3w4y', username: 'ThisIsTheWay' }
-        // );
+        const game: Game = await this.testGameBuilder.setUpTestGameAsync(
+            setupData,
+            this.cardDataGetter,
+            router,
+            { id: 'exe66', username: 'Order66' },
+            { id: 'th3w4y', username: 'ThisIsTheWay' }
+        );
 
-        // this.game = game;
+        this.game = game;
     }
 
 
@@ -594,7 +593,7 @@ export class Lobby {
             name: 'Test Game',
             allowSpectators: false,
             owner: 'Order66',
-            gameMode: GameMode.Premier,
+            gameMode: GameMode.Constructed,
             players,
             cardDataGetter: this.cardDataGetter,
             useActionTimer: this.gameType === MatchType.Quick || this.gameType === MatchType.Custom,

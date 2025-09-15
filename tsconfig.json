@@ -27,7 +27,8 @@
     // "include": ["server/jigoku/**/*"],
     "include": [
         "server/**/*",
-        "server/**/*.json"
+        "server/**/*.json",
+        "test/helpers/PlayerInteractionWrapper.ts"
     ],
     // "include": ["server/**/*"],
     "exclude": [

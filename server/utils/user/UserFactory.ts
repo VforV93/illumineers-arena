@@ -21,6 +21,16 @@ export class UserFactory {
         throw new Error('UserFactory.createUserFromTokenAsync: Function not implemented.');
     }
 
+    /**
+     * Creates an anonymous user with a generated ID or provided ID
+     * @param id Optional ID for the anonymous user
+     * @param name Optional name for the anonymous user
+     * @returns An AnonymousUser instance
+     */
+    public createAnonymousUser(id?: string, name?: string): AnonymousUser {
+        return new AnonymousUser(id || uuid(), name || 'Anonymous');
+    }
+
     public createAnonymousUserFromQuery(query?: ParsedUrlQuery): AnonymousUser {
         if (query.user) {
             // Check if it's a string that needs parsing

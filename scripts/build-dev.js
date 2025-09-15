@@ -14,10 +14,11 @@ rimraf.sync('./build/');
 fs.mkdirSync('./build/server', { recursive: true });
 
 // Run TypeScript compilation
-runCommand('tsc');
+runCommand('concurrently "tsc" "tsc -p ./test/tsconfig.json"');
 
 runCommand('cpy ./test/json/ ./build/');
 runCommand('cpy ./test/helpers/ ./build/');
+rimraf.sync('./build/test/server');
 runCommand('cpy ./card-data-version.txt ./build/server/');
 
 console.log('Build-dev process completed.');

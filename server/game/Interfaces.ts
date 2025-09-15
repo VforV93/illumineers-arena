@@ -24,6 +24,7 @@ import type { ShiftZone } from './core/zone/Shift';
 import type { CharacterZone } from './core/zone/CharacterZone';
 import type { ItemZone } from './core/zone/ItemZone';
 import type { LocationZone } from './core/zone/LocationZone';
+import type { OutsideTheGameZone } from './core/zone/OutsideTheGameZone';
 
 // ********************************************** EXPORTED TYPES **********************************************
 
@@ -230,6 +231,43 @@ export interface ISetId {
     number: number;
 }
 
+export interface IInkState {
+    readyCount: number;
+    exertedCount: number;
+}
+
+export interface ISerializedCardState {
+    card: string;
+    damage?: number;
+    parentCard?: string;
+    parentLocation?: string;
+    shiftedCharacters?: string[];
+    charactersIn?: string[];
+    exerted?: boolean;
+    owner?: string;
+}
+
+export interface IPlayerSerializedState {
+    hand?: number | string[];
+    inkwell?: number | IInkState | (string | ISerializedCardState)[];
+    play?: (string | ISerializedCardState)[];
+    character?: (string | ISerializedCardState)[];
+    location?: (string | ISerializedCardState)[];
+    item?: (string | ISerializedCardState)[];
+    shift?: (string | ISerializedCardState)[];
+    discard?: string[];
+    deck?: number | string[];
+    isFirstPlayer?: boolean;
+}
+
+export interface ISerializedGameState {
+    phase?: string;
+    reportingPlayer?: IPlayerSerializedState;
+    opponent?: IPlayerSerializedState;
+    player1?: IPlayerSerializedState;
+    player2?: IPlayerSerializedState;
+}
+
 
 // ********************************************** INTERNAL TYPES **********************************************
 interface IReplacementEffectAbilityBaseProps<TSource extends Card = Card> extends Omit<ITriggeredAbilityBaseProps<TSource>,
@@ -327,7 +365,8 @@ export type Zone =
   | CharacterZone
   | LocationZone
   | ItemZone
-  | ShiftZone;
+  | ShiftZone
+  | OutsideTheGameZone;
 
 export interface IStateListenerProperties<TState> {
     when: WhenType;

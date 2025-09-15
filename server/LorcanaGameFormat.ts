@@ -1,4 +1,5 @@
 export enum LorcanaGameFormat {
     Constructed = 'constructed',
-    NextSetPreview = 'nextSetPreview'
+    NextSetPreview = 'nextSetPreview',
+    Infinity = 'infinity',
 }

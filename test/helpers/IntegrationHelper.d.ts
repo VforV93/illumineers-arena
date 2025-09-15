@@ -10,6 +10,8 @@ type Card = import('../../server/game/core/card/Card');
 type MockSocket = import('./Mocks').MockSocket;
 type MockUser = import('./Mocks').MockUser;
 type QueueHandler = import('../../server/gamenode/QueueHandler').QueueHandler;
+type PlayerInteractionWrapper = import('./PlayerInteractionWrapper.js').PlayerInteractionWrapper;
+type ISerializedGameState = import('../../server/game/Interfaces').ISerializedGameState;
 
 declare let integration: (definitions: ((contextRef: LorcanaTestContextRef) => void) | (() => void)) => void;
 
@@ -18,19 +20,38 @@ interface PlayerInfo {
     username: string;
 }
 
-interface LorcanaSetupTestOptions {
+interface LorcanaSetupTestOptions extends ISerializedGameState {
     autoSingleTarget?: boolean;
-
+    phaseTransitionHandler?: (phase: PhaseName) => void;
+    testUndo?: boolean;
     [field: string]: any;
 }
 
 interface LorcanaTestContextRef {
     context: LorcanaTestContext;
+    internalClasses: ClassesTestContext;
     snapshotId?: number;
     setupTestAsync: (options?: LorcanaSetupTestOptions) => Promise;
 }
 
 interface LorcanaTestContext {
+    flow: GameFlowWrapper;
+    game: Game;
+    player1Object: Player;
+    player2Object: Player;
+    player1Name: string;
+    player2Name: string;
+    player1: PlayerInteractionWrapper;
+    player2: PlayerInteractionWrapper;
+    snapshotId?: number;
+
+    ignoreUnresolvedActionPhasePrompts: boolean;
+    requireResolvedRegroupPhasePrompts: boolean;
+
+    startGameAsync(): Promise;
+}
+
+interface ClassesTestContext {
     CardType: typeof CardType;
     InkColor: typeof InkColor;
     Rarity: typeof Rarity;
@@ -42,7 +63,6 @@ interface LorcanaTestContext {
 
     deckValidationFailureReason: DeckValidationFailureReason;
     deckValidator: DeckValidator;
-    snapshotId?: number;
 
     Helpers: Helpers;
     MockSocket: typeof MockSocket;
@@ -54,6 +74,10 @@ interface LorcanaTestContext {
     socket2: MockSocket;
     socket3: MockSocket;
     socket4: MockSocket;
+    mockDeck1: DeckBuilder | null;
+    mockDeck2: DeckBuilder | null;
+    mockDeck3: DeckBuilder | null;
+    mockDeck4: DeckBuilder | null;
     queueHandler: QueueHandler;
 
     // To account for any dynamically added cards or objects, we have a free-form accessor.

@@ -686,49 +686,41 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
                 Contract.assertTrue(this.isPlayable());
                 this.zone.addCard(this, zoneName);
                 break;
-
             case ZoneName.Discard:
                 this.zone = this.owner.discardZone;
                 Contract.assertTrue(this.isPlayable());
                 this.zone.addCard(this);
                 break;
-
             case ZoneName.Character:
                 this.zone = this.game.characterZone;
                 Contract.assertTrue(this.canBeInPlay());
                 this.zone.addCard(this);
                 break;
-
             case ZoneName.Location:
                 this.zone = this.game.locationZone;
                 Contract.assertTrue(this.canBeInPlay());
                 this.zone.addCard(this);
                 break;
-
             case ZoneName.Item:
                 this.zone = this.game.itemZone;
                 Contract.assertTrue(this.canBeInPlay());
                 this.zone.addCard(this);
                 break;
-
             case ZoneName.Hand:
                 this.zone = this.owner.handZone;
                 Contract.assertTrue(this.isPlayable());
                 this.zone.addCard(this);
                 break;
-
-                // case ZoneName.OutsideTheGame:
-                //     this.zone = this.owner.outsideTheGameZone;
-                //     Contract.assertTrue(this.isToken() || this.isPlayable());
-                //     this.zone.addCard(this);
-                //     break;
-
+            case ZoneName.OutsideTheGame:
+                this.zone = this.owner.outsideTheGameZone;
+                Contract.assertTrue(this.isPlayable());
+                this.zone.addCard(this);
+                break;
             case ZoneName.Inkwell:
                 this.zone = this.controller.inkwellZone;
                 Contract.assertTrue(this.isPlayable());
                 this.zone.addCard(this);
                 break;
-
             default:
                 Contract.fail(`Unknown zone enum value: ${zoneName}`);
         }
@@ -889,6 +881,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
                 this.state.hiddenForController = false;
                 break;
             case ZoneName.Discard:
+            case ZoneName.OutsideTheGame:
                 this.state.facedown = false;
                 this.state.hiddenForController = false;
                 break;

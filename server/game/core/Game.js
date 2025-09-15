@@ -816,8 +816,18 @@ class Game extends EventEmitter {
             .flatMap((card) => (card.shiftZone.cards));
     }
 
+    /**
+     * Returns the Player object (not spectator) for a name
+     * @param {String} playerName
+     * @returns {Player}
+     */
     getPlayerByName(playerName) {
-        throw new Error('getPlayerByName: not implemented');
+        const player = this.getPlayers().find((player) => player.name === playerName);
+        if (player) {
+            return player;
+        }
+
+        throw new Error(`Player with name ${playerName} not found`);
     }
 
     getPlayersInInitiativeOrder() {

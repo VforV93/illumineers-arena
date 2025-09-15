@@ -16,6 +16,7 @@ import { PlayerPromptState } from './PlayerPromptState';
 import * as Contract from './utils/Contract';
 import { HandZone } from './zone/HandZone';
 import { DiscardZone } from './zone/DiscardZone';
+import { OutsideTheGameZone } from './zone/OutsideTheGameZone';
 import type { ICardWithExertProperty } from './card/baseClasses/PlayableCard';
 import { PlayableZone } from './PlayableZone';
 import type { Deck, IDeckList } from '../../utils/deck/Deck';
@@ -34,7 +35,7 @@ export interface IPlayerState extends IGameObjectState {
     handZone: GameObjectRef<HandZone>;
     inkwellZone: GameObjectRef<InkwellZone>;
     discardZone: GameObjectRef<DiscardZone>;
-    // outsideTheGameZone: GameObjectRef<OutsideTheGameZone>;
+    outsideTheGameZone: GameObjectRef<OutsideTheGameZone>;
     deckZone: GameObjectRef<DeckZone>;
     passedActionPhase: boolean;
     decklist: IDeckList;
@@ -63,9 +64,9 @@ export class Player extends GameObject<IPlayerState> {
         return this.game.gameObjectManager.get(this.state.discardZone);
     }
 
-    // public get outsideTheGameZone(): OutsideTheGameZone {
-    //     return this.game.gameObjectManager.get(this.state.outsideTheGameZone);
-    // }
+    public get outsideTheGameZone(): OutsideTheGameZone {
+        return this.game.gameObjectManager.get(this.state.outsideTheGameZone);
+    }
 
     public get deckZone(): DeckZone {
         return this.game.gameObjectManager.get(this.state.deckZone);
@@ -158,9 +159,8 @@ export class Player extends GameObject<IPlayerState> {
         this.state.handZone = new HandZone(game, this).getRef();
         this.state.inkwellZone = new InkwellZone(game, this).getRef();
         this.state.discardZone = new DiscardZone(game, this).getRef();
-        // mainly used for staging tokens when they are created / removed
-        // this.state.outsideTheGameZone = new OutsideTheGameZone(game, this).getRef();
-        // this.state.baseZone = null;
+        // mainly used for testing purposes
+        this.state.outsideTheGameZone = new OutsideTheGameZone(game, this).getRef();
         this.state.deckZone = new DeckZone(game, this).getRef();
         this.state.numInkableCards = 1;
 
@@ -333,7 +333,7 @@ export class Player extends GameObject<IPlayerState> {
             case ZoneName.Item:
                 return this.game.itemZone;
             case ZoneName.OutsideTheGame:
-                throw new Error('Player.getZone:OutsideTheGame- Not implemented');
+                return this.outsideTheGameZone;
             default:
                 Contract.fail(`Unknown zone: ${zoneName}`);
         }
@@ -670,8 +670,6 @@ export class Player extends GameObject<IPlayerState> {
                 return this.discardZone.cards;
             case ZoneName.Inkwell:
                 return this.inkwellZone.cards;
-            // case ZoneName.OutsideTheGame:
-            //     return this.outsideTheGameZone.cards;
             case ZoneName.Character:
                 return this.game.characterZone.getCards({ controller: this });
             case ZoneName.Location:
@@ -682,6 +680,8 @@ export class Player extends GameObject<IPlayerState> {
                 return this.game.playZone.getCards({ controller: this });
             case ZoneName.Shift:
                 return this.game.getAllShiftedCards(this);
+            case ZoneName.OutsideTheGame:
+                return this.outsideTheGameZone.cards;
             default:
                 Contract.fail(`Unknown zone: ${zoneName}`);
         }

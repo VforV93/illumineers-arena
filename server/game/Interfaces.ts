@@ -24,6 +24,7 @@ import type { ShiftZone } from './core/zone/Shift';
 import type { CharacterZone } from './core/zone/CharacterZone';
 import type { ItemZone } from './core/zone/ItemZone';
 import type { LocationZone } from './core/zone/LocationZone';
+import type { OutsideTheGameZone } from './core/zone/OutsideTheGameZone';
 
 // ********************************************** EXPORTED TYPES **********************************************
 
@@ -327,7 +328,8 @@ export type Zone =
   | CharacterZone
   | LocationZone
   | ItemZone
-  | ShiftZone;
+  | ShiftZone
+  | OutsideTheGameZone;
 
 export interface IStateListenerProperties<TState> {
     when: WhenType;

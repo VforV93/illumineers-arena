@@ -10,6 +10,7 @@ type Card = import('../../server/game/core/card/Card');
 type MockSocket = import('./Mocks').MockSocket;
 type MockUser = import('./Mocks').MockUser;
 type QueueHandler = import('../../server/gamenode/QueueHandler').QueueHandler;
+type PlayerInteractionWrapper = import('./PlayerInteractionWrapper.js').PlayerInteractionWrapper;
 
 declare let integration: (definitions: ((contextRef: LorcanaTestContextRef) => void) | (() => void)) => void;
 
@@ -20,7 +21,7 @@ interface PlayerInfo {
 
 interface LorcanaSetupTestOptions {
     autoSingleTarget?: boolean;
-
+    phaseTransitionHandler?: (phase: PhaseName) => void;
     [field: string]: any;
 }
 
@@ -29,6 +30,23 @@ interface LorcanaTestContextRef {
     internalClasses: ClassesTestContext;
     snapshotId?: number;
     setupTestAsync: (options?: LorcanaSetupTestOptions) => Promise;
+}
+
+interface LorcanaTestContext {
+    flow: GameFlowWrapper;
+    game: Game;
+    player1Object: Player;
+    player2Object: Player;
+    player1Name: string;
+    player2Name: string;
+    player1: PlayerInteractionWrapper;
+    player2: PlayerInteractionWrapper;
+    snapshotId?: number;
+
+    ignoreUnresolvedActionPhasePrompts: boolean;
+    requireResolvedRegroupPhasePrompts: boolean;
+
+    startGameAsync(): Promise;
 }
 
 interface ClassesTestContext {
@@ -59,7 +77,6 @@ interface ClassesTestContext {
     mockDeck3: DeckBuilder | null;
     mockDeck4: DeckBuilder | null;
     queueHandler: QueueHandler;
-}
 
     // To account for any dynamically added cards or objects, we have a free-form accessor.
     [field: string]: any;

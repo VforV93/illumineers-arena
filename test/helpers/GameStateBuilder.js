@@ -1,12 +1,6 @@
 const fs = require('fs');
 const { UnitTestCardDataGetter } = require('../../server/utils/cardData/UnitTestCardDataGetter');
-const { DeckValidator } = require('../../server/utils/deck/DeckValidator');
 const { LorcanaGameFormat } = require('../../server/LorcanaGameFormat');
-const { DeckValidationFailureReason } = require('../../server/utils/deck/DeckInterfaces');
-const { CardType } = require('../../server/game/core/Constants');
-const { InkColor } = require('../../server/game/core/Constants');
-const { Rarity } = require('../../server/game/core/Constants');
-const { QueuedPlayerState } = require('../../server/gamenode/QueueHandler');
 
 class GameStateBuilder {
     constructor() {

@@ -26,11 +26,12 @@ interface LorcanaSetupTestOptions {
 
 interface LorcanaTestContextRef {
     context: LorcanaTestContext;
+    internalClasses: ClassesTestContext;
     snapshotId?: number;
     setupTestAsync: (options?: LorcanaSetupTestOptions) => Promise;
 }
 
-interface LorcanaTestContext {
+interface ClassesTestContext {
     CardType: typeof CardType;
     InkColor: typeof InkColor;
     Rarity: typeof Rarity;
@@ -42,7 +43,6 @@ interface LorcanaTestContext {
 
     deckValidationFailureReason: DeckValidationFailureReason;
     deckValidator: DeckValidator;
-    snapshotId?: number;
 
     Helpers: Helpers;
     MockSocket: typeof MockSocket;
@@ -54,7 +54,12 @@ interface LorcanaTestContext {
     socket2: MockSocket;
     socket3: MockSocket;
     socket4: MockSocket;
+    mockDeck1: DeckBuilder | null;
+    mockDeck2: DeckBuilder | null;
+    mockDeck3: DeckBuilder | null;
+    mockDeck4: DeckBuilder | null;
     queueHandler: QueueHandler;
+}
 
     // To account for any dynamically added cards or objects, we have a free-form accessor.
     [field: string]: any;

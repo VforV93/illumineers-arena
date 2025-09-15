@@ -1,6 +1,15 @@
 const GameStateBuilder = require('./GameStateBuilder.js');
 const { MockUser, MockSocket } = require('./Mocks');
-const QueueHandler = require('../../server/gamenode/QueueHandler').QueueHandler;
+const { QueueHandler } = require('../../server/gamenode/QueueHandler');
+const { CardType } = require('../../server/game/core/Constants');
+const { InkColor } = require('../../server/game/core/Constants');
+const { Rarity } = require('../../server/game/core/Constants');
+const { QueuedPlayerState } = require('../../server/gamenode/QueueHandler');
+const { LorcanaGameFormat } = require('../../server/LorcanaGameFormat');
+const { DeckValidator } = require('../../server/utils/deck/DeckValidator');
+const { Card } = require('../../server/game/core/card/Card');
+const Helpers = require('../../server/game/core/utils/Helpers');
+const { DeckValidationFailureReason } = require('../../server/utils/deck/DeckInterfaces');
 
 // this is a hack to get around the fact that our method for checking spec failures doesn't work in parallel mode
 if (!jasmine.getEnv().configuration().random) {
@@ -24,6 +33,7 @@ global.integration = function (definitions) {
          */
         const contextRef = {
             context: null,
+            internalClasses: null,
             setupTestAsync: async function (options) {
                 await this.context.setupTestAsync(options);
             }
@@ -34,22 +44,37 @@ global.integration = function (definitions) {
 
             /** @type {LorcanaTestContext} */
             const newContext = {};
+
+            /** @type {ClassesTestContext} */
+            const internalClasses = {};
+
             this.contextRef = contextRef;
             contextRef.context = newContext;
+            contextRef.internalClasses = internalClasses;
+
+            internalClasses.Rarity = Rarity;
+            internalClasses.CardType = CardType;
+            internalClasses.InkColor = InkColor;
+            internalClasses.QueuedPlayerState = QueuedPlayerState;
+            internalClasses.LorcanaGameFormat = LorcanaGameFormat;
+            internalClasses.Card = Card;
+            internalClasses.DeckValidator = DeckValidator;
+            internalClasses.deckValidationFailureReason = DeckValidationFailureReason;
+            internalClasses.deckValidator = gameStateBuilder.deckValidator;
+            internalClasses.Helpers = Helpers;
+            internalClasses.MockSocket = MockSocket;
+            internalClasses.user1 = new MockUser('id_1', 'Player1');
+            internalClasses.user2 = new MockUser('id_2', 'Player2');
+            internalClasses.user3 = new MockUser('id_3', 'Player3');
+            internalClasses.user4 = new MockUser('id_4', 'Player4');
+            internalClasses.socket1 = new MockSocket('socket1', internalClasses.user1);
+            internalClasses.socket2 = new MockSocket('socket2', internalClasses.user2);
+            internalClasses.socket3 = new MockSocket('socket3', internalClasses.user3);
+            internalClasses.socket4 = new MockSocket('socket4', internalClasses.user4);
+            internalClasses.queueHandler = new QueueHandler();
+
 
             gameStateBuilder.attachTestInfoToObj(newContext);
-            newContext.Helpers = require('../../server/game/core/utils/Helpers');
-            newContext.Card = require('../../server/game/core/card/Card').Card;
-            newContext.user1 = new MockUser('id_1', 'Player1');
-            newContext.user2 = new MockUser('id_2', 'Player2');
-            newContext.user3 = new MockUser('id_3', 'Player3');
-            newContext.user4 = new MockUser('id_4', 'Player4');
-            newContext.socket1 = new MockSocket('socket1', newContext.user1);
-            newContext.socket2 = new MockSocket('socket2', newContext.user2);
-            newContext.socket3 = new MockSocket('socket3', newContext.user3);
-            newContext.socket4 = new MockSocket('socket4', newContext.user4);
-            newContext.queueHandler = new QueueHandler();
-            newContext.MockSocket = require('./Mocks').MockSocket;
 
             /**
              *

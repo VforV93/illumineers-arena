@@ -26,6 +26,7 @@ import type { IInPlayCard } from './card/baseClasses/InPlayCard';
 import type { IGetMatchingCostAdjusterProperties, IRunCostAdjustmentProperties } from './cost/CostInterfaces';
 import { CostAdjustType, type CostAdjuster, type ICanAdjustProperties } from './cost/CostAdjuster';
 import type { IPlayZoneCardFilterProperties } from './zone/PlayZone';
+import * as EnumHelpers from './utils/EnumHelpers';
 
 export type IPlayForPlayerCardFilterProperties = Omit<IPlayZoneCardFilterProperties, 'controller'>;
 export type IPlayForPlayerSpecificTypeCardFilterProperties = Omit<IPlayForPlayerCardFilterProperties, 'type'>;
@@ -685,6 +686,16 @@ export class Player extends GameObject<IPlayerState> {
             default:
                 Contract.fail(`Unknown zone: ${zoneName}`);
         }
+    }
+
+    /**
+     * Returns an Array of all characters, locations and items matching the predicate controlled by this player
+     * @param {Function} predicate  - DrawCard => Boolean
+     */
+    public filterCardsInPlay(predicate: (card: Card) => boolean) {
+        return this.game.allCards.filter(
+            (card) => card.controller === this && EnumHelpers.isPlay(card.zoneName) && predicate(card)
+        );
     }
 
     /**

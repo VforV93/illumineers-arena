@@ -87,7 +87,7 @@ export function detectBinary(state: unknown, path = '', results = []): { path: s
 }
 
 export function setCodeToString(setCodeObj: ISetCode): string {
-    return `${setCodeObj.set}_${String(setCodeObj.number).padStart(3, '0')}`;
+    return `${setCodeObj.number}_${setCodeObj.set}`;
 }
 
 /**

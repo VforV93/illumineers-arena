@@ -10,6 +10,7 @@ const { DeckValidator } = require('../../server/utils/deck/DeckValidator');
 const { Card } = require('../../server/game/core/card/Card');
 const Helpers = require('../../server/game/core/utils/Helpers');
 const { DeckValidationFailureReason } = require('../../server/utils/deck/DeckInterfaces');
+const GameFlowWrapper = require('./GameFlowWrapper.js');
 
 // this is a hack to get around the fact that our method for checking spec failures doesn't work in parallel mode
 if (!jasmine.getEnv().configuration().random) {
@@ -42,6 +43,18 @@ global.integration = function (definitions) {
         beforeEach(function () {
             process.env.ENVIRONMENT = 'development';
 
+            var gameRouter = jasmine.createSpyObj('gameRouter', ['gameWon', 'playerLeft', 'handleError']);
+            gameRouter.handleError.and.callFake((game, error) => {
+                throw error;
+            });
+
+            const gameFlowWrapper = new GameFlowWrapper(
+                gameStateBuilder.cardDataGetter,
+                gameRouter,
+                { id: '111', username: 'player1' },
+                { id: '222', username: 'player2' }
+            );
+
             /** @type {LorcanaTestContext} */
             const newContext = {};
 
@@ -73,8 +86,8 @@ global.integration = function (definitions) {
             internalClasses.socket4 = new MockSocket('socket4', internalClasses.user4);
             internalClasses.queueHandler = new QueueHandler();
 
-
-            gameStateBuilder.attachTestInfoToObj(newContext);
+            gameStateBuilder.attachTestInfoToObj(this, gameFlowWrapper, 'player1', 'player2');
+            gameStateBuilder.attachTestInfoToObj(newContext, gameFlowWrapper, 'player1', 'player2');
 
             /**
              *

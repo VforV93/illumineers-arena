@@ -1,5 +1,6 @@
 const fs = require('fs');
 const { UnitTestCardDataGetter } = require('../../server/utils/cardData/UnitTestCardDataGetter');
+const { DeckValidator } = require('../../server/utils/deck/DeckValidator');
 const { LorcanaGameFormat } = require('../../server/LorcanaGameFormat');
 const DeckBuilder = require('./DeckBuilder.js');
 const GameFlowWrapper = require('./GameFlowWrapper.js');
@@ -21,6 +22,7 @@ class GameStateBuilder {
         for (const cardId of this.cardDataGetter.cardIds) {
             allCardsData.push(this.cardDataGetter.getCardSync(cardId));
         }
+        this.deckValidator = new DeckValidator(allCardsData, this.cardDataGetter.setCodeMap);
     }
 
 

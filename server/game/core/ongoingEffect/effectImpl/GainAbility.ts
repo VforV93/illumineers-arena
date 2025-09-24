@@ -3,6 +3,7 @@ import type { InPlayCard } from '../../card/baseClasses/InPlayCard';
 import type { Card } from '../../card/Card';
 import type { FormatMessage } from '../../chat/GameChat';
 import { AbilityType } from '../../Constants';
+import type Game from '../../Game';
 import * as Contract from '../../utils/Contract';
 import { OngoingEffectValueWrapper } from './OngoingEffectValueWrapper';
 
@@ -38,7 +39,7 @@ export class GainAbility extends OngoingEffectValueWrapper<IAbilityPropsWithType
         return undefined;
     }
 
-    public constructor(gainedAbilityProps: IAbilityPropsWithType) {
+    public constructor(game: Game, gainedAbilityProps: IAbilityPropsWithType) {
         const abilityDescription = GainAbility.abilityDescription(gainedAbilityProps);
         let effectDescription: FormatMessage | undefined;
         if (abilityDescription) {
@@ -48,7 +49,7 @@ export class GainAbility extends OngoingEffectValueWrapper<IAbilityPropsWithType
             };
         }
 
-        super(Object.assign(gainedAbilityProps, { printedAbility: false }), effectDescription);
+        super(game, Object.assign(gainedAbilityProps, { printedAbility: false }), effectDescription);
 
         this.abilityType = gainedAbilityProps.type;
     }

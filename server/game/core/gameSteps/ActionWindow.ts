@@ -62,16 +62,16 @@ export class ActionWindow extends UiPrompt {
             return false;
         }
 
-        if (legalActions.length === 1) {
-            const action = legalActions[0];
-            const requiresConfirmation = action.isActionAbility() && action.requiresConfirmation;
-            const context = action.createContext(player);
-            const targetPrompts = action.targetResolvers.some((targetResolver) => targetResolver.getChoosingPlayer(context) === player);
-            if (!requiresConfirmation || action.getCosts(context).some((cost) => cost.promptsPlayer) || targetPrompts) {
-                this.resolveAbility(context);
-                return true;
-            }
-        }
+        // if (legalActions.length === 1) {
+        //     const action = legalActions[0];
+        //     const requiresConfirmation = action.isActionAbility() && action.requiresConfirmation;
+        //     const context = action.createContext(player);
+        //     const targetPrompts = action.targetResolvers.some((targetResolver) => targetResolver.getChoosingPlayer(context) === player);
+        //     if (!requiresConfirmation || action.getCosts(context).some((cost) => cost.promptsPlayer) || targetPrompts) {
+        //         this.resolveAbility(context);
+        //         return true;
+        //     }
+        // }
         this.game.promptWithHandlerMenu(player, {
             activePromptTitle: (EnumHelpers.isPlay(card.zoneName) ? 'Choose an ability:' : 'Play ' + card.title + ':'),
             source: card,

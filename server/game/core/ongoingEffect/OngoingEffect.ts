@@ -53,12 +53,10 @@ export abstract class OngoingEffect<TTarget extends GameObject = GameObject, TSt
     public ongoingEffect: IOngoingEffectProps<TTarget>;
     public context: AbilityContext;
 
+    public accessor targets: readonly TTarget[] = [];
+
     public get type() {
         return this.impl.type;
-    }
-
-    public get targets() {
-        return this.state.targets.map((x) => this.game.getFromRef(x));
     }
 
     public constructor(game: Game, source: Card, properties: IOngoingEffectProps<TTarget>, effectImpl: OngoingEffectImpl<any>) {
@@ -108,9 +106,10 @@ export abstract class OngoingEffect<TTarget extends GameObject = GameObject, TSt
         return [];
     }
 
-    public addTarget(target) {
-        this.targets.push(target);
-        this.impl.apply(target);
+    public addTarget(target: TTarget) {
+        this.targets = [...this.targets, target];
+        // eslint-disable-next-line prefer-spread
+        this.impl.apply(this, target);
     }
 
     public removeTarget(target) {
@@ -118,8 +117,8 @@ export abstract class OngoingEffect<TTarget extends GameObject = GameObject, TSt
     }
 
     public removeTargets(targets: TTarget[]) {
-        targets.forEach((target) => this.impl.unapply(target));
-        this.state.targets = this.targets.filter((target) => !targets.includes(target)).map((x) => x.getRef());
+        targets.forEach((target) => this.impl.unapply(this, target));
+        this.targets = this.targets.filter((target) => !targets.includes(target));
     }
 
     public hasTarget(target: TTarget) {
@@ -127,7 +126,7 @@ export abstract class OngoingEffect<TTarget extends GameObject = GameObject, TSt
     }
 
     public cancel() {
-        this.targets.forEach((target) => this.impl.unapply(target));
+        this.targets.forEach((target) => this.impl.unapply(this, target));
         this.state.targets = [];
     }
 
@@ -195,4 +194,8 @@ export abstract class OngoingEffect<TTarget extends GameObject = GameObject, TSt
             effect: this.impl.getDebugInfo()
         };
     }
+
+    // public override afterSetAllState(oldState: TState) { not in GameObjectBase
+    //     this.refreshContext();
+    // }
 }

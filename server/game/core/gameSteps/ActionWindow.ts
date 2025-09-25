@@ -1,5 +1,5 @@
 import { UiPrompt } from './prompts/UiPrompt.js';
-import { EventName, EffectName } from '../Constants.js';
+import { EventName, KeywordName } from '../Constants.js';
 import * as EnumHelpers from '../utils/EnumHelpers.js';
 import * as Contract from '../utils/Contract.js';
 import type Game from '../Game.js';
@@ -144,16 +144,16 @@ export class ActionWindow extends UiPrompt {
     }
 
     public override activePromptInternal(player: Player): IPlayerPromptStateProperties {
-        const { mustTakeCardAction, overrideActionPromptTitle } = this.getSelectableCards();
+        const { recklessCardAction, overrideActionPromptTitle } = this.getSelectableCards();
 
         const buttons: IButton[] = [
-            { text: 'Pass', arg: 'pass', disabled: mustTakeCardAction },
+            { text: 'Pass', arg: 'pass', disabled: recklessCardAction },
         ];
         if (this.activePlayer.numInkableCards > 0) {
-            buttons.push({ text: 'Ink', arg: 'ink', disabled: mustTakeCardAction });
+            buttons.push({ text: 'Ink', arg: 'ink' });
         }
         if (this.game.manualMode) {
-            buttons.unshift({ text: 'Manual Action', arg: 'manual', disabled: mustTakeCardAction });
+            buttons.unshift({ text: 'Manual Action', arg: 'manual', disabled: recklessCardAction });
         }
         return {
             menuTitle: overrideActionPromptTitle ?? 'Choose an action',
@@ -268,25 +268,23 @@ export class ActionWindow extends UiPrompt {
             this.activePlayer.opponent.discardZone.cards,
             this.activePlayer.inkwellZone.cards,
             this.activePlayer.handZone.cards,
-            // this.activePlayer.baseZone.cards
         );
 
         let overrideActionPromptTitle: string | undefined;
-        let mustTakeCardAction = false;
+        let recklessCardAction = false;
         const cardsWithLegalActions: Card[] = [];
         for (const card of allPossibleCards) {
             const legalActions = this.getCardLegalActions(card, this.activePlayer);
-            if (card.hasOngoingEffect(EffectName.MustAttack) && legalActions.some((action) => action.isAttackAction())) {
-                mustTakeCardAction = true;
-                overrideActionPromptTitle = `You must attack with ${card.title} because of ${card.getOngoingEffectSources(EffectName.MustAttack)[0].title}`;
-                cardsWithLegalActions.splice(0, cardsWithLegalActions.length, card);
-                break;
-            } else if (legalActions.length > 0) {
+            if (card.hasSomeKeyword(KeywordName.Reckless) && legalActions.some((action) => action.isAttackAction())) {
+                recklessCardAction = true;
+            }
+
+            if (legalActions.length > 0) {
                 cardsWithLegalActions.push(card);
             }
         }
 
-        return { cardsWithLegalActions, mustTakeCardAction, overrideActionPromptTitle };
+        return { cardsWithLegalActions, recklessCardAction: recklessCardAction, overrideActionPromptTitle };
     }
 
     // IMPORTANT: the below code is referenced in the debugging guide (docs/debugging-guide.md). If you make changes here, make sure to update that document as well.

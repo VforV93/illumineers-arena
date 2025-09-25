@@ -1,7 +1,7 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import { PlayerAction } from '../core/ability/PlayerAction';
 import type { Card } from '../core/card/Card';
-import { AbilityRestriction, EffectName, EventName, GainLoreType, PhaseName } from '../core/Constants';
+import { AbilityRestriction, EffectName, EventName, GainLoreType, KeywordName, PhaseName } from '../core/Constants';
 import type { CostAdjuster } from '../core/cost/CostAdjuster';
 import type { ICost } from '../core/cost/ICost';
 import { TriggerHandlingMode } from '../core/event/EventWindow';
@@ -13,6 +13,9 @@ import * as Helpers from '../core/utils/Helpers';
 import type { IActionTargetResolver } from '../TargetInterfaces';
 import { exhaustSelf } from '../costs/CostLibrary';
 import * as EnumHelpers from '../core/utils/EnumHelpers';
+import AbilityHelper from '../AbilityHelper';
+import { SelectCardSystem } from '../gameSystems/SelectCardSystem';
+import { forThisTurnCardEffect } from '../gameSystems/GameSystemLibrary';
 
 export interface IQuestActionProperties {
     title?: string;
@@ -61,12 +64,36 @@ export class QuestAction extends PlayerAction {
             loreAmount: context.source.getQuestValue()
         };
 
-        const events = [
+        // First event window: GainLoreSystem and generateOnQuestEvent
+        const questEvents = [
             new GainLoreSystem(props).generateEvent(context),
             this.generateOnQuestEvent(context)
         ];
 
-        context.game.openEventWindow(events);
+        context.game.openEventWindow(questEvents);
+
+        if (context.source.hasSomeKeyword(KeywordName.Support)) {
+            // Second event window: Support effect with target selection
+            const supportEffectSystem = new SelectCardSystem({
+                optional: true,
+                activePromptTitle: `${context.source.title} - Choose a character to Support`,
+                cardCondition: (card, _context) => card.isCharacter() && card !== context.source,
+                immediateEffect: forThisTurnCardEffect({
+                    effect: AbilityHelper.ongoingEffects.modifyStats({
+                        strength: context.source.getStrength(),
+                        willpower: 0,
+                        lore: 0,
+                        moveCost: 0
+                    }),
+                })
+            });
+
+            context.game.queueSimpleStep(() => {
+                const supportEvents = [];
+                supportEffectSystem.queueGenerateEventGameSteps(supportEvents, context);
+                context.game.queueSimpleStep(() => context.game.openEventWindow(supportEvents), 'open event window for quest support effect');
+            }, 'set up quest support effect selection');
+        }
     }
 
     protected generateOnQuestEvent(context: QuestContext, additionalProps: any = {}) {
@@ -96,7 +123,8 @@ export class QuestAction extends PlayerAction {
         }
         if (
             context.player.hasRestriction(AbilityRestriction.Quest, context) ||
-            context.source.hasRestriction(AbilityRestriction.Quest, context)
+            context.source.hasRestriction(AbilityRestriction.Quest, context) ||
+            context.source.hasSomeKeyword(KeywordName.Reckless)
         ) {
             return 'restriction';
         }

@@ -1,6 +1,7 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import type { CardTypeFilter } from '../core/Constants';
 import {
+    AbilityRestriction,
     CardType,
     Duration,
     EffectName,
@@ -19,8 +20,9 @@ import * as Contract from '../core/utils/Contract';
 import * as Helpers from '../core/utils/Helpers';
 import type { IAttackableCard } from '../core/card/CardInterfaces';
 import type { IOngoingCardEffectGenerator } from '../Interfaces';
-import type { MustAttackProperties } from '../core/ongoingEffect/effectImpl/MustAttackProperties';
 import type { ICharacterCard } from '../core/card/propertyMixins/CharacterProperties';
+import type { OngoingCardEffect } from '../core/ongoingEffect/OngoingCardEffect';
+import type { OngoingPlayerEffect } from '../core/ongoingEffect/OngoingPlayerEffect';
 
 export interface IAttackLastingEffectProperties<TContext extends AbilityContext = AbilityContext> {
     condition?: (attack: Attack, context: TContext) => boolean;
@@ -117,6 +119,10 @@ export class AttackStepsSystem<TContext extends AbilityContext = AbilityContext>
 
     /** This method is checking whether cards are a valid target for an attack. */
     public override canAffectInternal(targetCard: Card, context: TContext, additionalProperties: Partial<IAttackProperties<TContext>> = {}): boolean {
+        if (!targetCard.isCharacter() && !targetCard.isLocation()) {
+            return false;
+        }
+
         const properties = this.generatePropertiesFromContext(context, additionalProperties);
         Contract.assertNotNullLike(properties.attacker);
         Contract.assertTrue(properties.attacker.isCharacter());
@@ -138,12 +144,19 @@ export class AttackStepsSystem<TContext extends AbilityContext = AbilityContext>
         // ) {
         //     return false; // cannot attack cards with a BeAttacked restriction
         // }
+        if (targetCard.hasRestriction(AbilityRestriction.BeAttacked, context) || properties.attacker.effectsPreventAttack(targetCard)) {
+            return false; // cannot attack cards with a BeAttacked restriction
+        }
 
         const attackerZone = properties.attacker.zoneName; // properties.attacker.zoneName === ZoneName.GroundArena ? ZoneName.GroundArena : ZoneName.SpaceArena;
-        const canAttackReadyCharacters = properties.attacker.hasOngoingEffect(EffectName.CanAttackReadyCharacters);
+        const attackerEvasive = properties.attacker.hasSomeKeyword(KeywordName.Evasive);
+        const targetEvasive = targetCard.hasSomeKeyword(KeywordName.Evasive);
         const targetIsCharacter = targetCard.isCharacter();
+        const canAttackReadyCharacters = properties.attacker.hasOngoingEffect(EffectName.CanAttackReadyCharacters) || (targetCard.isCharacter() && this.attackerGainsEffect(targetCard, context, EffectName.CanAttackReadyCharacters, additionalProperties));
         const targetExertedCharacter = targetIsCharacter && targetCard.exerted;
-        const targetControllerHasBodyguard = targetCard.controller.hasSomePlayCharacter({ keyword: KeywordName.Bodyguard });
+        const targetControllerHasBodyguard = targetCard.controller.hasSomePlayCharacter({ keyword: KeywordName.Bodyguard,
+            condition: (card) => card.isCharacter() && !card.hasRestriction(AbilityRestriction.BeAttacked, context) && card.hasSomeKeyword(KeywordName.Bodyguard) &&
+              (attackerEvasive || attackerEvasive === card.hasSomeKeyword(KeywordName.Evasive)) && (card.exerted || canAttackReadyCharacters) });
         const targetBodyguard = targetCard.hasSomeKeyword(KeywordName.Bodyguard);
 
         // const canTargetGround = attackerZone === ZoneName.GroundArena || context.source.hasOngoingEffect(EffectName.CanAttackGroundArenaFromSpaceArena) || this.attackerGainsEffect(targetCard, context, EffectName.CanAttackGroundArenaFromSpaceArena, additionalProperties);
@@ -151,16 +164,15 @@ export class AttackStepsSystem<TContext extends AbilityContext = AbilityContext>
         if (
             !(EnumHelpers.isAttackableZone(targetCard.zoneName) && EnumHelpers.isPlay(attackerZone))
         ) {
-            return false; // can only attack same from same zone(in Play)
+            return false; // can only challange card in Play
         }
 
         // target Controller has an exerted bodyguard character in play, target must be a bodyguard
-        if (targetExertedCharacter && targetControllerHasBodyguard && !targetBodyguard) {
+        if (!(targetIsCharacter && (targetExertedCharacter || canAttackReadyCharacters) && targetControllerHasBodyguard === targetBodyguard) && !targetCard.isLocation()) {
             return false;
         }
 
-        // target Controller has a bodyguard character in play and attacker can attack ready characters, target must be a bodyguard
-        if (targetIsCharacter && canAttackReadyCharacters && targetControllerHasBodyguard && !targetBodyguard) {
+        if (targetEvasive && targetEvasive !== attackerEvasive && !targetCard.isLocation()) {
             return false;
         }
 
@@ -174,14 +186,14 @@ export class AttackStepsSystem<TContext extends AbilityContext = AbilityContext>
             return false;
         }
 
-        // If the target can be attack and the attacker has a "must attack" effect, ensure that the target meets the "must attack" condition
-        if (properties.attacker.hasOngoingEffect(EffectName.MustAttack)) {
-            const mustAttackProperties = properties.attacker.getOngoingEffectValues<MustAttackProperties>(EffectName.MustAttack)[0];
-            const targetUnitIfAble = mustAttackProperties.targetUnitIfAble ?? false;
-            if (!targetCard.isCharacter() && targetUnitIfAble && targetControllerHasBodyguard) {
-                return false;
-            }
-        }
+        // // If the target can be attack and the attacker has a "must attack" effect, ensure that the target meets the "must attack" condition
+        // if (properties.attacker.hasOngoingEffect(EffectName.MustAttack)) {
+        //     const mustAttackProperties = properties.attacker.getOngoingEffectValues<MustAttackProperties>(EffectName.MustAttack)[0];
+        //     const targetUnitIfAble = mustAttackProperties.targetUnitIfAble ?? false;
+        //     if (!targetCard.isCharacter() && targetUnitIfAble && targetControllerHasBodyguard) {
+        //         return false;
+        //     }
+        // }
 
         // If not Saboteur, do a Sentinel check
         // const attackerHasSaboteur =
@@ -324,41 +336,41 @@ export class AttackStepsSystem<TContext extends AbilityContext = AbilityContext>
     //     });
     // }
 
-    // private attackerGainsEffect(attackTarget: IAttackableCard, context: TContext, effect: EffectName, additionalProperties?: Partial<IAttackProperties<TContext>>) {
-    //     return this.attackerGains(attackTarget, context, additionalProperties, (e) => e.impl.type === effect);
-    // }
+    private attackerGainsEffect(attackTarget: IAttackableCard, context: TContext, effect: EffectName, additionalProperties?: Partial<IAttackProperties<TContext>>) {
+        return this.attackerGains(attackTarget, context, additionalProperties, (e) => e.impl.type === effect);
+    }
 
     /** Checks if there are any lasting effects that would give the attacker Saboteur, for the purposes of targeting */
-    // private attackerGains(attackTarget: IAttackableCard, context: TContext, additionalProperties?: Partial<IAttackProperties<TContext>>, predicate: (effect: OngoingCardEffect | OngoingPlayerEffect) => boolean = () => false): boolean {
-    //     const properties = this.generatePropertiesFromContext(context, additionalProperties);
+    private attackerGains(attackTarget: IAttackableCard, context: TContext, additionalProperties?: Partial<IAttackProperties<TContext>>, predicate: (effect: OngoingCardEffect | OngoingPlayerEffect) => boolean = () => false): boolean {
+        const properties = this.generatePropertiesFromContext(context, additionalProperties);
 
-    //     const attackerLastingEffects = Helpers.asArray(properties.attackerLastingEffects);
-    //     if (attackerLastingEffects.length === 0) {
-    //         return false;
-    //     }
+        const attackerLastingEffects = Helpers.asArray(properties.attackerLastingEffects);
+        if (attackerLastingEffects.length === 0) {
+            return false;
+        }
 
-    //     // construct a hypothetical attack in case it's required for evaluating a condition on the lasting effect
-    //     const attack = new Attack(
-    //         context.game,
-    //         properties.attacker as IUnitCard,
-    //         [attackTarget],
-    //         properties.isAmbush,
-    //         properties.attackerCombatDamageOverride
-    //     );
+        // construct a hypothetical attack in case it's required for evaluating a condition on the lasting effect
+        const attack = new Attack(
+            context.game,
+            properties.attacker as ICharacterCard,
+            [attackTarget],
+            properties.isRush,
+            properties.attackerCombatDamageOverride
+        );
 
-    //     for (const attackerLastingEffect of attackerLastingEffects) {
-    //         const effectSystem = this.buildCardLastingEffectSystem(attackerLastingEffect, context, attack, attackTarget);
-    //         const applicableEffects = effectSystem.getApplicableEffects(properties.attacker, context);
+        for (const attackerLastingEffect of attackerLastingEffects) {
+            const effectSystem = this.buildCardLastingEffectSystem(attackerLastingEffect, context, attack, attackTarget);
+            const applicableEffects = effectSystem.getApplicableEffects(properties.attacker, context);
 
-    //         for (const effect of applicableEffects) {
-    //             if (predicate(effect)) {
-    //                 return true;
-    //             }
-    //         }
-    //     }
+            for (const effect of applicableEffects) {
+                if (predicate(effect)) {
+                    return true;
+                }
+            }
+        }
 
-    //     return false;
-    // }
+        return false;
+    }
 
     private buildCardLastingEffectSystem(lastingEffect: IAttackLastingEffectPropertiesOrFactory<TContext>, context: TContext, attack: Attack, target: Card) {
         const lastingEffectProperties = typeof lastingEffect === 'function' ? lastingEffect(context, attack) : lastingEffect;

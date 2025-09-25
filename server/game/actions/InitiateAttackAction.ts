@@ -1,6 +1,6 @@
 import type { AbilityContext } from '../core/ability/AbilityContext.js';
 import { PlayerAction } from '../core/ability/PlayerAction.js';
-import { AbilityRestriction, TargetMode, WildcardZoneName } from '../core/Constants.js';
+import { AbilityRestriction, KeywordName, TargetMode, WildcardZoneName } from '../core/Constants.js';
 import * as EnumHelpers from '../core/utils/EnumHelpers.js';
 import { exhaustSelf } from '../costs/CostLibrary.js';
 import type { Card } from '../core/card/Card';
@@ -57,7 +57,7 @@ export class InitiateAttackAction extends PlayerAction {
         if (!this.targetResolvers[0].hasLegalTarget(context)) {
             return 'target';
         }
-        if (context.source.isCharacter() && context.source.hasFreshInk() && context.source.isFreshInk) {
+        if (context.source.isCharacter() && context.source.hasFreshInk() && context.source.isFreshInk && !context.source.hasSomeKeyword(KeywordName.Rush)) {
             return 'freshInk';
         }
 

@@ -121,7 +121,8 @@ export enum EffectName {
 
     // "cannot" effects
     CannotApplyLastingEffects = 'cannotApplyLastingEffects',
-    CannotAttackBase = 'cannotAttackBase',
+    CannotAttackBase = 'cannotAttackBase', // TODO remove this?
+    CannotAttackLocation = 'cannotAttackLocation',
     CannotAttack = 'cannotAttack',
 
     // Added for Lorcana, nothing above was removed!!!

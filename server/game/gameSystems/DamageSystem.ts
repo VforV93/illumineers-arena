@@ -1,6 +1,6 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import type { Card } from '../core/card/Card';
-import { AbilityRestriction, CardType, DamageType, EventName, GameStateChangeRequired } from '../core/Constants';
+import { AbilityRestriction, CardType, DamageType, EventName, GameStateChangeRequired, KeywordName } from '../core/Constants';
 import * as EnumHelpers from '../core/utils/EnumHelpers';
 import * as Helpers from '../core/utils/Helpers';
 import { CardTargetSystem, type ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
@@ -103,7 +103,7 @@ export class DamageSystem<TContext extends AbilityContext = AbilityContext, TPro
 
     private getDamageAmountFromEvent(event: any): number {
         if (event.amount != null) {
-            return event.amount;
+            return event.amount - (event.resistAmount || 0);
         }
 
         Contract.assertHasProperty(event, 'sourceEventForExcessDamage', 'Damage event does not have damage amount or source event to get excess damage amount from');
@@ -218,9 +218,10 @@ export class DamageSystem<TContext extends AbilityContext = AbilityContext, TPro
             isOverwhelmDamage: false,
             event
         };
-
+        const resistAmount = card.isCharacter() ? card.getNumericKeywordTotal(KeywordName.Resist) : 0;
         event.damageSource = attackDamageSource;
         event.amount = properties.amount;
+        event.resistAmount = resistAmount;
     }
 
     // private addOverwhelmDamagePropertiesToEvent(event: any, card: Card, context: TContext, properties: IOverwhelmDamageProperties): void {
@@ -278,6 +279,7 @@ export class DamageSystem<TContext extends AbilityContext = AbilityContext, TPro
 
         Contract.assertNotNullLike(properties.amount);
         event.amount = typeof properties.amount === 'function' ? (properties.amount as (Event) => number)(card) : properties.amount;
+        event.resistAmount = card.isCharacter() ? card.getNumericKeywordTotal(KeywordName.Resist) : 0;
     }
 
     protected override updateEvent(event, card: Card, context: TContext, additionalProperties): void {

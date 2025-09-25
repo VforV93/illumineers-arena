@@ -100,7 +100,7 @@ export class Attack {
     public getTargetCombatDamage(_context: AbilityContext): number | null {
         // If we ever need to override the combat damage for the defender, we can follow the same pattern as attackerCombatDamageOverride
         return this.targets.reduce(
-            (total, target) => total + this.getCharacterStrength(target), 0
+            (total, target) => total + (target.isCharacter() ? this.getCharacterStrength(target) : 0), 0
         );
     }
 

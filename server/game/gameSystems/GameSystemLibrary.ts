@@ -9,6 +9,10 @@ import type { IPutIntoPlayProperties } from './PutIntoPlaySystem';
 import { PutIntoPlaySystem } from './PutIntoPlaySystem';
 import type { IReadySystemProperties } from './ReadySystem';
 import { ReadySystem } from './ReadySystem';
+import type { ICardRoundLastingEffectProperties } from './CardTurnLastEffectSystem';
+import { CardTurnLastingEffectSystem } from './CardTurnLastEffectSystem';
+import type { ISelectCardProperties } from './SelectCardSystem';
+import { SelectCardSystem } from './SelectCardSystem';
 
 
 type PropsFactory<Props, TContext extends AbilityContext = AbilityContext> = Props | ((context: TContext) => Props);
@@ -41,5 +45,13 @@ export function moveToLocation<TContext extends AbilityContext = AbilityContext>
 // }
 export function ready<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IReadySystemProperties, TContext> = {}) {
     return new ReadySystem<TContext>(propertyFactory);
+}
+
+export function selectCard<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<ISelectCardProperties<TContext>, TContext>) {
+    return new SelectCardSystem<TContext>(propertyFactory);
+}
+
+export function forThisTurnCardEffect<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<ICardRoundLastingEffectProperties, TContext>) {
+    return new CardTurnLastingEffectSystem<TContext>(propertyFactory);
 }
 

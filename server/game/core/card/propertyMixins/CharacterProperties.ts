@@ -931,12 +931,18 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             this.expiredLastingEffectChangedRemainingHp = false;
         }
 
-        private getModifiedStatValue(statType: StatType, floor = true, excludeModifiers: string[] = []) {
+        private getAdditionalStatValue(statType: StatType, floor = true, excludeModifiers: string[] = []) {
             const wrappedModifiers = this.getStatModifiers(excludeModifiers);
+            return wrappedModifiers.reduce((total, wrappedModifier) => total + wrappedModifier.modifier[statType], 0);
+        }
 
+        private getOriginalStatValue(statType: StatType, excludeModifiers: string[] = []) {
             const baseStatValue = StatsModifierWrapper.fromPrintedValues(this);
+            return baseStatValue.modifier[statType];
+        }
 
-            const stat = wrappedModifiers.reduce((total, wrappedModifier) => total + wrappedModifier.modifier[statType], baseStatValue.modifier[statType]);
+        private getModifiedStatValue(statType: StatType, floor = true, excludeModifiers: string[] = []) {
+            const stat = this.getAdditionalStatValue(statType, floor, excludeModifiers) + this.getOriginalStatValue(statType, excludeModifiers);
 
             return floor ? Math.max(0, stat) : stat;
         }
@@ -1152,9 +1158,14 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
                 return {
                     ...super.getSummary(activePlayer),
-                    power: this.getStrength(),
-                    hp: this.getWillpower(),
+                    strength: this.getOriginalStatValue(StatType.Strength),  // this.getStrength(),
+                    willpower: this.getOriginalStatValue(StatType.Willpower),  // this.getWillpower(),
+                    additionalStrength: this.getAdditionalStatValue(StatType.Strength),
                     freshInk: this.state.freshInk,
+                    keywords: this.keywords.map((keyword) => ({
+                        name: keyword.name,
+                        ...(keyword.hasNumericValue() && { number: keyword.value })
+                    })),
                     // sentinel: hasSentinel,
                     // hidden: isHidden,
                     shiftedCharacterIds: this.shiftedCharacterCards?.map((card) => card.uuid) || undefined,

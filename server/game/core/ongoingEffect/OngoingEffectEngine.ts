@@ -202,7 +202,6 @@ export class OngoingEffectEngine {
 
     private onRoundEnded() {
         this.effectsChangedSinceLastCheck = this.unapplyAndRemove((effect) => effect.duration === Duration.UntilEndOfRound);
-        // this.effectsChangedSinceLastCheck = this.unapplyAndRemove((effect) => effect.duration === Duration.UntilEndOfTurn);
     }
 
     private registerCustomDurationEvents(effect: OngoingEffect<any>) {

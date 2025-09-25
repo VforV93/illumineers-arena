@@ -31,12 +31,20 @@ export class OngoingEffectSource<T extends IOngoingEffectSourceState = IOngoingE
     }
 
 
+    // /**
+    //  * Applies an effect which lasts until the end of the Turn.  TODO still not used, should replace untilEndOfRound
+    //  */
+    // public untilEndOfTurn(propertyFactory: () => IOngoingEffectFactory<this>) {
+    //     const properties = propertyFactory();
+    //     this.addEffectToEngine(Object.assign({ duration: Duration.UntilEndOfTurn, zoneFilter: WildcardZoneName.Any }, properties));
+    // }
+
     /**
-     * Applies an effect which lasts until the end of the Turn.
+     * Applies an effect which lasts until the end of the round.
      */
-    public untilEndOfTurn(propertyFactory: () => IOngoingEffectFactory<this>) {
+    public untilEndOfRound(propertyFactory: () => IOngoingEffectFactory<this>) {
         const properties = propertyFactory();
-        this.addEffectToEngine(Object.assign({ duration: Duration.UntilEndOfTurn, zoneFilter: WildcardZoneName.Any }, properties));
+        this.addEffectToEngine(Object.assign({ duration: Duration.UntilEndOfRound, zoneFilter: WildcardZoneName.Any }, properties));
     }
 
     /**

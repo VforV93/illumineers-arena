@@ -1,5 +1,5 @@
 import type { CardType, MoveZoneDestination, Play } from '../../Constants';
-import { AbilityRestriction, AbilityType, EffectName, EventName, StandardTriggeredAbilityType, StatType, WildcardRelativePlayer, ZoneName, type KeywordName } from '../../Constants';
+import { AbilityRestriction, AbilityType, EffectName, EventName, KeywordName, StandardTriggeredAbilityType, StatType, WildcardRelativePlayer, ZoneName } from '../../Constants';
 import type { GameEvent } from '../../event/GameEvent';
 import type Game from '../../Game';
 import type { GameObjectRef } from '../../GameObjectBase';
@@ -343,16 +343,17 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
         // ***************************************** MISC HELPERS *****************************************
         /**
-         * Check if there are any effect restrictions preventing this unit from attacking the passed target.
+         * Check if there are any effect restrictions preventing this character from challenging the passed target.
          * Returns true if so.
          */
         public effectsPreventAttack(target: Card) {
             if (this.hasRestriction(AbilityRestriction.Attack)) {
                 return true;
             }
-            // if (this.hasOngoingEffect(EffectName.CannotAttackBase) && target.isBase()) {  Maybe useful for Lorcana
-            //     return true;
-            // }
+
+            if (this.hasOngoingEffect(EffectName.CannotAttackLocation) && target.isLocation()) {
+                return true;
+            }
 
             if (this.hasOngoingEffect(EffectName.CannotAttack)) {
                 return true;
@@ -952,22 +953,13 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             const modifierEffects: OngoingCardEffect[] = rawEffects.filter((effect) => effect.type === EffectName.ModifyStats);
             const wrappedStatsModifiers = modifierEffects.map((modifierEffect) => StatsModifierWrapper.fromEffect(modifierEffect, this));
 
-            // TODO: ENABLE THIS FOR CHALLENGER!!!  and check ability coming from location if inside/outside
-            // if (!this.isShifted()) {
-            //     // add stat bonuses from attached upgrades
-            //     this.upgrades.forEach((upgrade) => wrappedStatsModifiers.push(StatsModifierWrapper.fromPrintedValues(upgrade)));
-
-            //     if (this.hasSomeKeyword(KeywordName.Grit)) {
-            //         const gritModifier = { power: this.damage, hp: 0 };
-            //         wrappedStatsModifiers.push(new StatsModifierWrapper(gritModifier, 'Grit', false, this.type));
-            //     }
-
-            //     const raidAmount = this.getNumericKeywordTotal(KeywordName.Raid);
-            //     if (this.isAttacking() && raidAmount > 0) {
-            //         const raidModifier = { power: raidAmount, hp: 0 };
-            //         wrappedStatsModifiers.push(new StatsModifierWrapper(raidModifier, 'Raid', false, this.type));
-            //     }
-            // }
+            if (!this.isShifted()) {
+                const challengerAmount = this.getNumericKeywordTotal(KeywordName.Challenger);
+                if (this.isAttacking() && challengerAmount > 0) {
+                    const challengerModifier = { strength: challengerAmount, willpower: 0, lore: 0, moveCost: 0 };
+                    wrappedStatsModifiers.push(new StatsModifierWrapper(challengerModifier, 'Challenger', false, this.type));
+                }
+            }
 
             return wrappedStatsModifiers;
         }

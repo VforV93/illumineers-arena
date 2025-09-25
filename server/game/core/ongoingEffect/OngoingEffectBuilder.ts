@@ -2,12 +2,12 @@ import type { IOngoingCardEffectGenerator, IOngoingCardEffectProps } from '../..
 import type { Card } from '../card/Card';
 import type { EffectName } from '../Constants';
 import type Game from '../Game';
+import type { CalculateOngoingEffect } from './effectImpl/DynamicOngoingEffectImpl';
+import DynamicOngoingEffectImpl from './effectImpl/DynamicOngoingEffectImpl';
 import type { OngoingEffectValueWrapper } from './effectImpl/OngoingEffectValueWrapper';
 import StaticOngoingEffectImpl from './effectImpl/StaticOngoingEffectImpl';
 import { OngoingCardEffect } from './OngoingCardEffect';
 import { is } from '../utils/TypeHelpers';
-import type { CalculateOngoingEffect } from './effectImpl/DynamicOngoingEffectImpl';
-import DynamicOngoingEffectImpl from './effectImpl/DynamicOngoingEffectImpl';
 
 
 export const OngoingEffectBuilder = {

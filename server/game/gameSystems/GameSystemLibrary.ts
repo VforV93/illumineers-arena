@@ -13,7 +13,7 @@ import type { ICardRoundLastingEffectProperties } from './CardTurnLastEffectSyst
 import { CardTurnLastingEffectSystem } from './CardTurnLastEffectSystem';
 import type { ISelectCardProperties } from './SelectCardSystem';
 import { SelectCardSystem } from './SelectCardSystem';
-import type { GameSystem } from '../core/gameSystem/GameSystem';
+import { GameSystem } from '../core/gameSystem/GameSystem';
 import type { ISimultaneousSystemProperties } from './SimultaneousSystem';
 import { SimultaneousSystem } from './SimultaneousSystem';
 import type { ISequentialSystemProperties } from './SequentialSystem';
@@ -23,6 +23,23 @@ import { DrawSystem } from './DrawSystem';
 import type { IPlayModalCardProperties } from './ChooseModalEffectsSystem';
 import { ChooseModalEffectsSystem } from './ChooseModalEffectsSystem';
 import { GainLoreSystem, type IGainLoreProperties } from './GainLoreSystem';
+import type { IExertSystemProperties } from './ExertSystem';
+import { ExertSystem } from './ExertSystem';
+import type { IDiscardEntireHandSystemProperties } from './DiscardEntireHandSystem';
+import { DiscardEntireHandSystem } from './DiscardEntireHandSystem';
+import type { IDiscardCardsFromHandProperties } from './DiscardCardsFromHandSystem';
+import { DiscardCardsFromHandSystem } from './DiscardCardsFromHandSystem';
+import { DamageType, RelativePlayer, ZoneName } from '../core/Constants';
+import type { IAbilityDamageProperties, IDamageProperties } from './DamageSystem';
+import { DamageSystem } from './DamageSystem';
+import type { IOptionalSystemProperties } from './OptionalSystem';
+import { OptionalSystem } from './OptionalSystem';
+import type { IMoveCardProperties } from './MoveCardSystem';
+import { MoveCardSystem } from './MoveCardSystem';
+import type { IDefeatCardProperties } from './DefeatCardSystem';
+import { DefeatCardSystem } from './DefeatCardSystem';
+import type { IPlayerLastingEffectProperties } from './PlayerLastingEffectSystem';
+import { PlayerLastingEffectSystem } from './PlayerLastingEffectSystem';
 
 
 type PropsFactory<Props, TContext extends AbilityContext = AbilityContext> = Props | ((context: TContext) => Props);
@@ -69,6 +86,10 @@ export function selectCard<TContext extends AbilityContext = AbilityContext>(pro
     return new SelectCardSystem<TContext>(propertyFactory);
 }
 
+export function playerLastingEffect<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IPlayerLastingEffectProperties>) {
+    return new PlayerLastingEffectSystem<TContext>(propertyFactory);
+}
+
 export function simultaneous<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<ISimultaneousSystemProperties<TContext> | GameSystem<TContext>[], TContext>) {
     const makeProps = (props: ISimultaneousSystemProperties<TContext> | GameSystem<TContext>[]) => (!Array.isArray(props) ? props : { gameSystems: props });
     return new SimultaneousSystem<TContext>(typeof propertyFactory !== 'function' ? makeProps(propertyFactory) : (context: TContext) => makeProps(propertyFactory(context)));
@@ -87,3 +108,61 @@ export function chooseModalEffects<TContext extends AbilityContext = AbilityCont
     return new ChooseModalEffectsSystem<TContext>(propertyFactory);
 }
 
+
+export function exert<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IExertSystemProperties, TContext> = {}) {
+    return new ExertSystem<TContext>(propertyFactory);
+}
+
+export function damage<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<Omit<IAbilityDamageProperties, 'type' | 'indirect'>, TContext>) {
+    return new DamageSystem<TContext, IDamageProperties>(
+        GameSystem.appendToPropertiesOrPropertyFactory<IAbilityDamageProperties, 'type'>(
+            propertyFactory,
+            { type: DamageType.Ability }
+        ));
+}
+
+
+export function optional<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IOptionalSystemProperties<TContext>, TContext>) {
+    return new OptionalSystem<TContext>(propertyFactory);
+}
+
+/**
+ * Returns a card to the player's hand from any arena, discard pile, or resources.
+ */
+export function returnToHand<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<Omit<IMoveCardProperties, 'destination' | 'shuffle' | 'shuffleMovedCards'>, TContext> = {}) {
+    return new MoveCardSystem<TContext>(
+        GameSystem.appendToPropertiesOrPropertyFactory<IMoveCardProperties, 'destination'>(
+            propertyFactory,
+            { destination: ZoneName.Hand }
+        )
+    );
+}
+
+export function defeat<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDefeatCardProperties, TContext> = {}) {
+    return new DefeatCardSystem<TContext>(propertyFactory);
+}
+
+// //////////////
+// // PLAYER
+// //////////////
+export function discardCardsFromOwnHand<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<Omit<IDiscardCardsFromHandProperties, 'choosingPlayer'>, TContext>) {
+    const wrappedPropertyFactory: PropsFactory<IDiscardCardsFromHandProperties, TContext> = (context: TContext) => {
+        const properties = typeof propertyFactory === 'function' ? propertyFactory(context) : propertyFactory;
+        return {
+            ...properties,
+            choosingPlayer: RelativePlayer.Self
+        };
+    };
+
+    return new DiscardCardsFromHandSystem<TContext>(wrappedPropertyFactory);
+}
+
+
+/**
+ * Creates a new instance of a system that discards the entire hand of the target player(s).
+ *
+ * By default, this system will target the opponent of the player who initiated the ability.
+ */
+export function discardEntireHand<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDiscardEntireHandSystemProperties, TContext> = {}) {
+    return new DiscardEntireHandSystem<TContext>(propertyFactory);
+}

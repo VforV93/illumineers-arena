@@ -36,7 +36,9 @@ export class ChooseModalEffectsSystem<TContext extends AbilityContext = AbilityC
             }
             // setup the choices for the modal card
             context.game.promptWithHandlerMenu(player, {
-                activePromptTitle: `Choose ${amountOfRemainingChoices} of the following`,
+                activePromptTitle: Object.keys(listOfAvailableEffects).length !== amountOfRemainingChoices
+                    ? `Choose ${amountOfRemainingChoices} of the following`
+                    : 'Choose in which order to resolve the effects',
                 choices: Object.keys(listOfAvailableEffects),
                 handlers: Object.entries(listOfAvailableEffects).map((selectedEffect: [string, GameSystem]) => () => this.pushEvent(
                     events,

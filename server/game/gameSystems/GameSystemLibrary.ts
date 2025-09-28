@@ -22,6 +22,7 @@ import type { IDrawProperties } from './DrawSystem';
 import { DrawSystem } from './DrawSystem';
 import type { IPlayModalCardProperties } from './ChooseModalEffectsSystem';
 import { ChooseModalEffectsSystem } from './ChooseModalEffectsSystem';
+import { GainLoreSystem, type IGainLoreProperties } from './GainLoreSystem';
 
 
 type PropsFactory<Props, TContext extends AbilityContext = AbilityContext> = Props | ((context: TContext) => Props);
@@ -52,6 +53,11 @@ export function moveToLocation<TContext extends AbilityContext = AbilityContext>
 export function draw<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDrawProperties, TContext> = {}) {
     return new DrawSystem<TContext>(propertyFactory);
 }
+
+export function gainLore<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IGainLoreProperties<TContext>, TContext>) {
+    return new GainLoreSystem<TContext>(propertyFactory);
+}
+
 // export function opponentPutIntoPlay(propertyFactory: PropsFactory<OpponentPutIntoPlayProperties> = {}) {
 //     return new OpponentPutIntoPlayAction(propertyFactory, false);
 // }

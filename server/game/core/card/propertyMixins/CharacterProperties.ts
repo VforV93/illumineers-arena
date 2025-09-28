@@ -560,7 +560,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             //     return this.pilotingConstantAbilities;
             // }
 
-            let constantAbilities = [];  // EnumHelpers.isUnitUpgrade(this.getType()) ? this.pilotingConstantAbilities : super.getConstantAbilities();
+            let constantAbilities = super.getConstantAbilities();  // EnumHelpers.isUnitUpgrade(this.getType()) ? this.pilotingConstantAbilities : super.getConstantAbilities();
 
             // add any temporarily registered attack abilities from keywords
             if (this._attackKeywordAbilities !== null) {

@@ -64,6 +64,10 @@ export class EffectAbility extends CardAbility {
             return 'condition';
         }
 
+        if (!ignoredRequirements.includes('freshInk') && context.source.isCharacter() && context.source.hasFreshInk() && context.source.isFreshInk) {
+            return 'freshInk';
+        }
+
         return super.meetsRequirements(context, ignoredRequirements, thisStepOnly);
     }
 

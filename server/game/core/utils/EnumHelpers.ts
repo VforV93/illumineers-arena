@@ -139,6 +139,10 @@ export const subtypeMatches = (cardSubtypes: Set<Subtype>, subtypeFilter: Subtyp
     );
 };
 
+export const isDeckMoveZone = (zoneName: MoveZoneDestination): boolean => {
+    return zoneName === DeckZoneDestination.DeckBottom || zoneName === DeckZoneDestination.DeckTop;
+};
+
 
 export const isActionNoSong = (cardType: CardTypeFilter) => {
     switch (cardType) {

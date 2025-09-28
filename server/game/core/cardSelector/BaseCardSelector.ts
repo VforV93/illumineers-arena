@@ -146,8 +146,14 @@ export abstract class BaseCardSelector<TContext extends AbilityContext> {
                 cards = cards.concat(player.getPlayLocations());
                 break;
             case ZoneName.Item:
+                cards = player.getCardsInZone(ZoneName.Item);
+                break;
             case ZoneName.Location:
+                cards = player.getCardsInZone(ZoneName.Location);
+                break;
             case ZoneName.Character:
+                cards = player.getCardsInZone(ZoneName.Character);
+                break;
             case WildcardZoneName.Bag:
                 // TODO: Refactor ZoneFilter!!!
                 throw Error('WildcardZoneName.Any is currently not supported for card selectors');

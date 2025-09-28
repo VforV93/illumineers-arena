@@ -5,8 +5,9 @@ import type Game from './Game';
 import type { IUser } from '../../Settings';
 import { StandardActionTimer } from './actionTimer/StandardActionTimer';
 import { PlayerTimeRemainingStatus, type IActionTimer } from './actionTimer/IActionTimer';
+import * as Helpers from './utils/Helpers';
 import type { Card } from './card/Card';
-import type { ZoneFilter } from './Constants';
+import type { MoveZoneDestination, ZoneFilter } from './Constants';
 import { AlertType, CardType, EffectName, PlayType, RelativePlayer, WildcardRelativePlayer, WildcardZoneName, ZoneName } from './Constants';
 import { NoopActionTimer } from './actionTimer/NoopActionTimer';
 import type { AbilityContext } from './ability/AbilityContext';
@@ -469,6 +470,16 @@ export class Player extends GameObject<IPlayerState> {
         });
     }
 
+    /**
+     * Checks whether card type is consistent with zone, checking for custom out-of-play zones
+     * @param {CardType} cardType
+     * @param {ZoneName | import('./Constants').MoveZoneDestination} zone
+     */
+    public isLegalZoneForCardType(cardType: CardType, zone: ZoneName | MoveZoneDestination) {
+        const legalZonesForType = Helpers.defaultLegalZonesForCardTypeFilter(cardType);
+
+        return legalZonesForType && EnumHelpers.cardZoneMatches(EnumHelpers.asConcreteZone(zone), legalZonesForType);
+    }
 
     /**
      * Called by the game when the game starts, sets the players decklist

@@ -6,7 +6,7 @@ const defaultWindows = {
     regroup: true,
     // ready: true,
     set: true,
-    // draw: true,
+    draw: true,
     // main: true
 };
 

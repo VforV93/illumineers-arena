@@ -35,6 +35,7 @@ const { SelectCardPrompt } = require('./gameSteps/prompts/SelectCardPrompt.js');
 const { CharacterZone } = require('./zone/CharacterZone.js');
 const { LocationZone } = require('./zone/LocationZone.js');
 const { ItemZone } = require('./zone/ItemZone.js');
+const { DrawPhase } = require('./gameSteps/phases/DrawPhase.js');
 
 
 class Game extends EventEmitter {
@@ -602,6 +603,7 @@ class Game extends EventEmitter {
         this.queueStep(new ActionPhase(this, () => this.getNextActionNumber() /* , this.snapshotManager */)); // TODO
         this.queueStep(new RegroupPhase(this));
         this.queueStep(new SetPhase(this));
+        this.queueStep(new DrawPhase(this));
         this.queueSimpleStep(() => this.roundEnded(), 'roundEnded');
         // Remove the recursive call that was causing infinite loop
         this.queueSimpleStep(() => this.beginRound(), 'beginRound');

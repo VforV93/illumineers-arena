@@ -196,6 +196,7 @@ export enum PhaseName {
     Setup = 'setup',
     Action = 'action',
     Regroup = 'regroup',
+    Draw = 'draw',
     // Ready = 'ready',
     Set = 'set',
     // Draw = 'draw',

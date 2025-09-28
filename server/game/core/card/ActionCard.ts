@@ -7,29 +7,30 @@ import type { Player } from '../Player';
 import type { ICardDataJson } from '../../../utils/cardData/CardDataInterfaces';
 import { ActionAbility } from '../ability/ActionAbility';
 import type { MoveZoneDestination } from '../Constants';
-import { ZoneName } from '../Constants';
+import { CardType, EffectName, ZoneName } from '../Constants';
+import * as Contract from '../utils/Contract';
 import type { IPlayCardActionProperties } from '../ability/PlayCardAction';
 import type { InitializeCardStateOption } from './Card';
 import type { IActionAbilityProps } from '../../Interfaces';
+import { NoActionSystem } from '../../gameSystems/NoActionSystem';
+import { PlayActionAction } from '../../actions/PlayActionAction';
 
 const ActionCardParent = WithCost(WithStandardAbilitySetup(PlayableCard));
 
-// It was IEventCard
 export interface IActionCard extends IPlayableCardNoCost, ICardWithCostProperty {
-    getEventAbility(): ActionAbility;  //  It was EventAbility;
+    getActionAbility(): ActionAbility;
 }
 
-//  TODO: this was EventCard
 export class ActionCard extends ActionCardParent {
-    private _eventAbility: ActionAbility;  // EventAbility;
+    private _actionAbility: ActionAbility;
 
     public constructor(owner: Player, cardData: ICardDataJson) {
         super(owner, cardData);
-        // Contract.assertEqual(this.printedType, CardType.Action); TODO enable this
+        Contract.assertEqual(this.printedType, CardType.Action);
 
-        // Contract.assertFalse(this.hasImplementationFile && !this._eventAbility, 'Event card\'s ability was not initialized');
+        // Contract.assertFalse(this.hasImplementationFile && !this._actionAbility, 'Action card\'s ability was not initialized');
 
-        // currently the only constant abilities an event card can have are those that reduce cost, which are always active regardless of zone
+        // currently the only constant abilities an action card can have are those that reduce cost, which are always active regardless of zone
         for (const constantAbility of this.constantAbilities) {
             constantAbility.registeredEffects = this.addEffectToEngine(constantAbility);
         }
@@ -40,8 +41,7 @@ export class ActionCard extends ActionCardParent {
     }
 
     public override buildPlayCardAction(properties: IPlayCardActionProperties) {
-        // return new PlayEventAction(this.game, this, properties);
-        return null;
+        return new PlayActionAction(this.game, this, properties);
     }
 
     public override isPlayable(): this is IPlayableCard {
@@ -53,28 +53,27 @@ export class ActionCard extends ActionCardParent {
         return false;
     }
 
-    /** Ability of event card when played. Will be a "blank" ability with no effect if this card is disabled by an effect. */
-    public getEventAbility(): ActionAbility {  //  TODO: to rename to getActionAbility
-        throw new Error('ActionCard.getEventAbility: to be implemented');
-        // if (this.isBlank()) {
-        //     const blankSource = this.getOngoingEffectSources(EffectName.Blank);
-        //     return new ActionAbility(this.game, this, {
-        //         title: 'No effect',
-        //         printedAbility: false,
-        //         effect: 'do nothing due to an ongoing effect of {1}',
-        //         effectArgs: [blankSource],
-        //         immediateEffect: new NoActionSystem({ hasLegalTarget: true })
-        //     });
-        // } else if (!this.hasImplementationFile) {
-        //     return new EventAbility(this.game, this, {
-        //         title: 'Unimplemented event card ability',
-        //         printedAbility: false,
-        //         effect: 'do nothing because the card is not implemented yet',
-        //         immediateEffect: new NoActionSystem({ hasLegalTarget: true })
-        //     });
-        // }
+    /** Ability of action card when played. Will be a "blank" ability with no effect if this card is disabled by an effect. */
+    public getActionAbility(): ActionAbility {
+        if (this.isBlank()) {
+            const blankSource = this.getOngoingEffectSources(EffectName.Blank);
+            return new ActionAbility(this.game, this, {
+                title: 'No effect',
+                printedAbility: false,
+                effect: 'do nothing due to an ongoing effect of {1}',
+                effectArgs: [blankSource],
+                immediateEffect: new NoActionSystem({ hasLegalTarget: true })
+            });
+        } else if (!this.hasImplementationFile) {
+            return new ActionAbility(this.game, this, {
+                title: 'Unimplemented action card ability',
+                printedAbility: false,
+                effect: 'do nothing because the card is not implemented yet',
+                immediateEffect: new NoActionSystem({ hasLegalTarget: true })
+            });
+        }
 
-        // return this._eventAbility;
+        return this._actionAbility;
     }
 
     public override moveTo(targetZoneName: MoveZoneDestination, initializeCardState?: InitializeCardStateOption): void {
@@ -92,16 +91,15 @@ export class ActionCard extends ActionCardParent {
             case ZoneName.Inkwell:
                 this.setExertEnabled(true);
                 break;
-
             default:
                 this.setExertEnabled(false);
                 break;
         }
     }
 
-    protected setEventAbility(properties: IActionAbilityProps) {
+    protected setActionAbility(properties: IActionAbilityProps) {
         properties.cardName = this.title;
-        this._eventAbility = new ActionAbility(this.game, this, properties);
+        this._actionAbility = new ActionAbility(this.game, this, properties);
     }
 
     /** Add a constant ability on the card that decreases its cost under the given condition */

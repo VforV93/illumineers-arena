@@ -11,7 +11,7 @@ import { Phase } from './Phase';
 
 export class SetPhase extends Phase {
     public constructor(game: Game) {
-        super(game, PhaseName.Regroup);
+        super(game, PhaseName.Set);
         this.initialise([
             new SimpleStep(game, () => this.gainLoreFromLocations(), 'gainLoreFromLocations'),
             new SimpleStep(game, () => this.dryAllCards(), 'dryAllCards'),

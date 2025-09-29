@@ -3,42 +3,37 @@ import type { EffectName } from '../../Constants';
 // import type { AbilityContext } from '../../ability/AbilityContext';
 import { OngoingEffectImpl } from './OngoingEffectImpl';
 import type { AbilityContext } from '../../ability/AbilityContext';
-import type Game from '../../Game';
 
 
 export default class StaticOngoingEffectImpl<TValue> extends OngoingEffectImpl<TValue> {
-    private accessor _valueWrapper: OngoingEffectValueWrapper<TValue>;
-
-    public get valueWrapper() {
-        return this._valueWrapper;
-    }
+    public readonly valueWrapper: OngoingEffectValueWrapper<TValue>;
 
     public override get effectDescription() {
         return this.valueWrapper.effectDescription;
     }
 
-    public constructor(game: Game, type: EffectName, value: OngoingEffectValueWrapper<TValue> | TValue) {
-        super(game, type);
+    public constructor(type: EffectName, value: OngoingEffectValueWrapper<TValue> | TValue) {
+        super(type);
 
         if (value instanceof OngoingEffectValueWrapper) {
-            this._valueWrapper = value;
+            this.valueWrapper = value;
         } else {
-            this._valueWrapper = new OngoingEffectValueWrapper(game, value);
+            this.valueWrapper = new OngoingEffectValueWrapper(value);
         }
     }
 
-    public apply(effect, target) {
-        target.addOngoingEffect(effect);
-        this._valueWrapper.apply(target);
+    public apply(target) {
+        target.addOngoingEffect(this);
+        this.valueWrapper.apply(target);
     }
 
-    public unapply(effect, target) {
-        target.removeOngoingEffect(effect);
-        this._valueWrapper.unapply(target);
+    public unapply(target) {
+        target.removeOngoingEffect(this);
+        this.valueWrapper.unapply(target);
     }
 
     public getValue(target) {
-        return this._valueWrapper.getValue();
+        return this.valueWrapper.getValue();
     }
 
     public recalculate(target) {
@@ -47,11 +42,11 @@ export default class StaticOngoingEffectImpl<TValue> extends OngoingEffectImpl<T
 
     public override setContext(context: AbilityContext) {
         super.setContext(context);
-        this._valueWrapper.setContext(context);
+        this.valueWrapper.setContext(context);
     }
 
     public override getDebugInfo() {
-        return Object.assign(super.getDebugInfo(), { value: this._valueWrapper });
+        return Object.assign(super.getDebugInfo(), { value: this.valueWrapper });
     }
 }
 

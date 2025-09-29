@@ -3,22 +3,19 @@ import { AbilityRestriction, EffectName, Stage } from './Constants';
 import type Game from './Game';
 import type { Player } from './Player';
 import type { Card } from './card/Card';
-import type { GameObjectRef, IGameObjectBaseState } from './GameObjectBase';
+import type { IGameObjectBaseState } from './GameObjectBase';
 import { GameObjectBase } from './GameObjectBase';
 import type { Restriction } from './ongoingEffect/effectImpl/Restriction';
-import type { OngoingCardEffect } from './ongoingEffect/OngoingCardEffect';
+import type { IOngoingCardEffect } from './ongoingEffect/IOngoingCardEffect';
 
 export interface IGameObjectState extends IGameObjectBaseState {
     id: string;
     nameField: string;
-    ongoingEffects: GameObjectRef<OngoingCardEffect>[];
 }
 
 // TODO: Rename to TargetableGameObject? Or something to imply this is a object with effects (as opposed to an Ability).
 export abstract class GameObject<T extends IGameObjectState = IGameObjectState> extends GameObjectBase<T> {
-    private get ongoingEffects(): readonly OngoingCardEffect[] {
-        return this.state.ongoingEffects.map((x) => this.game.getFromRef(x));
-    }
+    private ongoingEffects = [] as IOngoingCardEffect[];
 
     public get name() {
         return this.state.nameField;
@@ -43,21 +40,16 @@ export abstract class GameObject<T extends IGameObjectState = IGameObjectState> 
         this.state.nameField = name;
     }
 
-    protected override setupDefaultState() {
-        super.setupDefaultState();
-        this.state.ongoingEffects = [];
+    public addOngoingEffect(ongoingEffect: IOngoingCardEffect) {
+        this.ongoingEffects.push(ongoingEffect);
     }
 
-    public addOngoingEffect(ongoingEffect: OngoingCardEffect) {
-        this.state.ongoingEffects.push(ongoingEffect.getRef());
-    }
-
-    public removeOngoingEffect(ongoingEffect: OngoingCardEffect) {
-        this.state.ongoingEffects = this.ongoingEffects.filter((e) => e.uuid !== ongoingEffect.uuid).map((x) => x.getRef());
+    public removeOngoingEffect(ongoingEffect: IOngoingCardEffect) {
+        this.ongoingEffects = this.ongoingEffects.filter((e) => e !== ongoingEffect);
     }
 
     public removeOngoingEffects(type: EffectName) {
-        this.state.ongoingEffects = this.ongoingEffects.filter((e) => e.type !== type).map((x) => x.getRef());
+        this.ongoingEffects = this.ongoingEffects.filter((e) => e.type !== type);
     }
 
     public getOngoingEffectValues<V = any>(type: EffectName): V[] {

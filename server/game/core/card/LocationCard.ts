@@ -11,6 +11,7 @@ import type { ICardWithPrintedQuestValueProperty } from './propertyMixins/Printe
 import type { IPlayableCard, IPlayableCardNoCost } from './baseClasses/PlayableCard';
 import type { IPlayCardActionProperties } from '../ability/PlayCardAction';
 import { PlayLocationAction } from '../../actions/PlayLocationAction';
+import type { IOngoingCardEffect } from '../ongoingEffect/IOngoingCardEffect';
 
 const LocationCardParent = WithLocationProperties(WithStandardAbilitySetup(InPlayCard));
 
@@ -19,7 +20,6 @@ export class LocationCardInternal extends LocationCardParent implements ILocatio
         super(owner, cardData);
 
         Contract.assertEqual(this.printedType, CardType.Location);
-        // this.addOngoingEffect(AbilityHelper.ongoingEffects.cardCannot(AbilityRestriction.Ready)(this.game, this, {}));
     }
 
     public override buildPlayCardAction(properties: IPlayCardActionProperties) {
@@ -35,7 +35,7 @@ export class LocationCardInternal extends LocationCardParent implements ILocatio
                 this.setDamageEnabled(true);
                 this.setExertEnabled(true);
                 this.setCharactersInEnabled(true);
-                this.addOngoingEffect(AbilityHelper.ongoingEffects.cardCannot(AbilityRestriction.Ready)(this.game, this, {}));
+                this.addOngoingEffect(AbilityHelper.ongoingEffects.cardCannot(AbilityRestriction.Ready)(this.game, this, {}) as unknown as IOngoingCardEffect);
                 break;
 
             case ZoneName.Inkwell:
@@ -45,7 +45,6 @@ export class LocationCardInternal extends LocationCardParent implements ILocatio
                 this.setCharactersInEnabled(false);
                 this.getOngoingEffects().filter((e) => e.type === EffectName.AbilityRestrictions)
                     .forEach((e) => this.removeOngoingEffect(e));
-                // this.removeOngoingEffect(AbilityHelper.ongoingEffects.cardCannot(AbilityRestriction.Ready)(this.game, this, {}));
                 break;
             default:
                 this.setActiveAttackEnabled(false);

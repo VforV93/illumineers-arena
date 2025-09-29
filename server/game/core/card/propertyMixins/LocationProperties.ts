@@ -7,7 +7,6 @@ import { EffectName, StatType, ZoneName } from '../../Constants';
 import type Game from '../../Game';
 import type { GameObjectRef } from '../../GameObjectBase';
 import StatsModifierWrapper from '../../ongoingEffect/effectImpl/StatsModifierWrapper';
-import type { OngoingCardEffect } from '../../ongoingEffect/OngoingCardEffect';
 import type { Player } from '../../Player';
 import type { IInPlayCard, IInPlayCardState, InPlayCardConstructor } from '../baseClasses/InPlayCard';
 import { InitializeCardStateOption } from '../Card';
@@ -17,6 +16,7 @@ import type { ICardWithPrintedMoveCostProperty } from './PrintedMoveCost';
 import { WithPrintedMoveCost } from './PrintedMoveCost';
 import { WithPrintedQuestValue, type ICardWithPrintedQuestValueProperty } from './PrintedQuestValue';
 import * as Contract from '../../utils/Contract';
+import type { IOngoingCardEffect } from '../../ongoingEffect/IOngoingCardEffect';
 
 
 export interface ILocationPropertiesCardState extends IInPlayCardState {
@@ -178,15 +178,15 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
             return floor ? Math.max(0, stat) : stat;
         }
 
-        private getStatModifiers(exclusions: (string[] | ((effect: OngoingCardEffect) => boolean)) = []): StatsModifierWrapper[] {
-            let rawEffects: OngoingCardEffect[];
+        private getStatModifiers(exclusions: (string[] | ((effect: IOngoingCardEffect) => boolean)) = []): StatsModifierWrapper[] {
+            let rawEffects: IOngoingCardEffect[];
             if (typeof exclusions === 'function') {
                 rawEffects = this.getOngoingEffects().filter((effect) => !exclusions(effect));
             } else {
                 rawEffects = this.getOngoingEffects().filter((effect) => !exclusions.includes(effect.type));
             }
 
-            const modifierEffects: OngoingCardEffect[] = rawEffects.filter((effect) => effect.type === EffectName.ModifyStats);
+            const modifierEffects: IOngoingCardEffect[] = rawEffects.filter((effect) => effect.type === EffectName.ModifyStats);
             const wrappedStatsModifiers = modifierEffects.map((modifierEffect) => StatsModifierWrapper.fromEffect(modifierEffect, this));
 
             return wrappedStatsModifiers;

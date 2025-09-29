@@ -164,9 +164,9 @@ export class OngoingEffectEngine {
             if (effect.duration === Duration.WhileSourceInPlay) {
                 Contract.assertTrue(effect.source.canBeInPlay(), `${effect.source.internalName} is not a legal target for an effect with duration '${Duration.WhileSourceInPlay}'`);
 
-                // if (!effect.source.isInPlay()) { // TODO fix this!!!
-                return true;
-                // }
+                if (!effect.source.isInPlay()) {
+                    return true;
+                }
             }
 
             return false;
@@ -203,6 +203,10 @@ export class OngoingEffectEngine {
     private onRoundEnded() {
         this.effectsChangedSinceLastCheck = this.unapplyAndRemove((effect) => effect.duration === Duration.UntilEndOfRound);
     }
+
+    // private onBeginRound() {
+    //     this.effectsChangedSinceLastCheck = this.unapplyAndRemove((effect) => effect.duration === Duration.UntilStartOfNextTurn);
+    // }
 
     private registerCustomDurationEvents(effect: OngoingEffect<any>) {
         if (!effect.until) {

@@ -63,13 +63,32 @@ export interface IOngoingEffectProps<TTarget> {
     isLastingEffect?: boolean;
 }
 
+/** Interface definition for addConstantAbility */
+export interface IConstantAbilityProps<TSource extends Card = Card> {
+    title: string;
+    sourceZoneFilter?: ZoneFilter | ZoneFilter[];
+
+    /** A handler to enable or disable the ability's effects depending on game context */
+    condition?: (context: AbilityContext<TSource>) => boolean;
+
+    /** A handler to determine if a specific card is impacted by the ability effect */
+    matchTarget?: (card: Card, context?: AbilityContext<TSource>) => boolean;
+    targetController?: RelativePlayerFilter;
+    targetZoneFilter?: ZoneFilter;
+    targetCardTypeFilter?: CardTypeFilter | CardTypeFilter[];
+    cardName?: string;
+    uuid?: string;
+    ongoingEffect: IOngoingEffectGenerator | IOngoingEffectGenerator[];
+    createCopies?: boolean;
+    abilityIdentifier?: string;
+}
 export interface IStateListenerResetProperties {
     when: WhenType;
 }
 
 export type WhenType<TSource extends Card = Card> = Partial<Record<EventName, (event: any, context?: TriggeredAbilityContext<TSource>) => boolean>>;
 
-// /** Ability types with gain contdition */ NEXT TO BE IMPLEMENTED
+// /** Ability types with gain contdition */ RELATED TO UPGRADECARD, maybe not needed?
 // export type IConstantAbilityPropsWithGainCondition<TSource extends IUpgradeCard, TTarget extends Card> = IConstantAbilityProps<TTarget> & IGainCondition<TSource>;
 // export type ITriggeredAbilityPropsWithGainCondition<TSource extends IUpgradeCard, TTarget extends Card> = ITriggeredAbilityProps<TTarget> & IGainCondition<TSource>;
 // export type ITriggeredAbilityBasePropsWithGainCondition<TSource extends IUpgradeCard, TTarget extends Card> = ITriggeredAbilityBaseProps<TTarget> & IGainCondition<TSource>;
@@ -93,7 +112,7 @@ export type IReplacementEffectAbilityPropsWithType<TSource extends Card = Card> 
     type: AbilityType.ReplacementEffect;
 };
 
-export type IAbilityPropsWithType<TSource extends Card = Card> =  // IConstantAbilityPropsWithType<TSource>;
+export type IAbilityPropsWithType<TSource extends Card = Card> =
   ITriggeredAbilityPropsWithType<TSource> |
   IEffectAbilityPropsWithType<TSource> |
   IConstantAbilityPropsWithType<TSource> |
@@ -113,26 +132,6 @@ export type ITriggeredAbilityBaseProps<TSource extends Card = Card> = IAbilityPr
 
 /** Interface definition for setActionAbility */
 export type IActionAbilityProps<TSource extends Card = Card> = IAbilityPropsWithSystems<AbilityContext<TSource>>;
-
-/** Interface definition for addConstantAbility */
-export interface IConstantAbilityProps<TSource extends Card = Card> {
-    title: string;
-    sourceZoneFilter?: ZoneFilter | ZoneFilter[];
-
-    /** A handler to enable or disable the ability's effects depending on game context */
-    condition?: (context: AbilityContext<TSource>) => boolean;
-
-    /** A handler to determine if a specific card is impacted by the ability effect */
-    matchTarget?: (card: Card, context?: AbilityContext<TSource>) => boolean;
-    targetController?: RelativePlayerFilter;
-    targetZoneFilter?: ZoneFilter;
-    targetCardTypeFilter?: CardTypeFilter | CardTypeFilter[];
-    cardName?: string;
-    uuid?: string;
-    ongoingEffect: IOngoingEffectGenerator | IOngoingEffectGenerator[];
-    createCopies?: boolean;
-    abilityIdentifier?: string;
-}
 
 export interface IOngoingPlayerEffectProps extends IOngoingEffectProps<Player> {
     targetController?: RelativePlayerFilter;

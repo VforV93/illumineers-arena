@@ -13,6 +13,15 @@ import type { ICardRoundLastingEffectProperties } from './CardTurnLastEffectSyst
 import { CardTurnLastingEffectSystem } from './CardTurnLastEffectSystem';
 import type { ISelectCardProperties } from './SelectCardSystem';
 import { SelectCardSystem } from './SelectCardSystem';
+import type { GameSystem } from '../core/gameSystem/GameSystem';
+import type { ISimultaneousSystemProperties } from './SimultaneousSystem';
+import { SimultaneousSystem } from './SimultaneousSystem';
+import type { ISequentialSystemProperties } from './SequentialSystem';
+import { SequentialSystem } from './SequentialSystem';
+import type { IDrawProperties } from './DrawSystem';
+import { DrawSystem } from './DrawSystem';
+import type { IPlayModalCardProperties } from './ChooseModalEffectsSystem';
+import { ChooseModalEffectsSystem } from './ChooseModalEffectsSystem';
 
 
 type PropsFactory<Props, TContext extends AbilityContext = AbilityContext> = Props | ((context: TContext) => Props);
@@ -40,6 +49,9 @@ export function moveToLocation<TContext extends AbilityContext = AbilityContext>
     return new MoveToLocationSystem<TContext>(propertyFactory);
 }
 
+export function draw<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDrawProperties, TContext> = {}) {
+    return new DrawSystem<TContext>(propertyFactory);
+}
 // export function opponentPutIntoPlay(propertyFactory: PropsFactory<OpponentPutIntoPlayProperties> = {}) {
 //     return new OpponentPutIntoPlayAction(propertyFactory, false);
 // }
@@ -51,7 +63,21 @@ export function selectCard<TContext extends AbilityContext = AbilityContext>(pro
     return new SelectCardSystem<TContext>(propertyFactory);
 }
 
+export function simultaneous<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<ISimultaneousSystemProperties<TContext> | GameSystem<TContext>[], TContext>) {
+    const makeProps = (props: ISimultaneousSystemProperties<TContext> | GameSystem<TContext>[]) => (!Array.isArray(props) ? props : { gameSystems: props });
+    return new SimultaneousSystem<TContext>(typeof propertyFactory !== 'function' ? makeProps(propertyFactory) : (context: TContext) => makeProps(propertyFactory(context)));
+}
+
+export function sequential<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<ISequentialSystemProperties<TContext> | GameSystem<TContext>[], TContext>) {
+    const makeProps = (props: ISequentialSystemProperties<TContext> | GameSystem<TContext>[]) => (!Array.isArray(props) ? props : { gameSystems: props });
+    return new SequentialSystem<TContext>(typeof propertyFactory !== 'function' ? makeProps(propertyFactory) : (context: TContext) => makeProps(propertyFactory(context)));
+}
+
 export function forThisTurnCardEffect<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<ICardRoundLastingEffectProperties, TContext>) {
     return new CardTurnLastingEffectSystem<TContext>(propertyFactory);
+}
+
+export function chooseModalEffects<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IPlayModalCardProperties, TContext>) {
+    return new ChooseModalEffectsSystem<TContext>(propertyFactory);
 }
 

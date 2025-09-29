@@ -1,13 +1,26 @@
 import { EffectName } from '../core/Constants';
 import type { CalculateOngoingEffect } from '../core/ongoingEffect/effectImpl/DynamicOngoingEffectImpl';
+import { GainKeyword } from '../core/ongoingEffect/effectImpl/GainKeyword';
 import { OngoingEffectValueWrapper } from '../core/ongoingEffect/effectImpl/OngoingEffectValueWrapper';
 import type { StatsModifier } from '../core/ongoingEffect/effectImpl/StatsModifier';
 import StatsModifierWrapper from '../core/ongoingEffect/effectImpl/StatsModifierWrapper';
 import { OngoingEffectBuilder } from '../core/ongoingEffect/OngoingEffectBuilder';
+import type { KeywordNameOrProperties } from '../Interfaces';
 import { cardCannot } from './CardCannot';
+// import { playerCannot } from './playerCannot';
 
 
 export = {
+    // TODO BUG: if multiple cards gain keywords from the same effect and one of them is blanked, they will all be blanked
+    gainKeyword: (keywordOrKeywordProperties: KeywordNameOrProperties | CalculateOngoingEffect<KeywordNameOrProperties>) => {
+        switch (typeof keywordOrKeywordProperties) {
+            case 'function':
+                return OngoingEffectBuilder.card.dynamic(EffectName.GainKeyword,
+                    (target, context) => new GainKeyword(keywordOrKeywordProperties(target, context)));
+            default:
+                return OngoingEffectBuilder.card.static(EffectName.GainKeyword, new GainKeyword(keywordOrKeywordProperties));
+        }
+    },
     modifyStats: (modifier: StatsModifier | CalculateOngoingEffect<StatsModifier>) => {
         switch (typeof modifier) {
             case 'function':
@@ -15,11 +28,12 @@ export = {
             default:
                 return OngoingEffectBuilder.card.static(
                     EffectName.ModifyStats,
-                    (game) => new OngoingEffectValueWrapper(game, modifier, { format: 'give {0}', args: [StatsModifierWrapper.statsModifierDescription(modifier)] })
+                    new OngoingEffectValueWrapper(modifier, { format: 'give {0}', args: [StatsModifierWrapper.statsModifierDescription(modifier)] })
                 );
         }
     },
 
 
     cardCannot,
+    // playerCannot,
 };

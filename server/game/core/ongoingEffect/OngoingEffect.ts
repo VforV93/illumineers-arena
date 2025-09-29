@@ -2,17 +2,11 @@ import type { IOngoingEffectProps, WhenType } from '../../Interfaces';
 import type { AbilityContext } from '../ability/AbilityContext';
 import type { Card } from '../card/Card';
 import type { ZoneFilter } from '../Constants';
-import { Duration, EffectName, WildcardZoneName } from '../Constants';
+import { Duration, WildcardZoneName, EffectName } from '../Constants';
 import type Game from '../Game';
 import type { GameObject } from '../GameObject';
-import { GameObjectBase, type GameObjectRef, type IGameObjectBaseState } from '../GameObjectBase';
 import * as Contract from '../utils/Contract';
 import type { OngoingEffectImpl } from './effectImpl/OngoingEffectImpl';
-
-
-export interface IOngoingEffectState<TTarget extends GameObject> extends IGameObjectBaseState {
-    targets: GameObjectRef<TTarget>[];
-}
 
 /**
  * Represents a card based effect applied to one or more targets.
@@ -27,13 +21,13 @@ export interface IOngoingEffectState<TTarget extends GameObject> extends IGameOb
  * condition            - function that returns a boolean determining whether the
  *                        effect can be applied. Use with cards that have a
  *                        condition that must be met before applying a persistent
- *                        effect (e.g. 'when exerted').
- * zoneFilter           - zone where the source of this effect needs to be for
+ *                        effect (e.g. 'when exhausted').
+ * zoneFilter       - zone where the source of this effect needs to be for
  *                        the effect to be active. Defaults to 'play area'.
  * targetController     - string that determines which player's cards are targeted.
  *                        Can be 'self' (default), 'opponent' or 'any'. For player
  *                        effects it determines which player(s) are affected.
- * targetZoneFilter     - string that determines the zone of cards that can be
+ * targetZoneFilter - string that determines the zone of cards that can be
  *                        applied by the effect. Can be 'play area' (default),
  *                        'province', or a specific zone (e.g. 'stronghold province'
  *                        or 'hand'). This has no effect if a specific card is passed
@@ -41,7 +35,8 @@ export interface IOngoingEffectState<TTarget extends GameObject> extends IGameOb
  * impl                 - object with details of effect to be applied. Includes duration
  *                        and the numerical value of the effect, if any.
  */
-export abstract class OngoingEffect<TTarget extends GameObject = GameObject, TState extends IOngoingEffectState<TTarget> = IOngoingEffectState<TTarget>> extends GameObjectBase<TState> {
+export abstract class OngoingEffect<TTarget extends GameObject> {
+    public game: Game;
     public source: Card;
     // TODO: Can we make GameObject more specific? Can we add generics to the class for AbilityContext?
     public matchTarget: TTarget | ((target: TTarget, context: AbilityContext) => boolean);
@@ -51,13 +46,8 @@ export abstract class OngoingEffect<TTarget extends GameObject = GameObject, TSt
     public sourceZoneFilter: ZoneFilter | ZoneFilter[];
     public impl: OngoingEffectImpl<any>;
     public ongoingEffect: IOngoingEffectProps<TTarget>;
+    public targets: TTarget[];
     public context: AbilityContext;
-
-    public accessor targets: readonly TTarget[] = [];
-
-    public get type() {
-        return this.impl.type;
-    }
 
     public constructor(game: Game, source: Card, properties: IOngoingEffectProps<TTarget>, effectImpl: OngoingEffectImpl<any>) {
         Contract.assertFalse(
@@ -65,8 +55,7 @@ export abstract class OngoingEffect<TTarget extends GameObject = GameObject, TSt
             `${source.internalName} is not a legal target for an effect with duration '${Duration.WhileSourceInPlay}'`
         );
 
-        super(game);
-
+        this.game = game;
         this.source = source;
         this.matchTarget = properties.matchTarget || (() => true);
         this.duration = properties.duration;
@@ -75,14 +64,11 @@ export abstract class OngoingEffect<TTarget extends GameObject = GameObject, TSt
         this.sourceZoneFilter = properties.sourceZoneFilter || WildcardZoneName.AnyPlay;
         this.impl = effectImpl;
         this.ongoingEffect = properties;
+        this.targets = [];
         this.refreshContext();
 
         this.impl.duration = this.duration;
         this.impl.isConditional = !!properties.condition;
-    }
-
-    public getValue(card: GameObject) {
-        return this.impl.getValue(card);
     }
 
     public refreshContext() {
@@ -106,10 +92,9 @@ export abstract class OngoingEffect<TTarget extends GameObject = GameObject, TSt
         return [];
     }
 
-    public addTarget(target: TTarget) {
-        this.targets = [...this.targets, target];
-        // eslint-disable-next-line prefer-spread
-        this.impl.apply(this, target);
+    public addTarget(target) {
+        this.targets.push(target);
+        this.impl.apply(target);
     }
 
     public removeTarget(target) {
@@ -117,7 +102,7 @@ export abstract class OngoingEffect<TTarget extends GameObject = GameObject, TSt
     }
 
     public removeTargets(targets: TTarget[]) {
-        targets.forEach((target) => this.impl.unapply(this, target));
+        targets.forEach((target) => this.impl.unapply(target));
         this.targets = this.targets.filter((target) => !targets.includes(target));
     }
 
@@ -126,8 +111,8 @@ export abstract class OngoingEffect<TTarget extends GameObject = GameObject, TSt
     }
 
     public cancel() {
-        this.targets.forEach((target) => this.impl.unapply(this, target));
-        this.state.targets = [];
+        this.targets.forEach((target) => this.impl.unapply(target));
+        this.targets = [];
     }
 
     public isEffectActive() {
@@ -142,8 +127,7 @@ export abstract class OngoingEffect<TTarget extends GameObject = GameObject, TSt
         }
 
         // disable ongoing effects if the card is queued up to be defeated (e.g. due to combat or unique rule)
-        // TODO: ((this.source.isCharacter() || this.source.isUpgrade())  Add `isUpgrade` or anything related to that
-        if ((this.source.isCharacter()) && this.source.isInPlay() && this.source.disableOngoingEffectsForDefeat) {
+        if (this.source.isCharacter() && this.source.isInPlay() && this.source.disableOngoingEffectsForDefeat) {
             return false;
         }
 
@@ -194,8 +178,4 @@ export abstract class OngoingEffect<TTarget extends GameObject = GameObject, TSt
             effect: this.impl.getDebugInfo()
         };
     }
-
-    // public override afterSetAllState(oldState: TState) { not in GameObjectBase
-    //     this.refreshContext();
-    // }
 }

@@ -19,7 +19,6 @@ import { DefeatSourceType, type IDamageSource } from '../../../IDamageOrDefeatSo
 import StatsModifierWrapper from '../../ongoingEffect/effectImpl/StatsModifierWrapper';
 import type { AbilityContext } from '../../ability/AbilityContext';
 import * as EnumHelpers from '../../utils/EnumHelpers';
-import type { OngoingCardEffect } from '../../ongoingEffect/OngoingCardEffect';
 import type { ICardWithPrintedQuestValueProperty } from './PrintedQuestValue';
 import { WithPrintedQuestValue } from './PrintedQuestValue';
 import { FrameworkDefeatCardSystem } from '../../../gameSystems/FrameworkDefeatCardSystem';
@@ -31,6 +30,7 @@ import type { ILocationCard } from './LocationProperties';
 import { MoveToLocationAction } from '../../../actions/MoveToLocationAction';
 import { InitiateAttackAction } from '../../../actions/InitiateAttackAction';
 import { QuestAction } from '../../../actions/QuestAction';
+import type { IOngoingCardEffect } from '../../ongoingEffect/IOngoingCardEffect';
 
 export interface ICharacterPropertiesCardState extends IInPlayCardState {
     // defaultArenaInternal: Arena;
@@ -948,15 +948,15 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         }
 
         // TODO: add a summary method that logs these modifiers (i.e., the names, amounts, etc.)
-        private getStatModifiers(exclusions: (string[] | ((effect: OngoingCardEffect) => boolean)) = []): StatsModifierWrapper[] {
-            let rawEffects: OngoingCardEffect[];
+        private getStatModifiers(exclusions: (string[] | ((effect: IOngoingCardEffect) => boolean)) = []): StatsModifierWrapper[] {
+            let rawEffects: IOngoingCardEffect[];
             if (typeof exclusions === 'function') {
                 rawEffects = this.getOngoingEffects().filter((effect) => !exclusions(effect));
             } else {
                 rawEffects = this.getOngoingEffects().filter((effect) => !exclusions.includes(effect.type));
             }
 
-            const modifierEffects: OngoingCardEffect[] = rawEffects.filter((effect) => effect.type === EffectName.ModifyStats);
+            const modifierEffects: IOngoingCardEffect[] = rawEffects.filter((effect) => effect.type === EffectName.ModifyStats);
             const wrappedStatsModifiers = modifierEffects.map((modifierEffect) => StatsModifierWrapper.fromEffect(modifierEffect, this));
 
             if (!this.isShifted()) {
@@ -1191,7 +1191,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             }
         }
 
-        public override addOngoingEffect(ongoingEffect: OngoingCardEffect): void {
+        public override addOngoingEffect(ongoingEffect: IOngoingCardEffect): void {
             if (ongoingEffect.type === EffectName.ModifyStats && ongoingEffect?.getValue(this)?.hp !== 0) {
                 this.lastPlayerToModifyHp = ongoingEffect.context.source.controller;
                 this.expiredLastingEffectChangedRemainingHp = false;
@@ -1199,7 +1199,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             super.addOngoingEffect(ongoingEffect);
         }
 
-        public override removeOngoingEffect(ongoingEffect: OngoingCardEffect): void {
+        public override removeOngoingEffect(ongoingEffect: IOngoingCardEffect): void {
             if (ongoingEffect.type === EffectName.ModifyStats && ongoingEffect?.getValue(this)?.hp !== 0) {
                 if (this.game.currentAbilityResolver?.context?.player) {
                     this.lastPlayerToModifyHp = this.game.currentAbilityResolver.context.player;

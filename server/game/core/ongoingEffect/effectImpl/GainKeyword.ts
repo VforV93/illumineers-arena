@@ -3,12 +3,10 @@ import { OngoingEffectValueWrapper } from './OngoingEffectValueWrapper';
 import * as Helpers from '../../utils/Helpers';
 import * as KeywordHelpers from '../../ability/KeywordHelpers';
 import type { Card } from '../../card/Card';
-import type { ICharacterCard } from '../../card/propertyMixins/CharacterProperties';
 import type { FormatMessage } from '../../chat/GameChat';
-import type Game from '../../Game';
 
 export class GainKeyword extends OngoingEffectValueWrapper<IKeywordProperties | IKeywordProperties[]> {
-    public constructor(game: Game, keywordProps: KeywordNameOrProperties | KeywordNameOrProperties[]) {
+    public constructor(keywordProps: KeywordNameOrProperties | KeywordNameOrProperties[]) {
         const effectDescription: FormatMessage = {
             format: 'give {0}',
             args: Helpers.asArray(keywordProps).map((keyword) => {
@@ -17,11 +15,11 @@ export class GainKeyword extends OngoingEffectValueWrapper<IKeywordProperties | 
         };
 
         if (Array.isArray(keywordProps)) {
-            super(game, keywordProps.map((keyword) => (typeof keyword === 'string' ? { keyword } : keyword)), effectDescription);
+            super(keywordProps.map((keyword) => (typeof keyword === 'string' ? { keyword } : keyword)), effectDescription);
         } else if (typeof keywordProps === 'string') {
-            super(game, { keyword: keywordProps }, effectDescription);
+            super({ keyword: keywordProps }, effectDescription);
         } else {
-            super(game, keywordProps, effectDescription);
+            super(keywordProps, effectDescription);
         }
     }
 
@@ -45,8 +43,7 @@ export class GainKeyword extends OngoingEffectValueWrapper<IKeywordProperties | 
         const keywordProps = Helpers.asArray(this.getValue());
 
         if (keywordProps.some((props) => KeywordHelpers.hasWhileInPlayAbility[props.keyword])) {
-            // Safe to cast: target.isCharacter() ensures this is a character card which implements IUnitCard
-            (target as unknown as ICharacterCard).refreshWhileInPlayKeywordAbilityEffects(); // todo da rivedere
+            target.refreshWhileInPlayKeywordAbilityEffects();
         }
     }
 }

@@ -55,4 +55,8 @@ export class InkwellZone extends PlayerZone<IPlayableCard> {
             }
         }
     }
+
+    public hideInkedThisTurnCards() {
+        this.cards.forEach((card) => card.inkedThisTurnVisible = false);
+    }
 }

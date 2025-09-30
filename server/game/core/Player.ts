@@ -538,9 +538,10 @@ export class Player extends GameObject<IPlayerState> {
      * @param {import('./card/baseClasses/PlayableCard').ICardWithExertProperty} card BaseCard
      * @param {boolean} exert Whether to exert the card. True by default.
      */
-    public resourceCard(card: ICardWithExertProperty, exert: boolean = true) {
+    public resourceCard(card: ICardWithExertProperty, exert: boolean = true, isVisible: boolean = false) {
         card.moveTo(ZoneName.Inkwell);
         card.exerted = exert;
+        card.inkedThisTurnVisible = isVisible;
     }
 
     /**

@@ -856,6 +856,8 @@ class Game extends EventEmitter {
             { player: this.actionPhaseActivePlayer, actionWindow: this },
             TriggerHandlingMode.ResolvesTriggers,
             () => {
+                // Hide inked cards for the player who just passed their turn
+                this.actionPhaseActivePlayer.inkwellZone.hideInkedThisTurnCards();
                 this.actionPhaseActivePlayer = this.actionPhaseActivePlayer.opponent;
             }
         );

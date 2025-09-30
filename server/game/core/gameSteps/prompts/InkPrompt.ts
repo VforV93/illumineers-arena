@@ -88,7 +88,7 @@ export class InkPrompt extends SinglePlayerPrompt {
 
     public override waitingPrompt() {
         return {
-            menuTitle: 'Waiting for opponent to choose cards to resource'
+            menuTitle: 'Waiting for opponent to choose cards to ink'
         };
     }
 
@@ -110,7 +110,7 @@ export class InkPrompt extends SinglePlayerPrompt {
     protected InkSelectedCards(player: Player) {
         if (this.selectedCards[player.name].length > 0) {
             for (const card of this.selectedCards[player.name]) {
-                player.resourceCard(card, false);
+                player.resourceCard(card, false, true);
             }
             player.numInkableCards -= this.selectedCards[player.name].length;
             this.game.addMessage('{0} has inked {1} {2} from hand', player, this.selectedCards[player.name].length, this.selectedCards[player.name].length === 1 ? 'card' : 'cards');

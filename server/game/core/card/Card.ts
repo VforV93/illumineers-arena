@@ -44,6 +44,7 @@ export interface ICardState extends IOngoingEffectSourceState {
     facedown: boolean;
     hiddenForController: boolean;
     hiddenForOpponent: boolean;
+    inkedThisTurnVisible: boolean;
 
     controllerRef: GameObjectRef<Player>;
 
@@ -114,6 +115,14 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return this.state.hiddenForOpponent;
     }
 
+    public get inkedThisTurnVisible() {
+        return this.state.inkedThisTurnVisible;
+    }
+
+    public set inkedThisTurnVisible(value: boolean) {
+        this.state.inkedThisTurnVisible = value;
+    }
+
     protected get movedFromZone() {
         return this.state.movedFromZone;
     }
@@ -177,10 +186,9 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         this.state.controllerRef = value.getRef();
     }
 
-    // public get facedown(): boolean {
-    //     return false;  // this.state.facedown;
-    // }
-    public readonly facedown = false;
+    public get facedown(): boolean {
+        return this.state.facedown;
+    }
 
     public get internalName(): string {
         return this._internalName;
@@ -864,26 +872,31 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
             case ZoneName.Item:
                 this.state.facedown = false;
                 this.state.hiddenForController = false;
+                this.state.inkedThisTurnVisible = false;
                 break;
 
             case ZoneName.Inkwell:
                 this.state.facedown = true;
                 this.state.hiddenForController = true;
+                this.state.inkedThisTurnVisible = false;
                 break;
 
             case ZoneName.Deck:
                 this.state.facedown = true;
                 this.state.hiddenForController = true;
+                this.state.inkedThisTurnVisible = false;
                 break;
 
             case ZoneName.Hand:
                 this.state.facedown = false;
                 this.state.hiddenForController = false;
+                this.state.inkedThisTurnVisible = false;
                 break;
             case ZoneName.Discard:
             case ZoneName.OutsideTheGame:
                 this.state.facedown = false;
                 this.state.hiddenForController = false;
+                this.state.inkedThisTurnVisible = false;
                 break;
 
             default:
@@ -983,9 +996,10 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     public getSummary(activePlayer: Player): any {
         const isActivePlayer = activePlayer === this.controller;
         const selectionState = activePlayer.getCardSelectionState(this);
+        const isInkedThisTurnVisible = this.isInkwell() && !!this.inkedThisTurnVisible;
 
         // If it is not the active player and in opposing hand or deck - return facedown card
-        if (this.zone.hiddenForPlayers === WildcardRelativePlayer.Any || (!isActivePlayer && this.zone.hiddenForPlayers === RelativePlayer.Opponent)) {
+        if (!isInkedThisTurnVisible && (this.zone.hiddenForPlayers === WildcardRelativePlayer.Any || (!isActivePlayer && this.zone.hiddenForPlayers === RelativePlayer.Opponent))) {
             const state = {
                 controllerId: this.controller.id,
                 ownerId: this.owner.id,
@@ -1034,9 +1048,9 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     private isHiddenForPlayer(player: Player) {
         switch (player) {
             case this.controller:
-                return this.state.hiddenForController;
+                return (this.isInkwell() && !this.state.inkedThisTurnVisible) || this.state.hiddenForController;
             case this.controller.opponent:
-                return this.state.hiddenForOpponent;
+                return (this.isInkwell() && !this.state.inkedThisTurnVisible) || this.state.hiddenForOpponent;
             default:
                 Contract.fail(`Unknown player: ${player}`);
                 return false;

@@ -8,7 +8,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "2_TFC",
@@ -19,7 +20,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "3_TFC",
@@ -30,7 +32,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "4_TFC",
@@ -41,7 +44,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "5_TFC",
@@ -52,7 +56,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 8
+    "ink_cost": 8,
+    "type": "character"
   },
   {
     "id": "6_TFC",
@@ -63,7 +68,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "7_TFC",
@@ -74,7 +80,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "8_TFC",
@@ -85,7 +92,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "9_TFC",
@@ -96,7 +104,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "10_TFC",
@@ -107,7 +116,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "11_TFC",
@@ -118,7 +128,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "12_TFC",
@@ -129,7 +140,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "13_TFC",
@@ -140,7 +152,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "14_TFC",
@@ -151,7 +164,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "15_TFC",
@@ -162,7 +176,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "16_TFC",
@@ -173,7 +188,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "17_TFC",
@@ -184,7 +200,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "18_TFC",
@@ -195,7 +212,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "19_TFC",
@@ -206,7 +224,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "20_TFC",
@@ -217,7 +236,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "21_TFC",
@@ -228,7 +248,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 7
+    "ink_cost": 7,
+    "type": "character"
   },
   {
     "id": "22_TFC",
@@ -239,7 +260,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "23_TFC",
@@ -250,7 +272,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "24_TFC",
@@ -261,7 +284,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "25_TFC",
@@ -272,7 +296,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "song"
   },
   {
     "id": "26_TFC",
@@ -283,7 +308,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "action"
   },
   {
     "id": "27_TFC",
@@ -294,7 +320,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "song"
   },
   {
     "id": "28_TFC",
@@ -305,7 +332,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "action"
   },
   {
     "id": "29_TFC",
@@ -316,7 +344,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "action"
   },
   {
     "id": "30_TFC",
@@ -327,7 +356,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "song"
   },
   {
     "id": "31_TFC",
@@ -338,7 +368,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "action"
   },
   {
     "id": "32_TFC",
@@ -349,7 +380,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "item"
   },
   {
     "id": "33_TFC",
@@ -360,7 +392,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "item"
   },
   {
     "id": "34_TFC",
@@ -371,7 +404,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "item"
   },
   {
     "id": "35_TFC",
@@ -382,7 +416,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "36_TFC",
@@ -393,7 +428,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "37_TFC",
@@ -404,7 +440,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 7
+    "ink_cost": 7,
+    "type": "character"
   },
   {
     "id": "38_TFC",
@@ -415,7 +452,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "39_TFC",
@@ -426,7 +464,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "40_TFC",
@@ -437,7 +476,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "41_TFC",
@@ -448,7 +488,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "42_TFC",
@@ -459,7 +500,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 8
+    "ink_cost": 8,
+    "type": "character"
   },
   {
     "id": "43_TFC",
@@ -470,7 +512,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "44_TFC",
@@ -481,7 +524,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "45_TFC",
@@ -492,7 +536,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "46_TFC",
@@ -503,7 +548,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "47_TFC",
@@ -514,7 +560,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "48_TFC",
@@ -525,7 +572,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "49_TFC",
@@ -536,7 +584,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "50_TFC",
@@ -547,7 +596,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "51_TFC",
@@ -558,7 +608,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "52_TFC",
@@ -569,7 +620,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "53_TFC",
@@ -580,7 +632,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "54_TFC",
@@ -591,7 +644,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "55_TFC",
@@ -602,7 +656,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "56_TFC",
@@ -613,7 +668,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "57_TFC",
@@ -624,7 +680,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "58_TFC",
@@ -635,7 +692,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "59_TFC",
@@ -646,7 +704,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 7
+    "ink_cost": 7,
+    "type": "character"
   },
   {
     "id": "60_TFC",
@@ -657,7 +716,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "61_TFC",
@@ -668,7 +728,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "62_TFC",
@@ -679,7 +740,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "action"
   },
   {
     "id": "63_TFC",
@@ -690,7 +752,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "action"
   },
   {
     "id": "64_TFC",
@@ -701,7 +764,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "song"
   },
   {
     "id": "65_TFC",
@@ -712,7 +776,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "song"
   },
   {
     "id": "66_TFC",
@@ -723,7 +788,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "item"
   },
   {
     "id": "67_TFC",
@@ -734,7 +800,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "item"
   },
   {
     "id": "68_TFC",
@@ -745,7 +812,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "item"
   },
   {
     "id": "69_TFC",
@@ -756,7 +824,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "70_TFC",
@@ -767,7 +836,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "71_TFC",
@@ -778,7 +848,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "72_TFC",
@@ -789,7 +860,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "73_TFC",
@@ -800,7 +872,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "74_TFC",
@@ -811,7 +884,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "75_TFC",
@@ -822,7 +896,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "76_TFC",
@@ -833,7 +908,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 8
+    "ink_cost": 8,
+    "type": "character"
   },
   {
     "id": "77_TFC",
@@ -844,7 +920,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "78_TFC",
@@ -855,7 +932,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "79_TFC",
@@ -866,7 +944,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "80_TFC",
@@ -877,7 +956,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "81_TFC",
@@ -888,7 +968,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "82_TFC",
@@ -899,7 +980,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "83_TFC",
@@ -910,7 +992,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "84_TFC",
@@ -921,7 +1004,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "85_TFC",
@@ -932,7 +1016,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "86_TFC",
@@ -943,7 +1028,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "87_TFC",
@@ -954,7 +1040,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "88_TFC",
@@ -965,7 +1052,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 7
+    "ink_cost": 7,
+    "type": "character"
   },
   {
     "id": "89_TFC",
@@ -976,7 +1064,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "90_TFC",
@@ -987,7 +1076,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "91_TFC",
@@ -998,7 +1088,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "92_TFC",
@@ -1009,7 +1100,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "93_TFC",
@@ -1020,7 +1112,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "94_TFC",
@@ -1031,7 +1124,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "action"
   },
   {
     "id": "95_TFC",
@@ -1042,7 +1136,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "song"
   },
   {
     "id": "96_TFC",
@@ -1053,7 +1148,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "action"
   },
   {
     "id": "97_TFC",
@@ -1064,7 +1160,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "action"
   },
   {
     "id": "98_TFC",
@@ -1075,7 +1172,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "song"
   },
   {
     "id": "99_TFC",
@@ -1086,7 +1184,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "action"
   },
   {
     "id": "100_TFC",
@@ -1097,7 +1196,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "action"
   },
   {
     "id": "101_TFC",
@@ -1108,7 +1208,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "item"
   },
   {
     "id": "102_TFC",
@@ -1119,7 +1220,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "item"
   },
   {
     "id": "103_TFC",
@@ -1130,7 +1232,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "104_TFC",
@@ -1141,7 +1244,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 7
+    "ink_cost": 7,
+    "type": "character"
   },
   {
     "id": "105_TFC",
@@ -1152,7 +1256,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "106_TFC",
@@ -1163,7 +1268,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "107_TFC",
@@ -1174,7 +1280,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 7
+    "ink_cost": 7,
+    "type": "character"
   },
   {
     "id": "108_TFC",
@@ -1185,7 +1292,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "109_TFC",
@@ -1196,7 +1304,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "110_TFC",
@@ -1207,7 +1316,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "111_TFC",
@@ -1218,7 +1328,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "112_TFC",
@@ -1229,7 +1340,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "113_TFC",
@@ -1240,7 +1352,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 9
+    "ink_cost": 9,
+    "type": "character"
   },
   {
     "id": "114_TFC",
@@ -1251,7 +1364,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "115_TFC",
@@ -1262,7 +1376,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 8
+    "ink_cost": 8,
+    "type": "character"
   },
   {
     "id": "116_TFC",
@@ -1273,7 +1388,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "117_TFC",
@@ -1284,7 +1400,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "118_TFC",
@@ -1295,7 +1412,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "119_TFC",
@@ -1306,7 +1424,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "120_TFC",
@@ -1317,7 +1436,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "121_TFC",
@@ -1328,7 +1448,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "122_TFC",
@@ -1339,7 +1460,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "123_TFC",
@@ -1350,7 +1472,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 8
+    "ink_cost": 8,
+    "type": "character"
   },
   {
     "id": "124_TFC",
@@ -1361,7 +1484,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "125_TFC",
@@ -1372,7 +1496,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "126_TFC",
@@ -1383,7 +1508,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "127_TFC",
@@ -1394,7 +1520,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "128_TFC",
@@ -1405,7 +1532,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 7
+    "ink_cost": 7,
+    "type": "song"
   },
   {
     "id": "129_TFC",
@@ -1416,7 +1544,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "action"
   },
   {
     "id": "130_TFC",
@@ -1427,7 +1556,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "action"
   },
   {
     "id": "131_TFC",
@@ -1438,7 +1568,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "action"
   },
   {
     "id": "132_TFC",
@@ -1449,7 +1580,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "action"
   },
   {
     "id": "133_TFC",
@@ -1460,7 +1592,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "action"
   },
   {
     "id": "134_TFC",
@@ -1471,7 +1604,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "item"
   },
   {
     "id": "135_TFC",
@@ -1482,7 +1616,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "item"
   },
   {
     "id": "136_TFC",
@@ -1493,7 +1628,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "item"
   },
   {
     "id": "137_TFC",
@@ -1504,7 +1640,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "138_TFC",
@@ -1515,7 +1652,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "139_TFC",
@@ -1526,7 +1664,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "140_TFC",
@@ -1537,7 +1676,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "141_TFC",
@@ -1548,7 +1688,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "142_TFC",
@@ -1559,7 +1700,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "143_TFC",
@@ -1570,7 +1712,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 7
+    "ink_cost": 7,
+    "type": "character"
   },
   {
     "id": "144_TFC",
@@ -1581,7 +1724,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "145_TFC",
@@ -1592,7 +1736,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "146_TFC",
@@ -1603,7 +1748,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "147_TFC",
@@ -1614,7 +1760,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 7
+    "ink_cost": 7,
+    "type": "character"
   },
   {
     "id": "148_TFC",
@@ -1625,7 +1772,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "149_TFC",
@@ -1636,7 +1784,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "150_TFC",
@@ -1647,7 +1796,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "151_TFC",
@@ -1658,7 +1808,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "152_TFC",
@@ -1669,7 +1820,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "153_TFC",
@@ -1680,7 +1832,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "154_TFC",
@@ -1691,7 +1844,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "155_TFC",
@@ -1702,7 +1856,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "156_TFC",
@@ -1713,7 +1868,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "157_TFC",
@@ -1724,7 +1880,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "158_TFC",
@@ -1735,7 +1892,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "159_TFC",
@@ -1746,7 +1904,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 8
+    "ink_cost": 8,
+    "type": "character"
   },
   {
     "id": "160_TFC",
@@ -1757,7 +1916,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 7
+    "ink_cost": 7,
+    "type": "character"
   },
   {
     "id": "161_TFC",
@@ -1768,7 +1928,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "action"
   },
   {
     "id": "162_TFC",
@@ -1779,7 +1940,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "action"
   },
   {
     "id": "163_TFC",
@@ -1790,7 +1952,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "song"
   },
   {
     "id": "164_TFC",
@@ -1801,7 +1964,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "song"
   },
   {
     "id": "165_TFC",
@@ -1812,7 +1976,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "action"
   },
   {
     "id": "166_TFC",
@@ -1823,7 +1988,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "item"
   },
   {
     "id": "167_TFC",
@@ -1834,7 +2000,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "item"
   },
   {
     "id": "168_TFC",
@@ -1845,7 +2012,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "item"
   },
   {
     "id": "169_TFC",
@@ -1856,7 +2024,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "item"
   },
   {
     "id": "170_TFC",
@@ -1867,7 +2036,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "item"
   },
   {
     "id": "171_TFC",
@@ -1878,7 +2048,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "172_TFC",
@@ -1889,7 +2060,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "173_TFC",
@@ -1900,7 +2072,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "174_TFC",
@@ -1911,7 +2084,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "175_TFC",
@@ -1922,7 +2096,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "176_TFC",
@@ -1933,7 +2108,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "177_TFC",
@@ -1944,7 +2120,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "178_TFC",
@@ -1955,7 +2132,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 8
+    "ink_cost": 8,
+    "type": "character"
   },
   {
     "id": "179_TFC",
@@ -1966,7 +2144,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "180_TFC",
@@ -1977,7 +2156,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "181_TFC",
@@ -1988,7 +2168,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "182_TFC",
@@ -1999,7 +2180,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "183_TFC",
@@ -2010,7 +2192,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "184_TFC",
@@ -2021,7 +2204,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "185_TFC",
@@ -2032,7 +2216,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 8
+    "ink_cost": 8,
+    "type": "character"
   },
   {
     "id": "186_TFC",
@@ -2043,7 +2228,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "187_TFC",
@@ -2054,7 +2240,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "188_TFC",
@@ -2065,7 +2252,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "189_TFC",
@@ -2076,7 +2264,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 7
+    "ink_cost": 7,
+    "type": "character"
   },
   {
     "id": "190_TFC",
@@ -2087,7 +2276,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "191_TFC",
@@ -2098,7 +2288,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "192_TFC",
@@ -2109,7 +2300,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "193_TFC",
@@ -2120,7 +2312,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "194_TFC",
@@ -2131,7 +2324,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "195_TFC",
@@ -2142,7 +2336,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "song"
   },
   {
     "id": "196_TFC",
@@ -2153,7 +2348,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "action"
   },
   {
     "id": "197_TFC",
@@ -2164,7 +2360,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "action"
   },
   {
     "id": "198_TFC",
@@ -2175,7 +2372,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "song"
   },
   {
     "id": "199_TFC",
@@ -2186,7 +2384,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "action"
   },
   {
     "id": "200_TFC",
@@ -2197,7 +2396,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "action"
   },
   {
     "id": "201_TFC",
@@ -2208,7 +2408,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "item"
   },
   {
     "id": "202_TFC",
@@ -2219,7 +2420,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "item"
   },
   {
     "id": "203_TFC",
@@ -2230,7 +2432,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "item"
   },
   {
     "id": "204_TFC",
@@ -2241,7 +2444,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "item"
   },
   {
     "id": "1_SSK",
@@ -2252,7 +2456,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "2_SSK",
@@ -2263,7 +2468,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "3_SSK",
@@ -2274,7 +2480,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "4_SSK",
@@ -2285,7 +2492,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "5_SSK",
@@ -2296,7 +2504,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "6_SSK",
@@ -2307,7 +2516,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "7_SSK",
@@ -2318,7 +2528,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "8_SSK",
@@ -2329,7 +2540,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "9_SSK",
@@ -2340,7 +2552,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "10_SSK",
@@ -2351,7 +2564,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "11_SSK",
@@ -2362,7 +2576,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "12_SSK",
@@ -2373,7 +2588,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "13_SSK",
@@ -2384,7 +2600,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 9
+    "ink_cost": 9,
+    "type": "character"
   },
   {
     "id": "14_SSK",
@@ -2395,7 +2612,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "15_SSK",
@@ -2406,7 +2624,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "16_SSK",
@@ -2417,7 +2636,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "17_SSK",
@@ -2428,7 +2648,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "18_SSK",
@@ -2439,7 +2660,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "19_SSK",
@@ -2450,7 +2672,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "20_SSK",
@@ -2461,7 +2684,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "21_SSK",
@@ -2472,7 +2696,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 7
+    "ink_cost": 7,
+    "type": "character"
   },
   {
     "id": "22_SSK",
@@ -2483,7 +2708,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "23_SSK",
@@ -2494,7 +2720,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "24_SSK",
@@ -2505,7 +2732,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "25_SSK",
@@ -2516,7 +2744,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "song"
   },
   {
     "id": "26_SSK",
@@ -2527,7 +2756,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "action"
   },
   {
     "id": "27_SSK",
@@ -2538,7 +2768,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "action"
   },
   {
     "id": "28_SSK",
@@ -2549,7 +2780,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "song"
   },
   {
     "id": "29_SSK",
@@ -2560,7 +2792,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "action"
   },
   {
     "id": "30_SSK",
@@ -2571,7 +2804,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "item"
   },
   {
     "id": "31_SSK",
@@ -2582,7 +2816,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "item"
   },
   {
     "id": "32_SSK",
@@ -2593,7 +2828,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "item"
   },
   {
     "id": "33_SSK",
@@ -2604,7 +2840,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "location"
   },
   {
     "id": "34_SSK",
@@ -2615,7 +2852,8 @@
     "ink_colors": [
       "amber"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "location"
   },
   {
     "id": "35_SSK",
@@ -2626,7 +2864,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 8
+    "ink_cost": 8,
+    "type": "character"
   },
   {
     "id": "36_SSK",
@@ -2637,7 +2876,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "37_SSK",
@@ -2648,7 +2888,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "38_SSK",
@@ -2659,7 +2900,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "39_SSK",
@@ -2670,7 +2912,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "40_SSK",
@@ -2681,7 +2924,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "41_SSK",
@@ -2692,7 +2936,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "42_SSK",
@@ -2703,7 +2948,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "43_SSK",
@@ -2714,7 +2960,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "44_SSK",
@@ -2725,7 +2972,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "45_SSK",
@@ -2736,7 +2984,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "46_SSK",
@@ -2747,7 +2996,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 7
+    "ink_cost": 7,
+    "type": "character"
   },
   {
     "id": "47_SSK",
@@ -2758,7 +3008,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "48_SSK",
@@ -2769,7 +3020,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "49_SSK",
@@ -2780,7 +3032,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 7
+    "ink_cost": 7,
+    "type": "character"
   },
   {
     "id": "50_SSK",
@@ -2791,7 +3044,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 9
+    "ink_cost": 9,
+    "type": "character"
   },
   {
     "id": "51_SSK",
@@ -2802,7 +3056,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "52_SSK",
@@ -2813,7 +3068,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "53_SSK",
@@ -2824,7 +3080,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "54_SSK",
@@ -2835,7 +3092,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "55_SSK",
@@ -2846,7 +3104,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "56_SSK",
@@ -2857,7 +3116,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "57_SSK",
@@ -2868,7 +3128,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "58_SSK",
@@ -2879,7 +3140,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "59_SSK",
@@ -2890,7 +3152,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "action"
   },
   {
     "id": "60_SSK",
@@ -2901,7 +3164,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "action"
   },
   {
     "id": "61_SSK",
@@ -2912,7 +3176,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "song"
   },
   {
     "id": "62_SSK",
@@ -2923,7 +3188,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "action"
   },
   {
     "id": "63_SSK",
@@ -2934,7 +3200,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "action"
   },
   {
     "id": "64_SSK",
@@ -2945,7 +3212,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "item"
   },
   {
     "id": "65_SSK",
@@ -2956,7 +3224,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "item"
   },
   {
     "id": "66_SSK",
@@ -2967,7 +3236,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "item"
   },
   {
     "id": "67_SSK",
@@ -2978,7 +3248,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "location"
   },
   {
     "id": "68_SSK",
@@ -2989,7 +3260,8 @@
     "ink_colors": [
       "amethyst"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "location"
   },
   {
     "id": "69_SSK",
@@ -3000,7 +3272,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 9
+    "ink_cost": 9,
+    "type": "character"
   },
   {
     "id": "70_SSK",
@@ -3011,7 +3284,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "71_SSK",
@@ -3022,7 +3296,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "72_SSK",
@@ -3033,7 +3308,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "73_SSK",
@@ -3044,7 +3320,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "74_SSK",
@@ -3055,7 +3332,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "75_SSK",
@@ -3066,7 +3344,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "76_SSK",
@@ -3077,7 +3356,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "77_SSK",
@@ -3088,7 +3368,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "78_SSK",
@@ -3099,7 +3380,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "79_SSK",
@@ -3110,7 +3392,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "80_SSK",
@@ -3121,7 +3404,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "81_SSK",
@@ -3132,7 +3416,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "82_SSK",
@@ -3143,7 +3428,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "83_SSK",
@@ -3154,7 +3440,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 7
+    "ink_cost": 7,
+    "type": "character"
   },
   {
     "id": "84_SSK",
@@ -3165,7 +3452,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 7
+    "ink_cost": 7,
+    "type": "character"
   },
   {
     "id": "85_SSK",
@@ -3176,7 +3464,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "86_SSK",
@@ -3187,7 +3476,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "87_SSK",
@@ -3198,7 +3488,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "88_SSK",
@@ -3209,7 +3500,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "89_SSK",
@@ -3220,7 +3512,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "90_SSK",
@@ -3231,7 +3524,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "91_SSK",
@@ -3242,7 +3536,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "92_SSK",
@@ -3253,7 +3548,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "93_SSK",
@@ -3264,7 +3560,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "94_SSK",
@@ -3275,7 +3572,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "action"
   },
   {
     "id": "95_SSK",
@@ -3286,7 +3584,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "action"
   },
   {
     "id": "96_SSK",
@@ -3297,7 +3596,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "song"
   },
   {
     "id": "97_SSK",
@@ -3308,7 +3608,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "action"
   },
   {
     "id": "98_SSK",
@@ -3319,7 +3620,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "item"
   },
   {
     "id": "99_SSK",
@@ -3330,7 +3632,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "item"
   },
   {
     "id": "100_SSK",
@@ -3341,7 +3644,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "item"
   },
   {
     "id": "101_SSK",
@@ -3352,7 +3656,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "location"
   },
   {
     "id": "102_SSK",
@@ -3363,7 +3668,8 @@
     "ink_colors": [
       "emerald"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "location"
   },
   {
     "id": "103_SSK",
@@ -3374,7 +3680,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "104_SSK",
@@ -3385,7 +3692,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "105_SSK",
@@ -3396,7 +3704,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "106_SSK",
@@ -3407,7 +3716,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "107_SSK",
@@ -3418,7 +3728,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "108_SSK",
@@ -3429,7 +3740,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "109_SSK",
@@ -3440,7 +3752,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "110_SSK",
@@ -3451,7 +3764,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "111_SSK",
@@ -3462,7 +3776,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "112_SSK",
@@ -3473,7 +3788,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "113_SSK",
@@ -3484,7 +3800,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "114_SSK",
@@ -3495,7 +3812,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "115_SSK",
@@ -3506,7 +3824,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "116_SSK",
@@ -3517,7 +3836,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 7
+    "ink_cost": 7,
+    "type": "character"
   },
   {
     "id": "117_SSK",
@@ -3528,7 +3848,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "118_SSK",
@@ -3539,7 +3860,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "119_SSK",
@@ -3550,7 +3872,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 9
+    "ink_cost": 9,
+    "type": "character"
   },
   {
     "id": "120_SSK",
@@ -3561,7 +3884,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "121_SSK",
@@ -3572,7 +3896,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "122_SSK",
@@ -3583,7 +3908,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "123_SSK",
@@ -3594,7 +3920,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 7
+    "ink_cost": 7,
+    "type": "character"
   },
   {
     "id": "124_SSK",
@@ -3605,7 +3932,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "125_SSK",
@@ -3616,7 +3944,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "126_SSK",
@@ -3627,7 +3956,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "127_SSK",
@@ -3638,7 +3968,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "action"
   },
   {
     "id": "128_SSK",
@@ -3649,7 +3980,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "action"
   },
   {
     "id": "129_SSK",
@@ -3660,7 +3992,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 7
+    "ink_cost": 7,
+    "type": "song"
   },
   {
     "id": "130_SSK",
@@ -3671,7 +4004,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "action"
   },
   {
     "id": "131_SSK",
@@ -3682,7 +4016,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "action"
   },
   {
     "id": "132_SSK",
@@ -3693,7 +4028,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "item"
   },
   {
     "id": "133_SSK",
@@ -3704,7 +4040,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "item"
   },
   {
     "id": "134_SSK",
@@ -3715,7 +4052,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "item"
   },
   {
     "id": "135_SSK",
@@ -3726,7 +4064,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "location"
   },
   {
     "id": "136_SSK",
@@ -3737,7 +4076,8 @@
     "ink_colors": [
       "ruby"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "location"
   },
   {
     "id": "137_SSK",
@@ -3748,7 +4088,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "138_SSK",
@@ -3759,7 +4100,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "139_SSK",
@@ -3770,7 +4112,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "140_SSK",
@@ -3781,7 +4124,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "141_SSK",
@@ -3792,7 +4136,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "142_SSK",
@@ -3803,7 +4148,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "143_SSK",
@@ -3814,7 +4160,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "144_SSK",
@@ -3825,7 +4172,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "145_SSK",
@@ -3836,7 +4184,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 9
+    "ink_cost": 9,
+    "type": "character"
   },
   {
     "id": "146_SSK",
@@ -3847,7 +4196,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "147_SSK",
@@ -3858,7 +4208,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "148_SSK",
@@ -3869,7 +4220,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "149_SSK",
@@ -3880,7 +4232,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "150_SSK",
@@ -3891,7 +4244,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 8
+    "ink_cost": 8,
+    "type": "character"
   },
   {
     "id": "151_SSK",
@@ -3902,7 +4256,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "152_SSK",
@@ -3913,7 +4268,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "153_SSK",
@@ -3924,7 +4280,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "154_SSK",
@@ -3935,7 +4292,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "155_SSK",
@@ -3946,7 +4304,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "156_SSK",
@@ -3957,7 +4316,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "157_SSK",
@@ -3968,7 +4328,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "158_SSK",
@@ -3979,7 +4340,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "159_SSK",
@@ -3990,7 +4352,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "160_SSK",
@@ -4001,7 +4364,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "action"
   },
   {
     "id": "161_SSK",
@@ -4012,7 +4376,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "action"
   },
   {
     "id": "162_SSK",
@@ -4023,7 +4388,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "song"
   },
   {
     "id": "163_SSK",
@@ -4034,7 +4400,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "action"
   },
   {
     "id": "164_SSK",
@@ -4045,7 +4412,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "action"
   },
   {
     "id": "165_SSK",
@@ -4056,7 +4424,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "item"
   },
   {
     "id": "166_SSK",
@@ -4067,7 +4436,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "item"
   },
   {
     "id": "167_SSK",
@@ -4078,7 +4448,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "item"
   },
   {
     "id": "168_SSK",
@@ -4089,7 +4460,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "item"
   },
   {
     "id": "169_SSK",
@@ -4100,7 +4472,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "location"
   },
   {
     "id": "170_SSK",
@@ -4111,7 +4484,8 @@
     "ink_colors": [
       "sapphire"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "location"
   },
   {
     "id": "171_SSK",
@@ -4122,7 +4496,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "172_SSK",
@@ -4133,7 +4508,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "173_SSK",
@@ -4144,7 +4520,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "174_SSK",
@@ -4155,7 +4532,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "175_SSK",
@@ -4166,7 +4544,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "176_SSK",
@@ -4177,7 +4556,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "177_SSK",
@@ -4188,7 +4568,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "178_SSK",
@@ -4199,7 +4580,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "179_SSK",
@@ -4210,7 +4592,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "180_SSK",
@@ -4221,7 +4604,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "181_SSK",
@@ -4232,7 +4616,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "182_SSK",
@@ -4243,7 +4628,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 9
+    "ink_cost": 9,
+    "type": "character"
   },
   {
     "id": "183_SSK",
@@ -4254,7 +4640,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "character"
   },
   {
     "id": "184_SSK",
@@ -4265,7 +4652,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "185_SSK",
@@ -4276,7 +4664,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 7
+    "ink_cost": 7,
+    "type": "character"
   },
   {
     "id": "186_SSK",
@@ -4287,7 +4676,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "187_SSK",
@@ -4298,7 +4688,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "188_SSK",
@@ -4309,7 +4700,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 7
+    "ink_cost": 7,
+    "type": "character"
   },
   {
     "id": "189_SSK",
@@ -4320,7 +4712,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "character"
   },
   {
     "id": "190_SSK",
@@ -4331,7 +4724,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "191_SSK",
@@ -4342,7 +4736,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "192_SSK",
@@ -4353,7 +4748,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "193_SSK",
@@ -4364,7 +4760,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "character"
   },
   {
     "id": "194_SSK",
@@ -4375,7 +4772,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 7
+    "ink_cost": 7,
+    "type": "character"
   },
   {
     "id": "195_SSK",
@@ -4386,7 +4784,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "character"
   },
   {
     "id": "196_SSK",
@@ -4397,7 +4796,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 5
+    "ink_cost": 5,
+    "type": "action"
   },
   {
     "id": "197_SSK",
@@ -4408,7 +4808,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "song"
   },
   {
     "id": "198_SSK",
@@ -4419,7 +4820,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "action"
   },
   {
     "id": "199_SSK",
@@ -4430,7 +4832,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "action"
   },
   {
     "id": "200_SSK",
@@ -4441,7 +4844,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 1
+    "ink_cost": 1,
+    "type": "item"
   },
   {
     "id": "201_SSK",
@@ -4452,7 +4856,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 4
+    "ink_cost": 4,
+    "type": "item"
   },
   {
     "id": "202_SSK",
@@ -4463,7 +4868,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 6
+    "ink_cost": 6,
+    "type": "item"
   },
   {
     "id": "203_SSK",
@@ -4474,7 +4880,8 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 3
+    "ink_cost": 3,
+    "type": "location"
   },
   {
     "id": "204_SSK",
@@ -4485,6 +4892,7 @@
     "ink_colors": [
       "steel"
     ],
-    "ink_cost": 2
+    "ink_cost": 2,
+    "type": "location"
   }
 ]

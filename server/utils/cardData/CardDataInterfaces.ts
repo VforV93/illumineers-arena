@@ -6,6 +6,7 @@ export interface ICardMapEntry {
     subtitle?: string;
     internal_name: string;
     ink_cost: number;
+    type: CardType;
 }
 
 export type ICardMapJson = ICardMapEntry[];

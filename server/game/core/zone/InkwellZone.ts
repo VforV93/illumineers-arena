@@ -1,4 +1,5 @@
-import { ZoneName, RelativePlayer } from '../Constants';
+import { WildcardRelativePlayer } from '../Constants';
+import { ZoneName } from '../Constants';
 import type { Player } from '../Player';
 import { PlayerZone } from './PlayerZone';
 import * as Helpers from '../utils/Helpers.js';
@@ -7,7 +8,7 @@ import type { IPlayableCard } from '../card/baseClasses/PlayableCard';
 import type Game from '../Game';
 
 export class InkwellZone extends PlayerZone<IPlayableCard> {
-    public override readonly hiddenForPlayers: RelativePlayer.Opponent;
+    public override readonly hiddenForPlayers: WildcardRelativePlayer.Any;
     public override readonly name: ZoneName.Inkwell;
 
     public get exertedInkCount() {
@@ -29,7 +30,7 @@ export class InkwellZone extends PlayerZone<IPlayableCard> {
     public constructor(game: Game, owner: Player) {
         super(game, owner);
 
-        this.hiddenForPlayers = RelativePlayer.Opponent;
+        this.hiddenForPlayers = WildcardRelativePlayer.Any;
         this.name = ZoneName.Inkwell;
     }
 

@@ -23,7 +23,7 @@ export class Deck {
         const mapEntry = cardDataGetter.cardMap.get(internalId);
         Contract.assertNotNullLike(mapEntry, `Card internal id ${internalId} for set code ${cardId} not found in card map`);
 
-        return { id: cardId, count, internalName: mapEntry.id, cost: mapEntry.ink_cost };
+        return { id: cardId, count, internalName: mapEntry.id, cost: mapEntry.ink_cost, type: mapEntry.type };
     }
 
     public readonly id?: string;

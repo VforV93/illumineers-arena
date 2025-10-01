@@ -176,8 +176,8 @@ export class MockSocket extends Socket {
 class MockCardDataGetter extends CardDataGetter {
     public constructor() {
         const mockCardMapJson: ICardMapJson = [
-            { id: 'mock-card-1', name: 'Mock Card 1', internal_name: 'Mock Card 1', ink_cost: 1 },
-            { id: 'mock-card-2', name: 'Mock Card 2', internal_name: 'Mock Card 2', ink_cost: 2 }
+            { id: 'mock-card-1', name: 'Mock Card 1', internal_name: 'Mock Card 1', ink_cost: 1, type: CardType.Character },
+            { id: 'mock-card-2', name: 'Mock Card 2', internal_name: 'Mock Card 2', ink_cost: 2, type: CardType.Character }
         ];
         const mockPlayableCardTitles = ['Mock Card 1', 'Mock Card 2'];
         const mockSetCodeMap = { MOCK001: 'mock-card-1', MOCK002: 'mock-card-2' };

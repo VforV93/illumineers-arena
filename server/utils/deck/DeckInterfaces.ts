@@ -1,6 +1,7 @@
 export interface ILorcanaDbCardEntry {
     id: string;
     count: number;
+    type: string;
 }
 
 export interface IInternalCardEntry extends ILorcanaDbCardEntry {

@@ -13,6 +13,9 @@ const EventToTitleFunc = {
     onCharacterEntersPlay(event: any) {
         return `${event.card.name} entering play`;
     },
+    onUnitEntersPlay(event: any) {
+        return `${event.card.name} entering play`;
+    },
     onInitiateAbilityEffects(event: any) {
         return `the effects of ${event.card.name}`;
     },

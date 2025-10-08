@@ -40,6 +40,8 @@ import type { IDefeatCardProperties } from './DefeatCardSystem';
 import { DefeatCardSystem } from './DefeatCardSystem';
 import type { IPlayerLastingEffectProperties } from './PlayerLastingEffectSystem';
 import { PlayerLastingEffectSystem } from './PlayerLastingEffectSystem';
+import type { INoActionSystemProperties } from './NoActionSystem';
+import { NoActionSystem } from './NoActionSystem';
 
 
 type PropsFactory<Props, TContext extends AbilityContext = AbilityContext> = Props | ((context: TContext) => Props);
@@ -119,6 +121,10 @@ export function damage<TContext extends AbilityContext = AbilityContext>(propert
             propertyFactory,
             { type: DamageType.Ability }
         ));
+}
+
+export function noAction<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<INoActionSystemProperties, TContext> = {}) {
+    return new NoActionSystem<TContext>(propertyFactory);
 }
 
 

@@ -136,6 +136,8 @@ class GameStateBuilder {
         context.player2.moveAllNonBaseZonesToRemoved();
 
         if (options.phase !== 'setup') {
+            context.player1.player.addLore(options.player1.lore || 0);
+            context.player2.player.addLore(options.player2.lore || 0);
             // Resources
             context.player1.setInkwellCards(resources1, [ZoneName.OutsideTheGame]);
             context.player2.setInkwellCards(resources2, [ZoneName.OutsideTheGame]);
@@ -234,6 +236,7 @@ class GameStateBuilder {
             'discard',
             'deck',
             'isFirstPlayer',
+            'lore',
         ];
         // list of approved property names for setup phase
         const setupPhase = [

@@ -365,6 +365,16 @@ class Game extends EventEmitter {
         this.pipeline.handleCardClicked(player, card);
     }
 
+    checkWinCondition() {
+        // const losingPlayers = this.getPlayers().filter((player) => player.base.damage >= player.base.getHp());
+        const winningPlayer = this.getPlayers().filter((player) => player.lore >= 20);
+        if (winningPlayer.length === 1) {
+            this.endGame(winningPlayer[0], 'lore reached 20');
+        } else if (winningPlayer.length === 2) { // tie game - current/active player wins
+            this.endGame(this.getActivePlayer(), 'both players reached 20 lore');
+        }
+    }
+
     /**
      * Display message declaring victory for one player, and record stats for
      * the game
@@ -700,7 +710,7 @@ class Game extends EventEmitter {
             // (!this.currentAttack && this.ongoingEffectEngine.resolveEffects(hasChanged)) ||
             this.ongoingEffectEngine.resolveEffects(hasChanged) || hasChanged
         ) {
-            // this.checkWinCondition();  TODO this should not be commented
+            this.checkWinCondition();
             // if the state has changed, check for:
 
             // - any defeated units

@@ -4,7 +4,7 @@ import type { GameEvent } from '../../event/GameEvent';
 import type Game from '../../Game';
 import type { GameObjectRef } from '../../GameObjectBase';
 import type { Player } from '../../Player';
-import type { IInPlayCard, IInPlayCardState, InPlayCardConstructor } from '../baseClasses/InPlayCard';
+import { InPlayCard, type IInPlayCard, type IInPlayCardState, type InPlayCardConstructor } from '../baseClasses/InPlayCard';
 import type { Card } from '../Card';
 import { InitializeCardStateOption } from '../Card';
 import { WithDamage, type ICardWithDamageProperty } from './Damage';
@@ -31,6 +31,10 @@ import { MoveToLocationAction } from '../../../actions/MoveToLocationAction';
 import { InitiateAttackAction } from '../../../actions/InitiateAttackAction';
 import { QuestAction } from '../../../actions/QuestAction';
 import type { IOngoingCardEffect } from '../../ongoingEffect/IOngoingCardEffect';
+import { BodyguardAbility } from '../../../abilities/keyword/BodyguardAbility';
+
+
+export const CharacterPropertiesCard = WithCharacterProperties(InPlayCard);
 
 export interface ICharacterPropertiesCardState extends IInPlayCardState {
     // defaultArenaInternal: Arena;
@@ -100,7 +104,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
     return class AsCharacter extends (StatsAndDamageClass as typeof StatsAndDamageClass & InPlayCardConstructor<TState & ICharacterPropertiesCardState>) implements ICharacterCard {
         public static registerRulesListeners(game: Game) {
             // register listeners for when-played keyword abilities (see comment in EventWindow.ts for explanation of 'postResolve')
-            game.on(EventName.OnCharacterEntersPlay + ':postResolve', (event) => {
+            game.on(EventName.OnUnitEntersPlay + ':postResolve', (event) => {
                 const card = event.card as Card;
                 if (card.isCharacter()) {
                     card.checkRegisterWhenPlayedKeywordAbilities(event);
@@ -674,36 +678,28 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
          * Also adds a listener to remove the registered abilities after the effect resolves.
          */
         public checkRegisterWhenPlayedKeywordAbilities(event: GameEvent) {
-            throw new Error('CharacterProperties.checkRegisterWhenPlayedKeywordAbilities: not implemented');
-            // const hasAmbush = this.hasSomeKeyword(KeywordName.Ambush);
-            // const hasShielded = this.hasSomeKeyword(KeywordName.Shielded);
+            const hasBodyguard = this.hasSomeKeyword(KeywordName.Bodyguard);
 
-            // if (!hasAmbush && !hasShielded) {
-            //     return;
-            // }
+            if (!hasBodyguard) {
+                return;
+            }
 
-            // Contract.assertIsNullLike(
-            //     this._whenPlayedKeywordAbilities,
-            //     `Failed to unregister when played abilities from previous play: ${this._whenPlayedKeywordAbilities?.map((ability) => ability.title).join(', ')}`
-            // );
+            Contract.assertIsNullLike(
+                this._whenPlayedKeywordAbilities,
+                `Failed to unregister when played abilities from previous play: ${this._whenPlayedKeywordAbilities?.map((ability) => ability.title).join(', ')}`
+            );
 
-            // this._whenPlayedKeywordAbilities = [];
+            this._whenPlayedKeywordAbilities = [];
 
-            // if (hasAmbush) {
-            //     const ambushProps = Object.assign(this.buildGeneralAbilityProps('keyword_ambush'), AmbushAbility.buildAmbushAbilityProperties());
-            //     const ambushAbility = this.createTriggeredAbility(ambushProps);
-            //     ambushAbility.registerEvents();
-            //     this._whenPlayedKeywordAbilities.push(ambushAbility);
-            // }
+            if (hasBodyguard) {
+                const bodyguardProps = Object.assign(this.buildGeneralAbilityProps('keyword_bodyguard'), BodyguardAbility.buildAmbushAbilityProperties());
+                const bodyguardAbility = this.createTriggeredAbility(bodyguardProps);
+                bodyguardAbility.registerEvents();
+                this._whenPlayedKeywordAbilities.push(bodyguardAbility);
+            }
 
-            // if (hasShielded) {
-            //     const shieldedProps = Object.assign(this.buildGeneralAbilityProps('keyword_shielded'), ShieldedAbility.buildShieldedAbilityProperties());
-            //     const shieldedAbility = this.createTriggeredAbility(shieldedProps);
-            //     shieldedAbility.registerEvents();
-            //     this._whenPlayedKeywordAbilities.push(shieldedAbility);
-            // }
 
-            // event.addCleanupHandler(() => this.unregisterWhenPlayedKeywords());
+            event.addCleanupHandler(() => this.unregisterWhenPlayedKeywords());
         }
 
         /**

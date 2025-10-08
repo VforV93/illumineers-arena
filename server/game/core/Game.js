@@ -7,6 +7,7 @@ const { AbilityContext } = require('./ability/AbilityContext.js');
 const { EventWindow, TriggerHandlingMode } = require('./event/EventWindow.js');
 const { GameStateManager } = require('./GameStateManager.js');
 const { OngoingEffectEngine } = require('./ongoingEffect/OngoingEffectEngine.js');
+const { CharacterPropertiesCard } = require('./card/propertyMixins/CharacterProperties.js');
 const { GamePipeline } = require('./GamePipeline.js');
 const { Card } = require('./card/Card.js');
 const { AlertType, EventName } = require('./Constants.js');
@@ -160,6 +161,8 @@ class Game extends EventEmitter {
 
         /** @type {import('../Interfaces').IClientUIProperties} */
         this.clientUIProperties = {};
+
+        this.registerGlobalRulesListeners();
 
         details.players.forEach((player) => {
             this.playersAndSpectators[player.id] = new Player(
@@ -852,6 +855,10 @@ class Game extends EventEmitter {
 
     getSpectators() {
         throw new Error('getSpectators: not implemented');
+    }
+
+    registerGlobalRulesListeners() {
+        CharacterPropertiesCard.registerRulesListeners(this);
     }
 
     /**

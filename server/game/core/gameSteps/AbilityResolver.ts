@@ -7,6 +7,7 @@ import type { AbilityContext } from '../ability/AbilityContext.js';
 import type { ITargetResult } from '../ability/abilityTargets/TargetResolver.js';
 import type { ICostResult } from '../cost/ICost.js';
 import type { Player } from '../Player';
+import { PromptType } from './PromptInterfaces.js';
 
 export interface IPassAbilityHandler {
     buttonText: string;
@@ -249,6 +250,7 @@ export class AbilityResolver extends BaseStepWithPipeline {
             this.passAbilityHandler.hasBeenShown = true;
             this.game.promptWithHandlerMenu(this.passAbilityHandler.playerChoosing, {
                 activePromptTitle: `Trigger the ability '${this.getAbilityPromptTitle(this.context)}' or pass`,
+                promptType: PromptType.Bag,
                 choices: ['Trigger', this.passAbilityHandler.buttonText],
                 handlers: [
                     () => undefined,

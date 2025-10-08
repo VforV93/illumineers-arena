@@ -26,7 +26,7 @@ export class SetupPhase extends Phase {
         const firstPlayer = randomItem(this.game.getPlayers(), this.game.randomGenerator);
 
         this.game.promptWithHandlerMenu(firstPlayer, {
-            promptType: PromptType.Initiative,
+            promptType: PromptType.Bag,
             activePromptTitle: 'You won the flip. Choose the player to start:',
             source: 'Choose First Player',
             choices: ['Yourself', 'Opponent'],

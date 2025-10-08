@@ -17,6 +17,7 @@ export enum DisplayCardSelectionState {
 export enum PromptType {  // TODO: clean this up
     Initiative = 'initiative',
     Ink = 'ink',
+    Bag = 'bag',
     ActionWindow = 'actionWindow',
     DisplayCards = 'displayCards',
     // DistributeAmongTargets = 'distributeAmongTargets',

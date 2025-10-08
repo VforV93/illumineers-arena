@@ -291,6 +291,7 @@ export abstract class TriggerWindowBase extends BaseStep {
             activePromptTitle: 'Both players have triggered abilities in response. Choose a player to resolve all of their abilities first:',
             waitingPromptTitle: 'Waiting for opponent to choose a player to resolve their triggers first',
             choices: ['You', 'Opponent'],
+            promptType: PromptType.Bag,
             handlers: [
                 () => {
                     this.resolvePlayerOrder = [activePlayer, activePlayer.opponent];

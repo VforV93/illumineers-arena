@@ -5,6 +5,7 @@ import type { GameSystem, IGameSystemProperties } from '../core/gameSystem/GameS
 import { AggregateSystem } from '../core/gameSystem/AggregateSystem';
 import type { Player } from '../core/Player';
 import type { Card } from '../core/card/Card';
+import { PromptType } from '../core/gameSteps/PromptInterfaces';
 
 export interface IOptionalSystemProperties<TContext extends AbilityContext = AbilityContext> extends IGameSystemProperties {
     playerChoosingOptional: RelativePlayer;
@@ -43,6 +44,7 @@ export class OptionalSystem<TContext extends AbilityContext = AbilityContext> ex
 
         context.game.promptWithHandlerMenu(properties.playerChoosingOptional === RelativePlayer.Opponent ? context.player.opponent : context.player, {
             activePromptTitle: `Trigger the ability '${properties.title}' or pass`,
+            promptType: PromptType.Bag,
             choices: ['Trigger', 'Pass'],
             handlers: [
                 () => {

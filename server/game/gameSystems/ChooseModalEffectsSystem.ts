@@ -5,6 +5,7 @@ import { MetaEventName } from '../core/Constants';
 import type { IChoicesInterface } from '../TargetInterfaces';
 import type { GameSystem } from '../core/gameSystem/GameSystem';
 import type { Player } from '../core/Player';
+import { PromptType } from '../core/gameSteps/PromptInterfaces';
 
 export interface IPlayModalCardProperties<TContext extends AbilityContext = AbilityContext> extends ICardTargetSystemProperties {
     amountOfChoices: number;
@@ -39,6 +40,7 @@ export class ChooseModalEffectsSystem<TContext extends AbilityContext = AbilityC
                 activePromptTitle: Object.keys(listOfAvailableEffects).length !== amountOfRemainingChoices
                     ? `Choose ${amountOfRemainingChoices} of the following`
                     : 'Choose in which order to resolve the effects',
+                promptType: PromptType.Bag,
                 choices: Object.keys(listOfAvailableEffects),
                 handlers: Object.entries(listOfAvailableEffects).map((selectedEffect: [string, GameSystem]) => () => this.pushEvent(
                     events,

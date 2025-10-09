@@ -11,6 +11,7 @@ import { WithDamage, type ICardWithDamageProperty } from './Damage';
 import { WithPrintedStrength, type ICardWithPrintedStrengthProperty } from './PrintedStrength';
 import * as Contract from '../../utils/Contract';
 import type { IAbilityPropsWithType, IConstantAbilityProps, ITriggeredAbilityBaseProps, ITriggeredAbilityProps, WhenTypeOrStandard, Zone } from '../../../Interfaces';
+import type { SimpleZone } from '../../zone/SimpleZone';
 import type { ActionAbility } from '../../ability/ActionAbility';
 import type { IConstantAbility } from '../../ongoingEffect/IConstantAbility';
 import TriggeredAbility from '../../ability/TriggeredAbility';
@@ -380,10 +381,10 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             throw new Error('CharacterProperties.moveToCaptureZone: not implemented');
         }
 
-        public override moveTo(targetZoneName: MoveZoneDestination, initializeCardState: InitializeCardStateOption = InitializeCardStateOption.Initialize) {
+        public override moveTo(targetZoneName: MoveZoneDestination, initializeCardState: InitializeCardStateOption = InitializeCardStateOption.Initialize, index?: number) {
             const preMoveZone = this.zoneName;
 
-            super.moveTo(targetZoneName, initializeCardState);
+            super.moveTo(targetZoneName, initializeCardState, index);
 
             if (this.zoneName === preMoveZone && EnumHelpers.isPlay(this.zoneName)) {
                 this.updateStateOnDetach();
@@ -1074,13 +1075,12 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             // this assert needed for type narrowing or else the moveTo fails
             Contract.assertTrue(shiftedCharacterCard.zoneName === ZoneName.Character);
 
-            // if (shiftedCharacterCard.state.parentCard) {  // shouldn't happen!
-            //     this.unattach();
-            // }
-
+            // Get the index of the shifted character card in the character zone
+            const shiftedCharacterIndex = (shiftedCharacterCard.zone as SimpleZone).getCardIndex(shiftedCharacterCard);
             this.moveTo(
                 shiftedCharacterCard.zoneName,
-                EnumHelpers.isPlay(this.zoneName) ? InitializeCardStateOption.DoNotInitialize : InitializeCardStateOption.Initialize
+                EnumHelpers.isPlay(this.zoneName) ? InitializeCardStateOption.DoNotInitialize : InitializeCardStateOption.Initialize,
+                shiftedCharacterIndex
             );
 
             this.state.exerted = shiftedCharacterCard.exerted;

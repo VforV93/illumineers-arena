@@ -638,7 +638,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
      *
      * @param targetZoneName Zone to move to
      */
-    public moveTo(targetZoneName: MoveZoneDestination, initializeCardState: InitializeCardStateOption = InitializeCardStateOption.Initialize) {
+    public moveTo(targetZoneName: MoveZoneDestination, initializeCardState: InitializeCardStateOption = InitializeCardStateOption.Initialize, index?: number) {
         Contract.assertNotNullLike(this.state.zone, `Attempting to move card ${this.internalName} before initializing zone`);
 
         const prevZone = this.zoneName;
@@ -666,7 +666,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
             this.controller = this.owner;
         }
 
-        this.addSelfToZone(targetZoneName);
+        this.addSelfToZone(targetZoneName, index);
 
         this.postMoveSteps(prevZone, initializeCardState);
     }
@@ -686,7 +686,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     }
 
 
-    private addSelfToZone(zoneName: MoveZoneDestination) {
+    private addSelfToZone(zoneName: MoveZoneDestination, index?: number) {
         switch (zoneName) {
             case DeckZoneDestination.DeckBottom:
             case DeckZoneDestination.DeckTop:
@@ -702,7 +702,11 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
             case ZoneName.Character:
                 this.zone = this.game.characterZone;
                 Contract.assertTrue(this.canBeInPlay());
-                this.zone.addCard(this);
+                if (index !== undefined) {
+                    this.zone.addCardAtIndex(this, index);
+                } else {
+                    this.zone.addCard(this);
+                }
                 break;
             case ZoneName.Location:
                 this.zone = this.game.locationZone;

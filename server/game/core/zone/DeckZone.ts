@@ -115,6 +115,10 @@ export class DeckZone extends ZoneAbstract<IPlayableCard, IDeckZoneState> implem
         }
     }
 
+    public addCardAtIndex(card: Card, index: number): void {
+        throw new Error('Cannot add card to deck at a specific index.');
+    }
+
     public removeTopCard(): IPlayableCard | null {
         const card = this.state.deck.pop();
         return this.game.gameObjectManager.get(card);

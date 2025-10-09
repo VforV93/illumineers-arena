@@ -1,9 +1,9 @@
 import type { Card } from '../card/Card';
 import * as Contract from '../utils/Contract';
-import type { MoveZoneDestination } from '../Constants';
 import type { GameObjectRef, IGameObjectBaseState } from '../GameObjectBase';
 import type { IZoneCardFilterProperties } from './ZoneAbstract';
 import { ZoneAbstract } from './ZoneAbstract';
+import type { MoveZoneDestination } from '../Constants';
 
 export interface ISimpleZoneState<TCard extends Card> extends IGameObjectBaseState {
     cards: GameObjectRef<TCard>[];
@@ -12,7 +12,7 @@ export interface ISimpleZoneState<TCard extends Card> extends IGameObjectBaseSta
 
 /** Interface for zones that use a basic add card / remove card API */
 export interface IAddRemoveZone {
-    addCard(card: Card, zone?: MoveZoneDestination): void;
+    addCard(card: Card, zone?: MoveZoneDestination, index?: number): void;
     removeCard(card: Card): void;
 }
 
@@ -43,10 +43,21 @@ export abstract class SimpleZone<TCard extends Card = Card, TState extends IZone
         return this.cards.filter(this.buildFilterFn(filter));
     }
 
+    /** Get the index of a specific card in this zone, returns -1 if not found */
+    public getCardIndex(card: TCard): number {
+        return this.cards.indexOf(card);
+    }
+
     public addCard(card: TCard) {
         Contract.assertFalse(this.cards.includes(card), `Attempting to add card ${card.internalName} to ${this} twice`);
 
         this.state.cards.push(card.getRef());
+    }
+
+    public addCardAtIndex(card: TCard, index: number) {
+        Contract.assertNonNegative(index);
+        Contract.assertTrue(index <= this.state.cards.length, `Index ${index} is out of bounds for zone of length ${this.state.cards.length}`);
+        this.state.cards.splice(index, 0, card.getRef());
     }
 
     public removeCard(card: Card) {

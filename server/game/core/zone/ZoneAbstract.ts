@@ -26,6 +26,7 @@ export interface IZoneCardFilterProperties {
 /** Interface for zones that use a basic add card / remove card API */
 export interface IAddRemoveZone {
     addCard(card: Card, zone?: MoveZoneDestination): void;
+    addCardAtIndex(card: Card, index: number): void;
     removeCard(card: Card): void;
 }
 

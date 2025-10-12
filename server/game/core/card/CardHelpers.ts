@@ -7,6 +7,7 @@ import { ActionCard } from './ActionCard';
 import { CharacterCard } from './CharacterCard';
 import { LocationCard } from './LocationCard';
 import { ItemCard } from './ItemCard';
+import { SongCard } from './SongCard';
 
 
 /**
@@ -27,7 +28,7 @@ export function createUnimplementedCard(owner: Player, cardData: ICardDataJson):
         case CardType.Action:
             return new ActionCard(owner, cardData);
         case CardType.Song:
-            return new ActionCard(owner, cardData);
+            return new SongCard(owner, cardData);
         default:
             throw new Error(`Unexpected card type: ${cardType}`);
     }

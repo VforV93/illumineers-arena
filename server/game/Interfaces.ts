@@ -343,6 +343,10 @@ interface IWardKeywordProperties extends IKeywordPropertiesBase {
     keyword: KeywordName.Ward;
 }
 
+interface ISingTogetherKeywordProperties extends INumericKeywordProperties {
+    keyword: KeywordName.SingTogether;
+}
+
 export type IKeywordProperties =
   | IBodyguardKeywordProperties
   | IChallengerKeywordProperties
@@ -354,7 +358,8 @@ export type IKeywordProperties =
   | ISingerKeywordProperties
   | ISupportKeywordProperties
   | IVanishKeywordProperties
-  | IWardKeywordProperties;
+  | IWardKeywordProperties
+  | ISingTogetherKeywordProperties;
 
 export type Zone =
   | DeckZone

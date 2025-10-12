@@ -249,7 +249,8 @@ export enum KeywordName {
     Singer = 'singer',
     Support = 'support',
     Vanish = 'vanish',
-    Ward = 'ward'
+    Ward = 'ward',
+    SingTogether = 'sing together',
 }
 
 export enum KeywordShiftType {

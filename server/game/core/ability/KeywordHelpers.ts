@@ -44,6 +44,7 @@ export function keywordFromProperties(properties: IKeywordProperties, card: Card
         case KeywordName.Challenger:
         case KeywordName.Resist:
         case KeywordName.Singer:
+        case KeywordName.SingTogether:
             return new KeywordWithNumericValue(properties.keyword, card, properties.amount);
 
             // case KeywordName.Bounty:  // not sure which keyword should have implementation
@@ -79,6 +80,7 @@ export const isNumericType: Record<KeywordName, boolean> = {
     [KeywordName.Support]: false,
     [KeywordName.Vanish]: false,
     [KeywordName.Ward]: false,
+    [KeywordName.SingTogether]: true,
 };
 
 export const hasWhileInPlayAbility: Record<KeywordName, boolean> = {
@@ -93,6 +95,7 @@ export const hasWhileInPlayAbility: Record<KeywordName, boolean> = {
     [KeywordName.Support]: false,
     [KeywordName.Vanish]: false,
     [KeywordName.Ward]: false,
+    [KeywordName.SingTogether]: false,
     // [KeywordName.Hidden]: true, I leave this as an example in SWU, Hidden units can't be attacked the turn they are played.
     // There are no abilities that require to be refreshed during the game.
 };
@@ -129,12 +132,12 @@ function isKeywordEnabled(keyword: KeywordName, cardText: string, cardName: stri
 /**
  * Checks if the specific keyword is "enabled" in the text, i.e., if it is on by default
  * or is enabled as part of an ability effect. Only checks for "numeric" keywords, meaning
- * keywords that have a numberic value like "Challenger 2" or "Resist 1".
+ * keywords that have a numeric value like "Challenger 2" or "Resist 1".
  *
  * @returns null if the keyword is not enabled, or the numeric value if enabled
  */
 function parseNumericKeywordValueIfEnabled(keyword: KeywordName, cardText: string, cardName: string): number | null {
-    Contract.assertTrue([KeywordName.Challenger, KeywordName.Resist, KeywordName.Singer, KeywordName.Support].includes(keyword));
+    Contract.assertTrue([KeywordName.Challenger, KeywordName.Resist, KeywordName.Singer, KeywordName.Support, KeywordName.SingTogether].includes(keyword));
 
     const regex = getRegexForKeyword(keyword);
     const matchIter = cardText.matchAll(regex);
@@ -234,6 +237,8 @@ function getRegexForKeyword(keyword: KeywordName, shiftType?: KeywordShiftType) 
             return /(?:^|\s)Vanish(?=\s*\()/g;
         case KeywordName.Ward:
             return /(?:^|\s)Ward(?=\s*\()/g;
+        case KeywordName.SingTogether:
+            return /(?:^|\s)Sing Together\s+(\d+) (?=\s*\()/g;
         default:
             throw new Error(`Keyword '${keyword}' is not implemented yet`);
     }

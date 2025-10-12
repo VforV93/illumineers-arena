@@ -5,6 +5,7 @@ import { PlayCardAction } from '../core/ability/PlayCardAction.js';
 import { AbilityResolver } from '../core/gameSteps/AbilityResolver.js';
 import type { AbilityContext } from '../core/ability/AbilityContext.js';
 import type { ITargetResult } from '../core/ability/abilityTargets/TargetResolver.js';
+import { PromptType } from '../core/gameSteps/PromptInterfaces.js';
 
 export class PlayActionAction extends PlayCardAction {
     private earlyTargetResults?: ITargetResult;
@@ -92,6 +93,7 @@ export class PlayActionAction extends PlayCardAction {
             this.game.promptWithHandlerMenu(context.player, {
                 activePromptTitle: `Playing ${context.source.title} will have no effect${reason.length > 0 ? ` ${reason}` : ''}. Are you sure you want to play it?`,
                 choices: ['Play anyway', 'Cancel'],
+                promptType: PromptType.Bag,
                 handlers: [
                     () => undefined,
                     () => {

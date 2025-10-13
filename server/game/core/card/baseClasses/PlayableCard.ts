@@ -99,6 +99,12 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
             if (this.hasSomeKeyword(KeywordName.Shift)) {
                 playCardActions = playCardActions.concat(this.buildPlayCardActions(PlayType.PlayFromHandShift, propertyOverrides));
             }
+            if (this.isSong()) {
+                playCardActions = playCardActions.concat(this.buildPlayCardActions(PlayType.PlayFromHandSing, propertyOverrides));
+                if (this.hasSomeKeyword(KeywordName.SingTogether)) {
+                    playCardActions = playCardActions.concat(this.buildPlayCardActions(PlayType.PlayFromHandSingTogether, propertyOverrides));
+                }
+            }
         }
 
         // TODO remove this later!!!
@@ -161,6 +167,13 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
                     targetMode: TargetMode.Single, // attachTargetCondition: (attachTarget: Card, context: AbilityContext) => attachTarget.type === CardType.Character,
                     targetResolver: { mode: TargetMode.Single, cardTypeFilter: CardType.Character, controller: RelativePlayer.Self } });
             }
+        } else if (playType === PlayType.PlayFromHandSing) {
+            Contract.assertTrue(this.hasCost());
+            const singValue = this.cost;
+            defaultPlayAction = this.buildPlayCardAction({ ...propertyOverrides, playType, alternatePlayActionInkCost: 0, singValue: singValue });
+        } else if (playType === PlayType.PlayFromHandSingTogether) {
+            const singValue = this.getNumericKeywordTotal(KeywordName.SingTogether);
+            defaultPlayAction = this.buildPlayCardAction({ ...propertyOverrides, playType, alternatePlayActionInkCost: 0, singValue: singValue });
         } else {
             defaultPlayAction = this.buildPlayCardAction({ ...propertyOverrides, playType });
         }

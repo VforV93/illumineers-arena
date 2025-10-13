@@ -1,7 +1,8 @@
-// import { resourceCard } from '../../gameSystems/GameSystemLibrary';
 import type { IActionTargetResolver } from '../../TargetInterfaces';
 import type { Card } from '../card/Card';
-import type { CardType, CardTypeFilter, SubtypeFilter, TargetMode } from '../Constants';
+import type { CardTypeFilter, SubtypeFilter } from '../Constants';
+import type { TargetMode } from '../Constants';
+import { CardType } from '../Constants';
 import { EffectName, EventName, KeywordName, PhaseName, PlayType, RelativePlayer, ZoneName } from '../Constants';
 import type { ICost } from '../cost/ICost';
 import type { AbilityContext } from './AbilityContext';
@@ -10,7 +11,6 @@ import { TriggerHandlingMode } from '../event/EventWindow.js';
 import * as Helpers from '../utils/Helpers';
 import * as Contract from '../utils/Contract';
 import { GameEvent } from '../event/GameEvent';
-// import { ExploitCostAdjuster } from '../../abilities/keyword/exploit/ExploitCostAdjuster';
 import type Game from '../Game';
 import type { Player } from '../Player';
 import type { CostAdjuster } from '../cost/CostAdjuster';
@@ -19,6 +19,8 @@ import { MetaActionCost } from '../cost/MetaActionCost';
 import { SelectCardSystem } from '../../gameSystems/SelectCardSystem';
 import { DiscardSpecificCardSystem } from '../../gameSystems/DiscardSpecificCardSystem';
 import { cardTypeMatches } from '../utils/EnumHelpers';
+import { SingTogetherCardCost } from '../../costs/SingTogetherCardCost';
+import { ExertCardCost } from '../../costs/ExertCardCost';
 
 export interface IPlayCardActionPropertiesBase {
     playType: PlayType;
@@ -47,7 +49,12 @@ export interface IShiftPlayActionProperties extends IAlternatePlayActionProperti
     discardCardTypeFilter?: CardTypeFilter;
 }
 
-export type IPlayCardActionProperties = IStandardPlayActionProperties | IShiftPlayActionProperties;
+export interface ISingPlayActionProperties extends IAlternatePlayActionProperties {
+    playType: PlayType.PlayFromHandSing | PlayType.PlayFromHandSingTogether;
+    singValue: number;
+}
+
+export type IPlayCardActionProperties = IStandardPlayActionProperties | IShiftPlayActionProperties | ISingPlayActionProperties;
 
 export type PlayCardContext = AbilityContext & { onPlayCardSource: any };
 
@@ -97,6 +104,24 @@ export abstract class PlayCardAction extends PlayerAction {
                 playCost = new PlayCardInkCost(propertiesWithDefaults.playType, properties.alternatePlayActionInkCost);
             }
             appendToTitle = properties.appendAlternatePlayActionKeywordToTitle;
+        } else if (properties.playType === PlayType.PlayFromHandSing) {
+            const songCardCost = card.cost;
+            playCost = new ExertCardCost({ controller: RelativePlayer.Self, cardTypeFilter: CardType.Character, cardCondition: (card: Card) => card.isCharacter() && card.canSing() && card.getSingerValue() >= songCardCost });
+        } else if (properties.playType === PlayType.PlayFromHandSingTogether) {
+            const singTogetherValue = properties.singValue;
+            playCost = new SingTogetherCardCost({
+                controller: RelativePlayer.Self,
+                cardTypeFilter: CardType.Character,
+                cardCondition: (card: Card) => card.isCharacter() && card.canSing(),
+                multiSelectCardCondition: (card: Card, selectedCards: Card[], context: AbilityContext) => {
+                    const totalSingerValue = context.player.getPlayCharacters().reduce(
+                        (sum, card) => sum + (card.canSing() ? card.getSingerValue() : 0),
+                        0
+                    );
+                    return totalSingerValue >= singTogetherValue;
+                },
+                minSingValueRequired: singTogetherValue,
+            });
         } else {
             playCost = new PlayCardInkCost(propertiesWithDefaults.playType, card.cost);
         }
@@ -131,6 +156,12 @@ export abstract class PlayCardAction extends PlayerAction {
                 break;
             case PlayType.PlayFromHandShift:
                 updatedTitle = `${title} with Shift`;
+                break;
+            case PlayType.PlayFromHandSing:
+                updatedTitle = `${title} (Sing)`;
+                break;
+            case PlayType.PlayFromHandSingTogether:
+                updatedTitle = `${title} (Sing Together)`;
                 break;
             default:
                 Contract.fail(`Unknown play type: ${playType}`);

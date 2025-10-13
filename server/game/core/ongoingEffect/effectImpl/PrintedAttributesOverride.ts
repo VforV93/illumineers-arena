@@ -11,6 +11,7 @@ export interface PrintedAttributesOverride {
     printedQuestValue?: number;
     printedMoveCost?: number;
     printedSubtype?: Set<Subtype>;
+    printedSinger?: number;
 }
 
 export function getPrintedAttributesOverride<K extends keyof PrintedAttributesOverride>(

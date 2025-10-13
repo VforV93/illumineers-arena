@@ -83,7 +83,8 @@ export class QuestAction extends PlayerAction {
                         strength: context.source.getStrength(),
                         willpower: 0,
                         lore: 0,
-                        moveCost: 0
+                        moveCost: 0,
+                        singerValue: 0
                     }),
                 })
             });

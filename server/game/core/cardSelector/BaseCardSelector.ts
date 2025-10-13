@@ -7,7 +7,7 @@ import type { Player } from '../Player';
 import type Game from '../Game';
 
 export interface IBaseCardSelectorProperties<TContext> {
-    mode: Extract<TargetMode, TargetMode.AutoSingle | TargetMode.BetweenVariable | TargetMode.Exactly | TargetMode.ExactlyVariable | TargetMode.MaxStat | TargetMode.Single | TargetMode.Unlimited | TargetMode.UpTo | TargetMode.UpToVariable>;
+    mode: Extract<TargetMode, TargetMode.AutoSingle | TargetMode.BetweenVariable | TargetMode.Exactly | TargetMode.ExactlyVariable | TargetMode.MaxStat | TargetMode.Single | TargetMode.Unlimited | TargetMode.UpTo | TargetMode.UpToVariable | TargetMode.ConditionalUnlimited>;
     cardCondition?: (card: Card, context: TContext) => boolean;
     multiSelectCardCondition?: (card: Card, selectedCards: Card[], context: TContext) => boolean;
     cardTypeFilter?: CardTypeFilter | CardTypeFilter[];

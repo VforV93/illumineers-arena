@@ -11,7 +11,7 @@ import type { IPlayCardActionProperties } from '../ability/PlayCardAction';
 import { ActionAbility } from '../ability/ActionAbility';
 import { NoActionSystem } from '../../gameSystems/NoActionSystem';
 import type { IActionAbilityProps } from '../../Interfaces';
-import { PlayActionAction } from '../../actions/PlayActionAction';
+import { PlaySongAction } from '../../actions/PlaySongAction';
 
 const SongCardParent = WithCost(WithStandardAbilitySetup(PlayableCard));
 
@@ -42,7 +42,7 @@ export class SongCard extends SongCardParent {
     }
 
     public override buildPlayCardAction(properties: IPlayCardActionProperties) {
-        return new PlayActionAction(this.game, this, properties); // TODO: add here custom action for song card!
+        return new PlaySongAction(this.game, this, { ...properties });
     }
 
     public override isPlayable(): this is IPlayableCard {

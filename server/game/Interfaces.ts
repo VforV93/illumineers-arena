@@ -403,4 +403,5 @@ export type KeywordNameOrProperties = IKeywordProperties | NonParameterKeywordNa
 export type NumericKeywordName =
   | KeywordName.Challenger
   | KeywordName.Singer
-  | KeywordName.Resist;
+  | KeywordName.Resist
+  | KeywordName.SingTogether;

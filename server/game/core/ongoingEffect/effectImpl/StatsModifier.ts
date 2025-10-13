@@ -3,4 +3,5 @@ export interface StatsModifier {
     willpower: number;
     lore: number;
     moveCost: number;
+    singerValue: number;
 }

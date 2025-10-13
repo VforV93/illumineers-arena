@@ -115,7 +115,8 @@ interface ICardMaxStatTargetResolver<TContext extends AbilityContext> extends IC
 }
 
 interface ICardSingleUnlimitedTargetResolver<TContext extends AbilityContext> extends ICardTargetResolverBase<TContext> {
-    mode?: TargetMode.Single | TargetMode.Unlimited;
+    mode?: TargetMode.Single | TargetMode.Unlimited | TargetMode.ConditionalUnlimited;
     canChooseNoCards?: boolean;
     multiSelectCardCondition?: (card: Card, selectedCards: Card[], context?: TContext) => boolean;
+    hasEnoughSelectedCondition?: (selectedCards: Card[], context?: TContext) => boolean;
 }

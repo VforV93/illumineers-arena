@@ -192,7 +192,8 @@ export enum TargetMode {  // All necessary for us? FIXME
     Single = 'single',
     Unlimited = 'unlimited',
     UpTo = 'upTo',
-    UpToVariable = 'upToVariable'
+    UpToVariable = 'upToVariable',
+    ConditionalUnlimited = 'conditionalUnlimited'
 }
 
 

@@ -12,12 +12,16 @@ import type { IBetweenVariableXYCardSelectorProperties } from './BetweenVariable
 import { BetweenVariableXYCardSelector } from './BetweenVariableXYCardSelector';
 import type { IExactlyXCardSelectorProperties } from './ExactlyXCardSelector';
 import { ExactlyXCardSelector } from './ExactlyXCardSelector';
+import { UnlimitedCardSelector } from './UnlimitedCardSelector';
+import type { IConditionalUnlimetedCardSelectorProperties } from './ConditionalUnlimitedCardSelector';
+import { ConditionalUnlimitedCardSelector } from './ConditionalUnlimitedCardSelector';
 
 export function create<TContext extends AbilityContext>(
     properties: IBetweenVariableXYCardSelectorProperties<TContext> |
       IExactlyXCardSelectorProperties<TContext> |
       ISingleCardSelectorProperties<TContext> |
       IUpToVariableXCardSelectorProperties<TContext> |
+      IConditionalUnlimetedCardSelectorProperties<TContext> |
       ICardTargetResolver<TContext>
 ): BaseCardSelector<TContext> {
     if (!properties.mode) {
@@ -33,8 +37,12 @@ export function create<TContext extends AbilityContext>(
             return new ExactlyXCardSelector({ ...properties, mode: TargetMode.Exactly });
         case TargetMode.Single:
             return new SingleCardSelector({ ...properties, mode: TargetMode.Single });
+        case TargetMode.Unlimited:
+            return new UnlimitedCardSelector({ ...properties, mode: TargetMode.Unlimited });
         case TargetMode.UpToVariable:
             return new UpToVariableXCardSelector({ ...properties, mode: TargetMode.UpToVariable });
+        case TargetMode.ConditionalUnlimited:
+            return new ConditionalUnlimitedCardSelector({ ...properties, mode: TargetMode.ConditionalUnlimited });
         default:
             Contract.fail(`Unsupported card selector mode: ${(properties as any).mode}`);
     }

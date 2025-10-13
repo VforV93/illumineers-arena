@@ -230,7 +230,7 @@ function getRegexForKeyword(keyword: KeywordName, shiftType?: KeywordShiftType) 
                     return /\bShift\s*(\d+)/g;
             }
         case KeywordName.Singer:
-            return /(?:^|\s)Singer\s*\+\s*(\d+) (?=\s*\()/g;
+            return /(?:^|\s)Singer\s+(\d+) (?=\s*\()/g;
         case KeywordName.Support:
             return /(?:^|\s)Support(?=\s*\()/g;
         case KeywordName.Vanish:

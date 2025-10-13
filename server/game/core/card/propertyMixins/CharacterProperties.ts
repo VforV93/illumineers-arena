@@ -961,8 +961,16 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             return baseStatValue.modifier[statType];
         }
 
+        private getKeywordStatValue(statType: StatType) {
+            if (statType === StatType.SingerValue) {
+                return this.getNumericKeywordTotal(KeywordName.Singer);
+            }
+
+            return null;
+        }
+
         private getModifiedStatValue(statType: StatType, floor = true, excludeModifiers: string[] = []) {
-            const stat = this.getAdditionalStatValue(statType, floor, excludeModifiers) + this.getOriginalStatValue(statType, excludeModifiers);
+            const stat = this.getAdditionalStatValue(statType, floor, excludeModifiers) + (this.getKeywordStatValue(statType) || this.getOriginalStatValue(statType, excludeModifiers));
 
             return floor ? Math.max(0, stat) : stat;
         }

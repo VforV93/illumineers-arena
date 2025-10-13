@@ -33,6 +33,7 @@ import { InitiateAttackAction } from '../../../actions/InitiateAttackAction';
 import { QuestAction } from '../../../actions/QuestAction';
 import type { IOngoingCardEffect } from '../../ongoingEffect/IOngoingCardEffect';
 import { BodyguardAbility } from '../../../abilities/keyword/BodyguardAbility';
+import { WithPrintedSingerValue, type ICardWithPrintedSingerProperty } from './PrintedSingerValue';
 
 
 export const CharacterPropertiesCard = WithCharacterProperties(InPlayCard);
@@ -46,7 +47,7 @@ export interface ICharacterPropertiesCardState extends IInPlayCardState {
     // upgrades: GameObjectRef<IUpgradeCard>[] | null;
 }
 
-export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, ICardWithPrintedStrengthProperty, ICardWithPrintedQuestValueProperty, ICardWithFreshInkProperty {
+export interface ICharacterCard extends IInPlayCard, ICardWithPrintedSingerProperty, ICardWithDamageProperty, ICardWithPrintedStrengthProperty, ICardWithPrintedQuestValueProperty, ICardWithFreshInkProperty {
     get defaultZone(): Play;
     get capturedUnits(): ICharacterCard[];
     // get captureZone(): any;  // TODO: remove this later!!!
@@ -64,6 +65,7 @@ export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, IC
     hasExperience(): boolean;
     hasShield(): boolean;
     effectsPreventAttack(target: Card);
+    effectsPreventSing();
     moveToCaptureZone(targetZone: ZoneName);  //  : CaptureZone  TODO remove this
     checkRegisterWhenPlayedKeywordAbilities(event: GameEvent);
     checkRegisterOnAttackKeywordAbilities(event: GameEvent);
@@ -76,6 +78,7 @@ export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, IC
     checkDefeatedByOngoingEffect();
     refreshWhileInPlayKeywordAbilityEffects();
     unattachUpgrade(upgrade, event);
+    canSing(): boolean;
     canAttachPilot(pilot: ICharacterCard): boolean;
     unshiftCharacter(character, event);
     shiftCharacter(character);
@@ -100,7 +103,7 @@ export interface ICharacterCard extends IInPlayCard, ICardWithDamageProperty, IC
  */
 export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor<TState>, TState extends IInPlayCardState>(BaseClass: TBaseClass) {
     // create a "base" class that has the damage, hp, and power properties from other mixins
-    const StatsAndDamageClass = WithFreshInk(WithDamage(WithPrintedStrength(WithPrintedQuestValue(BaseClass))));
+    const StatsAndDamageClass = WithPrintedSingerValue(WithFreshInk(WithDamage(WithPrintedStrength(WithPrintedQuestValue(BaseClass)))));
 
     return class AsCharacter extends (StatsAndDamageClass as typeof StatsAndDamageClass & InPlayCardConstructor<TState & ICharacterPropertiesCardState>) implements ICharacterCard {
         public static registerRulesListeners(game: Game) {
@@ -235,6 +238,10 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             // return this.upgrades.some((card) => card.isShield());
         }
 
+        public canSing(): boolean {
+            return !this.effectsPreventSing() && !this.isFreshInk && !this.exerted;
+        }
+
         public hasSentinel(): boolean {
             // return this.hasSomeKeyword(KeywordName.Sentinel);
             console.log('CharacterProperties.hasSentinel: always return false!');
@@ -306,6 +313,10 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             return this.getModifiedStatValue(StatType.Strength);
         }
 
+        public override getSingerValue(): number {
+            return this.getModifiedStatValue(StatType.SingerValue);
+        }
+
         public override getQuestValue(): number {
             return this.getModifiedStatValue(StatType.QuestValue);
         }
@@ -361,6 +372,18 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             }
 
             if (this.hasOngoingEffect(EffectName.CannotAttack)) {
+                return true;
+            }
+
+            return false;
+        }
+
+        public effectsPreventSing() {
+            if (this.hasRestriction(AbilityRestriction.Sing)) {
+                return true;
+            }
+
+            if (this.hasOngoingEffect(EffectName.CannotSing)) {
                 return true;
             }
 
@@ -959,7 +982,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             if (!this.isShifted()) {
                 const challengerAmount = this.getNumericKeywordTotal(KeywordName.Challenger);
                 if (this.isAttacking() && challengerAmount > 0) {
-                    const challengerModifier = { strength: challengerAmount, willpower: 0, lore: 0, moveCost: 0 };
+                    const challengerModifier = { strength: challengerAmount, willpower: 0, lore: 0, moveCost: 0, singerValue: 0 };
                     wrappedStatsModifiers.push(new StatsModifierWrapper(challengerModifier, 'Challenger', false, this.type));
                 }
             }

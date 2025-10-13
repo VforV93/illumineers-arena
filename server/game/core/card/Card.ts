@@ -35,6 +35,7 @@ import type { ICardWithPrintedQuestValueProperty } from './propertyMixins/Printe
 import type { ICardWithFreshInkProperty } from './propertyMixins/FreshInk';
 import type { ILocationCard } from './propertyMixins/LocationProperties';
 import type { IItemCard } from './propertyMixins/ItemProperties';
+import type { ICardWithPrintedSingerProperty } from './propertyMixins/PrintedSingerValue';
 
 // required for mixins to be based on this class
 export type CardConstructor<T extends ICardState = ICardState> = new (...args: any[]) => Card<T>;
@@ -496,6 +497,10 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     }
 
     public hasQuestValue(): this is ICardWithPrintedQuestValueProperty {
+        return false;
+    }
+
+    public hasSingerValue(): this is ICardWithPrintedSingerProperty {
         return false;
     }
 

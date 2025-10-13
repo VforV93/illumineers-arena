@@ -60,6 +60,7 @@ export default class StatsModifierWrapper {
         let willpower: number;
         let lore: number;
         let moveCost: number;
+        let singerValue: number;
 
         if (card.isLocation()) {
             strength = 0;
@@ -68,14 +69,16 @@ export default class StatsModifierWrapper {
             moveCost = card.getPrintedMoveCost();
         } else {
             Contract.assertHasProperty(card, 'getPrintedStrength');
+            Contract.assertHasProperty(card, 'getPrintedSingerValue');
 
             strength = card.getPrintedStrength();
             willpower = card.getPrintedWillpower();
             lore = card.getPrintedQuestValue();
+            singerValue = card.getPrintedSingerValue();
         }
 
         return new this(
-            { strength, willpower, lore, moveCost },
+            { strength, willpower, lore, moveCost, singerValue },
             description,
             overrides,
             this.getCardType(card)

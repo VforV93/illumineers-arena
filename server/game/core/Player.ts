@@ -296,6 +296,8 @@ export class Player extends GameObject<IPlayerState> {
         this.playableZones = [
             new PlayableZone(PlayType.PlayFromHand, this.handZone),
             new PlayableZone(PlayType.PlayFromHandShift, this.handZone),
+            new PlayableZone(PlayType.PlayFromHandSing, this.handZone),
+            new PlayableZone(PlayType.PlayFromHandSingTogether, this.handZone),
             //     new PlayableZone(PlayType.Piloting, this.handZone),
             //     new PlayableZone(PlayType.Smuggle, this.resourceZone),
             //     new PlayableZone(PlayType.Piloting, this.deckZone), // TODO: interaction with Ezra

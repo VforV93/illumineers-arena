@@ -49,7 +49,9 @@ export type MoveZoneDestination = Exclude<ZoneName, ZoneName.Deck> | DeckZoneDes
 export enum PlayType {
     PlayFromHand = 'playFromHand',
     PlayFromHandShift = 'playFromHandShift',
-    PlayFromOutOfPlay = 'playFromOutOfPlay',  // TODO: Should add a PlayFromDiscard?
+    PlayFromHandSing = 'playFromHandSing',
+    PlayFromHandSingTogether = 'playFromHandSingTogether', // TODO: Should add a PlayFromDiscard?
+    PlayFromOutOfPlay = 'playFromOutOfPlay',
 }
 
 export enum StatType {
@@ -57,6 +59,7 @@ export enum StatType {
     Strength = 'strength',
     QuestValue = 'lore',
     MoveCost = 'moveCost',
+    SingerValue = 'singerValue',
 }
 
 export enum DamageType {
@@ -135,6 +138,7 @@ export enum EffectName {
     SetStrength = 'setStrength',
 
     CannotQuest = 'cannotQuest',
+    CannotSing = 'cannotSing',
     AdditionalQuestCost = 'additionalQuestCost',
 }
 
@@ -239,6 +243,7 @@ export enum Rarity {
 }
 
 export enum KeywordName {
+    // Character keywords
     Bodyguard = 'bodyguard',
     Challenger = 'challenger',
     Evasive = 'evasive',
@@ -250,6 +255,8 @@ export enum KeywordName {
     Support = 'support',
     Vanish = 'vanish',
     Ward = 'ward',
+
+    // Song keywords
     SingTogether = 'sing together',
 }
 
@@ -452,6 +459,7 @@ export enum AbilityRestriction {
     Ready = 'ready',
     Dry = 'dry',
     Quest = 'quest',
+    Sing = 'sing',
     GainLore = 'gainLore',
     DoesNotReadyDuringReadyPhase = 'doesNotReadyDuringReadyPhase',
     DoesNotReadyDuringRegroup = 'doesNotReadyDuringRegroup',

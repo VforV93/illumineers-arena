@@ -18,10 +18,11 @@ import { GameSystemCost } from '../core/cost/GameSystemCost';
 import { AbilityType, RelativePlayer, ZoneName } from '../core/Constants';
 import { DiscardSpecificCardSystem } from '../gameSystems/DiscardSpecificCardSystem';
 import { MetaActionCost } from '../core/cost/MetaActionCost';
+import type { ISelectCardProperties } from '../gameSystems/SelectCardSystem';
 import { SelectCardSystem } from '../gameSystems/SelectCardSystem';
 import type { CardTargetSystem } from '../core/gameSystem/CardTargetSystem';
 
-type SelectCostProperties<TContext extends AbilityContext = AbilityContext> = DistributiveOmit<any, 'immediateEffect'>;  // ISelectCardProperties<TContext>
+export type SelectCostProperties<TContext extends AbilityContext = AbilityContext> = DistributiveOmit<ISelectCardProperties<TContext>, 'immediateEffect'>;  // ISelectCardProperties<TContext>
 
 // TODO: we need to update the various cost generators to automatically inject { isCost: true } using additionalProperties so we don't have
 // to do it explicitly in each method. However, that requires doing a pass to make sure that additionalProperties is being respected everywhere.
@@ -121,5 +122,12 @@ export function dealDamageSpecific<TContext extends AbilityContext = AbilityCont
 export function returnSelfToHandFromPlay<TContext extends AbilityContext = AbilityContext>(): ICost<TContext> {
     // return new GameSystemCost<TContext>(new MoveCardSystem({ isCost: true, destination: ZoneName.Hand }));
     throw new Error('CostLibrary.returnSelfToHandFromPlay is not implemented');
+}
+
+/**
+ * Cost that requires exerting card(s) that match the specified conditions.
+ */
+export function exertCards<TContext extends AbilityContext = AbilityContext>(properties: SelectCostProperties<TContext> = {}): ICost<TContext> {
+    return getSelectCost(new ExertSystem<TContext>({ isCost: true }), properties, 'Choose a card to exert');
 }
 

@@ -42,6 +42,7 @@ import type { IPlayerLastingEffectProperties } from './PlayerLastingEffectSystem
 import { PlayerLastingEffectSystem } from './PlayerLastingEffectSystem';
 import type { INoActionSystemProperties } from './NoActionSystem';
 import { NoActionSystem } from './NoActionSystem';
+import { ExertInkSystem, type IExertInkProperties } from './ExertInkSystem';
 
 
 type PropsFactory<Props, TContext extends AbilityContext = AbilityContext> = Props | ((context: TContext) => Props);
@@ -171,4 +172,13 @@ export function discardCardsFromOwnHand<TContext extends AbilityContext = Abilit
  */
 export function discardEntireHand<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDiscardEntireHandSystemProperties, TContext> = {}) {
     return new DiscardEntireHandSystem<TContext>(propertyFactory);
+}
+
+export function payInkCost<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IExertInkProperties, TContext>) {
+    return new ExertInkSystem<TContext>(
+        GameSystem.appendToPropertiesOrPropertyFactory<IExertInkProperties, 'isCost'>(
+            propertyFactory,
+            { isCost: true }
+        )
+    );
 }

@@ -402,6 +402,16 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return null;
     }
 
+    protected override setupDefaultState() {
+        super.setupDefaultState();
+
+        this.state.facedown = true;
+        this.state.hiddenForController = false;
+        this.state.hiddenForOpponent = false;
+        this.state.movedFromZone = null;
+        this.state.nextAbilityIdx = 0;
+    }
+
     // eslint-disable-next-line @typescript-eslint/no-empty-function
     protected setupStateWatchers(registrar) {
     }

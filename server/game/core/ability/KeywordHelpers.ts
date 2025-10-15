@@ -1,11 +1,11 @@
 import * as Helpers from '../utils/Helpers';
 import type { IKeywordProperties, KeywordNameOrProperties } from '../../Interfaces';
 import type { PlayType } from '../Constants';
-import { KeywordShiftType } from '../Constants';
+import { KeywordShiftType, ZoneName } from '../Constants';
 import { KeywordName } from '../Constants';
 import * as Contract from '../utils/Contract';
 import type { Card } from '../card/Card';
-import { KeywordInstance, KeywordWithCostValues, KeywordWithNumericValue } from './KeywordInstance';
+import { KeywordInstance, KeywordWithCostValues, KeywordWithNumericValue, VanishKeywordInstance } from './KeywordInstance';
 import * as EnumHelpers from '../utils/EnumHelpers';
 import type { PlayCardAction } from './PlayCardAction';
 
@@ -29,6 +29,12 @@ export function parseKeywords(
             if (keywordShiftValueParsed != null) {
                 keywords.push(KeywordWithCostValues.getKeywordWithCostValuesFromShiftParams(KeywordName.Shift, card, keywordShiftValueParsed));
             }
+        } else if (keywordName === KeywordName.Vanish) {
+            const keywordVanishProps = {
+                title: card.title + ' ' + card.subtitle,
+                zoneFilter: ZoneName.Character
+            };
+            keywords.push(new VanishKeywordInstance(keywordName, card, keywordVanishProps));
         } else { // default case is a keyword with no params
             if (isKeywordEnabled(keywordName, cardText, card.internalName)) {
                 keywords.push(new KeywordInstance(keywordName, card));
@@ -52,14 +58,14 @@ export function keywordFromProperties(properties: IKeywordProperties, card: Card
 
             // case KeywordName.Coordinate:  // not sure which keyword should have implementation
             //     return new KeywordWithAbilityDefinition(properties.keyword, card, properties.ability);
-
+        case KeywordName.Vanish:
+            return new VanishKeywordInstance(properties.keyword, card, properties.ability);
         case KeywordName.Bodyguard:
         case KeywordName.Evasive:
         case KeywordName.Reckless:
         case KeywordName.Rush:
         case KeywordName.Shift:
         case KeywordName.Support:
-        case KeywordName.Vanish:
         case KeywordName.Ward:
             return new KeywordInstance(properties.keyword, card);
 

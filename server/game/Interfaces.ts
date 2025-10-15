@@ -25,6 +25,7 @@ import type { CharacterZone } from './core/zone/CharacterZone';
 import type { ItemZone } from './core/zone/ItemZone';
 import type { LocationZone } from './core/zone/LocationZone';
 import type { OutsideTheGameZone } from './core/zone/OutsideTheGameZone';
+import type { ICharacterCard } from './core/card/propertyMixins/CharacterProperties';
 
 // ********************************************** EXPORTED TYPES **********************************************
 
@@ -295,6 +296,10 @@ interface IKeywordPropertiesBase {
     keyword: KeywordName;
 }
 
+interface IKeywordWithAbilityDefinitionProperties<TSource extends Card = Card> extends IKeywordPropertiesBase {
+    ability: IAbilityPropsWithSystems<AbilityContext<TSource>>;
+}
+
 interface INumericKeywordProperties extends IKeywordPropertiesBase {
     amount: number;
 }
@@ -335,8 +340,9 @@ interface ISupportKeywordProperties extends IKeywordPropertiesBase {
     keyword: KeywordName.Support;
 }
 
-interface IVanishKeywordProperties extends IKeywordPropertiesBase {
+interface IVanishKeywordProperties<TSource extends ICharacterCard = ICharacterCard> extends IKeywordWithAbilityDefinitionProperties<TSource> {
     keyword: KeywordName.Vanish;
+    ability: Omit<ITriggeredAbilityBaseProps<TSource>, 'canBeTriggeredBy'>;
 }
 
 interface IWardKeywordProperties extends IKeywordPropertiesBase {
@@ -395,7 +401,6 @@ export type NonParameterKeywordName =
   | KeywordName.Rush
   | KeywordName.Shift
   | KeywordName.Support
-  | KeywordName.Vanish
   | KeywordName.Ward;
 
 export type KeywordNameOrProperties = IKeywordProperties | NonParameterKeywordName;

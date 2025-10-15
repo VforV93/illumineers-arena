@@ -1,4 +1,4 @@
-import type { IAbilityPropsWithType } from '../../Interfaces';
+import type { IAbilityPropsWithType, ITriggeredAbilityBaseProps } from '../../Interfaces';
 import type { Card } from '../card/Card';
 import { WildcardSubtype } from '../Constants';
 import type { SubtypeFilter, CardTypeFilter } from '../Constants';
@@ -120,6 +120,39 @@ export class KeywordWithCostValues extends KeywordInstance {
         }
 
         return new KeywordWithCostValues(keywordName, card, inkcost, additionalCosts, discardCardTypeFilter, targetCardName, targetCardSubtype);
+    }
+}
+
+export class VanishKeywordInstance<TSource extends Card = Card> extends KeywordInstance {
+    private _abilityProps?: Omit<ITriggeredAbilityBaseProps<TSource>, 'canBeTriggeredBy'> = null;
+
+    public get abilityProps() {
+        if (this._abilityProps == null) {
+            Contract.fail(`Attempting to read property 'abilityProps' on a ${this.name} ability before it is defined`);
+        }
+
+        return this._abilityProps;
+    }
+
+    public override hasAbilityDefinition(): this is KeywordWithAbilityDefinition {
+        return true;
+    }
+
+    public override get isFullyImplemented(): boolean {
+        return this._abilityProps != null;
+    }
+
+    /** @param abilityProps Optional, but if not provided must be provided via `abilityProps` */
+    public constructor(name: KeywordName, card: Card, abilityProps: Omit<ITriggeredAbilityBaseProps<TSource>, 'canBeTriggeredBy'> = null) {
+        super(name, card);
+        this._abilityProps = abilityProps;
+    }
+
+    public setAbilityProps(abilityProps: Omit<ITriggeredAbilityBaseProps<TSource>, 'canBeTriggeredBy'>) {
+        Contract.assertNotNullLike(abilityProps, `Attempting to set null ability definition for ${this.name}`);
+        Contract.assertIsNullLike(this._abilityProps, `Attempting to set ability definition for ${this.name} but it already has a value`);
+
+        this._abilityProps = abilityProps;
     }
 }
 

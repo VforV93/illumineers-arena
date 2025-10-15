@@ -123,14 +123,29 @@ export abstract class CardTargetSystem<TContext extends AbilityContext = Ability
                 context.game.queueSimpleStep(() => {
                     if (allCostsPaid) {
                         events.push(this.generateRetargetedEvent(card, context, additionalProperties));
+                        this.addCardTargetEvent(events, card, context);
                     }
                 }, 'push card target event if targeting cost paid');
             } else {
                 if (allCostsPaid) {
                     events.push(this.generateRetargetedEvent(card, context, additionalProperties));
+                    this.addCardTargetEvent(events, card, context);
                 }
             }
         }
+    }
+
+    /**
+     * Helper method to add both the retargeted event and OnCardTarget event to the events array
+     */
+    private addCardTargetEvent(events: GameEvent[], card: Card, context: TContext): void {
+        // Emit OnCardTarget event for each targeted card
+        const onCardTargetEvent = new GameEvent(EventName.OnCardTarget, context, {
+            card: card,
+            source: context.source,
+            targetingPlayer: context.choosingPlayerOverride || context.player
+        });
+        events.push(onCardTargetEvent);
     }
 
     // override the base class behavior with a version that forces properties.target to be a scalar value

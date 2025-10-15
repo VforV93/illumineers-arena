@@ -34,6 +34,8 @@ import { QuestAction } from '../../../actions/QuestAction';
 import type { IOngoingCardEffect } from '../../ongoingEffect/IOngoingCardEffect';
 import { BodyguardAbility } from '../../../abilities/keyword/BodyguardAbility';
 import { WithPrintedSingerValue, type ICardWithPrintedSingerProperty } from './PrintedSingerValue';
+import { VanishAbility } from '../../../abilities/keyword/VanishAbility';
+import type { VanishKeywordInstance } from '../../ability/KeywordInstance';
 
 
 export const CharacterPropertiesCard = WithCharacterProperties(InPlayCard);
@@ -703,8 +705,9 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
          */
         public checkRegisterWhenPlayedKeywordAbilities(event: GameEvent) {
             const hasBodyguard = this.hasSomeKeyword(KeywordName.Bodyguard);
+            const hasVanish = this.hasSomeKeyword(KeywordName.Vanish);
 
-            if (!hasBodyguard) {
+            if (!hasBodyguard && !hasVanish) {
                 return;
             }
 
@@ -722,6 +725,9 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                 this._whenPlayedKeywordAbilities.push(bodyguardAbility);
             }
 
+            if (hasVanish) {
+                this.addVanishAbility();
+            }
 
             event.addCleanupHandler(() => this.unregisterWhenPlayedKeywords());
         }
@@ -824,6 +830,17 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             // }
 
             // return registeredAbilities;
+        }
+
+        protected addVanishAbility(): TriggeredAbility {  // vanishKeyword: Omit<ITriggeredAbilityBaseProps<this>, 'canBeTriggeredBy'>
+            const vanishKeyword = this.getKeywords().filter((keyword) => keyword.name === KeywordName.Vanish)
+                .map((keyword) => keyword as VanishKeywordInstance)[0];
+
+            const vanishAbility = new VanishAbility(this.game, this, { title: this.title + ' ' + this.subtitle, ...this.buildGeneralAbilityProps('triggered'), ...vanishKeyword.abilityProps });
+
+            this.triggeredAbilities.push(vanishAbility);
+            vanishAbility.registerEvents();
+            return vanishAbility;
         }
 
         private getBountyKeywords() {

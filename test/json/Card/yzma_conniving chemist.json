@@ -1,0 +1,28 @@
+{
+  "name": "Yzma",
+  "subtitle": "Conniving Chemist",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "FEEL THE POWER — If you have fewer than 3 cards in your hand, draw until you have 3 cards in your hand.",
+  "flavor_text": "One of these has got to work. Let's see what happens.",
+  "set_id": {
+    "set": "AZS",
+    "number": "56"
+  },
+  "rarity": "legendary",
+  "id": "56_AZS",
+  "internal_name": "yzma_conniving chemist"
+}

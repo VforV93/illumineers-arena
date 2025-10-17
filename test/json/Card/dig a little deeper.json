@@ -1,0 +1,25 @@
+{
+  "name": "Dig a Little Deeper",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 8,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [
+    "Sing Together"
+  ],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "Sing Together 8 (Any number of your or your teammates' characters with total cost 8 or more may to sing this song for free.) Look at the top 7 cards of your deck. Put 2 into your hand and the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "FAB",
+    "number": "166"
+  },
+  "rarity": "uncommon",
+  "id": "166_FAB",
+  "internal_name": "dig a little deeper"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Dumbo",
+  "subtitle": "Ninth Wonder of the Universe",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) BREAKING RECORDS , 1 — Draw a card and gain 1 lore. MAKING HISTORY Your other characters with Evasive gain \", 1 — Draw a card and gain 1 lore.\"",
+  "flavor_text": "",
+  "set_id": {
+    "set": "FAB",
+    "number": "45"
+  },
+  "rarity": "legendary",
+  "id": "45_FAB",
+  "internal_name": "dumbo_ninth wonder of the universe"
+}

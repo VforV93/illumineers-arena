@@ -1,0 +1,31 @@
+{
+  "name": "Belle",
+  "subtitle": "Accomplished Mystic",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Princess",
+    "Sorcerer"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Belle.) ENHANCED HEALING When you play this character, move up to 3 damage counters from chosen character to chosen opposing character.",
+  "flavor_text": "The mixed ink had changed more than just the rose.",
+  "set_id": {
+    "set": "FAB",
+    "number": "40"
+  },
+  "rarity": "super",
+  "id": "40_FAB",
+  "internal_name": "belle_accomplished mystic"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Monstro",
+  "subtitle": "Infamous Whale",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 6,
+  "willpower": 8,
+  "quest_value": 2,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.) FULL BREACH Choose and discard a card — Ready this character. He can't quest for the rest of this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "64"
+  },
+  "rarity": "rare",
+  "id": "64_JAF",
+  "internal_name": "monstro_infamous whale"
+}

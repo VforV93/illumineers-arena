@@ -12,6 +12,10 @@ import { Card } from '../../game/core/card/Card';
 enum LorcanaSet {
     TFC = 'tfc',
     SSK = 'ssk',
+    AZS = 'azs',
+    ARI = 'ari',
+    JAF = 'jaf',
+    FAB = 'fab',
 }
 
 const legalSets = [LorcanaSet.TFC, LorcanaSet.SSK];

@@ -1,0 +1,28 @@
+{
+  "name": "Ursula",
+  "subtitle": "Voice Stealer",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "SING FOR ME When you play this character, exert chosen opposing ready character. Then, you may play a song with cost equal to or less than the exerted character's cost for free.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "FAB",
+    "number": "44"
+  },
+  "rarity": "super",
+  "id": "44_FAB",
+  "internal_name": "ursula_voice stealer"
+}

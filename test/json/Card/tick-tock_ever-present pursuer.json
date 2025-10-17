@@ -1,0 +1,29 @@
+{
+  "name": "Tick-Tock",
+  "subtitle": "Ever-Present Pursuer",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 7,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "That cursed beast liked the taste of me so well he's followed me ever since.... —Captain Hook",
+  "set_id": {
+    "set": "FAB",
+    "number": "50"
+  },
+  "rarity": "common",
+  "id": "50_FAB",
+  "internal_name": "tick-tock_ever-present pursuer"
+}

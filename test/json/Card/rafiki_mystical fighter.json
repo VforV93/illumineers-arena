@@ -1,0 +1,30 @@
+{
+  "name": "Rafiki",
+  "subtitle": "Mystical Fighter",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 0,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Mentor",
+    "Sorcerer"
+  ],
+  "rules_text": "Challenger +3 (While challenging, this character gets +3.) ANCIENT SKILLS Whenever he challenges a Hyena character, this character takes no damage from the challenge.",
+  "flavor_text": "Mind the stick!",
+  "set_id": {
+    "set": "FAB",
+    "number": "36"
+  },
+  "rarity": "rare",
+  "id": "36_FAB",
+  "internal_name": "rafiki_mystical fighter"
+}

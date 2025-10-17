@@ -1,0 +1,29 @@
+{
+  "name": "Calhoun",
+  "subtitle": "Marine Sergeant",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Resist"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Resist +1 (Damage dealt to this character is reduced by 1.) LEVEL UP During your turn, whenever this character banishes another character in a challenge, gain 2 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "191"
+  },
+  "rarity": "rare",
+  "id": "191_AZS",
+  "internal_name": "calhoun_marine sergeant"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "The White Rose",
+  "subtitle": "Jewel of the Garden",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "A WEALTH OF HAPPINESS When you play this character, gain 1 lore.",
+  "flavor_text": "You can learn a lot of things from the flowers... —Alice",
+  "set_id": {
+    "set": "AZS",
+    "number": "40"
+  },
+  "rarity": "common",
+  "id": "40_AZS",
+  "internal_name": "the white rose_jewel of the garden"
+}

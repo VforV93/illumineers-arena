@@ -1,0 +1,28 @@
+{
+  "name": "Jafar",
+  "subtitle": "Royal Vizier",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "I DON'T TRUST HIM, SIRE During your turn, this character gains Evasive. (They can challenge characters with Evasive.)",
+  "flavor_text": "Soon you'll learn who holds the <real> power!",
+  "set_id": {
+    "set": "FAB",
+    "number": "181"
+  },
+  "rarity": "common",
+  "id": "181_FAB",
+  "internal_name": "jafar_royal vizier"
+}

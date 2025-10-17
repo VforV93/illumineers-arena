@@ -1,0 +1,31 @@
+{
+  "name": "Iago",
+  "subtitle": "Giant Spectral Parrot",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive",
+    "Vanish"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Illusion"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) Vanish (When an opponent chooses this character for an action, banish them.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "49"
+  },
+  "rarity": "rare",
+  "id": "49_ARI",
+  "internal_name": "iago_giant spectral parrot"
+}

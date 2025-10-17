@@ -1,0 +1,27 @@
+{
+  "name": "Diablo",
+  "subtitle": "Obedient Raven",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 0,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "FLY, MY PET! When this character is banished, you may draw a card.",
+  "flavor_text": "Go, and do not fail me. —Maleficent",
+  "set_id": {
+    "set": "AZS",
+    "number": "49"
+  },
+  "rarity": "uncommon",
+  "id": "49_AZS",
+  "internal_name": "diablo_obedient raven"
+}

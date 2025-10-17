@@ -1,0 +1,28 @@
+{
+  "name": "Mr. Smee",
+  "subtitle": "Steadfast Mate",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Pirate"
+  ],
+  "rules_text": "GOOD CATCH During your turn, this character gains Evasive. (They can challenge characters with Evasive.)",
+  "flavor_text": "Captain Hook'd like a word with ya.",
+  "set_id": {
+    "set": "AZS",
+    "number": "175"
+  },
+  "rarity": "uncommon",
+  "id": "175_AZS",
+  "internal_name": "mr. smee_steadfast mate"
+}

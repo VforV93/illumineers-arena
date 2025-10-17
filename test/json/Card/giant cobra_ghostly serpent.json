@@ -1,0 +1,31 @@
+{
+  "name": "Giant Cobra",
+  "subtitle": "Ghostly Serpent",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst",
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Vanish"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Illusion"
+  ],
+  "rules_text": "Vanish (When an opponent chooses this character for an action, banish them.) MYSTERIOUS ADVANTAGE When you play this character, you may choose and discard a card to gain 2 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "57"
+  },
+  "rarity": "uncommon",
+  "id": "57_ARI",
+  "internal_name": "giant cobra_ghostly serpent"
+}

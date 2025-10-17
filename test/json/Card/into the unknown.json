@@ -1,0 +1,24 @@
+{
+  "name": "Into the Unknown",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst",
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can to sing this song for free.) Put chosen exerted character into their player's inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "81"
+  },
+  "rarity": "super",
+  "id": "81_JAF",
+  "internal_name": "into the unknown"
+}

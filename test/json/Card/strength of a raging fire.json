@@ -1,0 +1,23 @@
+{
+  "name": "Strength of a Raging Fire",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can to sing this song for free.) Deal damage to chosen character equal to the number of characters you have in play.",
+  "flavor_text": "Tranquil as a forest But on fire within",
+  "set_id": {
+    "set": "FAB",
+    "number": "201"
+  },
+  "rarity": "rare",
+  "id": "201_FAB",
+  "internal_name": "strength of a raging fire"
+}

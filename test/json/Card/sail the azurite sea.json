@@ -1,0 +1,21 @@
+{
+  "name": "Sail the Azurite Sea",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "This turn, you may put an additional card from your hand into your inkwell facedown. Draw a card.",
+  "flavor_text": "You need a good plan and even better luck to make it across these treacherous waters.",
+  "set_id": {
+    "set": "AZS",
+    "number": "163"
+  },
+  "rarity": "common",
+  "id": "163_AZS",
+  "internal_name": "sail the azurite sea"
+}

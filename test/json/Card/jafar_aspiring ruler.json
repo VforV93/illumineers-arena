@@ -1,0 +1,28 @@
+{
+  "name": "Jafar",
+  "subtitle": "Aspiring Ruler",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "THAT'S BETTER When you play this character, chosen character gains Challenger +2 this turn. (They get +2 while challenging.)",
+  "flavor_text": "At last, both halves of the crown belong to me!",
+  "set_id": {
+    "set": "ARI",
+    "number": "190"
+  },
+  "rarity": "common",
+  "id": "190_ARI",
+  "internal_name": "jafar_aspiring ruler"
+}

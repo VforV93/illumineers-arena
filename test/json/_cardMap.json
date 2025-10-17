@@ -4894,5 +4894,295 @@
     ],
     "ink_cost": 2,
     "type": "location"
+  },
+  {
+    "id": "40_AZS",
+    "internal_name": "the white rose_jewel of the garden",
+    "name": "The White Rose",
+    "subtitle": "Jewel of the Garden",
+    "set": "AZS",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "49_AZS",
+    "internal_name": "diablo_obedient raven",
+    "name": "Diablo",
+    "subtitle": "Obedient Raven",
+    "set": "AZS",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 1,
+    "type": "character"
+  },
+  {
+    "id": "53_AZS",
+    "internal_name": "genie_wish fulfilled",
+    "name": "Genie",
+    "subtitle": "Wish Fulfilled",
+    "set": "AZS",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "56_AZS",
+    "internal_name": "yzma_conniving chemist",
+    "name": "Yzma",
+    "subtitle": "Conniving Chemist",
+    "set": "AZS",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "163_AZS",
+    "internal_name": "sail the azurite sea",
+    "name": "Sail the Azurite Sea",
+    "subtitle": "",
+    "set": "AZS",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2,
+    "type": "action"
+  },
+  {
+    "id": "175_AZS",
+    "internal_name": "mr. smee_steadfast mate",
+    "name": "Mr. Smee",
+    "subtitle": "Steadfast Mate",
+    "set": "AZS",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "191_AZS",
+    "internal_name": "calhoun_marine sergeant",
+    "name": "Calhoun",
+    "subtitle": "Marine Sergeant",
+    "set": "AZS",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "49_ARI",
+    "internal_name": "iago_giant spectral parrot",
+    "name": "Iago",
+    "subtitle": "Giant Spectral Parrot",
+    "set": "ARI",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "57_ARI",
+    "internal_name": "giant cobra_ghostly serpent",
+    "name": "Giant Cobra",
+    "subtitle": "Ghostly Serpent",
+    "set": "ARI",
+    "ink_colors": [
+      "amethyst",
+      "steel"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "80_ARI",
+    "internal_name": "magical maneuvers",
+    "name": "Magical Maneuvers",
+    "subtitle": "",
+    "set": "ARI",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 2,
+    "type": "action"
+  },
+  {
+    "id": "190_ARI",
+    "internal_name": "jafar_aspiring ruler",
+    "name": "Jafar",
+    "subtitle": "Aspiring Ruler",
+    "set": "ARI",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "64_JAF",
+    "internal_name": "monstro_infamous whale",
+    "name": "Monstro",
+    "subtitle": "Infamous Whale",
+    "set": "JAF",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 8,
+    "type": "character"
+  },
+  {
+    "id": "81_JAF",
+    "internal_name": "into the unknown",
+    "name": "Into the Unknown",
+    "subtitle": "",
+    "set": "JAF",
+    "ink_colors": [
+      "amethyst",
+      "sapphire"
+    ],
+    "ink_cost": 3,
+    "type": "song"
+  },
+  {
+    "id": "186_JAF",
+    "internal_name": "captain hook_forceful duelist",
+    "name": "Captain Hook",
+    "subtitle": "Forceful Duelist",
+    "set": "JAF",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 1,
+    "type": "character"
+  },
+  {
+    "id": "189_JAF",
+    "internal_name": "genie_satisfied dragon",
+    "name": "Genie",
+    "subtitle": "Satisfied Dragon",
+    "set": "JAF",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "36_FAB",
+    "internal_name": "rafiki_mystical fighter",
+    "name": "Rafiki",
+    "subtitle": "Mystical Fighter",
+    "set": "FAB",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 1,
+    "type": "character"
+  },
+  {
+    "id": "40_FAB",
+    "internal_name": "belle_accomplished mystic",
+    "name": "Belle",
+    "subtitle": "Accomplished Mystic",
+    "set": "FAB",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "44_FAB",
+    "internal_name": "ursula_voice stealer",
+    "name": "Ursula",
+    "subtitle": "Voice Stealer",
+    "set": "FAB",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "45_FAB",
+    "internal_name": "dumbo_ninth wonder of the universe",
+    "name": "Dumbo",
+    "subtitle": "Ninth Wonder of the Universe",
+    "set": "FAB",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "50_FAB",
+    "internal_name": "tick-tock_ever-present pursuer",
+    "name": "Tick-Tock",
+    "subtitle": "Ever-Present Pursuer",
+    "set": "FAB",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 6,
+    "type": "character"
+  },
+  {
+    "id": "60_FAB",
+    "internal_name": "second star to the right",
+    "name": "Second Star to the Right",
+    "subtitle": "",
+    "set": "FAB",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 10,
+    "type": "song"
+  },
+  {
+    "id": "166_FAB",
+    "internal_name": "dig a little deeper",
+    "name": "Dig a Little Deeper",
+    "subtitle": "",
+    "set": "FAB",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 8,
+    "type": "song"
+  },
+  {
+    "id": "181_FAB",
+    "internal_name": "jafar_royal vizier",
+    "name": "Jafar",
+    "subtitle": "Royal Vizier",
+    "set": "FAB",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "201_FAB",
+    "internal_name": "strength of a raging fire",
+    "name": "Strength of a Raging Fire",
+    "subtitle": "",
+    "set": "FAB",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3,
+    "type": "song"
   }
 ]

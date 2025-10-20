@@ -64,6 +64,7 @@ export interface ICharacterCard extends IInPlayCard, ICardWithPrintedSingerPrope
     isCaptured(): boolean;
     isUpgraded(): boolean;  // TODO: make this isShifted?
     isShifted(): boolean;
+    hasShifted(): boolean;
     hasExperience(): boolean;
     hasShield(): boolean;
     effectsPreventAttack(target: Card);
@@ -90,6 +91,7 @@ export interface ICharacterCard extends IInPlayCard, ICardWithPrintedSingerPrope
     shiftTo(newParentCard: ICharacterCard, newController?: Player);
     canShift(targetCard: Card, context: AbilityContext, controller?: Player): boolean;
     isInLocation(location: ILocationCard): boolean;
+    isInAnyLocation(): boolean;
     moveToLocation(location: ILocationCard);
     removeFromLocation();
 }
@@ -274,6 +276,14 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             return this.parentLocation?.uuid === location.getRef().uuid;
         }
 
+        public isInAnyLocation(): boolean {
+            return this.state.parentLocation != null;
+        }
+
+        public hasShifted(): boolean {
+            return this.state.shiftZone != null;
+        }
+
         // ****************************************** CONSTRUCTOR ******************************************
         // see Card constructor for list of expected args
         public constructor(...args: any[]) {
@@ -408,6 +418,16 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
         public override moveTo(targetZoneName: MoveZoneDestination, initializeCardState: InitializeCardStateOption = InitializeCardStateOption.Initialize, index?: number) {
             const preMoveZone = this.zoneName;
+
+            if (targetZoneName !== ZoneName.Location && this.isInAnyLocation()) {
+                this.removeFromLocation();
+            }
+
+            if (targetZoneName !== ZoneName.Character && this.hasShifted()) {
+                for (const shiftedCharacter of this.shiftedCharacterCards) {
+                    shiftedCharacter.moveTo(targetZoneName, initializeCardState);
+                }
+            }
 
             super.moveTo(targetZoneName, initializeCardState, index);
 
@@ -1163,6 +1183,10 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
         public moveToLocation(location: ILocationCard) {
             Contract.assertTrue(location.isLocation());
+
+            if (this.isInAnyLocation()) {
+                this.removeFromLocation();
+            }
 
             this.parentLocation = location;
             location.addCharacter(this);

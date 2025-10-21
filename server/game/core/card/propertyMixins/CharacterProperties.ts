@@ -752,6 +752,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             event.addCleanupHandler(() => this.unregisterWhenPlayedKeywords());
         }
 
+        // TODO: maybe here I can move the challenger OR the alert!!!
         /**
          * Registers any keywords which need to be explicitly registered for the attack process.
          * These should be unregistered after the end of the attack.
@@ -761,7 +762,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
          *      and the defeat all shields portion of Saboteur.
          */
         public checkRegisterOnAttackKeywordAbilities(event: GameEvent) {
-            throw new Error('CharacterProperties.checkRegisterOnAttackKeywordAbilities: not implemented');
+            // throw new Error('CharacterProperties.checkRegisterOnAttackKeywordAbilities: not implemented');
             // const hasRestore = this.hasSomeKeyword(KeywordName.Restore);
             // const hasSaboteur = this.hasSomeKeyword(KeywordName.Saboteur);
 
@@ -799,7 +800,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
          * Also adds a listener to remove the registered abilities after the effect resolves.
          */
         public checkRegisterWhenDefeatedKeywordAbilities(event: GameEvent) {
-            throw new Error('CharacterProperties.checkRegisterWhenDefeatedKeywordAbilities: not implemented');
+            // throw new Error('CharacterProperties.checkRegisterWhenDefeatedKeywordAbilities: not implemented');
             // const bountyKeywords = this.getBountyKeywords();
             // if (bountyKeywords.length === 0) {
             //     return;

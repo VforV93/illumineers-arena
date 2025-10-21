@@ -44,6 +44,8 @@ import type { INoActionSystemProperties } from './NoActionSystem';
 import { NoActionSystem } from './NoActionSystem';
 import { ExertInkSystem, type IExertInkProperties } from './ExertInkSystem';
 import { DamageCounterSystem, type IDamageCounterProperties } from './DamageCounterSystem';
+import type { IDistributeHealingSystemProperties } from './DistributeHealingSystem';
+import { DistributeHealingSystem } from './DistributeHealingSystem';
 
 
 type PropsFactory<Props, TContext extends AbilityContext = AbilityContext> = Props | ((context: TContext) => Props);
@@ -127,6 +129,10 @@ export function damage<TContext extends AbilityContext = AbilityContext>(propert
 
 export function damageCounter<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDamageCounterProperties, TContext>) {
     return new DamageCounterSystem<TContext, IDamageCounterProperties>(propertyFactory);
+}
+
+export function distributeHealingAmong<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDistributeHealingSystemProperties, TContext>) {
+    return new DistributeHealingSystem<TContext>(propertyFactory);
 }
 
 export function noAction<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<INoActionSystemProperties, TContext> = {}) {

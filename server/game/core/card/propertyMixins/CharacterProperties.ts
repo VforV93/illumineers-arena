@@ -127,7 +127,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                 }
             });
 
-            // register listeners for on-defeat keyword abilities | OnCardDefeated -> OnCardBanished
+            // register listeners for on-defeat keyword abilities
             game.on(EventName.OnCardBanished + ':preResolve', (event) => {
                 const card = event.card as Card;
                 if (card.zoneName !== ZoneName.Inkwell && card.isCharacter()) {

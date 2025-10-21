@@ -37,7 +37,7 @@ export interface ILastKnownInformation {
 
 export class DefeatCardSystem<TContext extends AbilityContext = AbilityContext, TProperties extends IDefeatCardPropertiesBase = IDefeatCardProperties> extends CardTargetSystem<TContext, TProperties> {
     public override readonly name = 'defeat';
-    public override readonly eventName = EventName.OnCardDefeated;
+    public override readonly eventName = EventName.OnCardBanished;
     public override readonly costDescription = 'defeating {0}';
     protected override readonly targetTypeFilter = [CardType.Character]; // TODO: PRIMA ERA WildcardCardType.unit e upgrade e event
 
@@ -50,7 +50,7 @@ export class DefeatCardSystem<TContext extends AbilityContext = AbilityContext, 
             return undefined;
         }
 
-        Contract.assertTrue(event.name === EventName.OnCardDefeated);
+        Contract.assertTrue(event.name === EventName.OnCardBanished);
 
         const defeatSource: IDefeatSource = event.defeatSource;
         if (defeatSource.type === DefeatSourceType.Attack) {

@@ -331,7 +331,6 @@ export enum EventName {
     OnCardAbilityInitiated = 'onCardAbilityInitiated',
     OnCardAbilityTriggered = 'onCardAbilityTriggered',
     OnCardCaptured = 'onCardCaptured',
-    OnCardDefeated = 'onCardDefeated',
     OnCardExerted = 'onCardExerted',
     OnCardLeavesPlay = 'onCardLeavesPlay',
     OnCardMoved = 'onCardMoved',

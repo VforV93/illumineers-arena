@@ -267,7 +267,7 @@ export class DamageSystem<TContext extends AbilityContext = AbilityContext, TPro
             event
         };
 
-        if (context.isTriggered() && context.event.name === EventName.OnCardDefeated) {
+        if (context.isTriggered() && context.event.name === EventName.OnCardBanished) {
             // For the case where a stolen card is defeated, the card.controller has already reverted back
             // to the card's owner. We need to use the last known information to get the correct controller
             // for damage attribution (e.g. for Jango's ability)

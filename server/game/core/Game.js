@@ -37,6 +37,7 @@ const { CharacterZone } = require('./zone/CharacterZone.js');
 const { LocationZone } = require('./zone/LocationZone.js');
 const { ItemZone } = require('./zone/ItemZone.js');
 const { DrawPhase } = require('./gameSteps/phases/DrawPhase.js');
+const { DistributeAmongTargetsPrompt } = require('./gameSteps/prompts/DistributeAmongTargetsPrompt.js');
 
 
 class Game extends EventEmitter {
@@ -493,8 +494,7 @@ class Game extends EventEmitter {
      */
     promptDistributeAmongTargets(player, properties) {
         Contract.assertNotNullLike(player);
-        throw new Error('promptDistributeAmongTargets: to be implemented');
-        // this.queueStep(new DistributeAmongTargetsPrompt(this, player, properties));  TODO
+        this.queueStep(new DistributeAmongTargetsPrompt(this, player, properties));
     }
 
     /**

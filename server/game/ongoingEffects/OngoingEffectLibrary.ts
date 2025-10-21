@@ -7,7 +7,7 @@ import StatsModifierWrapper from '../core/ongoingEffect/effectImpl/StatsModifier
 import { OngoingEffectBuilder } from '../core/ongoingEffect/OngoingEffectBuilder';
 import type { KeywordNameOrProperties } from '../Interfaces';
 import { cardCannot } from './CardCannot';
-// import { playerCannot } from './playerCannot';
+import { playerCannot } from './playerCannot';
 
 
 export = {
@@ -35,5 +35,5 @@ export = {
 
 
     cardCannot,
-    // playerCannot,
+    playerCannot,
 };

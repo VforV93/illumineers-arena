@@ -67,6 +67,11 @@ export enum DamageType {
     Ability = 'ability',
 }
 
+export enum DamageCounterType {
+    Add = 'add',
+    Move = 'move',
+}
+
 export enum GainLoreType {
     Quest = 'quest',
     Location = 'location',
@@ -343,6 +348,7 @@ export enum EventName {
     OnClaimInitiative = 'onClaimInitiative',
     OnDamageDealt = 'onDamageDealt',
     OnDamageHealed = 'onDamageHealed',
+    OnPutDamageCounter = 'onPutDamageCounter',
     OnDeckSearch = 'onDeckSearch',
     OnDeckShuffled = 'onDeckShuffled',
     OnDiscardFromDeck = 'onDiscardFromDeck',
@@ -402,6 +408,7 @@ export enum MetaEventName {
     Conditional = 'conditional',
     ChooseModalEffects = 'ChooseModalEffects',
     MoveDamage = 'moveDamage',
+    DistributeHealing = 'distributeHealing',
     ExecuteHandler = 'executeHandler',
     InitiateAttack = 'initiateAttack',
     GameLost = 'gameLost',

@@ -1,5 +1,6 @@
 import type { Card } from './core/card/Card';
 import type { ICharacterCard } from './core/card/propertyMixins/CharacterProperties';
+import type { DamageCounterType } from './core/Constants';
 import type { Player } from './core/Player';
 
 // allow block comments without spaces so we can have compact jsdoc descriptions in this file
@@ -28,7 +29,7 @@ export enum ExertSourceType {
 }
 
 export interface IDamagedOrDefeatedByAttack extends IDamageOrDefeatSourceBase {
-    type: DamageSourceType.Attack | DefeatSourceType.Attack;
+    type: DamageSourceType.Attack | DefeatSourceType.Attack | DamageCounterType.Add | DamageCounterType.Move;
     attack: any;  //  : Attack TODO still to be implemented!
     damageDealtBy: ICharacterCard[];
     isOverwhelmDamage: boolean;
@@ -36,7 +37,7 @@ export interface IDamagedOrDefeatedByAttack extends IDamageOrDefeatSourceBase {
 }
 
 export interface IDamagedOrDefeatedByAbility extends IDamageOrDefeatSourceBase {
-    type: DamageSourceType.Ability | DefeatSourceType.Ability | DefeatSourceType.NonCombatDamage;
+    type: DamageSourceType.Ability | DefeatSourceType.Ability | DefeatSourceType.NonCombatDamage | DamageCounterType.Add | DamageCounterType.Move;
     card: Card;
     // TODO: We should eventually make this non-optional when we can update all the
     //       existing code and guarantee that it's always set.
@@ -62,5 +63,5 @@ export interface IExertSource {
 interface IDamageOrDefeatSourceBase {
     /** The player that owns the effect causing the defeat / damage to this unit */
     player: Player;
-    type: DamageSourceType | DefeatSourceType;
+    type: DamageSourceType | DefeatSourceType | DamageCounterType;
 }

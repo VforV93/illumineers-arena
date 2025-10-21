@@ -20,7 +20,7 @@ export enum PromptType {  // TODO: clean this up
     Bag = 'bag',
     ActionWindow = 'actionWindow',
     DisplayCards = 'displayCards',
-    // DistributeAmongTargets = 'distributeAmongTargets',
+    DistributeAmongTargets = 'distributeAmongTargets',
     TriggerWindow = 'triggerWindow',
 }
 
@@ -42,6 +42,7 @@ export interface IDisplayCard {
 
 export enum StatefulPromptType {
     MoveDamage = 'moveDamage',
+    DistributeHealing = 'distributeHealing',  // Change this to remove Damage?
 }
 
 export enum SelectCardMode {
@@ -49,7 +50,7 @@ export enum SelectCardMode {
     Multiple = 'multiple',
 }
 
-export type DistributePromptType = StatefulPromptType.MoveDamage;
+export type DistributePromptType = StatefulPromptType.MoveDamage | StatefulPromptType.DistributeHealing;
 
 export type IStatefulPromptResults = IDistributeAmongTargetsPromptResults;
 
@@ -57,6 +58,22 @@ export interface IPromptPropertiesBase {
     activePromptTitle?: string;
     waitingPromptTitle?: string;
     promptTitle?: string;
+}
+
+export interface IDistributeAmongTargetsPromptProperties extends IPromptPropertiesBase {
+    type: DistributePromptType;
+    amount: number;
+    source: Card;
+    canChooseNoTargets: boolean;
+    canDistributeLess: boolean;
+    maxTargets?: number;
+    legalTargets: Card[];
+    resultsHandler: (results: IDistributeAmongTargetsPromptMapResults) => void;
+}
+
+export interface IDistributeAmongTargetsPromptMapResults {
+    type: DistributePromptType;
+    valueDistribution: Map<Card, number>;
 }
 
 export interface IDistributeAmongTargetsPromptResults {
@@ -70,7 +87,6 @@ export interface IDistributeAmongTargetsPromptResults {
 export interface IDistributeAmongTargetsPromptData {
     type: DistributePromptType;
     amount: number;
-    isIndirectDamage: boolean;
     canDistributeLess: boolean;
     canChooseNoTargets: boolean;
     maxTargets?: number;

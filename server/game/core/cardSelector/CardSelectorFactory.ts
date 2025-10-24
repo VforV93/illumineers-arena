@@ -15,6 +15,7 @@ import { ExactlyXCardSelector } from './ExactlyXCardSelector';
 import { UnlimitedCardSelector } from './UnlimitedCardSelector';
 import type { IConditionalUnlimetedCardSelectorProperties } from './ConditionalUnlimitedCardSelector';
 import { ConditionalUnlimitedCardSelector } from './ConditionalUnlimitedCardSelector';
+import { UpToXCardSelector } from './UpToXCardSelector';
 
 export function create<TContext extends AbilityContext>(
     properties: IBetweenVariableXYCardSelectorProperties<TContext> |
@@ -43,6 +44,8 @@ export function create<TContext extends AbilityContext>(
             return new UpToVariableXCardSelector({ ...properties, mode: TargetMode.UpToVariable });
         case TargetMode.ConditionalUnlimited:
             return new ConditionalUnlimitedCardSelector({ ...properties, mode: TargetMode.ConditionalUnlimited });
+        case TargetMode.UpTo:
+            return new UpToXCardSelector({ ...properties, mode: TargetMode.UpTo });
         default:
             Contract.fail(`Unsupported card selector mode: ${(properties as any).mode}`);
     }

@@ -80,6 +80,9 @@ export function getEffectMessage<TContext extends AbilityContext, TProperties ex
         case Duration.WhileSourceInPlay:
             durationStr = ' while in play';
             break;
+        case Duration.UntilStartOfNextTurn:
+            durationStr = ' until the start of your next turn';
+            break;
         case Duration.Persistent:
         case Duration.Custom:
             durationStr = '';

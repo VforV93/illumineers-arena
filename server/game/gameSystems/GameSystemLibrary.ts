@@ -29,7 +29,7 @@ import type { IDiscardEntireHandSystemProperties } from './DiscardEntireHandSyst
 import { DiscardEntireHandSystem } from './DiscardEntireHandSystem';
 import type { IDiscardCardsFromHandProperties } from './DiscardCardsFromHandSystem';
 import { DiscardCardsFromHandSystem } from './DiscardCardsFromHandSystem';
-import { DamageType, RelativePlayer, ZoneName } from '../core/Constants';
+import { DamageType, Duration, RelativePlayer, ZoneName } from '../core/Constants';
 import type { IAbilityDamageProperties, IDamageProperties } from './DamageSystem';
 import { DamageSystem } from './DamageSystem';
 import type { IOptionalSystemProperties } from './OptionalSystem';
@@ -94,6 +94,24 @@ export function selectCard<TContext extends AbilityContext = AbilityContext>(pro
 
 export function playerLastingEffect<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IPlayerLastingEffectProperties>) {
     return new PlayerLastingEffectSystem<TContext>(propertyFactory);
+}
+
+/**
+ * Creates a player lasting effect that lasts until the start of the source player's next turn.
+ * This is a common duration in Lorcana for effects like "opponents can't do X until the start of your next turn."
+ */
+export function playerLastingEffectUntilStartOfNextTurn<TContext extends AbilityContext = AbilityContext>(
+    propertyFactory: PropsFactory<Omit<IPlayerLastingEffectProperties, 'duration'>>
+) {
+    const wrappedPropertyFactory: PropsFactory<IPlayerLastingEffectProperties> = (context: TContext) => {
+        const properties = typeof propertyFactory === 'function' ? propertyFactory(context) : propertyFactory;
+        return {
+            ...properties,
+            duration: Duration.UntilStartOfNextTurn
+        };
+    };
+
+    return new PlayerLastingEffectSystem<TContext>(wrappedPropertyFactory);
 }
 
 export function simultaneous<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<ISimultaneousSystemProperties<TContext> | GameSystem<TContext>[], TContext>) {

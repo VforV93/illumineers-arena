@@ -354,6 +354,7 @@ export enum EventName {
     OnEffectApplied = 'onEffectApplied',
     OnEntireHandDiscarded = 'onEntireHandDiscarded',
     OnExhaustResources = 'onExhaustResources',  // should be removed
+    OnIncreaseNumInkableCards = 'onIncreaseNumInkableCards',
     OnIndirectDamageDealtToPlayer = 'onIndirectDamageDealtToPlayer', // Moved damage?
     OnInitiateAbilityEffects = 'onInitiateAbilityEffects',
     OnLookAtCard = 'onLookAtCard',

@@ -54,6 +54,8 @@ import type { IPlayCardProperties } from './PlayCardSystem';
 import { PlayCardSystem } from './PlayCardSystem';
 import type { IConditionalSystemProperties } from './ConditionalSystem';
 import { ConditionalSystem } from './ConditionalSystem';
+import type { IIncreaseNumInkableCardsProperties } from './IncreaseNumInkableCards';
+import { IncreaseNumInkableCardsSystem } from './IncreaseNumInkableCards';
 import { CardLastingEffectSystem, type ICardLastingEffectProperties } from './CardLastingEffectSystem';
 
 
@@ -80,6 +82,10 @@ export function putIntoPlayShift<TContext extends AbilityContext = AbilityContex
 
 export function moveToLocation<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IMoveToLocationProperties, TContext> = {}) {
     return new MoveToLocationSystem<TContext>(propertyFactory);
+}
+
+export function increaseNumInkableCards<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IIncreaseNumInkableCardsProperties, TContext>) {
+    return new IncreaseNumInkableCardsSystem<TContext>(propertyFactory);
 }
 
 export function draw<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDrawProperties, TContext> = {}) {

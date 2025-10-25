@@ -18,7 +18,7 @@ import * as Contract from './utils/Contract';
 import { HandZone } from './zone/HandZone';
 import { DiscardZone } from './zone/DiscardZone';
 import { OutsideTheGameZone } from './zone/OutsideTheGameZone';
-import type { ICardWithExertProperty } from './card/baseClasses/PlayableCard';
+import type { ICardWithExertProperty, IPlayableCard } from './card/baseClasses/PlayableCard';
 import { PlayableZone } from './PlayableZone';
 import type { Deck, IDeckList } from '../../utils/deck/Deck';
 import type { ZoneAbstract } from './zone/ZoneAbstract';
@@ -259,6 +259,17 @@ export class Player extends GameObject<IPlayerState> {
             otherCard.subtitle === card.subtitle &&
             otherCard !== card
         );
+    }
+
+    /**
+     * Returns ths top card of the player's deck
+     * @returns {import('./card/baseClasses/PlayableCard').IPlayableCard | null} the Card,© or null if the deck is empty
+     */
+    public getTopCardOfDeck(): IPlayableCard | null {
+        if (this.drawDeck.length > 0) {
+            return this.drawDeck[0];
+        }
+        return null;
     }
 
     /**

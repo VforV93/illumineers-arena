@@ -57,6 +57,10 @@ import { ConditionalSystem } from './ConditionalSystem';
 import type { IIncreaseNumInkableCardsProperties } from './IncreaseNumInkableCards';
 import { IncreaseNumInkableCardsSystem } from './IncreaseNumInkableCards';
 import { CardLastingEffectSystem, type ICardLastingEffectProperties } from './CardLastingEffectSystem';
+import type { ISearchDeckProperties } from './SearchDeckSystem';
+import { SearchDeckSystem } from './SearchDeckSystem';
+import type { IDrawSpecificCardProperties } from './DrawSpecificCardSystem';
+import { DrawSpecificCardSystem } from './DrawSpecificCardSystem';
 
 
 type PropsFactory<Props, TContext extends AbilityContext = AbilityContext> = Props | ((context: TContext) => Props);
@@ -90,6 +94,13 @@ export function increaseNumInkableCards<TContext extends AbilityContext = Abilit
 
 export function draw<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDrawProperties, TContext> = {}) {
     return new DrawSystem<TContext>(propertyFactory);
+}
+
+/**
+ * default amount = 1
+ */
+export function drawSpecificCard<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDrawSpecificCardProperties, TContext> = {}) {
+    return new DrawSpecificCardSystem<TContext>(propertyFactory);
 }
 
 export function gainLore<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IGainLoreProperties<TContext>, TContext>) {
@@ -252,6 +263,19 @@ export function discardCardsFromOwnHand<TContext extends AbilityContext = Abilit
  */
 export function discardEntireHand<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDiscardEntireHandSystemProperties, TContext> = {}) {
     return new DiscardEntireHandSystem<TContext>(propertyFactory);
+}
+
+/**
+ * default cardsToSearch = -1 (whole deck)
+ * default selectCardCount = 1 (number of cards to retrieve)
+ * default targetMode = TargetMode.UpTo (retrieve 0 up to the selectCardCount)
+ * default shuffle = false (set to true if deck should be shuffled after search)
+ * default reveal = true (set to false if the cards chosen should not be revealed)
+ * default placeOnBottomInRandomOrder = true (place unchosen cards on the bottom of the deck in random order)
+ * default cardCondition = always true
+ */
+export function deckSearch<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<ISearchDeckProperties<TContext>, TContext>) {
+    return new SearchDeckSystem<TContext>(propertyFactory);
 }
 
 export function playCardFromHand<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<Omit<IPlayCardProperties, 'playType' | 'optional'>, TContext>) {

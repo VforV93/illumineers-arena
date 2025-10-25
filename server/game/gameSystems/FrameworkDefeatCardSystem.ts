@@ -19,7 +19,7 @@ export interface IFrameworkDefeatCardProperties extends ICardTargetSystemPropert
  */
 export class FrameworkDefeatCardSystem<TContext extends AbilityContext = AbilityContext> extends DefeatCardSystem<TContext, IFrameworkDefeatCardProperties> {
     public override readonly name = 'defeat';
-    public override readonly eventName = EventName.OnCardDefeated;
+    public override readonly eventName = EventName.OnCardBanished;
     protected override readonly targetTypeFilter = [CardType.Character]; // TODO: PRIMA ERA WildcardCardType.unit e upgrade
 
     protected override readonly defaultProperties: Partial<IFrameworkDefeatCardProperties> = {

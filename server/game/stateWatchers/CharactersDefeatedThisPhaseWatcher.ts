@@ -78,7 +78,7 @@ export class CharactersDefeatedThisPhaseWatcher extends StateWatcher<DefeatedCha
     protected override setupWatcher() {
         this.addUpdater({
             when: {
-                onCardDefeated: (event) => EnumHelpers.isCharacter(event.lastKnownInformation.type)
+                onCardBanished: (event) => EnumHelpers.isCharacter(event.lastKnownInformation.type)
             },
             update: (currentState: ICharactersDefeatedThisPhase, event: any) =>
                 currentState.concat({ character: event.card, inPlayId: event.card.mostRecentInPlayId, controlledBy: event.lastKnownInformation.controller, defeatedBy: event.defeatSource.player })

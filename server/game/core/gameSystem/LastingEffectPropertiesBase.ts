@@ -19,6 +19,7 @@ interface ILastingEffectPropertiesSetDuration extends ILastingEffectPropertiesAn
       Duration.UntilEndOfAttack |
       Duration.UntilEndOfPhase |
       Duration.UntilEndOfRound |
+      Duration.UntilStartOfNextTurn |
       Duration.WhileSourceInPlay;
 }
 

@@ -29,7 +29,7 @@ import type { IDiscardEntireHandSystemProperties } from './DiscardEntireHandSyst
 import { DiscardEntireHandSystem } from './DiscardEntireHandSystem';
 import type { IDiscardCardsFromHandProperties } from './DiscardCardsFromHandSystem';
 import { DiscardCardsFromHandSystem } from './DiscardCardsFromHandSystem';
-import { DamageType, RelativePlayer, ZoneName } from '../core/Constants';
+import { DamageType, Duration, RelativePlayer, ZoneName } from '../core/Constants';
 import type { IAbilityDamageProperties, IDamageProperties } from './DamageSystem';
 import { DamageSystem } from './DamageSystem';
 import type { IOptionalSystemProperties } from './OptionalSystem';
@@ -46,6 +46,17 @@ import { ExertInkSystem, type IExertInkProperties } from './ExertInkSystem';
 import { DamageCounterSystem, type IDamageCounterProperties } from './DamageCounterSystem';
 import type { IDistributeHealingSystemProperties } from './DistributeHealingSystem';
 import { DistributeHealingSystem } from './DistributeHealingSystem';
+import type { ICardAttackLastingEffectProperties } from './CardAttackLastingEffectSystem';
+import { CardAttackLastingEffectSystem } from './CardAttackLastingEffectSystem';
+import type { IInkCardProperties } from './InkCardSystem';
+import { InkCardSystem } from './InkCardSystem';
+import type { IPlayCardProperties } from './PlayCardSystem';
+import { PlayCardSystem } from './PlayCardSystem';
+import type { IConditionalSystemProperties } from './ConditionalSystem';
+import { ConditionalSystem } from './ConditionalSystem';
+import type { IIncreaseNumInkableCardsProperties } from './IncreaseNumInkableCards';
+import { IncreaseNumInkableCardsSystem } from './IncreaseNumInkableCards';
+import { CardLastingEffectSystem, type ICardLastingEffectProperties } from './CardLastingEffectSystem';
 
 
 type PropsFactory<Props, TContext extends AbilityContext = AbilityContext> = Props | ((context: TContext) => Props);
@@ -73,6 +84,10 @@ export function moveToLocation<TContext extends AbilityContext = AbilityContext>
     return new MoveToLocationSystem<TContext>(propertyFactory);
 }
 
+export function increaseNumInkableCards<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IIncreaseNumInkableCardsProperties, TContext>) {
+    return new IncreaseNumInkableCardsSystem<TContext>(propertyFactory);
+}
+
 export function draw<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDrawProperties, TContext> = {}) {
     return new DrawSystem<TContext>(propertyFactory);
 }
@@ -88,12 +103,37 @@ export function ready<TContext extends AbilityContext = AbilityContext>(property
     return new ReadySystem<TContext>(propertyFactory);
 }
 
+/**
+ * default changePlayers = false
+ */
+export function inkCard<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IInkCardProperties, TContext> = {}) {
+    return new InkCardSystem<TContext>(propertyFactory);
+}
+
 export function selectCard<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<ISelectCardProperties<TContext>, TContext>) {
     return new SelectCardSystem<TContext>(propertyFactory);
 }
 
 export function playerLastingEffect<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IPlayerLastingEffectProperties>) {
     return new PlayerLastingEffectSystem<TContext>(propertyFactory);
+}
+
+/**
+ * Creates a player lasting effect that lasts until the start of the source player's next turn.
+ * This is a common duration in Lorcana for effects like "opponents can't do X until the start of your next turn."
+ */
+export function playerLastingEffectUntilStartOfNextTurn<TContext extends AbilityContext = AbilityContext>(
+    propertyFactory: PropsFactory<Omit<IPlayerLastingEffectProperties, 'duration'>>
+) {
+    const wrappedPropertyFactory: PropsFactory<IPlayerLastingEffectProperties> = (context: TContext) => {
+        const properties = typeof propertyFactory === 'function' ? propertyFactory(context) : propertyFactory;
+        return {
+            ...properties,
+            duration: Duration.UntilStartOfNextTurn
+        };
+    };
+
+    return new PlayerLastingEffectSystem<TContext>(wrappedPropertyFactory);
 }
 
 export function simultaneous<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<ISimultaneousSystemProperties<TContext> | GameSystem<TContext>[], TContext>) {
@@ -108,6 +148,32 @@ export function sequential<TContext extends AbilityContext = AbilityContext>(pro
 
 export function forThisTurnCardEffect<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<ICardRoundLastingEffectProperties, TContext>) {
     return new CardTurnLastingEffectSystem<TContext>(propertyFactory);
+}
+
+export function forThisAttackCardEffect<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<ICardAttackLastingEffectProperties, TContext>) {
+    return new CardAttackLastingEffectSystem<TContext>(propertyFactory);
+}
+
+export function cardLastingEffect<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<ICardLastingEffectProperties, TContext>) {
+    return new CardLastingEffectSystem<TContext>(propertyFactory);
+}
+
+/**
+ * Creates a card lasting effect that lasts until the start of the source player's next turn.
+ * This is a common duration in Lorcana for effects like "chosen character gains X until the start of your next turn."
+ */
+export function cardLastingEffectUntilStartOfNextTurn<TContext extends AbilityContext = AbilityContext>(
+    propertyFactory: PropsFactory<Omit<ICardLastingEffectProperties, 'duration'>, TContext>
+) {
+    const wrappedPropertyFactory: PropsFactory<ICardLastingEffectProperties, TContext> = (context: TContext) => {
+        const properties = typeof propertyFactory === 'function' ? propertyFactory(context) : propertyFactory;
+        return {
+            ...properties,
+            duration: Duration.UntilStartOfNextTurn
+        };
+    };
+
+    return new CardLastingEffectSystem<TContext>(wrappedPropertyFactory);
 }
 
 export function chooseModalEffects<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IPlayModalCardProperties, TContext>) {
@@ -139,6 +205,9 @@ export function noAction<TContext extends AbilityContext = AbilityContext>(prope
     return new NoActionSystem<TContext>(propertyFactory);
 }
 
+export function conditional<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IConditionalSystemProperties<TContext>, TContext>) {
+    return new ConditionalSystem<TContext>(propertyFactory);
+}
 
 export function optional<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IOptionalSystemProperties<TContext>, TContext>) {
     return new OptionalSystem<TContext>(propertyFactory);
@@ -183,6 +252,12 @@ export function discardCardsFromOwnHand<TContext extends AbilityContext = Abilit
  */
 export function discardEntireHand<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDiscardEntireHandSystemProperties, TContext> = {}) {
     return new DiscardEntireHandSystem<TContext>(propertyFactory);
+}
+
+export function playCardFromHand<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<Omit<IPlayCardProperties, 'playType' | 'optional'>, TContext>) {
+    // TODO: implement a "nested" property in PlayCardSystem that controls whether triggered abilities triggered by playing the card resolve after that card play or after the whole ability
+    // playType automatically defaults to PlayFromHand
+    return new PlayCardSystem(propertyFactory);
 }
 
 export function payInkCost<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IExertInkProperties, TContext>) {

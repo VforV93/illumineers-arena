@@ -1,0 +1,94 @@
+import type { AbilityContext } from '../core/ability/AbilityContext';
+import type { Card } from '../core/card/Card';
+import { EventName, ZoneName, RelativePlayer, WildcardCardType, GameStateChangeRequired } from '../core/Constants';
+import { type ICardTargetSystemProperties, CardTargetSystem } from '../core/gameSystem/CardTargetSystem';
+import * as Contract from '../core/utils/Contract';
+import type { GameEvent } from '../core/event/GameEvent';
+import { ReadySystem } from './ReadySystem';
+
+export interface IInkCardProperties extends ICardTargetSystemProperties {
+    targetPlayer?: RelativePlayer;
+    readyResource?: boolean;
+}
+
+export class InkCardSystem<TContext extends AbilityContext = AbilityContext> extends CardTargetSystem<TContext, IInkCardProperties> {
+    public override readonly name = 'resource';
+    public override targetTypeFilter = [WildcardCardType.Any];
+    public override readonly eventName = EventName.OnCardInked;
+
+    protected override defaultProperties: IInkCardProperties = {
+        targetPlayer: RelativePlayer.Self,
+        readyResource: false
+    };
+
+    public eventHandler(event: any): void {
+        // TODO: remove this completely if determined we don't need card snapshots
+        // event.cardStateWhenMoved = card.createSnapshot();
+
+        const card = event.card as Card;
+        Contract.assertTrue(card.isPlayable());
+
+        card.moveTo(ZoneName.Inkwell);
+    }
+
+    public override updateEvent(event: GameEvent, target: any, context: TContext, additionalProperties?: Partial<IInkCardProperties>): void {
+        const properties = this.generatePropertiesFromContext(context, additionalProperties);
+        const card = Array.isArray(properties.target) ? properties.target[0] : properties.target;
+
+        if (properties.readyResource) {
+            event.setContingentEventsGenerator((event) => {
+                return [new ReadySystem({ target: card }).generateEvent(context)];
+            });
+        }
+        super.updateEvent(event, target, context, additionalProperties);
+    }
+
+    public override getCostMessage(context: TContext): [string, any[]] {
+        const properties = this.generatePropertiesFromContext(context) as IInkCardProperties;
+        return ['moving {0} to inkwell', [properties.target]];
+    }
+
+    public override getEffectMessage(context: TContext): [string, any[]] {
+        const properties = this.generatePropertiesFromContext(context) as IInkCardProperties;
+        const card = Array.isArray(properties.target) ? properties.target[0] : properties.target;
+
+        if (properties.targetPlayer === RelativePlayer.Self) {
+            if (card === context.source) {
+                return ['move {0} to their inkwell', [card]];
+            }
+            return ['move a card to their inkwell', []];
+        }
+
+        if (card === context.source) {
+            return ['move {0} to {1}\'s inkwell', [card, card.controller.opponent]];
+        }
+        return ['move a card to {0}\'s inkwell', [card.controller.opponent]];
+    }
+
+    public override addPropertiesToEvent(event: any, card: Card, context: TContext, additionalProperties?: Partial<IInkCardProperties>): void {
+        const properties = this.generatePropertiesFromContext(context, additionalProperties);
+        super.addPropertiesToEvent(event, card, context, additionalProperties);
+    }
+
+    public override canAffectInternal(card: Card, context: TContext, additionalProperties: Partial<IInkCardProperties> = {}, mustChangeGameState = GameStateChangeRequired.None): boolean {
+        const { targetPlayer } = this.generatePropertiesFromContext(context, additionalProperties) as IInkCardProperties;
+
+        // if the card is already resourced by the target player, no game state change will occur
+        if (
+            mustChangeGameState !== GameStateChangeRequired.None &&
+            card.zoneName === ZoneName.Inkwell
+        ) {
+            return false;
+        }
+
+        if (!context.player.isLegalZoneForCardType(card.type, ZoneName.Inkwell)) {
+            return false;
+        }
+
+        return super.canAffectInternal(card, context);
+    }
+
+    private getInkControllingPlayer(properties: IInkCardProperties, context: TContext) {
+        return properties.targetPlayer === RelativePlayer.Self ? context.player : context.player.opponent;
+    }
+}

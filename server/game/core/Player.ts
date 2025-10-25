@@ -836,6 +836,14 @@ export class Player extends GameObject<IPlayerState> {
     }
 
     /**
+     * Increases the number of inkable cards by the given amount
+     * @param {number} amount
+     */
+    public increaseNumInkableCards(amount: number = 1) {
+        this.numInkableCards += amount;
+    }
+
+    /**
      * Called at the end of the Action Phase.  Resets some of the single round parameters
      */
     public cleanupFromActionPhase() {

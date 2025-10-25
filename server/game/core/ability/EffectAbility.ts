@@ -5,7 +5,9 @@ import type { IEffectAbilityProps } from '../../Interfaces.js';
 import type { Card } from '../card/Card.js';
 import type Game from '../Game.js';
 import type { ITargetResult } from './abilityTargets/TargetResolver.js';
+import type { IPassAbilityHandler } from '../gameSteps/AbilityResolver.js';
 import * as Contract from '../utils/Contract.js';
+import { ExertSystem } from '../../gameSystems/ExertSystem.js';
 
 /**
  * Represents an action ability provided by card text.
@@ -32,6 +34,7 @@ import * as Contract from '../utils/Contract.js';
 export class EffectAbility extends CardAbility {
     protected anyPlayer: boolean;
     protected phase: string;
+    protected meetsFreshInk: boolean;
 
     public readonly condition?: (context?: AbilityContext) => boolean;
     public readonly requiresConfirmation: boolean;
@@ -47,6 +50,8 @@ export class EffectAbility extends CardAbility {
         this.phase = properties.phase ?? PhaseName.Action;  //  TODO PhaseName.Main
         this.condition = properties.condition;
         this.requiresConfirmation = properties.requiresConfirmation ?? false;
+
+        this.meetsFreshInk = Array.isArray(this.cost) && this.cost.some((cost) => cost.gameSystem instanceof ExertSystem);
 
         Contract.assertTrue(card.canRegisterActionAbilities(), `Card '${card.internalName}' cannot have action abilities`);
     }
@@ -64,14 +69,14 @@ export class EffectAbility extends CardAbility {
             return 'condition';
         }
 
-        if (!ignoredRequirements.includes('freshInk') && context.source.isCharacter() && context.source.hasFreshInk() && context.source.isFreshInk) {
+        if (!ignoredRequirements.includes('freshInk') && this.meetsFreshInk && context.source.isCharacter() && context.source.hasFreshInk() && context.source.isFreshInk) {
             return 'freshInk';
         }
 
         return super.meetsRequirements(context, ignoredRequirements, thisStepOnly);
     }
 
-    public override resolveEarlyTargets(context: AbilityContext, passHandler?: any, canCancel: boolean = false): ITargetResult {
+    public override resolveEarlyTargets(context: AbilityContext, passHandler?: IPassAbilityHandler, canCancel: boolean = false): ITargetResult {
         this.earlyTargetResults = super.resolveEarlyTargets(context, passHandler, canCancel);
 
         this.game.queueSimpleStep(() => {

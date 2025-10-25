@@ -1,16 +1,18 @@
 import { EffectName } from '../core/Constants';
 import type { CalculateOngoingEffect } from '../core/ongoingEffect/effectImpl/DynamicOngoingEffectImpl';
+import { GainAbility } from '../core/ongoingEffect/effectImpl/GainAbility';
 import { GainKeyword } from '../core/ongoingEffect/effectImpl/GainKeyword';
 import { OngoingEffectValueWrapper } from '../core/ongoingEffect/effectImpl/OngoingEffectValueWrapper';
 import type { StatsModifier } from '../core/ongoingEffect/effectImpl/StatsModifier';
 import StatsModifierWrapper from '../core/ongoingEffect/effectImpl/StatsModifierWrapper';
 import { OngoingEffectBuilder } from '../core/ongoingEffect/OngoingEffectBuilder';
-import type { KeywordNameOrProperties } from '../Interfaces';
+import type { IAbilityPropsWithType, KeywordNameOrProperties } from '../Interfaces';
 import { cardCannot } from './CardCannot';
 import { playerCannot } from './playerCannot';
 
 
 export = {
+    gainAbility: (properties: IAbilityPropsWithType) => OngoingEffectBuilder.card.static(EffectName.GainAbility, new GainAbility(properties)),
     // TODO BUG: if multiple cards gain keywords from the same effect and one of them is blanked, they will all be blanked
     gainKeyword: (keywordOrKeywordProperties: KeywordNameOrProperties | CalculateOngoingEffect<KeywordNameOrProperties>) => {
         switch (typeof keywordOrKeywordProperties) {

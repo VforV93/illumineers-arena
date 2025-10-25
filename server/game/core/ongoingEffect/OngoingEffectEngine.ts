@@ -26,6 +26,7 @@ export class OngoingEffectEngine {
             EventName.OnAttackCompleted,
             EventName.OnPhaseEnded,
             EventName.OnRoundEnded,
+            EventName.OnBeginRound,
             // EventName.OnTurnEnded
         ]);
     }
@@ -204,9 +205,14 @@ export class OngoingEffectEngine {
         this.effectsChangedSinceLastCheck = this.unapplyAndRemove((effect) => effect.duration === Duration.UntilEndOfRound);
     }
 
-    // private onBeginRound() {
-    //     this.effectsChangedSinceLastCheck = this.unapplyAndRemove((effect) => effect.duration === Duration.UntilStartOfNextTurn);
-    // }
+    private onBeginRound() {
+        // Remove effects that last "until the start of your next turn" when it becomes
+        // the effect source's controller's turn again
+        this.effectsChangedSinceLastCheck = this.unapplyAndRemove((effect) =>
+            effect.duration === Duration.UntilStartOfNextTurn &&
+            this.game.actionPhaseActivePlayer === effect.source.controller
+        );
+    }
 
     private registerCustomDurationEvents(effect: OngoingEffect<any>) {
         if (!effect.until) {

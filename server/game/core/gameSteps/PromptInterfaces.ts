@@ -111,3 +111,24 @@ export interface ISelectCardPromptProperties extends IPromptPropertiesBase {
     selector: BaseCardSelector<AbilityContext>;
     attackTargetingHighlightAttacker?: Card;
 }
+
+export interface IDisplayCardPromptPropertiesBase extends IPromptPropertiesBase {
+    displayCards: Card[];
+    source: string | OngoingEffectSource;
+}
+
+export interface ISelectableCard {
+    card: Card;
+    selectionState: DisplayCardSelectionState;
+}
+
+export interface IDisplayCardsSelectProperties extends IDisplayCardPromptPropertiesBase {
+    selectedCardsHandler: (cards: Card[]) => void;
+    validCardCondition?: (card: Card) => boolean;
+    canChooseFewer?: boolean;
+    maxCards?: number;
+    multiSelectCondition?: (card: Card, currentlySelectedCards: Card[]) => boolean;
+    noSelectedCardsButtonText?: string;
+    selectedCardsButtonText?: string;
+    showSelectionOrder?: boolean;
+}

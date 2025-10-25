@@ -38,6 +38,7 @@ const { LocationZone } = require('./zone/LocationZone.js');
 const { ItemZone } = require('./zone/ItemZone.js');
 const { DrawPhase } = require('./gameSteps/phases/DrawPhase.js');
 const { DistributeAmongTargetsPrompt } = require('./gameSteps/prompts/DistributeAmongTargetsPrompt.js');
+const { DisplayCardsForSelectionPrompt } = require('./gameSteps/prompts/DisplayCardsForSelectionPrompt.js');
 
 
 class Game extends EventEmitter {
@@ -978,7 +979,9 @@ class Game extends EventEmitter {
     }
 
     promptDisplayCardsForSelection(player, properties) {
-        throw new Error('promptDisplayCardsForSelection: not implemented');
+        Contract.assertNotNullLike(player);
+
+        this.queueStep(new DisplayCardsForSelectionPrompt(this, player, properties));
     }
 
     watch(socketId, user) {

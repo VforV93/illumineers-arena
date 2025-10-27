@@ -1,5 +1,6 @@
 import type { ICardDataJson } from '../../../utils/cardData/CardDataInterfaces';
-import { CardType, EffectName } from '../Constants';
+import type { MoveZoneDestination } from '../Constants';
+import { CardType, EffectName, ZoneName } from '../Constants';
 import type { Player } from '../Player';
 import type { IActionCard } from './ActionCard';
 import type { IDecreaseCostAbilityProps, IPlayableCard, IPlayableCardNoCost } from './baseClasses/PlayableCard';
@@ -12,6 +13,7 @@ import { ActionAbility } from '../ability/ActionAbility';
 import { NoActionSystem } from '../../gameSystems/NoActionSystem';
 import type { IActionAbilityProps } from '../../Interfaces';
 import { PlaySongAction } from '../../actions/PlaySongAction';
+import type { InitializeCardStateOption } from './Card';
 
 const SongCardParent = WithCost(WithStandardAbilitySetup(PlayableCard));
 
@@ -74,6 +76,27 @@ export class SongCard extends SongCardParent {
         }
 
         return this._actionAbility;
+    }
+
+    public override moveTo(targetZoneName: MoveZoneDestination, initializeCardState?: InitializeCardStateOption): void {
+        if (this.zoneName === ZoneName.Discard && targetZoneName === ZoneName.Discard) {
+            this.removeLastingEffects();
+        }
+        super.moveTo(targetZoneName, initializeCardState);
+    }
+
+    protected override initializeForCurrentZone(prevZone?: ZoneName): void {
+        super.initializeForCurrentZone(prevZone);
+
+        // Song cards can only be exhausted when resourced
+        switch (this.zoneName) {
+            case ZoneName.Inkwell:
+                this.setExertEnabled(true);
+                break;
+            default:
+                this.setExertEnabled(false);
+                break;
+        }
     }
 
     protected setActionAbility(properties: IActionAbilityProps) {

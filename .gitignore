@@ -12,3 +12,4 @@ build/
 test/gameSetups/*.json
 .env
 *.zip
+zscaler.pem

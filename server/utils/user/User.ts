@@ -1,4 +1,4 @@
-import type { UserPreferences, IUserDataEntity } from '../../services/MongoDBInterfaces';
+import type { UserPreferences, IUserDataEntity, IModerationAction } from '../../services/MongoDBInterfaces';
 
 /**
  * Abstract base User class
@@ -40,6 +40,8 @@ export abstract class User {
     public abstract toJSON(): Record<string, any>;
 
     public abstract needsUsernameChange(): boolean;
+
+    public abstract getModeration(): IModerationAction | null;
 }
 
 /**
@@ -80,6 +82,10 @@ export class AuthenticatedUser extends User {
     public needsUsernameChange(): boolean {
         // undefined = false
         return !!this.userData.needsUsernameChange;
+    }
+
+    public getModeration(): IModerationAction | null {
+        return this.userData.moderation ?? null;
     }
 
     public toJSON(): Record<string, any> {
@@ -132,6 +138,10 @@ export class AnonymousUser extends User {
 
     public override getShowWelcomeMessage(): boolean {
         return false;
+    }
+
+    public getModeration(): IModerationAction | null {
+        return null;
     }
 
     public toJSON(): Record<string, any> {

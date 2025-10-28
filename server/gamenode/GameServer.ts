@@ -245,7 +245,7 @@ export class GameServer {
                         showWelcomeMessage: user.getShowWelcomeMessage(),
                         preferences: user.getPreferences(),
                         needsUsernameChange: user.needsUsernameChange(),
-                        // moderation: user.getModeration(),
+                        moderation: user.getModeration(),
                     }
                 });
             } catch (err) {

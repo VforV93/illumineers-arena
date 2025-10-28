@@ -7,6 +7,7 @@ import * as Contract from '../../game/core/utils/Contract';
 import type { ParsedUrlQuery } from 'node:querystring';
 import type { IUserDataEntity, IUserProfileDataEntity, UserPreferences } from '../../services/MongoDBInterfaces';
 import { getMongoDbServiceAsync } from '../../services/MongoDBService';
+import { ModerationType } from '../../services/DynamoDBInterfaces';
 
 
 const getDefaultSoundPreferences = () => ({
@@ -29,6 +30,7 @@ const getDefaultPreferences = (): UserPreferences => ({
  */
 export class UserFactory {
     private dbServicePromise = getMongoDbServiceAsync();
+    private readonly MS_PER_DAY = 24 * 60 * 60 * 1000;
 
     /**
      * Creates a user instance from a JWT token
@@ -381,28 +383,28 @@ export class UserFactory {
 
             // If we still haven't found a user, try to find by username as a fallback
             // This handles cases where email is missing but the user profile exists
-            if (!dbUserId && username) {
-                const cleanedUsername = username.trim()
-                    .replace(/\s+/g, '')
-                    .replace(/[^a-zA-Z0-9_]/g, '');
+            // if (!dbUserId && username) {
+            //     const cleanedUsername = username.trim()
+            //         .replace(/\s+/g, '')
+            //         .replace(/[^a-zA-Z0-9_]/g, '');
 
-                const existingUser = await dbService.getUserProfileByUsernameAsync(cleanedUsername);
-                if (existingUser) {
-                    // Found user by username, update email if provided and not already set
-                    if (email && !existingUser.email) {
-                        await dbService.updateUserProfileAsync(existingUser.id, {
-                            email: email.toLowerCase()
-                        });
-                    }
+            //     const existingUser = await dbService.getUserProfileByUsernameAsync(cleanedUsername);
+            //     if (existingUser) {
+            //         // Found user by username, update email if provided and not already set
+            //         if (email && !existingUser.email) {
+            //             await dbService.updateUserProfileAsync(existingUser.id, {
+            //                 email: email.toLowerCase()
+            //             });
+            //         }
 
-                    // Update the last login time
-                    await dbService.recordNewLoginAsync(existingUser.id);
-                    return {
-                        id: existingUser.id,
-                        username: existingUser.username
-                    };
-                }
-            }
+            //         // Update the last login time
+            //         await dbService.recordNewLoginAsync(existingUser.id);
+            //         return {
+            //             id: existingUser.id,
+            //             username: existingUser.username
+            //         };
+            //     }
+            // }
 
             // Create a new user profile with email integrated
             if (!email) {
@@ -433,6 +435,7 @@ export class UserFactory {
                 showWelcomeMessage: true,
                 preferences: getDefaultPreferences(),
                 needsUsernameChange: false,
+                moderation: null,
             };
 
             // Save the user profile (may modify username if conflict exists)
@@ -468,7 +471,24 @@ export class UserFactory {
         try {
             const dbService = await this.dbServicePromise;
             Contract.assertNonNegative(userData.moderation.daysRemaining);
+            // Check if user has moderation field and it's not null
+            if (!userData.moderation.endDate) {
+                userData.moderation = {
+                    ...userData.moderation,
+                    endDate: new Date(Date.now() + userData.moderation.daysRemaining * this.MS_PER_DAY).toISOString(),
+                    hasSeen: false,
+                    moderationType: ModerationType.Mute
+                };
+                // Update the user in the database with the new moderation data
+                await dbService.updateUserProfileAsync(userData.id, {
+                    moderation: userData.moderation
+                });
 
+                logger.info(`UserFactory: Initialized moderation end date ${userData.moderation.endDate} with days remaining ${userData.moderation.daysRemaining} for user ${userData.id}`, {
+                    userId: userData.id
+                });
+                return userData;
+            }
             // Check if moderation has expired
             const endDate = new Date(userData.moderation.endDate);
             const now = new Date();
@@ -490,6 +510,37 @@ export class UserFactory {
             logger.error('Error processing moderation for user:', {
                 error: { message: error.message, stack: error.stack },
                 userId: userData.id
+            });
+            throw error;
+        }
+    }
+
+    /**
+     * Updates moderation seen status for a user
+     * @param userId The user ID
+     * @returns True if update was successful
+     */
+    public async setModerationSeenAsync(userId: string): Promise<boolean> {
+        try {
+            const dbService = await this.dbServicePromise;
+            const userProfile = await dbService.getUserProfileAsync(userId);
+            Contract.assertNotNullLike(userProfile, `No user profile found for userId ${userId}`);
+
+            if (userProfile.moderation) {
+                userProfile.moderation.hasSeen = true;
+                await dbService.updateUserProfileAsync(userId, {
+                    moderation: userProfile.moderation
+                });
+
+                logger.info(`UserFactory: Set moderation as seen for user ${userId}`, { userId: userId });
+                return true;
+            }
+
+            return false;
+        } catch (error) {
+            logger.error('Error setting moderation seen status:', {
+                error: { message: error.message, stack: error.stack },
+                userId
             });
             throw error;
         }

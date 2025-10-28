@@ -55,6 +55,10 @@ export class MockUser extends User {
     public override needsUsernameChange(): boolean {
         return false;
     }
+
+    public override getModeration(): any {
+        return null;
+    }
 }
 
 export class MockSocket extends Socket {

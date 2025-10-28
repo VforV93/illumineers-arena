@@ -64,6 +64,7 @@ export interface IUserProfileDataEntity extends IUserDataEntity {
 export interface ILocalStorageDeckData {
     name: string;
     favourite: boolean;
+    isStructuredDeck: boolean;
     deckJSON: Record<string, any>;
     ink_colors: string[];
     deckList: string;
@@ -79,6 +80,7 @@ export interface IDeckDataEntity {
     deck: {
         name: string;
         favourite: boolean;
+        isStructuredDeck: boolean;
         deckLink: string;
         deckLinkID: string;
         source?: string;

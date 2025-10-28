@@ -34,6 +34,7 @@ export class DeckService {
             return decks.map((deckData: any) => ({
                 name: deckData.deck.name,
                 favourite: deckData.deck.favourite,
+                isStructuredDeck: deckData.deck.isStructuredDeck || false,
                 deckJSON: deckData.deck.deckJSON || [],
                 ink_colors: deckData.deck.ink_colors || [],
                 deckList: '', // Default empty string
@@ -65,6 +66,7 @@ export class DeckService {
                     // Extract just the inner deck object which matches ILocalStorageDeckData
                     name: deckData.deck.name,
                     favourite: deckData.deck.favourite,
+                    isStructuredDeck: deckData.deck.isStructuredDeck || false,
                     deckJSON: deckData.deck.deckJSON || [],
                     ink_colors: deckData.deck.ink_colors || [],
                     deckList: '', // Default empty string for deckList
@@ -201,6 +203,7 @@ export class DeckService {
                 return {
                     name: deck.deck.name,
                     favourite: deck.deck.favourite,
+                    isStructuredDeck: deck.deck.isStructuredDeck || false,
                     deckJSON: deck.deck.deckJSON || [],
                     ink_colors: deck.deck.ink_colors || [],
                     deckList: '', // Default empty string for deckList

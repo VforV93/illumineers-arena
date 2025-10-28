@@ -368,7 +368,7 @@ class MongoDBService {
             let result = await collection.findOne({ id: deckId, userId });
 
             if (!result) {
-                result = await collection.findOne({ id: deckId, userId: 'default' });
+                result = await collection.findOne({ id: deckId, 'deck.isStructuredDeck': true });
             }
             if (!result) {
                 return undefined;
@@ -413,7 +413,7 @@ class MongoDBService {
     public getDefaultDecksAsync() {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection('decks');
-            const results = await collection.find({ userId: 'default' }).toArray();
+            const results = await collection.find({ 'deck.isStructuredDeck': true }).toArray();
             console.log('Default decks found', results);
             return results;
         }, 'Error getting default decks');

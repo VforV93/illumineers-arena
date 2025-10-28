@@ -477,6 +477,7 @@ export class GameServer {
                         deck: {
                             name: deck.name,
                             favourite: deck.favourite || false,
+                            isStructuredDeck: deck.isStructuredDeck || false,
                             deckJSON: deck.deckJSON,
                             deckLinkID: deck.deckID,
                             source: deck.source,

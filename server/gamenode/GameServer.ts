@@ -165,7 +165,7 @@ export class GameServer {
                         // No user data in query, authenticate using token only
                         user = { id: 'temp', username: 'temp', authenticated: false };
                     }
-                // Case 2: No token - create anonymous user
+                    // Case 2: No token - create anonymous user
                 } else {
                     user = this.userFactory.createAnonymousUserFromQuery(socket.handshake.query);
                 }
@@ -212,6 +212,66 @@ export class GameServer {
                 return res.json(this.deckValidator.getUnimplementedCards());
             } catch (err) {
                 logger.error('GameServer (get-unimplemented) Server error: ', err);
+                next(err);
+            }
+        });
+
+        // *** Start of User Object calls ***
+
+        app.post('/api/get-user', authMiddleware('get-user'), (req, res, next) => {
+            try {
+                // const { decks, preferences } = req.body;
+                const user = req.user as User;
+                console.log('GameServer (get-user): User:', user);
+                // We try to sync the decks first
+                // if (decks.length > 0) {
+                //     try {
+                //         await this.deckService.syncDecksAsync(user.getId(), decks);
+                //     } catch (err) {
+                //         logger.error(`GameServer (get-user): Error with syncing decks for User ${user.getId()}`, err);
+                //         next(err);
+                //     }
+                // }
+                // if (preferences) {
+                //     try {
+                //         user.setPreferences(await this.userFactory.updateUserPreferencesAsync(user.getId(), preferences));
+                //     } catch (err) {
+                //         logger.error(`GameServer (get-user): Error with syncing Preferences for User ${user.getId()}`, err);
+                //     }
+                // }
+                return res.status(200).json({
+                    success: true, user: {
+                        id: user.getId(),
+                        username: user.getUsername(),
+                        showWelcomeMessage: user.getShowWelcomeMessage(),
+                        preferences: user.getPreferences(),
+                        needsUsernameChange: user.needsUsernameChange(),
+                        // moderation: user.getModeration(),
+                    }
+                });
+            } catch (err) {
+                logger.error('GameServer (get-user) Server error:', err);
+                next(err);
+            }
+        });
+
+        app.post('/api/toggle-welcome-message', authMiddleware(), async (req, res, next) => {
+            try {
+                const user = req.user as User;
+                // Check if user is authenticated (not an anonymous user)
+                if (user.isAnonymousUser()) {
+                    logger.error(`GameServer (toogle-welcome-message): Anonymous user ${user.getId()} is attempting to retrieve toggle-welcome-message`);
+                    return res.status(401).json({
+                        success: false,
+                        message: 'Authentication required to retrieve toggle-welcome-message info'
+                    });
+                }
+                const result = await this.userFactory.setWelcomeMessageStatus(user.getId());
+                return res.status(200).json({
+                    succeess: result,
+                });
+            } catch (err) {
+                logger.error('GameServer (toggle-welcome-message) Server Error: ', err);
                 next(err);
             }
         });

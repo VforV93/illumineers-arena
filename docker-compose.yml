@@ -1,20 +1,28 @@
 services:
-  dynamodb-local:
-    image: amazon/dynamodb-local:latest
-    container_name: karabast-dynamodb-local
+  mongodb-local:
+    image: mongo:7.0
+    container_name: illumineneers-mongodb-local
     ports:
-      - "8000:8000"
-    command: "-jar DynamoDBLocal.jar -sharedDb -inMemory"
+      - "27017:27017"
     environment:
-      - DYNAMODB_LOCAL=true
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=password
+      - MONGO_INITDB_DATABASE=illumineneers-global
+    volumes:
+      - mongodb_data:/data/db
+      - ./scripts/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
     networks:
-      - karabast-network
+      - illumineneers-network
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:8000 || exit 1"]
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
       interval: 10s
       timeout: 5s
       retries: 3
+      start_period: 30s
+
+volumes:
+  mongodb_data:
 
 networks:
-  karabast-network:
+  illumineneers-network:
     driver: bridge

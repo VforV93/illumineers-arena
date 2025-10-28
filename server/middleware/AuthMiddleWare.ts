@@ -32,7 +32,7 @@ export const authMiddleware = (routeName = null) => {
                 }
 
                 // No token found, so no user info. We let the request proceed with an attached anon user.
-                req.user = await userFactory.createAnonymousUserFromQuery(req.body);
+                req.user = userFactory.createAnonymousUserFromQuery(req.body);
 
                 if (routeName) {
                     logger.info(`Auth ${routeName}: anonymous user created for id ${req.user.id}`);

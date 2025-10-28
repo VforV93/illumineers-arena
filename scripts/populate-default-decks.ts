@@ -376,7 +376,7 @@ async function populateDefaultDecks(): Promise<void> {
             deck: {
                 name: deck.name,
                 favourite: deck.favourite,
-                isStructuredDeck: true,
+                isBuiltInDeck: true,
                 deckLink: `https://example.com/deck/${deck.deckID}`,
                 deckLinkID: deck.deckLinkID,
                 source: deck.source,

@@ -447,14 +447,7 @@ export class GameServer {
                         message: 'Server error'
                     });
                 }
-                // const processedDeck = await this.deckService.convertOpponentStatsForFeAsync(deck, this.cardDataGetter);
-                // // Clean up the response data - remove internal DB fields
-                // const cleanDeck = {
-                //     id: processedDeck.id,
-                //     userId: processedDeck.userId,
-                //     deck: processedDeck.deck,
-                //     stats: processedDeck.stats
-                // };
+
                 return res.status(200).json({
                     success: true,
                     // deck: cleanDeck
@@ -464,7 +457,7 @@ export class GameServer {
                         deck: {
                             name: deck.name,
                             favourite: deck.favourite || false,
-                            isStructuredDeck: deck.isStructuredDeck || false,
+                            isBuiltInDeck: deck.isBuiltInDeck || false,
                             deckJSON: deck.deckJSON,
                             deckLinkID: deck.deckID,
                             source: deck.source,
@@ -498,6 +491,44 @@ export class GameServer {
                 });
             } catch (err) {
                 logger.error('GameServer (save-deck) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/api/delete-decks', authMiddleware(), async (req, res, next) => {
+            try {
+                const { deckIds } = req.body;
+                const user = req.user as User;
+
+                if (!user || user.isAnonymousUser()) {
+                    logger.error(`GameServer (delete-decks): A anonymous user ${user.getId()} attempted to delete decks ${deckIds}`);
+                    return res.status(401).json({
+                        success: false,
+                        message: 'Authentication error'
+                    });
+                }
+
+                if (!deckIds || !Array.isArray(deckIds) || deckIds.length === 0) {
+                    logger.error(`GameServer (delete-decks): Error in delete-decks received empty array of deck ids ${deckIds} from user ${user.getId()}`);
+                    return res.status(400).json({
+                        success: false,
+                        message: 'Server error'
+                    });
+                }
+
+                // Delete the decks
+                const removedDeckLinks: string[] = [];
+                for (const deckId of deckIds) {
+                    const deletedDeckLink = await this.deckService.deleteDeckAsync(user.getId(), deckId);
+                    removedDeckLinks.push(deletedDeckLink);
+                }
+                return res.status(200).json({
+                    success: true,
+                    message: `Successfully deleted ${deckIds.length} decks`,
+                    removedDeckLinks
+                });
+            } catch (err) {
+                logger.error('GameServer (delete-decks) Server error :', err);
                 next(err);
             }
         });

@@ -368,7 +368,7 @@ class MongoDBService {
             let result = await collection.findOne({ id: deckId, userId });
 
             if (!result) {
-                result = await collection.findOne({ id: deckId, 'deck.isStructuredDeck': true });
+                result = await collection.findOne({ id: deckId, 'deck.isBuiltInDeck': true });
             }
             if (!result) {
                 return undefined;
@@ -413,7 +413,7 @@ class MongoDBService {
     public getDefaultDecksAsync() {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection('decks');
-            const results = await collection.find({ 'deck.isStructuredDeck': true }).toArray();
+            const results = await collection.find({ 'deck.isBuiltInDeck': true }).toArray();
             console.log('Default decks found', results);
             return results;
         }, 'Error getting default decks');
@@ -425,7 +425,7 @@ class MongoDBService {
             const results = await collection.find({
                 $or: [
                     { userId: userId },
-                    { 'deck.isStructuredDeck': true }
+                    { 'deck.isBuiltInDeck': true }
                 ]
             }).toArray();
 
@@ -454,6 +454,13 @@ class MongoDBService {
 
             return validDecks;
         }, 'Error getting user decks');
+    }
+
+    public deleteDeckAsync(userId: string, deckId: string) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('decks');
+            await collection.deleteOne({ id: deckId, userId, 'deck.isBuiltInDeck': false });
+        }, 'Error deleting deck');
     }
 
     public recordNewLoginAsync(userId: string) {

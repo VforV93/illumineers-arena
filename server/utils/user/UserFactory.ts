@@ -123,6 +123,184 @@ export class UserFactory {
     }
 
     /**
+     * • Unlimited username changes during the first week (7 days) after account creation.
+     * • After that, a 1‑month (30‑days) cooldown between changes.
+     */
+    public async canChangeUsernameAsync(userId: string): Promise<{
+        canChange: boolean;
+        message?: string;
+        nextChangeAllowedAt?: string; // ISO timestamp when they can change again
+        typeOfMessage: string | null;
+    }> {
+        try {
+            const dbService = await this.dbServicePromise;
+            const userProfile = await dbService.getUserProfileAsync(userId);
+            Contract.assertNotNullLike(userProfile, `No user profile found for userId ${userId}`);
+
+            if (userProfile.needsUsernameChange) {
+                return {
+                    canChange: true,
+                    message: 'You are required to change your username.',
+                    typeOfMessage: 'green',
+                };
+            }
+
+            const now = Date.now();
+
+            const createdAt = new Date(userProfile.createdAt).getTime();
+            const lastChange = userProfile.usernameLastUpdatedAt
+                ? new Date(userProfile.usernameLastUpdatedAt).getTime()
+                : createdAt; // default to account creation if never changed
+
+            const weekInMs = 7 * 24 * 60 * 60 * 1000;   // 7 days
+            const monthInMs = 30 * 24 * 60 * 60 * 1000; // 30 days
+
+            const isWithinFirstWeek = now - createdAt < weekInMs;
+
+            // If inside first week always allowed
+            if (isWithinFirstWeek) {
+                return {
+                    canChange: true,
+                    message: 'You can change your username freely within the first week',
+                    typeOfMessage: 'green'
+                };
+            }
+
+            // Outside first week enforce 30‑day cooldown
+            const nextChangeAllowedAtMs = lastChange + monthInMs;
+            if (now < nextChangeAllowedAtMs) {
+                const daysRemaining = Math.ceil((nextChangeAllowedAtMs - now) / (1000 * 60 * 60 * 24));
+                return {
+                    canChange: false,
+                    message: `You can change your username again in ${daysRemaining} days`,
+                    nextChangeAllowedAt: new Date(nextChangeAllowedAtMs).toISOString(),
+                    typeOfMessage: null
+                };
+            }
+
+            // Cooldown passed allowed
+            return {
+                canChange: true,
+                message: 'You can change your username (available every 30 days)',
+                typeOfMessage: 'yellow'
+            };
+        } catch (error: any) {
+            logger.error('Error checking username change eligibility:', {
+                error: { message: error.message, stack: error.stack }
+            });
+            throw error;
+        }
+    }
+
+    /**
+    * Unlimited username changes during the first week (7 days) after account creation.
+    * After that, a 1‑month (30‑days) cooldown between changes.
+    */
+    public async changeUsernameAsync(userId: string, newUsername: string): Promise<{
+        success: boolean;
+        username?: string;
+        message?: string;
+        nextChangeAllowedAt?: string; // ISO timestamp when they can change again
+        daysRemaining?: number;
+    }> {
+        try {
+            const dbService = await this.dbServicePromise;
+            const userProfile = await dbService.getUserProfileAsync(userId);
+            Contract.assertNotNullLike(userProfile, `No user profile found for userId ${userId}`);
+            const now = Date.now();
+
+            // Check if the new username is the same as the current one
+            if (userProfile.username === newUsername) {
+                return {
+                    success: false,
+                    message: 'The new username is the same as your current username.'
+                };
+            }
+            const createdAt = new Date(userProfile.createdAt).getTime();
+            const lastChange = userProfile.usernameLastUpdatedAt
+                ? new Date(userProfile.usernameLastUpdatedAt).getTime()
+                : createdAt; // default to createdAt if never changed
+
+            const weekInMs = 7 * 24 * 60 * 60 * 1000;   // 7 days
+            const monthInMs = 30 * 24 * 60 * 60 * 1000; // 30 days
+            const isWithinFirstWeek = now - createdAt < weekInMs;
+
+            // Check if this is the user's first username change timeframe
+            // Outside the first week → enforce 1‑month cooldown
+            const canBypassChangeRestriction = isWithinFirstWeek || userProfile.needsUsernameChange;
+            if (!canBypassChangeRestriction) {
+                const nextChangeAllowedAtMs = lastChange + monthInMs;
+                if (now < nextChangeAllowedAtMs) {
+                    const daysRemaining = Math.ceil((nextChangeAllowedAtMs - now) / (1000 * 60 * 60 * 24));
+                    logger.error(`GameServer (change-username): User ${userId} must wait ${daysRemaining} more days before changing username again`);
+                    return {
+                        success: false,
+                        message: `You can change your username again in ${daysRemaining} days (on ${new Date(nextChangeAllowedAtMs).toISOString()})`,
+                        nextChangeAllowedAt: new Date(nextChangeAllowedAtMs).toISOString(),
+                        daysRemaining
+                    };
+                }
+            }
+
+            // Update username and set the timestamp
+            await dbService.updateUserProfileAsync(userId, {
+                username: newUsername,
+                usernameLastUpdatedAt: new Date().toISOString(),
+                needsUsernameChange: false,
+            });
+
+            logger.info(`Username for ${userId} changed to ${newUsername}`);
+
+            return {
+                success: true,
+                username: newUsername,
+                message: 'Username successfully changed',
+            };
+        } catch (error) {
+            logger.error('Error changing username:', { error: { message: error.message, stack: error.stack } });
+            throw error;
+        }
+    }
+
+    public async changeAvatarAsync(userId: string, newAvatar: number): Promise<{
+        success: boolean;
+        avatar?: number;
+        message?: string;
+    }> {
+        try {
+            const dbService = await this.dbServicePromise;
+            const userProfile = await dbService.getUserProfileAsync(userId);
+            Contract.assertNotNullLike(userProfile, `No user profile found for userId ${userId}`);
+
+            if (!newAvatar || typeof newAvatar !== 'number') {
+                return {
+                    success: false,
+                    message: 'Avatar invalid'
+                };
+            }
+
+            await dbService.updateUserProfileAsync(userId, {
+                preferences: {
+                    ...userProfile.preferences,
+                    avatar: newAvatar
+                },
+            });
+
+            logger.info(`Avatar for ${userId} changed to ${newAvatar}`);
+
+            return {
+                success: true,
+                avatar: newAvatar,
+                message: 'Avatar successfully changed',
+            };
+        } catch (error) {
+            logger.error('Error changing avatar:', { error: { message: error.message, stack: error.stack } });
+            throw error;
+        }
+    }
+
+
+    /**
  * Authenticate a user via JWT token
  * @param token JWT token
  * @returns The authenticated user or null if authentication failed

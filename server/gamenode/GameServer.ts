@@ -25,6 +25,7 @@ import { UserFactory } from '../utils/user/UserFactory';
 import type { QueuedPlayer } from './QueueHandler';
 import { QueueHandler } from './QueueHandler';
 import { MOCK_STORED_DECKS } from './mock';
+import { usernameContainsProfanity } from '../utils/profanityFilter/ProfanityFilter';
 
 /**
  * Represents additional Socket types we can leverage these later.
@@ -279,6 +280,119 @@ export class GameServer {
                 next(err);
             }
         });
+
+        app.post('/api/get-change-username-info', authMiddleware(), async (req, res, next) => {
+            try {
+                const user = req.user as User;
+                // Check if user is authenticated (not an anonymous user)
+                if (user.isAnonymousUser()) {
+                    logger.error(`GameServer (change-username): Anonymous user ${user.getId()} is attempting to retrieve canchangeUsername info`);
+                    return res.status(401).json({
+                        success: false,
+                        message: 'Authentication required to retrieve canchangeUsername info'
+                    });
+                }
+                const result = await this.userFactory.canChangeUsernameAsync(user.getId());
+                return res.status(200).json({
+                    succeess: true,
+                    result: result,
+                });
+            } catch (err) {
+                logger.error('GameServer (get-change-username-info) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/api/change-username', authMiddleware(), async (req, res, next) => {
+            try {
+                const { newUsername } = req.body;
+                const user = req.user as User;
+
+                // Check if user is authenticated (not an anonymous user)
+                if (user.isAnonymousUser()) {
+                    logger.error(`GameServer (change-username): Anonymous user ${user.getId()} is attempting to change username`);
+                    return res.status(401).json({
+                        success: false,
+                        message: 'Authentication required to change username'
+                    });
+                }
+
+                // Validate the new username
+                if (!newUsername || typeof newUsername !== 'string') {
+                    logger.error(`GameServer (change-username): User ${user.getId()} submitted a invalid username ${newUsername}`);
+                    return res.status(400).json({
+                        success: false,
+                        message: 'Username invalid'
+                    });
+                }
+
+                // Check for profanity
+                if (usernameContainsProfanity(newUsername)) {
+                    logger.warn(`GameServer (change-username): User ${user.getId()} attempted to use a username containing profanity: ${newUsername}`);
+                    return res.status(400).json({
+                        success: false,
+                        message: 'Username contains inappropriate words'
+                    });
+                }
+
+                // Call the changeUsername method
+                const result = await this.userFactory.changeUsernameAsync(user.getId(), newUsername);
+                if (result.success) {
+                    return res.status(200).json({
+                        succeess: true,
+                        message: 'Username successfully changed',
+                        username: result.username
+                    });
+                }
+                return res.status(403).json({
+                    succeess: result.success,
+                    message: result.message,
+                });
+            } catch (err) {
+                logger.error('GameServer (change-username) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/api/change-avatar', authMiddleware(), async (req, res, next) => {
+            try {
+                const { newAvatar } = req.body;
+                const user = req.user as User;
+
+                if (user.isAnonymousUser()) {
+                    logger.error(`GameServer (change-avatar): Anonymous user ${user.getId()} is attempting to change avatar`);
+                    return res.status(401).json({
+                        success: false,
+                        message: 'Authentication required to change avatar'
+                    });
+                }
+
+                if (!newAvatar || typeof newAvatar !== 'number') {
+                    logger.error(`GameServer (change-avatar): User ${user.getId()} submitted a invalid avatar ${newAvatar}`);
+                    return res.status(400).json({
+                        success: false,
+                        message: 'Avatar invalid'
+                    });
+                }
+
+                const result = await this.userFactory.changeAvatarAsync(user.getId(), newAvatar);
+                if (result.success) {
+                    return res.status(200).json({
+                        succeess: true,
+                        message: 'Avatar successfully changed',
+                        avatar: result.avatar
+                    });
+                }
+                return res.status(403).json({
+                    succeess: result.success,
+                    message: result.message,
+                });
+            } catch (err) {
+                logger.error('GameServer (change-avatar) Server Error: ', err);
+                next(err);
+            }
+        });
+
 
         app.get('/api/get-card-map', (req, res, next) => {
             try {

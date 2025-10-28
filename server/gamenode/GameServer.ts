@@ -159,9 +159,6 @@ export class GameServer {
                         } else {
                             user = await this.userFactory.createUserFromTokenAsync(token);
                         }
-                    } else {
-                        // Anonymous user instance
-                        user = this.userFactory.createAnonymousUserFromQuery(socket.handshake.query);
                     }
 
                     if (user) {

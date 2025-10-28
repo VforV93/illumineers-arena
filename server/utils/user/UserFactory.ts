@@ -4,7 +4,6 @@ import { logger } from '../../logger';
 import { v4 as uuid } from 'uuid';
 import jwt from 'jsonwebtoken';
 import * as Contract from '../../game/core/utils/Contract';
-import type { ParsedUrlQuery } from 'node:querystring';
 import type { IUserDataEntity, IUserProfileDataEntity, UserPreferences } from '../../services/MongoDBInterfaces';
 import { getMongoDbServiceAsync } from '../../services/MongoDBService';
 import { ModerationType } from '../../services/DynamoDBInterfaces';
@@ -138,22 +137,6 @@ export class UserFactory {
      */
     public createAnonymousUser(id?: string, name?: string): AnonymousUser {
         return new AnonymousUser(id || uuid(), name || 'Anonymous');
-    }
-
-    public createAnonymousUserFromQuery(query?: ParsedUrlQuery): AnonymousUser {
-        if (query.user) {
-            // Check if it's a string that needs parsing
-            let queryUser;
-            if (typeof query.user === 'string') {
-                queryUser = JSON.parse(query.user);
-            } else {
-                queryUser = query.user;
-            }
-            if (queryUser) {
-                return new AnonymousUser(queryUser.id, queryUser.username);
-            }
-        }
-        return new AnonymousUser(uuid(), 'AnonymousPlayer');
     }
 
     /**

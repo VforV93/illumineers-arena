@@ -24,6 +24,7 @@ import { authMiddleware } from '../middleware/AuthMiddleWare';
 import { UserFactory } from '../utils/user/UserFactory';
 import type { QueuedPlayer } from './QueueHandler';
 import { QueueHandler } from './QueueHandler';
+import { MOCK_STORED_DECKS } from './mock';
 
 /**
  * Represents additional Socket types we can leverage these later.
@@ -207,6 +208,9 @@ export class GameServer {
     }
 
     private setupAppRoutes(app: express.Application) {
+        // Mock data matching StoredDeck shape expected by the client
+
+
         app.get('/api/get-unimplemented', (req, res, next) => {
             try {
                 return res.json(this.deckValidator.getUnimplementedCards());
@@ -281,6 +285,93 @@ export class GameServer {
                 return res.json(Array.from(this.cardDataGetter.cardMap.values()));
             } catch (err) {
                 logger.error('GameServer (get-unimplemented) Server error: ', err);
+                next(err);
+            }
+        });
+
+        // user DECKS
+        app.post('/api/get-decks', authMiddleware('get-decks'), async (req, res, next) => {
+            try {
+                const user = req.user as User;
+                if (user.isAnonymousUser()) {
+                    logger.error(`GameServer (get-decks): Authentication error for anonymous user ${user.getId()}`);
+                    return res.status(403).json({
+                        success: false,
+                        message: 'Server error'
+                    });
+                }
+                // we retrieve the decks for the FE
+                try {
+                    // const usersDecks = await this.deckService.getUserDecksAsync(user.getId());
+                    // return res.status(200).json(usersDecks);
+                    return await res.status(200).json(MOCK_STORED_DECKS);
+                } catch (err) {
+                    logger.error(`GameServer (get-decks): Error in getting a users ${user.getId()} decks: `, err);
+                    next(err);
+                }
+            } catch (err) {
+                logger.error('GameServer (get-decks) Server error: ', err);
+                next(err);
+            }
+        });
+
+        // Add this to the setupAppRoutes method in GameServer.ts
+        app.post('/api/get-deck/:deckId', authMiddleware(), async (req, res, next) => {
+            try {
+                const { deckId } = req.params;
+                const user = req.user;
+
+                if (!user || user.isAnonymousUser()) {
+                    logger.error(`GameServer (get-deck/:deckId): Authentication error for user ${user} with id ${user.getId()}`);
+                    return res.status(401).json({
+                        success: false,
+                        message: 'Authentication error'
+                    });
+                }
+
+                if (!deckId) {
+                    logger.error(`GameServer (get-deck/:deckId): User ${user.getId()} attempted to get deck with invalid deckId: ${deckId}`);
+                    return res.status(400).json({
+                        success: false,
+                        message: 'Server error'
+                    });
+                }
+
+                // Get the deck using the flexible lookup method
+                const deck = await MOCK_STORED_DECKS.find((deck) => deck.deckID === deckId); // this.deckService.getDeckByIdAsync(user.getId(), deckId);
+                if (!deck) {
+                    logger.error(`GameServer (get-deck/:deckId): User ${user.getId()} attempted to get deck that does not exist: ${deckId}`);
+                    return res.status(404).json({
+                        success: false,
+                        message: 'Server error'
+                    });
+                }
+                // const processedDeck = await this.deckService.convertOpponentStatsForFeAsync(deck, this.cardDataGetter);
+                // // Clean up the response data - remove internal DB fields
+                // const cleanDeck = {
+                //     id: processedDeck.id,
+                //     userId: processedDeck.userId,
+                //     deck: processedDeck.deck,
+                //     stats: processedDeck.stats
+                // };
+                return res.status(200).json({
+                    success: true,
+                    // deck: cleanDeck
+                    deck: {
+                        id: deck.deckID,
+                        userId: '',
+                        deck: {
+                            name: deck.name,
+                            favourite: deck.favourite || false,
+                            deckJSON: deck.deckJSON,
+                            deckLinkID: deck.deckID,
+                            source: deck.source,
+                            ink_colors: deck.ink_colors
+                        }
+                    }
+                });
+            } catch (err) {
+                logger.error('GameServer (get-deck/:deckId) Server error: ', err);
                 next(err);
             }
         });

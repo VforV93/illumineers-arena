@@ -32,6 +32,56 @@ export class UserFactory {
     private dbServicePromise = getMongoDbServiceAsync();
     private readonly MS_PER_DAY = 24 * 60 * 60 * 1000;
 
+    // Email whitelist - add allowed email addresses here
+    private readonly EMAIL_WHITELIST: string[] = this.initializeEmailWhitelist();
+
+    private initializeEmailWhitelist(): string[] {
+        // Initialize whitelist from environment variable or default empty array
+        const whitelistEnv = process.env.EMAIL_WHITELIST;
+        if (whitelistEnv) {
+            // Split by comma and clean up whitespace
+            const whitelist = whitelistEnv.split(',')
+                .map((email) => email.trim())
+                .filter((email) => email.length > 0);
+
+            logger.info(`Email whitelist initialized with ${whitelist.length} addresses from environment`, {
+                whitelistEnabled: whitelist.length > 0,
+                whitelistCount: whitelist.length
+            });
+
+            return whitelist;
+        }
+        // Default whitelist - add your allowed email addresses here
+        const defaultWhitelist = [
+            // Add your whitelisted email addresses here
+            // Example: 'admin@example.com',
+            // Example: 'user@example.com',
+        ];
+
+        logger.info(`Email whitelist initialized with ${defaultWhitelist.length} addresses from default`, {
+            whitelistEnabled: defaultWhitelist.length > 0,
+            whitelistCount: defaultWhitelist.length
+        });
+
+        return defaultWhitelist;
+    }
+
+    /**
+     * Checks if an email address is in the whitelist
+     * @param email The email address to check
+     * @returns True if the email is whitelisted, false otherwise
+     */
+    private isEmailWhitelisted(email: string): boolean {
+        if (!email) {
+            return false;
+        }
+
+        const normalizedEmail = email.toLowerCase().trim();
+        return this.EMAIL_WHITELIST.some((whitelistedEmail) =>
+            whitelistedEmail.toLowerCase().trim() === normalizedEmail
+        );
+    }
+
     /**
      * Creates a user instance from a JWT token
      * @param _token JWT token (unused parameter)
@@ -53,6 +103,16 @@ export class UserFactory {
             if (!userData) {
                 logger.error(`User profile not found for authenticated user ${basicUser.id}`);
                 throw new Error(`User profile not found for authenticated user ${basicUser.id}`);
+            }
+
+            // Re-check email whitelist on every request to ensure access is still valid
+            if (userData.email && this.EMAIL_WHITELIST.length > 0 && !this.isEmailWhitelisted(userData.email)) {
+                logger.warn('Access denied: User email no longer in whitelist', {
+                    userId: userData.id,
+                    username: userData.username,
+                    email: userData.email
+                });
+                throw new Error('Access denied: Your email address is no longer authorized to access this application.');
             }
 
             logger.info('User profile found, processing moderation', { userId: userData.id, username: userData.username });
@@ -117,6 +177,17 @@ export class UserFactory {
                 ...userData,
                 id: decoded.userId
             };
+
+            // Re-check email whitelist on every request to ensure access is still valid
+            // Note: IUserDataEntity doesn't have email, but we check if it exists for safety
+            if ((updatedUserData as any).email && this.EMAIL_WHITELIST.length > 0 && !this.isEmailWhitelisted((updatedUserData as any).email)) {
+                logger.warn('Access denied: User email no longer in whitelist', {
+                    userId: updatedUserData.id,
+                    username: updatedUserData.username,
+                    email: (updatedUserData as any).email
+                });
+                throw new Error('Access denied: Your email address is no longer authorized to access this application.');
+            }
 
             return new AuthenticatedUser(updatedUserData);
         } catch (error) {
@@ -361,6 +432,16 @@ export class UserFactory {
                 providerId: _providerId
             });
 
+            // Check if email is whitelisted (if whitelist is not empty)
+            if (this.EMAIL_WHITELIST.length > 0 && email && !this.isEmailWhitelisted(email)) {
+                logger.warn('Authentication denied: Email not in whitelist', {
+                    email,
+                    username,
+                    provider: _provider
+                });
+                throw new Error('Access denied: Your email address is not authorized to access this application.');
+            }
+
             // Try to find user by email first (since email is now integrated into user profiles)
             let dbUserId = null;
             let userProfile = null;
@@ -544,5 +625,70 @@ export class UserFactory {
             });
             throw error;
         }
+    }
+
+    /**
+     * Gets the current email whitelist
+     * @returns Array of whitelisted email addresses
+     */
+    public getEmailWhitelist(): string[] {
+        return [...this.EMAIL_WHITELIST];
+    }
+
+    /**
+     * Checks if an email is whitelisted (public method for external use)
+     * @param email The email address to check
+     * @returns True if the email is whitelisted, false otherwise
+     */
+    public checkEmailWhitelist(email: string): boolean {
+        return this.isEmailWhitelisted(email);
+    }
+
+    /**
+     * Adds an email to the whitelist (runtime addition)
+     * Note: This only affects the current instance and will be lost on restart
+     * @param email The email address to add
+     * @returns True if added successfully, false if already exists
+     */
+    public addToEmailWhitelist(email: string): boolean {
+        if (!email || this.isEmailWhitelisted(email)) {
+            return false;
+        }
+
+        const normalizedEmail = email.toLowerCase().trim();
+        (this.EMAIL_WHITELIST as string[]).push(normalizedEmail);
+
+        logger.info(`Added email to whitelist: ${normalizedEmail}`, {
+            totalWhitelistCount: this.EMAIL_WHITELIST.length
+        });
+
+        return true;
+    }
+
+    /**
+     * Removes an email from the whitelist (runtime removal)
+     * Note: This only affects the current instance and will be lost on restart
+     * @param email The email address to remove
+     * @returns True if removed successfully, false if not found
+     */
+    public removeFromEmailWhitelist(email: string): boolean {
+        if (!email) {
+            return false;
+        }
+
+        const normalizedEmail = email.toLowerCase().trim();
+        const index = this.EMAIL_WHITELIST.findIndex((e) => e === normalizedEmail);
+
+        if (index === -1) {
+            return false;
+        }
+
+        (this.EMAIL_WHITELIST as string[]).splice(index, 1);
+
+        logger.info(`Removed email from whitelist: ${normalizedEmail}`, {
+            totalWhitelistCount: this.EMAIL_WHITELIST.length
+        });
+
+        return true;
     }
 }

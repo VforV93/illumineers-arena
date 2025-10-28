@@ -558,6 +558,6 @@ export const MOCK_STORED_DECKS = [
         deckLinkID: 'mock-deck-beta',
         source: 'Lorcana',
         deckJSON: deckJSON_luckas_marcelin,
-        ink_colors: ['steel', 'amethyst']
+        ink_colors: ['sapphire', 'amethyst']
     }
 ];

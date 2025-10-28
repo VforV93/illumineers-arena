@@ -183,13 +183,32 @@ class MongoDBService {
                 lastLogin: userData.lastLogin || new Date().toISOString()
             };
 
+            // First, check if a user with this username already exists
+            const existingUser = await collection.findOne({ username: userData.username });
+
+            if (existingUser && existingUser.id !== userData.id) {
+                // Username conflict: generate a unique username
+                const baseUsername = userData.username;
+                let counter = 1;
+                let newUsername = `${baseUsername}_${counter}`;
+
+                // Keep trying until we find a unique username
+                while (await collection.findOne({ username: newUsername })) {
+                    counter++;
+                    newUsername = `${baseUsername}_${counter}`;
+                }
+
+                document.username = newUsername;
+                logger.info(`Username conflict resolved: ${userData.username} -> ${newUsername} for user ${userData.id}`);
+            }
+
             await collection.replaceOne(
                 { id: userData.id },
                 document,
                 { upsert: true }
             );
 
-            return { success: true };
+            return { success: true, username: document.username };
         }, 'Error saving user profile');
     }
 
@@ -209,6 +228,83 @@ class MongoDBService {
                 () => collection.deleteOne({ id: userId })
             );
         }, 'Error getting user profile');
+    }
+
+    public getUserProfileByUsernameAsync(username: string) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('userProfiles');
+            const result = await collection.findOne({ username });
+
+            if (!result) {
+                return undefined;
+            }
+
+            return this.validateAndHandleAsync<IUserProfileDataEntity>(
+                iUserProfileDataEntitySchema,
+                result,
+                `Get user profile by username ${username}`,
+                () => collection.deleteOne({ username })
+            );
+        }, 'Error getting user profile by username');
+    }
+
+    public checkUsernameAvailabilityAsync(username: string, excludeUserId?: string): Promise<boolean> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('userProfiles');
+            const query: Record<string, any> = { username };
+            if (excludeUserId) {
+                query.id = { $ne: excludeUserId };
+            }
+            const existingUser = await collection.findOne(query);
+            return !existingUser;
+        }, 'Error checking username availability');
+    }
+
+    public resolveUsernameConflictsAsync(): Promise<{ resolved: number; conflicts: { id: string; username: string; newUsername: string }[] }> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('userProfiles');
+            const conflicts: { id: string; username: string; newUsername: string }[] = [];
+
+            // Find all users with duplicate usernames
+            const pipeline = [
+                { $group: { _id: '$username', count: { $sum: 1 }, users: { $push: { id: '$id', username: '$username' } } } },
+                { $match: { count: { $gt: 1 } } }
+            ];
+
+            const duplicateGroups = await collection.aggregate(pipeline).toArray();
+
+            for (const group of duplicateGroups) {
+                const users = group.users;
+                // Keep the first user with the original username, modify the rest
+                for (let i = 1; i < users.length; i++) {
+                    const user = users[i];
+                    const baseUsername = user.username;
+                    let counter = 1;
+                    let newUsername = `${baseUsername}${counter}`;
+
+                    // Find a unique username
+                    while (await collection.findOne({ username: newUsername })) {
+                        counter++;
+                        newUsername = `${baseUsername}${counter}`;
+                    }
+
+                    // Update the user's username
+                    await collection.updateOne(
+                        { id: user.id },
+                        { $set: { username: newUsername } }
+                    );
+
+                    conflicts.push({
+                        id: user.id,
+                        username: user.username,
+                        newUsername: newUsername
+                    });
+                }
+            }
+
+            logger.info(`Resolved ${conflicts.length} username conflicts`);
+            return { resolved: conflicts.length, conflicts };
+        }, 'Error resolving username conflicts');
     }
 
     public updateUserProfileAsync(userId: string, updates: Partial<IUserProfileDataEntity>) {

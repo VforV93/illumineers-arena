@@ -18,6 +18,7 @@ const getDefaultSoundPreferences = () => ({
 });
 
 const getDefaultPreferences = (): UserPreferences => ({
+    avatar: 1,
     cardback: null,
     sound: getDefaultSoundPreferences()
 });
@@ -242,6 +243,16 @@ export class UserFactory {
                 }
             }
 
+            // Check if the new username is available
+            const isUsernameAvailable = await dbService.checkUsernameAvailabilityAsync(newUsername, userId);
+            if (!isUsernameAvailable) {
+                logger.error(`GameServer (change-username): Username ${newUsername} is already taken`);
+                return {
+                    success: false,
+                    message: 'Username is already taken. Please choose a different username.',
+                };
+            }
+
             // Update username and set the timestamp
             await dbService.updateUserProfileAsync(userId, {
                 username: newUsername,
@@ -350,6 +361,32 @@ export class UserFactory {
                 }
             }
 
+            // If we still haven't found a user, try to find by username as a fallback
+            // This handles cases where OAuth/email links are missing but the user profile exists
+            if (!dbUserId && username) {
+                const cleanedUsername = username.trim()
+                    .replace(/\s+/g, '')
+                    .replace(/[^a-zA-Z0-9_]/g, '');
+
+                const existingUser = await dbService.getUserProfileByUsernameAsync(cleanedUsername);
+                if (existingUser) {
+                    // Found user by username, create the missing OAuth/email links
+                    if (provider && providerId) {
+                        await dbService.saveOAuthLinkAsync(provider, providerId, existingUser.id);
+                    }
+                    if (email) {
+                        await dbService.saveEmailLinkAsync(email, existingUser.id);
+                    }
+
+                    // Update the last login time
+                    await dbService.recordNewLoginAsync(existingUser.id);
+                    return {
+                        id: existingUser.id,
+                        username: existingUser.username
+                    };
+                }
+            }
+
             // If the user ever finds himself in a weird state where the profile doesn't exist but a dbUserID does
             // we recreate a userProfile with a new id
             const cleanedUsername = username.trim()
@@ -368,17 +405,17 @@ export class UserFactory {
 
             // Create OAuth link
             await dbService.saveOAuthLinkAsync(provider, providerId, newUser.id);
-            // Save the user profile
-            await dbService.saveUserProfileAsync(newUser);
+            // Save the user profile (may modify username if conflict exists)
+            const saveResult = await dbService.saveUserProfileAsync(newUser);
             // Create email link if email is available
             if (!email) {
                 throw new Error(`Email not found for user ${newUser.id}`);
             }
             await dbService.saveEmailLinkAsync(email, newUser.id);
-            logger.info(`Created new user: ${newUser.id} (${username}) with ${provider} authentication`);
+            logger.info(`Created new user: ${newUser.id} (${saveResult.username || newUser.username}) with ${provider} authentication`);
             return {
                 id: newUser.id,
-                username: newUser.username,
+                username: saveResult.username || newUser.username,
             };
         } catch (error) {
             // This should never happen but if it does its so we don't create two accounts

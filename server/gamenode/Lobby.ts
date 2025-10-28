@@ -177,7 +177,7 @@ export class Lobby {
 
         this.users.push(({
             id: user.getId(),
-            avatar: user.getPreferences().avatar,
+            avatar: user.getPreferences()?.avatar ?? 1,
             username: user.getUsername(),
             state: null,
             ready: false,
@@ -220,7 +220,7 @@ export class Lobby {
         } else {
             this.users.push({
                 id: user.getId(),
-                avatar: user.getPreferences().avatar,
+                avatar: user.getPreferences()?.avatar ?? 1,
                 username: user.getUsername(),
                 state: 'connected',
                 ready: false,

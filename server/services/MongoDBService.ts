@@ -422,7 +422,12 @@ class MongoDBService {
     public getUserDecksAsync(userId: string) {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection('decks');
-            const results = await collection.find({ userId }).toArray();
+            const results = await collection.find({
+                $or: [
+                    { userId: userId },
+                    { 'deck.isStructuredDeck': true }
+                ]
+            }).toArray();
 
             if (!results || results.length === 0) {
                 console.log('No user decks found for user', userId);

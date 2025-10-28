@@ -395,28 +395,15 @@ export class GameServer {
             }
         });
 
-        app.post('/api/get-default-decks', authMiddleware('get-default-decks'), async (req, res, next) => {
-            try {
-                const defaultDecks = await this.deckService.getDefaultDecksAsync();
-                return res.status(200).json(defaultDecks);
-            } catch (err) {
-                logger.error('GameServer (get-default-decks): Error in getting default decks:', err);
-                next(err);
-            }
-        });
-
         // user DECKS
         app.post('/api/get-decks', authMiddleware('get-decks'), async (req, res, next) => {
             try {
                 const user = req.user as User;
                 if (user.isAnonymousUser()) {
                     logger.error(`GameServer (get-decks): Authentication error for anonymous user ${user.getId()}`);
-                    return res.status(403).json({
-                        success: false,
-                        message: 'Server error'
-                    });
+                    const defaultDecks = await this.deckService.getDefaultDecksAsync();
+                    return res.status(200).json(defaultDecks);
                 }
-                // we retrieve the decks for the FE
                 try {
                     const usersDecks = await this.deckService.getUserDecksAsync(user.getId());
                     return res.status(200).json(usersDecks);
@@ -490,6 +477,31 @@ export class GameServer {
                 next(err);
             }
         });
+
+        app.post('/api/save-deck', authMiddleware(), async (req, res, next) => {
+            try {
+                const { deck } = req.body;
+                const user = req.user as User;
+                if (user.isAnonymousUser()) {
+                    logger.error(`GameServer (save-deck): A anonymous user ${user.getId()} attempted to save deck ${deck.id}`);
+                    return res.status(401).json({
+                        success: false,
+                        message: 'Authentication error'
+                    });
+                }
+                // we save the deck
+                const newDeck = await this.deckService.saveDeckAsync(deck, user);
+                return res.status(200).json({
+                    success: true,
+                    message: 'Deck saved successfully',
+                    deck: newDeck
+                });
+            } catch (err) {
+                logger.error('GameServer (save-deck) Server error: ', err);
+                next(err);
+            }
+        });
+
 
         app.post('/api/create-lobby', authMiddleware(), async (req, res, next) => {
             try {

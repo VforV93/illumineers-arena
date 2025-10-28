@@ -1,4 +1,4 @@
-import type { IUserDataEntity, UserPreferences } from '../../services/DynamoDBInterfaces';
+import type { UserPreferences, IUserDataEntity } from '../../services/MongoDBInterfaces';
 
 /**
  * Abstract base User class

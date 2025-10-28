@@ -385,7 +385,7 @@ export class UserFactory {
             if (error.name === 'ConditionalCheckFailedException') {
                 // This could happen if there's a race condition while creating user records
                 // or if the unique constraints we're enforcing are violated for other reasons
-                logger.error('DynamoDB conditional check failed during user authentication: ', { error: { message: error.message, stack: error.stack } });
+                logger.error('MongoDB conditional check failed during user authentication: ', { error: { message: error.message, stack: error.stack } });
                 throw error;
             }
             // This catches both JWT verification errors and database errors

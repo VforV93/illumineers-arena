@@ -1,7 +1,7 @@
 import Socket from '../../server/socket';
 import sinon from 'sinon';
 import { User } from '../../server/utils/user/User';
-import type { UserPreferences } from '../../server/services/DynamoDBInterfaces';
+import type { UserPreferences } from '../../server/services/MongoDBInterfaces';
 import { Deck } from '../../server/utils/deck/Deck';
 import { CardDataGetter } from '../../server/utils/cardData/CardDataGetter';
 import type { IDecklistInternal, IInternalCardEntry } from '../../server/utils/deck/DeckInterfaces';

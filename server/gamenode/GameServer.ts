@@ -141,47 +141,41 @@ export class GameServer {
 
         // Setup Socket.IO middleware for Next-auth token verification
         this.io.use((socket, next) => {
-            try {
-                // Get token from handshake auth
-                const token = socket.handshake.auth.token;
-                let user;
+            (async () => {
+                try {
+                    const token = socket.handshake.auth.token as string | undefined;
+                    let user: User | null = null;
 
-                // Case 1: Token is present - attempt authenticated user flow
-                if (token) {
-                    const queryUser = socket.handshake.query.user;
-                    if (queryUser) {
-                        // Parse user data from query parameter
-                        const userData = typeof queryUser === 'string'
-                            ? JSON.parse(queryUser)
-                            : queryUser;
-
-                        // If client sent pre-authenticated user data, use it directly
-                        if (userData.authenticated) {
-                            user = { id: userData.id, username: userData.username, authenticated: true };
+                    if (token) {
+                        const queryUser = socket.handshake.query.user as unknown;
+                        if (queryUser) {
+                            const userData = typeof queryUser === 'string' ? JSON.parse(queryUser) : queryUser as any;
+                            if (userData?.authenticated) {
+                                // Create authenticated user instance using provided data + token verification
+                                user = this.userFactory.verifyTokenAndCreateAuthenticatedUser(token, userData);
+                            } else {
+                                user = await this.userFactory.createUserFromTokenAsync(token);
+                            }
                         } else {
-                            // User data exists but not marked as authenticated
-                            // Verify with token instead
-                            user = { id: 'temp', username: 'temp', authenticated: false };
+                            user = await this.userFactory.createUserFromTokenAsync(token);
                         }
                     } else {
-                        // No user data in query, authenticate using token only
-                        user = { id: 'temp', username: 'temp', authenticated: false };
+                        // Anonymous user instance
+                        user = this.userFactory.createAnonymousUserFromQuery(socket.handshake.query);
                     }
-                    // Case 2: No token - create anonymous user
-                } else {
-                    user = this.userFactory.createAnonymousUserFromQuery(socket.handshake.query);
+
+                    if (user) {
+                        socket.data.user = user;
+                        return next();
+                    }
+
+                    logger.error('Socket connection rejected: Error when creating user, no valid authentication provided');
+                    return next(new Error('Authentication failed'));
+                } catch (error) {
+                    logger.error('Socket auth middleware error:', error);
+                    return next(new Error('Authentication error'));
                 }
-                // we check if we have an actual user
-                if (user) {
-                    socket.data.user = user;
-                    return next();
-                }
-                logger.error('Socket connection rejected: Error when creating user, no valid authentication provided');
-                return next(new Error('Authentication failed'));
-            } catch (error) {
-                logger.error('Socket auth middleware error:', error);
-                next(new Error('Authentication error'));
-            }
+            })();
         });
         // Currently for IOSockets we can use DefaultEventsMap but later we can customize these.
         this.io.on('connection', async (socket: IOSocket<DefaultEventsMap, DefaultEventsMap, DefaultEventsMap, SocketData>) => {

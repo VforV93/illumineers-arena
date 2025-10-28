@@ -18,8 +18,6 @@ db.createUser({
 
 // Create collections with initial structure
 db.createCollection('userProfiles');
-db.createCollection('oauthLinks');
-db.createCollection('emailLinks');
 db.createCollection('decks');
 
 // Create indexes for better performance
@@ -34,6 +32,5 @@ db.emailLinks.createIndex({ userId: 1 });
 
 db.decks.createIndex({ id: 1 }, { unique: true });
 db.decks.createIndex({ userId: 1 });
-db.decks.createIndex({ 'deck.deckLinkID': 1 });
 
 print('MongoDB initialization completed successfully!');

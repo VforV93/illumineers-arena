@@ -94,12 +94,12 @@ export class DeckService {
             }
             const dbService = await this.dbServicePromise;
             // Check if a deck with this link id already exists for this user
-            const deckLinkID = deckData.deck.deckLinkID;
+            const deckId = deckData.id;
             let updatedDeckData = null;
-            const existingDeck = await dbService.getDeckByLinkAsync(user.getId(), deckLinkID);
-            if (deckLinkID && existingDeck) {
+            const existingDeck = await dbService.getDeckAsync(user.getId(), deckId);
+            if (deckId && existingDeck) {
                 // If the deck already exists don't do anything with it.
-                logger.info(`DeckService: Deck with link ${deckLinkID} already exists for user ${user.getUsername()}.`);
+                logger.info(`DeckService: Deck with id ${deckId} already exists for user ${user.getUsername()}.`);
                 return existingDeck;
             }
             // If no existing deck with the same link, or no link provided, create a new deck
@@ -178,7 +178,7 @@ export class DeckService {
             // Delete the deck
             await dbService.deleteDeckAsync(userId, deckId);
             logger.info(`DeckService: Successfully deleted deck ${deckId} for user ${userId}`);
-            return deck.deck.deckLinkID;
+            return deck.id;
         } catch (error) {
             logger.error(`DeckService: Error deleting deck ${deckId} for user ${userId}:`, { error: { message: error.message, stack: error.stack } });
             throw error;
@@ -186,9 +186,9 @@ export class DeckService {
     }
 
     /**
-     * Get a deck by its ID, with fallback to check deckID and deckLinkID properties
+     * Get a deck by its ID
      * @param userId User ID
-     * @param deckId Deck ID, deckID, or deckLinkID to search for
+     * @param deckId Deck ID, deckID to search for
      * @returns Promise that resolves to the deck data if found, null otherwise
      */
     public async getDeckByIdAsync(userId: string, deckId: string): Promise<ILocalStorageDeckData | null> {

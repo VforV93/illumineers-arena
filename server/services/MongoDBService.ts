@@ -106,7 +106,6 @@ class MongoDBService {
             const decks = this.db.collection('decks');
             await decks.createIndex({ id: 1 }, { unique: true });
             await decks.createIndex({ userId: 1 });
-            await decks.createIndex({ 'deck.deckLinkID': 1 });
 
             logger.info('MongoDB indexes created successfully');
         } catch (error) {
@@ -383,32 +382,6 @@ class MongoDBService {
         }, 'Error getting deck');
     }
 
-    /**
-     * Find a deck by its deckLink property
-     * @param userId The user ID
-     * @param deckLinkID the deckLinkID of a deck from swu stats or swudb
-     * @returns The deck data if found, undefined otherwise
-     */
-    public getDeckByLinkAsync(userId: string, deckLinkID: string): Promise<IDeckDataEntity | undefined> {
-        return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('decks');
-            const result = await collection.findOne({
-                userId,
-                'deck.deckLinkID': deckLinkID
-            });
-
-            if (!result) {
-                return undefined;
-            }
-
-            return this.validateAndHandleAsync<IDeckDataEntity>(
-                iDeckDataEntitySchema,
-                result,
-                `Get deck by link ${deckLinkID}`,
-                () => collection.deleteOne({ id: result.id, userId })
-            );
-        }, 'Error finding deck by link');
-    }
 
     public getDefaultDecksAsync() {
         return this.executeDbOperationAsync(async () => {

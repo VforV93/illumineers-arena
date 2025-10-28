@@ -73,7 +73,7 @@ await mongoService.saveDeckAsync(deckData);
 - User profiles: `id` (unique), `username` (unique)
 - OAuth links: `provider + providerId` (unique), `userId`
 - Email links: `email` (unique), `userId`
-- Decks: `id` (unique), `userId`, `deck.deckLinkID`
+- Decks: `id` (unique), `userId`
 
 ## Migration Notes
 

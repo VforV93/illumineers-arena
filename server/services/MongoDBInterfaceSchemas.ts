@@ -30,8 +30,6 @@ export const iDeckDataEntitySchema = z.object({
         name: z.string(),
         favourite: z.boolean(),
         isBuiltInDeck: z.boolean(),
-        deckLink: z.string(),
-        deckLinkID: z.string(),
         source: z.string().optional(),
         deckJSON: z.array(z.record(z.any())).optional(),
         ink_colors: z.array(z.string()),

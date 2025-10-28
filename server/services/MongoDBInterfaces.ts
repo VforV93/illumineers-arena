@@ -81,8 +81,6 @@ export interface IDeckDataEntity {
         name: string;
         favourite: boolean;
         isBuiltInDeck: boolean;
-        deckLink: string;
-        deckLinkID: string;
         source?: string;
         deckJSON?: Record<string, any>[]; // Array of card objects
         ink_colors: string[]; // Array of ink colors

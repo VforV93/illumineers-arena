@@ -84,8 +84,6 @@ export interface IDeckDataEntity {
         base: { id: string };
         name: string;
         favourite: boolean;
-        deckLink: string;
-        deckLinkID: string;
         source?: string;
     };
     stats?: IDeckStatsEntity;

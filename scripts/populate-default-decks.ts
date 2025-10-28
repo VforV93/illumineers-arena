@@ -8,7 +8,6 @@ const MOCK_STORED_DECKS = [
         name: 'Vincent Desiderio',
         favourite: true,
         deckID: 'mock-deck-alpha',
-        deckLinkID: 'mock-deck-alpha',
         source: 'Lorcana',
         deckJSON: [
             {
@@ -165,7 +164,6 @@ const MOCK_STORED_DECKS = [
         name: 'Luckas Marcelin',
         favourite: true,
         deckID: 'mock-deck-beta',
-        deckLinkID: 'mock-deck-beta',
         source: 'Lorcana',
         deckJSON: [
             {
@@ -377,8 +375,6 @@ async function populateDefaultDecks(): Promise<void> {
                 name: deck.name,
                 favourite: deck.favourite,
                 isBuiltInDeck: true,
-                deckLink: `https://example.com/deck/${deck.deckID}`,
-                deckLinkID: deck.deckLinkID,
                 source: deck.source,
                 deckJSON: deck.deckJSON,
                 ink_colors: deck.ink_colors

@@ -50,8 +50,6 @@ Each deck is stored with the following structure:
   deck: {
     name: "Vincent Desiderio", // or "Luckas Marcelin"
     favourite: true,
-    deckLink: "https://example.com/deck/mock-deck-alpha",
-    deckLinkID: "mock-deck-alpha",
     source: "Lorcana",
     deckJSON: [...], // Array of card objects
     ink_colors: ["steel", "amethyst"] // or ["sapphire", "amethyst"]

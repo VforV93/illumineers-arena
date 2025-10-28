@@ -459,7 +459,6 @@ export class GameServer {
                             favourite: deck.favourite || false,
                             isBuiltInDeck: deck.isBuiltInDeck || false,
                             deckJSON: deck.deckJSON,
-                            deckLinkID: deck.deckID,
                             source: deck.source,
                             ink_colors: deck.ink_colors
                         }
@@ -517,15 +516,15 @@ export class GameServer {
                 }
 
                 // Delete the decks
-                const removedDeckLinks: string[] = [];
+                const removedDeckId: string[] = [];
                 for (const deckId of deckIds) {
-                    const deletedDeckLink = await this.deckService.deleteDeckAsync(user.getId(), deckId);
-                    removedDeckLinks.push(deletedDeckLink);
+                    const deletedDeckId = await this.deckService.deleteDeckAsync(user.getId(), deckId);
+                    removedDeckId.push(deletedDeckId);
                 }
                 return res.status(200).json({
                     success: true,
                     message: `Successfully deleted ${deckIds.length} decks`,
-                    removedDeckLinks
+                    removedDeckId: removedDeckId
                 });
             } catch (err) {
                 logger.error('GameServer (delete-decks) Server error :', err);

@@ -21,15 +21,10 @@ export interface IUserDataEntity {
     moderation?: IModerationAction;
 }
 
-export interface IFeMatchupStatEntity extends IMatchupStatEntity {
-    leaderMelee: string;
-    baseMelee: string;
-}
 
 // Interface for matchups a win here means the OP wins not opponents wins.
 export interface IMatchupStatEntity {
-    leaderId: string;
-    baseId: string;
+    deckId: string;
     wins: number;
     losses: number;
     draws: number;
@@ -59,6 +54,7 @@ export interface UserPreferences {
 export interface IUserProfileDataEntity extends IUserDataEntity {
     id: string;
     username: string;
+    email?: string; // Email address for the user
     lastLogin: string;
     createdAt: string;
     usernameLastUpdatedAt?: string; // When username was set/changed
@@ -109,19 +105,3 @@ export interface IGameRecordEntity {
     timestampEnd: Date;
 }
 
-// OAuth Link interface
-export interface IOAuthLinkEntity {
-    _id?: string; // MongoDB ObjectId
-    provider: string;
-    providerId: string;
-    userId: string;
-    createdAt: Date;
-}
-
-// Email Link interface
-export interface IEmailLinkEntity {
-    _id?: string; // MongoDB ObjectId
-    email: string;
-    userId: string;
-    createdAt: Date;
-}

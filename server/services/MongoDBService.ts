@@ -5,17 +5,13 @@ import type {
     IDeckDataEntity,
     IDeckStatsEntity,
     IUserProfileDataEntity,
-    UserPreferences,
-    IOAuthLinkEntity,
-    IEmailLinkEntity
+    UserPreferences
 } from './MongoDBInterfaces';
 import { z } from 'zod';
 import {
     iDeckDataEntitySchema,
     iDeckStatsEntitySchema,
-    iUserProfileDataEntitySchema,
-    iOAuthLinkEntitySchema,
-    iEmailLinkEntitySchema
+    iUserProfileDataEntitySchema
 } from './MongoDBInterfaceSchemas';
 
 // Global variable
@@ -104,16 +100,7 @@ class MongoDBService {
             const userProfiles = this.db.collection('userProfiles');
             await userProfiles.createIndex({ id: 1 }, { unique: true });
             await userProfiles.createIndex({ username: 1 }, { unique: true });
-
-            // OAuth links collection indexes
-            const oauthLinks = this.db.collection('oauthLinks');
-            await oauthLinks.createIndex({ provider: 1, providerId: 1 }, { unique: true });
-            await oauthLinks.createIndex({ userId: 1 });
-
-            // Email links collection indexes
-            const emailLinks = this.db.collection('emailLinks');
-            await emailLinks.createIndex({ email: 1 }, { unique: true });
-            await emailLinks.createIndex({ userId: 1 });
+            await userProfiles.createIndex({ email: 1 }, { unique: true, sparse: true });
 
             // Decks collection indexes
             const decks = this.db.collection('decks');
@@ -319,74 +306,36 @@ class MongoDBService {
         }, 'Error updating user profile');
     }
 
-    // OAuth Link Methods
-    public saveOAuthLinkAsync(provider: string, providerId: string, userId: string) {
+    public getUserProfileByEmailAsync(email: string) {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('oauthLinks');
-            const document: IOAuthLinkEntity = {
-                provider,
-                providerId,
-                userId,
-                createdAt: new Date()
-            };
-
-            await this.validateAndHandleAsync(
-                iOAuthLinkEntitySchema,
-                document,
-                'Save OAuth link'
-            );
-
-            await collection.replaceOne(
-                { provider, providerId },
-                document,
-                { upsert: true }
-            );
-
-            return { success: true };
-        }, 'Error saving OAuth link');
-    }
-
-    public getUserIdByOAuthAsync(provider: string, providerId: string) {
-        return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('oauthLinks');
-            const result = await collection.findOne({ provider, providerId });
-            return result?.userId;
-        }, 'Error getting user ID by OAuth');
-    }
-
-    // Email Link Methods
-    public saveEmailLinkAsync(email: string, userId: string) {
-        return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('emailLinks');
-            const document: IEmailLinkEntity = {
-                email: email.toLowerCase(),
-                userId,
-                createdAt: new Date()
-            };
-
-            await this.validateAndHandleAsync(
-                iEmailLinkEntitySchema,
-                document,
-                'Save email link'
-            );
-
-            await collection.replaceOne(
-                { email: email.toLowerCase() },
-                document,
-                { upsert: true }
-            );
-
-            return { success: true };
-        }, 'Error saving email link');
-    }
-
-    public getUserIdByEmailAsync(email: string) {
-        return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('emailLinks');
+            const collection = this.db.collection('userProfiles');
             const result = await collection.findOne({ email: email.toLowerCase() });
-            return result?.userId;
-        }, 'Error getting user ID by email');
+
+            if (!result) {
+                return undefined;
+            }
+
+            return this.validateAndHandleAsync<IUserProfileDataEntity>(
+                iUserProfileDataEntitySchema,
+                result,
+                `Get user profile by email ${email}`,
+                () => collection.deleteOne({ email: email.toLowerCase() })
+            );
+        }, 'Error getting user profile by email');
     }
+
+    public checkEmailAvailabilityAsync(email: string, excludeUserId?: string): Promise<boolean> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('userProfiles');
+            const query: Record<string, any> = { email: email.toLowerCase() };
+            if (excludeUserId) {
+                query.id = { $ne: excludeUserId };
+            }
+            const existingUser = await collection.findOne(query);
+            return !existingUser;
+        }, 'Error checking email availability');
+    }
+
 
     // User Deck Methods
     public saveDeckAsync(deckData: IDeckDataEntity) {
@@ -588,7 +537,7 @@ class MongoDBService {
         }
 
         return this.executeDbOperationAsync(async () => {
-            const collections = ['userProfiles', 'oauthLinks', 'emailLinks', 'decks'];
+            const collections = ['userProfiles', 'decks'];
 
             for (const collectionName of collections) {
                 const collection = this.db.collection(collectionName);

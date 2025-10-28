@@ -39,16 +39,31 @@ export class UserFactory {
         try {
             const dbService = await this.dbServicePromise;
             const basicUser = await this.authenticateWithTokenAsync(token);
-            Contract.assertNotNullLike(basicUser, 'Token authentication failed, User not found from token');
+
+            if (!basicUser) {
+                logger.error('Token authentication failed: basicUser is null', { token: token.substring(0, 20) + '...' });
+                throw new Error('Token authentication failed, User not found from token');
+            }
+
+            logger.info('Basic user authenticated, fetching profile', { userId: basicUser.id, username: basicUser.username });
 
             let userData = await dbService.getUserProfileAsync(basicUser.id);
-            Contract.assertNotNullLike(userData, `User profile not found for authenticated user ${basicUser.id}`);
+            if (!userData) {
+                logger.error(`User profile not found for authenticated user ${basicUser.id}`);
+                throw new Error(`User profile not found for authenticated user ${basicUser.id}`);
+            }
+
+            logger.info('User profile found, processing moderation', { userId: userData.id, username: userData.username });
 
             userData = await this.processModerationAsync(userData);
 
+            logger.info('Successfully created authenticated user', { userId: userData.id, username: userData.username });
             return new AuthenticatedUser(userData);
         } catch (error) {
-            logger.error('Error creating user from token:', { error: { message: error.message, stack: error.stack } });
+            logger.error('Error creating user from token:', {
+                error: { message: error.message, stack: error.stack },
+                token: token ? token.substring(0, 20) + '...' : 'null'
+            });
             throw error;
         }
     }
@@ -320,6 +335,7 @@ export class UserFactory {
         try {
             const dbService = await this.dbServicePromise;
             if (!token) {
+                logger.warn('No token provided to authenticateWithTokenAsync');
                 return null;
             }
 
@@ -328,41 +344,43 @@ export class UserFactory {
 
             const decoded = jwt.verify(token, secret) as any;
             if (!decoded || (!decoded.id)) {
+                logger.warn('Invalid JWT token: missing id field', { decoded });
                 return null;
             }
             const username = decoded.name;
             const email = decoded.email;
-            const provider = decoded.provider;
-            const providerId = decoded.providerId;
+            const _provider = decoded.provider;
+            const _providerId = decoded.providerId;
 
-            // First try to find user by OAuth provider ID
-            let dbUserId = await dbService.getUserIdByOAuthAsync(provider, providerId);
-            // If not found by OAuth and email is available, try to find by email
-            if (!dbUserId && email) {
-                dbUserId = await dbService.getUserIdByEmailAsync(email);
+            logger.info('Authenticating user with token', {
+                username,
+                email: email ? 'present' : 'missing',
+                provider: _provider,
+                providerId: _providerId
+            });
 
-                // If found user by email but not by OAuth, create the OAuth link
-                if (dbUserId) {
-                    logger.info(`User found by email ${email} but not by OAuth, creating OAuth link`);
-                    await dbService.saveOAuthLinkAsync(provider, providerId, dbUserId);
+            // Try to find user by email first (since email is now integrated into user profiles)
+            let dbUserId = null;
+            let userProfile = null;
+            if (email) {
+                userProfile = await dbService.getUserProfileByEmailAsync(email);
+                if (userProfile) {
+                    dbUserId = userProfile.id;
                 }
             }
 
-            // If we found a user (by OAuth or email), get the profile and update login time
-            if (dbUserId) {
-                const userProfile = await dbService.getUserProfileAsync(dbUserId);
-                if (userProfile) {
-                    // Update the last login time
-                    await dbService.recordNewLoginAsync(dbUserId);
-                    return {
-                        id: dbUserId,
-                        username: userProfile.username
-                    };
-                }
+            // If we found a user by email, update login time and return
+            if (dbUserId && userProfile) {
+                // Update the last login time
+                await dbService.recordNewLoginAsync(dbUserId);
+                return {
+                    id: dbUserId,
+                    username: userProfile.username
+                };
             }
 
             // If we still haven't found a user, try to find by username as a fallback
-            // This handles cases where OAuth/email links are missing but the user profile exists
+            // This handles cases where email is missing but the user profile exists
             if (!dbUserId && username) {
                 const cleanedUsername = username.trim()
                     .replace(/\s+/g, '')
@@ -370,12 +388,11 @@ export class UserFactory {
 
                 const existingUser = await dbService.getUserProfileByUsernameAsync(cleanedUsername);
                 if (existingUser) {
-                    // Found user by username, create the missing OAuth/email links
-                    if (provider && providerId) {
-                        await dbService.saveOAuthLinkAsync(provider, providerId, existingUser.id);
-                    }
-                    if (email) {
-                        await dbService.saveEmailLinkAsync(email, existingUser.id);
+                    // Found user by username, update email if provided and not already set
+                    if (email && !existingUser.email) {
+                        await dbService.updateUserProfileAsync(existingUser.id, {
+                            email: email.toLowerCase()
+                        });
                     }
 
                     // Update the last login time
@@ -387,14 +404,29 @@ export class UserFactory {
                 }
             }
 
-            // If the user ever finds himself in a weird state where the profile doesn't exist but a dbUserID does
-            // we recreate a userProfile with a new id
+            // Create a new user profile with email integrated
+            if (!email) {
+                logger.error('Email is required for user creation but not provided in JWT token', {
+                    username,
+                    decoded: { id: decoded.id, name: decoded.name, email: decoded.email }
+                });
+                throw new Error('Email is required for user creation');
+            }
+
             const cleanedUsername = username.trim()
                 .replace(/\s+/g, '')
                 .replace(/[^a-zA-Z0-9_]/g, '');
+
+            logger.info('Creating new user profile', {
+                originalUsername: username,
+                cleanedUsername,
+                email: email.toLowerCase()
+            });
+
             const newUser = {
                 id: uuid(),
                 username: cleanedUsername,
+                email: email.toLowerCase(),
                 lastLogin: new Date().toISOString(),
                 createdAt: new Date().toISOString(),
                 usernameLastUpdatedAt: new Date().toISOString(),
@@ -403,16 +435,9 @@ export class UserFactory {
                 needsUsernameChange: false,
             };
 
-            // Create OAuth link
-            await dbService.saveOAuthLinkAsync(provider, providerId, newUser.id);
             // Save the user profile (may modify username if conflict exists)
             const saveResult = await dbService.saveUserProfileAsync(newUser);
-            // Create email link if email is available
-            if (!email) {
-                throw new Error(`Email not found for user ${newUser.id}`);
-            }
-            await dbService.saveEmailLinkAsync(email, newUser.id);
-            logger.info(`Created new user: ${newUser.id} (${saveResult.username || newUser.username}) with ${provider} authentication`);
+            logger.info(`Successfully created new user: ${newUser.id} (${saveResult.username || newUser.username}) with email ${email}`);
             return {
                 id: newUser.id,
                 username: saveResult.username || newUser.username,

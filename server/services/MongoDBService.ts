@@ -365,8 +365,11 @@ class MongoDBService {
     public getDeckAsync(userId: string, deckId: string) {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection('decks');
-            const result = await collection.findOne({ id: deckId, userId });
+            let result = await collection.findOne({ id: deckId, userId });
 
+            if (!result) {
+                result = await collection.findOne({ id: deckId, userId: 'default' });
+            }
             if (!result) {
                 return undefined;
             }
@@ -407,12 +410,22 @@ class MongoDBService {
         }, 'Error finding deck by link');
     }
 
+    public getDefaultDecksAsync() {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('decks');
+            const results = await collection.find({ userId: 'default' }).toArray();
+            console.log('Default decks found', results);
+            return results;
+        }, 'Error getting default decks');
+    }
+
     public getUserDecksAsync(userId: string) {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection('decks');
             const results = await collection.find({ userId }).toArray();
 
             if (!results || results.length === 0) {
+                console.log('No user decks found for user', userId);
                 return [];
             }
 

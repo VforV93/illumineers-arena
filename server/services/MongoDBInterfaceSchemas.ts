@@ -27,13 +27,13 @@ export const iDeckDataEntitySchema = z.object({
     id: z.string(),
     userId: z.string(),
     deck: z.object({
-        leader: z.object({ id: z.string() }),
-        base: z.object({ id: z.string() }),
         name: z.string(),
         favourite: z.boolean(),
         deckLink: z.string(),
         deckLinkID: z.string(),
         source: z.string().optional(),
+        deckJSON: z.array(z.record(z.any())).optional(),
+        ink_colors: z.array(z.string()),
     }),
     stats: iDeckStatsEntitySchema.optional(),
 }) as unknown as z.ZodType<IDeckDataEntity>;
@@ -41,7 +41,7 @@ export const iDeckDataEntitySchema = z.object({
 export const iUserProfileDataEntitySchema = z.object({
     id: z.string(),
     username: z.string(),
-    email: z.string().email().optional(),
+    email: z.string().email(),
     lastLogin: z.string(),
     createdAt: z.string(),
     usernameLastUpdatedAt: z.string().optional(),

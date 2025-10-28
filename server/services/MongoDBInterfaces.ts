@@ -77,15 +77,17 @@ export interface IDeckDataEntity {
     id: string; // Keep for compatibility
     userId: string;
     deck: {
-        leader: { id: string };
-        base: { id: string };
         name: string;
         favourite: boolean;
         deckLink: string;
         deckLinkID: string;
         source?: string;
+        deckJSON?: Record<string, any>[]; // Array of card objects
+        ink_colors: string[]; // Array of ink colors
     };
     stats?: IDeckStatsEntity;
+    createdAt?: Date;
+    updatedAt?: Date;
 }
 
 // Interface for game record

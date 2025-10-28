@@ -24,8 +24,8 @@ import { authMiddleware } from '../middleware/AuthMiddleWare';
 import { UserFactory } from '../utils/user/UserFactory';
 import type { QueuedPlayer } from './QueueHandler';
 import { QueueHandler } from './QueueHandler';
-import { MOCK_STORED_DECKS } from './mock';
 import { usernameContainsProfanity } from '../utils/profanityFilter/ProfanityFilter';
+import { DeckService } from '../utils/deck/DeckService';
 
 /**
  * Represents additional Socket types we can leverage these later.
@@ -93,6 +93,7 @@ export class GameServer {
     private readonly deckValidator: DeckValidator;
     private readonly testGameBuilder?: any;
     private readonly userFactory: UserFactory = new UserFactory();
+    public readonly deckService: DeckService = new DeckService();
     private readonly queue: QueueHandler = new QueueHandler();
 
     private constructor(
@@ -394,6 +395,16 @@ export class GameServer {
             }
         });
 
+        app.post('/api/get-default-decks', authMiddleware('get-default-decks'), async (req, res, next) => {
+            try {
+                const defaultDecks = await this.deckService.getDefaultDecksAsync();
+                return res.status(200).json(defaultDecks);
+            } catch (err) {
+                logger.error('GameServer (get-default-decks): Error in getting default decks:', err);
+                next(err);
+            }
+        });
+
         // user DECKS
         app.post('/api/get-decks', authMiddleware('get-decks'), async (req, res, next) => {
             try {
@@ -407,9 +418,8 @@ export class GameServer {
                 }
                 // we retrieve the decks for the FE
                 try {
-                    // const usersDecks = await this.deckService.getUserDecksAsync(user.getId());
-                    // return res.status(200).json(usersDecks);
-                    return await res.status(200).json(MOCK_STORED_DECKS);
+                    const usersDecks = await this.deckService.getUserDecksAsync(user.getId());
+                    return res.status(200).json(usersDecks);
                 } catch (err) {
                     logger.error(`GameServer (get-decks): Error in getting a users ${user.getId()} decks: `, err);
                     next(err);
@@ -441,9 +451,8 @@ export class GameServer {
                         message: 'Server error'
                     });
                 }
+                const deck = await this.deckService.getDeckByIdAsync(user.getId(), deckId);
 
-                // Get the deck using the flexible lookup method
-                const deck = await MOCK_STORED_DECKS.find((deck) => deck.deckID === deckId); // this.deckService.getDeckByIdAsync(user.getId(), deckId);
                 if (!deck) {
                     logger.error(`GameServer (get-deck/:deckId): User ${user.getId()} attempted to get deck that does not exist: ${deckId}`);
                     return res.status(404).json({

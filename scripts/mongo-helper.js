@@ -38,7 +38,7 @@ async function clearTestData() {
         await client.connect();
 
         const db = client.db('illumineneers-global');
-        const collections = ['userProfiles', 'oauthLinks', 'emailLinks', 'decks'];
+        const collections = ['userProfiles', 'decks'];
 
         for (const collectionName of collections) {
             const collection = db.collection(collectionName);
@@ -61,7 +61,7 @@ async function showStats() {
         await client.connect();
 
         const db = client.db('illumineneers-global');
-        const collections = ['userProfiles', 'oauthLinks', 'emailLinks', 'decks'];
+        const collections = ['userProfiles', 'decks'];
 
         for (const collectionName of collections) {
             const collection = db.collection(collectionName);

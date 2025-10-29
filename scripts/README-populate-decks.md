@@ -17,14 +17,10 @@ npm run populate:decks
 
 ## Environment Variables
 
-You need to configure the MongoDB connection by setting these environment variables:
+You need to configure the MongoDB connection by setting this environment variable:
 
 ```bash
-export MONGODB_URI="mongodb://localhost:27017/illumineers-global"
-export DB_NAME="illumineers-global"
-export MONGODB_USERNAME="[YOUR_USERNAME]"
-export MONGODB_PASSWORD="[YOUR_PASSWORD]"
-export MONGODB_AUTH_DB="admin"
+MONGODB_URI=mongodb://illumineneers-user:illumineneers-password@localhost:27017/illumineneers-global
 ```
 
 

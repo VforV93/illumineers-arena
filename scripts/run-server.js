@@ -13,9 +13,6 @@ function createEnvFile() {
         // set this to "true" to force the local client to pull card data jsons from AWS instead of local folder
         FORCE_REMOTE_CARD_DATA: 'false',
         MONGODB_URI: 'mongodb://illumineneers-user:illumineneers-password@localhost:27017/illumineneers-global',
-        MONGODB_USERNAME: 'illumineneers-user',
-        MONGODB_PASSWORD: 'illumineneers-password',
-        MONGODB_DB: 'illumineneers-global',
         USE_LOCAL_MONGODB: 'true',
         EMAIL_WHITELIST: 'pippo@hotmail.it, pluto@hotmail.it, paperino@hotmail.it',
     };

@@ -65,8 +65,6 @@ await mongoService.saveDeckAsync(deckData);
 
 ### Collections:
 - `userProfiles` - User account information
-- `oauthLinks` - OAuth provider links
-- `emailLinks` - Email address links
 - `decks` - User deck data
 
 ### Indexes:

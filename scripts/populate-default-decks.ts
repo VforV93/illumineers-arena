@@ -1,4 +1,11 @@
 import { MongoClient } from 'mongodb';
+import process from 'process';
+
+// Declarations to avoid TS errors when Node types are not available in this context
+/* eslint-disable @typescript-eslint/no-explicit-any */
+declare const require: any;
+declare const module: any;
+/* eslint-enable @typescript-eslint/no-explicit-any */
 import { v4 as uuid } from 'uuid';
 import type { IDeckDataEntity } from '../server/services/MongoDBInterfaces';
 
@@ -325,14 +332,13 @@ const MOCK_STORED_DECKS = [
     }
 ];
 
-// MongoDB connection string - update this to match your setup
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/illumineneers-global';
-const DB_NAME = process.env.DB_NAME || 'illumineneers-global';
-
-// MongoDB authentication options
-const MONGODB_USERNAME = process.env.MONGODB_USERNAME || 'illumineneers-user';
-const MONGODB_PASSWORD = process.env.MONGODB_PASSWORD || 'illumineneers-password';
-const MONGODB_AUTH_DB = process.env.MONGODB_AUTH_DB || 'admin';
+// MongoDB connection string (must include credentials and db name in the URI)
+const MONGODB_URI = process.env.MONGODB_URI;
+if (!MONGODB_URI) {
+    throw new Error(
+        'MONGODB_URI environment variable is required and must include credentials and database name in the URI.'
+    );
+}
 
 async function populateDefaultDecks(): Promise<void> {
     let client: MongoClient | undefined;
@@ -340,25 +346,19 @@ async function populateDefaultDecks(): Promise<void> {
     try {
         console.log('Connecting to MongoDB...');
 
-        // Build connection options
-        const connectionOptions: any = {};
-
-        // Add authentication if credentials are provided
-        if (MONGODB_USERNAME && MONGODB_PASSWORD) {
-            connectionOptions.auth = {
-                username: MONGODB_USERNAME,
-                password: MONGODB_PASSWORD
-            };
-            connectionOptions.authSource = MONGODB_AUTH_DB;
-            console.log(`Using authentication for user: ${MONGODB_USERNAME}`);
-        } else {
-            console.log('No authentication credentials provided - using unauthenticated connection');
-        }
-
-        client = new MongoClient(MONGODB_URI, connectionOptions);
+        client = new MongoClient(MONGODB_URI);
         await client.connect();
 
-        const db = client.db(DB_NAME);
+        // Derive DB name from URI path
+        const uri = new URL(MONGODB_URI);
+        const dbNameFromUri = uri.pathname.replace(/^\/+/, '');
+        if (!dbNameFromUri) {
+            throw new Error(
+                'MONGODB_URI must include a database name (e.g., \'mongodb://user:pass@host:27017/your-db\').'
+            );
+        }
+
+        const db = client.db(dbNameFromUri);
         const decksCollection = db.collection('decks');
 
         console.log('Clearing existing default decks...');
@@ -394,8 +394,8 @@ async function populateDefaultDecks(): Promise<void> {
         const insertedDecks = await decksCollection.find({ userId: 'default' }).toArray();
         console.log(`Verification: Found ${insertedDecks.length} default decks in database`);
 
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        insertedDecks.forEach((deck: any) => {
+        const typedDecks = insertedDecks as unknown as { deck: { name: string; ink_colors: string[] } }[];
+        typedDecks.forEach((deck) => {
             console.log(`- ${deck.deck.name} (${deck.deck.ink_colors.join(', ')})`);
         });
     } catch (error) {

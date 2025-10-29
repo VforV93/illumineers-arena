@@ -17,7 +17,8 @@
     "mongo:test": "node scripts/mongo-helper.js test",
     "mongo:stats": "node scripts/mongo-helper.js stats",
     "mongo:clear": "node scripts/mongo-helper.js clear",
-    "populate:decks": "ts-node scripts/populate-default-decks.ts"
+    "populate:decks": "ts-node scripts/populate-default-decks.ts",
+    "populate:dev-users": "ts-node scripts/seedDevUsers.ts"
   },
   "dependencies": {
     "@eslint/eslintrc": "^3.1.0",

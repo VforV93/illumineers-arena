@@ -14,7 +14,7 @@ function createEnvFile() {
         FORCE_REMOTE_CARD_DATA: 'false',
         MONGODB_URI: 'mongodb://illumineneers-user:illumineneers-password@localhost:27017/illumineneers-global',
         USE_LOCAL_MONGODB: 'true',
-        EMAIL_WHITELIST: 'pippo@hotmail.it, pluto@hotmail.it, paperino@hotmail.it',
+        EMAIL_WHITELIST: 'order66@dev.local, thisistheway@dev.local',
     };
     return fs.writeFile(
         envPath,

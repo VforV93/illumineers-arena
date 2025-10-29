@@ -333,7 +333,7 @@ const MOCK_STORED_DECKS = [
 ];
 
 // MongoDB connection string (must include credentials and db name in the URI)
-const MONGODB_URI = process.env.MONGODB_URI;
+const MONGODB_URI = process.env.MONGODB_URI || '';
 if (!MONGODB_URI) {
     throw new Error(
         'MONGODB_URI environment variable is required and must include credentials and database name in the URI.'

@@ -5,7 +5,7 @@
  * This script helps with the migration from DynamoDB to MongoDB
  */
 
-import { MongoClient } from 'mongodb';
+const { MongoClient } = require('mongodb');
 
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://illumineneers-user:illumineneers-password@localhost:27017/illumineneers-global';
 
@@ -20,7 +20,7 @@ async function testConnection() {
         const collections = await db.listCollections().toArray();
 
         console.log('✅ MongoDB connection successful!');
-        console.log('📊 Collections found:', collections.map(c => c.name));
+        console.log('📊 Collections found:', collections.map((c) => c.name));
 
         await client.close();
         return true;

@@ -20,9 +20,6 @@ The following demonstrates how to install dependencies and also some sample comm
 ```bash
 # install node dependencies
 npm install
-
-
-# TODO
 ```
 
 ### Linting
@@ -43,4 +40,6 @@ Once you have vscode set up, use the `Debug All Jasmine Tests` profile or open a
 - VSCode has advanced breakpoint features such as conditional breakpoints that are extremely useful for debugging complex situations, we highly recommend reading the "Advanced breakpoint topics" section of this guide if you haven't used it before: https://code.visualstudio.com/docs/editor/debugging#_advanced-breakpoint-topics
 - See our [Debugging Guide](https://github.com/SWU-Karabast/forceteki/wiki/Debugging-Guide) for detailed guides on debugging cards
 
-### Mobile Testing and Custom Environment
+## Database Setup
+
+For information about setting up and using MongoDB for local development and production, see [MONGODB_SETUP.md](MONGODB_SETUP.md).

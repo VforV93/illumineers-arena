@@ -5,16 +5,16 @@ const envPath = '.env';
 
 function createEnvFile() {
     const defaultEnvFields = {
+        USE_LOCAL_MONGODB: 'true',
+        MONGODB_URI: 'mongodb://illumineers-user:illumineers-password@localhost:27017/illumineers-global',
+        ENVIRONMENT: 'development',
+
+        EMAIL_WHITELIST: 'order66@dev.local, thisistheway@dev.local',
+
         GAME_NODE_HOST: 'localhost',
         GAME_NODE_NAME: 'test1',
         GAME_NODE_SOCKET_IO_PORT: '9500',
-        ENVIRONMENT: 'development',
-        NEXTAUTH_SECRET: 'verysecret',
-        // set this to "true" to force the local client to pull card data jsons from AWS instead of local folder
-        FORCE_REMOTE_CARD_DATA: 'false',
-        MONGODB_URI: 'mongodb://illumineneers-user:illumineneers-password@localhost:27017/illumineneers-global',
-        USE_LOCAL_MONGODB: 'true',
-        EMAIL_WHITELIST: 'order66@dev.local, thisistheway@dev.local',
+        NEXTAUTH_SECRET: 'verysecret'
     };
     return fs.writeFile(
         envPath,

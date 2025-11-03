@@ -5,7 +5,7 @@ import { MongoClient } from 'mongodb';
  */
 async function testMongoDBLocal() {
     // Initialize the MongoDB client
-    const client = new MongoClient('mongodb://illumineneers-user:illumineneers-password@localhost:27017/illumineneers-global');
+    const client = new MongoClient('mongodb://illumineers-user:illumineers-password@localhost:27017/illumineers-global');
 
     try {
         console.log('Testing connection to MongoDB Local...');
@@ -15,7 +15,7 @@ async function testMongoDBLocal() {
         console.log('Connection successful!');
 
         // Get the database
-        const db = client.db('illumineneers-global');
+        const db = client.db('illumineers-global');
 
         // List collections
         const collections = await db.listCollections().toArray();

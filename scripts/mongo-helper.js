@@ -7,7 +7,7 @@
 
 const { MongoClient } = require('mongodb');
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://illumineneers-user:illumineneers-password@localhost:27017/illumineneers-global';
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://illumineers-user:illumineers-password@localhost:27017/illumineers-global';
 
 async function testConnection() {
     console.log('🔍 Testing MongoDB connection...');
@@ -16,7 +16,7 @@ async function testConnection() {
         const client = new MongoClient(MONGODB_URI);
         await client.connect();
 
-        const db = client.db('illumineneers-global');
+        const db = client.db('illumineers-global');
         const collections = await db.listCollections().toArray();
 
         console.log('✅ MongoDB connection successful!');
@@ -37,7 +37,7 @@ async function clearTestData() {
         const client = new MongoClient(MONGODB_URI);
         await client.connect();
 
-        const db = client.db('illumineneers-global');
+        const db = client.db('illumineers-global');
         const collections = ['userProfiles', 'decks'];
 
         for (const collectionName of collections) {
@@ -60,7 +60,7 @@ async function showStats() {
         const client = new MongoClient(MONGODB_URI);
         await client.connect();
 
-        const db = client.db('illumineneers-global');
+        const db = client.db('illumineers-global');
         const collections = ['userProfiles', 'decks'];
 
         for (const collectionName of collections) {
@@ -100,7 +100,7 @@ async function main() {
             console.log('');
             console.log('Environment variables:');
             console.log('  MONGODB_URI - MongoDB connection string');
-            console.log('    Default: mongodb://illumineneers-user:illumineneers-password@localhost:27017/illumineneers-global');
+            console.log('    Default: mongodb://illumineers-user:illumineers-password@localhost:27017/illumineers-global');
     }
 }
 

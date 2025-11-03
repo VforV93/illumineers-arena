@@ -2,16 +2,16 @@
 // This script runs when the MongoDB container starts for the first time
 
 // Switch to the karabast-global database
-db = db.getSiblingDB('illumineneers-global');
+db = db.getSiblingDB('illumineers-global');
 
 // Create a user for the application
 db.createUser({
-    user: 'illumineneers-user',
-    pwd: 'illumineneers-password',
+    user: 'illumineers-user',
+    pwd: 'illumineers-password',
     roles: [
         {
             role: 'readWrite',
-            db: 'illumineneers-global'
+            db: 'illumineers-global'
         }
     ]
 });
@@ -23,12 +23,6 @@ db.createCollection('decks');
 // Create indexes for better performance
 db.userProfiles.createIndex({ id: 1 }, { unique: true });
 db.userProfiles.createIndex({ username: 1 }, { unique: true });
-
-db.oauthLinks.createIndex({ provider: 1, providerId: 1 }, { unique: true });
-db.oauthLinks.createIndex({ userId: 1 });
-
-db.emailLinks.createIndex({ email: 1 }, { unique: true });
-db.emailLinks.createIndex({ userId: 1 });
 
 db.decks.createIndex({ id: 1 }, { unique: true });
 db.decks.createIndex({ userId: 1 });

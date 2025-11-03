@@ -1,20 +1,6 @@
-# MongoDB Migration Setup
+# MongoDB Setup
 
-This document explains how to set up and use MongoDB instead of DynamoDB for the Illumineers Arena project.
-
-## Files Created/Modified
-
-### New Files:
-- `server/services/MongoDBInterfaces.ts` - MongoDB-specific interfaces
-- `server/services/MongoDBInterfaceSchemas.ts` - Zod schemas for MongoDB entities
-- `server/services/MongoDBService.ts` - MongoDB service implementation
-- `scripts/mongo-init.js` - MongoDB initialization script
-- `test/server/database/TestLocalMongoDBConnection.ts` - MongoDB connection test
-
-### Modified Files:
-- `package.json` - Replaced DynamoDB dependencies with MongoDB
-- `docker-compose.yml` - Replaced DynamoDB container with MongoDB
-- `server/utils/user/UserFactory.ts` - Updated import to use MongoDB interfaces
+This document explains how to set up and use MongoDB for Illumineers Arena.
 
 ## Environment Setup
 
@@ -31,6 +17,13 @@ Add these environment variables to your `.env` file:
 USE_LOCAL_MONGODB=true
 MONGODB_URI=mongodb://illumineers-user:illumineers-password@localhost:27017/illumineers-global
 ENVIRONMENT=development
+
+EMAIL_WHITELIST="order66@dev.local, thisistheway@dev.local"
+
+GAME_NODE_HOST="localhost"
+GAME_NODE_NAME="test1"
+GAME_NODE_SOCKET_IO_PORT="9500"
+NEXTAUTH_SECRET=<your-nextauth-secret>
 ```
 
 ### 3. Start MongoDB Container
@@ -44,22 +37,6 @@ npm run build-test
 node build/test/server/database/TestLocalMongoDBConnection.js
 ```
 
-## MongoDB Service Usage
-
-The MongoDB service provides the same interface as the DynamoDB service:
-
-```typescript
-import { getMongoDbServiceAsync } from './services/MongoDBService';
-
-// Get the service instance
-const mongoService = await getMongoDbServiceAsync();
-
-// Use the same methods as DynamoDB service
-await mongoService.saveUserProfileAsync(userData);
-await mongoService.getUserProfileAsync(userId);
-await mongoService.saveDeckAsync(deckData);
-// ... etc
-```
 
 ## Database Structure
 
@@ -69,21 +46,7 @@ await mongoService.saveDeckAsync(deckData);
 
 ### Indexes:
 - User profiles: `id` (unique), `username` (unique)
-- OAuth links: `provider + providerId` (unique), `userId`
-- Email links: `email` (unique), `userId`
 - Decks: `id` (unique), `userId`
-
-## Migration Notes
-
-1. **Compatibility**: The MongoDB service maintains the same API as the DynamoDB service, so existing code should work without changes.
-
-2. **Data Types**: MongoDB uses `_id` fields internally but maintains `id` fields for compatibility.
-
-3. **Validation**: All data is validated using Zod schemas before being saved to MongoDB.
-
-4. **Error Handling**: The service includes comprehensive error handling and logging.
-
-5. **Local Development**: The setup includes a complete local MongoDB environment with Docker.
 
 ## Production Considerations
 
@@ -91,22 +54,77 @@ For production deployment:
 
 1. Update `MONGODB_URI` to point to your production MongoDB instance
 2. Set `USE_LOCAL_MONGODB=false` or remove the environment variable
-3. Ensure proper MongoDB authentication and security settings
-4. Consider MongoDB Atlas for managed MongoDB hosting
 
-## Troubleshooting
 
-### Connection Issues
-- Ensure MongoDB container is running: `docker-compose ps`
-- Check MongoDB logs: `docker-compose logs mongodb-local`
-- Verify connection string format
+## Populate Default Decks Script
 
-### Authentication Issues
-- Ensure the initialization script ran successfully
-- Check that the user `karabast-user` was created
-- Verify password matches in connection string
+### What the Script Does
 
-### Performance
-- MongoDB indexes are created automatically
-- Monitor query performance and add additional indexes as needed
-- Consider connection pooling for high-traffic applications
+1. **Connects to MongoDB** using the configured connection string
+2. **Clears existing default decks** (decks with `userId: 'default'`)
+3. **Inserts two default decks**:
+   - Vincent Desiderio (Steel/Amethyst deck)
+   - Luckas Marcelin (Sapphire/Amethyst deck)
+4. **Verifies the insertion** by querying the database
+5. **Displays results** showing the inserted decks
+
+### Usage
+
+```bash
+npm run populate:decks
+```
+
+### Deck Structure
+
+Each deck is stored with the following structure:
+
+```typescript
+{
+  _id: "unique-uuid",
+  id: "mock-deck-alpha", // or "mock-deck-beta"
+  userId: "default",
+  deck: {
+    name: "Vincent Desiderio", // or "Luckas Marcelin"
+    favourite: true,
+    source: "Lorcana",
+    deckJSON: [...], // Array of card objects
+    ink_colors: ["steel", "amethyst"] // or ["sapphire", "amethyst"]
+  },
+  stats: {
+    wins: 0,
+    losses: 0,
+    draws: 0,
+    statsByMatchup: []
+  },
+  createdAt: "2024-01-01T00:00:00.000Z",
+  updatedAt: "2024-01-01T00:00:00.000Z"
+}
+```
+
+### Verification
+
+After running the script, you can verify the decks were inserted by:
+
+1. **Using MongoDB Compass** or similar tool
+2. **Running a query** in the MongoDB shell:
+   ```javascript
+   use illumineers-arena
+   db.decks.find({ userId: "default" })
+   ```
+3. **Using the mongo helper script**:
+   ```bash
+   npm run mongo:stats
+   ```
+
+## Populate Default Dev Users
+
+### What the Script Does
+This script creates a set of default developer user accounts in the MongoDB database. \
+These users are useful for local development, testing, and demo purposes. \
+Running the script will insert predefined user profiles into the `userProfiles` collection.
+
+### Usage
+
+```
+npm run populate:dev-users
+```

@@ -6,7 +6,7 @@ import jwt from 'jsonwebtoken';
 import * as Contract from '../../game/core/utils/Contract';
 import type { IUserDataEntity, IUserProfileDataEntity, UserPreferences } from '../../services/MongoDBInterfaces';
 import { getMongoDbServiceAsync } from '../../services/MongoDBService';
-import { ModerationType } from '../../services/DynamoDBInterfaces';
+import { ModerationType } from '../../services/MongoDBInterfaces';
 
 
 const getDefaultSoundPreferences = () => ({

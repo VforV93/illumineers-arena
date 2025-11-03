@@ -52,7 +52,7 @@ class MongoDBService {
 
     public constructor() {
         this.isLocalMode = process.env.ENVIRONMENT === 'development';
-        this.databaseName = 'illumineneers-global';
+        this.databaseName = 'illumineers-global';
 
         // Configure MongoDB connection
         let connectionString: string;

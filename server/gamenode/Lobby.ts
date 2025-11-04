@@ -17,6 +17,8 @@ import type { GameConfiguration } from '../game/core/GameInterfaces';
 import { logger } from '../logger';
 import { GameMode } from '../GameMode';
 import Game from '../game/core/Game';
+import { GameChat } from '../game/core/chat/GameChat';
+import { AlertType } from '../game/core/Constants';
 
 interface LobbySpectator {
     id: string;
@@ -56,6 +58,7 @@ export class Lobby {
     private readonly _lobbyName: string;
     public readonly isPrivate: boolean;
     private readonly connectionLink?: string;
+    private readonly gameChat: GameChat;
     private readonly cardDataGetter: CardDataGetter;
     private readonly deckValidator: DeckValidator;
     private readonly testGameBuilder?: any;
@@ -91,7 +94,7 @@ export class Lobby {
         );
         this._id = uuid();
         this._lobbyName = lobbyName || `Game #${this._id.substring(0, 6)}`;
-        // this.gameChat = new GameChat(() => this.sendLobbyState());
+        this.gameChat = new GameChat(() => this.sendLobbyState());
         this.connectionLink = lobbyGameType !== MatchType.Quick ? this.createLobbyLink() : null;
         this.isPrivate = lobbyGameType === MatchType.Private;
         this.gameType = lobbyGameType;
@@ -133,7 +136,7 @@ export class Lobby {
             })),
             spectators: {},  // Not supported yet
             gameOngoing: !!this.game,
-            gameChat: null,  // this.gameChat,
+            gameChat: this.gameChat,
             lobbyOwnerId: this.lobbyOwnerId,
             isPrivate: this.isPrivate,
             connectionLink: this.connectionLink,
@@ -159,9 +162,9 @@ export class Lobby {
         const now = new Date();
         this.userLastActivity.set(id, now);
 
-        // if (this.game) {
-        //     this.game.onPlayerAction(id);
-        // }
+        if (this.game) {
+            this.game.onPlayerAction(id);
+        }
     }
 
     public hasPlayer(id: string) {
@@ -188,6 +191,7 @@ export class Lobby {
             reportedBugs: 0
         }));
         logger.info(`Lobby: creating username: ${user.getUsername()}, id: ${user.getId()} and adding to users list (${this.users.length} user(s))`, { lobbyId: this.id, userName: user.getUsername(), userId: user.getId() });
+        this.gameChat.addMessage(`${user.getUsername()} has created and joined the lobby`);
 
         this.updateUserLastActivity(user.getId());
     }
@@ -229,7 +233,7 @@ export class Lobby {
                 reportedBugs: 0
             });
             logger.info(`Lobby: adding username: ${user.getUsername()}, id: ${user.getId()}, socket id: ${socket.id} to users list (${this.users.length} user(s))`, { lobbyId: this.id, userName: user.getUsername(), userId: user.getId() });
-            // this.gameChat.addMessage(`${user.getUsername()} has joined the lobby`);
+            this.gameChat.addMessage(`${user.getUsername()} has joined the lobby`);
         }
 
         this.updateUserLastActivity(user.getId());
@@ -300,7 +304,7 @@ export class Lobby {
         }
         currentUser.ready = args[0];
         logger.info(`Lobby: user ${currentUser.username} set ready status: ${args[0]}`, { lobbyId: this.id, userName: currentUser.username, userId: currentUser.id });
-        // this.gameChat.addAlert(AlertType.ReadyStatus, `${currentUser.username} is ${args[0] ? 'ready to start' : 'not ready to start'}`);
+        this.gameChat.addAlert(AlertType.ReadyStatus, `${currentUser.username} is ${args[0] ? 'ready to start' : 'not ready to start'}`);
         this.updateUserLastActivity(currentUser.id);
     }
 
@@ -313,7 +317,7 @@ export class Lobby {
         }
 
         logger.info(`Lobby: user ${existingUser.username} sent chat message: ${args[0]}`, { lobbyId: this.id, userName: existingUser.username, userId: existingUser.id });
-        // this.gameChat.addChatMessage(existingUser, args[0]);
+        this.gameChat.addChatMessage(existingUser, args[0]);
         this.sendLobbyState();
     }
 
@@ -332,7 +336,7 @@ export class Lobby {
                 mode,
             };
             logger.info(`Lobby: user ${socket.user.getId()} requested a rematch (${mode})`, { lobbyId: this.id, userName: user.username, userId: user.id });
-            // this.game.addAlert(AlertType.Notification, `${user.username} has requested a ${mode === 'reset' ? 'quick' : ''} rematch!`);
+            this.game.addAlert(AlertType.Notification, `${user.username} has requested a ${mode === 'reset' ? 'quick' : ''} rematch!`);
         }
         this.sendLobbyState();
     }
@@ -340,7 +344,7 @@ export class Lobby {
     private rematch() {
         // Clear the rematch request and reset the game.
         this.rematchRequest = null;
-        // this.game = null;
+        this.game = null;
         if (this.gameType === MatchType.Quick) {
             this.gameType = MatchType.Custom;
         }
@@ -398,7 +402,7 @@ export class Lobby {
     }
 
     public hasOngoingGame(): boolean {
-        return false;  // this.game !== undefined;
+        return this.game !== undefined;
     }
 
     public setLobbyOwner(id: string): void {
@@ -406,10 +410,9 @@ export class Lobby {
     }
 
     public getGamePreview() {
-        // if (!this.game) {
-        //     return null;
-        // }
-        return null;  // TODO: to remove once game implemented
+        if (!this.game) {
+            return null;
+        }
         try {
             if (this.users.length !== 2) {
                 return null;
@@ -447,13 +450,13 @@ export class Lobby {
         return this.users.some((u) => u.state === 'connected');
     }
 
-    public removeUser(id: string): void {
+    public removeUser(id: string): void { // TODO: re implement this!!!!
         const user = this.users.find((u) => u.id === id);
-        // if (user) {
-        //     this.gameChat.addMessage(`${user.username} has left the lobby`);
-        // } else {
-        //     return;
-        // }
+        if (user) {
+            this.gameChat.addMessage(`${user.username} has left the lobby`);
+        } else {
+            return;
+        }
 
         if (!user) {
             return;
@@ -466,18 +469,18 @@ export class Lobby {
         this.users = this.users.filter((u) => u.id !== id);
         logger.info(`Lobby: removing user ${user.username}, id: ${user.id}. User list size = ${this.users.length}`, { lobbyId: this.id, userName: user.username, userId: user.id });
 
-        // if (this.game) {
-        //     this.game.addMessage('{0} has left the game', this.game.getPlayerById(id));
-        //     const winner = this.users.find((u) => u.id !== id);
-        //     if (winner) {
-        //         this.game.endGame(this.game.getPlayerById(winner.id), `${user.username} has conceded`);
-        //     }
-        //     this.sendGameState(this.game);
-        // }
+        if (this.game) {
+            this.game.addMessage('{0} has left the game', this.game.getPlayerById(id));
+            const winner = this.users.find((u) => u.id !== id);
+            if (winner) {
+                this.game.endGame(this.game.getPlayerById(winner.id), `${user.username} has conceded`);
+            }
+            this.sendGameState(this.game);
+        }
 
-        // if (!this.game) {
-        this.checkIncrementUsersLeftCount();
-        // }
+        if (!this.game) {
+            this.checkIncrementUsersLeftCount();
+        }
 
         this.sendLobbyState();
     }
@@ -499,7 +502,7 @@ export class Lobby {
     }
 
     public cleanLobby(): void {
-        // this.game = null;
+        this.game = null;
         this.users = [];
         // this.spectators = [];
         logger.info('Lobby: cleaning lobby', { lobbyId: this.id });
@@ -673,9 +676,9 @@ export class Lobby {
             return;
         }
 
-        // if (this.game) {
-        //     return;
-        // }
+        if (this.game) {
+            return;
+        }
 
         if (this.matchingCountdownTimeoutHandle) {
             clearTimeout(this.matchingCountdownTimeoutHandle);
@@ -708,8 +711,7 @@ export class Lobby {
     }
 
     // TODO: Review this to make sure we're getting the info we need for debugging
-    // TODO game should be type Game!
-    public handleError(game: any, error: Error, severeGameMessage = false) {
+    public handleError(game: Game, error: Error, severeGameMessage = false) {
         logger.error('Game: handleError', { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
 
         let maxErrorCountExceeded = false;
@@ -749,7 +751,7 @@ export class Lobby {
 
         if (maxErrorCountExceeded) {
             // send game state so that the message can be seen
-            // this.sendGameState(this.game); todo: REMOVE THIS ONCE gAME IS IMPLEMENTED
+            this.sendGameState(this.game);
 
             // this is ugly since we're probably within an exception handler currently, but if we get here it's already crisis
             throw new Error('Maximum error count exceeded');
@@ -760,7 +762,21 @@ export class Lobby {
      * Private method to update a players stats
      */
     private updatePlayerStatsAsync(playerUser: PlayerDetails, opponentPlayerUser: PlayerDetails, score: ScoreType) {
-        throw new Error('updatePlayerStatsAsync not implemented yet');
+        // TODO: implement this once we are ready to store a bit fo stats
+
+        // if (!playerUser.user.isAuthenticatedUser()) {
+        //     return;
+        // }
+        // // Get the deck service
+        // const opponentPlayerLeaderId = await this.cardDataGetter.getCardBySetCodeAsync(opponentPlayerUser.leaderID);
+        // const opponentPlayerBaseId = await this.cardDataGetter.getCardBySetCodeAsync(opponentPlayerUser.baseID);
+        // await this.server.deckService.updateDeckStatsAsync(
+        //     playerUser.user.getId(),
+        //     playerUser.deckID,
+        //     score,
+        //     opponentPlayerLeaderId.internalName,
+        //     opponentPlayerBaseId.internalName,
+        // );
     }
 
     private async endGameUpdateStatsAsync(game: Game): Promise<void> {
@@ -810,10 +826,10 @@ export class Lobby {
                 logger.error(`Lobby ${this.id}: Missing deck information (${player2User.deckID}) for player2 ${player2.id}`);
                 return;
             }
-            // if (this.game.roundNumber > 1) {
-            await this.updatePlayerStatsAsync(player1User, player2User, player1Score);
-            await this.updatePlayerStatsAsync(player2User, player1User, player2Score);
-            // }
+            if (this.game.roundNumber > 1) {
+                await this.updatePlayerStatsAsync(player1User, player2User, player1Score);
+                await this.updatePlayerStatsAsync(player2User, player1User, player2Score);
+            }
 
             logger.info(`Lobby ${this.id}: Successfully updated deck stats for game ${game.id}`);
         } catch (error) {

@@ -137,7 +137,7 @@ export class Player extends GameObject<IPlayerState> {
 
         if (useTimer) {
             this.actionTimer = new StandardActionTimer(
-                60 * 60 * 24,
+                60,
                 this,
                 this.game,
                 () => this.game.onActionTimerExpired(this),
@@ -774,6 +774,7 @@ export class Player extends GameObject<IPlayerState> {
             canUndo: this.game.gameObjectManager.canUndo(this),
             isActionPhaseActivePlayer,
             clock: undefined,
+            timeRemainingStatus: this.actionTimer.timeRemainingStatus,
             numCardsInDeck: this.drawDeck?.length ?? 0,
             lore: this.lore,
         };

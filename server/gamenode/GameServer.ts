@@ -24,6 +24,8 @@ import { authMiddleware } from '../middleware/AuthMiddleWare';
 import { UserFactory } from '../utils/user/UserFactory';
 import type { QueuedPlayer } from './QueueHandler';
 import { QueueHandler } from './QueueHandler';
+import { usernameContainsProfanity } from '../utils/profanityFilter/ProfanityFilter';
+import { DeckService } from '../utils/deck/DeckService';
 
 /**
  * Represents additional Socket types we can leverage these later.
@@ -91,6 +93,7 @@ export class GameServer {
     private readonly deckValidator: DeckValidator;
     private readonly testGameBuilder?: any;
     private readonly userFactory: UserFactory = new UserFactory();
+    public readonly deckService: DeckService = new DeckService();
     private readonly queue: QueueHandler = new QueueHandler();
 
     private constructor(
@@ -139,47 +142,38 @@ export class GameServer {
 
         // Setup Socket.IO middleware for Next-auth token verification
         this.io.use((socket, next) => {
-            try {
-                // Get token from handshake auth
-                const token = socket.handshake.auth.token;
-                let user;
+            (async () => {
+                try {
+                    const token = socket.handshake.auth.token as string | undefined;
+                    let user: User | null = null;
 
-                // Case 1: Token is present - attempt authenticated user flow
-                if (token) {
-                    const queryUser = socket.handshake.query.user;
-                    if (queryUser) {
-                        // Parse user data from query parameter
-                        const userData = typeof queryUser === 'string'
-                            ? JSON.parse(queryUser)
-                            : queryUser;
-
-                        // If client sent pre-authenticated user data, use it directly
-                        if (userData.authenticated) {
-                            user = { id: userData.id, username: userData.username, authenticated: true };
+                    if (token) {
+                        const queryUser = socket.handshake.query.user as unknown;
+                        if (queryUser) {
+                            const userData = typeof queryUser === 'string' ? JSON.parse(queryUser) : queryUser as any;
+                            if (userData?.authenticated) {
+                                // Create authenticated user instance using provided data + token verification
+                                user = this.userFactory.verifyTokenAndCreateAuthenticatedUser(token, userData);
+                            } else {
+                                user = await this.userFactory.createUserFromTokenAsync(token);
+                            }
                         } else {
-                            // User data exists but not marked as authenticated
-                            // Verify with token instead
-                            user = { id: 'temp', username: 'temp', authenticated: false };
+                            user = await this.userFactory.createUserFromTokenAsync(token);
                         }
-                    } else {
-                        // No user data in query, authenticate using token only
-                        user = { id: 'temp', username: 'temp', authenticated: false };
                     }
-                // Case 2: No token - create anonymous user
-                } else {
-                    user = this.userFactory.createAnonymousUserFromQuery(socket.handshake.query);
+
+                    if (user) {
+                        socket.data.user = user;
+                        return next();
+                    }
+
+                    logger.error('Socket connection rejected: Error when creating user, no valid authentication provided');
+                    return next(new Error('Authentication failed'));
+                } catch (error) {
+                    logger.error('Socket auth middleware error:', error);
+                    return next(new Error('Authentication error'));
                 }
-                // we check if we have an actual user
-                if (user) {
-                    socket.data.user = user;
-                    return next();
-                }
-                logger.error('Socket connection rejected: Error when creating user, no valid authentication provided');
-                return next(new Error('Authentication failed'));
-            } catch (error) {
-                logger.error('Socket auth middleware error:', error);
-                next(new Error('Authentication error'));
-            }
+            })();
         });
         // Currently for IOSockets we can use DefaultEventsMap but later we can customize these.
         this.io.on('connection', async (socket: IOSocket<DefaultEventsMap, DefaultEventsMap, DefaultEventsMap, SocketData>) => {
@@ -207,6 +201,9 @@ export class GameServer {
     }
 
     private setupAppRoutes(app: express.Application) {
+        // Mock data matching StoredDeck shape expected by the client
+
+
         app.get('/api/get-unimplemented', (req, res, next) => {
             try {
                 return res.json(this.deckValidator.getUnimplementedCards());
@@ -216,6 +213,179 @@ export class GameServer {
             }
         });
 
+        // *** Start of User Object calls ***
+
+        app.post('/api/get-user', authMiddleware('get-user'), (req, res, next) => {
+            try {
+                // const { decks, preferences } = req.body;
+                const user = req.user as User;
+                console.log('GameServer (get-user): User:', user);
+                // We try to sync the decks first
+                // if (decks.length > 0) {
+                //     try {
+                //         await this.deckService.syncDecksAsync(user.getId(), decks);
+                //     } catch (err) {
+                //         logger.error(`GameServer (get-user): Error with syncing decks for User ${user.getId()}`, err);
+                //         next(err);
+                //     }
+                // }
+                // if (preferences) {
+                //     try {
+                //         user.setPreferences(await this.userFactory.updateUserPreferencesAsync(user.getId(), preferences));
+                //     } catch (err) {
+                //         logger.error(`GameServer (get-user): Error with syncing Preferences for User ${user.getId()}`, err);
+                //     }
+                // }
+                return res.status(200).json({
+                    success: true, user: {
+                        id: user.getId(),
+                        username: user.getUsername(),
+                        showWelcomeMessage: user.getShowWelcomeMessage(),
+                        preferences: user.getPreferences(),
+                        needsUsernameChange: user.needsUsernameChange(),
+                        moderation: user.getModeration(),
+                    }
+                });
+            } catch (err) {
+                logger.error('GameServer (get-user) Server error:', err);
+                next(err);
+            }
+        });
+
+        app.post('/api/toggle-welcome-message', authMiddleware(), async (req, res, next) => {
+            try {
+                const user = req.user as User;
+                // Check if user is authenticated (not an anonymous user)
+                if (user.isAnonymousUser()) {
+                    logger.error(`GameServer (toogle-welcome-message): Anonymous user ${user.getId()} is attempting to retrieve toggle-welcome-message`);
+                    return res.status(401).json({
+                        success: false,
+                        message: 'Authentication required to retrieve toggle-welcome-message info'
+                    });
+                }
+                const result = await this.userFactory.setWelcomeMessageStatus(user.getId());
+                return res.status(200).json({
+                    succeess: result,
+                });
+            } catch (err) {
+                logger.error('GameServer (toggle-welcome-message) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/api/get-change-username-info', authMiddleware(), async (req, res, next) => {
+            try {
+                const user = req.user as User;
+                // Check if user is authenticated (not an anonymous user)
+                if (user.isAnonymousUser()) {
+                    logger.error(`GameServer (change-username): Anonymous user ${user.getId()} is attempting to retrieve canchangeUsername info`);
+                    return res.status(401).json({
+                        success: false,
+                        message: 'Authentication required to retrieve canchangeUsername info'
+                    });
+                }
+                const result = await this.userFactory.canChangeUsernameAsync(user.getId());
+                return res.status(200).json({
+                    succeess: true,
+                    result: result,
+                });
+            } catch (err) {
+                logger.error('GameServer (get-change-username-info) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/api/change-username', authMiddleware(), async (req, res, next) => {
+            try {
+                const { newUsername } = req.body;
+                const user = req.user as User;
+
+                // Check if user is authenticated (not an anonymous user)
+                if (user.isAnonymousUser()) {
+                    logger.error(`GameServer (change-username): Anonymous user ${user.getId()} is attempting to change username`);
+                    return res.status(401).json({
+                        success: false,
+                        message: 'Authentication required to change username'
+                    });
+                }
+
+                // Validate the new username
+                if (!newUsername || typeof newUsername !== 'string') {
+                    logger.error(`GameServer (change-username): User ${user.getId()} submitted a invalid username ${newUsername}`);
+                    return res.status(400).json({
+                        success: false,
+                        message: 'Username invalid'
+                    });
+                }
+
+                // Check for profanity
+                if (usernameContainsProfanity(newUsername)) {
+                    logger.warn(`GameServer (change-username): User ${user.getId()} attempted to use a username containing profanity: ${newUsername}`);
+                    return res.status(400).json({
+                        success: false,
+                        message: 'Username contains inappropriate words'
+                    });
+                }
+
+                // Call the changeUsername method
+                const result = await this.userFactory.changeUsernameAsync(user.getId(), newUsername);
+                if (result.success) {
+                    return res.status(200).json({
+                        succeess: true,
+                        message: 'Username successfully changed',
+                        username: result.username
+                    });
+                }
+                return res.status(403).json({
+                    succeess: result.success,
+                    message: result.message,
+                });
+            } catch (err) {
+                logger.error('GameServer (change-username) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/api/change-avatar', authMiddleware(), async (req, res, next) => {
+            try {
+                const { newAvatar } = req.body;
+                const user = req.user as User;
+
+                if (user.isAnonymousUser()) {
+                    logger.error(`GameServer (change-avatar): Anonymous user ${user.getId()} is attempting to change avatar`);
+                    return res.status(401).json({
+                        success: false,
+                        message: 'Authentication required to change avatar'
+                    });
+                }
+
+                if (!newAvatar || typeof newAvatar !== 'number') {
+                    logger.error(`GameServer (change-avatar): User ${user.getId()} submitted a invalid avatar ${newAvatar}`);
+                    return res.status(400).json({
+                        success: false,
+                        message: 'Avatar invalid'
+                    });
+                }
+
+                const result = await this.userFactory.changeAvatarAsync(user.getId(), newAvatar);
+                if (result.success) {
+                    return res.status(200).json({
+                        succeess: true,
+                        message: 'Avatar successfully changed',
+                        avatar: result.avatar
+                    });
+                }
+                return res.status(403).json({
+                    succeess: result.success,
+                    message: result.message,
+                });
+            } catch (err) {
+                logger.error('GameServer (change-avatar) Server Error: ', err);
+                next(err);
+            }
+        });
+
+
         app.get('/api/get-card-map', (req, res, next) => {
             try {
                 return res.json(Array.from(this.cardDataGetter.cardMap.values()));
@@ -224,6 +394,144 @@ export class GameServer {
                 next(err);
             }
         });
+
+        // user DECKS
+        app.post('/api/get-decks', authMiddleware('get-decks'), async (req, res, next) => {
+            try {
+                const user = req.user as User;
+                if (user.isAnonymousUser()) {
+                    logger.error(`GameServer (get-decks): Authentication error for anonymous user ${user.getId()}`);
+                    const defaultDecks = await this.deckService.getDefaultDecksAsync();
+                    return res.status(200).json(defaultDecks);
+                }
+                try {
+                    const usersDecks = await this.deckService.getUserDecksAsync(user.getId());
+                    return res.status(200).json(usersDecks);
+                } catch (err) {
+                    logger.error(`GameServer (get-decks): Error in getting a users ${user.getId()} decks: `, err);
+                    next(err);
+                }
+            } catch (err) {
+                logger.error('GameServer (get-decks) Server error: ', err);
+                next(err);
+            }
+        });
+
+        // Add this to the setupAppRoutes method in GameServer.ts
+        app.post('/api/get-deck/:deckId', authMiddleware(), async (req, res, next) => {
+            try {
+                const { deckId } = req.params;
+                const user = req.user;
+
+                if (!user || user.isAnonymousUser()) {
+                    logger.error(`GameServer (get-deck/:deckId): Authentication error for user ${user} with id ${user.getId()}`);
+                    return res.status(401).json({
+                        success: false,
+                        message: 'Authentication error'
+                    });
+                }
+
+                if (!deckId) {
+                    logger.error(`GameServer (get-deck/:deckId): User ${user.getId()} attempted to get deck with invalid deckId: ${deckId}`);
+                    return res.status(400).json({
+                        success: false,
+                        message: 'Server error'
+                    });
+                }
+                const deck = await this.deckService.getDeckByIdAsync(user.getId(), deckId);
+
+                if (!deck) {
+                    logger.error(`GameServer (get-deck/:deckId): User ${user.getId()} attempted to get deck that does not exist: ${deckId}`);
+                    return res.status(404).json({
+                        success: false,
+                        message: 'Server error'
+                    });
+                }
+
+                return res.status(200).json({
+                    success: true,
+                    // deck: cleanDeck
+                    deck: {
+                        id: deck.deckID,
+                        userId: '',
+                        deck: {
+                            name: deck.name,
+                            favourite: deck.favourite || false,
+                            isBuiltInDeck: deck.isBuiltInDeck || false,
+                            deckJSON: deck.deckJSON,
+                            source: deck.source,
+                            ink_colors: deck.ink_colors
+                        }
+                    }
+                });
+            } catch (err) {
+                logger.error('GameServer (get-deck/:deckId) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/api/save-deck', authMiddleware(), async (req, res, next) => {
+            try {
+                const { deck } = req.body;
+                const user = req.user as User;
+                if (user.isAnonymousUser()) {
+                    logger.error(`GameServer (save-deck): A anonymous user ${user.getId()} attempted to save deck ${deck.id}`);
+                    return res.status(401).json({
+                        success: false,
+                        message: 'Authentication error'
+                    });
+                }
+                // we save the deck
+                const newDeck = await this.deckService.saveDeckAsync(deck, user);
+                return res.status(200).json({
+                    success: true,
+                    message: 'Deck saved successfully',
+                    deck: newDeck
+                });
+            } catch (err) {
+                logger.error('GameServer (save-deck) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/api/delete-decks', authMiddleware(), async (req, res, next) => {
+            try {
+                const { deckIds } = req.body;
+                const user = req.user as User;
+
+                if (!user || user.isAnonymousUser()) {
+                    logger.error(`GameServer (delete-decks): A anonymous user ${user.getId()} attempted to delete decks ${deckIds}`);
+                    return res.status(401).json({
+                        success: false,
+                        message: 'Authentication error'
+                    });
+                }
+
+                if (!deckIds || !Array.isArray(deckIds) || deckIds.length === 0) {
+                    logger.error(`GameServer (delete-decks): Error in delete-decks received empty array of deck ids ${deckIds} from user ${user.getId()}`);
+                    return res.status(400).json({
+                        success: false,
+                        message: 'Server error'
+                    });
+                }
+
+                // Delete the decks
+                const removedDeckId: string[] = [];
+                for (const deckId of deckIds) {
+                    const deletedDeckId = await this.deckService.deleteDeckAsync(user.getId(), deckId);
+                    removedDeckId.push(deletedDeckId);
+                }
+                return res.status(200).json({
+                    success: true,
+                    message: `Successfully deleted ${deckIds.length} decks`,
+                    removedDeckId: removedDeckId
+                });
+            } catch (err) {
+                logger.error('GameServer (delete-decks) Server error :', err);
+                next(err);
+            }
+        });
+
 
         app.post('/api/create-lobby', authMiddleware(), async (req, res, next) => {
             try {

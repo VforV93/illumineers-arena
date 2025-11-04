@@ -4,21 +4,129 @@ import { logger } from '../../logger';
 import { v4 as uuid } from 'uuid';
 import jwt from 'jsonwebtoken';
 import * as Contract from '../../game/core/utils/Contract';
-import type { ParsedUrlQuery } from 'node:querystring';
-import type { IUserDataEntity } from '../../services/DynamoDBInterfaces';
+import type { IUserDataEntity, IUserProfileDataEntity, UserPreferences } from '../../services/MongoDBInterfaces';
+import { getMongoDbServiceAsync } from '../../services/MongoDBService';
+import { ModerationType } from '../../services/MongoDBInterfaces';
+
+
+const getDefaultSoundPreferences = () => ({
+    muteAllSound: false,
+    muteCardAndButtonClickSound: false,
+    muteChatSound: false,
+    muteYourTurn: false,
+    muteOpponentFoundSound: false,
+});
+
+const getDefaultPreferences = (): UserPreferences => ({
+    avatar: 1,
+    cardback: null,
+    sound: getDefaultSoundPreferences()
+});
 
 /**
  * Factory class responsible for creating the appropriate User instance
  * based on authentication status and data
  */
 export class UserFactory {
+    private dbServicePromise = getMongoDbServiceAsync();
+    private readonly MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+    // Email whitelist - add allowed email addresses here
+    private readonly EMAIL_WHITELIST: string[] = this.initializeEmailWhitelist();
+
+    private initializeEmailWhitelist(): string[] {
+        // Initialize whitelist from environment variable or default empty array
+        const whitelistEnv = process.env.EMAIL_WHITELIST;
+        if (whitelistEnv) {
+            // Split by comma and clean up whitespace
+            const whitelist = whitelistEnv.split(',')
+                .map((email) => email.trim())
+                .filter((email) => email.length > 0);
+
+            logger.info(`Email whitelist initialized with ${whitelist.length} addresses from environment`, {
+                whitelistEnabled: whitelist.length > 0,
+                whitelistCount: whitelist.length
+            });
+
+            return whitelist;
+        }
+        // Default whitelist - add your allowed email addresses here
+        const defaultWhitelist = [
+            // Add your whitelisted email addresses here
+            // Example: 'admin@example.com',
+            // Example: 'user@example.com',
+        ];
+
+        logger.info(`Email whitelist initialized with ${defaultWhitelist.length} addresses from default`, {
+            whitelistEnabled: defaultWhitelist.length > 0,
+            whitelistCount: defaultWhitelist.length
+        });
+
+        return defaultWhitelist;
+    }
+
+    /**
+     * Checks if an email address is in the whitelist
+     * @param email The email address to check
+     * @returns True if the email is whitelisted, false otherwise
+     */
+    private isEmailWhitelisted(email: string): boolean {
+        if (!email) {
+            return false;
+        }
+
+        const normalizedEmail = email.toLowerCase().trim();
+        return this.EMAIL_WHITELIST.some((whitelistedEmail) =>
+            whitelistedEmail.toLowerCase().trim() === normalizedEmail
+        );
+    }
+
     /**
      * Creates a user instance from a JWT token
-     * @param token JWT token
+     * @param _token JWT token (unused parameter)
      * @returns A Promise that resolves to a User instance (either Authenticated or Anonymous)
      */
-    public createUserFromTokenAsync(token: string): Promise<User> {
-        throw new Error('UserFactory.createUserFromTokenAsync: Function not implemented.');
+    public async createUserFromTokenAsync(token: string): Promise<User> {
+        try {
+            const dbService = await this.dbServicePromise;
+            const basicUser = await this.authenticateWithTokenAsync(token);
+
+            if (!basicUser) {
+                logger.error('Token authentication failed: basicUser is null', { token: token.substring(0, 20) + '...' });
+                throw new Error('Token authentication failed, User not found from token');
+            }
+
+            logger.info('Basic user authenticated, fetching profile', { userId: basicUser.id, username: basicUser.username });
+
+            let userData = await dbService.getUserProfileAsync(basicUser.id);
+            if (!userData) {
+                logger.error(`User profile not found for authenticated user ${basicUser.id}`);
+                throw new Error(`User profile not found for authenticated user ${basicUser.id}`);
+            }
+
+            // Re-check email whitelist on every request to ensure access is still valid
+            if (userData.email && this.EMAIL_WHITELIST.length > 0 && !this.isEmailWhitelisted(userData.email)) {
+                logger.warn('Access denied: User email no longer in whitelist', {
+                    userId: userData.id,
+                    username: userData.username,
+                    email: userData.email
+                });
+                throw new Error('Access denied: Your email address is no longer authorized to access this application.');
+            }
+
+            logger.info('User profile found, processing moderation', { userId: userData.id, username: userData.username });
+
+            userData = await this.processModerationAsync(userData);
+
+            logger.info('Successfully created authenticated user', { userId: userData.id, username: userData.username });
+            return new AuthenticatedUser(userData);
+        } catch (error) {
+            logger.error('Error creating user from token:', {
+                error: { message: error.message, stack: error.stack },
+                token: token ? token.substring(0, 20) + '...' : 'null'
+            });
+            throw error;
+        }
     }
 
     /**
@@ -29,22 +137,6 @@ export class UserFactory {
      */
     public createAnonymousUser(id?: string, name?: string): AnonymousUser {
         return new AnonymousUser(id || uuid(), name || 'Anonymous');
-    }
-
-    public createAnonymousUserFromQuery(query?: ParsedUrlQuery): AnonymousUser {
-        if (query.user) {
-            // Check if it's a string that needs parsing
-            let queryUser;
-            if (typeof query.user === 'string') {
-                queryUser = JSON.parse(query.user);
-            } else {
-                queryUser = query.user;
-            }
-            if (queryUser) {
-                return new AnonymousUser(queryUser.id, queryUser.username);
-            }
-        }
-        return new AnonymousUser(uuid(), 'AnonymousPlayer');
     }
 
     /**
@@ -58,7 +150,7 @@ export class UserFactory {
             const secret = process.env.NEXTAUTH_SECRET;
             Contract.assertTrue(!!secret, 'NEXTAUTH_SECRET environment variable must be set and not empty for authentication to work');
 
-            const decoded = jwt.verify(token, secret) as any;
+            const decoded = jwt.verify(token, secret) as { userId: string };
             if (!decoded.userId) {
                 throw new Error('Parameter userId missing in JWT token');
             }
@@ -69,10 +161,517 @@ export class UserFactory {
                 id: decoded.userId
             };
 
+            // Re-check email whitelist on every request to ensure access is still valid
+            // Note: IUserDataEntity doesn't have email, but we check if it exists for safety
+            if ((updatedUserData as any).email && this.EMAIL_WHITELIST.length > 0 && !this.isEmailWhitelisted((updatedUserData as any).email)) {
+                logger.warn('Access denied: User email no longer in whitelist', {
+                    userId: updatedUserData.id,
+                    username: updatedUserData.username,
+                    email: (updatedUserData as any).email
+                });
+                throw new Error('Access denied: Your email address is no longer authorized to access this application.');
+            }
+
             return new AuthenticatedUser(updatedUserData);
         } catch (error) {
             logger.error('Error verifying JWT token:', { error: { message: error.message, stack: error.stack } });
             throw error;
         }
+    }
+
+    public async setWelcomeMessageStatus(userId: string): Promise<boolean> {
+        try {
+            const dbService = await this.dbServicePromise;
+            const userProfile = await dbService.getUserProfileAsync(userId);
+            Contract.assertNotNullLike(userProfile, `No user profile found for userId ${userId}`);
+            await dbService.updateUserProfileAsync(userId, {
+                showWelcomeMessage: false
+            });
+            return true;
+        } catch (error) {
+            logger.error('Error setting showWelcomeMessage status:', { error: { message: error.message, stack: error.stack } });
+            throw error;
+        }
+    }
+
+    /**
+     * • Unlimited username changes during the first week (7 days) after account creation.
+     * • After that, a 1‑month (30‑days) cooldown between changes.
+     */
+    public async canChangeUsernameAsync(userId: string): Promise<{
+        canChange: boolean;
+        message?: string;
+        nextChangeAllowedAt?: string; // ISO timestamp when they can change again
+        typeOfMessage: string | null;
+    }> {
+        try {
+            const dbService = await this.dbServicePromise;
+            const userProfile = await dbService.getUserProfileAsync(userId);
+            Contract.assertNotNullLike(userProfile, `No user profile found for userId ${userId}`);
+
+            if (userProfile.needsUsernameChange) {
+                return {
+                    canChange: true,
+                    message: 'You are required to change your username.',
+                    typeOfMessage: 'green',
+                };
+            }
+
+            const now = Date.now();
+
+            const createdAt = new Date(userProfile.createdAt).getTime();
+            const lastChange = userProfile.usernameLastUpdatedAt
+                ? new Date(userProfile.usernameLastUpdatedAt).getTime()
+                : createdAt; // default to account creation if never changed
+
+            const weekInMs = 7 * 24 * 60 * 60 * 1000;   // 7 days
+            const monthInMs = 30 * 24 * 60 * 60 * 1000; // 30 days
+
+            const isWithinFirstWeek = now - createdAt < weekInMs;
+
+            // If inside first week always allowed
+            if (isWithinFirstWeek) {
+                return {
+                    canChange: true,
+                    message: 'You can change your username freely within the first week',
+                    typeOfMessage: 'green'
+                };
+            }
+
+            // Outside first week enforce 30‑day cooldown
+            const nextChangeAllowedAtMs = lastChange + monthInMs;
+            if (now < nextChangeAllowedAtMs) {
+                const daysRemaining = Math.ceil((nextChangeAllowedAtMs - now) / (1000 * 60 * 60 * 24));
+                return {
+                    canChange: false,
+                    message: `You can change your username again in ${daysRemaining} days`,
+                    nextChangeAllowedAt: new Date(nextChangeAllowedAtMs).toISOString(),
+                    typeOfMessage: null
+                };
+            }
+
+            // Cooldown passed allowed
+            return {
+                canChange: true,
+                message: 'You can change your username (available every 30 days)',
+                typeOfMessage: 'yellow'
+            };
+        } catch (error: any) {
+            logger.error('Error checking username change eligibility:', {
+                error: { message: error.message, stack: error.stack }
+            });
+            throw error;
+        }
+    }
+
+    /**
+    * Unlimited username changes during the first week (7 days) after account creation.
+    * After that, a 1‑month (30‑days) cooldown between changes.
+    */
+    public async changeUsernameAsync(userId: string, newUsername: string): Promise<{
+        success: boolean;
+        username?: string;
+        message?: string;
+        nextChangeAllowedAt?: string; // ISO timestamp when they can change again
+        daysRemaining?: number;
+    }> {
+        try {
+            const dbService = await this.dbServicePromise;
+            const userProfile = await dbService.getUserProfileAsync(userId);
+            Contract.assertNotNullLike(userProfile, `No user profile found for userId ${userId}`);
+            const now = Date.now();
+
+            // Check if the new username is the same as the current one
+            if (userProfile.username === newUsername) {
+                return {
+                    success: false,
+                    message: 'The new username is the same as your current username.'
+                };
+            }
+            const createdAt = new Date(userProfile.createdAt).getTime();
+            const lastChange = userProfile.usernameLastUpdatedAt
+                ? new Date(userProfile.usernameLastUpdatedAt).getTime()
+                : createdAt; // default to createdAt if never changed
+
+            const weekInMs = 7 * 24 * 60 * 60 * 1000;   // 7 days
+            const monthInMs = 30 * 24 * 60 * 60 * 1000; // 30 days
+            const isWithinFirstWeek = now - createdAt < weekInMs;
+
+            // Check if this is the user's first username change timeframe
+            // Outside the first week → enforce 1‑month cooldown
+            const canBypassChangeRestriction = isWithinFirstWeek || userProfile.needsUsernameChange;
+            if (!canBypassChangeRestriction) {
+                const nextChangeAllowedAtMs = lastChange + monthInMs;
+                if (now < nextChangeAllowedAtMs) {
+                    const daysRemaining = Math.ceil((nextChangeAllowedAtMs - now) / (1000 * 60 * 60 * 24));
+                    logger.error(`GameServer (change-username): User ${userId} must wait ${daysRemaining} more days before changing username again`);
+                    return {
+                        success: false,
+                        message: `You can change your username again in ${daysRemaining} days (on ${new Date(nextChangeAllowedAtMs).toISOString()})`,
+                        nextChangeAllowedAt: new Date(nextChangeAllowedAtMs).toISOString(),
+                        daysRemaining
+                    };
+                }
+            }
+
+            // Check if the new username is available
+            const isUsernameAvailable = await dbService.checkUsernameAvailabilityAsync(newUsername, userId);
+            if (!isUsernameAvailable) {
+                logger.error(`GameServer (change-username): Username ${newUsername} is already taken`);
+                return {
+                    success: false,
+                    message: 'Username is already taken. Please choose a different username.',
+                };
+            }
+
+            // Update username and set the timestamp
+            await dbService.updateUserProfileAsync(userId, {
+                username: newUsername,
+                usernameLastUpdatedAt: new Date().toISOString(),
+                needsUsernameChange: false,
+            });
+
+            logger.info(`Username for ${userId} changed to ${newUsername}`);
+
+            return {
+                success: true,
+                username: newUsername,
+                message: 'Username successfully changed',
+            };
+        } catch (error) {
+            logger.error('Error changing username:', { error: { message: error.message, stack: error.stack } });
+            throw error;
+        }
+    }
+
+    public async changeAvatarAsync(userId: string, newAvatar: number): Promise<{
+        success: boolean;
+        avatar?: number;
+        message?: string;
+    }> {
+        try {
+            const dbService = await this.dbServicePromise;
+            const userProfile = await dbService.getUserProfileAsync(userId);
+            Contract.assertNotNullLike(userProfile, `No user profile found for userId ${userId}`);
+
+            if (!newAvatar || typeof newAvatar !== 'number') {
+                return {
+                    success: false,
+                    message: 'Avatar invalid'
+                };
+            }
+
+            await dbService.updateUserProfileAsync(userId, {
+                preferences: {
+                    ...userProfile.preferences,
+                    avatar: newAvatar
+                },
+            });
+
+            logger.info(`Avatar for ${userId} changed to ${newAvatar}`);
+
+            return {
+                success: true,
+                avatar: newAvatar,
+                message: 'Avatar successfully changed',
+            };
+        } catch (error) {
+            logger.error('Error changing avatar:', { error: { message: error.message, stack: error.stack } });
+            throw error;
+        }
+    }
+
+
+    /**
+ * Authenticate a user via JWT token
+ * @param token JWT token
+ * @returns The authenticated user or null if authentication failed
+ */
+    private async authenticateWithTokenAsync(token?: string): Promise<{ id: string; username: string } | null> {
+        try {
+            const dbService = await this.dbServicePromise;
+            if (!token) {
+                logger.warn('No token provided to authenticateWithTokenAsync');
+                return null;
+            }
+
+            const secret = process.env.NEXTAUTH_SECRET;
+            Contract.assertTrue(!!secret, 'NEXTAUTH_SECRET environment variable must be set and not empty for authentication to work');
+
+            const decoded = jwt.verify(token, secret) as any;
+            if (!decoded || (!decoded.id)) {
+                logger.warn('Invalid JWT token: missing id field', { decoded });
+                return null;
+            }
+            const username = decoded.name;
+            const email = decoded.email;
+            const _provider = decoded.provider;
+            const _providerId = decoded.providerId;
+
+            logger.info('Authenticating user with token', {
+                username,
+                email: email ? 'present' : 'missing',
+                provider: _provider,
+                providerId: _providerId
+            });
+
+            // Check if email is whitelisted (if whitelist is not empty)
+            if (this.EMAIL_WHITELIST.length > 0 && email && !this.isEmailWhitelisted(email)) {
+                logger.warn('Authentication denied: Email not in whitelist', {
+                    email,
+                    username,
+                    provider: _provider
+                });
+                throw new Error('Access denied: Your email address is not authorized to access this application.');
+            }
+
+            // Try to find user by email first (since email is now integrated into user profiles)
+            let dbUserId = null;
+            let userProfile = null;
+            if (email) {
+                userProfile = await dbService.getUserProfileByEmailAsync(email);
+                if (userProfile) {
+                    dbUserId = userProfile.id;
+                }
+            }
+
+            // If we found a user by email, update login time and return
+            if (dbUserId && userProfile) {
+                // Update the last login time
+                await dbService.recordNewLoginAsync(dbUserId);
+                return {
+                    id: dbUserId,
+                    username: userProfile.username
+                };
+            }
+
+            // If we still haven't found a user, try to find by username as a fallback
+            // This handles cases where email is missing but the user profile exists
+            // if (!dbUserId && username) {
+            //     const cleanedUsername = username.trim()
+            //         .replace(/\s+/g, '')
+            //         .replace(/[^a-zA-Z0-9_]/g, '');
+
+            //     const existingUser = await dbService.getUserProfileByUsernameAsync(cleanedUsername);
+            //     if (existingUser) {
+            //         // Found user by username, update email if provided and not already set
+            //         if (email && !existingUser.email) {
+            //             await dbService.updateUserProfileAsync(existingUser.id, {
+            //                 email: email.toLowerCase()
+            //             });
+            //         }
+
+            //         // Update the last login time
+            //         await dbService.recordNewLoginAsync(existingUser.id);
+            //         return {
+            //             id: existingUser.id,
+            //             username: existingUser.username
+            //         };
+            //     }
+            // }
+
+            // Create a new user profile with email integrated
+            if (!email) {
+                logger.error('Email is required for user creation but not provided in JWT token', {
+                    username,
+                    decoded: { id: decoded.id, name: decoded.name, email: decoded.email }
+                });
+                throw new Error('Email is required for user creation');
+            }
+
+            const cleanedUsername = username.trim()
+                .replace(/\s+/g, '')
+                .replace(/[^a-zA-Z0-9_]/g, '');
+
+            logger.info('Creating new user profile', {
+                originalUsername: username,
+                cleanedUsername,
+                email: email.toLowerCase()
+            });
+
+            const newUser = {
+                id: uuid(),
+                username: cleanedUsername,
+                email: email.toLowerCase(),
+                lastLogin: new Date().toISOString(),
+                createdAt: new Date().toISOString(),
+                usernameLastUpdatedAt: new Date().toISOString(),
+                showWelcomeMessage: true,
+                preferences: getDefaultPreferences(),
+                needsUsernameChange: false,
+                moderation: null,
+            };
+
+            // Save the user profile (may modify username if conflict exists)
+            const saveResult = await dbService.saveUserProfileAsync(newUser);
+            logger.info(`Successfully created new user: ${newUser.id} (${saveResult.username || newUser.username}) with email ${email}`);
+            return {
+                id: newUser.id,
+                username: saveResult.username || newUser.username,
+            };
+        } catch (error) {
+            // This should never happen but if it does its so we don't create two accounts
+            if (error.name === 'ConditionalCheckFailedException') {
+                // This could happen if there's a race condition while creating user records
+                // or if the unique constraints we're enforcing are violated for other reasons
+                logger.error('MongoDB conditional check failed during user authentication: ', { error: { message: error.message, stack: error.stack } });
+                throw error;
+            }
+            // This catches both JWT verification errors and database errors
+            logger.error('Authentication error:', { error: { message: error.message, stack: error.stack } });
+            throw error;
+        }
+    }
+
+    /**
+ * Processes moderation logic for a user
+ * @param userData User data from database
+ * @returns Updated user data with moderation processed
+ */
+    private async processModerationAsync(userData: IUserProfileDataEntity): Promise<IUserProfileDataEntity> {
+        if (!userData.moderation || !userData.moderation.daysRemaining) {
+            return userData;
+        }
+        try {
+            const dbService = await this.dbServicePromise;
+            Contract.assertNonNegative(userData.moderation.daysRemaining);
+            // Check if user has moderation field and it's not null
+            if (!userData.moderation.endDate) {
+                userData.moderation = {
+                    ...userData.moderation,
+                    endDate: new Date(Date.now() + userData.moderation.daysRemaining * this.MS_PER_DAY).toISOString(),
+                    hasSeen: false,
+                    moderationType: ModerationType.Mute
+                };
+                // Update the user in the database with the new moderation data
+                await dbService.updateUserProfileAsync(userData.id, {
+                    moderation: userData.moderation
+                });
+
+                logger.info(`UserFactory: Initialized moderation end date ${userData.moderation.endDate} with days remaining ${userData.moderation.daysRemaining} for user ${userData.id}`, {
+                    userId: userData.id
+                });
+                return userData;
+            }
+            // Check if moderation has expired
+            const endDate = new Date(userData.moderation.endDate);
+            const now = new Date();
+
+            if (now > endDate) {
+                userData.moderation = null;
+                // Update the user in the database to remove moderation data
+                await dbService.updateUserProfileAsync(userData.id, {
+                    moderation: null
+                });
+
+                logger.info(`UserFactory: Cleared expired moderation for user ${userData.id}`, {
+                    userId: userData.id,
+                });
+            }
+
+            return userData;
+        } catch (error) {
+            logger.error('Error processing moderation for user:', {
+                error: { message: error.message, stack: error.stack },
+                userId: userData.id
+            });
+            throw error;
+        }
+    }
+
+    /**
+     * Updates moderation seen status for a user
+     * @param userId The user ID
+     * @returns True if update was successful
+     */
+    public async setModerationSeenAsync(userId: string): Promise<boolean> {
+        try {
+            const dbService = await this.dbServicePromise;
+            const userProfile = await dbService.getUserProfileAsync(userId);
+            Contract.assertNotNullLike(userProfile, `No user profile found for userId ${userId}`);
+
+            if (userProfile.moderation) {
+                userProfile.moderation.hasSeen = true;
+                await dbService.updateUserProfileAsync(userId, {
+                    moderation: userProfile.moderation
+                });
+
+                logger.info(`UserFactory: Set moderation as seen for user ${userId}`, { userId: userId });
+                return true;
+            }
+
+            return false;
+        } catch (error) {
+            logger.error('Error setting moderation seen status:', {
+                error: { message: error.message, stack: error.stack },
+                userId
+            });
+            throw error;
+        }
+    }
+
+    /**
+     * Gets the current email whitelist
+     * @returns Array of whitelisted email addresses
+     */
+    public getEmailWhitelist(): string[] {
+        return [...this.EMAIL_WHITELIST];
+    }
+
+    /**
+     * Checks if an email is whitelisted (public method for external use)
+     * @param email The email address to check
+     * @returns True if the email is whitelisted, false otherwise
+     */
+    public checkEmailWhitelist(email: string): boolean {
+        return this.isEmailWhitelisted(email);
+    }
+
+    /**
+     * Adds an email to the whitelist (runtime addition)
+     * Note: This only affects the current instance and will be lost on restart
+     * @param email The email address to add
+     * @returns True if added successfully, false if already exists
+     */
+    public addToEmailWhitelist(email: string): boolean {
+        if (!email || this.isEmailWhitelisted(email)) {
+            return false;
+        }
+
+        const normalizedEmail = email.toLowerCase().trim();
+        (this.EMAIL_WHITELIST as string[]).push(normalizedEmail);
+
+        logger.info(`Added email to whitelist: ${normalizedEmail}`, {
+            totalWhitelistCount: this.EMAIL_WHITELIST.length
+        });
+
+        return true;
+    }
+
+    /**
+     * Removes an email from the whitelist (runtime removal)
+     * Note: This only affects the current instance and will be lost on restart
+     * @param email The email address to remove
+     * @returns True if removed successfully, false if not found
+     */
+    public removeFromEmailWhitelist(email: string): boolean {
+        if (!email) {
+            return false;
+        }
+
+        const normalizedEmail = email.toLowerCase().trim();
+        const index = this.EMAIL_WHITELIST.findIndex((e) => e === normalizedEmail);
+
+        if (index === -1) {
+            return false;
+        }
+
+        (this.EMAIL_WHITELIST as string[]).splice(index, 1);
+
+        logger.info(`Removed email from whitelist: ${normalizedEmail}`, {
+            totalWhitelistCount: this.EMAIL_WHITELIST.length
+        });
+
+        return true;
     }
 }

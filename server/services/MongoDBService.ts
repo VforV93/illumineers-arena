@@ -1,0 +1,548 @@
+import { MongoClient, type Db } from 'mongodb';
+import { logger } from '../logger';
+import * as Contract from '../game/core/utils/Contract';
+import type {
+    IDeckDataEntity,
+    IDeckStatsEntity,
+    IUserProfileDataEntity,
+    UserPreferences
+} from './MongoDBInterfaces';
+import { z } from 'zod';
+import {
+    iDeckDataEntitySchema,
+    iDeckStatsEntitySchema,
+    iUserProfileDataEntitySchema
+} from './MongoDBInterfaceSchemas';
+
+// Global variable
+let mongoDbService: MongoDBService;
+
+/**
+ * Get a properly initialized MongoDB service
+ * This ensures the service is only created once and properly initialized
+ */
+export async function getMongoDbServiceAsync() {
+    if (mongoDbService) {
+        return mongoDbService;
+    }
+
+    if (process.env.ENVIRONMENT === 'development' && process.env.USE_LOCAL_MONGODB !== 'true') {
+        return null;
+    }
+
+    // Create a new instance
+    mongoDbService = new MongoDBService();
+
+    // Initialize it (this will ensure connection is established)
+    try {
+        await mongoDbService.connectAsync();
+    } catch (err) {
+        logger.error(`Failed to connect to MongoDB: ${err}`);
+        return null;
+    }
+
+    return mongoDbService;
+}
+
+class MongoDBService {
+    private client: MongoClient;
+    private db: Db;
+    private isLocalMode: boolean;
+    private databaseName: string;
+
+    public constructor() {
+        this.isLocalMode = process.env.ENVIRONMENT === 'development';
+        this.databaseName = 'illumineers-global';
+
+        // Configure MongoDB connection
+        let connectionString: string;
+
+        if (this.isLocalMode) {
+            connectionString = process.env.MONGODB_URI || 'mongodb://localhost:27017';
+            logger.info(`MongoDB service initialized in LOCAL mode with connection: ${connectionString}`);
+        } else {
+            Contract.assertNotNullLike(process.env.MONGODB_URI, 'MONGODB_URI is undefined for production');
+            connectionString = process.env.MONGODB_URI;
+            logger.info('MongoDB service initialized in PRODUCTION mode');
+        }
+
+        this.client = new MongoClient(connectionString);
+    }
+
+    public async connectAsync(): Promise<void> {
+        try {
+            await this.client.connect();
+            this.db = this.client.db(this.databaseName);
+
+            // Create indexes for better performance
+            await this.createIndexesAsync();
+
+            logger.info(`Connected to MongoDB database: ${this.databaseName}`);
+        } catch (error) {
+            logger.error('Error connecting to MongoDB:', { error: { message: error.message, stack: error.stack } });
+            throw error;
+        }
+    }
+
+    public async disconnectAsync(): Promise<void> {
+        try {
+            await this.client.close();
+            logger.info('Disconnected from MongoDB');
+        } catch (error) {
+            logger.error('Error disconnecting from MongoDB:', { error: { message: error.message, stack: error.stack } });
+            throw error;
+        }
+    }
+
+    private async createIndexesAsync(): Promise<void> {
+        try {
+            // User profiles collection indexes
+            const userProfiles = this.db.collection('userProfiles');
+            await userProfiles.createIndex({ id: 1 }, { unique: true });
+            await userProfiles.createIndex({ username: 1 }, { unique: true });
+            await userProfiles.createIndex({ email: 1 }, { unique: true, sparse: true });
+
+            // Decks collection indexes
+            const decks = this.db.collection('decks');
+            await decks.createIndex({ id: 1 }, { unique: true });
+            await decks.createIndex({ userId: 1 });
+
+            logger.info('MongoDB indexes created successfully');
+        } catch (error) {
+            logger.error('Error creating MongoDB indexes:', { error: { message: error.message, stack: error.stack } });
+            throw error;
+        }
+    }
+
+    private async validateAndHandleAsync<T>(
+        schema: z.ZodType<T>,
+        data: unknown,
+        context: string,
+        deleteCorruptedData?: () => Promise<any>
+    ): Promise<T> {
+        if (!data) {
+            return undefined;
+        }
+        const result = schema.safeParse(data);
+
+        if (result.success) {
+            return result.data;
+        }
+
+        // Handle validation failure
+        logger.error(`Validation error in ${context}: attempting to delete corrupted data`, result.error.format());
+
+        // If a deletion function is provided, execute it
+        if (deleteCorruptedData) {
+            try {
+                await deleteCorruptedData();
+                logger.info(`Successfully deleted corrupted data in ${context}`);
+            } catch (deleteError) {
+                logger.error(`Failed to delete corrupted data in ${context}:`, deleteError);
+            }
+        }
+
+        throw new Error(`Data validation failed in ${context}: ${result.error.message}`);
+    }
+
+    /**
+     * A utility method to wrap DB operations in a try-catch block
+     */
+    private async executeDbOperationAsync<T>(operation: () => Promise<T>, errorMessage: string): Promise<T> {
+        try {
+            return await operation();
+        } catch (error) {
+            logger.error('An error occurred executing MongoDB operation', { error: { message: error.message, stack: error.stack } });
+            throw error;
+        }
+    }
+
+    // User Profile Methods
+
+    public saveUserProfileAsync(userData: IUserProfileDataEntity) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('userProfiles');
+            const document = {
+                ...userData,
+                preferences: userData.preferences || { cardback: null },
+                createdAt: userData.createdAt || new Date().toISOString(),
+                lastLogin: userData.lastLogin || new Date().toISOString()
+            };
+
+            // First, check if a user with this username already exists
+            const existingUser = await collection.findOne({ username: userData.username });
+
+            if (existingUser && existingUser.id !== userData.id) {
+                // Username conflict: generate a unique username
+                const baseUsername = userData.username;
+                let counter = 1;
+                let newUsername = `${baseUsername}_${counter}`;
+
+                // Keep trying until we find a unique username
+                while (await collection.findOne({ username: newUsername })) {
+                    counter++;
+                    newUsername = `${baseUsername}_${counter}`;
+                }
+
+                document.username = newUsername;
+                logger.info(`Username conflict resolved: ${userData.username} -> ${newUsername} for user ${userData.id}`);
+            }
+
+            await collection.replaceOne(
+                { id: userData.id },
+                document,
+                { upsert: true }
+            );
+
+            return { success: true, username: document.username };
+        }, 'Error saving user profile');
+    }
+
+    public getUserProfileAsync(userId: string) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('userProfiles');
+            const result = await collection.findOne({ id: userId });
+
+            if (!result) {
+                return undefined;
+            }
+
+            return this.validateAndHandleAsync<IUserProfileDataEntity>(
+                iUserProfileDataEntitySchema,
+                result,
+                `Get user profile ${userId}`,
+                () => collection.deleteOne({ id: userId })
+            );
+        }, 'Error getting user profile');
+    }
+
+    public getUserProfileByUsernameAsync(username: string) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('userProfiles');
+            const result = await collection.findOne({ username });
+
+            if (!result) {
+                return undefined;
+            }
+
+            return this.validateAndHandleAsync<IUserProfileDataEntity>(
+                iUserProfileDataEntitySchema,
+                result,
+                `Get user profile by username ${username}`,
+                () => collection.deleteOne({ username })
+            );
+        }, 'Error getting user profile by username');
+    }
+
+    public checkUsernameAvailabilityAsync(username: string, excludeUserId?: string): Promise<boolean> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('userProfiles');
+            const query: Record<string, any> = { username };
+            if (excludeUserId) {
+                query.id = { $ne: excludeUserId };
+            }
+            const existingUser = await collection.findOne(query);
+            return !existingUser;
+        }, 'Error checking username availability');
+    }
+
+    public resolveUsernameConflictsAsync(): Promise<{ resolved: number; conflicts: { id: string; username: string; newUsername: string }[] }> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('userProfiles');
+            const conflicts: { id: string; username: string; newUsername: string }[] = [];
+
+            // Find all users with duplicate usernames
+            const pipeline = [
+                { $group: { _id: '$username', count: { $sum: 1 }, users: { $push: { id: '$id', username: '$username' } } } },
+                { $match: { count: { $gt: 1 } } }
+            ];
+
+            const duplicateGroups = await collection.aggregate(pipeline).toArray();
+
+            for (const group of duplicateGroups) {
+                const users = group.users;
+                // Keep the first user with the original username, modify the rest
+                for (let i = 1; i < users.length; i++) {
+                    const user = users[i];
+                    const baseUsername = user.username;
+                    let counter = 1;
+                    let newUsername = `${baseUsername}${counter}`;
+
+                    // Find a unique username
+                    while (await collection.findOne({ username: newUsername })) {
+                        counter++;
+                        newUsername = `${baseUsername}${counter}`;
+                    }
+
+                    // Update the user's username
+                    await collection.updateOne(
+                        { id: user.id },
+                        { $set: { username: newUsername } }
+                    );
+
+                    conflicts.push({
+                        id: user.id,
+                        username: user.username,
+                        newUsername: newUsername
+                    });
+                }
+            }
+
+            logger.info(`Resolved ${conflicts.length} username conflicts`);
+            return { resolved: conflicts.length, conflicts };
+        }, 'Error resolving username conflicts');
+    }
+
+    public updateUserProfileAsync(userId: string, updates: Partial<IUserProfileDataEntity>) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('userProfiles');
+            const result = await collection.updateOne(
+                { id: userId },
+                { $set: updates }
+            );
+
+            return result;
+        }, 'Error updating user profile');
+    }
+
+    public getUserProfileByEmailAsync(email: string) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('userProfiles');
+            const result = await collection.findOne({ email: email.toLowerCase() });
+
+            if (!result) {
+                return undefined;
+            }
+
+            return this.validateAndHandleAsync<IUserProfileDataEntity>(
+                iUserProfileDataEntitySchema,
+                result,
+                `Get user profile by email ${email}`,
+                () => collection.deleteOne({ email: email.toLowerCase() })
+            );
+        }, 'Error getting user profile by email');
+    }
+
+    public checkEmailAvailabilityAsync(email: string, excludeUserId?: string): Promise<boolean> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('userProfiles');
+            const query: Record<string, any> = { email: email.toLowerCase() };
+            if (excludeUserId) {
+                query.id = { $ne: excludeUserId };
+            }
+            const existingUser = await collection.findOne(query);
+            return !existingUser;
+        }, 'Error checking email availability');
+    }
+
+
+    // User Deck Methods
+    public saveDeckAsync(deckData: IDeckDataEntity) {
+        return this.executeDbOperationAsync(async () => {
+            await this.validateAndHandleAsync(
+                iDeckDataEntitySchema,
+                deckData,
+                'Save deck'
+            );
+
+            const collection = this.db.collection('decks');
+            const document = {
+                ...deckData,
+                stats: deckData.stats || { wins: 0, losses: 0, draws: 0 }
+            };
+
+            await collection.replaceOne(
+                { id: deckData.id },
+                document,
+                { upsert: true }
+            );
+
+            return { success: true };
+        }, 'Error saving deck');
+    }
+
+    public getDeckAsync(userId: string, deckId: string) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('decks');
+            let result = await collection.findOne({ id: deckId, userId });
+
+            if (!result) {
+                result = await collection.findOne({ id: deckId, 'deck.isBuiltInDeck': true });
+            }
+            if (!result) {
+                return undefined;
+            }
+
+            return this.validateAndHandleAsync<IDeckDataEntity>(
+                iDeckDataEntitySchema,
+                result,
+                `Get deck ${deckId}`,
+                () => collection.deleteOne({ id: deckId, userId })
+            );
+        }, 'Error getting deck');
+    }
+
+
+    public getDefaultDecksAsync() {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('decks');
+            const results = await collection.find({ 'deck.isBuiltInDeck': true }).toArray();
+            console.log('Default decks found', results);
+            return results;
+        }, 'Error getting default decks');
+    }
+
+    public getUserDecksAsync(userId: string) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('decks');
+            const results = await collection.find({
+                $or: [
+                    { userId: userId },
+                    { 'deck.isBuiltInDeck': true }
+                ]
+            }).toArray();
+
+            if (!results || results.length === 0) {
+                console.log('No user decks found for user', userId);
+                return [];
+            }
+
+            // Loop through each deck and validate
+            const validDecks: IDeckDataEntity[] = [];
+
+            for (const item of results) {
+                try {
+                    const validDeck = await this.validateAndHandleAsync<IDeckDataEntity>(
+                        iDeckDataEntitySchema,
+                        item,
+                        `Validate deck ${item.id} in getUserDecks`,
+                        () => collection.deleteOne({ id: item.id, userId })
+                    );
+                    validDecks.push(validDeck);
+                } catch (error) {
+                    logger.error('MongoDBService: Error in getUserDecks ', error);
+                    continue; // Continue the operation if it fails
+                }
+            }
+
+            return validDecks;
+        }, 'Error getting user decks');
+    }
+
+    public deleteDeckAsync(userId: string, deckId: string) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('decks');
+            await collection.deleteOne({ id: deckId, userId, 'deck.isBuiltInDeck': false });
+        }, 'Error deleting deck');
+    }
+
+    public recordNewLoginAsync(userId: string) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('userProfiles');
+            const result = await collection.updateOne(
+                { id: userId },
+                { $set: { lastLogin: new Date().toISOString() } }
+            );
+
+            return result;
+        }, 'Error recording new login');
+    }
+
+    /**
+     * Update deck stats with specified values
+     * @param userId User ID
+     * @param deckId Deck ID
+     * @param stats Stats object with updated values
+     * @returns Updated deck record
+     */
+    public updateDeckStatsAsync(userId: string, deckId: string, stats: IDeckStatsEntity) {
+        return this.executeDbOperationAsync(async () => {
+            try {
+                iDeckStatsEntitySchema.parse(stats);
+                const collection = this.db.collection('decks');
+                const result = await collection.updateOne(
+                    { id: deckId, userId },
+                    { $set: { stats } }
+                );
+
+                return result;
+            } catch (error) {
+                if (error instanceof z.ZodError) {
+                    logger.error(`Invalid deck stats data for deck ${deckId}:`, error.format());
+                    throw new Error(`Cannot update deck stats with invalid data: ${error.message}`);
+                }
+                throw error;
+            }
+        }, `Error updating deck stats for deck ${deckId}, user ${userId}`);
+    }
+
+    public saveUserSettingsAsync(userId: string, settings: Record<string, any>) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('userProfiles');
+            const result = await collection.updateOne(
+                { id: userId },
+                { $set: { preferences: settings } }
+            );
+
+            return result;
+        }, 'Error saving user settings');
+    }
+
+    /**
+     * Update user preferences partially (supports nested updates)
+     * @param userId User ID
+     * @param preferences Partial preferences to update
+     */
+    public updateUserPreferencesAsync(userId: string, preferences: Partial<UserPreferences>): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('userProfiles');
+
+            // Build update object for nested preferences
+            const updateObject: Record<string, any> = {};
+
+            const buildNestedUpdate = (obj: any, basePath: string[]) => {
+                for (const key in obj) {
+                    const value = obj[key];
+                    if (value !== undefined) {
+                        if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
+                            // It's a nested object, recurse
+                            buildNestedUpdate(value, [...basePath, key]);
+                        } else {
+                            const path = [...basePath, key].join('.');
+                            updateObject[`preferences.${path}`] = value;
+                        }
+                    }
+                }
+            };
+
+            buildNestedUpdate(preferences, []);
+
+            if (Object.keys(updateObject).length === 0) {
+                return;
+            }
+
+            await collection.updateOne(
+                { id: userId },
+                { $set: updateObject }
+            );
+        }, 'Error updating user preferences');
+    }
+
+    // Clear all data (for testing purposes only)
+    public clearAllDataAsync() {
+        if (!this.isLocalMode) {
+            throw new Error('clearAllData can only be called in local mode');
+        }
+
+        return this.executeDbOperationAsync(async () => {
+            const collections = ['userProfiles', 'decks'];
+
+            for (const collectionName of collections) {
+                const collection = this.db.collection(collectionName);
+                await collection.deleteMany({});
+            }
+
+            logger.info(`Cleared all data from local MongoDB database '${this.databaseName}'`);
+        }, 'Error clearing local MongoDB data');
+    }
+}

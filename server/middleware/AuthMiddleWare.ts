@@ -27,18 +27,7 @@ export const authMiddleware = (routeName = null) => {
             const cookies = parse(req.headers.cookie || '');
             const token = cookies['__Secure-next-auth.session-token'] || cookies['next-auth.session-token'];
             if (!token) {
-                if (routeName) {
-                    logger.info(`Auth ${routeName}: no token found in cookies. Proceeding with anonymous user`);
-                }
-
-                // No token found, so no user info. We let the request proceed with an attached anon user.
-                req.user = await userFactory.createAnonymousUserFromQuery(req.body);
-
-                if (routeName) {
-                    logger.info(`Auth ${routeName}: anonymous user created for id ${req.user.id}`);
-                }
-
-                return next();
+                throw new Error('No token found in cookies');
             }
 
             if (routeName) {

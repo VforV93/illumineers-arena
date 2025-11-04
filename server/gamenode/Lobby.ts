@@ -26,6 +26,7 @@ interface LobbySpectator {
 }
 
 interface LobbyUser extends LobbySpectator {
+    avatar: number;
     state: 'connected' | 'disconnected';
     ready: boolean;
     deck?: Deck;
@@ -120,6 +121,7 @@ export class Lobby {
             users: this.users.map((u) => ({
                 id: u.id,
                 username: u.username,
+                avatar: u.avatar,
                 state: u.state,
                 ready: u.ready,
                 deck: u.deck?.getDecklist(),
@@ -175,6 +177,7 @@ export class Lobby {
 
         this.users.push(({
             id: user.getId(),
+            avatar: user.getPreferences()?.avatar ?? 1,
             username: user.getUsername(),
             state: null,
             ready: false,
@@ -217,6 +220,7 @@ export class Lobby {
         } else {
             this.users.push({
                 id: user.getId(),
+                avatar: user.getPreferences()?.avatar ?? 1,
                 username: user.getUsername(),
                 state: 'connected',
                 ready: false,

@@ -192,6 +192,7 @@ export class CardTargetResolver extends TargetResolver<ICardTargetsResolver<Abil
             selectCardMode: this.properties.mode === TargetMode.Single ? SelectCardMode.Single : SelectCardMode.Multiple,
             hideIfNoLegalTargets: this.properties.hideIfNoLegalTargets,
             immediateEffect: this.immediateEffect,
+            attackTargetingHighlightAttacker: this.properties.attackTargetingHighlightAttacker,
             onSelect: (card) => {
                 this.setTargetResult(context, card);
                 return true;

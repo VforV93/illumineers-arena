@@ -64,6 +64,7 @@ export interface ITargetResolverBase<TContext extends AbilityContext> {
     immediateEffect?: GameSystem<TContext>;
     dependsOn?: string;
     mustChangeGameState?: GameStateChangeRequired;
+    attackTargetingHighlightAttacker?: Card;
 }
 
 export interface IPlayerTargetResolver<TContext extends AbilityContext> extends ITargetResolverBase<TContext> {

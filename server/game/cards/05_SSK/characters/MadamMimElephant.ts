@@ -1,0 +1,55 @@
+import AbilityHelper from '../../../AbilityHelper';
+import { CharacterCard } from '../../../core/card/CharacterCard';
+import { CardType, DamageCounterType, RelativePlayer, WildcardRelativePlayer, ZoneName } from '../../../core/Constants';
+
+export default class MadamMimElephant extends CharacterCard {
+    protected override getImplementationId() {
+        return {
+            id: '44_SSK',
+            internalName: 'madam mim_elephant'
+        };
+    }
+
+    public override setupCardAbilities() {
+        this.addWhenPlayedAbility({
+            title: '[A LITTLE GAME] When you play this character, banish her or return another chosen character of yours to your hand.',
+            immediateEffect: AbilityHelper.immediateEffects.selectCard({
+                controller: RelativePlayer.Self,
+                cardTypeFilter: CardType.Character,
+                zoneFilter: ZoneName.Character,
+                canChooseNoCards: true,
+                cardCondition: (card, context) => card.uuid !== context.source.uuid,
+                immediateEffect: AbilityHelper.immediateEffects.returnToHand()
+            }),
+            ifYouDoNot: {
+                title: 'Banish her',
+                immediateEffect: AbilityHelper.immediateEffects.defeat()
+            }
+        });
+
+        this.addTriggeredAbility({
+            title: '[SNEAKY MOVE] At the start of your turn, you may move up to 2 damage counters from this character to chosen opposing character.',
+            when: {
+                onRegroupPhaseReadyCards: (event, context) => context.game.actionPhaseActivePlayer === context.source.owner && context.source.owner.opponent.getPlayCharacters().length > 0
+            },
+            immediateEffect: AbilityHelper.immediateEffects.distributeHealingAmong({
+                cardCondition: (card, context) => card.isCharacter() && card.damage > 0 && card.uuid === context.source.uuid,
+                amountToDistribute: 2,
+                controller: WildcardRelativePlayer.Any,
+                canChooseNoTargets: true,
+                cardTypeFilter: CardType.Character,
+                maxTargets: 1,
+            }),
+            ifYouDo: (ifYouDoContext) => ({
+                title: 'Move the damage counters to chosen opposing character.',
+                thenCondition: () => ifYouDoContext.events[0].totalDistributed > 0,
+                targetResolver: {
+                    cardTypeFilter: CardType.Character,
+                    controller: RelativePlayer.Opponent,
+                    zoneFilter: ZoneName.Character,
+                    immediateEffect: AbilityHelper.immediateEffects.damageCounter({ type: DamageCounterType.Move, amount: ifYouDoContext.events[0].totalDistributed })
+                }
+            })
+        });
+    }
+}

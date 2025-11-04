@@ -1051,16 +1051,23 @@ export class GameServer {
         lobby.cleanLobby();
     }
 
-    private removeUserMaybeCleanupLobby(lobby: any | null, userId: string) {
-        // Empty implementation
+    private removeUserMaybeCleanupLobby(lobby: Lobby | null, userId: string) {
+        lobby?.removeUser(userId);
+        // lobby?.removeSpectator(userId);  TODO: implement this when introducing spectator
+        // Check if lobby is empty
+        if (lobby?.isEmpty()) {
+            // Start the cleanup process
+            lobby.cleanLobby();
+            this.lobbies.delete(lobby.id);
+        }
     }
 
-    public onQueueSocketDisconnected(socket: any, player: any) {
-        // Empty implementation
+    public onQueueSocketDisconnected(socket: Socket, player: QueuedPlayer) {
+        this.onSocketDisconnected(socket.socket, player.user.getId(), 3, true);
     }
 
     public handleIntentionalDisconnect(id: string, wasManualDisconnect: boolean, lobby?: Lobby) {
-        // this.queue.removePlayer(id, wasManualDisconnect ? 'Player disconnect' : 'Force disconnect');
+        this.queue.removePlayer(id, wasManualDisconnect ? 'Player disconnect' : 'Force disconnect');
         this.userLobbyMap.delete(id);
         this.removeUserMaybeCleanupLobby(lobby, id);
     }
@@ -1092,23 +1099,35 @@ export class GameServer {
                 return;
             }
 
+            lobby?.setUserDisconnected(id, socket.id);
+            this.queue.disconnectPlayer(id, socket.id);
+
             const timeoutValue = timeoutSeconds * 1000;
 
             setTimeout(() => {
                 try {
+                    if (isMatchmaking && !this.queue.isConnected(id, socket.id)) {
+                        this.queue.removePlayer(id, `Timeout disconnect on socket id ${socket.id}`);
+                    }
+
                     // Check if the user is still disconnected after the timer
-                    logger.info(`GameServer: User ${id} on socket id ${socket.id} is disconnected from lobby for more than 20s, removing from lobby`, { userId: id });
+                    if (lobby?.isDisconnected(id, socket.id)) {
+                        logger.info(`GameServer: User ${id} on socket id ${socket.id} is disconnected from lobby for more than 20s, removing from lobby`, { userId: id });
 
-                    this.userLobbyMap.delete(id);
+                        this.userLobbyMap.delete(id);
 
-                    if (isMatchmaking) {
-                        logger.info(
-                            `GameServer: User ${id} disconnected from matchmaking during countdown, setting 20s restriction for joining new game`,
-                            { userId: id }
-                        );
-                        this.playerMatchmakingDisconnectedTime.set(id, new Date());
-                    } else {
-                        this.removeUserMaybeCleanupLobby(lobby, id);
+                        if (isMatchmaking) {
+                            logger.info(
+                                `GameServer: User ${id} disconnected from matchmaking during countdown, setting 20s restriction for joining new game`,
+                                { userId: id }
+                            );
+                            this.playerMatchmakingDisconnectedTime.set(id, new Date());
+
+                            lobby.removeUser(id);
+                            lobby.handleMatchmakingDisconnect();
+                        } else {
+                            this.removeUserMaybeCleanupLobby(lobby, id);
+                        }
                     }
                 } catch (err) {
                     logger.error('GameServer: Error in setTimeout for onSocketDisconnected:', err);

@@ -58,7 +58,7 @@ export class Lobby {
     private readonly _lobbyName: string;
     public readonly isPrivate: boolean;
     private readonly connectionLink?: string;
-    public readonly gameChat: GameChat;
+    private readonly gameChat: GameChat;
     private readonly cardDataGetter: CardDataGetter;
     private readonly deckValidator: DeckValidator;
     private readonly testGameBuilder?: any;
@@ -344,7 +344,7 @@ export class Lobby {
     private rematch() {
         // Clear the rematch request and reset the game.
         this.rematchRequest = null;
-        // this.game = null;
+        this.game = null;
         if (this.gameType === MatchType.Quick) {
             this.gameType = MatchType.Custom;
         }
@@ -402,7 +402,7 @@ export class Lobby {
     }
 
     public hasOngoingGame(): boolean {
-        return false;  // this.game !== undefined;
+        return this.game !== undefined;
     }
 
     public setLobbyOwner(id: string): void {
@@ -410,10 +410,9 @@ export class Lobby {
     }
 
     public getGamePreview() {
-        // if (!this.game) {
-        //     return null;
-        // }
-        return null;  // TODO: to remove once game implemented
+        if (!this.game) {
+            return null;
+        }
         try {
             if (this.users.length !== 2) {
                 return null;
@@ -503,7 +502,7 @@ export class Lobby {
     }
 
     public cleanLobby(): void {
-        // this.game = null;
+        this.game = null;
         this.users = [];
         // this.spectators = [];
         logger.info('Lobby: cleaning lobby', { lobbyId: this.id });
@@ -677,9 +676,9 @@ export class Lobby {
             return;
         }
 
-        // if (this.game) {
-        //     return;
-        // }
+        if (this.game) {
+            return;
+        }
 
         if (this.matchingCountdownTimeoutHandle) {
             clearTimeout(this.matchingCountdownTimeoutHandle);
@@ -712,8 +711,7 @@ export class Lobby {
     }
 
     // TODO: Review this to make sure we're getting the info we need for debugging
-    // TODO game should be type Game!
-    public handleError(game: any, error: Error, severeGameMessage = false) {
+    public handleError(game: Game, error: Error, severeGameMessage = false) {
         logger.error('Game: handleError', { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
 
         let maxErrorCountExceeded = false;
@@ -753,7 +751,7 @@ export class Lobby {
 
         if (maxErrorCountExceeded) {
             // send game state so that the message can be seen
-            // this.sendGameState(this.game); todo: REMOVE THIS ONCE gAME IS IMPLEMENTED
+            this.sendGameState(this.game);
 
             // this is ugly since we're probably within an exception handler currently, but if we get here it's already crisis
             throw new Error('Maximum error count exceeded');
@@ -764,7 +762,21 @@ export class Lobby {
      * Private method to update a players stats
      */
     private updatePlayerStatsAsync(playerUser: PlayerDetails, opponentPlayerUser: PlayerDetails, score: ScoreType) {
-        throw new Error('updatePlayerStatsAsync not implemented yet');
+        // TODO: implement this once we are ready to store a bit fo stats
+
+        // if (!playerUser.user.isAuthenticatedUser()) {
+        //     return;
+        // }
+        // // Get the deck service
+        // const opponentPlayerLeaderId = await this.cardDataGetter.getCardBySetCodeAsync(opponentPlayerUser.leaderID);
+        // const opponentPlayerBaseId = await this.cardDataGetter.getCardBySetCodeAsync(opponentPlayerUser.baseID);
+        // await this.server.deckService.updateDeckStatsAsync(
+        //     playerUser.user.getId(),
+        //     playerUser.deckID,
+        //     score,
+        //     opponentPlayerLeaderId.internalName,
+        //     opponentPlayerBaseId.internalName,
+        // );
     }
 
     private async endGameUpdateStatsAsync(game: Game): Promise<void> {
@@ -814,10 +826,10 @@ export class Lobby {
                 logger.error(`Lobby ${this.id}: Missing deck information (${player2User.deckID}) for player2 ${player2.id}`);
                 return;
             }
-            // if (this.game.roundNumber > 1) {
-            await this.updatePlayerStatsAsync(player1User, player2User, player1Score);
-            await this.updatePlayerStatsAsync(player2User, player1User, player2Score);
-            // }
+            if (this.game.roundNumber > 1) {
+                await this.updatePlayerStatsAsync(player1User, player2User, player1Score);
+                await this.updatePlayerStatsAsync(player2User, player1User, player2Score);
+            }
 
             logger.info(`Lobby ${this.id}: Successfully updated deck stats for game ${game.id}`);
         } catch (error) {

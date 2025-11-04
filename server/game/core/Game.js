@@ -107,6 +107,10 @@ class Game extends EventEmitter {
         this.state.actionNumber = value;
     }
 
+    /**
+     * @param {import('./GameInterfaces.js').GameConfiguration} details
+     * @param {import('./GameInterfaces.js').GameOptions} options
+     */
     constructor(details, options) {
         super();
 
@@ -202,8 +206,8 @@ class Game extends EventEmitter {
      * @param {Array} args to match the references in @string
      */
     addMessage() {
-        // @ ts-expect-error  TODO: re introduce this once gameChat is here
-        // this.gameChat.addMessage(...arguments);
+        // @ts-expect-error
+        this.gameChat.addMessage(...arguments);
         console.log(...arguments);
     }
 
@@ -213,7 +217,7 @@ class Game extends EventEmitter {
          * @returns {player is Spectator}
          */
     isSpectator(player) {
-        return false;  // player.constructor === Spectator;
+        return player.constructor === Spectator;
     }
 
     /**
@@ -227,6 +231,33 @@ class Game extends EventEmitter {
         return this.buildSafeTimeoutHandler(callback, delayMs, errorMessage);
     }
 
+    get messages() {
+        return this.gameChat.messages;
+    }
+
+    /**
+     * returns last 30 gameChat log messages excluding player chat messages.
+     */
+    getLogMessages() {
+        const filteredMessages = this.gameChat.messages.filter((messageEntry) => {
+            const message = messageEntry.message;
+
+            // Check if it's an alert message (these should be included)
+            if (typeof message === 'object' && message !== null && 'alert' in message) {
+                return true;
+            }
+
+            // We need this long check since the first element of message[0] can be String | String[] | object with type | []
+            if (Array.isArray(message) && message.length > 0) {
+                const firstElement = message[0];
+                if (typeof firstElement === 'object' && firstElement && 'type' in firstElement && 'type' in firstElement && firstElement['type'] === 'playerChat') {
+                    return false;
+                }
+            }
+            return true;
+        });
+        return filteredMessages.slice(-30);
+    }
 
     /**
      * Checks if a player is a player
@@ -235,6 +266,20 @@ class Game extends EventEmitter {
      */
     isPlayer(player) {
         return !this.isSpectator(player);
+    }
+
+    /**
+     * Checks whether a player/spectator is still in the game
+     * @param {String} playerName
+     * @returns {Boolean}
+     */
+    hasPlayerNotInactive(playerName) {
+        const player = this.playersAndSpectators[playerName];
+        if (!player) {
+            return false;
+        }
+
+        return !this.isPlayer(player) || !player.left;
     }
 
     /**
@@ -806,22 +851,6 @@ class Game extends EventEmitter {
 
     // --- AUTO-GENERATED STUBS FOR MISSING METHODS ---
 
-    get messages() {
-        throw new Error('messages: not implemented');
-    }
-
-    getLogMessages() {
-        throw new Error('getLogMessages: not implemented');
-    }
-
-    hasPlayerNotInactive(playerName) {
-        throw new Error('hasPlayerNotInactive: not implemented');
-    }
-
-    getAllCapturedCards(player) {
-        throw new Error('getAllCapturedCards: not implemented');
-    }
-
     /**
      * Get all players currently shifted cards
      * @param {Player} player
@@ -965,8 +994,39 @@ class Game extends EventEmitter {
         throw new Error('changeStat: not implemented');
     }
 
+    /**
+     * This function is called by the client every time a player enters a chat message
+     * @param {String} playerId
+     * @param {String} message
+     */
     chat(playerId, message) {
-        throw new Error('chat: not implemented');
+        var player = this.getPlayerById(playerId);
+        var args = message.split(' ');
+
+        if (!player) {
+            return;
+        }
+
+        // if (!this.isSpectator(player)) {
+        //     if (this.chatCommands.executeCommand(player, args[0], args)) {
+        //         this.resolveGameState(true);
+        //         return;
+        //     }
+
+        //     let card = _.find(this.shortCardData, (c) => {
+        //         return c.name.toLowerCase() === message.toLowerCase() || c.id.toLowerCase() === message.toLowerCase();
+        //     });
+
+        //     if (card) {
+        //         this.gameChat.addChatMessage(player, { message: this.gameChat.formatMessage('{0}', [card]) });
+
+        //         return;
+        //     }
+        // }
+
+        if (!this.isSpectator(player)) {
+            this.gameChat.addChatMessage(player, message);
+        }
     }
 
     concede(playerId) {

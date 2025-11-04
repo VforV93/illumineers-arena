@@ -1,6 +1,7 @@
 import type { IUser } from '../../Settings';
 import type { GameMode } from '../../GameMode';
 import type { CardDataGetter } from '../../utils/cardData/CardDataGetter';
+import type { Lobby } from '../../gamenode/Lobby';
 
 export interface GameConfiguration {
     id: string;
@@ -15,4 +16,8 @@ export interface GameConfiguration {
     pushUpdate: () => void;
     buildSafeTimeout: (callback: () => void, delayMs: number, errorMessage: string) => NodeJS.Timeout;
     userTimeoutDisconnect: (userId: string) => void;
+}
+
+export interface GameOptions {
+    router: Lobby;
 }

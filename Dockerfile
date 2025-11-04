@@ -1,14 +1,14 @@
 # Production Dockerfile for Backend (without corporate network certificates)
 FROM caddy:2.7.6-alpine
 
-# Copy ZScaler certificate for SSL verification
-COPY ./zscaler.pem /usr/local/share/ca-certificates/zscaler.crt
+# # Copy ZScaler certificate for SSL verification
+# COPY ./zscaler.pem /usr/local/share/ca-certificates/zscaler.crt
 
-# Update certificate store
-RUN apk add --no-cache ca-certificates && \
-    update-ca-certificates
-ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
-ENV REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+# # Update certificate store
+# RUN apk add --no-cache ca-certificates && \
+#     update-ca-certificates
+# ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+# ENV REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
 
 # Install Node.js, npm, curl (for health checks), and tini
 RUN apk add --no-cache nodejs npm curl tini

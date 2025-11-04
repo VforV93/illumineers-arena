@@ -13,3 +13,4 @@ test/gameSetups/*.json
 .env
 *.zip
 zscaler.pem
+production.secrets

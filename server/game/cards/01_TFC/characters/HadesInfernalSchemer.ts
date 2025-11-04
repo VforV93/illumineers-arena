@@ -1,0 +1,24 @@
+import AbilityHelper from '../../../AbilityHelper';
+import { CharacterCard } from '../../../core/card/CharacterCard';
+import { CardType, RelativePlayer, ZoneName } from '../../../core/Constants';
+
+export default class HadesInfernalSchemer extends CharacterCard {
+    protected override getImplementationId () {
+        return {
+            id: '147_TFC',
+            internalName: 'hades_infernal schemer',
+        };
+    }
+
+    public override setupCardAbilities() {
+        this.addWhenPlayedAbility({
+            title: '[IS THERE A DOWNSIDE TO THIS?] When you play this character, you may put chosen opposing character into their player\'s inkwell facedown.',
+            targetResolver: {
+                cardTypeFilter: CardType.Character,
+                controller: RelativePlayer.Opponent,
+                zoneFilter: ZoneName.Character,
+                immediateEffect: AbilityHelper.immediateEffects.inkCard()
+            }
+        });
+    }
+}

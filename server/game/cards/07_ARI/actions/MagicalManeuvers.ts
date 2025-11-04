@@ -1,0 +1,33 @@
+import AbilityHelper from '../../../AbilityHelper';
+import { ActionCard } from '../../../core/card/ActionCard';
+import { CardType, RelativePlayer, ZoneName } from '../../../core/Constants';
+
+export default class MagicalManeuvers extends ActionCard {
+    protected override getImplementationId () {
+        return {
+            id: '80_ARI',
+            internalName: 'magical maneuvers',
+        };
+    }
+
+    public override setupCardAbilities () {
+        this.setActionAbility({
+            title: 'Return chosen character of yours to your hand. Exert chosen character.',
+            immediateEffect: AbilityHelper.immediateEffects.chooseModalEffects({
+                amountOfChoices: 2,
+                choices: () => ({
+                    ['Return to hand']: AbilityHelper.immediateEffects.selectCard({
+                        controller: RelativePlayer.Self,
+                        cardTypeFilter: CardType.Character,
+                        zoneFilter: ZoneName.Character,
+                        immediateEffect: AbilityHelper.immediateEffects.returnToHand()
+                    }),
+                    ['Exert']: AbilityHelper.immediateEffects.selectCard({
+                        cardTypeFilter: CardType.Character,
+                        immediateEffect: AbilityHelper.immediateEffects.exert(),
+                    })
+                })
+            })
+        });
+    }
+}

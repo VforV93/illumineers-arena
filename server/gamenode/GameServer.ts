@@ -61,7 +61,8 @@ export class GameServer {
 
             cardDataGetter = await LocalFolderCardDataGetter.createAsync(folderRoot);
         } else {
-            throw new Error('Remote card data getter not implemented yet');
+            cardDataGetter = await LocalFolderCardDataGetter.createAsync(folderRoot); // TODO: implement and use the buildRemoveCardDataGetter
+            // throw new Error('Remote card data getter not implemented yet');
             // cardDataGetter = await GameServer.buildRemoteCardDataGetter();
         }
         console.log('SETUP: Card data downloaded.');

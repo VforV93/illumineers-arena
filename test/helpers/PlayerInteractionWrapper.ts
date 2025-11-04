@@ -5,7 +5,7 @@ import { ICardWithDamageProperty } from '../../server/game/core/card/propertyMix
 import { ICardWithFreshInkProperty } from '../../server/game/core/card/propertyMixins/FreshInk';
 import { IItemCard } from '../../server/game/core/card/propertyMixins/ItemProperties';
 import { ILocationCard } from '../../server/game/core/card/propertyMixins/LocationProperties';
-import { DeckZoneDestination, WildcardZoneName, ZoneFilter, ZoneName } from '../../server/game/core/Constants';
+import { DeckZoneDestination, KeywordName, WildcardZoneName, ZoneFilter, ZoneName } from '../../server/game/core/Constants';
 import Game from '../../server/game/core/Game';
 import { Player } from '../../server/game/core/Player';
 import { Deck } from '../../server/utils/deck/Deck';
@@ -280,7 +280,7 @@ export class PlayerInteractionWrapper {
 
             const opponentControlled = options.hasOwnProperty('owner') && options.owner !== this.player.name;
 
-            const card = this.findCardByName(options.card, prevZones, opponentControlled ? 'opponent' : null);
+            const card = this.findCardByName(options.card, prevZones, opponentControlled ? 'opponent' : null) as ICharacterCard;
 
             if ((card as ICharacterCard).defaultZone !== characterZoneName) {
                 throw new TestSetupError(`Attempting to place ${card.internalName} in invalid arena '${characterZoneName}'`);
@@ -288,7 +288,11 @@ export class PlayerInteractionWrapper {
 
             // Move card to play
             this.moveCard(card, characterZoneName);
+            const hasVanish = card.hasSomeKeyword(KeywordName.Vanish);
 
+            if (hasVanish) {
+                card.addVanishAbility();
+            }
 
             // Set exerted state (false by default)
             if (!!options.exerted) {

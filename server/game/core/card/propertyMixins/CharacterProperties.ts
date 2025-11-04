@@ -94,6 +94,7 @@ export interface ICharacterCard extends IInPlayCard, ICardWithPrintedSingerPrope
     isInAnyLocation(): boolean;
     moveToLocation(location: ILocationCard);
     removeFromLocation();
+    addVanishAbility(): TriggeredAbility;
 }
 
 
@@ -853,7 +854,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             // return registeredAbilities;
         }
 
-        protected addVanishAbility(): TriggeredAbility {  // vanishKeyword: Omit<ITriggeredAbilityBaseProps<this>, 'canBeTriggeredBy'>
+        public addVanishAbility(): TriggeredAbility {  // vanishKeyword: Omit<ITriggeredAbilityBaseProps<this>, 'canBeTriggeredBy'>
             const vanishKeyword = this.getKeywords().filter((keyword) => keyword.name === KeywordName.Vanish)
                 .map((keyword) => keyword as VanishKeywordInstance)[0];
 

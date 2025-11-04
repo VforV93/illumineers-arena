@@ -100,7 +100,7 @@ async function main() {
             console.log('');
             console.log('Environment variables:');
             console.log('  MONGODB_URI - MongoDB connection string');
-            console.log('    Default: mongodb://illumineers-user:illumineers-password@localhost:27017/illumineers-global');
+            console.log(`    Default: ${MONGODB_URI}`);
     }
 }
 

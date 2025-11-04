@@ -954,7 +954,10 @@ class Game extends EventEmitter {
     }
 
     onPlayerAction(playerId) {
-        throw new Error('onPlayerAction: not implemented');
+        const player = this.getPlayerById(playerId);
+
+        player.incrementActionId();
+        player.actionTimer.restartIfRunning();
     }
 
 

@@ -394,6 +394,7 @@ export enum EventName {
     OnUseWhenBanished = 'onUseWhenBanished',
 
     OnQuest = 'onQuest',
+    OnInk = 'onInk',
     OnGainLore = 'onGainLore',
     OnCharacterMovesToLocation = 'onCharacterMovesToLocation',
 }
@@ -468,6 +469,7 @@ export enum AbilityRestriction {
     Ready = 'ready',
     Dry = 'dry',
     Quest = 'quest',
+    Ink = 'ink',
     Sing = 'sing',
     GainLore = 'gainLore',
     DoesNotReadyDuringReadyPhase = 'doesNotReadyDuringReadyPhase',

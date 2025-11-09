@@ -14,10 +14,11 @@ export interface IActionTimer {
     get isPaused(): boolean;
     get isRunning(): boolean;
     get timeRemainingStatus(): PlayerTimeRemainingStatus;
+    get timeRemaining(): number | null;
     addSpecificTimeHandler(timeSeconds: number, handler: IActionTimerHandler): void;
     start(overrideTimeLimitSeconds?: number): void;
     restartIfRunning(): void;
     pause(): void;
-    resume(): void;
+    resume(overrideTimeLimitSeconds?: number): void;
     stop(): void;
 }

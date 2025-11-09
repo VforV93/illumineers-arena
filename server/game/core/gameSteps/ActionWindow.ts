@@ -41,7 +41,6 @@ export class ActionWindow extends UiPrompt {
         this.actionNumber = actionNumber;
 
         this.activePlayer = activePlayer ?? this.game.actionPhaseActivePlayer;
-        this.activePlayer.actionTimer.stop();
 
         Contract.assertNotNullLike(this.activePlayer);
     }
@@ -51,8 +50,6 @@ export class ActionWindow extends UiPrompt {
     }
 
     public override onCardClicked(player: Player, card: Card) {
-        this.stopActionTimer();
-
         if (player !== this.activePlayer) {
             return false;
         }
@@ -171,8 +168,6 @@ export class ActionWindow extends UiPrompt {
     }
 
     public override menuCommand(player: Player, choice: string, uuid: string) {
-        this.stopActionTimer();
-
         switch (choice) {
             // case 'manual':
             //     this.game.promptForSelect(this.activePlayer, {

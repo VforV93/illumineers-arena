@@ -78,11 +78,17 @@ export abstract class UiPrompt extends BaseStep {
                 player.setPrompt(this.addButtonDefaultsToPrompt(this.activePrompt(player)));
 
                 if (this.firstContinue) {
-                    this.startActionTimer(player);
+                    // Check if this is an opponent response (player is not the action phase active player)
+                    // If so, give them only 30 seconds instead of the full turn timer
+                    const isOpponentResponse = this.game.actionPhaseActivePlayer != null &&
+                      player !== this.game.actionPhaseActivePlayer;
+                    const timeLimit = isOpponentResponse ? 30 : undefined;
+
+                    player.actionTimer.resume(timeLimit);
                 }
             } else {
                 player.setPrompt(this.waitingPrompt());
-                player.actionTimer.stop();
+                player.actionTimer.pause();
             }
         }
 

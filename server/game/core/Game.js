@@ -638,6 +638,13 @@ class Game extends EventEmitter {
             []
         );
 
+        // Initialize action timers for both players
+        // Start and then pause them so they're ready to be resumed by prompts
+        for (const player of this.getPlayers()) {
+            player.actionTimer.start();
+            player.actionTimer.pause();
+        }
+
         this.resolveGameState(true);
         this.pipeline.initialise([new SetupPhase(this), new SimpleStep(this, () => this.beginRound(), 'beginRound')]);
 
@@ -657,6 +664,7 @@ class Game extends EventEmitter {
             this.actionPhaseActivePlayer = this.initialFirstPlayer;
         }
         this.actionPhaseActivePlayer.passedActionPhase = false;
+
 
         this.createEventAndOpenWindow(EventName.OnBeginRound, null, {}, TriggerHandlingMode.ResolvesTriggers);
         this.queueStep(new ActionPhase(this, () => this.getNextActionNumber() /* , this.snapshotManager */)); // TODO
@@ -906,6 +914,9 @@ class Game extends EventEmitter {
                 // Hide inked cards for the player who just passed their turn
                 this.actionPhaseActivePlayer.inkwellZone.hideInkedThisTurnCards();
                 this.actionPhaseActivePlayer = this.actionPhaseActivePlayer.opponent;
+
+                this.actionPhaseActivePlayer.actionTimer.start();
+                this.actionPhaseActivePlayer.actionTimer.pause();
             }
         );
         // }
@@ -986,7 +997,6 @@ class Game extends EventEmitter {
         const player = this.getPlayerById(playerId);
 
         player.incrementActionId();
-        player.actionTimer.restartIfRunning();
     }
 
 

@@ -137,11 +137,11 @@ export class Player extends GameObject<IPlayerState> {
 
         if (useTimer) {
             this.actionTimer = new StandardActionTimer(
-                60,
+                60 * 5,
                 this,
                 this.game,
                 () => this.game.onActionTimerExpired(this),
-                (promptUuid: string, playerActionId: number) => this.checkPlayerTimeoutConditions(promptUuid, playerActionId)
+                () => this.checkPlayerTimeoutConditions()
             );
             this.actionTimer.addSpecificTimeHandler(20,
                 (updateTimerStatusHandler) => {
@@ -198,10 +198,8 @@ export class Player extends GameObject<IPlayerState> {
         this._lastActionId++;
     }
 
-    private checkPlayerTimeoutConditions(promptUuid: string, playerActionId: number) {
-        return this.game.currentOpenPrompt.uuid === promptUuid &&
-          playerActionId === this._lastActionId &&
-          this.game.winner == null;
+    private checkPlayerTimeoutConditions() {
+        return this.game.winner == null;
     }
 
 
@@ -774,6 +772,7 @@ export class Player extends GameObject<IPlayerState> {
             canUndo: this.game.gameObjectManager.canUndo(this),
             isActionPhaseActivePlayer,
             clock: undefined,
+            timeRemaining: this.actionTimer.timeRemaining,
             timeRemainingStatus: this.actionTimer.timeRemainingStatus,
             numCardsInDeck: this.drawDeck?.length ?? 0,
             lore: this.lore,

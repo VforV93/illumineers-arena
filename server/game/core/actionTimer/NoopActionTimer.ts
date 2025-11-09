@@ -33,11 +33,13 @@ export class NoopActionTimer implements IActionTimer {
         return;
     }
 
-    public resume() {
+    public resume(_overrideTimeLimitSeconds?: number) {
         return;
     }
 
     public stop() {
         return;
     }
+
+    public readonly timeRemaining = null;
 }

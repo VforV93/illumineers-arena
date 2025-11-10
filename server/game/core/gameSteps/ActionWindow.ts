@@ -148,9 +148,6 @@ export class ActionWindow extends UiPrompt {
         const buttons: IButton[] = [
             { text: 'Pass', arg: 'pass', disabled: recklessCardAction },
         ];
-        if (this.activePlayer.numInkableCards > 0) {
-            buttons.push({ text: 'Ink', arg: 'ink' });
-        }
         if (this.game.manualMode) {
             buttons.unshift({ text: 'Manual Action', arg: 'manual', disabled: recklessCardAction });
         }
@@ -191,10 +188,6 @@ export class ActionWindow extends UiPrompt {
                 /* case 'claimInitiative':
                 this.claimInitiative();
                 return true; */
-
-            case 'ink':
-                this.ink();
-                return true;
 
             default:
                 Contract.fail(`Unknown menu command: ${choice}`);
@@ -239,11 +232,6 @@ export class ActionWindow extends UiPrompt {
         // this.pass(false);
     }
 
-    public ink() {
-        this.game.addMessage('{0} inks a card', this.activePlayer);
-        this.game.inkCardPhase();
-        this.complete();
-    }
 
     public override complete() {
         this.game.emitEvent(EventName.OnActionTaken, null, { player: this.activePlayer });

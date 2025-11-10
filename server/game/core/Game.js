@@ -30,7 +30,6 @@ const Helpers = require('./utils/Helpers.js');
 const { ActionWindow } = require('./gameSteps/ActionWindow.js');
 const { RegroupPhase } = require('./gameSteps/phases/RegroupPhase');
 const { PlayZone } = require('./zone/PlayZone.js');
-const { VariableResourcePrompt } = require('./gameSteps/prompts/VariableResourcePrompt.js');
 const { SetPhase } = require('./gameSteps/phases/SetPhase.js');
 const { SelectCardPrompt } = require('./gameSteps/prompts/SelectCardPrompt.js');
 const { CharacterZone } = require('./zone/CharacterZone.js');
@@ -69,12 +68,6 @@ class Game extends EventEmitter {
 
     get allCards() {
         return this.state.allCards.map((x) => this.getCard(x));
-    }
-
-    inkCardPhase() {
-        this.queueSimpleStep(() => {
-            this.queueStep(new VariableResourcePrompt(this, 0, 1));
-        }, 'inkCardPhase');
     }
 
     /** @returns { Player | null } */

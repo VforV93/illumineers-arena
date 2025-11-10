@@ -1,14 +1,16 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import type { Card } from '../core/card/Card';
 import { EventName, ZoneName, RelativePlayer, WildcardCardType, GameStateChangeRequired } from '../core/Constants';
+import type { GameEvent } from '../core/event/GameEvent';
 import { type ICardTargetSystemProperties, CardTargetSystem } from '../core/gameSystem/CardTargetSystem';
 import * as Contract from '../core/utils/Contract';
-import type { GameEvent } from '../core/event/GameEvent';
 import { ReadySystem } from './ReadySystem';
 
 export interface IInkCardProperties extends ICardTargetSystemProperties {
     targetPlayer?: RelativePlayer;
     readyResource?: boolean;
+    reduceInkableCards?: boolean;
+    isVisible?: boolean;
 }
 
 export class InkCardSystem<TContext extends AbilityContext = AbilityContext> extends CardTargetSystem<TContext, IInkCardProperties> {
@@ -18,7 +20,9 @@ export class InkCardSystem<TContext extends AbilityContext = AbilityContext> ext
 
     protected override defaultProperties: IInkCardProperties = {
         targetPlayer: RelativePlayer.Self,
-        readyResource: false
+        readyResource: false,
+        reduceInkableCards: false,
+        isVisible: false
     };
 
     public eventHandler(event: any): void {
@@ -29,6 +33,10 @@ export class InkCardSystem<TContext extends AbilityContext = AbilityContext> ext
         Contract.assertTrue(card.isPlayable());
 
         card.moveTo(ZoneName.Inkwell);
+        card.inkedThisTurnVisible = event.isVisible;
+        if (event.reduceInkableCards) {
+            event.player.numInkableCards--;
+        }
     }
 
     public override updateEvent(event: GameEvent, target: any, context: TContext, additionalProperties?: Partial<IInkCardProperties>): void {
@@ -67,6 +75,8 @@ export class InkCardSystem<TContext extends AbilityContext = AbilityContext> ext
 
     public override addPropertiesToEvent(event: any, card: Card, context: TContext, additionalProperties?: Partial<IInkCardProperties>): void {
         const properties = this.generatePropertiesFromContext(context, additionalProperties);
+        event.reduceInkableCards = !!properties.reduceInkableCards;
+        event.isVisible = !!properties.isVisible;
         super.addPropertiesToEvent(event, card, context, additionalProperties);
     }
 

@@ -14,6 +14,7 @@ import type { IAbilityPropsWithSystems, IConstantAbilityProps, IOngoingEffectGen
 import type { AbilityContext } from '../../ability/AbilityContext';
 import type { IIncreaseOrDecreaseCostAdjusterProperties } from '../../cost/CostAdjuster';
 import type { ICardWithCostProperty } from '../propertyMixins/Cost';
+import { InkAction } from '../../../actions/InkAction';
 
 
 export type IPlayCardActionOverrides = Omit<IPlayCardActionPropertiesBase, 'playType'>;
@@ -82,7 +83,8 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
 
     public override getActions(): PlayerOrCardAbility[] {
         return super.getActions()
-            .concat(this.getPlayCardActions());
+            .concat(this.getPlayCardActions())
+            .concat(new InkAction(this.game, this, {}));
     }
 
     /**

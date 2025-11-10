@@ -16,9 +16,10 @@ enum LorcanaSet {
     ARI = 'ari',
     JAF = 'jaf',
     FAB = 'fab',
+    WHI = 'whi',
 }
 
-const legalSets = [LorcanaSet.TFC, LorcanaSet.SSK, LorcanaSet.AZS, LorcanaSet.ARI, LorcanaSet.JAF, LorcanaSet.FAB];
+const legalSets = [LorcanaSet.TFC, LorcanaSet.SSK, LorcanaSet.AZS, LorcanaSet.ARI, LorcanaSet.JAF, LorcanaSet.FAB, LorcanaSet.WHI];
 
 const bannedCards = new Map([]);
 

@@ -86,6 +86,8 @@ export const isNumericType: Record<KeywordName, boolean> = {
     [KeywordName.Support]: false,
     [KeywordName.Vanish]: false,
     [KeywordName.Ward]: false,
+    [KeywordName.Alert]: false,
+    [KeywordName.Boost]: true,
     [KeywordName.SingTogether]: true,
 };
 
@@ -101,6 +103,8 @@ export const hasWhileInPlayAbility: Record<KeywordName, boolean> = {
     [KeywordName.Support]: false,
     [KeywordName.Vanish]: false,
     [KeywordName.Ward]: false,
+    [KeywordName.Alert]: false,
+    [KeywordName.Boost]: false,
     [KeywordName.SingTogether]: false,
     // [KeywordName.Hidden]: true, I leave this as an example in SWU, Hidden units can't be attacked the turn they are played.
     // There are no abilities that require to be refreshed during the game.
@@ -143,7 +147,7 @@ function isKeywordEnabled(keyword: KeywordName, cardText: string, cardName: stri
  * @returns null if the keyword is not enabled, or the numeric value if enabled
  */
 function parseNumericKeywordValueIfEnabled(keyword: KeywordName, cardText: string, cardName: string): number | null {
-    Contract.assertTrue([KeywordName.Challenger, KeywordName.Resist, KeywordName.Singer, KeywordName.Support, KeywordName.SingTogether].includes(keyword));
+    Contract.assertTrue([KeywordName.Challenger, KeywordName.Resist, KeywordName.Singer, KeywordName.Support, KeywordName.SingTogether, KeywordName.Boost].includes(keyword));
 
     const regex = getRegexForKeyword(keyword);
     const matchIter = cardText.matchAll(regex);
@@ -237,12 +241,16 @@ function getRegexForKeyword(keyword: KeywordName, shiftType?: KeywordShiftType) 
             }
         case KeywordName.Singer:
             return /(?:^|\s)Singer\s+(\d+) (?=\s*\()/g;
+        case KeywordName.Boost:
+            return /(?:^|\s)Boost\s+(\d+) (?=\s*\()/g;
         case KeywordName.Support:
             return /(?:^|\s)Support(?=\s*\()/g;
         case KeywordName.Vanish:
             return /(?:^|\s)Vanish(?=\s*\()/g;
         case KeywordName.Ward:
             return /(?:^|\s)Ward(?=\s*\()/g;
+        case KeywordName.Alert:
+            return /(?:^|\s)Alert(?=\s*\()/g;
         case KeywordName.SingTogether:
             return /(?:^|\s)Sing Together\s+(\d+) (?=\s*\()/g;
         default:

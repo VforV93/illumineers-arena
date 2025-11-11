@@ -1,0 +1,30 @@
+{
+  "name": "Lexington",
+  "subtitle": "Small in Stature",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Alert"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Gargoyle"
+  ],
+  "rules_text": "Alert (This character can challenge as if they had Evasive.) STONE BY DAY If you have 3 or more cards in your hand, this character can't ready.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "183"
+  },
+  "rarity": "uncommon",
+  "id": "183_WHI",
+  "internal_name": "lexington_small in stature"
+}

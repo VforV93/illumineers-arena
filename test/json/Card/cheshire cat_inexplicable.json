@@ -1,0 +1,29 @@
+{
+  "name": "Cheshire Cat",
+  "subtitle": "Inexplicable",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Boost"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Whisper"
+  ],
+  "rules_text": "Boost 2 (Once during your turn, you may pay 2 to put the top card of your deck facedown under this character.) IT'S LOADS OF FUN Whenever you put a card under this character, you may move up to 2 damage counters from chosen character to chosen opposing character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "60"
+  },
+  "rarity": "super",
+  "id": "60_WHI",
+  "internal_name": "cheshire cat_inexplicable"
+}

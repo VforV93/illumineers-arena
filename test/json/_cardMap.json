@@ -5184,5 +5184,29 @@
     ],
     "ink_cost": 3,
     "type": "song"
+  },
+  {
+    "id": "60_WHI",
+    "internal_name": "cheshire cat_inexplicable",
+    "name": "Cheshire Cat",
+    "subtitle": "Inexplicable",
+    "set": "WHI",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "183_WHI",
+    "internal_name": "lexington_small in stature",
+    "name": "Lexington",
+    "subtitle": "Small in Stature",
+    "set": "WHI",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3,
+    "type": "character"
   }
 ]

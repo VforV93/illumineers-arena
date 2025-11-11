@@ -7,12 +7,13 @@ export enum ZoneName {
     Character = 'character',
     Item = 'item',
     Location = 'location',
-    Shift = 'shift',
     Deck = 'deck',
     Hand = 'hand',
     Inkwell = 'inkwell',
     Discard = 'discard',
     OutsideTheGame = 'outsideTheGame',
+    Shift = 'shift',
+    Under = 'under',
 }
 
 export enum WildcardZoneName {
@@ -401,6 +402,7 @@ export enum EventName {
 
     OnQuest = 'onQuest',
     OnInk = 'onInk',
+    OnPutCardUnder = 'onPutCardUnder',
     OnGainLore = 'onGainLore',
     OnCharacterMovesToLocation = 'onCharacterMovesToLocation',
 }

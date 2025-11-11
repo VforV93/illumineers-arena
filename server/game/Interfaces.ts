@@ -26,6 +26,7 @@ import type { ItemZone } from './core/zone/ItemZone';
 import type { LocationZone } from './core/zone/LocationZone';
 import type { OutsideTheGameZone } from './core/zone/OutsideTheGameZone';
 import type { ICharacterCard } from './core/card/propertyMixins/CharacterProperties';
+import type { UnderZone } from './core/zone/Under';
 
 // ********************************************** EXPORTED TYPES **********************************************
 
@@ -376,6 +377,7 @@ export type Zone =
   | LocationZone
   | ItemZone
   | ShiftZone
+  | UnderZone
   | OutsideTheGameZone;
 
 export interface IStateListenerProperties<TState> {

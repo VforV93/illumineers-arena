@@ -61,6 +61,7 @@ export class CharacterCardInternal extends CharacterCardParent implements IChara
                 this.setExertEnabled(true);
                 this.setFreshInkEnabled(true);
                 this.setShiftZoneEnabled(true);
+                this.setUnderZoneEnabled(true);
                 // TODO: this.setParentLocationId(true); ???
                 // this.setUpgradesEnabled(true);
                 // this.setCaptureZoneEnabled(true);
@@ -73,6 +74,7 @@ export class CharacterCardInternal extends CharacterCardParent implements IChara
                 this.setFreshInkEnabled(false);
                 this.setShiftZoneEnabled(false);
                 this.state.parentLocation = null;
+                this.setUnderZoneEnabled(false);
                 // this.setUpgradesEnabled(false);
                 // this.setCaptureZoneEnabled(false);
                 break;
@@ -84,6 +86,7 @@ export class CharacterCardInternal extends CharacterCardParent implements IChara
                 this.setFreshInkEnabled(false);
                 this.setShiftZoneEnabled(false);
                 this.state.parentLocation = null;
+                this.setUnderZoneEnabled(false);
                 // this.setUpgradesEnabled(false);
                 // this.setCaptureZoneEnabled(false);
                 break;

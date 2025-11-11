@@ -44,6 +44,7 @@ export interface IInPlayCard extends IPlayableCardNoCost, ICardWithCostProperty,
     get mostRecentInPlayId(): number;
     get parentCard(): ICharacterCard;
     get pendingDefeat(): boolean;
+    hasCardUnder(): boolean;
     isInPlay(): boolean;
     registerPendingUniqueDefeat();
     checkUnique();
@@ -171,6 +172,10 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
 
     protected updateStateOnShift() {
         return;
+    }
+
+    public hasCardUnder() {
+        return false;
     }
 
 

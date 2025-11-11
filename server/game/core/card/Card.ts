@@ -36,6 +36,7 @@ import type { ICardWithFreshInkProperty } from './propertyMixins/FreshInk';
 import type { ILocationCard } from './propertyMixins/LocationProperties';
 import type { IItemCard } from './propertyMixins/ItemProperties';
 import type { ICardWithPrintedSingerProperty } from './propertyMixins/PrintedSingerValue';
+import type { ICardWithUnderZoneProperty } from './propertyMixins/UnderZone';
 
 // required for mixins to be based on this class
 export type CardConstructor<T extends ICardState = ICardState> = new (...args: any[]) => Card<T>;
@@ -686,6 +687,17 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         this.postMoveSteps(prevZone, initializeCardState);
     }
 
+    public addCardUnder(card: ICardWithUnderZoneProperty, initializeCardState: InitializeCardStateOption = InitializeCardStateOption.Initialize) {
+        const prevZone = this.zoneName;
+        Contract.assertTrue(prevZone === ZoneName.Deck);
+        this.removeFromCurrentZone();
+
+        this.zone = card.underZone;
+        card.putCardUnder(this);
+
+        this.postMoveSteps(prevZone, initializeCardState);
+    }
+
     protected removeFromCurrentZone() {
         // if (this.zone.name === ZoneName.Base) {
         //     if (this.isLeader()) {
@@ -911,6 +923,13 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
                 this.state.hiddenForController = false;
                 this.state.inkedThisTurnVisible = false;
                 break;
+
+            case ZoneName.Under:
+                this.state.facedown = true;
+                this.state.hiddenForController = true;
+                this.state.inkedThisTurnVisible = false;
+                break;
+
             case ZoneName.Discard:
             case ZoneName.OutsideTheGame:
                 this.state.facedown = false;

@@ -36,6 +36,10 @@ import { BodyguardAbility } from '../../../abilities/keyword/BodyguardAbility';
 import { WithPrintedSingerValue, type ICardWithPrintedSingerProperty } from './PrintedSingerValue';
 import { VanishAbility } from '../../../abilities/keyword/VanishAbility';
 import type { VanishKeywordInstance } from '../../ability/KeywordInstance';
+import { BoostAbility } from '../../../abilities/keyword/BoostAbility';
+import type { EffectAbility } from '../../ability/EffectAbility';
+import type { ICardWithUnderZoneProperty } from './UnderZone';
+import { WithUnderZone } from './UnderZone';
 
 
 export const CharacterPropertiesCard = WithCharacterProperties(InPlayCard);
@@ -49,7 +53,7 @@ export interface ICharacterPropertiesCardState extends IInPlayCardState {
     // upgrades: GameObjectRef<IUpgradeCard>[] | null;
 }
 
-export interface ICharacterCard extends IInPlayCard, ICardWithPrintedSingerProperty, ICardWithDamageProperty, ICardWithPrintedStrengthProperty, ICardWithPrintedQuestValueProperty, ICardWithFreshInkProperty {
+export interface ICharacterCard extends IInPlayCard, ICardWithPrintedSingerProperty, ICardWithDamageProperty, ICardWithPrintedStrengthProperty, ICardWithPrintedQuestValueProperty, ICardWithFreshInkProperty, ICardWithUnderZoneProperty {
     get defaultZone(): Play;
     get capturedUnits(): ICharacterCard[];
     // get captureZone(): any;  // TODO: remove this later!!!
@@ -108,7 +112,7 @@ export interface ICharacterCard extends IInPlayCard, ICardWithPrintedSingerPrope
  */
 export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor<TState>, TState extends IInPlayCardState>(BaseClass: TBaseClass) {
     // create a "base" class that has the damage, hp, and power properties from other mixins
-    const StatsAndDamageClass = WithPrintedSingerValue(WithFreshInk(WithDamage(WithPrintedStrength(WithPrintedQuestValue(BaseClass)))));
+    const StatsAndDamageClass = WithPrintedSingerValue(WithUnderZone(WithFreshInk(WithDamage(WithPrintedStrength(WithPrintedQuestValue(BaseClass))))));
 
     return class AsCharacter extends (StatsAndDamageClass as typeof StatsAndDamageClass & InPlayCardConstructor<TState & ICharacterPropertiesCardState>) implements ICharacterCard {
         public static registerRulesListeners(game: Game) {
@@ -148,6 +152,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
         // ************************************* FIELDS AND PROPERTIES *************************************
         protected pilotingActionAbilities: ActionAbility[];
+        protected boostActionAbility: EffectAbility;
         protected pilotingConstantAbilities: IConstantAbility[];
         protected pilotingTriggeredAbilities: TriggeredAbility[];
 
@@ -285,6 +290,10 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             return this.state.shiftZone != null;
         }
 
+        public hasBoosted(): boolean {
+            return this.state.underZone != null && this.underZone.getCards().length > 0;
+        }
+
         // ****************************************** CONSTRUCTOR ******************************************
         // see Card constructor for list of expected args
         public constructor(...args: any[]) {
@@ -312,6 +321,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
         protected override initializeStateForAbilitySetup() {
             super.initializeStateForAbilitySetup();
+            this.boostActionAbility = null;
             this.pilotingActionAbilities = [];
             this.pilotingConstantAbilities = [];
             this.pilotingTriggeredAbilities = [];
@@ -430,6 +440,13 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                 }
             }
 
+            // TODO: check the rules and understand what would happen if a boosted card is moved to a non-play zone
+            if (!EnumHelpers.isPlay(targetZoneName as any) && this.state.underZone != null) {
+                for (const cardUnder of this.underZone.cards) {
+                    cardUnder.moveTo(targetZoneName, initializeCardState);
+                }
+            }
+
             super.moveTo(targetZoneName, initializeCardState, index);
 
             if (this.zoneName === preMoveZone && EnumHelpers.isPlay(this.zoneName)) {
@@ -450,6 +467,9 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             };
             actions.push(new MoveToLocationAction(this.game, this, { title: 'MoveToLocationTitle', targetCondition: _targetCondition, originalReadyInksCount: this.game.actionPhaseActivePlayer.readyInksCount }));
 
+            if (this.boostActionAbility) {
+                actions.push(this.boostActionAbility);
+            }
 
             // TODO: change this!!! Reckless is different in lorcana
             // If this unit must attack and an attack action is available, return just that action.
@@ -464,6 +484,12 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         protected addOnAttackAbility(properties: Omit<ITriggeredAbilityProps<this>, 'when' | 'aggregateWhen'>): void {
             const when: WhenTypeOrStandard = { [StandardTriggeredAbilityType.OnAttack]: true };
             this.addTriggeredAbility({ ...properties, when });
+        }
+
+        protected addBoostAbility(): EffectAbility {
+            const boostAbility = new BoostAbility(this.game, this, { title: 'Boost' });
+            this.boostActionAbility = boostAbility;
+            return boostAbility;
         }
 
         protected addBountyAbility(properties: Omit<ITriggeredAbilityBaseProps<this>, 'canBeTriggeredBy'>): void {
@@ -727,8 +753,9 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         public checkRegisterWhenPlayedKeywordAbilities(event: GameEvent) {
             const hasBodyguard = this.hasSomeKeyword(KeywordName.Bodyguard);
             const hasVanish = this.hasSomeKeyword(KeywordName.Vanish);
+            const hasBoost = this.hasSomeKeyword(KeywordName.Boost);
 
-            if (!hasBodyguard && !hasVanish) {
+            if (!hasBodyguard && !hasVanish && !hasBoost) {
                 return;
             }
 
@@ -748,6 +775,10 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
             if (hasVanish) {
                 this.addVanishAbility();
+            }
+
+            if (hasBoost) {
+                this.addBoostAbility();
             }
 
             event.addCleanupHandler(() => this.unregisterWhenPlayedKeywords());
@@ -1117,7 +1148,6 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             // this.state.shiftedCharacterCard = undefined;
         }
 
-
         /**
          * Add the passed Character card to this card's shiftingCharacterCard. The Shifting and Shifter must be in the same Zone(PlayZone).
          * @param {ICharacterCard} character The shifting character card.
@@ -1173,6 +1203,11 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                 (character as CharacterCard).parentCard = this;
             }
 
+            for (const cardUnder of shiftedCharacterCard.underZone?.cards ?? []) {
+                cardUnder.zone.removeCard(cardUnder);
+                this.putCardUnder(cardUnder);
+            }
+
             (shiftedCharacterCard as CharacterCard).updateStateOnShift();
 
             if (this.attachCondition) {
@@ -1207,6 +1242,11 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             // this.setUpgradesEnabled(false);
             // this.setCaptureZoneEnabled(false);
             this.setShiftZoneEnabled(false);
+            this.setUnderZoneEnabled(false);
+        }
+
+        public override hasCardUnder(): boolean {
+            return super.hasCardUnder() || this.shiftZone?.getCards().length > 0;
         }
 
         public getMaxCharacterAttackLimit(): number {
@@ -1239,6 +1279,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                     // sentinel: hasSentinel,
                     // hidden: isHidden,
                     shiftedCharacterIds: this.shiftedCharacterCards?.map((card) => card.uuid) || undefined,
+                    underCardIds: this.underZone?.getCards().map((card) => card.uuid) || undefined,
                     parentLocationId: this.parentLocation?.uuid,
                     isAttacker: this.isInPlay() && this.isCharacter() && (this.isAttacking() || this.controller.getAttackerHighlightingState(this)),
                     isDefender: this.isInPlay() && this.isCharacter() && this.isDefending(),

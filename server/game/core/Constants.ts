@@ -261,6 +261,8 @@ export enum KeywordName {
     Support = 'support',
     Vanish = 'vanish',
     Ward = 'ward',
+    Alert = 'alert',
+    Boost = 'boost',
 
     // Song keywords
     SingTogether = 'sing together',
@@ -278,13 +280,16 @@ export enum Subtype {
     Ally = 'ally',
     Broom = 'broom',
     Captain = 'captain',
+    Colossus = 'colossus',
     Deity = 'deity',
     Detective = 'detective',
     Dragon = 'dragon',
     Dreamborn = 'dreamborn',
     Fairy = 'fairy',
     Floodborn = 'floodborn',
+    Gargoyle = 'gargoyle',
     Hero = 'hero',
+    Hunny = 'hunny',
     Hyena = 'hyena',
     Illusion = 'illusion',
     Inventor = 'inventor',
@@ -308,6 +313,7 @@ export enum Subtype {
     Tigger = 'tigger',
     Titian = 'titan',
     Villain = 'villain',
+    Whisper = 'whisper',
 
     Song = 'song'  // Song cards are type `Action`, subtype `Song`
 }

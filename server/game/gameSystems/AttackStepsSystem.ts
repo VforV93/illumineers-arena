@@ -149,14 +149,14 @@ export class AttackStepsSystem<TContext extends AbilityContext = AbilityContext>
         }
 
         const attackerZone = properties.attacker.zoneName; // properties.attacker.zoneName === ZoneName.GroundArena ? ZoneName.GroundArena : ZoneName.SpaceArena;
-        const attackerEvasive = properties.attacker.hasSomeKeyword(KeywordName.Evasive);
+        const attackerEvasiveOrAlert = properties.attacker.hasSomeKeyword(KeywordName.Evasive) || properties.attacker.hasSomeKeyword(KeywordName.Alert);
         const targetEvasive = targetCard.hasSomeKeyword(KeywordName.Evasive);
         const targetIsCharacter = targetCard.isCharacter();
         const canAttackReadyCharacters = properties.attacker.hasOngoingEffect(EffectName.CanAttackReadyCharacters) || (targetCard.isCharacter() && this.attackerGainsEffect(targetCard, context, EffectName.CanAttackReadyCharacters, additionalProperties));
         const targetExertedCharacter = targetIsCharacter && targetCard.exerted;
         const targetControllerHasBodyguard = targetCard.controller.hasSomePlayCharacter({ keyword: KeywordName.Bodyguard,
             condition: (card) => card.isCharacter() && !card.hasRestriction(AbilityRestriction.BeAttacked, context) && card.hasSomeKeyword(KeywordName.Bodyguard) &&
-              (attackerEvasive || attackerEvasive === card.hasSomeKeyword(KeywordName.Evasive)) && (card.exerted || canAttackReadyCharacters) });
+              (attackerEvasiveOrAlert || attackerEvasiveOrAlert === card.hasSomeKeyword(KeywordName.Evasive)) && (card.exerted || canAttackReadyCharacters) });
         const targetBodyguard = targetCard.hasSomeKeyword(KeywordName.Bodyguard);
 
         // const canTargetGround = attackerZone === ZoneName.GroundArena || context.source.hasOngoingEffect(EffectName.CanAttackGroundArenaFromSpaceArena) || this.attackerGainsEffect(targetCard, context, EffectName.CanAttackGroundArenaFromSpaceArena, additionalProperties);
@@ -172,7 +172,7 @@ export class AttackStepsSystem<TContext extends AbilityContext = AbilityContext>
             return false;
         }
 
-        if (targetEvasive && targetEvasive !== attackerEvasive && !targetCard.isLocation()) {
+        if (targetEvasive && targetEvasive !== attackerEvasiveOrAlert && !targetCard.isLocation()) {
             return false;
         }
 

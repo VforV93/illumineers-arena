@@ -20,7 +20,7 @@ export class RegroupPhase extends Phase {
         const cardsToReady: ICardWithExertProperty[] = [];
 
         const player = this.game.actionPhaseActivePlayer;
-        cardsToReady.push(...player.getPlayCards({ condition: (card) => !card.hasRestriction(AbilityRestriction.DoesNotReadyDuringRegroup) }));  // TODO: rename this to ...DuringReadyPhase
+        cardsToReady.push(...player.getPlayCards({ condition: (card) => !(card.hasRestriction(AbilityRestriction.DoesNotReadyDuringRegroup) || card.hasRestriction(AbilityRestriction.Ready)) }));  // TODO: rename this to ...DuringReadyPhase
         cardsToReady.push(...player.inkwell);
 
         // create a single event for the ready cards step as well as individual events for readying each card

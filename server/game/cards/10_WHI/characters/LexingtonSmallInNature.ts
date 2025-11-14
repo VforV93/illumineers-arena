@@ -1,0 +1,23 @@
+import AbilityHelper from '../../../AbilityHelper';
+import { CharacterCard } from '../../../core/card/CharacterCard';
+import { AbilityRestriction } from '../../../core/Constants';
+
+
+export default class LexingtonSmallInNature extends CharacterCard {
+    protected override getImplementationId () {
+        return {
+            id: '183_WHI',
+            internalName: 'lexington_small in stature',
+        };
+    }
+
+    public override setupCardAbilities() {
+        this.addConstantAbility({
+            title: '[STONE BY DAY] If you have 3 or more cards in your hand, this character can\'t ready.',
+            matchTarget: (card, context) => card === context.source && card.owner.hand.length >= 3,
+            ongoingEffect: AbilityHelper.ongoingEffects.cardCannot({
+                cannot: AbilityRestriction.DoesNotReadyDuringRegroup
+            })
+        });
+    }
+}

@@ -224,6 +224,7 @@ export interface IAbilityPropsWithSystems<TContext extends AbilityContext> exten
 
 export interface ILastPlayedCard {
     setId: ISetId;
+    cardType: CardType;
     id: string;  // player_id-lastActionId
     playType: PlayType;
 }

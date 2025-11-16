@@ -30,8 +30,6 @@ export class VanishAbility extends TriggeredAbility {
                     event.source.isAction() &&
                     event.source.owner === context.source.owner.opponent &&
                     event.targetingPlayer === context.source.owner.opponent &&
-                    // Only trigger when targeting was done through player selection system (not programmatically)
-                    event.context.ability?.targetResolvers?.length > 0 &&
                     event.card === context.source
             },
             immediateEffect: AbilityHelper.immediateEffects.defeat()

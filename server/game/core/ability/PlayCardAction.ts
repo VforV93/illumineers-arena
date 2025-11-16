@@ -277,9 +277,14 @@ export abstract class PlayCardAction extends PlayerAction {
     }
 
     private logPlayCardEvent(context: any): void {
-        if (context.playType === PlayType.PlayFromHand) {
-            context.game.clientUIProperties.lastPlayedCard = context.source.cardData.setId;
+        if (!!context.playType) {
+            context.game.clientUIProperties.lastPlayedCard = {
+                setId: context.source.cardData.set_id,
+                id: `${context.player.id}-${context.player.lastActionId}`,
+                playType: context.playType
+            };
         }
+        console.log('clientUIProperties', context.game.clientUIProperties);
     }
 
     public isShiftPlayAction(properties: IPlayCardActionProperties): properties is IShiftPlayActionProperties {

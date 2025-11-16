@@ -282,7 +282,8 @@ export abstract class PlayCardAction extends PlayerAction {
                 setId: context.source.cardData.set_id,
                 cardType: context.source.type,
                 id: `${context.player.id}-${context.player.lastActionId}`,
-                playType: context.playType
+                playType: context.playType,
+                inkColors: context.source.inkColors,
             };
         }
         console.log('clientUIProperties', context.game.clientUIProperties);

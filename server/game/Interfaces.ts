@@ -1,6 +1,6 @@
 import type { AbilityContext } from './core/ability/AbilityContext';
 import type { Card } from './core/card/Card';
-import type { AbilityType, CardType, PhaseName, RelativePlayer, RelativePlayerFilter, StandardTriggeredAbilityType } from './core/Constants';
+import type { AbilityType, CardType, InkColor, PhaseName, PlayType, RelativePlayer, RelativePlayerFilter, StandardTriggeredAbilityType } from './core/Constants';
 import { type CardTypeFilter, type EventName } from './core/Constants';
 import type { Duration, KeywordName, ZoneFilter } from './core/Constants';
 import type Game from './core/Game';
@@ -222,9 +222,16 @@ export interface IAbilityPropsWithSystems<TContext extends AbilityContext> exten
 
 }
 
+export interface ILastPlayedCard {
+    setId: ISetId;
+    cardType: CardType;
+    id: string;  // player_id-lastActionId
+    playType: PlayType;
+    inkColors: InkColor[];
+}
 
 export interface IClientUIProperties {
-    lastPlayedCard?: ISetId;
+    lastPlayedCard?: ILastPlayedCard;
 }
 
 export interface ISetId {

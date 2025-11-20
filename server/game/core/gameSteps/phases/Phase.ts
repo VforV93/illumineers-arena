@@ -36,7 +36,7 @@ export abstract class Phase extends BaseStepWithPipeline {
         this.game.createEventAndOpenWindow(EventName.OnPhaseStarted, null, { phase: this.name }, TriggerHandlingMode.ResolvesTriggers, () => {
             this.game.currentPhase = this.name;
             if (this.name !== PhaseName.Setup) {
-                this.game.addAlert(AlertType.Notification, 'Turn: {0} - {1} Phase', this.game.roundNumber, Helpers.upperCaseFirstLetter(this.name));
+                this.game.addAlert(AlertType.Notification, '{0} - Turn: {1} - {2} Phase', this.game.actionPhaseActivePlayer.name, this.game.roundNumber, Helpers.upperCaseFirstLetter(this.name));
             }
             this.game.gameObjectManager.clearSnapshots();
         });

@@ -110,7 +110,7 @@ export class Player extends GameObject<IPlayerState> {
 
     private costAdjusters: any[];
     private abilityMaxByIdentifier: Record<string, any>;
-    public promptedActionWindows: { setup?: boolean; action: boolean; regroup: boolean };
+    public promptedActionWindows: { setup?: boolean; action: boolean; ready: boolean };
 
     public optionSettings: Partial<{ autoSingleTarget: boolean }>;
     private resetTimerAtEndOfRound: boolean;
@@ -178,7 +178,7 @@ export class Player extends GameObject<IPlayerState> {
         this.promptedActionWindows = user.promptedActionWindows || {
             // these flags represent phase settings
             action: true,
-            regroup: true
+            ready: true
         };
         this.optionSettings = user.settings.optionSettings;
         this.resetTimerAtEndOfRound = false;

@@ -222,6 +222,10 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return this._title;
     }
 
+    public get titleAndSubtitle(): string {
+        return this.title + (this.subtitle ? ' ' + this.subtitle : '');
+    }
+
     public get unique(): boolean {
         return this._unique;
     }

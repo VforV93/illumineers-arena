@@ -158,7 +158,7 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
                     } else {
                         this.game.addMessage('{0}\'s {1} is banished due to having no remaining Willpower', this.controller, this);
                     }
-                }, `Log defeat message for ${this.internalName}`);
+                }, `Log banish message for ${this.internalName}`);
 
                 // mark that this location has a banish pending so that other effects targeting it will not resolve
                 this.state.pendingDefeat = true;

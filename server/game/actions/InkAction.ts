@@ -55,10 +55,7 @@ export class InkAction extends PlayerAction {
         return new GameEvent(EventName.OnInk, context, {
             player: context.player,
             card: context.source,
-            originalZone: context.source.zoneName,
-            handler: () => {
-                console.log('onInk event handler');
-            }
+            originalZone: context.source.zoneName
         });
     }
 

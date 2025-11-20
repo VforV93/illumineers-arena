@@ -37,6 +37,7 @@ export class InkCardSystem<TContext extends AbilityContext = AbilityContext> ext
         if (event.reduceInkableCards) {
             event.player.numInkableCards--;
         }
+        event.context.game.addMessage('{0} has inked a card', event.player);
     }
 
     public override updateEvent(event: GameEvent, target: any, context: TContext, additionalProperties?: Partial<IInkCardProperties>): void {

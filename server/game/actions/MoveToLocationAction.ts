@@ -21,6 +21,7 @@ export class MoveToLocationAction extends PlayerAction {
             immediateEffect: moveToLocation(moveToLocationProperties),
             controller: RelativePlayer.Self,
             activePromptTitle: 'Choose a location to move to',
+            waitingPromptTitle: `Waiting for opponent to move ${card.titleAndSubtitle} to location`,
             cannotTargetFirst: false,
         });
     }

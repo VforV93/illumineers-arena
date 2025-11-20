@@ -28,6 +28,7 @@ export class GainLoreSystem<TContext extends AbilityContext = AbilityContext, TP
         const players = Helpers.asArray(event.player);
         for (const player of players) {
             player.addLore(eventLoreAmount);
+            event.context.game.addMessage('{0} gains {1} lore', player, eventLoreAmount);
         }
     }
 

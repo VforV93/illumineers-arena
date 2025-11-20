@@ -108,7 +108,7 @@ export class DiscardCardsFromHandSystem<TContext extends AbilityContext = Abilit
             });
 
             context.game.promptForSelect(choosingPlayer, {
-                activePromptTitle: `Choose ${amount === 1 ? 'a card' : amount + ' cards'} to discard for ${context.source.title}'s effect`,
+                activePromptTitle: `Choose ${amount === 1 ? 'a card' : amount + ' cards'} to discard for ${context.source.titleAndSubtitle}'s effect`,
                 source: context.source,
                 selector,
                 context,

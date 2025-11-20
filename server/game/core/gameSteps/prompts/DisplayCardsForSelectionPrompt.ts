@@ -3,7 +3,7 @@ import type Game from '../../Game';
 import type { Player } from '../../Player';
 import * as Contract from '../../utils/Contract';
 import type { IButton, IDisplayCard, ISelectableCard } from '../PromptInterfaces';
-import { DisplayCardSelectionState, type IDisplayCardsSelectProperties } from '../PromptInterfaces';
+import { DisplayCardSelectionState, SelectCardMode, type IDisplayCardsSelectProperties } from '../PromptInterfaces';
 import { DisplayCardPrompt } from './DisplayCardPrompt';
 
 export class DisplayCardsForSelectionPrompt extends DisplayCardPrompt<IDisplayCardsSelectProperties> {
@@ -63,6 +63,7 @@ export class DisplayCardsForSelectionPrompt extends DisplayCardPrompt<IDisplayCa
     public override activePromptDisplayCardInternal() {
         return {
             buttons: this.doneButton ? [this.doneButton] : [],
+            selectCardMode: this.maxCards > 1 ? SelectCardMode.Multiple : SelectCardMode.Single,
         };
     }
 

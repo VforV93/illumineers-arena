@@ -42,7 +42,8 @@ export class OptionalSystem<TContext extends AbilityContext = AbilityContext> ex
     public override queueGenerateEventGameSteps(events: GameEvent[], context: TContext, additionalProperties: Partial<IOptionalSystemProperties<TContext>> = {}): void {
         const properties = this.generatePropertiesFromContext(context, additionalProperties);
 
-        context.game.promptWithHandlerMenu(properties.playerChoosingOptional === RelativePlayer.Opponent ? context.player.opponent : context.player, {
+        const player = properties.playerChoosingOptional === RelativePlayer.Opponent ? context.player.opponent : context.player;
+        context.game.promptWithHandlerMenu(player, {
             activePromptTitle: `Trigger the ability '${properties.title}' or pass`,
             waitingPromptTitle: `Waiting for opponent to resolve \`${properties.title}\` optional ability`,
             promptType: PromptType.Bag,
@@ -50,7 +51,7 @@ export class OptionalSystem<TContext extends AbilityContext = AbilityContext> ex
             handlers: [
                 () => {
                     context.game.queueSimpleStep(() => {
-                        const messageArgs = [context.player, ' uses ', context.source, ' to '];
+                        const messageArgs = [player, ' uses ', context.source, ' to '];
                         const [effectMessage, effectArgs] = properties.innerSystem.getEffectMessage(context, additionalProperties);
                         context.game.addMessage('{0}{1}{2}{3}{4}{5}{6}{7}{8}', ...messageArgs, { message: context.game.gameChat.formatMessage(effectMessage, effectArgs) });
 

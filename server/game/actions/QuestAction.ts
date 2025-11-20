@@ -64,6 +64,8 @@ export class QuestAction extends PlayerAction {
             loreAmount: context.source.getQuestValue()
         };
 
+        this.game.addMessage('{0} quests with {1}', context.player, context.source);
+
         // First event window: GainLoreSystem and generateOnQuestEvent
         const questEvents = [
             new GainLoreSystem(props).generateEvent(context),

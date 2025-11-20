@@ -56,7 +56,7 @@ export abstract class DistributeAmongTargetsSystem<
     protected abstract getDistributionType(amount: number): string | FormatMessage;
 
     protected getDistributionVerb(): string {
-        return 'distribute';
+        return 'move';
     }
 
     public eventHandler(event): void {
@@ -80,7 +80,7 @@ export abstract class DistributeAmongTargetsSystem<
             const amount = this.getDistributedAmountFromEvent(individualEvent);
             if (amount !== 0) {
                 targets.push({
-                    format: '{0} {1} to {2}',
+                    format: '{0} {1} from {2}',
                     args: [`${amount}`, this.getDistributionType(amount), individualEvent.card],
                 });
             }
@@ -103,7 +103,7 @@ export abstract class DistributeAmongTargetsSystem<
             const filterDescription = BaseCardSelector.cardTypeFilterDescription(properties.cardTypeFilter || [], false);
             const controllerDescriptor = properties.controller === RelativePlayer.Self ? 'a friendly' : properties.controller === RelativePlayer.Opponent ? 'an enemy' : filterDescription.article;
             return [
-                'distribute {0} {1} to {2} {3}',
+                'move {0} {1} to {2} {3}',
                 [amountDescription, this.getDistributionType(amountToDistribute), controllerDescriptor, filterDescription.description],
             ];
         }
@@ -112,7 +112,7 @@ export abstract class DistributeAmongTargetsSystem<
         const controllerDescriptor = properties.controller === RelativePlayer.Self ? 'friendly ' : properties.controller === RelativePlayer.Opponent ? 'enemy ' : '';
 
         return [
-            'distribute {0} {1} among {2}{3}',
+            'move {0} {1} among {2}{3}',
             [amountDescription, this.getDistributionType(amountToDistribute), controllerDescriptor, filterDescription.description],
         ];
     }

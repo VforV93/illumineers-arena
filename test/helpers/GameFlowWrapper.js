@@ -68,8 +68,8 @@ class GameFlowWrapper {
             case 'action':
                 this.moveToRegroupPhase();
                 break;
-            case 'regroup':
-                // During regroup there are no prompts, so we just move to the next phase
+            case 'ready':
+                // During ready there are no prompts, so we just move to the next phase
                 break;
             default:
                 throw new TestSetupError(`Unknown current phase: ${this.game.currentPhase}`);
@@ -84,7 +84,7 @@ class GameFlowWrapper {
     moveToRegroupPhase() {
         this.guardCurrentPhase('action');
         this.noMoreActions();
-        this.guardCurrentPhase('regroup');
+        this.guardCurrentPhase('ready');
     }
 
     /**

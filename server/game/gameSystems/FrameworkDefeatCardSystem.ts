@@ -62,7 +62,7 @@ export class FrameworkDefeatCardSystem<TContext extends AbilityContext = Ability
             case DefeatSourceType.FrameworkEffect:
                 // 1.18.1.C If the above does not apply, and a unit is defeated during the regroup phase or when a lasting effect expires,
                 // no player is considered to have defeated that unit.
-                if (context.game.currentPhase === PhaseName.Regroup || properties.defeatedByExpiringLastingEffect) {
+                if (context.game.currentPhase === PhaseName.Ready || properties.defeatedByExpiringLastingEffect) {
                     return { type: DefeatSourceType.FrameworkEffect, player: null };
                 }
 

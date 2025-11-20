@@ -9,7 +9,7 @@ import type { ICardWithExertProperty } from '../../card/baseClasses/PlayableCard
 
 export class RegroupPhase extends Phase {
     public constructor(game: Game) {
-        super(game, PhaseName.Regroup);
+        super(game, PhaseName.Ready);
         this.initialise([
             new SimpleStep(game, () => this.readyAllCards(), 'readyAllCards'),
             new SimpleStep(game, () => this.endPhase(), 'endPhase')

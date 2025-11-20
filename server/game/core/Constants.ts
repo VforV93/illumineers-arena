@@ -206,9 +206,8 @@ export enum TargetMode {  // All necessary for us? FIXME
 export enum PhaseName {
     Setup = 'setup',
     Action = 'action',
-    Regroup = 'regroup',
+    Ready = 'ready',
     Draw = 'draw',
-    // Ready = 'ready',
     Set = 'set',
     // Draw = 'draw',
     // Main = 'main'

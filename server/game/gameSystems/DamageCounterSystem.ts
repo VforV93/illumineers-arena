@@ -8,6 +8,7 @@ import * as Contract from '../core/utils/Contract';
 import type { ICharacterCard } from '../core/card/propertyMixins/CharacterProperties';
 import type { IDamagedOrDefeatedByAbility } from '../IDamageOrDefeatSource';
 import * as Helpers from '../core/utils/Helpers';
+import * as ChatHelpers from '../core/chat/ChatHelpers';
 
 export interface IDamageCounterProperties extends ICardTargetSystemProperties {
     type: DamageCounterType;
@@ -27,6 +28,7 @@ export class DamageCounterSystem<TContext extends AbilityContext = AbilityContex
         const eventDamageAmount = event.amount;
 
         event.damageDealt = event.card.addDamage(eventDamageAmount, event.damageSource);
+        event.context.game.addMessage('{0} {1}s {2} damage {3} to {4}', event.player, event.type, eventDamageAmount, ChatHelpers.pluralize(eventDamageAmount, 'counter', 'counters'), event.card);
     }
 
     public override canAffectInternal(card: Card, context: TContext, additionalProperties: Partial<TProperties> = {}, mustChangeGameState = GameStateChangeRequired.None) {

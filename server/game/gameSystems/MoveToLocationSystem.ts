@@ -28,6 +28,7 @@ export class MoveToLocationSystem<TContext extends AbilityContext = AbilityConte
         Contract.assertTrue(location.isLocation());
 
         (character as CharacterCard).moveToLocation(location);
+        event.context.game.addMessage('{0} moves {1} to {2}', event.player, character, location);
     }
 
     public override getEffectMessage(context: TContext): [string, any[]] {

@@ -76,7 +76,7 @@ export class QuestAction extends PlayerAction {
             // Second event window: Support effect with target selection
             const supportEffectSystem = new SelectCardSystem({
                 optional: true,
-                activePromptTitle: `${context.source.title} - Choose a character to Support`,
+                activePromptTitle: `${context.source.titleAndSubtitle} - Choose a character to Support`,
                 cardCondition: (card, _context) => card.isCharacter() && card !== context.source,
                 immediateEffect: forThisTurnCardEffect({
                     effect: AbilityHelper.ongoingEffects.modifyStats({

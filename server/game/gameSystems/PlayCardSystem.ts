@@ -54,7 +54,7 @@ export class PlayCardSystem<TContext extends AbilityContext = AbilityContext> ex
             this.resolvePlayCardAbility(availablePlayCardAbilities[0], event);
         } else if (availablePlayCardAbilities.length > 1) {
             event.context.game.promptWithHandlerMenu(event.context.player, {
-                activePromptTitle: `Choose an option for playing ${event.card.title}`,
+                activePromptTitle: `Choose an option for playing ${event.card.titleAndSubtitle}`,
                 source: event.card,
                 choices: availablePlayCardAbilities.map((action) => action.title),
                 handlers: availablePlayCardAbilities.map((action) => (() => this.resolvePlayCardAbility(action, event)))

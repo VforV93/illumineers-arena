@@ -221,10 +221,11 @@ export abstract class TriggerWindowBase extends BaseStep {
 
         this.game.promptWithHandlerMenu(this.currentlyResolvingPlayer, {
             activePromptTitle: 'Choose an ability to resolve:',
+            waitingPromptTitle: 'Waiting for opponent to resolve the bag',
             source: 'Choose Triggered Ability Resolution Order',
             choices,
             handlers,
-            promptType: PromptType.TriggerWindow
+            promptType: PromptType.Bag
         });
 
         // TODO: a variation of this was being used in the L5R code to choose which card to activate triggered abilities on.

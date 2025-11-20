@@ -66,10 +66,13 @@ export abstract class DistributeAmongTargetsSystem<
                 .flatMap((event) => event.resolvedEvents.filter((resolvedEvent) => resolvedEvent.name === event.name))
                 .reduce((total, individualEvent) => total + this.getDistributedAmountFromEvent(individualEvent), 0);
 
-        context.game.addMessage(this.getChatMessage(), ...this.getChatMessageArgs(event, context, event.additionalProperties));
+        context.game.addMessage(this.getChatMessage(event.totalDistributed), ...this.getChatMessageArgs(event, context, event.additionalProperties));
     }
 
-    protected getChatMessage(): string {
+    protected getChatMessage(totalDistributed: number): string {
+        if (totalDistributed === 0) {
+            return `{0} doesn't ${this.getDistributionVerb()} any ${this.getDistributionType(0)} from {1}`;
+        }
         return `{0} uses {1} to ${this.getDistributionVerb()} {2}`;
     }
 

@@ -2,8 +2,9 @@ import { DrySystem } from '../../../gameSystems/DrySystem';
 import { GainLoreSystem } from '../../../gameSystems/GainLoreSystem';
 import type { ICardWithExertProperty } from '../../card/baseClasses/PlayableCard';
 import type { ILocationCard } from '../../card/propertyMixins/LocationProperties';
-import { GainLoreType, PhaseName } from '../../Constants';
+import { EventName, GainLoreType, PhaseName } from '../../Constants';
 import { TriggerHandlingMode } from '../../event/EventWindow';
+import { GameEvent } from '../../event/GameEvent';
 import type Game from '../../Game';
 import { SimpleStep } from '../SimpleStep';
 import { Phase } from './Phase';
@@ -43,5 +44,8 @@ export class SetPhase extends Phase {
             this.game.getFrameworkContext(),
             TriggerHandlingMode.ResolvesTriggers
         );
+
+        const event = new GameEvent(EventName.OnSetPhase, null, {});
+        this.game.queueSimpleStep(() => this.game.openEventWindow(event, TriggerHandlingMode.ResolvesTriggers), 'open event window for Set Phase ending');
     }
 }

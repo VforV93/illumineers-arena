@@ -392,7 +392,7 @@ export enum EventName {
     OnTurnEndedCleanup = 'onTurnEndedCleanup',
     OnTurnStarted = 'onTurnStarted',
     OnReadyInks = 'onReadyInks',
-    OnSet = 'onSet',
+    OnSetPhase = 'onSetPhase',
     OnUnitEntersPlay = 'onUnitEntersPlay',
     OnCharacterEntersPlay = 'onCharacterEntersPlay',
     OnCharacterEntersLocation = 'onCharacterEntersLocation',

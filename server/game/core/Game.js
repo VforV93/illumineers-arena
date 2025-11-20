@@ -652,7 +652,9 @@ class Game extends EventEmitter {
      * @returns {undefined}
      */
     beginRound() {
-        this.roundNumber++;
+        if (this.actionPhaseActivePlayer !== this.initialFirstPlayer) {
+            this.roundNumber++;
+        }
         if (this.actionPhaseActivePlayer == null) {
             this.actionPhaseActivePlayer = this.initialFirstPlayer;
         }

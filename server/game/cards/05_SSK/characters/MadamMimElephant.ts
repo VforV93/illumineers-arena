@@ -30,7 +30,7 @@ export default class MadamMimElephant extends CharacterCard {
         this.addTriggeredAbility({
             title: '[SNEAKY MOVE] At the start of your turn, you may move up to 2 damage counters from this character to chosen opposing character.',
             when: {
-                onRegroupPhaseReadyCards: (event, context) => context.game.actionPhaseActivePlayer === context.source.owner && context.source.owner.opponent.getPlayCharacters().length > 0
+                onSetPhase: (event, context) => context.game.actionPhaseActivePlayer === context.source.owner && context.source.owner.opponent.getPlayCharacters().length > 0
             },
             immediateEffect: AbilityHelper.immediateEffects.distributeHealingAmong({
                 cardCondition: (card, context) => card.isCharacter() && card.damage > 0 && card.uuid === context.source.uuid,

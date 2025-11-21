@@ -70,8 +70,8 @@ export class ActionWindow extends UiPrompt {
         //     }
         // }
         this.game.promptWithHandlerMenu(player, {
-            activePromptTitle: (EnumHelpers.isPlay(card.zoneName) ? 'Choose an ability:' : 'Play ' + card.title + ':'),
-            waitingPromptTitle: EnumHelpers.isPlay(card.zoneName) ? 'Waiting for opponent to use ' + card.title : 'Waiting for opponent to take an action or pass',
+            activePromptTitle: (EnumHelpers.isPlay(card.zoneName) ? 'Choose an ability:' : 'Play ' + card.titleAndSubtitle + ':'),
+            waitingPromptTitle: EnumHelpers.isPlay(card.zoneName) ? 'Waiting for opponent to use ' + card.titleAndSubtitle : 'Waiting for opponent to take an action or pass',
             source: card,
             // promptType: PromptType.Bag,
             choices: legalActions.map((action) => action.title).concat('Cancel'),

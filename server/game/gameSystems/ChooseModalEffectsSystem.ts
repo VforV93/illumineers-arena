@@ -40,6 +40,7 @@ export class ChooseModalEffectsSystem<TContext extends AbilityContext = AbilityC
                 activePromptTitle: Object.keys(listOfAvailableEffects).length !== amountOfRemainingChoices
                     ? `Choose ${amountOfRemainingChoices} of the following`
                     : 'Choose in which order to resolve the effects',
+                waitingPromptTitle: 'Waiting for opponent to resolve the Bag',
                 promptType: PromptType.Bag,
                 choices: Object.keys(listOfAvailableEffects),
                 handlers: Object.entries(listOfAvailableEffects).map((selectedEffect: [string, GameSystem]) => () => this.pushEvent(

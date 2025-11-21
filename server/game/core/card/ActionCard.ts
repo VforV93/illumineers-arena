@@ -99,6 +99,7 @@ export class ActionCard extends ActionCardParent {
 
     protected setActionAbility(properties: IActionAbilityProps) {
         properties.cardName = this.title;
+        properties.cannotTargetFirst = properties.cannotTargetFirst ?? true;
         this._actionAbility = new ActionAbility(this.game, this, properties);
     }
 

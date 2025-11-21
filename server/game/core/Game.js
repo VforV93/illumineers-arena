@@ -148,7 +148,7 @@ class Game extends EventEmitter {
         this.state = {
             initialFirstPlayer: null,  // TODO: rename this to decide first player
             actionPhaseActivePlayer: null,
-            roundNumber: 0,
+            roundNumber: 1,
             allCards: [],
             actionNumber: -1
         };
@@ -652,17 +652,18 @@ class Game extends EventEmitter {
      * @returns {undefined}
      */
     beginRound() {
-        if (this.actionPhaseActivePlayer !== this.initialFirstPlayer) {
-            this.roundNumber++;
-        }
         if (this.actionPhaseActivePlayer == null) {
             this.actionPhaseActivePlayer = this.initialFirstPlayer;
         }
         this.actionPhaseActivePlayer.passedActionPhase = false;
 
-
         this.createEventAndOpenWindow(EventName.OnBeginRound, null, {}, TriggerHandlingMode.ResolvesTriggers);
         this.queueStep(new ActionPhase(this, () => this.getNextActionNumber() /* , this.snapshotManager */)); // TODO
+        this.queueSimpleStep(() => {
+            if (this.actionPhaseActivePlayer === this.initialFirstPlayer) {
+                this.roundNumber++;
+            }
+        }, 'incrementRoundNumber');
         this.queueStep(new RegroupPhase(this));
         this.queueStep(new SetPhase(this));
         this.queueStep(new DrawPhase(this));

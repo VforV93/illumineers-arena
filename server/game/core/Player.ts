@@ -772,7 +772,7 @@ export class Player extends GameObject<IPlayerState> {
             canUndo: this.game.gameObjectManager.canUndo(this),
             isActionPhaseActivePlayer,
             clock: undefined,
-            ...((isActionPhaseActivePlayer ?? this.promptState.playerIsNewlyActive) ? { timeRemaining: this.actionTimer.timeRemaining } : {}),
+            ...(this.actionTimer.isRunning ? { timeRemaining: this.actionTimer.timeRemaining } : {}),
             timeRemainingStatus: this.actionTimer.timeRemainingStatus,
             numCardsInDeck: this.drawDeck?.length ?? 0,
             lore: this.lore,

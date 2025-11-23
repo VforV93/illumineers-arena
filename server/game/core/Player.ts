@@ -758,6 +758,7 @@ export class Player extends GameObject<IPlayerState> {
                 discard: this.getSummaryForZone(ZoneName.Discard, activePlayer),
                 // we don't get the deck summary here, as it is not needed in the UI
             },
+            avatar: this.user.settings.avatar,
             disconnected: this.disconnected,
             availableInk: this.readyInksCount,
             id: this.id,

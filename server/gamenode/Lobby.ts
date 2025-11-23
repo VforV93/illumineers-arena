@@ -527,8 +527,8 @@ export class Lobby {
             setupData,
             this.cardDataGetter,
             router,
-            { id: 'exe66', username: 'Order66' },
-            { id: 'th3w4y', username: 'ThisIsTheWay' }
+            { id: 'exe66', username: 'Order66', settings: { optionSettings: { autoSingleTarget: false }, avatar: this.users[0].avatar } },
+            { id: 'th3w4y', username: 'ThisIsTheWay', settings: { optionSettings: { autoSingleTarget: false }, avatar: this.users[1].avatar } }
         );
 
         this.game = game;
@@ -591,7 +591,8 @@ export class Lobby {
                 settings: {
                     optionSettings: {
                         autoSingleTarget: false,
-                    }
+                    },
+                    avatar: user.avatar,
                 }
             })
         );

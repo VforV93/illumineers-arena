@@ -13,6 +13,7 @@ const defaultSettings = {
     optionSettings: {
         autoSingleTarget: true
     },
+    avatar: 0,
 };
 
 export interface IUser {
@@ -24,6 +25,7 @@ export interface IUser {
         optionSettings: Partial<{
             autoSingleTarget: boolean;
         }>;
+        avatar: number;
     }>;
 }
 

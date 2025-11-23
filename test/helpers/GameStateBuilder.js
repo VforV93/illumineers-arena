@@ -63,8 +63,8 @@ class GameStateBuilder {
         const gameFlowWrapper = new GameFlowWrapper(
             cardDataGetter,
             router,
-            { id: player1Info.id, username: player1Info.username },
-            { id: player2Info.id, username: player2Info.username }
+            player1Info,
+            player2Info
         );
 
         const testContext = {};

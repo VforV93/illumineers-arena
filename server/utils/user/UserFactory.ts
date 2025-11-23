@@ -140,6 +140,22 @@ export class UserFactory {
     }
 
     /**
+     * Fetches an existing authenticated user from the database by user ID
+     * @param userId The ID of the user to fetch
+     * @returns An AuthenticatedUser instance
+     */
+    public async getAuthenticatedUserByIdAsync(userId: string): Promise<AuthenticatedUser> {
+        const dbService = await this.dbServicePromise;
+        const userProfile = await dbService.getUserProfileAsync(userId);
+
+        if (!userProfile) {
+            throw new Error(`User profile not found for userId: ${userId}`);
+        }
+
+        return new AuthenticatedUser(userProfile);
+    }
+
+    /**
      * Verifies JWT token and creates an AuthenticatedUser from the provided user data
      * @param token JWT token to verify
      * @param userData User data to create the AuthenticatedUser with

@@ -741,12 +741,12 @@ export class GameServer {
             this.testGameBuilder
         );
         this.lobbies.set(lobby.id, lobby);
-        const order66 = this.userFactory.createAnonymousUser('exe66', 'Order66');
-        const theWay = this.userFactory.createAnonymousUser('th3w4y', 'ThisIsTheWay');
+        const order66 = await this.userFactory.getAuthenticatedUserByIdAsync('exe66');
+        const theWay = await this.userFactory.getAuthenticatedUserByIdAsync('th3w4y');
         lobby.createLobbyUser(order66);
         lobby.createLobbyUser(theWay);
-        this.userLobbyMap.set(order66.id, { lobbyId: lobby.id, role: UserRole.Player });
-        this.userLobbyMap.set(theWay.id, { lobbyId: lobby.id, role: UserRole.Player });
+        this.userLobbyMap.set(order66.getId(), { lobbyId: lobby.id, role: UserRole.Player });
+        this.userLobbyMap.set(theWay.getId(), { lobbyId: lobby.id, role: UserRole.Player });
         await lobby.startTestGameAsync(filename);
     }
 

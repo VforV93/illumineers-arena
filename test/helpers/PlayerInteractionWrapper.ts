@@ -24,6 +24,14 @@ export class PlayerInteractionWrapper {
         this.testContext = testContext;
     }
 
+    public get name() {
+        return this.player.user.username;
+    }
+
+    public get lore() {
+        return this.player.lore;
+    }
+
 
     public selectDeck(deck: Deck) {
         this.game.selectDeck(this.player.id, deck);
@@ -60,6 +68,38 @@ export class PlayerInteractionWrapper {
                 .toLowerCase() === title.toLowerCase())) ||
                 (promptTitle && promptTitle.toLowerCase() === title.toLowerCase())
         );
+    }
+
+    public clickCard(card: Card | string, zone: ZoneFilter[] | WildcardZoneName.Any = WildcardZoneName.Any, side: string = '', expectChange = true) {
+        Util.checkNullCard(card);
+
+        if (typeof card === 'string') {
+            card = this.findCardByName(card, zone, side);
+        }
+
+        if (expectChange && !this.currentActionTargets.includes(card)) {
+            throw new TestSetupError(
+                `Couldn't click on '${card.internalName}' for ${this.player.name}. The card is not selectable!`
+            );
+        }
+
+        let beforeClick = null;
+        if (expectChange) {
+            beforeClick = Util.getPlayerPromptState(this.player);
+        }
+
+        this.game.cardClicked(this.player.id, card.uuid);
+        this.game.continue();
+
+        if (expectChange) {
+            const afterClick = Util.getPlayerPromptState(this.player);
+            if (Util.promptStatesEqual(beforeClick, afterClick)) {
+                throw new TestSetupError(`Nothing happened when ${this.player.name} clicked ${card.internalName} (prompt and board state did not change). Current prompts:\n${Util.formatBothPlayerPrompts(this.testContext)}`);
+            }
+        }
+
+        // this.checkUnserializableGameState();
+        return card;
     }
 
     /**
@@ -102,6 +142,10 @@ export class PlayerInteractionWrapper {
         return this.player.opponent;
     }
 
+    public currentPrompt() {
+        return this.player.currentPrompt();
+    }
+
     /**
      * Gets all characters cards in play for a player in play
      * @return {BaseCard[]} - List of player's cards currently in play in the ground arena
@@ -128,6 +172,10 @@ export class PlayerInteractionWrapper {
 
     public get deck() {
         return this.player.drawDeck;
+    }
+
+    public get currentActionTargets(): Card[] {
+        return this.player.promptState.selectableCards;
     }
 
 

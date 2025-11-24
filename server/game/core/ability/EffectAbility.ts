@@ -8,6 +8,7 @@ import type { ITargetResult } from './abilityTargets/TargetResolver.js';
 import type { IPassAbilityHandler } from '../gameSteps/AbilityResolver.js';
 import * as Contract from '../utils/Contract.js';
 import { ExertSystem } from '../../gameSystems/ExertSystem.js';
+import { PromptType } from '../gameSteps/PromptInterfaces.js';
 
 /**
  * Represents an action ability provided by card text.
@@ -95,6 +96,7 @@ export class EffectAbility extends CardAbility {
             this.game.promptWithHandlerMenu(context.player, {
                 activePromptTitle: `The ability "${this.title}" will have no effect. Are you sure you want to use it?`,
                 choices: ['Use it anyway', 'Cancel'],
+                promptType: PromptType.Bag,
                 handlers: [
                     () => undefined,
                     () => {

@@ -1,0 +1,137 @@
+/* global beforeEach, jasmine */
+
+const Util = require('./Util.js');
+
+var customMatchers = {
+    toBeAbleToSelectExactly: function () {
+        return {
+            compare: function (player, cards) {
+                Util.checkNullCard(cards);
+                if (!Array.isArray(cards)) {
+                    cards = [cards];
+                }
+
+                let cardsPopulated = [];
+                for (let card of cards) {
+                    if (typeof card === 'string') {
+                        cardsPopulated.push(player.findCardByName(card));
+                    } else {
+                        cardsPopulated.push(card);
+                    }
+                }
+
+                let result = {};
+
+                let expectedSelectable = cardsPopulated.filter((x) => player.currentActionTargets.includes(x));
+                let unexpectedUnselectable = cardsPopulated.filter((x) => !player.currentActionTargets.includes(x));
+                let unexpectedSelectable = player.currentActionTargets.filter((x) => !cardsPopulated.includes(x));
+
+                result.pass = unexpectedUnselectable.length === 0 && unexpectedSelectable.length === 0;
+
+                if (result.pass) {
+                    result.message = `Expected ${player.name} not to be able to select exactly these cards but they can: ${Util.cardNamesToString(expectedSelectable)}`;
+                } else {
+                    let message = '';
+
+                    if (unexpectedUnselectable.length > 0) {
+                        message = `Expected the following cards to be selectable by ${player.name} but they were not: ${Util.cardNamesToString(unexpectedUnselectable)}`;
+                    }
+                    if (unexpectedSelectable.length > 0) {
+                        if (message.length > 0) {
+                            message += '\n';
+                        }
+                        message += `Expected the following cards not to be selectable by ${player.name} but they were: ${Util.cardNamesToString(unexpectedSelectable)}`;
+                    }
+                    result.message = message;
+                }
+
+                result.message += `\n\n${generatePromptHelpMessage(player.testContext)}`;
+
+                return result;
+            }
+        };
+    },
+    toHaveEnabledPromptButtons: function (util, customEqualityMatchers) {
+        return {
+            compare: function (actual, expecteds) {
+                if (!Array.isArray(expecteds)) {
+                    expecteds = [expecteds];
+                }
+
+                var buttons = actual.currentPrompt().buttons;
+                var result = {};
+
+                for (let expected of expecteds) {
+                    result.pass = buttons.some(
+                        (button) => !button.disabled && util.equals(button.text, expected, customEqualityMatchers)
+                    );
+
+                    if (result.pass) {
+                        result.message = `Expected ${actual.name} not to have enabled prompt buttons '${expected}' but it did.`;
+                    } else {
+                        result.message = `Expected ${actual.name} to have enabled prompt buttons '${expected}' `;
+
+                        if (buttons.length > 0) {
+                            var buttonText = buttons.map(
+                                (button) => '[' + button.text + (button.disabled ? ' (disabled) ' : '') + ']'
+                            ).join('\n');
+                            result.message += `but it had buttons:\n${buttonText}`;
+                        } else {
+                            result.message += 'but it had no buttons';
+                        }
+                    }
+                }
+
+                result.message += `\n\n${generatePromptHelpMessage(actual.testContext)}`;
+
+                return result;
+            }
+        };
+    },
+    toBeInZone: function () {
+        return {
+            compare: function (card, zone, player = null) {
+                if (typeof card === 'string') {
+                    throw new TestSetupError('This expectation requires a card object, not a name');
+                }
+                if (zone === 'capture') {
+                    throw new TestSetupError('Do not use toBeInZone to check for capture zone, use to toBeCapturedBy instead');
+                }
+                let result = {};
+
+                if (!checkConsistentZoneState(card, result)) {
+                    return result;
+                }
+
+                const zoneOwningPlayer = player || card.controller;
+                result.pass = zoneOwningPlayer.getCardsInZone(zone).includes(card);
+
+                if (result.pass) {
+                    result.message = `Expected ${card.internalName} not to be in zone '${zone}' but it is`;
+                } else {
+                    result.message = `Expected ${card.internalName} to be in zone '${zone}' but it is in zone '${card.zoneName}'`;
+                }
+
+                return result;
+            }
+        };
+    },
+};
+
+function generatePromptHelpMessage(testContext) {
+    return `Current prompts for players:\n${Util.formatBothPlayerPrompts(testContext)}`;
+}
+
+function checkConsistentZoneState(card, result) {
+    if (!card.controller.getCardsInZone(card.zoneName).includes(card)) {
+        result.pass = false;
+        result.message = `Card ${card.internalName} has inconsistent zone state, card.zoneName is '${card.zoneName}' but it is not in the corresponding pile for ${card.controller.name}'`;
+        return false;
+    }
+
+    return true;
+}
+
+beforeEach(function () {
+    jasmine.addMatchers(customMatchers);
+});

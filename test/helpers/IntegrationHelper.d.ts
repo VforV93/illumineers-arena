@@ -49,6 +49,9 @@ interface LorcanaTestContext {
     requireResolvedRegroupPhasePrompts: boolean;
 
     startGameAsync(): Promise;
+
+    // To account for any dynamically added cards or objects, we have a free-form accessor.
+    [field: string]: any;
 }
 
 interface ClassesTestContext {
@@ -85,7 +88,11 @@ interface ClassesTestContext {
 }
 
 declare namespace jasmine {
-
+    export interface Matchers<T> {
+        toBeAbleToSelectExactly<T extends PlayerInteractionWrapper>(this: Matchers<T>, cards: any[]): boolean;
+        toHaveEnabledPromptButtons<T extends PlayerInteractionWrapper>(this: Matchers<T>, expecteds: string[]): boolean;
+        toBeInZone(zone, player?: PlayerInteractionWrapper): boolean;
+    }
 }
 
 /**

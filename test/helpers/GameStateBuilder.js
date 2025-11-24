@@ -301,7 +301,7 @@ class GameStateBuilder {
 
         const propertyNames = [];
         for (const internalName of internalNames) {
-            const internalNameWords = internalName.split('-');
+            const internalNameWords = internalName.split(/[-\s]+/);
 
             let propertyName = internalNameWords[0];
             if (propertyName[0] >= '0' && propertyName[0] <= '9') {

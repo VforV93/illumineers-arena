@@ -3,6 +3,94 @@
 const Util = require('./Util.js');
 
 var customMatchers = {
+    toBeAbleToSelectAllOf: function () {
+        return {
+            compare: function (player, cards) {
+                Util.checkNullCard(cards);
+                if (!Array.isArray(cards)) {
+                    cards = [cards];
+                }
+
+                let cardsPopulated = [];
+                for (let card of cards) {
+                    if (typeof card === 'string') {
+                        cardsPopulated.push(player.findCardByName(card));
+                    } else {
+                        cardsPopulated.push(card);
+                    }
+                }
+
+                let result = {};
+
+                let selectable = cardsPopulated.filter((x) => player.currentActionTargets.includes(x));
+                let unselectable = cardsPopulated.filter((x) => !player.currentActionTargets.includes(x));
+
+                result.pass = unselectable.length === 0;
+
+                if (result.pass) {
+                    if (selectable.length === 1) {
+                        result.message = `Expected ${selectable[0].name} not to be selectable by ${player.name} but it was.`;
+                    } else {
+                        result.message = `Expected at least 1 of the following cards not to be selectable by ${player.name} but they all were: ${Util.cardNamesToString(selectable)}`;
+                    }
+                } else {
+                    if (unselectable.length === 1) {
+                        result.message = `Expected ${unselectable[0].name} to be selectable by ${player.name} but it wasn't.`;
+                    } else {
+                        result.message = `Expected the following cards to be selectable by ${player.name} but they were not: ${Util.cardNamesToString(unselectable)}`;
+                    }
+                }
+
+                result.message += `\n\n${generatePromptHelpMessage(player.testContext)}`;
+
+                return result;
+            }
+        };
+    },
+    toBeAbleToSelectNoneOf: function () {
+        return {
+            compare: function (player, cards) {
+                Util.checkNullCard(cards);
+                if (!Array.isArray(cards)) {
+                    cards = [cards];
+                }
+
+                let cardsPopulated = [];
+                for (let card of cards) {
+                    if (typeof card === 'string') {
+                        cardsPopulated.push(player.findCardByName(card));
+                    } else {
+                        cardsPopulated.push(card);
+                    }
+                }
+
+                let result = {};
+
+                let selectable = cardsPopulated.filter((x) => player.currentActionTargets.includes(x));
+                let unselectable = cardsPopulated.filter((x) => !player.currentActionTargets.includes(x));
+
+                result.pass = selectable.length === 0;
+
+                if (result.pass) {
+                    if (unselectable.length === 1) {
+                        result.message = `Expected ${unselectable[0].name} to be selectable by ${player.name} but it wasn't.`;
+                    } else {
+                        result.message = `Expected at least 1 of the following cards to be selectable by ${player.name} but they all were not: ${Util.cardNamesToString(unselectable)}`;
+                    }
+                } else {
+                    if (selectable.length === 1) {
+                        result.message = `Expected ${selectable[0].name} not to be selectable by ${player.name} but it was.`;
+                    } else {
+                        result.message = `Expected the following cards to not be selectable by ${player.name} but they were: ${Util.cardNamesToString(selectable)}`;
+                    }
+                }
+
+                result.message += `\n\n${generatePromptHelpMessage(player.testContext)}`;
+
+                return result;
+            }
+        };
+    },
     toBeAbleToSelectExactly: function () {
         return {
             compare: function (player, cards) {

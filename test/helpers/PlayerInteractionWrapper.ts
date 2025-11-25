@@ -103,6 +103,16 @@ export class PlayerInteractionWrapper {
     }
 
     /**
+     * Player's action of passing priority
+     */
+    public passAction() {
+        if (!this.canAct) {
+            throw new TestSetupError(`${this.name} can't pass, because they don't have priority`);
+        }
+        this.clickPrompt('Pass');
+    }
+
+    /**
      * Moves all cards other than leader + base to the RemovedFromTheGame zone so they can
      * be moved into their proper starting zones for the test.
      */
@@ -178,6 +188,13 @@ export class PlayerInteractionWrapper {
         return this.player.promptState.selectableCards;
     }
 
+    /**
+     * Determines whether a player can initiate actions
+     * @return {Boolean} - whether the player can initiate actions or has to wait
+     */
+    public get canAct() {
+        return !this.hasPrompt('Waiting for opponent to take an action or pass');
+    }
 
     /**
      * List of objects describing cards in inkwell area

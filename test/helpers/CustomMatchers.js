@@ -59,27 +59,31 @@ var customMatchers = {
                 }
 
                 var buttons = actual.currentPrompt().buttons;
-                var result = {};
+                var result = { pass: true };
 
                 for (let expected of expecteds) {
-                    result.pass = buttons.some(
+                    const buttonFound = buttons.some(
                         (button) => !button.disabled && util.equals(button.text, expected, customEqualityMatchers)
                     );
 
-                    if (result.pass) {
-                        result.message = `Expected ${actual.name} not to have enabled prompt buttons '${expected}' but it did.`;
-                    } else {
-                        result.message = `Expected ${actual.name} to have enabled prompt buttons '${expected}' `;
+                    if (!buttonFound) {
+                        result.pass = false;
+                        result.message = `Expected ${actual.name} to have enabled prompt button '${expected}' `;
 
                         if (buttons.length > 0) {
                             var buttonText = buttons.map(
-                                (button) => '[' + button.text + (button.disabled ? ' (disabled) ' : '') + ']'
+                                (button) => '[' + button.text + (button.disabled ? ' (disabled)' : '') + ']'
                             ).join('\n');
                             result.message += `but it had buttons:\n${buttonText}`;
                         } else {
                             result.message += 'but it had no buttons';
                         }
+                        break;
                     }
+                }
+
+                if (result.pass) {
+                    result.message = `Expected ${actual.name} not to have all enabled prompt buttons ${JSON.stringify(expecteds)} but it did.`;
                 }
 
                 result.message += `\n\n${generatePromptHelpMessage(actual.testContext)}`;

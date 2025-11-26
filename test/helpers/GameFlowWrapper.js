@@ -108,7 +108,7 @@ class GameFlowWrapper {
     }
 
     selectInitiativePlayer(player) {
-        var promptedPlayer = this.getPromptedPlayer('You won the flip. Choose the player to start:');
+        var promptedPlayer = this.getPromptedPlayer('You won the die. Choose the player to start:');
         if (player === promptedPlayer) {
             promptedPlayer.clickPrompt('Yourself');
         } else {

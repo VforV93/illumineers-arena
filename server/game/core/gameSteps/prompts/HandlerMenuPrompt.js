@@ -27,7 +27,7 @@ class HandlerMenuPrompt extends UiPrompt {
         } else if (properties.context && properties.context.source) {
             properties.source = properties.context.source;
         }
-        if (properties.source && !properties.waitingPromptTitle) {
+        if (properties.source.titleAndSubtitle && !properties.waitingPromptTitle) {
             properties.waitingPromptTitle = 'Waiting for opponent to use ' + properties.source.titleAndSubtitle;
         } else if (!properties.source) {
             properties.source = new OngoingEffectSource(game);

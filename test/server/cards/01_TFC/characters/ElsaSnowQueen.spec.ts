@@ -21,7 +21,6 @@ describe('Elsa Snow Queen', function() {
 
                 expect(context.player1).toHaveEnabledPromptButtons([
                     '[FREEZE] <EXERT>',
-                    'Attack',
                     'Quest',
                     'Cancel'
                 ]);
@@ -55,7 +54,6 @@ describe('Elsa Snow Queen', function() {
 
                 expect(context.player1).toHaveEnabledPromptButtons([
                     '[FREEZE] <EXERT>',
-                    'Attack',
                     'Quest',
                     'Cancel'
                 ]);

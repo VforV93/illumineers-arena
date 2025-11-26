@@ -6,7 +6,7 @@ import { TargetResolver } from './TargetResolver';
 import * as CardSelectorFactory from '../../cardSelector/CardSelectorFactory';
 import type { Card } from '../../card/Card';
 import type { RelativePlayer, ZoneFilter, ZoneName } from '../../Constants';
-import { EffectName, GameStateChangeRequired, Stage, TargetMode } from '../../Constants';
+import { EffectName, GameStateChangeRequired, KeywordName, Stage, TargetMode } from '../../Constants';
 import type { Player } from '../../Player';
 import * as Contract from '../../utils/Contract';
 import * as Helpers from '../../utils/Helpers.js';
@@ -68,6 +68,18 @@ export class CardTargetResolver extends TargetResolver<ICardTargetsResolver<Abil
             if (context.stage === Stage.PreTarget && this.dependentCost && !this.dependentCost.canPay(contextCopy)) {
                 return false;
             }
+
+            // Ward keyword check: Opponents can't choose this character except to challenge
+            const choosingPlayer = this.getChoosingPlayer(context);
+            if (
+                card.hasSomeKeyword(KeywordName.Ward) &&
+                EnumHelpers.isPlay(card.zoneName) &&
+                choosingPlayer === card.controller.opponent &&
+                !context.ability?.isAttackAction()
+            ) {
+                return false;
+            }
+
             return (this.immediateEffect || !this.dependentTarget || this.dependentTarget.properties.optional || this.dependentTarget.hasLegalTarget(contextCopy)) &&
               (!properties.cardCondition || properties.cardCondition(card, contextCopy)) &&
               (properties.immediateEffect == null || properties.immediateEffect.hasLegalTarget(contextCopy, {}, this.properties.mustChangeGameState));

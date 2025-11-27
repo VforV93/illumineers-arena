@@ -1,0 +1,27 @@
+{
+  "name": "Ichabod Crane",
+  "subtitle": "Scared Out of His Mind",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 0,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "CHILLING TALE When this character is banished, you may put this card into your inkwell facedown and exerted.",
+  "flavor_text": "Every small detail in Brom's awful story returned to haunt his recollection. —Narrator",
+  "set_id": {
+    "set": "WHI",
+    "number": "152"
+  },
+  "rarity": "uncommon",
+  "id": "152_WHI",
+  "internal_name": "ichabod crane_scared out of his mind"
+}

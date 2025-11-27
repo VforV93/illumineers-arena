@@ -23,6 +23,7 @@ import type { IOngoingCardEffectGenerator } from '../Interfaces';
 import type { ICharacterCard } from '../core/card/propertyMixins/CharacterProperties';
 import type { OngoingCardEffect } from '../core/ongoingEffect/OngoingCardEffect';
 import type { OngoingPlayerEffect } from '../core/ongoingEffect/OngoingPlayerEffect';
+import type { MsgArg } from '../core/chat/GameChat';
 
 export interface IAttackLastingEffectProperties<TContext extends AbilityContext = AbilityContext> {
     condition?: (attack: Attack, context: TContext) => boolean;
@@ -109,7 +110,7 @@ export class AttackStepsSystem<TContext extends AbilityContext = AbilityContext>
         return properties;
     }
 
-    public override getEffectMessage(context: TContext): [string, any[]] {
+    public override getEffectMessage(context: TContext): [string, MsgArg[]] {
         const properties = this.generatePropertiesFromContext(context);
         return [
             'declares a challenge by sending {0} to challenge {1}',

@@ -227,12 +227,12 @@ export abstract class GameSystem<TContext extends AbilityContext = AbilityContex
         return properties;
     }
 
-    public getCostMessage?(context: TContext): [string, any[]] {
+    public getCostMessage?(context: TContext): [string, MsgArg[]] {
         const { target } = this.generatePropertiesFromContext(context);
         return [this.costDescription, [this.getTargetMessage(target, context)]];
     }
 
-    public getEffectMessage(context: TContext, additionalProperties: Partial<TProperties> = {}): [string, any[]] {
+    public getEffectMessage(context: TContext, additionalProperties: Partial<TProperties> = {}): [string, MsgArg[]] {
         const { target } = this.generatePropertiesFromContext(context, additionalProperties);
         return [this.effectDescription, [this.getTargetMessage(target, context)]];
     }

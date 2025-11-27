@@ -9,6 +9,7 @@ import type { Attack } from '../core/attack/Attack';
 import type { IDamagedOrDefeatedByAbility, IDamagedOrDefeatedByAttack } from '../IDamageOrDefeatSource';
 import { DamageSourceType } from '../IDamageOrDefeatSource';
 import type { ICharacterCard } from '../core/card/propertyMixins/CharacterProperties';
+import type { MsgArg } from '../core/chat/GameChat';
 
 export interface IDamagePropertiesBase extends ICardTargetSystemProperties {
     type: DamageType;
@@ -288,18 +289,18 @@ export class DamageSystem<TContext extends AbilityContext = AbilityContext, TPro
         this.addLastKnownInformationToEvent(event, card);
     }
 
-    public override getCostMessage(context: TContext): [string, any[]] {
+    public override getCostMessage(context: TContext): [string, MsgArg[]] {
         const properties = this.generatePropertiesFromContext(context);
 
         if (properties.type === DamageType.Ability) {
-            return ['dealing {0} damage to {1}', [Helpers.derive(properties.amount, properties.target), this.getTargetMessage(properties.target, context)]];
+            return ['dealing {0} damage to {1}', [String(Helpers.derive(properties.amount, properties.target)), this.getTargetMessage(properties.target, context)]];
         }
 
         return super.getCostMessage(context);
     }
 
     // TODO: might need to refactor getEffectMessage generally so that it has access to the event, doesn't really work for some of the damage scenarios currently
-    public override getEffectMessage(context: TContext, additionalProperties?: Partial<TProperties>): [string, any[]] {
+    public override getEffectMessage(context: TContext, additionalProperties?: Partial<TProperties>): [string, MsgArg[]] {
         const properties = this.generatePropertiesFromContext(context, additionalProperties);
 
         let amountStr = '';

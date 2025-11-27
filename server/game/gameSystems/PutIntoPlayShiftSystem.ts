@@ -8,6 +8,7 @@ import * as Contract from '../core/utils/Contract';
 import type { Card } from '../core/card/Card';
 import type { CharacterCard } from '../core/card/CharacterCard';
 import type { ICharacterCard } from '../core/card/propertyMixins/CharacterProperties';
+import type { MsgArg } from '../core/chat/GameChat';
 
 export default interface IPutIntoPlayShiftProperties extends IPutIntoPlayProperties {
     shiftingCharacter?: ICharacterCard;
@@ -33,7 +34,7 @@ export class PutIntoPlayShiftSystem<TContext extends AbilityContext = AbilityCon
         shiftingCharacterCard.shiftTo(shiftedCharacterCard);
     }
 
-    public override getEffectMessage(context: TContext): [string, any[]] {
+    public override getEffectMessage(context: TContext): [string, MsgArg[]] {
         const properties = this.generatePropertiesFromContext(context);
         return ['shift {1} to {0}', [this.getTargetMessage(properties.target, context), properties.shiftingCharacter]];
     }

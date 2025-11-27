@@ -15,7 +15,7 @@ import * as Contract from '../core/utils/Contract';
 import * as CardSelectorFactory from '../core/cardSelector/CardSelectorFactory';
 import { SelectCardMode } from '../core/gameSteps/PromptInterfaces';
 import type { GameEvent } from '../core/event/GameEvent';
-import type { FormatMessage } from '../core/chat/GameChat';
+import type { FormatMessage, MsgArg } from '../core/chat/GameChat';
 
 export interface IDiscardCardsFromHandProperties extends IPlayerTargetSystemProperties {
     amount: Derivable<number, Player>;
@@ -41,7 +41,7 @@ export class DiscardCardsFromHandSystem<TContext extends AbilityContext = Abilit
     // eslint-disable-next-line @typescript-eslint/no-empty-function
     public override eventHandler(_event): void { }
 
-    public override getEffectMessage(context: TContext): [string, any[]] {
+    public override getEffectMessage(context: TContext): [string, MsgArg[]] {
         const properties = this.generatePropertiesFromContext(context);
 
         const targets = Helpers.asArray(properties.target);

@@ -1,5 +1,6 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import type { Card } from '../core/card/Card';
+import type { MsgArg } from '../core/chat/GameChat';
 import { EventName, Stage, ZoneName } from '../core/Constants';
 import type { ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
 import { CardTargetSystem } from '../core/gameSystem/CardTargetSystem';
@@ -23,7 +24,7 @@ export class DiscardSpecificCardSystem<TContext extends AbilityContext = Ability
         return card.zoneName !== ZoneName.Discard && super.canAffectInternal(card, context, additionalProperties);
     }
 
-    public override getEffectMessage(context: TContext): [string, any[]] {
+    public override getEffectMessage(context: TContext): [string, MsgArg[]] {
         const properties = this.generatePropertiesFromContext(context);
         return [
             'discard {0}',
@@ -31,7 +32,7 @@ export class DiscardSpecificCardSystem<TContext extends AbilityContext = Ability
         ];
     }
 
-    public override getCostMessage(context: TContext): [string, any[]] {
+    public override getCostMessage(context: TContext): [string, MsgArg[]] {
         const properties = this.generatePropertiesFromContext(context);
         return [
             'discarding {0}',

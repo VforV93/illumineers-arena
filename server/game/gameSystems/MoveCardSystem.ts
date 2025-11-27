@@ -71,7 +71,7 @@ export class MoveCardSystem<TContext extends AbilityContext = AbilityContext> ex
         return this.getEffectMessage(context);
     }
 
-    public override getEffectMessage(context: TContext, additionalProperties: Partial<IMoveCardProperties> = {}): [string, any[]] {
+    public override getEffectMessage(context: TContext, additionalProperties: Partial<IMoveCardProperties> = {}): [string, MsgArg[]] {
         const properties = this.generatePropertiesFromContext(context, additionalProperties) as IMoveCardProperties;
 
         let destination: FormatMessage = { format: 'their {0}', args: [properties.destination] };

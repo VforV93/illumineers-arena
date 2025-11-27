@@ -1,4 +1,5 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
+import type { MsgArg } from '../core/chat/GameChat';
 import { EventName, GameStateChangeRequired } from '../core/Constants';
 import type { IPlayerTargetSystemProperties } from '../core/gameSystem/PlayerTargetSystem';
 import { PlayerTargetSystem } from '../core/gameSystem/PlayerTargetSystem';
@@ -17,14 +18,14 @@ export class ExertInkSystem<TContext extends AbilityContext = AbilityContext> ex
         event.player.exertInks(event.amount);
     }
 
-    public override getEffectMessage(context: TContext): [string, any[]] {
+    public override getEffectMessage(context: TContext): [string, MsgArg[]] {
         const properties = this.generatePropertiesFromContext(context);
 
         if (Helpers.asArray(properties.target).length === 1 && Helpers.asArray(properties.target)[0] === context.player) {
-            return ['pay {0} ink', [properties.amount]];
+            return ['pay {0} ink', [String(properties.amount)]];
         }
 
-        return ['make {0} pay {1} ink', [this.getTargetMessage(properties.target, context), properties.amount]];
+        return ['make {0} pay {1} ink', [this.getTargetMessage(properties.target, context), String(properties.amount)]];
     }
 
     public override getCostMessage(context: TContext): [string, any[]] {

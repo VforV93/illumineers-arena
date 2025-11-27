@@ -1,5 +1,6 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import type { Card } from '../core/card/Card';
+import type { MsgArg } from '../core/chat/GameChat';
 import { EventName, ZoneName, RelativePlayer, WildcardCardType, GameStateChangeRequired } from '../core/Constants';
 import type { GameEvent } from '../core/event/GameEvent';
 import { type ICardTargetSystemProperties, CardTargetSystem } from '../core/gameSystem/CardTargetSystem';
@@ -52,24 +53,24 @@ export class InkCardSystem<TContext extends AbilityContext = AbilityContext> ext
         super.updateEvent(event, target, context, additionalProperties);
     }
 
-    public override getCostMessage(context: TContext): [string, any[]] {
+    public override getCostMessage(context: TContext): [string, MsgArg[]] {
         const properties = this.generatePropertiesFromContext(context) as IInkCardProperties;
-        return ['moving {0} to inkwell', [properties.target]];
+        return ['moving {0} to inkwell', [this.getTargetMessage(properties.target, context)]];
     }
 
-    public override getEffectMessage(context: TContext): [string, any[]] {
+    public override getEffectMessage(context: TContext): [string, MsgArg[]] {
         const properties = this.generatePropertiesFromContext(context) as IInkCardProperties;
         const card = Array.isArray(properties.target) ? properties.target[0] : properties.target;
 
         if (properties.targetPlayer === RelativePlayer.Self) {
             if (card === context.source) {
-                return ['move {0} to their inkwell', [card]];
+                return ['move {0} to their inkwell', [this.getTargetMessage(card, context)]];
             }
             return ['move a card to their inkwell', []];
         }
 
         if (card === context.source) {
-            return ['move {0} to {1}\'s inkwell', [card, card.controller.opponent]];
+            return ['move {0} to {1}\'s inkwell', [this.getTargetMessage(card, context), card.controller.opponent]];
         }
         return ['move a card to {0}\'s inkwell', [card.controller.opponent]];
     }

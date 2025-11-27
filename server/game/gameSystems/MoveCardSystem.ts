@@ -15,7 +15,7 @@ import * as ChatHelpers from '../core/chat/ChatHelpers';
 import type { AttachedUpgradeOverrideHandler } from '../core/gameSystem/CardTargetSystem';
 import { CardTargetSystem, type ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
 import * as Contract from '../core/utils/Contract';
-import type { FormatMessage } from '../core/chat/GameChat';
+import type { FormatMessage, MsgArg } from '../core/chat/GameChat';
 
 /**
  * Properties for moving a card within the game.
@@ -71,7 +71,7 @@ export class MoveCardSystem<TContext extends AbilityContext = AbilityContext> ex
         return this.getEffectMessage(context);
     }
 
-    public override getEffectMessage(context: TContext, additionalProperties: Partial<IMoveCardProperties> = {}): [string, any[]] {
+    public override getEffectMessage(context: TContext, additionalProperties: Partial<IMoveCardProperties> = {}): [string, MsgArg[]] {
         const properties = this.generatePropertiesFromContext(context, additionalProperties) as IMoveCardProperties;
 
         let destination: FormatMessage = { format: 'their {0}', args: [properties.destination] };
@@ -98,7 +98,7 @@ export class MoveCardSystem<TContext extends AbilityContext = AbilityContext> ex
         }
 
         if (properties.destination === ZoneName.Hand) {
-            let target: Card | Card[] | string | FormatMessage = properties.target;
+            let target: MsgArg | MsgArg[] = this.getTargetMessage(properties.target, context);
             if (Helpers.asArray(properties.target).some((card) => card.zoneName === ZoneName.Inkwell)) {
                 const targets = Helpers.asArray(properties.target);
                 target = ChatHelpers.pluralize(targets.length, 'an ink', 'inks');
@@ -109,7 +109,7 @@ export class MoveCardSystem<TContext extends AbilityContext = AbilityContext> ex
                 return [`${ChatHelpers.verb(properties, 'shuffle', 'shuffling')} {0} into {1}`, [properties.target, destination]];
             }
             const targets = Helpers.asArray(properties.target);
-            let target: Card | Card[] | string | FormatMessage = properties.target;
+            let target: MsgArg | MsgArg[] = this.getTargetMessage(targets, context);
             if (targets.some((target) => EnumHelpers.isHiddenFromOpponent(target.zoneName, RelativePlayer.Self))) {
                 target = ChatHelpers.pluralize(targets.length, 'a card', 'cards');
             }
@@ -117,7 +117,7 @@ export class MoveCardSystem<TContext extends AbilityContext = AbilityContext> ex
         }
         return [
             `${ChatHelpers.verb(properties, 'move', 'moving')} {0} to {1}`,
-            [properties.target, properties.destination]
+            [this.getTargetMessage(properties.target, context), properties.destination]
         ];
     }
 

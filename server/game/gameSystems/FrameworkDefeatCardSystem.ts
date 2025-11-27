@@ -1,5 +1,6 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import type { Card } from '../core/card/Card';
+import type { MsgArg } from '../core/chat/GameChat';
 import { CardType, EventName, PhaseName } from '../core/Constants';
 import { type ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
 import * as Contract from '../core/utils/Contract';
@@ -26,7 +27,7 @@ export class FrameworkDefeatCardSystem<TContext extends AbilityContext = Ability
         defeatedByExpiringLastingEffect: false,
     };
 
-    public override getEffectMessage(context: TContext): [string, any[]] {
+    public override getEffectMessage(context: TContext): [string, MsgArg[]] {
         const properties = this.generatePropertiesFromContext(context);
 
         let causeStr: string;
@@ -41,7 +42,7 @@ export class FrameworkDefeatCardSystem<TContext extends AbilityContext = Ability
                 Contract.fail(`Unexpected framework defeat reason: '${properties.defeatSource}'`);
         }
 
-        return ['defeat {0} due to {1}', [properties.target, causeStr]];
+        return ['banish {0} due to {1}', [this.getTargetMessage(properties.target, context), causeStr]];
     }
 
     // fully override the base canAffect method since nothing can interrupt defeat due to framework effect

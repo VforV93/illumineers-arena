@@ -1,4 +1,5 @@
 import type { TriggeredAbilityContext } from '../core/ability/TriggeredAbilityContext';
+import type { MsgArg } from '../core/chat/GameChat';
 import { AbilityType, GameStateChangeRequired, MetaEventName } from '../core/Constants';
 import type { GameEvent } from '../core/event/GameEvent';
 import type { GameObject } from '../core/GameObject';
@@ -65,15 +66,15 @@ export class ReplacementEffectSystem<TContext extends TriggeredAbilityContext = 
         events.push(event);
     }
 
-    public override getEffectMessage(context: TContext): [string, any[]] {
+    public override getEffectMessage(context: TContext): [string, MsgArg[]] {
         const { replacementImmediateEffect, effect } = this.generatePropertiesFromContext(context);
         if (effect) {
             return [effect, []];
         }
         if (replacementImmediateEffect) {
-            return ['{0} instead of {1}', [replacementImmediateEffect.getEffectMessage(context), context.event.card]];
+            return ['{0} instead of {1}', [replacementImmediateEffect.getEffectMessage(context), this.getTargetMessage(context.event.card, context)]];
         }
-        return ['cancel the effects of {0}', [context.event.card]];
+        return ['cancel the effects of {0}', [this.getTargetMessage(context.event.card, context)]];
     }
 
     public override generatePropertiesFromContext(context: TContext, additionalProperties: Partial<IReplacementEffectSystemProperties<TContext>> = {}) {

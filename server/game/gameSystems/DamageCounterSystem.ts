@@ -9,6 +9,7 @@ import type { ICharacterCard } from '../core/card/propertyMixins/CharacterProper
 import type { IDamagedOrDefeatedByAbility } from '../IDamageOrDefeatSource';
 import * as Helpers from '../core/utils/Helpers';
 import * as ChatHelpers from '../core/chat/ChatHelpers';
+import type { MsgArg } from '../core/chat/GameChat';
 
 export interface IDamageCounterProperties extends ICardTargetSystemProperties {
     type: DamageCounterType;
@@ -105,15 +106,15 @@ export class DamageCounterSystem<TContext extends AbilityContext = AbilityContex
         this.addLastKnownInformationToEvent(event, card);
     }
 
-    public override getCostMessage(context: TContext): [string, any[]] {
+    public override getCostMessage(context: TContext): [string, MsgArg[]] {
         const properties = this.generatePropertiesFromContext(context);
 
         if (properties.type === DamageCounterType.Move) {
-            return ['moving {0} damage counter to {1}', [Helpers.derive(properties.amount, properties.target), properties.target]];
+            return ['moving {0} damage counter to {1}', [String(Helpers.derive(properties.amount, properties.target)), this.getTargetMessage(properties.target, context)]];
         }
 
         // properties.type === DamageCounterType.Add - Remaining case
-        return ['adding {0} damage counter to {1}', [Helpers.derive(properties.amount, properties.target), properties.target]];
+        return ['adding {0} damage counter to {1}', [String(Helpers.derive(properties.amount, properties.target)), this.getTargetMessage(properties.target, context)]];
     }
 
     // TODO: might need to refactor getEffectMessage generally so that it has access to the event, doesn't really work for some of the damage scenarios currently
@@ -132,6 +133,6 @@ export class DamageCounterSystem<TContext extends AbilityContext = AbilityContex
             damageTypeStr = 'moving ';
         }
 
-        return [`${damageTypeStr} ${amountStr} damage to {0}`, [properties.target]];
+        return [`${damageTypeStr} ${amountStr} damage to {0}`, [this.getTargetMessage(properties.target, context)]];
     }
 }

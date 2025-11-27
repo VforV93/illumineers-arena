@@ -13,7 +13,6 @@ import * as EnumHelpers from '../utils/EnumHelpers';
 import type { MsgArg } from '../chat/GameChat';
 import type { ICharacterCard } from '../card/propertyMixins/CharacterProperties';
 
-
 /** Records the "last known information" of a card before it left the arena, in case ability text needs to refer back to it. See SWU 8.12. */
 export interface ILastKnownInformation {
     card: Card;
@@ -228,12 +227,12 @@ export abstract class GameSystem<TContext extends AbilityContext = AbilityContex
         return properties;
     }
 
-    public getCostMessage?(context: TContext): [string, any[]] {
+    public getCostMessage?(context: TContext): [string, MsgArg[]] {
         const { target } = this.generatePropertiesFromContext(context);
         return [this.costDescription, [this.getTargetMessage(target, context)]];
     }
 
-    public getEffectMessage(context: TContext, additionalProperties: Partial<TProperties> = {}): [string, any[]] {
+    public getEffectMessage(context: TContext, additionalProperties: Partial<TProperties> = {}): [string, MsgArg[]] {
         const { target } = this.generatePropertiesFromContext(context, additionalProperties);
         return [this.effectDescription, [this.getTargetMessage(target, context)]];
     }

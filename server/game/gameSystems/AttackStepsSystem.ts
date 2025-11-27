@@ -80,24 +80,24 @@ export class AttackStepsSystem<TContext extends AbilityContext = AbilityContext>
 
         Contract.assertTrue(attacker.isUnit());
         if (!attacker.isInPlay()) {
-            context.game.addMessage('The attack cannot proceed as the attacker is no longer in play');
+            context.game.addMessage('The challenge cannot proceed as the challenging card is no longer in play');
             return;
         }
         if (Array.isArray(target)) {
             // if (!target.some((card) => EnumHelpers.isAttackableZone(card.zoneName))) {
             if (!target.some((card) => EnumHelpers.isPlay(card.zoneName))) {
-                context.game.addMessage('The attack cannot proceed as no defenders remain in play');
+                context.game.addMessage('The challenge cannot proceed as no challenged cards remain in play');
                 return;
             }
         } else if (!EnumHelpers.isPlay(target.zoneName)) {
-            context.game.addMessage('The attack cannot proceed as the defender is no longer in play');
+            context.game.addMessage('The challenge cannot proceed as the challenged card is no longer in play');
             return;
         }
 
         this.registerAttackEffects(context, event.attackerLastingEffects, event.defenderLastingEffects, event.attack);
 
-        const attack = event.attack;
-        context.game.addMessage('{0} attacks {1}', attack.attacker, attack.getAllTargets());
+        const attack: Attack = event.attack;
+        context.game.addMessage('{0} sends {1} to challenge {2}', attack.attackingPlayer, attack.attacker, this.getTargetMessage(attack.getAllTargets(), event.context));
         context.game.queueStep(new AttackFlow(context, attack));
     }
 
@@ -112,8 +112,8 @@ export class AttackStepsSystem<TContext extends AbilityContext = AbilityContext>
     public override getEffectMessage(context: TContext): [string, any[]] {
         const properties = this.generatePropertiesFromContext(context);
         return [
-            '{0} initiates attack against {1}',
-            [properties.attacker, properties.target]
+            'declares a challenge by sending {0} to challenge {1}',
+            [properties.attacker, this.getTargetMessage(properties.target, context)]
         ];
     }
 

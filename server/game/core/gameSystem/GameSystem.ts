@@ -13,7 +13,6 @@ import * as EnumHelpers from '../utils/EnumHelpers';
 import type { MsgArg } from '../chat/GameChat';
 import type { ICharacterCard } from '../card/propertyMixins/CharacterProperties';
 
-
 /** Records the "last known information" of a card before it left the arena, in case ability text needs to refer back to it. See SWU 8.12. */
 export interface ILastKnownInformation {
     card: Card;

@@ -24,7 +24,7 @@ export class ExertInkSystem<TContext extends AbilityContext = AbilityContext> ex
             return ['pay {0} ink', [properties.amount]];
         }
 
-        return ['make {0} pay {1} ink', [properties.target, properties.amount]];
+        return ['make {0} pay {1} ink', [this.getTargetMessage(properties.target, context), properties.amount]];
     }
 
     public override getCostMessage(context: TContext): [string, any[]] {

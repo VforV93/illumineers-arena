@@ -54,7 +54,7 @@ export class InkCardSystem<TContext extends AbilityContext = AbilityContext> ext
 
     public override getCostMessage(context: TContext): [string, any[]] {
         const properties = this.generatePropertiesFromContext(context) as IInkCardProperties;
-        return ['moving {0} to inkwell', [properties.target]];
+        return ['moving {0} to inkwell', [this.getTargetMessage(properties.target, context)]];
     }
 
     public override getEffectMessage(context: TContext): [string, any[]] {
@@ -63,13 +63,13 @@ export class InkCardSystem<TContext extends AbilityContext = AbilityContext> ext
 
         if (properties.targetPlayer === RelativePlayer.Self) {
             if (card === context.source) {
-                return ['move {0} to their inkwell', [card]];
+                return ['move {0} to their inkwell', [this.getTargetMessage(card, context)]];
             }
             return ['move a card to their inkwell', []];
         }
 
         if (card === context.source) {
-            return ['move {0} to {1}\'s inkwell', [card, card.controller.opponent]];
+            return ['move {0} to {1}\'s inkwell', [this.getTargetMessage(card, context), card.controller.opponent]];
         }
         return ['move a card to {0}\'s inkwell', [card.controller.opponent]];
     }

@@ -39,6 +39,7 @@ export class DefeatCardSystem<TContext extends AbilityContext = AbilityContext, 
     public override readonly name = 'defeat';
     public override readonly eventName = EventName.OnCardBanished;
     public override readonly costDescription = 'defeating {0}';
+    public override effectDescription = 'defeat {0}';
     protected override readonly targetTypeFilter = [CardType.Character]; // TODO: PRIMA ERA WildcardCardType.unit e upgrade e event
 
     protected override readonly defaultProperties: Partial<IDefeatCardPropertiesBase> = {
@@ -93,11 +94,6 @@ export class DefeatCardSystem<TContext extends AbilityContext = AbilityContext, 
         } else {
             card.moveTo(ZoneName.Discard);
         }
-    }
-
-    public override getEffectMessage(context: TContext, additionalProperties: Partial<TProperties> = {}): [string, any[]] {
-        const properties = this.generatePropertiesFromContext(context, additionalProperties);
-        return ['defeat {0}', [properties.target]];
     }
 
     public override canAffectInternal(card: Card, context: TContext, additionalProperties: Partial<TProperties> = {}, mustChangeGameState = GameStateChangeRequired.None): boolean {

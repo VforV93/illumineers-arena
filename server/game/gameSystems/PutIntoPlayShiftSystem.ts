@@ -35,7 +35,7 @@ export class PutIntoPlayShiftSystem<TContext extends AbilityContext = AbilityCon
 
     public override getEffectMessage(context: TContext): [string, any[]] {
         const properties = this.generatePropertiesFromContext(context);
-        return ['shift {1} to {0}', [properties.target, properties.shiftingCharacter]];
+        return ['shift {1} to {0}', [this.getTargetMessage(properties.target, context), properties.shiftingCharacter]];
     }
 
     public override canAffectInternal(card: Card, context: TContext, additionalProperties: Partial<IPutIntoPlayShiftProperties> = {}): boolean {

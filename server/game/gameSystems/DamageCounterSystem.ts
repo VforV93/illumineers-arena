@@ -109,11 +109,11 @@ export class DamageCounterSystem<TContext extends AbilityContext = AbilityContex
         const properties = this.generatePropertiesFromContext(context);
 
         if (properties.type === DamageCounterType.Move) {
-            return ['moving {0} damage counter to {1}', [Helpers.derive(properties.amount, properties.target), properties.target]];
+            return ['moving {0} damage counter to {1}', [Helpers.derive(properties.amount, properties.target), this.getTargetMessage(properties.target, context)]];
         }
 
         // properties.type === DamageCounterType.Add - Remaining case
-        return ['adding {0} damage counter to {1}', [Helpers.derive(properties.amount, properties.target), properties.target]];
+        return ['adding {0} damage counter to {1}', [Helpers.derive(properties.amount, properties.target), this.getTargetMessage(properties.target, context)]];
     }
 
     // TODO: might need to refactor getEffectMessage generally so that it has access to the event, doesn't really work for some of the damage scenarios currently
@@ -132,6 +132,6 @@ export class DamageCounterSystem<TContext extends AbilityContext = AbilityContex
             damageTypeStr = 'moving ';
         }
 
-        return [`${damageTypeStr} ${amountStr} damage to {0}`, [properties.target]];
+        return [`${damageTypeStr} ${amountStr} damage to {0}`, [this.getTargetMessage(properties.target, context)]];
     }
 }

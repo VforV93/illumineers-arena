@@ -61,6 +61,8 @@ import type { ISearchDeckProperties } from './SearchDeckSystem';
 import { SearchDeckSystem } from './SearchDeckSystem';
 import type { IDrawSpecificCardProperties } from './DrawSpecificCardSystem';
 import { DrawSpecificCardSystem } from './DrawSpecificCardSystem';
+import type { IDelayedEffectProperties } from './DelayedEffectSystem';
+import { DelayedEffectSystem, DelayedEffectType } from './DelayedEffectSystem';
 
 
 type PropsFactory<Props, TContext extends AbilityContext = AbilityContext> = Props | ((context: TContext) => Props);
@@ -206,6 +208,14 @@ export function damage<TContext extends AbilityContext = AbilityContext>(propert
 
 export function damageCounter<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDamageCounterProperties, TContext>) {
     return new DamageCounterSystem<TContext, IDamageCounterProperties>(propertyFactory);
+}
+
+export function delayedCardEffect<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<Omit<IDelayedEffectProperties, 'delayedEffectType'>>) {
+    return new DelayedEffectSystem<TContext>(
+        GameSystem.appendToPropertiesOrPropertyFactory<IDelayedEffectProperties, 'delayedEffectType'>(
+            propertyFactory,
+            { delayedEffectType: DelayedEffectType.Card }
+        ));
 }
 
 export function distributeHealingAmong<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDistributeHealingSystemProperties, TContext>) {

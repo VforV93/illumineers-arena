@@ -1,7 +1,6 @@
 import type { ZoneFilter } from '../Constants';
 import { AbilityType, ZoneName, RelativePlayer, WildcardRelativePlayer, WildcardZoneName } from '../Constants';
 import * as Contract from '../utils/Contract';
-import * as AbilityLimit from './AbilityLimit';
 import * as Helpers from '../utils/Helpers';
 import * as EnumHelpers from '../utils/EnumHelpers';
 import type { Card } from '../card/Card';
@@ -11,6 +10,7 @@ import * as ChatHelpers from '../chat/ChatHelpers';
 import { CardAbilityStep } from './CardAbilityStep';
 import type { AbilityContext } from './AbilityContext';
 import type { GameSystem } from '../gameSystem/GameSystem';
+import { UnlimitedAbilityLimit } from './AbilityLimit';
 
 export abstract class CardAbility extends CardAbilityStep {
     public readonly abilityIdentifier: string;
@@ -21,8 +21,8 @@ export abstract class CardAbility extends CardAbilityStep {
     public constructor(game: Game, card: Card, properties, type = AbilityType.Effect) {
         super(game, card, properties, type);
 
-        this.limit = properties.limit || AbilityLimit.unlimited();
-        this.limit.registerEvents(game);
+        this.limit = properties.limit || new UnlimitedAbilityLimit(this.game);
+        this.limit.registerEvents();
         this.limit.ability = this;
 
         this.printedAbility = properties.printedAbility ?? true;

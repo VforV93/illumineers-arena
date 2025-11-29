@@ -276,6 +276,10 @@ export interface ISerializedGameState {
     player2?: IPlayerSerializedState;
 }
 
+export interface IEventRegistration<Handler = () => void> {
+    name: string;
+    handler: Handler;
+}
 
 // ********************************************** INTERNAL TYPES **********************************************
 interface IReplacementEffectAbilityBaseProps<TSource extends Card = Card> extends Omit<ITriggeredAbilityBaseProps<TSource>,

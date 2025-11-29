@@ -6,7 +6,7 @@ import { OngoingEffectValueWrapper } from '../core/ongoingEffect/effectImpl/Ongo
 import type { StatsModifier } from '../core/ongoingEffect/effectImpl/StatsModifier';
 import StatsModifierWrapper from '../core/ongoingEffect/effectImpl/StatsModifierWrapper';
 import { OngoingEffectBuilder } from '../core/ongoingEffect/OngoingEffectBuilder';
-import type { IAbilityPropsWithType, KeywordNameOrProperties } from '../Interfaces';
+import type { IAbilityPropsWithType, ITriggeredAbilityProps, KeywordNameOrProperties } from '../Interfaces';
 import { cardCannot } from './CardCannot';
 import { playerCannot } from './playerCannot';
 
@@ -38,4 +38,6 @@ export = {
 
     cardCannot,
     playerCannot,
+
+    delayedEffect: (properties: ITriggeredAbilityProps) => OngoingEffectBuilder.card.static(EffectName.DelayedEffect, properties),
 };

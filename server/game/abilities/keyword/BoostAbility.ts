@@ -1,5 +1,4 @@
 import AbilityHelper from '../../AbilityHelper';
-import { perRound } from '../../core/ability/AbilityLimit';
 import type { AbilityContext } from '../../core/ability/AbilityContext';
 import type { Card } from '../../core/card/Card';
 import { ZoneName } from '../../core/Constants';
@@ -14,7 +13,7 @@ export class BoostAbility extends EffectAbility {
         const adjustedProperties = {
             ...properties,
             cost: AbilityHelper.costs.abilityActivationResourceCost(1),
-            limit: perRound(1),
+            limit: new AbilityHelper.limit(game).perRound(1),  // TODO: need refactor with PR 1497
             immediateEffect: new PutCardUnderSystem({}),
         };
         super(game, card, adjustedProperties);

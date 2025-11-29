@@ -8,7 +8,7 @@ import { PlayerTimeRemainingStatus, type IActionTimer } from './actionTimer/IAct
 import * as Helpers from './utils/Helpers';
 import type { Card } from './card/Card';
 import type { MoveZoneDestination, ZoneFilter } from './Constants';
-import { AlertType, CardType, EffectName, PlayType, RelativePlayer, WildcardRelativePlayer, WildcardZoneName, ZoneName } from './Constants';
+import { AlertType, CardType, ChatObjectType, EffectName, PlayType, RelativePlayer, WildcardRelativePlayer, WildcardZoneName, ZoneName } from './Constants';
 import { NoopActionTimer } from './actionTimer/NoopActionTimer';
 import type { AbilityContext } from './ability/AbilityContext';
 import { DeckZone } from './zone/DeckZone';
@@ -731,6 +731,13 @@ export class Player extends GameObject<IPlayerState> {
         return this.getCardsInZone(zone)?.map((card) => {
             return card.getSummary(activePlayer);
         }) ?? [];
+    }
+
+    public override getShortSummary() {
+        return {
+            ...super.getShortSummary(),
+            type: ChatObjectType.Player,
+        };
     }
 
 

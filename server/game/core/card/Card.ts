@@ -1,6 +1,6 @@
 import type { IOngoingEffectSourceState } from '../ongoingEffect/OngoingEffectSource';
 import type { ICardDataJson } from '../../../utils/cardData/CardDataInterfaces';
-import { AbilityRestriction, CardType, DeckZoneDestination, Duration, EffectName, EventName, RelativePlayer, WildcardRelativePlayer, WildcardZoneName } from '../Constants';
+import { AbilityRestriction, CardType, ChatObjectType, DeckZoneDestination, Duration, EffectName, EventName, RelativePlayer, WildcardRelativePlayer, WildcardZoneName } from '../Constants';
 import type { KeywordInstance, KeywordWithCostValues } from '../ability/KeywordInstance';
 import type { KeywordName, MoveZoneDestination } from '../Constants';
 import { Subtype } from '../Constants';
@@ -1078,6 +1078,13 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
             controllerId: this.controller.id,
             type: this.type
         };
+    }
+
+    public override getShortSummary() {
+        return { ...super.getShortSummary(),
+            controllerId: this.controller.id,
+            setId: this.setId,
+            type: ChatObjectType.Card };
     }
 
     public override getShortSummaryForControls(activePlayer: Player): any {

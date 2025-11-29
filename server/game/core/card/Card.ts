@@ -1084,7 +1084,8 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return { ...super.getShortSummary(),
             controllerId: this.controller.id,
             setId: this.setId,
-            type: ChatObjectType.Card };
+            type: ChatObjectType.Card,
+            printedType: this.printedType };
     }
 
     public override getShortSummaryForControls(activePlayer: Player): any {

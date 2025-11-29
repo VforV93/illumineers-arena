@@ -1,6 +1,5 @@
 import type { ICardTargetResolver, ICardTargetsResolver } from '../../../TargetInterfaces';
 import type { AbilityContext } from '../AbilityContext';
-// import type { PlayerOrCardAbility } from '../PlayerOrCardAbility';
 import type { ITargetResult } from './TargetResolver';
 import { TargetResolver } from './TargetResolver';
 import * as CardSelectorFactory from '../../cardSelector/CardSelectorFactory';
@@ -11,7 +10,6 @@ import type { Player } from '../../Player';
 import * as Contract from '../../utils/Contract';
 import * as Helpers from '../../utils/Helpers.js';
 import * as EnumHelpers from '../../utils/EnumHelpers.js';
-// import type { GameSystem } from '../../gameSystem/GameSystem';
 import type { ISelectCardPromptProperties } from '../../gameSteps/PromptInterfaces';
 import { SelectCardMode } from '../../gameSteps/PromptInterfaces';
 import type { BaseCardSelector } from '../../cardSelector/BaseCardSelector';
@@ -23,10 +21,11 @@ import type { PlayerOrCardAbility } from '../PlayerOrCardAbility';
  * Target resolver for selecting cards for the target of an effect.
  */
 export class CardTargetResolver extends TargetResolver<ICardTargetsResolver<AbilityContext>> {
-    private immediateEffect: GameSystem;
-    private selector: BaseCardSelector<AbilityContext>;
+    private readonly immediateEffect: GameSystem;
+    private readonly selector: BaseCardSelector<AbilityContext>;
+    private readonly targetMode: TargetMode;
 
-    private static choosingFromHiddenPrompt = '\n(because you are choosing from a hidden zone you may choose nothing)';
+    private static readonly choosingFromHiddenPrompt = '\n(because you are choosing from a hidden zone you may choose nothing)';
 
     public static allZonesAreHidden(zoneFilter: ZoneFilter | ZoneFilter[], controller: RelativePlayer): boolean {
         if (!zoneFilter) {
@@ -42,6 +41,8 @@ export class CardTargetResolver extends TargetResolver<ICardTargetsResolver<Abil
         if (this.properties.mode === TargetMode.UpTo || this.properties.mode === TargetMode.UpToVariable) {
             this.properties.canChooseNoCards = this.properties.canChooseNoCards ?? true;
         }
+
+        this.targetMode = this.properties.mode || TargetMode.Single;
 
         if ('canChooseNoCards' in this.properties) {
             this.properties.optional = this.properties.optional || this.properties.canChooseNoCards;
@@ -100,7 +101,7 @@ export class CardTargetResolver extends TargetResolver<ICardTargetsResolver<Abil
     }
 
     protected override setTargetResult(context: AbilityContext, target: Card | Card[]): void {
-        super.setTargetResult(context, this.properties.mode === TargetMode.Single || this.properties.mode == null ? target : Helpers.asArray(target));
+        super.setTargetResult(context, this.targetMode === TargetMode.Single ? target : Helpers.asArray(target));
     }
 
     public override hasLegalTarget(context: AbilityContext) {
@@ -146,7 +147,7 @@ export class CardTargetResolver extends TargetResolver<ICardTargetsResolver<Abil
         ) {
             let effectiveTargetFound = false;
             for (const target of legalTargets) {
-                const contextWithTarget = this.getContextCopy(target, context, this.properties.mode);
+                const contextWithTarget = this.getContextCopy(target, context, this.targetMode);
 
                 if (this.immediateEffect.hasLegalTarget(contextWithTarget, {}, GameStateChangeRequired.MustFullyOrPartiallyResolve)) {
                     effectiveTargetFound = true;
@@ -201,7 +202,7 @@ export class CardTargetResolver extends TargetResolver<ICardTargetsResolver<Abil
             buttons: buttons,
             mustSelect: mustSelect,
             isOpponentEffect: player === context.player.opponent,
-            selectCardMode: this.properties.mode === TargetMode.Single ? SelectCardMode.Single : SelectCardMode.Multiple,
+            selectCardMode: this.targetMode === TargetMode.Single ? SelectCardMode.Single : SelectCardMode.Multiple,
             hideIfNoLegalTargets: this.properties.hideIfNoLegalTargets,
             immediateEffect: this.immediateEffect,
             attackTargetingHighlightAttacker: this.properties.attackTargetingHighlightAttacker,
@@ -273,7 +274,7 @@ export class CardTargetResolver extends TargetResolver<ICardTargetsResolver<Abil
         }
 
         return this.getAllLegalTargets(context).some((card) => {
-            const contextCopy = this.getContextCopy(card, context, this.properties.mode);
+            const contextCopy = this.getContextCopy(card, context, this.targetMode);
             if (this.properties.immediateEffect && this.properties.immediateEffect.hasTargetsChosenByPlayer(contextCopy, player)) {
                 return true;
             }

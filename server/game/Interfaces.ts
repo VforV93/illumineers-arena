@@ -33,6 +33,8 @@ import type { UnderZone } from './core/zone/Under';
 /** Interface definition for addActionAbility */
 export type ITriggeredAbilityProps<TSource extends Card = Card> = ITriggeredAbilityWhenProps<TSource> | ITriggeredAbilityAggregateWhenProps<TSource>;
 export type IReplacementEffectAbilityProps<TSource extends Card = Card> = IReplacementEffectAbilityWhenProps<TSource> | IReplacementEffectAbilityAggregateWhenProps<TSource>;
+export type IWhenQuestTriggeredAbilityProps<TSource extends Card = Card> = ITriggeredAbilityBaseProps<TSource>;
+export type IWhenBanishTriggeredAbilityProps<TSource extends Card = Card> = ITriggeredAbilityBaseProps<TSource>;
 
 export type IEffectAbilityProps<TSource extends Card = Card> = Exclude<IAbilityPropsWithSystems<AbilityContext<TSource>>, 'optional'> & {
     condition?: (context?: AbilityContext<TSource>) => boolean;

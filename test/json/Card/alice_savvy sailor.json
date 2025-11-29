@@ -1,0 +1,29 @@
+{
+  "name": "Alice",
+  "subtitle": "Savvy Sailor",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.) AHOY! Whenever this character quests, another chosen character of yours gets +1 and gains Ward until the start of your next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "161"
+  },
+  "rarity": "super",
+  "id": "161_AZS",
+  "internal_name": "alice_savvy sailor"
+}

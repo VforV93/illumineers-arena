@@ -1,0 +1,27 @@
+{
+  "name": "Fergus McDuck",
+  "subtitle": "Scrooge's Father",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor"
+  ],
+  "rules_text": "TOUGHEN UP When you play this character, chosen character of yours gains Ward until the start of your next turn. (Opponents can't choose them except to challenge.)",
+  "flavor_text": "Ach, close the secret entrance! You're letting all the mysterious air out!",
+  "set_id": {
+    "set": "WHI",
+    "number": "144"
+  },
+  "rarity": "common",
+  "id": "144_WHI",
+  "internal_name": "fergus mcduck_scrooges father"
+}

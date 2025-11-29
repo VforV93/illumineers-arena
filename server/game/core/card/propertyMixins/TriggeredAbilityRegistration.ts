@@ -1,8 +1,9 @@
-import type { IReplacementEffectAbilityProps, ITriggeredAbilityProps } from '../../../Interfaces';
+import type { IReplacementEffectAbilityProps, ITriggeredAbilityProps, IWhenBanishTriggeredAbilityProps, IWhenQuestTriggeredAbilityProps } from '../../../Interfaces';
 import ReplacementEffectAbility from '../../ability/ReplacementEffectAbility';
 import type TriggeredAbility from '../../ability/TriggeredAbility';
 import type { Card, CardConstructor, ICardState } from '../Card';
 import * as Contract from '../../utils/Contract';
+import { EventName } from '../../Constants';
 
 export interface ICardWithTriggeredAbilities {
     getTriggeredAbilities(): TriggeredAbility[];
@@ -30,6 +31,22 @@ export function WithTriggeredAbilities<TBaseClass extends CardConstructor<TState
 
         protected addTriggeredAbility(properties: ITriggeredAbilityProps<this>): TriggeredAbility {
             const ability = this.createTriggeredAbility(properties);
+            this.triggeredAbilities.push(ability);
+            return ability;
+        }
+
+        protected addWhenQuestTriggeredAbility(properties: IWhenQuestTriggeredAbilityProps<this>): TriggeredAbility {
+            const ability = this.createTriggeredAbility({ ...properties, when: { [EventName.OnQuest]: (event, context) => {
+                return event.card === context.source;
+            } } });
+            this.triggeredAbilities.push(ability);
+            return ability;
+        }
+
+        protected addWhenBanishTriggeredAbility(properties: IWhenBanishTriggeredAbilityProps<this>): TriggeredAbility {
+            const ability = this.createTriggeredAbility({ ...properties, when: { [EventName.OnCardBanished]: (event, context) => {
+                return event.card === context.source;
+            } } });
             this.triggeredAbilities.push(ability);
             return ability;
         }

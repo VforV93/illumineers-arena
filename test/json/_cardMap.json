@@ -2448,6 +2448,18 @@
     "type": "item"
   },
   {
+    "id": "137_URS",
+    "internal_name": "anna_braving the storm",
+    "name": "Anna",
+    "subtitle": "Braving the Storm",
+    "set": "URS",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
     "id": "1_SSK",
     "internal_name": "koda_talkative cub",
     "name": "Koda",
@@ -4944,6 +4956,18 @@
     "type": "character"
   },
   {
+    "id": "161_AZS",
+    "internal_name": "alice_savvy sailor",
+    "name": "Alice",
+    "subtitle": "Savvy Sailor",
+    "set": "AZS",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
     "id": "163_AZS",
     "internal_name": "sail the azurite sea",
     "name": "Sail the Azurite Sea",
@@ -4965,6 +4989,18 @@
       "steel"
     ],
     "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "181_AZS",
+    "internal_name": "john silver_ships cook",
+    "name": "John Silver",
+    "subtitle": "Ship's Cook",
+    "set": "AZS",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3,
     "type": "character"
   },
   {
@@ -5195,6 +5231,30 @@
       "amethyst"
     ],
     "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "144_WHI",
+    "internal_name": "fergus mcduck_scrooge's father",
+    "name": "Fergus McDuck",
+    "subtitle": "Scrooge's Father",
+    "set": "WHI",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "152_WHI",
+    "internal_name": "ichabod crane_scared out of his mind",
+    "name": "Ichabod Crane",
+    "subtitle": "Scared Out of His Mind",
+    "set": "WHI",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2,
     "type": "character"
   },
   {

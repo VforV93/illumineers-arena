@@ -1115,13 +1115,13 @@ export class GameServer {
 
                     // Check if the user is still disconnected after the timer
                     if (lobby?.isDisconnected(id, socket.id)) {
-                        logger.info(`GameServer: User ${id} on socket id ${socket.id} is disconnected from lobby for more than 20s, removing from lobby`, { userId: id });
+                        logger.info(`GameServer: User ${id} on socket id ${socket.id} is disconnected from lobby ${lobby.id} for more than ${timeoutSeconds}s, removing from lobby`, { userId: id, lobbyId: lobby.id });
 
                         this.userLobbyMap.delete(id);
 
                         if (isMatchmaking) {
                             logger.info(
-                                `GameServer: User ${id} disconnected from matchmaking during countdown, setting 20s restriction for joining new game`,
+                                `GameServer: User ${id} disconnected from matchmaking during countdown for lobby ${lobby.id}, setting 20s restriction for joining new game`,
                                 { userId: id }
                             );
                             this.playerMatchmakingDisconnectedTime.set(id, new Date());

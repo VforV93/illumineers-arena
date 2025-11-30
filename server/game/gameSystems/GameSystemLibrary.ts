@@ -61,6 +61,8 @@ import type { ISearchDeckProperties } from './SearchDeckSystem';
 import { SearchDeckSystem } from './SearchDeckSystem';
 import type { IDrawSpecificCardProperties } from './DrawSpecificCardSystem';
 import { DrawSpecificCardSystem } from './DrawSpecificCardSystem';
+import type { IMoveSpecificCardProperties } from './MoveSpecificCardSystem';
+import { MoveSpecificCardSystem } from './MoveSpecificCardSystem';
 import type { IDelayedEffectProperties } from './DelayedEffectSystem';
 import { DelayedEffectSystem, DelayedEffectType } from './DelayedEffectSystem';
 
@@ -103,6 +105,15 @@ export function draw<TContext extends AbilityContext = AbilityContext>(propertyF
  */
 export function drawSpecificCard<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDrawSpecificCardProperties, TContext> = {}) {
     return new DrawSpecificCardSystem<TContext>(propertyFactory);
+}
+
+/**
+ * Moves specific cards to hand without triggering draw events.
+ * Use this for effects that "put cards into your hand" rather than "draw cards".
+ * Works with deckSearch's selectedCardsImmediateEffect.
+ */
+export function moveSpecificCard<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IMoveSpecificCardProperties, TContext> = {}) {
+    return new MoveSpecificCardSystem<TContext>(propertyFactory);
 }
 
 export function gainLore<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IGainLoreProperties<TContext>, TContext>) {
@@ -232,6 +243,10 @@ export function conditional<TContext extends AbilityContext = AbilityContext>(pr
 
 export function optional<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IOptionalSystemProperties<TContext>, TContext>) {
     return new OptionalSystem<TContext>(propertyFactory);
+}
+
+export function moveCard<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IMoveCardProperties, TContext>) {
+    return new MoveCardSystem<TContext>(propertyFactory);
 }
 
 /**

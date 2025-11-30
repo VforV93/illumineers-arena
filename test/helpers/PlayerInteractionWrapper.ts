@@ -393,7 +393,7 @@ export class PlayerInteractionWrapper {
      * {
      *    card: String,
      *    exerted: Boolean
-     *    characterIn: CharacterCard[],
+     *    charactersIn: CharacterCard[],
      *    damage: Number
      *  }
      * or String containing name or id of the card
@@ -432,8 +432,8 @@ export class PlayerInteractionWrapper {
                 (card as ICardWithDamageProperty).damage = options.damage;
             }
 
-            if (!!options.characterIn) {
-                for (const CharacterCard of options.characterIn) {
+            if (!!options.charactersIn) {
+                for (const CharacterCard of options.charactersIn) {
                     const CharacterCardObject = this.findCardByName(CharacterCard, [ZoneName.Character]);
                     (CharacterCardObject as ICharacterCard).moveToLocation((card as ILocationCard));
                 }

@@ -3,6 +3,22 @@
 const Util = require('./Util.js');
 
 var customMatchers = {
+    toHavePrompt: function () {
+        return {
+            compare: function (actual, expected) {
+                var result = {};
+                result.pass = actual.hasPrompt(expected);
+
+                if (result.pass) {
+                    result.message = `Expected ${actual.name} not to have prompt '${expected}' but it did.`;
+                } else {
+                    result.message = `Expected ${actual.name} to have prompt '${expected}' but the prompt is:\n${Util.formatPrompt(actual.currentPrompt(), actual.currentActionTargets)}`;
+                }
+
+                return result;
+            }
+        };
+    },
     toBeAbleToSelectAllOf: function () {
         return {
             compare: function (player, cards) {

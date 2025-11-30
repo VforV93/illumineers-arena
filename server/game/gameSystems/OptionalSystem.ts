@@ -55,6 +55,8 @@ export class OptionalSystem<TContext extends AbilityContext = AbilityContext> ex
                         const [effectMessage, effectArgs] = properties.innerSystem.getEffectMessage(context);
                         const messageArgs: MsgArg[] = [context.player, ' uses ', context.source, ' to ', { format: effectMessage, args: effectArgs }];
                         context.game.addMessage(`{${[...Array(messageArgs.length).keys()].join('}{')}}`, ...messageArgs);
+
+                        properties.innerSystem.queueGenerateEventGameSteps(events, context, additionalProperties);
                     }, `queue generate event game steps for ${this.name}`);
                 },
                 () => undefined,

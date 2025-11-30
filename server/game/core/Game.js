@@ -652,22 +652,35 @@ class Game extends EventEmitter {
      * @returns {undefined}
      */
     beginRound() {
+        let isFirstRound = false;
         if (this.actionPhaseActivePlayer == null) {
+            isFirstRound = true;
             this.actionPhaseActivePlayer = this.initialFirstPlayer;
         }
-        this.actionPhaseActivePlayer.passedActionPhase = false;
+
+        this.queueSimpleStep(() => {
+            this.actionPhaseActivePlayer.passedActionPhase = false;
+        }, 'resetPassedActionPhase');
 
         this.createEventAndOpenWindow(EventName.OnBeginRound, null, {}, TriggerHandlingMode.ResolvesTriggers);
-        this.queueStep(new ActionPhase(this, () => this.getNextActionNumber() /* , this.snapshotManager */)); // TODO
         this.queueSimpleStep(() => {
             if (this.actionPhaseActivePlayer === this.initialFirstPlayer) {
                 this.roundNumber++;
             }
         }, 'incrementRoundNumber');
-        this.queueStep(new RegroupPhase(this));
-        this.queueStep(new SetPhase(this));
-        this.queueStep(new DrawPhase(this));
+        if (!isFirstRound) {
+            this.queueStep(new RegroupPhase(this));
+            this.queueStep(new SetPhase(this));
+            this.queueStep(new DrawPhase(this));
+        }
+        this.queueStep(new ActionPhase(this, () => this.getNextActionNumber() /* , this.snapshotManager */)); // TODO
+
         this.queueSimpleStep(() => this.roundEnded(), 'roundEnded');
+        if (this.actionPhaseActivePlayer != null) {
+            this.queueSimpleStep(() => {
+                this.rotateActivePlayer();
+            }, 'rotatePlayerAtRoundStart');
+        }
         // Remove the recursive call that was causing infinite loop
         this.queueSimpleStep(() => this.beginRound(), 'beginRound');
     }
@@ -896,11 +909,9 @@ class Game extends EventEmitter {
     }
 
     /**
-     * Checks who the next legal active player for the action phase should be and updates @member {activePlayer}. If none available, sets it to null.
+     * Handles end of action phase priority pass. Player rotation now happens at the beginning of the next round.
      */
     rotateActivePlayer() {
-        Contract.assertTrue(this.currentPhase === PhaseName.Action, `rotateActivePlayer can only be called during the action phase, instead called during ${this.currentPhase}`);
-        // if (!this.actionPhaseActivePlayer.opponent.passedActionPhase) {
         this.createEventAndOpenWindow(
             EventName.OnPassActionPhasePriority,
             null,
@@ -909,18 +920,14 @@ class Game extends EventEmitter {
             () => {
                 // Hide inked cards for the player who just passed their turn
                 this.actionPhaseActivePlayer.inkwellZone.hideInkedThisTurnCards();
+                // Rotate active player
                 this.actionPhaseActivePlayer = this.actionPhaseActivePlayer.opponent;
 
-                this.actionPhaseActivePlayer.actionTimer.start();
-                this.actionPhaseActivePlayer.actionTimer.pause();
+                // Prepare timers for the opponent (who will become active at round start)
+                this.actionPhaseActivePlayer.opponent.actionTimer.start();
+                this.actionPhaseActivePlayer.opponent.actionTimer.pause();
             }
         );
-        // }
-        // else if (this.actionPhaseActivePlayer.passedActionPhase) {
-        //     this.actionPhaseActivePlayer = null;
-        // }
-
-        // by default, if the opponent has passed and the active player has not, they remain the active player and play continues
     }
 
     setRandomSeed(seed) {

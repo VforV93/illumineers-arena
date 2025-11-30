@@ -70,6 +70,28 @@ export class PlayerInteractionWrapper {
         );
     }
 
+    public clickCardInDisplayCardPrompt(card, allowClickUnselectable = false) {
+        Util.checkNullCard(card);
+
+        const currentPrompt = this.player.currentPrompt();
+
+        const clickingCard = currentPrompt.displayCards.find(
+            (cardEntry) => cardEntry.cardUuid === card.uuid
+        );
+
+        if (!clickingCard || (!allowClickUnselectable && (clickingCard.selectionState === 'unselectable' || clickingCard.selectionState === 'invalid'))) {
+            throw new TestSetupError(
+                `Couldn't click on '${card.internalName}' in card display prompt for ${this.player.name}. Current prompt is:\n${Util.formatBothPlayerPrompts(this.testContext)}`
+            );
+        }
+
+        this.game.menuButton(this.player.id, card.uuid, currentPrompt.promptUuid, 'menuButton');
+        this.game.continue();
+
+        // this.checkUnserializableGameState();
+        return card;
+    }
+
     public clickCard(card: Card | string, zone: ZoneFilter[] | WildcardZoneName.Any = WildcardZoneName.Any, side: string = '', expectChange = true) {
         Util.checkNullCard(card);
 

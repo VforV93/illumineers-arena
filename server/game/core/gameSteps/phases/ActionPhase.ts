@@ -36,41 +36,20 @@ export class ActionPhase extends Phase {
     }
 
     public queueNextAction(postUndo = false) {
-        if (postUndo) {
-            // TODO: this is a hack to get around the fact that the pipeline queueing isn't set up to handle being cleared in the middle of a phase.
-            // will be fixed in the next PR which will address the phase logic during undo
-            this.game.queueSimpleStep(() => this.rotateActiveQueueNextAction(), 'rotateActiveQueueNextAction');
-        }
-
         this.game.queueStep(new ActionWindow(
             this.game,
-            'Action Window',
-            'action',
             this.prevPlayerPassed,
             this.passStatusHandler,
             postUndo ? this.game.actionNumber : this.getNextActionNumber(),
             // this.snapshotManager
         ));
 
-        if (!postUndo) {
-            this.game.queueSimpleStep(() => this.rotateActiveQueueNextAction(), 'rotateActiveQueueNextAction');
-        }
-        // this.game.queueSimpleStep(() => this.rotateActiveQueueNextAction(), 'rotateActiveQueueNextAction');
+        this.game.queueSimpleStep(() => this.rotateActiveQueueNextAction(), 'rotateActiveQueueNextAction');
     }
 
     private rotateActiveQueueNextAction() {
         const currentActivePlayerPaased = this.game.actionPhaseActivePlayer?.passedActionPhase;
         // breaks the action loop if both players have passed
-        this.game.queueSimpleStep(() => {
-            // const activePlayer = this.game.getActivePlayer();
-            // if (activePlayer && activePlayer.hasOngoingEffect(EffectName.AdditionalAction)) {
-            //     activePlayer.removeOngoingEffects(EffectName.AdditionalAction);
-            // } else {
-            if (currentActivePlayerPaased) {
-                this.game.rotateActivePlayer();
-            }
-            // }
-        }, 'rotateActivePlayer');
 
         this.game.queueSimpleStep(() => {
             if (!currentActivePlayerPaased) {  //  !== null

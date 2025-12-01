@@ -7,7 +7,7 @@ set -euo pipefail
 
 REGISTRY_NAME="illumineers-arena"
 IMAGE_NAME="illumineers-arena-backend"
-VERSION="v0.0.4"
+VERSION="v0.0.7"
 DOCTL_CONTEXT="${DOCTL_CONTEXT:-buzzo-token}"
 REGISTRY_HOST="registry.digitalocean.com"
 

@@ -18,7 +18,7 @@ export interface ISetCode {
 }
 
 export interface ICardDataJson {
-    alternativeArtId?: string;
+    variantCardId?: string;
     name: string;
     subtitle?: string;
     type: CardType;

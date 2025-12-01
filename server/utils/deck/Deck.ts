@@ -16,19 +16,19 @@ export interface IDeckList {
 }
 
 export class Deck {
-    private static buildDecklistEntry(cardId: string, count: number, cardDataGetter: CardDataGetter, alternativeArtCardId?: string): IInternalCardEntry {
+    private static buildDecklistEntry(cardId: string, count: number, cardDataGetter: CardDataGetter): IInternalCardEntry {
         const internalId = cardId;  // cardDataGetter.setCodeMap.get(cardId);
         Contract.assertNotNullLike(internalId, `Card ${cardId} not found in set code map`);
 
         const mapEntry = cardDataGetter.cardMap.get(internalId);
         Contract.assertNotNullLike(mapEntry, `Card internal id ${internalId} for set code ${cardId} not found in card map`);
 
-        return { id: cardId, count, internalName: mapEntry.id, cost: mapEntry.ink_cost, type: mapEntry.type, alternativeArtId: alternativeArtCardId };
+        return { id: cardId, count, internalName: mapEntry.id, cost: mapEntry.ink_cost, type: mapEntry.type };
     }
 
     public readonly id?: string;
     private readonly cardDataGetter: CardDataGetter;
-    private deckCards: Map<string, { alternativeArtId?: string; count: number }>;
+    private deckCards: Map<string, number>;
 
     public constructor(decklist: IDecklistInternal, cardDataGetter: CardDataGetter) {
         this.id = decklist.deckID;
@@ -81,21 +81,20 @@ export class Deck {
 
         console.log('variantCardPreferences', variantCardPreferences);
         // deck
-        for (const [cardSetCode, { count, alternativeArtId }] of this.deckCards ?? []) {
+        for (const [cardSetCode, count] of this.deckCards ?? []) {
             console.log('cardSetCode', cardSetCode);
 
             // Get card data to check for holo preference
             const cardData = await cardDataGetter.getCardBySetCodeAsync(cardSetCode);
 
-            // Use holo preference if available, otherwise use deck's alternativeArtId
-            const finalAlternativeArtId = variantCardPreferences.get(cardData.id);
+            const finalvariantCardId = variantCardPreferences.get(cardData.id);
 
             const cardCopies = await this.buildCardsFromSetCodeAsync(
                 cardSetCode,
                 player,
                 cardDataGetter,
                 count,
-                finalAlternativeArtId
+                finalvariantCardId
             );
 
             for (const cardCopy of cardCopies) {
@@ -109,31 +108,31 @@ export class Deck {
         return result;
     }
 
-    private convertMapToCardList(cardsMap: Map<string, { alternativeArtId?: string; count: number }>): IInternalCardEntry[] {
+    private convertMapToCardList(cardsMap: Map<string, number>): IInternalCardEntry[] {
         const cardList: IInternalCardEntry[] = [];
-        for (const [id, { count, alternativeArtId }] of cardsMap.entries()) {
+        for (const [id, count] of cardsMap.entries()) {
             if (count === 0) {
                 continue;
             }
 
-            cardList.push(Deck.buildDecklistEntry(id, count, this.cardDataGetter, alternativeArtId));
+            cardList.push(Deck.buildDecklistEntry(id, count, this.cardDataGetter));
         }
 
         return cardList;
     }
 
     private convertCardListToMap(cardList: ILorcanaDbCardEntry[], allCardIds: Set<string>) {
-        const cardsMap = new Map<string, { alternativeArtId?: string; count: number }>();
+        const cardsMap = new Map<string, number>();
         const missingCardIds = new Set(allCardIds);
 
         for (const cardEntry of cardList) {
-            cardsMap.set(cardEntry.id, { count: cardEntry.count, alternativeArtId: cardEntry.alternativeArtId });
+            cardsMap.set(cardEntry.id, cardEntry.count);
             missingCardIds.delete(cardEntry.id);
         }
 
         // add an entry with count 0 for cards that are in the other part of the decklist
         for (const cardId of missingCardIds) {
-            cardsMap.set(cardId, { count: 0, alternativeArtId: undefined });
+            cardsMap.set(cardId, 0);
         }
 
         return cardsMap;
@@ -144,7 +143,7 @@ export class Deck {
         player: Player,
         cardDataGetter: CardDataGetter,
         count: number,
-        alternativeArtId?: string
+        variantCardId?: string
     ) {
         if (count === 0) {
             return [];
@@ -154,8 +153,8 @@ export class Deck {
         const cardData = await cardDataGetter.getCardBySetCodeAsync(setCode);
         const generatedCards: Card[] = [];
 
-        if (alternativeArtId) {
-            cardData.alternativeArtId = alternativeArtId;
+        if (variantCardId) {
+            cardData.variantCardId = variantCardId;
         }
 
         for (let i = 0; i < count; i++) {

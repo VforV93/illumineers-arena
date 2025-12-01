@@ -43,7 +43,7 @@ node build/test/server/database/TestLocalMongoDBConnection.js
 ### Collections:
 - `userProfiles` - User account information
 - `decks` - User deck data
-- `holoPreferences` - User holographic card preferences
+- `variantCardPreferences` - User holographic card preferences
 
 ### Indexes:
 - User profiles: `id` (unique), `username` (unique)

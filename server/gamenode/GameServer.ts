@@ -410,7 +410,7 @@ export class GameServer {
 
         app.post('/api/save-card-rarity', authMiddleware(), async (req, res, next) => {
             try {
-                const { cardId, holoCardId } = req.body;
+                const { cardId, variantCardId } = req.body;
                 const user = req.user as User;
 
                 // Check if user is authenticated
@@ -423,11 +423,11 @@ export class GameServer {
                 }
 
                 // Validate request body
-                if (!cardId || !holoCardId) {
-                    logger.error(`GameServer (save-card-rarity): User ${user.getId()} submitted invalid data - cardId: ${cardId}, holoCardId: ${holoCardId}`);
+                if (!cardId || !variantCardId) {
+                    logger.error(`GameServer (save-card-rarity): User ${user.getId()} submitted invalid data - cardId: ${cardId}, variantCardId: ${variantCardId}`);
                     return res.status(400).json({
                         success: false,
-                        message: 'Both cardId and holoCardId are required'
+                        message: 'Both cardId and variantCardId are required'
                     });
                 }
 
@@ -444,15 +444,15 @@ export class GameServer {
                 }
 
                 // Save the card rarity preference
-                await mongoService.updateHoloPreferencesAsync(user.getId(), cardId, holoCardId);
+                await mongoService.updateVariantCardPreferencesAsync(user.getId(), cardId, variantCardId);
 
-                logger.info(`GameServer (save-card-rarity): User ${user.getId()} saved rarity preference for card ${cardId} -> ${holoCardId}`);
+                logger.info(`GameServer (save-card-rarity): User ${user.getId()} saved rarity preference for card ${cardId} -> ${variantCardId}`);
 
                 return res.status(200).json({
                     success: true,
                     message: 'Card rarity preference saved successfully',
                     cardId,
-                    holoCardId
+                    variantCardId
                 });
             } catch (err) {
                 logger.error('GameServer (save-card-rarity) Server error: ', err);
@@ -486,7 +486,7 @@ export class GameServer {
                 }
 
                 // Get user's holo preferences
-                const preferences = await mongoService.getHoloPreferencesAsync(user.getId());
+                const preferences = await mongoService.getVariantCardPreferencesAsync(user.getId());
 
                 return res.status(200).json({
                     success: true,

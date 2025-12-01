@@ -58,17 +58,17 @@ export class Deck {
         // Fetch user's holo preferences from MongoDB
         const { getMongoDbServiceAsync } = await import('../../services/MongoDBService');
         const mongoService = await getMongoDbServiceAsync();
-        const holoPreferences = new Map<string, string>();
+        const variantCardPreferences = new Map<string, string>();
 
         if (mongoService && player.user) {
             try {
-                const preferences = await mongoService.getHoloPreferencesAsync(player.user.id);
+                const preferences = await mongoService.getVariantCardPreferencesAsync(player.user.id);
                 if (preferences?.list) {
-                    // Create a map of cardId -> holoCardId for quick lookups
+                    // Create a map of cardId -> variantCardId for quick lookups
                     for (const pref of preferences.list) {
-                        holoPreferences.set(pref.cardId, pref.holoCardId);
+                        variantCardPreferences.set(pref.cardId, pref.variantCardId);
                     }
-                    // console.log(`Loaded ${holoPreferences.size} holo preferences for player ${player.user.getUsername()}`);
+                    // console.log(`Loaded ${variantCardPreferences.size} holo preferences for player ${player.user.getUsername()}`);
                 }
             } catch (error) {
                 console.error('Failed to load holo preferences:', error);
@@ -79,7 +79,7 @@ export class Deck {
         // TODO: get all card data at once to reduce async calls
 
 
-        console.log('holoPreferences', holoPreferences);
+        console.log('variantCardPreferences', variantCardPreferences);
         // deck
         for (const [cardSetCode, { count, alternativeArtId }] of this.deckCards ?? []) {
             console.log('cardSetCode', cardSetCode);
@@ -88,7 +88,7 @@ export class Deck {
             const cardData = await cardDataGetter.getCardBySetCodeAsync(cardSetCode);
 
             // Use holo preference if available, otherwise use deck's alternativeArtId
-            const finalAlternativeArtId = holoPreferences.get(cardData.id);
+            const finalAlternativeArtId = variantCardPreferences.get(cardData.id);
 
             const cardCopies = await this.buildCardsFromSetCodeAsync(
                 cardSetCode,

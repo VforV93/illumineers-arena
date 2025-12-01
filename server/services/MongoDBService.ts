@@ -6,14 +6,14 @@ import type {
     IDeckStatsEntity,
     IUserProfileDataEntity,
     UserPreferences,
-    IHoloPreferencesEntity
+    IVariantCardPreferencesEntity
 } from './MongoDBInterfaces';
 import { z } from 'zod';
 import {
     iDeckDataEntitySchema,
     iDeckStatsEntitySchema,
     iUserProfileDataEntitySchema,
-    iHoloPreferencesEntitySchema
+    iVariantCardPreferencesEntitySchema
 } from './MongoDBInterfaceSchemas';
 
 // Global variable
@@ -110,9 +110,9 @@ class MongoDBService {
             await decks.createIndex({ userId: 1 });
 
             // Holo preferences collection indexes
-            const holoPreferences = this.db.collection('holoPreferences');
-            await holoPreferences.createIndex({ id: 1 }, { unique: true });
-            await holoPreferences.createIndex({ userId: 1 }, { unique: true });
+            const variantCardPreferences = this.db.collection('variantCardPreferences');
+            await variantCardPreferences.createIndex({ id: 1 }, { unique: true });
+            await variantCardPreferences.createIndex({ userId: 1 }, { unique: true });
 
             logger.info('MongoDB indexes created successfully');
         } catch (error) {
@@ -537,16 +537,16 @@ class MongoDBService {
 
     // Holo Preferences Methods
 
-    public saveHoloPreferencesAsync(holoPreferencesData: IHoloPreferencesEntity) {
+    public saveVariantCardPreferencesAsync(variantCardPreferencesData: IVariantCardPreferencesEntity) {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('holoPreferences');
+            const collection = this.db.collection('variantCardPreferences');
             const document = {
-                ...holoPreferencesData,
+                ...variantCardPreferencesData,
                 updatedAt: new Date().toISOString()
             };
 
             await collection.replaceOne(
-                { userId: holoPreferencesData.userId },
+                { userId: variantCardPreferencesData.userId },
                 document,
                 { upsert: true }
             );
@@ -555,17 +555,17 @@ class MongoDBService {
         }, 'Error saving holo preferences');
     }
 
-    public getHoloPreferencesAsync(userId: string) {
+    public getVariantCardPreferencesAsync(userId: string) {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('holoPreferences');
+            const collection = this.db.collection('variantCardPreferences');
             const result = await collection.findOne({ userId });
 
             if (!result) {
                 return undefined;
             }
 
-            return this.validateAndHandleAsync<IHoloPreferencesEntity>(
-                iHoloPreferencesEntitySchema,
+            return this.validateAndHandleAsync<IVariantCardPreferencesEntity>(
+                iVariantCardPreferencesEntitySchema,
                 result,
                 `Get holo preferences for user ${userId}`,
                 () => collection.deleteOne({ userId })
@@ -573,16 +573,16 @@ class MongoDBService {
         }, 'Error getting holo preferences');
     }
 
-    public updateHoloPreferencesAsync(userId: string, cardId: string, holoCardId: string) {
+    public updateVariantCardPreferencesAsync(userId: string, cardId: string, variantCardId: string) {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('holoPreferences');
+            const collection = this.db.collection('variantCardPreferences');
 
             // First, try to update existing card in the list
             const updateResult = await collection.updateOne(
                 { userId, 'list.cardId': cardId },
                 {
                     $set: {
-                        'list.$.holoCardId': holoCardId,
+                        'list.$.variantCardId': variantCardId,
                         updatedAt: new Date().toISOString()
                     }
                 }
@@ -598,7 +598,7 @@ class MongoDBService {
                             userId: userId
                         },
                         $push: {
-                            list: { cardId, holoCardId } as any
+                            list: { cardId, variantCardId } as any
                         } as any,
                         $set: {
                             updatedAt: new Date().toISOString()
@@ -614,7 +614,7 @@ class MongoDBService {
 
     public removeHoloCardFromListAsync(userId: string, cardId: string) {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('holoPreferences');
+            const collection = this.db.collection('variantCardPreferences');
             const result = await collection.updateOne(
                 { userId },
                 {
@@ -631,9 +631,9 @@ class MongoDBService {
         }, 'Error removing card from holo preferences');
     }
 
-    public deleteHoloPreferencesAsync(userId: string) {
+    public deleteVariantCardPreferencesAsync(userId: string) {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('holoPreferences');
+            const collection = this.db.collection('variantCardPreferences');
             await collection.deleteOne({ userId });
         }, 'Error deleting holo preferences');
     }
@@ -645,7 +645,7 @@ class MongoDBService {
         }
 
         return this.executeDbOperationAsync(async () => {
-            const collections = ['userProfiles', 'decks', 'holoPreferences'];
+            const collections = ['userProfiles', 'decks', 'variantCardPreferences'];
 
             for (const collectionName of collections) {
                 const collection = this.db.collection(collectionName);

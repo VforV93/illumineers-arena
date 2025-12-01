@@ -98,6 +98,7 @@ declare namespace jasmine {
         toBeAbleToSelectAllOf<T extends PlayerInteractionWrapper>(this: Matchers<T>, cards: any[]): boolean;
         toBeAbleToSelectNoneOf<T extends PlayerInteractionWrapper>(this: Matchers<T>, cards: any[]): boolean;
         toBeAbleToSelectExactly<T extends PlayerInteractionWrapper>(this: Matchers<T>, cards: any[]): boolean;
+        toBeActivePlayer<T extends PlayerInteractionWrapper>(this: Matchers<T>): boolean;
         toBeInZone(zone, player?: PlayerInteractionWrapper): boolean;
     }
 }

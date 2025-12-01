@@ -1,3 +1,5 @@
+import type { Rarity } from '../game/core/Constants';
+
 export enum ModerationType {
     Mute = 'Mute',
     Ban = 'Ban',
@@ -105,5 +107,17 @@ export interface IGameRecordEntity {
     player2BaseId: string;
     timestampStart: Date;
     timestampEnd: Date;
+}
+
+// Interface for variant card preferences
+export interface IVariantCardPreferencesEntity {
+    _id?: string; // MongoDB ObjectId
+    userId: string; // User ID this preference belongs to
+    list: {
+        cardId: string;
+        variantCardId: string;
+        rarity: Rarity;
+    }[];
+    updatedAt?: string;
 }
 

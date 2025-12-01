@@ -7,6 +7,7 @@ import type { GameObjectRef } from '../../game/core/GameObjectBase';
 import type { IPlayableCard } from '../../game/core/card/baseClasses/PlayableCard';
 import type { Card } from '../../game/core/card/Card';
 import { cards } from '../../game/cards/Index';
+import type { Rarity } from '../../game/core/Constants';
 
 export interface IDeckList {
     deckCards: GameObjectRef<IPlayableCard>[];
@@ -16,19 +17,20 @@ export interface IDeckList {
 }
 
 export class Deck {
-    private static buildDecklistEntry(cardId: string, count: number, cardDataGetter: CardDataGetter): IInternalCardEntry {
+    private static buildDecklistEntry(cardId: string, count: number, cardDataGetter: CardDataGetter, variantCardId?: string): IInternalCardEntry {
         const internalId = cardId;  // cardDataGetter.setCodeMap.get(cardId);
         Contract.assertNotNullLike(internalId, `Card ${cardId} not found in set code map`);
 
         const mapEntry = cardDataGetter.cardMap.get(internalId);
         Contract.assertNotNullLike(mapEntry, `Card internal id ${internalId} for set code ${cardId} not found in card map`);
 
-        return { id: cardId, count, internalName: mapEntry.id, cost: mapEntry.ink_cost, type: mapEntry.type };
+        return { id: cardId, count, internalName: mapEntry.id, cost: mapEntry.ink_cost, type: mapEntry.type, ...(variantCardId && { variant_card_id: variantCardId }) };
     }
 
     public readonly id?: string;
     private readonly cardDataGetter: CardDataGetter;
     private deckCards: Map<string, number>;
+    private variantCards: Map<string, string>; // Map of cardId -> variantCardId
 
     public constructor(decklist: IDecklistInternal, cardDataGetter: CardDataGetter) {
         this.id = decklist.deckID;
@@ -38,6 +40,15 @@ export class Deck {
         );
 
         this.deckCards = this.convertCardListToMap(decklist.deck, allCardIds);
+        this.variantCards = new Map();
+
+        // Store variant card preferences from the decklist
+        for (const cardEntry of decklist.deck) {
+            if (cardEntry.variant_card_id) {
+                this.variantCards.set(cardEntry.id, cardEntry.variant_card_id);
+            }
+        }
+
         this.cardDataGetter = cardDataGetter;
     }
 
@@ -55,20 +66,52 @@ export class Deck {
             allCards: []
         };
 
+        // Fetch user's variant preferences from MongoDB
+        const { getMongoDbServiceAsync } = await import('../../services/MongoDBService');
+        const mongoService = await getMongoDbServiceAsync();
+        const variantCardPreferences = new Map<string, { variantCardId: string; rarity: Rarity }>();
+
+        if (mongoService && player.user) {
+            try {
+                const preferences = await mongoService.getVariantCardPreferencesAsync(player.user.id);
+                if (preferences?.list) {
+                    // Create a map of cardId -> variantCardId for quick lookups
+                    for (const pref of preferences.list) {
+                        variantCardPreferences.set(pref.cardId, { variantCardId: pref.variantCardId, rarity: pref.rarity });
+                    }
+                    // console.log(`Loaded ${variantCardPreferences.size} variant preferences for player ${player.user.getUsername()}`);
+                }
+            } catch (error) {
+                console.error('Failed to load variant preferences:', error);
+                // Continue without variant preferences if there's an error
+            }
+        }
+
         // TODO: get all card data at once to reduce async calls
 
         // deck
         for (const [cardSetCode, count] of this.deckCards ?? []) {
             console.log('cardSetCode', cardSetCode);
-            const cardCopies = await this.buildCardsFromSetCodeAsync(cardSetCode, player, cardDataGetter, count);
+
+            // Get card data to check for variant preference
+            const cardData = await cardDataGetter.getCardBySetCodeAsync(cardSetCode);
+
+            const finalVariantCardId = variantCardPreferences.get(cardData.id);
+
+            const cardCopies = await this.buildCardsFromSetCodeAsync(
+                cardSetCode,
+                player,
+                cardDataGetter,
+                count,
+                finalVariantCardId?.variantCardId,
+                finalVariantCardId?.rarity
+            );
 
             for (const cardCopy of cardCopies) {
-                console.log('cardCopy', cardCopy.internalName, cardCopy.isPlayable());
                 Contract.assertTrue(cardCopy.isPlayable(), `Card ${cardCopy.internalName} cannot be in the deck`);
                 result.deckCards.push(cardCopy.getRef());
             }
         }
-        console.log('result.deckCards', result.deckCards);
         result.allCards.push(...result.deckCards);
 
         return result;
@@ -81,7 +124,8 @@ export class Deck {
                 continue;
             }
 
-            cardList.push(Deck.buildDecklistEntry(id, count, this.cardDataGetter));
+            const variantCardId = this.variantCards.get(id);
+            cardList.push(Deck.buildDecklistEntry(id, count, this.cardDataGetter, variantCardId));
         }
 
         return cardList;
@@ -108,7 +152,9 @@ export class Deck {
         setCode: string,
         player: Player,
         cardDataGetter: CardDataGetter,
-        count: number
+        count: number,
+        variantCardId?: string,
+        rarity?: Rarity
     ) {
         if (count === 0) {
             return [];
@@ -117,6 +163,11 @@ export class Deck {
         // TODO: use Object.freeze() to make card data immutable
         const cardData = await cardDataGetter.getCardBySetCodeAsync(setCode);
         const generatedCards: Card[] = [];
+
+        if (variantCardId && variantCardId !== cardData.id) {
+            cardData.variantCardId = variantCardId;
+            cardData.rarity = rarity ?? undefined;
+        }
 
         for (let i = 0; i < count; i++) {
             const CardConstructor = cards.get(cardData.id) ?? CardHelpers.createUnimplementedCard;

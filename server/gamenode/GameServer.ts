@@ -27,6 +27,8 @@ import type { QueuedPlayer } from './QueueHandler';
 import { QueueHandler } from './QueueHandler';
 import { usernameContainsProfanity } from '../utils/profanityFilter/ProfanityFilter';
 import { DeckService } from '../utils/deck/DeckService';
+import { VariantService } from '../utils/variantCardPreferences/VariantService';
+import { Rarity } from '../game/core/Constants';
 
 /**
  * Represents additional Socket types we can leverage these later.
@@ -96,6 +98,7 @@ export class GameServer {
     private readonly testGameBuilder?: any;
     private readonly userFactory: UserFactory = new UserFactory();
     public readonly deckService: DeckService = new DeckService();
+    public readonly variantService: VariantService = new VariantService();
     private readonly queue: QueueHandler = new QueueHandler();
 
     private constructor(
@@ -390,11 +393,96 @@ export class GameServer {
         });
 
 
-        app.get('/api/get-card-map', (req, res, next) => {
+        app.get('/api/get-card-map', authMiddleware(), (req, res, next) => {
             try {
                 return res.json(Array.from(this.cardDataGetter.cardMap.values()));
             } catch (err) {
                 logger.error('GameServer (get-unimplemented) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/api/get-card-variant-map', authMiddleware(), (req, res, next) => {
+            try {
+                return res.json(this.cardDataGetter.getAllVariantsMappings());
+            } catch (err) {
+                logger.error('GameServer (get-card-variant-map) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/api/save-card-variant', authMiddleware(), async (req, res, next) => {
+            try {
+                const { cardId, variantCardId, rarity } = req.body;
+                const user = req.user as User;
+
+                // Check if user is authenticated
+                if (user.isAnonymousUser()) {
+                    logger.error(`GameServer (save-card-variant): Anonymous user ${user.getId()} attempted to save card variant`);
+                    return res.status(401).json({
+                        success: false,
+                        message: 'Authentication required to save card variants preferences'
+                    });
+                }
+
+                // Validate request body
+                if (!cardId || !variantCardId || !rarity) {
+                    logger.error(`GameServer (save-card-variants): User ${user.getId()} submitted invalid data - cardId: ${cardId}, variantCardId: ${variantCardId}, rarity: ${rarity}`);
+                    return res.status(400).json({
+                        success: false,
+                        message: 'Both cardId, variantCardId and rarity are required'
+                    });
+                }
+
+                const rarityLower = rarity.toLowerCase();
+                const validRarities = Object.values(Rarity);
+                if (!validRarities.includes(rarityLower as Rarity)) {
+                    logger.error(`GameServer (save-card-variant): User ${user.getId()} submitted invalid rarity ${rarity}`);
+                    return res.status(400).json({
+                        success: false,
+                        message: 'Invalid rarity'
+                    });
+                }
+                const rarityEnum = rarityLower as Rarity;
+
+                // Save the card variant preference using VariantService
+                await this.variantService.saveVariantPreferenceAsync(user.getId(), cardId, variantCardId, rarityEnum);
+
+                return res.status(200).json({
+                    success: true,
+                    message: 'Card variant preference saved successfully',
+                    cardId,
+                    variantCardId,
+                    rarity
+                });
+            } catch (err) {
+                logger.error('GameServer (save-card-variant) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/api/get-user-variants-preferences', authMiddleware(), async (req, res, next) => {
+            try {
+                const user = req.user as User;
+
+                // Check if user is authenticated
+                if (user.isAnonymousUser()) {
+                    logger.error(`GameServer (get-user-variants-preferences): Anonymous user ${user.getId()} attempted to get variant preferences`);
+                    return res.status(401).json({
+                        success: false,
+                        message: 'Authentication required to retrieve variant preferences'
+                    });
+                }
+
+                // Get user's variant preferences using VariantService
+                const preferences = await this.variantService.getUserVariantPreferencesAsync(user.getId());
+
+                return res.status(200).json({
+                    success: true,
+                    preferences
+                });
+            } catch (err) {
+                logger.error('GameServer (get-user-variants-preferences) Server error: ', err);
                 next(err);
             }
         });
@@ -405,8 +493,10 @@ export class GameServer {
                 const user = req.user as User;
                 if (user.isAnonymousUser()) {
                     logger.error(`GameServer (get-decks): Authentication error for anonymous user ${user.getId()}`);
-                    const defaultDecks = await this.deckService.getDefaultDecksAsync();
-                    return res.status(200).json(defaultDecks);
+                    return res.status(401).json({
+                        success: false,
+                        message: 'Authentication error'
+                    });
                 }
                 try {
                     const usersDecks = await this.deckService.getUserDecksAsync(user.getId());

@@ -1,5 +1,5 @@
 import { CardDataGetter } from './CardDataGetter';
-import type { ICardDataJson, ICardMapJson } from './CardDataInterfaces';
+import type { ICardDataJson, ICardMapJson, ICardVariantsMapJson } from './CardDataInterfaces';
 import { LocalFolderCardDataGetter } from './LocalFolderCardDataGetter';
 import * as Contract from '../../game/core/utils/Contract';
 import fs from 'fs';
@@ -28,7 +28,9 @@ export class UnitTestCardDataGetter extends LocalFolderCardDataGetter {  //  imp
 
         const setCodeMap = UnitTestCardDataGetter.readFileSync(folderRoot, CardDataGetter.setCodeMapFileName) as Record<string, string>;
 
-        super(folderRoot, cardMapJson, playableCardTitles, setCodeMap);
+        const cardVariantsMapJson = UnitTestCardDataGetter.readFileSync(folderRoot, CardDataGetter.cardMapVariantsFileName) as ICardVariantsMapJson;
+
+        super(folderRoot, cardMapJson, playableCardTitles, setCodeMap, cardVariantsMapJson);
     }
 
     public getCardSync(id: string): ICardDataJson {

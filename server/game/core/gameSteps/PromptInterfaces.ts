@@ -1,6 +1,6 @@
 import type { ISetId } from '../../Interfaces';
 import type { AbilityContext } from '../ability/AbilityContext';
-import type { Card } from '../card/Card';
+import type { Card, ICardVariant } from '../card/Card';
 import type { BaseCardSelector } from '../cardSelector/BaseCardSelector';
 import type { GameSystem } from '../gameSystem/GameSystem';
 import type { OngoingEffectSource } from '../ongoingEffect/OngoingEffectSource';
@@ -38,6 +38,7 @@ export interface IDisplayCard {
     selectionState: DisplayCardSelectionState;
     displayText?: string;
     selectionOrder?: number;
+    variant?: ICardVariant;
 }
 
 export enum StatefulPromptType {

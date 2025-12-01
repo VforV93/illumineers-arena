@@ -18,6 +18,7 @@ export interface ISetCode {
 }
 
 export interface ICardDataJson {
+    variantCardId?: string;
     name: string;
     subtitle?: string;
     type: CardType;
@@ -37,3 +38,16 @@ export interface ICardDataJson {
     set_id: ISetCode;
     internal_name: string;
 }
+
+interface IVariantCard {
+    id: string;
+    rarity: string;
+}
+
+interface ICardVariantsMapEntry {
+    id: string;
+    variants: IVariantCard[];
+}
+
+export type ICardVariantsMapJson = ICardVariantsMapEntry[];
+export type ICardVariantsMap = Map<string, ICardVariantsMapEntry>;

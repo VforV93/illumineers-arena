@@ -1,0 +1,28 @@
+[
+  {
+    "id": "147_TFC",
+    "variants": [
+      {
+        "id": "147_TFC",
+        "rarity": "legendary"
+      },
+      {
+        "id": "237_FAB",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "45_FAB",
+    "variants": [
+      {
+        "id": "45_FAB",
+        "rarity": "legendary"
+      },
+      {
+        "id": "228_FAB",
+        "rarity": "enchanted"
+      }
+    ]
+  }
+]

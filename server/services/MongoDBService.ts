@@ -5,14 +5,17 @@ import type {
     IDeckDataEntity,
     IDeckStatsEntity,
     IUserProfileDataEntity,
-    UserPreferences
+    UserPreferences,
+    IVariantCardPreferencesEntity
 } from './MongoDBInterfaces';
 import { z } from 'zod';
 import {
     iDeckDataEntitySchema,
     iDeckStatsEntitySchema,
-    iUserProfileDataEntitySchema
+    iUserProfileDataEntitySchema,
+    iVariantCardPreferencesEntitySchema
 } from './MongoDBInterfaceSchemas';
+import type { Rarity } from '../game/core/Constants';
 
 // Global variable
 let mongoDbService: MongoDBService;
@@ -106,6 +109,10 @@ class MongoDBService {
             const decks = this.db.collection('decks');
             await decks.createIndex({ id: 1 }, { unique: true });
             await decks.createIndex({ userId: 1 });
+
+            // Variant preferences collection indexes
+            const variantCardPreferences = this.db.collection('variantCardPreferences');
+            await variantCardPreferences.createIndex({ userId: 1 }, { unique: true });
 
             logger.info('MongoDB indexes created successfully');
         } catch (error) {
@@ -383,15 +390,6 @@ class MongoDBService {
     }
 
 
-    public getDefaultDecksAsync() {
-        return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('decks');
-            const results = await collection.find({ 'deck.isBuiltInDeck': true }).toArray();
-            console.log('Default decks found', results);
-            return results;
-        }, 'Error getting default decks');
-    }
-
     public getUserDecksAsync(userId: string) {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection('decks');
@@ -407,6 +405,7 @@ class MongoDBService {
                 return [];
             }
 
+            const variantCardPreferences = await this.getVariantCardPreferencesAsync(userId);
             // Loop through each deck and validate
             const validDecks: IDeckDataEntity[] = [];
 
@@ -425,7 +424,22 @@ class MongoDBService {
                 }
             }
 
-            return validDecks;
+            const validDecksWithVariants = validDecks.map((info: IDeckDataEntity) => {
+                return {
+                    ...info,
+                    deck: {
+                        ...info.deck,
+                        deckJSON: info.deck.deckJSON.map((card: Record<string, any>) => {
+                            const variantCardId = variantCardPreferences?.list?.find((pref: any) => pref.cardId === card.id)?.variantCardId;
+                            return {
+                                ...card,
+                                variant_card_id: variantCardId
+                            };
+                        })
+                    }
+                };
+            });
+            return validDecksWithVariants;
         }, 'Error getting user decks');
     }
 
@@ -528,6 +542,66 @@ class MongoDBService {
         }, 'Error updating user preferences');
     }
 
+    // Variant Preferences Methods
+
+    public getVariantCardPreferencesAsync(userId: string) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('variantCardPreferences');
+            const result = await collection.findOne({ userId });
+
+            if (!result) {
+                return undefined;
+            }
+
+            return this.validateAndHandleAsync<IVariantCardPreferencesEntity>(
+                iVariantCardPreferencesEntitySchema,
+                result,
+                `Get variant preferences for user ${userId}`,
+                () => collection.deleteOne({ userId })
+            );
+        }, 'Error getting variant preferences');
+    }
+
+    public updateVariantCardPreferencesAsync(userId: string, cardId: string, variantCardId: string, rarity: Rarity) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('variantCardPreferences');
+
+            // First, try to update existing card in the list
+            const updateResult = await collection.updateOne(
+                { userId, 'list.cardId': cardId },
+                {
+                    $set: {
+                        'list.$.variantCardId': variantCardId,
+                        'list.$.rarity': rarity,
+                        updatedAt: new Date().toISOString()
+                    }
+                }
+            );
+
+            // If no document was matched, the cardId doesn't exist in the list, so add it
+            if (updateResult.matchedCount === 0) {
+                await collection.updateOne(
+                    { userId },
+                    {
+                        $setOnInsert: {
+                            userId: userId
+                        },
+                        $push: {
+                            list: { cardId, variantCardId, rarity } as any
+                        } as any,
+                        $set: {
+                            updatedAt: new Date().toISOString()
+                        }
+                    },
+                    { upsert: true }
+                );
+            }
+
+            return { success: true };
+        }, 'Error updating variant preferences');
+    }
+
+
     // Clear all data (for testing purposes only)
     public clearAllDataAsync() {
         if (!this.isLocalMode) {
@@ -535,7 +609,7 @@ class MongoDBService {
         }
 
         return this.executeDbOperationAsync(async () => {
-            const collections = ['userProfiles', 'decks'];
+            const collections = ['userProfiles', 'decks', 'variantCardPreferences'];
 
             for (const collectionName of collections) {
                 const collection = this.db.collection(collectionName);

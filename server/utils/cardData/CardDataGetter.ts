@@ -1,8 +1,9 @@
-import type { ICardDataJson, ICardMap, ICardMapEntry, ICardMapJson } from './CardDataInterfaces';
+import type { ICardDataJson, ICardMap, ICardMapEntry, ICardMapJson, ICardVariantsMap, ICardVariantsMapJson } from './CardDataInterfaces';
 import * as Contract from '../../game/core/utils/Contract';
 
 export abstract class CardDataGetter {
     public readonly cardMap: ICardMap;
+    public readonly cardVariantsMap: ICardVariantsMap;
 
     private readonly knownCardInternalNames: Set<string>;
     private readonly _playableCardTitles: string[];
@@ -11,6 +12,7 @@ export abstract class CardDataGetter {
     protected static readonly setCodeMapFileName = '_setCodeMap.json';
     protected static readonly cardMapFileName = '_cardMap.json';
     protected static readonly playableCardTitlesFileName = '_playableCardTitles.json';
+    protected static readonly cardMapVariantsFileName = '_cardMapVariants.json';
 
     public get cardIds(): string[] {
         return Array.from(this.cardMap.keys());
@@ -28,6 +30,7 @@ export abstract class CardDataGetter {
         cardMapJson: ICardMapJson,
         playableCardTitles: string[],
         setCodeMap: Record<string, string>,
+        cardVariantsMapJson: ICardVariantsMapJson
     ) {
         this.cardMap = new Map<string, ICardMapEntry>();
         this.knownCardInternalNames = new Set<string>();
@@ -35,6 +38,11 @@ export abstract class CardDataGetter {
         for (const cardMapEntry of cardMapJson) {
             this.cardMap.set(cardMapEntry.id, cardMapEntry);
             this.knownCardInternalNames.add(cardMapEntry.internal_name);
+        }
+
+        this.cardVariantsMap = new Map();
+        for (const variantsEntry of cardVariantsMapJson) {
+            this.cardVariantsMap.set(variantsEntry.id, variantsEntry);
         }
 
         this._playableCardTitles = playableCardTitles;
@@ -74,5 +82,50 @@ export abstract class CardDataGetter {
     public getCardBySetCodeAsync(setCode: string): Promise<ICardDataJson> {
         const relativePath = this.getRelativePathFromInternalName(this.getInternalNameFromSetCode(setCode));
         return this.getCardInternalAsync(relativePath);
+    }
+
+    /**
+     * Get all variants mappings for cards with alternative arts
+     * @returns Array of all card variants mappings
+     */
+    public getAllVariantsMappings(): ICardVariantsMapJson {
+        return Array.from(this.cardVariantsMap.values());
+    }
+
+    /**
+     * Get variants mapping for a specific card
+     * @param cardId The card ID to look up
+     * @returns Variants mapping entry or undefined
+     */
+    public getVariantsMapping(cardId: string) {
+        return this.cardVariantsMap.get(cardId);
+    }
+
+    /**
+     * Get alternative card IDs for a card with their variants
+     * @param cardId The card ID to look up
+     * @returns Array of variants or empty array
+     */
+    public getVariants(cardId: string) {
+        const mapping = this.cardVariantsMap.get(cardId);
+        return mapping?.variants || [];
+    }
+
+    /**
+     * Check if a card has alternative art versions
+     * @param cardId The card ID to check
+     * @returns True if the card has alternative arts
+     */
+    public hasVariants(cardId: string): boolean {
+        const mapping = this.cardVariantsMap.get(cardId);
+        return mapping?.variants.length > 0;
+    }
+
+    /**
+     * Get all card IDs that have alternative arts
+     * @returns Array of card IDs
+     */
+    public getCardsWithVariants(): string[] {
+        return Array.from(this.cardVariantsMap.keys());
     }
 }

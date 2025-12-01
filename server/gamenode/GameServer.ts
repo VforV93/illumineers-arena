@@ -27,6 +27,7 @@ import type { QueuedPlayer } from './QueueHandler';
 import { QueueHandler } from './QueueHandler';
 import { usernameContainsProfanity } from '../utils/profanityFilter/ProfanityFilter';
 import { DeckService } from '../utils/deck/DeckService';
+import { VariantService } from '../utils/variantCardPreferences/VariantService';
 import { Rarity } from '../game/core/Constants';
 
 /**
@@ -97,6 +98,7 @@ export class GameServer {
     private readonly testGameBuilder?: any;
     private readonly userFactory: UserFactory = new UserFactory();
     public readonly deckService: DeckService = new DeckService();
+    public readonly variantService: VariantService = new VariantService();
     private readonly queue: QueueHandler = new QueueHandler();
 
     private constructor(
@@ -391,7 +393,7 @@ export class GameServer {
         });
 
 
-        app.get('/api/get-card-map', (req, res, next) => {
+        app.get('/api/get-card-map', authMiddleware(), (req, res, next) => {
             try {
                 return res.json(Array.from(this.cardDataGetter.cardMap.values()));
             } catch (err) {
@@ -400,7 +402,7 @@ export class GameServer {
             }
         });
 
-        app.get('/api/get-card-variant-map', (req, res, next) => {
+        app.get('/api/get-card-variant-map', authMiddleware(), (req, res, next) => {
             try {
                 return res.json(this.cardDataGetter.getAllVariantsMappings());
             } catch (err) {
@@ -432,19 +434,6 @@ export class GameServer {
                     });
                 }
 
-                // Get MongoDB service
-                const { getMongoDbServiceAsync } = await import('../services/MongoDBService');
-                const mongoService = await getMongoDbServiceAsync();
-
-                if (!mongoService) {
-                    logger.error('GameServer (save-card-variant): MongoDB service not available');
-                    return res.status(503).json({
-                        success: false,
-                        message: 'Database service unavailable'
-                    });
-                }
-
-
                 const rarityLower = rarity.toLowerCase();
                 const validRarities = Object.values(Rarity);
                 if (!validRarities.includes(rarityLower as Rarity)) {
@@ -456,10 +445,8 @@ export class GameServer {
                 }
                 const rarityEnum = rarityLower as Rarity;
 
-                // Save the card variant preference
-                await mongoService.updateVariantCardPreferencesAsync(user.getId(), cardId, variantCardId, rarityEnum);
-
-                logger.info(`GameServer (save-card-variant): User ${user.getId()} saved variant preference for card ${cardId} -> ${variantCardId}`);
+                // Save the card variant preference using VariantService
+                await this.variantService.saveVariantPreferenceAsync(user.getId(), cardId, variantCardId, rarityEnum);
 
                 return res.status(200).json({
                     success: true,
@@ -487,24 +474,12 @@ export class GameServer {
                     });
                 }
 
-                // Get MongoDB service
-                const { getMongoDbServiceAsync } = await import('../services/MongoDBService');
-                const mongoService = await getMongoDbServiceAsync();
-
-                if (!mongoService) {
-                    logger.error('GameServer (get-user-variants-preferences): MongoDB service not available');
-                    return res.status(503).json({
-                        success: false,
-                        message: 'Database service unavailable'
-                    });
-                }
-
-                // Get user's variant preferences
-                const preferences = await mongoService.getVariantCardPreferencesAsync(user.getId());
+                // Get user's variant preferences using VariantService
+                const preferences = await this.variantService.getUserVariantPreferencesAsync(user.getId());
 
                 return res.status(200).json({
                     success: true,
-                    preferences: preferences || { id: user.getId(), userId: user.getId(), list: [] }
+                    preferences
                 });
             } catch (err) {
                 logger.error('GameServer (get-user-variants-preferences) Server error: ', err);

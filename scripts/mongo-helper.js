@@ -38,7 +38,7 @@ async function clearTestData() {
         await client.connect();
 
         const db = client.db('illumineers-global');
-        const collections = ['userProfiles', 'decks', 'holoPreferences'];
+        const collections = ['userProfiles', 'decks', 'variantCardPreferences'];
 
         for (const collectionName of collections) {
             const collection = db.collection(collectionName);
@@ -61,7 +61,7 @@ async function showStats() {
         await client.connect();
 
         const db = client.db('illumineers-global');
-        const collections = ['userProfiles', 'decks', 'holoPreferences'];
+        const collections = ['userProfiles', 'decks', 'variantCardPreferences'];
 
         for (const collectionName of collections) {
             const collection = db.collection(collectionName);

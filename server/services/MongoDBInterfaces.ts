@@ -112,7 +112,6 @@ export interface IGameRecordEntity {
 // Interface for variant card preferences
 export interface IVariantCardPreferencesEntity {
     _id?: string; // MongoDB ObjectId
-    id: string; // Unique identifier for this preference set
     userId: string; // User ID this preference belongs to
     list: {
         cardId: string;

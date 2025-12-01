@@ -48,7 +48,7 @@ node build/test/server/database/TestLocalMongoDBConnection.js
 ### Indexes:
 - User profiles: `id` (unique), `username` (unique)
 - Decks: `id` (unique), `userId`
-- Variant preferences: `id` (unique), `userId` (unique)
+- Variant preferences: `userId` (unique)
 
 ## Production Considerations
 

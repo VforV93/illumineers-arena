@@ -19,7 +19,7 @@ db.createUser({
 // Create collections with initial structure
 db.createCollection('userProfiles');
 db.createCollection('decks');
-db.createCollection('holoPreferences');
+db.createCollection('variantCardPreferences');
 
 // Create indexes for better performance
 db.userProfiles.createIndex({ id: 1 }, { unique: true });
@@ -28,7 +28,7 @@ db.userProfiles.createIndex({ username: 1 }, { unique: true });
 db.decks.createIndex({ id: 1 }, { unique: true });
 db.decks.createIndex({ userId: 1 });
 
-db.holoPreferences.createIndex({ id: 1 }, { unique: true });
-db.holoPreferences.createIndex({ userId: 1 }, { unique: true });
+db.variantCardPreferences.createIndex({ id: 1 }, { unique: true });
+db.variantCardPreferences.createIndex({ userId: 1 }, { unique: true });
 
 print('MongoDB initialization completed successfully!');

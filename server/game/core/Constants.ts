@@ -253,6 +253,7 @@ export enum Rarity {
     Legendary = 'legendary',
     Enchanted = 'enchanted',
     Epic = 'epic',
+    Iconic = 'iconic',
 }
 
 export enum KeywordName {

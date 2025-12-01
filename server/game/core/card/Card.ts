@@ -39,6 +39,11 @@ import type { ICardWithUnderZoneProperty } from './propertyMixins/UnderZone';
 // required for mixins to be based on this class
 export type CardConstructor<T extends ICardState = ICardState> = new (...args: any[]) => Card<T>;
 
+export interface ICardVariant {
+    variantCardId: string;
+    rarity: Rarity;
+}
+
 export interface ICardState extends IOngoingEffectSourceState {
 
     facedown: boolean;
@@ -91,7 +96,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     protected readonly _unique: boolean;
     protected readonly _printedType: CardType;
     protected readonly _inkable: boolean;
-    protected readonly _variant?: { variantCardId: string; rarity: Rarity };
+    protected readonly _variant?: ICardVariant;
     protected readonly canBeUpgrade: boolean;
     protected readonly hasNonKeywordAbilityText: boolean;
     protected readonly hasImplementationFile: boolean;
@@ -194,7 +199,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return this._internalName;
     }
 
-    public get variant(): { variantCardId: string; rarity: Rarity } | undefined {
+    public get variant(): ICardVariant | undefined {
         return this._variant;
     }
 
@@ -296,7 +301,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         this._subtitle = cardData.subtitle === '' ? null : cardData.subtitle;
         this._title = cardData.name;
         this._printedType = Card.buildTypeFromPrinted(cardData.type);
-        this._variant = { variantCardId: cardData.variantCardId, rarity: cardData.rarity };
+        this._variant = cardData.variantCardId ? { variantCardId: cardData.variantCardId, rarity: cardData.rarity } : undefined;
         this.controller = owner;
         this.id = cardData.id;
         this._inkable = cardData.ink_convertible;
@@ -1055,7 +1060,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
         const state = {
             id: this.cardData.id,
-            ...(this._variant && { variant: this._variant }),
+            ...(this._variant ? { variant: this._variant } : {}),
             setId: this.setId,
             controllerId: this.controller.id,
             ownerId: this.owner.id,

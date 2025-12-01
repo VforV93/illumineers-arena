@@ -51,7 +51,6 @@ export const iUserProfileDataEntitySchema = z.object({
 }) as unknown as z.ZodType<IUserProfileDataEntity>;
 
 export const iVariantCardPreferencesEntitySchema = z.object({
-    id: z.string(),
     userId: z.string(),
     list: z.array(z.object({
         cardId: z.string(),

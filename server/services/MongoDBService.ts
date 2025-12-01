@@ -112,7 +112,6 @@ class MongoDBService {
 
             // Variant preferences collection indexes
             const variantCardPreferences = this.db.collection('variantCardPreferences');
-            await variantCardPreferences.createIndex({ id: 1 }, { unique: true });
             await variantCardPreferences.createIndex({ userId: 1 }, { unique: true });
 
             logger.info('MongoDB indexes created successfully');
@@ -545,25 +544,6 @@ class MongoDBService {
 
     // Variant Preferences Methods
 
-    // not used yet
-    public saveVariantCardPreferencesAsync(variantCardPreferencesData: IVariantCardPreferencesEntity) {
-        return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('variantCardPreferences');
-            const document = {
-                ...variantCardPreferencesData,
-                updatedAt: new Date().toISOString()
-            };
-
-            await collection.replaceOne(
-                { userId: variantCardPreferencesData.userId },
-                document,
-                { upsert: true }
-            );
-
-            return { success: true };
-        }, 'Error saving variant preferences');
-    }
-
     public getVariantCardPreferencesAsync(userId: string) {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection('variantCardPreferences');
@@ -604,7 +584,6 @@ class MongoDBService {
                     { userId },
                     {
                         $setOnInsert: {
-                            id: userId, // Use userId as the document id for consistency
                             userId: userId
                         },
                         $push: {
@@ -622,31 +601,6 @@ class MongoDBService {
         }, 'Error updating variant preferences');
     }
 
-    public removeVariantCardFromListAsync(userId: string, cardId: string) {
-        return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('variantCardPreferences');
-            const result = await collection.updateOne(
-                { userId },
-                {
-                    $pull: {
-                        list: { cardId }
-                    } as any,
-                    $set: {
-                        updatedAt: new Date().toISOString()
-                    }
-                }
-            );
-
-            return result;
-        }, 'Error removing card from variant preferences');
-    }
-
-    public deleteVariantCardPreferencesAsync(userId: string) {
-        return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('variantCardPreferences');
-            await collection.deleteOne({ userId });
-        }, 'Error deleting variant preferences');
-    }
 
     // Clear all data (for testing purposes only)
     public clearAllDataAsync() {

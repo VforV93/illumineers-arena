@@ -399,32 +399,32 @@ export class GameServer {
             }
         });
 
-        app.get('/api/get-card-rarity-map', (req, res, next) => {
+        app.get('/api/get-card-variant-map', (req, res, next) => {
             try {
-                return res.json(this.cardDataGetter.getAllRarityMappings());
+                return res.json(this.cardDataGetter.getAllVariantsMappings());
             } catch (err) {
-                logger.error('GameServer (get-card-rarity-map) Server error: ', err);
+                logger.error('GameServer (get-card-variant-map) Server error: ', err);
                 next(err);
             }
         });
 
-        app.post('/api/save-card-rarity', authMiddleware(), async (req, res, next) => {
+        app.post('/api/save-card-variant', authMiddleware(), async (req, res, next) => {
             try {
                 const { cardId, variantCardId } = req.body;
                 const user = req.user as User;
 
                 // Check if user is authenticated
                 if (user.isAnonymousUser()) {
-                    logger.error(`GameServer (save-card-rarity): Anonymous user ${user.getId()} attempted to save card rarity`);
+                    logger.error(`GameServer (save-card-variant): Anonymous user ${user.getId()} attempted to save card variant`);
                     return res.status(401).json({
                         success: false,
-                        message: 'Authentication required to save card rarity preferences'
+                        message: 'Authentication required to save card variants preferences'
                     });
                 }
 
                 // Validate request body
                 if (!cardId || !variantCardId) {
-                    logger.error(`GameServer (save-card-rarity): User ${user.getId()} submitted invalid data - cardId: ${cardId}, variantCardId: ${variantCardId}`);
+                    logger.error(`GameServer (save-card-variants): User ${user.getId()} submitted invalid data - cardId: ${cardId}, variantCardId: ${variantCardId}`);
                     return res.status(400).json({
                         success: false,
                         message: 'Both cardId and variantCardId are required'
@@ -436,40 +436,40 @@ export class GameServer {
                 const mongoService = await getMongoDbServiceAsync();
 
                 if (!mongoService) {
-                    logger.error('GameServer (save-card-rarity): MongoDB service not available');
+                    logger.error('GameServer (save-card-variant): MongoDB service not available');
                     return res.status(503).json({
                         success: false,
                         message: 'Database service unavailable'
                     });
                 }
 
-                // Save the card rarity preference
+                // Save the card variant preference
                 await mongoService.updateVariantCardPreferencesAsync(user.getId(), cardId, variantCardId);
 
-                logger.info(`GameServer (save-card-rarity): User ${user.getId()} saved rarity preference for card ${cardId} -> ${variantCardId}`);
+                logger.info(`GameServer (save-card-variant): User ${user.getId()} saved variant preference for card ${cardId} -> ${variantCardId}`);
 
                 return res.status(200).json({
                     success: true,
-                    message: 'Card rarity preference saved successfully',
+                    message: 'Card variant preference saved successfully',
                     cardId,
                     variantCardId
                 });
             } catch (err) {
-                logger.error('GameServer (save-card-rarity) Server error: ', err);
+                logger.error('GameServer (save-card-variant) Server error: ', err);
                 next(err);
             }
         });
 
-        app.get('/api/get-user-holo-preferences', authMiddleware(), async (req, res, next) => {
+        app.get('/api/get-user-variants-preferences', authMiddleware(), async (req, res, next) => {
             try {
                 const user = req.user as User;
 
                 // Check if user is authenticated
                 if (user.isAnonymousUser()) {
-                    logger.error(`GameServer (get-user-holo-preferences): Anonymous user ${user.getId()} attempted to get holo preferences`);
+                    logger.error(`GameServer (get-user-variants-preferences): Anonymous user ${user.getId()} attempted to get variant preferences`);
                     return res.status(401).json({
                         success: false,
-                        message: 'Authentication required to retrieve holo preferences'
+                        message: 'Authentication required to retrieve variant preferences'
                     });
                 }
 
@@ -478,14 +478,14 @@ export class GameServer {
                 const mongoService = await getMongoDbServiceAsync();
 
                 if (!mongoService) {
-                    logger.error('GameServer (get-user-holo-preferences): MongoDB service not available');
+                    logger.error('GameServer (get-user-variants-preferences): MongoDB service not available');
                     return res.status(503).json({
                         success: false,
                         message: 'Database service unavailable'
                     });
                 }
 
-                // Get user's holo preferences
+                // Get user's variant preferences
                 const preferences = await mongoService.getVariantCardPreferencesAsync(user.getId());
 
                 return res.status(200).json({
@@ -493,7 +493,7 @@ export class GameServer {
                     preferences: preferences || { id: user.getId(), userId: user.getId(), list: [] }
                 });
             } catch (err) {
-                logger.error('GameServer (get-user-holo-preferences) Server error: ', err);
+                logger.error('GameServer (get-user-variants-preferences) Server error: ', err);
                 next(err);
             }
         });

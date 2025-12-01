@@ -39,15 +39,15 @@ export interface ICardDataJson {
     internal_name: string;
 }
 
-export interface IAlternativeArt {
+interface IVariantCard {
     id: string;
     rarity: string;
 }
 
-export interface ICardRarityMapEntry {
+interface ICardVariantsMapEntry {
     id: string;
-    alternativeArts: IAlternativeArt[];
+    variants: IVariantCard[];
 }
 
-export type ICardRarityMapJson = ICardRarityMapEntry[];
-export type ICardRarityMap = Map<string, ICardRarityMapEntry>;
+export type ICardVariantsMapJson = ICardVariantsMapEntry[];
+export type ICardVariantsMap = Map<string, ICardVariantsMapEntry>;

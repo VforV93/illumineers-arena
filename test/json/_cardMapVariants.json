@@ -1,7 +1,7 @@
 [
   {
     "id": "147_TFC",
-    "alternativeArts": [
+    "variants": [
       {
         "id": "147_TFC",
         "rarity": "legendary"
@@ -14,7 +14,7 @@
   },
   {
     "id": "45_FAB",
-    "alternativeArts": [
+    "variants": [
       {
         "id": "45_FAB",
         "rarity": "legendary"

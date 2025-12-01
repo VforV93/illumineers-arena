@@ -107,7 +107,7 @@ export interface IGameRecordEntity {
     timestampEnd: Date;
 }
 
-// Interface for holographic preferences
+// Interface for variant card preferences
 export interface IVariantCardPreferencesEntity {
     _id?: string; // MongoDB ObjectId
     id: string; // Unique identifier for this preference set

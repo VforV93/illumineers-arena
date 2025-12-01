@@ -1,9 +1,9 @@
-import type { ICardDataJson, ICardMap, ICardMapEntry, ICardMapJson, ICardRarityMap, ICardRarityMapJson } from './CardDataInterfaces';
+import type { ICardDataJson, ICardMap, ICardMapEntry, ICardMapJson, ICardVariantsMap, ICardVariantsMapJson } from './CardDataInterfaces';
 import * as Contract from '../../game/core/utils/Contract';
 
 export abstract class CardDataGetter {
     public readonly cardMap: ICardMap;
-    public readonly cardRarityMap: ICardRarityMap;
+    public readonly cardVariantsMap: ICardVariantsMap;
 
     private readonly knownCardInternalNames: Set<string>;
     private readonly _playableCardTitles: string[];
@@ -12,7 +12,7 @@ export abstract class CardDataGetter {
     protected static readonly setCodeMapFileName = '_setCodeMap.json';
     protected static readonly cardMapFileName = '_cardMap.json';
     protected static readonly playableCardTitlesFileName = '_playableCardTitles.json';
-    protected static readonly cardMapRarityFileName = '_cardMapRarity.json';
+    protected static readonly cardMapVariantsFileName = '_cardMapVariants.json';
 
     public get cardIds(): string[] {
         return Array.from(this.cardMap.keys());
@@ -30,7 +30,7 @@ export abstract class CardDataGetter {
         cardMapJson: ICardMapJson,
         playableCardTitles: string[],
         setCodeMap: Record<string, string>,
-        cardRarityMapJson: ICardRarityMapJson
+        cardVariantsMapJson: ICardVariantsMapJson
     ) {
         this.cardMap = new Map<string, ICardMapEntry>();
         this.knownCardInternalNames = new Set<string>();
@@ -40,9 +40,9 @@ export abstract class CardDataGetter {
             this.knownCardInternalNames.add(cardMapEntry.internal_name);
         }
 
-        this.cardRarityMap = new Map();
-        for (const rarityEntry of cardRarityMapJson) {
-            this.cardRarityMap.set(rarityEntry.id, rarityEntry);
+        this.cardVariantsMap = new Map();
+        for (const variantsEntry of cardVariantsMapJson) {
+            this.cardVariantsMap.set(variantsEntry.id, variantsEntry);
         }
 
         this._playableCardTitles = playableCardTitles;
@@ -85,30 +85,30 @@ export abstract class CardDataGetter {
     }
 
     /**
-     * Get all rarity mappings for cards with alternative arts
-     * @returns Array of all card rarity mappings
+     * Get all variants mappings for cards with alternative arts
+     * @returns Array of all card variants mappings
      */
-    public getAllRarityMappings(): ICardRarityMapJson {
-        return Array.from(this.cardRarityMap.values());
+    public getAllVariantsMappings(): ICardVariantsMapJson {
+        return Array.from(this.cardVariantsMap.values());
     }
 
     /**
-     * Get rarity mapping for a specific card
+     * Get variants mapping for a specific card
      * @param cardId The card ID to look up
-     * @returns Rarity mapping entry or undefined
+     * @returns Variants mapping entry or undefined
      */
-    public getRarityMapping(cardId: string) {
-        return this.cardRarityMap.get(cardId);
+    public getVariantsMapping(cardId: string) {
+        return this.cardVariantsMap.get(cardId);
     }
 
     /**
-     * Get alternative art IDs for a card with their rarities
+     * Get alternative card IDs for a card with their variants
      * @param cardId The card ID to look up
-     * @returns Array of alternative arts or empty array
+     * @returns Array of variants or empty array
      */
-    public getAlternativeArts(cardId: string) {
-        const mapping = this.cardRarityMap.get(cardId);
-        return mapping?.alternativeArts || [];
+    public getVariants(cardId: string) {
+        const mapping = this.cardVariantsMap.get(cardId);
+        return mapping?.variants || [];
     }
 
     /**
@@ -116,16 +116,16 @@ export abstract class CardDataGetter {
      * @param cardId The card ID to check
      * @returns True if the card has alternative arts
      */
-    public hasAlternativeArts(cardId: string): boolean {
-        const mapping = this.cardRarityMap.get(cardId);
-        return mapping?.alternativeArts.length > 0;
+    public hasVariants(cardId: string): boolean {
+        const mapping = this.cardVariantsMap.get(cardId);
+        return mapping?.variants.length > 0;
     }
 
     /**
      * Get all card IDs that have alternative arts
      * @returns Array of card IDs
      */
-    public getCardsWithAlternativeArts(): string[] {
-        return Array.from(this.cardRarityMap.keys());
+    public getCardsWithVariants(): string[] {
+        return Array.from(this.cardVariantsMap.keys());
     }
 }

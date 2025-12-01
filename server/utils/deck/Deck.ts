@@ -65,7 +65,7 @@ export class Deck {
             allCards: []
         };
 
-        // Fetch user's holo preferences from MongoDB
+        // Fetch user's variant preferences from MongoDB
         const { getMongoDbServiceAsync } = await import('../../services/MongoDBService');
         const mongoService = await getMongoDbServiceAsync();
         const variantCardPreferences = new Map<string, string>();
@@ -78,23 +78,21 @@ export class Deck {
                     for (const pref of preferences.list) {
                         variantCardPreferences.set(pref.cardId, pref.variantCardId);
                     }
-                    // console.log(`Loaded ${variantCardPreferences.size} holo preferences for player ${player.user.getUsername()}`);
+                    // console.log(`Loaded ${variantCardPreferences.size} variant preferences for player ${player.user.getUsername()}`);
                 }
             } catch (error) {
-                console.error('Failed to load holo preferences:', error);
-                // Continue without holo preferences if there's an error
+                console.error('Failed to load variant preferences:', error);
+                // Continue without variant preferences if there's an error
             }
         }
 
         // TODO: get all card data at once to reduce async calls
 
-
-        console.log('variantCardPreferences', variantCardPreferences);
         // deck
         for (const [cardSetCode, count] of this.deckCards ?? []) {
             console.log('cardSetCode', cardSetCode);
 
-            // Get card data to check for holo preference
+            // Get card data to check for variant preference
             const cardData = await cardDataGetter.getCardBySetCodeAsync(cardSetCode);
 
             const finalVariantCardId = variantCardPreferences.get(cardData.id);

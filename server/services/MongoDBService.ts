@@ -109,7 +109,7 @@ class MongoDBService {
             await decks.createIndex({ id: 1 }, { unique: true });
             await decks.createIndex({ userId: 1 });
 
-            // Holo preferences collection indexes
+            // Variant preferences collection indexes
             const variantCardPreferences = this.db.collection('variantCardPreferences');
             await variantCardPreferences.createIndex({ id: 1 }, { unique: true });
             await variantCardPreferences.createIndex({ userId: 1 }, { unique: true });
@@ -542,7 +542,7 @@ class MongoDBService {
         }, 'Error updating user preferences');
     }
 
-    // Holo Preferences Methods
+    // Variant Preferences Methods
 
     public saveVariantCardPreferencesAsync(variantCardPreferencesData: IVariantCardPreferencesEntity) {
         return this.executeDbOperationAsync(async () => {
@@ -559,7 +559,7 @@ class MongoDBService {
             );
 
             return { success: true };
-        }, 'Error saving holo preferences');
+        }, 'Error saving variant preferences');
     }
 
     public getVariantCardPreferencesAsync(userId: string) {
@@ -574,10 +574,10 @@ class MongoDBService {
             return this.validateAndHandleAsync<IVariantCardPreferencesEntity>(
                 iVariantCardPreferencesEntitySchema,
                 result,
-                `Get holo preferences for user ${userId}`,
+                `Get variant preferences for user ${userId}`,
                 () => collection.deleteOne({ userId })
             );
-        }, 'Error getting holo preferences');
+        }, 'Error getting variant preferences');
     }
 
     public updateVariantCardPreferencesAsync(userId: string, cardId: string, variantCardId: string) {
@@ -616,10 +616,10 @@ class MongoDBService {
             }
 
             return { success: true };
-        }, 'Error updating holo preferences');
+        }, 'Error updating variant preferences');
     }
 
-    public removeHoloCardFromListAsync(userId: string, cardId: string) {
+    public removeVariantCardFromListAsync(userId: string, cardId: string) {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection('variantCardPreferences');
             const result = await collection.updateOne(
@@ -635,14 +635,14 @@ class MongoDBService {
             );
 
             return result;
-        }, 'Error removing card from holo preferences');
+        }, 'Error removing card from variant preferences');
     }
 
     public deleteVariantCardPreferencesAsync(userId: string) {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection('variantCardPreferences');
             await collection.deleteOne({ userId });
-        }, 'Error deleting holo preferences');
+        }, 'Error deleting variant preferences');
     }
 
     // Clear all data (for testing purposes only)

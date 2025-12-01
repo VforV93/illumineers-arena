@@ -162,7 +162,7 @@ export class Deck {
         const cardData = await cardDataGetter.getCardBySetCodeAsync(setCode);
         const generatedCards: Card[] = [];
 
-        if (variantCardId) {
+        if (variantCardId && variantCardId !== cardData.id) {
             cardData.variantCardId = variantCardId;
         }
 

@@ -197,6 +197,10 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return this._internalName;
     }
 
+    public get variantCardId(): string | undefined {
+        return this._variantCardId;
+    }
+
     public get keywords(): KeywordInstance[] {
         return this.getKeywords();
     }

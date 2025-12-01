@@ -25,6 +25,9 @@ export interface IDistributeAmongTargetsSystemProperties<TContext extends Abilit
     /** If true, the amount distributed can be less than `amountToDistribute` */
     canDistributeLess?: boolean;
 
+    /** If true, the ability is removing damage from a character */
+    isRemoving?: boolean;
+
     activePromptTitle?: string;
     player?: RelativePlayer;
     cardTypeFilter?: CardTypeFilter | CardTypeFilter[];
@@ -55,8 +58,8 @@ export abstract class DistributeAmongTargetsSystem<
     protected abstract getDistributedAmountFromEvent(event: any): number;
     protected abstract getDistributionType(amount: number): string | FormatMessage;
 
-    protected getDistributionVerb(): string {
-        return 'move';
+    protected getDistributionVerb(isRemoving: boolean): string {
+        return isRemoving ? 'remove' : 'move';
     }
 
     public eventHandler(event): void {
@@ -65,15 +68,14 @@ export abstract class DistributeAmongTargetsSystem<
             (event.individualEvents as GameEvent[])
                 .flatMap((event) => event.resolvedEvents.filter((resolvedEvent) => resolvedEvent.name === event.name))
                 .reduce((total, individualEvent) => total + this.getDistributedAmountFromEvent(individualEvent), 0);
-
-        context.game.addMessage(this.getChatMessage(event.totalDistributed), ...this.getChatMessageArgs(event, context, event.additionalProperties));
+        context.game.addMessage(this.getChatMessage(event.totalDistributed, event.isRemoving), ...this.getChatMessageArgs(event, context, event.additionalProperties));
     }
 
-    protected getChatMessage(totalDistributed: number): string {
+    protected getChatMessage(totalDistributed: number, isRemoving: boolean): string {
         if (totalDistributed === 0) {
-            return `{0} doesn't ${this.getDistributionVerb()} any ${this.getDistributionType(0)} from {1}`;
+            return `{0} doesn't ${this.getDistributionVerb(isRemoving)} any ${this.getDistributionType(0)} from {1}`;
         }
-        return `{0} uses {1} to ${this.getDistributionVerb()} {2}`;
+        return `{0} uses {1} to ${this.getDistributionVerb(isRemoving)} {2}`;
     }
 
     protected getChatMessageArgs(event: any, context: TContext, additionalProperties: Partial<TProperties>): any[] {
@@ -100,13 +102,15 @@ export abstract class DistributeAmongTargetsSystem<
         const properties = this.generatePropertiesFromContext(context, additionalProperties);
 
         const amountToDistribute = Helpers.derive(properties.amountToDistribute, context);
+        const isRemoving = properties.isRemoving || false;
+        const distributionVerb = isRemoving ? 'remove' : 'move';
         const amountDescription = properties.canDistributeLess ? `up to ${amountToDistribute}` : `${amountToDistribute}`;
 
         if (properties.maxTargets && properties.maxTargets === 1) {
             const filterDescription = BaseCardSelector.cardTypeFilterDescription(properties.cardTypeFilter || [], false);
             const controllerDescriptor = properties.controller === RelativePlayer.Self ? 'a friendly' : properties.controller === RelativePlayer.Opponent ? 'an enemy' : filterDescription.article;
             return [
-                'move {0} {1} to {2} {3}',
+                `${distributionVerb} {0} {1} to {2} {3}`,
                 [amountDescription, this.getDistributionType(amountToDistribute), controllerDescriptor, filterDescription.description],
             ];
         }
@@ -115,7 +119,7 @@ export abstract class DistributeAmongTargetsSystem<
         const controllerDescriptor = properties.controller === RelativePlayer.Self ? 'friendly ' : properties.controller === RelativePlayer.Opponent ? 'enemy ' : '';
 
         return [
-            'move {0} {1} among {2}{3}',
+            `${distributionVerb} {0} {1} among {2}{3}`,
             [amountDescription, this.getDistributionType(amountToDistribute), controllerDescriptor, filterDescription.description],
         ];
     }
@@ -199,5 +203,12 @@ export abstract class DistributeAmongTargetsSystem<
         distributeEvent.individualEvents.push(individualEvent);
 
         return individualEvent;
+    }
+
+    protected override addPropertiesToEvent(event, card: Card, context: TContext, additionalProperties: Partial<TProperties>): void {
+        super.addPropertiesToEvent(event, card, context, additionalProperties);
+
+        const properties = this.generatePropertiesFromContext(context, additionalProperties);
+        event.isRemoving = properties.isRemoving || false;
     }
 }

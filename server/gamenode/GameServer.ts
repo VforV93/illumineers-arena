@@ -465,7 +465,8 @@ export class GameServer {
                     success: true,
                     message: 'Card variant preference saved successfully',
                     cardId,
-                    variantCardId
+                    variantCardId,
+                    rarity
                 });
             } catch (err) {
                 logger.error('GameServer (save-card-variant) Server error: ', err);

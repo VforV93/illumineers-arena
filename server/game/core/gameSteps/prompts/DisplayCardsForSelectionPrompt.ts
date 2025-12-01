@@ -76,7 +76,7 @@ export class DisplayCardsForSelectionPrompt extends DisplayCardPrompt<IDisplayCa
             selectionOrder: selectionState === DisplayCardSelectionState.Selected && this.showSelectionOrder
                 ? this.selectedCards.indexOf(card) + 1
                 : null,
-            variantCardId: card.variantCardId,
+            variant: card.variant,
         }));
     }
 

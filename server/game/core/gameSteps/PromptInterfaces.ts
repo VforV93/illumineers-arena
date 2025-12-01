@@ -38,7 +38,7 @@ export interface IDisplayCard {
     selectionState: DisplayCardSelectionState;
     displayText?: string;
     selectionOrder?: number;
-    variantCardId?: string;
+    variant?: { variantCardId: string; rarity: string };
 }
 
 export enum StatefulPromptType {

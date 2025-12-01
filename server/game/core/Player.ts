@@ -742,7 +742,6 @@ export class Player extends GameObject<IPlayerState> {
 
 
     public getStateSummary(activePlayer) {
-        console.log('getStateSummary');
         const isActivePlayer = activePlayer === this;
         const promptState = isActivePlayer ? this.promptState.getState() : {};
         const { ...safeUser } = this.user;

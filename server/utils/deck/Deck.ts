@@ -87,14 +87,14 @@ export class Deck {
             // Get card data to check for holo preference
             const cardData = await cardDataGetter.getCardBySetCodeAsync(cardSetCode);
 
-            const finalvariantCardId = variantCardPreferences.get(cardData.id);
+            const finalVariantCardId = variantCardPreferences.get(cardData.id);
 
             const cardCopies = await this.buildCardsFromSetCodeAsync(
                 cardSetCode,
                 player,
                 cardDataGetter,
                 count,
-                finalvariantCardId
+                finalVariantCardId
             );
 
             for (const cardCopy of cardCopies) {

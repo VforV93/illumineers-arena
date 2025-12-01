@@ -3,8 +3,12 @@
     "id": "147_TFC",
     "alternativeArts": [
       {
+        "id": "147_TFC",
+        "rarity": "legendary"
+      },
+      {
         "id": "237_FAB",
-        "rarity": "rare"
+        "rarity": "enchanted"
       }
     ]
   },
@@ -12,8 +16,12 @@
     "id": "45_FAB",
     "alternativeArts": [
       {
+        "id": "45_FAB",
+        "rarity": "legendary"
+      },
+      {
         "id": "228_FAB",
-        "rarity": "rare"
+        "rarity": "enchanted"
       }
     ]
   }

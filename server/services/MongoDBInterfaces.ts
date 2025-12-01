@@ -107,3 +107,15 @@ export interface IGameRecordEntity {
     timestampEnd: Date;
 }
 
+// Interface for holographic preferences
+export interface IHoloPreferencesEntity {
+    _id?: string; // MongoDB ObjectId
+    id: string; // Unique identifier for this preference set
+    userId: string; // User ID this preference belongs to
+    list: {
+        cardId: string;
+        holoCardId: string;
+    }[];
+    updatedAt?: string;
+}
+

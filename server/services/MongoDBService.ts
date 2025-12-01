@@ -5,13 +5,15 @@ import type {
     IDeckDataEntity,
     IDeckStatsEntity,
     IUserProfileDataEntity,
-    UserPreferences
+    UserPreferences,
+    IHoloPreferencesEntity
 } from './MongoDBInterfaces';
 import { z } from 'zod';
 import {
     iDeckDataEntitySchema,
     iDeckStatsEntitySchema,
-    iUserProfileDataEntitySchema
+    iUserProfileDataEntitySchema,
+    iHoloPreferencesEntitySchema
 } from './MongoDBInterfaceSchemas';
 
 // Global variable
@@ -106,6 +108,11 @@ class MongoDBService {
             const decks = this.db.collection('decks');
             await decks.createIndex({ id: 1 }, { unique: true });
             await decks.createIndex({ userId: 1 });
+
+            // Holo preferences collection indexes
+            const holoPreferences = this.db.collection('holoPreferences');
+            await holoPreferences.createIndex({ id: 1 }, { unique: true });
+            await holoPreferences.createIndex({ userId: 1 }, { unique: true });
 
             logger.info('MongoDB indexes created successfully');
         } catch (error) {
@@ -528,6 +535,105 @@ class MongoDBService {
         }, 'Error updating user preferences');
     }
 
+    // Holo Preferences Methods
+
+    public saveHoloPreferencesAsync(holoPreferencesData: IHoloPreferencesEntity) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('holoPreferences');
+            const document = {
+                ...holoPreferencesData,
+                updatedAt: new Date().toISOString()
+            };
+
+            await collection.replaceOne(
+                { userId: holoPreferencesData.userId },
+                document,
+                { upsert: true }
+            );
+
+            return { success: true };
+        }, 'Error saving holo preferences');
+    }
+
+    public getHoloPreferencesAsync(userId: string) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('holoPreferences');
+            const result = await collection.findOne({ userId });
+
+            if (!result) {
+                return undefined;
+            }
+
+            return this.validateAndHandleAsync<IHoloPreferencesEntity>(
+                iHoloPreferencesEntitySchema,
+                result,
+                `Get holo preferences for user ${userId}`,
+                () => collection.deleteOne({ userId })
+            );
+        }, 'Error getting holo preferences');
+    }
+
+    public updateHoloPreferencesAsync(userId: string, cardId: string, holoCardId: string) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('holoPreferences');
+
+            // First, try to update existing card in the list
+            const updateResult = await collection.updateOne(
+                { userId, 'list.cardId': cardId },
+                {
+                    $set: {
+                        'list.$.holoCardId': holoCardId,
+                        updatedAt: new Date().toISOString()
+                    }
+                }
+            );
+
+            // If no document was modified, the cardId doesn't exist in the list, so add it
+            if (updateResult.matchedCount === 0 || updateResult.modifiedCount === 0) {
+                await collection.updateOne(
+                    { userId },
+                    {
+                        $push: {
+                            list: { cardId, holoCardId } as any
+                        } as any,
+                        $set: {
+                            updatedAt: new Date().toISOString()
+                        }
+                    },
+                    { upsert: true }
+                );
+            }
+
+            return { success: true };
+        }, 'Error updating holo preferences');
+    }
+
+    public removeHoloCardFromListAsync(userId: string, cardId: string) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('holoPreferences');
+            const result = await collection.updateOne(
+                { userId },
+                {
+                    $pull: {
+                        list: { cardId }
+                    } as any,
+                    $set: {
+                        updatedAt: new Date().toISOString()
+                    }
+                }
+            );
+
+            return result;
+        }, 'Error removing card from holo preferences');
+    }
+
+    public deleteHoloPreferencesAsync(userId: string) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('holoPreferences');
+            await collection.deleteOne({ userId });
+        }, 'Error deleting holo preferences');
+    }
+
     // Clear all data (for testing purposes only)
     public clearAllDataAsync() {
         if (!this.isLocalMode) {
@@ -535,7 +641,7 @@ class MongoDBService {
         }
 
         return this.executeDbOperationAsync(async () => {
-            const collections = ['userProfiles', 'decks'];
+            const collections = ['userProfiles', 'decks', 'holoPreferences'];
 
             for (const collectionName of collections) {
                 const collection = this.db.collection(collectionName);

@@ -7,6 +7,7 @@ import type { GameObjectRef } from '../../game/core/GameObjectBase';
 import type { IPlayableCard } from '../../game/core/card/baseClasses/PlayableCard';
 import type { Card } from '../../game/core/card/Card';
 import { cards } from '../../game/cards/Index';
+import type { Rarity } from '../../game/core/Constants';
 
 export interface IDeckList {
     deckCards: GameObjectRef<IPlayableCard>[];
@@ -68,7 +69,7 @@ export class Deck {
         // Fetch user's variant preferences from MongoDB
         const { getMongoDbServiceAsync } = await import('../../services/MongoDBService');
         const mongoService = await getMongoDbServiceAsync();
-        const variantCardPreferences = new Map<string, string>();
+        const variantCardPreferences = new Map<string, { variantCardId: string; rarity: Rarity }>();
 
         if (mongoService && player.user) {
             try {
@@ -76,7 +77,7 @@ export class Deck {
                 if (preferences?.list) {
                     // Create a map of cardId -> variantCardId for quick lookups
                     for (const pref of preferences.list) {
-                        variantCardPreferences.set(pref.cardId, pref.variantCardId);
+                        variantCardPreferences.set(pref.cardId, { variantCardId: pref.variantCardId, rarity: pref.rarity });
                     }
                     // console.log(`Loaded ${variantCardPreferences.size} variant preferences for player ${player.user.getUsername()}`);
                 }
@@ -102,7 +103,8 @@ export class Deck {
                 player,
                 cardDataGetter,
                 count,
-                finalVariantCardId
+                finalVariantCardId?.variantCardId,
+                finalVariantCardId?.rarity
             );
 
             for (const cardCopy of cardCopies) {
@@ -110,7 +112,6 @@ export class Deck {
                 result.deckCards.push(cardCopy.getRef());
             }
         }
-        console.log('result.deckCards', result.deckCards);
         result.allCards.push(...result.deckCards);
 
         return result;
@@ -152,7 +153,8 @@ export class Deck {
         player: Player,
         cardDataGetter: CardDataGetter,
         count: number,
-        variantCardId?: string
+        variantCardId?: string,
+        rarity?: Rarity
     ) {
         if (count === 0) {
             return [];
@@ -164,6 +166,7 @@ export class Deck {
 
         if (variantCardId && variantCardId !== cardData.id) {
             cardData.variantCardId = variantCardId;
+            cardData.rarity = rarity ?? undefined;
         }
 
         for (let i = 0; i < count; i++) {

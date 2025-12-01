@@ -2,7 +2,7 @@ import type { IOngoingEffectSourceState } from '../ongoingEffect/OngoingEffectSo
 import type { ICardDataJson } from '../../../utils/cardData/CardDataInterfaces';
 import { AbilityRestriction, CardType, ChatObjectType, DeckZoneDestination, Duration, EffectName, EventName, RelativePlayer, WildcardRelativePlayer, WildcardZoneName } from '../Constants';
 import type { KeywordInstance, KeywordWithCostValues } from '../ability/KeywordInstance';
-import type { KeywordName, MoveZoneDestination } from '../Constants';
+import type { KeywordName, MoveZoneDestination, Rarity } from '../Constants';
 import { Subtype } from '../Constants';
 import { InkColor } from '../Constants';
 import { ZoneName } from '../Constants';
@@ -94,6 +94,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     protected readonly _printedType: CardType;
     protected readonly _inkable: boolean;
     protected readonly _variantCardId?: string;
+    protected readonly _rarity?: Rarity;
 
     protected readonly canBeUpgrade: boolean;
     protected readonly hasNonKeywordAbilityText: boolean;
@@ -201,6 +202,10 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return this._variantCardId;
     }
 
+    public get rarity(): Rarity | undefined {
+        return this._rarity;
+    }
+
     public get keywords(): KeywordInstance[] {
         return this.getKeywords();
     }
@@ -300,6 +305,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         this._title = cardData.name;
         this._printedType = Card.buildTypeFromPrinted(cardData.type);
         this._variantCardId = cardData.variantCardId;
+        this._rarity = cardData.rarity;
 
         this.controller = owner;
         this.id = cardData.id;
@@ -1060,6 +1066,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         const state = {
             id: this.cardData.id,
             ...(this._variantCardId && { variantCardId: this._variantCardId }),
+            ...(this._rarity && { rarity: this._rarity }),
             setId: this.setId,
             controllerId: this.controller.id,
             ownerId: this.owner.id,

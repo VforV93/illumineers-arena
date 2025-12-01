@@ -27,6 +27,7 @@ import type { QueuedPlayer } from './QueueHandler';
 import { QueueHandler } from './QueueHandler';
 import { usernameContainsProfanity } from '../utils/profanityFilter/ProfanityFilter';
 import { DeckService } from '../utils/deck/DeckService';
+import { Rarity } from '../game/core/Constants';
 
 /**
  * Represents additional Socket types we can leverage these later.
@@ -410,7 +411,7 @@ export class GameServer {
 
         app.post('/api/save-card-variant', authMiddleware(), async (req, res, next) => {
             try {
-                const { cardId, variantCardId } = req.body;
+                const { cardId, variantCardId, rarity } = req.body;
                 const user = req.user as User;
 
                 // Check if user is authenticated
@@ -423,11 +424,11 @@ export class GameServer {
                 }
 
                 // Validate request body
-                if (!cardId || !variantCardId) {
-                    logger.error(`GameServer (save-card-variants): User ${user.getId()} submitted invalid data - cardId: ${cardId}, variantCardId: ${variantCardId}`);
+                if (!cardId || !variantCardId || !rarity) {
+                    logger.error(`GameServer (save-card-variants): User ${user.getId()} submitted invalid data - cardId: ${cardId}, variantCardId: ${variantCardId}, rarity: ${rarity}`);
                     return res.status(400).json({
                         success: false,
-                        message: 'Both cardId and variantCardId are required'
+                        message: 'Both cardId, variantCardId and rarity are required'
                     });
                 }
 
@@ -443,8 +444,20 @@ export class GameServer {
                     });
                 }
 
+
+                const rarityLower = rarity.toLowerCase();
+                const validRarities = Object.values(Rarity);
+                if (!validRarities.includes(rarityLower as Rarity)) {
+                    logger.error(`GameServer (save-card-variant): User ${user.getId()} submitted invalid rarity ${rarity}`);
+                    return res.status(400).json({
+                        success: false,
+                        message: 'Invalid rarity'
+                    });
+                }
+                const rarityEnum = rarityLower as Rarity;
+
                 // Save the card variant preference
-                await mongoService.updateVariantCardPreferencesAsync(user.getId(), cardId, variantCardId);
+                await mongoService.updateVariantCardPreferencesAsync(user.getId(), cardId, variantCardId, rarityEnum);
 
                 logger.info(`GameServer (save-card-variant): User ${user.getId()} saved variant preference for card ${cardId} -> ${variantCardId}`);
 

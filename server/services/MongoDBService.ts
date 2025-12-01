@@ -15,6 +15,7 @@ import {
     iUserProfileDataEntitySchema,
     iVariantCardPreferencesEntitySchema
 } from './MongoDBInterfaceSchemas';
+import type { Rarity } from '../game/core/Constants';
 
 // Global variable
 let mongoDbService: MongoDBService;
@@ -544,6 +545,7 @@ class MongoDBService {
 
     // Variant Preferences Methods
 
+    // not used yet
     public saveVariantCardPreferencesAsync(variantCardPreferencesData: IVariantCardPreferencesEntity) {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection('variantCardPreferences');
@@ -580,7 +582,7 @@ class MongoDBService {
         }, 'Error getting variant preferences');
     }
 
-    public updateVariantCardPreferencesAsync(userId: string, cardId: string, variantCardId: string) {
+    public updateVariantCardPreferencesAsync(userId: string, cardId: string, variantCardId: string, rarity: Rarity) {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection('variantCardPreferences');
 
@@ -590,6 +592,7 @@ class MongoDBService {
                 {
                     $set: {
                         'list.$.variantCardId': variantCardId,
+                        'list.$.rarity': rarity,
                         updatedAt: new Date().toISOString()
                     }
                 }
@@ -605,7 +608,7 @@ class MongoDBService {
                             userId: userId
                         },
                         $push: {
-                            list: { cardId, variantCardId } as any
+                            list: { cardId, variantCardId, rarity } as any
                         } as any,
                         $set: {
                             updatedAt: new Date().toISOString()

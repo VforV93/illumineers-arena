@@ -1,3 +1,5 @@
+import type { Rarity } from '../game/core/Constants';
+
 export enum ModerationType {
     Mute = 'Mute',
     Ban = 'Ban',
@@ -115,6 +117,7 @@ export interface IVariantCardPreferencesEntity {
     list: {
         cardId: string;
         variantCardId: string;
+        rarity: Rarity;
     }[];
     updatedAt?: string;
 }

@@ -35,7 +35,7 @@ import type { IOngoingCardEffect } from '../../ongoingEffect/IOngoingCardEffect'
 import { BodyguardAbility } from '../../../abilities/keyword/BodyguardAbility';
 import { WithPrintedSingerValue, type ICardWithPrintedSingerProperty } from './PrintedSingerValue';
 import { VanishAbility } from '../../../abilities/keyword/VanishAbility';
-import type { VanishKeywordInstance } from '../../ability/KeywordInstance';
+import type { KeywordWithNumericValue, VanishKeywordInstance } from '../../ability/KeywordInstance';
 import { BoostAbility } from '../../../abilities/keyword/BoostAbility';
 import type { EffectAbility } from '../../ability/EffectAbility';
 import type { ICardWithUnderZoneProperty } from './UnderZone';
@@ -486,12 +486,6 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             this.addTriggeredAbility({ ...properties, when });
         }
 
-        protected addBoostAbility(): EffectAbility {
-            const boostAbility = new BoostAbility(this.game, this, { title: 'Boost' });
-            this.boostActionAbility = boostAbility;
-            return boostAbility;
-        }
-
         protected addBountyAbility(properties: Omit<ITriggeredAbilityBaseProps<this>, 'canBeTriggeredBy'>): void {
             throw new Error('CharacterProperties.addBountyAbility: not implemented');
             // const bountyKeywords = this.printedKeywords.filter((keyword) => keyword.name === KeywordName.Bounty);
@@ -894,6 +888,16 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             this.triggeredAbilities.push(vanishAbility);
             vanishAbility.registerEvents();
             return vanishAbility;
+        }
+
+        protected addBoostAbility(): EffectAbility {
+            const boostProps = this.buildGeneralAbilityProps('keyword_boost');
+            const boostKeyword = this.getKeywords().filter((keyword) => keyword.name === KeywordName.Boost)
+                .map((keyword) => keyword as KeywordWithNumericValue)[0];
+
+            const boostAbility = new BoostAbility(this.game, this, { title: 'Boost', boostCost: boostKeyword.value, ...boostProps });
+            this.boostActionAbility = boostAbility;
+            return boostAbility;
         }
 
         private getBountyKeywords() {

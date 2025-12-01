@@ -1,0 +1,28 @@
+{
+  "name": "Gantu",
+  "subtitle": "Captain Crankyhead",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 4,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Alien",
+    "Captain"
+  ],
+  "rules_text": "",
+  "flavor_text": "Strength in numbers is overrated. I prefer my own strength.",
+  "set_id": {
+    "set": "AZS",
+    "number": "189"
+  },
+  "rarity": "rare",
+  "id": "189_AZS",
+  "internal_name": "gantu_captain crankyhead"
+}

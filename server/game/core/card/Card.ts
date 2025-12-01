@@ -93,6 +93,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     protected readonly _unique: boolean;
     protected readonly _printedType: CardType;
     protected readonly _inkable: boolean;
+    protected readonly _alternativeArtId?: string;
 
     protected readonly canBeUpgrade: boolean;
     protected readonly hasNonKeywordAbilityText: boolean;
@@ -294,6 +295,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         this._subtitle = cardData.subtitle === '' ? null : cardData.subtitle;
         this._title = cardData.name;
         this._printedType = Card.buildTypeFromPrinted(cardData.type);
+        this._alternativeArtId = cardData.alternativeArtId;
 
         this.controller = owner;
         this.id = cardData.id;
@@ -1053,7 +1055,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
         const state = {
             id: this.cardData.id,
-            alternativeArtId: this.cardData.alternativeArtId,
+            ...(this._alternativeArtId && { alternativeArtId: this._alternativeArtId }),
             setId: this.setId,
             controllerId: this.controller.id,
             ownerId: this.owner.id,

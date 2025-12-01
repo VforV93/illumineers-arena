@@ -60,7 +60,7 @@ export class Deck {
         // deck
         for (const [cardSetCode, { count, alternativeArtId }] of this.deckCards ?? []) {
             console.log('cardSetCode', cardSetCode);
-            const cardCopies = await this.buildCardsFromSetCodeAsync(cardSetCode, player, cardDataGetter, count);
+            const cardCopies = await this.buildCardsFromSetCodeAsync(cardSetCode, player, cardDataGetter, count, alternativeArtId);
 
             for (const cardCopy of cardCopies) {
                 Contract.assertTrue(cardCopy.isPlayable(), `Card ${cardCopy.internalName} cannot be in the deck`);
@@ -107,7 +107,8 @@ export class Deck {
         setCode: string,
         player: Player,
         cardDataGetter: CardDataGetter,
-        count: number
+        count: number,
+        alternativeArtId?: string
     ) {
         if (count === 0) {
             return [];
@@ -116,6 +117,10 @@ export class Deck {
         // TODO: use Object.freeze() to make card data immutable
         const cardData = await cardDataGetter.getCardBySetCodeAsync(setCode);
         const generatedCards: Card[] = [];
+
+        if (alternativeArtId) {
+            cardData.alternativeArtId = alternativeArtId;
+        }
 
         for (let i = 0; i < count; i++) {
             const CardConstructor = cards.get(cardData.id) ?? CardHelpers.createUnimplementedCard;

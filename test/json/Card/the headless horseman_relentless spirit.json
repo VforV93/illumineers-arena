@@ -1,0 +1,29 @@
+{
+  "name": "The Headless Horseman",
+  "subtitle": "Relentless Spirit",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "If you hear hoofbeats in the dark, don't look back.",
+  "set_id": {
+    "set": "WHI",
+    "number": "194"
+  },
+  "rarity": "common",
+  "id": "194_WHI",
+  "internal_name": "the headless horseman_relentless spirit"
+}

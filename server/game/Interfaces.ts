@@ -136,7 +136,9 @@ export type ITriggeredAbilityBaseProps<TSource extends Card = Card> = IAbilityPr
 
 /** Interface definition for setActionAbility */
 export type IActionAbilityProps<TSource extends Card = Card> = IAbilityPropsWithSystems<AbilityContext<TSource>>;
-
+export type IBoostAbilityProps<TSource extends Card = Card> = IAbilityPropsWithSystems<AbilityContext<TSource>> & {
+    boostCost: number;
+};
 export interface IOngoingPlayerEffectProps extends IOngoingEffectProps<Player> {
     targetController?: RelativePlayerFilter;
 }

@@ -4956,6 +4956,18 @@
     "type": "character"
   },
   {
+    "id": "157_AZS",
+    "internal_name": "baymax_armored companion",
+    "name": "Baymax",
+    "subtitle": "Armored Companion",
+    "set": "AZS",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
     "id": "161_AZS",
     "internal_name": "alice_savvy sailor",
     "name": "Alice",
@@ -5001,6 +5013,30 @@
       "steel"
     ],
     "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "186_AZS",
+    "internal_name": "pluto_guard dog",
+    "name": "Pluto",
+    "subtitle": "Guard Dog",
+    "set": "AZS",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "189_AZS",
+    "internal_name": "gantu_captain crankyhead",
+    "name": "Gantu",
+    "subtitle": "Captain Crankyhead",
+    "set": "AZS",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 5,
     "type": "character"
   },
   {
@@ -5258,6 +5294,18 @@
     "type": "character"
   },
   {
+    "id": "173_WHI",
+    "internal_name": "goliath_clan leader",
+    "name": "Goliath",
+    "subtitle": "Clan Leader",
+    "set": "WHI",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 6,
+    "type": "character"
+  },
+  {
     "id": "183_WHI",
     "internal_name": "lexington_small in stature",
     "name": "Lexington",
@@ -5267,6 +5315,30 @@
       "steel"
     ],
     "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "193_WHI",
+    "internal_name": "zeus_missing his spark",
+    "name": "Zeus",
+    "subtitle": "Missing His Spark",
+    "set": "WHI",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "194_WHI",
+    "internal_name": "the headless horseman_relentless spirit",
+    "name": "The Headless Horseman",
+    "subtitle": "Relentless Spirit",
+    "set": "WHI",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 4,
     "type": "character"
   }
 ]

@@ -54,6 +54,28 @@ export class PlayerInteractionWrapper {
         this.game.continue();
     }
 
+    public setDistributeHealingPromptState(cardDistributionMap: Map<Card, number>) {
+        this.setDistributeAmongTargetsPromptState(cardDistributionMap, 'distributeHealing');
+    }
+
+    private setDistributeAmongTargetsPromptState(cardDistributionMap, type) {
+        const currentPrompt = this.player.currentPrompt();
+
+        const cardDistributionArray = [...cardDistributionMap].map(([card, amount]) => ({
+            uuid: card.uuid,
+            amount
+        }));
+
+        const promptResults = {
+            valueDistribution: cardDistributionArray,
+            type
+        };
+
+        this.game.statefulPromptResults(this.player.id, promptResults, currentPrompt.promptUuid);
+        this.game.continue();
+        // this.checkUnserializableGameState();
+    }
+
     public hasPrompt(title: string): boolean {
         const currentPrompt = this.player.currentPrompt();
 
@@ -376,9 +398,14 @@ export class PlayerInteractionWrapper {
             // Move card to play
             this.moveCard(card, characterZoneName);
             const hasVanish = card.hasSomeKeyword(KeywordName.Vanish);
+            const hasBoost = card.hasSomeKeyword(KeywordName.Boost);
 
             if (hasVanish) {
                 card.addVanishAbility();
+            }
+
+            if (hasBoost) {
+                card.addBoostAbility();
             }
 
             // Set exerted state (false by default)

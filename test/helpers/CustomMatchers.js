@@ -228,6 +228,26 @@ var customMatchers = {
             }
         };
     },
+    toBeActivePlayer: function () {
+        return {
+            compare: function (player) {
+                let result = {};
+
+                // use player.player here because the received parameter is a PlayerInteractionWrapper
+                result.pass = player.game.getActivePlayer() === player.player;
+
+                if (result.pass) {
+                    result.message = `Expected ${player.name} not to be the active player but they were.`;
+                } else {
+                    result.message = `Expected ${player.name} to be the active player but they were not.`;
+                }
+
+                result.message += `\n\n${generatePromptHelpMessage(player.testContext)}`;
+
+                return result;
+            }
+        };
+    },
     toHaveExactDisplayPromptCards: function() {
         return {
             compare: function (player, expectedCardsInPromptRaw) {

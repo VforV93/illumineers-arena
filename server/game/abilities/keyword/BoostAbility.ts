@@ -3,16 +3,16 @@ import type { AbilityContext } from '../../core/ability/AbilityContext';
 import type { Card } from '../../core/card/Card';
 import { ZoneName } from '../../core/Constants';
 import type Game from '../../core/Game';
-import type { IActionAbilityProps } from '../../Interfaces';
 import { PutCardUnderSystem } from '../../gameSystems/PutCardUnderSystem';
 import { EffectAbility } from '../../core/ability/EffectAbility';
+import type { IBoostAbilityProps } from '../../Interfaces';
 
 
 export class BoostAbility extends EffectAbility {
-    public constructor(game: Game, card: Card, properties: IActionAbilityProps) {
+    public constructor(game: Game, card: Card, properties: IBoostAbilityProps) {
         const adjustedProperties = {
             ...properties,
-            cost: AbilityHelper.costs.abilityActivationResourceCost(1),
+            cost: AbilityHelper.costs.abilityActivationResourceCost(properties.boostCost),
             limit: new AbilityHelper.limit(game).perRound(1),  // TODO: need refactor with PR 1497
             immediateEffect: new PutCardUnderSystem({}),
         };

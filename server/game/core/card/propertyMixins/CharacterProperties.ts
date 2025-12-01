@@ -35,7 +35,7 @@ import type { IOngoingCardEffect } from '../../ongoingEffect/IOngoingCardEffect'
 import { BodyguardAbility } from '../../../abilities/keyword/BodyguardAbility';
 import { WithPrintedSingerValue, type ICardWithPrintedSingerProperty } from './PrintedSingerValue';
 import { VanishAbility } from '../../../abilities/keyword/VanishAbility';
-import type { VanishKeywordInstance } from '../../ability/KeywordInstance';
+import type { KeywordWithNumericValue, VanishKeywordInstance } from '../../ability/KeywordInstance';
 import { BoostAbility } from '../../../abilities/keyword/BoostAbility';
 import type { EffectAbility } from '../../ability/EffectAbility';
 import type { ICardWithUnderZoneProperty } from './UnderZone';
@@ -99,6 +99,7 @@ export interface ICharacterCard extends IInPlayCard, ICardWithPrintedSingerPrope
     moveToLocation(location: ILocationCard);
     removeFromLocation();
     addVanishAbility(): TriggeredAbility;
+    addBoostAbility(): EffectAbility;
 }
 
 
@@ -484,12 +485,6 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         protected addOnAttackAbility(properties: Omit<ITriggeredAbilityProps<this>, 'when' | 'aggregateWhen'>): void {
             const when: WhenTypeOrStandard = { [StandardTriggeredAbilityType.OnAttack]: true };
             this.addTriggeredAbility({ ...properties, when });
-        }
-
-        protected addBoostAbility(): EffectAbility {
-            const boostAbility = new BoostAbility(this.game, this, { title: 'Boost' });
-            this.boostActionAbility = boostAbility;
-            return boostAbility;
         }
 
         protected addBountyAbility(properties: Omit<ITriggeredAbilityBaseProps<this>, 'canBeTriggeredBy'>): void {
@@ -896,6 +891,16 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             return vanishAbility;
         }
 
+        public addBoostAbility(): EffectAbility {
+            const boostProps = this.buildGeneralAbilityProps('keyword_boost');
+            const boostKeyword = this.getKeywords().filter((keyword) => keyword.name === KeywordName.Boost)
+                .map((keyword) => keyword as KeywordWithNumericValue)[0];
+
+            const boostAbility = new BoostAbility(this.game, this, { title: `[Boost] ${boostKeyword.value}<INK_COST>`, boostCost: boostKeyword.value, ...boostProps });
+            this.boostActionAbility = boostAbility;
+            return boostAbility;
+        }
+
         private getBountyKeywords() {
             throw new Error('CharacterProperties.getBountyKeywords: not implemented');
             // return this.getKeywords().filter((keyword) => keyword.name === KeywordName.Bounty)
@@ -1271,6 +1276,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                     strength: this.getOriginalStatValue(StatType.Strength),  // this.getStrength(),
                     willpower: this.getOriginalStatValue(StatType.Willpower),  // this.getWillpower(),
                     additionalStrength: this.getAdditionalStatValue(StatType.Strength),
+                    additionalWillpower: this.getAdditionalStatValue(StatType.Willpower),
                     questValue: this.getQuestValue(),
                     freshInk: this.state.freshInk,
                     keywords: this.keywords.map((keyword) => ({

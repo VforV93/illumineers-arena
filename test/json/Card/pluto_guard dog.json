@@ -1,0 +1,29 @@
+{
+  "name": "Pluto",
+  "subtitle": "Guard Dog",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) GOOD BOY While this character has no damage, he gets +4.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "186"
+  },
+  "rarity": "uncommon",
+  "id": "186_AZS",
+  "internal_name": "pluto_guard dog"
+}

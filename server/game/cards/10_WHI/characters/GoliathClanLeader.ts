@@ -1,0 +1,45 @@
+import AbilityHelper from '../../../AbilityHelper';
+import { CharacterCard } from '../../../core/card/CharacterCard';
+import { AbilityRestriction } from '../../../core/Constants';
+
+export default class GoliathClanLeader extends CharacterCard {
+    protected override getImplementationId() {
+        return {
+            id: '173_WHI',
+            internalName: 'goliath_clan leader'
+        };
+    }
+
+
+    public override setupCardAbilities() {
+        this.addTriggeredAbility({
+            title: '[DUSK TO DAWN] At the end of each player\'s turn, if they have more than 2 cards in their hand, they choose and discard cards until they have 2. If they have fewer than 2 cards in their hand, they draw until they have 2.',
+            when: {
+                onRoundEnded: (event, context) => {
+                    return true;
+                }
+            },
+            immediateEffect: AbilityHelper.immediateEffects.conditional({
+                condition: (context) => {
+                    return context.game.actionPhaseActivePlayer.hand.length <= 2;
+                },
+                onTrue: AbilityHelper.immediateEffects.draw((context) => ({
+                    target: context.game.actionPhaseActivePlayer,
+                    amount: Math.max(0, 2 - context.game.actionPhaseActivePlayer.hand.length)
+                })),
+                onFalse: AbilityHelper.immediateEffects.discardCardsFromOwnHand((context) => ({
+                    target: context.game.actionPhaseActivePlayer,
+                    amount: (player) => Math.max(0, player.hand.length - 2)
+                }))
+            })
+        });
+
+        this.addConstantAbility({
+            title: '[STONE BY DAY] If you have 3 or more cards in your hand, this character can\'t ready.',
+            matchTarget: (card, context) => card === context.source && card.owner.hand.length >= 3,
+            ongoingEffect: AbilityHelper.ongoingEffects.cardCannot({
+                cannot: AbilityRestriction.Ready
+            })
+        });
+    }
+}

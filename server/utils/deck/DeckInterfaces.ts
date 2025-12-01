@@ -2,6 +2,7 @@ export interface ILorcanaDbCardEntry {
     id: string;
     count: number;
     type: string;
+    variant_card_id?: string;
 }
 
 export interface IInternalCardEntry extends ILorcanaDbCardEntry {

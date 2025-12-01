@@ -504,8 +504,10 @@ export class GameServer {
                 const user = req.user as User;
                 if (user.isAnonymousUser()) {
                     logger.error(`GameServer (get-decks): Authentication error for anonymous user ${user.getId()}`);
-                    const defaultDecks = await this.deckService.getDefaultDecksAsync();
-                    return res.status(200).json(defaultDecks);
+                    return res.status(401).json({
+                        success: false,
+                        message: 'Authentication error'
+                    });
                 }
                 try {
                     const usersDecks = await this.deckService.getUserDecksAsync(user.getId());

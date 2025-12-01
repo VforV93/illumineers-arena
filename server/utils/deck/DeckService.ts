@@ -18,36 +18,6 @@ export class DeckService {
 
 
     /**
-     * Get the default decks from the database
-     * @returns Array of default decks
-     */
-    public async getDefaultDecksAsync(): Promise<ILocalStorageDeckData[]> {
-        try {
-            const dbService = await this.dbServicePromise;
-            const decks = await dbService.getDefaultDecksAsync();
-
-            if (!decks || decks.length === 0) {
-                return [];
-            }
-
-            // Convert IDeckDataEntity[] to ILocalStorageDeckData[]
-            return decks.map((deckData: any) => ({
-                name: deckData.deck.name,
-                favourite: deckData.deck.favourite,
-                isBuiltInDeck: deckData.deck.isBuiltInDeck || false,
-                deckJSON: deckData.deck.deckJSON || [],
-                ink_colors: deckData.deck.ink_colors || [],
-                deckList: '', // Default empty string
-                deckID: deckData.id,
-                source: deckData.deck.source || 'Lorcana'
-            }));
-        } catch (error) {
-            logger.error('Error retrieving default decks:', { error: { message: error.message, stack: error.stack } });
-            throw error;
-        }
-    }
-
-    /**
      * Get all decks for a user with favorites first
      * @param userId The user ID
      * @returns Array of user decks with favorites first

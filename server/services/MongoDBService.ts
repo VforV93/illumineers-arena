@@ -390,15 +390,6 @@ class MongoDBService {
     }
 
 
-    public getDefaultDecksAsync() {
-        return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('decks');
-            const results = await collection.find({ 'deck.isBuiltInDeck': true }).toArray();
-            console.log('Default decks found', results);
-            return results;
-        }, 'Error getting default decks');
-    }
-
     public getUserDecksAsync(userId: string) {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection('decks');
@@ -414,6 +405,7 @@ class MongoDBService {
                 return [];
             }
 
+            const variantCardPreferences = await this.getVariantCardPreferencesAsync(userId);
             // Loop through each deck and validate
             const validDecks: IDeckDataEntity[] = [];
 
@@ -432,7 +424,22 @@ class MongoDBService {
                 }
             }
 
-            return validDecks;
+            const validDecksWithVariants = validDecks.map((info: IDeckDataEntity) => {
+                return {
+                    ...info,
+                    deck: {
+                        ...info.deck,
+                        deckJSON: info.deck.deckJSON.map((card: Record<string, any>) => {
+                            const variantCardId = variantCardPreferences?.list?.find((pref: any) => pref.cardId === card.id)?.variantCardId;
+                            return {
+                                ...card,
+                                variant_card_id: variantCardId
+                            };
+                        })
+                    }
+                };
+            });
+            return validDecksWithVariants;
         }, 'Error getting user decks');
     }
 

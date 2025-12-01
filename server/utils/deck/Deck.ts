@@ -16,19 +16,20 @@ export interface IDeckList {
 }
 
 export class Deck {
-    private static buildDecklistEntry(cardId: string, count: number, cardDataGetter: CardDataGetter): IInternalCardEntry {
+    private static buildDecklistEntry(cardId: string, count: number, cardDataGetter: CardDataGetter, variantCardId?: string): IInternalCardEntry {
         const internalId = cardId;  // cardDataGetter.setCodeMap.get(cardId);
         Contract.assertNotNullLike(internalId, `Card ${cardId} not found in set code map`);
 
         const mapEntry = cardDataGetter.cardMap.get(internalId);
         Contract.assertNotNullLike(mapEntry, `Card internal id ${internalId} for set code ${cardId} not found in card map`);
 
-        return { id: cardId, count, internalName: mapEntry.id, cost: mapEntry.ink_cost, type: mapEntry.type };
+        return { id: cardId, count, internalName: mapEntry.id, cost: mapEntry.ink_cost, type: mapEntry.type, ...(variantCardId && { variant_card_id: variantCardId }) };
     }
 
     public readonly id?: string;
     private readonly cardDataGetter: CardDataGetter;
     private deckCards: Map<string, number>;
+    private variantCards: Map<string, string>; // Map of cardId -> variantCardId
 
     public constructor(decklist: IDecklistInternal, cardDataGetter: CardDataGetter) {
         this.id = decklist.deckID;
@@ -38,6 +39,15 @@ export class Deck {
         );
 
         this.deckCards = this.convertCardListToMap(decklist.deck, allCardIds);
+        this.variantCards = new Map();
+
+        // Store variant card preferences from the decklist
+        for (const cardEntry of decklist.deck) {
+            if (cardEntry.variant_card_id) {
+                this.variantCards.set(cardEntry.id, cardEntry.variant_card_id);
+            }
+        }
+
         this.cardDataGetter = cardDataGetter;
     }
 
@@ -115,7 +125,8 @@ export class Deck {
                 continue;
             }
 
-            cardList.push(Deck.buildDecklistEntry(id, count, this.cardDataGetter));
+            const variantCardId = this.variantCards.get(id);
+            cardList.push(Deck.buildDecklistEntry(id, count, this.cardDataGetter, variantCardId));
         }
 
         return cardList;

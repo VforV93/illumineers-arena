@@ -5222,6 +5222,19 @@
     "type": "song"
   },
   {
+    "id": "237_FAB",
+    "internal_name": "hades_infernal schemer",
+    "name": "Hades",
+    "subtitle": "Infernal Schemer",
+    "set": "TFC",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 7,
+    "type": "character",
+    "root_id": "147_TFC"
+  },
+  {
     "id": "60_WHI",
     "internal_name": "cheshire cat_inexplicable",
     "name": "Cheshire Cat",

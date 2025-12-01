@@ -1,5 +1,6 @@
 export interface ILorcanaDbCardEntry {
     id: string;
+    alternativeArtId?: string;
     count: number;
     type: string;
 }

@@ -1053,6 +1053,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
         const state = {
             id: this.cardData.id,
+            alternativeArtId: this.cardData.alternativeArtId,
             setId: this.setId,
             controllerId: this.controller.id,
             ownerId: this.owner.id,

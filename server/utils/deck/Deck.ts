@@ -16,19 +16,19 @@ export interface IDeckList {
 }
 
 export class Deck {
-    private static buildDecklistEntry(cardId: string, count: number, cardDataGetter: CardDataGetter): IInternalCardEntry {
+    private static buildDecklistEntry(cardId: string, count: number, cardDataGetter: CardDataGetter, alternativeArtCardId?: string): IInternalCardEntry {
         const internalId = cardId;  // cardDataGetter.setCodeMap.get(cardId);
         Contract.assertNotNullLike(internalId, `Card ${cardId} not found in set code map`);
 
         const mapEntry = cardDataGetter.cardMap.get(internalId);
         Contract.assertNotNullLike(mapEntry, `Card internal id ${internalId} for set code ${cardId} not found in card map`);
 
-        return { id: cardId, count, internalName: mapEntry.id, cost: mapEntry.ink_cost, type: mapEntry.type };
+        return { id: cardId, count, internalName: mapEntry.id, cost: mapEntry.ink_cost, type: mapEntry.type, alternativeArtId: alternativeArtCardId };
     }
 
     public readonly id?: string;
     private readonly cardDataGetter: CardDataGetter;
-    private deckCards: Map<string, number>;
+    private deckCards: Map<string, { alternativeArtId?: string; count: number }>;
 
     public constructor(decklist: IDecklistInternal, cardDataGetter: CardDataGetter) {
         this.id = decklist.deckID;
@@ -58,12 +58,11 @@ export class Deck {
         // TODO: get all card data at once to reduce async calls
 
         // deck
-        for (const [cardSetCode, count] of this.deckCards ?? []) {
+        for (const [cardSetCode, { count, alternativeArtId }] of this.deckCards ?? []) {
             console.log('cardSetCode', cardSetCode);
             const cardCopies = await this.buildCardsFromSetCodeAsync(cardSetCode, player, cardDataGetter, count);
 
             for (const cardCopy of cardCopies) {
-                console.log('cardCopy', cardCopy.internalName, cardCopy.isPlayable());
                 Contract.assertTrue(cardCopy.isPlayable(), `Card ${cardCopy.internalName} cannot be in the deck`);
                 result.deckCards.push(cardCopy.getRef());
             }
@@ -74,31 +73,31 @@ export class Deck {
         return result;
     }
 
-    private convertMapToCardList(cardsMap: Map<string, number>): IInternalCardEntry[] {
+    private convertMapToCardList(cardsMap: Map<string, { alternativeArtId?: string; count: number }>): IInternalCardEntry[] {
         const cardList: IInternalCardEntry[] = [];
-        for (const [id, count] of cardsMap.entries()) {
+        for (const [id, { count, alternativeArtId }] of cardsMap.entries()) {
             if (count === 0) {
                 continue;
             }
 
-            cardList.push(Deck.buildDecklistEntry(id, count, this.cardDataGetter));
+            cardList.push(Deck.buildDecklistEntry(id, count, this.cardDataGetter, alternativeArtId));
         }
 
         return cardList;
     }
 
     private convertCardListToMap(cardList: ILorcanaDbCardEntry[], allCardIds: Set<string>) {
-        const cardsMap = new Map<string, number>();
+        const cardsMap = new Map<string, { alternativeArtId?: string; count: number }>();
         const missingCardIds = new Set(allCardIds);
 
         for (const cardEntry of cardList) {
-            cardsMap.set(cardEntry.id, cardEntry.count);
+            cardsMap.set(cardEntry.id, { count: cardEntry.count, alternativeArtId: cardEntry.alternativeArtId });
             missingCardIds.delete(cardEntry.id);
         }
 
         // add an entry with count 0 for cards that are in the other part of the decklist
         for (const cardId of missingCardIds) {
-            cardsMap.set(cardId, 0);
+            cardsMap.set(cardId, { count: 0, alternativeArtId: undefined });
         }
 
         return cardsMap;

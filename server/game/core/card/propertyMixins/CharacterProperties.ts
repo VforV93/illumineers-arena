@@ -99,6 +99,7 @@ export interface ICharacterCard extends IInPlayCard, ICardWithPrintedSingerPrope
     moveToLocation(location: ILocationCard);
     removeFromLocation();
     addVanishAbility(): TriggeredAbility;
+    addBoostAbility(): EffectAbility;
 }
 
 
@@ -890,12 +891,12 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             return vanishAbility;
         }
 
-        protected addBoostAbility(): EffectAbility {
+        public addBoostAbility(): EffectAbility {
             const boostProps = this.buildGeneralAbilityProps('keyword_boost');
             const boostKeyword = this.getKeywords().filter((keyword) => keyword.name === KeywordName.Boost)
                 .map((keyword) => keyword as KeywordWithNumericValue)[0];
 
-            const boostAbility = new BoostAbility(this.game, this, { title: 'Boost', boostCost: boostKeyword.value, ...boostProps });
+            const boostAbility = new BoostAbility(this.game, this, { title: `[Boost] ${boostKeyword.value}<INK_COST>`, boostCost: boostKeyword.value, ...boostProps });
             this.boostActionAbility = boostAbility;
             return boostAbility;
         }

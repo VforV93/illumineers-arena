@@ -588,11 +588,15 @@ class MongoDBService {
                 }
             );
 
-            // If no document was modified, the cardId doesn't exist in the list, so add it
-            if (updateResult.matchedCount === 0 || updateResult.modifiedCount === 0) {
+            // If no document was matched, the cardId doesn't exist in the list, so add it
+            if (updateResult.matchedCount === 0) {
                 await collection.updateOne(
                     { userId },
                     {
+                        $setOnInsert: {
+                            id: userId, // Use userId as the document id for consistency
+                            userId: userId
+                        },
                         $push: {
                             list: { cardId, holoCardId } as any
                         } as any,

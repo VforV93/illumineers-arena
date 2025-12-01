@@ -2,7 +2,7 @@ import path from 'path';
 import fs from 'fs';
 import * as Contract from '../../game/core/utils/Contract';
 import { CardDataGetter } from './CardDataGetter';
-import type { ICardDataJson, ICardMapJson } from './CardDataInterfaces';
+import type { ICardDataJson, ICardMapJson, ICardRarityMapJson } from './CardDataInterfaces';
 
 
 export class LocalFolderCardDataGetter extends CardDataGetter {
@@ -19,16 +19,19 @@ export class LocalFolderCardDataGetter extends CardDataGetter {
         const setCodeMap = await LocalFolderCardDataGetter.readFileAsync(folderRoot, CardDataGetter.setCodeMapFileName)
             .then((data) => data as Record<string, string>);
 
-        return new LocalFolderCardDataGetter(folderRoot, cardMap, playableCardTitles, setCodeMap);
+        const cardRarityMap: ICardRarityMapJson = await LocalFolderCardDataGetter.readFileAsync(folderRoot, CardDataGetter.cardMapRarityFileName) as ICardRarityMapJson;
+
+        return new LocalFolderCardDataGetter(folderRoot, cardMap, playableCardTitles, setCodeMap, cardRarityMap);
     }
 
     protected constructor(
         folderRoot: string,
         cardMapJson: ICardMapJson,
         playableCardTitles: string[],
-        setCodeMap: Record<string, string>
+        setCodeMap: Record<string, string>,
+        cardRarityMapJson: ICardRarityMapJson
     ) {
-        super(cardMapJson, playableCardTitles, setCodeMap);
+        super(cardMapJson, playableCardTitles, setCodeMap, cardRarityMapJson);
         this.folderRoot = folderRoot;
     }
 

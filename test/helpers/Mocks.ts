@@ -185,8 +185,9 @@ class MockCardDataGetter extends CardDataGetter {
         ];
         const mockPlayableCardTitles = ['Mock Card 1', 'Mock Card 2'];
         const mockSetCodeMap = { MOCK001: 'mock-card-1', MOCK002: 'mock-card-2' };
+        const mockCardRarityMapJson = [];
 
-        super(mockCardMapJson, mockPlayableCardTitles, mockSetCodeMap);
+        super(mockCardMapJson, mockPlayableCardTitles, mockSetCodeMap, mockCardRarityMapJson);
     }
 
     protected getCardInternalAsync(relativePath: string): Promise<ICardDataJson> {

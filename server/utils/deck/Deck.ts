@@ -55,12 +55,48 @@ export class Deck {
             allCards: []
         };
 
+        // Fetch user's holo preferences from MongoDB
+        const { getMongoDbServiceAsync } = await import('../../services/MongoDBService');
+        const mongoService = await getMongoDbServiceAsync();
+        const holoPreferences = new Map<string, string>();
+
+        if (mongoService && player.user) {
+            try {
+                const preferences = await mongoService.getHoloPreferencesAsync(player.user.id);
+                if (preferences?.list) {
+                    // Create a map of cardId -> holoCardId for quick lookups
+                    for (const pref of preferences.list) {
+                        holoPreferences.set(pref.cardId, pref.holoCardId);
+                    }
+                    // console.log(`Loaded ${holoPreferences.size} holo preferences for player ${player.user.getUsername()}`);
+                }
+            } catch (error) {
+                console.error('Failed to load holo preferences:', error);
+                // Continue without holo preferences if there's an error
+            }
+        }
+
         // TODO: get all card data at once to reduce async calls
 
+
+        console.log('holoPreferences', holoPreferences);
         // deck
         for (const [cardSetCode, { count, alternativeArtId }] of this.deckCards ?? []) {
             console.log('cardSetCode', cardSetCode);
-            const cardCopies = await this.buildCardsFromSetCodeAsync(cardSetCode, player, cardDataGetter, count, alternativeArtId);
+
+            // Get card data to check for holo preference
+            const cardData = await cardDataGetter.getCardBySetCodeAsync(cardSetCode);
+
+            // Use holo preference if available, otherwise use deck's alternativeArtId
+            const finalAlternativeArtId = holoPreferences.get(cardData.id);
+
+            const cardCopies = await this.buildCardsFromSetCodeAsync(
+                cardSetCode,
+                player,
+                cardDataGetter,
+                count,
+                finalAlternativeArtId
+            );
 
             for (const cardCopy of cardCopies) {
                 Contract.assertTrue(cardCopy.isPlayable(), `Card ${cardCopy.internalName} cannot be in the deck`);

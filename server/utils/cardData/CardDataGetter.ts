@@ -1,8 +1,9 @@
-import type { ICardDataJson, ICardMap, ICardMapEntry, ICardMapJson } from './CardDataInterfaces';
+import type { ICardDataJson, ICardMap, ICardMapEntry, ICardMapJson, ICardRarityMap, ICardRarityMapJson } from './CardDataInterfaces';
 import * as Contract from '../../game/core/utils/Contract';
 
 export abstract class CardDataGetter {
     public readonly cardMap: ICardMap;
+    public readonly cardRarityMap: ICardRarityMap;
 
     private readonly knownCardInternalNames: Set<string>;
     private readonly _playableCardTitles: string[];
@@ -11,6 +12,7 @@ export abstract class CardDataGetter {
     protected static readonly setCodeMapFileName = '_setCodeMap.json';
     protected static readonly cardMapFileName = '_cardMap.json';
     protected static readonly playableCardTitlesFileName = '_playableCardTitles.json';
+    protected static readonly cardMapRarityFileName = '_cardMapRarity.json';
 
     public get cardIds(): string[] {
         return Array.from(this.cardMap.keys());
@@ -28,6 +30,7 @@ export abstract class CardDataGetter {
         cardMapJson: ICardMapJson,
         playableCardTitles: string[],
         setCodeMap: Record<string, string>,
+        cardRarityMapJson: ICardRarityMapJson
     ) {
         this.cardMap = new Map<string, ICardMapEntry>();
         this.knownCardInternalNames = new Set<string>();
@@ -35,6 +38,11 @@ export abstract class CardDataGetter {
         for (const cardMapEntry of cardMapJson) {
             this.cardMap.set(cardMapEntry.id, cardMapEntry);
             this.knownCardInternalNames.add(cardMapEntry.internal_name);
+        }
+
+        this.cardRarityMap = new Map();
+        for (const rarityEntry of cardRarityMapJson) {
+            this.cardRarityMap.set(rarityEntry.id, rarityEntry);
         }
 
         this._playableCardTitles = playableCardTitles;
@@ -74,5 +82,50 @@ export abstract class CardDataGetter {
     public getCardBySetCodeAsync(setCode: string): Promise<ICardDataJson> {
         const relativePath = this.getRelativePathFromInternalName(this.getInternalNameFromSetCode(setCode));
         return this.getCardInternalAsync(relativePath);
+    }
+
+    /**
+     * Get all rarity mappings for cards with alternative arts
+     * @returns Array of all card rarity mappings
+     */
+    public getAllRarityMappings(): ICardRarityMapJson {
+        return Array.from(this.cardRarityMap.values());
+    }
+
+    /**
+     * Get rarity mapping for a specific card
+     * @param cardId The card ID to look up
+     * @returns Rarity mapping entry or undefined
+     */
+    public getRarityMapping(cardId: string) {
+        return this.cardRarityMap.get(cardId);
+    }
+
+    /**
+     * Get alternative art IDs for a card with their rarities
+     * @param cardId The card ID to look up
+     * @returns Array of alternative arts or empty array
+     */
+    public getAlternativeArts(cardId: string) {
+        const mapping = this.cardRarityMap.get(cardId);
+        return mapping?.alternativeArts || [];
+    }
+
+    /**
+     * Check if a card has alternative art versions
+     * @param cardId The card ID to check
+     * @returns True if the card has alternative arts
+     */
+    public hasAlternativeArts(cardId: string): boolean {
+        const mapping = this.cardRarityMap.get(cardId);
+        return mapping?.alternativeArts.length > 0;
+    }
+
+    /**
+     * Get all card IDs that have alternative arts
+     * @returns Array of card IDs
+     */
+    public getCardsWithAlternativeArts(): string[] {
+        return Array.from(this.cardRarityMap.keys());
     }
 }

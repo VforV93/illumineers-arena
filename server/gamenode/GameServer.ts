@@ -399,6 +399,105 @@ export class GameServer {
             }
         });
 
+        app.get('/api/get-card-rarity-map', (req, res, next) => {
+            try {
+                return res.json(this.cardDataGetter.getAllRarityMappings());
+            } catch (err) {
+                logger.error('GameServer (get-card-rarity-map) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/api/save-card-rarity', authMiddleware(), async (req, res, next) => {
+            try {
+                const { cardId, holoCardId } = req.body;
+                const user = req.user as User;
+
+                // Check if user is authenticated
+                if (user.isAnonymousUser()) {
+                    logger.error(`GameServer (save-card-rarity): Anonymous user ${user.getId()} attempted to save card rarity`);
+                    return res.status(401).json({
+                        success: false,
+                        message: 'Authentication required to save card rarity preferences'
+                    });
+                }
+
+                // Validate request body
+                if (!cardId || !holoCardId) {
+                    logger.error(`GameServer (save-card-rarity): User ${user.getId()} submitted invalid data - cardId: ${cardId}, holoCardId: ${holoCardId}`);
+                    return res.status(400).json({
+                        success: false,
+                        message: 'Both cardId and holoCardId are required'
+                    });
+                }
+
+                // Get MongoDB service
+                const { getMongoDbServiceAsync } = await import('../services/MongoDBService');
+                const mongoService = await getMongoDbServiceAsync();
+
+                if (!mongoService) {
+                    logger.error('GameServer (save-card-rarity): MongoDB service not available');
+                    return res.status(503).json({
+                        success: false,
+                        message: 'Database service unavailable'
+                    });
+                }
+
+                // Save the card rarity preference
+                await mongoService.updateHoloPreferencesAsync(user.getId(), cardId, holoCardId);
+
+                logger.info(`GameServer (save-card-rarity): User ${user.getId()} saved rarity preference for card ${cardId} -> ${holoCardId}`);
+
+                return res.status(200).json({
+                    success: true,
+                    message: 'Card rarity preference saved successfully',
+                    cardId,
+                    holoCardId
+                });
+            } catch (err) {
+                logger.error('GameServer (save-card-rarity) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/api/get-user-holo-preferences', authMiddleware(), async (req, res, next) => {
+            try {
+                const user = req.user as User;
+
+                // Check if user is authenticated
+                if (user.isAnonymousUser()) {
+                    logger.error(`GameServer (get-user-holo-preferences): Anonymous user ${user.getId()} attempted to get holo preferences`);
+                    return res.status(401).json({
+                        success: false,
+                        message: 'Authentication required to retrieve holo preferences'
+                    });
+                }
+
+                // Get MongoDB service
+                const { getMongoDbServiceAsync } = await import('../services/MongoDBService');
+                const mongoService = await getMongoDbServiceAsync();
+
+                if (!mongoService) {
+                    logger.error('GameServer (get-user-holo-preferences): MongoDB service not available');
+                    return res.status(503).json({
+                        success: false,
+                        message: 'Database service unavailable'
+                    });
+                }
+
+                // Get user's holo preferences
+                const preferences = await mongoService.getHoloPreferencesAsync(user.getId());
+
+                return res.status(200).json({
+                    success: true,
+                    preferences: preferences || { id: user.getId(), userId: user.getId(), list: [] }
+                });
+            } catch (err) {
+                logger.error('GameServer (get-user-holo-preferences) Server error: ', err);
+                next(err);
+            }
+        });
+
         // user DECKS
         app.post('/api/get-decks', authMiddleware('get-decks'), async (req, res, next) => {
             try {

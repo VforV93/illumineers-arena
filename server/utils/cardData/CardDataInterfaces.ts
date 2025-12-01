@@ -38,3 +38,16 @@ export interface ICardDataJson {
     set_id: ISetCode;
     internal_name: string;
 }
+
+export interface IAlternativeArt {
+    id: string;
+    rarity: string;
+}
+
+export interface ICardRarityMapEntry {
+    id: string;
+    alternativeArts: IAlternativeArt[];
+}
+
+export type ICardRarityMapJson = ICardRarityMapEntry[];
+export type ICardRarityMap = Map<string, ICardRarityMapEntry>;

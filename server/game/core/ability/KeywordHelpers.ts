@@ -51,6 +51,7 @@ export function keywordFromProperties(properties: IKeywordProperties, card: Card
         case KeywordName.Resist:
         case KeywordName.Singer:
         case KeywordName.SingTogether:
+        case KeywordName.Boost:
             return new KeywordWithNumericValue(properties.keyword, card, properties.amount);
 
             // case KeywordName.Bounty:  // not sure which keyword should have implementation

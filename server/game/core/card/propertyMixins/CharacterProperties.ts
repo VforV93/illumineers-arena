@@ -880,25 +880,34 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             // return registeredAbilities;
         }
 
-        public addVanishAbility(): TriggeredAbility {  // vanishKeyword: Omit<ITriggeredAbilityBaseProps<this>, 'canBeTriggeredBy'>
-            const vanishKeyword = this.getKeywords().filter((keyword) => keyword.name === KeywordName.Vanish)
-                .map((keyword) => keyword as VanishKeywordInstance)[0];
+        public addVanishAbility(): TriggeredAbility {
+            const vanishKeyword = this.getVanishAbility();
 
-            const vanishAbility = new VanishAbility(this.game, this, { title: this.title + ' ' + this.subtitle, ...this.buildGeneralAbilityProps('triggered'), ...vanishKeyword.abilityProps });
+            const vanishAbility = new VanishAbility(this.game, this, { title: this.title + ' ' + this.subtitle, ...this.buildGeneralAbilityProps('keyword_vanish'), ...vanishKeyword.abilityProps });
 
-            this.triggeredAbilities.push(vanishAbility);
             vanishAbility.registerEvents();
+            this.triggeredAbilities.push(vanishAbility);
             return vanishAbility;
         }
 
         public addBoostAbility(): EffectAbility {
-            const boostProps = this.buildGeneralAbilityProps('keyword_boost');
-            const boostKeyword = this.getKeywords().filter((keyword) => keyword.name === KeywordName.Boost)
-                .map((keyword) => keyword as KeywordWithNumericValue)[0];
+            const boostKeyword = this.getBoostAbility();
 
-            const boostAbility = new BoostAbility(this.game, this, { title: `[Boost] ${boostKeyword.value}<INK_COST>`, boostCost: boostKeyword.value, ...boostProps });
+            const boostAbility = new BoostAbility(this.game, this, { title: `[Boost] ${boostKeyword.value}<INK_COST>`, boostCost: boostKeyword.value, ...this.buildGeneralAbilityProps('keyword_boost') });
+
             this.boostActionAbility = boostAbility;
             return boostAbility;
+        }
+
+        private getVanishAbility(): VanishKeywordInstance {
+            return this.getKeywords().filter((keyword) => keyword.name === KeywordName.Vanish)
+                .map((keyword) => keyword as VanishKeywordInstance)[0];
+            // .filter((keyword) => keyword.isFullyImplemented);
+        }
+
+        private getBoostAbility(): KeywordWithNumericValue {
+            return this.getKeywords().filter((keyword) => keyword.name === KeywordName.Boost)
+                .map((keyword) => keyword as KeywordWithNumericValue)[0];
         }
 
         private getBountyKeywords() {

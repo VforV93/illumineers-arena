@@ -369,6 +369,10 @@ interface ISingTogetherKeywordProperties extends INumericKeywordProperties {
     keyword: KeywordName.SingTogether;
 }
 
+interface IBoostKeywordProperties extends INumericKeywordProperties {
+    keyword: KeywordName.Boost;
+}
+
 export type IKeywordProperties =
   | IBodyguardKeywordProperties
   | IChallengerKeywordProperties
@@ -381,7 +385,8 @@ export type IKeywordProperties =
   | ISupportKeywordProperties
   | IVanishKeywordProperties
   | IWardKeywordProperties
-  | ISingTogetherKeywordProperties;
+  | ISingTogetherKeywordProperties
+  | IBoostKeywordProperties;
 
 export type Zone =
   | DeckZone

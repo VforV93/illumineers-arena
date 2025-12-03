@@ -1,7 +1,7 @@
 import type { IOngoingEffectSourceState } from '../ongoingEffect/OngoingEffectSource';
 import type { ICardDataJson } from '../../../utils/cardData/CardDataInterfaces';
 import { AbilityRestriction, CardType, ChatObjectType, DeckZoneDestination, Duration, EffectName, EventName, RelativePlayer, WildcardRelativePlayer, WildcardZoneName } from '../Constants';
-import type { KeywordInstance, KeywordWithCostValues } from '../ability/KeywordInstance';
+import type { KeywordInstance, KeywordWithCostValues, KeywordWithNumericValue } from '../ability/KeywordInstance';
 import type { KeywordName, MoveZoneDestination, Rarity } from '../Constants';
 import { Subtype, InkColor, ZoneName } from '../Constants';
 import * as Contract from '../utils/Contract';
@@ -95,12 +95,12 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     protected readonly _id: string;
     protected readonly _unique: boolean;
     protected readonly _printedType: CardType;
+    protected readonly _printedKeywords: KeywordInstance[];
     protected readonly _inkable: boolean;
     protected readonly _variant?: ICardVariant;
     protected readonly canBeUpgrade: boolean;
     protected readonly hasNonKeywordAbilityText: boolean;
     protected readonly hasImplementationFile: boolean;
-    protected readonly printedKeywords: KeywordInstance[];
     protected readonly printedSubtypes: Set<Subtype>;
     protected readonly backsidePrintedSubtypes: Set<Subtype>;
 
@@ -142,28 +142,28 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     }
 
     protected get printedType(): CardType {
-        // if (this.hasOngoingEffect(EffectName.PrintedAttributesOverride)) {
-        //     const override = getPrintedAttributesOverride('printedType', this.getOngoingEffectValues(EffectName.PrintedAttributesOverride));
-        //     if (override != null) {
-        //         return override;
-        //     }
-        // }
+        if (this.hasOngoingEffect(EffectName.PrintedAttributesOverride)) {
+            const override = getPrintedAttributesOverride('printedType', this.getOngoingEffectValues(EffectName.PrintedAttributesOverride));
+            if (override != null) {
+                return override;
+            }
+        }
 
         return this._printedType;
     }
 
+    public get printedKeywords(): KeywordInstance[] {
+        if (this.hasOngoingEffect(EffectName.PrintedAttributesOverride)) {
+            const override = getPrintedAttributesOverride('printedKeywords', this.getOngoingEffectValues(EffectName.PrintedAttributesOverride));
+            if (override != null) {
+                return override;
+            }
+        }
+
+        return this._printedKeywords;
+    }
+
     // ******************************************** PROPERTY GETTERS ********************************************
-    // public get aspects(): InkColor[] {  // TODO: remove this later!!!
-    //     if (this.hasOngoingEffect(EffectName.PrintedAttributesOverride)) {
-    //         const override = getPrintedAttributesOverride('aspects', this.getOngoingEffectValues(EffectName.PrintedAttributesOverride));
-    //         if (override != null) {
-    //             return override;
-    //         }
-    //     }
-
-    //     return this._inkColors;
-    // }
-
     public get inkColors(): InkColor[] {
         if (this.hasOngoingEffect(EffectName.PrintedAttributesOverride)) {
             const override = getPrintedAttributesOverride('inkColors', this.getOngoingEffectValues(EffectName.PrintedAttributesOverride));
@@ -174,10 +174,6 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
         return this._inkColors;
     }
-
-    // public get backSideAspects(): Aspect[] {
-    //     return this._backSideAspects;
-    // }
 
     public get backSideTitle(): string {
         return this._backSideTitle;
@@ -208,12 +204,12 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     }
 
     public get subtitle(): string {
-        // if (this.hasOngoingEffect(EffectName.PrintedAttributesOverride)) {
-        //     const override = getPrintedAttributesOverride('subtitle', this.getOngoingEffectValues(EffectName.PrintedAttributesOverride));
-        //     if (override != null) {
-        //         return override;
-        //     }
-        // }
+        if (this.hasOngoingEffect(EffectName.PrintedAttributesOverride)) {
+            const override = getPrintedAttributesOverride('subtitle', this.getOngoingEffectValues(EffectName.PrintedAttributesOverride));
+            if (override != null) {
+                return override;
+            }
+        }
 
         return this._subtitle;
     }
@@ -309,7 +305,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         this.printedSubtypes = new Set(EnumHelpers.checkConvertToEnum(cardData.subtypes, Subtype));
         // this.backsidePrintedSubtype = new Set(EnumHelpers.checkConvertToEnum(cardData.backSideTraits, Subtype));
 
-        this.printedKeywords = KeywordHelpers.parseKeywords(
+        this._printedKeywords = KeywordHelpers.parseKeywords(
             this,
             cardData.keywords,
             cardData.rules_text
@@ -577,6 +573,15 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     }
 
     // ******************************************* KEYWORD HELPERS *******************************************
+    public getKeywordsWithNumericValues(keywordName: KeywordName): KeywordWithNumericValue[] {
+        const keywords = this.getKeywords().filter((keyword) => keyword.valueOf() === keywordName);
+
+        const keywordsWithoutNumericValues = keywords.filter((keyword) => !keyword.hasNumericValue());
+        Contract.assertTrue(keywordsWithoutNumericValues.length === 0, 'Found at least one keyword with missing numeric values');
+
+        return keywords as KeywordWithNumericValue[];
+    }
+
     public hasSomeKeyword(keywords: Set<KeywordName> | KeywordName | KeywordName[]): boolean {
         return this.hasSome(keywords, this.keywords.map((keyword) => keyword.name));
     }

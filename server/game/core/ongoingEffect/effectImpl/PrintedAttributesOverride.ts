@@ -1,3 +1,4 @@
+import type { KeywordInstance } from '../../ability/KeywordInstance';
 import type { CardType, InkColor, Subtype } from '../../Constants';
 
 export interface PrintedAttributesOverride {
@@ -12,6 +13,7 @@ export interface PrintedAttributesOverride {
     printedMoveCost?: number;
     printedSubtype?: Set<Subtype>;
     printedSinger?: number;
+    printedKeywords?: KeywordInstance[];
 }
 
 export function getPrintedAttributesOverride<K extends keyof PrintedAttributesOverride>(

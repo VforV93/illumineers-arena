@@ -130,14 +130,14 @@ const MOCK_STORED_DECKS = [
                 type: 'character'
             },
             {
-                id: '201_FAB',
+                id: '201_ROF',
                 internal_name: 'strength of a raging fire',
                 count: 4,
                 ink_colors: ['steel'],
                 type: 'song'
             },
             {
-                id: '40_FAB',
+                id: '36_URS',
                 internal_name: 'belle_accomplished mystic',
                 count: 2,
                 ink_colors: ['amethyst'],
@@ -151,7 +151,7 @@ const MOCK_STORED_DECKS = [
                 type: 'character'
             },
             {
-                id: '181_FAB',
+                id: '184_ROF',
                 internal_name: 'jafar_royal vizier',
                 count: 1,
                 ink_colors: ['steel'],
@@ -181,7 +181,7 @@ const MOCK_STORED_DECKS = [
                 type: 'character'
             },
             {
-                id: '40_FAB',
+                id: '36_URS',
                 internal_name: 'belle_accomplished mystic',
                 count: 4,
                 ink_colors: ['amethyst'],
@@ -244,14 +244,14 @@ const MOCK_STORED_DECKS = [
                 type: 'character'
             },
             {
-                id: '36_FAB',
+                id: '54_INK',
                 internal_name: 'rafiki_mystical fighter',
                 count: 3,
                 ink_colors: ['amethyst'],
                 type: 'character'
             },
             {
-                id: '50_FAB',
+                id: '56_URS',
                 internal_name: 'tick-tock_ever-present pursuer',
                 count: 2,
                 ink_colors: ['amethyst'],
@@ -272,7 +272,7 @@ const MOCK_STORED_DECKS = [
                 type: 'character'
             },
             {
-                id: '166_FAB',
+                id: '162_URS',
                 internal_name: 'dig a little deeper',
                 count: 1,
                 ink_colors: ['sapphire'],
@@ -321,7 +321,7 @@ const MOCK_STORED_DECKS = [
                 type: 'action'
             },
             {
-                id: '60_FAB',
+                id: '61_URS',
                 internal_name: 'second star to the right',
                 count: 1,
                 ink_colors: ['amethyst'],

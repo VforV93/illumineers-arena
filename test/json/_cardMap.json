@@ -2448,6 +2448,78 @@
     "type": "item"
   },
   {
+    "id": "184_ROF",
+    "internal_name": "jafar_royal vizier",
+    "name": "Jafar",
+    "subtitle": "Royal Vizier",
+    "set": "FAB",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "201_ROF",
+    "internal_name": "strength of a raging fire",
+    "name": "Strength of a Raging Fire",
+    "subtitle": "",
+    "set": "ROF",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3,
+    "type": "song"
+  },
+  {
+    "id": "54_INK",
+    "internal_name": "rafiki_mystical fighter",
+    "name": "Rafiki",
+    "subtitle": "Mystical Fighter",
+    "set": "INK",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 1,
+    "type": "character"
+  },
+  {
+    "id": "36_URS",
+    "internal_name": "belle_accomplished mystic",
+    "name": "Belle",
+    "subtitle": "Accomplished Mystic",
+    "set": "URS",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "56_URS",
+    "internal_name": "tick-tock_ever-present pursuer",
+    "name": "Tick-Tock",
+    "subtitle": "Ever-Present Pursuer",
+    "set": "URS",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 6,
+    "type": "character"
+  },
+  {
+    "id": "61_URS",
+    "internal_name": "second star to the right",
+    "name": "Second Star to the Right",
+    "subtitle": "",
+    "set": "URS",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 10,
+    "type": "song"
+  },
+  {
     "id": "137_URS",
     "internal_name": "anna_braving the storm",
     "name": "Anna",
@@ -5150,30 +5222,6 @@
     "type": "character"
   },
   {
-    "id": "36_FAB",
-    "internal_name": "rafiki_mystical fighter",
-    "name": "Rafiki",
-    "subtitle": "Mystical Fighter",
-    "set": "FAB",
-    "ink_colors": [
-      "amethyst"
-    ],
-    "ink_cost": 1,
-    "type": "character"
-  },
-  {
-    "id": "40_FAB",
-    "internal_name": "belle_accomplished mystic",
-    "name": "Belle",
-    "subtitle": "Accomplished Mystic",
-    "set": "FAB",
-    "ink_colors": [
-      "amethyst"
-    ],
-    "ink_cost": 5,
-    "type": "character"
-  },
-  {
     "id": "44_FAB",
     "internal_name": "ursula_voice stealer",
     "name": "Ursula",
@@ -5198,30 +5246,6 @@
     "type": "character"
   },
   {
-    "id": "50_FAB",
-    "internal_name": "tick-tock_ever-present pursuer",
-    "name": "Tick-Tock",
-    "subtitle": "Ever-Present Pursuer",
-    "set": "FAB",
-    "ink_colors": [
-      "amethyst"
-    ],
-    "ink_cost": 6,
-    "type": "character"
-  },
-  {
-    "id": "60_FAB",
-    "internal_name": "second star to the right",
-    "name": "Second Star to the Right",
-    "subtitle": "",
-    "set": "FAB",
-    "ink_colors": [
-      "amethyst"
-    ],
-    "ink_cost": 10,
-    "type": "song"
-  },
-  {
     "id": "166_FAB",
     "internal_name": "dig a little deeper",
     "name": "Dig a Little Deeper",
@@ -5231,30 +5255,6 @@
       "sapphire"
     ],
     "ink_cost": 8,
-    "type": "song"
-  },
-  {
-    "id": "181_FAB",
-    "internal_name": "jafar_royal vizier",
-    "name": "Jafar",
-    "subtitle": "Royal Vizier",
-    "set": "FAB",
-    "ink_colors": [
-      "steel"
-    ],
-    "ink_cost": 2,
-    "type": "character"
-  },
-  {
-    "id": "201_FAB",
-    "internal_name": "strength of a raging fire",
-    "name": "Strength of a Raging Fire",
-    "subtitle": "",
-    "set": "FAB",
-    "ink_colors": [
-      "steel"
-    ],
-    "ink_cost": 3,
     "type": "song"
   },
   {

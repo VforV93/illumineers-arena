@@ -602,8 +602,7 @@ export class Lobby {
         );
 
         return {
-            id: '0001',
-            name: 'Test Game',
+            id: uuid(),
             allowSpectators: false,
             owner: 'Order66',
             gameMode: GameMode.Constructed,
@@ -701,7 +700,7 @@ export class Lobby {
 
             this.server.removeLobby(this);
         },
-        2000, 'Lobby: error requeueing user after disconnect');
+            2000, 'Lobby: error requeueing user after disconnect');
     }
 
     private buildSafeTimeout(callback: () => void, delayMs: number, errorMessage: string): NodeJS.Timeout {

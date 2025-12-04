@@ -5,7 +5,6 @@ import type { Lobby } from '../../gamenode/Lobby';
 
 export interface GameConfiguration {
     id: string;
-    name: string;
     owner: string;
     players: IUser[];
     spectators?: IUser[];

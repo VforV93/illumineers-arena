@@ -10,6 +10,7 @@ export class ShiftZone extends SimpleZone<ICharacterCard> {
     public readonly captor: ICharacterCard;
     public override readonly hiddenForPlayers: null;
     public override readonly name: ZoneName.Shift;
+    public override readonly owner: Player;
 
     public constructor(game: Game, owner: Player, captor: Card) {
         Contract.assertTrue(captor.isCharacter(), `Attempting to create a capture zone with card ${captor.internalName} but it is not a character card`);

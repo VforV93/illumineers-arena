@@ -16,10 +16,10 @@
   "rules_text": "Sing Together 8 (Any number of your or your teammates' characters with total cost 8 or more may to sing this song for free.) Look at the top 7 cards of your deck. Put 2 into your hand and the rest on the bottom of your deck in any order.",
   "flavor_text": "",
   "set_id": {
-    "set": "FAB",
-    "number": "166"
+    "set": "URS",
+    "number": "162"
   },
   "rarity": "uncommon",
-  "id": "166_FAB",
+  "id": "162_URS",
   "internal_name": "dig a little deeper"
 }

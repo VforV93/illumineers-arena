@@ -19,10 +19,10 @@
   "rules_text": "I DON'T TRUST HIM, SIRE During your turn, this character gains Evasive. (They can challenge characters with Evasive.)",
   "flavor_text": "Soon you'll learn who holds the <real> power!",
   "set_id": {
-    "set": "FAB",
-    "number": "181"
+    "set": "ROF",
+    "number": "184"
   },
   "rarity": "common",
-  "id": "181_FAB",
+  "id": "184_ROF",
   "internal_name": "jafar_royal vizier"
 }

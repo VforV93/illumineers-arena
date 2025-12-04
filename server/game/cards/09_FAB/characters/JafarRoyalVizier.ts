@@ -5,7 +5,7 @@ import { KeywordName, PhaseName } from '../../../core/Constants';
 export default class JafarRoyalVizier extends CharacterCard {
     protected override getImplementationId () {
         return {
-            id: '181_FAB',
+            id: '184_ROF',
             internalName: 'jafar_royal vizier',
         };
     }

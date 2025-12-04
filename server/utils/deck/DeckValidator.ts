@@ -11,6 +11,8 @@ import { Card } from '../../game/core/card/Card';
 
 enum LorcanaSet {
     TFC = 'tfc',
+    ROF = 'rof',
+    INK = 'ink',
     URS = 'urs',
     SSK = 'ssk',
     AZS = 'azs',
@@ -20,7 +22,7 @@ enum LorcanaSet {
     WHI = 'whi',
 }
 
-const legalSets = [LorcanaSet.TFC, LorcanaSet.URS, LorcanaSet.SSK, LorcanaSet.AZS, LorcanaSet.ARI, LorcanaSet.JAF, LorcanaSet.FAB, LorcanaSet.WHI];
+const legalSets = [LorcanaSet.TFC, LorcanaSet.ROF, LorcanaSet.INK, LorcanaSet.URS, LorcanaSet.SSK, LorcanaSet.AZS, LorcanaSet.ARI, LorcanaSet.JAF, LorcanaSet.FAB, LorcanaSet.WHI];
 
 const bannedCards = new Map([]);
 

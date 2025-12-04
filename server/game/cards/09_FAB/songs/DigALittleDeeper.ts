@@ -5,7 +5,7 @@ import { TargetMode } from '../../../core/Constants';
 export default class DigALittleDeeper extends SongCard {
     protected override getImplementationId () {
         return {
-            id: '166_FAB',
+            id: '162_URS',
             internalName: 'dig a little deeper',
         };
     }

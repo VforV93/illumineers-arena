@@ -14,10 +14,10 @@
   "rules_text": "(A character with cost 3 or more can to sing this song for free.) Deal damage to chosen character equal to the number of characters you have in play.",
   "flavor_text": "Tranquil as a forest But on fire within",
   "set_id": {
-    "set": "FAB",
+    "set": "ROF",
     "number": "201"
   },
   "rarity": "rare",
-  "id": "201_FAB",
+  "id": "201_ROF",
   "internal_name": "strength of a raging fire"
 }

@@ -5,7 +5,7 @@ import { SongCard } from '../../../core/card/SongCard';
 export default class SecondStarToTheRigth extends SongCard {
     protected override getImplementationId () {
         return {
-            id: '60_FAB',
+            id: '61_URS',
             internalName: 'second star to the right',
         };
     }

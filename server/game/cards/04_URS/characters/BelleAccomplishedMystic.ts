@@ -5,7 +5,7 @@ import { CardType, DamageCounterType, RelativePlayer, WildcardRelativePlayer, Zo
 export default class BelleAccomplishedMystic extends CharacterCard {
     protected override getImplementationId () {
         return {
-            id: '40_FAB',
+            id: '36_URS',
             internalName: 'belle_accomplished mystic',
         };
     }

@@ -7,7 +7,7 @@ import { CardType } from '../../../core/Constants';
 export default class StrengthOfARagingFire extends SongCard {
     protected override getImplementationId () {
         return {
-            id: '201_FAB',
+            id: '201_ROF',
             internalName: 'strength of a raging fire',
         };
     }

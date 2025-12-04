@@ -5,7 +5,7 @@ import { AbilityType, DamageType, Subtype } from '../../../core/Constants';
 export default class RafikiMysticalFighter extends CharacterCard {
     protected override getImplementationId () {
         return {
-            id: '36_FAB',
+            id: '54_INK',
             internalName: 'rafiki_mystical fighter',
         };
     }

@@ -22,10 +22,10 @@
   "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Belle.) ENHANCED HEALING When you play this character, move up to 3 damage counters from chosen character to chosen opposing character.",
   "flavor_text": "The mixed ink had changed more than just the rose.",
   "set_id": {
-    "set": "FAB",
-    "number": "40"
+    "set": "URS",
+    "number": "36"
   },
   "rarity": "super",
-  "id": "40_FAB",
+  "id": "36_URS",
   "internal_name": "belle_accomplished mystic"
 }

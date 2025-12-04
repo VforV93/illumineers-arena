@@ -20,10 +20,10 @@
   "rules_text": "Evasive (Only characters with Evasive can challenge this character.)",
   "flavor_text": "That cursed beast liked the taste of me so well he's followed me ever since.... —Captain Hook",
   "set_id": {
-    "set": "FAB",
-    "number": "50"
+    "set": "URS",
+    "number": "56"
   },
   "rarity": "common",
-  "id": "50_FAB",
+  "id": "56_URS",
   "internal_name": "tick-tock_ever-present pursuer"
 }

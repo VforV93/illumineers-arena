@@ -75,16 +75,22 @@ export class Deck {
             try {
                 const preferences = await mongoService.getVariantCardPreferencesAsync(player.user.id);
                 if (preferences?.list) {
+                    console.log(`User ${player.user.id} has ${preferences.list.length} variant preferences`);
                     // Create a map of cardId -> variantCardId for quick lookups
                     for (const pref of preferences.list) {
+                        console.log(`  Variant pref: ${pref.cardId} -> ${pref.variantCardId}`);
                         variantCardPreferences.set(pref.cardId, { variantCardId: pref.variantCardId, rarity: pref.rarity });
                     }
-                    // console.log(`Loaded ${variantCardPreferences.size} variant preferences for player ${player.user.getUsername()}`);
                 }
             } catch (error) {
                 console.error('Failed to load variant preferences:', error);
                 // Continue without variant preferences if there's an error
             }
+        }
+
+        console.log(`Deck has ${this.deckCards.size} unique cards`);
+        for (const [setCode, count] of this.deckCards) {
+            console.log(`  Deck card: ${setCode} x${count}`);
         }
 
         // TODO: get all card data at once to reduce async calls

@@ -6,7 +6,7 @@ describe('Vision of the Future', function() {
                     phase: 'action',
                     player1: {
                         hand: ['vision of the future', 'basil_practiced detective'],
-                        deck: ['captain hook_forceful duelist', 'doc_bold knight', 'pete_games referee', 'genie_wish fulfilled', 'elsa_the fifth spirit', 'belle_accomplished mystic', 'hades_infernal schemer', 'elsa_spirit of winter']
+                        deck: ['captain hook_forceful duelist', 'doc_bold knight', 'pete_games referee', 'genie_wish fulfilled', 'elsa_the fifth spirit', 'hades_infernal schemer', 'elsa_spirit of winter', 'belle_accomplished mystic']
                     },
                     player2: {
                         hand: ['fire the cannons!']

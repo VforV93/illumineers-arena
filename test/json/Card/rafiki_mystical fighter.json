@@ -21,10 +21,10 @@
   "rules_text": "Challenger +3 (While challenging, this character gets +3.) ANCIENT SKILLS Whenever he challenges a Hyena character, this character takes no damage from the challenge.",
   "flavor_text": "Mind the stick!",
   "set_id": {
-    "set": "FAB",
-    "number": "36"
+    "set": "INK",
+    "number": "54"
   },
   "rarity": "rare",
-  "id": "36_FAB",
+  "id": "54_INK",
   "internal_name": "rafiki_mystical fighter"
 }

@@ -28,7 +28,6 @@ db.userProfiles.createIndex({ username: 1 }, { unique: true });
 db.decks.createIndex({ id: 1 }, { unique: true });
 db.decks.createIndex({ userId: 1 });
 
-db.variantCardPreferences.createIndex({ id: 1 }, { unique: true });
 db.variantCardPreferences.createIndex({ userId: 1 }, { unique: true });
 
 print('MongoDB initialization completed successfully!');

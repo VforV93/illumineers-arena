@@ -602,8 +602,7 @@ export class Lobby {
         );
 
         return {
-            id: '0001',
-            name: 'Test Game',
+            id: uuid(),
             allowSpectators: false,
             owner: 'Order66',
             gameMode: GameMode.Constructed,

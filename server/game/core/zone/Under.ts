@@ -9,6 +9,7 @@ export class UnderZone extends SimpleZone<Card<ICardState>> {
     public readonly controller: Card;
     public override readonly hiddenForPlayers: null;
     public override readonly name: ZoneName.Under;
+    public override readonly owner: Player;
 
     public constructor(game: Game, owner: Player, controller: Card) {
         super(game, owner);

@@ -9,6 +9,7 @@ import { constants as zlibConstants } from 'zlib';
 
 import { logger } from '../logger';
 import * as Helpers from '../game/core/utils/Helpers';
+import * as EnumHelpers from '../game/core/utils/EnumHelpers';
 
 import { Lobby, MatchType } from './Lobby';
 import Socket from '../socket';
@@ -203,8 +204,8 @@ export class GameServer {
         this.testGameBuilder = testGameBuilder;
         this.deckValidator = deckValidator;
         // this.bugReportHandler = new BugReportHandler();  TODO implement this
-        // set up queue heartbeat once a second
-        setInterval(() => this.queue.sendHeartbeat(), 1000);
+        // set up queue heartbeat every 500ms
+        setInterval(() => this.queue.sendHeartbeat(), 500);
     }
 
     private setupAppRoutes(app: express.Application) {
@@ -711,6 +712,38 @@ export class GameServer {
                 next(err);
             }
         });
+
+        app.post('/api/enter-queue', authMiddleware(), async (req, res, next) => {
+            try {
+                const { format, deck } = req.body;
+                const user = req.user;
+                // check if user is already in a lobby
+                if (!this.canUserJoinNewLobby(user.getId())) {
+                    logger.error(`GameServer (enter-queue): Error in enter-queue User ${user.getId()} attempted to join queue while being in a lobby`);
+                    return res.status(403).json({
+                        success: false,
+                        message: 'User is already in a lobby'
+                    });
+                }
+
+                if (!EnumHelpers.isEnumValue(format, LorcanaGameFormat)) {
+                    logger.error(`GameServer (enter-queue): Invalid game format parameter ${format}`);
+                    return res.status(400).json({ success: false, message: `Invalid game format '${format}'` });
+                }
+
+                await this.processDeckValidation(deck, format, res, () => {
+                    const success = this.enterQueue(format, user, deck);
+                    if (!success) {
+                        logger.error(`GameServer (enter-queue): Error in enter-queue User ${user.getId()} failed to enter queue`);
+                        return res.status(500).json({ success: false, message: 'Failed to enter queue' });
+                    }
+                    res.status(200).json({ success: true });
+                });
+            } catch (err) {
+                logger.error('GameServer (enter-queue) Server error: ', err);
+                next(err);
+            }
+        });
     }
 
     private canUserJoinNewLobby(userId: string) {
@@ -1115,6 +1148,12 @@ export class GameServer {
      */
     public requeueUser(socket: Socket, format: LorcanaGameFormat, user: User, deck: any) {
         try {
+            if (!deck) {
+                logger.error(`GameServer: Cannot requeue user ${user.getId()} - no deck provided`);
+                socket.send('connection_error', 'Unable to requeue: deck not found');
+                return;
+            }
+
             const userLobbyMapEntry = this.userLobbyMap.get(user.getId());
             if (userLobbyMapEntry) {
                 const lobbyId = userLobbyMapEntry.lobbyId;
@@ -1125,9 +1164,9 @@ export class GameServer {
             }
 
             // add user to queue
-            // this.queue.addPlayer(format, { user, deck, socket });
+            this.queue.addPlayer(format, { user, deck, socket });
 
-            // this.matchmakeAllQueuesAsync();
+            this.matchmakeAllQueuesAsync();
         } catch (err) {
             logger.error('GameServer: Error in requeueUser:', err);
         }

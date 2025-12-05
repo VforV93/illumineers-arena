@@ -38,6 +38,7 @@ const { ItemZone } = require('./zone/ItemZone.js');
 const { DrawPhase } = require('./gameSteps/phases/DrawPhase.js');
 const { DistributeAmongTargetsPrompt } = require('./gameSteps/prompts/DistributeAmongTargetsPrompt.js');
 const { DisplayCardsForSelectionPrompt } = require('./gameSteps/prompts/DisplayCardsForSelectionPrompt.js');
+const { validateGameConfiguration, validateGameOptions } = require('./GameInterfaces.js');
 
 
 class Game extends EventEmitter {
@@ -106,6 +107,11 @@ class Game extends EventEmitter {
      */
     constructor(details, options) {
         super();
+
+        Contract.assertNotNullLike(details);
+        validateGameConfiguration(details);
+        Contract.assertNotNullLike(options);
+        validateGameOptions(options);
 
         this.ongoingEffectEngine = new OngoingEffectEngine(this);
 

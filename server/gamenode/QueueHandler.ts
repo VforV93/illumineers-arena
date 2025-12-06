@@ -150,7 +150,7 @@ export class QueueHandler {
     }
 
     private findNotConnectedPlayer(userId: string): QueuedPlayerEntry | null {
-        return this.playersWaitingToConnect.find((p) => p.player.user.getId() === userId);
+        return this.playersWaitingToConnect.find((p) => p.player.user.getId() === userId) ?? null;
     }
 
     public findPlayer(userId: string) {

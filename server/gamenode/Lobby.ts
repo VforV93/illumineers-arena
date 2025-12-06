@@ -251,7 +251,14 @@ export class Lobby {
             if (!socket.eventContainsListener('requeue')) {
                 socket.registerEvent(
                     'requeue',
-                    () => this.server.requeueUser(socket, this.format, user, { ...existingUser?.deck?.getDecklist(), deckID: existingUser?.deck?.id })
+                    () => {
+                        if (!existingUser?.deck || !existingUser.deck.getDecklist()) {
+                            logger.error(`Lobby: Cannot requeue user ${user.getId()} - no deck found`, { lobbyId: this.id, userId: user.getId() });
+                            socket.send('connection_error', 'Unable to requeue: deck not found');
+                            return;
+                        }
+                        this.server.requeueUser(socket, this.format, user, existingUser.deck.getDecklist());
+                    }
                 );
             }
 

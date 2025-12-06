@@ -1,12 +1,11 @@
 import { LorcanaGameFormat } from '../LorcanaGameFormat';
-import type { Deck } from '../utils/deck/Deck';
 import type Socket from '../socket';
 import { logger } from '../logger';
 import type { User } from '../utils/user/User';
 import * as Contract from '../game/core/utils/Contract';
 
 export interface QueuedPlayerToAdd {
-    deck: Deck;
+    deck: any;
     socket?: Socket;
     user: User;
 }
@@ -127,12 +126,16 @@ export class QueueHandler {
 
     /** Send a heartbeat signal to the FE for all connected clients */
     public sendHeartbeat() {
-        for (const queue of this.queues.values()) {
-            for (const player of queue) {
-                if (player.socket) {
-                    player.socket.send('queueHeartbeat', Date.now());
+        try {
+            for (const queue of this.queues.values()) {
+                for (const player of queue) {
+                    if (player.socket) {
+                        player.socket.send('queueHeartbeat', Date.now());
+                    }
                 }
             }
+        } catch (error) {
+            logger.error(`Error sending heartbeat: ${error}`);
         }
     }
 
@@ -147,7 +150,7 @@ export class QueueHandler {
     }
 
     private findNotConnectedPlayer(userId: string): QueuedPlayerEntry | null {
-        return this.playersWaitingToConnect.find((p) => p.player.user.getId() === userId) || null;
+        return this.playersWaitingToConnect.find((p) => p.player.user.getId() === userId) ?? null;
     }
 
     public findPlayer(userId: string) {

@@ -1,5 +1,5 @@
 import type { AbilityContext } from '../ability/AbilityContext';
-import type { EffectName } from '../Constants';
+import type { Duration, EffectName } from '../Constants';
 import type { GameObject } from '../GameObject';
 
 // TODO: this is being used to cheat around needing type information for 'value' from the OngoingEffect* classes.
@@ -10,4 +10,5 @@ export interface IOngoingCardEffect {
     value: any;
     getValue: <T = any>(obj: GameObject) => T;
     context: AbilityContext;
+    duration?: Duration;
 }

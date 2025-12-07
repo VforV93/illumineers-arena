@@ -1202,14 +1202,21 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             this.state.damage = shiftedCharacterCard.damage;
             this.parentLocation = shiftedCharacterCard.parentLocation;
 
-            // TODO: copy actionAbilities, constantAbilities and triggeredAbilities from shiftedCharacterCard to this
             // by distinghuish them with:
             // 1. Having gainAbilitySource pointing to the card that gave them the ability and/or
             // 2. Having printedAbility false
 
-            // console.log((shiftedCharacterCard as CharacterCard).triggeredAbilities[0].gainAbilitySource);
-            // console.log(this.triggeredAbilities[0].gainAbilitySource);
-            // console.log(this.effectAbilities[0].gainAbilitySource);
+            // Transfer ongoing effects from other sources to the new shifted character
+            // This ensures duration tracking works correctly
+            for (const ongoingEffectImpl of shiftedCharacterCard.getOngoingEffectsNotPersistent()) {
+                const effectWrapper = this.game.ongoingEffectEngine.effects.find(
+                    (effect) => effect.impl === (ongoingEffectImpl as any)
+                );
+                if (effectWrapper) {
+                    effectWrapper.addTarget(this);
+                }
+            }
+
             for (const character of shiftedCharacterCard.shiftZone?.cards ?? []) {
                 (character as CharacterCard).removeFromCurrentZone();
                 this.shiftZone.addCard(character);

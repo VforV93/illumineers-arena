@@ -1,5 +1,5 @@
 import type { AbilityContext } from './ability/AbilityContext';
-import { AbilityRestriction, EffectName, Stage } from './Constants';
+import { AbilityRestriction, Duration, EffectName, Stage } from './Constants';
 import type Game from './Game';
 import type { Player } from './Player';
 import type { Card } from './card/Card';
@@ -128,6 +128,11 @@ export abstract class GameObject<T extends IGameObjectState = IGameObjectState> 
         const suppressEffects = this.ongoingEffects.filter((ongoingEffect) => ongoingEffect.type === EffectName.SuppressEffects);
         const suppressedEffects = suppressEffects.reduce((array, ongoingEffect) => array.concat(ongoingEffect.getValue(this)), []);
         return this.ongoingEffects.filter((ongoingEffect) => !suppressedEffects.includes(ongoingEffect));
+    }
+
+    public getOngoingEffectsNotPersistent(): IOngoingCardEffect[] {  // source: Card
+        // return this.ongoingEffects.filter((ongoingEffect) => ongoingEffect.context.source.uuid !== this.uuid);
+        return this.ongoingEffects.filter((ongoingEffect) => ongoingEffect.duration !== Duration.Persistent);
     }
 
     public isPlayer(): this is Player {

@@ -2448,6 +2448,18 @@
     "type": "item"
   },
   {
+    "id": "183_ROF",
+    "internal_name": "jafar_dreadnought",
+    "name": "Jafar",
+    "subtitle": "Dreadnought",
+    "set": "ROF",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
     "id": "184_ROF",
     "internal_name": "jafar_royal vizier",
     "name": "Jafar",

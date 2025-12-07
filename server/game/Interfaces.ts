@@ -1,5 +1,5 @@
 import type { AbilityContext } from './core/ability/AbilityContext';
-import type { Card } from './core/card/Card';
+import type { Card, ICardVariant } from './core/card/Card';
 import type { AbilityType, CardType, InkColor, PhaseName, PlayType, RelativePlayer, RelativePlayerFilter, StandardTriggeredAbilityType } from './core/Constants';
 import { type CardTypeFilter, type EventName } from './core/Constants';
 import type { Duration, KeywordName, ZoneFilter } from './core/Constants';
@@ -225,11 +225,11 @@ export interface IAbilityPropsWithSystems<TContext extends AbilityContext> exten
     initiateAttack?: IInitiateAttackProperties | ((context: TContext) => IInitiateAttackProperties);
 
 }
-
 export interface ILastPlayedCard {
     setId: ISetId;
     cardType: CardType;
     id: string;  // player_id-lastActionId
+    variant?: ICardVariant;
     playType: PlayType;
     inkColors: InkColor[];
 }

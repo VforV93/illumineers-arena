@@ -280,6 +280,7 @@ export abstract class PlayCardAction extends PlayerAction {
         if (!!context.playType && context.source.isAction()) {
             context.game.clientUIProperties.lastPlayedCard = {
                 setId: context.source.cardData.set_id,
+                variant: context.source.variant,
                 cardType: context.source.type,
                 id: `${context.player.id}-${context.player.lastActionId}`,
                 playType: context.playType,

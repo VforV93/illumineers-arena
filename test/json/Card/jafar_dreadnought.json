@@ -1,0 +1,30 @@
+{
+  "name": "Jafar",
+  "subtitle": "Dreadnought",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "Shift 2 (You may pay 2 to play this on top of one of your characters named Jafar.) NOW WHERE WERE WE? During your turn, whenever this character banishes another character in a challenge, you may draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "183"
+  },
+  "rarity": "uncommon",
+  "id": "183_ROF",
+  "internal_name": "jafar_dreadnought"
+}

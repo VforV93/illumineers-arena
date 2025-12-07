@@ -1,4 +1,4 @@
-describe('Elsa Snow Queen', function() {
+describe('Ward Keyword', function() {
     integration(function(contextRef) {
         describe('Elsa Snow Queen\'s `[FREEZE] <EXERT>` ability, exert ready opposing character', function() {
             beforeEach(function () {

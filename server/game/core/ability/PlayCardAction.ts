@@ -282,7 +282,7 @@ export abstract class PlayCardAction extends PlayerAction {
                 setId: context.source.cardData.set_id,
                 ...(context.source.variant ? { variant: context.source.variant } : {}),
                 cardType: context.source.type,
-                id: `${context.player.id}-${context.player.lastActionId}`,
+                actionId: `${context.player.id}-${context.player.lastActionId}`,
                 playType: context.playType,
                 inkColors: context.source.inkColors,
             };

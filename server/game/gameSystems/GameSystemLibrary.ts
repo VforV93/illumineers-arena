@@ -29,7 +29,7 @@ import type { IDiscardEntireHandSystemProperties } from './DiscardEntireHandSyst
 import { DiscardEntireHandSystem } from './DiscardEntireHandSystem';
 import type { IDiscardCardsFromHandProperties } from './DiscardCardsFromHandSystem';
 import { DiscardCardsFromHandSystem } from './DiscardCardsFromHandSystem';
-import { DamageType, Duration, RelativePlayer, ZoneName } from '../core/Constants';
+import { DamageType, Duration, PlayType, RelativePlayer, ZoneName } from '../core/Constants';
 import type { IAbilityDamageProperties, IDamageProperties } from './DamageSystem';
 import { DamageSystem } from './DamageSystem';
 import type { IOptionalSystemProperties } from './OptionalSystem';
@@ -307,6 +307,15 @@ export function playCardFromHand<TContext extends AbilityContext = AbilityContex
     // TODO: implement a "nested" property in PlayCardSystem that controls whether triggered abilities triggered by playing the card resolve after that card play or after the whole ability
     // playType automatically defaults to PlayFromHand
     return new PlayCardSystem(propertyFactory);
+}
+
+export function playCardFromOutOfPlay<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<Omit<IPlayCardProperties, 'playType' | 'optional'>, TContext>) {
+    return new PlayCardSystem<TContext>(
+        GameSystem.appendToPropertiesOrPropertyFactory<IPlayCardProperties, 'playType'>(
+            propertyFactory,
+            { playType: PlayType.PlayFromOutOfPlay }
+        )
+    );
 }
 
 export function payInkCost<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IExertInkProperties, TContext>) {

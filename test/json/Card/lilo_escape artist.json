@@ -1,0 +1,27 @@
+{
+  "name": "Lilo",
+  "subtitle": "Escape Artist",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "NO PLACE I'D RATHER BE At the start of your turn, if this card is in your discard, you may play her and she enters play exerted.",
+  "flavor_text": "You can't keep me away from the fun!",
+  "set_id": {
+    "set": "AZS",
+    "number": "2"
+  },
+  "rarity": "super",
+  "id": "2_AZS",
+  "internal_name": "lilo_escape artist"
+}

@@ -4992,6 +4992,18 @@
     "type": "location"
   },
   {
+    "id": "2_AZS",
+    "internal_name": "lilo_escape artist",
+    "name": "Lilo",
+    "subtitle": "Escape Artist",
+    "set": "AZS",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
     "id": "40_AZS",
     "internal_name": "the white rose_jewel of the garden",
     "name": "The White Rose",

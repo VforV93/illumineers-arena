@@ -3,6 +3,7 @@ import type { CalculateOngoingEffect } from '../core/ongoingEffect/effectImpl/Dy
 import { GainAbility } from '../core/ongoingEffect/effectImpl/GainAbility';
 import { GainKeyword } from '../core/ongoingEffect/effectImpl/GainKeyword';
 import { OngoingEffectValueWrapper } from '../core/ongoingEffect/effectImpl/OngoingEffectValueWrapper';
+import type { PlayFromDiscardProperties } from '../core/ongoingEffect/effectImpl/PlayFromDiscardProperties';
 import type { StatsModifier } from '../core/ongoingEffect/effectImpl/StatsModifier';
 import StatsModifierWrapper from '../core/ongoingEffect/effectImpl/StatsModifierWrapper';
 import { OngoingEffectBuilder } from '../core/ongoingEffect/OngoingEffectBuilder';
@@ -34,6 +35,8 @@ export = {
                 );
         }
     },
+
+    canPlayFromDiscard: (properties: PlayFromDiscardProperties = {}) => OngoingEffectBuilder.card.static(EffectName.CanPlayFromDiscard, properties),
 
 
     cardCannot,

@@ -17,7 +17,7 @@ export interface IPlayCardProperties extends ICardTargetSystemProperties {
 
     /** By default, the system will inherit the `optional` property from the activating ability. Use this to override the behavior. */
     optional?: boolean;
-    entersReady?: boolean;
+    entersExerted?: boolean;
     playType?: PlayType;
 
     /** This should be used to specify a card-type play restriction (i.e. Sneak Attack or Fine Addition) */
@@ -41,7 +41,7 @@ export class PlayCardSystem<TContext extends AbilityContext = AbilityContext> ex
     protected override readonly defaultProperties: IPlayCardProperties = {
         ignoredRequirements: ['phase'],
         optional: false,
-        entersReady: false,
+        entersExerted: false,
         playType: PlayType.PlayFromHand,
         playAsType: WildcardCardType.Any,
         nested: false,
@@ -154,7 +154,7 @@ export class PlayCardSystem<TContext extends AbilityContext = AbilityContext> ex
             playAsType: properties.playAsType,
             triggerHandlingMode: properties.nested ? TriggerHandlingMode.ResolvesTriggers : TriggerHandlingMode.PassesTriggersToParentWindow,
             costAdjusters,
-            entersReady: properties.entersReady,
+            entersExerted: properties.entersExerted,
             canPlayFromAnyZone: properties.canPlayFromAnyZone,
             exploitValue: properties.exploitValue,
         };

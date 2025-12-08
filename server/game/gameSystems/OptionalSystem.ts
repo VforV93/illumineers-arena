@@ -56,7 +56,16 @@ export class OptionalSystem<TContext extends AbilityContext = AbilityContext> ex
                         const messageArgs: MsgArg[] = [context.player, ' uses ', context.source, ' to ', { format: effectMessage, args: effectArgs }];
                         context.game.addMessage(`{${[...Array(messageArgs.length).keys()].join('}{')}}`, ...messageArgs);
 
-                        properties.innerSystem.queueGenerateEventGameSteps(events, context, additionalProperties);
+                        // Create a new events array for the inner system
+                        // Had to add this because the inner system was not generating events for the optional ability
+                        // NB: it is different than forceteki/tcgengine
+                        const innerEvents: GameEvent[] = [];
+                        properties.innerSystem.queueGenerateEventGameSteps(innerEvents, context, additionalProperties);
+
+                        // Open a new event window for these events
+                        context.game.queueSimpleStep(() => {
+                            context.game.openEventWindow(innerEvents);
+                        }, `open event window for optional ${this.name}`);
                     }, `queue generate event game steps for ${this.name}`);
                 },
                 () => undefined,

@@ -100,6 +100,7 @@ declare namespace jasmine {
         toBeAbleToSelectExactly<T extends PlayerInteractionWrapper>(this: Matchers<T>, cards: any[]): boolean;
         toBeActivePlayer<T extends PlayerInteractionWrapper>(this: Matchers<T>): boolean;
         toBeInZone(zone, player?: PlayerInteractionWrapper): boolean;
+        toHaveExactPromptButtons<T extends PlayerInteractionWrapper>(this: Matchers<T>, buttons: any[]): boolean;
     }
 }
 

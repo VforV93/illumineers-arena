@@ -1,7 +1,7 @@
 /* global beforeEach, jasmine */
-
 const Util = require('./Util.js');
 const { Card } = require('../../server/game/core/card/Card.js');
+const { stringArraysEqual } = require('../../server/Util.js');
 
 var customMatchers = {
     toHavePrompt: function () {
@@ -358,6 +358,34 @@ var customMatchers = {
                 } else {
                     result.message = `Expected ${card.internalName} to be in zone '${zone}' but it is in zone '${card.zoneName}'`;
                 }
+
+                return result;
+            }
+        };
+    },
+    // TODO: could add a field to expect enabled or disabled per button
+    toHaveExactPromptButtons: function () {
+        return {
+            compare: function (player, buttons) {
+                let result = {};
+
+                if (!Array.isArray(buttons)) {
+                    throw new TestSetupError(`Parameter 'buttons' is not an array: ${buttons}`);
+                }
+
+                const actualButtons = player.currentPrompt().buttons.map((button) => button.text);
+
+                const expectedButtons = [...buttons];
+
+                result.pass = stringArraysEqual(actualButtons, expectedButtons);
+
+                if (result.pass) {
+                    result.message = `Expected ${player.name} not to have this exact set of buttons but it does: ${expectedButtons.join(', ')}`;
+                } else {
+                    result.message = `Expected ${player.name} to have this exact set of buttons: '${expectedButtons.join(', ')}'`;
+                }
+
+                result.message += `\n\n${generatePromptHelpMessage(player.testContext)}`;
 
                 return result;
             }

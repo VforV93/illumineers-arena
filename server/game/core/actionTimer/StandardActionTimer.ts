@@ -145,6 +145,13 @@ export class StandardActionTimer implements IActionTimer {
             return;
         }
 
+        // If the timer was previously running with an override (e.g., 30s opponent response),
+        // and we're now resuming without an override, start fresh with the base time limit.
+        if (this.timerOverrideValueSeconds != null) {
+            this.start();
+            return;
+        }
+
         Contract.assertNotNullLike(this.pauseTime, `Attempting to resume timer for player ${this.player.name} when it is not paused`);
 
         const timeRemainingMs = this.endTime.getTime() - this.pauseTime.getTime();

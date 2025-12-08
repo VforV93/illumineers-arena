@@ -39,6 +39,7 @@ const { DrawPhase } = require('./gameSteps/phases/DrawPhase.js');
 const { DistributeAmongTargetsPrompt } = require('./gameSteps/prompts/DistributeAmongTargetsPrompt.js');
 const { DisplayCardsForSelectionPrompt } = require('./gameSteps/prompts/DisplayCardsForSelectionPrompt.js');
 const { validateGameConfiguration, validateGameOptions } = require('./GameInterfaces.js');
+const { DisplayCardsBasicPrompt } = require('./gameSteps/prompts/DisplayCardsBasicPrompt.js');
 
 
 class Game extends EventEmitter {
@@ -504,8 +505,7 @@ class Game extends EventEmitter {
      */
     promptDisplayCardsBasic(player, properties) {
         Contract.assertNotNullLike(player);
-        throw new Error('Game.promptDisplayCardsBasic: to be implemented');
-        //  this.queueStep(new DisplayCardsBasicPrompt(this, player, properties));  TODO: put this back once DisplayCardsBasicPrompt is implemented
+        this.queueStep(new DisplayCardsBasicPrompt(this, player, properties));
     }
 
     /**

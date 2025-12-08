@@ -44,10 +44,11 @@ export class MoveSpecificCardSystem<TContext extends AbilityContext = AbilityCon
         const properties = this.generatePropertiesFromContext(context) as IMoveSpecificCardProperties;
         const target = properties.target;
         const count = Array.isArray(target) ? target.length : 1;
+        const owner = Array.isArray(target) ? target[0].owner : target.owner;
 
         return [
             '{0} puts {1} into their hand',
-            [context.player, count === 1 ? 'a card' : `${count} cards`]
+            [owner, count === 1 ? 'a card' : `${count} cards`]
         ];
     }
 

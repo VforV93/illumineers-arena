@@ -5197,6 +5197,19 @@
     "type": "character"
   },
   {
+    "id": "33_JAF",
+    "internal_name": "lady_decisive dog",
+    "name": "Lady",
+    "subtitle": "Decisive Dog",
+    "set": "JAF",
+    "ink_colors": [
+      "amber",
+      "emerald"
+    ],
+    "ink_cost": 1,
+    "type": "character"
+  },
+  {
     "id": "64_JAF",
     "internal_name": "monstro_infamous whale",
     "name": "Monstro",

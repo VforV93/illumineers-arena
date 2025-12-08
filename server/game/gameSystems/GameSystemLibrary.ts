@@ -29,7 +29,7 @@ import type { IDiscardEntireHandSystemProperties } from './DiscardEntireHandSyst
 import { DiscardEntireHandSystem } from './DiscardEntireHandSystem';
 import type { IDiscardCardsFromHandProperties } from './DiscardCardsFromHandSystem';
 import { DiscardCardsFromHandSystem } from './DiscardCardsFromHandSystem';
-import { DamageType, Duration, PlayType, RelativePlayer, ZoneName } from '../core/Constants';
+import { DamageType, DeckZoneDestination, Duration, PlayType, RelativePlayer, ZoneName } from '../core/Constants';
 import type { IAbilityDamageProperties, IDamageProperties } from './DamageSystem';
 import { DamageSystem } from './DamageSystem';
 import type { IOptionalSystemProperties } from './OptionalSystem';
@@ -65,6 +65,9 @@ import type { IMoveSpecificCardProperties } from './MoveSpecificCardSystem';
 import { MoveSpecificCardSystem } from './MoveSpecificCardSystem';
 import type { IDelayedEffectProperties } from './DelayedEffectSystem';
 import { DelayedEffectSystem, DelayedEffectType } from './DelayedEffectSystem';
+import { ViewCardInteractMode, type IViewAndSelectCardsProperties } from './ViewCardSystem';
+import type { IRevealProperties } from './RevealSystem';
+import { RevealSystem } from './RevealSystem';
 
 
 type PropsFactory<Props, TContext extends AbilityContext = AbilityContext> = Props | ((context: TContext) => Props);
@@ -249,6 +252,15 @@ export function moveCard<TContext extends AbilityContext = AbilityContext>(prope
     return new MoveCardSystem<TContext>(propertyFactory);
 }
 
+export function moveToBottomOfDeck<TContext extends AbilityContext = AbilityContext>(propertyFactory: Omit<PropsFactory<IMoveCardProperties, TContext>, 'destination'> = {}) {
+    return new MoveCardSystem<TContext>(
+        GameSystem.appendToPropertiesOrPropertyFactory<IMoveCardProperties, 'destination'>(
+            propertyFactory,
+            { destination: DeckZoneDestination.DeckBottom }
+        )
+    );
+}
+
 /**
  * Returns a card to the player's hand from any arena, discard pile, or resources.
  */
@@ -323,6 +335,24 @@ export function payInkCost<TContext extends AbilityContext = AbilityContext>(pro
         GameSystem.appendToPropertiesOrPropertyFactory<IExertInkProperties, 'isCost'>(
             propertyFactory,
             { isCost: true }
+        )
+    );
+}
+
+export function reveal<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<Omit<IRevealProperties, 'interactMode'>, TContext>) {
+    return new RevealSystem<TContext>(
+        GameSystem.appendToPropertiesOrPropertyFactory<IRevealProperties, 'interactMode'>(
+            propertyFactory,
+            { interactMode: ViewCardInteractMode.ViewOnly }
+        )
+    );
+}
+
+export function revealAndSelectCard<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<Omit<IViewAndSelectCardsProperties, 'interactMode'>, TContext>) {
+    return new RevealSystem<TContext>(
+        GameSystem.appendToPropertiesOrPropertyFactory<IViewAndSelectCardsProperties, 'interactMode'>(
+            propertyFactory,
+            { interactMode: ViewCardInteractMode.SelectCards }
         )
     );
 }

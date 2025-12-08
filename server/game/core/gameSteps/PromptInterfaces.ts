@@ -118,6 +118,10 @@ export interface IDisplayCardPromptPropertiesBase extends IPromptPropertiesBase 
     source: string | OngoingEffectSource;
 }
 
+export interface IDisplayCardsBasicPromptProperties extends IDisplayCardPromptPropertiesBase {
+    displayTextByCardUuid?: Map<string, string>;
+}
+
 export interface ISelectableCard {
     card: Card;
     selectionState: DisplayCardSelectionState;

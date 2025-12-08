@@ -10,7 +10,7 @@
   "strength": 1,
   "willpower": 4,
   "quest_value": 2,
-  "keywords": [],
+  "abilities": [],
   "subtypes": [
     "Storyborn",
     "Ally"
@@ -23,5 +23,5 @@
   },
   "rarity": "super",
   "id": "16_SSK",
-  "internal_name": "daisy duck_donald's date"
+  "internal_name": "daisy duck_donalds date"
 }

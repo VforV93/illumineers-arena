@@ -1,0 +1,44 @@
+import AbilityHelper from '../../../AbilityHelper';
+import { CharacterCard } from '../../../core/card/CharacterCard';
+
+
+export default class LadyDecisiveDog extends CharacterCard {
+    protected override getImplementationId () {
+        return {
+            id: '33_JAF',
+            internalName: 'lady_decisive dog',
+        };
+    }
+
+    public override setupCardAbilities() {
+        this.addTriggeredAbility({
+            title: '[PACK OF HER OWN] Whenever you play a character, this character gets +1<STRENGTH> this turn.',
+            when: {
+                onUnitEntersPlay: (event, context) => {
+                    return event.card.owner === context.source.owner;
+                }
+            },
+            immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect({
+                effect: AbilityHelper.ongoingEffects.modifyStats({
+                    strength: 1,
+                    willpower: 0,
+                    lore: 0,
+                    moveCost: 0,
+                    singerValue: 0
+                })
+            })
+        });
+
+        this.addConstantAbility({
+            title: '[STONE BY DAY] If you have 3 or more cards in your hand, this character can\'t ready.',
+            matchTarget: (card, context) => card.isCharacter() && card === context.source && card.getStrength() >= 3,
+            ongoingEffect: AbilityHelper.ongoingEffects.modifyStats({
+                strength: 0,
+                willpower: 0,
+                lore: 2,
+                moveCost: 0,
+                singerValue: 0
+            })
+        });
+    }
+}

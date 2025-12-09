@@ -173,6 +173,19 @@
     ]
   },
   {
+    "id": "110_ARI",
+    "variants": [
+      {
+        "id": "110_ARI",
+        "rarity": "rare"
+      },
+      {
+        "id": "212_ARI",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
     "id": "33_JAF",
     "variants": [
       {

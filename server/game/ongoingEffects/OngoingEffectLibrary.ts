@@ -1,4 +1,6 @@
 import { EffectName } from '../core/Constants';
+import type { IIncreaseOrDecreaseCostAdjusterProperties } from '../core/cost/CostAdjuster';
+import { CostAdjustType } from '../core/cost/CostAdjuster';
 import type { CalculateOngoingEffect } from '../core/ongoingEffect/effectImpl/DynamicOngoingEffectImpl';
 import { GainAbility } from '../core/ongoingEffect/effectImpl/GainAbility';
 import { GainKeyword } from '../core/ongoingEffect/effectImpl/GainKeyword';
@@ -9,6 +11,7 @@ import StatsModifierWrapper from '../core/ongoingEffect/effectImpl/StatsModifier
 import { OngoingEffectBuilder } from '../core/ongoingEffect/OngoingEffectBuilder';
 import type { IAbilityPropsWithType, ITriggeredAbilityProps, KeywordNameOrProperties } from '../Interfaces';
 import { cardCannot } from './CardCannot';
+import { modifyCost } from './ModifyCost';
 import { playerCannot } from './playerCannot';
 
 
@@ -43,4 +46,5 @@ export = {
     playerCannot,
 
     delayedEffect: (properties: ITriggeredAbilityProps) => OngoingEffectBuilder.card.static(EffectName.DelayedEffect, properties),
+    decreaseCost: (properties: Omit<IIncreaseOrDecreaseCostAdjusterProperties, 'costAdjustType'>) => modifyCost({ costAdjustType: CostAdjustType.Decrease, ...properties }),
 };

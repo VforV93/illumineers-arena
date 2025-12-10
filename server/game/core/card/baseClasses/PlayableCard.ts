@@ -15,6 +15,7 @@ import type { AbilityContext } from '../../ability/AbilityContext';
 import type { IIncreaseOrDecreaseCostAdjusterProperties } from '../../cost/CostAdjuster';
 import type { ICardWithCostProperty } from '../propertyMixins/Cost';
 import { InkAction } from '../../../actions/InkAction';
+import OngoingEffectLibrary from '../../../ongoingEffects/OngoingEffectLibrary';
 
 
 export type IPlayCardActionOverrides = Omit<IPlayCardActionPropertiesBase, 'playType'>;
@@ -282,8 +283,7 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
             ...otherProps
         };
 
-        throw new Error('PlayableCard.generateDecreaseCostAbilityProps Not implemented');
-        const effect = null; // OngoingEffectLibrary.decreaseCost(costAdjusterProps);  TODO
+        const effect = OngoingEffectLibrary.decreaseCost(costAdjusterProps);
         return this.buildCostAdjusterAbilityProps(condition, title, effect);
     }
 

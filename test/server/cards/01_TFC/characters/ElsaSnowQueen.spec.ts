@@ -20,20 +20,20 @@ describe('Elsa Snow Queen', function() {
                 context.player1.clickCard(context.elsaSnowQueen);
 
                 expect(context.player1).toHaveEnabledPromptButtons([
-                    '[FREEZE] <EXERT>',
+                    '[FREEZE] <EXERT> chosen opposing character.',
                     'Quest',
                     'Cancel'
                 ]);
 
                 expect(context.elsaSnowQueen).toBeInZone('character');
-                context.player1.clickPrompt('[FREEZE] <EXERT>');
+                context.player1.clickPrompt('[FREEZE] <EXERT> chosen opposing character.');
                 expect(context.player1).toBeAbleToSelectExactly([context.elsaTheFifthSpirit]);
                 context.player1.clickCard(context.elsaTheFifthSpirit);
                 expect(context.elsaTheFifthSpirit.exerted).toBe(true);
             });
         });
 
-        describe('Elsa Snow Queen\'s `[FREEZE] <EXERT>` ability, no target', function() {
+        describe('Elsa Snow Queen\'s `[FREEZE] <EXERT> chosen opposing character.` ability, no target', function() {
             beforeEach(function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
@@ -53,13 +53,13 @@ describe('Elsa Snow Queen', function() {
                 context.player1.clickCard(context.elsaSnowQueen);
 
                 expect(context.player1).toHaveEnabledPromptButtons([
-                    '[FREEZE] <EXERT>',
+                    '[FREEZE] <EXERT> chosen opposing character.',
                     'Quest',
                     'Cancel'
                 ]);
 
-                context.player1.clickPrompt('[FREEZE] <EXERT>');
-                expect(context.player1.currentPrompt().menuTitle).toContain('The ability "[FREEZE] <EXERT>" will have no effect. Are you sure you want to use it?');
+                context.player1.clickPrompt('[FREEZE] <EXERT> chosen opposing character.');
+                expect(context.player1.currentPrompt().menuTitle).toContain('The ability "[FREEZE] <EXERT> chosen opposing character." will have no effect. Are you sure you want to use it?');
                 context.player1.clickPrompt('Use it anyway');
                 expect(context.elsaSnowQueen.exerted).toBe(true);
             });

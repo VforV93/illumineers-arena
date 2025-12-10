@@ -32,6 +32,10 @@ export class PlayerInteractionWrapper {
         return this.player.lore;
     }
 
+    public get exertedInkCount() {
+        return this.player.exertedInkCount;
+    }
+
 
     public selectDeck(deck: Deck) {
         this.game.selectDeck(this.player.id, deck);

@@ -1,0 +1,27 @@
+{
+  "name": "Tramp",
+  "subtitle": "Enterprising Dog",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "HEY, PIDGE If you have a character named Lady in play, you pay 1 less to play this character. NO TIME FOR WISECRACKS When you play this character, chosen character of yours gets +1 this turn for each other character you have in play.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "110"
+  },
+  "rarity": "rare",
+  "id": "110_ARI",
+  "internal_name": "tramp_enterprising dog"
+}

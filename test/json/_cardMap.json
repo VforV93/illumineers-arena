@@ -5185,6 +5185,18 @@
     "type": "action"
   },
   {
+    "id": "110_ARI",
+    "internal_name": "tramp_enterprising dog",
+    "name": "Tramp",
+    "subtitle": "Enterprising Dog",
+    "set": "ARI",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
     "id": "190_ARI",
     "internal_name": "jafar_aspiring ruler",
     "name": "Jafar",
@@ -5194,6 +5206,19 @@
       "steel"
     ],
     "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "33_JAF",
+    "internal_name": "lady_decisive dog",
+    "name": "Lady",
+    "subtitle": "Decisive Dog",
+    "set": "JAF",
+    "ink_colors": [
+      "amber",
+      "emerald"
+    ],
+    "ink_cost": 1,
     "type": "character"
   },
   {

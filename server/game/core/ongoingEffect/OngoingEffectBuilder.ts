@@ -2,6 +2,7 @@ import type { IOngoingCardEffectGenerator, IOngoingCardEffectProps, IOngoingPlay
 import type { Card } from '../card/Card';
 import type { EffectName } from '../Constants';
 import type Game from '../Game';
+import DetachedOngoingEffectImpl from './effectImpl/DetachedOngoingEffectImpl';
 import type { CalculateOngoingEffect } from './effectImpl/DynamicOngoingEffectImpl';
 import DynamicOngoingEffectImpl from './effectImpl/DynamicOngoingEffectImpl';
 import type { OngoingEffectValueWrapper } from './effectImpl/OngoingEffectValueWrapper';
@@ -20,5 +21,7 @@ export const OngoingEffectBuilder = {
     player: {
         static: <TValue>(type: EffectName, value?: OngoingEffectValueWrapper<TValue> | TValue): IOngoingPlayerEffectGenerator => (game: Game, source: Card, props: IOngoingPlayerEffectProps) =>
             new OngoingPlayerEffect(game, source, props, new StaticOngoingEffectImpl(type, value)),
+        detached: (type: EffectName, value): IOngoingPlayerEffectGenerator => (game: Game, source: Card, props: IOngoingPlayerEffectProps) =>
+            new OngoingPlayerEffect(game, source, props, new DetachedOngoingEffectImpl(type, value.apply, value.unapply)),
     }
 };

@@ -168,6 +168,36 @@
       },
       {
         "id": "9C1_AZS",
+        "rarity": "special_challenge_enchanted"
+      }
+    ]
+  },
+  {
+    "id": "110_ARI",
+    "variants": [
+      {
+        "id": "110_ARI",
+        "rarity": "rare"
+      },
+      {
+        "id": "212_ARI",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "33_JAF",
+    "variants": [
+      {
+        "id": "33_JAF",
+        "rarity": "rare"
+      },
+      {
+        "id": "205_JAF",
+        "rarity": "enchanted"
+      },
+      {
+        "id": "28P2_JAF",
         "rarity": "special_challenge"
       }
     ]

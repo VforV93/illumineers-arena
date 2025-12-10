@@ -326,6 +326,35 @@ export class Player extends GameObject<IPlayerState> {
     }
 
     /**
+     * Adds the passed Cost Adjuster to this Player
+     * @param source = OngoingEffectSource source of the adjuster
+     * @param {CostAdjuster} costAdjuster
+     */
+    public addCostAdjuster(costAdjuster: CostAdjuster) {
+        this.costAdjusters.push(costAdjuster);
+    }
+
+    /**
+     * Unregisters and removes the passed Cost Adjusters from this Player
+     * @param {CostAdjuster} adjuster
+     */
+    public removeCostAdjuster(adjuster: CostAdjuster) {
+        if (this.costAdjusters.includes(adjuster)) {
+            adjuster.unregisterEvents();
+            this.costAdjusters = this.costAdjusters.filter((r) => r !== adjuster);
+        }
+    }
+
+    /**
+     * @param { String } title the title of the card to check
+     * @param { CardType } type the type of the card to check
+     * @returns { boolean } true if this player controls a card with the given title and type in play
+     */
+    public hasCardInPlayWithTitle(title: string, type: CardType): boolean {
+        return this.getPlayCards({ type: type, condition: (card) => card.title === title }).length > 0;
+    }
+
+    /**
      * @param {ZoneName} zoneName
      * @returns {ZoneAbstract}
      */
@@ -352,16 +381,6 @@ export class Player extends GameObject<IPlayerState> {
         }
     }
 
-    /**
-     * Unregisters and removes the passed Cost Adjusters from this Player
-     * @param {CostAdjuster} adjuster
-     */
-    public removeCostAdjuster(adjuster: CostAdjuster) {
-        if (this.costAdjusters.includes(adjuster)) {
-            adjuster.unregisterEvents();
-            this.costAdjusters = this.costAdjusters.filter((r) => r !== adjuster);
-        }
-    }
 
     /**
      * Checks if any Cost Adjusters on this Player apply to the passed card/target, and returns the cost to play the cost if they are used.

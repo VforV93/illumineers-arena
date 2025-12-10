@@ -1,0 +1,28 @@
+{
+  "name": "Lady",
+  "subtitle": "Decisive Dog",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "emerald"
+  ],
+  "strength": 0,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "PACK OF HER OWN Whenever you play a character, this character gets +1 this turn. TAKE THE LEAD While this character has 3 or more, she gets +2.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "33"
+  },
+  "rarity": "rare",
+  "id": "33_JAF",
+  "internal_name": "lady_decisive dog"
+}

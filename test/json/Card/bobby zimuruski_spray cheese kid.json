@@ -1,0 +1,27 @@
+{
+  "name": "Bobby Zimuruski",
+  "subtitle": "Spray Cheese Kid",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "SO CHEESY When you play this character, you may draw a card, then choose and discard a card.",
+  "flavor_text": "It's the Leaning Tower of Cheese-a.",
+  "set_id": {
+    "set": "FAB",
+    "number": "78"
+  },
+  "rarity": "uncommon",
+  "id": "78_FAB",
+  "internal_name": "bobby zimuruski_spray cheese kid"
+}

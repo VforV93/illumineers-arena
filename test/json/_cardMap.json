@@ -5331,6 +5331,18 @@
     "type": "character"
   },
   {
+    "id": "89_WHI",
+    "internal_name": "scrooge mcduck_s.h.u.s.h. agent",
+    "name": "Scrooge McDuck",
+    "subtitle": "S.H.U.S.H. Agent",
+    "set": "WHI",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
     "id": "144_WHI",
     "internal_name": "fergus mcduck_scrooge's father",
     "name": "Fergus McDuck",

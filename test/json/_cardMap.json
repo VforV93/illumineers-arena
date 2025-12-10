@@ -2544,6 +2544,18 @@
     "type": "character"
   },
   {
+    "id": "162_URS",
+    "internal_name": "dig a little deeper",
+    "name": "Dig a Little Deeper",
+    "subtitle": "",
+    "set": "URS",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 8,
+    "type": "song"
+  },
+  {
     "id": "1_SSK",
     "internal_name": "koda_talkative cub",
     "name": "Koda",
@@ -5295,16 +5307,16 @@
     "type": "character"
   },
   {
-    "id": "162_URS",
-    "internal_name": "dig a little deeper",
-    "name": "Dig a Little Deeper",
-    "subtitle": "",
-    "set": "URS",
+    "id": "78_FAB",
+    "internal_name": "bobby zimuruski_spray cheese kid",
+    "name": "Bobby Zimuruski",
+    "subtitle": "Spray Cheese Kid",
+    "set": "FAB",
     "ink_colors": [
-      "sapphire"
+      "emerald"
     ],
-    "ink_cost": 8,
-    "type": "song"
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "60_WHI",
@@ -5316,6 +5328,18 @@
       "amethyst"
     ],
     "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "89_WHI",
+    "internal_name": "scrooge mcduck_s.h.u.s.h. agent",
+    "name": "Scrooge McDuck",
+    "subtitle": "S.H.U.S.H. Agent",
+    "set": "WHI",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2,
     "type": "character"
   },
   {

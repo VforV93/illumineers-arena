@@ -34,7 +34,7 @@ export class RevealSystem<TContext extends AbilityContext = AbilityContext> exte
     }
 
     public override canAffectInternal(card: Card, context: TContext): boolean {
-        if (card.zoneName === ZoneName.Deck || card.zoneName === ZoneName.Hand || card.zoneName === ZoneName.Inkwell) {
+        if (card.zoneName === ZoneName.Deck || card.zoneName === ZoneName.Hand || card.zoneName === ZoneName.Inkwell || card.zoneName === ZoneName.Discard) {
             return super.canAffectInternal(card, context);
         }
         return false;

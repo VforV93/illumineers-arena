@@ -5160,6 +5160,19 @@
     "type": "character"
   },
   {
+    "id": "28_ARI",
+    "internal_name": "lady_miss park avenue",
+    "name": "Lady",
+    "subtitle": "Miss Park Avenue",
+    "set": "ARI",
+    "ink_colors": [
+      "amber",
+      "emerald"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
     "id": "49_ARI",
     "internal_name": "iago_giant spectral parrot",
     "name": "Iago",
@@ -5195,6 +5208,18 @@
     ],
     "ink_cost": 2,
     "type": "action"
+  },
+  {
+    "id": "100_ARI",
+    "internal_name": "lady_elegant spaniel",
+    "name": "Lady",
+    "subtitle": "Elegant Spaniel",
+    "set": "ARI",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "110_ARI",
@@ -5328,6 +5353,18 @@
       "amethyst"
     ],
     "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "73_WHI",
+    "internal_name": "webby vanderquack_mystery enthusiast",
+    "name": "Webby Vanderquack",
+    "subtitle": "Mystery Enthusiast",
+    "set": "WHI",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 1,
     "type": "character"
   },
   {

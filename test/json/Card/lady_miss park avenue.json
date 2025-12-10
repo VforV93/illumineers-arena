@@ -1,0 +1,30 @@
+{
+  "name": "Lady",
+  "subtitle": "Miss Park Avenue",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber",
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Lady.) SOMETHING WONDERFUL When you play this character, you may return up to 2 character cards with cost 2 or less each from your discard to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "28"
+  },
+  "rarity": "super",
+  "id": "28_ARI",
+  "internal_name": "lady_miss park avenue"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Lady",
+  "subtitle": "Elegant Spaniel",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "A DOG'S LIFE While you have a character named Tramp in play, this character gets +1.",
+  "flavor_text": "Are you sure we're allowed in here? Jim Dear would never allow me in the kitchen.",
+  "set_id": {
+    "set": "ARI",
+    "number": "100"
+  },
+  "rarity": "common",
+  "id": "100_ARI",
+  "internal_name": "lady_elegant spaniel"
+}

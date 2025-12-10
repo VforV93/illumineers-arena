@@ -1,0 +1,27 @@
+{
+  "name": "Webby Vanderquack",
+  "subtitle": "Mystery Enthusiast",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "CONTAGIOUS ENERGY When you play this character, chosen character gets +1 this turn.",
+  "flavor_text": "It's happening! IT'S HAPPENING! There's a whisper nearby, and I get to see it!",
+  "set_id": {
+    "set": "WHI",
+    "number": "73"
+  },
+  "rarity": "common",
+  "id": "73_WHI",
+  "internal_name": "webby vanderquack_mystery enthusiast"
+}

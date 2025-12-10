@@ -15,7 +15,7 @@ export default class LadyDecisiveDog extends CharacterCard {
             title: '[PACK OF HER OWN] Whenever you play a character, this character gets +1<STRENGTH> this turn.',
             when: {
                 onUnitEntersPlay: (event, context) => {
-                    return event.card.owner === context.source.owner;
+                    return event.card.owner === context.source.owner && event.card.isCharacter();
                 }
             },
             immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect({
@@ -30,7 +30,7 @@ export default class LadyDecisiveDog extends CharacterCard {
         });
 
         this.addConstantAbility({
-            title: '[STONE BY DAY] If you have 3 or more cards in your hand, this character can\'t ready.',
+            title: '[TAKE THE LEAD] While this character has 3 <STRENGTH> or more, she gets +2 <LORE>.',
             matchTarget: (card, context) => card.isCharacter() && card === context.source && card.getStrength() >= 3,
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats({
                 strength: 0,

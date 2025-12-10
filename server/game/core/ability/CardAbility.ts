@@ -168,6 +168,25 @@ export abstract class CardAbility extends CardAbilityStep {
             effectArgs = effectArgs.concat(extraArgs);
         }
 
+        // Check if there are target resolvers and no targets were selected
+        const hasTargetResolvers = this.targetResolvers && this.targetResolvers.length > 0;
+        let hasSelectedTargets = false;
+        if (hasTargetResolvers) {
+            // Check if any target resolver has selected targets
+            for (const targetResolver of this.targetResolvers) {
+                const targetValue = context.targets[targetResolver.name];
+                if (targetValue != null && (Array.isArray(targetValue) ? targetValue.length > 0 : true)) {
+                    hasSelectedTargets = true;
+                    break;
+                }
+            }
+        }
+
+        // If there are target resolvers but no targets selected and no effect message, skip the message entirely
+        if (hasTargetResolvers && !hasSelectedTargets && !effectMessage) {
+            return;
+        }
+
         if (effectMessage) {
             // to
             messageArgs.push(' to ');

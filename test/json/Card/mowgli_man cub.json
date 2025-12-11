@@ -1,0 +1,27 @@
+{
+  "name": "Mowgli",
+  "subtitle": "Man Cub",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "HAVE A BETTER LOOK When you play this character, chosen opponent reveals their hand and discards a non-character card of their choice.",
+  "flavor_text": "This place is just a different kind of jungle.",
+  "set_id": {
+    "set": "WHI",
+    "number": "19"
+  },
+  "rarity": "super",
+  "id": "19_WHI",
+  "internal_name": "mowgli_man cub"
+}

@@ -92,6 +92,30 @@ var customMatchers = {
             }
         };
     },
+    toBeAbleToSelect: function () {
+        return {
+            compare: function (player, card) {
+                if (typeof card === 'string') {
+                    card = player.findCardByName(card);
+                } else {
+                    Util.checkNullCard(card);
+                }
+                let result = {};
+
+                result.pass = player.currentActionTargets.includes(card);
+
+                if (result.pass) {
+                    result.message = `Expected ${card.name} not to be selectable by ${player.name} but it was.`;
+                } else {
+                    result.message = `Expected ${card.name} to be selectable by ${player.name} but it wasn't.`;
+                }
+
+                result.message += `\n\n${generatePromptHelpMessage(player.testContext)}`;
+
+                return result;
+            }
+        };
+    },
     toBeAbleToSelectAllOf: function () {
         return {
             compare: function (player, cards) {

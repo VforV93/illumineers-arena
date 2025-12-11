@@ -2496,6 +2496,18 @@
     "type": "character"
   },
   {
+    "id": "90_INK",
+    "internal_name": "ursula_deceiver",
+    "name": "Ursula",
+    "subtitle": "Deceiver",
+    "set": "INK",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
     "id": "36_URS",
     "internal_name": "belle_accomplished mystic",
     "name": "Belle",
@@ -5064,6 +5076,18 @@
     "type": "character"
   },
   {
+    "id": "73_AZS",
+    "internal_name": "go go tomago_darting dynamo",
+    "name": "Go Go Tomago",
+    "subtitle": "Darting Dynamo",
+    "set": "AZS",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
     "id": "157_AZS",
     "internal_name": "baymax_armored companion",
     "name": "Baymax",
@@ -5342,6 +5366,30 @@
     ],
     "ink_cost": 1,
     "type": "character"
+  },
+  {
+    "id": "19_WHI",
+    "internal_name": "mowgli_man cub",
+    "name": "Mowgli",
+    "subtitle": "Man Cub",
+    "set": "WHI",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "29_WHI",
+    "internal_name": "the horseman strikes!",
+    "name": "The Horseman Strikes!",
+    "subtitle": "",
+    "set": "WHI",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3,
+    "type": "action"
   },
   {
     "id": "60_WHI",

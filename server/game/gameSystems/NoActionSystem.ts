@@ -3,6 +3,7 @@ import { GameSystem, type IGameSystemProperties } from '../core/gameSystem/GameS
 import type { Card } from '../core/card/Card';
 import { MetaEventName } from '../core/Constants';
 import type { GameObject } from '../core/GameObject';
+import type { MsgArg } from '../core/chat/GameChat';
 
 export interface INoActionSystemProperties extends IGameSystemProperties {
     hasLegalTarget?: boolean;
@@ -33,5 +34,9 @@ export class NoActionSystem<TContext extends AbilityContext = AbilityContext> ex
 
     protected override isTargetTypeValid(target: GameObject): boolean {
         return true;
+    }
+
+    public override getEffectMessage(_context: TContext): [string, MsgArg[]] {
+        return ['', []];
     }
 }

@@ -68,6 +68,9 @@ import { DelayedEffectSystem, DelayedEffectType } from './DelayedEffectSystem';
 import { ViewCardInteractMode, type IViewAndSelectCardsProperties } from './ViewCardSystem';
 import type { IRevealProperties } from './RevealSystem';
 import { RevealSystem } from './RevealSystem';
+import { LookAtSystem } from './LookAtSystem';
+import type { IDiscardSpecificCardProperties } from './DiscardSpecificCardSystem';
+import { DiscardSpecificCardSystem } from './DiscardSpecificCardSystem';
 
 
 type PropsFactory<Props, TContext extends AbilityContext = AbilityContext> = Props | ((context: TContext) => Props);
@@ -277,6 +280,10 @@ export function defeat<TContext extends AbilityContext = AbilityContext>(propert
     return new DefeatCardSystem<TContext>(propertyFactory);
 }
 
+export function discardSpecificCard<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDiscardSpecificCardProperties, TContext> = {}) {
+    return new DiscardSpecificCardSystem<TContext>(propertyFactory);
+}
+
 // //////////////
 // // PLAYER
 // //////////////
@@ -350,6 +357,15 @@ export function reveal<TContext extends AbilityContext = AbilityContext>(propert
 
 export function revealAndSelectCard<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<Omit<IViewAndSelectCardsProperties, 'interactMode'>, TContext>) {
     return new RevealSystem<TContext>(
+        GameSystem.appendToPropertiesOrPropertyFactory<IViewAndSelectCardsProperties, 'interactMode'>(
+            propertyFactory,
+            { interactMode: ViewCardInteractMode.SelectCards }
+        )
+    );
+}
+
+export function lookAtAndSelectCard<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<Omit<IViewAndSelectCardsProperties, 'interactMode'>, TContext>) {
+    return new LookAtSystem<TContext>(
         GameSystem.appendToPropertiesOrPropertyFactory<IViewAndSelectCardsProperties, 'interactMode'>(
             propertyFactory,
             { interactMode: ViewCardInteractMode.SelectCards }

@@ -173,6 +173,23 @@ export function mergeArrayProperty<TPropertySet extends Partial<Record<TPropName
 
 export type DistributiveOmit<T, K extends keyof T> = T extends any ? Omit<T, K> : never;
 
+export function equalArrays<T>(first: T[], second: T[]): boolean {
+    if (first === second) {
+        return true;
+    }
+
+    if (first.length !== second.length) {
+        return false;
+    }
+
+    for (let i = 0; i < first.length; i++) {
+        if (first[i] !== second[i]) {
+            return false;
+        }
+    }
+
+    return true;
+}
 
 export function upperCaseFirstLetter(str: string): string {
     return str.charAt(0).toUpperCase() + str.slice(1);

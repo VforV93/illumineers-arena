@@ -1,0 +1,21 @@
+{
+  "name": "The Horseman Strikes!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Draw a card. You may banish chosen character with Evasive.",
+  "flavor_text": "Just when you thought you'd escaped...",
+  "set_id": {
+    "set": "WHI",
+    "number": "29"
+  },
+  "rarity": "rare",
+  "id": "29_WHI",
+  "internal_name": "the horseman strikes!"
+}

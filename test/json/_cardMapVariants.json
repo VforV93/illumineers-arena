@@ -82,6 +82,19 @@
     ]
   },
   {
+    "id": "90_INK",
+    "variants": [
+      {
+        "id": "90_INK",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "3D23_INK",
+        "rarity": "d23"
+      }
+    ]
+  },
+  {
     "id": "36_URS",
     "variants": [
       {
@@ -225,6 +238,23 @@
       {
         "id": "228_FAB",
         "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "29_WHI",
+    "variants": [
+      {
+        "id": "29_WHI",
+        "rarity": "rare"
+      },
+      {
+        "id": "207_WHI",
+        "rarity": "epic"
+      },
+      {
+        "id": "20P3_WHI",
+        "rarity": "special_dark"
       }
     ]
   },

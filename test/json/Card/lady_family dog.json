@@ -1,0 +1,27 @@
+{
+  "name": "Lady",
+  "subtitle": "Family Dog",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "SOMEONE TO CARE FOR When you play this character, you may play a character with cost 2 or less for free.",
+  "flavor_text": "She's happiest in the company of those she loves.",
+  "set_id": {
+    "set": "JAF",
+    "number": "11"
+  },
+  "rarity": "rare",
+  "id": "11_JAF",
+  "internal_name": "lady_family dog"
+}

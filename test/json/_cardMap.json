@@ -5184,6 +5184,19 @@
     "type": "character"
   },
   {
+    "id": "10_ARI",
+    "internal_name": "tramp_street-smart dog",
+    "name": "Tramp",
+    "subtitle": "Street-Smart Dog",
+    "set": "ARI",
+    "ink_colors": [
+      "amber",
+      "emerald"
+    ],
+    "ink_cost": 7,
+    "type": "character"
+  },
+  {
     "id": "28_ARI",
     "internal_name": "lady_miss park avenue",
     "name": "Lady",
@@ -5265,6 +5278,18 @@
     "set": "ARI",
     "ink_colors": [
       "steel"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "11_JAF",
+    "internal_name": "lady_family dog",
+    "name": "Lady",
+    "subtitle": "Family Dog",
+    "set": "JAF",
+    "ink_colors": [
+      "amber"
     ],
     "ink_cost": 3,
     "type": "character"
@@ -5378,6 +5403,18 @@
     ],
     "ink_cost": 2,
     "type": "character"
+  },
+  {
+    "id": "28_WHI",
+    "internal_name": "della's moon lullaby",
+    "name": "Della's Moon Lullaby",
+    "subtitle": "",
+    "set": "WHI",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2,
+    "type": "song"
   },
   {
     "id": "29_WHI",

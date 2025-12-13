@@ -1,0 +1,28 @@
+{
+  "name": "Tramp",
+  "subtitle": "Street-Smart Dog",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "NOW IT'S A PARTY For each character you have in play, you pay 1 less to play this character. HOW'S PICKINGS? When you play this character, you may draw a card for each other character you have in play, then choose and discard that many cards.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "10"
+  },
+  "rarity": "rare",
+  "id": "10_ARI",
+  "internal_name": "tramp_street-smart dog"
+}

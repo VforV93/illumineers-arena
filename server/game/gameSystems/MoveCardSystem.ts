@@ -74,6 +74,11 @@ export class MoveCardSystem<TContext extends AbilityContext = AbilityContext> ex
     public override getEffectMessage(context: TContext, additionalProperties: Partial<IMoveCardProperties> = {}): [string, MsgArg[]] {
         const properties = this.generatePropertiesFromContext(context, additionalProperties) as IMoveCardProperties;
 
+        // If there are no targets, don't show a message
+        if (Helpers.asArray(properties.target).length === 0) {
+            return ['', []];
+        }
+
         let destination: FormatMessage = { format: 'their {0}', args: [properties.destination] };
         if (properties.destination === ZoneName.Hand || EnumHelpers.isDeckMoveZone(properties.destination)) {
             if (new Set(Helpers.asArray(properties.target).map((card) => card.owner)).size === 1) {

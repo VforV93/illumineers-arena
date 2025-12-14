@@ -31,7 +31,7 @@ export class PutIntoPlayShiftSystem<TContext extends AbilityContext = AbilityCon
         event.originalZone = shiftingCharacterCard.zoneName;  // i think can be removed
 
         // attachTo manages all of the unattach and move zone logic
-        shiftingCharacterCard.shiftTo(shiftedCharacterCard);
+        shiftingCharacterCard.shiftTo(shiftedCharacterCard, event.entersExerted);
     }
 
     public override getEffectMessage(context: TContext): [string, MsgArg[]] {
@@ -81,6 +81,7 @@ export class PutIntoPlayShiftSystem<TContext extends AbilityContext = AbilityCon
 
         event.shiftedCharacterCard = card;  // e.g. Aladdin Street Rat
         event.shiftingCharacterCard = shiftingCharacter; // e.g. Aladdin Heroic Outlaw
+        event.entersExerted = properties.entersExerted;
     }
 
     protected override updateEvent(event, card: Card, context: TContext, additionalProperties: Partial<IPutIntoPlayShiftProperties>): void {

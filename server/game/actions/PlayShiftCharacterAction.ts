@@ -7,9 +7,12 @@ import { putIntoPlayShift } from '../gameSystems/GameSystemLibrary';
 import { PutIntoPlayShiftSystem } from '../gameSystems/PutIntoPlayShiftSystem';
 import { PlayCharacterAction } from './PlayCharacterAction';
 import * as Contract from '../core/utils/Contract';
-import { AbilityRestriction, RelativePlayer } from '../core/Constants';
+import { AbilityRestriction, KeywordName, RelativePlayer } from '../core/Constants';
+import { PromptType } from '../core/gameSteps/PromptInterfaces.js';
 
 export class PlayShiftCharacterAction extends PlayCharacterAction {
+    private shiftEntersExerted?: boolean;
+
     public constructor(game: Game, card: Card, properties: IShiftPlayActionProperties) {
         super(game, card,
             {
@@ -32,10 +35,40 @@ export class PlayShiftCharacterAction extends PlayCharacterAction {
         Contract.assertTrue(context.source.isCharacter());
         Contract.assertTrue(context.source.canBeInPlay());
 
+        // If the shifting character has Bodyguard keyword and shiftEntersExerted hasn't been set yet, prompt the player
+        if (context.source.hasSomeKeyword(KeywordName.Bodyguard) && this.shiftEntersExerted === undefined && !context.target.exerted) {
+            context.game.queueSimpleStep(() => {
+                context.game.promptWithHandlerMenu(context.player, {
+                    activePromptTitle: `Do you want to play ${context.source.titleAndSubtitle} as Bodyguard?`,
+                    source: context.source,
+                    promptType: PromptType.Bag,
+                    choices: ['Play Exerted', 'Play Ready'],
+                    handlers: [
+                        () => {
+                            this.shiftEntersExerted = true;
+                            context.game.queueSimpleStep(() => this.executeShift(context), 'execute shift character exerted(Bodyguard)');
+                        },
+                        () => {
+                            this.shiftEntersExerted = false;
+                            context.game.queueSimpleStep(() => this.executeShift(context), 'execute shift character ready(Bodyguard)');
+                        }
+                    ]
+                });
+            }, 'prompt for bodyguard choice on shift');
+        } else {
+            // If no Bodyguard or already decided, use the shifted character's exerted state (default behavior)
+            this.executeShift(context);
+        }
+    }
+
+    private executeShift(context: PlayCardContext): void {
+        Contract.assertTrue(context.target?.isCharacter(), 'Shift target must be a character');
+        Contract.assertTrue(context.source.isCharacter(), 'Shifting character must be a character');
         const events = [
             new PutIntoPlayShiftSystem({
                 shiftingCharacter: context.source, // Aladin Heroic Outlaw - shifter
-                target: context.target  // Aladin Street Rat - shifted
+                target: context.target,  // Aladin Street Rat - shifted
+                entersExerted: this.shiftEntersExerted
             }).generateEvent(context),
             this.generateOnPlayEvent(context, { attachTarget: context.target })
         ];

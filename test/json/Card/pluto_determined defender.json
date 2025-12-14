@@ -1,0 +1,30 @@
+{
+  "name": "Pluto",
+  "subtitle": "Determined Defender",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 8,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally"
+  ],
+  "rules_text": "Shift 5 (You may pay 5 to play this on top of one of your characters named Pluto.) Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) GUARD DOG At the start of your turn, remove up to 3 damage from this character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "INK",
+    "number": "17"
+  },
+  "rarity": "rare",
+  "id": "17_INK",
+  "internal_name": "pluto_determined defender"
+}

@@ -2484,6 +2484,18 @@
     "type": "song"
   },
   {
+    "id": "17_INK",
+    "internal_name": "pluto_determined defender",
+    "name": "Pluto",
+    "subtitle": "Determined Defender",
+    "set": "INK",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 7,
+    "type": "character"
+  },
+  {
     "id": "54_INK",
     "internal_name": "rafiki_mystical fighter",
     "name": "Rafiki",

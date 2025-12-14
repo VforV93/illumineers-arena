@@ -1176,7 +1176,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             this.shiftZone.addCard(character);
             (character as CharacterCard).zone = this.shiftZone;
 
-            // this.postMoveSteps(prevZone); // No need to trigger any post as Shift zone is not a real/concrete zone
+            (character as CharacterCard).postMoveSteps(prevZone);
             // Disable shiftedCharacterCard - Maybe no need as the shifted character moves to the shift zone(not in play!)
         }
 

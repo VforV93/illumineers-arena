@@ -946,6 +946,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
                 this.state.inkedThisTurnVisible = false;
                 break;
 
+            case ZoneName.Shift:
             case ZoneName.Discard:
             case ZoneName.OutsideTheGame:
                 this.state.facedown = false;

@@ -1,4 +1,4 @@
-import { AbilityRestriction } from '../core/Constants.js';
+import { AbilityRestriction, KeywordName } from '../core/Constants.js';
 import { PutIntoPlaySystem } from '../gameSystems/PutIntoPlaySystem';
 import type { PlayCardContext, IPlayCardActionProperties } from '../core/ability/PlayCardAction.js';
 import { PlayCardAction } from '../core/ability/PlayCardAction.js';
@@ -8,6 +8,7 @@ import type Game from '../core/Game.js';
 import type { FormatMessage } from '../core/chat/GameChat.js';
 import * as ChatHelpers from '../core/chat/ChatHelpers.js';
 import type { AbilityContext } from '../core/ability/AbilityContext.js';
+import { PromptType } from '../core/gameSteps/PromptInterfaces.js';
 
 
 export type IPlayCharacterActionProperties = IPlayCardActionProperties & {
@@ -28,6 +29,33 @@ export class PlayCharacterAction extends PlayCardAction {
     public override executeHandler(context: PlayCardContext): void {
         Contract.assertTrue(context.source.isUnit());
 
+        // If the card has Bodyguard keyword and entersExerted hasn't been set yet, prompt the player
+        if (context.source.hasSomeKeyword(KeywordName.Bodyguard) && this.entersExerted === false) {
+            context.game.queueSimpleStep(() => {
+                context.game.promptWithHandlerMenu(context.player, {
+                    activePromptTitle: `Do you want to play ${context.source.titleAndSubtitle} as Bodyguard?`,
+                    // waitingPromptTitle: `Waiting for opponent to choose how to play ${context.source.titleAndSubtitle}`,
+                    source: context.source,
+                    promptType: PromptType.Bag,
+                    choices: ['Play Exerted', 'Play Ready'],
+                    handlers: [
+                        () => {
+                            this.entersExerted = true;
+                            context.game.queueSimpleStep(() => this.executePlayCharacter(context), 'execute play character exerted(Bodyguard)');
+                        },
+                        () => {
+                            this.entersExerted = false;
+                            context.game.queueSimpleStep(() => this.executePlayCharacter(context), 'execute play character ready(Bodyguard)');
+                        }
+                    ]
+                });
+            }, 'prompt for bodyguard choice');
+        } else {
+            this.executePlayCharacter(context);
+        }
+    }
+
+    private executePlayCharacter(context: PlayCardContext): void {
         const events = [
             new PutIntoPlaySystem({
                 target: context.source,

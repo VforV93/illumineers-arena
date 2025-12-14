@@ -32,7 +32,6 @@ import { MoveToLocationAction } from '../../../actions/MoveToLocationAction';
 import { InitiateAttackAction } from '../../../actions/InitiateAttackAction';
 import { QuestAction } from '../../../actions/QuestAction';
 import type { IOngoingCardEffect } from '../../ongoingEffect/IOngoingCardEffect';
-import { BodyguardAbility } from '../../../abilities/keyword/BodyguardAbility';
 import { WithPrintedSingerValue, type ICardWithPrintedSingerProperty } from './PrintedSingerValue';
 import { VanishAbility } from '../../../abilities/keyword/VanishAbility';
 import type { KeywordWithNumericValue, VanishKeywordInstance } from '../../ability/KeywordInstance';
@@ -92,7 +91,7 @@ export interface ICharacterCard extends IInPlayCard, ICardWithPrintedSingerPrope
     getNumericKeywordTotal(keywordName: KeywordName.Challenger | KeywordName.Resist | KeywordName.Singer): number | null;
     getMaxCharacterAttackLimit(): number;
 
-    shiftTo(newParentCard: ICharacterCard, newController?: Player);
+    shiftTo(newParentCard: ICharacterCard, entersExerted?: boolean);
     canShift(targetCard: Card, context: AbilityContext, controller?: Player): boolean;
     isInLocation(location: ILocationCard): boolean;
     isInAnyLocation(): boolean;
@@ -746,11 +745,10 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
          * Also adds a listener to remove the registered abilities after the effect resolves.
          */
         public checkRegisterWhenPlayedKeywordAbilities(event: GameEvent) {
-            const hasBodyguard = this.hasSomeKeyword(KeywordName.Bodyguard);
             const hasVanish = this.hasSomeKeyword(KeywordName.Vanish);
             const hasBoost = this.hasSomeKeyword(KeywordName.Boost);
 
-            if (!hasBodyguard && !hasVanish && !hasBoost) {
+            if (!hasVanish && !hasBoost) {
                 return;
             }
 
@@ -760,13 +758,6 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             );
 
             this._whenPlayedKeywordAbilities = [];
-
-            if (hasBodyguard) {
-                const bodyguardProps = Object.assign(this.buildGeneralAbilityProps('keyword_bodyguard'), BodyguardAbility.buildAmbushAbilityProperties());
-                const bodyguardAbility = this.createTriggeredAbility(bodyguardProps);
-                bodyguardAbility.registerEvents();
-                this._whenPlayedKeywordAbilities.push(bodyguardAbility);
-            }
 
             if (hasVanish) {
                 this.addVanishAbility();
@@ -1180,7 +1171,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             // Disable shiftedCharacterCard - Maybe no need as the shifted character moves to the shift zone(not in play!)
         }
 
-        public shiftTo(shiftedCharacterCard: ICharacterCard) {
+        public shiftTo(shiftedCharacterCard: ICharacterCard, entersExerted?: boolean) {
             // this - is Aladdin Heroic Outlaw
             // newParentCard/shiftedCharacterCard is Aladdin Street Rat
             shiftedCharacterCard.checkIsShiftable();
@@ -1197,7 +1188,12 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                 shiftedCharacterIndex
             );
 
-            this.state.exerted = shiftedCharacterCard.exerted;
+            // If entersExerted is provided (from Bodyguard prompt), use it; otherwise copy from shifted character
+            if (entersExerted !== undefined) {
+                this.state.exerted = entersExerted;
+            } else {
+                this.state.exerted = shiftedCharacterCard.exerted;
+            }
             this.state.freshInk = shiftedCharacterCard.isFreshInk;
             this.state.damage = shiftedCharacterCard.damage;
             this.parentLocation = shiftedCharacterCard.parentLocation;

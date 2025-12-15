@@ -91,5 +91,43 @@ describe('Shift Keyword', function() {
                 expect(context.jafarDreadnought.hasSomeKeyword('ward')).toBe(false);
             });
         });
+
+
+        describe('Shift ability correctly work when played', function() {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        character: [
+                            'lady_decisive dog'
+                        ],
+                        hand: [
+                            'lady_miss park avenue'
+                        ]
+                    },
+                    player2: {
+                    }
+                });
+            });
+
+            it('should not be able to target `the queen_cruelest of all`', function () {
+                const { context } = contextRef;
+
+                // Play Lady Miss Park Avenue and give `Ward` to `Lady Decisive Dog`
+                context.player1.clickCard(context.ladyMissParkAvenue);
+                expect(context.player1).toHaveEnabledPromptButtons([
+                    'Play Lady',
+                    'Play Lady with Shift',
+                    'Cancel'
+                ]);
+                context.player1.clickPrompt('Play Lady with Shift');
+
+
+                context.player1.clickCard(context.ladyDecisiveDog);
+
+                // Should not have prompt to choose an ability to resolve as lady decisive dog is shifted and should not trigger
+                expect(context.player1).not.toHavePrompt('Choose an ability to resolve:');
+            });
+        });
     });
 });

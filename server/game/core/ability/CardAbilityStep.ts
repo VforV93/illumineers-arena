@@ -1,6 +1,6 @@
 import { PlayerOrCardAbility } from './PlayerOrCardAbility.js';
 import { AbilityType, RelativePlayer, WildcardRelativePlayer, SubStepCheck } from '../Constants.js';
-// import * as AttackHelper from '../attack/AttackHelpers.js';
+import { addInitiateAttackProperties } from '../attack/AttackHelpers.js';
 import * as Helpers from '../utils/Helpers.js';
 import * as Contract from '../utils/Contract.js';
 import { TriggerHandlingMode } from '../event/EventWindow.js';
@@ -27,8 +27,7 @@ export class CardAbilityStep extends PlayerOrCardAbility {
         );
 
         if (properties.initiateAttack) {
-            // AttackHelper.addInitiateAttackProperties(properties);  TODO: add this back
-            console.log('initiateAttack', properties.initiateAttack);
+            addInitiateAttackProperties(properties);
         }
         super(game, card, properties, type);
 

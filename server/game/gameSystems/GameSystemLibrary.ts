@@ -3,8 +3,6 @@ import type { IFrameworkDefeatCardProperties } from './FrameworkDefeatCardSystem
 import { FrameworkDefeatCardSystem } from './FrameworkDefeatCardSystem';
 import type { IMoveToLocationProperties } from './MoveToLocationSystem';
 import { MoveToLocationSystem } from './MoveToLocationSystem';
-import type IPutIntoPlayShiftProperties from './PutIntoPlayShiftSystem';
-import { PutIntoPlayShiftSystem } from './PutIntoPlayShiftSystem';
 import type { IPutIntoPlayProperties } from './PutIntoPlaySystem';
 import { PutIntoPlaySystem } from './PutIntoPlaySystem';
 import type { IReadySystemProperties } from './ReadySystem';
@@ -71,6 +69,8 @@ import { RevealSystem } from './RevealSystem';
 import { LookAtSystem } from './LookAtSystem';
 import type { IDiscardSpecificCardProperties } from './DiscardSpecificCardSystem';
 import { DiscardSpecificCardSystem } from './DiscardSpecificCardSystem';
+import type { IShiftProperties } from './ShiftStepsSystem';
+import { ShiftStepsSystem } from './ShiftStepsSystem';
 
 
 type PropsFactory<Props, TContext extends AbilityContext = AbilityContext> = Props | ((context: TContext) => Props);
@@ -90,8 +90,8 @@ export function putIntoPlay<TContext extends AbilityContext = AbilityContext>(pr
     return new PutIntoPlaySystem<TContext>(propertyFactory);
 }
 
-export function putIntoPlayShift<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IPutIntoPlayShiftProperties, TContext> = {}) {
-    return new PutIntoPlayShiftSystem<TContext>(propertyFactory);
+export function putIntoPlayShift<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IShiftProperties<TContext>, TContext> = {}) {
+    return new ShiftStepsSystem<TContext>(propertyFactory);
 }
 
 export function moveToLocation<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IMoveToLocationProperties, TContext> = {}) {

@@ -1,10 +1,10 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import type { IShiftPlayActionProperties, PlayCardContext } from '../core/ability/PlayCardAction';
 import type { Card } from '../core/card/Card';
-import type { CharacterCard } from '../core/card/CharacterCard';
+import type { ICharacterCard } from '../core/card/propertyMixins/CharacterProperties';
 import type Game from '../core/Game';
-import { putIntoPlayShift } from '../gameSystems/GameSystemLibrary';
-import { PutIntoPlayShiftSystem } from '../gameSystems/PutIntoPlayShiftSystem';
+import type { GameEvent } from '../core/event/GameEvent';
+import { ShiftStepsSystem } from '../gameSystems/ShiftStepsSystem';
 import { PlayCharacterAction } from './PlayCharacterAction';
 import * as Contract from '../core/utils/Contract';
 import { AbilityRestriction, KeywordName, RelativePlayer } from '../core/Constants';
@@ -24,7 +24,7 @@ export class PlayShiftCharacterAction extends PlayCharacterAction {
                             ? properties.attachTargetCondition(card, context)
                             : true
                     ),
-                    immediateEffect: putIntoPlayShift<AbilityContext<CharacterCard>>((context) => ({ shiftingCharacter: context.source })),
+                    immediateEffect: new ShiftStepsSystem((context) => ({ shiftingCharacter: context.source })),
                     controller: RelativePlayer.Self,
                 }
             }
@@ -64,14 +64,15 @@ export class PlayShiftCharacterAction extends PlayCharacterAction {
     private executeShift(context: PlayCardContext): void {
         Contract.assertTrue(context.target?.isCharacter(), 'Shift target must be a character');
         Contract.assertTrue(context.source.isCharacter(), 'Shifting character must be a character');
-        const events = [
-            new PutIntoPlayShiftSystem({
-                shiftingCharacter: context.source, // Aladin Heroic Outlaw - shifter
-                target: context.target,  // Aladin Street Rat - shifted
-                entersExerted: this.shiftEntersExerted
-            }).generateEvent(context),
-            this.generateOnPlayEvent(context, { attachTarget: context.target })
-        ];
+
+        const shiftSystem = new ShiftStepsSystem((context) => ({ shiftingCharacter: context.source as ICharacterCard, entersExerted: this.shiftEntersExerted }));
+        const events: GameEvent[] = [];
+
+        // Add the shift event
+        shiftSystem.queueGenerateEventGameSteps(events, context, { target: context.target });
+
+        // Add the OnCardPlayed event
+        events.push(this.generateOnPlayEvent(context, { attachTarget: context.target }));
 
         context.game.openEventWindow(events);
     }

@@ -103,9 +103,6 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
     /** The card that this card is underneath */
     public get parentCard(): ICharacterCard {
         Contract.assertNotNullLike(this.state.parentCard);
-        // TODO: move IsInPlay to be usable here
-        Contract.assertTrue(this.isInPlay());
-
         return this.game.gameObjectManager.get(this.state.parentCard);
     }
 

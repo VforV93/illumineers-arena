@@ -344,6 +344,8 @@ export enum EventName {
     OnAttackCompleted = 'onAttackCompleted',
     OnAttackDamageResolved = 'onAttackDamageResolved',
     OnAttackDeclared = 'onAttackDeclared',
+    // OnShiftCompleted = 'onShiftCompleted',  Not used
+    // OnShiftDeclared = 'onShiftDeclared',    Not used
     OnBeginRound = 'onBeginRound',
     OnBountyCollected = 'onBountyCollected',
     OnCardAbilityInitiated = 'onCardAbilityInitiated',
@@ -425,6 +427,7 @@ export enum EventName {
  */
 export enum MetaEventName {
     AttackSteps = 'attackSteps',
+    ShiftSteps = 'shiftSteps',
     Conditional = 'conditional',
     ChooseModalEffects = 'ChooseModalEffects',
     MoveDamage = 'moveDamage',

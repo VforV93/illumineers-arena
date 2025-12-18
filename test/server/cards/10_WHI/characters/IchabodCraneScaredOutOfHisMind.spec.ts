@@ -86,7 +86,7 @@ describe('Ichabod Crane Scared Out of His Mind', function() {
                 const initialInkwellCount = context.player1.inkwell.length;
 
                 // Player1 plays Fire the Cannons!
-                context.player1.clickCard(context['fireTheCannons!']);
+                context.player1.clickCard(context.fireTheCannons);
                 expect(context.player1).toHaveEnabledPromptButtons([
                     'Play Fire the Cannons!',
                     'Cancel'

@@ -6,7 +6,7 @@ describe('Daisy Duck Donald\'s Date', function() {
                     return contextRef.setupTestAsync({
                         phase: 'action',
                         player1: {
-                            character: ['daisy duck_donalds date']
+                            character: ['daisy duck_donald\'s date']
                         },
                         player2: {
                             character: ['basil_practiced detective'],
@@ -89,7 +89,7 @@ describe('Daisy Duck Donald\'s Date', function() {
                     return contextRef.setupTestAsync({
                         phase: 'action',
                         player1: {
-                            character: ['daisy duck_donalds date']
+                            character: ['daisy duck_donald\'s date']
                         },
                         player2: {
                             character: ['basil_practiced detective'],
@@ -133,7 +133,7 @@ describe('Daisy Duck Donald\'s Date', function() {
                     return contextRef.setupTestAsync({
                         phase: 'action',
                         player1: {
-                            character: ['daisy duck_donalds date']
+                            character: ['daisy duck_donald\'s date']
                         },
                         player2: {
                             character: ['basil_practiced detective'],

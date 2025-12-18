@@ -39,7 +39,7 @@ describe('Fergus McDuck', function() {
                 context.player1.passAction();
 
                 // Player2 tries to use Fire the Cannons! but cannot target Elsa (has Ward)
-                context.player2.clickCard(context['fireTheCannons!']);
+                context.player2.clickCard(context.fireTheCannons);
                 expect(context.player2).toHaveEnabledPromptButtons([
                     'Play Fire the Cannons!',
                     'Cancel'

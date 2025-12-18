@@ -5,7 +5,7 @@ describe('Della\'s Moon Lullaby', function() {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        hand: ['dellas moon lullaby'],
+                        hand: ['della\'s moon lullaby'],
                         deck: ['basil_practiced detective']
                     },
                     player2: {
@@ -111,7 +111,7 @@ describe('Della\'s Moon Lullaby', function() {
                     return contextRef.setupTestAsync({
                         phase: 'action',
                         player1: {
-                            hand: ['dellas moon lullaby'],
+                            hand: ['della\'s moon lullaby'],
                             deck: ['basil_practiced detective']
                         },
                         player2: {

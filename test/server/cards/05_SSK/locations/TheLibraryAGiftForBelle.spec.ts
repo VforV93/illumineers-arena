@@ -54,7 +54,7 @@ describe('The Library: A Gift for Belle', function() {
                 context.player1.passAction();
 
                 // Player2 uses Fire the Cannons! from hand
-                context.player2.clickCard(context['fireTheCannons!']);
+                context.player2.clickCard(context.fireTheCannons);
                 expect(context.player2).toHaveEnabledPromptButtons([
                     'Play Fire the Cannons!',
                     'Cancel'

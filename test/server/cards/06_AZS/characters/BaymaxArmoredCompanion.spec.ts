@@ -10,7 +10,7 @@ describe('Baymax Armored Companion', function() {
                             damage: 2
                         },
                         {
-                            card: 'john silver_ships cook',
+                            card: 'john silver_ship\'s cook',
                             damage: 1
                         }],
                         hand: ['baymax_armored companion']

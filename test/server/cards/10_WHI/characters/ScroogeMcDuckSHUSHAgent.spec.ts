@@ -22,7 +22,7 @@ describe('Scrooge McDuck S.H.U.S.H. Agent', function() {
                 const initialDeckCount = context.player1.deck.length;
 
                 // Find Scrooge McDuck card - use bracket notation for property with dots
-                const scroogeMcDuck = context['scroogeMcduckS.h.u.s.h.Agent'];
+                const scroogeMcDuck = context.scroogeMcduckShushAgent;
 
                 // Play Scrooge McDuck
                 context.player1.clickCard(scroogeMcDuck);
@@ -64,7 +64,7 @@ describe('Scrooge McDuck S.H.U.S.H. Agent', function() {
                 const initialDeckCount = context.player1.deck.length;
 
                 // Find Scrooge McDuck card - use bracket notation for property with dots
-                const scroogeMcDuck = context['scroogeMcduckS.h.u.s.h.Agent'];
+                const scroogeMcDuck = context.scroogeMcduckShushAgent;
 
                 // Play Scrooge McDuck
                 context.player1.clickCard(scroogeMcDuck);
@@ -95,7 +95,7 @@ describe('Scrooge McDuck S.H.U.S.H. Agent', function() {
                 const initialDeckCount = context.player1.deck.length;
 
                 // Find Scrooge McDuck card - use bracket notation for property with dots
-                const scroogeMcDuck = context['scroogeMcduckS.h.u.s.h.Agent'];
+                const scroogeMcDuck = context.scroogeMcduckShushAgent;
 
                 // Play Scrooge McDuck
                 context.player1.clickCard(scroogeMcDuck);
@@ -123,7 +123,7 @@ describe('Scrooge McDuck S.H.U.S.H. Agent', function() {
                 const { context } = contextRef;
 
                 // Find Scrooge McDuck card - use bracket notation for property with dots
-                const scroogeMcDuck = context['scroogeMcduckS.h.u.s.h.Agent'];
+                const scroogeMcDuck = context.scroogeMcduckShushAgent;
 
                 // Play Scrooge McDuck
                 context.player1.clickCard(scroogeMcDuck);
@@ -158,7 +158,7 @@ describe('Scrooge McDuck S.H.U.S.H. Agent', function() {
                 const { context } = contextRef;
 
                 // Find Scrooge McDuck card - use bracket notation for property with dots
-                const scroogeMcDuck = context['scroogeMcduckS.h.u.s.h.Agent'];
+                const scroogeMcDuck = context.scroogeMcduckShushAgent;
 
                 // Verify Scrooge starts in play
                 expect(scroogeMcDuck).toBeInZone('character');
@@ -212,7 +212,7 @@ describe('Scrooge McDuck S.H.U.S.H. Agent', function() {
                 const { context } = contextRef;
 
                 // Find Scrooge McDuck card - use bracket notation for property with dots
-                const scroogeMcDuck = context['scroogeMcduckS.h.u.s.h.Agent'];
+                const scroogeMcDuck = context.scroogeMcduckShushAgent;
 
                 expect(context.player1.lore).toBe(0);
 

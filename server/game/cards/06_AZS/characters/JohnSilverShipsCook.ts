@@ -7,7 +7,7 @@ export default class JohnSilverShipsCook extends CharacterCard {
     protected override getImplementationId () {
         return {
             id: '181_AZS',
-            internalName: 'john silver_ships cook',
+            internalName: 'john silver_ship\'s cook',
         };
     }
 

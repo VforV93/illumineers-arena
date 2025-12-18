@@ -21,7 +21,7 @@ describe('Ward Keyword', function() {
                 expect(context.theQueenCruelestOfAll).toBeInZone('character');
                 expect(context.basilPracticedDetective).toBeInZone('character');
 
-                context.player1.clickCard(context['fireTheCannons!']);
+                context.player1.clickCard(context.fireTheCannons);
                 expect(context.player1).toHaveEnabledPromptButtons([
                     'Play Fire the Cannons!',
                     'Cancel'

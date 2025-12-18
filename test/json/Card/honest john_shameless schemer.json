@@ -1,0 +1,27 @@
+{
+  "name": "Honest John",
+  "subtitle": "Shameless Schemer",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 7,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "",
+  "flavor_text": "Say, jewels just lying around in a fancy joint like this? It would be a shame if a few went missing...",
+  "set_id": {
+    "set": "JAF",
+    "number": "122"
+  },
+  "rarity": "uncommon",
+  "id": "122_JAF",
+  "internal_name": "honest john_shameless schemer"
+}

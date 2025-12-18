@@ -1,0 +1,31 @@
+{
+  "name": "Abu",
+  "subtitle": "Illusory Pachyderm",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst",
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 7,
+  "quest_value": 1,
+  "keywords": [
+    "Vanish"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Illusion"
+  ],
+  "rules_text": "Vanish (When an opponent chooses this character for an action, banish them.) GRASPING TRUNK Whenever this character quests, gain lore equal to the of chosen opposing character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "50"
+  },
+  "rarity": "uncommon",
+  "id": "50_JAF",
+  "internal_name": "abu_illusory pachyderm"
+}

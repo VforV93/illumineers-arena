@@ -1,0 +1,27 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Standard Bearer",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "STAND STRONG When you play this character, chosen character gains Challenger +2 this turn. (They get +2 while challenging.)",
+  "flavor_text": "He sets the standard for intrepid adventurers everywhere.",
+  "set_id": {
+    "set": "URS",
+    "number": "188"
+  },
+  "rarity": "common",
+  "id": "188_URS",
+  "internal_name": "mickey mouse_standard bearer"
+}

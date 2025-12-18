@@ -1,0 +1,28 @@
+{
+  "name": "Iduna",
+  "subtitle": "Caring Mother",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Queen"
+  ],
+  "rules_text": "ENDURING LOVE When this character is banished, you may put this card into your inkwell facedown and exerted.",
+  "flavor_text": "Come my darling, homeward bound When all is lost, then all is found.",
+  "set_id": {
+    "set": "URS",
+    "number": "147"
+  },
+  "rarity": "uncommon",
+  "id": "147_URS",
+  "internal_name": "iduna_caring mother"
+}

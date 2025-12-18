@@ -1,0 +1,27 @@
+{
+  "name": "Scrooge McDuck",
+  "subtitle": "On the Right Track",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "FABULOUS WEALTH When you play this character, chosen character with a card under them gets +1 this turn.",
+  "flavor_text": "Curse me kilts, have I missed trouble!",
+  "set_id": {
+    "set": "WHI",
+    "number": "8"
+  },
+  "rarity": "uncommon",
+  "id": "8_WHI",
+  "internal_name": "scrooge mcduck_on the right track"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Thomas O'Malley",
+  "subtitle": "Feline Charmer",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "There's nothing he can't talk his way out of.",
+  "set_id": {
+    "set": "ARI",
+    "number": "88"
+  },
+  "rarity": "uncommon",
+  "id": "88_ARI",
+  "internal_name": "thomas o'malley_feline charmer"
+}

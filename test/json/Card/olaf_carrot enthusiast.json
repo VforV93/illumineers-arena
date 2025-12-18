@@ -1,0 +1,29 @@
+{
+  "name": "Olaf",
+  "subtitle": "Carrot Enthusiast",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally"
+  ],
+  "rules_text": "Shift: Discard an item card (You may discard an item card to play this on top of one of your characters named Olaf.) CARROTS ALL AROUND! Whenever he quests, each of your other characters gets + equal to this character's this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "149"
+  },
+  "rarity": "uncommon",
+  "id": "149_URS",
+  "internal_name": "olaf_carrot enthusiast"
+}

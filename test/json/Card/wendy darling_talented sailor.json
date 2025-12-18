@@ -1,0 +1,27 @@
+{
+  "name": "Wendy Darling",
+  "subtitle": "Talented Sailor",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "With Tink's upgrades in place, Wendy took them to the skies to find the missing mermaid.",
+  "set_id": {
+    "set": "INK",
+    "number": "23"
+  },
+  "rarity": "uncommon",
+  "id": "23_INK",
+  "internal_name": "wendy darling_talented sailor"
+}

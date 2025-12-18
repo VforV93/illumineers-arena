@@ -1,0 +1,28 @@
+{
+  "name": "Zeus",
+  "subtitle": "Mr. Lightning Bolts",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 0,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "King",
+    "Deity"
+  ],
+  "rules_text": "TARGET PRACTICE Whenever this character challenges another character, he gets + equal to the of chosen character this turn.",
+  "flavor_text": "Ha! Now watch your old man work!",
+  "set_id": {
+    "set": "URS",
+    "number": "92"
+  },
+  "rarity": "super",
+  "id": "92_URS",
+  "internal_name": "zeus_mr. lightning bolts"
+}

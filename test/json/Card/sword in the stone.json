@@ -1,0 +1,21 @@
+{
+  "name": "Sword in the Stone",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": ", 2 — Chosen character gets +1 this turn for each 1 damage on them.",
+  "flavor_text": "Whoso pulleth out this sword of this stone and anvil is rightwise king born of England.",
+  "set_id": {
+    "set": "ROF",
+    "number": "136"
+  },
+  "rarity": "uncommon",
+  "id": "136_ROF",
+  "internal_name": "sword in the stone"
+}

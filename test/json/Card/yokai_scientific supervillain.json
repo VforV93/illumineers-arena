@@ -1,0 +1,30 @@
+{
+  "name": "Yokai",
+  "subtitle": "Scientific Supervillain",
+  "type": "character",
+  "ink_cost": 9,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 6,
+  "willpower": 10,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain",
+    "Inventor"
+  ],
+  "rules_text": "Shift 6 (You may pay 6 to play this on top of one of your characters named Yokai.) NEUROTRANSMITTER You may play items named Microbots for free. TECHNICAL GAIN Whenever this character quests, draw a card for each opposing character with 0.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "160"
+  },
+  "rarity": "rare",
+  "id": "160_AZS",
+  "internal_name": "yokai_scientific supervillain"
+}

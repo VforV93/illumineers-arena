@@ -1,0 +1,31 @@
+{
+  "name": "Aladdin",
+  "subtitle": "Vigilant Guard",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire",
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 9,
+  "quest_value": 1,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) SAFE PASSAGE Whenever one of your Ally characters quests, you may remove up to 2 damage from this character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "170"
+  },
+  "rarity": "rare",
+  "id": "170_JAF",
+  "internal_name": "aladdin_vigilant guard"
+}

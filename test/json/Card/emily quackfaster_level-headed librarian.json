@@ -1,0 +1,27 @@
+{
+  "name": "Emily Quackfaster",
+  "subtitle": "Level-Headed Librarian",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "RECOMMENDED READING When you play this character, you may put the top card of your deck facedown under one of your characters or locations with Boost.",
+  "flavor_text": "Hana's Herborium? The book that Illumineer wrote? Our only copy has been checked out, sadly.",
+  "set_id": {
+    "set": "WHI",
+    "number": "80"
+  },
+  "rarity": "uncommon",
+  "id": "80_WHI",
+  "internal_name": "emily quackfaster_level-headed librarian"
+}

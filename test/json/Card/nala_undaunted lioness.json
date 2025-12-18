@@ -1,0 +1,27 @@
+{
+  "name": "Nala",
+  "subtitle": "Undaunted Lioness",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 0,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "DETERMINED DIVERSION While this character has no damage, she gets +1 and gains Resist +1. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "FAB",
+    "number": "173"
+  },
+  "rarity": "rare",
+  "id": "173_FAB",
+  "internal_name": "nala_undaunted lioness"
+}

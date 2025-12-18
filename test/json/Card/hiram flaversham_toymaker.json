@@ -1,0 +1,27 @@
+{
+  "name": "Hiram Flaversham",
+  "subtitle": "Toymaker",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Inventor"
+  ],
+  "rules_text": "ARTIFICER When you play this character and whenever he quests, you may banish one of your items to draw 2 cards.",
+  "flavor_text": "His creations are even more wondrous with the Illuminary's resources at his fingertips.",
+  "set_id": {
+    "set": "ROF",
+    "number": "149"
+  },
+  "rarity": "rare",
+  "id": "149_ROF",
+  "internal_name": "hiram flaversham_toymaker"
+}

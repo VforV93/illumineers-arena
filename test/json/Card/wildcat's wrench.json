@@ -1,0 +1,21 @@
+{
+  "name": "Wildcat's Wrench",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "REBUILD — Remove up to 2 damage from chosen location.",
+  "flavor_text": "The right tool makes all the difference.",
+  "set_id": {
+    "set": "INK",
+    "number": "31"
+  },
+  "rarity": "uncommon",
+  "id": "31_INK",
+  "internal_name": "wildcat's wrench"
+}

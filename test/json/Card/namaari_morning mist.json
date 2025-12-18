@@ -1,0 +1,30 @@
+{
+  "name": "Namaari",
+  "subtitle": "Morning Mist",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Princess"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) BLADES This character can challenge ready characters.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "189"
+  },
+  "rarity": "legendary",
+  "id": "189_ROF",
+  "internal_name": "namaari_morning mist"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Grandmother Fa",
+  "subtitle": "Spirited Elder",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "I'VE GOT ALL THE LUCK WE'LL NEED Whenever this character quests, you may give chosen character of yours +2 this turn.",
+  "flavor_text": "Fear will get you hurt. Luck will get you through.",
+  "set_id": {
+    "set": "ARI",
+    "number": "121"
+  },
+  "rarity": "common",
+  "id": "121_ARI",
+  "internal_name": "grandmother fa_spirited elder"
+}

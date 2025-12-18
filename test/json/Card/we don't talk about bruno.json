@@ -1,0 +1,23 @@
+{
+  "name": "We Don't Talk About Bruno",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 5 or more can to sing this song for free.) Return chosen character to their player's hand, then that player discards a card at random.",
+  "flavor_text": "Your fate is sealed when your prophecy is read!",
+  "set_id": {
+    "set": "URS",
+    "number": "97"
+  },
+  "rarity": "rare",
+  "id": "97_URS",
+  "internal_name": "we don't talk about bruno"
+}

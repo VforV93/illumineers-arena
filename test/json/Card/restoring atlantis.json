@@ -1,0 +1,21 @@
+{
+  "name": "Restoring Atlantis",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Your characters can't be challenged until the start of your next turn.",
+  "flavor_text": "In times of danger, the crystal will choose a host, one of royal blood, to protect itself and its people. —King Kashekim Nedakh",
+  "set_id": {
+    "set": "ARI",
+    "number": "201"
+  },
+  "rarity": "rare",
+  "id": "201_ARI",
+  "internal_name": "restoring atlantis"
+}

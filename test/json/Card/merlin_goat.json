@@ -1,0 +1,28 @@
+{
+  "name": "Merlin",
+  "subtitle": "Goat",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Sorcerer"
+  ],
+  "rules_text": "HERE I COME! When you play this character and when he leaves play, gain 1 lore.",
+  "flavor_text": "He always was a stubborn old goat.%—Madam Mim",
+  "set_id": {
+    "set": "ROF",
+    "number": "51"
+  },
+  "rarity": "uncommon",
+  "id": "51_ROF",
+  "internal_name": "merlin_goat"
+}

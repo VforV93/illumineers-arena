@@ -1,0 +1,23 @@
+{
+  "name": "Poor Unfortunate Souls",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 2 or more can to sing this song for free.) Return chosen character, item, or location with cost 2 or less to their player's hand.",
+  "flavor_text": "In pain, in need",
+  "set_id": {
+    "set": "URS",
+    "number": "60"
+  },
+  "rarity": "common",
+  "id": "60_URS",
+  "internal_name": "poor unfortunate souls"
+}

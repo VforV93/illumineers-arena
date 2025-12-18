@@ -1,0 +1,30 @@
+{
+  "name": "Fidget",
+  "subtitle": "Sneaky Bat",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald",
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) I TOOK CARE OF EVERYTHING Whenever this character quests, another chosen character of yours gains Evasive until the start of your next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "106"
+  },
+  "rarity": "uncommon",
+  "id": "106_ARI",
+  "internal_name": "fidget_sneaky bat"
+}

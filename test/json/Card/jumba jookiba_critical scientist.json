@@ -1,0 +1,28 @@
+{
+  "name": "Jumba Jookiba",
+  "subtitle": "Critical Scientist",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Alien",
+    "Inventor"
+  ],
+  "rules_text": "",
+  "flavor_text": "This little thing has a much more rudimentary design than if I had created it. But if you were rushing development, then this makes sense.",
+  "set_id": {
+    "set": "JAF",
+    "number": "173"
+  },
+  "rarity": "uncommon",
+  "id": "173_JAF",
+  "internal_name": "jumba jookiba_critical scientist"
+}

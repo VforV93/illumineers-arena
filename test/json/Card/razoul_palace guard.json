@@ -1,0 +1,28 @@
+{
+  "name": "Razoul",
+  "subtitle": "Palace Guard",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Captain"
+  ],
+  "rules_text": "LOOKY HERE While this character has no damage, he gets +2.",
+  "flavor_text": "There's no princess here to save you this time, street rat.",
+  "set_id": {
+    "set": "INK",
+    "number": "188"
+  },
+  "rarity": "common",
+  "id": "188_INK",
+  "internal_name": "razoul_palace guard"
+}

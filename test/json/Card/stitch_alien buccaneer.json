@@ -1,0 +1,31 @@
+{
+  "name": "Stitch",
+  "subtitle": "Alien Buccaneer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Alien",
+    "Pirate"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Stitch.) READY FOR ACTION When you play this character, if you used Shift to play him, you may put an action card from your discard on the top of your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "72"
+  },
+  "rarity": "rare",
+  "id": "72_AZS",
+  "internal_name": "stitch_alien buccaneer"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Transformed Chef",
+  "subtitle": "Castle Stove",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "A CULINARY MASTERPIECE When you play this character, remove up to 2 damage from chosen character.",
+  "flavor_text": "A good, hot meal will set you right as rain. —Mrs. Potts",
+  "set_id": {
+    "set": "URS",
+    "number": "157"
+  },
+  "rarity": "common",
+  "id": "157_URS",
+  "internal_name": "transformed chef_castle stove"
+}

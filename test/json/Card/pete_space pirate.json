@@ -1,0 +1,31 @@
+{
+  "name": "Pete",
+  "subtitle": "Space Pirate",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald",
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain",
+    "Pirate"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Pete.) FRIGHTFUL SCHEME While this character is exerted, opposing characters can't exert to sing songs and your Pirate characters gain Resist +1. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "114"
+  },
+  "rarity": "super",
+  "id": "114_ARI",
+  "internal_name": "pete_space pirate"
+}

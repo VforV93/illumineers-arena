@@ -1,0 +1,30 @@
+{
+  "name": "Bruno Madrigal",
+  "subtitle": "Undetected Uncle",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) YOU JUST HAVE TO SEE IT — Name a card, then reveal the top card of your deck. If it's the named card, put that card into your hand and gain 3 lore. Otherwise, put it on the top of your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "39"
+  },
+  "rarity": "super",
+  "id": "39_URS",
+  "internal_name": "bruno madrigal_undetected uncle"
+}

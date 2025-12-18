@@ -1,0 +1,28 @@
+{
+  "name": "Bobby",
+  "subtitle": "Purple Pigeon",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "You come at me, you get the beak, capisce?",
+  "set_id": {
+    "set": "JAF",
+    "number": "182"
+  },
+  "rarity": "common",
+  "id": "182_JAF",
+  "internal_name": "bobby_purple pigeon"
+}

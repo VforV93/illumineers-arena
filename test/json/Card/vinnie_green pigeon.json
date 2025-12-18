@@ -1,0 +1,26 @@
+{
+  "name": "Vinnie",
+  "subtitle": "Green Pigeon",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "LEARNING EXPERIENCE During an opponent's turn, whenever one of your other characters is banished, gain 1 lore.",
+  "flavor_text": "That's quite a predicament you're in. Glad it ain't me.",
+  "set_id": {
+    "set": "JAF",
+    "number": "194"
+  },
+  "rarity": "rare",
+  "id": "194_JAF",
+  "internal_name": "vinnie_green pigeon"
+}

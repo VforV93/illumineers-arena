@@ -1,0 +1,28 @@
+{
+  "name": "Raya",
+  "subtitle": "Guardian of the Dragon Gem",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "WE HAVE TO COME TOGETHER When you play this character, ready chosen character of yours at a location. They can't quest for the rest of this turn.",
+  "flavor_text": "There are too many of them for me. But not for us.",
+  "set_id": {
+    "set": "URS",
+    "number": "122"
+  },
+  "rarity": "common",
+  "id": "122_URS",
+  "internal_name": "raya_guardian of the dragon gem"
+}

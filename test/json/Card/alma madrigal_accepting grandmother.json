@@ -1,0 +1,29 @@
+{
+  "name": "Alma Madrigal",
+  "subtitle": "Accepting Grandmother",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "amethyst"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Madrigal"
+  ],
+  "rules_text": "THE MIRACLE IS YOU Once during your turn, whenever one or more of your characters sings a song, you may ready those characters.",
+  "flavor_text": "I'm sorry I held on too tight.",
+  "set_id": {
+    "set": "JAF",
+    "number": "34"
+  },
+  "rarity": "uncommon",
+  "id": "34_JAF",
+  "internal_name": "alma madrigal_accepting grandmother"
+}

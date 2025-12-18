@@ -1,0 +1,28 @@
+{
+  "name": "Owl",
+  "subtitle": "Pirate Lookout",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Pirate"
+  ],
+  "rules_text": "WELL SPOTTED During your turn, whenever a card is put into your inkwell, chosen opposing character gets -1 until the start of your next turn.",
+  "flavor_text": "I say, land who! Er, ho—land ho!",
+  "set_id": {
+    "set": "AZS",
+    "number": "1"
+  },
+  "rarity": "uncommon",
+  "id": "1_AZS",
+  "internal_name": "owl_pirate lookout"
+}

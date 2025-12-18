@@ -1,0 +1,28 @@
+{
+  "name": "Yzma",
+  "subtitle": "Transformed Kitten",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "I WIN When this character is banished, if you have more cards in your hand than each opponent, you may return this card to your hand.",
+  "flavor_text": "Yes, I've already finished this course. I'm still going to bounce a few more times.",
+  "set_id": {
+    "set": "ARI",
+    "number": "59"
+  },
+  "rarity": "common",
+  "id": "59_ARI",
+  "internal_name": "yzma_transformed kitten"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Pacha",
+  "subtitle": "Village Leader",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 8,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "Don't be fooled by the folksy peasant look. —Kuzco",
+  "set_id": {
+    "set": "ROF",
+    "number": "190"
+  },
+  "rarity": "uncommon",
+  "id": "190_ROF",
+  "internal_name": "pacha_village leader"
+}

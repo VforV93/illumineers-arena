@@ -1,0 +1,27 @@
+{
+  "name": "Mama Odie",
+  "subtitle": "Mystical Maven",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor"
+  ],
+  "rules_text": "THIS GOING TO BE GOOD Whenever you play a song, you may put the top card of your deck into your inkwell facedown and exerted.",
+  "flavor_text": "You dig a little deeper, you'll find everything you need.",
+  "set_id": {
+    "set": "INK",
+    "number": "151"
+  },
+  "rarity": "rare",
+  "id": "151_INK",
+  "internal_name": "mama odie_mystical maven"
+}

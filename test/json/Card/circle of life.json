@@ -1,0 +1,25 @@
+{
+  "name": "Circle of Life",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 8,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [
+    "Sing Together"
+  ],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "Sing Together 8 (Any number of your or your teammates' characters with total cost 8 or more may to sing this song for free.) Play a character from your discard for free.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "FAB",
+    "number": "26"
+  },
+  "rarity": "legendary",
+  "id": "26_FAB",
+  "internal_name": "circle of life"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "John Silver",
+  "subtitle": "Greedy Treasure Seeker",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Alien",
+    "Pirate",
+    "Captain"
+  ],
+  "rules_text": "CHART YOUR OWN COURSE For each location you have in play, this character gains Resist +1 and gets +1. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "I was never much good at games. Always hated to lose.",
+  "set_id": {
+    "set": "INK",
+    "number": "176"
+  },
+  "rarity": "rare",
+  "id": "176_INK",
+  "internal_name": "john silver_greedy treasure seeker"
+}

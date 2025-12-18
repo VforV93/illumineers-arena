@@ -1,0 +1,27 @@
+{
+  "name": "Panic",
+  "subtitle": "Underworld Imp",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "I CAN HANDLE IT When you play this character, chosen character gets +2 this turn. If the chosen character is named Pain, he gets +4 instead.",
+  "flavor_text": "Who says it's hard to find good help these days? Oh, yeah... ME! —Hades",
+  "set_id": {
+    "set": "ROF",
+    "number": "87"
+  },
+  "rarity": "common",
+  "id": "87_ROF",
+  "internal_name": "panic_underworld imp"
+}

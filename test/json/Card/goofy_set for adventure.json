@@ -1,0 +1,27 @@
+{
+  "name": "Goofy",
+  "subtitle": "Set for Adventure",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "FAMILY VACATION Once during your turn, whenever this character moves to a location, you may move one of your other characters to that location for free. If you do, draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "FAB",
+    "number": "74"
+  },
+  "rarity": "rare",
+  "id": "74_FAB",
+  "internal_name": "goofy_set for adventure"
+}

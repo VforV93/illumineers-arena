@@ -1,0 +1,28 @@
+{
+  "name": "Simba",
+  "subtitle": "Rightful King",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "King"
+  ],
+  "rules_text": "TRIUMPHANT STANCE During your turn, whenever this character banishes another character in a challenge, chosen opposing character can't challenge during their next turn.",
+  "flavor_text": "With dangers multiplying all around, the pride needs its guardian.",
+  "set_id": {
+    "set": "INK",
+    "number": "193"
+  },
+  "rarity": "uncommon",
+  "id": "193_INK",
+  "internal_name": "simba_rightful king"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Tuk Tuk",
+  "subtitle": "Curious Partner",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Some say he's easily distracted. They're not wrong... —Raya",
+  "set_id": {
+    "set": "URS",
+    "number": "161"
+  },
+  "rarity": "common",
+  "id": "161_URS",
+  "internal_name": "tuk tuk_curious partner"
+}

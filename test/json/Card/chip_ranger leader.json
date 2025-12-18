@@ -1,0 +1,27 @@
+{
+  "name": "Chip",
+  "subtitle": "Ranger Leader",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "THE VALUE OF FRIENDSHIP While you have a character named Dale in play, this character gains Support. (Whenever they quest, you may add their to another chosen character's this turn.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "12"
+  },
+  "rarity": "uncommon",
+  "id": "12_AZS",
+  "internal_name": "chip_ranger leader"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Dolores Madrigal",
+  "subtitle": "Within Earshot",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "I HEAR YOU Whenever one of your characters sings a song, chosen opponent reveals their hand.",
+  "flavor_text": "She heard Mariano's heart skip a beat. Was it because of the puzzle, or was he looking at her?",
+  "set_id": {
+    "set": "ARI",
+    "number": "78"
+  },
+  "rarity": "common",
+  "id": "78_ARI",
+  "internal_name": "dolores madrigal_within earshot"
+}

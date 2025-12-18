@@ -1,0 +1,24 @@
+{
+  "name": "Winter Camp",
+  "subtitle": "Medical Tent",
+  "type": "location",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "willpower": 8,
+  "quest_value": 1,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "HELP THE WOUNDED Whenever a character quests while here, remove up to 2 damage from them. If they're a Hero character, remove up to 4 damage instead.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "170"
+  },
+  "rarity": "common",
+  "id": "170_URS",
+  "internal_name": "winter camp_medical tent"
+}

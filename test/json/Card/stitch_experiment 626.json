@@ -1,0 +1,28 @@
+{
+  "name": "Stitch",
+  "subtitle": "Experiment 626",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Alien"
+  ],
+  "rules_text": "SO NAUGHTY When you play this character, each opponent puts the top card of their deck into their inkwell facedown and exerted. STEALTH MODE At the start of your turn, if this card is in your discard, you may choose and discard a card with to play this character for free and he enters play exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "166"
+  },
+  "rarity": "legendary",
+  "id": "166_JAF",
+  "internal_name": "stitch_experiment 626"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Launch",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Banish chosen item of yours to deal 5 damage to chosen character.",
+  "flavor_text": "Ready... aim... coconut?",
+  "set_id": {
+    "set": "ROF",
+    "number": "164"
+  },
+  "rarity": "uncommon",
+  "id": "164_ROF",
+  "internal_name": "launch"
+}

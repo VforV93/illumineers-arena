@@ -1,0 +1,26 @@
+{
+  "name": "Cheshire Cat",
+  "subtitle": "Always Grinning",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "",
+  "flavor_text": "Alice felt quite confused. But I don't see much ink here at all. How can the flood still be changing the Inklands?%Things are always changing, you know, said the cat. It would be quite a change if they didn't.",
+  "set_id": {
+    "set": "ROF",
+    "number": "74"
+  },
+  "rarity": "uncommon",
+  "id": "74_ROF",
+  "internal_name": "cheshire cat_always grinning"
+}

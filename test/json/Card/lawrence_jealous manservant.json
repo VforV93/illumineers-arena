@@ -1,0 +1,27 @@
+{
+  "name": "Lawrence",
+  "subtitle": "Jealous Manservant",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 0,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "PAYBACK While this character has no damage, he gets +4.",
+  "flavor_text": "In this new world, the crown could finally be his.",
+  "set_id": {
+    "set": "ROF",
+    "number": "186"
+  },
+  "rarity": "uncommon",
+  "id": "186_ROF",
+  "internal_name": "lawrence_jealous manservant"
+}

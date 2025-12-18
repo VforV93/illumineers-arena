@@ -1,0 +1,27 @@
+{
+  "name": "Noi",
+  "subtitle": "Acrobatic Baby",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "FANCY FOOTWORK Whenever you play an action, this character takes no damage from challenges this turn.",
+  "flavor_text": "Fortune favors the bold—no matter how small.",
+  "set_id": {
+    "set": "URS",
+    "number": "119"
+  },
+  "rarity": "super",
+  "id": "119_URS",
+  "internal_name": "noi_acrobatic baby"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Repair",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Remove up to 3 damage from one of your locations or characters.",
+  "flavor_text": "I'm thinkin' about opening a shop here. What do you think?",
+  "set_id": {
+    "set": "INK",
+    "number": "162"
+  },
+  "rarity": "common",
+  "id": "162_INK",
+  "internal_name": "repair"
+}

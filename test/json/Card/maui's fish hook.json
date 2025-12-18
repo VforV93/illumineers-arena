@@ -1,0 +1,21 @@
+{
+  "name": "Maui's Fish Hook",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "IT'S MAUI TIME! If you have a character named Maui in play, you may use this item's Shapeshift ability for free. SHAPESHIFT , 2 — Choose one: • Chosen character gains Evasive until the start of your next turn. (Only characters with Evasive can challenge them.) • Chosen character gets +3 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "INK",
+    "number": "132"
+  },
+  "rarity": "rare",
+  "id": "132_INK",
+  "internal_name": "maui's fish hook"
+}

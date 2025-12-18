@@ -1,0 +1,27 @@
+{
+  "name": "Perdita",
+  "subtitle": "On the Lookout",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "KEEPING WATCH While you have a Puppy character in play, this character gets +1.",
+  "flavor_text": "Where did the forest go? Stay close, my darlings. Something's amiss here. —Perdita",
+  "set_id": {
+    "set": "JAF",
+    "number": "14"
+  },
+  "rarity": "common",
+  "id": "14_JAF",
+  "internal_name": "perdita_on the lookout"
+}

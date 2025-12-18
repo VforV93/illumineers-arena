@@ -1,0 +1,28 @@
+{
+  "name": "Jasmine",
+  "subtitle": "Royal Seafarer",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "BY ORDER OF THE PRINCESS When you play this character, choose one: • Exert chosen damaged character. • Chosen opposing character gains Reckless during their next turn. (They can't quest and must challenge if able.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "70"
+  },
+  "rarity": "rare",
+  "id": "70_AZS",
+  "internal_name": "jasmine_royal seafarer"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Clawhauser",
+  "subtitle": "Front Desk Officer",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Bodyguard",
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Detective"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) Singer 4 (This character counts as cost 4 to sing songs.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "35"
+  },
+  "rarity": "rare",
+  "id": "35_JAF",
+  "internal_name": "clawhauser_front desk officer"
+}

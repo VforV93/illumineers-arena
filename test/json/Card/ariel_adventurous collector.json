@@ -1,0 +1,30 @@
+{
+  "name": "Ariel",
+  "subtitle": "Adventurous Collector",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) INSPIRING VOICE Whenever you play a song, chosen character of yours gains Evasive until the start of your next turn.",
+  "flavor_text": "Shipwrecks are great places to find lore—and hide from sharks!",
+  "set_id": {
+    "set": "INK",
+    "number": "103"
+  },
+  "rarity": "super",
+  "id": "103_INK",
+  "internal_name": "ariel_adventurous collector"
+}

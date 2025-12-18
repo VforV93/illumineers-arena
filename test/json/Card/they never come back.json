@@ -1,0 +1,21 @@
+{
+  "name": "They Never Come Back",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Up to 2 chosen characters can't ready at the start of their next turn. Draw a card.",
+  "flavor_text": "You boys have had your fun. Now, pay for it. —The Coachman",
+  "set_id": {
+    "set": "JAF",
+    "number": "78"
+  },
+  "rarity": "uncommon",
+  "id": "78_JAF",
+  "internal_name": "they never come back"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Félix Madrigal",
+  "subtitle": "Fun-Loving Family Man",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "",
+  "flavor_text": "Who needs a gift when you're having this much fun?",
+  "set_id": {
+    "set": "URS",
+    "number": "9"
+  },
+  "rarity": "uncommon",
+  "id": "9_URS",
+  "internal_name": "félix madrigal_fun-loving family man"
+}

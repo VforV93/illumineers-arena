@@ -1,0 +1,30 @@
+{
+  "name": "Judy Hopps",
+  "subtitle": "Lead Detective",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 6,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Judy Hopps.) LATERAL THINKING During your turn, your Detective characters gain Alert and Resist +2. (They can challenge as if they had Evasive. Damage dealt to them is reduced by 2.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "150"
+  },
+  "rarity": "rare",
+  "id": "150_WHI",
+  "internal_name": "judy hopps_lead detective"
+}

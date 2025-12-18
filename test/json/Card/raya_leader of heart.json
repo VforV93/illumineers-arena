@@ -1,0 +1,30 @@
+{
+  "name": "Raya",
+  "subtitle": "Leader of Heart",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Raya.) CHAMPION OF KUMANDRA Whenever this character challenges a damaged character, she takes no damage from the challenge.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "123"
+  },
+  "rarity": "super",
+  "id": "123_ROF",
+  "internal_name": "raya_leader of heart"
+}

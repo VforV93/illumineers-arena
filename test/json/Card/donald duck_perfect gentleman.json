@@ -1,0 +1,29 @@
+{
+  "name": "Donald Duck",
+  "subtitle": "Perfect Gentleman",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Donald Duck.) ALLOW ME At the start of your turn, each player may draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "77"
+  },
+  "rarity": "uncommon",
+  "id": "77_ROF",
+  "internal_name": "donald duck_perfect gentleman"
+}

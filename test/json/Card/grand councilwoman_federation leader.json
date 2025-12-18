@@ -1,0 +1,27 @@
+{
+  "name": "Grand Councilwoman",
+  "subtitle": "Federation Leader",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Alien"
+  ],
+  "rules_text": "FIND IT! Whenever this character quests, your other Alien characters get +1 this turn.",
+  "flavor_text": "I want an expert on this planet in here now!",
+  "set_id": {
+    "set": "AZS",
+    "number": "17"
+  },
+  "rarity": "uncommon",
+  "id": "17_AZS",
+  "internal_name": "grand councilwoman_federation leader"
+}

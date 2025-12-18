@@ -1,0 +1,27 @@
+{
+  "name": "Pua",
+  "subtitle": "Potbellied Buddy",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "ALWAYS THERE When this character is banished, you may shuffle this card into your deck.",
+  "flavor_text": "Always ready to lend a hand... er, snout.",
+  "set_id": {
+    "set": "INK",
+    "number": "53"
+  },
+  "rarity": "common",
+  "id": "53_INK",
+  "internal_name": "pua_potbellied buddy"
+}

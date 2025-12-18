@@ -1,0 +1,27 @@
+{
+  "name": "Black Heron",
+  "subtitle": "Real Bad Egg",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "",
+  "flavor_text": "You may have bested me before, McDuck, but not this time!",
+  "set_id": {
+    "set": "WHI",
+    "number": "182"
+  },
+  "rarity": "uncommon",
+  "id": "182_WHI",
+  "internal_name": "black heron_real bad egg"
+}

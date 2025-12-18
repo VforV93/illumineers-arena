@@ -1,0 +1,27 @@
+{
+  "name": "Flintheart Glomgold",
+  "subtitle": "Scheming Billionaire",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "TRY ME While you have a character or location in play with a card under them, this character gains Ward. (Opponents can't choose them except to challenge.)",
+  "flavor_text": "Long live Glomgold! Glomgold! Glomgold!",
+  "set_id": {
+    "set": "WHI",
+    "number": "76"
+  },
+  "rarity": "uncommon",
+  "id": "76_WHI",
+  "internal_name": "flintheart glomgold_scheming billionaire"
+}

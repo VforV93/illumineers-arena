@@ -1,0 +1,21 @@
+{
+  "name": "On Your Feet! Now!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Ready all your characters and deal 1 damage to each of them. They can't quest for the rest of this turn.",
+  "flavor_text": "Catch them! Before they get away!",
+  "set_id": {
+    "set": "INK",
+    "number": "130"
+  },
+  "rarity": "rare",
+  "id": "130_INK",
+  "internal_name": "on your feet! now!"
+}

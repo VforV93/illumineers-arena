@@ -1,0 +1,27 @@
+{
+  "name": "Arianna",
+  "subtitle": "Queen of Corona",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Queen"
+  ],
+  "rules_text": "",
+  "flavor_text": "In dark times, a crown is a weighty honor we must bear with grace and courage.",
+  "set_id": {
+    "set": "JAF",
+    "number": "191"
+  },
+  "rarity": "common",
+  "id": "191_JAF",
+  "internal_name": "arianna_queen of corona"
+}

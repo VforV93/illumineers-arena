@@ -1,0 +1,28 @@
+{
+  "name": "Beast",
+  "subtitle": "Forbidding Recluse",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "YOU'RE NOT WELCOME HERE When you play this character, you may deal 1 damage to chosen character.",
+  "flavor_text": "Woe to the one who draws his gaze.",
+  "set_id": {
+    "set": "ROF",
+    "number": "171"
+  },
+  "rarity": "common",
+  "id": "171_ROF",
+  "internal_name": "beast_forbidding recluse"
+}

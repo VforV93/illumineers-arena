@@ -1,0 +1,21 @@
+{
+  "name": "Show Me More!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Each player draws 3 cards.",
+  "flavor_text": "Weave of time, attend to me— Reveal the moments soon to be!",
+  "set_id": {
+    "set": "ARI",
+    "number": "82"
+  },
+  "rarity": "super",
+  "id": "82_ARI",
+  "internal_name": "show me more!"
+}

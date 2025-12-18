@@ -1,0 +1,31 @@
+{
+  "name": "Flynn Rider",
+  "subtitle": "His Own Biggest Fan",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 4,
+  "keywords": [
+    "Shift",
+    "Evasive"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Shift 2 (You may pay 2 to play this on top of one of your characters named Flynn Rider.) Evasive (Only characters with Evasive can challenge this character.) ONE LAST, BIG SCORE This character gets -1 for each card in your opponents' hands.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "82"
+  },
+  "rarity": "rare",
+  "id": "82_ROF",
+  "internal_name": "flynn rider_his own biggest fan"
+}

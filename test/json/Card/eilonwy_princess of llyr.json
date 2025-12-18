@@ -1,0 +1,30 @@
+{
+  "name": "Eilonwy",
+  "subtitle": "Princess of Llyr",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Princess"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "If you want to come with me, you may.",
+  "set_id": {
+    "set": "WHI",
+    "number": "7"
+  },
+  "rarity": "common",
+  "id": "7_WHI",
+  "internal_name": "eilonwy_princess of llyr"
+}

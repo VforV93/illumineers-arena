@@ -1,0 +1,30 @@
+{
+  "name": "Baloo",
+  "subtitle": "Friend and Guardian",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 8,
+  "quest_value": 2,
+  "keywords": [
+    "Bodyguard",
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "1"
+  },
+  "rarity": "rare",
+  "id": "1_WHI",
+  "internal_name": "baloo_friend and guardian"
+}

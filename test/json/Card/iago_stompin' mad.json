@@ -1,0 +1,29 @@
+{
+  "name": "Iago",
+  "subtitle": "Stompin' Mad",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 0,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Challenger +5 (While challenging, this character gets +5.)",
+  "flavor_text": "That does it—now I'm really ticked off!",
+  "set_id": {
+    "set": "WHI",
+    "number": "43"
+  },
+  "rarity": "uncommon",
+  "id": "43_WHI",
+  "internal_name": "iago_stompin' mad"
+}

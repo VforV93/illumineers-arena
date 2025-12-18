@@ -1,0 +1,23 @@
+{
+  "name": "The Bare Necessities",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 2 or more can to play this song for free.) Chosen opponent reveals their hand and discards a non-character card of your choice.",
+  "flavor_text": "Forget about your worries and your strife....",
+  "set_id": {
+    "set": "INK",
+    "number": "28"
+  },
+  "rarity": "rare",
+  "id": "28_INK",
+  "internal_name": "the bare necessities"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Jasmine",
+  "subtitle": "Resourceful Infiltrator",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "JUST WHAT YOU NEED When you play this character, you may give another chosen character Resist +1 until the start of your next turn. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "162"
+  },
+  "rarity": "common",
+  "id": "162_JAF",
+  "internal_name": "jasmine_resourceful infiltrator"
+}

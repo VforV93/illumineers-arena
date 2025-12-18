@@ -1,0 +1,29 @@
+{
+  "name": "Jiminy Cricket",
+  "subtitle": "Pinocchio's Conscience",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Mentor"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) THAT STILL, SMALL VOICE When you play this character, if you have a character named Pinocchio in play, you may draw a card.",
+  "flavor_text": "Say, that's pretty swell.",
+  "set_id": {
+    "set": "ROF",
+    "number": "44"
+  },
+  "rarity": "common",
+  "id": "44_ROF",
+  "internal_name": "jiminy cricket_pinocchio's conscience"
+}

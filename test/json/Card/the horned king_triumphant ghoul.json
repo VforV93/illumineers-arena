@@ -1,0 +1,29 @@
+{
+  "name": "The Horned King",
+  "subtitle": "Triumphant Ghoul",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "King",
+    "Sorcerer"
+  ],
+  "rules_text": "GRAND MACHINATIONS During your turn, if 1 or more cards have left a player's discard this turn, this character gets +2.",
+  "flavor_text": "Only moments away from victory.",
+  "set_id": {
+    "set": "WHI",
+    "number": "49"
+  },
+  "rarity": "rare",
+  "id": "49_WHI",
+  "internal_name": "the horned king_triumphant ghoul"
+}

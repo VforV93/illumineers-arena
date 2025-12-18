@@ -1,0 +1,28 @@
+{
+  "name": "Tinker Bell",
+  "subtitle": "Fancy Footwork",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Fairy"
+  ],
+  "rules_text": "",
+  "flavor_text": "Okay, now we know pixie dust doesn't affect the torn lorebook pages. Thanks, Tink. —Venturo, an Illumineer",
+  "set_id": {
+    "set": "WHI",
+    "number": "106"
+  },
+  "rarity": "common",
+  "id": "106_WHI",
+  "internal_name": "tinker bell_fancy footwork"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Lena Sabrewing",
+  "subtitle": "Pure Energy",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst",
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Sorcerer"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) SUPERNATURAL VENGEANCE — Deal 1 damage to chosen character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "49"
+  },
+  "rarity": "uncommon",
+  "id": "49_JAF",
+  "internal_name": "lena sabrewing_pure energy"
+}

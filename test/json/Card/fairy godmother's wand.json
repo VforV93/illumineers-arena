@@ -1,0 +1,21 @@
+{
+  "name": "Fairy Godmother's Wand",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "ONLY TILL MIDNIGHT During your turn, whenever you put a card into your inkwell, chosen Princess character of yours gains Ward until the start of your next turn. (Opponents can't choose them except to challenge.)",
+  "flavor_text": "Sometimes a glimpse is all you need.",
+  "set_id": {
+    "set": "WHI",
+    "number": "168"
+  },
+  "rarity": "super",
+  "id": "168_WHI",
+  "internal_name": "fairy godmother's wand"
+}

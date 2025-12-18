@@ -1,0 +1,27 @@
+{
+  "name": "Dawson",
+  "subtitle": "Basil's Assistant",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "By Jove, he must be around here somewhere. Basil! Basil! Shout if—aaahhh!",
+  "set_id": {
+    "set": "AZS",
+    "number": "77"
+  },
+  "rarity": "common",
+  "id": "77_AZS",
+  "internal_name": "dawson_basil's assistant"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Archimedes",
+  "subtitle": "Resourceful Owl",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "YOU DON'T NEED THAT When you play this character, you may banish chosen item. NOW, THAT'S NOT BAD During your turn, whenever an item is banished, you may draw a card, then choose and discard a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "113"
+  },
+  "rarity": "rare",
+  "id": "113_JAF",
+  "internal_name": "archimedes_resourceful owl"
+}

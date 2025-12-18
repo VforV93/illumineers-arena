@@ -1,0 +1,31 @@
+{
+  "name": "Lady Kluck",
+  "subtitle": "Protective Confidant",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire",
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 7,
+  "quest_value": 1,
+  "keywords": [
+    "Bodyguard",
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) Ward (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "172"
+  },
+  "rarity": "uncommon",
+  "id": "172_ARI",
+  "internal_name": "lady kluck_protective confidant"
+}

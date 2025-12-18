@@ -1,0 +1,27 @@
+{
+  "name": "Gazelle",
+  "subtitle": "Angel with Horns",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "YOU CAN REALLY MOVE When you play this character, chosen character gains Evasive until the start of your next turn. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "88"
+  },
+  "rarity": "common",
+  "id": "88_AZS",
+  "internal_name": "gazelle_angel with horns"
+}

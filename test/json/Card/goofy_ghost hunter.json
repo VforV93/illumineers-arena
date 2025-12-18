@@ -1,0 +1,28 @@
+{
+  "name": "Goofy",
+  "subtitle": "Ghost Hunter",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "PERFECT TRAP When you play this character, chosen opposing character gets -1 until the start of your next turn.",
+  "flavor_text": "If you wanna beat a ghost, you gotta think like a ghost.",
+  "set_id": {
+    "set": "WHI",
+    "number": "21"
+  },
+  "rarity": "common",
+  "id": "21_WHI",
+  "internal_name": "goofy_ghost hunter"
+}

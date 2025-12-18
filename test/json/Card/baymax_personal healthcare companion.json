@@ -1,0 +1,28 @@
+{
+  "name": "Baymax",
+  "subtitle": "Personal Healthcare Companion",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 0,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Robot"
+  ],
+  "rules_text": "FULLY CHARGED If you have an Inventor character in play, you pay 1 less to play this character. YOU SAID 'OW' 2 — Remove up to 1 damage from another chosen character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "156"
+  },
+  "rarity": "rare",
+  "id": "156_AZS",
+  "internal_name": "baymax_personal healthcare companion"
+}

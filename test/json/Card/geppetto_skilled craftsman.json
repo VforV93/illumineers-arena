@@ -1,0 +1,28 @@
+{
+  "name": "Geppetto",
+  "subtitle": "Skilled Craftsman",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Inventor"
+  ],
+  "rules_text": "SEEKING INSPIRATION Whenever this character quests, you may choose and discard any number of item cards to gain 1 lore for each item card discarded this way.",
+  "flavor_text": "Everything he carves is a work of art.",
+  "set_id": {
+    "set": "JAF",
+    "number": "174"
+  },
+  "rarity": "rare",
+  "id": "174_JAF",
+  "internal_name": "geppetto_skilled craftsman"
+}

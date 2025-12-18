@@ -1,0 +1,21 @@
+{
+  "name": "Sudden Scare",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Put chosen opposing character into their player's inkwell facedown. That player puts the top card of their deck into their inkwell facedown.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "164"
+  },
+  "rarity": "uncommon",
+  "id": "164_WHI",
+  "internal_name": "sudden scare"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Gwythaint",
+  "subtitle": "Savage Hunter",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Dragon"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) SWOOPING STRIKE Whenever this character quests, each opponent chooses and exerts one of their ready characters.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "37"
+  },
+  "rarity": "uncommon",
+  "id": "37_WHI",
+  "internal_name": "gwythaint_savage hunter"
+}

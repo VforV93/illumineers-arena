@@ -1,0 +1,29 @@
+{
+  "name": "Cri-Kee",
+  "subtitle": "Good Luck Charm",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Alert"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Alert (This character can challenge as if they had Evasive.)",
+  "flavor_text": "Small glimmers may feel safe in the jungle around the Mysterious Ruins, where they can easily go unnoticed. —Hana's Herborium",
+  "set_id": {
+    "set": "WHI",
+    "number": "142"
+  },
+  "rarity": "common",
+  "id": "142_WHI",
+  "internal_name": "cri-kee_good luck charm"
+}

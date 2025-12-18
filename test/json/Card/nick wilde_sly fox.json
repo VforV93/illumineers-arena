@@ -1,0 +1,29 @@
+{
+  "name": "Nick Wilde",
+  "subtitle": "Sly Fox",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally"
+  ],
+  "rules_text": "Shift 1 (You may pay 1 to play this on top of one of your characters named Nick Wilde.) YOU CAN'T TOUCH ME While you have an item in play, this character can't be challenged.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "150"
+  },
+  "rarity": "uncommon",
+  "id": "150_AZS",
+  "internal_name": "nick wilde_sly fox"
+}

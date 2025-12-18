@@ -1,0 +1,27 @@
+{
+  "name": "Fred",
+  "subtitle": "Major Science Enthusiast",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "SPITTING FIRE! When you play this character, you may banish chosen item.",
+  "flavor_text": "Don't be alarmed. It is just a suit. This is not my real face and body.",
+  "set_id": {
+    "set": "JAF",
+    "number": "92"
+  },
+  "rarity": "common",
+  "id": "92_JAF",
+  "internal_name": "fred_major science enthusiast"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Kristoff",
+  "subtitle": "Mining the Ruins",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Boost"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Whisper"
+  ],
+  "rules_text": "Boost 1 (Once during your turn, you may pay 1 to put the top card of your deck facedown under this character.) WORTH MINING Whenever this character quests, if there's a card under him, put the top card of your deck into your inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "159"
+  },
+  "rarity": "rare",
+  "id": "159_WHI",
+  "internal_name": "kristoff_mining the ruins"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "The Horned King",
+  "subtitle": "Heartless Devil",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "King",
+    "Sorcerer"
+  ],
+  "rules_text": "",
+  "flavor_text": "Untried courage is no match for his evil. %—Dallben",
+  "set_id": {
+    "set": "WHI",
+    "number": "38"
+  },
+  "rarity": "common",
+  "id": "38_WHI",
+  "internal_name": "the horned king_heartless devil"
+}

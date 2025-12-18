@@ -1,0 +1,28 @@
+{
+  "name": "Baymax",
+  "subtitle": "Low Battery",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Robot"
+  ],
+  "rules_text": "SHHHHH This character enters play exerted.",
+  "flavor_text": "Processing data from Archazia's thought scrolls is taking a great deal of power. Extreme battery saver protocol engaged.",
+  "set_id": {
+    "set": "ARI",
+    "number": "87"
+  },
+  "rarity": "common",
+  "id": "87_ARI",
+  "internal_name": "baymax_low battery"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "The Sword of Hercules",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "MIGHTY HIT When you play this item, banish chosen opposing Deity character. HAND-TO-HAND During your turn, whenever one of your characters banishes another character in a challenge, gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "200"
+  },
+  "rarity": "rare",
+  "id": "200_WHI",
+  "internal_name": "the sword of hercules"
+}

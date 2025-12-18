@@ -1,0 +1,29 @@
+{
+  "name": "Cinderella",
+  "subtitle": "Knight in Training",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess",
+    "Knight"
+  ],
+  "rules_text": "HAVE COURAGE When you play this character, you may draw a card, then choose and discard a card.",
+  "flavor_text": "She's always had the heart of a champion—now she'll have the skills, too.",
+  "set_id": {
+    "set": "ROF",
+    "number": "176"
+  },
+  "rarity": "common",
+  "id": "176_ROF",
+  "internal_name": "cinderella_knight in training"
+}

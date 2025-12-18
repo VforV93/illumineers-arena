@@ -1,0 +1,28 @@
+{
+  "name": "Magica De Spell",
+  "subtitle": "Shadowy and Sinister",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "DARK INCANTATION When you play this character, you may shuffle a card from chosen player's discard into their deck.",
+  "flavor_text": "My power is still not enough. I need something more. Something... shadowy.",
+  "set_id": {
+    "set": "WHI",
+    "number": "41"
+  },
+  "rarity": "common",
+  "id": "41_WHI",
+  "internal_name": "magica de spell_shadowy and sinister"
+}

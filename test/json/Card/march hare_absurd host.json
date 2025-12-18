@@ -1,0 +1,28 @@
+{
+  "name": "March Hare",
+  "subtitle": "Absurd Host",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.)",
+  "flavor_text": "Clear the table? Don't mind if I do!",
+  "set_id": {
+    "set": "AZS",
+    "number": "50"
+  },
+  "rarity": "uncommon",
+  "id": "50_AZS",
+  "internal_name": "march hare_absurd host"
+}

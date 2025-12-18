@@ -1,0 +1,24 @@
+{
+  "name": "The Family Madrigal",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 5 or more can to sing this song for free.) Look at the top 5 cards of your deck. You may reveal up to 1 Madrigal character card and up to 1 song card and put them into your hand. Put the rest on the top of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "40"
+  },
+  "rarity": "rare",
+  "id": "40_ARI",
+  "internal_name": "the family madrigal"
+}

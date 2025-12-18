@@ -1,0 +1,27 @@
+{
+  "name": "Milo Thatch",
+  "subtitle": "Undaunted Scholar",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "I'M YOUR GUY Whenever you play an action, you may give chosen character +2 this turn.",
+  "flavor_text": "Okay, we rotated the globe to move the mural into position. We have the coordinates. Let's go!",
+  "set_id": {
+    "set": "ARI",
+    "number": "145"
+  },
+  "rarity": "rare",
+  "id": "145_ARI",
+  "internal_name": "milo thatch_undaunted scholar"
+}

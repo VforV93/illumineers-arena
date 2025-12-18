@@ -1,0 +1,28 @@
+{
+  "name": "King Hubert",
+  "subtitle": "Phillip's Father",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "King"
+  ],
+  "rules_text": "",
+  "flavor_text": "I told you we'd find an island eventually! Excellent navigating. Yes, yes, I'm quite proud. Now, a toast to our success!",
+  "set_id": {
+    "set": "AZS",
+    "number": "179"
+  },
+  "rarity": "common",
+  "id": "179_AZS",
+  "internal_name": "king hubert_phillip's father"
+}

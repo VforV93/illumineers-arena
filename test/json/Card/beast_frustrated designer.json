@@ -1,0 +1,30 @@
+{
+  "name": "Beast",
+  "subtitle": "Frustrated Designer",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby",
+    "sapphire"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Prince",
+    "Inventor"
+  ],
+  "rules_text": "I'VE HAD IT! , 2 , Banish 2 of your items — Deal 5 damage to chosen character.",
+  "flavor_text": "No, no, no! This is NOT THE WAY I SEE IT IN MY HEAD!",
+  "set_id": {
+    "set": "ARI",
+    "number": "136"
+  },
+  "rarity": "rare",
+  "id": "136_ARI",
+  "internal_name": "beast_frustrated designer"
+}

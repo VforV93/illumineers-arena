@@ -1,0 +1,30 @@
+{
+  "name": "Rhino",
+  "subtitle": "Power Hamster",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally"
+  ],
+  "rules_text": "Shift 2 (You may pay 2 to play this on top of one of your characters named Rhino.) EPIC BALL OF AWESOME While this character has no damage, he gains Resist +2. (Damage dealt to them is reduced by 2.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "30"
+  },
+  "rarity": "super",
+  "id": "30_JAF",
+  "internal_name": "rhino_power hamster"
+}

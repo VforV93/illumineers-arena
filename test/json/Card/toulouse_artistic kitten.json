@@ -1,0 +1,27 @@
+{
+  "name": "Toulouse",
+  "subtitle": "Artistic Kitten",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "He squeezed more paint from the tube and wiggled in delight. Archazia was fun, even if she was a giant owl. She had so many new colors to paint with!",
+  "set_id": {
+    "set": "ARI",
+    "number": "165"
+  },
+  "rarity": "common",
+  "id": "165_ARI",
+  "internal_name": "toulouse_artistic kitten"
+}

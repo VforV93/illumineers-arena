@@ -1,0 +1,30 @@
+{
+  "name": "Peter Pan",
+  "subtitle": "Pirate's Bane",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Evasive"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Peter Pan.) Evasive (Only characters with Evasive can challenge this character.) YOU'RE NEXT! Whenever he challenges a Pirate character, this character takes no damage from the challenge.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "INK",
+    "number": "120"
+  },
+  "rarity": "rare",
+  "id": "120_INK",
+  "internal_name": "peter pan_pirate's bane"
+}

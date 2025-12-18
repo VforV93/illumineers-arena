@@ -1,0 +1,30 @@
+{
+  "name": "Kit Cloudkicker",
+  "subtitle": "Navigator",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 3,
+  "keywords": [
+    "Shift",
+    "Ward"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Kit Cloudkicker.) Ward (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "INK",
+    "number": "147"
+  },
+  "rarity": "uncommon",
+  "id": "147_INK",
+  "internal_name": "kit cloudkicker_navigator"
+}

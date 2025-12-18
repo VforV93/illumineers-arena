@@ -1,0 +1,27 @@
+{
+  "name": "Magic Carpet",
+  "subtitle": "Amazing Flier",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Carpet's always come through for us before! He won't let us down now. —Jasmine",
+  "set_id": {
+    "set": "AZS",
+    "number": "51"
+  },
+  "rarity": "uncommon",
+  "id": "51_AZS",
+  "internal_name": "magic carpet_amazing flier"
+}

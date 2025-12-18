@@ -1,0 +1,29 @@
+{
+  "name": "Jebidiah Farnsworth",
+  "subtitle": "Expedition Cook",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.) I GOT YOUR FOUR BASIC FOOD GROUPS When you play this character, chosen character gains Resist +1 until the start of your next turn. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "174"
+  },
+  "rarity": "uncommon",
+  "id": "174_ARI",
+  "internal_name": "jebidiah farnsworth_expedition cook"
+}

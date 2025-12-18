@@ -1,0 +1,28 @@
+{
+  "name": "Hercules",
+  "subtitle": "Hero in Training",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "",
+  "flavor_text": "No need to call IX-I-I!",
+  "set_id": {
+    "set": "ROF",
+    "number": "182"
+  },
+  "rarity": "common",
+  "id": "182_ROF",
+  "internal_name": "hercules_hero in training"
+}

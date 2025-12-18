@@ -1,0 +1,28 @@
+{
+  "name": "Benja",
+  "subtitle": "Guardian of the Dragon Gem",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "King"
+  ],
+  "rules_text": "WE HAVE A CHOICE When you play this character, you may banish chosen item.",
+  "flavor_text": "Don't mistake spirit for skill.",
+  "set_id": {
+    "set": "ROF",
+    "number": "174"
+  },
+  "rarity": "common",
+  "id": "174_ROF",
+  "internal_name": "benja_guardian of the dragon gem"
+}

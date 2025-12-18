@@ -1,0 +1,30 @@
+{
+  "name": "Mr. Arrow",
+  "subtitle": "Legacy's First Mate",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [
+    "Resist"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Alien"
+  ],
+  "rules_text": "Resist +1 (Damage dealt to this character is reduced by 1.)",
+  "flavor_text": "We're holding steady, Captain. Despite this wind. And these waves.",
+  "set_id": {
+    "set": "AZS",
+    "number": "182"
+  },
+  "rarity": "common",
+  "id": "182_AZS",
+  "internal_name": "mr. arrow_legacy's first mate"
+}

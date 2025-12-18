@@ -1,0 +1,21 @@
+{
+  "name": "Enigmatic Inkcaster",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "ITS OWN REWARD — If you've played 2 or more cards this turn, gain 1 lore.",
+  "flavor_text": "Whoever's room this was, I think we just found their inkcaster. —Shanzay, an Illumineer",
+  "set_id": {
+    "set": "WHI",
+    "number": "100"
+  },
+  "rarity": "rare",
+  "id": "100_WHI",
+  "internal_name": "enigmatic inkcaster"
+}

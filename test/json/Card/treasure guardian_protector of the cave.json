@@ -1,0 +1,26 @@
+{
+  "name": "Treasure Guardian",
+  "subtitle": "Protector of the Cave",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "WHO DISTURBS MY SLUMBER? This character can't challenge or quest unless it is at a location.",
+  "flavor_text": "Only one may enter here.",
+  "set_id": {
+    "set": "INK",
+    "number": "58"
+  },
+  "rarity": "rare",
+  "id": "58_INK",
+  "internal_name": "treasure guardian_protector of the cave"
+}

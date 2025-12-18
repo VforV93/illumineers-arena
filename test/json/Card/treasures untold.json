@@ -1,0 +1,23 @@
+{
+  "name": "Treasures Untold",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 6 or more can to sing this song for free.) Return up to 2 item cards from your discard into your hand.",
+  "flavor_text": "How many wonders can one cavern hold?",
+  "set_id": {
+    "set": "URS",
+    "number": "165"
+  },
+  "rarity": "rare",
+  "id": "165_URS",
+  "internal_name": "treasures untold"
+}

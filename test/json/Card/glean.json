@@ -1,0 +1,21 @@
+{
+  "name": "Glean",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Banish chosen item. Its player gains 2 lore.",
+  "flavor_text": "This could be just the thing I need to get my invention working.",
+  "set_id": {
+    "set": "URS",
+    "number": "163"
+  },
+  "rarity": "common",
+  "id": "163_URS",
+  "internal_name": "glean"
+}

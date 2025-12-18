@@ -1,0 +1,30 @@
+{
+  "name": "Ariel",
+  "subtitle": "Sonic Warrior",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 8,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Ariel.) AMPLIFIED VOICE Whenever you play a song, you may pay 2 to deal 3 damage to chosen character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "175"
+  },
+  "rarity": "super",
+  "id": "175_URS",
+  "internal_name": "ariel_sonic warrior"
+}

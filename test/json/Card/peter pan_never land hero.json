@@ -1,0 +1,29 @@
+{
+  "name": "Peter Pan",
+  "subtitle": "Never Land Hero",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.) OVER HERE, TINK While you have a character named Tinker Bell in play, this character gets +2.",
+  "flavor_text": "With Peter, plans often meant diving headlong into danger.",
+  "set_id": {
+    "set": "INK",
+    "number": "119"
+  },
+  "rarity": "common",
+  "id": "119_INK",
+  "internal_name": "peter pan_never land hero"
+}

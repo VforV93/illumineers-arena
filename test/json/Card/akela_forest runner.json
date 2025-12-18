@@ -1,0 +1,27 @@
+{
+  "name": "Akela",
+  "subtitle": "Forest Runner",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "AHEAD OF THE PACK 1 — This character gets +1 this turn.",
+  "flavor_text": "Follow me, if you can, Akela said, bounding into the Bitterwood. The hunt is on!",
+  "set_id": {
+    "set": "WHI",
+    "number": "90"
+  },
+  "rarity": "common",
+  "id": "90_WHI",
+  "internal_name": "akela_forest runner"
+}

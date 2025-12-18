@@ -1,0 +1,28 @@
+{
+  "name": "Moana",
+  "subtitle": "Adventurer of Land and Sea",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "",
+  "flavor_text": "Moana receives a call from the ancestors to sail to new skies and reconnect people across the entire ocean.",
+  "set_id": {
+    "set": "ARI",
+    "number": "156"
+  },
+  "rarity": "common",
+  "id": "156_ARI",
+  "internal_name": "moana_adventurer of land and sea"
+}

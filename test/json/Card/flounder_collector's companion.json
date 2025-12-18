@@ -1,0 +1,29 @@
+{
+  "name": "Flounder",
+  "subtitle": "Collector's Companion",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.) I'M NOT A GUPPY If you have a character named Ariel in play, you pay 1 less to play this character.",
+  "flavor_text": "Ariel, Ariel! You won't believe what I found!",
+  "set_id": {
+    "set": "URS",
+    "number": "144"
+  },
+  "rarity": "uncommon",
+  "id": "144_URS",
+  "internal_name": "flounder_collector's companion"
+}

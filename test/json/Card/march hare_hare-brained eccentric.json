@@ -1,0 +1,26 @@
+{
+  "name": "March Hare",
+  "subtitle": "Hare-Brained Eccentric",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "LIGHT THE CANDLES When you play this character, you may deal 2 damage to chosen damaged character.",
+  "flavor_text": "He really knows how to light up a room.",
+  "set_id": {
+    "set": "JAF",
+    "number": "91"
+  },
+  "rarity": "common",
+  "id": "91_JAF",
+  "internal_name": "march hare_hare-brained eccentric"
+}

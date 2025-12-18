@@ -1,0 +1,27 @@
+{
+  "name": "Flower",
+  "subtitle": "Shy Skunk",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "LOOKING FOR FRIENDS Whenever you play another character, look at the top card of your deck. Put it on either the top or the bottom of your deck.",
+  "flavor_text": "His sweet nature outmatches all the blooms in the meadow.",
+  "set_id": {
+    "set": "JAF",
+    "number": "76"
+  },
+  "rarity": "rare",
+  "id": "76_JAF",
+  "internal_name": "flower_shy skunk"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Prince Achmed",
+  "subtitle": "Rival Suitor",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Prince"
+  ],
+  "rules_text": "UNWELCOME PROPOSAL When you play this character, you may exert chosen Princess character.",
+  "flavor_text": "Talk about overdressed and self-absorbed! —Jasmine",
+  "set_id": {
+    "set": "JAF",
+    "number": "184"
+  },
+  "rarity": "common",
+  "id": "184_JAF",
+  "internal_name": "prince achmed_rival suitor"
+}

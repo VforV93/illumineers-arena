@@ -1,0 +1,21 @@
+{
+  "name": "Card Soldier's Spear",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "A SUITABLE WEAPON Your damaged characters get +1.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "134"
+  },
+  "rarity": "uncommon",
+  "id": "134_AZS",
+  "internal_name": "card soldier's spear"
+}

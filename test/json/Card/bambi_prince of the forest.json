@@ -1,0 +1,28 @@
+{
+  "name": "Bambi",
+  "subtitle": "Prince of the Forest",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "",
+  "flavor_text": "As he grew older, he began to understand his responsibilities to all the creatures of the woods.",
+  "set_id": {
+    "set": "JAF",
+    "number": "57"
+  },
+  "rarity": "common",
+  "id": "57_JAF",
+  "internal_name": "bambi_prince of the forest"
+}

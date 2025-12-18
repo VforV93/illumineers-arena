@@ -1,0 +1,27 @@
+{
+  "name": "Robin Hood",
+  "subtitle": "Beloved Outlaw",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "You call this an ambush? Tsk, tsk. It's barely a bushwhack.",
+  "set_id": {
+    "set": "INK",
+    "number": "189"
+  },
+  "rarity": "common",
+  "id": "189_INK",
+  "internal_name": "robin hood_beloved outlaw"
+}

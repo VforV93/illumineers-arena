@@ -1,0 +1,22 @@
+{
+  "name": "Candy Drift",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Draw a card. Chosen character of yours gets +5 this turn. At the end of your turn, banish them.",
+  "flavor_text": "This will overheat your engine like a sack of cinnamon candy, so you better win quick! —Vanellope von Schweetz",
+  "set_id": {
+    "set": "JAF",
+    "number": "39"
+  },
+  "rarity": "uncommon",
+  "id": "39_JAF",
+  "internal_name": "candy drift"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Belle",
+  "subtitle": "Untrained Mystic",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "HERE NOW, DON'T DO THAT When you play this character, move up to 1 damage counter from chosen character to chosen opposing character.",
+  "flavor_text": "No matter what she tried, Belle couldn't completely heal Beast's wound.",
+  "set_id": {
+    "set": "URS",
+    "number": "37"
+  },
+  "rarity": "common",
+  "id": "37_URS",
+  "internal_name": "belle_untrained mystic"
+}

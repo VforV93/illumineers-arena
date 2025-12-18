@@ -1,0 +1,27 @@
+{
+  "name": "Honest John",
+  "subtitle": "Not That Honest",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "EASY STREET Whenever you play a Floodborn character, each opponent loses 1 lore.",
+  "flavor_text": "A thing like that ought to be worth a fortune to someone!",
+  "set_id": {
+    "set": "ROF",
+    "number": "109"
+  },
+  "rarity": "rare",
+  "id": "109_ROF",
+  "internal_name": "honest john_not that honest"
+}

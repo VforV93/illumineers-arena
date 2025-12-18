@@ -1,0 +1,22 @@
+{
+  "name": "Maurice's Machine",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby",
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "BREAK DOWN When this item is banished, you may return an item card with cost 2 or less from your discard to your hand.",
+  "flavor_text": "I hope it does what I built it to do! —Maurice",
+  "set_id": {
+    "set": "ARI",
+    "number": "151"
+  },
+  "rarity": "uncommon",
+  "id": "151_ARI",
+  "internal_name": "maurice's machine"
+}

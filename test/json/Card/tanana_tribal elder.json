@@ -1,0 +1,27 @@
+{
+  "name": "Tanana",
+  "subtitle": "Tribal Elder",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "This is a place of wonder and learning. Pay attention to the Owl and see what she can teach you.",
+  "set_id": {
+    "set": "ARI",
+    "number": "46"
+  },
+  "rarity": "common",
+  "id": "46_ARI",
+  "internal_name": "tanana_tribal elder"
+}

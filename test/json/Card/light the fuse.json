@@ -1,0 +1,22 @@
+{
+  "name": "Light the Fuse",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby",
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Deal 1 damage to chosen character for each exerted character you have in play.",
+  "flavor_text": "A bold act can change the course of battle.",
+  "set_id": {
+    "set": "JAF",
+    "number": "149"
+  },
+  "rarity": "uncommon",
+  "id": "149_JAF",
+  "internal_name": "light the fuse"
+}

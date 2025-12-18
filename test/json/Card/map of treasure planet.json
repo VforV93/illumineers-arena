@@ -1,0 +1,21 @@
+{
+  "name": "Map of Treasure Planet",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "KEY TO THE PORTAL — You pay 1 less for the next location you play this turn. SHOW THE WAY You pay 1 less to move your characters to a location.",
+  "flavor_text": "Gentlemen, this must be kept under lock and key.%—Captain Amelia",
+  "set_id": {
+    "set": "INK",
+    "number": "201"
+  },
+  "rarity": "rare",
+  "id": "201_INK",
+  "internal_name": "map of treasure planet"
+}

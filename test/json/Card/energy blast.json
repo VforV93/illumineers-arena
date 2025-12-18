@@ -1,0 +1,21 @@
+{
+  "name": "Energy Blast",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 7,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Banish chosen character. Draw a card.",
+  "flavor_text": "Did you <really> think I would fight fair? —Jafar",
+  "set_id": {
+    "set": "AZS",
+    "number": "131"
+  },
+  "rarity": "rare",
+  "id": "131_AZS",
+  "internal_name": "energy blast"
+}

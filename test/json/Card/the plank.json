@@ -1,0 +1,21 @@
+{
+  "name": "The Plank",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "WALK! 2 , Banish this item — Choose one: • Banish chosen Hero character. • Ready chosen Villain character. They can't quest for the rest of this turn.",
+  "flavor_text": "It's a once-in-a-lifetime view.",
+  "set_id": {
+    "set": "URS",
+    "number": "133"
+  },
+  "rarity": "common",
+  "id": "133_URS",
+  "internal_name": "the plank"
+}

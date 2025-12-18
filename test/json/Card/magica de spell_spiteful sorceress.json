@@ -1,0 +1,28 @@
+{
+  "name": "Magica De Spell",
+  "subtitle": "Spiteful Sorceress",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "MYSTICAL MANIPULATION Whenever you put a card under one of your characters or locations, you may move 1 damage counter from chosen character to chosen opposing character.",
+  "flavor_text": "I am the stuff of nightmares lurking in the hidden recesses of your mind!",
+  "set_id": {
+    "set": "WHI",
+    "number": "52"
+  },
+  "rarity": "rare",
+  "id": "52_WHI",
+  "internal_name": "magica de spell_spiteful sorceress"
+}

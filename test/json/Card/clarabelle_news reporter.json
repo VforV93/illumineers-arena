@@ -1,0 +1,29 @@
+{
+  "name": "Clarabelle",
+  "subtitle": "News Reporter",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.) BREAKING STORY Your other characters with Support get +1.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "153"
+  },
+  "rarity": "rare",
+  "id": "153_ARI",
+  "internal_name": "clarabelle_news reporter"
+}

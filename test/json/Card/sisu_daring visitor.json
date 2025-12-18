@@ -1,0 +1,31 @@
+{
+  "name": "Sisu",
+  "subtitle": "Daring Visitor",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Deity",
+    "Dragon"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) BRING ON THE HEAT! When you play this character, banish chosen opposing character with 1 or less.",
+  "flavor_text": "Come on—what's the worst that can happen?",
+  "set_id": {
+    "set": "URS",
+    "number": "123"
+  },
+  "rarity": "uncommon",
+  "id": "123_URS",
+  "internal_name": "sisu_daring visitor"
+}

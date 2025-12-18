@@ -1,0 +1,27 @@
+{
+  "name": "Akela",
+  "subtitle": "Wolf Pack Elder",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "A wise leader does not shy away from difficult decisions when the safety of the pack is at stake.",
+  "set_id": {
+    "set": "ARI",
+    "number": "182"
+  },
+  "rarity": "common",
+  "id": "182_ARI",
+  "internal_name": "akela_wolf pack elder"
+}

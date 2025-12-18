@@ -1,0 +1,21 @@
+{
+  "name": "Galactic Communicator",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "RESOURCE ALLOCATION 1 , Banish this item — Return chosen character with 2 or less to their player's hand.",
+  "flavor_text": "The best way to keep in touch with those you're looking for.",
+  "set_id": {
+    "set": "AZS",
+    "number": "99"
+  },
+  "rarity": "common",
+  "id": "99_AZS",
+  "internal_name": "galactic communicator"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Nick Wilde",
+  "subtitle": "Determined Detective",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Detective"
+  ],
+  "rules_text": "",
+  "flavor_text": "Okay, Nick, it's time to use those superior sleuthing skills to find a way out of this. Wait, why am I talking to myself?",
+  "set_id": {
+    "set": "WHI",
+    "number": "178"
+  },
+  "rarity": "common",
+  "id": "178_WHI",
+  "internal_name": "nick wilde_determined detective"
+}

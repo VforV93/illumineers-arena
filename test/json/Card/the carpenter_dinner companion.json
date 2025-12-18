@@ -1,0 +1,26 @@
+{
+  "name": "The Carpenter",
+  "subtitle": "Dinner Companion",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "I'LL GET YOU! When this character is banished, you may exert chosen character.",
+  "flavor_text": "The Carpenter's stomach growled as he clenched his hammer tight . . .",
+  "set_id": {
+    "set": "AZS",
+    "number": "44"
+  },
+  "rarity": "common",
+  "id": "44_AZS",
+  "internal_name": "the carpenter_dinner companion"
+}

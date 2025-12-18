@@ -1,0 +1,21 @@
+{
+  "name": "Dodge!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen character gains Ward and Evasive until the start of your next turn. (Opponents can't choose them except to challenge. Only characters with Evasive can challenge them.)",
+  "flavor_text": "Missed me, you doggone bully!",
+  "set_id": {
+    "set": "URS",
+    "number": "93"
+  },
+  "rarity": "common",
+  "id": "93_URS",
+  "internal_name": "dodge!"
+}

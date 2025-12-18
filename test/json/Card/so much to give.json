@@ -1,0 +1,23 @@
+{
+  "name": "So Much to Give",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 2 or more can to sing this song for free.) Draw a card. Chosen character gains Bodyguard until the start of your next turn. (An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "38"
+  },
+  "rarity": "common",
+  "id": "38_ARI",
+  "internal_name": "so much to give"
+}

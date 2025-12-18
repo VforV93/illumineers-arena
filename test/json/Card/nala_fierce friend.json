@@ -1,0 +1,27 @@
+{
+  "name": "Nala",
+  "subtitle": "Fierce Friend",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Pinned ya again.",
+  "set_id": {
+    "set": "INK",
+    "number": "186"
+  },
+  "rarity": "uncommon",
+  "id": "186_INK",
+  "internal_name": "nala_fierce friend"
+}

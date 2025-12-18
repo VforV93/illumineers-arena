@@ -1,0 +1,28 @@
+{
+  "name": "Fairy Godmother",
+  "subtitle": "Pure Heart",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Fairy"
+  ],
+  "rules_text": "JUST LEAVE IT TO ME Whenever you play a character named Cinderella, you may exert chosen character.",
+  "flavor_text": "We'll have to hurry, because even miracles take a little time.",
+  "set_id": {
+    "set": "ROF",
+    "number": "42"
+  },
+  "rarity": "common",
+  "id": "42_ROF",
+  "internal_name": "fairy godmother_pure heart"
+}

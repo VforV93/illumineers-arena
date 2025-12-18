@@ -1,0 +1,31 @@
+{
+  "name": "Flynn Rider",
+  "subtitle": "Spectral Scoundrel",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Boost"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince",
+    "Whisper"
+  ],
+  "rules_text": "Boost 2 (Once during your turn, you may pay 2 to put the top card of your deck facedown under this character.) I'LL TAKE THAT While there's a card under this character, he gets +2 and +1.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "81"
+  },
+  "rarity": "uncommon",
+  "id": "81_WHI",
+  "internal_name": "flynn rider_spectral scoundrel"
+}

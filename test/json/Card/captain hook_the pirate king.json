@@ -1,0 +1,33 @@
+{
+  "name": "Captain Hook",
+  "subtitle": "The Pirate King",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald",
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain",
+    "King",
+    "Pirate",
+    "Captain"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Captain Hook.) GIVE 'EM ALL YOU GOT! Once during your turn, whenever an opposing character is damaged, your Pirate characters get +2 and gain Resist +2 this turn. (Damage dealt to them is reduced by 2.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "109"
+  },
+  "rarity": "rare",
+  "id": "109_JAF",
+  "internal_name": "captain hook_the pirate king"
+}

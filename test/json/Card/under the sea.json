@@ -1,0 +1,25 @@
+{
+  "name": "Under the Sea",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 8,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [
+    "Sing Together"
+  ],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "Sing Together 8 (Any number of your or your teammates' characters with total cost 8 or more may to sing this song for free.) Put all opposing characters with 2 or less on the bottom of their players' decks in any order.",
+  "flavor_text": "Such wonderful things surround you",
+  "set_id": {
+    "set": "URS",
+    "number": "95"
+  },
+  "rarity": "rare",
+  "id": "95_URS",
+  "internal_name": "under the sea"
+}

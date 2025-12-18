@@ -1,0 +1,29 @@
+{
+  "name": "Miss Bianca",
+  "subtitle": "Rescue Aid Society Agent",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Singer 4 (This character counts as cost 4 to sing songs.)",
+  "flavor_text": "Our society has never failed to answer a call for help. —Mr. Chairman",
+  "set_id": {
+    "set": "INK",
+    "number": "10"
+  },
+  "rarity": "common",
+  "id": "10_INK",
+  "internal_name": "miss bianca_rescue aid society agent"
+}

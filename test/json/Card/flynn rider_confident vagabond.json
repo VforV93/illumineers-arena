@@ -1,0 +1,28 @@
+{
+  "name": "Flynn Rider",
+  "subtitle": "Confident Vagabond",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "",
+  "flavor_text": "I love a good fan club, but they could at least <try> to get the nose right!",
+  "set_id": {
+    "set": "ROF",
+    "number": "81"
+  },
+  "rarity": "common",
+  "id": "81_ROF",
+  "internal_name": "flynn rider_confident vagabond"
+}

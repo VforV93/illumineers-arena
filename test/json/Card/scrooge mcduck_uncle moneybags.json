@@ -1,0 +1,27 @@
+{
+  "name": "Scrooge McDuck",
+  "subtitle": "Uncle Moneybags",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "TREASURE FINDER Whenever this character quests, you pay 1 less for the next item you play this turn.",
+  "flavor_text": "A strange new world is the perfect place to make a strange new fortune!",
+  "set_id": {
+    "set": "INK",
+    "number": "155"
+  },
+  "rarity": "uncommon",
+  "id": "155_INK",
+  "internal_name": "scrooge mcduck_uncle moneybags"
+}

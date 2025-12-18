@@ -1,0 +1,24 @@
+{
+  "name": "The Bitterwood",
+  "subtitle": "Underground Forest",
+  "type": "location",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "willpower": 7,
+  "quest_value": 1,
+  "move_cost": 2,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "GATHER RESOURCES Once during your turn, whenever you move a character with 5 or more here, you may draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "135"
+  },
+  "rarity": "rare",
+  "id": "135_WHI",
+  "internal_name": "the bitterwood_underground forest"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Ursula",
+  "subtitle": "Eric's Bride",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain",
+    "Princess",
+    "Sorcerer"
+  ],
+  "rules_text": "Shift: Discard a song card (You may discard a song card to play this on top of one of your characters named Ursula.) VANESSA'S DESIGN Whenever this character quests, chosen opponent reveals their hand and discards a non-character card of your choice.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "24"
+  },
+  "rarity": "rare",
+  "id": "24_URS",
+  "internal_name": "ursula_eric's bride"
+}

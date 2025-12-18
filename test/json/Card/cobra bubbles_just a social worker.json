@@ -1,0 +1,27 @@
+{
+  "name": "Cobra Bubbles",
+  "subtitle": "Just a Social Worker",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 5,
+  "willpower": 9,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Let me get this straight. Your ‘magic' spellbook got washed away in a flood of ‘magic' ink?",
+  "set_id": {
+    "set": "ROF",
+    "number": "4"
+  },
+  "rarity": "rare",
+  "id": "4_ROF",
+  "internal_name": "cobra bubbles_just a social worker"
+}

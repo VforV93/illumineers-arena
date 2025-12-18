@@ -1,0 +1,21 @@
+{
+  "name": "He Who Steals and Runs Away",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Banish chosen item. Draw a card.",
+  "flavor_text": "Lives to steal another day!",
+  "set_id": {
+    "set": "JAF",
+    "number": "114"
+  },
+  "rarity": "common",
+  "id": "114_JAF",
+  "internal_name": "he who steals and runs away"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Transport Pod",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "GIVE 'EM A SHOW At the start of your turn, you may move a character of yours to a location for free.",
+  "flavor_text": "We've reinvented the very concept of transportation. —Alistair Krei",
+  "set_id": {
+    "set": "AZS",
+    "number": "100"
+  },
+  "rarity": "uncommon",
+  "id": "100_AZS",
+  "internal_name": "transport pod"
+}

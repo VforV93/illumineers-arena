@@ -1,0 +1,27 @@
+{
+  "name": "Thaddeus E. Klang",
+  "subtitle": "Metallic Leader",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "MY TEETH ARE SHARPER Whenever this character quests while at a location, you may deal 1 damage to chosen character.",
+  "flavor_text": "Soon the bells will ring in the sound of your doom!",
+  "set_id": {
+    "set": "INK",
+    "number": "194"
+  },
+  "rarity": "uncommon",
+  "id": "194_INK",
+  "internal_name": "thaddeus e. klang_metallic leader"
+}

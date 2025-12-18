@@ -1,0 +1,21 @@
+{
+  "name": "Inkrunner",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "PREFLIGHT CHECK When you play this item, draw a card. READY TO RIDE , 1 — Chosen character gains Alert this turn. (They can challenge as if they had Evasive.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "169"
+  },
+  "rarity": "uncommon",
+  "id": "169_WHI",
+  "internal_name": "inkrunner"
+}

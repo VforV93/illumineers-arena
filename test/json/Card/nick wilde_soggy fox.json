@@ -1,0 +1,27 @@
+{
+  "name": "Nick Wilde",
+  "subtitle": "Soggy Fox",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "NICE TO HAVE A PARTNER While you have another character with Support in play, this character gets +2.",
+  "flavor_text": "Glad you could make it.",
+  "set_id": {
+    "set": "AZS",
+    "number": "148"
+  },
+  "rarity": "common",
+  "id": "148_AZS",
+  "internal_name": "nick wilde_soggy fox"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Cri-Kee",
+  "subtitle": "Lucky Cricket",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "SPREADING GOOD FORTUNE When you play this character, your other characters get +3 this turn.",
+  "flavor_text": "Everyone feels better just knowing he's around.",
+  "set_id": {
+    "set": "URS",
+    "number": "69"
+  },
+  "rarity": "rare",
+  "id": "69_URS",
+  "internal_name": "cri-kee_lucky cricket"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "We've Got Company!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Ready all your characters. They gain Reckless this turn. (They can't quest and must challenge if able.)",
+  "flavor_text": "Well, as usual, diplomacy has failed us. —Lyle Tiberius Rourke",
+  "set_id": {
+    "set": "ARI",
+    "number": "147"
+  },
+  "rarity": "rare",
+  "id": "147_ARI",
+  "internal_name": "we've got company!"
+}

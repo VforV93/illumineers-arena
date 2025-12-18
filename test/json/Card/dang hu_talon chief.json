@@ -1,0 +1,27 @@
+{
+  "name": "Dang Hu",
+  "subtitle": "Talon Chief",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "YOU BETTER TALK FAST Your other Villain characters gain Support. (Whenever they quest, you may add their to another chosen character's this turn.)",
+  "flavor_text": "You can find villainy in the most unexpected places.",
+  "set_id": {
+    "set": "URS",
+    "number": "142"
+  },
+  "rarity": "rare",
+  "id": "142_URS",
+  "internal_name": "dang hu_talon chief"
+}

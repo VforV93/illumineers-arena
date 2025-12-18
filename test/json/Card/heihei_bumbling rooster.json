@@ -1,0 +1,27 @@
+{
+  "name": "HeiHei",
+  "subtitle": "Bumbling Rooster",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "FATTEN YOU UP When you play this character, if an opponent has more cards in their inkwell than you, you may put the top card of your deck into your inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "75"
+  },
+  "rarity": "uncommon",
+  "id": "75_URS",
+  "internal_name": "heihei_bumbling rooster"
+}

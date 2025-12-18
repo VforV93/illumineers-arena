@@ -1,0 +1,29 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Giant Mouse",
+  "type": "character",
+  "ink_cost": 10,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 10,
+  "willpower": 10,
+  "quest_value": 5,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) THE BIGGEST STAR EVER When this character is banished, deal 5 damage to each opposing character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "199"
+  },
+  "rarity": "legendary",
+  "id": "199_JAF",
+  "internal_name": "mickey mouse_giant mouse"
+}

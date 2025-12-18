@@ -1,0 +1,29 @@
+{
+  "name": "Triton",
+  "subtitle": "Champion of Atlantica",
+  "type": "character",
+  "ink_cost": 9,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 7,
+  "willpower": 9,
+  "quest_value": 3,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "King"
+  ],
+  "rules_text": "Shift 6 (You may pay 6 to play this on top of one of your characters named Triton.) IMPOSING PRESENCE Opposing characters get -1 for each location you have in play.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "158"
+  },
+  "rarity": "legendary",
+  "id": "158_URS",
+  "internal_name": "triton_champion of atlantica"
+}

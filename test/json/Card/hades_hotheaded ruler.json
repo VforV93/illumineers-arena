@@ -1,0 +1,28 @@
+{
+  "name": "Hades",
+  "subtitle": "Hotheaded Ruler",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Deity"
+  ],
+  "rules_text": "CALL THE TITANS — Ready your Titan characters.",
+  "flavor_text": "Brothers! Titans! Look at you in your squalid prison. Who put you down there?",
+  "set_id": {
+    "set": "INK",
+    "number": "174"
+  },
+  "rarity": "rare",
+  "id": "174_INK",
+  "internal_name": "hades_hotheaded ruler"
+}

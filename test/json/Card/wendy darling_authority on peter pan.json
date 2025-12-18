@@ -1,0 +1,30 @@
+{
+  "name": "Wendy Darling",
+  "subtitle": "Authority on Peter Pan",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 1,
+  "quest_value": 2,
+  "keywords": [
+    "Ward",
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.) Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "INK",
+    "number": "158"
+  },
+  "rarity": "super",
+  "id": "158_INK",
+  "internal_name": "wendy darling_authority on peter pan"
+}

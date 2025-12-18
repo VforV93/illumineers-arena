@@ -1,0 +1,28 @@
+{
+  "name": "Hades",
+  "subtitle": "Double Dealer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Deity"
+  ],
+  "rules_text": "HERE'S THE TRADE-OFF , Banish one of your other characters — Play a character with the same name as the banished character for free.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "74"
+  },
+  "rarity": "legendary",
+  "id": "74_URS",
+  "internal_name": "hades_double dealer"
+}

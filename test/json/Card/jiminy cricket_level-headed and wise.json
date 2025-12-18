@@ -1,0 +1,29 @@
+{
+  "name": "Jiminy Cricket",
+  "subtitle": "Level-Headed and Wise",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Mentor"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) ENOUGH'S ENOUGH While this character is exerted, opposing characters with Rush enter play exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "62"
+  },
+  "rarity": "rare",
+  "id": "62_JAF",
+  "internal_name": "jiminy cricket_level-headed and wise"
+}

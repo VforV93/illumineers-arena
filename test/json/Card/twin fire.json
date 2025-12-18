@@ -1,0 +1,21 @@
+{
+  "name": "Twin Fire",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Deal 2 damage to chosen character. Then, you may choose and discard a card to deal 2 damage to another chosen character.",
+  "flavor_text": "I got 'em! No, <I> got 'em!",
+  "set_id": {
+    "set": "AZS",
+    "number": "197"
+  },
+  "rarity": "common",
+  "id": "197_AZS",
+  "internal_name": "twin fire"
+}

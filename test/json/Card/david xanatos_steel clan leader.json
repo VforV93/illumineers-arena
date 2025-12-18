@@ -1,0 +1,27 @@
+{
+  "name": "David Xanatos",
+  "subtitle": "Steel Clan Leader",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "MINOR INCONVENIENCE When you play this character, you may choose and discard a card to deal 2 damage to chosen character.",
+  "flavor_text": "A plan only fails when you don't learn from it. And my plans never fail. —David Xanatos",
+  "set_id": {
+    "set": "WHI",
+    "number": "184"
+  },
+  "rarity": "uncommon",
+  "id": "184_WHI",
+  "internal_name": "david xanatos_steel clan leader"
+}

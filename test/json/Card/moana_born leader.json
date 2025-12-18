@@ -1,0 +1,31 @@
+{
+  "name": "Moana",
+  "subtitle": "Born Leader",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Princess",
+    "Captain"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Moana.) WELCOME TO MY BOAT Whenever this character quests while at a location, ready all other characters here. They can't quest for the rest of this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "INK",
+    "number": "116"
+  },
+  "rarity": "rare",
+  "id": "116_INK",
+  "internal_name": "moana_born leader"
+}

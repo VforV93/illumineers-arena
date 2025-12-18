@@ -1,0 +1,29 @@
+{
+  "name": "Kronk",
+  "subtitle": "Junior Chipmunk",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Resist"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Resist +1 (Damage dealt to this character is reduced by 1.) SCOUT LEADER During your turn, whenever this character banishes another character in a challenge, you may deal 2 damage to chosen character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "185"
+  },
+  "rarity": "rare",
+  "id": "185_ROF",
+  "internal_name": "kronk_junior chipmunk"
+}

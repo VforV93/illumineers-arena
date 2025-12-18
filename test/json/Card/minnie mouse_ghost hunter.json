@@ -1,0 +1,28 @@
+{
+  "name": "Minnie Mouse",
+  "subtitle": "Ghost Hunter",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "SEARCH THE SHADOWS When you play this character, chosen Detective character gains Alert this turn. (They can challenge as if they had Evasive.)",
+  "flavor_text": "It's hard to catch a ghost without going somewhere spooky.",
+  "set_id": {
+    "set": "WHI",
+    "number": "181"
+  },
+  "rarity": "common",
+  "id": "181_WHI",
+  "internal_name": "minnie mouse_ghost hunter"
+}

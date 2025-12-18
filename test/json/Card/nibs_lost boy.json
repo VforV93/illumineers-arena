@@ -1,0 +1,27 @@
+{
+  "name": "Nibs",
+  "subtitle": "Lost Boy",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "LOOK WHO'S BACK When this character is banished in a challenge, return this card to your hand.",
+  "flavor_text": "That was fun! Let's do it again!",
+  "set_id": {
+    "set": "WHI",
+    "number": "48"
+  },
+  "rarity": "uncommon",
+  "id": "48_WHI",
+  "internal_name": "nibs_lost boy"
+}

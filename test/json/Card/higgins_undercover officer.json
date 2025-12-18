@@ -1,0 +1,28 @@
+{
+  "name": "Higgins",
+  "subtitle": "Undercover Officer",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Detective"
+  ],
+  "rules_text": "",
+  "flavor_text": "The paper trail led me to this bench, in this park. I'll have to keep an eye peeled for my quarry. The Littering Loiterer won't give me the slip this time!",
+  "set_id": {
+    "set": "WHI",
+    "number": "5"
+  },
+  "rarity": "common",
+  "id": "5_WHI",
+  "internal_name": "higgins_undercover officer"
+}

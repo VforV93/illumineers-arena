@@ -1,0 +1,21 @@
+{
+  "name": "Grimorum Arcanorum",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "DOCTRINA ADDUCERE During your turn, whenever an opposing character becomes exerted, gain 1 lore. CELERITAS Your characters named Demona gain Rush. (They can challenge the turn they're played.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "67"
+  },
+  "rarity": "rare",
+  "id": "67_WHI",
+  "internal_name": "grimorum arcanorum"
+}

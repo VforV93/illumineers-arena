@@ -1,0 +1,28 @@
+{
+  "name": "Rapunzel",
+  "subtitle": "Sunshine",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "MAGIC HAIR — Remove up to 2 damage from chosen character.",
+  "flavor_text": "We can all make the world a little brighter in our own way.",
+  "set_id": {
+    "set": "ROF",
+    "number": "20"
+  },
+  "rarity": "common",
+  "id": "20_ROF",
+  "internal_name": "rapunzel_sunshine"
+}

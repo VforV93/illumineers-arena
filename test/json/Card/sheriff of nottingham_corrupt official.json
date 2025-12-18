@@ -1,0 +1,27 @@
+{
+  "name": "Sheriff of Nottingham",
+  "subtitle": "Corrupt Official",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain"
+  ],
+  "rules_text": "TAXES SHOULD HURT Whenever you discard a card, you may deal 1 damage to chosen opposing character.",
+  "flavor_text": "The thirteenth Rule of Villainy: Take everything you can, but do it with a smile.",
+  "set_id": {
+    "set": "INK",
+    "number": "191"
+  },
+  "rarity": "super",
+  "id": "191_INK",
+  "internal_name": "sheriff of nottingham_corrupt official"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Ice Block",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "CHILLY LABOR — Chosen character gets -1 this turn.",
+  "flavor_text": "Frozen ink can be harvested and processed to many useful ends.",
+  "set_id": {
+    "set": "URS",
+    "number": "168"
+  },
+  "rarity": "common",
+  "id": "168_URS",
+  "internal_name": "ice block"
+}

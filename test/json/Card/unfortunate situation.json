@@ -1,0 +1,21 @@
+{
+  "name": "Unfortunate Situation",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Each opponent chooses one of their characters and deals 4 damage to them.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "199"
+  },
+  "rarity": "uncommon",
+  "id": "199_AZS",
+  "internal_name": "unfortunate situation"
+}

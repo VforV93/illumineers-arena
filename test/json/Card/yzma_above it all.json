@@ -1,0 +1,32 @@
+{
+  "name": "Yzma",
+  "subtitle": "Above It All",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst",
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 8,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Evasive"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain",
+    "Queen"
+  ],
+  "rules_text": "Shift 5 (You may pay 5 to play this on top of one of your characters named Yzma.) Evasive (Only characters with Evasive can challenge this character.) BACK TO WORK Whenever another character is banished in a challenge, return that card to its player's hand, then that player discards a card at random.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "68"
+  },
+  "rarity": "super",
+  "id": "68_ARI",
+  "internal_name": "yzma_above it all"
+}

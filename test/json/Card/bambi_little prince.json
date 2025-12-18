@@ -1,0 +1,28 @@
+{
+  "name": "Bambi",
+  "subtitle": "Little Prince",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "SAY HELLO When you play this character, gain 1 lore. KIND OF BASHFUL When an opponent plays a character, return this character to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "63"
+  },
+  "rarity": "legendary",
+  "id": "63_JAF",
+  "internal_name": "bambi_little prince"
+}

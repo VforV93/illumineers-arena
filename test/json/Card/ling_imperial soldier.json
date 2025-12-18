@@ -1,0 +1,27 @@
+{
+  "name": "Ling",
+  "subtitle": "Imperial Soldier",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "FULL OF SPIRIT Your Hero characters get +1.",
+  "flavor_text": "A good friend is handy in a fight.",
+  "set_id": {
+    "set": "URS",
+    "number": "183"
+  },
+  "rarity": "uncommon",
+  "id": "183_URS",
+  "internal_name": "ling_imperial soldier"
+}

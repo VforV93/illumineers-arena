@@ -1,0 +1,27 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Amber Champion",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "LEADING THE WAY Your other Amber characters get +2. FRIENDLY CHORUS While you have 2 or more other Amber characters in play, this character gains Singer 8. (They count as cost 8 to sing songs.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "23"
+  },
+  "rarity": "rare",
+  "id": "23_WHI",
+  "internal_name": "mickey mouse_amber champion"
+}

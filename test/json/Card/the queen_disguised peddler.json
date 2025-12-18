@@ -1,0 +1,28 @@
+{
+  "name": "The Queen",
+  "subtitle": "Disguised Peddler",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 0,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Queen"
+  ],
+  "rules_text": "A PERFECT DISGUISE , Choose and discard a character card — Gain lore equal to the discarded character's.",
+  "flavor_text": "This is no ordinary apple...",
+  "set_id": {
+    "set": "ROF",
+    "number": "93"
+  },
+  "rarity": "super",
+  "id": "93_ROF",
+  "internal_name": "the queen_disguised peddler"
+}

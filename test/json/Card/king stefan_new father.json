@@ -1,0 +1,28 @@
+{
+  "name": "King Stefan",
+  "subtitle": "New Father",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 7,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "King"
+  ],
+  "rules_text": "",
+  "flavor_text": "Every parent struggles with getting their baby to sleep. Kings are no different.",
+  "set_id": {
+    "set": "ARI",
+    "number": "3"
+  },
+  "rarity": "common",
+  "id": "3_ARI",
+  "internal_name": "king stefan_new father"
+}

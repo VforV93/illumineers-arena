@@ -1,0 +1,28 @@
+{
+  "name": "Hans",
+  "subtitle": "Brazen Manipulator",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 6,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Prince"
+  ],
+  "rules_text": "JOSTLING FOR POWER King and Queen characters can't quest. GROWING INFLUENCE At the start of your turn, if an opponent has 2 or more ready characters in play, gain 2 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "117"
+  },
+  "rarity": "super",
+  "id": "117_WHI",
+  "internal_name": "hans_brazen manipulator"
+}

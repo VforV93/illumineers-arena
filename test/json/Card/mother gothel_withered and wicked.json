@@ -1,0 +1,27 @@
+{
+  "name": "Mother Gothel",
+  "subtitle": "Withered and Wicked",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "WHAT HAVE YOU DONE?! This character enters play with 3 damage.",
+  "flavor_text": "Her feelings are written all over her face.",
+  "set_id": {
+    "set": "ROF",
+    "number": "116"
+  },
+  "rarity": "uncommon",
+  "id": "116_ROF",
+  "internal_name": "mother gothel_withered and wicked"
+}

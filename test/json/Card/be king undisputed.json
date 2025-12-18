@@ -1,0 +1,23 @@
+{
+  "name": "Be King Undisputed",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 4 or more can to sing this song for free.) Each opponent chooses and banishes one of their characters.",
+  "flavor_text": "Respected, saluted",
+  "set_id": {
+    "set": "URS",
+    "number": "129"
+  },
+  "rarity": "rare",
+  "id": "129_URS",
+  "internal_name": "be king undisputed"
+}

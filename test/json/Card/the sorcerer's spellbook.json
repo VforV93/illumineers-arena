@@ -1,0 +1,21 @@
+{
+  "name": "The Sorcerer's Spellbook",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "KNOWLEDGE , 1 — Gain 1 lore.",
+  "flavor_text": "Illumineers seek the power of knowledge—but must be aware of the price.",
+  "set_id": {
+    "set": "ROF",
+    "number": "68"
+  },
+  "rarity": "rare",
+  "id": "68_ROF",
+  "internal_name": "the sorcerer's spellbook"
+}

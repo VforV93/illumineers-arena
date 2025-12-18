@@ -1,0 +1,31 @@
+{
+  "name": "Merlin",
+  "subtitle": "Completing His Research",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 0,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Boost"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Sorcerer",
+    "Whisper"
+  ],
+  "rules_text": "Boost 2 (Once during your turn, you may pay 2 to put the top card of your deck facedown under this character.) LEGACY OF LEARNING When this character is banished in a challenge, if he had a card under him, draw 2 cards.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "58"
+  },
+  "rarity": "uncommon",
+  "id": "58_WHI",
+  "internal_name": "merlin_completing his research"
+}

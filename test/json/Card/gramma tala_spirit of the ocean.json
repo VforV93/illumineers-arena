@@ -1,0 +1,29 @@
+{
+  "name": "Gramma Tala",
+  "subtitle": "Spirit of the Ocean",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 8,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Mentor"
+  ],
+  "rules_text": "Shift 5 (You may pay 5 to play this on top of one of your characters named Gramma Tala.) DO YOU KNOW WHO YOU ARE? Whenever a card is put into your inkwell, gain 1 lore.",
+  "flavor_text": "She will always be with you, no matter how far your journey takes you.",
+  "set_id": {
+    "set": "INK",
+    "number": "143"
+  },
+  "rarity": "legendary",
+  "id": "143_INK",
+  "internal_name": "gramma tala_spirit of the ocean"
+}

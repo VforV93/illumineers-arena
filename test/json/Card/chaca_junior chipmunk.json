@@ -1,0 +1,27 @@
+{
+  "name": "Chaca",
+  "subtitle": "Junior Chipmunk",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "IN CAHOOTS When you play this character, if you have a character named Tipo in play, chosen opposing character gains Reckless during their next turn. (They can't quest and must challenge if able.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "88"
+  },
+  "rarity": "common",
+  "id": "88_JAF",
+  "internal_name": "chaca_junior chipmunk"
+}

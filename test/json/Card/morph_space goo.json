@@ -1,0 +1,28 @@
+{
+  "name": "Morph",
+  "subtitle": "Space Goo",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Alien"
+  ],
+  "rules_text": "MIMICRY You may play any character with Shift on this character as if this character had any name.",
+  "flavor_text": "You jiggle-headed blob of mischief! —John Silver",
+  "set_id": {
+    "set": "INK",
+    "number": "81"
+  },
+  "rarity": "rare",
+  "id": "81_INK",
+  "internal_name": "morph_space goo"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Hook Hand",
+  "subtitle": "Unexpectedly Friendly",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 6,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "You're a strange lookin' glimmer, ain'tcha? he said to the whisper lingering uncertainly in the doorway. Welcome to the Snuggly Duckling!",
+  "set_id": {
+    "set": "WHI",
+    "number": "78"
+  },
+  "rarity": "uncommon",
+  "id": "78_WHI",
+  "internal_name": "hook hand_unexpectedly friendly"
+}

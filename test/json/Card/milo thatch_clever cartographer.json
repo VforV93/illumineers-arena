@@ -1,0 +1,27 @@
+{
+  "name": "Milo Thatch",
+  "subtitle": "Clever Cartographer",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "Believe me, studying gibberish really can take you places!",
+  "set_id": {
+    "set": "INK",
+    "number": "79"
+  },
+  "rarity": "common",
+  "id": "79_INK",
+  "internal_name": "milo thatch_clever cartographer"
+}

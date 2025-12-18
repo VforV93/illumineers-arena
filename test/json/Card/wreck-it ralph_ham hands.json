@@ -1,0 +1,27 @@
+{
+  "name": "Wreck-It Ralph",
+  "subtitle": "Ham Hands",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "I WRECK THINGS Whenever this character quests, you may banish chosen item or location to gain 2 lore.",
+  "flavor_text": "I'm very good at what I do. Probably the best I know.",
+  "set_id": {
+    "set": "AZS",
+    "number": "190"
+  },
+  "rarity": "legendary",
+  "id": "190_AZS",
+  "internal_name": "wreck-it ralph_ham hands"
+}

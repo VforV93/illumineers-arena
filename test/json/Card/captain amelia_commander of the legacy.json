@@ -1,0 +1,29 @@
+{
+  "name": "Captain Amelia",
+  "subtitle": "Commander of the Legacy",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Alien",
+    "Captain"
+  ],
+  "rules_text": "DRIVELING GALOOTS This character can't be challenged by Pirate characters. EVERYTHING SHIPSHAPE While being challenged, your other characters gain Resist +1. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "192"
+  },
+  "rarity": "super",
+  "id": "192_AZS",
+  "internal_name": "captain amelia_commander of the legacy"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Dormouse",
+  "subtitle": "Easily Agitated",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald",
+    "ruby"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "VERY RUDE INDEED When you play this character, you may put 1 damage counter on chosen character.",
+  "flavor_text": "The tea is strong, even if he isn't.",
+  "set_id": {
+    "set": "JAF",
+    "number": "103"
+  },
+  "rarity": "uncommon",
+  "id": "103_JAF",
+  "internal_name": "dormouse_easily agitated"
+}

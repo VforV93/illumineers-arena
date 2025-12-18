@@ -1,0 +1,28 @@
+{
+  "name": "Perdita",
+  "subtitle": "Playful Mother",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "WHO'S NEXT? Whenever this character quests, you pay 2 less for the next Puppy character you play this turn. DON'T BE AFRAID Your Puppy characters gain Ward. (Opponents can't choose them except to challenge.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "2"
+  },
+  "rarity": "rare",
+  "id": "2_ARI",
+  "internal_name": "perdita_playful mother"
+}

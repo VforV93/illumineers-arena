@@ -1,0 +1,30 @@
+{
+  "name": "Snow White",
+  "subtitle": "Well Wisher",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Snow White.) WISHES COME TRUE Whenever this character quests, you may return a character card from your discard to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "25"
+  },
+  "rarity": "legendary",
+  "id": "25_ROF",
+  "internal_name": "snow white_well wisher"
+}

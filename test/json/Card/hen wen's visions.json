@@ -1,0 +1,21 @@
+{
+  "name": "Hen Wen's Visions",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Look at the top 4 cards of your deck. Put 1 on the top of your deck and the rest on the bottom in any order.",
+  "flavor_text": "Hen Wen, from you I do beseech Knowledge that lies beyond my reach... —Taran",
+  "set_id": {
+    "set": "WHI",
+    "number": "161"
+  },
+  "rarity": "common",
+  "id": "161_WHI",
+  "internal_name": "hen wen's visions"
+}

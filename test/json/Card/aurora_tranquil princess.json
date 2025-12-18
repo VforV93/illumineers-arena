@@ -1,0 +1,30 @@
+{
+  "name": "Aurora",
+  "subtitle": "Tranquil Princess",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "Her music fills the Illuminary's gardens with joy and light.",
+  "set_id": {
+    "set": "URS",
+    "number": "141"
+  },
+  "rarity": "common",
+  "id": "141_URS",
+  "internal_name": "aurora_tranquil princess"
+}

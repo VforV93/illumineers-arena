@@ -1,0 +1,27 @@
+{
+  "name": "Dewey",
+  "subtitle": "Lovable Showoff",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Snakes? Firing lasers? In a secret underground lair? No problem!",
+  "set_id": {
+    "set": "JAF",
+    "number": "2"
+  },
+  "rarity": "common",
+  "id": "2_JAF",
+  "internal_name": "dewey_lovable showoff"
+}

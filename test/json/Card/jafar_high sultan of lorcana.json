@@ -1,0 +1,30 @@
+{
+  "name": "Jafar",
+  "subtitle": "High Sultan of Lorcana",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst",
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "King",
+    "Sorcerer"
+  ],
+  "rules_text": "DARK POWER Whenever this character quests, you may draw a card, then choose and discard a card. If an Illusion character card is discarded this way, you may play that character for free.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "74"
+  },
+  "rarity": "super",
+  "id": "74_JAF",
+  "internal_name": "jafar_high sultan of lorcana"
+}

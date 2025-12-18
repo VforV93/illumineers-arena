@@ -1,0 +1,27 @@
+{
+  "name": "Flintheart Glomgold",
+  "subtitle": "Lone Cheater",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "THEY'LL NEVER SEE IT COMING! During your turn, this character gains Evasive. (They can challenge characters with Evasive.)",
+  "flavor_text": "Nobody tells Flintheart Glomgold what to do!",
+  "set_id": {
+    "set": "INK",
+    "number": "140"
+  },
+  "rarity": "uncommon",
+  "id": "140_INK",
+  "internal_name": "flintheart glomgold_lone cheater"
+}

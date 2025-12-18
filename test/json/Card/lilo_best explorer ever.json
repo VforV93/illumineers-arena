@@ -1,0 +1,27 @@
+{
+  "name": "Lilo",
+  "subtitle": "Best Explorer Ever",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "COME ON, PEOPLE, LET'S MOVE When you play this character, your other characters gain Challenger +2 this turn. (They get +2 while challenging.) GO GET 'EM Whenever this character quests, chosen Alien character gains Challenger +2 and \"This character can challenge ready characters\" this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "FAB",
+    "number": "174"
+  },
+  "rarity": "super",
+  "id": "174_FAB",
+  "internal_name": "lilo_best explorer ever"
+}

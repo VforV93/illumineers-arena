@@ -1,0 +1,24 @@
+{
+  "name": "Fang",
+  "subtitle": "River City",
+  "type": "location",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "willpower": 6,
+  "quest_value": 2,
+  "move_cost": 2,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "SURROUNDED BY WATER Characters gain Ward and Evasive while here. (Opponents can't choose them except to challenge. Only characters with Evasive can challenge them.)",
+  "flavor_text": "A nation protected by fierce assassins and their even fiercer cats.",
+  "set_id": {
+    "set": "INK",
+    "number": "101"
+  },
+  "rarity": "rare",
+  "id": "101_INK",
+  "internal_name": "fang_river city"
+}

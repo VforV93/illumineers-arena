@@ -1,0 +1,31 @@
+{
+  "name": "Raya",
+  "subtitle": "Unstoppable Force",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Challenger",
+    "Resist"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Challenger +2 (While challenging, this character gets +2.) Resist +2 (Damage dealt to this character is reduced by 2.) YOU GAVE IT YOUR BEST During your turn, whenever this character banishes another character in a challenge, you may draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "193"
+  },
+  "rarity": "super",
+  "id": "193_URS",
+  "internal_name": "raya_unstoppable force"
+}

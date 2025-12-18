@@ -1,0 +1,24 @@
+{
+  "name": "Duckburg",
+  "subtitle": "Funso's Funzone",
+  "type": "location",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "willpower": 6,
+  "quest_value": 0,
+  "move_cost": 2,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "WHERE FUN IS IN THE ZONE Whenever a character quests while here, you pay 2 less for the next character you play this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "34"
+  },
+  "rarity": "rare",
+  "id": "34_WHI",
+  "internal_name": "duckburg_funso's funzone"
+}

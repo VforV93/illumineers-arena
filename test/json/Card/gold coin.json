@@ -1,0 +1,21 @@
+{
+  "name": "Gold Coin",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "SPARKLY ACCESS , 1 , Banish this item — Ready chosen character of yours. They can't quest for the rest of this turn.",
+  "flavor_text": "Sweet mother of monkey milk! A gold coin! —Vanellope von Schweetz",
+  "set_id": {
+    "set": "AZS",
+    "number": "133"
+  },
+  "rarity": "common",
+  "id": "133_AZS",
+  "internal_name": "gold coin"
+}

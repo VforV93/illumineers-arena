@@ -1,0 +1,27 @@
+{
+  "name": "Gaetan Moliere",
+  "subtitle": "The Mole",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Fascinating. This shouldn't exist, yet it does. It may be older than the Great Illuminary itself.",
+  "set_id": {
+    "set": "ARI",
+    "number": "158"
+  },
+  "rarity": "uncommon",
+  "id": "158_ARI",
+  "internal_name": "gaetan moliere_the mole"
+}

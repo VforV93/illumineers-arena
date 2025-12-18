@@ -1,0 +1,27 @@
+{
+  "name": "Pepper",
+  "subtitle": "Quick-Thinking Puppy",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Puppy"
+  ],
+  "rules_text": "IN THE NICK OF TIME Whenever one of your Puppy characters is banished, you may put that card into your inkwell facedown and exerted.",
+  "flavor_text": "Pepper proves every puppy is part of the pack.",
+  "set_id": {
+    "set": "ARI",
+    "number": "167"
+  },
+  "rarity": "common",
+  "id": "167_ARI",
+  "internal_name": "pepper_quick-thinking puppy"
+}

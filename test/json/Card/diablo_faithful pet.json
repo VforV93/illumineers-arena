@@ -1,0 +1,27 @@
+{
+  "name": "Diablo",
+  "subtitle": "Faithful Pet",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "LOOKING FOR AURORA Whenever you play a character named Maleficent, you may look at the top card of your deck. Put it on either the top or the bottom of your deck.",
+  "flavor_text": "With a little ink-enhanced magic, nothing escapes his sight.",
+  "set_id": {
+    "set": "INK",
+    "number": "37"
+  },
+  "rarity": "common",
+  "id": "37_INK",
+  "internal_name": "diablo_faithful pet"
+}

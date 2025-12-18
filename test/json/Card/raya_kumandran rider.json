@@ -1,0 +1,28 @@
+{
+  "name": "Raya",
+  "subtitle": "Kumandran Rider",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "COME ON, LET'S DO THIS Once during your turn, whenever a card is put into your inkwell, you may ready another chosen character of yours. They can't quest for the rest of this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "107"
+  },
+  "rarity": "rare",
+  "id": "107_AZS",
+  "internal_name": "raya_kumandran rider"
+}

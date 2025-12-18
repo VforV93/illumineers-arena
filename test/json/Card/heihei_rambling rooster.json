@@ -1,0 +1,27 @@
+{
+  "name": "Heihei",
+  "subtitle": "Rambling Rooster",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Archazia: Why is he wearing a coconut? Shanzay: It's probably better not to ask.",
+  "set_id": {
+    "set": "ARI",
+    "number": "185"
+  },
+  "rarity": "common",
+  "id": "185_ARI",
+  "internal_name": "heihei_rambling rooster"
+}

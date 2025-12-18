@@ -1,0 +1,28 @@
+{
+  "name": "Stitch",
+  "subtitle": "Alien Dancer",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Alien"
+  ],
+  "rules_text": "",
+  "flavor_text": "Moving to the music, he begins to understand the true meaning of ohana and how he fits into the family he has found.",
+  "set_id": {
+    "set": "URS",
+    "number": "23"
+  },
+  "rarity": "common",
+  "id": "23_URS",
+  "internal_name": "stitch_alien dancer"
+}

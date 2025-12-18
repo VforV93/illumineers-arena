@@ -1,0 +1,24 @@
+{
+  "name": "The Underworld",
+  "subtitle": "River Styx",
+  "type": "location",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "willpower": 6,
+  "quest_value": 1,
+  "move_cost": 2,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "SAVE A SOUL Whenever a character quests while here, you may pay 3 to return a character card from your discard to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "34"
+  },
+  "rarity": "rare",
+  "id": "34_URS",
+  "internal_name": "the underworld_river styx"
+}

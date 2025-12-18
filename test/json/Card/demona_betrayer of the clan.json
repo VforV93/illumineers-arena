@@ -1,0 +1,31 @@
+{
+  "name": "Demona",
+  "subtitle": "Betrayer of the Clan",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Gargoyle",
+    "Sorcerer"
+  ],
+  "rules_text": "Challenger +2 (While challenging, this character gets +2.) STONE BY DAY If you have 3 or more cards in your hand, this character can't ready.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "40"
+  },
+  "rarity": "common",
+  "id": "40_WHI",
+  "internal_name": "demona_betrayer of the clan"
+}

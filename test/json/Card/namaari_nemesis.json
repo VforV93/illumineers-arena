@@ -1,0 +1,28 @@
+{
+  "name": "Namaari",
+  "subtitle": "Nemesis",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Princess"
+  ],
+  "rules_text": "THIS SHOULDN'T TAKE LONG , Banish this character — Banish chosen character.",
+  "flavor_text": "I don't need swords to beat you. They just make it more fun.",
+  "set_id": {
+    "set": "ROF",
+    "number": "118"
+  },
+  "rarity": "super",
+  "id": "118_ROF",
+  "internal_name": "namaari_nemesis"
+}

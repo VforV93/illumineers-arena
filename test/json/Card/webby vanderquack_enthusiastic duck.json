@@ -1,0 +1,27 @@
+{
+  "name": "Webby Vanderquack",
+  "subtitle": "Enthusiastic Duck",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Finding lore is a lot easier when you have a grappling hook!",
+  "set_id": {
+    "set": "INK",
+    "number": "127"
+  },
+  "rarity": "common",
+  "id": "127_INK",
+  "internal_name": "webby vanderquack_enthusiastic duck"
+}

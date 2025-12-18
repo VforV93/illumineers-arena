@@ -1,0 +1,27 @@
+{
+  "name": "Antonio's Jaguar",
+  "subtitle": "Faithful Companion",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "YOU WANT TO GO WHERE? When you play this character, if you have a character named Antonio Madrigal in play, gain 1 lore.",
+  "flavor_text": "He knows the way through. Just try to keep up! —Antonio",
+  "set_id": {
+    "set": "JAF",
+    "number": "31"
+  },
+  "rarity": "common",
+  "id": "31_JAF",
+  "internal_name": "antonio's jaguar_faithful companion"
+}

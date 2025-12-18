@@ -1,0 +1,27 @@
+{
+  "name": "Chip",
+  "subtitle": "Friend Indeed",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "DALE'S PARTNER When you play this character, chosen character gets +1 this turn.",
+  "flavor_text": "Come on, Dale—this is no time for hanging around!",
+  "set_id": {
+    "set": "AZS",
+    "number": "6"
+  },
+  "rarity": "common",
+  "id": "6_AZS",
+  "internal_name": "chip_friend indeed"
+}

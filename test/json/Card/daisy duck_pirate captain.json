@@ -1,0 +1,29 @@
+{
+  "name": "Daisy Duck",
+  "subtitle": "Pirate Captain",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Pirate",
+    "Captain"
+  ],
+  "rules_text": "DISTANT SHORES Whenever one of your Pirate characters quests while at a location, draw a card.",
+  "flavor_text": "The answers we're looking for are on the other side of that maze, I just know it!",
+  "set_id": {
+    "set": "AZS",
+    "number": "81"
+  },
+  "rarity": "super",
+  "id": "81_AZS",
+  "internal_name": "daisy duck_pirate captain"
+}

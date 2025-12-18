@@ -1,0 +1,21 @@
+{
+  "name": "Olympus Would Be That Way",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Your characters get +3 while challenging a location this turn.",
+  "flavor_text": "Now that I set you free, what is the first thing you are going to do? —Hades",
+  "set_id": {
+    "set": "INK",
+    "number": "197"
+  },
+  "rarity": "common",
+  "id": "197_INK",
+  "internal_name": "olympus would be that way"
+}

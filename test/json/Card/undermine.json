@@ -1,0 +1,22 @@
+{
+  "name": "Undermine",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald",
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen opponent chooses and discards a card. Chosen character gets +2 this turn.",
+  "flavor_text": "It's a real shame I didn't even get a chance to study it.",
+  "set_id": {
+    "set": "JAF",
+    "number": "117"
+  },
+  "rarity": "uncommon",
+  "id": "117_JAF",
+  "internal_name": "undermine"
+}

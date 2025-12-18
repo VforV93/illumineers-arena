@@ -1,0 +1,30 @@
+{
+  "name": "Belle",
+  "subtitle": "Hidden Archer",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 3,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Belle.) THORNY ARROWS Whenever this character is challenged, the challenging character's player discards all cards in their hand.",
+  "flavor_text": "She slips through the trees as easily as shadow.",
+  "set_id": {
+    "set": "ROF",
+    "number": "72"
+  },
+  "rarity": "legendary",
+  "id": "72_ROF",
+  "internal_name": "belle_hidden archer"
+}

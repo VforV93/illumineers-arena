@@ -1,0 +1,30 @@
+{
+  "name": "Isabela Madrigal",
+  "subtitle": "Golden Child",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) LADIES FIRST During your turn, if no other character has quested this turn, this character gets +3. LEAVE IT TO ME Whenever this character quests, your other characters can't quest for the rest of this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "45"
+  },
+  "rarity": "rare",
+  "id": "45_URS",
+  "internal_name": "isabela madrigal_golden child"
+}

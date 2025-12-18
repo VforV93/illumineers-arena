@@ -1,0 +1,28 @@
+{
+  "name": "Prince Charming",
+  "subtitle": "Heir to the Throne",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "",
+  "flavor_text": "He'd searched across the Inklands for the young woman who'd stolen his heart at the ball, only to find more mysteries.",
+  "set_id": {
+    "set": "ROF",
+    "number": "157"
+  },
+  "rarity": "rare",
+  "id": "157_ROF",
+  "internal_name": "prince charming_heir to the throne"
+}

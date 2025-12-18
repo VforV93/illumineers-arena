@@ -1,0 +1,29 @@
+{
+  "name": "Ratigan",
+  "subtitle": "Greedy Genius",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 6,
+  "willpower": 7,
+  "quest_value": 4,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.) TIME RUNS OUT At the end of your turn, if you didn't put any cards into your inkwell this turn, banish this character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "167"
+  },
+  "rarity": "legendary",
+  "id": "167_JAF",
+  "internal_name": "ratigan_greedy genius"
+}

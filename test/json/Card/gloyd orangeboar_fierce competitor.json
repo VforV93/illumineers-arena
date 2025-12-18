@@ -1,0 +1,28 @@
+{
+  "name": "Gloyd Orangeboar",
+  "subtitle": "Fierce Competitor",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Racer"
+  ],
+  "rules_text": "PUMPKIN SPICE When you play this character, each opponent loses 1 lore and you gain 1 lore.",
+  "flavor_text": "I've got tricks for my opponents <and> treats for my fans!",
+  "set_id": {
+    "set": "JAF",
+    "number": "121"
+  },
+  "rarity": "common",
+  "id": "121_JAF",
+  "internal_name": "gloyd orangeboar_fierce competitor"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Coldstone",
+  "subtitle": "Reincarnated Cyborg",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 5,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Gargoyle"
+  ],
+  "rules_text": "THE CANTRIPS HAVE BEEN SPOKEN When you play this character, if you have 2 or more Gargoyle character cards in your discard, gain 2 lore.",
+  "flavor_text": "It's alive! Alive! I've always wanted to say that. —Xanatos",
+  "set_id": {
+    "set": "WHI",
+    "number": "51"
+  },
+  "rarity": "rare",
+  "id": "51_WHI",
+  "internal_name": "coldstone_reincarnated cyborg"
+}

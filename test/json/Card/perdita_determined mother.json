@@ -1,0 +1,30 @@
+{
+  "name": "Perdita",
+  "subtitle": "Determined Mother",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Perdita.) QUICK, EVERYONE HIDE When you play this character, you may put all Puppy character cards from your discard into your inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "27"
+  },
+  "rarity": "super",
+  "id": "27_JAF",
+  "internal_name": "perdita_determined mother"
+}

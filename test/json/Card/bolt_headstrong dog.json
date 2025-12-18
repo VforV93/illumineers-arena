@@ -1,0 +1,27 @@
+{
+  "name": "Bolt",
+  "subtitle": "Headstrong Dog",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "THERE'S NO TURNING BACK Whenever this character quests, if he has no damage, you may draw a card, then choose and discard a card.",
+  "flavor_text": "Looks like we're gonna do this the hard way.",
+  "set_id": {
+    "set": "ARI",
+    "number": "184"
+  },
+  "rarity": "common",
+  "id": "184_ARI",
+  "internal_name": "bolt_headstrong dog"
+}

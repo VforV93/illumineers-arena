@@ -1,0 +1,28 @@
+{
+  "name": "Jafar",
+  "subtitle": "Power-Hungry Vizier",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "YOU'LL GET WHAT'S COMING TO YOU During your turn, whenever a card is put into your inkwell, deal 1 damage to chosen character.",
+  "flavor_text": "The broken crown's power is formidable, but not enough. With <both> halves of the Hexwell Crown, I could rule all of Lorcana!",
+  "set_id": {
+    "set": "AZS",
+    "number": "193"
+  },
+  "rarity": "super",
+  "id": "193_AZS",
+  "internal_name": "jafar_power-hungry vizier"
+}

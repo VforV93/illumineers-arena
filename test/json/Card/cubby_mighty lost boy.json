@@ -1,0 +1,27 @@
+{
+  "name": "Cubby",
+  "subtitle": "Mighty Lost Boy",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "THE BEAR Whenever this character moves to a location, he gets +3 this turn.",
+  "flavor_text": "With Peter holding off Hook, Cubby did what he does best: break stuff.",
+  "set_id": {
+    "set": "INK",
+    "number": "69"
+  },
+  "rarity": "common",
+  "id": "69_INK",
+  "internal_name": "cubby_mighty lost boy"
+}

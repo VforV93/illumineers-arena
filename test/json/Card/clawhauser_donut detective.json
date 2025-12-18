@@ -1,0 +1,30 @@
+{
+  "name": "Clawhauser",
+  "subtitle": "Donut Detective",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Detective"
+  ],
+  "rules_text": "Challenger +2 (While challenging, this character gets +2.)",
+  "flavor_text": "It was only a crumb, but Clawhauser knew it was a small piece of a larger mystery.",
+  "set_id": {
+    "set": "WHI",
+    "number": "175"
+  },
+  "rarity": "common",
+  "id": "175_WHI",
+  "internal_name": "clawhauser_donut detective"
+}

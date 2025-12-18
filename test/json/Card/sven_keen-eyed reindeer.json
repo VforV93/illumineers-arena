@@ -1,0 +1,30 @@
+{
+  "name": "Sven",
+  "subtitle": "Keen-Eyed Reindeer",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst",
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.) FORMIDABLE GLARE When you play this character, chosen character gets -3 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "65"
+  },
+  "rarity": "uncommon",
+  "id": "65_ARI",
+  "internal_name": "sven_keen-eyed reindeer"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Alice",
+  "subtitle": "Courageous Keyholder",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "THIS WAY OUT When you play this character, you may ready chosen damaged character of yours. They can't quest for the rest of this turn.",
+  "flavor_text": "Goodness, those scarabs are awfully close! We must find the way out!",
+  "set_id": {
+    "set": "JAF",
+    "number": "127"
+  },
+  "rarity": "common",
+  "id": "127_JAF",
+  "internal_name": "alice_courageous keyholder"
+}

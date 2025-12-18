@@ -1,0 +1,27 @@
+{
+  "name": "The Headless Horseman",
+  "subtitle": "Terror of Sleepy Hollow",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "LEAVES NO TRACE When you play this character, banish chosen opposing character with 2 or less. GATHERING STRENGTH During your turn, whenever an opposing character is banished, each of your characters gets +1 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "125"
+  },
+  "rarity": "legendary",
+  "id": "125_WHI",
+  "internal_name": "the headless horseman_terror of sleepy hollow"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Madam Mim",
+  "subtitle": "Purple Dragon",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 5,
+  "willpower": 7,
+  "quest_value": 4,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer",
+    "Dragon"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) I WIN, I WIN! When you play this character, banish her or return another 2 chosen characters of yours to your hand.",
+  "flavor_text": "Did I say no purple dragons? Did I?",
+  "set_id": {
+    "set": "ROF",
+    "number": "47"
+  },
+  "rarity": "legendary",
+  "id": "47_ROF",
+  "internal_name": "madam mim_purple dragon"
+}

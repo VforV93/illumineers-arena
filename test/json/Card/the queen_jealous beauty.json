@@ -1,0 +1,29 @@
+{
+  "name": "The Queen",
+  "subtitle": "Jealous Beauty",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "NO ORDINARY APPLE — Choose 3 cards from chosen opponent's discard and put them on the bottom of their deck to gain 3 lore. If any Princess cards were moved this way, gain 4 lore instead.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "74"
+  },
+  "rarity": "legendary",
+  "id": "74_ARI",
+  "internal_name": "the queen_jealous beauty"
+}

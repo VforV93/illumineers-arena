@@ -1,0 +1,21 @@
+{
+  "name": "Imperial Proclamation",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "CALL TO THE FRONT Whenever one of your characters challenges another character, you pay 1 less for the next character you play this turn.",
+  "flavor_text": "By order of the Emperor, one man from every family must serve in the Imperial Army. —Chi Fu",
+  "set_id": {
+    "set": "URS",
+    "number": "131"
+  },
+  "rarity": "rare",
+  "id": "131_URS",
+  "internal_name": "imperial proclamation"
+}

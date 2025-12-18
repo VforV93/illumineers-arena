@@ -1,0 +1,27 @@
+{
+  "name": "Hen Wen",
+  "subtitle": "Prophetic Pig",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "FUTURE SIGHT Whenever this character quests, look at the top card of your deck. Put it on either the top or the bottom of your deck.",
+  "flavor_text": "She's a <special> pig, Taran. —Dallben",
+  "set_id": {
+    "set": "WHI",
+    "number": "138"
+  },
+  "rarity": "common",
+  "id": "138_WHI",
+  "internal_name": "hen wen_prophetic pig"
+}

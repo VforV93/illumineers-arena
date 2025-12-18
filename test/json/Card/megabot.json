@@ -1,0 +1,21 @@
+{
+  "name": "MegaBot",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "HAPPY FACE This item enters play exerted. DESTROY! , Banish this item — Choose one: • Banish chosen item. • Banish chosen damaged character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "98"
+  },
+  "rarity": "uncommon",
+  "id": "98_AZS",
+  "internal_name": "megabot"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "The Queen",
+  "subtitle": "Diviner",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "CONSULT THE SPELLBOOK — Look at the top 4 cards of your deck. You may reveal an item card and put it into your hand. If that item costs 3 or less, you may play it for free instead and it enters play exerted. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "156"
+  },
+  "rarity": "legendary",
+  "id": "156_URS",
+  "internal_name": "the queen_diviner"
+}

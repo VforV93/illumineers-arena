@@ -1,0 +1,27 @@
+{
+  "name": "Pongo",
+  "subtitle": "Determined Father",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "TWILIGHT BARK Once per turn, you may pay 2 to reveal the top card of your deck. If it's a character card, put it into your hand. Otherwise, put it on the bottom of your deck.",
+  "flavor_text": "We'll find our way. I know we will!",
+  "set_id": {
+    "set": "INK",
+    "number": "19"
+  },
+  "rarity": "super",
+  "id": "19_INK",
+  "internal_name": "pongo_determined father"
+}

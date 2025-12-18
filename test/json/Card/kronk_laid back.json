@@ -1,0 +1,30 @@
+{
+  "name": "Kronk",
+  "subtitle": "Laid Back",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst",
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.) I'M LOVIN' THIS If an effect would cause you to discard one or more cards, you don't discard.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "63"
+  },
+  "rarity": "rare",
+  "id": "63_ARI",
+  "internal_name": "kronk_laid back"
+}

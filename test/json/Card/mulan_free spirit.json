@@ -1,0 +1,30 @@
+{
+  "name": "Mulan",
+  "subtitle": "Free Spirit",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "Everything looks better when you're free to be yourself.",
+  "set_id": {
+    "set": "ROF",
+    "number": "15"
+  },
+  "rarity": "common",
+  "id": "15_ROF",
+  "internal_name": "mulan_free spirit"
+}

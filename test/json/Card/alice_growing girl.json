@@ -1,0 +1,27 @@
+{
+  "name": "Alice",
+  "subtitle": "Growing Girl",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "GOOD ADVICE Your other characters gain Support. (Whenever they quest, you may add their to another chosen character's this turn.) WHAT DID I DO? While this character has 10 or more, she gets +4.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "137"
+  },
+  "rarity": "legendary",
+  "id": "137_ROF",
+  "internal_name": "alice_growing girl"
+}

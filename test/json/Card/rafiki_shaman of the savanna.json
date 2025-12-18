@@ -1,0 +1,28 @@
+{
+  "name": "Rafiki",
+  "subtitle": "Shaman of the Savanna",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Sorcerer"
+  ],
+  "rules_text": "",
+  "flavor_text": "The signs, they never lie. The snake thinks he's planned for everything... Oh, ho, ho! He forgot about the owl. There's hope yet!",
+  "set_id": {
+    "set": "AZS",
+    "number": "42"
+  },
+  "rarity": "common",
+  "id": "42_AZS",
+  "internal_name": "rafiki_shaman of the savanna"
+}

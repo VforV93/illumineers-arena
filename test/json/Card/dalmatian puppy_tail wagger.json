@@ -1,0 +1,27 @@
+{
+  "name": "Dalmatian Puppy",
+  "subtitle": "Tail Wagger",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Puppy"
+  ],
+  "rules_text": "WHERE DID THEY ALL COME FROM? You may have up to 99 copies of Dalmatian Puppy – Tail Wagger in your deck.",
+  "flavor_text": "First they steal your heart. Then they steal your chair.",
+  "set_id": {
+    "set": "INK",
+    "number": "4a"
+  },
+  "rarity": "common",
+  "id": "4a_INK",
+  "internal_name": "dalmatian puppy_tail wagger"
+}

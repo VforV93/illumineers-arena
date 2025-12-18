@@ -1,0 +1,29 @@
+{
+  "name": "Genie",
+  "subtitle": "Of the Lamp",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) LET'S MAKE SOME MAGIC While this character is exerted, your other characters get +2.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "FAB",
+    "number": "76"
+  },
+  "rarity": "super",
+  "id": "76_FAB",
+  "internal_name": "genie_of the lamp"
+}

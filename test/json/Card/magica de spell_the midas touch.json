@@ -1,0 +1,30 @@
+{
+  "name": "Magica De Spell",
+  "subtitle": "The Midas Touch",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 0,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "Shift 5 (You may pay 5 to play this on top of one of your characters named Magica De Spell.) ALL MINE Whenever this character quests, gain lore equal to the cost of one of your items in play.",
+  "flavor_text": "I can feel my powers growing the closer I get to Scrooge's precious dime!",
+  "set_id": {
+    "set": "INK",
+    "number": "49"
+  },
+  "rarity": "super",
+  "id": "49_INK",
+  "internal_name": "magica de spell_the midas touch"
+}

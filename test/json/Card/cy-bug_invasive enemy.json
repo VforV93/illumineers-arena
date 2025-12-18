@@ -1,0 +1,26 @@
+{
+  "name": "Cy-Bug",
+  "subtitle": "Invasive Enemy",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "HIVE MIND This character gets +1 for each other character you have in play.",
+  "flavor_text": "Cy-Bugs are like a virus. They don't know they're in a game. —Calhoun",
+  "set_id": {
+    "set": "ARI",
+    "number": "127"
+  },
+  "rarity": "common",
+  "id": "127_ARI",
+  "internal_name": "cy-bug_invasive enemy"
+}

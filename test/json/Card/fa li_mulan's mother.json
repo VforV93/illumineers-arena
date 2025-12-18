@@ -1,0 +1,27 @@
+{
+  "name": "Fa Li",
+  "subtitle": "Mulan's Mother",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor"
+  ],
+  "rules_text": "",
+  "flavor_text": "When far from home, Mulan often thinks of her calming presence.",
+  "set_id": {
+    "set": "URS",
+    "number": "143"
+  },
+  "rarity": "common",
+  "id": "143_URS",
+  "internal_name": "fa li_mulan's mother"
+}

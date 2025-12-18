@@ -1,0 +1,27 @@
+{
+  "name": "Genie",
+  "subtitle": "Cramped in the Lamp",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Ten thousand years will give you such a crick in the neck!",
+  "set_id": {
+    "set": "INK",
+    "number": "141"
+  },
+  "rarity": "uncommon",
+  "id": "141_INK",
+  "internal_name": "genie_cramped in the lamp"
+}

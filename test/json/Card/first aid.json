@@ -1,0 +1,21 @@
+{
+  "name": "First Aid",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Remove up to 1 damage from each of your characters.",
+  "flavor_text": "There, now—isn't that better?",
+  "set_id": {
+    "set": "URS",
+    "number": "27"
+  },
+  "rarity": "common",
+  "id": "27_URS",
+  "internal_name": "first aid"
+}

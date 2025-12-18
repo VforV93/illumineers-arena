@@ -1,0 +1,21 @@
+{
+  "name": "Pack Tactics",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Gain 1 lore for each damaged character opponents have in play.",
+  "flavor_text": "Pacha: You want to survive the jungle? Start thinking like you belong here.%Kuzco: No problem... Grrr, look at me, I'm a jaguar.",
+  "set_id": {
+    "set": "ROF",
+    "number": "100"
+  },
+  "rarity": "rare",
+  "id": "100_ROF",
+  "internal_name": "pack tactics"
+}

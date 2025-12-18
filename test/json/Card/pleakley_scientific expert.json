@@ -1,0 +1,28 @@
+{
+  "name": "Pleakley",
+  "subtitle": "Scientific Expert",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Alien"
+  ],
+  "rules_text": "REPORTING FOR DUTY When you play this character, put chosen character of yours into your inkwell facedown and exerted.",
+  "flavor_text": "As the duly appointed representative for the Galactic Council, I volunteer for this assignment!",
+  "set_id": {
+    "set": "AZS",
+    "number": "144"
+  },
+  "rarity": "uncommon",
+  "id": "144_AZS",
+  "internal_name": "pleakley_scientific expert"
+}

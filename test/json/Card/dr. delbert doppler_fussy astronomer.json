@@ -1,0 +1,28 @@
+{
+  "name": "Dr. Delbert Doppler",
+  "subtitle": "Fussy Astronomer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Alien"
+  ],
+  "rules_text": "",
+  "flavor_text": "Of course! It all makes perfect sense. That's why my old star charts are useless. Every star in the sky here is different!",
+  "set_id": {
+    "set": "AZS",
+    "number": "152"
+  },
+  "rarity": "uncommon",
+  "id": "152_AZS",
+  "internal_name": "dr. delbert doppler_fussy astronomer"
+}

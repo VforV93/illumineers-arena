@@ -1,0 +1,24 @@
+{
+  "name": "Fairy Ship",
+  "subtitle": "Royal Vessel",
+  "type": "location",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "willpower": 4,
+  "quest_value": 1,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "",
+  "flavor_text": "Legends say that whenever something goes missing, it's been taken to build the fairy ships of the Azurite Sea.",
+  "set_id": {
+    "set": "AZS",
+    "number": "68"
+  },
+  "rarity": "common",
+  "id": "68_AZS",
+  "internal_name": "fairy ship_royal vessel"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Nessus",
+  "subtitle": "River Guardian",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 7,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "",
+  "flavor_text": "He sent the eels away when they came with the sea witch's offer. He didn't need her help making trouble.",
+  "set_id": {
+    "set": "URS",
+    "number": "118"
+  },
+  "rarity": "uncommon",
+  "id": "118_URS",
+  "internal_name": "nessus_river guardian"
+}

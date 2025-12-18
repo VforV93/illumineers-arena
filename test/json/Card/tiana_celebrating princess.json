@@ -1,0 +1,30 @@
+{
+  "name": "Tiana",
+  "subtitle": "Celebrating Princess",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Resist"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Resist +2 (Damage dealt to this character is reduced by 2.) WHAT YOU GIVE IS WHAT YOU GET While this character is exerted and you have no cards in your hand, opponents can't play actions.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "196"
+  },
+  "rarity": "super",
+  "id": "196_ROF",
+  "internal_name": "tiana_celebrating princess"
+}

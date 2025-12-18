@@ -1,0 +1,28 @@
+{
+  "name": "Flynn Rider",
+  "subtitle": "Frenemy",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "NARROW ADVANTAGE At the start of your turn, if you have a character in play with more than each opposing character, gain 3 lore.",
+  "flavor_text": "You guys look busy—I'll just keep an eye on this lore for you.",
+  "set_id": {
+    "set": "URS",
+    "number": "106"
+  },
+  "rarity": "super",
+  "id": "106_URS",
+  "internal_name": "flynn rider_frenemy"
+}

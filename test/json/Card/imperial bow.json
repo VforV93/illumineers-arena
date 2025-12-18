@@ -1,0 +1,21 @@
+{
+  "name": "Imperial Bow",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "WITHIN RANGE , 1 — Chosen Hero character gains Challenger +2 and Evasive this turn. (They get +2 while challenging. They can challenge characters with Evasive.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "201"
+  },
+  "rarity": "uncommon",
+  "id": "201_URS",
+  "internal_name": "imperial bow"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Peter Pan",
+  "subtitle": "Lost Boy Leader",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "I CAME TO LISTEN TO THE STORIES Once per turn, when this character moves to a location, gain lore equal to that location's.",
+  "flavor_text": "The Illumineers needed someone to find a missing spellbook, and Peter was the first to volunteer.",
+  "set_id": {
+    "set": "INK",
+    "number": "82"
+  },
+  "rarity": "rare",
+  "id": "82_INK",
+  "internal_name": "peter pan_lost boy leader"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Mr. Big",
+  "subtitle": "Shrewd Tycoon",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "REPUTATION This character can't be challenged by characters with 2 or greater.",
+  "flavor_text": "You've done me a great service.",
+  "set_id": {
+    "set": "AZS",
+    "number": "174"
+  },
+  "rarity": "rare",
+  "id": "174_AZS",
+  "internal_name": "mr. big_shrewd tycoon"
+}

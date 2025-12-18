@@ -1,0 +1,27 @@
+{
+  "name": "Perdita",
+  "subtitle": "Devoted Mother",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "COME ALONG, CHILDREN When you play this character and whenever she quests, you may play a character with cost 2 or less from your discard for free.",
+  "flavor_text": "Her pups will follow her anywhere.",
+  "set_id": {
+    "set": "INK",
+    "number": "15"
+  },
+  "rarity": "legendary",
+  "id": "15_INK",
+  "internal_name": "perdita_devoted mother"
+}

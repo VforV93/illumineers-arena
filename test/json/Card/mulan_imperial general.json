@@ -1,0 +1,32 @@
+{
+  "name": "Mulan",
+  "subtitle": "Imperial General",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby",
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Evasive"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Shift 5 (You may pay 5 to play this on top of one of your characters named Mulan.) Evasive (Only characters with Evasive can challenge this character.) EXCEPTIONAL LEADER Whenever this character challenges another character, your other characters gain \"This character can challenge ready characters\" this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "141"
+  },
+  "rarity": "super",
+  "id": "141_ARI",
+  "internal_name": "mulan_imperial general"
+}

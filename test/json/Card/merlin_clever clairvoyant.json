@@ -1,0 +1,29 @@
+{
+  "name": "Merlin",
+  "subtitle": "Clever Clairvoyant",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst",
+    "sapphire"
+  ],
+  "strength": 0,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Sorcerer"
+  ],
+  "rules_text": "PRESTIDIGITONIUM Whenever this character quests, name a card, then reveal the top card of your deck. If it's the named card, put it into your inkwell facedown and exerted. Otherwise, put it on the top of your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "67"
+  },
+  "rarity": "rare",
+  "id": "67_ARI",
+  "internal_name": "merlin_clever clairvoyant"
+}

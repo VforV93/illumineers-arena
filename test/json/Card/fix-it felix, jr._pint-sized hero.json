@@ -1,0 +1,29 @@
+{
+  "name": "Fix-It Felix, Jr.",
+  "subtitle": "Pint-Sized Hero",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Racer"
+  ],
+  "rules_text": "LET'S GET TO WORK Whenever you return a Racer character card from your discard to your hand, you may ready chosen Racer character. They can't quest for the rest of this turn.",
+  "flavor_text": "A trap is just a puzzle that's not very friendly.",
+  "set_id": {
+    "set": "ARI",
+    "number": "22"
+  },
+  "rarity": "uncommon",
+  "id": "22_ARI",
+  "internal_name": "fix-it felix, jr._pint-sized hero"
+}

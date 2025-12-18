@@ -1,0 +1,28 @@
+{
+  "name": "Maleficent",
+  "subtitle": "Mistress of All Evil",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "DARK KNOWLEDGE Whenever this character quests, you may draw a card DIVINATION During your turn, whenever you draw a card, you may move 1 damage counter from chosen character to chosen opposing character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "INK",
+    "number": "51"
+  },
+  "rarity": "legendary",
+  "id": "51_INK",
+  "internal_name": "maleficent_mistress of all evil"
+}

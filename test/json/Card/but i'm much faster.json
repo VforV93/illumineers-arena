@@ -1,0 +1,23 @@
+{
+  "name": "But I'm Much Faster",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 1 or more can to sing this song for free.) Chosen character gains Alert and Challenger +2 this turn. (They can challenge as if they had Evasive. They get +2 while challenging.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "195"
+  },
+  "rarity": "common",
+  "id": "195_WHI",
+  "internal_name": "but i'm much faster"
+}

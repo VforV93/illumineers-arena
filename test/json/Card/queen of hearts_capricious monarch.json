@@ -1,0 +1,28 @@
+{
+  "name": "Queen of Hearts",
+  "subtitle": "Capricious Monarch",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Queen"
+  ],
+  "rules_text": "OFF WITH THEIR HEADS! Whenever an opposing character is banished, you may ready this character.",
+  "flavor_text": "The fourth Rule of Villainy: Do whatever it takes to get ahead.",
+  "set_id": {
+    "set": "ROF",
+    "number": "192"
+  },
+  "rarity": "rare",
+  "id": "192_ROF",
+  "internal_name": "queen of hearts_capricious monarch"
+}

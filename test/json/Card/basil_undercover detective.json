@@ -1,0 +1,28 @@
+{
+  "name": "Basil",
+  "subtitle": "Undercover Detective",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 5,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "INCAPACITATE When you play this character, you may return chosen character to their player's hand. INTERFERE Whenever this character quests, chosen opponent discards a card at random.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "86"
+  },
+  "rarity": "rare",
+  "id": "86_JAF",
+  "internal_name": "basil_undercover detective"
+}

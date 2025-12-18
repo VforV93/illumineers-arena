@@ -1,0 +1,30 @@
+{
+  "name": "John Silver",
+  "subtitle": "Terror of the Realm",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 8,
+  "willpower": 8,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Alien",
+    "Pirate",
+    "Captain"
+  ],
+  "rules_text": "",
+  "flavor_text": "Strange things be at the edge of the map: sea witches, entangled glimmers, and whatnot. I'll stay with me ship, thank you.",
+  "set_id": {
+    "set": "URS",
+    "number": "148"
+  },
+  "rarity": "rare",
+  "id": "148_URS",
+  "internal_name": "john silver_terror of the realm"
+}

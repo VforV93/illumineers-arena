@@ -1,0 +1,29 @@
+{
+  "name": "Megara",
+  "subtitle": "Liberated One",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.) PEOPLE ALWAYS DO CRAZY THINGS Whenever you play a character named Hercules, you may ready this character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "80"
+  },
+  "rarity": "uncommon",
+  "id": "80_URS",
+  "internal_name": "megara_liberated one"
+}

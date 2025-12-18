@@ -1,0 +1,28 @@
+{
+  "name": "Stitch",
+  "subtitle": "Little Trickster",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Alien"
+  ],
+  "rules_text": "NEED A HAND? 1 — This character gets +1 this turn.",
+  "flavor_text": "Always ready in an emergency—usually because he caused it.",
+  "set_id": {
+    "set": "AZS",
+    "number": "26"
+  },
+  "rarity": "common",
+  "id": "26_AZS",
+  "internal_name": "stitch_little trickster"
+}

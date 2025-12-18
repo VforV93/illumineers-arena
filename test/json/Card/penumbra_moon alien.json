@@ -1,0 +1,27 @@
+{
+  "name": "Penumbra",
+  "subtitle": "Moon Alien",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 7,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Alien"
+  ],
+  "rules_text": "",
+  "flavor_text": "You will treat the vastly superior Moon with respect, or you will suffer the ultimate consequence.",
+  "set_id": {
+    "set": "WHI",
+    "number": "84"
+  },
+  "rarity": "rare",
+  "id": "84_WHI",
+  "internal_name": "penumbra_moon alien"
+}

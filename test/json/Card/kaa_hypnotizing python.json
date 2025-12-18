@@ -1,0 +1,28 @@
+{
+  "name": "Kaa",
+  "subtitle": "Hypnotizing Python",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber",
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "LOOK ME IN THE EYE Whenever this character quests, chosen opposing character gets -2 and gains Reckless until the start of your next turn. (They can't quest and must challenge if able.)",
+  "flavor_text": "You have just made a s-serious mis-sstake, my friend.",
+  "set_id": {
+    "set": "JAF",
+    "number": "21"
+  },
+  "rarity": "uncommon",
+  "id": "21_JAF",
+  "internal_name": "kaa_hypnotizing python"
+}

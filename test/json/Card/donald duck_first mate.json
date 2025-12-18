@@ -1,0 +1,28 @@
+{
+  "name": "Donald Duck",
+  "subtitle": "First Mate",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Pirate"
+  ],
+  "rules_text": "CAPTAIN ON DECK While you have a Captain character in play, this character gets +2.",
+  "flavor_text": "A promotion! It's about time someone recognized my natural leadership skills!",
+  "set_id": {
+    "set": "AZS",
+    "number": "80"
+  },
+  "rarity": "uncommon",
+  "id": "80_AZS",
+  "internal_name": "donald duck_first mate"
+}

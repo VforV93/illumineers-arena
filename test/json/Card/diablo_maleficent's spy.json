@@ -1,0 +1,27 @@
+{
+  "name": "Diablo",
+  "subtitle": "Maleficent's Spy",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "SCOUT AHEAD When you play this character, you may look at each opponent's hand.",
+  "flavor_text": "Keep an eye on the sea witch, my pet. Tell me everything. —Maleficent",
+  "set_id": {
+    "set": "URS",
+    "number": "71"
+  },
+  "rarity": "common",
+  "id": "71_URS",
+  "internal_name": "diablo_maleficent's spy"
+}

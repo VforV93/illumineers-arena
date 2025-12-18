@@ -1,0 +1,23 @@
+{
+  "name": "Stand Out",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can to sing this song for free.) Chosen character gets +3 and gains Evasive until the start of your next turn. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "FAB",
+    "number": "94"
+  },
+  "rarity": "uncommon",
+  "id": "94_FAB",
+  "internal_name": "stand out"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "World's Greatest Criminal Mind",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can to sing this song for free.) Banish chosen character with 5 or more.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "31"
+  },
+  "rarity": "rare",
+  "id": "31_ROF",
+  "internal_name": "world's greatest criminal mind"
+}

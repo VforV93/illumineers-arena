@@ -1,0 +1,28 @@
+{
+  "name": "Ariel",
+  "subtitle": "Determined Mermaid",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "I WANT MORE Whenever you play a song, you may draw a card, then choose and discard a card.",
+  "flavor_text": "Everything she's ever wanted is almost in reach.",
+  "set_id": {
+    "set": "URS",
+    "number": "174"
+  },
+  "rarity": "common",
+  "id": "174_URS",
+  "internal_name": "ariel_determined mermaid"
+}

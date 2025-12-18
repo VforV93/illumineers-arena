@@ -1,0 +1,27 @@
+{
+  "name": "Louie",
+  "subtitle": "One Cool Duck",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "SPRING THE TRAP While this character is being challenged, the challenging character gets -1.",
+  "flavor_text": "The snakes are cool, I guess. Pretty standard trap, though.",
+  "set_id": {
+    "set": "JAF",
+    "number": "1"
+  },
+  "rarity": "uncommon",
+  "id": "1_JAF",
+  "internal_name": "louie_one cool duck"
+}

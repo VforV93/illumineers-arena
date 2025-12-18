@@ -1,0 +1,27 @@
+{
+  "name": "Card Soldiers",
+  "subtitle": "Royal Troops",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "TAKE POINT While a damaged character is in play, this character gets +2.",
+  "flavor_text": "The Three of Hearts raised his spear and whispered to himself, While others fall, a Queen's soldier stands tall.",
+  "set_id": {
+    "set": "ARI",
+    "number": "129"
+  },
+  "rarity": "common",
+  "id": "129_ARI",
+  "internal_name": "card soldiers_royal troops"
+}

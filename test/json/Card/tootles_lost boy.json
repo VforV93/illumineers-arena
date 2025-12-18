@@ -1,0 +1,27 @@
+{
+  "name": "Tootles",
+  "subtitle": "Lost Boy",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Every Lost Boy has a favorite hiding spot. Tootles has twelve.",
+  "set_id": {
+    "set": "AZS",
+    "number": "76"
+  },
+  "rarity": "common",
+  "id": "76_AZS",
+  "internal_name": "tootles_lost boy"
+}

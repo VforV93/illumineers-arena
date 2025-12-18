@@ -1,0 +1,21 @@
+{
+  "name": "Chomp!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Deal 2 damage to chosen damaged character.",
+  "flavor_text": "Mickey: What IS that thing?! Goofy: It's hungry, that's what!",
+  "set_id": {
+    "set": "WHI",
+    "number": "96"
+  },
+  "rarity": "common",
+  "id": "96_WHI",
+  "internal_name": "chomp!"
+}

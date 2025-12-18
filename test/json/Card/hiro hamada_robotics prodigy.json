@@ -1,0 +1,28 @@
+{
+  "name": "Hiro Hamada",
+  "subtitle": "Robotics Prodigy",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 0,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Inventor"
+  ],
+  "rules_text": "SWEET TECH , 2 — Search your deck for an item card or a Robot character card and reveal it to all players. Shuffle your deck and put that card on top of it.",
+  "flavor_text": "A couple more tweaks and I've just about... got it!",
+  "set_id": {
+    "set": "AZS",
+    "number": "145"
+  },
+  "rarity": "uncommon",
+  "id": "145_AZS",
+  "internal_name": "hiro hamada_robotics prodigy"
+}

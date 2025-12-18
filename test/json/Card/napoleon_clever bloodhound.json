@@ -1,0 +1,26 @@
+{
+  "name": "Napoleon",
+  "subtitle": "Clever Bloodhound",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "",
+  "flavor_text": "Everyone knows that without rations, an operation'll be a failure. And this is why I outrank you, Lafayette. 'Cause I see the big picture.",
+  "set_id": {
+    "set": "JAF",
+    "number": "96"
+  },
+  "rarity": "uncommon",
+  "id": "96_JAF",
+  "internal_name": "napoleon_clever bloodhound"
+}

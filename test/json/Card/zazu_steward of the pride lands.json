@@ -1,0 +1,27 @@
+{
+  "name": "Zazu",
+  "subtitle": "Steward of the Pride Lands",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "IT'S TIME TO GO! While this character is at a location, he gets +1.",
+  "flavor_text": "I'd be lyin' if I said I ran the place, but welcome to the Pride Lands all the same!",
+  "set_id": {
+    "set": "INK",
+    "number": "93"
+  },
+  "rarity": "common",
+  "id": "93_INK",
+  "internal_name": "zazu_steward of the pride lands"
+}

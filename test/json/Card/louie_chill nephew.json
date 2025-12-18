@@ -1,0 +1,29 @@
+{
+  "name": "Louie",
+  "subtitle": "Chill Nephew",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "Found the last one!",
+  "set_id": {
+    "set": "INK",
+    "number": "149"
+  },
+  "rarity": "common",
+  "id": "149_INK",
+  "internal_name": "louie_chill nephew"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Dr. Facilier",
+  "subtitle": "Fortune Teller",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 3,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) YOU'RE IN MY WORLD Whenever this character quests, chosen opposing character can't quest during their next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "79"
+  },
+  "rarity": "super",
+  "id": "79_ROF",
+  "internal_name": "dr. facilier_fortune teller"
+}

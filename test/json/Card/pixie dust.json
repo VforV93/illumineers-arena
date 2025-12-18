@@ -1,0 +1,21 @@
+{
+  "name": "Pixie Dust",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "FAITH AND TRUST , 2 — Chosen character gains Challenger +2 and Evasive until the start of your next turn. (While challenging, they get +2. Only characters with Evasive can challenge them.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "67"
+  },
+  "rarity": "uncommon",
+  "id": "67_AZS",
+  "internal_name": "pixie dust"
+}

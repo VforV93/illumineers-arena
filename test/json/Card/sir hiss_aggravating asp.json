@@ -1,0 +1,29 @@
+{
+  "name": "Sir Hiss",
+  "subtitle": "Aggravating Asp",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "Prince John isn't the only one collecting taxes!",
+  "set_id": {
+    "set": "INK",
+    "number": "86"
+  },
+  "rarity": "common",
+  "id": "86_INK",
+  "internal_name": "sir hiss_aggravating asp"
+}

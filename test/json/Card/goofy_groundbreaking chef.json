@@ -1,0 +1,27 @@
+{
+  "name": "Goofy",
+  "subtitle": "Groundbreaking Chef",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "PLENTY TO GO AROUND At the end of your turn, you may remove up to 1 damage from each of your other characters. Ready each character you removed damage from this way.",
+  "flavor_text": "You're just in time for Surprise à la Goof!",
+  "set_id": {
+    "set": "JAF",
+    "number": "4"
+  },
+  "rarity": "legendary",
+  "id": "4_JAF",
+  "internal_name": "goofy_groundbreaking chef"
+}

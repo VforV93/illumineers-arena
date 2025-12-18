@@ -1,0 +1,22 @@
+{
+  "name": "She's Your Person",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Choose one: • Remove up to 3 damage from chosen character. • Remove up to 3 damage from each of your characters with Bodyguard.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "40"
+  },
+  "rarity": "uncommon",
+  "id": "40_JAF",
+  "internal_name": "she's your person"
+}

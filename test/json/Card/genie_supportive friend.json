@@ -1,0 +1,27 @@
+{
+  "name": "Genie",
+  "subtitle": "Supportive Friend",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "THREE WISHES Whenever this character quests, you may shuffle this card into your deck to draw 3 cards.",
+  "flavor_text": "Right here, direct from the lamp, right here for your very much wish fulfillment.",
+  "set_id": {
+    "set": "INK",
+    "number": "38"
+  },
+  "rarity": "super",
+  "id": "38_INK",
+  "internal_name": "genie_supportive friend"
+}

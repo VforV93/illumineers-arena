@@ -1,0 +1,24 @@
+{
+  "name": "The Sorcerer's Tower",
+  "subtitle": "Wondrous Workspace",
+  "type": "location",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "willpower": 7,
+  "quest_value": 0,
+  "move_cost": 2,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "BROOM CLOSET Your characters named Magic Broom may move here for free. MAGICAL POWER Characters get +1 while here.",
+  "flavor_text": "Everything you need to make some magic.",
+  "set_id": {
+    "set": "INK",
+    "number": "68"
+  },
+  "rarity": "uncommon",
+  "id": "68_INK",
+  "internal_name": "the sorcerer's tower_wondrous workspace"
+}

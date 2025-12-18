@@ -1,0 +1,28 @@
+{
+  "name": "Mama Odie",
+  "subtitle": "Voice of Wisdom",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Sorcerer"
+  ],
+  "rules_text": "LISTEN TO YOUR MAMA NOW Whenever this character quests, you may move up to 2 damage counters from chosen character to chosen opposing character.",
+  "flavor_text": "That's the way to give it what it needs, Juju!",
+  "set_id": {
+    "set": "INK",
+    "number": "52"
+  },
+  "rarity": "uncommon",
+  "id": "52_INK",
+  "internal_name": "mama odie_voice of wisdom"
+}

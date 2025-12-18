@@ -1,0 +1,28 @@
+{
+  "name": "Hades",
+  "subtitle": "Lord of the Dead",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Deity"
+  ],
+  "rules_text": "SOUL COLLECTOR During an opponent's turn, whenever one of your other characters is banished, gain 2 lore.",
+  "flavor_text": "You could say I'm big on the <catch>, not so much on the <release>.",
+  "set_id": {
+    "set": "AZS",
+    "number": "36"
+  },
+  "rarity": "rare",
+  "id": "36_AZS",
+  "internal_name": "hades_lord of the dead"
+}

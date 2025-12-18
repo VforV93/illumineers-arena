@@ -1,0 +1,29 @@
+{
+  "name": "Kaa",
+  "subtitle": "Suspicious Serpent",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "It's bessst to play it s-ssafe.",
+  "set_id": {
+    "set": "WHI",
+    "number": "72"
+  },
+  "rarity": "common",
+  "id": "72_WHI",
+  "internal_name": "kaa_suspicious serpent"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Queen of Hearts",
+  "subtitle": "Unpredictable Bully",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald",
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain",
+    "Queen"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Queen of Hearts.) IF I LOSE MY TEMPER... Whenever another character is played, put a damage counter on them.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "95"
+  },
+  "rarity": "super",
+  "id": "95_ARI",
+  "internal_name": "queen of hearts_unpredictable bully"
+}

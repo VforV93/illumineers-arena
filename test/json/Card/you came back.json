@@ -1,0 +1,21 @@
+{
+  "name": "You Came Back",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Ready chosen character.",
+  "flavor_text": "Nobody gets left behind. —Stitch",
+  "set_id": {
+    "set": "AZS",
+    "number": "97"
+  },
+  "rarity": "rare",
+  "id": "97_AZS",
+  "internal_name": "you came back"
+}

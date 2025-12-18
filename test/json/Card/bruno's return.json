@@ -1,0 +1,21 @@
+{
+  "name": "Bruno's Return",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Return a character card from your discard to your hand. Then remove up to 2 damage from chosen character.",
+  "flavor_text": "I feel like I missed something important.",
+  "set_id": {
+    "set": "URS",
+    "number": "26"
+  },
+  "rarity": "uncommon",
+  "id": "26_URS",
+  "internal_name": "bruno's return"
+}

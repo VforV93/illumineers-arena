@@ -1,0 +1,29 @@
+{
+  "name": "Rajah",
+  "subtitle": "Devoted Protector",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "He's determined to protect his friends, no matter what forms they take.",
+  "set_id": {
+    "set": "WHI",
+    "number": "6"
+  },
+  "rarity": "common",
+  "id": "6_WHI",
+  "internal_name": "rajah_devoted protector"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Gramma Tala",
+  "subtitle": "Keeper of Ancient Stories",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor"
+  ],
+  "rules_text": "THERE WAS ONLY OCEAN When you play this character, look at the top 2 cards of your deck. You may put one into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "Listen with your whole heart, and the ancestors will guide you.",
+  "set_id": {
+    "set": "INK",
+    "number": "142"
+  },
+  "rarity": "common",
+  "id": "142_INK",
+  "internal_name": "gramma tala_keeper of ancient stories"
+}

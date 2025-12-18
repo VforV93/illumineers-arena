@@ -1,0 +1,23 @@
+{
+  "name": "I've Got a Dream",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 2 or more can to play this song for free.) Ready chosen character of yours at a location. They can't quest for the rest of this turn. Gain lore equal to that location's.",
+  "flavor_text": "Tor would like to quit and be a florist Gunther does interior design",
+  "set_id": {
+    "set": "INK",
+    "number": "129"
+  },
+  "rarity": "uncommon",
+  "id": "129_INK",
+  "internal_name": "i've got a dream"
+}

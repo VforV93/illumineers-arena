@@ -1,0 +1,21 @@
+{
+  "name": "Belle's Favorite Book",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "CHAPTER THREE , Banish one of your other items — Put the top card of your deck into your inkwell facedown and exerted.",
+  "flavor_text": "Some stories stay with you forever.",
+  "set_id": {
+    "set": "JAF",
+    "number": "179"
+  },
+  "rarity": "rare",
+  "id": "179_JAF",
+  "internal_name": "belle's favorite book"
+}

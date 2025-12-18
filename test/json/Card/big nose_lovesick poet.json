@@ -1,0 +1,27 @@
+{
+  "name": "Big Nose",
+  "subtitle": "Lovesick Poet",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Thou art pretty as a brawl Thy hair's as dark as a moonless night Thy cheeks the red of leaves in fall— I love to sit and watch you fight",
+  "set_id": {
+    "set": "WHI",
+    "number": "70"
+  },
+  "rarity": "common",
+  "id": "70_WHI",
+  "internal_name": "big nose_lovesick poet"
+}

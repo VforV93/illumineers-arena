@@ -1,0 +1,21 @@
+{
+  "name": "Mushu's Rocket",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "I NEED FIREPOWER When you play this item, chosen character gains Rush this turn. (They can challenge the turn they're played.) HITCH A RIDE 2 , Banish this item — Chosen character gains Rush this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "134"
+  },
+  "rarity": "uncommon",
+  "id": "134_WHI",
+  "internal_name": "mushu's rocket"
+}

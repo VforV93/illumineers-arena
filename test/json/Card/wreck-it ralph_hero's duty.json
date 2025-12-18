@@ -1,0 +1,27 @@
+{
+  "name": "Wreck-It Ralph",
+  "subtitle": "Hero's Duty",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 8,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "OUTFLANK During your turn, whenever one of your other characters is banished, this character gets +1 this turn.",
+  "flavor_text": "I got that medal in the bag.",
+  "set_id": {
+    "set": "ARI",
+    "number": "27"
+  },
+  "rarity": "rare",
+  "id": "27_ARI",
+  "internal_name": "wreck-it ralph_hero's duty"
+}

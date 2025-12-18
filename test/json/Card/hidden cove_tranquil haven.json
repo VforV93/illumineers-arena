@@ -1,0 +1,24 @@
+{
+  "name": "Hidden Cove",
+  "subtitle": "Tranquil Haven",
+  "type": "location",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "willpower": 6,
+  "quest_value": 0,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "REVITALIZING WATERS Characters get +1 and +1 while here.",
+  "flavor_text": "Flounder, this is perfect! I can't wait to explore it. —Ariel",
+  "set_id": {
+    "set": "URS",
+    "number": "101"
+  },
+  "rarity": "common",
+  "id": "101_URS",
+  "internal_name": "hidden cove_tranquil haven"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Judy Hopps",
+  "subtitle": "Uncovering Clues",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "THOROUGH INVESTIGATION When you play this character and whenever she quests, look at the top 3 cards of your deck. You may reveal a Detective character card and put it into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "156"
+  },
+  "rarity": "super",
+  "id": "156_WHI",
+  "internal_name": "judy hopps_uncovering clues"
+}

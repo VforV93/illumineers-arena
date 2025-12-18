@@ -1,0 +1,24 @@
+{
+  "name": "Motunui",
+  "subtitle": "Island Paradise",
+  "type": "location",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "willpower": 5,
+  "quest_value": 1,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "REINCARNATION Whenever a character is banished while here, you may put that card into your inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "INK",
+    "number": "170"
+  },
+  "rarity": "uncommon",
+  "id": "170_INK",
+  "internal_name": "motunui_island paradise"
+}

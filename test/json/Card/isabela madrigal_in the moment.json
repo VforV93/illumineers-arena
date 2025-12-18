@@ -1,0 +1,28 @@
+{
+  "name": "Isabela Madrigal",
+  "subtitle": "In the Moment",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 4,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "I'M TIRED OF PERFECT Whenever one of your characters sings a song, this character can't be challenged until the start of your next turn.",
+  "flavor_text": "I just made something unexpected. Something sharp, something new.",
+  "set_id": {
+    "set": "ARI",
+    "number": "25"
+  },
+  "rarity": "rare",
+  "id": "25_ARI",
+  "internal_name": "isabela madrigal_in the moment"
+}

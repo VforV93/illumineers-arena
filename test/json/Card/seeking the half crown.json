@@ -1,0 +1,21 @@
+{
+  "name": "Seeking the Half Crown",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "For each Sorcerer character you have in play, you pay 1 less to play this action. Draw 2 cards.",
+  "flavor_text": "I see the other half, in the Inklands. Quick, my tiny companion! Fetch me that crown! —Jafar",
+  "set_id": {
+    "set": "AZS",
+    "number": "64"
+  },
+  "rarity": "rare",
+  "id": "64_AZS",
+  "internal_name": "seeking the half crown"
+}

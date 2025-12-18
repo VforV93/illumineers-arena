@@ -1,0 +1,23 @@
+{
+  "name": "Let the Storm Rage On",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can to sing this song for free.) Deal 2 damage to chosen character. Draw a card.",
+  "flavor_text": "The cold never bothered me anyway",
+  "set_id": {
+    "set": "ROF",
+    "number": "199"
+  },
+  "rarity": "common",
+  "id": "199_ROF",
+  "internal_name": "let the storm rage on"
+}

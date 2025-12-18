@@ -1,0 +1,21 @@
+{
+  "name": "Hypnotize",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Each opponent chooses and discards a card. Draw a card.",
+  "flavor_text": "Look me in the eye when I'm speaking to you.",
+  "set_id": {
+    "set": "ROF",
+    "number": "98"
+  },
+  "rarity": "common",
+  "id": "98_ROF",
+  "internal_name": "hypnotize"
+}

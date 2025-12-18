@@ -1,0 +1,27 @@
+{
+  "name": "Brutus",
+  "subtitle": "Fearsome Crocodile",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "SPITEFUL During your turn, when this character is banished, if one of your characters was damaged this turn, gain 2 lore.",
+  "flavor_text": "He's identical to Nero in cruelty and classiness.",
+  "set_id": {
+    "set": "JAF",
+    "number": "125"
+  },
+  "rarity": "common",
+  "id": "125_JAF",
+  "internal_name": "brutus_fearsome crocodile"
+}

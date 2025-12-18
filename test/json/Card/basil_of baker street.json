@@ -1,0 +1,30 @@
+{
+  "name": "Basil",
+  "subtitle": "Of Baker Street",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "What an ingenious device! If its light is refracted through these, then its images must resolve somewhere below.",
+  "set_id": {
+    "set": "ROF",
+    "number": "139"
+  },
+  "rarity": "common",
+  "id": "139_ROF",
+  "internal_name": "basil_of baker street"
+}

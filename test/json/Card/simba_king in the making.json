@@ -1,0 +1,31 @@
+{
+  "name": "Simba",
+  "subtitle": "King in the Making",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 3,
+  "keywords": [
+    "Boost"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince",
+    "Whisper"
+  ],
+  "rules_text": "Boost 3 (Once during your turn, you may pay 3 to put the top card of your deck facedown under this character.) TIMELY ALLIANCE Whenever you put a card under this character, you may reveal the top card of your deck. If it's a character card, you may play that character for free and they enter play exerted. Otherwise, put it on the bottom of your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "20"
+  },
+  "rarity": "super",
+  "id": "20_WHI",
+  "internal_name": "simba_king in the making"
+}

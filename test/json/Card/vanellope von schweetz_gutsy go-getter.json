@@ -1,0 +1,29 @@
+{
+  "name": "Vanellope Von Schweetz",
+  "subtitle": "Gutsy Go-Getter",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess",
+    "Racer"
+  ],
+  "rules_text": "AS READY AS I'LL EVER BE At the start of your turn, if this character is at a location, draw a card and gain 1 lore.",
+  "flavor_text": "Almost got it!",
+  "set_id": {
+    "set": "AZS",
+    "number": "110"
+  },
+  "rarity": "uncommon",
+  "id": "110_AZS",
+  "internal_name": "vanellope von schweetz_gutsy go-getter"
+}

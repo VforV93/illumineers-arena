@@ -1,0 +1,31 @@
+{
+  "name": "Calhoun",
+  "subtitle": "Courageous Rescuer",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Racer"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Calhoun.) BACK TO START POSITIONS! Whenever this character challenges another character, you may return a Racer character card from your discard to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "26"
+  },
+  "rarity": "rare",
+  "id": "26_ARI",
+  "internal_name": "calhoun_courageous rescuer"
+}

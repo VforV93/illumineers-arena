@@ -1,0 +1,21 @@
+{
+  "name": "The Game's Afoot!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Move up to 2 of your characters to the same location for free. That location gains Resist +2 until the start of your next turn. (Damage dealt to it is reduced by 2.)",
+  "flavor_text": "We've not a moment to lose! —Basil",
+  "set_id": {
+    "set": "WHI",
+    "number": "198"
+  },
+  "rarity": "uncommon",
+  "id": "198_WHI",
+  "internal_name": "the game's afoot!"
+}

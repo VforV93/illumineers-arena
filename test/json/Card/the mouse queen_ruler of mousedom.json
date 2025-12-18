@@ -1,0 +1,28 @@
+{
+  "name": "The Mouse Queen",
+  "subtitle": "Ruler of Mousedom",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Queen"
+  ],
+  "rules_text": "",
+  "flavor_text": "After that dreadful Ratigan business, I know about villains. This Jafar is certainly a villain of the highest order.",
+  "set_id": {
+    "set": "JAF",
+    "number": "153"
+  },
+  "rarity": "common",
+  "id": "153_JAF",
+  "internal_name": "the mouse queen_ruler of mousedom"
+}

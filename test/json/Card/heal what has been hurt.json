@@ -1,0 +1,23 @@
+{
+  "name": "Heal What Has Been Hurt",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can to play this song for free.) Remove up to 3 damage from chosen character. Draw a card.",
+  "flavor_text": "Let your power shine Make the clock reverse...",
+  "set_id": {
+    "set": "INK",
+    "number": "26"
+  },
+  "rarity": "common",
+  "id": "26_INK",
+  "internal_name": "heal what has been hurt"
+}

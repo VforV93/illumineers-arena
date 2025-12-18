@@ -1,0 +1,33 @@
+{
+  "name": "John Silver",
+  "subtitle": "Stern Captain",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Resist"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain",
+    "Alien",
+    "Pirate",
+    "Captain"
+  ],
+  "rules_text": "Shift 5 (You may pay 5 to play this on top of one of your characters named John Silver.) Resist +2 (Damage dealt to this character is reduced by 2.) DON'T JUST SIT THERE! At the start of your turn, deal 1 damage to each opposing ready character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "194"
+  },
+  "rarity": "legendary",
+  "id": "194_AZS",
+  "internal_name": "john silver_stern captain"
+}

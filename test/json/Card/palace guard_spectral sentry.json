@@ -1,0 +1,30 @@
+{
+  "name": "Palace Guard",
+  "subtitle": "Spectral Sentry",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Vanish"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Illusion"
+  ],
+  "rules_text": "Vanish (When an opponent chooses this character for an action, banish them.)",
+  "flavor_text": "All of the power of the normal guards, with none of the insolence. —Jafar",
+  "set_id": {
+    "set": "JAF",
+    "number": "45"
+  },
+  "rarity": "common",
+  "id": "45_JAF",
+  "internal_name": "palace guard_spectral sentry"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Elsa",
+  "subtitle": "Ice Maker",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst",
+    "sapphire"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Elsa.) WINTER WALL Whenever this character quests, you may exert chosen character. If you do and you have a character named Anna in play, the chosen character can't ready at the start of their next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "69"
+  },
+  "rarity": "super",
+  "id": "69_ARI",
+  "internal_name": "elsa_ice maker"
+}

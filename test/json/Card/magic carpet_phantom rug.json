@@ -1,0 +1,30 @@
+{
+  "name": "Magic Carpet",
+  "subtitle": "Phantom Rug",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Vanish"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Illusion"
+  ],
+  "rules_text": "Vanish (When an opponent chooses this character for an action, banish them.) SPECTRAL FORCE Your other Illusion characters gain Challenger +1. (They get +1 while challenging.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "183"
+  },
+  "rarity": "common",
+  "id": "183_JAF",
+  "internal_name": "magic carpet_phantom rug"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Hiram Flaversham",
+  "subtitle": "Intrigued Inventor",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 0,
+  "willpower": 2,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Inventor"
+  ],
+  "rules_text": "",
+  "flavor_text": "He'll find a way to make anything mouse-sized.",
+  "set_id": {
+    "set": "AZS",
+    "number": "159"
+  },
+  "rarity": "rare",
+  "id": "159_AZS",
+  "internal_name": "hiram flaversham_intrigued inventor"
+}

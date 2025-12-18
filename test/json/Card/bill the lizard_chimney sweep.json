@@ -1,0 +1,26 @@
+{
+  "name": "Bill the Lizard",
+  "subtitle": "Chimney Sweep",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "NOTHING TO IT While another character in play has damage, this character gains Evasive. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "We need a lazard with a lizard! —White Rabbit",
+  "set_id": {
+    "set": "JAF",
+    "number": "90"
+  },
+  "rarity": "common",
+  "id": "90_JAF",
+  "internal_name": "bill the lizard_chimney sweep"
+}

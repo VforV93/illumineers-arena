@@ -1,0 +1,30 @@
+{
+  "name": "Basil",
+  "subtitle": "Great Mouse Detective",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 3,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "Shift 5 (You may pay 5 to play this on top of one of your characters named Basil.) THERE'S ALWAYS A CHANCE If you used Shift to play this character, you may draw 2 cards when he enters play.",
+  "flavor_text": "A solution always presents itself.",
+  "set_id": {
+    "set": "ROF",
+    "number": "138"
+  },
+  "rarity": "super",
+  "id": "138_ROF",
+  "internal_name": "basil_great mouse detective"
+}

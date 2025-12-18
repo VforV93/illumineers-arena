@@ -1,0 +1,27 @@
+{
+  "name": "Finnick",
+  "subtitle": "Tiny Terror",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "YOU BETTER RUN When you play this character, you may pay 2 to return chosen opposing character with 2 or less to their player's hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "74"
+  },
+  "rarity": "common",
+  "id": "74_WHI",
+  "internal_name": "finnick_tiny terror"
+}

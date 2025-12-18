@@ -1,0 +1,23 @@
+{
+  "name": "Go the Distance",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 2 or more can to sing this song for free.) Ready chosen damaged character of yours. They can't quest for the rest of this turn. Draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "129"
+  },
+  "rarity": "common",
+  "id": "129_ROF",
+  "internal_name": "go the distance"
+}

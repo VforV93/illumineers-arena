@@ -1,0 +1,23 @@
+{
+  "name": "A Very Merry Unbirthday",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 1 or more can to sing this song for free.) Each opponent puts the top 2 cards of their deck into their discard.",
+  "flavor_text": "Now blow the candle out, my dear And make your wish come true",
+  "set_id": {
+    "set": "AZS",
+    "number": "60"
+  },
+  "rarity": "common",
+  "id": "60_AZS",
+  "internal_name": "a very merry unbirthday"
+}

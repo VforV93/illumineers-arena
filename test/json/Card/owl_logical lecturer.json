@@ -1,0 +1,27 @@
+{
+  "name": "Owl",
+  "subtitle": "Logical Lecturer",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "For instance, based on the quality of the light and the subtle change in wind direction, I can safely say that it is time for tea.",
+  "set_id": {
+    "set": "ROF",
+    "number": "156"
+  },
+  "rarity": "common",
+  "id": "156_ROF",
+  "internal_name": "owl_logical lecturer"
+}

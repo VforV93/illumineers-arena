@@ -1,0 +1,28 @@
+{
+  "name": "Hades",
+  "subtitle": "Meticulous Plotter",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Deity"
+  ],
+  "rules_text": "",
+  "flavor_text": "This neat little scheme has Ursula's tentacles all over it. That sneaky sea witch... Wait! I can use this. She can keep those obnoxious Illumineers busy while I roll out my own plan.",
+  "set_id": {
+    "set": "URS",
+    "number": "145"
+  },
+  "rarity": "uncommon",
+  "id": "145_URS",
+  "internal_name": "hades_meticulous plotter"
+}

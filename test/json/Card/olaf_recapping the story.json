@@ -1,0 +1,27 @@
+{
+  "name": "Olaf",
+  "subtitle": "Recapping the Story",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "ENDLESS TALE When you play this character, chosen opposing character gets -1 this turn.",
+  "flavor_text": "It began with two sisters. One born with magical powers, and one born powerless. Their love of snowmen, infinite.",
+  "set_id": {
+    "set": "JAF",
+    "number": "156"
+  },
+  "rarity": "common",
+  "id": "156_JAF",
+  "internal_name": "olaf_recapping the story"
+}

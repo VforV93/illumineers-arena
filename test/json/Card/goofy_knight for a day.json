@@ -1,0 +1,28 @@
+{
+  "name": "Goofy",
+  "subtitle": "Knight for a Day",
+  "type": "character",
+  "ink_cost": 9,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 10,
+  "willpower": 10,
+  "quest_value": 4,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Knight"
+  ],
+  "rules_text": "",
+  "flavor_text": "It's a banner day for Sir Goofy, who is steeled to prove his mettle against anyone courting trouble—joust in case.",
+  "set_id": {
+    "set": "ROF",
+    "number": "180"
+  },
+  "rarity": "rare",
+  "id": "180_ROF",
+  "internal_name": "goofy_knight for a day"
+}

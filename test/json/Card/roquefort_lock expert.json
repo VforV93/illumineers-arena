@@ -1,0 +1,27 @@
+{
+  "name": "Roquefort",
+  "subtitle": "Lock Expert",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "SAFEKEEPING Whenever this character quests, you may put chosen item into its player's inkwell facedown and exerted.",
+  "flavor_text": "Jafar will never expect us to hide lore from him in his own safe! How exciting!",
+  "set_id": {
+    "set": "JAF",
+    "number": "172"
+  },
+  "rarity": "uncommon",
+  "id": "172_JAF",
+  "internal_name": "roquefort_lock expert"
+}

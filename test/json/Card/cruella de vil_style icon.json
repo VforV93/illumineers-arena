@@ -1,0 +1,27 @@
+{
+  "name": "Cruella De Vil",
+  "subtitle": "Style Icon",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "OUT OF SEASON Once during your turn, whenever a character with cost 2 or less is banished, put the top card of your deck into your inkwell facedown and exerted. INSULTING REMARK During your turn, each opposing character with cost 2 or less gets -1.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "FAB",
+    "number": "143"
+  },
+  "rarity": "legendary",
+  "id": "143_FAB",
+  "internal_name": "cruella de vil_style icon"
+}

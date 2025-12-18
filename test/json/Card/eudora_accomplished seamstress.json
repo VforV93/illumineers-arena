@@ -1,0 +1,27 @@
+{
+  "name": "Eudora",
+  "subtitle": "Accomplished Seamstress",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 9,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Love holds everything together.",
+  "set_id": {
+    "set": "ROF",
+    "number": "7"
+  },
+  "rarity": "common",
+  "id": "7_ROF",
+  "internal_name": "eudora_accomplished seamstress"
+}

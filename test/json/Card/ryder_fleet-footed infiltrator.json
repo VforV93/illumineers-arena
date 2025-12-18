@@ -1,0 +1,29 @@
+{
+  "name": "Ryder",
+  "subtitle": "Fleet-Footed Infiltrator",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "Sheesh, what is it with this high sultan guy? Can't he put in stairs like a normal person?",
+  "set_id": {
+    "set": "JAF",
+    "number": "56"
+  },
+  "rarity": "common",
+  "id": "56_JAF",
+  "internal_name": "ryder_fleet-footed infiltrator"
+}

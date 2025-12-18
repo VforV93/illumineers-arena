@@ -1,0 +1,21 @@
+{
+  "name": "Family Fishing Pole",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "WATCH CLOSELY This item enters play exerted. THE PERFECT CAST , 1 , Banish this item — Return chosen exerted character of yours to your hand to gain 2 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "FAB",
+    "number": "100"
+  },
+  "rarity": "rare",
+  "id": "100_FAB",
+  "internal_name": "family fishing pole"
+}

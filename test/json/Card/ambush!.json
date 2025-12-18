@@ -1,0 +1,21 @@
+{
+  "name": "Ambush!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "one of your characters to deal damage equal to their to chosen character.",
+  "flavor_text": "Pirates will use any advantage they can get.",
+  "set_id": {
+    "set": "AZS",
+    "number": "198"
+  },
+  "rarity": "rare",
+  "id": "198_AZS",
+  "internal_name": "ambush!"
+}

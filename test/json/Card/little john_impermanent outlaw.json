@@ -1,0 +1,30 @@
+{
+  "name": "Little John",
+  "subtitle": "Impermanent Outlaw",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 3,
+  "keywords": [
+    "Boost"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Whisper"
+  ],
+  "rules_text": "Boost 3 (Once during your turn, you may pay 3 to put the top card of your deck facedown under this character.) READY TO RASSLE Whenever you put a card under this character, ready him.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "92"
+  },
+  "rarity": "super",
+  "id": "92_WHI",
+  "internal_name": "little john_impermanent outlaw"
+}

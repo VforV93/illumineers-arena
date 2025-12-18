@@ -1,0 +1,21 @@
+{
+  "name": "Vision Slab",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "DANGER REVEALED At the start of your turn, if an opposing character has damage, gain 1 lore. TRAPPED! Damage counters can't be removed.",
+  "flavor_text": "Tío Bruno! What's happening to him? We have to help! —Mirabel",
+  "set_id": {
+    "set": "URS",
+    "number": "100"
+  },
+  "rarity": "uncommon",
+  "id": "100_URS",
+  "internal_name": "vision slab"
+}

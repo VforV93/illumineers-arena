@@ -1,0 +1,28 @@
+{
+  "name": "Mufasa",
+  "subtitle": "Respected King",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "King"
+  ],
+  "rules_text": "",
+  "flavor_text": "Do you see this pillar? Even after it has fallen, it still can serve a purpose.",
+  "set_id": {
+    "set": "ARI",
+    "number": "196"
+  },
+  "rarity": "uncommon",
+  "id": "196_ARI",
+  "internal_name": "mufasa_respected king"
+}

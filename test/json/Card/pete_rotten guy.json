@@ -1,0 +1,28 @@
+{
+  "name": "Pete",
+  "subtitle": "Rotten Guy",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Musketeer"
+  ],
+  "rules_text": "",
+  "flavor_text": "Minnie: This is an outrage!   Pete: No. It's my nefarious plan to steal the throne.",
+  "set_id": {
+    "set": "URS",
+    "number": "86"
+  },
+  "rarity": "uncommon",
+  "id": "86_URS",
+  "internal_name": "pete_rotten guy"
+}

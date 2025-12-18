@@ -1,0 +1,29 @@
+{
+  "name": "Goofy",
+  "subtitle": "Extreme Athlete",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 7,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) STAR POWER Whenever this character challenges another character, your other characters get +1 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "139"
+  },
+  "rarity": "super",
+  "id": "139_ARI",
+  "internal_name": "goofy_extreme athlete"
+}

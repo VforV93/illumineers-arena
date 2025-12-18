@@ -1,0 +1,28 @@
+{
+  "name": "Bruno Madrigal",
+  "subtitle": "Out of the Shadows",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "IT WAS YOUR VISION When you play this character, chosen character gains “When this character is banished in a challenge, you may return this card to your hand” this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "38"
+  },
+  "rarity": "rare",
+  "id": "38_URS",
+  "internal_name": "bruno madrigal_out of the shadows"
+}

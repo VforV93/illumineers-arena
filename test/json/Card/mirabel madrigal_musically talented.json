@@ -1,0 +1,31 @@
+{
+  "name": "Mirabel Madrigal",
+  "subtitle": "Musically Talented",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Madrigal"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Mirabel Madrigal.) HER OWN SPECIAL GIFT Whenever this character quests, you may return a song card with cost 3 or less from your discard to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "35"
+  },
+  "rarity": "super",
+  "id": "35_ARI",
+  "internal_name": "mirabel madrigal_musically talented"
+}

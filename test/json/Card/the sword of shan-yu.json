@@ -1,0 +1,21 @@
+{
+  "name": "The Sword of Shan-Yu",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "WORTHY WEAPON , one of your characters — Ready chosen character. They can't quest for the rest of this turn.",
+  "flavor_text": "I know what this means to you. —The Emperor",
+  "set_id": {
+    "set": "JAF",
+    "number": "152"
+  },
+  "rarity": "rare",
+  "id": "152_JAF",
+  "internal_name": "the sword of shan-yu"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "RLS Legacy",
+  "subtitle": "Solar Galleon",
+  "type": "location",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "willpower": 8,
+  "quest_value": 2,
+  "move_cost": 3,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "THIS IS OUR SHIP Characters gain Evasive while here. (Only characters with Evasive can challenge them.) HEAVE TOGETHER NOW If you have a character here, you pay 2 less to move a character of yours here.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "INK",
+    "number": "136"
+  },
+  "rarity": "rare",
+  "id": "136_INK",
+  "internal_name": "rls legacy_solar galleon"
+}

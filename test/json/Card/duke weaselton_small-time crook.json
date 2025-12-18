@@ -1,0 +1,28 @@
+{
+  "name": "Duke Weaselton",
+  "subtitle": "Small-Time Crook",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "It's <Wee>-sel-ton.",
+  "set_id": {
+    "set": "ROF",
+    "number": "146"
+  },
+  "rarity": "common",
+  "id": "146_ROF",
+  "internal_name": "duke weaselton_small-time crook"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Chernabog",
+  "subtitle": "Creature of the Night",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "MIDNIGHT REVEL When you play this character, each opponent chooses and exerts one of their ready characters. They can't ready at the start of their next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "50"
+  },
+  "rarity": "rare",
+  "id": "50_ARI",
+  "internal_name": "chernabog_creature of the night"
+}

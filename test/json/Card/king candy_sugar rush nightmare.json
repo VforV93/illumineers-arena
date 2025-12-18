@@ -1,0 +1,30 @@
+{
+  "name": "King Candy",
+  "subtitle": "Sugar Rush Nightmare",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "King",
+    "Racer"
+  ],
+  "rules_text": "A NEW ROSTER When this character is banished, you may return another Racer character card from your discard to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "23"
+  },
+  "rarity": "uncommon",
+  "id": "23_JAF",
+  "internal_name": "king candy_sugar rush nightmare"
+}

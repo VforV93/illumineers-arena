@@ -1,0 +1,27 @@
+{
+  "name": "Gaston",
+  "subtitle": "Scheming Suitor",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "YES, I'M INTIMIDATING While one or more opponents have no cards in their hands, this character gets +3.",
+  "flavor_text": "Don't I deserve the best?",
+  "set_id": {
+    "set": "ROF",
+    "number": "83"
+  },
+  "rarity": "common",
+  "id": "83_ROF",
+  "internal_name": "gaston_scheming suitor"
+}

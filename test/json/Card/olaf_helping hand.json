@@ -1,0 +1,27 @@
+{
+  "name": "Olaf",
+  "subtitle": "Helping Hand",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "SECOND CHANCE When this character leaves play, you may return chosen character of yours to your hand.",
+  "flavor_text": "Here, hold this while l get help. Try not to go anywhere.",
+  "set_id": {
+    "set": "WHI",
+    "number": "57"
+  },
+  "rarity": "uncommon",
+  "id": "57_WHI",
+  "internal_name": "olaf_helping hand"
+}

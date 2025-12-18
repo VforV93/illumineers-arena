@@ -1,0 +1,21 @@
+{
+  "name": "So Be It!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Each of your characters gets +1 this turn. You may banish chosen item.",
+  "flavor_text": "He's a patient merman—up to a point.",
+  "set_id": {
+    "set": "WHI",
+    "number": "94"
+  },
+  "rarity": "common",
+  "id": "94_WHI",
+  "internal_name": "so be it!"
+}

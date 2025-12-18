@@ -1,0 +1,29 @@
+{
+  "name": "Kakamora",
+  "subtitle": "Boarding Party",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Pirate"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.)",
+  "flavor_text": "Moana: Do you think they saw us? Maui: They saw us.",
+  "set_id": {
+    "set": "AZS",
+    "number": "104"
+  },
+  "rarity": "uncommon",
+  "id": "104_AZS",
+  "internal_name": "kakamora_boarding party"
+}

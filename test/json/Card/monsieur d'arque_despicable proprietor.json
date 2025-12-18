@@ -1,0 +1,27 @@
+{
+  "name": "Monsieur D'Arque",
+  "subtitle": "Despicable Proprietor",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "I'VE COME TO COLLECT Whenever this character quests, you may banish chosen item of yours to draw a card.",
+  "flavor_text": "I can help you with your problem... for the right price.",
+  "set_id": {
+    "set": "ARI",
+    "number": "157"
+  },
+  "rarity": "common",
+  "id": "157_ARI",
+  "internal_name": "monsieur d'arque_despicable proprietor"
+}

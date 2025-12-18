@@ -1,0 +1,27 @@
+{
+  "name": "Scuttle",
+  "subtitle": "Expert on Humans",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "LET ME SEE When you play this character, look at the top 4 cards of your deck. You may reveal an item card and put it into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "Wow. This is special. This is very, very unusual.",
+  "set_id": {
+    "set": "URS",
+    "number": "154"
+  },
+  "rarity": "uncommon",
+  "id": "154_URS",
+  "internal_name": "scuttle_expert on humans"
+}

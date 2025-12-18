@@ -1,0 +1,27 @@
+{
+  "name": "Koda",
+  "subtitle": "Smallish Bear",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "And then they were like, ‘How'd you catch so many fish, Koda?' And I said, ‘Well, you know me. I <know> how to catch fish.' And they said...",
+  "set_id": {
+    "set": "ARI",
+    "number": "34"
+  },
+  "rarity": "uncommon",
+  "id": "34_ARI",
+  "internal_name": "koda_smallish bear"
+}

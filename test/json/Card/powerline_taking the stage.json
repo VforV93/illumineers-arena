@@ -1,0 +1,28 @@
+{
+  "name": "Powerline",
+  "subtitle": "Taking the Stage",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "Singer 4 (This character counts as cost 4 to sing songs.)",
+  "flavor_text": "Goin' to the Powerline concert. Ah! It's unbelievable, man. —P.J. Pete",
+  "set_id": {
+    "set": "FAB",
+    "number": "109"
+  },
+  "rarity": "common",
+  "id": "109_FAB",
+  "internal_name": "powerline_taking the stage"
+}

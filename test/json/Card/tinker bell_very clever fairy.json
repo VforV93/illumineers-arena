@@ -1,0 +1,28 @@
+{
+  "name": "Tinker Bell",
+  "subtitle": "Very Clever Fairy",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Fairy"
+  ],
+  "rules_text": "I CAN USE THAT Whenever one of your items is banished, you may put that card into your inkwell facedown and exerted.",
+  "flavor_text": "She lives in a world of possibilities.",
+  "set_id": {
+    "set": "INK",
+    "number": "157"
+  },
+  "rarity": "super",
+  "id": "157_INK",
+  "internal_name": "tinker bell_very clever fairy"
+}

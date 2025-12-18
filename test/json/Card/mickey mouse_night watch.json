@@ -1,0 +1,27 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Night Watch",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "BACKUP Your characters named Pluto gain Resist +1. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "Gee, Donald was right—it's spooky out here in the dark!",
+  "set_id": {
+    "set": "AZS",
+    "number": "187"
+  },
+  "rarity": "uncommon",
+  "id": "187_AZS",
+  "internal_name": "mickey mouse_night watch"
+}

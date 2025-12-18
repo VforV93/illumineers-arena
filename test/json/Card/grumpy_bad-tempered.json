@@ -1,0 +1,28 @@
+{
+  "name": "Grumpy",
+  "subtitle": "Bad-Tempered",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Seven_Dwarfs"
+  ],
+  "rules_text": "There's Trouble A-Brewin'\\ Your other Seven Dwarfs characters get +1.",
+  "flavor_text": "Sour as a green gooseberry!",
+  "set_id": {
+    "set": "ROF",
+    "number": "10"
+  },
+  "rarity": "common",
+  "id": "10_ROF",
+  "internal_name": "grumpy_bad-tempered"
+}

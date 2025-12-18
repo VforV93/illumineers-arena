@@ -1,0 +1,28 @@
+{
+  "name": "Hudson",
+  "subtitle": "Determined Reader",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Gargoyle"
+  ],
+  "rules_text": "FINDING ANSWERS When you play this character, you may draw a card, then choose and discard a card. STONE BY DAY If you have 3 or more cards in your hand, this character can't ready.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "180"
+  },
+  "rarity": "common",
+  "id": "180_WHI",
+  "internal_name": "hudson_determined reader"
+}

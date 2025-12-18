@@ -1,0 +1,27 @@
+{
+  "name": "Archimedes",
+  "subtitle": "Exceptional Owl",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "MORE TO LEARN Whenever an opponent chooses this character for an action or ability, you may draw a card.",
+  "flavor_text": "Archazia's library was a treasure trove of knowledge even for such an educated owl.",
+  "set_id": {
+    "set": "ARI",
+    "number": "76"
+  },
+  "rarity": "uncommon",
+  "id": "76_ARI",
+  "internal_name": "archimedes_exceptional owl"
+}

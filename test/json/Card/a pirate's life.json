@@ -1,0 +1,25 @@
+{
+  "name": "A Pirate's Life",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [
+    "Sing Together"
+  ],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "Sing Together 6 (Any number of your or your teammates' characters with total cost 6 or more may to sing this song for free.) Each opponent loses 2 lore. You gain 2 lore.",
+  "flavor_text": "Give me a career As a buccaneer",
+  "set_id": {
+    "set": "URS",
+    "number": "128"
+  },
+  "rarity": "uncommon",
+  "id": "128_URS",
+  "internal_name": "a pirate's life"
+}

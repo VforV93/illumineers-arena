@@ -1,0 +1,30 @@
+{
+  "name": "Hercules",
+  "subtitle": "Clumsy Kid",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.)",
+  "flavor_text": "Nice catch, Jerkules. —Village boy",
+  "set_id": {
+    "set": "URS",
+    "number": "108"
+  },
+  "rarity": "common",
+  "id": "108_URS",
+  "internal_name": "hercules_clumsy kid"
+}

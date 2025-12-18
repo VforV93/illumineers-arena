@@ -1,0 +1,26 @@
+{
+  "name": "Chief Bogo",
+  "subtitle": "Gazelle Fan",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "YOU LIKE GAZELLE TOO? While you have a character named Gazelle in play, this character gains Singer 6. (This character counts as cost 6 to sing songs.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "11"
+  },
+  "rarity": "common",
+  "id": "11_AZS",
+  "internal_name": "chief bogo_gazelle fan"
+}

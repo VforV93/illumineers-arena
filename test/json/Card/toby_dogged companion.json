@@ -1,0 +1,27 @@
+{
+  "name": "Toby",
+  "subtitle": "Dogged Companion",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Toby has the most splendid sense of smell of any hound I've trained. But he can be deucedly frisky. —Basil",
+  "set_id": {
+    "set": "ARI",
+    "number": "131"
+  },
+  "rarity": "common",
+  "id": "131_ARI",
+  "internal_name": "toby_dogged companion"
+}

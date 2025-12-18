@@ -1,0 +1,30 @@
+{
+  "name": "Robin Hood",
+  "subtitle": "Ephemeral Archer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Boost"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Whisper"
+  ],
+  "rules_text": "Boost 1 (Once during your turn, you may pay 1 to put the top card of your deck facedown under this character.) EXPERT SHOT Whenever this character quests, if there's a card under him, deal 1 damage to up to 2 chosen characters.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "171"
+  },
+  "rarity": "rare",
+  "id": "171_WHI",
+  "internal_name": "robin hood_ephemeral archer"
+}

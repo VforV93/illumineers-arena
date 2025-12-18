@@ -1,0 +1,30 @@
+{
+  "name": "Happy",
+  "subtitle": "Good-Natured",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Seven_Dwarfs"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "You couldn't pick a better friend.",
+  "set_id": {
+    "set": "ROF",
+    "number": "11"
+  },
+  "rarity": "common",
+  "id": "11_ROF",
+  "internal_name": "happy_good-natured"
+}

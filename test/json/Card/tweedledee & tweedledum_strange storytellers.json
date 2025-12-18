@@ -1,0 +1,27 @@
+{
+  "name": "Tweedledee & Tweedledum",
+  "subtitle": "Strange Storytellers",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald",
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "ANOTHER RECITATION Whenever this character quests, you may return chosen damaged character to their player's hand.",
+  "flavor_text": "You can't leave yet! Don't you want to hear the ending? —Tweedledee",
+  "set_id": {
+    "set": "ARI",
+    "number": "103"
+  },
+  "rarity": "uncommon",
+  "id": "103_ARI",
+  "internal_name": "tweedledee & tweedledum_strange storytellers"
+}

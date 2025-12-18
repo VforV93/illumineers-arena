@@ -1,0 +1,28 @@
+{
+  "name": "Dolores Madrigal",
+  "subtitle": "Easy Listener",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "MAGICAL INFORMANT When you play this character, if an opponent has an exerted character in play, you may draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "41"
+  },
+  "rarity": "common",
+  "id": "41_URS",
+  "internal_name": "dolores madrigal_easy listener"
+}

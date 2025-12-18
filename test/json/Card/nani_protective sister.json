@@ -1,0 +1,29 @@
+{
+  "name": "Nani",
+  "subtitle": "Protective Sister",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "Let me handle this, Lilo.",
+  "set_id": {
+    "set": "INK",
+    "number": "12"
+  },
+  "rarity": "uncommon",
+  "id": "12_INK",
+  "internal_name": "nani_protective sister"
+}

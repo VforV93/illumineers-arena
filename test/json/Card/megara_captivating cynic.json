@@ -1,0 +1,27 @@
+{
+  "name": "Megara",
+  "subtitle": "Captivating Cynic",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "SHADY DEAL When you play this character, choose and discard a card or banish this character.",
+  "flavor_text": "With love, there's always a catch.",
+  "set_id": {
+    "set": "URS",
+    "number": "79"
+  },
+  "rarity": "common",
+  "id": "79_URS",
+  "internal_name": "megara_captivating cynic"
+}

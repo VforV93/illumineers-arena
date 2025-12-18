@@ -1,0 +1,21 @@
+{
+  "name": "Field of Ice",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "ICY DEFENSE Whenever you play a character, they gain Resist +1 until the start of your next turn. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "166"
+  },
+  "rarity": "rare",
+  "id": "166_URS",
+  "internal_name": "field of ice"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Sleepy's Flute",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "A SILLY SONG — If you played a song this turn, gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "34"
+  },
+  "rarity": "rare",
+  "id": "34_ROF",
+  "internal_name": "sleepy's flute"
+}

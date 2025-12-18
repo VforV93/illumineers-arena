@@ -1,0 +1,29 @@
+{
+  "name": "Li Shang",
+  "subtitle": "Valorous General",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero"
+  ],
+  "rules_text": "Shift: Discard a character card (You may discard a character card to play this on top of one of your characters named Li Shang.) LEAD THE CHARGE Your characters with 4 or more get +1.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "112"
+  },
+  "rarity": "uncommon",
+  "id": "112_URS",
+  "internal_name": "li shang_valorous general"
+}

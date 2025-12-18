@@ -1,0 +1,31 @@
+{
+  "name": "Hercules",
+  "subtitle": "Daring Demigod",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 7,
+  "willpower": 3,
+  "quest_value": 0,
+  "keywords": [
+    "Rush",
+    "Reckless"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.) Reckless (This character can't quest and must challenge each turn if able.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "109"
+  },
+  "rarity": "uncommon",
+  "id": "109_URS",
+  "internal_name": "hercules_daring demigod"
+}

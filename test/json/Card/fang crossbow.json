@@ -1,0 +1,21 @@
+{
+  "name": "Fang Crossbow",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "CAREFUL AIM , 2 — Chosen character gets -2 this turn. STAY BACK! , Banish this item — Banish chosen Dragon character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "166"
+  },
+  "rarity": "uncommon",
+  "id": "166_ROF",
+  "internal_name": "fang crossbow"
+}

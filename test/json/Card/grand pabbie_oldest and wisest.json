@@ -1,0 +1,27 @@
+{
+  "name": "Grand Pabbie",
+  "subtitle": "Oldest and Wisest",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor"
+  ],
+  "rules_text": "ANCIENT INSIGHT Whenever you remove 1 or more damage from one of your characters, gain 2 lore.",
+  "flavor_text": "When he talks, even the sky listens.",
+  "set_id": {
+    "set": "ROF",
+    "number": "148"
+  },
+  "rarity": "super",
+  "id": "148_ROF",
+  "internal_name": "grand pabbie_oldest and wisest"
+}

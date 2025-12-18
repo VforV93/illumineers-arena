@@ -1,0 +1,27 @@
+{
+  "name": "Wilhelmina Packard",
+  "subtitle": "The Radio Operator",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Helga: Sounds metallic. Could be an echo off one of the rocks. Wilhelmina: Do you want to do my job? Be my guest.",
+  "set_id": {
+    "set": "JAF",
+    "number": "85"
+  },
+  "rarity": "common",
+  "id": "85_JAF",
+  "internal_name": "wilhelmina packard_the radio operator"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Promising Lead",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen character gets +1 and gains Support this turn. (Whenever they quest, you may add their to another chosen character's this turn.)",
+  "flavor_text": "The books on these pages match up with those shelves. And the ley lines... The answer's right here! —Judy Hopps",
+  "set_id": {
+    "set": "WHI",
+    "number": "162"
+  },
+  "rarity": "common",
+  "id": "162_WHI",
+  "internal_name": "promising lead"
+}

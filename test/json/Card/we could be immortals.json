@@ -1,0 +1,23 @@
+{
+  "name": "We Could Be Immortals",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 4 or more can to sing this song for free.) Your Inventor characters gain Resist +6 this turn. Then, put this card into your inkwell facedown and exerted. (Damage dealt to them is reduced by 6.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "162"
+  },
+  "rarity": "rare",
+  "id": "162_AZS",
+  "internal_name": "we could be immortals"
+}

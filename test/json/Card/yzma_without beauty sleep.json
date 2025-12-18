@@ -1,0 +1,28 @@
+{
+  "name": "Yzma",
+  "subtitle": "Without Beauty Sleep",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "",
+  "flavor_text": "Yzma: Llamas! All I see when I close my eyes is llamas!%Kronk: Weird. I just saw one in the flood. Poor little guy.",
+  "set_id": {
+    "set": "ROF",
+    "number": "61"
+  },
+  "rarity": "uncommon",
+  "id": "61_ROF",
+  "internal_name": "yzma_without beauty sleep"
+}

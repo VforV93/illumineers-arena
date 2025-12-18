@@ -1,0 +1,28 @@
+{
+  "name": "Prince Naveen",
+  "subtitle": "Carefree Explorer",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "",
+  "flavor_text": "Dance little friends—fill the air with light and joy. Achidanza! It is like seeing music come to life.",
+  "set_id": {
+    "set": "AZS",
+    "number": "10"
+  },
+  "rarity": "common",
+  "id": "10_AZS",
+  "internal_name": "prince naveen_carefree explorer"
+}

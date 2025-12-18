@@ -1,0 +1,28 @@
+{
+  "name": "Queen of Hearts",
+  "subtitle": "Wonderland Empress",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Queen"
+  ],
+  "rules_text": "ALL WAYS HERE ARE MY WAYS Whenever this character quests, your other Villain characters get +1 this turn.",
+  "flavor_text": "The more of the Inklands she claims, the more she wants.",
+  "set_id": {
+    "set": "INK",
+    "number": "20"
+  },
+  "rarity": "uncommon",
+  "id": "20_INK",
+  "internal_name": "queen of hearts_wonderland empress"
+}

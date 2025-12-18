@@ -1,0 +1,31 @@
+{
+  "name": "Daisy Duck",
+  "subtitle": "Paranormal Investigator",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Support"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Daisy Duck.) Support (Whenever this character quests, you may add their to another chosen character's this turn.) STRANGE HAPPENINGS While this character is exerted, cards enter opponents' inkwells exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "154"
+  },
+  "rarity": "legendary",
+  "id": "154_WHI",
+  "internal_name": "daisy duck_paranormal investigator"
+}

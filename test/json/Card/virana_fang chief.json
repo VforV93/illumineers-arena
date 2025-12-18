@@ -1,0 +1,28 @@
+{
+  "name": "Virana",
+  "subtitle": "Fang Chief",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Queen"
+  ],
+  "rules_text": "",
+  "flavor_text": "I must make the hard decisions to protect my daughter, especially in this unfamiliar world.",
+  "set_id": {
+    "set": "ROF",
+    "number": "95"
+  },
+  "rarity": "common",
+  "id": "95_ROF",
+  "internal_name": "virana_fang chief"
+}

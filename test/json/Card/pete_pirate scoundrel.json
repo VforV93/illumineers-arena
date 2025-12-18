@@ -1,0 +1,28 @@
+{
+  "name": "Pete",
+  "subtitle": "Pirate Scoundrel",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Pirate"
+  ],
+  "rules_text": "PILFER AND PLUNDER Whenever you play an action that isn't a song, you may banish chosen item.",
+  "flavor_text": "I wasn't stealin' it! I was just keepin' it safe.",
+  "set_id": {
+    "set": "ARI",
+    "number": "89"
+  },
+  "rarity": "common",
+  "id": "89_ARI",
+  "internal_name": "pete_pirate scoundrel"
+}

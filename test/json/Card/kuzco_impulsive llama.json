@@ -1,0 +1,30 @@
+{
+  "name": "Kuzco",
+  "subtitle": "Impulsive Llama",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst",
+    "emerald"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "King"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Kuzco.) WHAT DOES THIS DO? When you play this character, each opponent chooses one of their characters and puts that card on the bottom of their deck. Then, each opponent may draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "67"
+  },
+  "rarity": "rare",
+  "id": "67_JAF",
+  "internal_name": "kuzco_impulsive llama"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Dumptruck",
+  "subtitle": "Karnage's Second Mate",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 0,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Pirate"
+  ],
+  "rules_text": "LET ME AT 'EM When you play this character, you may deal 1 damage to chosen character.",
+  "flavor_text": "Say, let me do it, Mad Dog. It's my turn.",
+  "set_id": {
+    "set": "JAF",
+    "number": "185"
+  },
+  "rarity": "common",
+  "id": "185_JAF",
+  "internal_name": "dumptruck_karnage's second mate"
+}

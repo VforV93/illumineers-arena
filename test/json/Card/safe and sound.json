@@ -1,0 +1,21 @@
+{
+  "name": "Safe and Sound",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen character of yours can't be challenged until the start of your next turn.",
+  "flavor_text": "Here I am, mama!",
+  "set_id": {
+    "set": "AZS",
+    "number": "30"
+  },
+  "rarity": "rare",
+  "id": "30_AZS",
+  "internal_name": "safe and sound"
+}

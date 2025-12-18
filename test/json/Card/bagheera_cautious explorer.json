@@ -1,0 +1,27 @@
+{
+  "name": "Bagheera",
+  "subtitle": "Cautious Explorer",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "He had seen many strange things in the Mysterious Ruins, but the glowing river was the most concerning. It looked and moved like water but somehow felt... different.",
+  "set_id": {
+    "set": "WHI",
+    "number": "12"
+  },
+  "rarity": "uncommon",
+  "id": "12_WHI",
+  "internal_name": "bagheera_cautious explorer"
+}

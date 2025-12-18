@@ -1,0 +1,27 @@
+{
+  "name": "Rabbit",
+  "subtitle": "Reluctant Host",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Pooh: Isn't there anybody here at all?%Rabbit: Nobody!%Pooh: Somebody's there... because somebody must have said 'Nobody.' ",
+  "set_id": {
+    "set": "ROF",
+    "number": "158"
+  },
+  "rarity": "common",
+  "id": "158_ROF",
+  "internal_name": "rabbit_reluctant host"
+}

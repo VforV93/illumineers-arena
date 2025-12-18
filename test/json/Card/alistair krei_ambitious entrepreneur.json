@@ -1,0 +1,27 @@
+{
+  "name": "Alistair Krei",
+  "subtitle": "Ambitious Entrepreneur",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Inventor"
+  ],
+  "rules_text": "AN EYE FOR TECH When you play this character, if an opponent has an item in play, gain 1 lore.",
+  "flavor_text": "Sleek yet strong... These inkrunners are an extraordinary feat of engineering.",
+  "set_id": {
+    "set": "AZS",
+    "number": "87"
+  },
+  "rarity": "common",
+  "id": "87_AZS",
+  "internal_name": "alistair krei_ambitious entrepreneur"
+}

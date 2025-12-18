@@ -1,0 +1,21 @@
+{
+  "name": "Begone!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Return chosen character, item, or location with cost 3 or less to their player's hand.",
+  "flavor_text": "Alakazam, alakazook, send this page back to its book!",
+  "set_id": {
+    "set": "WHI",
+    "number": "61"
+  },
+  "rarity": "common",
+  "id": "61_WHI",
+  "internal_name": "begone!"
+}

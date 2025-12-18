@@ -1,0 +1,21 @@
+{
+  "name": "Avalanche",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Deal 1 damage to each opposing character. You may banish chosen location.",
+  "flavor_text": "A little snow never hurt anyone. That big rock, however...",
+  "set_id": {
+    "set": "URS",
+    "number": "195"
+  },
+  "rarity": "uncommon",
+  "id": "195_URS",
+  "internal_name": "avalanche"
+}

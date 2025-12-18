@@ -1,0 +1,28 @@
+{
+  "name": "Maui",
+  "subtitle": "Whale",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 8,
+  "willpower": 8,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Deity"
+  ],
+  "rules_text": "THIS MISSION IS CURSED This character can't ready at the start of your turn. I GOT YOUR BACK 2 — Ready this character. He can't quest for the rest of this turn.",
+  "flavor_text": "Always ready to make a splash.",
+  "set_id": {
+    "set": "INK",
+    "number": "114"
+  },
+  "rarity": "rare",
+  "id": "114_INK",
+  "internal_name": "maui_whale"
+}

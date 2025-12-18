@@ -1,0 +1,28 @@
+{
+  "name": "Maurice",
+  "subtitle": "Unconventional Inventor",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Inventor"
+  ],
+  "rules_text": "HOW ON EARTH DID THAT HAPPEN? When you play this character, you may banish chosen item of yours to draw a card. If the banished item is named Maurice's Machine, you may also banish chosen character with 2 or less.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "138"
+  },
+  "rarity": "rare",
+  "id": "138_ARI",
+  "internal_name": "maurice_unconventional inventor"
+}

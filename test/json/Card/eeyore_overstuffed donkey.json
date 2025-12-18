@@ -1,0 +1,29 @@
+{
+  "name": "Eeyore",
+  "subtitle": "Overstuffed Donkey",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Resist"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Resist +1 (Damage dealt to this character is reduced by 1.)",
+  "flavor_text": "Not much of a roadblock, but I suppose I'll do.",
+  "set_id": {
+    "set": "INK",
+    "number": "172"
+  },
+  "rarity": "common",
+  "id": "172_INK",
+  "internal_name": "eeyore_overstuffed donkey"
+}

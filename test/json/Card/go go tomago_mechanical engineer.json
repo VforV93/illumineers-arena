@@ -1,0 +1,28 @@
+{
+  "name": "Go Go Tomago",
+  "subtitle": "Mechanical Engineer",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Inventor"
+  ],
+  "rules_text": "NEED THIS! When you play a Floodborn character on this card, you may put the top card of your deck into your inkwell facedown and exerted.",
+  "flavor_text": "Check it out! This ‘ink' offers so many possibilities.",
+  "set_id": {
+    "set": "JAF",
+    "number": "159"
+  },
+  "rarity": "common",
+  "id": "159_JAF",
+  "internal_name": "go go tomago_mechanical engineer"
+}

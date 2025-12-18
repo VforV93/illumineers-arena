@@ -1,0 +1,28 @@
+{
+  "name": "Beast",
+  "subtitle": "Selfless Protector",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 8,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "SHIELD ANOTHER Whenever one of your other characters would be dealt damage, put that many damage counters on this character instead.",
+  "flavor_text": "You'll have to go through me first.",
+  "set_id": {
+    "set": "ROF",
+    "number": "172"
+  },
+  "rarity": "super",
+  "id": "172_ROF",
+  "internal_name": "beast_selfless protector"
+}

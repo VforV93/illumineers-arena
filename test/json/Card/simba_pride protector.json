@@ -1,0 +1,30 @@
+{
+  "name": "Simba",
+  "subtitle": "Pride Protector",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Simba.) UNDERSTAND THE BALANCE At the end of your turn, if this character is exerted, you may ready your other characters.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "20"
+  },
+  "rarity": "legendary",
+  "id": "20_AZS",
+  "internal_name": "simba_pride protector"
+}

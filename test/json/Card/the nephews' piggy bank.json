@@ -1,0 +1,21 @@
+{
+  "name": "The Nephews' Piggy Bank",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "INSIDE JOB If you have a character named Donald Duck in play, you pay 1 less to play this item. PAYOFF — Chosen character gets -1 until the start of your next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "44"
+  },
+  "rarity": "uncommon",
+  "id": "44_JAF",
+  "internal_name": "the nephews' piggy bank"
+}

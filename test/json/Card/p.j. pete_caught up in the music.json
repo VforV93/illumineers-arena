@@ -1,0 +1,27 @@
+{
+  "name": "P.J. Pete",
+  "subtitle": "Caught Up in the Music",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "SHOUT OUT LOUD! Whenever you play a song, this character gets +2 this turn.",
+  "flavor_text": "He's a real music buff.",
+  "set_id": {
+    "set": "FAB",
+    "number": "114"
+  },
+  "rarity": "common",
+  "id": "114_FAB",
+  "internal_name": "p.j. pete_caught up in the music"
+}

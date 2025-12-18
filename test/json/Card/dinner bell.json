@@ -1,0 +1,21 @@
+{
+  "name": "Dinner Bell",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "YOU KNOW WHAT HAPPENS , 2 — Draw cards equal to the damage on chosen character of yours, then banish them.",
+  "flavor_text": "The delicate sound of impending doom.",
+  "set_id": {
+    "set": "ROF",
+    "number": "134"
+  },
+  "rarity": "rare",
+  "id": "134_ROF",
+  "internal_name": "dinner bell"
+}

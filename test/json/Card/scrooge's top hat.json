@@ -1,0 +1,21 @@
+{
+  "name": "Scrooge's Top Hat",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "BUSINESS EXPERTISE — You pay 1 less for the next item you play this turn.",
+  "flavor_text": "Just the thing to top off another brilliant deal.",
+  "set_id": {
+    "set": "INK",
+    "number": "166"
+  },
+  "rarity": "uncommon",
+  "id": "166_INK",
+  "internal_name": "scrooge's top hat"
+}

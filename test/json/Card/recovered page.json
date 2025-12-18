@@ -1,0 +1,21 @@
+{
+  "name": "Recovered Page",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "WHAT IS TO COME When you play this item, look at the top 4 cards of your deck. You may reveal a character card and put it into your hand. Put the rest on the bottom of your deck in any order. WHISPERED POWER 1 , Banish this item — Put the top card of your deck facedown under one of your characters or locations with Boost.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "30"
+  },
+  "rarity": "uncommon",
+  "id": "30_WHI",
+  "internal_name": "recovered page"
+}

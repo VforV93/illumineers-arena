@@ -1,0 +1,27 @@
+{
+  "name": "The Colonel",
+  "subtitle": "Old Sheepdog",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "WE'VE GOT 'EM OUTNUMBERED While you have 3 or more Puppy characters in play, this character gets +2 and +2.",
+  "flavor_text": "His training was invaluable in infiltrating the palace.",
+  "set_id": {
+    "set": "JAF",
+    "number": "17"
+  },
+  "rarity": "rare",
+  "id": "17_JAF",
+  "internal_name": "the colonel_old sheepdog"
+}

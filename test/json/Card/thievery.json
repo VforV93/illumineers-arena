@@ -1,0 +1,21 @@
+{
+  "name": "Thievery",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen opponent loses 1 lore. Gain 1 lore.",
+  "flavor_text": "Apples, gems, magic lamp ... Abu's not picky as long as there's something worth stealing.",
+  "set_id": {
+    "set": "AZS",
+    "number": "128"
+  },
+  "rarity": "common",
+  "id": "128_AZS",
+  "internal_name": "thievery"
+}

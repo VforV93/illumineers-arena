@@ -1,0 +1,29 @@
+{
+  "name": "The Queen",
+  "subtitle": "Hateful Rival",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "",
+  "flavor_text": "A cobweb's strand to hold her fast An eagle's eye to see her well Sands of time to steal her past Thus I cast my magic spell!",
+  "set_id": {
+    "set": "INK",
+    "number": "57"
+  },
+  "rarity": "common",
+  "id": "57_INK",
+  "internal_name": "the queen_hateful rival"
+}

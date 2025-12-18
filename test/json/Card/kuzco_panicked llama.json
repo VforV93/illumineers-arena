@@ -1,0 +1,30 @@
+{
+  "name": "Kuzco",
+  "subtitle": "Panicked Llama",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst",
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "King"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) WE CAN FIGURE THIS OUT At the start of your turn, choose one: • Each player draws a card. • Each player chooses and discards a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "71"
+  },
+  "rarity": "uncommon",
+  "id": "71_ARI",
+  "internal_name": "kuzco_panicked llama"
+}

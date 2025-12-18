@@ -1,0 +1,28 @@
+{
+  "name": "Madam Mim",
+  "subtitle": "Truly Marvelous",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "OH, BAT GIZZARDS 2 , Choose and discard a card — Gain 1 lore.",
+  "flavor_text": "I'll give you a sporting chance. I'm mad about games, you know.",
+  "set_id": {
+    "set": "AZS",
+    "number": "55"
+  },
+  "rarity": "super",
+  "id": "55_AZS",
+  "internal_name": "madam mim_truly marvelous"
+}

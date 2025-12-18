@@ -1,0 +1,28 @@
+{
+  "name": "Beast",
+  "subtitle": "Relentless",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "SECOND WIND Whenever an opposing character is damaged, you may ready this character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "70"
+  },
+  "rarity": "legendary",
+  "id": "70_ROF",
+  "internal_name": "beast_relentless"
+}

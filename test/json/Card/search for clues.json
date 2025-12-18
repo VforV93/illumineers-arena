@@ -1,0 +1,21 @@
+{
+  "name": "Search for Clues",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "The player or players with the most cards in their hands choose and discard 2 cards. If you have a Detective character in play, gain 1 lore.",
+  "flavor_text": "Judy: Wait, are these lorebook pages? Nick: Looks like it, Carrots. Maybe that's where the whispers come from!",
+  "set_id": {
+    "set": "WHI",
+    "number": "26"
+  },
+  "rarity": "uncommon",
+  "id": "26_WHI",
+  "internal_name": "search for clues"
+}

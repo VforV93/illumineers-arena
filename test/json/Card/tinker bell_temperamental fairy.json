@@ -1,0 +1,30 @@
+{
+  "name": "Tinker Bell",
+  "subtitle": "Temperamental Fairy",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally",
+    "Fairy"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Tinker Bell.) HARMLESS DIVERSION When you play this character, exert chosen opposing character with 2 or less.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "115"
+  },
+  "rarity": "uncommon",
+  "id": "115_WHI",
+  "internal_name": "tinker bell_temperamental fairy"
+}

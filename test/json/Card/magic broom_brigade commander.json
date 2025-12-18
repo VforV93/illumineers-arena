@@ -1,0 +1,29 @@
+{
+  "name": "Magic Broom",
+  "subtitle": "Brigade Commander",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Resist"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Broom"
+  ],
+  "rules_text": "Resist +1 (Damage dealt to this character is reduced by 1.) ARMY OF BROOMS This character gets +2 for each other character named Magic Broom you have in play.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "186"
+  },
+  "rarity": "super",
+  "id": "186_URS",
+  "internal_name": "magic broom_brigade commander"
+}

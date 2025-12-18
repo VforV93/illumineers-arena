@@ -1,0 +1,27 @@
+{
+  "name": "Tor",
+  "subtitle": "Florist",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 7,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "They say that his arrangements are exquisite, His composites and bouquets are so divine. But when the crowds try to come and visit, There's always quite a fight to form a line.",
+  "set_id": {
+    "set": "URS",
+    "number": "91"
+  },
+  "rarity": "common",
+  "id": "91_URS",
+  "internal_name": "tor_florist"
+}

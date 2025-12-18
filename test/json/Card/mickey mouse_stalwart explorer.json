@@ -1,0 +1,27 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Stalwart Explorer",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "LET'S TAKE A LOOK This character gets +1 for each location you have in play.",
+  "flavor_text": "Mickey knew just where to start searching for the Sorcerer's Hat, but he didn't expect it to be guarded.",
+  "set_id": {
+    "set": "INK",
+    "number": "181"
+  },
+  "rarity": "common",
+  "id": "181_INK",
+  "internal_name": "mickey mouse_stalwart explorer"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Helga Sinclair",
+  "subtitle": "Vengeful Partner",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "NOTHING PERSONAL When this character is challenged and banished, banish the challenging character.",
+  "flavor_text": "You said we were in this together!",
+  "set_id": {
+    "set": "INK",
+    "number": "75"
+  },
+  "rarity": "rare",
+  "id": "75_INK",
+  "internal_name": "helga sinclair_vengeful partner"
+}

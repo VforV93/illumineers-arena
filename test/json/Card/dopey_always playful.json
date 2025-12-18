@@ -1,0 +1,28 @@
+{
+  "name": "Dopey",
+  "subtitle": "Always Playful",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Seven_Dwarfs"
+  ],
+  "rules_text": "Odd One Out\\ When this character is banished, your other Seven Dwarfs characters get +2 until the start of your next turn.",
+  "flavor_text": "He's a real gem.",
+  "set_id": {
+    "set": "ROF",
+    "number": "6"
+  },
+  "rarity": "uncommon",
+  "id": "6_ROF",
+  "internal_name": "dopey_always playful"
+}

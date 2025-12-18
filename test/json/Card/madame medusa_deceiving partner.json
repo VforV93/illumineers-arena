@@ -1,0 +1,28 @@
+{
+  "name": "Madame Medusa",
+  "subtitle": "Deceiving Partner",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst",
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "DOUBLE-CROSS When you play this character, you may deal 2 damage to another chosen character of yours to return chosen character with cost 2 or less to their player's hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "47"
+  },
+  "rarity": "uncommon",
+  "id": "47_JAF",
+  "internal_name": "madame medusa_deceiving partner"
+}

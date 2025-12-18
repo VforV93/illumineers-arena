@@ -1,0 +1,27 @@
+{
+  "name": "Kakamora",
+  "subtitle": "Long-Range Specialist",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 0,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Pirate"
+  ],
+  "rules_text": "A LITTLE HELP When you play this character, if you have another Pirate character in play, you may deal 1 damage to chosen character or location.",
+  "flavor_text": "They're very good at making trouble. —Maui",
+  "set_id": {
+    "set": "AZS",
+    "number": "171"
+  },
+  "rarity": "common",
+  "id": "171_AZS",
+  "internal_name": "kakamora_long-range specialist"
+}

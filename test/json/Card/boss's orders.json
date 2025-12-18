@@ -1,0 +1,21 @@
+{
+  "name": "Boss's Orders",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen character gains Support this turn. (Whenever they quest, you may add their to another chosen character's this turn.)",
+  "flavor_text": "Snoops! I know you can look harder! Find me that lore! —Madame Medusa",
+  "set_id": {
+    "set": "INK",
+    "number": "25"
+  },
+  "rarity": "common",
+  "id": "25_INK",
+  "internal_name": "boss's orders"
+}

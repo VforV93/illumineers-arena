@@ -1,0 +1,21 @@
+{
+  "name": "Rescue Rangers Away!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Count the number of characters you have in play. Chosen character loses equal to that number until the start of your next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "29"
+  },
+  "rarity": "uncommon",
+  "id": "29_AZS",
+  "internal_name": "rescue rangers away!"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Tiana",
+  "subtitle": "True Princess",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 5,
+  "willpower": 3,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "",
+  "flavor_text": "Finding your true self will set your heart aglow.",
+  "set_id": {
+    "set": "ROF",
+    "number": "94"
+  },
+  "rarity": "uncommon",
+  "id": "94_ROF",
+  "internal_name": "tiana_true princess"
+}

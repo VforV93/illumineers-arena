@@ -1,0 +1,29 @@
+{
+  "name": "Kenai",
+  "subtitle": "Magical Bear",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Challenger +2 (While challenging, this character gets +2.) WISDOM OF HIS STORY During your turn, when this character is banished in a challenge, return this card to your hand and gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "70"
+  },
+  "rarity": "rare",
+  "id": "70_ARI",
+  "internal_name": "kenai_magical bear"
+}

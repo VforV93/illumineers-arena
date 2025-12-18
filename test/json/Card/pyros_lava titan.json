@@ -1,0 +1,27 @@
+{
+  "name": "Pyros",
+  "subtitle": "Lava Titan",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Titan"
+  ],
+  "rules_text": "ERUPTION During your turn, whenever this character banishes another character in a challenge, you may ready chosen character.",
+  "flavor_text": "Melt Zeus!",
+  "set_id": {
+    "set": "INK",
+    "number": "187"
+  },
+  "rarity": "rare",
+  "id": "187_INK",
+  "internal_name": "pyros_lava titan"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Yao",
+  "subtitle": "Imperial Soldier",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Challenger +2 (While challenging, this character gets +2.)",
+  "flavor_text": "I'm gonna hit you so hard, it'll make your ancestors dizzy.",
+  "set_id": {
+    "set": "URS",
+    "number": "194"
+  },
+  "rarity": "common",
+  "id": "194_URS",
+  "internal_name": "yao_imperial soldier"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Ruby Coil",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "CRIMSON SPARK During your turn, whenever a card is put into your inkwell, chosen character gets +2 this turn.",
+  "flavor_text": "Venturo felt a spark from his arm coil, and energy flooded his strained muscles.",
+  "set_id": {
+    "set": "ARI",
+    "number": "149"
+  },
+  "rarity": "uncommon",
+  "id": "149_ARI",
+  "internal_name": "ruby coil"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Aurora",
+  "subtitle": "Holding Court",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "ROYAL WELCOME Whenever this character quests, you pay 1 less for the next Princess or Queen character you play this turn.",
+  "flavor_text": "The other princesses were especially happy to attend her long-awaited celebration.",
+  "set_id": {
+    "set": "FAB",
+    "number": "6"
+  },
+  "rarity": "uncommon",
+  "id": "6_FAB",
+  "internal_name": "aurora_holding court"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Yen Sid",
+  "subtitle": "Powerful Sorcerer",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Sorcerer"
+  ],
+  "rules_text": "TIMELY INTERVENTION When you play this character, if you have a character named Magic Broom in play, you may draw a card. ARCANE STUDY While you have 2 or more Broom characters in play, this character gets +2.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "59"
+  },
+  "rarity": "legendary",
+  "id": "59_URS",
+  "internal_name": "yen sid_powerful sorcerer"
+}

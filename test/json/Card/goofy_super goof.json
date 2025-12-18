@@ -1,0 +1,29 @@
+{
+  "name": "Goofy",
+  "subtitle": "Super Goof",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.) SUPER PEANUT POWERS Whenever this character challenges another character, gain 2 lore.",
+  "flavor_text": "Never underestimate the power of a Goof.",
+  "set_id": {
+    "set": "URS",
+    "number": "107"
+  },
+  "rarity": "rare",
+  "id": "107_URS",
+  "internal_name": "goofy_super goof"
+}

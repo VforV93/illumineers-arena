@@ -1,0 +1,21 @@
+{
+  "name": "Medallion Weights",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "DISCIPLINE AND STRENGTH , 2 — Chosen character gets +2 this turn. Whenever they challenge another character this turn, you may draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "132"
+  },
+  "rarity": "uncommon",
+  "id": "132_URS",
+  "internal_name": "medallion weights"
+}

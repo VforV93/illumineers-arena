@@ -1,0 +1,27 @@
+{
+  "name": "Rhino",
+  "subtitle": "One-Sixteenth Wolf",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "TINY HOWL When you play this character, chosen opposing character gets -1 until the start of your next turn.",
+  "flavor_text": "I eat danger for breakfast.",
+  "set_id": {
+    "set": "JAF",
+    "number": "15"
+  },
+  "rarity": "common",
+  "id": "15_JAF",
+  "internal_name": "rhino_one-sixteenth wolf"
+}

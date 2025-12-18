@@ -1,0 +1,28 @@
+{
+  "name": "Snow White",
+  "subtitle": "Fairest in the Land",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "HIDDEN AWAY This character can't be challenged.",
+  "flavor_text": "A true heart can thwart many an evil scheme.",
+  "set_id": {
+    "set": "ARI",
+    "number": "33"
+  },
+  "rarity": "uncommon",
+  "id": "33_ARI",
+  "internal_name": "snow white_fairest in the land"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Jasmine",
+  "subtitle": "Inspired Researcher",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire",
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "EXTRA ASSISTANCE Whenever this character quests, if you have no cards in your hand, draw a card for each Ally character you have in play.",
+  "flavor_text": "Oh, this is wonderful! I <knew> Archazia's thought scrolls would be worth a little extra effort!",
+  "set_id": {
+    "set": "ARI",
+    "number": "173"
+  },
+  "rarity": "rare",
+  "id": "173_ARI",
+  "internal_name": "jasmine_inspired researcher"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Pete",
+  "subtitle": "Born to Cheat",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Musketeer"
+  ],
+  "rules_text": "I CLOBBER YOU! Whenever this character quests while he has 5 or more, return chosen character with 2 or less to their player's hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "85"
+  },
+  "rarity": "super",
+  "id": "85_URS",
+  "internal_name": "pete_born to cheat"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Rise of the Titans",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Banish chosen location or item.",
+  "flavor_text": "Oh, we're in trouble, big trouble! —Hermes",
+  "set_id": {
+    "set": "INK",
+    "number": "198"
+  },
+  "rarity": "uncommon",
+  "id": "198_INK",
+  "internal_name": "rise of the titans"
+}

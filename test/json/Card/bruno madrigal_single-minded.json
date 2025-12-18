@@ -1,0 +1,28 @@
+{
+  "name": "Bruno Madrigal",
+  "subtitle": "Single-Minded",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "STANDING TALL When you play this character, chosen opposing character can't ready at the start of their next turn.",
+  "flavor_text": "I'm not in the vision business right now. I'm in the stopping you business.",
+  "set_id": {
+    "set": "JAF",
+    "number": "51"
+  },
+  "rarity": "common",
+  "id": "51_JAF",
+  "internal_name": "bruno madrigal_single-minded"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Maurice's Workshop",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "LOOKING FOR THIS? Whenever you play another item, you may pay 1 to draw a card.",
+  "flavor_text": "The solution you need could be just a few adjustments away.",
+  "set_id": {
+    "set": "ROF",
+    "number": "168"
+  },
+  "rarity": "rare",
+  "id": "168_ROF",
+  "internal_name": "maurice's workshop"
+}

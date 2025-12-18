@@ -1,0 +1,29 @@
+{
+  "name": "Baloo",
+  "subtitle": "Carefree Bear",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Baloo.) ROLL WITH IT When you play this character, choose one: • Each player draws a card. • Each player chooses and discards a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "85"
+  },
+  "rarity": "rare",
+  "id": "85_WHI",
+  "internal_name": "baloo_carefree bear"
+}

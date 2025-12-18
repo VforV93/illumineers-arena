@@ -1,0 +1,21 @@
+{
+  "name": "Next Stop, Olympus",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "If you have a character with 5 or more in play, you pay 2 less to play this action. Ready chosen character. They can't quest for the rest of this turn. The next time they challenge another character this turn, gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "129"
+  },
+  "rarity": "rare",
+  "id": "129_WHI",
+  "internal_name": "next stop, olympus"
+}

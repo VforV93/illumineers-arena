@@ -1,0 +1,28 @@
+{
+  "name": "Basil",
+  "subtitle": "Perceptive Investigator",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "",
+  "flavor_text": "There is no question: something is afoot in the Great Illuminary.",
+  "set_id": {
+    "set": "ROF",
+    "number": "140"
+  },
+  "rarity": "common",
+  "id": "140_ROF",
+  "internal_name": "basil_perceptive investigator"
+}

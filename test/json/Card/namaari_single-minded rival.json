@@ -1,0 +1,28 @@
+{
+  "name": "Namaari",
+  "subtitle": "Single-Minded Rival",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 0,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Princess"
+  ],
+  "rules_text": "STRATEGIC EDGE When you play this character and at the start of your turn, you may draw a card, then choose and discard a card. EXTREME FOCUS This character gets +1 for each card in your discard.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "198"
+  },
+  "rarity": "legendary",
+  "id": "198_JAF",
+  "internal_name": "namaari_single-minded rival"
+}

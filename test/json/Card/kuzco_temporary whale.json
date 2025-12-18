@@ -1,0 +1,27 @@
+{
+  "name": "Kuzco",
+  "subtitle": "Temporary Whale",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "King"
+  ],
+  "rules_text": "DON'T YOU SAY A WORD Once during your turn, whenever a card is put into your inkwell, you may return chosen character, item, or location with cost 2 or less to their player's hand, then that player draws a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "45"
+  },
+  "rarity": "rare",
+  "id": "45_ARI",
+  "internal_name": "kuzco_temporary whale"
+}

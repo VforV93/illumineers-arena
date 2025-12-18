@@ -1,0 +1,31 @@
+{
+  "name": "Gyro Gearloose",
+  "subtitle": "Eccentric Inventor",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby",
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Inventor"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) I'LL SHOW YOU! When you play this character, chosen opposing character gets -3 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "123"
+  },
+  "rarity": "rare",
+  "id": "123_JAF",
+  "internal_name": "gyro gearloose_eccentric inventor"
+}

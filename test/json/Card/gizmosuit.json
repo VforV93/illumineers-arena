@@ -1,0 +1,21 @@
+{
+  "name": "Gizmosuit",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "CYBERNETIC ARMOR Banish this item — Chosen character gains Resist +2 until the start of your next turn. (Damage dealt to them is reduced by 2.)",
+  "flavor_text": "It stands in the Hall of Lorcana, waiting for someone to speak the secret words.",
+  "set_id": {
+    "set": "INK",
+    "number": "200"
+  },
+  "rarity": "common",
+  "id": "200_INK",
+  "internal_name": "gizmosuit"
+}

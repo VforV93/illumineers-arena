@@ -1,0 +1,27 @@
+{
+  "name": "Headless Manhorse",
+  "subtitle": "Manny",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 5,
+  "willpower": 10,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Manny was looking to get ahead, but he'd never considered that something in the Inkwell Caverns was looking for him.",
+  "set_id": {
+    "set": "WHI",
+    "number": "4"
+  },
+  "rarity": "common",
+  "id": "4_WHI",
+  "internal_name": "headless manhorse_manny"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Aladdin",
+  "subtitle": "Intrepid Commander",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Shift 2 (You may pay 2 to play this on top of one of your characters named Aladdin.) REMEMBER YOUR TRAINING When you play this character, your characters get +2 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "119"
+  },
+  "rarity": "uncommon",
+  "id": "119_AZS",
+  "internal_name": "aladdin_intrepid commander"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Hamster Ball",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "ROLL WITH THE PUNCHES , 1 — Chosen character with no damage gains Resist +2 until the start of your next turn. (Damage dealt to them is reduced by 2.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "204"
+  },
+  "rarity": "common",
+  "id": "204_JAF",
+  "internal_name": "hamster ball"
+}

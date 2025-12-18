@@ -1,0 +1,30 @@
+{
+  "name": "John Silver",
+  "subtitle": "Ship's Cook",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Alien",
+    "Pirate",
+    "Captain"
+  ],
+  "rules_text": "HUNK OF HARDWARE When you play this character, chosen character can't challenge during their next turn.",
+  "flavor_text": "At the end of the day, it's the simplest tools that come through for you in a pinch.",
+  "set_id": {
+    "set": "AZS",
+    "number": "181"
+  },
+  "rarity": "common",
+  "id": "181_AZS",
+  "internal_name": "john silver_ship's cook"
+}

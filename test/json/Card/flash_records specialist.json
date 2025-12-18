@@ -1,0 +1,27 @@
+{
+  "name": "Flash",
+  "subtitle": "Records Specialist",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "HOLD... YOUR HORSES This character enters play exerted. DEEP RESEARCH Whenever this character quests, you may give chosen Detective character +2 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "14"
+  },
+  "rarity": "common",
+  "id": "14_WHI",
+  "internal_name": "flash_records specialist"
+}

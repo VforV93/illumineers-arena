@@ -1,0 +1,25 @@
+{
+  "name": "Nothing We Won't Do",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 8,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [
+    "Sing Together"
+  ],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "Sing Together 8 (Any number of your or your teammates' characters with total cost 8 or more may to sing this song for free.) Ready all your characters. For the rest of this turn, they take no damage from challenges and can't quest.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "147"
+  },
+  "rarity": "rare",
+  "id": "147_JAF",
+  "internal_name": "nothing we won't do"
+}

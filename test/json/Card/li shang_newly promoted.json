@@ -1,0 +1,29 @@
+{
+  "name": "Li Shang",
+  "subtitle": "Newly Promoted",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby",
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Captain"
+  ],
+  "rules_text": "I WON'T LET YOU DOWN This character can challenge ready characters. ENORMOUS RESPONSIBILITY While this character has damage, he gets +2.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "133"
+  },
+  "rarity": "uncommon",
+  "id": "133_ARI",
+  "internal_name": "li shang_newly promoted"
+}

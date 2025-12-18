@@ -1,0 +1,28 @@
+{
+  "name": "Peg",
+  "subtitle": "Natural Performer",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "CAPTIVE AUDIENCE — If you have 3 or more other characters in play, draw a card.",
+  "flavor_text": "She was born to be a star no matter where she performed.",
+  "set_id": {
+    "set": "ARI",
+    "number": "7"
+  },
+  "rarity": "uncommon",
+  "id": "7_ARI",
+  "internal_name": "peg_natural performer"
+}

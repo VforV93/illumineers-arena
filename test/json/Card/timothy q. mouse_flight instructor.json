@@ -1,0 +1,27 @@
+{
+  "name": "Timothy Q. Mouse",
+  "subtitle": "Flight Instructor",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor"
+  ],
+  "rules_text": "LET'S SHOW 'EM, DUMBO! While you have a character with Evasive in play, this character gets +1.",
+  "flavor_text": "Stick with me, kid, and we'll fly all the way to the top!",
+  "set_id": {
+    "set": "FAB",
+    "number": "47"
+  },
+  "rarity": "common",
+  "id": "47_FAB",
+  "internal_name": "timothy q. mouse_flight instructor"
+}

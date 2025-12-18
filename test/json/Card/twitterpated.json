@@ -1,0 +1,21 @@
+{
+  "name": "Twitterpated",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen character gains Evasive until the start of your next turn. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "A mysterious phenomenon that makes you feel both invincible and vulnerable at the same time.",
+  "set_id": {
+    "set": "JAF",
+    "number": "150"
+  },
+  "rarity": "uncommon",
+  "id": "150_JAF",
+  "internal_name": "twitterpated"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "The Huntsman",
+  "subtitle": "Reluctant Enforcer",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "CHANGE OF HEART Whenever this character quests, you may draw a card, then choose and discard a card.",
+  "flavor_text": "Run away, hide! In the woods, anywhere!",
+  "set_id": {
+    "set": "ROF",
+    "number": "194"
+  },
+  "rarity": "rare",
+  "id": "194_ROF",
+  "internal_name": "the huntsman_reluctant enforcer"
+}

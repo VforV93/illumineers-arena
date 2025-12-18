@@ -1,0 +1,28 @@
+{
+  "name": "Mulan",
+  "subtitle": "Disguised Soldier",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "WHERE DO I SIGN IN? When you play this character, you may draw a card, then choose and discard a card.",
+  "flavor_text": "Okay this is it, time to show 'em your man walk. —Mushu",
+  "set_id": {
+    "set": "ARI",
+    "number": "193"
+  },
+  "rarity": "common",
+  "id": "193_ARI",
+  "internal_name": "mulan_disguised soldier"
+}

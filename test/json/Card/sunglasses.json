@@ -1,0 +1,21 @@
+{
+  "name": "Sunglasses",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "SPYCRAFT — Draw a card, then choose and discard a card.",
+  "flavor_text": "The coolest accessory for top agents.",
+  "set_id": {
+    "set": "AZS",
+    "number": "202"
+  },
+  "rarity": "common",
+  "id": "202_AZS",
+  "internal_name": "sunglasses"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Iago",
+  "subtitle": "Out of Reach",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "SELF-PRESERVATION While you have another exerted character in play, this character can't be challenged.",
+  "flavor_text": "Nice try, chumps! Too bad I'm all the way up here!",
+  "set_id": {
+    "set": "JAF",
+    "number": "195"
+  },
+  "rarity": "rare",
+  "id": "195_JAF",
+  "internal_name": "iago_out of reach"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Ursula's Plan",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Each opponent chooses and exerts one of their characters. Those characters can't ready at the start of their next turn.",
+  "flavor_text": "With both the crown and the trident, together we would be unstoppable!",
+  "set_id": {
+    "set": "URS",
+    "number": "63"
+  },
+  "rarity": "uncommon",
+  "id": "63_URS",
+  "internal_name": "ursula's plan"
+}

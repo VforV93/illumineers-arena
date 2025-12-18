@@ -1,0 +1,28 @@
+{
+  "name": "Julieta Madrigal",
+  "subtitle": "Excellent Cook",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Madrigal"
+  ],
+  "rules_text": "SIGNATURE RECIPE When you play this character, you may remove up to 2 damage from chosen character. If you removed damage this way, you may draw a card.",
+  "flavor_text": "Eat this, mi amor.",
+  "set_id": {
+    "set": "URS",
+    "number": "13"
+  },
+  "rarity": "uncommon",
+  "id": "13_URS",
+  "internal_name": "julieta madrigal_excellent cook"
+}

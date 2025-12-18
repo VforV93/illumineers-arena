@@ -1,0 +1,21 @@
+{
+  "name": "Ghostly Tale",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Exert all opposing characters with 2 or less.",
+  "flavor_text": "Brom emphasized every frightful detail, determined to scare his rival.",
+  "set_id": {
+    "set": "WHI",
+    "number": "132"
+  },
+  "rarity": "common",
+  "id": "132_WHI",
+  "internal_name": "ghostly tale"
+}

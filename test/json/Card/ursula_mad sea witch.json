@@ -1,0 +1,30 @@
+{
+  "name": "Ursula",
+  "subtitle": "Mad Sea Witch",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "Challenger +2 (While challenging, this character gets +2.)",
+  "flavor_text": "After her, Flotsam! I can't rule Lorcana without the Hexwell Crown!",
+  "set_id": {
+    "set": "URS",
+    "number": "57"
+  },
+  "rarity": "uncommon",
+  "id": "57_URS",
+  "internal_name": "ursula_mad sea witch"
+}

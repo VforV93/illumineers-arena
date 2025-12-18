@@ -1,0 +1,27 @@
+{
+  "name": "Minnie Mouse",
+  "subtitle": "Zipping Around",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "Zero to fun in under three seconds!",
+  "set_id": {
+    "set": "ROF",
+    "number": "115"
+  },
+  "rarity": "common",
+  "id": "115_ROF",
+  "internal_name": "minnie mouse_zipping around"
+}

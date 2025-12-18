@@ -1,0 +1,31 @@
+{
+  "name": "Mr. Smee",
+  "subtitle": "Captain of the Jolly Roger",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain",
+    "Pirate",
+    "Captain"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Mr. Smee.) RAISE THE COLORS When you play this character, you may deal damage to chosen character equal to the number of your other Pirate characters in play.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "176"
+  },
+  "rarity": "super",
+  "id": "176_AZS",
+  "internal_name": "mr. smee_captain of the jolly roger"
+}

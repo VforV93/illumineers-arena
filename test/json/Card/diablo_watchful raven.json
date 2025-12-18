@@ -1,0 +1,27 @@
+{
+  "name": "Diablo",
+  "subtitle": "Watchful Raven",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Be careful when gathering herbs in the Inkwell Caverns. You never know who's watching. —Hana's Herborium",
+  "set_id": {
+    "set": "WHI",
+    "number": "103"
+  },
+  "rarity": "rare",
+  "id": "103_WHI",
+  "internal_name": "diablo_watchful raven"
+}

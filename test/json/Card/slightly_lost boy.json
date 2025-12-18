@@ -1,0 +1,29 @@
+{
+  "name": "Slightly",
+  "subtitle": "Lost Boy",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "THE FOX If you have a character named Peter Pan in play, you pay 1 less to play this character. Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "Pirates sure are easy to trick!",
+  "set_id": {
+    "set": "INK",
+    "number": "124"
+  },
+  "rarity": "uncommon",
+  "id": "124_INK",
+  "internal_name": "slightly_lost boy"
+}

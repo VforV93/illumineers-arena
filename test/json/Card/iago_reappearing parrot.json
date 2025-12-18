@@ -1,0 +1,27 @@
+{
+  "name": "Iago",
+  "subtitle": "Reappearing Parrot",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "GUESS WHO When this character is banished in a challenge, return this card to your hand.",
+  "flavor_text": "You think you can get rid of me <that> easy?!",
+  "set_id": {
+    "set": "AZS",
+    "number": "45"
+  },
+  "rarity": "common",
+  "id": "45_AZS",
+  "internal_name": "iago_reappearing parrot"
+}

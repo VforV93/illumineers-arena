@@ -1,0 +1,21 @@
+{
+  "name": "Ratigan's Marvelous Trap",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "SNAP! BOOM! TWANG! Banish this item — Each opponent loses 2 lore.",
+  "flavor_text": "Simple in purpose, elaborate in execution—just like Ratigan.",
+  "set_id": {
+    "set": "ROF",
+    "number": "102"
+  },
+  "rarity": "rare",
+  "id": "102_ROF",
+  "internal_name": "ratigan's marvelous trap"
+}

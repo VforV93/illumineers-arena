@@ -1,0 +1,21 @@
+{
+  "name": "Mystical Rose",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "DISPEL THE ENTANGLEMENT Banish this item — Chosen character named Beast gets +2 this turn. If you have a character named Belle in play, move up to 3 damage counters from chosen character to chosen opposing character.",
+  "flavor_text": "Ink surrounded Belle's last hope to heal the Beast. With no other choice, she reached out for it...",
+  "set_id": {
+    "set": "URS",
+    "number": "64"
+  },
+  "rarity": "rare",
+  "id": "64_URS",
+  "internal_name": "mystical rose"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "The Twins",
+  "subtitle": "Lost Boys",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "TWO FOR ONE When you play this character, if you have a location in play, you may deal 2 damage to chosen character.",
+  "flavor_text": "Hooray! A whole new forest to be lost in! Yeah, lost in!",
+  "set_id": {
+    "set": "WHI",
+    "number": "186"
+  },
+  "rarity": "common",
+  "id": "186_WHI",
+  "internal_name": "the twins_lost boys"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Or Rewrite History!",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can to sing this song for free.) Return a character card from your discard to your hand.",
+  "flavor_text": "Every day they're out there makingDuckTales! Woo-oo!",
+  "set_id": {
+    "set": "WHI",
+    "number": "27"
+  },
+  "rarity": "uncommon",
+  "id": "27_WHI",
+  "internal_name": "or rewrite history!"
+}

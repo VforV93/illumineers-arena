@@ -1,0 +1,31 @@
+{
+  "name": "Bruno Madrigal",
+  "subtitle": "Singing Seer",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber",
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 7,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "Shift 5 (You may pay 5 to play this on top of one of your characters named Bruno Madrigal.) BRIGHT FUTURE Whenever this character sings a song, you may draw a card for each character you have in play.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "20"
+  },
+  "rarity": "super",
+  "id": "20_JAF",
+  "internal_name": "bruno madrigal_singing seer"
+}

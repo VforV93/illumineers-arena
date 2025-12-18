@@ -1,0 +1,29 @@
+{
+  "name": "Mrs. Beakley",
+  "subtitle": "Former S.H.U.S.H. Agent",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "Initiator of the STOP protocol: Strategic Termination of Progression.",
+  "set_id": {
+    "set": "WHI",
+    "number": "11"
+  },
+  "rarity": "common",
+  "id": "11_WHI",
+  "internal_name": "mrs. beakley_former s.h.u.s.h. agent"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Duckworth",
+  "subtitle": "Ghost Butler",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 1,
+  "quest_value": 2,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Ghost"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.) FINAL ACT During your turn, when this character is banished, you may put the top card of your deck facedown under one of your characters or locations with Boost.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "47"
+  },
+  "rarity": "uncommon",
+  "id": "47_WHI",
+  "internal_name": "duckworth_ghost butler"
+}

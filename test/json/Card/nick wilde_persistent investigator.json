@@ -1,0 +1,30 @@
+{
+  "name": "Nick Wilde",
+  "subtitle": "Persistent Investigator",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally",
+    "Detective"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Nick Wilde.) CASE CLOSED During your turn, whenever one of your Detective characters banishes another character in a challenge, draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "187"
+  },
+  "rarity": "rare",
+  "id": "187_WHI",
+  "internal_name": "nick wilde_persistent investigator"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Desperate Plan",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "If you have no cards in your hand, draw until you have 3 cards in your hand. Otherwise, choose and discard any number of cards, then draw that many cards.",
+  "flavor_text": "It's my decision. My choice. And you won't stop me. —Namaari",
+  "set_id": {
+    "set": "JAF",
+    "number": "201"
+  },
+  "rarity": "rare",
+  "id": "201_JAF",
+  "internal_name": "desperate plan"
+}

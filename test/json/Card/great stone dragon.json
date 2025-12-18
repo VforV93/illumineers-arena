@@ -1,0 +1,21 @@
+{
+  "name": "Great Stone Dragon",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "ASLEEP This item enters play exerted. AWAKEN — Put a character card from your discard into your inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "167"
+  },
+  "rarity": "uncommon",
+  "id": "167_URS",
+  "internal_name": "great stone dragon"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Last Cannon",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "ARM YOURSELF 1 , Banish this item — Chosen character gains Challenger +3 this turn. (They get +3 while challenging.)",
+  "flavor_text": "One shot can change everything.",
+  "set_id": {
+    "set": "ROF",
+    "number": "202"
+  },
+  "rarity": "common",
+  "id": "202_ROF",
+  "internal_name": "last cannon"
+}

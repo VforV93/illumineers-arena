@@ -1,0 +1,28 @@
+{
+  "name": "Rhino",
+  "subtitle": "Motivational Speaker",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber",
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 7,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "DESTINY CALLING Your other characters get +2.",
+  "flavor_text": "Don't forget, you are awesome. You can handle anything. Now channel your inner awesomeness and CLEAR THIS TRAP!",
+  "set_id": {
+    "set": "ARI",
+    "number": "1"
+  },
+  "rarity": "rare",
+  "id": "1_ARI",
+  "internal_name": "rhino_motivational speaker"
+}

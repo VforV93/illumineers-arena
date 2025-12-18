@@ -1,0 +1,28 @@
+{
+  "name": "Donald Duck",
+  "subtitle": "Ghost Hunter",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "RAISE A RUCKUS When you play this character, chosen Detective character gains Challenger +2 this turn. (They get +2 while challenging.)",
+  "flavor_text": "Let's show those rotten ghosts who's in charge! You go first.",
+  "set_id": {
+    "set": "WHI",
+    "number": "172"
+  },
+  "rarity": "common",
+  "id": "172_WHI",
+  "internal_name": "donald duck_ghost hunter"
+}

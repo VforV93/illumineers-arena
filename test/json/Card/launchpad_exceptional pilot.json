@@ -1,0 +1,27 @@
+{
+  "name": "Launchpad",
+  "subtitle": "Exceptional Pilot",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "OFF THE MAP When you play this character, you may banish chosen location.",
+  "flavor_text": "You can't spell ‘crash-landed' without ‘landed'!",
+  "set_id": {
+    "set": "WHI",
+    "number": "83"
+  },
+  "rarity": "common",
+  "id": "83_WHI",
+  "internal_name": "launchpad_exceptional pilot"
+}

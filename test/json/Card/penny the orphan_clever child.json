@@ -1,0 +1,27 @@
+{
+  "name": "Penny the Orphan",
+  "subtitle": "Clever Child",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "OUR BOTTLE WORKED! While you have a Hero character in play, this character gains Ward. (Opponents can't choose them except to challenge.)",
+  "flavor_text": "Penny, dear, now don't cry. We are here to help you. —Miss Bianca",
+  "set_id": {
+    "set": "ARI",
+    "number": "171"
+  },
+  "rarity": "common",
+  "id": "171_ARI",
+  "internal_name": "penny the orphan_clever child"
+}

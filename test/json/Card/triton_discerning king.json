@@ -1,0 +1,27 @@
+{
+  "name": "Triton",
+  "subtitle": "Discerning King",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "King"
+  ],
+  "rules_text": "CONSIGN TO THE DEPTHS , Banish one of your items — Gain 3 lore.",
+  "flavor_text": "If this is the only way, so be it.",
+  "set_id": {
+    "set": "URS",
+    "number": "159"
+  },
+  "rarity": "rare",
+  "id": "159_URS",
+  "internal_name": "triton_discerning king"
+}

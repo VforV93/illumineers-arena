@@ -1,0 +1,28 @@
+{
+  "name": "The Sultan",
+  "subtitle": "Playful Monarch",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "King"
+  ],
+  "rules_text": "",
+  "flavor_text": "Never mind what the Curator intended these trinkets for; the sultan found his own use for them soon enough.",
+  "set_id": {
+    "set": "WHI",
+    "number": "151"
+  },
+  "rarity": "rare",
+  "id": "151_WHI",
+  "internal_name": "the sultan_playful monarch"
+}

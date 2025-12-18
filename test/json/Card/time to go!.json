@@ -1,0 +1,21 @@
+{
+  "name": "Time to Go!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Banish chosen character of yours to draw 2 cards. If that character had a card under them, draw 3 cards instead.",
+  "flavor_text": "What are you doing here when there's a rogue horseman out there? Have you lost your head? —Gaston",
+  "set_id": {
+    "set": "WHI",
+    "number": "131"
+  },
+  "rarity": "uncommon",
+  "id": "131_WHI",
+  "internal_name": "time to go!"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Prince Naveen",
+  "subtitle": "Vigilant First Mate",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Prince Naveen.) Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "9"
+  },
+  "rarity": "uncommon",
+  "id": "9_AZS",
+  "internal_name": "prince naveen_vigilant first mate"
+}

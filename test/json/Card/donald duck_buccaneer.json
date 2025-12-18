@@ -1,0 +1,29 @@
+{
+  "name": "Donald Duck",
+  "subtitle": "Buccaneer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Pirate",
+    "Captain"
+  ],
+  "rules_text": "BOARDING PARTY During your turn, whenever this character banishes a character in a challenge, your other characters get +1 this turn.",
+  "flavor_text": "Nobody stands a chance against the daring duck of the high seas!",
+  "set_id": {
+    "set": "URS",
+    "number": "179"
+  },
+  "rarity": "legendary",
+  "id": "179_URS",
+  "internal_name": "donald duck_buccaneer"
+}

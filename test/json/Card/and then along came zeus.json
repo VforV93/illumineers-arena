@@ -1,0 +1,23 @@
+{
+  "name": "And Then Along Came Zeus",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 4 or more can to play this song for free.) Deal 5 damage to chosen character or location.",
+  "flavor_text": "He hurled his thunderbolt—He zapped Locked those suckers in a vault—They're trapped And on his own stopped chaos in its tracks",
+  "set_id": {
+    "set": "INK",
+    "number": "195"
+  },
+  "rarity": "rare",
+  "id": "195_INK",
+  "internal_name": "and then along came zeus"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Oswald",
+  "subtitle": "The Lucky Rabbit",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "FAVORABLE CHANCE During your turn, whenever a card is put into your inkwell, you may reveal the top card of your deck. If it's an item card, you may play that item for free and it enters play exerted. Otherwise, put it on the bottom of your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "142"
+  },
+  "rarity": "legendary",
+  "id": "142_AZS",
+  "internal_name": "oswald_the lucky rabbit"
+}

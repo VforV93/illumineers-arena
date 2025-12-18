@@ -1,0 +1,24 @@
+{
+  "name": "Treasure Mountain",
+  "subtitle": "Azurite Sea Island",
+  "type": "location",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "willpower": 9,
+  "quest_value": 2,
+  "move_cost": 2,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "SECRET WEAPON At the start of your turn, deal damage to chosen character or location equal to the number of characters here.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "203"
+  },
+  "rarity": "rare",
+  "id": "203_AZS",
+  "internal_name": "treasure mountain_azurite sea island"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "The Queen",
+  "subtitle": "Regal Monarch",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Queen"
+  ],
+  "rules_text": "",
+  "flavor_text": "Don't question her. Don't doubt her. And above all, don't disobey her.",
+  "set_id": {
+    "set": "ROF",
+    "number": "27"
+  },
+  "rarity": "common",
+  "id": "27_ROF",
+  "internal_name": "the queen_regal monarch"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Robin's Bow",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "FOREST'S GIFT — Deal 1 damage to chosen damaged character or location. A BIT OF A LARK Whenever a character of yours named Robin Hood quests, you may ready this item.",
+  "flavor_text": "The forest always provides just what you need. —Robin Hood",
+  "set_id": {
+    "set": "INK",
+    "number": "98"
+  },
+  "rarity": "uncommon",
+  "id": "98_INK",
+  "internal_name": "robin's bow"
+}

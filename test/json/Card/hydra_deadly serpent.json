@@ -1,0 +1,26 @@
+{
+  "name": "Hydra",
+  "subtitle": "Deadly Serpent",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 6,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "WATCH THE TEETH Whenever this character is dealt damage, deal that much damage to chosen opposing character.",
+  "flavor_text": "More heads are better than one.",
+  "set_id": {
+    "set": "INK",
+    "number": "108"
+  },
+  "rarity": "legendary",
+  "id": "108_INK",
+  "internal_name": "hydra_deadly serpent"
+}

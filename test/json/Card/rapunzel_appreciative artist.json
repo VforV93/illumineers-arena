@@ -1,0 +1,28 @@
+{
+  "name": "Rapunzel",
+  "subtitle": "Appreciative Artist",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "PERCEPTIVE PARTNER While you have a character named Pascal in play, this character gains Ward. (Opponents can't choose them except to challenge.)",
+  "flavor_text": "Pascal! A new flower for the wall!",
+  "set_id": {
+    "set": "URS",
+    "number": "153"
+  },
+  "rarity": "rare",
+  "id": "153_URS",
+  "internal_name": "rapunzel_appreciative artist"
+}

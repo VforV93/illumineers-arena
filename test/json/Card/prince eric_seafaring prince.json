@@ -1,0 +1,30 @@
+{
+  "name": "Prince Eric",
+  "subtitle": "Seafaring Prince",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose a character with Bodyguard if able.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "21"
+  },
+  "rarity": "common",
+  "id": "21_URS",
+  "internal_name": "prince eric_seafaring prince"
+}

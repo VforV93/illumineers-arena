@@ -1,0 +1,27 @@
+{
+  "name": "Pacha",
+  "subtitle": "Trekmate",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "FULL PACK While you have more cards in your hand than each opponent, this character gets +2.",
+  "flavor_text": "He liked to prepare for any emergency. They happened frequently with Kuzco around.",
+  "set_id": {
+    "set": "ARI",
+    "number": "102"
+  },
+  "rarity": "common",
+  "id": "102_ARI",
+  "internal_name": "pacha_trekmate"
+}

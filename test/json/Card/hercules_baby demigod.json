@@ -1,0 +1,30 @@
+{
+  "name": "Hercules",
+  "subtitle": "Baby Demigod",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 6,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.) STRONG LIKE HIS DAD 3 — Deal 1 damage to chosen damaged character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "86"
+  },
+  "rarity": "legendary",
+  "id": "86_AZS",
+  "internal_name": "hercules_baby demigod"
+}

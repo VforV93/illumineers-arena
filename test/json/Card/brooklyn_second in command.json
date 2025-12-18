@@ -1,0 +1,30 @@
+{
+  "name": "Brooklyn",
+  "subtitle": "Second in Command",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Gargoyle"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) STONE BY DAY If you have 3 or more cards in your hand, this character can't ready.",
+  "flavor_text": "If they think we're beasts and monsters...",
+  "set_id": {
+    "set": "WHI",
+    "number": "120"
+  },
+  "rarity": "common",
+  "id": "120_WHI",
+  "internal_name": "brooklyn_second in command"
+}

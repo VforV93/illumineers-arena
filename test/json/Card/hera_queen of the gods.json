@@ -1,0 +1,30 @@
+{
+  "name": "Hera",
+  "subtitle": "Queen of the Gods",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Queen",
+    "Deity"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.) PROTECTIVE GODDESS Your characters named Zeus gain Ward. YOU'RE A TRUE HERO Your characters named Hercules gain Evasive. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "76"
+  },
+  "rarity": "rare",
+  "id": "76_URS",
+  "internal_name": "hera_queen of the gods"
+}

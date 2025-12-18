@@ -1,0 +1,21 @@
+{
+  "name": "Devil's Eye Diamond",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "THE PRICE OF POWER — If one of your characters was damaged this turn, gain 1 lore.",
+  "flavor_text": "Just look at it, filled with power for its owner. —Madame Medusa",
+  "set_id": {
+    "set": "ARI",
+    "number": "152"
+  },
+  "rarity": "rare",
+  "id": "152_ARI",
+  "internal_name": "devil's eye diamond"
+}

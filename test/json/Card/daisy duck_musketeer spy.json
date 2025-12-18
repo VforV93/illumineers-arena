@@ -1,0 +1,28 @@
+{
+  "name": "Daisy Duck",
+  "subtitle": "Musketeer Spy",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Musketeer"
+  ],
+  "rules_text": "INFILTRATION When you play this character, each opponent chooses and discards a card.",
+  "flavor_text": "She has a talent for thwarting hidden schemes.",
+  "set_id": {
+    "set": "URS",
+    "number": "7"
+  },
+  "rarity": "common",
+  "id": "7_URS",
+  "internal_name": "daisy duck_musketeer spy"
+}

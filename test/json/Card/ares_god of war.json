@@ -1,0 +1,29 @@
+{
+  "name": "Ares",
+  "subtitle": "God of War",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 0,
+  "keywords": [
+    "Reckless"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Deity"
+  ],
+  "rules_text": "Reckless (This character can't quest and must challenge each turn if able.) CALL TO BATTLE Once during your turn, whenever you put a card under one of your characters or locations, you may ready chosen character. If you do, that character can't quest for the rest of this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "104"
+  },
+  "rarity": "uncommon",
+  "id": "104_WHI",
+  "internal_name": "ares_god of war"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Kida",
+  "subtitle": "Atlantean",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "",
+  "flavor_text": "Welcome to the Inklands!",
+  "set_id": {
+    "set": "INK",
+    "number": "6"
+  },
+  "rarity": "common",
+  "id": "6_INK",
+  "internal_name": "kida_atlantean"
+}

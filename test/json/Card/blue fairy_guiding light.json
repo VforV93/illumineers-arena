@@ -1,0 +1,32 @@
+{
+  "name": "Blue Fairy",
+  "subtitle": "Guiding Light",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst",
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive",
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Fairy"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "71"
+  },
+  "rarity": "uncommon",
+  "id": "71_JAF",
+  "internal_name": "blue fairy_guiding light"
+}

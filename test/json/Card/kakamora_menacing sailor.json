@@ -1,0 +1,27 @@
+{
+  "name": "Kakamora",
+  "subtitle": "Menacing Sailor",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Pirate"
+  ],
+  "rules_text": "PLUNDER When you play this character, each opponent loses 1 lore.",
+  "flavor_text": "There's a bunch more where he came from.",
+  "set_id": {
+    "set": "INK",
+    "number": "111"
+  },
+  "rarity": "common",
+  "id": "111_INK",
+  "internal_name": "kakamora_menacing sailor"
+}

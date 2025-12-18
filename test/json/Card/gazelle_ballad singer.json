@@ -1,0 +1,29 @@
+{
+  "name": "Gazelle",
+  "subtitle": "Ballad Singer",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 8,
+  "quest_value": 1,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "Singer 7 (This character counts as cost 7 to sing songs.) CROWD FAVORITE When you play this character, you may put a song card from your discard on the top of your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "25"
+  },
+  "rarity": "rare",
+  "id": "25_WHI",
+  "internal_name": "gazelle_ballad singer"
+}

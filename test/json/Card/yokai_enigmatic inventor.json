@@ -1,0 +1,28 @@
+{
+  "name": "Yokai",
+  "subtitle": "Enigmatic Inventor",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Inventor"
+  ],
+  "rules_text": "TIME TO UPGRADE Whenever this character quests, you may return one of your items to your hand to pay 2 less for the next item you play this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "143"
+  },
+  "rarity": "uncommon",
+  "id": "143_AZS",
+  "internal_name": "yokai_enigmatic inventor"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Magic Broom",
+  "subtitle": "Swift Cleaner",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Broom"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.) CLEAN THIS, CLEAN THAT When you play this character, you may shuffle all Broom cards from your discard into your deck.",
+  "flavor_text": "Super-speedy tidiness.",
+  "set_id": {
+    "set": "INK",
+    "number": "45"
+  },
+  "rarity": "common",
+  "id": "45_INK",
+  "internal_name": "magic broom_swift cleaner"
+}

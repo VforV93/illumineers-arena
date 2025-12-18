@@ -1,0 +1,21 @@
+{
+  "name": "Potion of Malice",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "SUPPRESSED ANGER , 1 — Put 1 damage counter on chosen character. MINDLESS RAGE , Banish this item — Each opposing damaged character gains Reckless until the start of your next turn. (They can't quest and must challenge if able.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "98"
+  },
+  "rarity": "super",
+  "id": "98_WHI",
+  "internal_name": "potion of malice"
+}

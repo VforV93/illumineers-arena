@@ -1,0 +1,28 @@
+{
+  "name": "Poe De Spell",
+  "subtitle": "Magica's Brother",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Sorcerer"
+  ],
+  "rules_text": "",
+  "flavor_text": "Sister, dear, if we turn all the townspeople into frogs, who will give us our gold and turnips?",
+  "set_id": {
+    "set": "JAF",
+    "number": "58"
+  },
+  "rarity": "common",
+  "id": "58_JAF",
+  "internal_name": "poe de spell_magica's brother"
+}

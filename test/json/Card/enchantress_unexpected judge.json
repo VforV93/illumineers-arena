@@ -1,0 +1,27 @@
+{
+  "name": "Enchantress",
+  "subtitle": "Unexpected Judge",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Sorcerer"
+  ],
+  "rules_text": "TRUE FORM While being challenged, this character gets +2.",
+  "flavor_text": "Appearances can be deceiving.",
+  "set_id": {
+    "set": "ROF",
+    "number": "80"
+  },
+  "rarity": "common",
+  "id": "80_ROF",
+  "internal_name": "enchantress_unexpected judge"
+}

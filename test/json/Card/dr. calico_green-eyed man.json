@@ -1,0 +1,27 @@
+{
+  "name": "Dr. Calico",
+  "subtitle": "Green-Eyed Man",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "YOU'RE BEGINNING TO IRK ME While this character has no damage, he gains Resist +2. (Damage dealt to them is reduced by 2.)",
+  "flavor_text": "Everything is positioning nicely.",
+  "set_id": {
+    "set": "ARI",
+    "number": "181"
+  },
+  "rarity": "common",
+  "id": "181_ARI",
+  "internal_name": "dr. calico_green-eyed man"
+}

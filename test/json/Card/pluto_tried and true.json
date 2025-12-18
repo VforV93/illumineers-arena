@@ -1,0 +1,28 @@
+{
+  "name": "Pluto",
+  "subtitle": "Tried and True",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 7,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "HAPPY HELPER While this character has no damage, he gets +2 and gains Support. (Whenever they quest, you may add their to another chosen character's this turn.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "28"
+  },
+  "rarity": "uncommon",
+  "id": "28_JAF",
+  "internal_name": "pluto_tried and true"
+}

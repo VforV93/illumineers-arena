@@ -1,0 +1,30 @@
+{
+  "name": "Minnie Mouse",
+  "subtitle": "Daring Defender",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "ruby"
+  ],
+  "strength": 0,
+  "willpower": 8,
+  "quest_value": 1,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) TRUE VALOR This character gets +1 for each 1 damage on her.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "6"
+  },
+  "rarity": "rare",
+  "id": "6_JAF",
+  "internal_name": "minnie mouse_daring defender"
+}

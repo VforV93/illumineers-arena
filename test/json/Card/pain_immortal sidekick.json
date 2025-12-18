@@ -1,0 +1,27 @@
+{
+  "name": "Pain",
+  "subtitle": "Immortal Sidekick",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "We totally took care of that thing you told us to do and definitely did <not> spend the day in Thebes ticketing chariots and stealing people's laundry.",
+  "set_id": {
+    "set": "URS",
+    "number": "81"
+  },
+  "rarity": "uncommon",
+  "id": "81_URS",
+  "internal_name": "pain_immortal sidekick"
+}

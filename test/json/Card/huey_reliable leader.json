@@ -1,0 +1,27 @@
+{
+  "name": "Huey",
+  "subtitle": "Reliable Leader",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "I KNOW THE WAY Whenever this character quests, you pay 1 less for the next character you play this turn.",
+  "flavor_text": "Forget the magical snakes. There's the way out of the trap!",
+  "set_id": {
+    "set": "JAF",
+    "number": "3"
+  },
+  "rarity": "uncommon",
+  "id": "3_JAF",
+  "internal_name": "huey_reliable leader"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Scarab",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "SEARCH THE SANDS , 2 — Return an Illusion character card from your discard to your hand.",
+  "flavor_text": "If we can catch one, maybe we can recalibrate it to help us get rid of Jafar's illusions! —Venturo, an Illumineer",
+  "set_id": {
+    "set": "JAF",
+    "number": "83"
+  },
+  "rarity": "common",
+  "id": "83_JAF",
+  "internal_name": "scarab"
+}

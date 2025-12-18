@@ -1,0 +1,27 @@
+{
+  "name": "Aunt Cass",
+  "subtitle": "Biggest Fan",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor"
+  ],
+  "rules_text": "HAPPY TO HELP Whenever this character quests, chosen Inventor character gets +1 this turn.",
+  "flavor_text": "All right, geniuses, let's feed those hungry brains.",
+  "set_id": {
+    "set": "AZS",
+    "number": "138"
+  },
+  "rarity": "common",
+  "id": "138_AZS",
+  "internal_name": "aunt cass_biggest fan"
+}

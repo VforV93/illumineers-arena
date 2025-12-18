@@ -1,0 +1,27 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Friendly Face",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 6,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "GLAD YOU'RE HERE! Whenever this character quests, you pay 3 less for the next character you play this turn.",
+  "flavor_text": "Come on in—there's lots to explore.",
+  "set_id": {
+    "set": "ROF",
+    "number": "13"
+  },
+  "rarity": "super",
+  "id": "13_ROF",
+  "internal_name": "mickey mouse_friendly face"
+}

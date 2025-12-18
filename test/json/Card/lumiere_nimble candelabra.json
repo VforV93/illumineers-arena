@@ -1,0 +1,27 @@
+{
+  "name": "Lumiere",
+  "subtitle": "Nimble Candelabra",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "QUICK-STEP While you have an item card in your discard, this character gains Evasive. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "Sacrebleu! This is no way to treat a guest in your palace!",
+  "set_id": {
+    "set": "JAF",
+    "number": "128"
+  },
+  "rarity": "common",
+  "id": "128_JAF",
+  "internal_name": "lumiere_nimble candelabra"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Fairy Godmother",
+  "subtitle": "Here to Help",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 7,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Fairy"
+  ],
+  "rules_text": "",
+  "flavor_text": "Use a humdrum spell, and you'll end up with humdrum magic. I like my magic to have something special!",
+  "set_id": {
+    "set": "ROF",
+    "number": "40"
+  },
+  "rarity": "uncommon",
+  "id": "40_ROF",
+  "internal_name": "fairy godmother_here to help"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "De Vil Manor",
+  "subtitle": "Cruella's Estate",
+  "type": "location",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "willpower": 4,
+  "quest_value": 1,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "",
+  "flavor_text": "They say the ol' place is haunted, or bewitched, or some such fiddle-faddle. —Colonel",
+  "set_id": {
+    "set": "INK",
+    "number": "100"
+  },
+  "rarity": "common",
+  "id": "100_INK",
+  "internal_name": "de vil manor_cruella's estate"
+}

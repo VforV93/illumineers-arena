@@ -1,0 +1,30 @@
+{
+  "name": "Tinker Bell",
+  "subtitle": "Fast Flier",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Fairy"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "She zips through the waves without a drop of water touching her.",
+  "set_id": {
+    "set": "AZS",
+    "number": "43"
+  },
+  "rarity": "common",
+  "id": "43_AZS",
+  "internal_name": "tinker bell_fast flier"
+}

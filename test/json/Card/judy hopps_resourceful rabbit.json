@@ -1,0 +1,29 @@
+{
+  "name": "Judy Hopps",
+  "subtitle": "Resourceful Rabbit",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.) NEED SOME HELP? At the end of your turn, you may ready another chosen character of yours.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "15"
+  },
+  "rarity": "rare",
+  "id": "15_AZS",
+  "internal_name": "judy hopps_resourceful rabbit"
+}

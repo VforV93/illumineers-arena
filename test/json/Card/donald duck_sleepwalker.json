@@ -1,0 +1,26 @@
+{
+  "name": "Donald Duck",
+  "subtitle": "Sleepwalker",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 0,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "STARTLED AWAKE Whenever you play an action, this character gets +2 this turn.",
+  "flavor_text": "Heading toward a rude awakening!",
+  "set_id": {
+    "set": "ROF",
+    "number": "78"
+  },
+  "rarity": "common",
+  "id": "78_ROF",
+  "internal_name": "donald duck_sleepwalker"
+}

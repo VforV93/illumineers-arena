@@ -1,0 +1,28 @@
+{
+  "name": "Genie",
+  "subtitle": "Investigative Mind",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 7,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Detective"
+  ],
+  "rules_text": "",
+  "flavor_text": "You know, most books are a lot more compelling when you read the pages in order...",
+  "set_id": {
+    "set": "WHI",
+    "number": "146"
+  },
+  "rarity": "common",
+  "id": "146_WHI",
+  "internal_name": "genie_investigative mind"
+}

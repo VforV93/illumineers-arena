@@ -1,0 +1,29 @@
+{
+  "name": "Queen of Hearts",
+  "subtitle": "Haughty Monarch",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald",
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Queen"
+  ],
+  "rules_text": "COUNT OFF! While there are 5 or more characters with damage in play, this character gets +3.",
+  "flavor_text": "She'll go wherever she pleases, no matter who she has to step on to get there.",
+  "set_id": {
+    "set": "JAF",
+    "number": "105"
+  },
+  "rarity": "super",
+  "id": "105_JAF",
+  "internal_name": "queen of hearts_haughty monarch"
+}

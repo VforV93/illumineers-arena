@@ -1,0 +1,29 @@
+{
+  "name": "Trusty",
+  "subtitle": "Loyal Bloodhound",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "As my grandpappy, Old Reliable, used to say, save your energy for when it matters.",
+  "set_id": {
+    "set": "ARI",
+    "number": "6"
+  },
+  "rarity": "common",
+  "id": "6_ARI",
+  "internal_name": "trusty_loyal bloodhound"
+}

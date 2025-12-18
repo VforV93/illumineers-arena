@@ -6,7 +6,7 @@ export default class DaisyDuckDonaldsDate extends CharacterCard {
     protected override getImplementationId() {
         return {
             id: '16_SSK',
-            internalName: 'daisy duck_donalds date'
+            internalName: 'daisy duck_donald\'s date'
         };
     }
 

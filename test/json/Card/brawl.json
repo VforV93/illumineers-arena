@@ -1,0 +1,21 @@
+{
+  "name": "Brawl",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Banish chosen character with 2 or less.",
+  "flavor_text": "There are two ways to leave the Snuggly Duckling—the door or the window.",
+  "set_id": {
+    "set": "URS",
+    "number": "130"
+  },
+  "rarity": "common",
+  "id": "130_URS",
+  "internal_name": "brawl"
+}

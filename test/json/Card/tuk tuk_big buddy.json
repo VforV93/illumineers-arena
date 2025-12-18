@@ -1,0 +1,27 @@
+{
+  "name": "Tuk Tuk",
+  "subtitle": "Big Buddy",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 6,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Raya: Nothing gets past Tuk Tuk. <Nothing>. Sisu: Except butterflies! Oh, and birds! Raya: Fine. <Most> things don't get past Tuk Tuk.",
+  "set_id": {
+    "set": "AZS",
+    "number": "184"
+  },
+  "rarity": "uncommon",
+  "id": "184_AZS",
+  "internal_name": "tuk tuk_big buddy"
+}

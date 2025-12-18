@@ -1,0 +1,27 @@
+{
+  "name": "Pluto",
+  "subtitle": "Mickey's Clever Friend",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Pluto's job was to keep Gustav's attention so Minnie could get to the cave.",
+  "set_id": {
+    "set": "INK",
+    "number": "152"
+  },
+  "rarity": "common",
+  "id": "152_INK",
+  "internal_name": "pluto_mickey's clever friend"
+}

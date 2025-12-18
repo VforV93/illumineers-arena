@@ -1,0 +1,31 @@
+{
+  "name": "Tigger",
+  "subtitle": "In the Crow's Nest",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 0,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Tigger",
+    "Pirate"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) SWASH YOUR BUCKLES Whenever you play an action, this character gets +1 and +1 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "126"
+  },
+  "rarity": "rare",
+  "id": "126_AZS",
+  "internal_name": "tigger_in the crow's nest"
+}

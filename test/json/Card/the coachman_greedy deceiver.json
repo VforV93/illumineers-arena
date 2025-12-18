@@ -1,0 +1,28 @@
+{
+  "name": "The Coachman",
+  "subtitle": "Greedy Deceiver",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby",
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "WILD RIDE While 2 or more characters of yours are exerted, this character gets +2 and gains Evasive. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "140"
+  },
+  "rarity": "uncommon",
+  "id": "140_JAF",
+  "internal_name": "the coachman_greedy deceiver"
+}

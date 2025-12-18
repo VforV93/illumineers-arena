@@ -1,0 +1,28 @@
+{
+  "name": "Tiana",
+  "subtitle": "Restaurant Owner",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "SPECIAL RESERVATION Whenever a character of yours is challenged while this character is exerted, the challenging character gets -3 this turn unless their player pays 3.",
+  "flavor_text": "The only way to get what you want in this world is through hard work.",
+  "set_id": {
+    "set": "AZS",
+    "number": "16"
+  },
+  "rarity": "legendary",
+  "id": "16_AZS",
+  "internal_name": "tiana_restaurant owner"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Dragon Gem",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "BRING BACK TO LIFE , 3 — Return a character card with Support from your discard to your hand.",
+  "flavor_text": "Hope shines in even the darkest situations.",
+  "set_id": {
+    "set": "ROF",
+    "number": "33"
+  },
+  "rarity": "rare",
+  "id": "33_ROF",
+  "internal_name": "dragon gem"
+}

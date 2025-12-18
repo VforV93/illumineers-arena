@@ -1,0 +1,30 @@
+{
+  "name": "Rolly",
+  "subtitle": "Chubby Puppy",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Puppy"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.) ADORABLE ANTICS When you play this character, you may put a character card from your discard into your inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "26"
+  },
+  "rarity": "uncommon",
+  "id": "26_JAF",
+  "internal_name": "rolly_chubby puppy"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Perilous Maze",
+  "subtitle": "Watery Labyrinth",
+  "type": "location",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "willpower": 8,
+  "quest_value": 1,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "LOST IN THE WAVES Whenever a character is challenged while here, each opponent chooses and discards a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "101"
+  },
+  "rarity": "common",
+  "id": "101_AZS",
+  "internal_name": "perilous maze_watery labyrinth"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Castle Wyvern",
+  "subtitle": "Above the Clouds",
+  "type": "location",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "willpower": 5,
+  "quest_value": 1,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "PROTECT THIS CASTLE Characters gain Challenger +1 and Resist +1 while here. (They get +1 while challenging. Damage dealt to them is reduced by 1.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "204"
+  },
+  "rarity": "rare",
+  "id": "204_WHI",
+  "internal_name": "castle wyvern_above the clouds"
+}

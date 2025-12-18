@@ -1,0 +1,28 @@
+{
+  "name": "Sleepy",
+  "subtitle": "Nodding Off",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Seven_Dwarfs"
+  ],
+  "rules_text": "YAWN! This character enters play exerted.",
+  "flavor_text": "He never gets tired of naps.",
+  "set_id": {
+    "set": "ROF",
+    "number": "21"
+  },
+  "rarity": "common",
+  "id": "21_ROF",
+  "internal_name": "sleepy_nodding off"
+}

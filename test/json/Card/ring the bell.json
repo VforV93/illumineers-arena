@@ -1,0 +1,21 @@
+{
+  "name": "Ring the Bell",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Banish chosen damaged character.",
+  "flavor_text": "I'm afraid that you've gone and upset me. —Ratigan",
+  "set_id": {
+    "set": "ROF",
+    "number": "101"
+  },
+  "rarity": "uncommon",
+  "id": "101_ROF",
+  "internal_name": "ring the bell"
+}

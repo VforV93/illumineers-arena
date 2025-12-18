@@ -1,0 +1,27 @@
+{
+  "name": "Lady Tremaine",
+  "subtitle": "Bitterly Jealous",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "THAT'S QUITE ENOUGH — Return chosen damaged character to their player's hand. Then, each opponent discards a card at random.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "115"
+  },
+  "rarity": "legendary",
+  "id": "115_ARI",
+  "internal_name": "lady tremaine_bitterly jealous"
+}

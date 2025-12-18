@@ -1,0 +1,23 @@
+{
+  "name": "The Islands I Pulled from the Sea",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can to sing this song for free.) Search your deck for a location card, reveal that card to all players, and put it into your hand. Then, shuffle your deck.",
+  "flavor_text": "So what can I say except... you're welcome",
+  "set_id": {
+    "set": "AZS",
+    "number": "130"
+  },
+  "rarity": "uncommon",
+  "id": "130_AZS",
+  "internal_name": "the islands i pulled from the sea"
+}

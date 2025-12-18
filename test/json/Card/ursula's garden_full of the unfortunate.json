@@ -1,0 +1,24 @@
+{
+  "name": "Ursula's Garden",
+  "subtitle": "Full of the Unfortunate",
+  "type": "location",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "willpower": 7,
+  "quest_value": 1,
+  "move_cost": 2,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "ABANDON HOPE While you have an exerted character here, opposing characters get -1.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "102"
+  },
+  "rarity": "rare",
+  "id": "102_URS",
+  "internal_name": "ursula's garden_full of the unfortunate"
+}

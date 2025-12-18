@@ -1,0 +1,27 @@
+{
+  "name": "Minnie Mouse",
+  "subtitle": "Funky Spelunker",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 0,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "JOURNEY While this character is at a location, she gets +2.",
+  "flavor_text": "She'll never cave under pressure.",
+  "set_id": {
+    "set": "INK",
+    "number": "183"
+  },
+  "rarity": "common",
+  "id": "183_INK",
+  "internal_name": "minnie mouse_funky spelunker"
+}

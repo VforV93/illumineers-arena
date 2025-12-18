@@ -1,0 +1,27 @@
+{
+  "name": "Chip",
+  "subtitle": "Quick Thinker",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "I'LL HANDLE THIS When you play this character, chosen opponent chooses and discards a card.",
+  "flavor_text": "Don't worry, Dale! I've got you!",
+  "set_id": {
+    "set": "JAF",
+    "number": "97"
+  },
+  "rarity": "uncommon",
+  "id": "97_JAF",
+  "internal_name": "chip_quick thinker"
+}

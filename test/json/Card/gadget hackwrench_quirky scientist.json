@@ -1,0 +1,28 @@
+{
+  "name": "Gadget Hackwrench",
+  "subtitle": "Quirky Scientist",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Inventor"
+  ],
+  "rules_text": "GOLLY! When you play this character, if an opponent has more cards in their hand than you, you may draw a card.",
+  "flavor_text": "The scarab's power source! I knew that if I dug around I'd find it!",
+  "set_id": {
+    "set": "JAF",
+    "number": "99"
+  },
+  "rarity": "rare",
+  "id": "99_JAF",
+  "internal_name": "gadget hackwrench_quirky scientist"
+}

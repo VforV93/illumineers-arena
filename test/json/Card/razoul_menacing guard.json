@@ -1,0 +1,28 @@
+{
+  "name": "Razoul",
+  "subtitle": "Menacing Guard",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Captain"
+  ],
+  "rules_text": "MY ORDERS COME FROM JAFAR When you play this character, if you have a character named Jafar in play, you may banish chosen item.",
+  "flavor_text": "Mere trinkets won't get you any closer to Jafar.",
+  "set_id": {
+    "set": "ARI",
+    "number": "189"
+  },
+  "rarity": "common",
+  "id": "189_ARI",
+  "internal_name": "razoul_menacing guard"
+}

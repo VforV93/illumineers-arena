@@ -1,0 +1,30 @@
+{
+  "name": "Mirabel Madrigal",
+  "subtitle": "Prophecy Finder",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Madrigal"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "Why would Bruno break this prophecy? Could it be something dangerous? We have to find out!",
+  "set_id": {
+    "set": "URS",
+    "number": "19"
+  },
+  "rarity": "common",
+  "id": "19_URS",
+  "internal_name": "mirabel madrigal_prophecy finder"
+}

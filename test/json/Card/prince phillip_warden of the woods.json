@@ -1,0 +1,28 @@
+{
+  "name": "Prince Phillip",
+  "subtitle": "Warden of the Woods",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "SHINING BEACON Your other Hero characters gain Ward. (Opponents can't choose them except to challenge.)",
+  "flavor_text": "He stands ready to protect his friends from any threat.",
+  "set_id": {
+    "set": "URS",
+    "number": "88"
+  },
+  "rarity": "rare",
+  "id": "88_URS",
+  "internal_name": "prince phillip_warden of the woods"
+}

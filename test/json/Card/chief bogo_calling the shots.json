@@ -1,0 +1,26 @@
+{
+  "name": "Chief Bogo",
+  "subtitle": "Calling the Shots",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "MY JURISDICTION During your turn, this character can't be dealt damage. DEPUTIZE Your other characters gain the Detective classification.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "185"
+  },
+  "rarity": "rare",
+  "id": "185_WHI",
+  "internal_name": "chief bogo_calling the shots"
+}

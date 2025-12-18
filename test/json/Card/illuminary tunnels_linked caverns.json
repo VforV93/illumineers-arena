@@ -1,0 +1,24 @@
+{
+  "name": "Illuminary Tunnels",
+  "subtitle": "Linked Caverns",
+  "type": "location",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "willpower": 6,
+  "quest_value": 1,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "SUBTERRANEAN NETWORK While you have a character here, this location gets +1 for each other location you have in play. LOCUS While you have a character here, you pay 1 less to play locations.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "202"
+  },
+  "rarity": "super",
+  "id": "202_WHI",
+  "internal_name": "illuminary tunnels_linked caverns"
+}

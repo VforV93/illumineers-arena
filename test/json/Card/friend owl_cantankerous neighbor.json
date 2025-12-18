@@ -1,0 +1,27 @@
+{
+  "name": "Friend Owl",
+  "subtitle": "Cantankerous Neighbor",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Sand? In the forest? I'll bet some magical miscreant's up to no good. Well, it's none of my concern. I'm going back to bed.",
+  "set_id": {
+    "set": "JAF",
+    "number": "144"
+  },
+  "rarity": "common",
+  "id": "144_JAF",
+  "internal_name": "friend owl_cantankerous neighbor"
+}

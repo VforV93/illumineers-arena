@@ -1,0 +1,33 @@
+{
+  "name": "Anna",
+  "subtitle": "Magical Mission",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst",
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Support"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Anna.) Support (Whenever this character quests, you may add their to another chosen character's this turn.) COORDINATED PLAN Whenever this character quests, if you have a character named Elsa in play, you may draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "72"
+  },
+  "rarity": "rare",
+  "id": "72_JAF",
+  "internal_name": "anna_magical mission"
+}

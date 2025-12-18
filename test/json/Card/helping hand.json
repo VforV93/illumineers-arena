@@ -1,0 +1,21 @@
+{
+  "name": "Helping Hand",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen character gains Support this turn. Draw a card. (Whenever they quest, you may add their to another chosen character's this turn.)",
+  "flavor_text": "When you're making the world a better place, every little thing helps. —Judy Hopps",
+  "set_id": {
+    "set": "AZS",
+    "number": "164"
+  },
+  "rarity": "common",
+  "id": "164_AZS",
+  "internal_name": "helping hand"
+}

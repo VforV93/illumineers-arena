@@ -1,0 +1,21 @@
+{
+  "name": "Perplexing Signposts",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "TO WONDERLAND Banish this item — Return chosen character of yours to your hand.",
+  "flavor_text": "Alice: I just wanted to ask you which way I ought to go. Cheshire Cat: Well, that depends on where you want to get to.",
+  "set_id": {
+    "set": "ROF",
+    "number": "67"
+  },
+  "rarity": "rare",
+  "id": "67_ROF",
+  "internal_name": "perplexing signposts"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "John Silver",
+  "subtitle": "Ferocious Friend",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Alien",
+    "Pirate",
+    "Captain"
+  ],
+  "rules_text": "CHART YOUR OWN COURSE Whenever this character quests, you may deal 1 damage to another chosen character of yours. If you do, ready that character. They can't quest for the rest of this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "109"
+  },
+  "rarity": "uncommon",
+  "id": "109_AZS",
+  "internal_name": "john silver_ferocious friend"
+}

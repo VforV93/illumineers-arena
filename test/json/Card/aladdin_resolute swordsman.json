@@ -1,0 +1,27 @@
+{
+  "name": "Aladdin",
+  "subtitle": "Resolute Swordsman",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "How about we cut to the part where I make a quick escape and you yell after me? No? Can't say I didn't give you a chance.",
+  "set_id": {
+    "set": "URS",
+    "number": "172"
+  },
+  "rarity": "common",
+  "id": "172_URS",
+  "internal_name": "aladdin_resolute swordsman"
+}

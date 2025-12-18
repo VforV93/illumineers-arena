@@ -1,0 +1,28 @@
+{
+  "name": "Li Shang",
+  "subtitle": "Imperial Captain",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Captain"
+  ],
+  "rules_text": "",
+  "flavor_text": "Immovable as a mountain and fierce as a dragon—the Empire's finest warrior.",
+  "set_id": {
+    "set": "URS",
+    "number": "182"
+  },
+  "rarity": "uncommon",
+  "id": "182_URS",
+  "internal_name": "li shang_imperial captain"
+}

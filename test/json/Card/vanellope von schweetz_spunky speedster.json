@@ -1,0 +1,31 @@
+{
+  "name": "Vanellope Von Schweetz",
+  "subtitle": "Spunky Speedster",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess",
+    "Racer"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "I can handle anything you throw at me... Wait, are those <laser snakes>? This is the best track ever!",
+  "set_id": {
+    "set": "JAF",
+    "number": "124"
+  },
+  "rarity": "common",
+  "id": "124_JAF",
+  "internal_name": "vanellope von schweetz_spunky speedster"
+}

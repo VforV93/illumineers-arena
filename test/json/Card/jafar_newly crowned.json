@@ -1,0 +1,29 @@
+{
+  "name": "Jafar",
+  "subtitle": "Newly Crowned",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst",
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "THIS IS NOT DONE YET During an opponent's turn, whenever one of your Illusion characters is banished, you may return that card to your hand.",
+  "flavor_text": "Now that the Hexwell Crown is finally mine, no force in Lorcana can stand against me!",
+  "set_id": {
+    "set": "ARI",
+    "number": "51"
+  },
+  "rarity": "super",
+  "id": "51_ARI",
+  "internal_name": "jafar_newly crowned"
+}

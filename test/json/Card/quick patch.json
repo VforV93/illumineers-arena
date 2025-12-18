@@ -1,0 +1,21 @@
+{
+  "name": "Quick Patch",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Remove up to 3 damage from chosen location.",
+  "flavor_text": "Good as new! Well, almost.",
+  "set_id": {
+    "set": "INK",
+    "number": "27"
+  },
+  "rarity": "common",
+  "id": "27_INK",
+  "internal_name": "quick patch"
+}

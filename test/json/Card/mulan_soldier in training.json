@@ -1,0 +1,30 @@
+{
+  "name": "Mulan",
+  "subtitle": "Soldier in Training",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.)",
+  "flavor_text": "I have to do something!",
+  "set_id": {
+    "set": "ROF",
+    "number": "117"
+  },
+  "rarity": "common",
+  "id": "117_ROF",
+  "internal_name": "mulan_soldier in training"
+}

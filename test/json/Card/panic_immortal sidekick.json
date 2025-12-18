@@ -1,0 +1,27 @@
+{
+  "name": "Panic",
+  "subtitle": "Immortal Sidekick",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "REPORTING FOR DUTY While this character is exerted, if you have a character named Pain in play, your Villain characters can't be challenged.",
+  "flavor_text": "We absolutely took care of that thing, boss. No problems, just great.",
+  "set_id": {
+    "set": "URS",
+    "number": "82"
+  },
+  "rarity": "uncommon",
+  "id": "82_URS",
+  "internal_name": "panic_immortal sidekick"
+}

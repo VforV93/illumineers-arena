@@ -1,0 +1,28 @@
+{
+  "name": "Bernard",
+  "subtitle": "Over-Prepared",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire",
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "GO DOWN THERE AND INVESTIGATE When you play this character, if you have an Ally character in play, you may draw a card.",
+  "flavor_text": "Miss Bianca, over here! I found something!",
+  "set_id": {
+    "set": "JAF",
+    "number": "169"
+  },
+  "rarity": "uncommon",
+  "id": "169_JAF",
+  "internal_name": "bernard_over-prepared"
+}

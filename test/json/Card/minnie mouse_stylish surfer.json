@@ -1,0 +1,29 @@
+{
+  "name": "Minnie Mouse",
+  "subtitle": "Stylish Surfer",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "This goes into my top ten most fun things!",
+  "set_id": {
+    "set": "ROF",
+    "number": "113"
+  },
+  "rarity": "uncommon",
+  "id": "113_ROF",
+  "internal_name": "minnie mouse_stylish surfer"
+}

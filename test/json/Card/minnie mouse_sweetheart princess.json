@@ -1,0 +1,28 @@
+{
+  "name": "Minnie Mouse",
+  "subtitle": "Sweetheart Princess",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "ROYAL FAVOR Your characters named Mickey Mouse gain Support. (Whenever they quest, you may add their to another chosen character's this turn.) BYE BYE, NOW Whenever this character quests, you may banish chosen exerted character with 5 or more.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "FAB",
+    "number": "5"
+  },
+  "rarity": "super",
+  "id": "5_FAB",
+  "internal_name": "minnie mouse_sweetheart princess"
+}

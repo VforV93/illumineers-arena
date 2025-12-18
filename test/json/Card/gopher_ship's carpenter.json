@@ -1,0 +1,28 @@
+{
+  "name": "Gopher",
+  "subtitle": "Ship's Carpenter",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Pirate"
+  ],
+  "rules_text": "",
+  "flavor_text": "I keep fixin' this same ding-danged hole! I should start charging overtime, plus 10 percent.",
+  "set_id": {
+    "set": "AZS",
+    "number": "4"
+  },
+  "rarity": "uncommon",
+  "id": "4_AZS",
+  "internal_name": "gopher_ship's carpenter"
+}

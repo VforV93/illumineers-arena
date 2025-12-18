@@ -1,0 +1,28 @@
+{
+  "name": "Jasmine",
+  "subtitle": "Desert Warrior",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "CUNNING MANEUVER When you play this character and whenever she's challenged, each opponent chooses and discards a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "78"
+  },
+  "rarity": "rare",
+  "id": "78_URS",
+  "internal_name": "jasmine_desert warrior"
+}

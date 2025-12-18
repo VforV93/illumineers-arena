@@ -1,0 +1,21 @@
+{
+  "name": "I'm Stuck!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen exerted character can't ready at the start of their next turn.",
+  "flavor_text": "Oh, bother—not again.",
+  "set_id": {
+    "set": "ROF",
+    "number": "63"
+  },
+  "rarity": "common",
+  "id": "63_ROF",
+  "internal_name": "i'm stuck!"
+}

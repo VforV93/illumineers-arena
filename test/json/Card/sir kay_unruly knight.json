@@ -1,0 +1,27 @@
+{
+  "name": "Sir Kay",
+  "subtitle": "Unruly Knight",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Knight"
+  ],
+  "rules_text": "",
+  "flavor_text": "An owl in charge? Pshaw. He glared at the others. Then his eye fell on the targets set up nearby, and he brightened. But as long as I still get to joust...",
+  "set_id": {
+    "set": "ARI",
+    "number": "144"
+  },
+  "rarity": "uncommon",
+  "id": "144_ARI",
+  "internal_name": "sir kay_unruly knight"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Tipo",
+  "subtitle": "Junior Chipmunk",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "This is so much fun, Chaca! I want to go higher!",
+  "set_id": {
+    "set": "JAF",
+    "number": "89"
+  },
+  "rarity": "common",
+  "id": "89_JAF",
+  "internal_name": "tipo_junior chipmunk"
+}

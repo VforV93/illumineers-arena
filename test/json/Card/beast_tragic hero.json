@@ -1,0 +1,30 @@
+{
+  "name": "Beast",
+  "subtitle": "Tragic Hero",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Beast.) IT'S BETTER THIS WAY At the start of your turn, if this character has no damage, draw a card. Otherwise, he gets +4 this turn.",
+  "flavor_text": "It must be my destiny—to remain a beast forever.",
+  "set_id": {
+    "set": "ROF",
+    "number": "173"
+  },
+  "rarity": "legendary",
+  "id": "173_ROF",
+  "internal_name": "beast_tragic hero"
+}

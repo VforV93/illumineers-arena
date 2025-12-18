@@ -1,0 +1,24 @@
+{
+  "name": "The Bayou",
+  "subtitle": "Mysterious Swamp",
+  "type": "location",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "willpower": 3,
+  "quest_value": 1,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "GONNA TAKE YOU THERE Whenever a character quests while here, you may draw a card, then choose and discard a card.",
+  "flavor_text": "A place to find what you need, not just what you want.",
+  "set_id": {
+    "set": "INK",
+    "number": "204"
+  },
+  "rarity": "uncommon",
+  "id": "204_INK",
+  "internal_name": "the bayou_mysterious swamp"
+}

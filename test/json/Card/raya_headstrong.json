@@ -1,0 +1,28 @@
+{
+  "name": "Raya",
+  "subtitle": "Headstrong",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "NOTE TO SELF, DON'T DIE During your turn, whenever this character banishes another character in a challenge, you may ready this character. She can't quest for the rest of this turn.",
+  "flavor_text": "Two parts bravery, one part cleverness, and a whole lot of determination.",
+  "set_id": {
+    "set": "ROF",
+    "number": "122"
+  },
+  "rarity": "common",
+  "id": "122_ROF",
+  "internal_name": "raya_headstrong"
+}

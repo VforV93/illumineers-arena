@@ -1,0 +1,21 @@
+{
+  "name": "Prepare to Board!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen character gets +2 this turn. If a Pirate character is chosen, they get +3 instead.",
+  "flavor_text": "Bring me the treasure, bring me that ship, and bring me Peter Pan! —Captain Hook",
+  "set_id": {
+    "set": "AZS",
+    "number": "94"
+  },
+  "rarity": "common",
+  "id": "94_AZS",
+  "internal_name": "prepare to board!"
+}

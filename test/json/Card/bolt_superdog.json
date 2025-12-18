@@ -1,0 +1,30 @@
+{
+  "name": "Bolt",
+  "subtitle": "Superdog",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Bolt.) MARK OF POWER Whenever you ready this character, gain 1 lore for each other undamaged character you have in play. BOLT STARE — Banish chosen Illusion character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "4"
+  },
+  "rarity": "super",
+  "id": "4_ARI",
+  "internal_name": "bolt_superdog"
+}

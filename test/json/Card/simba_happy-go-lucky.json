@@ -1,0 +1,28 @@
+{
+  "name": "Simba",
+  "subtitle": "Happy-Go-Lucky",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "",
+  "flavor_text": "Look at that water, and those birds! Wow. Wait 'til Timon and Pumbaa see this!",
+  "set_id": {
+    "set": "AZS",
+    "number": "5"
+  },
+  "rarity": "common",
+  "id": "5_AZS",
+  "internal_name": "simba_happy-go-lucky"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Falling Down the Rabbit Hole",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Each player chooses one of their characters and puts them into their inkwell facedown and exerted.",
+  "flavor_text": "Down, down, down she went, floating in a swirl of ink. How curious!",
+  "set_id": {
+    "set": "ROF",
+    "number": "162"
+  },
+  "rarity": "rare",
+  "id": "162_ROF",
+  "internal_name": "falling down the rabbit hole"
+}

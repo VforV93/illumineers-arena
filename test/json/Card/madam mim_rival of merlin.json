@@ -1,0 +1,30 @@
+{
+  "name": "Madam Mim",
+  "subtitle": "Rival of Merlin",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Madam Mim.) GRUESOME AND GRIM — Play a character with cost 4 or less for free. They gain Rush. At the end of the turn, banish them. (They can challenge the turn they're played.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "48"
+  },
+  "rarity": "rare",
+  "id": "48_ROF",
+  "internal_name": "madam mim_rival of merlin"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Caterpillar",
+  "subtitle": "Calm and Collected",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn"
+  ],
+  "rules_text": "",
+  "flavor_text": "Keep your tempo.",
+  "set_id": {
+    "set": "ROF",
+    "number": "141"
+  },
+  "rarity": "uncommon",
+  "id": "141_ROF",
+  "internal_name": "caterpillar_calm and collected"
+}

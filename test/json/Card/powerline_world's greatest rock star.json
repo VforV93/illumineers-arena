@@ -1,0 +1,29 @@
+{
+  "name": "Powerline",
+  "subtitle": "World's Greatest Rock Star",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 6,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Singer"
+  ],
+  "subtypes": [
+    "Floodborn"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Powerline.) Singer 9 MASH-UP Once during your turn, whenever this character sings a song, look at the top 4 cards of your deck. You may reveal a song card with cost 9 or less and play it for free. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "FAB",
+    "number": "110"
+  },
+  "rarity": "super",
+  "id": "110_FAB",
+  "internal_name": "powerline_world's greatest rock star"
+}

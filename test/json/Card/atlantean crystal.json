@@ -1,0 +1,21 @@
+{
+  "name": "Atlantean Crystal",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "SHIELDING LIGHT , 2 — Chosen character gains Resist +2 and Support until the start of your next turn. (Damage dealt to them is reduced by 2. Whenever they quest, you may add their to another chosen character's this turn.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "180"
+  },
+  "rarity": "rare",
+  "id": "180_JAF",
+  "internal_name": "atlantean crystal"
+}

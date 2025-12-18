@@ -1,0 +1,31 @@
+{
+  "name": "Lumiere",
+  "subtitle": "Fired Up",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby",
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Evasive"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Lumiere.) Evasive (Only characters with Evasive can challenge this character.) SACREBLEU! Whenever one of your items is banished, this character gets +1 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "139"
+  },
+  "rarity": "super",
+  "id": "139_JAF",
+  "internal_name": "lumiere_fired up"
+}

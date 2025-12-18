@@ -1,0 +1,21 @@
+{
+  "name": "Microbots",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "LIMITLESS APPLICATIONS You may have any number of cards named Microbots in your deck. INSPIRED TECH When you play this item, chosen character gets -1 this turn for each item named Microbots you have in play.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "167"
+  },
+  "rarity": "uncommon",
+  "id": "167_AZS",
+  "internal_name": "microbots"
+}

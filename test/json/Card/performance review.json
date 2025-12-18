@@ -1,0 +1,21 @@
+{
+  "name": "Performance Review",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "chosen ready character of yours to draw cards equal to that character's.",
+  "flavor_text": "Listen, fellas, it's a real ‘what have you done for me lately' business. So give me something to work with here!",
+  "set_id": {
+    "set": "WHI",
+    "number": "64"
+  },
+  "rarity": "uncommon",
+  "id": "64_WHI",
+  "internal_name": "performance review"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Elsa",
+  "subtitle": "Gloves Off",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "Challenger +3 (While challenging, this character gets +3.)",
+  "flavor_text": "The power of ice may not stop the flood, but it will help protect Lorcana.",
+  "set_id": {
+    "set": "ROF",
+    "number": "39"
+  },
+  "rarity": "common",
+  "id": "39_ROF",
+  "internal_name": "elsa_gloves off"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Jetsam",
+  "subtitle": "Riffraff",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.) EERIE PAIR Your characters named Flotsam gain Ward.",
+  "flavor_text": "There must be powerful lore here, very powerful.",
+  "set_id": {
+    "set": "INK",
+    "number": "76"
+  },
+  "rarity": "common",
+  "id": "76_INK",
+  "internal_name": "jetsam_riffraff"
+}

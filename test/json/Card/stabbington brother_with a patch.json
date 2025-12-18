@@ -1,0 +1,27 @@
+{
+  "name": "Stabbington Brother",
+  "subtitle": "With a Patch",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "CRIME OF OPPORTUNITY When you play this character, chosen opponent loses 1 lore.",
+  "flavor_text": "Silence is golden. And he loves gold.",
+  "set_id": {
+    "set": "ARI",
+    "number": "128"
+  },
+  "rarity": "common",
+  "id": "128_ARI",
+  "internal_name": "stabbington brother_with a patch"
+}

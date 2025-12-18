@@ -1,0 +1,28 @@
+{
+  "name": "Captain Amelia",
+  "subtitle": "First in Command",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Alien",
+    "Captain"
+  ],
+  "rules_text": "DISCIPLINE During your turn, this character gains Evasive. (They can challenge characters with Evasive.)",
+  "flavor_text": "I've spotted a strange structure on the horizon. Hard to port, helmsman!",
+  "set_id": {
+    "set": "INK",
+    "number": "138"
+  },
+  "rarity": "common",
+  "id": "138_INK",
+  "internal_name": "captain amelia_first in command"
+}

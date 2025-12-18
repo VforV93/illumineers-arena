@@ -1,0 +1,28 @@
+{
+  "name": "Minnie Mouse",
+  "subtitle": "Pirate Lookout",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Pirate"
+  ],
+  "rules_text": "LAND, HO! Once during your turn, whenever a card is put into your inkwell, you may return a location card from your discard to your hand.",
+  "flavor_text": "Minnie leaned forward. Could it be true? Was this the island at last?",
+  "set_id": {
+    "set": "AZS",
+    "number": "120"
+  },
+  "rarity": "super",
+  "id": "120_AZS",
+  "internal_name": "minnie mouse_pirate lookout"
+}

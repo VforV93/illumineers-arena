@@ -1,0 +1,27 @@
+{
+  "name": "Chernabog",
+  "subtitle": "Evildoer",
+  "type": "character",
+  "ink_cost": 10,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 9,
+  "willpower": 9,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "THE POWER OF EVIL For each character card in your discard, you pay 1 less to play this character. SUMMON THE SPIRITS When you play this character, shuffle all character cards from your discard into your deck.",
+  "flavor_text": "Darkness calls to minions everywhere.",
+  "set_id": {
+    "set": "INK",
+    "number": "3"
+  },
+  "rarity": "super",
+  "id": "3_INK",
+  "internal_name": "chernabog_evildoer"
+}

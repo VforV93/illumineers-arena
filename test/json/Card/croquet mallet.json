@@ -1,0 +1,21 @@
+{
+  "name": "Croquet Mallet",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "HURTLING HEDGEHOG Banish this item — Chosen character gains Rush this turn. (They can challenge the turn they're played.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "66"
+  },
+  "rarity": "common",
+  "id": "66_ROF",
+  "internal_name": "croquet mallet"
+}

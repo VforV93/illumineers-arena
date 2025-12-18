@@ -1,0 +1,29 @@
+{
+  "name": "Sisu",
+  "subtitle": "Divine Water Dragon",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Deity",
+    "Dragon"
+  ],
+  "rules_text": "I TRUST YOU Whenever this character quests, look at the top 2 cards of your deck. You may put one into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "No matter her shape, you can't mistake her heart.",
+  "set_id": {
+    "set": "ROF",
+    "number": "159"
+  },
+  "rarity": "legendary",
+  "id": "159_ROF",
+  "internal_name": "sisu_divine water dragon"
+}

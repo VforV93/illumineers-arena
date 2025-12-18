@@ -1,0 +1,27 @@
+{
+  "name": "The Wardrobe",
+  "subtitle": "Perceptive Friend",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "I HAVE JUST THE THING! , Choose and discard an item card — Draw 2 cards.",
+  "flavor_text": "Time to try something new, dear.",
+  "set_id": {
+    "set": "JAF",
+    "number": "160"
+  },
+  "rarity": "common",
+  "id": "160_JAF",
+  "internal_name": "the wardrobe_perceptive friend"
+}

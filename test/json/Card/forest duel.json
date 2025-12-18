@@ -1,0 +1,21 @@
+{
+  "name": "Forest Duel",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Your characters gain Challenger +2 and \"When this character is banished in a challenge, return this card to your hand\" this turn. (They get +2 while challenging.)",
+  "flavor_text": "Fight with honor, win with dignity.",
+  "set_id": {
+    "set": "JAF",
+    "number": "77"
+  },
+  "rarity": "uncommon",
+  "id": "77_JAF",
+  "internal_name": "forest duel"
+}

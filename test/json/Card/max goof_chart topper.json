@@ -1,0 +1,29 @@
+{
+  "name": "Max Goof",
+  "subtitle": "Chart Topper",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Max Goof.) NUMBER ONE HIT Whenever this character quests, you may play a song card with cost 4 or less from your discard for free, then put it on the bottom of your deck instead of into your discard.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "FAB",
+    "number": "77"
+  },
+  "rarity": "legendary",
+  "id": "77_FAB",
+  "internal_name": "max goof_chart topper"
+}

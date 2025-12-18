@@ -1,0 +1,27 @@
+{
+  "name": "Bernard",
+  "subtitle": "Brand-New Agent",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "I'LL CHECK IT OUT At the end of your turn, if this character is exerted, you may ready another chosen character of yours.",
+  "flavor_text": "You stay there. I'll look for scattered lore.",
+  "set_id": {
+    "set": "INK",
+    "number": "2"
+  },
+  "rarity": "rare",
+  "id": "2_INK",
+  "internal_name": "bernard_brand-new agent"
+}

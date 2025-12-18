@@ -1,0 +1,27 @@
+{
+  "name": "Kuzco",
+  "subtitle": "Bored Royal",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "King"
+  ],
+  "rules_text": "LLAMA BREATH When you play this character, you may return chosen character, item, or location with cost 2 or less to their player's hand.",
+  "flavor_text": "Wait'll they get a whiff of this . . .",
+  "set_id": {
+    "set": "JAF",
+    "number": "53"
+  },
+  "rarity": "common",
+  "id": "53_JAF",
+  "internal_name": "kuzco_bored royal"
+}

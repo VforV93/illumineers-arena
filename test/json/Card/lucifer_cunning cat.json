@@ -1,0 +1,27 @@
+{
+  "name": "Lucifer",
+  "subtitle": "Cunning Cat",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "MOUSE CATCHER When you play this character, each opponent chooses and discards either 2 cards or 1 action card.",
+  "flavor_text": "There must be <something> good about him. —Cinderella",
+  "set_id": {
+    "set": "ROF",
+    "number": "85"
+  },
+  "rarity": "rare",
+  "id": "85_ROF",
+  "internal_name": "lucifer_cunning cat"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Baloo",
+  "subtitle": "Laid-Back Bear",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "I tell ya, for a spooky forest, this place is all right. Plenty of berries, lots of trees for back-scratching... A bear could do a lot worse.",
+  "set_id": {
+    "set": "WHI",
+    "number": "69"
+  },
+  "rarity": "common",
+  "id": "69_WHI",
+  "internal_name": "baloo_laid-back bear"
+}

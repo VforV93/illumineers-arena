@@ -1,0 +1,28 @@
+{
+  "name": "Magica De Spell",
+  "subtitle": "Ambitious Witch",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "",
+  "flavor_text": "Feed my power, Dark Eclipse. Free my form from the abyss. Dormant magic now unchain, the Shadow Queen be whole again!",
+  "set_id": {
+    "set": "INK",
+    "number": "48"
+  },
+  "rarity": "common",
+  "id": "48_INK",
+  "internal_name": "magica de spell_ambitious witch"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Kashekim",
+  "subtitle": "Ancient Ruler",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "King"
+  ],
+  "rules_text": "",
+  "flavor_text": "You presume much, to think you are welcome here.",
+  "set_id": {
+    "set": "ARI",
+    "number": "77"
+  },
+  "rarity": "uncommon",
+  "id": "77_ARI",
+  "internal_name": "kashekim_ancient ruler"
+}

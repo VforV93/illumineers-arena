@@ -1,0 +1,21 @@
+{
+  "name": "Nothing to Hide",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Each opponent reveals their hand. Draw a card.",
+  "flavor_text": "Helps you avoid unpleasant surprises.",
+  "set_id": {
+    "set": "ROF",
+    "number": "165"
+  },
+  "rarity": "common",
+  "id": "165_ROF",
+  "internal_name": "nothing to hide"
+}

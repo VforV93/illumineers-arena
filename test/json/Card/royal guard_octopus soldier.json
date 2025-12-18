@@ -1,0 +1,26 @@
+{
+  "name": "Royal Guard",
+  "subtitle": "Octopus Soldier",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "HEAVILY ARMED Whenever you draw a card, this character gains Challenger +1 this turn. (They get +1 while challenging.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "52"
+  },
+  "rarity": "common",
+  "id": "52_JAF",
+  "internal_name": "royal guard_octopus soldier"
+}

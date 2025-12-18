@@ -1,0 +1,27 @@
+{
+  "name": "Dale",
+  "subtitle": "Friend in Need",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "CHIP'S PARTNER This character enters play exerted unless you have a character named Chip in play.",
+  "flavor_text": "But Chip, hanging around is what I do best!",
+  "set_id": {
+    "set": "AZS",
+    "number": "7"
+  },
+  "rarity": "common",
+  "id": "7_AZS",
+  "internal_name": "dale_friend in need"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Adelaide Bonfamille",
+  "subtitle": "Patron of the Arts",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Beautiful music can ennoble one's spirit, no matter how dire things seem.",
+  "set_id": {
+    "set": "JAF",
+    "number": "164"
+  },
+  "rarity": "common",
+  "id": "164_JAF",
+  "internal_name": "adelaide bonfamille_patron of the arts"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Atitaya",
+  "subtitle": "Fang General",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 7,
+  "willpower": 7,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Spears of Fang, stand strong and tall. We are the last line of defense and we will not fall!",
+  "set_id": {
+    "set": "JAF",
+    "number": "181"
+  },
+  "rarity": "uncommon",
+  "id": "181_JAF",
+  "internal_name": "atitaya_fang general"
+}

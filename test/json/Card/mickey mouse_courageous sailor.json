@@ -1,0 +1,27 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Courageous Sailor",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "SOLID GROUND While this character is at a location, he gets +2.",
+  "flavor_text": "Golly, this looked a lot easier from the ship. But I know I can make it—the crew is counting on me!",
+  "set_id": {
+    "set": "AZS",
+    "number": "115"
+  },
+  "rarity": "common",
+  "id": "115_AZS",
+  "internal_name": "mickey mouse_courageous sailor"
+}

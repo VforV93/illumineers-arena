@@ -1,0 +1,29 @@
+{
+  "name": "Sisu",
+  "subtitle": "Uniting Dragon",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Deity",
+    "Dragon"
+  ],
+  "rules_text": "TRUST BUILDS TRUST Whenever this character quests, reveal the top card of your deck. If it's a Dragon character card, put it into your hand and repeat this effect. Otherwise, put it on either the top or the bottom of your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "54"
+  },
+  "rarity": "super",
+  "id": "54_AZS",
+  "internal_name": "sisu_uniting dragon"
+}

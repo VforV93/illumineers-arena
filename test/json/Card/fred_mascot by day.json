@@ -1,0 +1,27 @@
+{
+  "name": "Fred",
+  "subtitle": "Mascot by Day",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "HOW COOL IS THAT Whenever this character is challenged, gain 2 lore.",
+  "flavor_text": "... but by night... I am also a school mascot.",
+  "set_id": {
+    "set": "AZS",
+    "number": "75"
+  },
+  "rarity": "common",
+  "id": "75_AZS",
+  "internal_name": "fred_mascot by day"
+}

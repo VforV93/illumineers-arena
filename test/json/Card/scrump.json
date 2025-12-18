@@ -1,0 +1,21 @@
+{
+  "name": "Scrump",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "I MADE HER one of your characters — Chosen character gets -2 until the start of your next turn.",
+  "flavor_text": "Her head is too big. So I pretend a bug laid eggs in her ears... —Lilo",
+  "set_id": {
+    "set": "AZS",
+    "number": "33"
+  },
+  "rarity": "uncommon",
+  "id": "33_AZS",
+  "internal_name": "scrump"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Lose the Way",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Exert chosen character. Then, you may choose and discard a card. If you do, the exerted character can't ready at the start of their next turn.",
+  "flavor_text": "Well, when one's lost, I suppose it's good advice to stay where you are until someone finds you. —Alice",
+  "set_id": {
+    "set": "AZS",
+    "number": "63"
+  },
+  "rarity": "uncommon",
+  "id": "63_AZS",
+  "internal_name": "lose the way"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Webby Vanderquack",
+  "subtitle": "Junior Prospector",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Ward"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally"
+  ],
+  "rules_text": "Shift 2 (You may pay 2 to play this on top of one of your characters named Webby Vanderquack.) Ward WORK SMARTER Whenever this character quests, if an opponent has more cards in their inkwell than you, you may put the top card of your deck into your inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "93"
+  },
+  "rarity": "legendary",
+  "id": "93_WHI",
+  "internal_name": "webby vanderquack_junior prospector"
+}

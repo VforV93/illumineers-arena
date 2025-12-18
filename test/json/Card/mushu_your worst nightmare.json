@@ -1,0 +1,31 @@
+{
+  "name": "Mushu",
+  "subtitle": "Your Worst Nightmare",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby",
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally",
+    "Dragon"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Mushu.) ALL FIRED UP Whenever you play another character, they gain Rush, Reckless, and Evasive this turn. (They can challenge the turn they're played. They can't quest and must challenge if able. They can challenge characters with Evasive.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "142"
+  },
+  "rarity": "rare",
+  "id": "142_JAF",
+  "internal_name": "mushu_your worst nightmare"
+}

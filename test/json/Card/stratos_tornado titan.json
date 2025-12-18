@@ -1,0 +1,29 @@
+{
+  "name": "Stratos",
+  "subtitle": "Tornado Titan",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 0,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Titan"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) CYCLONE — Gain lore equal to the number of Titan characters you have in play.",
+  "flavor_text": "Blow Zeus away!",
+  "set_id": {
+    "set": "INK",
+    "number": "55"
+  },
+  "rarity": "rare",
+  "id": "55_INK",
+  "internal_name": "stratos_tornado titan"
+}

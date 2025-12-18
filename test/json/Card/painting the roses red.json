@@ -1,0 +1,23 @@
+{
+  "name": "Painting the Roses Red",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 2 or more can to sing this song for free.) Up to 2 chosen characters get -1 this turn. Draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "30"
+  },
+  "rarity": "common",
+  "id": "30_ROF",
+  "internal_name": "painting the roses red"
+}

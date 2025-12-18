@@ -1,0 +1,27 @@
+{
+  "name": "Sebastian",
+  "subtitle": "Loyal Crab",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "A fine mess you've gotten yourself into this time, Sebastian. If the Sea King finds out something's wrong with Ariel before we find a way to fix it, you really <will> be in hot water!",
+  "set_id": {
+    "set": "WHI",
+    "number": "16"
+  },
+  "rarity": "rare",
+  "id": "16_WHI",
+  "internal_name": "sebastian_loyal crab"
+}

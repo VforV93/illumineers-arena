@@ -295,7 +295,10 @@ class GameStateBuilder {
 
     /** Converts an internalName into one or two property names, depending on whether there is a subtitle */
     internalNameToPropertyNames(internalName) {
-        const [title, subtitle] = internalName.split('_');
+        // Remove special characters to create clean property names
+        const cleanedName = internalName.replace(/['",.\-*!@#$%^&()+=[\]{}|\\:;?<>`~]/g, '');
+
+        const [title, subtitle] = cleanedName.split('_');
 
         const internalNames = subtitle ? [title, title + '-' + subtitle] : [title];
 

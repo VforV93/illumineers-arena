@@ -1,0 +1,28 @@
+{
+  "name": "Merlin",
+  "subtitle": "Crab",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Sorcerer"
+  ],
+  "rules_text": "READY OR NOT! When you play this character and when he leaves play, chosen character gains Challenger +3 this turn. (They get +3 while challenging.)",
+  "flavor_text": "He'll be out of this in a snap!",
+  "set_id": {
+    "set": "ROF",
+    "number": "50"
+  },
+  "rarity": "common",
+  "id": "50_ROF",
+  "internal_name": "merlin_crab"
+}

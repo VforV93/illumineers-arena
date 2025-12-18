@@ -1,0 +1,31 @@
+{
+  "name": "Don Karnage",
+  "subtitle": "Prince of Pirates",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Prince",
+    "Pirate"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "You didn't expect to find <me> here, did you? Well neither did I.",
+  "set_id": {
+    "set": "INK",
+    "number": "71"
+  },
+  "rarity": "common",
+  "id": "71_INK",
+  "internal_name": "don karnage_prince of pirates"
+}

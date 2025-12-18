@@ -1,0 +1,28 @@
+{
+  "name": "Queen of Hearts",
+  "subtitle": "Quick-Tempered",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Queen"
+  ],
+  "rules_text": "ROYAL RAGE When you play this character, deal 1 damage to chosen damaged opposing character.",
+  "flavor_text": "You know, we could make her really angry. Shall we try?%—Cheshire Cat",
+  "set_id": {
+    "set": "ROF",
+    "number": "90"
+  },
+  "rarity": "common",
+  "id": "90_ROF",
+  "internal_name": "queen of hearts_quick-tempered"
+}

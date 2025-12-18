@@ -1,0 +1,23 @@
+{
+  "name": "Trust In Me",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 6 or more can to sing this song for free.) Choose one: • Each opposing character gets -1 until the start of your next turn. • Each opponent chooses and discards 2 cards.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "95"
+  },
+  "rarity": "rare",
+  "id": "95_WHI",
+  "internal_name": "trust in me"
+}

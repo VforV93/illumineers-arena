@@ -1,0 +1,27 @@
+{
+  "name": "Mad Hatter",
+  "subtitle": "Unruly Eccentric",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald",
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "UNBIRTHDAY PRESENT Whenever a damaged character challenges another character, you may draw a card.",
+  "flavor_text": "Don't you care for tea?",
+  "set_id": {
+    "set": "ARI",
+    "number": "94"
+  },
+  "rarity": "rare",
+  "id": "94_ARI",
+  "internal_name": "mad hatter_unruly eccentric"
+}

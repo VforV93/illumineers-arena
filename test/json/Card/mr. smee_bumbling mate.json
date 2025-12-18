@@ -1,0 +1,28 @@
+{
+  "name": "Mr. Smee",
+  "subtitle": "Bumbling Mate",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Pirate"
+  ],
+  "rules_text": "OH DEAR, DEAR, DEAR At the end of your turn, if this character is exerted and you don't have a Captain character in play, deal 1 damage to this character.",
+  "flavor_text": "Catch those little—OUCH!",
+  "set_id": {
+    "set": "INK",
+    "number": "184"
+  },
+  "rarity": "uncommon",
+  "id": "184_INK",
+  "internal_name": "mr. smee_bumbling mate"
+}

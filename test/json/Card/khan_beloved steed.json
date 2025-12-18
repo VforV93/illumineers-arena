@@ -1,0 +1,27 @@
+{
+  "name": "Khan",
+  "subtitle": "Beloved Steed",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "As silent as a shadow and faster than the wind: brave Khan, the mightiest stallion.",
+  "set_id": {
+    "set": "URS",
+    "number": "110"
+  },
+  "rarity": "uncommon",
+  "id": "110_URS",
+  "internal_name": "khan_beloved steed"
+}

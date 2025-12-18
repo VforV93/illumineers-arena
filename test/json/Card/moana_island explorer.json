@@ -1,0 +1,30 @@
+{
+  "name": "Moana",
+  "subtitle": "Island Explorer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) ADVENTUROUS SPIRIT Whenever this character challenges another character, another chosen character of yours gets +3 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "134"
+  },
+  "rarity": "uncommon",
+  "id": "134_ARI",
+  "internal_name": "moana_island explorer"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Robin Hood",
+  "subtitle": "Champion of Sherwood",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Robin Hood.) SKILLED COMBATANT During your turn, whenever this character banishes another character in a challenge, gain 2 lore. THE GOOD OF OTHERS When this character is banished in a challenge, you may draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "INK",
+    "number": "190"
+  },
+  "rarity": "legendary",
+  "id": "190_INK",
+  "internal_name": "robin hood_champion of sherwood"
+}

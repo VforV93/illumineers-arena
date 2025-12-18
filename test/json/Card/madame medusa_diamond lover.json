@@ -1,0 +1,28 @@
+{
+  "name": "Madame Medusa",
+  "subtitle": "Diamond Lover",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst",
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "SEARCH THE SWAMP Whenever this character quests, you may deal 2 damage to another chosen character of yours to put the top 3 cards of chosen player's deck into their discard.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "53"
+  },
+  "rarity": "uncommon",
+  "id": "53_ARI",
+  "internal_name": "madame medusa_diamond lover"
+}

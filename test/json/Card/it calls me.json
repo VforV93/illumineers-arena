@@ -1,0 +1,23 @@
+{
+  "name": "It Calls Me",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 1 or more can to play this song for free.) Draw a card. Then, choose up to 3 cards from chosen opponent's discard and shuffle them into their deck.",
+  "flavor_text": "I am everything I've learned and more",
+  "set_id": {
+    "set": "INK",
+    "number": "61"
+  },
+  "rarity": "uncommon",
+  "id": "61_INK",
+  "internal_name": "it calls me"
+}

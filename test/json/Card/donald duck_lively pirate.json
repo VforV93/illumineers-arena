@@ -1,0 +1,28 @@
+{
+  "name": "Donald Duck",
+  "subtitle": "Lively Pirate",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Pirate"
+  ],
+  "rules_text": "DUCK OF ACTION Whenever this character is challenged, you may return an action card that isn't a song card from your discard to your hand.",
+  "flavor_text": "Aye aye, Captain! I'll get it done.",
+  "set_id": {
+    "set": "ARI",
+    "number": "98"
+  },
+  "rarity": "rare",
+  "id": "98_ARI",
+  "internal_name": "donald duck_lively pirate"
+}

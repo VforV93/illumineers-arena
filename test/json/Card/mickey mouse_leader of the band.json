@@ -1,0 +1,29 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Leader of the Band",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.) STRIKE UP THE MUSIC When you play this character, chosen character gains Support this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "15"
+  },
+  "rarity": "uncommon",
+  "id": "15_URS",
+  "internal_name": "mickey mouse_leader of the band"
+}

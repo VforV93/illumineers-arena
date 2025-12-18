@@ -1,0 +1,28 @@
+{
+  "name": "Queen of Hearts",
+  "subtitle": "Losing Her Temper",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Queen"
+  ],
+  "rules_text": "ROYAL PAIN While this character has damage, she gets +3.",
+  "flavor_text": "Something told the Illumineers she'd had enough of the obstacles.",
+  "set_id": {
+    "set": "ARI",
+    "number": "122"
+  },
+  "rarity": "common",
+  "id": "122_ARI",
+  "internal_name": "queen of hearts_losing her temper"
+}

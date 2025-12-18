@@ -1,0 +1,21 @@
+{
+  "name": "Swooping Strike",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Each opponent chooses and exerts one of their ready characters.",
+  "flavor_text": "You could <try> to run...",
+  "set_id": {
+    "set": "WHI",
+    "number": "63"
+  },
+  "rarity": "common",
+  "id": "63_WHI",
+  "internal_name": "swooping strike"
+}

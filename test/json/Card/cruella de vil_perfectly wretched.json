@@ -1,0 +1,29 @@
+{
+  "name": "Cruella De Vil",
+  "subtitle": "Perfectly Wretched",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Cruella De Vil.) OH, NO YOU DON'T Whenever this character quests, chosen opposing character gets -2 this turn.",
+  "flavor_text": "It's ink couture, darling. I wear only the best!",
+  "set_id": {
+    "set": "ROF",
+    "number": "145"
+  },
+  "rarity": "uncommon",
+  "id": "145_ROF",
+  "internal_name": "cruella de vil_perfectly wretched"
+}

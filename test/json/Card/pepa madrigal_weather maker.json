@@ -1,0 +1,28 @@
+{
+  "name": "Pepa Madrigal",
+  "subtitle": "Weather Maker",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "IT LOOKS LIKE RAIN When you play this character, you may exert chosen opposing character. That character can't ready at the start of their next turn unless they're at a location.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "53"
+  },
+  "rarity": "rare",
+  "id": "53_URS",
+  "internal_name": "pepa madrigal_weather maker"
+}

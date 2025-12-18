@@ -1,0 +1,21 @@
+{
+  "name": "99 Puppies",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Whenever one of your characters quests this turn, gain 1 lore.",
+  "flavor_text": "Two, four, six, and three is nine, plus two is 11... —Roger",
+  "set_id": {
+    "set": "INK",
+    "number": "24"
+  },
+  "rarity": "uncommon",
+  "id": "24_INK",
+  "internal_name": "99 puppies"
+}

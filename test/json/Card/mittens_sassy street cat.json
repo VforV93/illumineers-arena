@@ -1,0 +1,29 @@
+{
+  "name": "Mittens",
+  "subtitle": "Sassy Street Cat",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) NO THANKS NECESSARY Once during your turn, whenever a card is put into your inkwell, your other characters with Bodyguard get +1 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "9"
+  },
+  "rarity": "rare",
+  "id": "9_ARI",
+  "internal_name": "mittens_sassy street cat"
+}

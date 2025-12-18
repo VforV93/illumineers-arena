@@ -1,0 +1,22 @@
+{
+  "name": "Jeweled Collar",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald",
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "WELCOME EXTRAVAGANCE Whenever one of your characters is challenged, you may put the top card of your deck into your inkwell facedown and exerted.",
+  "flavor_text": "Archazia created many wondrous things, but none as beautiful as this.",
+  "set_id": {
+    "set": "JAF",
+    "number": "120"
+  },
+  "rarity": "uncommon",
+  "id": "120_JAF",
+  "internal_name": "jeweled collar"
+}

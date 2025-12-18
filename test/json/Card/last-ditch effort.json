@@ -1,0 +1,21 @@
+{
+  "name": "Last-Ditch Effort",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Exert chosen opposing character. Then chosen character of yours gains Challenger +2 this turn. (They get +2 while challenging.)",
+  "flavor_text": "I got your back.",
+  "set_id": {
+    "set": "INK",
+    "number": "62"
+  },
+  "rarity": "uncommon",
+  "id": "62_INK",
+  "internal_name": "last-ditch effort"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Anita Radcliffe",
+  "subtitle": "Dog Lover",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "I'LL TAKE CARE OF YOU When you play this character, you may give chosen Puppy character Resist +1 until the start of your next turn. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "155"
+  },
+  "rarity": "common",
+  "id": "155_JAF",
+  "internal_name": "anita radcliffe_dog lover"
+}

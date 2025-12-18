@@ -1,0 +1,29 @@
+{
+  "name": "Markowski",
+  "subtitle": "Space Trooper",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "Just what we needed—a new place to fight bugs.",
+  "set_id": {
+    "set": "AZS",
+    "number": "113"
+  },
+  "rarity": "common",
+  "id": "113_AZS",
+  "internal_name": "markowski_space trooper"
+}

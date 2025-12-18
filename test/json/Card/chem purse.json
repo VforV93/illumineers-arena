@@ -1,0 +1,21 @@
+{
+  "name": "Chem Purse",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "HERE'S THE BEST PART Whenever you play a character, if you used Shift to play them, they get +4 this turn.",
+  "flavor_text": "Cute, but also potentially devastating. Perfect. —Honey Lemon",
+  "set_id": {
+    "set": "JAF",
+    "number": "119"
+  },
+  "rarity": "common",
+  "id": "119_JAF",
+  "internal_name": "chem purse"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Winnie the Pooh",
+  "subtitle": "Having a Think",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "HUNNY POT Whenever this character quests, you may put a card from your hand into your inkwell facedown.",
+  "flavor_text": "When he thought, he thought in the most thoughtful way he could think.",
+  "set_id": {
+    "set": "ROF",
+    "number": "161"
+  },
+  "rarity": "rare",
+  "id": "161_ROF",
+  "internal_name": "winnie the pooh_having a think"
+}

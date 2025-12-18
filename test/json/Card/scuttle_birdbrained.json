@@ -1,0 +1,29 @@
+{
+  "name": "Scuttle",
+  "subtitle": "Birdbrained",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "Whoa! The wind's all of a sudden on the move here.",
+  "set_id": {
+    "set": "WHI",
+    "number": "147"
+  },
+  "rarity": "uncommon",
+  "id": "147_WHI",
+  "internal_name": "scuttle_birdbrained"
+}

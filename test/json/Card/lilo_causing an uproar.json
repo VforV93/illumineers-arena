@@ -1,0 +1,27 @@
+{
+  "name": "Lilo",
+  "subtitle": "Causing an Uproar",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "STOMPIN' TIME! During your turn, if you've played 3 or more actions this turn, you may play this character for free. RAAAWR! When you play this character, ready chosen character. They can't quest for the rest of this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "137"
+  },
+  "rarity": "legendary",
+  "id": "137_JAF",
+  "internal_name": "lilo_causing an uproar"
+}

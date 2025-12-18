@@ -1,0 +1,29 @@
+{
+  "name": "Belle",
+  "subtitle": "Apprentice Inventor",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess",
+    "Inventor"
+  ],
+  "rules_text": "WHAT A MESS During your turn, you may banish chosen item of yours to play this character for free.",
+  "flavor_text": "Helping her dad keep the flying debris to a minimum.",
+  "set_id": {
+    "set": "ARI",
+    "number": "159"
+  },
+  "rarity": "common",
+  "id": "159_ARI",
+  "internal_name": "belle_apprentice inventor"
+}

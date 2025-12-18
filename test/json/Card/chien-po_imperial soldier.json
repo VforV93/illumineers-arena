@@ -1,0 +1,29 @@
+{
+  "name": "Chien-Po",
+  "subtitle": "Imperial Soldier",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 7,
+  "quest_value": 1,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "178"
+  },
+  "rarity": "common",
+  "id": "178_URS",
+  "internal_name": "chien-po_imperial soldier"
+}

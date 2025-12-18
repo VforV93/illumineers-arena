@@ -1,0 +1,28 @@
+{
+  "name": "Dawson",
+  "subtitle": "Puzzling Sleuth",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Detective"
+  ],
+  "rules_text": "BE SENSIBLE Once during your turn, whenever a card is put into your inkwell, look at the top card of your deck. You may put it on either the top or the bottom of your deck.",
+  "flavor_text": "I say, what sort of contraption <is> this?",
+  "set_id": {
+    "set": "ARI",
+    "number": "161"
+  },
+  "rarity": "rare",
+  "id": "161_ARI",
+  "internal_name": "dawson_puzzling sleuth"
+}

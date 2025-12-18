@@ -1,0 +1,27 @@
+{
+  "name": "Sour Bill",
+  "subtitle": "Surly Henchman",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "UNPALATABLE When you play this character, chosen opposing character gets -2 this turn.",
+  "flavor_text": "You want to go in there? Fine. If you do, you won't come back out.",
+  "set_id": {
+    "set": "AZS",
+    "number": "147"
+  },
+  "rarity": "common",
+  "id": "147_AZS",
+  "internal_name": "sour bill_surly henchman"
+}

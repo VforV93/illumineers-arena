@@ -1,0 +1,26 @@
+{
+  "name": "Joey",
+  "subtitle": "Blue Pigeon",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "I'VE GOT JUST THE THING Whenever this character quests, you may remove up to 1 damage from each of your characters with Bodyguard.",
+  "flavor_text": "If you need fixin', ol' Joey's on the job.",
+  "set_id": {
+    "set": "JAF",
+    "number": "36"
+  },
+  "rarity": "common",
+  "id": "36_JAF",
+  "internal_name": "joey_blue pigeon"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Restoring the Heart",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Remove up to 3 damage from chosen character or location. Draw a card.",
+  "flavor_text": "The moment her heart was returned, greenery burst to life and restored Te Fiti to her rightful form.",
+  "set_id": {
+    "set": "ARI",
+    "number": "39"
+  },
+  "rarity": "uncommon",
+  "id": "39_ARI",
+  "internal_name": "restoring the heart"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Chief Bogo",
+  "subtitle": "Commanding Officer",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "SENDING BACKUP During an opponent's turn, whenever one of your characters with Bodyguard is banished, you may reveal the top card of your deck. If it's a character card with cost 5 or less, you may play that character for free. Otherwise, put it on the top of your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "18"
+  },
+  "rarity": "legendary",
+  "id": "18_JAF",
+  "internal_name": "chief bogo_commanding officer"
+}

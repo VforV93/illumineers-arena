@@ -1,0 +1,27 @@
+{
+  "name": "Robin Hood",
+  "subtitle": "Capable Fighter",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "SKIRMISH — Deal 1 damage to chosen character.",
+  "flavor_text": "Capable? You don't know the half of it. —Little John",
+  "set_id": {
+    "set": "ROF",
+    "number": "193"
+  },
+  "rarity": "uncommon",
+  "id": "193_ROF",
+  "internal_name": "robin hood_capable fighter"
+}

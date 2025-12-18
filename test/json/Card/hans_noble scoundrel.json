@@ -1,0 +1,28 @@
+{
+  "name": "Hans",
+  "subtitle": "Noble Scoundrel",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Prince"
+  ],
+  "rules_text": "ROYAL SCHEMES When you play this character, if a Princess or Queen character is in play, gain 1 lore.",
+  "flavor_text": "Hans was confident he could bring Anna to Ursula—all he needed was something of Kristoff's to lure her in.",
+  "set_id": {
+    "set": "URS",
+    "number": "146"
+  },
+  "rarity": "common",
+  "id": "146_URS",
+  "internal_name": "hans_noble scoundrel"
+}

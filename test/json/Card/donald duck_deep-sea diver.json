@@ -1,0 +1,27 @@
+{
+  "name": "Donald Duck",
+  "subtitle": "Deep-Sea Diver",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 6,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "You go ahead, Minnie! I'm going to see if there's any lore over here.",
+  "set_id": {
+    "set": "ROF",
+    "number": "178"
+  },
+  "rarity": "common",
+  "id": "178_ROF",
+  "internal_name": "donald duck_deep-sea diver"
+}

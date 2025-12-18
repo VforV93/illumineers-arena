@@ -1,0 +1,21 @@
+{
+  "name": "Wake Up, Alice!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Return chosen damaged character to their player's hand.",
+  "flavor_text": "Alice! Will you kindly pay attention and recite your lesson? —Alice's sister",
+  "set_id": {
+    "set": "ARI",
+    "number": "116"
+  },
+  "rarity": "common",
+  "id": "116_ARI",
+  "internal_name": "wake up, alice!"
+}

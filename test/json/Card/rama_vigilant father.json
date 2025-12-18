@@ -1,0 +1,27 @@
+{
+  "name": "Rama",
+  "subtitle": "Vigilant Father",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "PROTECTION OF THE PACK Whenever you play another character with 5 or more, you may ready this character. If you do, he can't quest for the rest of this turn.",
+  "flavor_text": "With cubs to protect, any strange sound must be investigated.",
+  "set_id": {
+    "set": "WHI",
+    "number": "109"
+  },
+  "rarity": "common",
+  "id": "109_WHI",
+  "internal_name": "rama_vigilant father"
+}

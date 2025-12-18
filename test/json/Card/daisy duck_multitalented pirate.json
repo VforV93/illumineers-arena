@@ -1,0 +1,29 @@
+{
+  "name": "Daisy Duck",
+  "subtitle": "Multitalented Pirate",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 6,
+  "willpower": 5,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Pirate",
+    "Captain"
+  ],
+  "rules_text": "FOWL PLAY Once during your turn, whenever a card is put into your inkwell, chosen opponent chooses one of their characters and returns that card to their hand.",
+  "flavor_text": "A captain must be inventive, commanding, and unafraid of trampolines.",
+  "set_id": {
+    "set": "ARI",
+    "number": "108"
+  },
+  "rarity": "rare",
+  "id": "108_ARI",
+  "internal_name": "daisy duck_multitalented pirate"
+}

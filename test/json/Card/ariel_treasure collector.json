@@ -1,0 +1,30 @@
+{
+  "name": "Ariel",
+  "subtitle": "Treasure Collector",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 3,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.) THE GIRL WHO HAS EVERYTHING While you have more items in play than each opponent, this character gets +2.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "139"
+  },
+  "rarity": "super",
+  "id": "139_URS",
+  "internal_name": "ariel_treasure collector"
+}

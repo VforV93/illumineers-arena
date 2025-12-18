@@ -1,0 +1,29 @@
+{
+  "name": "Maui",
+  "subtitle": "Stubborn Trickster",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald",
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Deity"
+  ],
+  "rules_text": "I'M NOT FINISHED YET When this character is banished, choose one: • Put 2 damage counters on all opposing characters. • Banish all opposing items. • Banish all opposing locations.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "110"
+  },
+  "rarity": "super",
+  "id": "110_JAF",
+  "internal_name": "maui_stubborn trickster"
+}

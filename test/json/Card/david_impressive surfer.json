@@ -1,0 +1,27 @@
+{
+  "name": "David",
+  "subtitle": "Impressive Surfer",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "SHOWING OFF While you have a character named Nani in play, this character gets +2.",
+  "flavor_text": "Grab a board and come on out! Choice waves today.",
+  "set_id": {
+    "set": "AZS",
+    "number": "8"
+  },
+  "rarity": "uncommon",
+  "id": "8_AZS",
+  "internal_name": "david_impressive surfer"
+}

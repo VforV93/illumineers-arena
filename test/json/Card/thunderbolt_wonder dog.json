@@ -1,0 +1,31 @@
+{
+  "name": "Thunderbolt",
+  "subtitle": "Wonder Dog",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 7,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero"
+  ],
+  "rules_text": "Puppy Shift 3 (You may pay 3 to play this on top of one of your Puppy characters.) Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "23"
+  },
+  "rarity": "uncommon",
+  "id": "23_ARI",
+  "internal_name": "thunderbolt_wonder dog"
+}

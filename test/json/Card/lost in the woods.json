@@ -1,0 +1,23 @@
+{
+  "name": "Lost in the Woods",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 4 or more can to sing this song for free.) All opposing characters get -2 until the start of your next turn.",
+  "flavor_text": "I'm left behind, wondering if I should follow",
+  "set_id": {
+    "set": "URS",
+    "number": "29"
+  },
+  "rarity": "uncommon",
+  "id": "29_URS",
+  "internal_name": "lost in the woods"
+}

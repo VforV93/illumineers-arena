@@ -1,0 +1,29 @@
+{
+  "name": "Bolt",
+  "subtitle": "Dependable Friend",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "Super dog versus super log! This is AWESOME! —Rhino",
+  "set_id": {
+    "set": "ARI",
+    "number": "18"
+  },
+  "rarity": "common",
+  "id": "18_ARI",
+  "internal_name": "bolt_dependable friend"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Eli La Bouff",
+  "subtitle": "Big Daddy",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor"
+  ],
+  "rules_text": "",
+  "flavor_text": "I don't suppose y'all could whip up some more magical beignets with them inkcasters?",
+  "set_id": {
+    "set": "ROF",
+    "number": "179"
+  },
+  "rarity": "uncommon",
+  "id": "179_ROF",
+  "internal_name": "eli la bouff_big daddy"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Jumbo Pop",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "HERE YOU GO Banish this item — Remove up to 2 damage from each of your characters. Draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "168"
+  },
+  "rarity": "common",
+  "id": "168_AZS",
+  "internal_name": "jumbo pop"
+}

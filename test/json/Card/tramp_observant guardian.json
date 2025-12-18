@@ -1,0 +1,27 @@
+{
+  "name": "Tramp",
+  "subtitle": "Observant Guardian",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "HOW DO I GET IN? When you play this character, chosen character gains Ward until the start of your next turn. (Opponents can't choose them except to challenge.)",
+  "flavor_text": "One glance at the tiny tracks, and his protective instincts kicked in.",
+  "set_id": {
+    "set": "JAF",
+    "number": "87"
+  },
+  "rarity": "common",
+  "id": "87_JAF",
+  "internal_name": "tramp_observant guardian"
+}

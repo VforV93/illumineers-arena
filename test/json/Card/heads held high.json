@@ -1,0 +1,25 @@
+{
+  "name": "Heads Held High",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [
+    "Sing Together"
+  ],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "Sing Together 6 (Any number of your or your teammates' characters with total cost 6 or more may to sing this song for free.) Remove up to 3 damage from any number of chosen characters. All opposing characters get -3 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "175"
+  },
+  "rarity": "rare",
+  "id": "175_JAF",
+  "internal_name": "heads held high"
+}

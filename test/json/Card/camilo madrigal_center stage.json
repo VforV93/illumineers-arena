@@ -1,0 +1,28 @@
+{
+  "name": "Camilo Madrigal",
+  "subtitle": "Center Stage",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "ENCORE! ENCORE! When this character is banished in a challenge, return this card to your hand.",
+  "flavor_text": "My primo Camilo won't stop until he makes you smile today. —Mirabel",
+  "set_id": {
+    "set": "JAF",
+    "number": "75"
+  },
+  "rarity": "common",
+  "id": "75_JAF",
+  "internal_name": "camilo madrigal_center stage"
+}

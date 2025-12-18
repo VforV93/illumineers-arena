@@ -1,0 +1,24 @@
+{
+  "name": "Never Land",
+  "subtitle": "Mermaid Lagoon",
+  "type": "location",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "willpower": 4,
+  "quest_value": 1,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "",
+  "flavor_text": "The mermaids told Peter they'd seen some items floating by several days earlier, but they were more concerned that one of their sisters had gone missing.",
+  "set_id": {
+    "set": "INK",
+    "number": "32"
+  },
+  "rarity": "common",
+  "id": "32_INK",
+  "internal_name": "never land_mermaid lagoon"
+}

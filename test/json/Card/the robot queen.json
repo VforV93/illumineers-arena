@@ -1,0 +1,21 @@
+{
+  "name": "The Robot Queen",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "MAJOR MALFUNCTION Whenever you play a character, you may pay 1 and banish this item to deal 2 damage to chosen character.",
+  "flavor_text": "To our beloved Queen this gift we send, As her 60-year reign comes to an end. —Note delivered with the robot queen",
+  "set_id": {
+    "set": "WHI",
+    "number": "199"
+  },
+  "rarity": "uncommon",
+  "id": "199_WHI",
+  "internal_name": "the robot queen"
+}

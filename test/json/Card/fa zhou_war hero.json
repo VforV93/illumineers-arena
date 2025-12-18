@@ -1,0 +1,27 @@
+{
+  "name": "Fa Zhou",
+  "subtitle": "War Hero",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "TRAINING EXERCISES Whenever one of your characters challenges another character, if it's the second challenge this turn, gain 3 lore.",
+  "flavor_text": "Every trap you disarm, every test you pass, honors us all. Well done.",
+  "set_id": {
+    "set": "ARI",
+    "number": "188"
+  },
+  "rarity": "rare",
+  "id": "188_ARI",
+  "internal_name": "fa zhou_war hero"
+}

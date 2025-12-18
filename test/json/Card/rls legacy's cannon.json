@@ -1,0 +1,21 @@
+{
+  "name": "RLS Legacy's Cannon",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "BA-BOOM! , 2 , Discard a card — Deal 2 damage to chosen character or location.",
+  "flavor_text": "So help me, l'll use the ship's cannons to blast ya all to kingdom come! —John Silver",
+  "set_id": {
+    "set": "URS",
+    "number": "202"
+  },
+  "rarity": "rare",
+  "id": "202_URS",
+  "internal_name": "rls legacy's cannon"
+}

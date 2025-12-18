@@ -1,0 +1,21 @@
+{
+  "name": "Vault Door",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "SEALED AWAY Your locations and characters at locations gain Resist +1. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "Only Scrooge knows about <this> vault. And he's going to keep it that way.",
+  "set_id": {
+    "set": "INK",
+    "number": "167"
+  },
+  "rarity": "common",
+  "id": "167_INK",
+  "internal_name": "vault door"
+}

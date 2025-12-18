@@ -1,0 +1,27 @@
+{
+  "name": "Golden Harp",
+  "subtitle": "Enchanter of the Land",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "STOLEN AWAY At the end of your turn, if you didn't play a song this turn, banish this character.",
+  "flavor_text": "You'll miss her when she's gone.",
+  "set_id": {
+    "set": "URS",
+    "number": "11"
+  },
+  "rarity": "rare",
+  "id": "11_URS",
+  "internal_name": "golden harp_enchanter of the land"
+}

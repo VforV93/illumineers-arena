@@ -1,0 +1,30 @@
+{
+  "name": "Peter Pan",
+  "subtitle": "Shadow Finder",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Rush",
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.) Evasive (Only characters with Evasive can challenge this character.) FLY, OF COURSE! Your other characters with Evasive gain Rush.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "54"
+  },
+  "rarity": "super",
+  "id": "54_URS",
+  "internal_name": "peter pan_shadow finder"
+}

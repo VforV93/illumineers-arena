@@ -6,7 +6,7 @@ describe('John Silver\'s Ships Cook', function() {
                     phase: 'action',
                     player1: {
                         character: ['elsa_snow queen'],
-                        hand: ['john silver_ships cook']
+                        hand: ['john silver_ship\'s cook']
                     },
                     player2: {
                         character: [{ card: 'doc_bold knight', exerted: true }, 'elsa_the fifth spirit']

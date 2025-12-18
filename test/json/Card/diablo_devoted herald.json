@@ -1,0 +1,30 @@
+{
+  "name": "Diablo",
+  "subtitle": "Devoted Herald",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Shift",
+    "Evasive"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally"
+  ],
+  "rules_text": "Shift: Discard an action card (You may discard an action card to play this on top of one of your characters named Diablo.) Evasive (Only characters with Evasive can challenge this character.) CIRCLE FAR AND WIDE During each opponent's turn, whenever they draw a card while this character is exerted, you may draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "70"
+  },
+  "rarity": "legendary",
+  "id": "70_URS",
+  "internal_name": "diablo_devoted herald"
+}

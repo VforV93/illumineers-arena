@@ -1,0 +1,26 @@
+{
+  "name": "The Dodo",
+  "subtitle": "Outlandish Storyteller",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 0,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "EXTRAORDINARY SITUATION This character gets +1 for each 1 damage on him.",
+  "flavor_text": "And there I was in the cave below the palace when suddenly sand began pouring down. Did I stop? No! What's a little sand?",
+  "set_id": {
+    "set": "JAF",
+    "number": "126"
+  },
+  "rarity": "common",
+  "id": "126_JAF",
+  "internal_name": "the dodo_outlandish storyteller"
+}

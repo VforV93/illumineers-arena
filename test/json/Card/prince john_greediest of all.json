@@ -1,0 +1,30 @@
+{
+  "name": "Prince John",
+  "subtitle": "Greediest of All",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Prince"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.) I SENTENCE YOU Whenever your opponent discards 1 or more cards, you may draw a card for each card discarded.",
+  "flavor_text": "Taxes! Taxes! Beautiful, lovely taxes!",
+  "set_id": {
+    "set": "ROF",
+    "number": "89"
+  },
+  "rarity": "rare",
+  "id": "89_ROF",
+  "internal_name": "prince john_greediest of all"
+}

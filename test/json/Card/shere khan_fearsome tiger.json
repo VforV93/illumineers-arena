@@ -1,0 +1,29 @@
+{
+  "name": "Shere Khan",
+  "subtitle": "Fearsome Tiger",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 5,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) ON THE HUNT Whenever this character quests, banish chosen opposing damaged character. Then, you may put 1 damage counter on another chosen character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "88"
+  },
+  "rarity": "legendary",
+  "id": "88_WHI",
+  "internal_name": "shere khan_fearsome tiger"
+}

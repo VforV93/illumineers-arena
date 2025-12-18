@@ -1,0 +1,27 @@
+{
+  "name": "Daisy Duck",
+  "subtitle": "Lovely Lady",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Sweet Daisy, the fairest duck I ever met Each flaxen lock a rush of flowing gold Her bill the color of summer sunset Exquisite plumes, a wonder to behold",
+  "set_id": {
+    "set": "URS",
+    "number": "6"
+  },
+  "rarity": "uncommon",
+  "id": "6_URS",
+  "internal_name": "daisy duck_lovely lady"
+}

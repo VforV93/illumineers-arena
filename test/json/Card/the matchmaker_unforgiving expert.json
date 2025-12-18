@@ -1,0 +1,26 @@
+{
+  "name": "The Matchmaker",
+  "subtitle": "Unforgiving Expert",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "YOU ARE A DISGRACE! Whenever this character challenges another character, each opponent loses 1 lore.",
+  "flavor_text": "Who spit in her bean curd? —Grandmother Fa",
+  "set_id": {
+    "set": "ARI",
+    "number": "123"
+  },
+  "rarity": "common",
+  "id": "123_ARI",
+  "internal_name": "the matchmaker_unforgiving expert"
+}

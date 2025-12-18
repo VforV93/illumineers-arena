@@ -1,0 +1,29 @@
+{
+  "name": "General Li",
+  "subtitle": "Head of the Imperial Army",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Resist"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Mentor"
+  ],
+  "rules_text": "Resist +1 (Damage dealt to this character is reduced by 1.)",
+  "flavor_text": "A single grain of rice can tip the scale. One man may be the difference between victory and defeat. —The Emperor",
+  "set_id": {
+    "set": "JAF",
+    "number": "187"
+  },
+  "rarity": "common",
+  "id": "187_JAF",
+  "internal_name": "general li_head of the imperial army"
+}

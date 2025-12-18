@@ -1,0 +1,29 @@
+{
+  "name": "Hades",
+  "subtitle": "Fast Talker",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst",
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Deity"
+  ],
+  "rules_text": "FOR JUST A LITTLE PAIN When you play this character, you may deal 2 damage to another chosen character of yours to banish chosen character with cost 3 or less.",
+  "flavor_text": "... You get a whole lotta gain.",
+  "set_id": {
+    "set": "ARI",
+    "number": "52"
+  },
+  "rarity": "rare",
+  "id": "52_ARI",
+  "internal_name": "hades_fast talker"
+}

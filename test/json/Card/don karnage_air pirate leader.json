@@ -1,0 +1,32 @@
+{
+  "name": "Don Karnage",
+  "subtitle": "Air Pirate Leader",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald",
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Prince",
+    "Pirate"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) SCORNFUL TAUNT Whenever you play an action that isn't a song, chosen opposing character gains Reckless during their next turn. (They can't quest and must challenge if able.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "108"
+  },
+  "rarity": "uncommon",
+  "id": "108_JAF",
+  "internal_name": "don karnage_air pirate leader"
+}

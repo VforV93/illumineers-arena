@@ -1,0 +1,28 @@
+{
+  "name": "Donald Duck",
+  "subtitle": "Flustered Sorcerer",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 5,
+  "willpower": 6,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Sorcerer"
+  ],
+  "rules_text": "OBFUSCATE! Opponents need 25 lore to win the game.",
+  "flavor_text": "When it comes to magic spells, proper pronunciation is key.",
+  "set_id": {
+    "set": "ARI",
+    "number": "73"
+  },
+  "rarity": "legendary",
+  "id": "73_ARI",
+  "internal_name": "donald duck_flustered sorcerer"
+}

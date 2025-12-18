@@ -1,0 +1,21 @@
+{
+  "name": "King's Sensor Core",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "SYMBOL OF ROYALTY Your Prince and King characters gain Resist +1. (Damage dealt to them is reduced by 1.) ROYAL SEARCH , 2 — Reveal the top card of your deck. If it's a Prince or King character card, you may put that card into your hand. Otherwise, put it on the top of your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "200"
+  },
+  "rarity": "rare",
+  "id": "200_AZS",
+  "internal_name": "king's sensor core"
+}

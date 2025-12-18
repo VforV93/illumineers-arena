@@ -1,0 +1,28 @@
+{
+  "name": "Charlotte La Bouff",
+  "subtitle": "Mardi Gras Princess",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Princess"
+  ],
+  "rules_text": "",
+  "flavor_text": "Seems like only yesterday we were both little girls dreaming our fairy tale dreams, and tonight they're finally coming true.",
+  "set_id": {
+    "set": "JAF",
+    "number": "8"
+  },
+  "rarity": "common",
+  "id": "8_JAF",
+  "internal_name": "charlotte la bouff_mardi gras princess"
+}

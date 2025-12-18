@@ -1,0 +1,27 @@
+{
+  "name": "Alice",
+  "subtitle": "Accidentally Adrift",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "WASHED AWAY When you play this character, you may put chosen item into its player's inkwell facedown and exerted. MAKING WAVES Whenever this character quests, chosen opposing character gets -2 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "FAB",
+    "number": "141"
+  },
+  "rarity": "rare",
+  "id": "141_FAB",
+  "internal_name": "alice_accidentally adrift"
+}

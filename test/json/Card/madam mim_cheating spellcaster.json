@@ -1,0 +1,28 @@
+{
+  "name": "Madam Mim",
+  "subtitle": "Cheating Spellcaster",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "PLAY ROUGH Whenever this character quests, exert chosen opposing character.",
+  "flavor_text": "She only wants rules so she can break them! —Archimedes",
+  "set_id": {
+    "set": "ARI",
+    "number": "56"
+  },
+  "rarity": "rare",
+  "id": "56_ARI",
+  "internal_name": "madam mim_cheating spellcaster"
+}

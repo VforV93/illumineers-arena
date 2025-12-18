@@ -1,0 +1,30 @@
+{
+  "name": "Patch",
+  "subtitle": "Playful Pup",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber",
+    "sapphire"
+  ],
+  "strength": 0,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Puppy"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.) PUPPY BARKING While you have another Puppy character in play, this character gets +1.",
+  "flavor_text": "Sand sure was more fun than it looked!",
+  "set_id": {
+    "set": "JAF",
+    "number": "25"
+  },
+  "rarity": "uncommon",
+  "id": "25_JAF",
+  "internal_name": "patch_playful pup"
+}

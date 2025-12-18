@@ -1,0 +1,21 @@
+{
+  "name": "Water Has Memory",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Look at the top 4 cards of chosen player's deck. Put one on the top of their deck and the rest on the bottom of their deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "177"
+  },
+  "rarity": "common",
+  "id": "177_ARI",
+  "internal_name": "water has memory"
+}

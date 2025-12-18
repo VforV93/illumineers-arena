@@ -1,0 +1,30 @@
+{
+  "name": "Baymax",
+  "subtitle": "Upgraded Robot",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Robot"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.) ADVANCED SCANNER When you play this character, look at the top 4 cards of your deck. You may reveal a Floodborn character card and put it into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "175"
+  },
+  "rarity": "rare",
+  "id": "175_ARI",
+  "internal_name": "baymax_upgraded robot"
+}

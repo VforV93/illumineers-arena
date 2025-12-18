@@ -1,0 +1,30 @@
+{
+  "name": "Prince Phillip",
+  "subtitle": "Royal Explorer",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "A clear head and a calm hand will see you through uncharted waters.",
+  "set_id": {
+    "set": "AZS",
+    "number": "83"
+  },
+  "rarity": "uncommon",
+  "id": "83_AZS",
+  "internal_name": "prince phillip_royal explorer"
+}

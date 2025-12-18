@@ -1,0 +1,28 @@
+{
+  "name": "Calhoun",
+  "subtitle": "Battle-Tested",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Racer"
+  ],
+  "rules_text": "TACTICAL ADVANTAGE When you play this character, you may choose and discard a card to give chosen opposing character -3 until the start of your next turn.",
+  "flavor_text": "Preparation and luck—you can only rely on one to win a fight!",
+  "set_id": {
+    "set": "ARI",
+    "number": "36"
+  },
+  "rarity": "common",
+  "id": "36_ARI",
+  "internal_name": "calhoun_battle-tested"
+}

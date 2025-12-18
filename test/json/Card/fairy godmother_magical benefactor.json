@@ -1,0 +1,32 @@
+{
+  "name": "Fairy Godmother",
+  "subtitle": "Magical Benefactor",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Boost"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Fairy",
+    "Sorcerer",
+    "Whisper"
+  ],
+  "rules_text": "Boost 3 (Once during your turn, you may pay 3 to put the top card of your deck facedown under this character.) STUNNING TRANSFORMATION Whenever you put a card under this character, you may banish chosen opposing character. If you do, their player may reveal the top card of their deck. If that card is a character or item card, they may play it for free. Otherwise, they put it on the bottom of their deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "192"
+  },
+  "rarity": "super",
+  "id": "192_WHI",
+  "internal_name": "fairy godmother_magical benefactor"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Honey Lemon",
+  "subtitle": "Chemistry Whiz",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Inventor"
+  ],
+  "rules_text": "PRETTY GREAT, HUH? Whenever you play a Floodborn character, if you used Shift to play them, you may remove up to 2 damage from chosen character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "169"
+  },
+  "rarity": "common",
+  "id": "169_ARI",
+  "internal_name": "honey lemon_chemistry whiz"
+}

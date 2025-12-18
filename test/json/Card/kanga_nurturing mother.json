@@ -1,0 +1,27 @@
+{
+  "name": "Kanga",
+  "subtitle": "Nurturing Mother",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "SAFE AND SOUND Whenever this character quests, another chosen character of yours can't be challenged until the start of your next turn.",
+  "flavor_text": "My, you've had an awfully big adventure. Now it's time to rest.",
+  "set_id": {
+    "set": "AZS",
+    "number": "21"
+  },
+  "rarity": "rare",
+  "id": "21_AZS",
+  "internal_name": "kanga_nurturing mother"
+}

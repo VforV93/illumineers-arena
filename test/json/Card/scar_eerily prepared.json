@@ -1,0 +1,30 @@
+{
+  "name": "Scar",
+  "subtitle": "Eerily Prepared",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 6,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Boost"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Whisper"
+  ],
+  "rules_text": "Boost 2 (Once during your turn, you may pay 2 to put the top card of your deck facedown under this character.) SURVIVAL OF THE FITTEST Whenever you put a card under this character, chosen opposing character gets -5 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "153"
+  },
+  "rarity": "super",
+  "id": "153_WHI",
+  "internal_name": "scar_eerily prepared"
+}

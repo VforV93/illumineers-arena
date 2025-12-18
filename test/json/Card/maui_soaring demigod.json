@@ -1,0 +1,30 @@
+{
+  "name": "Maui",
+  "subtitle": "Soaring Demigod",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 2,
+  "quest_value": 0,
+  "keywords": [
+    "Reckless"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Deity"
+  ],
+  "rules_text": "Reckless (This character can't quest and must challenge each turn if able.) IN MA BELLY Whenever a character of yours named HeiHei quests, this character gets +1 and loses Reckless this turn.",
+  "flavor_text": "You got any more of those chickens hanging around?",
+  "set_id": {
+    "set": "INK",
+    "number": "113"
+  },
+  "rarity": "uncommon",
+  "id": "113_INK",
+  "internal_name": "maui_soaring demigod"
+}

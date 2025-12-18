@@ -1,0 +1,30 @@
+{
+  "name": "Madam Mim",
+  "subtitle": "Tiny Adversary",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 0,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "Challenger +1 (While challenging, this character gets +1.) ZIM ZABBERIM BIM Your other characters gain Challenger +1.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "37"
+  },
+  "rarity": "rare",
+  "id": "37_AZS",
+  "internal_name": "madam mim_tiny adversary"
+}

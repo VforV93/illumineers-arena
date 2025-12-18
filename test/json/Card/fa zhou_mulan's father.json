@@ -1,0 +1,27 @@
+{
+  "name": "Fa Zhou",
+  "subtitle": "Mulan's Father",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 0,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor"
+  ],
+  "rules_text": "WAR INJURY This character can't challenge. HEAD OF THE HOUSEHOLD — Ready chosen character named Mulan. She can't quest for the rest of this turn.",
+  "flavor_text": "I am ready to serve the Emperor.",
+  "set_id": {
+    "set": "URS",
+    "number": "105"
+  },
+  "rarity": "common",
+  "id": "105_URS",
+  "internal_name": "fa zhou_mulan's father"
+}

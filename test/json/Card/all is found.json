@@ -1,0 +1,23 @@
+{
+  "name": "All Is Found",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 5 or more can to sing this song for free.) Put up to 2 cards from your discard into your inkwell facedown and exerted.",
+  "flavor_text": "Where the north wind meets the sea There's a river full of memory",
+  "set_id": {
+    "set": "ARI",
+    "number": "178"
+  },
+  "rarity": "rare",
+  "id": "178_ARI",
+  "internal_name": "all is found"
+}

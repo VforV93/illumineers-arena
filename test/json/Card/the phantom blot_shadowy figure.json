@@ -1,0 +1,29 @@
+{
+  "name": "The Phantom Blot",
+  "subtitle": "Shadowy Figure",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.)",
+  "flavor_text": "Nobody knows who or what he really is or what he's planning.",
+  "set_id": {
+    "set": "ARI",
+    "number": "135"
+  },
+  "rarity": "uncommon",
+  "id": "135_ARI",
+  "internal_name": "the phantom blot_shadowy figure"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Voyage",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Move up to 2 characters of yours to the same location for free.",
+  "flavor_text": "We were voyagers! Why'd we stop? —Moana",
+  "set_id": {
+    "set": "INK",
+    "number": "131"
+  },
+  "rarity": "common",
+  "id": "131_INK",
+  "internal_name": "voyage"
+}

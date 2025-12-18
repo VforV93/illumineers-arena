@@ -1,0 +1,27 @@
+{
+  "name": "Freckles",
+  "subtitle": "Good Boy",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Puppy"
+  ],
+  "rules_text": "JUST SO CUTE! When you play this character, chosen opposing character gets -1 this turn.",
+  "flavor_text": "I want to play with the others! Can I, Dad? Please?",
+  "set_id": {
+    "set": "ARI",
+    "number": "168"
+  },
+  "rarity": "common",
+  "id": "168_ARI",
+  "internal_name": "freckles_good boy"
+}

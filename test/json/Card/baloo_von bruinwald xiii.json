@@ -1,0 +1,29 @@
+{
+  "name": "Baloo",
+  "subtitle": "von Bruinwald XIII",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 0,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) LET'S MAKE LIKE A TREE When this character is banished, gain 2 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "INK",
+    "number": "1"
+  },
+  "rarity": "rare",
+  "id": "1_INK",
+  "internal_name": "baloo_von bruinwald xiii"
+}

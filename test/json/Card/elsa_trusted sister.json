@@ -1,0 +1,29 @@
+{
+  "name": "Elsa",
+  "subtitle": "Trusted Sister",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "WHAT DO WE DO NOW? Whenever this character quests, if you have a character named Anna in play, gain 1 lore.",
+  "flavor_text": "Fear is what can't be trusted.",
+  "set_id": {
+    "set": "ARI",
+    "number": "55"
+  },
+  "rarity": "common",
+  "id": "55_ARI",
+  "internal_name": "elsa_trusted sister"
+}

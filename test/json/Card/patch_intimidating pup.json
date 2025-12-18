@@ -1,0 +1,27 @@
+{
+  "name": "Patch",
+  "subtitle": "Intimidating Pup",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Puppy"
+  ],
+  "rules_text": "BARK — Chosen character gets -2 until the start of your next turn.",
+  "flavor_text": "Just like Thunderbolt, he'll stand up to any bad guy.",
+  "set_id": {
+    "set": "INK",
+    "number": "14"
+  },
+  "rarity": "common",
+  "id": "14_INK",
+  "internal_name": "patch_intimidating pup"
+}

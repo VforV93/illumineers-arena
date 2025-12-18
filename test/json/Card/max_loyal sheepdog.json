@@ -1,0 +1,27 @@
+{
+  "name": "Max",
+  "subtitle": "Loyal Sheepdog",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "HERE BOY If you have a character named Prince Eric in play, you pay 1 less to play this character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "14"
+  },
+  "rarity": "common",
+  "id": "14_URS",
+  "internal_name": "max_loyal sheepdog"
+}

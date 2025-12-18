@@ -1,0 +1,21 @@
+{
+  "name": "Charge!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen character gains Challenger +2 and Resist +2 this turn. (They get +2 while challenging. Damage dealt to them is reduced by 2.)",
+  "flavor_text": "Sometimes subtlety is required. This is not one of those times.",
+  "set_id": {
+    "set": "ROF",
+    "number": "198"
+  },
+  "rarity": "common",
+  "id": "198_ROF",
+  "internal_name": "charge!"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "King Louie",
+  "subtitle": "Jungle VIP",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 8,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "King"
+  ],
+  "rules_text": "LAY IT ON THE LINE Whenever another character is banished, you may remove up to 2 damage from this character.",
+  "flavor_text": "Cool it, boy. Unwind yourself.",
+  "set_id": {
+    "set": "ROF",
+    "number": "12"
+  },
+  "rarity": "super",
+  "id": "12_ROF",
+  "internal_name": "king louie_jungle vip"
+}

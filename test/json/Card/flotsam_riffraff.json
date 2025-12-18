@@ -1,0 +1,27 @@
+{
+  "name": "Flotsam",
+  "subtitle": "Riffraff",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 5,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "EERIE PAIR Your characters named Jetsam get +3.",
+  "flavor_text": "Ursula needs lore to complete her plan....",
+  "set_id": {
+    "set": "INK",
+    "number": "72"
+  },
+  "rarity": "common",
+  "id": "72_INK",
+  "internal_name": "flotsam_riffraff"
+}

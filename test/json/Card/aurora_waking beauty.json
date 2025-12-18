@@ -1,0 +1,30 @@
+{
+  "name": "Aurora",
+  "subtitle": "Waking Beauty",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Singer 5 (This character counts as cost 5 to sing songs.) SWEET DREAMS Whenever you remove 1 or more damage from a character, ready this character. She can't quest or challenge for the rest of this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "14"
+  },
+  "rarity": "legendary",
+  "id": "14_ARI",
+  "internal_name": "aurora_waking beauty"
+}

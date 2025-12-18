@@ -1,0 +1,27 @@
+{
+  "name": "Scar",
+  "subtitle": "Heartless Hunter",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 2,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "TEETH AND AMBITIONS When you play this character, deal 2 damage to chosen character of yours to deal 2 damage to another chosen character.",
+  "flavor_text": "It's for the greater good. I'm sure you understand. —Scar",
+  "set_id": {
+    "set": "AZS",
+    "number": "127"
+  },
+  "rarity": "super",
+  "id": "127_AZS",
+  "internal_name": "scar_heartless hunter"
+}

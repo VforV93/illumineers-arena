@@ -1,0 +1,21 @@
+{
+  "name": "Pawpsicle",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "JUMBO POP When you play this item, you may draw a card. THAT'S REDWOOD Banish this item — Remove up to 2 damage from chosen character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "169"
+  },
+  "rarity": "common",
+  "id": "169_ROF",
+  "internal_name": "pawpsicle"
+}

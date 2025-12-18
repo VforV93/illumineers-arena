@@ -1,0 +1,26 @@
+{
+  "name": "Chief Bogo",
+  "subtitle": "Respected Officer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn"
+  ],
+  "rules_text": "INSUBORDINATION! Whenever you play a Floodborn character, deal 1 damage to each opposing character.",
+  "flavor_text": "We can confirm the ink flood was caused by an explosion. We have it under control—now clear the area.",
+  "set_id": {
+    "set": "ROF",
+    "number": "175"
+  },
+  "rarity": "rare",
+  "id": "175_ROF",
+  "internal_name": "chief bogo_respected officer"
+}

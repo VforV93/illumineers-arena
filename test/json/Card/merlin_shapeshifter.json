@@ -1,0 +1,28 @@
+{
+  "name": "Merlin",
+  "subtitle": "Shapeshifter",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Sorcerer"
+  ],
+  "rules_text": "BATTLE OF WITS Whenever one of your other characters is returned to your hand from play, this character gets +1 this turn.",
+  "flavor_text": "Oh, blast it all—I can't make up my mind.",
+  "set_id": {
+    "set": "ROF",
+    "number": "53"
+  },
+  "rarity": "rare",
+  "id": "53_ROF",
+  "internal_name": "merlin_shapeshifter"
+}

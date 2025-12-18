@@ -1,0 +1,27 @@
+{
+  "name": "Robin Hood",
+  "subtitle": "Daydreamer",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 4,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "Some days, it's nice to let the river do the running.",
+  "set_id": {
+    "set": "INK",
+    "number": "84"
+  },
+  "rarity": "rare",
+  "id": "84_INK",
+  "internal_name": "robin hood_daydreamer"
+}

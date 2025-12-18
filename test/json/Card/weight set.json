@@ -1,0 +1,21 @@
+{
+  "name": "Weight Set",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "TRAINING Whenever you play a character with 4 or more, you may pay 1 to draw a card.",
+  "flavor_text": "Personally endorsed by Hercules himself!",
+  "set_id": {
+    "set": "ROF",
+    "number": "204"
+  },
+  "rarity": "rare",
+  "id": "204_ROF",
+  "internal_name": "weight set"
+}

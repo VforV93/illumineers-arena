@@ -1,0 +1,22 @@
+{
+  "name": "Walk the Plank!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald",
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Your Pirate characters gain \" — Banish chosen damaged character\" this turn.",
+  "flavor_text": "It was at this point that John decided he'd had quite enough adventure.",
+  "set_id": {
+    "set": "JAF",
+    "number": "118"
+  },
+  "rarity": "uncommon",
+  "id": "118_JAF",
+  "internal_name": "walk the plank!"
+}

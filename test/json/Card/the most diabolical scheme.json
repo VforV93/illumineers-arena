@@ -1,0 +1,23 @@
+{
+  "name": "The Most Diabolical Scheme",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can to sing this song for free.) Banish chosen Villain of yours to banish chosen character.",
+  "flavor_text": "Now comes the real tour de force Tricky and wicked, of course",
+  "set_id": {
+    "set": "ROF",
+    "number": "131"
+  },
+  "rarity": "uncommon",
+  "id": "131_ROF",
+  "internal_name": "the most diabolical scheme"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Shere Khan",
+  "subtitle": "Keen-Eyed Hunter",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "",
+  "flavor_text": "Jungle or forest, it doesn't matter. I'd recognize the scent of man anywhere.",
+  "set_id": {
+    "set": "WHI",
+    "number": "108"
+  },
+  "rarity": "common",
+  "id": "108_WHI",
+  "internal_name": "shere khan_keen-eyed hunter"
+}

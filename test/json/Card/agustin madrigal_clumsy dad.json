@@ -1,0 +1,28 @@
+{
+  "name": "Agustin Madrigal",
+  "subtitle": "Clumsy Dad",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Madrigal"
+  ],
+  "rules_text": "",
+  "flavor_text": "Falling for Julieta was the easiest thing he'd ever done.",
+  "set_id": {
+    "set": "URS",
+    "number": "1"
+  },
+  "rarity": "common",
+  "id": "1_URS",
+  "internal_name": "agustin madrigal_clumsy dad"
+}

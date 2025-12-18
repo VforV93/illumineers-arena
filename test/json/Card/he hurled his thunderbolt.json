@@ -1,0 +1,23 @@
+{
+  "name": "He Hurled His Thunderbolt",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 4 or more can to sing this song for free.) Deal 4 damage to chosen character. Your Deity characters gain Challenger +2 this turn. (They get +2 while challenging.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "197"
+  },
+  "rarity": "uncommon",
+  "id": "197_WHI",
+  "internal_name": "he hurled his thunderbolt"
+}

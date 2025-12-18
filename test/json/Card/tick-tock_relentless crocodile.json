@@ -1,0 +1,26 @@
+{
+  "name": "Tick-Tock",
+  "subtitle": "Relentless Crocodile",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "LOOKING FOR LUNCH During your turn, this character gains Evasive while a Pirate character is in play. (They can challenge characters with Evasive.)",
+  "flavor_text": "I say, Captain, do you hear something? —Peter Pan",
+  "set_id": {
+    "set": "ARI",
+    "number": "191"
+  },
+  "rarity": "common",
+  "id": "191_ARI",
+  "internal_name": "tick-tock_relentless crocodile"
+}

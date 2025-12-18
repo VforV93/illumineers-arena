@@ -1,0 +1,30 @@
+{
+  "name": "Hercules",
+  "subtitle": "Unwavering Demigod",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Challenger +2 (While challenging, this character gets +2.)",
+  "flavor_text": "That maze wasn't so bad! Let's see what this island has in store for us.",
+  "set_id": {
+    "set": "AZS",
+    "number": "180"
+  },
+  "rarity": "common",
+  "id": "180_AZS",
+  "internal_name": "hercules_unwavering demigod"
+}

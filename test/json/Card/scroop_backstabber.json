@@ -1,0 +1,29 @@
+{
+  "name": "Scroop",
+  "subtitle": "Backstabber",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Alien",
+    "Pirate"
+  ],
+  "rules_text": "BRUTE While this character has damage, he gets +3.",
+  "flavor_text": "Always keep him in front of you. And downwind, if possible.",
+  "set_id": {
+    "set": "INK",
+    "number": "122"
+  },
+  "rarity": "uncommon",
+  "id": "122_INK",
+  "internal_name": "scroop_backstabber"
+}

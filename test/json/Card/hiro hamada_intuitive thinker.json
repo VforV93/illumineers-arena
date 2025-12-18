@@ -1,0 +1,29 @@
+{
+  "name": "Hiro Hamada",
+  "subtitle": "Intuitive Thinker",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald",
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Inventor"
+  ],
+  "rules_text": "LOOK FOR A NEW ANGLE — Ready chosen Floodborn character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "106"
+  },
+  "rarity": "uncommon",
+  "id": "106_JAF",
+  "internal_name": "hiro hamada_intuitive thinker"
+}

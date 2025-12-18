@@ -1,0 +1,29 @@
+{
+  "name": "Chip 'n' Dale",
+  "subtitle": "Recovery Rangers",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 3,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero"
+  ],
+  "rules_text": "Shift 5 (You may pay 5 to play this on top of one of your characters named Chip or Dale.) (This character counts as being named both Chip and Dale.) SEARCH AND RESCUE During your turn, whenever a card is put into your inkwell, you may return a character card from your discard to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "14"
+  },
+  "rarity": "rare",
+  "id": "14_AZS",
+  "internal_name": "chip 'n' dale_recovery rangers"
+}

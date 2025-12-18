@@ -1,0 +1,28 @@
+{
+  "name": "Mufasa",
+  "subtitle": "Champion of the Pride Lands",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 10,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "King"
+  ],
+  "rules_text": "",
+  "flavor_text": "Even his name makes enemies quiver in fear.",
+  "set_id": {
+    "set": "INK",
+    "number": "185"
+  },
+  "rarity": "rare",
+  "id": "185_INK",
+  "internal_name": "mufasa_champion of the pride lands"
+}

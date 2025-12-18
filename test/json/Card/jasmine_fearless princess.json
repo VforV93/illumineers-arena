@@ -1,0 +1,28 @@
+{
+  "name": "Jasmine",
+  "subtitle": "Fearless Princess",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 7,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "TAKE THE LEAP During your turn, this character gains Evasive. (They can challenge characters with Evasive.) NOW'S MY CHANCE Choose and discard a card — This character gains Challenger +3 this turn. (They get +3 while challenging.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "FAB",
+    "number": "178"
+  },
+  "rarity": "rare",
+  "id": "178_FAB",
+  "internal_name": "jasmine_fearless princess"
+}

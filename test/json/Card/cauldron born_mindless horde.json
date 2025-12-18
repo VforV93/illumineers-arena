@@ -1,0 +1,26 @@
+{
+  "name": "Cauldron Born",
+  "subtitle": "Mindless Horde",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 6,
+  "willpower": 7,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "",
+  "flavor_text": "My beloved warriors have come to life! All the dead of centuries past! Never has anyone created an army like this! —The Horned King",
+  "set_id": {
+    "set": "WHI",
+    "number": "39"
+  },
+  "rarity": "common",
+  "id": "39_WHI",
+  "internal_name": "cauldron born_mindless horde"
+}

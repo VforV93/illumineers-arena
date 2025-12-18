@@ -1,0 +1,29 @@
+{
+  "name": "Honey Lemon",
+  "subtitle": "Costumed Catalyst",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald",
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Inventor"
+  ],
+  "rules_text": "LET'S DO THIS! Whenever you play a Floodborn character, if you used Shift to play them, you may return chosen character to their player's hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "111"
+  },
+  "rarity": "rare",
+  "id": "111_JAF",
+  "internal_name": "honey lemon_costumed catalyst"
+}

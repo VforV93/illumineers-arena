@@ -1,0 +1,27 @@
+{
+  "name": "Miss Bianca",
+  "subtitle": "Unwavering Agent",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "HAVE A LITTLE FAITH If you have an Ally character in play, you pay 2 less to play this character.",
+  "flavor_text": "We'll reach the top of this tower in no time if we work together, darling.",
+  "set_id": {
+    "set": "ARI",
+    "number": "195"
+  },
+  "rarity": "common",
+  "id": "195_ARI",
+  "internal_name": "miss bianca_unwavering agent"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Jim Hawkins",
+  "subtitle": "Rigging Specialist",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Jim Hawkins.) BATTLE STATIONS When you play this character, you may deal 1 damage to chosen character or location.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "183"
+  },
+  "rarity": "uncommon",
+  "id": "183_AZS",
+  "internal_name": "jim hawkins_rigging specialist"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Billy Bones",
+  "subtitle": "Keeper of the Map",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 6,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Alien",
+    "Pirate"
+  ],
+  "rules_text": "",
+  "flavor_text": "He's after me chest, that fiendish cyborg and his band of cutthroats.",
+  "set_id": {
+    "set": "INK",
+    "number": "104"
+  },
+  "rarity": "common",
+  "id": "104_INK",
+  "internal_name": "billy bones_keeper of the map"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Milo Thatch",
+  "subtitle": "Spirited Scholar",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "I'M YOUR MAN! While this character is at a location, he gets +2.",
+  "flavor_text": "My grandpa never told me about <this> place!",
+  "set_id": {
+    "set": "INK",
+    "number": "115"
+  },
+  "rarity": "common",
+  "id": "115_INK",
+  "internal_name": "milo thatch_spirited scholar"
+}

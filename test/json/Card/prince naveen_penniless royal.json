@@ -1,0 +1,27 @@
+{
+  "name": "Prince Naveen",
+  "subtitle": "Penniless Royal",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Prince"
+  ],
+  "rules_text": "",
+  "flavor_text": "All he's got is his charm.",
+  "set_id": {
+    "set": "ROF",
+    "number": "191"
+  },
+  "rarity": "common",
+  "id": "191_ROF",
+  "internal_name": "prince naveen_penniless royal"
+}

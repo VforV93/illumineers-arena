@@ -1,0 +1,30 @@
+{
+  "name": "Cogsworth",
+  "subtitle": "Grandfather Clock",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Ward"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Cogsworth.) Ward (Opponents can't choose this character except to challenge.) UNWIND Your other characters gain Resist +1 (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "142"
+  },
+  "rarity": "super",
+  "id": "142_ROF",
+  "internal_name": "cogsworth_grandfather clock"
+}

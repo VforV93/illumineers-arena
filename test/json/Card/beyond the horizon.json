@@ -1,0 +1,25 @@
+{
+  "name": "Beyond the Horizon",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 7,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [
+    "Sing Together"
+  ],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "Sing Together 7 (Any number of your or your teammates' characters with total cost 7 or more may to sing this song for free.) Choose any number of players. They discard their hands and draw 3 cards each.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "202"
+  },
+  "rarity": "uncommon",
+  "id": "202_JAF",
+  "internal_name": "beyond the horizon"
+}

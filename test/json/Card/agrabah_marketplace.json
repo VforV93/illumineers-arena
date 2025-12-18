@@ -1,0 +1,24 @@
+{
+  "name": "Agrabah",
+  "subtitle": "Marketplace",
+  "type": "location",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "willpower": 5,
+  "quest_value": 2,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "",
+  "flavor_text": "Welcome to Agrabah, city of mystery, of enchantment, and the finest merchandise this side of the river. —Merchant",
+  "set_id": {
+    "set": "INK",
+    "number": "134"
+  },
+  "rarity": "common",
+  "id": "134_INK",
+  "internal_name": "agrabah_marketplace"
+}

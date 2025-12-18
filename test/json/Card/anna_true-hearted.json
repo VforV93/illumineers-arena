@@ -1,0 +1,29 @@
+{
+  "name": "Anna",
+  "subtitle": "True-Hearted",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Queen",
+    "Knight"
+  ],
+  "rules_text": "LET ME HELP YOU Whenever this character quests, your other Hero characters get +1 this turn.",
+  "flavor_text": "Make sure you know what's truly important and be willing to fight for it.",
+  "set_id": {
+    "set": "URS",
+    "number": "138"
+  },
+  "rarity": "super",
+  "id": "138_URS",
+  "internal_name": "anna_true-hearted"
+}

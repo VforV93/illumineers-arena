@@ -1,0 +1,21 @@
+{
+  "name": "The Sorcerer's Hat",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "INCREDIBLE ENERGY , 1 — Name a card, then reveal the top card of your deck. If it's the named card, put that card into your hand. Otherwise, put it on the top of your deck.",
+  "flavor_text": "Minnie approached it cautiously. Whoever had placed it here might have prepared traps.",
+  "set_id": {
+    "set": "INK",
+    "number": "65"
+  },
+  "rarity": "rare",
+  "id": "65_INK",
+  "internal_name": "the sorcerer's hat"
+}

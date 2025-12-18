@@ -1,0 +1,27 @@
+{
+  "name": "Madame Medusa",
+  "subtitle": "The Boss",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "THAT TERRIBLE WOMAN When you play this character, banish chosen opposing character with 3 or less.",
+  "flavor_text": "Finding lore will be as easy as taking candy from children.",
+  "set_id": {
+    "set": "INK",
+    "number": "112"
+  },
+  "rarity": "super",
+  "id": "112_INK",
+  "internal_name": "madame medusa_the boss"
+}

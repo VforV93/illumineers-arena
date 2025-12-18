@@ -1,0 +1,29 @@
+{
+  "name": "Peter Pan",
+  "subtitle": "High Flyer",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "Wanna race? Last one through the Inkwell Caverns is a codfish!",
+  "set_id": {
+    "set": "WHI",
+    "number": "105"
+  },
+  "rarity": "common",
+  "id": "105_WHI",
+  "internal_name": "peter pan_high flyer"
+}

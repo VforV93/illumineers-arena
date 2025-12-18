@@ -1,0 +1,23 @@
+{
+  "name": "The Boss is on a Roll",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can to play this song for free.) Look at the top 5 cards of your deck. Put any number of them on the top or the bottom of your deck in any order. Gain 1 lore.",
+  "flavor_text": "Go ahead! Make your choice!",
+  "set_id": {
+    "set": "INK",
+    "number": "63"
+  },
+  "rarity": "rare",
+  "id": "63_INK",
+  "internal_name": "the boss is on a roll"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Anna",
+  "subtitle": "Ice Breaker",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst",
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.) WINTER AMBUSH When you play this character, chosen opposing character can't ready at the start of their next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "72"
+  },
+  "rarity": "uncommon",
+  "id": "72_ARI",
+  "internal_name": "anna_ice breaker"
+}

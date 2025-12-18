@@ -1,0 +1,30 @@
+{
+  "name": "Ariel",
+  "subtitle": "Singing Mermaid",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Singer 7 (This character counts as cost 7 to sing songs.)",
+  "flavor_text": "Watch and you'll see—some day I'll be part of your world!",
+  "set_id": {
+    "set": "URS",
+    "number": "3"
+  },
+  "rarity": "rare",
+  "id": "3_URS",
+  "internal_name": "ariel_singing mermaid"
+}

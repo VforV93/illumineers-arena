@@ -1,0 +1,28 @@
+{
+  "name": "Mulan",
+  "subtitle": "Considerate Diplomat",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "IMPERIAL INVITATION Whenever this character quests, look at the top 4 cards of your deck. You may reveal a Princess character card and put it into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "FAB",
+    "number": "142"
+  },
+  "rarity": "super",
+  "id": "142_FAB",
+  "internal_name": "mulan_considerate diplomat"
+}

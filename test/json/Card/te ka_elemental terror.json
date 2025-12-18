@@ -1,0 +1,31 @@
+{
+  "name": "Te Ka",
+  "subtitle": "Elemental Terror",
+  "type": "character",
+  "ink_cost": 10,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst",
+    "ruby"
+  ],
+  "strength": 12,
+  "willpower": 12,
+  "quest_value": 3,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain",
+    "Deity"
+  ],
+  "rules_text": "Shift 7 (You may pay 7 to play this on top of one of your characters named Te Kā.) ANCIENT RAGE During your turn, whenever an opposing character is exerted, banish them.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "54"
+  },
+  "rarity": "super",
+  "id": "54_ARI",
+  "internal_name": "te ka_elemental terror"
+}

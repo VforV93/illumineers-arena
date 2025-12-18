@@ -1,0 +1,28 @@
+{
+  "name": "Winnie the Pooh",
+  "subtitle": "Hunny Wizard",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Sorcerer"
+  ],
+  "rules_text": "",
+  "flavor_text": "He'd always felt a kinship with honey. They were both golden, and sweet, and likely to end up in sticky situations.",
+  "set_id": {
+    "set": "ROF",
+    "number": "59"
+  },
+  "rarity": "common",
+  "id": "59_ROF",
+  "internal_name": "winnie the pooh_hunny wizard"
+}

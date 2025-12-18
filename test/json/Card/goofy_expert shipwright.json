@@ -1,0 +1,30 @@
+{
+  "name": "Goofy",
+  "subtitle": "Expert Shipwright",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 3,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Inventor"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.) CLEVER DESIGN Whenever this character quests, chosen character gains Ward until the start of your next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "89"
+  },
+  "rarity": "rare",
+  "id": "89_AZS",
+  "internal_name": "goofy_expert shipwright"
+}

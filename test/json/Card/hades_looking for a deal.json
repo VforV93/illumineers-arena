@@ -1,0 +1,28 @@
+{
+  "name": "Hades",
+  "subtitle": "Looking for a Deal",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Deity"
+  ],
+  "rules_text": "WHAT D'YA SAY? When you play this character, you may choose an opposing character. If you do, draw 2 cards unless that character's player puts that card on the bottom of their deck.",
+  "flavor_text": "I'm kind of on a schedule here—I got plans for August.",
+  "set_id": {
+    "set": "WHI",
+    "number": "56"
+  },
+  "rarity": "legendary",
+  "id": "56_WHI",
+  "internal_name": "hades_looking for a deal"
+}

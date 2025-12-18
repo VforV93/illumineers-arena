@@ -1,0 +1,28 @@
+{
+  "name": "Tadashi Hamada",
+  "subtitle": "Gifted Roboticist",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Inventor"
+  ],
+  "rules_text": "SOMEONE HAS TO HELP During an opponent's turn, when this character is banished, you may put the top card of your deck into your inkwell facedown. Then, put this card into your inkwell facedown.",
+  "flavor_text": "His work lives on.",
+  "set_id": {
+    "set": "AZS",
+    "number": "155"
+  },
+  "rarity": "rare",
+  "id": "155_AZS",
+  "internal_name": "tadashi hamada_gifted roboticist"
+}

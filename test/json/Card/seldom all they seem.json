@@ -1,0 +1,23 @@
+{
+  "name": "Seldom All They Seem",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 2 or more can to sing this song for free.) Chosen character gets -3 this turn.",
+  "flavor_text": "I know you I walked with you once upon a dream",
+  "set_id": {
+    "set": "URS",
+    "number": "164"
+  },
+  "rarity": "common",
+  "id": "164_URS",
+  "internal_name": "seldom all they seem"
+}

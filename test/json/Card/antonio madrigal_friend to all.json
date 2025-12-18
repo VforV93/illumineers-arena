@@ -1,0 +1,29 @@
+{
+  "name": "Antonio Madrigal",
+  "subtitle": "Friend to All",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "OF COURSE THEY CAN COME Once during your turn, whenever one of your characters sings a song, you may search your deck for a character card with cost 3 or less and reveal that card to all players. Put that card into your hand and shuffle your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "5"
+  },
+  "rarity": "rare",
+  "id": "5_JAF",
+  "internal_name": "antonio madrigal_friend to all"
+}

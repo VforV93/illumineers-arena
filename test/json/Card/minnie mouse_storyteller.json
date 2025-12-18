@@ -1,0 +1,27 @@
+{
+  "name": "Minnie Mouse",
+  "subtitle": "Storyteller",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 0,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "GATHER AROUND Whenever you play a character, this character gets +1 this turn. JUST ONE MORE Whenever this character quests, chosen opposing character loses equal to this character's until the start of your next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "31"
+  },
+  "rarity": "legendary",
+  "id": "31_ARI",
+  "internal_name": "minnie mouse_storyteller"
+}

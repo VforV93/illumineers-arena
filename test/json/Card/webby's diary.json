@@ -1,0 +1,21 @@
+{
+  "name": "Webby's Diary",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "LATEST ENTRY Whenever you put a card under one of your characters or locations, you may pay 1 to draw a card.",
+  "flavor_text": "A girl needs a place to put her innermost thoughts and feelings—not to mention trap designs! —Webby",
+  "set_id": {
+    "set": "WHI",
+    "number": "31"
+  },
+  "rarity": "uncommon",
+  "id": "31_WHI",
+  "internal_name": "webby's diary"
+}

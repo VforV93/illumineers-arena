@@ -1,0 +1,27 @@
+{
+  "name": "Gaston",
+  "subtitle": "Despicable Dealer",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "DUBIOUS RECRUITMENT — You pay 2 less for the next character you play this turn.",
+  "flavor_text": "Yes, yes, everything will be ready. Just make sure you do your part.",
+  "set_id": {
+    "set": "URS",
+    "number": "10"
+  },
+  "rarity": "super",
+  "id": "10_URS",
+  "internal_name": "gaston_despicable dealer"
+}

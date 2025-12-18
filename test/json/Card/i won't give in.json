@@ -1,0 +1,23 @@
+{
+  "name": "I Won't Give In",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 2 or more can to sing this song for free.) Return a character card with cost 2 or less from your discard to your hand.",
+  "flavor_text": "'Til I reach the end, and then I'll start again",
+  "set_id": {
+    "set": "AZS",
+    "number": "28"
+  },
+  "rarity": "common",
+  "id": "28_AZS",
+  "internal_name": "i won't give in"
+}

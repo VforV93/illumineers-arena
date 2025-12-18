@@ -1,0 +1,26 @@
+{
+  "name": "Mayor Winddancer",
+  "subtitle": "Actor-Turned-Politician",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 7,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "",
+  "flavor_text": "It's the role of a lifetime, and it'll take every bit of his considerable charm and fabulous mane to get it right.",
+  "set_id": {
+    "set": "WHI",
+    "number": "188"
+  },
+  "rarity": "rare",
+  "id": "188_WHI",
+  "internal_name": "mayor winddancer_actor-turned-politician"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Monterey Jack",
+  "subtitle": "Good-Hearted Ranger",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 0,
+  "willpower": 7,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "There's only one thing I like more than cheese—nothin'.",
+  "set_id": {
+    "set": "AZS",
+    "number": "13"
+  },
+  "rarity": "rare",
+  "id": "13_AZS",
+  "internal_name": "monterey jack_good-hearted ranger"
+}

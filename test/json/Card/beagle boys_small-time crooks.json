@@ -1,0 +1,28 @@
+{
+  "name": "Beagle Boys",
+  "subtitle": "Small-Time Crooks",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby",
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "HURRY IT UP! Whenever this character quests, chosen character of yours gains Rush and Resist +1 this turn. (They can challenge the turn they're played. Damage dealt to them is reduced by 1.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "132"
+  },
+  "rarity": "uncommon",
+  "id": "132_ARI",
+  "internal_name": "beagle boys_small-time crooks"
+}

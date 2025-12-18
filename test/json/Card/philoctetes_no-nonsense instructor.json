@@ -1,0 +1,27 @@
+{
+  "name": "Philoctetes",
+  "subtitle": "No-Nonsense Instructor",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "YOU GOTTA STAY FOCUSED Your Hero characters gain Challenger +1. (They get +1 while challenging.) SHAMELESS PROMOTER Whenever you play a Hero character, gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "190"
+  },
+  "rarity": "rare",
+  "id": "190_URS",
+  "internal_name": "philoctetes_no-nonsense instructor"
+}

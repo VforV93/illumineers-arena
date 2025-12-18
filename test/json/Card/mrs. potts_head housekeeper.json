@@ -1,0 +1,27 @@
+{
+  "name": "Mrs. Potts",
+  "subtitle": "Head Housekeeper",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "CLEAN UP , Banish one of your items — Draw a card.",
+  "flavor_text": "Now, don't fret over the mess, love. We'll have everything shipshape in no time.",
+  "set_id": {
+    "set": "JAF",
+    "number": "161"
+  },
+  "rarity": "common",
+  "id": "161_JAF",
+  "internal_name": "mrs. potts_head housekeeper"
+}

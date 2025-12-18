@@ -1,0 +1,21 @@
+{
+  "name": "The Return of Hercules",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Each player may reveal a character card from their hand and play it for free.",
+  "flavor_text": "Congratulations, Wonderboy. You'll make one heck of a god. —Megara",
+  "set_id": {
+    "set": "ARI",
+    "number": "118"
+  },
+  "rarity": "legendary",
+  "id": "118_ARI",
+  "internal_name": "the return of hercules"
+}

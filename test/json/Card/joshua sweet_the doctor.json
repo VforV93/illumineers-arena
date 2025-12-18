@@ -1,0 +1,29 @@
+{
+  "name": "Joshua Sweet",
+  "subtitle": "The Doctor",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "Heading out to the Inklands? Come on back if you need patching up.",
+  "set_id": {
+    "set": "INK",
+    "number": "5"
+  },
+  "rarity": "common",
+  "id": "5_INK",
+  "internal_name": "joshua sweet_the doctor"
+}

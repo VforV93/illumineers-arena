@@ -1,0 +1,21 @@
+{
+  "name": "Kanine Krunchies",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "YOU CAN BE A CHAMPION, TOO Your Puppy characters get +1.",
+  "flavor_text": "Happy dogs are those who eat nutritious Kanine Krunchies!",
+  "set_id": {
+    "set": "ARI",
+    "number": "43"
+  },
+  "rarity": "common",
+  "id": "43_ARI",
+  "internal_name": "kanine krunchies"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Forbidden Mountain",
+  "subtitle": "Maleficent's Castle",
+  "type": "location",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "willpower": 6,
+  "quest_value": 1,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "",
+  "flavor_text": "An eerie quiet surrounds the castle—but beware of the dangerous occupant within.",
+  "set_id": {
+    "set": "INK",
+    "number": "66"
+  },
+  "rarity": "common",
+  "id": "66_INK",
+  "internal_name": "forbidden mountain_maleficent's castle"
+}

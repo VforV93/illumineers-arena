@@ -1,0 +1,21 @@
+{
+  "name": "Out of Order",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Banish chosen character.",
+  "flavor_text": "The last thing any gamer wants to see.",
+  "set_id": {
+    "set": "ARI",
+    "number": "148"
+  },
+  "rarity": "common",
+  "id": "148_ARI",
+  "internal_name": "out of order"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Kida",
+  "subtitle": "Protector of Atlantis",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Kida.) PERHAPS WE CAN SAVE OUR FUTURE When you play this character, all characters get -3 until the start of your next turn.",
+  "flavor_text": "She has been chosen. —King Kashekim Nedakh",
+  "set_id": {
+    "set": "INK",
+    "number": "7"
+  },
+  "rarity": "legendary",
+  "id": "7_INK",
+  "internal_name": "kida_protector of atlantis"
+}

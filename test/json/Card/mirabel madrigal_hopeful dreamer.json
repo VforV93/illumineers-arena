@@ -1,0 +1,32 @@
+{
+  "name": "Mirabel Madrigal",
+  "subtitle": "Hopeful Dreamer",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive",
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Madrigal"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) Singer 5 (This character counts as cost 5 to sing songs.)",
+  "flavor_text": "My family's amazing, and I'm in my family, so...",
+  "set_id": {
+    "set": "ARI",
+    "number": "13"
+  },
+  "rarity": "uncommon",
+  "id": "13_ARI",
+  "internal_name": "mirabel madrigal_hopeful dreamer"
+}

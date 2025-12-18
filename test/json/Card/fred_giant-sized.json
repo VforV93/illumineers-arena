@@ -1,0 +1,29 @@
+{
+  "name": "Fred",
+  "subtitle": "Giant-Sized",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 5,
+  "willpower": 6,
+  "quest_value": 3,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero"
+  ],
+  "rules_text": "Shift 5 (You may pay 5 to play this on top of one of your characters named Fred.) I LIKE WHERE THIS IS HEADING Whenever this character quests, reveal cards from the top of your deck until you reveal a Floodborn character card. Put that card into your hand and shuffle the rest into your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "98"
+  },
+  "rarity": "rare",
+  "id": "98_JAF",
+  "internal_name": "fred_giant-sized"
+}

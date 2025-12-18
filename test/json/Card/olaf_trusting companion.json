@@ -1,0 +1,29 @@
+{
+  "name": "Olaf",
+  "subtitle": "Trusting Companion",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "Isn't this Kristoff's hat? If he went this way, he'll be caught in that storm!",
+  "set_id": {
+    "set": "URS",
+    "number": "150"
+  },
+  "rarity": "common",
+  "id": "150_URS",
+  "internal_name": "olaf_trusting companion"
+}

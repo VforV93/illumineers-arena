@@ -1,0 +1,27 @@
+{
+  "name": "Little Sister",
+  "subtitle": "Responsible Rabbit",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "LET ME HELP When you play this character, you may remove up to 1 damage from chosen character.",
+  "flavor_text": "As Skippy's older sister, she's had lots of experience putting things back together.",
+  "set_id": {
+    "set": "JAF",
+    "number": "163"
+  },
+  "rarity": "common",
+  "id": "163_JAF",
+  "internal_name": "little sister_responsible rabbit"
+}

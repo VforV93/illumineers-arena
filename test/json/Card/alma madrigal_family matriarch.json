@@ -1,0 +1,28 @@
+{
+  "name": "Alma Madrigal",
+  "subtitle": "Family Matriarch",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Madrigal"
+  ],
+  "rules_text": "TO THE TABLE When you play this character, you may search your deck for a Madrigal character card and reveal that card to all players. Shuffle your deck and put that card on top of it.",
+  "flavor_text": "Let's be clear, Abuela runs this show. —Mirabel",
+  "set_id": {
+    "set": "URS",
+    "number": "2"
+  },
+  "rarity": "rare",
+  "id": "2_URS",
+  "internal_name": "alma madrigal_family matriarch"
+}

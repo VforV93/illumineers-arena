@@ -1,0 +1,30 @@
+{
+  "name": "Alice",
+  "subtitle": "Clumsy as Can Be",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald",
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Alice.) ACCIDENT PRONE Whenever this character quests, put 1 damage counter on each other character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "104"
+  },
+  "rarity": "rare",
+  "id": "104_JAF",
+  "internal_name": "alice_clumsy as can be"
+}

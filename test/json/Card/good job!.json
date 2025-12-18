@@ -1,0 +1,21 @@
+{
+  "name": "Good Job!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen character gets +1 this turn.",
+  "flavor_text": "Be proud of that badge. You earned it. —Judy Hopps",
+  "set_id": {
+    "set": "AZS",
+    "number": "27"
+  },
+  "rarity": "common",
+  "id": "27_AZS",
+  "internal_name": "good job!"
+}

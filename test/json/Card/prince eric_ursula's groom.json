@@ -1,0 +1,30 @@
+{
+  "name": "Prince Eric",
+  "subtitle": "Ursula's Groom",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Prince Eric.) UNDER VANESSA'S SPELL While you have a character named Ursula in play, this character gains Bodyguard and gets +2. (An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "22"
+  },
+  "rarity": "uncommon",
+  "id": "22_URS",
+  "internal_name": "prince eric_ursula's groom"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "The Sultan",
+  "subtitle": "Royal Apparition",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst",
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Vanish"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "King",
+    "Illusion"
+  ],
+  "rules_text": "Vanish (When an opponent chooses this character for an action, banish them.) COMMANDING PRESENCE Whenever one of your Illusion characters quests, exert chosen opposing character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "73"
+  },
+  "rarity": "rare",
+  "id": "73_JAF",
+  "internal_name": "the sultan_royal apparition"
+}

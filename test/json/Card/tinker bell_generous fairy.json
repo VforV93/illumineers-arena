@@ -1,0 +1,28 @@
+{
+  "name": "Tinker Bell",
+  "subtitle": "Generous Fairy",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Fairy"
+  ],
+  "rules_text": "MAKE A NEW FRIEND When you play this character, look at the top 4 cards of your deck. You may reveal a character card and put it into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "Plenty of berries—and friendship—to go around.",
+  "set_id": {
+    "set": "INK",
+    "number": "22"
+  },
+  "rarity": "uncommon",
+  "id": "22_INK",
+  "internal_name": "tinker bell_generous fairy"
+}

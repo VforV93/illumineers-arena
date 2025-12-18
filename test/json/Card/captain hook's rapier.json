@@ -1,0 +1,21 @@
+{
+  "name": "Captain Hook's Rapier",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "GET THOSE SCURVY BRATS! During your turn, whenever one of your characters banishes another character in a challenge, you may pay 1 to draw a card. LET'S HAVE AT IT! Your characters named Captain Hook gain Challenger +1. (They get +1 while challenging.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "INK",
+    "number": "199"
+  },
+  "rarity": "uncommon",
+  "id": "199_INK",
+  "internal_name": "captain hook's rapier"
+}

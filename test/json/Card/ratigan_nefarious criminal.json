@@ -1,0 +1,27 @@
+{
+  "name": "Ratigan",
+  "subtitle": "Nefarious Criminal",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "A MARVELOUS PERFORMANCE Whenever you play an action while this character is exerted, gain 1 lore.",
+  "flavor_text": "Why stop the show when you can simply steal it?",
+  "set_id": {
+    "set": "ARI",
+    "number": "143"
+  },
+  "rarity": "legendary",
+  "id": "143_ARI",
+  "internal_name": "ratigan_nefarious criminal"
+}

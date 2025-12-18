@@ -1,0 +1,27 @@
+{
+  "name": "Jim Hawkins",
+  "subtitle": "Space Traveler",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "THIS IS IT! When you play this character, you may play a location with cost 4 or less for free. TAKE THE HELM Whenever you play a location, this character may move there for free.",
+  "flavor_text": "You're gonna rattle the stars, you are. —John Silver",
+  "set_id": {
+    "set": "INK",
+    "number": "109"
+  },
+  "rarity": "legendary",
+  "id": "109_INK",
+  "internal_name": "jim hawkins_space traveler"
+}

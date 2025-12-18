@@ -1,0 +1,21 @@
+{
+  "name": "Mosquito Bite",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Put 1 damage counter on chosen character.",
+  "flavor_text": "Don't move. A mosquito has chosen me as her perch. She's so... beautiful.",
+  "set_id": {
+    "set": "AZS",
+    "number": "96"
+  },
+  "rarity": "uncommon",
+  "id": "96_AZS",
+  "internal_name": "mosquito bite"
+}

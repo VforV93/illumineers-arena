@@ -1,0 +1,27 @@
+{
+  "name": "Pinocchio",
+  "subtitle": "Star Attraction",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "With that personality, that profile, that physique... Why, I can see your name in lights, lights six feet high. —Honest John",
+  "set_id": {
+    "set": "ROF",
+    "number": "56"
+  },
+  "rarity": "rare",
+  "id": "56_ROF",
+  "internal_name": "pinocchio_star attraction"
+}

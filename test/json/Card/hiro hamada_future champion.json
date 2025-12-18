@@ -1,0 +1,28 @@
+{
+  "name": "Hiro Hamada",
+  "subtitle": "Future Champion",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Inventor"
+  ],
+  "rules_text": "ORIGIN STORY When you play a Floodborn character on this card, draw a card.",
+  "flavor_text": "Even with a mind as brilliant as his, the mixed ink was a unique puzzle to solve.",
+  "set_id": {
+    "set": "ARI",
+    "number": "90"
+  },
+  "rarity": "common",
+  "id": "90_ARI",
+  "internal_name": "hiro hamada_future champion"
+}

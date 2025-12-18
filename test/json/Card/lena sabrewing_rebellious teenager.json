@@ -1,0 +1,30 @@
+{
+  "name": "Lena Sabrewing",
+  "subtitle": "Rebellious Teenager",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Sorcerer"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.)",
+  "flavor_text": "Born from the shadows. Saved by friendship.",
+  "set_id": {
+    "set": "INK",
+    "number": "43"
+  },
+  "rarity": "common",
+  "id": "43_INK",
+  "internal_name": "lena sabrewing_rebellious teenager"
+}

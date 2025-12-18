@@ -1,0 +1,30 @@
+{
+  "name": "Stitch",
+  "subtitle": "Little Rocket",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Alien"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.)",
+  "flavor_text": "Who thought giving him power armor was a good idea?! —Nani",
+  "set_id": {
+    "set": "INK",
+    "number": "125"
+  },
+  "rarity": "common",
+  "id": "125_INK",
+  "internal_name": "stitch_little rocket"
+}

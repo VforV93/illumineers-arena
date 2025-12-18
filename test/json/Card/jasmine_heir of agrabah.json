@@ -1,0 +1,28 @@
+{
+  "name": "Jasmine",
+  "subtitle": "Heir of Agrabah",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "I'M A FAST LEARNER When you play this character, remove up to 1 damage from chosen character of yours.",
+  "flavor_text": "She may be young, but she's got the spirit of a true leader.",
+  "set_id": {
+    "set": "ROF",
+    "number": "151"
+  },
+  "rarity": "common",
+  "id": "151_ROF",
+  "internal_name": "jasmine_heir of agrabah"
+}

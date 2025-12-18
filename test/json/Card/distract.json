@@ -1,0 +1,21 @@
+{
+  "name": "Distract",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen character gets -2 this turn. Draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "INK",
+    "number": "159"
+  },
+  "rarity": "common",
+  "id": "159_INK",
+  "internal_name": "distract"
+}

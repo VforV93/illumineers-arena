@@ -1,0 +1,27 @@
+{
+  "name": "Tamatoa",
+  "subtitle": "Happy as a Clam",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "COOLEST COLLECTION When you play this character, return up to 2 item cards from your discard to your hand. I'M BEAUTIFUL, BABY! Whenever this character quests, you may play an item for free.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "162"
+  },
+  "rarity": "legendary",
+  "id": "162_ARI",
+  "internal_name": "tamatoa_happy as a clam"
+}

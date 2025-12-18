@@ -1,0 +1,21 @@
+{
+  "name": "Gumbo Pot",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "THE BEST I'VE EVER TASTED — Remove 1 damage each from up to 2 chosen characters.",
+  "flavor_text": "A gift this special just got to be shared. —James",
+  "set_id": {
+    "set": "ROF",
+    "number": "167"
+  },
+  "rarity": "common",
+  "id": "167_ROF",
+  "internal_name": "gumbo pot"
+}

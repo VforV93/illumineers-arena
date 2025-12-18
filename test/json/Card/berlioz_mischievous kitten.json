@@ -1,0 +1,27 @@
+{
+  "name": "Berlioz",
+  "subtitle": "Mischievous Kitten",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Look what I found! Can we stay here and play?",
+  "set_id": {
+    "set": "ARI",
+    "number": "99"
+  },
+  "rarity": "common",
+  "id": "99_ARI",
+  "internal_name": "berlioz_mischievous kitten"
+}

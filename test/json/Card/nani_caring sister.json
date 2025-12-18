@@ -1,0 +1,29 @@
+{
+  "name": "Nani",
+  "subtitle": "Caring Sister",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.) I AM SO SORRY 2 — Chosen character gets -1 until the start of your next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "19"
+  },
+  "rarity": "rare",
+  "id": "19_AZS",
+  "internal_name": "nani_caring sister"
+}

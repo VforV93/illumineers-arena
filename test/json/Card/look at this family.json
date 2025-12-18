@@ -1,0 +1,25 @@
+{
+  "name": "Look at This Family",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [
+    "Sing Together"
+  ],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "Sing Together 7 (Any number of your or your teammates' characters with total cost 7 or more may to sing this song for free.) Look at the top 5 cards of your deck. You may reveal up to 2 character cards and put them into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "28"
+  },
+  "rarity": "rare",
+  "id": "28_URS",
+  "internal_name": "look at this family"
+}

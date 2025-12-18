@@ -1,0 +1,31 @@
+{
+  "name": "The Horned King",
+  "subtitle": "Wicked Ruler",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain",
+    "King",
+    "Sorcerer"
+  ],
+  "rules_text": "Shift 2 (You may pay 2 to play this on top of one of your characters named The Horned King.) ARISE! Whenever one of your other characters is banished in a challenge, you may return that card to your hand, then choose and discard a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "36"
+  },
+  "rarity": "super",
+  "id": "36_WHI",
+  "internal_name": "the horned king_wicked ruler"
+}

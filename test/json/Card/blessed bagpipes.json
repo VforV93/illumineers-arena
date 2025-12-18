@@ -1,0 +1,21 @@
+{
+  "name": "Blessed Bagpipes",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "MCDUCK HEIRLOOM When you play this item, you may put the top card of your deck facedown under one of your characters or locations with Boost. BATTLE ANTHEM Whenever one of your characters or locations with a card under them is challenged, gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "101"
+  },
+  "rarity": "uncommon",
+  "id": "101_WHI",
+  "internal_name": "blessed bagpipes"
+}

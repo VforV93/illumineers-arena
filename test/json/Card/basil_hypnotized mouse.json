@@ -1,0 +1,30 @@
+{
+  "name": "Basil",
+  "subtitle": "Hypnotized Mouse",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "Hmm. Footprints from a large... owl? With droplets of water? Clearly some avian menace has crossed the Azurite Sea and absconded with the crown!",
+  "set_id": {
+    "set": "AZS",
+    "number": "79"
+  },
+  "rarity": "common",
+  "id": "79_AZS",
+  "internal_name": "basil_hypnotized mouse"
+}

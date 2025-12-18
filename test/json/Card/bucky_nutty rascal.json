@@ -1,0 +1,27 @@
+{
+  "name": "Bucky",
+  "subtitle": "Nutty Rascal",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "POP! When this character is banished in a challenge, you may draw a card.",
+  "flavor_text": "Oh, hang on. I love this bit! He pops the balloon and all those acorns go flying out. Gets me every time. —Kronk",
+  "set_id": {
+    "set": "ARI",
+    "number": "60"
+  },
+  "rarity": "common",
+  "id": "60_ARI",
+  "internal_name": "bucky_nutty rascal"
+}

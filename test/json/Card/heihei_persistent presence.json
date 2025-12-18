@@ -1,0 +1,27 @@
+{
+  "name": "HeiHei",
+  "subtitle": "Persistent Presence",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "HE'S BACK! When this character is banished in a challenge, return this card to your hand.",
+  "flavor_text": "Power. Beauty. HeiHei.",
+  "set_id": {
+    "set": "ROF",
+    "number": "43"
+  },
+  "rarity": "uncommon",
+  "id": "43_ROF",
+  "internal_name": "heihei_persistent presence"
+}

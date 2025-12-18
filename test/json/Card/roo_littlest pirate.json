@@ -1,0 +1,28 @@
+{
+  "name": "Roo",
+  "subtitle": "Littlest Pirate",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Pirate"
+  ],
+  "rules_text": "I'M A PIRATE TOO! When you play this character, you may give chosen character -2 until the start of your next turn.",
+  "flavor_text": "Look at all my ships, mama! We're going on the Azurite Sea!",
+  "set_id": {
+    "set": "AZS",
+    "number": "23"
+  },
+  "rarity": "common",
+  "id": "23_AZS",
+  "internal_name": "roo_littlest pirate"
+}

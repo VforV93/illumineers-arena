@@ -1,0 +1,30 @@
+{
+  "name": "Gadget Hackwrench",
+  "subtitle": "Brilliant Bosun",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 3,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally",
+    "Inventor"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Gadget Hackwrench.) MECHANICALLY SAVVY While you have 3 or more items in play, you pay 1 less to play Inventor characters.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "140"
+  },
+  "rarity": "super",
+  "id": "140_AZS",
+  "internal_name": "gadget hackwrench_brilliant bosun"
+}

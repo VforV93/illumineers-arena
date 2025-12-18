@@ -1,0 +1,22 @@
+{
+  "name": "Get Out!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby",
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Banish chosen character, then return an item card from your discard to your hand.",
+  "flavor_text": "Leave now. Before I change my mind. —The Beast",
+  "set_id": {
+    "set": "JAF",
+    "number": "148"
+  },
+  "rarity": "uncommon",
+  "id": "148_JAF",
+  "internal_name": "get out!"
+}

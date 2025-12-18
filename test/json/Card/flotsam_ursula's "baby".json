@@ -1,0 +1,27 @@
+{
+  "name": "Flotsam",
+  "subtitle": "Ursula's \"Baby\"",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "QUICK ESCAPE When this character is banished in a challenge, return this card to your hand. OMINOUS PAIR Your characters named Jetsam gain “When this character is banished in a challenge, return this card to your hand.”",
+  "flavor_text": "Now the crown <and> the trident are mine! —Ursula",
+  "set_id": {
+    "set": "URS",
+    "number": "43"
+  },
+  "rarity": "uncommon",
+  "id": "43_URS",
+  "internal_name": "flotsam_ursula's \"baby\""
+}

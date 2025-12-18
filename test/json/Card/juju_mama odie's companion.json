@@ -1,0 +1,27 @@
+{
+  "name": "Juju",
+  "subtitle": "Mama Odie's Companion",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "BEES' KNEES When you play this character, move 1 damage counter from chosen character to chosen opposing character.",
+  "flavor_text": "Juju! You get yourself out of that there magic, you bad boy! —Mama Odie",
+  "set_id": {
+    "set": "AZS",
+    "number": "41"
+  },
+  "rarity": "common",
+  "id": "41_AZS",
+  "internal_name": "juju_mama odie's companion"
+}

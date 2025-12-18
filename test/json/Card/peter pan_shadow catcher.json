@@ -1,0 +1,27 @@
+{
+  "name": "Peter Pan",
+  "subtitle": "Shadow Catcher",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "GOTCHA! During your turn, whenever a card is put into your inkwell, exert chosen opposing character.",
+  "flavor_text": "You're not getting away from me this time!",
+  "set_id": {
+    "set": "AZS",
+    "number": "58"
+  },
+  "rarity": "uncommon",
+  "id": "58_AZS",
+  "internal_name": "peter pan_shadow catcher"
+}

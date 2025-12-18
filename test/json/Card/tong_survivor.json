@@ -1,0 +1,29 @@
+{
+  "name": "Tong",
+  "subtitle": "Survivor",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 0,
+  "keywords": [
+    "Reckless"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Reckless (This character can't quest and must challenge each turn if able.)",
+  "flavor_text": "I too wish to join this fellowship of Druun butt-kickery.",
+  "set_id": {
+    "set": "URS",
+    "number": "126"
+  },
+  "rarity": "common",
+  "id": "126_URS",
+  "internal_name": "tong_survivor"
+}

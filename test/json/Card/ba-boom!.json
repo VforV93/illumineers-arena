@@ -1,0 +1,21 @@
+{
+  "name": "Ba-Boom!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Deal 2 damage to chosen character or location.",
+  "flavor_text": "Bigger than your average boom!",
+  "set_id": {
+    "set": "INK",
+    "number": "196"
+  },
+  "rarity": "common",
+  "id": "196_INK",
+  "internal_name": "ba-boom!"
+}

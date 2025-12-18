@@ -1,0 +1,30 @@
+{
+  "name": "Rajah",
+  "subtitle": "Ghostly Tiger",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Vanish"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Illusion"
+  ],
+  "rules_text": "Vanish (When an opponent chooses this character for an action, banish them.)",
+  "flavor_text": "He may be spectral, but the danger is very real.",
+  "set_id": {
+    "set": "ARI",
+    "number": "62"
+  },
+  "rarity": "common",
+  "id": "62_ARI",
+  "internal_name": "rajah_ghostly tiger"
+}

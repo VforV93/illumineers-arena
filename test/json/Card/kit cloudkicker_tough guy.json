@@ -1,0 +1,27 @@
+{
+  "name": "Kit Cloudkicker",
+  "subtitle": "Tough Guy",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "SKYSURFING When you play this character, you may return chosen opposing character with 2 or less to their player's hand.",
+  "flavor_text": "It's been fun, guys, but I got to be going. Yahoooo!",
+  "set_id": {
+    "set": "INK",
+    "number": "77"
+  },
+  "rarity": "uncommon",
+  "id": "77_INK",
+  "internal_name": "kit cloudkicker_tough guy"
+}

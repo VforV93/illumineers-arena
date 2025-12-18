@@ -1,0 +1,27 @@
+{
+  "name": "Lyle Tiberius Rourke",
+  "subtitle": "Cunning Mercenary",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "WELL, NOW YOU KNOW When you play this character, chosen opposing character gains Reckless during their next turn. (They can't quest and must challenge if able.) THANKS FOR VOLUNTEERING Whenever one of your other characters is banished, each opponent loses 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "INK",
+    "number": "78"
+  },
+  "rarity": "super",
+  "id": "78_INK",
+  "internal_name": "lyle tiberius rourke_cunning mercenary"
+}

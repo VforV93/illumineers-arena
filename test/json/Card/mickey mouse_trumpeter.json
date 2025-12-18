@@ -1,0 +1,27 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Trumpeter",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 0,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "SOUND THE CALL , 2 — Play a character for free.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "INK",
+    "number": "182"
+  },
+  "rarity": "legendary",
+  "id": "182_INK",
+  "internal_name": "mickey mouse_trumpeter"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Billy Bones",
+  "subtitle": "Space Sailor",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Alien",
+    "Pirate"
+  ],
+  "rules_text": "KEEP IT HIDDEN When this character is banished, you may banish chosen item or location.",
+  "flavor_text": "He'll be comin' soon. Can't let them find this.",
+  "set_id": {
+    "set": "AZS",
+    "number": "185"
+  },
+  "rarity": "uncommon",
+  "id": "185_AZS",
+  "internal_name": "billy bones_space sailor"
+}

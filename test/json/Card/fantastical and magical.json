@@ -1,0 +1,25 @@
+{
+  "name": "Fantastical and Magical",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 9,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [
+    "Sing Together"
+  ],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "Sing Together 9 (Any number of your or your teammates' characters with total cost 9 or more may to sing this song for free.) For each character that sang this song, draw a card and gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "79"
+  },
+  "rarity": "rare",
+  "id": "79_JAF",
+  "internal_name": "fantastical and magical"
+}

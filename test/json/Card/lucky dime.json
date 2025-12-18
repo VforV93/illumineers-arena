@@ -1,0 +1,21 @@
+{
+  "name": "Lucky Dime",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 7,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "NUMBER ONE , 2 — Choose a character of yours and gain lore equal to their.",
+  "flavor_text": "This one simple coin changed Scrooge's life forever.",
+  "set_id": {
+    "set": "INK",
+    "number": "165"
+  },
+  "rarity": "legendary",
+  "id": "165_INK",
+  "internal_name": "lucky dime"
+}

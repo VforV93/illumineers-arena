@@ -1,0 +1,31 @@
+{
+  "name": "Perla",
+  "subtitle": "Nimble Seamstress",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive",
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "32"
+  },
+  "rarity": "uncommon",
+  "id": "32_ARI",
+  "internal_name": "perla_nimble seamstress"
+}

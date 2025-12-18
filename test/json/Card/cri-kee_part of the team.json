@@ -1,0 +1,27 @@
+{
+  "name": "Cri-Kee",
+  "subtitle": "Part of the Team",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "AT HER SIDE While you have 2 or more other exerted characters in play, this character gets +2.",
+  "flavor_text": "You were so focused on me and Mulan that you forgot about my man Cri-Kee here. And that was a <mistake>! —Mushu",
+  "set_id": {
+    "set": "JAF",
+    "number": "131"
+  },
+  "rarity": "common",
+  "id": "131_JAF",
+  "internal_name": "cri-kee_part of the team"
+}

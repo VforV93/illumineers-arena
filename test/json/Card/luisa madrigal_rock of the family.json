@@ -1,0 +1,28 @@
+{
+  "name": "Luisa Madrigal",
+  "subtitle": "Rock of the Family",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "I'M THE STRONG ONE While you have another character in play, this character gets +2.",
+  "flavor_text": "There's no way Ursula's creatures are getting to that donkey.",
+  "set_id": {
+    "set": "URS",
+    "number": "184"
+  },
+  "rarity": "common",
+  "id": "184_URS",
+  "internal_name": "luisa madrigal_rock of the family"
+}

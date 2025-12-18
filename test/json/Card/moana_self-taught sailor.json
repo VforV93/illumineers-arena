@@ -1,0 +1,29 @@
+{
+  "name": "Moana",
+  "subtitle": "Self-Taught Sailor",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess",
+    "Pirate"
+  ],
+  "rules_text": "LEARNING THE ROPES This character can't challenge unless you have a Captain character in play.",
+  "flavor_text": "You wanna tell me I don't know what I'm doing? I know I don't!",
+  "set_id": {
+    "set": "AZS",
+    "number": "117"
+  },
+  "rarity": "common",
+  "id": "117_AZS",
+  "internal_name": "moana_self-taught sailor"
+}

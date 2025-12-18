@@ -1,0 +1,30 @@
+{
+  "name": "Mr. Smee",
+  "subtitle": "Efficient Captain",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald",
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Pirate",
+    "Captain"
+  ],
+  "rules_text": "PIPE UP THE CREW Whenever you play an action that isn't a song, you may ready chosen Pirate character.",
+  "flavor_text": "All right now, crew–we've a lot to do today!",
+  "set_id": {
+    "set": "ARI",
+    "number": "107"
+  },
+  "rarity": "uncommon",
+  "id": "107_ARI",
+  "internal_name": "mr. smee_efficient captain"
+}

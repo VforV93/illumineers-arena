@@ -1,0 +1,27 @@
+{
+  "name": "Lucky",
+  "subtitle": "The 15th Puppy",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Puppy"
+  ],
+  "rules_text": "GOOD AS NEW — Reveal the top 3 cards of your deck. You may put each character card with cost 2 or less into your hand. Put the rest on the bottom of your deck in any order. PUPPY LOVE Whenever this character quests, if you have 4 or more other characters in play, your other characters get +1 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "INK",
+    "number": "8"
+  },
+  "rarity": "rare",
+  "id": "8_INK",
+  "internal_name": "lucky_the 15th puppy"
+}

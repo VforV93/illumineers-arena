@@ -1,0 +1,27 @@
+{
+  "name": "Gaston",
+  "subtitle": "Arrogant Showoff",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "BREAK APART When you play this character, you may banish one of your items to give chosen character +2 this turn.",
+  "flavor_text": "Take this magical stone. You'll need it to keep up with me!",
+  "set_id": {
+    "set": "JAF",
+    "number": "129"
+  },
+  "rarity": "common",
+  "id": "129_JAF",
+  "internal_name": "gaston_arrogant showoff"
+}

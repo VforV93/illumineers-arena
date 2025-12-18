@@ -1,0 +1,21 @@
+{
+  "name": "Ink Amplifier",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "ENERGY CAPTURE Whenever an opponent draws a card during their turn, if it's the second card they've drawn this turn, you may put the top card of your deck into your inkwell facedown and exerted.",
+  "flavor_text": "With a crackle of energy, the strange device lit up when the glimmers entered the study.",
+  "set_id": {
+    "set": "WHI",
+    "number": "167"
+  },
+  "rarity": "rare",
+  "id": "167_WHI",
+  "internal_name": "ink amplifier"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Aladdin",
+  "subtitle": "Research Assistant",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "HELPING HAND Whenever this character quests, you may play an Ally character with cost 3 or less for free. PUT IN THE EFFORT While this character is exerted, your Ally characters get +1.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "197"
+  },
+  "rarity": "rare",
+  "id": "197_ARI",
+  "internal_name": "aladdin_research assistant"
+}

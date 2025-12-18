@@ -1,0 +1,26 @@
+{
+  "name": "Katrina Van Tassel",
+  "subtitle": "Rosy-Cheeked Lass",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 6,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "",
+  "flavor_text": "She danced the night away, hoping to find someone who could keep up with her.",
+  "set_id": {
+    "set": "WHI",
+    "number": "111"
+  },
+  "rarity": "uncommon",
+  "id": "111_WHI",
+  "internal_name": "katrina van tassel_rosy-cheeked lass"
+}

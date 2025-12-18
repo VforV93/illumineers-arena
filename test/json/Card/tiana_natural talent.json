@@ -1,0 +1,30 @@
+{
+  "name": "Tiana",
+  "subtitle": "Natural Talent",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Singer 6 (This character counts as cost 6 to sing songs.) CAPTIVATING MELODY Whenever you play a song, each opposing character gets -1 until the start of your next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "9"
+  },
+  "rarity": "rare",
+  "id": "9_JAF",
+  "internal_name": "tiana_natural talent"
+}

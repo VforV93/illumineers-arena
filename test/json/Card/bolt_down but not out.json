@@ -1,0 +1,28 @@
+{
+  "name": "Bolt",
+  "subtitle": "Down but Not Out",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "steel"
+  ],
+  "strength": 0,
+  "willpower": 4,
+  "quest_value": 4,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "NONE OF YOUR POWERS ARE WORKING This character enters play exerted.",
+  "flavor_text": "The only power you need is the power of AWESOMENESS! —Rhino",
+  "set_id": {
+    "set": "JAF",
+    "number": "29"
+  },
+  "rarity": "rare",
+  "id": "29_JAF",
+  "internal_name": "bolt_down but not out"
+}

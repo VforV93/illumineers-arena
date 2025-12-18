@@ -1,0 +1,29 @@
+{
+  "name": "Sisu",
+  "subtitle": "Wise Friend",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Deity",
+    "Dragon"
+  ],
+  "rules_text": "",
+  "flavor_text": "It may feel impossible, but sometimes, you just have to take the first step, even before you're ready.",
+  "set_id": {
+    "set": "URS",
+    "number": "155"
+  },
+  "rarity": "uncommon",
+  "id": "155_URS",
+  "internal_name": "sisu_wise friend"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Anastasia",
+  "subtitle": "Bossy Stepsister",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 1,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "OH, I HATE THIS! Whenever this character is challenged, the challenging player chooses and discards a card.",
+  "flavor_text": "Out of my way! <I'm> going to be the first to finish!",
+  "set_id": {
+    "set": "ARI",
+    "number": "113"
+  },
+  "rarity": "uncommon",
+  "id": "113_ARI",
+  "internal_name": "anastasia_bossy stepsister"
+}

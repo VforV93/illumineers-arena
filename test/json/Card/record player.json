@@ -1,0 +1,21 @@
+{
+  "name": "Record Player",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "LOOK AT THIS! Whenever you play a song, chosen character gets -2 until the start of your next turn. HIT PARADE Your characters named Stitch count as having +1 cost to sing songs.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "32"
+  },
+  "rarity": "common",
+  "id": "32_URS",
+  "internal_name": "record player"
+}

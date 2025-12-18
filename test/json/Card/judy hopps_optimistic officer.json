@@ -1,0 +1,27 @@
+{
+  "name": "Judy Hopps",
+  "subtitle": "Optimistic Officer",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "DON'T CALL ME CUTE When you play this character, you may banish chosen item. Its player draws a card.",
+  "flavor_text": "I'll get to the bottom of what happened with that locked lorebook. You can count on me!",
+  "set_id": {
+    "set": "ROF",
+    "number": "152"
+  },
+  "rarity": "uncommon",
+  "id": "152_ROF",
+  "internal_name": "judy hopps_optimistic officer"
+}

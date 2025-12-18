@@ -1,0 +1,28 @@
+{
+  "name": "Rabbit",
+  "subtitle": "Indignant Pirate",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Pirate"
+  ],
+  "rules_text": "BE MORE CAREFUL When you play this character, you may remove up to 1 damage from chosen character.",
+  "flavor_text": "See? I <told> you it was dangerous out there!",
+  "set_id": {
+    "set": "AZS",
+    "number": "22"
+  },
+  "rarity": "common",
+  "id": "22_AZS",
+  "internal_name": "rabbit_indignant pirate"
+}

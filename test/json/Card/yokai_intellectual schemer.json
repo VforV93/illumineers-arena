@@ -1,0 +1,29 @@
+{
+  "name": "Yokai",
+  "subtitle": "Intellectual Schemer",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald",
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Inventor"
+  ],
+  "rules_text": "INNOVATE You pay 1 less to play characters using their Shift ability.",
+  "flavor_text": "In the hands of a lesser person, this much power would be irresponsible.",
+  "set_id": {
+    "set": "ARI",
+    "number": "97"
+  },
+  "rarity": "uncommon",
+  "id": "97_ARI",
+  "internal_name": "yokai_intellectual schemer"
+}

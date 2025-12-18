@@ -1,0 +1,26 @@
+{
+  "name": "Olivia Flaversham",
+  "subtitle": "The Toymaker's Daughter",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "",
+  "flavor_text": "She had searched high and low in the Illuminary for any hint of Basil. Instead, she found something completely unexpected...",
+  "set_id": {
+    "set": "AZS",
+    "number": "92"
+  },
+  "rarity": "rare",
+  "id": "92_AZS",
+  "internal_name": "olivia flaversham_the toymaker's daughter"
+}

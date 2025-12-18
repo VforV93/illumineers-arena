@@ -1,0 +1,27 @@
+{
+  "name": "Nana",
+  "subtitle": "Canine Caregiver",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "HELPFUL INSTINCTS When you play this character, you may choose and discard a card to return chosen character with cost 2 or less to their player's hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "53"
+  },
+  "rarity": "uncommon",
+  "id": "53_WHI",
+  "internal_name": "nana_canine caregiver"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Gaston",
+  "subtitle": "Intellectual Powerhouse",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 3,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Gaston.) DEVELOPED BRAIN When you play this character, look at the top 3 cards of your deck. You may put one into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "147"
+  },
+  "rarity": "rare",
+  "id": "147_ROF",
+  "internal_name": "gaston_intellectual powerhouse"
+}

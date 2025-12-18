@@ -1,0 +1,30 @@
+{
+  "name": "Gizmoduck",
+  "subtitle": "Suited Up",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald",
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Resist"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Inventor"
+  ],
+  "rules_text": "Resist +1 (Damage dealt to this character is reduced by 1.) BLATHERING BLATHERSKITE This character can challenge ready damaged characters.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "105"
+  },
+  "rarity": "uncommon",
+  "id": "105_ARI",
+  "internal_name": "gizmoduck_suited up"
+}

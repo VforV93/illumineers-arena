@@ -1,0 +1,28 @@
+{
+  "name": "Basil",
+  "subtitle": "Tenacious Mouse",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "HOLD YOUR GROUND Whenever you play another Detective character, this character gains Resist +1 until the start of your next turn. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "It's time to make a stand!",
+  "set_id": {
+    "set": "WHI",
+    "number": "179"
+  },
+  "rarity": "common",
+  "id": "179_WHI",
+  "internal_name": "basil_tenacious mouse"
+}

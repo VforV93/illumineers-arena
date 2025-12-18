@@ -1,0 +1,28 @@
+{
+  "name": "Kakamora",
+  "subtitle": "Pirate Chief",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Pirate",
+    "Captain"
+  ],
+  "rules_text": "HEAD COCONUT Whenever this character quests, you may draw a card, then choose and discard a card to deal 1 damage to chosen character or location. If you discarded a Pirate character card, deal 3 damage instead.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "172"
+  },
+  "rarity": "rare",
+  "id": "172_AZS",
+  "internal_name": "kakamora_pirate chief"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "I Find 'Em, I Flatten 'Em",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 4 or more can to sing this song for free.) Banish all items.",
+  "flavor_text": "I don't ask how hard the work is Got a rough, indestructible surface",
+  "set_id": {
+    "set": "URS",
+    "number": "196"
+  },
+  "rarity": "uncommon",
+  "id": "196_URS",
+  "internal_name": "i find 'em, i flatten 'em"
+}

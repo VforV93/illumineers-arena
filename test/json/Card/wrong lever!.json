@@ -1,0 +1,21 @@
+{
+  "name": "Wrong Lever!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Choose one: • Return chosen character to their player's hand. • Put a card named Pull the Lever! from your discard on the bottom of your deck to put chosen character on the bottom of their player's deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "116"
+  },
+  "rarity": "rare",
+  "id": "116_JAF",
+  "internal_name": "wrong lever!"
+}

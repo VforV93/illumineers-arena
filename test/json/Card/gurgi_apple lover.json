@@ -1,0 +1,27 @@
+{
+  "name": "Gurgi",
+  "subtitle": "Apple Lover",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "HAPPY DAY When you play this character, you may remove up to 2 damage from chosen character.",
+  "flavor_text": "In its reflection he could see the future: Moments from now, they'd be less hungry.",
+  "set_id": {
+    "set": "WHI",
+    "number": "10"
+  },
+  "rarity": "common",
+  "id": "10_WHI",
+  "internal_name": "gurgi_apple lover"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Starkey",
+  "subtitle": "Devious Pirate",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Pirate"
+  ],
+  "rules_text": "",
+  "flavor_text": "Point him in the right direction, and he'll do the rest.",
+  "set_id": {
+    "set": "INK",
+    "number": "88"
+  },
+  "rarity": "uncommon",
+  "id": "88_INK",
+  "internal_name": "starkey_devious pirate"
+}

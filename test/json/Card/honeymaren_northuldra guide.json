@@ -1,0 +1,27 @@
+{
+  "name": "Honeymaren",
+  "subtitle": "Northuldra Guide",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "TALE OF THE FIFTH SPIRIT When you play this character, if an opponent has an exerted character in play, gain 1 lore.",
+  "flavor_text": "It's said to be a bridge between us and the magic of nature.",
+  "set_id": {
+    "set": "ARI",
+    "number": "48"
+  },
+  "rarity": "common",
+  "id": "48_ARI",
+  "internal_name": "honeymaren_northuldra guide"
+}

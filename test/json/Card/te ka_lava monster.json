@@ -1,0 +1,30 @@
+{
+  "name": "Te Ka",
+  "subtitle": "Lava Monster",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 5,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Deity"
+  ],
+  "rules_text": "Challenger +2 (While challenging, this character gets +2.)",
+  "flavor_text": "You wanna get to Te Fiti, you have to go through a whole ocean of bad. Not to mention Te Kā. —Maui",
+  "set_id": {
+    "set": "ARI",
+    "number": "58"
+  },
+  "rarity": "common",
+  "id": "58_ARI",
+  "internal_name": "te ka_lava monster"
+}

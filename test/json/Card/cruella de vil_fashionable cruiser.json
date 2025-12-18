@@ -1,0 +1,27 @@
+{
+  "name": "Cruella De Vil",
+  "subtitle": "Fashionable Cruiser",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain"
+  ],
+  "rules_text": "NOW GET GOING During your turn, this character gains Evasive. (They can challenge characters with Evasive.)",
+  "flavor_text": "Isn't it just gorgeous, darling? And just as stylish as I am.",
+  "set_id": {
+    "set": "ROF",
+    "number": "144"
+  },
+  "rarity": "common",
+  "id": "144_ROF",
+  "internal_name": "cruella de vil_fashionable cruiser"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Sardine Can",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "FLIGHT CABIN Your exerted characters gain Ward. (Opponents can't choose them except to challenge.)",
+  "flavor_text": "Flight 3759 boarding now! Let's go get that lore!%—Orville",
+  "set_id": {
+    "set": "ROF",
+    "number": "170"
+  },
+  "rarity": "uncommon",
+  "id": "170_ROF",
+  "internal_name": "sardine can"
+}

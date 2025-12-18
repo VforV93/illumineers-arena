@@ -1,0 +1,24 @@
+{
+  "name": "Galactic Council Chamber",
+  "subtitle": "Courtroom",
+  "type": "location",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "willpower": 7,
+  "quest_value": 1,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "FEDERATION DECREE While you have an Alien or Robot character here, this location can't be challenged.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "204"
+  },
+  "rarity": "common",
+  "id": "204_AZS",
+  "internal_name": "galactic council chamber_courtroom"
+}

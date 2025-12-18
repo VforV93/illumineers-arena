@@ -1,0 +1,26 @@
+{
+  "name": "Mad Hatter",
+  "subtitle": "Eccentric Host",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "WE'LL HAVE TO LOOK INTO THIS Whenever this character quests, you may look at the top card of chosen player's deck. Put it on top of their deck or into their discard.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "59"
+  },
+  "rarity": "super",
+  "id": "59_AZS",
+  "internal_name": "mad hatter_eccentric host"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "The Fates",
+  "subtitle": "Only One Eye",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "ALL WILL BE SEEN When you play this character, look at the top card of each opponent's deck.",
+  "flavor_text": "We know everything. —Lachesis",
+  "set_id": {
+    "set": "URS",
+    "number": "89"
+  },
+  "rarity": "common",
+  "id": "89_URS",
+  "internal_name": "the fates_only one eye"
+}

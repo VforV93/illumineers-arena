@@ -1,0 +1,26 @@
+{
+  "name": "The Walrus",
+  "subtitle": "Greedy Gourmand",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "",
+  "flavor_text": "... While the Walrus finished off the lot, down to the final bite.",
+  "set_id": {
+    "set": "AZS",
+    "number": "46"
+  },
+  "rarity": "uncommon",
+  "id": "46_AZS",
+  "internal_name": "the walrus_greedy gourmand"
+}

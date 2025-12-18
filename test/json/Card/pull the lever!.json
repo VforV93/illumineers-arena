@@ -1,0 +1,22 @@
+{
+  "name": "Pull the Lever!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst",
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Choose one: • Draw 2 cards. • Each opponent chooses and discards a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "80"
+  },
+  "rarity": "uncommon",
+  "id": "80_JAF",
+  "internal_name": "pull the lever!"
+}

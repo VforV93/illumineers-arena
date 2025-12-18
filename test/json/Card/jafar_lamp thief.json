@@ -1,0 +1,28 @@
+{
+  "name": "Jafar",
+  "subtitle": "Lamp Thief",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "I AM YOUR MASTER NOW When you play this character, look at the top 2 cards of your deck. Put one on the top of your deck and the other on the bottom.",
+  "flavor_text": "I will rule as far as the eye can see.",
+  "set_id": {
+    "set": "INK",
+    "number": "41"
+  },
+  "rarity": "uncommon",
+  "id": "41_INK",
+  "internal_name": "jafar_lamp thief"
+}

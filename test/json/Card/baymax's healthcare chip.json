@@ -1,0 +1,21 @@
+{
+  "name": "Baymax's Healthcare Chip",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "10,000 MEDICAL PROCEDURES — Choose one: • Remove up to 1 damage from chosen character. • If you have a Robot character in play, remove up to 3 damage from chosen character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "166"
+  },
+  "rarity": "common",
+  "id": "166_AZS",
+  "internal_name": "baymax's healthcare chip"
+}

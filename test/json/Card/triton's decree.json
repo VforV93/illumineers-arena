@@ -1,0 +1,21 @@
+{
+  "name": "Triton's Decree",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Each opponent chooses one of their characters and deals 2 damage to them.",
+  "flavor_text": "Ursula's foul creatures are not welcome in my kingdom!",
+  "set_id": {
+    "set": "URS",
+    "number": "199"
+  },
+  "rarity": "common",
+  "id": "199_URS",
+  "internal_name": "triton's decree"
+}

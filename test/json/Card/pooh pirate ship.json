@@ -1,0 +1,21 @@
+{
+  "name": "Pooh Pirate Ship",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "MAKE A RESCUE , 3 — Return a Pirate character card from your discard to your hand.",
+  "flavor_text": "The friendliest ship on the Azurite Sea.",
+  "set_id": {
+    "set": "AZS",
+    "number": "32"
+  },
+  "rarity": "rare",
+  "id": "32_AZS",
+  "internal_name": "pooh pirate ship"
+}

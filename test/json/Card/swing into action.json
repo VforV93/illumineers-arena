@@ -1,0 +1,21 @@
+{
+  "name": "Swing into Action",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen character gains Rush this turn. (They can challenge the turn they're played.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "62"
+  },
+  "rarity": "common",
+  "id": "62_URS",
+  "internal_name": "swing into action"
+}

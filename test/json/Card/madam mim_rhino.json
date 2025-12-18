@@ -1,0 +1,31 @@
+{
+  "name": "Madam Mim",
+  "subtitle": "Rhino",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst",
+    "ruby"
+  ],
+  "strength": 6,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "Shift 2 (You may pay 2 to play this on top of one of your characters named Madam Mim.) MAKE WAY, COMING THROUGH! When you play this character, banish her or return another chosen character of yours to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "69"
+  },
+  "rarity": "uncommon",
+  "id": "69_JAF",
+  "internal_name": "madam mim_rhino"
+}

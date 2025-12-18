@@ -1,0 +1,29 @@
+{
+  "name": "Rolly",
+  "subtitle": "Hungry Pup",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Puppy"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "I'm hungry, Mother. I really am.",
+  "set_id": {
+    "set": "INK",
+    "number": "21"
+  },
+  "rarity": "uncommon",
+  "id": "21_INK",
+  "internal_name": "rolly_hungry pup"
+}

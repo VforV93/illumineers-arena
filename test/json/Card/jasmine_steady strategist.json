@@ -1,0 +1,31 @@
+{
+  "name": "Jasmine",
+  "subtitle": "Steady Strategist",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire",
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Shift 2 (You may pay 2 to play this on top of one of your characters named Jasmine.) ALWAYS PLANNING Whenever this character quests, look at the top 3 cards of your deck. You may reveal an Ally character card and put it into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "171"
+  },
+  "rarity": "super",
+  "id": "171_JAF",
+  "internal_name": "jasmine_steady strategist"
+}

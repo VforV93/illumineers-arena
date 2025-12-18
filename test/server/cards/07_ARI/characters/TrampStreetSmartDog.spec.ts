@@ -18,7 +18,7 @@ describe('Tramp Street-Smart Dog', function() {
                     const { context } = contextRef;
 
                     // Tramp costs 7, with no discount should need 7 ink
-                    context.player1.clickCard(context.trampStreetSmartDog);
+                    context.player1.clickCard(context.trampStreetsmartDog);
                     expect(context.player1).toHaveExactPromptButtons([
                         'Play Tramp',
                         'Ink',
@@ -28,7 +28,7 @@ describe('Tramp Street-Smart Dog', function() {
 
                     // Should have paid 7 ink
                     expect(context.player1.exertedInkCount).toBe(7);
-                    expect(context.trampStreetSmartDog).toBeInZone('character');
+                    expect(context.trampStreetsmartDog).toBeInZone('character');
                 });
             });
 
@@ -50,7 +50,7 @@ describe('Tramp Street-Smart Dog', function() {
                     const { context } = contextRef;
 
                     // Tramp costs 7, with 1 discount should need 6 ink
-                    context.player1.clickCard(context.trampStreetSmartDog);
+                    context.player1.clickCard(context.trampStreetsmartDog);
                     expect(context.player1).toHaveExactPromptButtons([
                         'Play Tramp',
                         'Ink',
@@ -60,7 +60,7 @@ describe('Tramp Street-Smart Dog', function() {
 
                     // Should have paid 6 ink (7 - 1 discount)
                     expect(context.player1.exertedInkCount).toBe(6);
-                    expect(context.trampStreetSmartDog).toBeInZone('character');
+                    expect(context.trampStreetsmartDog).toBeInZone('character');
                 });
             });
 
@@ -83,7 +83,7 @@ describe('Tramp Street-Smart Dog', function() {
                     const { context } = contextRef;
 
                     // Tramp costs 7, with 2 discount should need 5 ink
-                    context.player1.clickCard(context.trampStreetSmartDog);
+                    context.player1.clickCard(context.trampStreetsmartDog);
                     expect(context.player1).toHaveExactPromptButtons([
                         'Play Tramp',
                         'Ink',
@@ -93,7 +93,7 @@ describe('Tramp Street-Smart Dog', function() {
 
                     // Should have paid 5 ink (7 - 2 discount)
                     expect(context.player1.exertedInkCount).toBe(5);
-                    expect(context.trampStreetSmartDog).toBeInZone('character');
+                    expect(context.trampStreetsmartDog).toBeInZone('character');
                 });
             });
         });
@@ -121,7 +121,7 @@ describe('Tramp Street-Smart Dog', function() {
                     const initialDeckSize = context.player1.deck.length;
 
                     // Play Tramp
-                    context.player1.clickCard(context.trampStreetSmartDog);
+                    context.player1.clickCard(context.trampStreetsmartDog);
                     context.player1.clickPrompt('Play Tramp');
 
                     // Ability should trigger (optional)
@@ -172,7 +172,7 @@ describe('Tramp Street-Smart Dog', function() {
                     const initialDeckSize = context.player1.deck.length;
 
                     // Play Tramp
-                    context.player1.clickCard(context.trampStreetSmartDog);
+                    context.player1.clickCard(context.trampStreetsmartDog);
                     context.player1.clickPrompt('Play Tramp');
 
                     // Ability should trigger (optional)
@@ -211,7 +211,7 @@ describe('Tramp Street-Smart Dog', function() {
                     const initialDeckSize = context.player1.deck.length;
 
                     // Play Tramp
-                    context.player1.clickCard(context.trampStreetSmartDog);
+                    context.player1.clickCard(context.trampStreetsmartDog);
                     context.player1.clickPrompt('Play Tramp');
 
                     // Ability should trigger (optional)
@@ -225,7 +225,7 @@ describe('Tramp Street-Smart Dog', function() {
                     // Should not draw or discard
                     expect(context.player1.hand.length).toBe(initialHandSize - 1); // -1 Tramp played
                     expect(context.player1.deck.length).toBe(initialDeckSize);
-                    expect(context.trampStreetSmartDog).toBeInZone('character');
+                    expect(context.trampStreetsmartDog).toBeInZone('character');
                 });
             });
         });

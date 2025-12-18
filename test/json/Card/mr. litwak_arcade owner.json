@@ -1,0 +1,26 @@
+{
+  "name": "Mr. Litwak",
+  "subtitle": "Arcade Owner",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "THE GANG'S ALL HERE Once during your turn, whenever you play another character, you may ready this character. He can't quest or challenge for the rest of this turn.",
+  "flavor_text": "Come on in. Good to see you.",
+  "set_id": {
+    "set": "AZS",
+    "number": "24"
+  },
+  "rarity": "common",
+  "id": "24_AZS",
+  "internal_name": "mr. litwak_arcade owner"
+}

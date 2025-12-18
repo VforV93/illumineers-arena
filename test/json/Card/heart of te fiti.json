@@ -1,0 +1,21 @@
+{
+  "name": "Heart of Te Fiti",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "CREATE LIFE , 2 — Put the top card of your deck into your inkwell facedown and exerted.",
+  "flavor_text": "It takes a pure heart to calm the raging storm within.",
+  "set_id": {
+    "set": "INK",
+    "number": "164"
+  },
+  "rarity": "rare",
+  "id": "164_INK",
+  "internal_name": "heart of te fiti"
+}

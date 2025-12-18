@@ -1,0 +1,30 @@
+{
+  "name": "Donald Duck",
+  "subtitle": "Musketeer Soldier",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Musketeer"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) Wait For Me!\\ When you play this character, chosen character gets +1 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "8"
+  },
+  "rarity": "uncommon",
+  "id": "8_URS",
+  "internal_name": "donald duck_musketeer soldier"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "David Xanatos",
+  "subtitle": "Charismatic Leader",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "LEARN FROM EVERYTHING During your turn, whenever one of your characters is banished, draw a card. WHAT ARE YOU WAITING FOR? Whenever this character quests, chosen character gains Rush this turn. (They can challenge the turn they're played.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "116"
+  },
+  "rarity": "super",
+  "id": "116_WHI",
+  "internal_name": "david xanatos_charismatic leader"
+}

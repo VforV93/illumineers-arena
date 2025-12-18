@@ -1,0 +1,27 @@
+{
+  "name": "Arges",
+  "subtitle": "The Cyclops",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Titan"
+  ],
+  "rules_text": "",
+  "flavor_text": "Looks like you got some big feelings there, buddy—let's stomp 'em out! —Hades",
+  "set_id": {
+    "set": "URS",
+    "number": "173"
+  },
+  "rarity": "common",
+  "id": "173_URS",
+  "internal_name": "arges_the cyclops"
+}

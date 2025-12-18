@@ -1,0 +1,27 @@
+{
+  "name": "Gunther",
+  "subtitle": "Interior Designer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "SAD-EYED PUPPY When this character is challenged and banished, each opponent chooses one of their characters and returns that card to their hand.",
+  "flavor_text": "I hate to cover this trap door. It really pulls the room together!",
+  "set_id": {
+    "set": "URS",
+    "number": "72"
+  },
+  "rarity": "common",
+  "id": "72_URS",
+  "internal_name": "gunther_interior designer"
+}

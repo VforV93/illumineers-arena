@@ -1,0 +1,21 @@
+{
+  "name": "Peter Pan's Dagger",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Your characters with Evasive get +1.",
+  "flavor_text": "Like so much other lore, Peter Pan's dagger was safe in the Great Illuminary until the flood.",
+  "set_id": {
+    "set": "ROF",
+    "number": "135"
+  },
+  "rarity": "common",
+  "id": "135_ROF",
+  "internal_name": "peter pan's dagger"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "The Magic Feather",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "NOW YOU CAN FLY! When you play this item, choose a character of yours. While this item is in play, that character gains Evasive. (Only characters with Evasive can challenge them.) GROUNDED 3 — Return this item to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "FAB",
+    "number": "64"
+  },
+  "rarity": "rare",
+  "id": "64_FAB",
+  "internal_name": "the magic feather"
+}

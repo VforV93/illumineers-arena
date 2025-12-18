@@ -1,0 +1,27 @@
+{
+  "name": "Cogsworth",
+  "subtitle": "Majordomo",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "AS YOU WERE! Whenever this character quests, you may give chosen character -2 until the start of your next turn.",
+  "flavor_text": "If it's a fight they want, we'll be ready for them.",
+  "set_id": {
+    "set": "URS",
+    "number": "5"
+  },
+  "rarity": "common",
+  "id": "5_URS",
+  "internal_name": "cogsworth_majordomo"
+}

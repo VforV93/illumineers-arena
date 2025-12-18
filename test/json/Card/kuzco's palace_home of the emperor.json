@@ -1,0 +1,24 @@
+{
+  "name": "Kuzco's Palace",
+  "subtitle": "Home of the Emperor",
+  "type": "location",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "willpower": 7,
+  "quest_value": 1,
+  "move_cost": 3,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "CITY WALLS Whenever a character is challenged and banished while here, banish the challenging character.",
+  "flavor_text": "Sure it's a little small, but also it DOESN'T HAVE A POOL! —Kuzco",
+  "set_id": {
+    "set": "INK",
+    "number": "102"
+  },
+  "rarity": "uncommon",
+  "id": "102_INK",
+  "internal_name": "kuzco's palace_home of the emperor"
+}

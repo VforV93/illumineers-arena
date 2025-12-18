@@ -1,0 +1,30 @@
+{
+  "name": "Prince Charming",
+  "subtitle": "Protector of the Realm",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 10,
+  "quest_value": 2,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) PROTECTIVE PRESENCE Each turn, only one character can challenge.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "189"
+  },
+  "rarity": "legendary",
+  "id": "189_WHI",
+  "internal_name": "prince charming_protector of the realm"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Kit Cloudkicker",
+  "subtitle": "Spunky Bear Cub",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 0,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "Thrilled to have his airfoil back, he launched into the Inklands.",
+  "set_id": {
+    "set": "INK",
+    "number": "148"
+  },
+  "rarity": "common",
+  "id": "148_INK",
+  "internal_name": "kit cloudkicker_spunky bear cub"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Boun",
+  "subtitle": "Precocious Entrepreneur",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "If you see any hungry faces, send 'em my way.",
+  "set_id": {
+    "set": "ROF",
+    "number": "104"
+  },
+  "rarity": "common",
+  "id": "104_ROF",
+  "internal_name": "boun_precocious entrepreneur"
+}

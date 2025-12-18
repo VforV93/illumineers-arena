@@ -1,0 +1,21 @@
+{
+  "name": "The Black Cauldron",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "THE CAULDRON CALLS , 1 — Put a character card from your discard under this item faceup. RISE AND JOIN ME! , 1 — This turn, you may play characters from under this item.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "32"
+  },
+  "rarity": "legendary",
+  "id": "32_WHI",
+  "internal_name": "the black cauldron"
+}

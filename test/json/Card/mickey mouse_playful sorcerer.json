@@ -1,0 +1,31 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Playful Sorcerer",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Resist"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Sorcerer"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Mickey Mouse.) Resist +1 (Damage dealt to this character is reduced by 1.) SWEEP AWAY When you play this character, deal damage to chosen character equal to the number of Broom characters you have in play.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "187"
+  },
+  "rarity": "rare",
+  "id": "187_URS",
+  "internal_name": "mickey mouse_playful sorcerer"
+}

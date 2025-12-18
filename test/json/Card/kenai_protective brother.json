@@ -1,0 +1,27 @@
+{
+  "name": "Kenai",
+  "subtitle": "Protective Brother",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "HE NEEDS ME At the end of your turn, if this character is exerted, you may ready another chosen character of yours and remove all damage from them.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "30"
+  },
+  "rarity": "rare",
+  "id": "30_ARI",
+  "internal_name": "kenai_protective brother"
+}

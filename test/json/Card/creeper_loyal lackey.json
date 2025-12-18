@@ -1,0 +1,27 @@
+{
+  "name": "Creeper",
+  "subtitle": "Loyal Lackey",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 5,
+  "willpower": 4,
+  "quest_value": 4,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Yes! Things are going exactly as sire planned. Soon the cauldron will be ours—I mean his.",
+  "set_id": {
+    "set": "WHI",
+    "number": "50"
+  },
+  "rarity": "rare",
+  "id": "50_WHI",
+  "internal_name": "creeper_loyal lackey"
+}

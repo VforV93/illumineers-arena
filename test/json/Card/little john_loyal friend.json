@@ -1,0 +1,27 @@
+{
+  "name": "Little John",
+  "subtitle": "Loyal Friend",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "What's the rush, Rob? Take a load off! There's plenty of time to go lookin' for lore lost in that crazy ink.",
+  "set_id": {
+    "set": "ROF",
+    "number": "84"
+  },
+  "rarity": "rare",
+  "id": "84_ROF",
+  "internal_name": "little john_loyal friend"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Nana",
+  "subtitle": "Darling Family Pet",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "NURSEMAID Whenever you play a Floodborn character, you may remove all damage from chosen character.",
+  "flavor_text": "Children are a dog's best friend.",
+  "set_id": {
+    "set": "ROF",
+    "number": "17"
+  },
+  "rarity": "uncommon",
+  "id": "17_ROF",
+  "internal_name": "nana_darling family pet"
+}

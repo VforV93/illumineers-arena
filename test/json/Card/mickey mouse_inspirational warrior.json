@@ -1,0 +1,27 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Inspirational Warrior",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "STIRRING SPIRIT During your turn, whenever this character banishes another character in a challenge, you may play a character for free.",
+  "flavor_text": "He leads the way with a steadfast heart.",
+  "set_id": {
+    "set": "ARI",
+    "number": "200"
+  },
+  "rarity": "legendary",
+  "id": "200_ARI",
+  "internal_name": "mickey mouse_inspirational warrior"
+}

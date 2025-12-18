@@ -1,0 +1,31 @@
+{
+  "name": "Aladdin",
+  "subtitle": "Barreling Through",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 0,
+  "keywords": [
+    "Boost",
+    "Reckless"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Whisper"
+  ],
+  "rules_text": "Boost 1 (Once during your turn, you may pay 1 to put the top card of your deck facedown under this character.) Reckless (This character can't quest and must challenge each turn if able.) ONLY THE BOLD While there's a card under this character, your characters with Reckless gain \" — Gain 1 lore.\"",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "123"
+  },
+  "rarity": "rare",
+  "id": "123_WHI",
+  "internal_name": "aladdin_barreling through"
+}

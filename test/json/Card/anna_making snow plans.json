@@ -1,0 +1,30 @@
+{
+  "name": "Anna",
+  "subtitle": "Making Snow Plans",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Queen"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "Come on—there's tons to do! Skating and snow forts and sledding and hot chocolate!",
+  "set_id": {
+    "set": "WHI",
+    "number": "139"
+  },
+  "rarity": "common",
+  "id": "139_WHI",
+  "internal_name": "anna_making snow plans"
+}

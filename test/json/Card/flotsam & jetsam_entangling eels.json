@@ -1,0 +1,29 @@
+{
+  "name": "Flotsam & Jetsam",
+  "subtitle": "Entangling Eels",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally"
+  ],
+  "rules_text": "Shift: Discard 2 cards (You may discard 2 cards to play this on top of one of your characters named Flotsam or Jetsam.) (This character counts as being named both Flotsam and Jetsam.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "44"
+  },
+  "rarity": "uncommon",
+  "id": "44_URS",
+  "internal_name": "flotsam & jetsam_entangling eels"
+}

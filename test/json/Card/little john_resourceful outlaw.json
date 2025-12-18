@@ -1,0 +1,29 @@
+{
+  "name": "Little John",
+  "subtitle": "Resourceful Outlaw",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Little John.) OKAY, BIG SHOT While this character is exerted, your characters with Bodyguard gain Resist +1 and get +1. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "INK",
+    "number": "178"
+  },
+  "rarity": "super",
+  "id": "178_INK",
+  "internal_name": "little john_resourceful outlaw"
+}

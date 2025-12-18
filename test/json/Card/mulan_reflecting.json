@@ -1,0 +1,30 @@
+{
+  "name": "Mulan",
+  "subtitle": "Reflecting",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Shift 2 (You may pay 2 to play this on top of one of your characters named Mulan.) HONOR TO THE ANCESTORS Whenever this character quests, you may reveal the top card of your deck. If it's a song card, you may play it for free. Otherwise, put it on the top of your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "16"
+  },
+  "rarity": "rare",
+  "id": "16_ROF",
+  "internal_name": "mulan_reflecting"
+}

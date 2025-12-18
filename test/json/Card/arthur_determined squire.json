@@ -1,0 +1,28 @@
+{
+  "name": "Arthur",
+  "subtitle": "Determined Squire",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire",
+    "steel"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "NO MORE BOOKS Skip your turn's Draw step.",
+  "flavor_text": "Do you want to be all muscle and no brain? —Merlin",
+  "set_id": {
+    "set": "JAF",
+    "number": "168"
+  },
+  "rarity": "uncommon",
+  "id": "168_JAF",
+  "internal_name": "arthur_determined squire"
+}

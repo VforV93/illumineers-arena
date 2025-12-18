@@ -1,0 +1,27 @@
+{
+  "name": "Pain",
+  "subtitle": "Impudent Imp",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Um, wasn't there something the boss wanted us to take care of? Was it testing these arrows?",
+  "set_id": {
+    "set": "ARI",
+    "number": "61"
+  },
+  "rarity": "common",
+  "id": "61_ARI",
+  "internal_name": "pain_impudent imp"
+}

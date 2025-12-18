@@ -1,0 +1,27 @@
+{
+  "name": "The Firebird",
+  "subtitle": "Force of Destruction",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 6,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain"
+  ],
+  "rules_text": "",
+  "flavor_text": "It rages through the forest, Wings spread wide with flame Spring sings its ancient chorus And green renews its claim",
+  "set_id": {
+    "set": "INK",
+    "number": "56"
+  },
+  "rarity": "common",
+  "id": "56_INK",
+  "internal_name": "the firebird_force of destruction"
+}

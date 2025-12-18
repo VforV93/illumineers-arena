@@ -1,0 +1,29 @@
+{
+  "name": "Cheshire Cat",
+  "subtitle": "From the Shadows",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 5,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Evasive"
+  ],
+  "subtypes": [
+    "Floodborn"
+  ],
+  "rules_text": "Shift 5 (You may pay 5 to play this on top of one of your characters named Cheshire Cat.) Evasive (Only characters with Evasive can challenge this character.) WICKED SMILE — Banish chosen damaged character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "75"
+  },
+  "rarity": "super",
+  "id": "75_ROF",
+  "internal_name": "cheshire cat_from the shadows"
+}

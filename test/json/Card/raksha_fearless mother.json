@@ -1,0 +1,27 @@
+{
+  "name": "Raksha",
+  "subtitle": "Fearless Mother",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "ON PATROL Once during your turn, you may pay 1 less to move this character to a location.",
+  "flavor_text": "Her name means protection, and she'll do anything to defend the cubs under her care.",
+  "set_id": {
+    "set": "WHI",
+    "number": "107"
+  },
+  "rarity": "common",
+  "id": "107_WHI",
+  "internal_name": "raksha_fearless mother"
+}

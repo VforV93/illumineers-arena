@@ -1,0 +1,27 @@
+{
+  "name": "Pluto",
+  "subtitle": "Rescue Dog",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "TO THE RESCUE When you play this character, you may remove up to 3 damage from one of your characters.",
+  "flavor_text": "When you need help, his is the first face you want to see.",
+  "set_id": {
+    "set": "URS",
+    "number": "20"
+  },
+  "rarity": "common",
+  "id": "20_URS",
+  "internal_name": "pluto_rescue dog"
+}

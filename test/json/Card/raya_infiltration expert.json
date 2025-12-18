@@ -1,0 +1,28 @@
+{
+  "name": "Raya",
+  "subtitle": "Infiltration Expert",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "UNCONVENTIONAL TACTICS Whenever this character quests, you may pay 2 to ready another chosen character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "100"
+  },
+  "rarity": "legendary",
+  "id": "100_JAF",
+  "internal_name": "raya_infiltration expert"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Mother Gothel",
+  "subtitle": "Underhanded Schemer",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "SOMEBODY'S GOT TO USE IT If a character was banished this turn, this character gets +2.",
+  "flavor_text": "The world is a cruel place, and sometimes you've got to be a little cruel to get by.",
+  "set_id": {
+    "set": "WHI",
+    "number": "110"
+  },
+  "rarity": "common",
+  "id": "110_WHI",
+  "internal_name": "mother gothel_underhanded schemer"
+}

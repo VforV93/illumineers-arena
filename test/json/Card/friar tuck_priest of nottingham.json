@@ -1,0 +1,27 @@
+{
+  "name": "Friar Tuck",
+  "subtitle": "Priest of Nottingham",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "YOU THIEVING SCOUNDREL When you play this character, the player or players with the most cards in their hand chooses and discards a card.",
+  "flavor_text": "Get outta my church! Out! Out! Out!",
+  "set_id": {
+    "set": "INK",
+    "number": "73"
+  },
+  "rarity": "uncommon",
+  "id": "73_INK",
+  "internal_name": "friar tuck_priest of nottingham"
+}

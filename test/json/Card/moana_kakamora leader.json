@@ -1,0 +1,32 @@
+{
+  "name": "Moana",
+  "subtitle": "Kakamora Leader",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 6,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Princess",
+    "Pirate",
+    "Captain"
+  ],
+  "rules_text": "Shift 5 (You may pay 5 to play this on top of one of your characters named Moana.) GATHERING FORCES When you play this character, you may move any number of your characters to the same location for free. Gain 1 lore for each character you moved.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "121"
+  },
+  "rarity": "rare",
+  "id": "121_AZS",
+  "internal_name": "moana_kakamora leader"
+}

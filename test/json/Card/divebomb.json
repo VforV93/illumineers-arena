@@ -1,0 +1,21 @@
+{
+  "name": "Divebomb",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Banish one of your characters with Reckless to banish chosen character with less than that character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "INK",
+    "number": "128"
+  },
+  "rarity": "uncommon",
+  "id": "128_INK",
+  "internal_name": "divebomb"
+}

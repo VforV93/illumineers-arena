@@ -1,0 +1,27 @@
+{
+  "name": "Daisy Duck",
+  "subtitle": "Sapphire Champion",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 5,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "STAND FAST Your other Sapphire characters gain Resist +1. (Damage dealt to them is reduced by 1.) LOOK AHEAD Whenever one of your other Sapphire characters quests, you may look at the top card of your deck. Put it on either the top or the bottom of your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "158"
+  },
+  "rarity": "rare",
+  "id": "158_WHI",
+  "internal_name": "daisy duck_sapphire champion"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Shere Khan",
+  "subtitle": "Infamous Tiger",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 4,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "WHAT A PITY When you play this character, discard your hand.",
+  "flavor_text": "He'd be the first to tell you he's as magnificent as he is deadly.",
+  "set_id": {
+    "set": "ARI",
+    "number": "92"
+  },
+  "rarity": "rare",
+  "id": "92_ARI",
+  "internal_name": "shere khan_infamous tiger"
+}

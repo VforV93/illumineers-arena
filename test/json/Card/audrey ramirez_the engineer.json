@@ -1,0 +1,29 @@
+{
+  "name": "Audrey Ramirez",
+  "subtitle": "The Engineer",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.) SPARE PARTS Whenever this character quests, ready one of your items.",
+  "flavor_text": "How'd you break this thing, anyway?",
+  "set_id": {
+    "set": "INK",
+    "number": "137"
+  },
+  "rarity": "rare",
+  "id": "137_INK",
+  "internal_name": "audrey ramirez_the engineer"
+}

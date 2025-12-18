@@ -1,0 +1,28 @@
+{
+  "name": "Antonio Madrigal",
+  "subtitle": "Animal Expert",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "",
+  "flavor_text": "Once upon a time, there was a casita in the mountains with a very special family....",
+  "set_id": {
+    "set": "URS",
+    "number": "35"
+  },
+  "rarity": "uncommon",
+  "id": "35_URS",
+  "internal_name": "antonio madrigal_animal expert"
+}

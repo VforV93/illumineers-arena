@@ -1,0 +1,21 @@
+{
+  "name": "Training Dummy",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "HANDLE WITH CARE , 2 — Chosen character gains Bodyguard until the start of your next turn. (An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "201"
+  },
+  "rarity": "uncommon",
+  "id": "201_AZS",
+  "internal_name": "training dummy"
+}

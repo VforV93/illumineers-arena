@@ -1,0 +1,27 @@
+{
+  "name": "Chip the Teacup",
+  "subtitle": "Gentle Soul",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Wanna see me do a trick?",
+  "set_id": {
+    "set": "ROF",
+    "number": "37"
+  },
+  "rarity": "common",
+  "id": "37_ROF",
+  "internal_name": "chip the teacup_gentle soul"
+}

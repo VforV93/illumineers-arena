@@ -1,0 +1,28 @@
+{
+  "name": "Elisa Maza",
+  "subtitle": "Intrepid Investigator",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "SPECIAL DETAIL While you have 2 or more other characters in play with 5 or more, this character gets +2.",
+  "flavor_text": "Now, you can let me look the place over, or I can come back with a warrant and a lot more cops. Your call.",
+  "set_id": {
+    "set": "WHI",
+    "number": "122"
+  },
+  "rarity": "rare",
+  "id": "122_WHI",
+  "internal_name": "elisa maza_intrepid investigator"
+}

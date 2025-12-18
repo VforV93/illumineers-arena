@@ -1,0 +1,27 @@
+{
+  "name": "Pluto",
+  "subtitle": "Friendly Pooch",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 0,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "GOOD DOG — You pay 1 less for the next character you play this turn.",
+  "flavor_text": "He just can't wait for new friends to arrive!",
+  "set_id": {
+    "set": "INK",
+    "number": "18"
+  },
+  "rarity": "uncommon",
+  "id": "18_INK",
+  "internal_name": "pluto_friendly pooch"
+}

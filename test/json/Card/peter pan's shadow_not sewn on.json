@@ -1,0 +1,30 @@
+{
+  "name": "Peter Pan's Shadow",
+  "subtitle": "Not Sewn On",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Evasive",
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) Rush (This character can challenge the turn they're played.) TIPTOE Your other characters with Rush gain Evasive.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "55"
+  },
+  "rarity": "super",
+  "id": "55_ROF",
+  "internal_name": "peter pan's shadow_not sewn on"
+}

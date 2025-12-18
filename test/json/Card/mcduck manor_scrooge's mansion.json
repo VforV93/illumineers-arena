@@ -1,0 +1,24 @@
+{
+  "name": "McDuck Manor",
+  "subtitle": "Scrooge's Mansion",
+  "type": "location",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "willpower": 9,
+  "quest_value": 2,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "",
+  "flavor_text": "It's only the coolest home in Lorcana! —Webby Vanderquack",
+  "set_id": {
+    "set": "INK",
+    "number": "169"
+  },
+  "rarity": "common",
+  "id": "169_INK",
+  "internal_name": "mcduck manor_scrooge's mansion"
+}

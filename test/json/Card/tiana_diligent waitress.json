@@ -1,0 +1,28 @@
+{
+  "name": "Tiana",
+  "subtitle": "Diligent Waitress",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "",
+  "flavor_text": "<My> place is going be special, with great food to fill people's bellies and hot jazz to feed their souls!",
+  "set_id": {
+    "set": "ROF",
+    "number": "197"
+  },
+  "rarity": "common",
+  "id": "197_ROF",
+  "internal_name": "tiana_diligent waitress"
+}

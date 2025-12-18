@@ -1,0 +1,21 @@
+{
+  "name": "Make the Potion",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Choose one: • Banish chosen item. • Deal 2 damage to chosen damaged character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "94"
+  },
+  "rarity": "common",
+  "id": "94_URS",
+  "internal_name": "make the potion"
+}

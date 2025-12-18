@@ -1,0 +1,21 @@
+{
+  "name": "Baymax's Charging Station",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "ENERGY CONVERTER Whenever you play a Floodborn character, if you used Shift to play them, you may draw a card.",
+  "flavor_text": "Battery at 100%. Ready for action! —Hiro",
+  "set_id": {
+    "set": "ARI",
+    "number": "180"
+  },
+  "rarity": "common",
+  "id": "180_ARI",
+  "internal_name": "baymax's charging station"
+}

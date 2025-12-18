@@ -1,0 +1,28 @@
+{
+  "name": "Judy Hopps",
+  "subtitle": "On the Case",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "HIDDEN CLUES When you play this character, if you have another Detective character in play, you may put chosen item into its player's inkwell facedown and exerted.",
+  "flavor_text": "More torn lorebook pages! Who could have done this?",
+  "set_id": {
+    "set": "WHI",
+    "number": "137"
+  },
+  "rarity": "uncommon",
+  "id": "137_WHI",
+  "internal_name": "judy hopps_on the case"
+}

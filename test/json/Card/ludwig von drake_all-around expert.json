@@ -1,0 +1,28 @@
+{
+  "name": "Ludwig Von Drake",
+  "subtitle": "All-Around Expert",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber",
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "SUPERIOR MIND When you play this character, chosen opponent reveals their hand and discards a non-character card of your choice. LASTING LEGACY When this character is banished, you may put this card into your inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "7"
+  },
+  "rarity": "rare",
+  "id": "7_JAF",
+  "internal_name": "ludwig von drake_all-around expert"
+}

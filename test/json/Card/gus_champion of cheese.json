@@ -1,0 +1,27 @@
+{
+  "name": "Gus",
+  "subtitle": "Champion of Cheese",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "You can always rely on him when it comes to cheese.",
+  "set_id": {
+    "set": "URS",
+    "number": "73"
+  },
+  "rarity": "common",
+  "id": "73_URS",
+  "internal_name": "gus_champion of cheese"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Nick Wilde",
+  "subtitle": "Wily Fox",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "IT'S CALLED A HUSTLE When you play this character, you may return an item card named Pawpsicle from your discard to your hand.",
+  "flavor_text": "It's criminal how good these things taste!",
+  "set_id": {
+    "set": "ROF",
+    "number": "154"
+  },
+  "rarity": "uncommon",
+  "id": "154_ROF",
+  "internal_name": "nick wilde_wily fox"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Cinderella",
+  "subtitle": "The Right One",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "IF THE SLIPPER FITS When you play this character, you may put an item card named The Glass Slipper from your discard on the bottom of your deck to gain 3 lore.",
+  "flavor_text": "But, you see, I have the other slipper.",
+  "set_id": {
+    "set": "ARI",
+    "number": "15"
+  },
+  "rarity": "rare",
+  "id": "15_ARI",
+  "internal_name": "cinderella_the right one"
+}

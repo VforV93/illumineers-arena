@@ -1,0 +1,28 @@
+{
+  "name": "Arthur",
+  "subtitle": "Wizard's Apprentice",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Sorcerer"
+  ],
+  "rules_text": "STUDENT Whenever this character quests, you may return another chosen character of yours to your hand to gain 2 lore.",
+  "flavor_text": "Hmm.. what spell should I try next?",
+  "set_id": {
+    "set": "ROF",
+    "number": "35"
+  },
+  "rarity": "super",
+  "id": "35_ROF",
+  "internal_name": "arthur_wizard's apprentice"
+}

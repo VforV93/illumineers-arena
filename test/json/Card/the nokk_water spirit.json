@@ -1,0 +1,28 @@
+{
+  "name": "The Nokk",
+  "subtitle": "Water Spirit",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "As elusive as water.",
+  "set_id": {
+    "set": "ROF",
+    "number": "160"
+  },
+  "rarity": "common",
+  "id": "160_ROF",
+  "internal_name": "the nokk_water spirit"
+}

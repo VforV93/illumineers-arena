@@ -1,0 +1,27 @@
+{
+  "name": "Christopher Robin",
+  "subtitle": "Adventurer",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "WE'LL ALWAYS BE TOGETHER Whenever you ready this character, if you have 2 or more other characters in play, gain 2 lore.",
+  "flavor_text": "Look, Pooh! Have you ever seen anything so grand? —Christopher Robin",
+  "set_id": {
+    "set": "ROF",
+    "number": "2"
+  },
+  "rarity": "rare",
+  "id": "2_ROF",
+  "internal_name": "christopher robin_adventurer"
+}

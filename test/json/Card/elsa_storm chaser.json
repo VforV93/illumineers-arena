@@ -1,0 +1,29 @@
+{
+  "name": "Elsa",
+  "subtitle": "Storm Chaser",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "TEMPEST — Chosen character gains Challenger +2 and Rush this turn. (They get +2 while challenging. They can challenge the turn they're played.)",
+  "flavor_text": "After Elsa dispersed Ursula's storm, Anna was nowhere to be found.",
+  "set_id": {
+    "set": "URS",
+    "number": "42"
+  },
+  "rarity": "rare",
+  "id": "42_URS",
+  "internal_name": "elsa_storm chaser"
+}

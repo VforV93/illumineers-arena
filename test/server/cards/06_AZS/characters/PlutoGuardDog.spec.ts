@@ -30,7 +30,7 @@ describe('Pluto Guard Dog', function() {
                 expect(context.plutoGuardDog.getStrength()).toBe(5);
 
                 // Player1 uses Fire the Cannons! to deal damage to Pluto
-                context.player1.clickCard(context['fireTheCannons!']);
+                context.player1.clickCard(context.fireTheCannons);
                 expect(context.player1).toHaveEnabledPromptButtons([
                     'Play Fire the Cannons!',
                     'Cancel'

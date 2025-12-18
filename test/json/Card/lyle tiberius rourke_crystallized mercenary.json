@@ -1,0 +1,27 @@
+{
+  "name": "Lyle Tiberius Rourke",
+  "subtitle": "Crystallized Mercenary",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 6,
+  "willpower": 4,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "EXPLOSIVE Once during your turn, whenever a card is put into your inkwell, deal 2 damage to each character in play.",
+  "flavor_text": "He got what he wanted—just not the way he planned.",
+  "set_id": {
+    "set": "ARI",
+    "number": "140"
+  },
+  "rarity": "rare",
+  "id": "140_ARI",
+  "internal_name": "lyle tiberius rourke_crystallized mercenary"
+}

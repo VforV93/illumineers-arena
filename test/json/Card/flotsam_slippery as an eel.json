@@ -1,0 +1,29 @@
+{
+  "name": "Flotsam",
+  "subtitle": "Slippery as an Eel",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "You're in our world now.",
+  "set_id": {
+    "set": "WHI",
+    "number": "71"
+  },
+  "rarity": "common",
+  "id": "71_WHI",
+  "internal_name": "flotsam_slippery as an eel"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "The Troubadour",
+  "subtitle": "Musical Narrator",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Resist",
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Resist +1 (Damage dealt to this character is reduced by 1.) Singer 4 (This character counts as cost 4 to sing songs.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "11"
+  },
+  "rarity": "uncommon",
+  "id": "11_ARI",
+  "internal_name": "the troubadour_musical narrator"
+}

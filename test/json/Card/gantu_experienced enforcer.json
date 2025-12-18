@@ -1,0 +1,28 @@
+{
+  "name": "Gantu",
+  "subtitle": "Experienced Enforcer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Alien",
+    "Captain"
+  ],
+  "rules_text": "CLOSE ALL CHANNELS When you play this character, characters can't exert to sing songs until the start of your next turn. DON'T GET ANY IDEAS Each player pays 2 more to play actions or items. (This doesn't apply to singing songs.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "199"
+  },
+  "rarity": "super",
+  "id": "199_ARI",
+  "internal_name": "gantu_experienced enforcer"
+}

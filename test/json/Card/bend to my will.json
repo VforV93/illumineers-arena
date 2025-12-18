@@ -1,0 +1,21 @@
+{
+  "name": "Bend to My Will",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 7,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Each opponent discards all cards in their hand.",
+  "flavor_text": "At last! This is where your luck runs out!",
+  "set_id": {
+    "set": "AZS",
+    "number": "93"
+  },
+  "rarity": "super",
+  "id": "93_AZS",
+  "internal_name": "bend to my will"
+}

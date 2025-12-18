@@ -19,7 +19,7 @@ describe('Emerald Chromicon', function() {
                 it('should trigger when opponent banishes your character during their turn', function () {
                     const { context } = contextRef;
 
-                    const fireTheCannons = context['fireTheCannons!'];
+                    const fireTheCannons = context.fireTheCannons;
                     // Pass to player2's turn
                     context.player1.passAction();
 
@@ -44,7 +44,7 @@ describe('Emerald Chromicon', function() {
                 it('should be optional and allow passing', function () {
                     const { context } = contextRef;
 
-                    const fireTheCannons = context['fireTheCannons!'];
+                    const fireTheCannons = context.fireTheCannons;
                     context.player1.passAction();
 
                     // Player2 uses Fire the Cannons! to banish player1's character
@@ -82,7 +82,7 @@ describe('Emerald Chromicon', function() {
                     const { context } = contextRef;
 
                     // Player1 banishes their own character using Fire the Cannons!
-                    context.player1.clickCard(context['fireTheCannons!']);
+                    context.player1.clickCard(context.fireTheCannons);
                     context.player1.clickPrompt('Play Fire the Cannons!');
                     expect(context.player1).toBeAbleToSelectAllOf([context.basilPracticedDetective]);
                     context.player1.clickCard(context.basilPracticedDetective);

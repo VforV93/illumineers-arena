@@ -1,0 +1,23 @@
+{
+  "name": "Four Dozen Eggs",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 4 or more can to sing this song for free.) Your characters gain Resist +2 until the start of your next turn. (Damage dealt to them is reduced by 2.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "163"
+  },
+  "rarity": "uncommon",
+  "id": "163_ROF",
+  "internal_name": "four dozen eggs"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Cinderella",
+  "subtitle": "Dream Come True",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "WHATEVER YOU WISH FOR At the end of your turn, if you played a Princess character this turn, you may put a card from your hand into your inkwell facedown to draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "155"
+  },
+  "rarity": "legendary",
+  "id": "155_WHI",
+  "internal_name": "cinderella_dream come true"
+}

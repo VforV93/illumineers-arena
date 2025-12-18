@@ -1,0 +1,29 @@
+{
+  "name": "Wildcat",
+  "subtitle": "Mechanic",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) DISASSEMBLE — Banish chosen item.",
+  "flavor_text": "I can take <anything> apart in under five minutes!",
+  "set_id": {
+    "set": "INK",
+    "number": "92"
+  },
+  "rarity": "uncommon",
+  "id": "92_INK",
+  "internal_name": "wildcat_mechanic"
+}

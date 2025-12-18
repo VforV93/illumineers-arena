@@ -1,0 +1,27 @@
+{
+  "name": "Darling Dear",
+  "subtitle": "Beloved Wife",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "HOW SWEET When you play this character, chosen character gets +2 this turn.",
+  "flavor_text": "I don't imagine anything could ever take her place in our hearts.",
+  "set_id": {
+    "set": "JAF",
+    "number": "16"
+  },
+  "rarity": "common",
+  "id": "16_JAF",
+  "internal_name": "darling dear_beloved wife"
+}

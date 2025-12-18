@@ -1,0 +1,23 @@
+{
+  "name": "Has Set My Heaaaaaaart . . .",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 2 or more can to play this song for free.) Banish chosen item.",
+  "flavor_text": "He's not real smart And yet, he's touched my little cowhide heart",
+  "set_id": {
+    "set": "INK",
+    "number": "94"
+  },
+  "rarity": "uncommon",
+  "id": "94_INK",
+  "internal_name": "has set my heaaaaaaart . . ."
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Snow White",
+  "subtitle": "Lost in the Forest",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "I WON'T HURT YOU When you play this character, you may remove up to 2 damage from chosen character.",
+  "flavor_text": "Why, you're all alone, just like me.",
+  "set_id": {
+    "set": "ROF",
+    "number": "23"
+  },
+  "rarity": "common",
+  "id": "23_ROF",
+  "internal_name": "snow white_lost in the forest"
+}

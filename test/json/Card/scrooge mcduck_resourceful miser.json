@@ -1,0 +1,27 @@
+{
+  "name": "Scrooge McDuck",
+  "subtitle": "Resourceful Miser",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "PUT IT TO GOOD USE You may exert 4 items of yours to play this character for free. FORTUNE HUNTER When you play this character, look at the top 4 cards of your deck. You may reveal an item card and put it into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "154"
+  },
+  "rarity": "legendary",
+  "id": "154_ARI",
+  "internal_name": "scrooge mcduck_resourceful miser"
+}

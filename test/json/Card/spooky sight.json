@@ -1,0 +1,21 @@
+{
+  "name": "Spooky Sight",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Put all characters with cost 3 or less into their players' inkwells facedown and exerted.",
+  "flavor_text": "We've got to get out of here! —Mickey Mouse",
+  "set_id": {
+    "set": "WHI",
+    "number": "165"
+  },
+  "rarity": "rare",
+  "id": "165_WHI",
+  "internal_name": "spooky sight"
+}

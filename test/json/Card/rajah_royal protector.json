@@ -1,0 +1,27 @@
+{
+  "name": "Rajah",
+  "subtitle": "Royal Protector",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "STEADY GAZE While you have no cards in your hand, characters with cost 4 or less can't challenge this character.",
+  "flavor_text": "As regal as his namesake and just as powerful.",
+  "set_id": {
+    "set": "URS",
+    "number": "192"
+  },
+  "rarity": "rare",
+  "id": "192_URS",
+  "internal_name": "rajah_royal protector"
+}

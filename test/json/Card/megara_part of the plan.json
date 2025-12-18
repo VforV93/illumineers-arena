@@ -1,0 +1,27 @@
+{
+  "name": "Megara",
+  "subtitle": "Part of the Plan",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "CONTENTIOUS ALLIANCE While you have a character named Hades in play, this character gains Challenger +2. (They get +2 while challenging.)",
+  "flavor_text": "The sooner we get this done, the sooner I'm free . . . of you.",
+  "set_id": {
+    "set": "JAF",
+    "number": "54"
+  },
+  "rarity": "common",
+  "id": "54_JAF",
+  "internal_name": "megara_part of the plan"
+}

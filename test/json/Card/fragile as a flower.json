@@ -1,0 +1,23 @@
+{
+  "name": "Fragile as a Flower",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can to sing this song for free.) Draw a card. Exert chosen character with cost 2 or less. They can't ready at the start of their next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "65"
+  },
+  "rarity": "common",
+  "id": "65_WHI",
+  "internal_name": "fragile as a flower"
+}

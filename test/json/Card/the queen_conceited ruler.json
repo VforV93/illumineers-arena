@@ -1,0 +1,31 @@
+{
+  "name": "The Queen",
+  "subtitle": "Conceited Ruler",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.) ROYAL SUMMONS At the start of your turn, you may choose and discard a Princess or Queen character card to return a character card from your discard to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "FAB",
+    "number": "1"
+  },
+  "rarity": "rare",
+  "id": "1_FAB",
+  "internal_name": "the queen_conceited ruler"
+}

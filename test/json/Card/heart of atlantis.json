@@ -1,0 +1,21 @@
+{
+  "name": "Heart of Atlantis",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "LIFE GIVER — You pay 2 less for the next character you play this turn.",
+  "flavor_text": "It's what's keeping you—all of Atlantis—alive! —Milo Thatch",
+  "set_id": {
+    "set": "INK",
+    "number": "30"
+  },
+  "rarity": "rare",
+  "id": "30_INK",
+  "internal_name": "heart of atlantis"
+}

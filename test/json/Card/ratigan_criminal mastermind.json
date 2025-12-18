@@ -1,0 +1,29 @@
+{
+  "name": "Ratigan",
+  "subtitle": "Criminal Mastermind",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 1,
+  "quest_value": 2,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Villain"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "I've outdone myself this time! Soon I will have everything I deserve. Riches... power... an entire kingdom at my feet!",
+  "set_id": {
+    "set": "ROF",
+    "number": "91"
+  },
+  "rarity": "common",
+  "id": "91_ROF",
+  "internal_name": "ratigan_criminal mastermind"
+}

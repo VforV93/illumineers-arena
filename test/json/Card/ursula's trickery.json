@@ -1,0 +1,21 @@
+{
+  "name": "Ursula's Trickery",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Each opponent may choose and discard a card. For each opponent who doesn't, you draw a card.",
+  "flavor_text": "How dare you double-cross me! Ursula shouted, lunging at the other glimmer.",
+  "set_id": {
+    "set": "URS",
+    "number": "96"
+  },
+  "rarity": "uncommon",
+  "id": "96_URS",
+  "internal_name": "ursula's trickery"
+}

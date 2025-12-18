@@ -1,0 +1,21 @@
+{
+  "name": "Pouncing Practice",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen character gets -2 this turn. Chosen character of yours gains Evasive this turn. (They can challenge characters with Evasive.)",
+  "flavor_text": "Check out this cool trick my dad taught me! —Simba",
+  "set_id": {
+    "set": "JAF",
+    "number": "176"
+  },
+  "rarity": "uncommon",
+  "id": "176_JAF",
+  "internal_name": "pouncing practice"
+}

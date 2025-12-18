@@ -1,0 +1,30 @@
+{
+  "name": "The Queen",
+  "subtitle": "Commanding Presence",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain",
+    "Queen"
+  ],
+  "rules_text": "Shift 2 (You may pay 2 to play this on top of one of your characters named The Queen.) WHO IS THE FAIREST? Whenever this character quests, chosen opposing character gets -4 this turn and chosen character gets +4 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "26"
+  },
+  "rarity": "super",
+  "id": "26_ROF",
+  "internal_name": "the queen_commanding presence"
+}

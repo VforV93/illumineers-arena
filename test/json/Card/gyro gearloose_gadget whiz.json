@@ -1,0 +1,28 @@
+{
+  "name": "Gyro Gearloose",
+  "subtitle": "Gadget Whiz",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Inventor"
+  ],
+  "rules_text": "NOW TRY TO KEEP UP — Put an item card from your discard on the top of your deck.",
+  "flavor_text": "Maybe the bulb tech will be less evil this time...",
+  "set_id": {
+    "set": "INK",
+    "number": "144"
+  },
+  "rarity": "rare",
+  "id": "144_INK",
+  "internal_name": "gyro gearloose_gadget whiz"
+}

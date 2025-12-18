@@ -1,0 +1,30 @@
+{
+  "name": "Gaston",
+  "subtitle": "Frightful Bully",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Boost"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Whisper"
+  ],
+  "rules_text": "Boost 2 (Once during your turn, you may pay 2 to put the top card of your deck facedown under this character.) TOP THAT! Whenever this character quests, if there's a card under him, chosen opposing character can't challenge and must quest if able during their next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "2"
+  },
+  "rarity": "uncommon",
+  "id": "2_WHI",
+  "internal_name": "gaston_frightful bully"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Yzma",
+  "subtitle": "Exasperated Schemer",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "HOW SHALL I DO IT? When you play this character, you may draw a card, then choose and discard a card.",
+  "flavor_text": "One of these must be the right lever, but I'll be a llama's aunt if I can figure out which one...",
+  "set_id": {
+    "set": "ARI",
+    "number": "101"
+  },
+  "rarity": "common",
+  "id": "101_ARI",
+  "internal_name": "yzma_exasperated schemer"
+}

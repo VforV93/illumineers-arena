@@ -1,0 +1,29 @@
+{
+  "name": "Magic Carpet",
+  "subtitle": "Flying Rug",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) FIND THE WAY — Move a character of yours to a location for free.",
+  "flavor_text": "Carpet and I can swoop in, grab the lore, and be back before anyone knows it!%—Aladdin",
+  "set_id": {
+    "set": "INK",
+    "number": "47"
+  },
+  "rarity": "common",
+  "id": "47_INK",
+  "internal_name": "magic carpet_flying rug"
+}

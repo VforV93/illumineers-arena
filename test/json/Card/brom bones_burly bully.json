@@ -1,0 +1,26 @@
+{
+  "name": "Brom Bones",
+  "subtitle": "Burly Bully",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "ROUGH AND TUMBLE Whenever this character challenges a character with 2 or less, each opponent loses 1 lore.",
+  "flavor_text": "Hold on, schoolmaster! That's a mighty big book. Let me take that for you!",
+  "set_id": {
+    "set": "WHI",
+    "number": "127"
+  },
+  "rarity": "common",
+  "id": "127_WHI",
+  "internal_name": "brom bones_burly bully"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Madam Mim",
+  "subtitle": "Snake",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "JUST YOU WAIT When you play this character, banish her or return another chosen character of yours to your hand.",
+  "flavor_text": "I've got you rattled now!",
+  "set_id": {
+    "set": "ROF",
+    "number": "49"
+  },
+  "rarity": "uncommon",
+  "id": "49_ROF",
+  "internal_name": "madam mim_snake"
+}

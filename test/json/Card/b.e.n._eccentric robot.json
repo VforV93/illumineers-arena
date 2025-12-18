@@ -1,0 +1,31 @@
+{
+  "name": "B.E.N.",
+  "subtitle": "Eccentric Robot",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Robot",
+    "Pirate"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "137"
+  },
+  "rarity": "common",
+  "id": "137_AZS",
+  "internal_name": "b.e.n._eccentric robot"
+}

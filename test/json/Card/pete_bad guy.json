@@ -1,0 +1,29 @@
+{
+  "name": "Pete",
+  "subtitle": "Bad Guy",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.) TAKE THAT! Whenever you play an action, this character gets +2 this turn. WHO'S NEXT? While this character has 7 or more, he gets +2.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "88"
+  },
+  "rarity": "rare",
+  "id": "88_ROF",
+  "internal_name": "pete_bad guy"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Triton",
+  "subtitle": "Young Prince",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Prince"
+  ],
+  "rules_text": "SUPERIOR SWIMMER During your turn, this character gains Evasive. (They can challenge characters with Evasive.) KEEPER OF ATLANTICA Whenever one of your locations is banished, you may put that card into your inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "160"
+  },
+  "rarity": "uncommon",
+  "id": "160_URS",
+  "internal_name": "triton_young prince"
+}

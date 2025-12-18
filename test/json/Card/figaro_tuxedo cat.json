@@ -1,0 +1,27 @@
+{
+  "name": "Figaro",
+  "subtitle": "Tuxedo Cat",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "PLAYFULNESS Opposing items enter play exerted.",
+  "flavor_text": "Say hello to Figaro. Up to mischief already! —Geppetto",
+  "set_id": {
+    "set": "JAF",
+    "number": "133"
+  },
+  "rarity": "uncommon",
+  "id": "133_JAF",
+  "internal_name": "figaro_tuxedo cat"
+}

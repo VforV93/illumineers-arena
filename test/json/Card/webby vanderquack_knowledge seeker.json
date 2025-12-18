@@ -1,0 +1,27 @@
+{
+  "name": "Webby Vanderquack",
+  "subtitle": "Knowledge Seeker",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "I'VE READ ABOUT THIS While you have a character or location in play with a card under them, this character gets +1.",
+  "flavor_text": "If I'm correct, and I know I am, these are the plants from chapter 6 of Hana's Herborium.",
+  "set_id": {
+    "set": "WHI",
+    "number": "9"
+  },
+  "rarity": "uncommon",
+  "id": "9_WHI",
+  "internal_name": "webby vanderquack_knowledge seeker"
+}

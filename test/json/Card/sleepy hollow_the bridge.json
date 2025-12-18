@@ -1,0 +1,24 @@
+{
+  "name": "Sleepy Hollow",
+  "subtitle": "The Bridge",
+  "type": "location",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "willpower": 6,
+  "quest_value": 0,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "HEAD FOR THE BRIDGE! Whenever a character quests while here, you may banish this location to gain 2 lore and give them Evasive until the start of your next turn. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "136"
+  },
+  "rarity": "uncommon",
+  "id": "136_WHI",
+  "internal_name": "sleepy hollow_the bridge"
+}

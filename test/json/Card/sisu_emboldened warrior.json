@@ -1,0 +1,29 @@
+{
+  "name": "Sisu",
+  "subtitle": "Emboldened Warrior",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Deity",
+    "Dragon"
+  ],
+  "rules_text": "SURGE OF POWER This character gets +1 for each card in opponents' hands.",
+  "flavor_text": "Sometimes the only way to fight the unimaginable is with the incredible.",
+  "set_id": {
+    "set": "URS",
+    "number": "124"
+  },
+  "rarity": "rare",
+  "id": "124_URS",
+  "internal_name": "sisu_emboldened warrior"
+}

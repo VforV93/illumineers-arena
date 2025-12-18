@@ -1,0 +1,21 @@
+{
+  "name": "Hidden Inkcaster",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "FRESH INK When you play this item, draw a card. UNEXPECTED TREASURE All cards in your hand count as having.",
+  "flavor_text": "It looks like it's been here forever. —Flounder",
+  "set_id": {
+    "set": "URS",
+    "number": "98"
+  },
+  "rarity": "common",
+  "id": "98_URS",
+  "internal_name": "hidden inkcaster"
+}

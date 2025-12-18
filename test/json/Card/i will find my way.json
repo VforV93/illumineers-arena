@@ -1,0 +1,23 @@
+{
+  "name": "I Will Find My Way",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 1 or more can to play this song for free.) Chosen character of yours gets +2 this turn. They may move to a location for free.",
+  "flavor_text": "I would go most anywhere To feel like I belong",
+  "set_id": {
+    "set": "INK",
+    "number": "95"
+  },
+  "rarity": "common",
+  "id": "95_INK",
+  "internal_name": "i will find my way"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Pepa Madrigal",
+  "subtitle": "Sensitive Sister",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "CLEAR SKIES, CLEAR SKIES Whenever one or more of your characters sings a song, gain 1 lore.",
+  "flavor_text": "Archazia's calming presence helped Pepa dispel her dark mood.",
+  "set_id": {
+    "set": "ARI",
+    "number": "37"
+  },
+  "rarity": "common",
+  "id": "37_ARI",
+  "internal_name": "pepa madrigal_sensitive sister"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Jim Dear",
+  "subtitle": "Beloved Husband",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 0,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "Family is family no matter what.",
+  "set_id": {
+    "set": "JAF",
+    "number": "12"
+  },
+  "rarity": "common",
+  "id": "12_JAF",
+  "internal_name": "jim dear_beloved husband"
+}

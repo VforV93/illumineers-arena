@@ -1,0 +1,30 @@
+{
+  "name": "Winnie the Pooh",
+  "subtitle": "Hunny Pirate",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Pirate"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.) WE'RE PIRATES, YOU SEE Whenever this character quests, you pay 1 less for the next Pirate character you play this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "3"
+  },
+  "rarity": "rare",
+  "id": "3_AZS",
+  "internal_name": "winnie the pooh_hunny pirate"
+}

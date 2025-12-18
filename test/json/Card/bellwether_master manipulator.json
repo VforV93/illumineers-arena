@@ -1,0 +1,27 @@
+{
+  "name": "Bellwether",
+  "subtitle": "Master Manipulator",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "VENDETTA When this character is challenged and banished, put 1 damage counter on each opposing character.",
+  "flavor_text": "I will have sweet revenge!",
+  "set_id": {
+    "set": "WHI",
+    "number": "82"
+  },
+  "rarity": "uncommon",
+  "id": "82_WHI",
+  "internal_name": "bellwether_master manipulator"
+}

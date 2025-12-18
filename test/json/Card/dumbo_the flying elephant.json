@@ -1,0 +1,29 @@
+{
+  "name": "Dumbo",
+  "subtitle": "The Flying Elephant",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) AERIAL DUO When you play this character, chosen character gains Evasive until the start of your next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "FAB",
+    "number": "46"
+  },
+  "rarity": "uncommon",
+  "id": "46_FAB",
+  "internal_name": "dumbo_the flying elephant"
+}

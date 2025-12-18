@@ -1,0 +1,29 @@
+{
+  "name": "Hercules",
+  "subtitle": "Mighty Leader",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince",
+    "Deity"
+  ],
+  "rules_text": "EVER VIGILANT This character can't be dealt damage unless he's being challenged. EVER VALIANT While this character is exerted, your other Hero characters can't be dealt damage unless they're being challenged.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "118"
+  },
+  "rarity": "legendary",
+  "id": "118_WHI",
+  "internal_name": "hercules_mighty leader"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Miracle Candle",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "ABUELA'S GIFT Banish this item — If you have 3 or more characters in play, gain 2 lore and remove up to 2 damage from chosen location.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "31"
+  },
+  "rarity": "rare",
+  "id": "31_URS",
+  "internal_name": "miracle candle"
+}

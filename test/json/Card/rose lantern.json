@@ -1,0 +1,21 @@
+{
+  "name": "Rose Lantern",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "MYSTICAL PETALS , 2 — Move 1 damage counter from chosen character to chosen opposing character.",
+  "flavor_text": "The transformed rose made short work of the Beast's wound. But even the gentlest magic comes at a cost.",
+  "set_id": {
+    "set": "URS",
+    "number": "65"
+  },
+  "rarity": "common",
+  "id": "65_URS",
+  "internal_name": "rose lantern"
+}

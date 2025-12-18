@@ -1,0 +1,28 @@
+{
+  "name": "Doc",
+  "subtitle": "Leader of the Seven Dwarfs",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Seven_Dwarfs"
+  ],
+  "rules_text": "SHARE AND SHARE ALIKE Whenever this character quests, you pay 1 less for the next character you play this turn.",
+  "flavor_text": "He's in charge of this outfit.",
+  "set_id": {
+    "set": "ROF",
+    "number": "5"
+  },
+  "rarity": "uncommon",
+  "id": "5_ROF",
+  "internal_name": "doc_leader of the seven dwarfs"
+}

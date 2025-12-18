@@ -1,0 +1,28 @@
+{
+  "name": "Li Shang",
+  "subtitle": "Seasoned Strategist",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Captain"
+  ],
+  "rules_text": "",
+  "flavor_text": "The sound of hoofbeats filled the air. Li Shang moved his men into position, ready to turn the tables on their pursuer.",
+  "set_id": {
+    "set": "WHI",
+    "number": "145"
+  },
+  "rarity": "common",
+  "id": "145_WHI",
+  "internal_name": "li shang_seasoned strategist"
+}

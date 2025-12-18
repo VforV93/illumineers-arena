@@ -1,0 +1,28 @@
+{
+  "name": "Hiro Hamada",
+  "subtitle": "Team Leader",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Inventor"
+  ],
+  "rules_text": "I NEED TO UPGRADE ALL OF YOU Your other Inventor characters gain Resist +1. (Damage dealt to them is reduced by 1.) SHAPE THE FUTURE 2 — Look at the top card of your deck. Put it on either the top or the bottom of your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "154"
+  },
+  "rarity": "rare",
+  "id": "154_AZS",
+  "internal_name": "hiro hamada_team leader"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Restoring the Crown",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst",
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Exert all opposing characters. Whenever one of your characters banishes another character in a challenge this turn, gain 2 lore.",
+  "flavor_text": "The Hexwell surged with pure creative energy, fusing the crown's pieces in a final burst of power.",
+  "set_id": {
+    "set": "ARI",
+    "number": "83"
+  },
+  "rarity": "rare",
+  "id": "83_ARI",
+  "internal_name": "restoring the crown"
+}

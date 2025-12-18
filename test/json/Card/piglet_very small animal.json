@@ -1,0 +1,27 @@
+{
+  "name": "Piglet",
+  "subtitle": "Very Small Animal",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "For a very small animal, he has an awfully big heart.",
+  "set_id": {
+    "set": "ROF",
+    "number": "18"
+  },
+  "rarity": "common",
+  "id": "18_ROF",
+  "internal_name": "piglet_very small animal"
+}

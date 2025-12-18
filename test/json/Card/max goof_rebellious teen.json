@@ -1,0 +1,27 @@
+{
+  "name": "Max Goof",
+  "subtitle": "Rebellious Teen",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "PERSONAL SOUNDTRACK When you play this character, you may pay 1 to return a song card with cost 3 or less from your discard to your hand.",
+  "flavor_text": "Fast board, cool tunes—what more could you want?",
+  "set_id": {
+    "set": "FAB",
+    "number": "75"
+  },
+  "rarity": "rare",
+  "id": "75_FAB",
+  "internal_name": "max goof_rebellious teen"
+}

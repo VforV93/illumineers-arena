@@ -1,0 +1,27 @@
+{
+  "name": "Lucky",
+  "subtitle": "Runt of the Litter",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Puppy"
+  ],
+  "rules_text": "FOLLOW MY VOICE Whenever this character quests, look at the top 2 cards of your deck. You may reveal any number of Puppy character cards and put them in your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "160"
+  },
+  "rarity": "rare",
+  "id": "160_ARI",
+  "internal_name": "lucky_runt of the litter"
+}

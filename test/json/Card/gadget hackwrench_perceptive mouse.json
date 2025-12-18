@@ -1,0 +1,28 @@
+{
+  "name": "Gadget Hackwrench",
+  "subtitle": "Perceptive Mouse",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Inventor"
+  ],
+  "rules_text": "",
+  "flavor_text": "All the clues pointed to an island, but I never thought I'd see it on a map. Golly, this is incredible! I mean, the island actually exists, so it's technically credible—but still! This is amazing!",
+  "set_id": {
+    "set": "AZS",
+    "number": "151"
+  },
+  "rarity": "common",
+  "id": "151_AZS",
+  "internal_name": "gadget hackwrench_perceptive mouse"
+}

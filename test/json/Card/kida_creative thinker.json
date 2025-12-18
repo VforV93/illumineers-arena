@@ -1,0 +1,30 @@
+{
+  "name": "Kida",
+  "subtitle": "Creative Thinker",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.) KEY TO THE PUZZLE — Look at the top 2 cards of your deck. Put one into your inkwell facedown and exerted and the other on the top of your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "164"
+  },
+  "rarity": "rare",
+  "id": "164_ARI",
+  "internal_name": "kida_creative thinker"
+}

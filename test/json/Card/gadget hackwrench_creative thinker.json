@@ -1,0 +1,28 @@
+{
+  "name": "Gadget Hackwrench",
+  "subtitle": "Creative Thinker",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Inventor"
+  ],
+  "rules_text": "BRAINSTORM Whenever you play an item, this character gets +1 this turn.",
+  "flavor_text": "Golly, a perfect wingnut! There's about a million uses for that!",
+  "set_id": {
+    "set": "AZS",
+    "number": "139"
+  },
+  "rarity": "common",
+  "id": "139_AZS",
+  "internal_name": "gadget hackwrench_creative thinker"
+}

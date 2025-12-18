@@ -1,0 +1,27 @@
+{
+  "name": "Minnie Mouse",
+  "subtitle": "Amethyst Champion",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "MYSTICAL BALANCE Whenever one of your other Amethyst characters is banished in a challenge, you may draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "35"
+  },
+  "rarity": "rare",
+  "id": "35_WHI",
+  "internal_name": "minnie mouse_amethyst champion"
+}

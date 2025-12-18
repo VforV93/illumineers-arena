@@ -1,0 +1,27 @@
+{
+  "name": "Kakamora",
+  "subtitle": "Band of Pirates",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Pirate"
+  ],
+  "rules_text": "SHOWBOATING While you have another Pirate character in play, this character gains Challenger +3. (While challenging, this character gets +3.)",
+  "flavor_text": "They're... kinda cute. —Moana",
+  "set_id": {
+    "set": "ARI",
+    "number": "192"
+  },
+  "rarity": "common",
+  "id": "192_ARI",
+  "internal_name": "kakamora_band of pirates"
+}

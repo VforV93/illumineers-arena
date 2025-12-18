@@ -1,0 +1,21 @@
+{
+  "name": "Double Trouble",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Deal 1 damage each to up to 2 chosen characters.",
+  "flavor_text": "We've had enough of your shenanigans! Take that! —Merryweather",
+  "set_id": {
+    "set": "ARI",
+    "number": "202"
+  },
+  "rarity": "uncommon",
+  "id": "202_ARI",
+  "internal_name": "double trouble"
+}

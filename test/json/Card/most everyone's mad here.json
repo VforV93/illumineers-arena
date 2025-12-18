@@ -1,0 +1,21 @@
+{
+  "name": "Most Everyone's Mad Here",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 7,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Gain lore equal to the damage on chosen character, then banish them.",
+  "flavor_text": "Well, some go this way, some go that way. But as for me, myself, personally, I prefer the shortcut.",
+  "set_id": {
+    "set": "JAF",
+    "number": "151"
+  },
+  "rarity": "rare",
+  "id": "151_JAF",
+  "internal_name": "most everyone's mad here"
+}

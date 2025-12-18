@@ -1,0 +1,27 @@
+{
+  "name": "Pain",
+  "subtitle": "Underworld Imp",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "COMING, YOUR MOST LUGUBRIOUSNESS While this character has 5 or more, he gets +2.",
+  "flavor_text": "Get a move on! I'm a busy god, lots to do—meetings, curses, a little light scheming.%—Hades",
+  "set_id": {
+    "set": "ROF",
+    "number": "86"
+  },
+  "rarity": "uncommon",
+  "id": "86_ROF",
+  "internal_name": "pain_underworld imp"
+}

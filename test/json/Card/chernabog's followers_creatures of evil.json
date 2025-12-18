@@ -1,0 +1,27 @@
+{
+  "name": "Chernabog's Followers",
+  "subtitle": "Creatures of Evil",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "RESTLESS SOULS Whenever this character quests, you may banish them to draw a card.",
+  "flavor_text": "Let chaos reign.",
+  "set_id": {
+    "set": "INK",
+    "number": "36"
+  },
+  "rarity": "uncommon",
+  "id": "36_INK",
+  "internal_name": "chernabog's followers_creatures of evil"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Training Staff",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "PRECISION STRIKE , 1 — Chosen character gains Challenger +2 this turn. (They get +2 while challenging.)",
+  "flavor_text": "Do not sit idle while others quest for glory. —Li Shang",
+  "set_id": {
+    "set": "ARI",
+    "number": "204"
+  },
+  "rarity": "common",
+  "id": "204_ARI",
+  "internal_name": "training staff"
+}

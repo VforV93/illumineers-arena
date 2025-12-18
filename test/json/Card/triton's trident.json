@@ -1,0 +1,21 @@
+{
+  "name": "Triton's Trident",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "SYMBOL OF POWER Banish this item — Chosen character gets +1 this turn for each card in your hand.",
+  "flavor_text": "Just imagine all this power in the wrong hands... —Ursula",
+  "set_id": {
+    "set": "URS",
+    "number": "66"
+  },
+  "rarity": "uncommon",
+  "id": "66_URS",
+  "internal_name": "triton's trident"
+}

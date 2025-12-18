@@ -1,0 +1,21 @@
+{
+  "name": "Maleficent's Staff",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "BACK, FOOLS! Whenever one of your opponents' characters, items, or locations is returned to their hand from play, gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "65"
+  },
+  "rarity": "rare",
+  "id": "65_AZS",
+  "internal_name": "maleficent's staff"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Mr. Snoops",
+  "subtitle": "Inept Businessman",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 8,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "This is simple, Snoops! I want that lore! The one that shines like a diamond! —Madame Medusa",
+  "set_id": {
+    "set": "INK",
+    "number": "11"
+  },
+  "rarity": "common",
+  "id": "11_INK",
+  "internal_name": "mr. snoops_inept businessman"
+}

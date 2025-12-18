@@ -1,0 +1,29 @@
+{
+  "name": "Mother Gothel",
+  "subtitle": "Vain Sorceress",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst",
+    "ruby"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "NOW YOU'VE UPSET ME Whenever one of your characters challenges, you may move 1 damage counter from chosen character to chosen opposing character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "64"
+  },
+  "rarity": "uncommon",
+  "id": "64_ARI",
+  "internal_name": "mother gothel_vain sorceress"
+}

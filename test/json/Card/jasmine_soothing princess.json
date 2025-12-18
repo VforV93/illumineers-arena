@@ -1,0 +1,31 @@
+{
+  "name": "Jasmine",
+  "subtitle": "Soothing Princess",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Boost"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess",
+    "Whisper"
+  ],
+  "rules_text": "Boost 2 (Once during your turn, you may pay 2 to put the top card of your deck facedown under this character.) UPLIFTING AURA Whenever this character quests, if there's a card under her, remove up to 3 damage from each of your characters.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "149"
+  },
+  "rarity": "uncommon",
+  "id": "149_WHI",
+  "internal_name": "jasmine_soothing princess"
+}

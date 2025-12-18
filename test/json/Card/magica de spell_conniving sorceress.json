@@ -1,0 +1,30 @@
+{
+  "name": "Magica De Spell",
+  "subtitle": "Conniving Sorceress",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 7,
+  "willpower": 7,
+  "quest_value": 1,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "Shift 7 (You may pay 7 to play this on top of one of your characters named Magica De Spell.) SHADOW'S GRASP When you play this character, if you used Shift to play her, you may draw 4 cards.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "54"
+  },
+  "rarity": "super",
+  "id": "54_WHI",
+  "internal_name": "magica de spell_conniving sorceress"
+}

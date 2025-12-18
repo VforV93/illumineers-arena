@@ -20,7 +20,7 @@ describe('The Horseman Strikes!', function() {
                 const startingHandSize = context.player1.hand.length;
                 const startingDeckSize = context.player1.deck.length;
 
-                const horseman = context['theHorsemanStrikes!'];
+                const horseman = context.theHorsemanStrikes;
                 expect(horseman).toBeDefined();
 
                 context.player1.clickCard(horseman);
@@ -68,7 +68,7 @@ describe('The Horseman Strikes!', function() {
 
             it('should banish an opposing evasive character', function () {
                 const { context } = contextRef;
-                const horseman = context['theHorsemanStrikes!'];
+                const horseman = context.theHorsemanStrikes;
                 expect(horseman).toBeDefined();
 
                 context.player1.clickCard(horseman);
@@ -104,7 +104,7 @@ describe('The Horseman Strikes!', function() {
 
             it('should allow skipping the banish even if a target exists', function () {
                 const { context } = contextRef;
-                const horseman = context['theHorsemanStrikes!'];
+                const horseman = context.theHorsemanStrikes;
                 expect(horseman).toBeDefined();
 
                 context.player1.clickCard(horseman);
@@ -142,7 +142,7 @@ describe('The Horseman Strikes!', function() {
 
             it('should still resolve after drawing even if no banish targets exist', function () {
                 const { context } = contextRef;
-                const horseman = context['theHorsemanStrikes!'];
+                const horseman = context.theHorsemanStrikes;
                 expect(horseman).toBeDefined();
 
                 context.player1.clickCard(horseman);

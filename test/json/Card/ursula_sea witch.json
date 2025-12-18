@@ -1,0 +1,28 @@
+{
+  "name": "Ursula",
+  "subtitle": "Sea Witch",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "YOU'RE TOO LATE Whenever this character quests, chosen opposing character can't ready at the start of their next turn.",
+  "flavor_text": "The secret contract has already been written.",
+  "set_id": {
+    "set": "INK",
+    "number": "59"
+  },
+  "rarity": "rare",
+  "id": "59_INK",
+  "internal_name": "ursula_sea witch"
+}

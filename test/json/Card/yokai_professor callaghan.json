@@ -1,0 +1,28 @@
+{
+  "name": "Yokai",
+  "subtitle": "Professor Callaghan",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Inventor"
+  ],
+  "rules_text": "",
+  "flavor_text": "You are all brilliant scientists and inventors. Think of what we could do with this little device. How do we push the boundaries of what is possible?",
+  "set_id": {
+    "set": "AZS",
+    "number": "158"
+  },
+  "rarity": "common",
+  "id": "158_AZS",
+  "internal_name": "yokai_professor callaghan"
+}

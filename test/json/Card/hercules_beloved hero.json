@@ -1,0 +1,31 @@
+{
+  "name": "Hercules",
+  "subtitle": "Beloved Hero",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 6,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Bodyguard",
+    "Resist"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) Resist +1 (Damage dealt to this character is reduced by 1.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "180"
+  },
+  "rarity": "rare",
+  "id": "180_URS",
+  "internal_name": "hercules_beloved hero"
+}

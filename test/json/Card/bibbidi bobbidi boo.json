@@ -1,0 +1,23 @@
+{
+  "name": "Bibbidi Bobbidi Boo",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can to sing this song for free.) Return chosen character of yours to your hand to play a character with the same cost or less for free.",
+  "flavor_text": "It'll do magic, believe it or not",
+  "set_id": {
+    "set": "ROF",
+    "number": "96"
+  },
+  "rarity": "rare",
+  "id": "96_ROF",
+  "internal_name": "bibbidi bobbidi boo"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Elsa",
+  "subtitle": "Exploring the Unknown",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "CLOSER LOOK When you play this character, you may draw a card.",
+  "flavor_text": "This world still has secrets to uncover.",
+  "set_id": {
+    "set": "WHI",
+    "number": "45"
+  },
+  "rarity": "common",
+  "id": "45_WHI",
+  "internal_name": "elsa_exploring the unknown"
+}

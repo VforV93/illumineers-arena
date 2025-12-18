@@ -1,0 +1,24 @@
+{
+  "name": "Skull Rock",
+  "subtitle": "Isolated Fortress",
+  "type": "location",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "willpower": 6,
+  "quest_value": 0,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "FAMILIAR GROUND Characters get +1 while here. SAFE HAVEN At the start of your turn, if you have a Pirate character here, gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "136"
+  },
+  "rarity": "common",
+  "id": "136_AZS",
+  "internal_name": "skull rock_isolated fortress"
+}

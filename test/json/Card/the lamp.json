@@ -1,0 +1,21 @@
+{
+  "name": "The Lamp",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "GOOD OR EVIL Banish this item — If you have a character named Jafar in play, draw 2 cards. If you have a character named Genie in play, return chosen character with cost 4 or less to their player's hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "INK",
+    "number": "64"
+  },
+  "rarity": "rare",
+  "id": "64_INK",
+  "internal_name": "the lamp"
+}

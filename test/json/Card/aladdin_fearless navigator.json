@@ -1,0 +1,28 @@
+{
+  "name": "Aladdin",
+  "subtitle": "Fearless Navigator",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "",
+  "flavor_text": "Finding your way through the Azurite Sea takes a stout heart, plenty of courage, and more than a little luck.",
+  "set_id": {
+    "set": "AZS",
+    "number": "112"
+  },
+  "rarity": "common",
+  "id": "112_AZS",
+  "internal_name": "aladdin_fearless navigator"
+}

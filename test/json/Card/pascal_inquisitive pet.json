@@ -1,0 +1,27 @@
+{
+  "name": "Pascal",
+  "subtitle": "Inquisitive Pet",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "COLORFUL TACTICS When you play this character, look at the top 3 cards of your deck and put them back in any order.",
+  "flavor_text": "If you want to find something hidden, get someone who's an expert at hiding.",
+  "set_id": {
+    "set": "URS",
+    "number": "151"
+  },
+  "rarity": "common",
+  "id": "151_URS",
+  "internal_name": "pascal_inquisitive pet"
+}

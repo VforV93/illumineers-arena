@@ -1,0 +1,29 @@
+{
+  "name": "Minnie Mouse",
+  "subtitle": "Musical Artist",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "Singer 3 (This character counts as cost 3 to sing songs.) ENTOURAGE Whenever you play a character with Bodyguard, you may remove up to 2 damage from chosen character.",
+  "flavor_text": "Her musical talents are off the charts!",
+  "set_id": {
+    "set": "INK",
+    "number": "9"
+  },
+  "rarity": "rare",
+  "id": "9_INK",
+  "internal_name": "minnie mouse_musical artist"
+}

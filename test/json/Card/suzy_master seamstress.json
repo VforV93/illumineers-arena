@@ -1,0 +1,27 @@
+{
+  "name": "Suzy",
+  "subtitle": "Master Seamstress",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "The devoted mice were excited to surprise Cinderella with a new dress. Smiling, Archazia gave them a spool of magic thread. This will make it perfect, she said.",
+  "set_id": {
+    "set": "ARI",
+    "number": "8"
+  },
+  "rarity": "common",
+  "id": "8_ARI",
+  "internal_name": "suzy_master seamstress"
+}

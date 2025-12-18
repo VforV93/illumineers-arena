@@ -1,0 +1,27 @@
+{
+  "name": "Goofy",
+  "subtitle": "Emerald Champion",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "EVEN THE SCORE Whenever one of your other Emerald characters is challenged and banished, banish the challenging character. PROVIDE COVER Your other Emerald characters gain Ward. (Opponents can't choose them except to challenge.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "91"
+  },
+  "rarity": "rare",
+  "id": "91_WHI",
+  "internal_name": "goofy_emerald champion"
+}

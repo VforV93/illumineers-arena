@@ -1,0 +1,21 @@
+{
+  "name": "Sumerian Talisman",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "SOURCE OF MAGIC During your turn, whenever one of your characters is banished in a challenge, you may draw a card.",
+  "flavor_text": "Summoned spirit from the dark Show thyself before this arc. —Lena Sabrewing",
+  "set_id": {
+    "set": "INK",
+    "number": "133"
+  },
+  "rarity": "uncommon",
+  "id": "133_INK",
+  "internal_name": "sumerian talisman"
+}

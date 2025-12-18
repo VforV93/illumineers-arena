@@ -1,0 +1,30 @@
+{
+  "name": "Pegasus",
+  "subtitle": "Cloud Racer",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Evasive"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Pegasus.) Evasive (Only characters with Evasive can challenge this character.) HOP ON! When you play this character, if you used Shift to play him, your characters gain Evasive until the start of your next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "83"
+  },
+  "rarity": "uncommon",
+  "id": "83_URS",
+  "internal_name": "pegasus_cloud racer"
+}

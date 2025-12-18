@@ -1,0 +1,28 @@
+{
+  "name": "Prince Eric",
+  "subtitle": "Expert Helmsman",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "SURPRISE MANEUVER When this character is banished, you may banish chosen character.",
+  "flavor_text": "The storm came out of nowhere, forcing Eric to turn back before he reached the mysterious structure at the edge of Lorcana.",
+  "set_id": {
+    "set": "INK",
+    "number": "121"
+  },
+  "rarity": "super",
+  "id": "121_INK",
+  "internal_name": "prince eric_expert helmsman"
+}

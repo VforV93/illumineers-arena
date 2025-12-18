@@ -1,0 +1,29 @@
+{
+  "name": "Heathcliff",
+  "subtitle": "Stoic Butler",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "Loyal butler, training target, helicopter pilot—and completely unflappable.",
+  "set_id": {
+    "set": "AZS",
+    "number": "78"
+  },
+  "rarity": "common",
+  "id": "78_AZS",
+  "internal_name": "heathcliff_stoic butler"
+}

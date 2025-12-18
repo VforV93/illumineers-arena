@@ -1,0 +1,28 @@
+{
+  "name": "Alice",
+  "subtitle": "Tea Alchemist",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Sorcerer"
+  ],
+  "rules_text": "CURIOUSER AND CURIOUSER — Exert chosen opposing character and all other opposing characters with the same name.",
+  "flavor_text": "With the right tea leaves and a little magic, she creates the perfect cup for any party guest.",
+  "set_id": {
+    "set": "INK",
+    "number": "35"
+  },
+  "rarity": "super",
+  "id": "35_INK",
+  "internal_name": "alice_tea alchemist"
+}

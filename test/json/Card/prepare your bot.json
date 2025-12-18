@@ -1,0 +1,21 @@
+{
+  "name": "Prepare Your Bot",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Choose one: • Ready chosen item. • Ready chosen Robot character. They can't quest for the rest of this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "165"
+  },
+  "rarity": "uncommon",
+  "id": "165_AZS",
+  "internal_name": "prepare your bot"
+}

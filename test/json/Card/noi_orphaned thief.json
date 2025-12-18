@@ -1,0 +1,27 @@
+{
+  "name": "Noi",
+  "subtitle": "Orphaned Thief",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "HIDE AND SEEK While you have an item in play, this character gains Resist +1 and Ward. (Damage dealt to this character is reduced by 1. Opponents can't choose this character except to challenge.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "155"
+  },
+  "rarity": "rare",
+  "id": "155_ROF",
+  "internal_name": "noi_orphaned thief"
+}

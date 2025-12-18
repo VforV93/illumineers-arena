@@ -1,0 +1,27 @@
+{
+  "name": "Rufus",
+  "subtitle": "Orphanage Cat",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "TOO OLD TO BE CHASING MICE When this character is banished, you may put this card into your inkwell facedown and exerted.",
+  "flavor_text": "Faith is a bluebird you see from afar.",
+  "set_id": {
+    "set": "INK",
+    "number": "153"
+  },
+  "rarity": "common",
+  "id": "153_INK",
+  "internal_name": "rufus_orphanage cat"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Ingenious Device",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "SURPRISE PACKAGE , 2 , Banish this item — Draw a card, then choose and discard a card. TIME GROWS SHORT During your turn, when this item is banished, deal 3 damage to chosen character or location.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "201"
+  },
+  "rarity": "rare",
+  "id": "201_WHI",
+  "internal_name": "ingenious device"
+}

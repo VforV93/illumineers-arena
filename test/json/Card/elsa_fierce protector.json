@@ -1,0 +1,29 @@
+{
+  "name": "Elsa",
+  "subtitle": "Fierce Protector",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "ICE OVER 1 , Choose and discard a card — Exert chosen opposing character.",
+  "flavor_text": "I have to protect my sister. You're not going anywhere!",
+  "set_id": {
+    "set": "JAF",
+    "number": "60"
+  },
+  "rarity": "rare",
+  "id": "60_JAF",
+  "internal_name": "elsa_fierce protector"
+}

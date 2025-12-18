@@ -1,0 +1,28 @@
+{
+  "name": "Shenzi",
+  "subtitle": "Hyena Pack Leader",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 0,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Hyena"
+  ],
+  "rules_text": "I'LL HANDLE THIS While this character is at a location, she gets +3. WHAT'S THE HURRY? While this character is at a location, whenever she challenges another character, you may draw a card.",
+  "flavor_text": "Why not stick around for dinner?",
+  "set_id": {
+    "set": "INK",
+    "number": "85"
+  },
+  "rarity": "super",
+  "id": "85_INK",
+  "internal_name": "shenzi_hyena pack leader"
+}

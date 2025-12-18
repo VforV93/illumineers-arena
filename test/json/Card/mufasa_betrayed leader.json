@@ -1,0 +1,28 @@
+{
+  "name": "Mufasa",
+  "subtitle": "Betrayed Leader",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "King"
+  ],
+  "rules_text": "THE SUN WILL SET When this character is banished, you may reveal the top card of your deck. If it's a character card, you may play that character for free and they enter play exerted. Otherwise, put it on the top of your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "14"
+  },
+  "rarity": "legendary",
+  "id": "14_ROF",
+  "internal_name": "mufasa_betrayed leader"
+}

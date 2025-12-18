@@ -1,0 +1,29 @@
+{
+  "name": "Huey",
+  "subtitle": "Savvy Nephew",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.) THREE NEPHEWS Whenever this character quests, if you have characters named Dewey and Louie in play, you may draw 3 cards.",
+  "flavor_text": "This looks like part of a larger crystal!",
+  "set_id": {
+    "set": "INK",
+    "number": "145"
+  },
+  "rarity": "rare",
+  "id": "145_INK",
+  "internal_name": "huey_savvy nephew"
+}

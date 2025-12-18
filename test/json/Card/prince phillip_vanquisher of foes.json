@@ -1,0 +1,31 @@
+{
+  "name": "Prince Phillip",
+  "subtitle": "Vanquisher of Foes",
+  "type": "character",
+  "ink_cost": 9,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 3,
+  "keywords": [
+    "Shift",
+    "Evasive"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Shift 6 (You may pay 6 to play this on top of one of your characters named Prince Phillip.) Evasive (Only characters with Evasive can challenge this character.) SWIFT AND SURE When you play this character, banish all opposing damaged characters.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "87"
+  },
+  "rarity": "super",
+  "id": "87_URS",
+  "internal_name": "prince phillip_vanquisher of foes"
+}

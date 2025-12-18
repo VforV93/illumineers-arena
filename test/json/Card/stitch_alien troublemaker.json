@@ -1,0 +1,28 @@
+{
+  "name": "Stitch",
+  "subtitle": "Alien Troublemaker",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Alien"
+  ],
+  "rules_text": "I WIN! During your turn, whenever this character banishes another character in a challenge, you may draw a card and gain 1 lore.",
+  "flavor_text": "Ah! Finally, a good use for his destructive instincts. —Jumba Jookiba",
+  "set_id": {
+    "set": "JAF",
+    "number": "200"
+  },
+  "rarity": "rare",
+  "id": "200_JAF",
+  "internal_name": "stitch_alien troublemaker"
+}

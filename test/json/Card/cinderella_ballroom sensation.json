@@ -1,0 +1,30 @@
+{
+  "name": "Cinderella",
+  "subtitle": "Ballroom Sensation",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Singer 3 (This character counts as cost 3 to sing songs.)",
+  "flavor_text": "With a magical dress and a song in her heart, she dazzled everyone at the ball.",
+  "set_id": {
+    "set": "ROF",
+    "number": "3"
+  },
+  "rarity": "rare",
+  "id": "3_ROF",
+  "internal_name": "cinderella_ballroom sensation"
+}

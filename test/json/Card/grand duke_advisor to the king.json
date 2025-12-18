@@ -1,0 +1,27 @@
+{
+  "name": "Grand Duke",
+  "subtitle": "Advisor to the King",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "YES, YOUR MAJESTY Your Prince, Princess, King, and Queen characters get +1.",
+  "flavor_text": "He takes being opinionated to a higher level.",
+  "set_id": {
+    "set": "ROF",
+    "number": "9"
+  },
+  "rarity": "rare",
+  "id": "9_ROF",
+  "internal_name": "grand duke_advisor to the king"
+}

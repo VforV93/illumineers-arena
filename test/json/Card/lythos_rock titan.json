@@ -1,0 +1,29 @@
+{
+  "name": "Lythos",
+  "subtitle": "Rock Titan",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [
+    "Resist"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Titan"
+  ],
+  "rules_text": "Resist +2 (Damage dealt to this character is reduced by 2.) STONE SKIN — Chosen character gains Resist +2 this turn.",
+  "flavor_text": "Crush Zeus!",
+  "set_id": {
+    "set": "INK",
+    "number": "180"
+  },
+  "rarity": "uncommon",
+  "id": "180_INK",
+  "internal_name": "lythos_rock titan"
+}

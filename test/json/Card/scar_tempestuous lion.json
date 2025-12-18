@@ -1,0 +1,31 @@
+{
+  "name": "Scar",
+  "subtitle": "Tempestuous Lion",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Rush",
+    "Challenger"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.) Challenger +3 (While challenging, this character gets +3.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "47"
+  },
+  "rarity": "uncommon",
+  "id": "47_AZS",
+  "internal_name": "scar_tempestuous lion"
+}

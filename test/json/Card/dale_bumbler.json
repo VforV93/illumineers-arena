@@ -1,0 +1,27 @@
+{
+  "name": "Dale",
+  "subtitle": "Bumbler",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "You're the fearless copilot who can handle any job.... Did I say fearless? I meant brainless! —Chip",
+  "set_id": {
+    "set": "JAF",
+    "number": "94"
+  },
+  "rarity": "common",
+  "id": "94_JAF",
+  "internal_name": "dale_bumbler"
+}

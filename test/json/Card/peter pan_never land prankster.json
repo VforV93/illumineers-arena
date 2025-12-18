@@ -1,0 +1,27 @@
+{
+  "name": "Peter Pan",
+  "subtitle": "Never Land Prankster",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "LOOK INNOCENT This character enters play exerted. CAN'T TAKE A JOKE? While this character is exerted, each opposing player can't gain lore unless one of their characters has challenged this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "85"
+  },
+  "rarity": "super",
+  "id": "85_AZS",
+  "internal_name": "peter pan_never land prankster"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Rapunzel",
+  "subtitle": "High Climber",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) WRAPPED UP Whenever this character quests, chosen opposing character can't quest during their next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "101"
+  },
+  "rarity": "legendary",
+  "id": "101_JAF",
+  "internal_name": "rapunzel_high climber"
+}

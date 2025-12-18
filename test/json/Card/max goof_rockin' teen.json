@@ -1,0 +1,29 @@
+{
+  "name": "Max Goof",
+  "subtitle": "Rockin' Teen",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Singer 5 (This character counts as cost 5 to sing songs.) I JUST WANNA STAY HOME This character can't move to locations.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "FAB",
+    "number": "112"
+  },
+  "rarity": "common",
+  "id": "112_FAB",
+  "internal_name": "max goof_rockin' teen"
+}

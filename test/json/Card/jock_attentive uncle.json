@@ -1,0 +1,27 @@
+{
+  "name": "Jock",
+  "subtitle": "Attentive Uncle",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "VOICE OF EXPERIENCE When you play this character, if you have 3 or more other characters in play, gain 2 lore.",
+  "flavor_text": "Settle in, ye wee pups, and let Uncle Jock tell ye a story about some Illumineers and a mad adventure...",
+  "set_id": {
+    "set": "JAF",
+    "number": "112"
+  },
+  "rarity": "common",
+  "id": "112_JAF",
+  "internal_name": "jock_attentive uncle"
+}

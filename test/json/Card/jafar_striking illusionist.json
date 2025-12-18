@@ -1,0 +1,31 @@
+{
+  "name": "Jafar",
+  "subtitle": "Striking Illusionist",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Shift",
+    "Evasive"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "Shift 5 (You may pay 5 to play this on top of one of your characters named Jafar.) Evasive (Only characters with Evasive can challenge this character.) POWER BEYOND MEASURE During your turn, while this character is exerted, whenever you draw a card, gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "INK",
+    "number": "42"
+  },
+  "rarity": "legendary",
+  "id": "42_INK",
+  "internal_name": "jafar_striking illusionist"
+}

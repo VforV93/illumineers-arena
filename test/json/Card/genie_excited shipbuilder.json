@@ -1,0 +1,27 @@
+{
+  "name": "Genie",
+  "subtitle": "Excited Shipbuilder",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "For the indecisive sailor we have three, count 'em, <three> ships in one! It sails, it flies, it juliennes fries! All for the low price of just one wish.",
+  "set_id": {
+    "set": "AZS",
+    "number": "38"
+  },
+  "rarity": "common",
+  "id": "38_AZS",
+  "internal_name": "genie_excited shipbuilder"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "The Prince",
+  "subtitle": "Never Gives Up",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Bodyguard",
+    "Resist"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) Resist +1 (Damage dealt to this character is reduced by 1.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "195"
+  },
+  "rarity": "uncommon",
+  "id": "195_ROF",
+  "internal_name": "the prince_never gives up"
+}

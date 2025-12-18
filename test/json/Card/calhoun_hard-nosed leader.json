@@ -1,0 +1,29 @@
+{
+  "name": "Calhoun",
+  "subtitle": "Hard-Nosed Leader",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) LOOT DROP When this character is banished, gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "32"
+  },
+  "rarity": "common",
+  "id": "32_JAF",
+  "internal_name": "calhoun_hard-nosed leader"
+}

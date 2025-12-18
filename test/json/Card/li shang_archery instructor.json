@@ -1,0 +1,27 @@
+{
+  "name": "Li Shang",
+  "subtitle": "Archery Instructor",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "ARCHERY LESSON Whenever this character quests, your characters gain Evasive this turn. (They can challenge characters with Evasive.)",
+  "flavor_text": "Learn what to do, then learn to do it without thought.",
+  "set_id": {
+    "set": "ROF",
+    "number": "187"
+  },
+  "rarity": "uncommon",
+  "id": "187_ROF",
+  "internal_name": "li shang_archery instructor"
+}

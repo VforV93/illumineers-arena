@@ -1,0 +1,33 @@
+{
+  "name": "Tinker Bell",
+  "subtitle": "Queen of the Azurite Fairies",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 5,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Evasive"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally",
+    "Queen",
+    "Fairy",
+    "Captain"
+  ],
+  "rules_text": "Shift 5 (You may pay 5 to play this on top of one of your characters named Tinker Bell.) Evasive (Only characters with Evasive can challenge this character.) SHINING EXAMPLE Whenever this character quests, your other Fairy characters get +1 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "48"
+  },
+  "rarity": "uncommon",
+  "id": "48_AZS",
+  "internal_name": "tinker bell_queen of the azurite fairies"
+}

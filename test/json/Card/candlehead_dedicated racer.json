@@ -1,0 +1,28 @@
+{
+  "name": "Candlehead",
+  "subtitle": "Dedicated Racer",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Racer"
+  ],
+  "rules_text": "WINNING ISN'T EVERYTHING When this character is banished, you may remove up to 2 damage from chosen character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "17"
+  },
+  "rarity": "common",
+  "id": "17_ARI",
+  "internal_name": "candlehead_dedicated racer"
+}

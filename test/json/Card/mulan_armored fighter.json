@@ -1,0 +1,28 @@
+{
+  "name": "Mulan",
+  "subtitle": "Armored Fighter",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "",
+  "flavor_text": "Maybe what I really wanted was to prove I could do things right, so when I looked in the mirror, I'd see someone worthwhile.",
+  "set_id": {
+    "set": "URS",
+    "number": "189"
+  },
+  "rarity": "uncommon",
+  "id": "189_URS",
+  "internal_name": "mulan_armored fighter"
+}

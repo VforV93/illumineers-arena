@@ -1,0 +1,28 @@
+{
+  "name": "Mulan",
+  "subtitle": "Standing Her Ground",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "FLOWING BLADE During your turn, if you've put a card under one of your characters or locations this turn, this character takes no damage from challenges.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "126"
+  },
+  "rarity": "uncommon",
+  "id": "126_WHI",
+  "internal_name": "mulan_standing her ground"
+}

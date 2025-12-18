@@ -1,0 +1,27 @@
+{
+  "name": "Magical Maid",
+  "subtitle": "Feather Duster",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Have you ever seen anything so beautiful? she asked, marveling at the Amethyst trees. No, cherie, Lumiere replied, never taking his eyes off her. I have not.",
+  "set_id": {
+    "set": "URS",
+    "number": "50"
+  },
+  "rarity": "uncommon",
+  "id": "50_URS",
+  "internal_name": "magical maid_feather duster"
+}

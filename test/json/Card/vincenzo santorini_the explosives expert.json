@@ -1,0 +1,27 @@
+{
+  "name": "Vincenzo Santorini",
+  "subtitle": "The Explosives Expert",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 8,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "I JUST LIKE TO BLOW THINGS UP When you play this character, you may deal 3 damage to chosen character.",
+  "flavor_text": "Never be afraid to make a big entrance.",
+  "set_id": {
+    "set": "JAF",
+    "number": "197"
+  },
+  "rarity": "rare",
+  "id": "197_JAF",
+  "internal_name": "vincenzo santorini_the explosives expert"
+}

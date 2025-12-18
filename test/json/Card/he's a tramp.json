@@ -1,0 +1,23 @@
+{
+  "name": "He's a Tramp",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 1 or more can to sing this song for free.) Chosen character gets +1 this turn for each character you have in play.",
+  "flavor_text": "Wish that I could travel his way",
+  "set_id": {
+    "set": "ARI",
+    "number": "117"
+  },
+  "rarity": "common",
+  "id": "117_ARI",
+  "internal_name": "he's a tramp"
+}

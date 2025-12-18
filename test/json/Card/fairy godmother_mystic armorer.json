@@ -1,0 +1,30 @@
+{
+  "name": "Fairy Godmother",
+  "subtitle": "Mystic Armorer",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Mentor",
+    "Fairy"
+  ],
+  "rules_text": "Shift 2 (You may pay 2 to play this on top of one of your characters named Fairy Godmother.) FORGET THE COACH, HERE'S A SWORD Whenever this character quests, your characters gain Challenger +3 and \"When this character is banished in a challenge, return this card to your hand\" this turn. (They get +3 while challenging.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "41"
+  },
+  "rarity": "legendary",
+  "id": "41_ROF",
+  "internal_name": "fairy godmother_mystic armorer"
+}

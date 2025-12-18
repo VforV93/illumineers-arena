@@ -1,0 +1,30 @@
+{
+  "name": "Beast",
+  "subtitle": "Thick-Skinned",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Resist"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Resist +1 (Damage dealt to this character is reduced by 1.)",
+  "flavor_text": "He's even tougher than he looks.",
+  "set_id": {
+    "set": "URS",
+    "number": "176"
+  },
+  "rarity": "common",
+  "id": "176_URS",
+  "internal_name": "beast_thick-skinned"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Khan",
+  "subtitle": "War Horse",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 7,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "When the whole world changes around you, remember that Khan will always be the same—steadfast and true. —Fa Zhou",
+  "set_id": {
+    "set": "JAF",
+    "number": "193"
+  },
+  "rarity": "common",
+  "id": "193_JAF",
+  "internal_name": "khan_war horse"
+}

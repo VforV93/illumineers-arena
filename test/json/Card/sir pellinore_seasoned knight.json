@@ -1,0 +1,27 @@
+{
+  "name": "Sir Pellinore",
+  "subtitle": "Seasoned Knight",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Knight"
+  ],
+  "rules_text": "CODE OF HONOR Whenever this character quests, your other characters gain Support this turn. (Whenever they quest, you may add their to another chosen character's this turn.)",
+  "flavor_text": "Together, lads, we prevail!",
+  "set_id": {
+    "set": "JAF",
+    "number": "154"
+  },
+  "rarity": "uncommon",
+  "id": "154_JAF",
+  "internal_name": "sir pellinore_seasoned knight"
+}

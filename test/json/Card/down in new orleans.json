@@ -1,0 +1,23 @@
+{
+  "name": "Down in New Orleans",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 6 or more can to sing this song for free.) Look at the top 3 cards of your deck. You may reveal a character, item, or location card with cost 6 or less and play it for free. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "177"
+  },
+  "rarity": "super",
+  "id": "177_JAF",
+  "internal_name": "down in new orleans"
+}

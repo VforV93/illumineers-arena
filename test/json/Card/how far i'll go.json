@@ -1,0 +1,23 @@
+{
+  "name": "How Far I'll Go",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 4 or more can to play this song for free.) Look at the top 2 cards of your deck. Put one into your hand and the other into your inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "INK",
+    "number": "161"
+  },
+  "rarity": "uncommon",
+  "id": "161_INK",
+  "internal_name": "how far i'll go"
+}

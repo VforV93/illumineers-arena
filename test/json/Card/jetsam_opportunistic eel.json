@@ -1,0 +1,27 @@
+{
+  "name": "Jetsam",
+  "subtitle": "Opportunistic Eel",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "AMBUSH FROM THE DEEP When you play this character, deal 3 damage to chosen opposing damaged character.",
+  "flavor_text": "You're coming with us.",
+  "set_id": {
+    "set": "WHI",
+    "number": "77"
+  },
+  "rarity": "common",
+  "id": "77_WHI",
+  "internal_name": "jetsam_opportunistic eel"
+}

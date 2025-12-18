@@ -1,0 +1,27 @@
+{
+  "name": "James",
+  "subtitle": "Role Model",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor"
+  ],
+  "rules_text": "NEVER, EVER LOSE SIGHT When this character is banished, you may put this card into your inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "150"
+  },
+  "rarity": "common",
+  "id": "150_ROF",
+  "internal_name": "james_role model"
+}

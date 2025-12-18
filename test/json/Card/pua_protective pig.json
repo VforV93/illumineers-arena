@@ -1,0 +1,30 @@
+{
+  "name": "Pua",
+  "subtitle": "Protective Pig",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) FREE FRUIT When this character is banished, you may draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "19"
+  },
+  "rarity": "uncommon",
+  "id": "19_JAF",
+  "internal_name": "pua_protective pig"
+}

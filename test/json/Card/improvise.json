@@ -1,0 +1,21 @@
+{
+  "name": "Improvise",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen character gets +1 this turn. Draw a card.",
+  "flavor_text": "Shan-Yu: It looks like you're out of ideas. Mulan: Not quite!",
+  "set_id": {
+    "set": "ROF",
+    "number": "99"
+  },
+  "rarity": "common",
+  "id": "99_ROF",
+  "internal_name": "improvise"
+}

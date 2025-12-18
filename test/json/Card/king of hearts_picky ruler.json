@@ -1,0 +1,28 @@
+{
+  "name": "King of Hearts",
+  "subtitle": "Picky Ruler",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "King"
+  ],
+  "rules_text": "OBJECTIONABLE STATE Damaged characters can't challenge your characters.",
+  "flavor_text": "You there! You can't be here in the state you're in. Begone before the Queen sees this mess!",
+  "set_id": {
+    "set": "ARI",
+    "number": "111"
+  },
+  "rarity": "rare",
+  "id": "111_ARI",
+  "internal_name": "king of hearts_picky ruler"
+}

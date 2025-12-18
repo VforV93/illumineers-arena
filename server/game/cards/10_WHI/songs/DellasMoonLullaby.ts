@@ -7,7 +7,7 @@ export default class DellasMoonLullaby extends SongCard {
     protected override getImplementationId () {
         return {
             id: '28_WHI',
-            internalName: 'dellas moon lullaby',
+            internalName: 'della\'s moon lullaby',
         };
     }
 

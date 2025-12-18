@@ -1,0 +1,28 @@
+{
+  "name": "King Louie",
+  "subtitle": "Bandleader",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 7,
+  "willpower": 7,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "King"
+  ],
+  "rules_text": "",
+  "flavor_text": "Hold up, cuz. Why not sit back and enjoy some sweet beats?",
+  "set_id": {
+    "set": "INK",
+    "number": "146"
+  },
+  "rarity": "common",
+  "id": "146_INK",
+  "internal_name": "king louie_bandleader"
+}

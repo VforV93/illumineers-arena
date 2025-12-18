@@ -1,0 +1,27 @@
+{
+  "name": "Chi-Fu",
+  "subtitle": "Imperial Advisor",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 0,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "OVERLY CAUTIOUS While this character has no damage, he gets +2.",
+  "flavor_text": "You, there! Keep that fighting away from here! It is imperative that I write to the Emperor.",
+  "set_id": {
+    "set": "URS",
+    "number": "177"
+  },
+  "rarity": "uncommon",
+  "id": "177_URS",
+  "internal_name": "chi-fu_imperial advisor"
+}

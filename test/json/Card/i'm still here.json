@@ -1,0 +1,23 @@
+{
+  "name": "I'm Still Here",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can to sing this song for free.) Chosen character gains Resist +2 until the start of your next turn. Draw a card. (Damage dealt to them is reduced by 2.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "196"
+  },
+  "rarity": "common",
+  "id": "196_AZS",
+  "internal_name": "i'm still here"
+}

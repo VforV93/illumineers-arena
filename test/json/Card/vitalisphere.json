@@ -1,0 +1,21 @@
+{
+  "name": "Vitalisphere",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "EXTRACT OF RUBY 1 , Banish this item — Chosen character gains Rush and gets +2 this turn. (They can challenge the turn they're played.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "134"
+  },
+  "rarity": "common",
+  "id": "134_URS",
+  "internal_name": "vitalisphere"
+}

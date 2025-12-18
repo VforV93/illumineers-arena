@@ -1,0 +1,27 @@
+{
+  "name": "LeFou",
+  "subtitle": "Opportunistic Flunky",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "I LEARNED FROM THE BEST During your turn, you may play this character for free if an opposing character was banished in a challenge this turn.",
+  "flavor_text": ".",
+  "set_id": {
+    "set": "URS",
+    "number": "181"
+  },
+  "rarity": "rare",
+  "id": "181_URS",
+  "internal_name": "lefou_opportunistic flunky"
+}

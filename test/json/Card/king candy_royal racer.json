@@ -1,0 +1,30 @@
+{
+  "name": "King Candy",
+  "subtitle": "Royal Racer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber",
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "King",
+    "Racer"
+  ],
+  "rules_text": "SWEET REVENGE Whenever one of your other Racer characters is banished, each opponent chooses and banishes one of their characters.",
+  "flavor_text": "Get off of my track!",
+  "set_id": {
+    "set": "ARI",
+    "number": "20"
+  },
+  "rarity": "super",
+  "id": "20_ARI",
+  "internal_name": "king candy_royal racer"
+}

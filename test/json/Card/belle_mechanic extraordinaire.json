@@ -1,0 +1,32 @@
+{
+  "name": "Belle",
+  "subtitle": "Mechanic Extraordinaire",
+  "type": "character",
+  "ink_cost": 9,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby",
+    "sapphire"
+  ],
+  "strength": 7,
+  "willpower": 7,
+  "quest_value": 3,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Princess",
+    "Inventor"
+  ],
+  "rules_text": "Shift 7 SALVAGE For each item card in your discard, you pay 1 less to play this character using her Shift ability. REPURPOSE Whenever this character quests, you may put up to 3 item cards from your discard on the bottom of your deck to gain 1 lore for each item card moved this way.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "126"
+  },
+  "rarity": "super",
+  "id": "126_ARI",
+  "internal_name": "belle_mechanic extraordinaire"
+}

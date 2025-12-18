@@ -1,0 +1,25 @@
+{
+  "name": "Stopped Chaos in Its Tracks",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 8,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [
+    "Sing Together"
+  ],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "Sing Together 8 (Any number of your or your teammates' characters with total cost 8 or more may to sing this song for free.) Return up to 2 chosen characters with 3 or less each to their player's hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "115"
+  },
+  "rarity": "uncommon",
+  "id": "115_JAF",
+  "internal_name": "stopped chaos in its tracks"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Francine",
+  "subtitle": "Eyeing the Evidence",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Resist"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Detective"
+  ],
+  "rules_text": "Resist +1 (Damage dealt to this character is reduced by 1.)",
+  "flavor_text": "Francine stared at the torn page, trying to take her mind off Higgins and his pursuit of the littering mastermind. Was he ready for the danger of undercover work?",
+  "set_id": {
+    "set": "WHI",
+    "number": "176"
+  },
+  "rarity": "common",
+  "id": "176_WHI",
+  "internal_name": "francine_eyeing the evidence"
+}

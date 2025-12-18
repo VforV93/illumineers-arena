@@ -1,0 +1,27 @@
+{
+  "name": "Gustav the Giant",
+  "subtitle": "Terror of the Kingdom",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain"
+  ],
+  "rules_text": "ALL TIED UP This character enters play exerted and can't ready at the start of your turn. BREAK FREE During your turn, whenever one of your other characters banishes another character in a challenge, you may ready this character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "INK",
+    "number": "173"
+  },
+  "rarity": "rare",
+  "id": "173_INK",
+  "internal_name": "gustav the giant_terror of the kingdom"
+}

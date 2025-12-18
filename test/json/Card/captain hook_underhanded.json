@@ -1,0 +1,29 @@
+{
+  "name": "Captain Hook",
+  "subtitle": "Underhanded",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Pirate",
+    "Captain"
+  ],
+  "rules_text": "INSPIRES DREAD While this character is exerted, opposing Pirate characters can't quest. UPPER HAND Whenever this character is challenged, draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "71"
+  },
+  "rarity": "rare",
+  "id": "71_AZS",
+  "internal_name": "captain hook_underhanded"
+}

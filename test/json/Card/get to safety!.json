@@ -1,0 +1,21 @@
+{
+  "name": "Get to Safety!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Play a location with cost 3 or less from your discard for free. Then, if you have a location named Sleepy Hollow in play, draw a card.",
+  "flavor_text": "Run scared if you must—but whatever you do, RUN!",
+  "set_id": {
+    "set": "WHI",
+    "number": "130"
+  },
+  "rarity": "rare",
+  "id": "130_WHI",
+  "internal_name": "get to safety!"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Cursed Merfolk",
+  "subtitle": "Ursula's Handiwork",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 0,
+  "willpower": 1,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "POOR SOULS Whenever this character is challenged, each opponent chooses and discards a card.",
+  "flavor_text": "Now it's happened once or twice, someone couldn't pay the price....%—Ursula",
+  "set_id": {
+    "set": "INK",
+    "number": "70"
+  },
+  "rarity": "rare",
+  "id": "70_INK",
+  "internal_name": "cursed merfolk_ursula's handiwork"
+}

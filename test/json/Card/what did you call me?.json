@@ -1,0 +1,21 @@
+{
+  "name": "What Did You Call Me?",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen damaged character gets +3 this turn.",
+  "flavor_text": "No one can have a higher opinion of you than I have, and I think you're a slimy, contemptible sewer rat! —Basil",
+  "set_id": {
+    "set": "ROF",
+    "number": "132"
+  },
+  "rarity": "common",
+  "id": "132_ROF",
+  "internal_name": "what did you call me?"
+}

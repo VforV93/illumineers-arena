@@ -1,0 +1,21 @@
+{
+  "name": "Amber Coil",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "HEALING AURA During your turn, whenever a card is put into your inkwell, you may remove up to 2 damage from chosen character.",
+  "flavor_text": "Martin smiled as the coil snapped into place and he felt a surge of healing energy.",
+  "set_id": {
+    "set": "ARI",
+    "number": "41"
+  },
+  "rarity": "uncommon",
+  "id": "41_ARI",
+  "internal_name": "amber coil"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Junior Woodchuck Guidebook",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "THE BOOK KNOWS EVERYTHING , 1 , Banish this item — Draw 2 cards.",
+  "flavor_text": "How come ghosts get a whole section, but not were-ducks?! —Huey",
+  "set_id": {
+    "set": "WHI",
+    "number": "66"
+  },
+  "rarity": "common",
+  "id": "66_WHI",
+  "internal_name": "junior woodchuck guidebook"
+}

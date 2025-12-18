@@ -1,0 +1,30 @@
+{
+  "name": "Madam Mim",
+  "subtitle": "Fox",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "CHASING THE RABBIT When you play this character, banish her or return another chosen character of yours to your hand. Rush (This character can challenge the turn they're played.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ROF",
+    "number": "46"
+  },
+  "rarity": "rare",
+  "id": "46_ROF",
+  "internal_name": "madam mim_fox"
+}

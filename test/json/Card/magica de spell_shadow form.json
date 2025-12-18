@@ -1,0 +1,31 @@
+{
+  "name": "Magica De Spell",
+  "subtitle": "Shadow Form",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst",
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) DANCE OF DARKNESS When you play this character, you may return another chosen character of yours to your hand to draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "66"
+  },
+  "rarity": "uncommon",
+  "id": "66_JAF",
+  "internal_name": "magica de spell_shadow form"
+}

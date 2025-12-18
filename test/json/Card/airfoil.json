@@ -1,0 +1,21 @@
+{
+  "name": "Airfoil",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "I GOT TO BE GOING — If you've played 2 or more actions this turn, draw a card.",
+  "flavor_text": "Discovered in the lost Sea Duck, it looked good as new.",
+  "set_id": {
+    "set": "INK",
+    "number": "97"
+  },
+  "rarity": "common",
+  "id": "97_INK",
+  "internal_name": "airfoil"
+}

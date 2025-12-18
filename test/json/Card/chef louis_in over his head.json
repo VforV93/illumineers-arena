@@ -1,0 +1,26 @@
+{
+  "name": "Chef Louis",
+  "subtitle": "In Over His Head",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 6,
+  "willpower": 8,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "",
+  "flavor_text": "When added to a clear soup, the pale, triple-pointed leaves of Trispiritus can have a restorative effect. CAUTION: DO NOT confuse it with Three Thorns, which causes itchy rashes. —Hana's Herborium",
+  "set_id": {
+    "set": "WHI",
+    "number": "140"
+  },
+  "rarity": "uncommon",
+  "id": "140_WHI",
+  "internal_name": "chef louis_in over his head"
+}

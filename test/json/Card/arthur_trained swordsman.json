@@ -1,0 +1,27 @@
+{
+  "name": "Arthur",
+  "subtitle": "Trained Swordsman",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "It's not just fancy horses and swinging a sword around, you know! A true master must use his brain as well as his blade. —Merlin",
+  "set_id": {
+    "set": "ROF",
+    "number": "69"
+  },
+  "rarity": "common",
+  "id": "69_ROF",
+  "internal_name": "arthur_trained swordsman"
+}

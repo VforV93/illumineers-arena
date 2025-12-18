@@ -1,0 +1,21 @@
+{
+  "name": "Binding Contract",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "FOR ALL ETERNITY , one of your characters — Exert chosen character.",
+  "flavor_text": "Just a standard form, nothing to worry about.",
+  "set_id": {
+    "set": "ROF",
+    "number": "65"
+  },
+  "rarity": "uncommon",
+  "id": "65_ROF",
+  "internal_name": "binding contract"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "John Darling",
+  "subtitle": "Sophisticated Swordsman",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Pirate"
+  ],
+  "rules_text": "",
+  "flavor_text": "Get ready, Michael! Here they come!",
+  "set_id": {
+    "set": "AZS",
+    "number": "118"
+  },
+  "rarity": "uncommon",
+  "id": "118_AZS",
+  "internal_name": "john darling_sophisticated swordsman"
+}

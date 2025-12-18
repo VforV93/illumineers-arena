@@ -1,0 +1,28 @@
+{
+  "name": "Michael Darling",
+  "subtitle": "Playful Swordsman",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Pirate"
+  ],
+  "rules_text": "",
+  "flavor_text": "Hoist the colors! Prepare to fight! Teddy bear at the ready!",
+  "set_id": {
+    "set": "AZS",
+    "number": "111"
+  },
+  "rarity": "common",
+  "id": "111_AZS",
+  "internal_name": "michael darling_playful swordsman"
+}

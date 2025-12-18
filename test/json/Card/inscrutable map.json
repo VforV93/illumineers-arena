@@ -1,0 +1,21 @@
+{
+  "name": "Inscrutable Map",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "BACKTRACK , 1 — Chosen opposing character gets -1 until the start of your next turn.",
+  "flavor_text": "Nick: What kind of nonsense is this? Judy: These symbols must mean something...",
+  "set_id": {
+    "set": "WHI",
+    "number": "99"
+  },
+  "rarity": "uncommon",
+  "id": "99_WHI",
+  "internal_name": "inscrutable map"
+}

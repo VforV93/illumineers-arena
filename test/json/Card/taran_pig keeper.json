@@ -1,0 +1,29 @@
+{
+  "name": "Taran",
+  "subtitle": "Pig Keeper",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.) FOLLOW THE PIG Whenever this character quests, you may return a character card named Hen Wen from your discard to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "15"
+  },
+  "rarity": "uncommon",
+  "id": "15_WHI",
+  "internal_name": "taran_pig keeper"
+}

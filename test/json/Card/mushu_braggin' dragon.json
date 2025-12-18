@@ -1,0 +1,28 @@
+{
+  "name": "Mushu",
+  "subtitle": "Braggin' Dragon",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Dragon"
+  ],
+  "rules_text": "",
+  "flavor_text": "I'm the scariest thing <in> this forest. That pumpkin head should be scared of <me>!",
+  "set_id": {
+    "set": "WHI",
+    "number": "46"
+  },
+  "rarity": "common",
+  "id": "46_WHI",
+  "internal_name": "mushu_braggin' dragon"
+}

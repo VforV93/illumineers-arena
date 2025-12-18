@@ -1,0 +1,22 @@
+{
+  "name": "Ink Geyser",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald",
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Each player exerts all the cards in their inkwell. Then each player with more than 3 cards in their inkwell returns cards at random from their inkwell to their hand until they have 3 cards in their inkwell.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ARI",
+    "number": "119"
+  },
+  "rarity": "rare",
+  "id": "119_ARI",
+  "internal_name": "ink geyser"
+}

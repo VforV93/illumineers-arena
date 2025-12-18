@@ -1,0 +1,29 @@
+{
+  "name": "Helga Sinclair",
+  "subtitle": "Right-Hand Woman",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "Challenger +2 (While challenging, this character gets +2.)",
+  "flavor_text": "That was an order, not a suggestion. Let's go!",
+  "set_id": {
+    "set": "INK",
+    "number": "175"
+  },
+  "rarity": "common",
+  "id": "175_INK",
+  "internal_name": "helga sinclair_right-hand woman"
+}

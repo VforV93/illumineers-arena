@@ -1,0 +1,27 @@
+{
+  "name": "Baloo",
+  "subtitle": "Ol' Iron Paws",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "FIGHT LIKE A BEAR Your characters with 7 or more can't be dealt damage.",
+  "flavor_text": "Now, move. That's it. Now give me a big bear growl. Scare me.",
+  "set_id": {
+    "set": "ARI",
+    "number": "142"
+  },
+  "rarity": "legendary",
+  "id": "142_ARI",
+  "internal_name": "baloo_ol' iron paws"
+}

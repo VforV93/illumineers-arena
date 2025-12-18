@@ -1,0 +1,23 @@
+{
+  "name": "Malicious, Mean, and Scary",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can to sing this song for free.) Put 1 damage counter on each opposing character.",
+  "flavor_text": "My sneer could curdle dairy",
+  "set_id": {
+    "set": "WHI",
+    "number": "97"
+  },
+  "rarity": "uncommon",
+  "id": "97_WHI",
+  "internal_name": "malicious, mean, and scary"
+}

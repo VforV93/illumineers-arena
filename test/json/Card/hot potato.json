@@ -1,0 +1,21 @@
+{
+  "name": "Hot Potato",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Choose one: • Deal 2 damage to chosen character. • Banish chosen item.",
+  "flavor_text": "This is not going to end well. —Pleakley",
+  "set_id": {
+    "set": "AZS",
+    "number": "195"
+  },
+  "rarity": "uncommon",
+  "id": "195_AZS",
+  "internal_name": "hot potato"
+}

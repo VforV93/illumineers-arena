@@ -1,0 +1,28 @@
+{
+  "name": "Snow White",
+  "subtitle": "Unexpected Houseguest",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "How Do You Do?\\ You pay 1 less to play Seven Dwarfs characters.",
+  "flavor_text": "Nothing says ‘hello' better than a fresh-baked pie.",
+  "set_id": {
+    "set": "ROF",
+    "number": "24"
+  },
+  "rarity": "uncommon",
+  "id": "24_ROF",
+  "internal_name": "snow white_unexpected houseguest"
+}

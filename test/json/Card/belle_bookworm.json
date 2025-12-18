@@ -1,0 +1,28 @@
+{
+  "name": "Belle",
+  "subtitle": "Bookworm",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "USE YOUR IMAGINATION While an opponent has no cards in their hand, this character gets +2.",
+  "flavor_text": "There's nothing more tempting than a pile of unread books.",
+  "set_id": {
+    "set": "ROF",
+    "number": "71"
+  },
+  "rarity": "uncommon",
+  "id": "71_ROF",
+  "internal_name": "belle_bookworm"
+}

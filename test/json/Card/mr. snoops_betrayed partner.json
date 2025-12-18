@@ -1,0 +1,27 @@
+{
+  "name": "Mr. Snoops",
+  "subtitle": "Betrayed Partner",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "DOUBLE-CROSSING CROOK! During your turn, when this character is banished, you may draw a card.",
+  "flavor_text": "You can't do this to me, you swindler! We had a verbal agreement!",
+  "set_id": {
+    "set": "JAF",
+    "number": "143"
+  },
+  "rarity": "common",
+  "id": "143_JAF",
+  "internal_name": "mr. snoops_betrayed partner"
+}

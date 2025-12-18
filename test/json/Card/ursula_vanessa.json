@@ -1,0 +1,30 @@
+{
+  "name": "Ursula",
+  "subtitle": "Vanessa",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "Singer 4 (This character counts as cost 4 to sing songs.)",
+  "flavor_text": "This magic will certainly do the trick.",
+  "set_id": {
+    "set": "URS",
+    "number": "25"
+  },
+  "rarity": "common",
+  "id": "25_URS",
+  "internal_name": "ursula_vanessa"
+}

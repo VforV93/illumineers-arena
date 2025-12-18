@@ -1,0 +1,30 @@
+{
+  "name": "Maui",
+  "subtitle": "Half-Shark",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 7,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Deity"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) CHEEEEHOOOO! Whenever this character challenges another character, you may return an action card from your discard to your hand. WAYFINDING Whenever you play an action, gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "AZS",
+    "number": "124"
+  },
+  "rarity": "legendary",
+  "id": "124_AZS",
+  "internal_name": "maui_half-shark"
+}

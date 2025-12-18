@@ -1,0 +1,29 @@
+{
+  "name": "Helga Sinclair",
+  "subtitle": "Femme Fatale",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Helga Sinclair.) THIS CHANGES EVERYTHING Whenever this character quests, you may deal 3 damage to chosen damaged character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "INK",
+    "number": "74"
+  },
+  "rarity": "super",
+  "id": "74_INK",
+  "internal_name": "helga sinclair_femme fatale"
+}

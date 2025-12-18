@@ -1,0 +1,29 @@
+{
+  "name": "Hades",
+  "subtitle": "Ruthless Tyrant",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst",
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Deity"
+  ],
+  "rules_text": "SHORT ON PATIENCE When you play this character and whenever he quests, you may deal 2 damage to another chosen character of yours to draw 2 cards.",
+  "flavor_text": "Don't forget—I'm the guy with the leverage here.",
+  "set_id": {
+    "set": "JAF",
+    "number": "48"
+  },
+  "rarity": "super",
+  "id": "48_JAF",
+  "internal_name": "hades_ruthless tyrant"
+}

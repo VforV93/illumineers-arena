@@ -1,0 +1,27 @@
+{
+  "name": "Louis",
+  "subtitle": "Endearing Alligator",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "SENSITIVE SOUL This character enters play exerted. FRIENDLIER THAN HE LOOKS When you play this character, chosen opposing character gains Reckless during their next turn. (They can't quest and must challenge if able.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "95"
+  },
+  "rarity": "uncommon",
+  "id": "95_JAF",
+  "internal_name": "louis_endearing alligator"
+}

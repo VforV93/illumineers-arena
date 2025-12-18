@@ -1,0 +1,29 @@
+{
+  "name": "Della Duck",
+  "subtitle": "Unstoppable Mom",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 0,
+  "keywords": [
+    "Reckless"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Reckless (This character can't quest and must challenge each turn if able.)",
+  "flavor_text": "I survived the moon. How tough could the flooded Inklands be?",
+  "set_id": {
+    "set": "INK",
+    "number": "106"
+  },
+  "rarity": "common",
+  "id": "106_INK",
+  "internal_name": "della duck_unstoppable mom"
+}

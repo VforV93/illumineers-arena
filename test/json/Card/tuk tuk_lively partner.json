@@ -1,0 +1,29 @@
+{
+  "name": "Tuk Tuk",
+  "subtitle": "Lively Partner",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.) ON A ROLL When you play this character, you may move him and one of your other characters to the same location for free. The other character gets +2 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "127"
+  },
+  "rarity": "rare",
+  "id": "127_URS",
+  "internal_name": "tuk tuk_lively partner"
+}

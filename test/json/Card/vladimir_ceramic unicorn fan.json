@@ -1,0 +1,27 @@
+{
+  "name": "Vladimir",
+  "subtitle": "Ceramic Unicorn Fan",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 5,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "HIGH STANDARDS Whenever this character quests, you may banish chosen item.",
+  "flavor_text": "His commitment to excellent craftsmanship is unparalleled.",
+  "set_id": {
+    "set": "WHI",
+    "number": "75"
+  },
+  "rarity": "common",
+  "id": "75_WHI",
+  "internal_name": "vladimir_ceramic unicorn fan"
+}

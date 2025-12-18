@@ -1,0 +1,26 @@
+{
+  "name": "Powerline",
+  "subtitle": "Musical Superstar",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "ELECTRIC MOVE If you've played a song this turn, this character gains Rush this turn. (They can challenge the turn they're played.)",
+  "flavor_text": "For the first time ever, we're seeing it eye to eye.",
+  "set_id": {
+    "set": "FAB",
+    "number": "117"
+  },
+  "rarity": "rare",
+  "id": "117_FAB",
+  "internal_name": "powerline_musical superstar"
+}

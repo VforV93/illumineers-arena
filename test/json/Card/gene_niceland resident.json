@@ -1,0 +1,26 @@
+{
+  "name": "Gene",
+  "subtitle": "Niceland Resident",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "I GUESS YOU EARNED THIS Whenever this character quests, you may remove up to 2 damage from chosen character.",
+  "flavor_text": "Getting a medal feels pretty great. Making Gene squirm feels even better. —Wreck-It Ralph",
+  "set_id": {
+    "set": "JAF",
+    "number": "13"
+  },
+  "rarity": "common",
+  "id": "13_JAF",
+  "internal_name": "gene_niceland resident"
+}

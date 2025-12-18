@@ -1,0 +1,27 @@
+{
+  "name": "Thumper",
+  "subtitle": "Young Bunny",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 0,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "YOU CAN DO IT! — Chosen character gets +3 this turn.",
+  "flavor_text": "C'mon! Let's show that mean old high sultan what's what.",
+  "set_id": {
+    "set": "JAF",
+    "number": "134"
+  },
+  "rarity": "uncommon",
+  "id": "134_JAF",
+  "internal_name": "thumper_young bunny"
+}

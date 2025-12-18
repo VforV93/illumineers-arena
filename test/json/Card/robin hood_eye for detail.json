@@ -1,0 +1,29 @@
+{
+  "name": "Robin Hood",
+  "subtitle": "Eye for Detail",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "There's been a heap of legends and tall tales about Robin Hood. All different too. —Alan-a-Dale",
+  "set_id": {
+    "set": "ARI",
+    "number": "170"
+  },
+  "rarity": "common",
+  "id": "170_ARI",
+  "internal_name": "robin hood_eye for detail"
+}

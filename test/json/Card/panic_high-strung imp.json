@@ -1,0 +1,27 @@
+{
+  "name": "Panic",
+  "subtitle": "High-Strung Imp",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "STARTLED SHRIEK When you play this character, you may move up to 2 damage counters from chosen character to chosen opposing character.",
+  "flavor_text": "What the boss doesn't know won't hurt us. Much. I hope.",
+  "set_id": {
+    "set": "ARI",
+    "number": "75"
+  },
+  "rarity": "common",
+  "id": "75_ARI",
+  "internal_name": "panic_high-strung imp"
+}

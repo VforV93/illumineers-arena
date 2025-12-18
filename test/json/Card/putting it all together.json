@@ -1,0 +1,21 @@
+{
+  "name": "Putting It All Together",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen opposing character can't challenge during their next turn. Draw a card.",
+  "flavor_text": "Okay, so the ghostly glimmers were first seen <here>, and the trail of torn lorebook pages started in <this> part of the Illuminary... —Judy Hopps",
+  "set_id": {
+    "set": "WHI",
+    "number": "196"
+  },
+  "rarity": "common",
+  "id": "196_WHI",
+  "internal_name": "putting it all together"
+}

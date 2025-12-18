@@ -1,0 +1,27 @@
+{
+  "name": "Orville",
+  "subtitle": "Ace Pilot",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Boy, look at those things go! Whaddaya call 'em? Inkrunners? I wish I could fly like that.",
+  "set_id": {
+    "set": "INK",
+    "number": "13"
+  },
+  "rarity": "common",
+  "id": "13_INK",
+  "internal_name": "orville_ace pilot"
+}

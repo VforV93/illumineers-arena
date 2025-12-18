@@ -1,0 +1,28 @@
+{
+  "name": "Mushu",
+  "subtitle": "Fast-Talking Dragon",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Dragon"
+  ],
+  "rules_text": "LET'S GET THIS SHOW ON THE ROAD — Chosen character gains Rush this turn. (They can challenge the turn they're played.)",
+  "flavor_text": "Move, move, move! There's no time to explain. Well, maybe a little time, so listen up...",
+  "set_id": {
+    "set": "JAF",
+    "number": "130"
+  },
+  "rarity": "common",
+  "id": "130_JAF",
+  "internal_name": "mushu_fast-talking dragon"
+}

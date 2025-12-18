@@ -1,0 +1,27 @@
+{
+  "name": "Hydros",
+  "subtitle": "Ice Titan",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Titan"
+  ],
+  "rules_text": "BLIZZARD — Exert chosen character.",
+  "flavor_text": "Freeze Zeus!",
+  "set_id": {
+    "set": "INK",
+    "number": "39"
+  },
+  "rarity": "uncommon",
+  "id": "39_INK",
+  "internal_name": "hydros_ice titan"
+}

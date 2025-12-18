@@ -1,0 +1,27 @@
+{
+  "name": "Nani",
+  "subtitle": "Heist Mastermind",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "STICK TO THE PLAN — Another chosen character gains Resist +2 this turn. (Damage dealt to them is reduced by 2.) IT'S UP TO YOU, LILO Your characters named Lilo gain Support. (Whenever they quest, you may add their to another chosen character's this turn.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "JAF",
+    "number": "165"
+  },
+  "rarity": "rare",
+  "id": "165_JAF",
+  "internal_name": "nani_heist mastermind"
+}

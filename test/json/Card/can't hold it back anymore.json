@@ -1,0 +1,23 @@
+{
+  "name": "Can't Hold It Back Anymore",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 4 or more can to sing this song for free.) Exert chosen opposing character. Move all damage counters from all other characters to that character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WHI",
+    "number": "62"
+  },
+  "rarity": "rare",
+  "id": "62_WHI",
+  "internal_name": "can't hold it back anymore"
+}

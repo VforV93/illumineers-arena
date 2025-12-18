@@ -1,0 +1,31 @@
+{
+  "name": "Sisu",
+  "subtitle": "In Her Element",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Deity",
+    "Dragon"
+  ],
+  "rules_text": "Challenger +2 (While challenging, this character gets +2.)",
+  "flavor_text": "I'm a water dragon. This is water. It's sort of my thing.",
+  "set_id": {
+    "set": "AZS",
+    "number": "39"
+  },
+  "rarity": "common",
+  "id": "39_AZS",
+  "internal_name": "sisu_in her element"
+}

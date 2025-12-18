@@ -1,0 +1,27 @@
+{
+  "name": "Marshmallow",
+  "subtitle": "Terrifying Snowman",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 0,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "BEHEMOTH This character gets +1 for each card in your hand.",
+  "flavor_text": "You're very strong. Do you work out? —Olaf",
+  "set_id": {
+    "set": "URS",
+    "number": "51"
+  },
+  "rarity": "uncommon",
+  "id": "51_URS",
+  "internal_name": "marshmallow_terrifying snowman"
+}

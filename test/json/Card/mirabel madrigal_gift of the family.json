@@ -1,0 +1,30 @@
+{
+  "name": "Mirabel Madrigal",
+  "subtitle": "Gift of the Family",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Madrigal"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.) SAVING THE MIRACLE Whenever this character quests, your other Madrigal characters get +1 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "18"
+  },
+  "rarity": "super",
+  "id": "18_URS",
+  "internal_name": "mirabel madrigal_gift of the family"
+}

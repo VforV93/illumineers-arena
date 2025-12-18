@@ -1,0 +1,27 @@
+{
+  "name": "Jaq",
+  "subtitle": "Connoisseur of Climbing",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "SNEAKY IDEA When you play this character, chosen opposing character gains Reckless during their next turn. (They can't quest and must challenge if able.)",
+  "flavor_text": "Teamwork makes the cheese work.",
+  "set_id": {
+    "set": "URS",
+    "number": "77"
+  },
+  "rarity": "common",
+  "id": "77_URS",
+  "internal_name": "jaq_connoisseur of climbing"
+}

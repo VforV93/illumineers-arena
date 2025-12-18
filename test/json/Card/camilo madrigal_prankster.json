@@ -1,0 +1,28 @@
+{
+  "name": "Camilo Madrigal",
+  "subtitle": "Prankster",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "MANY FORMS At the start of your turn, you may choose one: • This character gets +1 this turn. • This character gains Challenger +2 this turn. (While challenging, this character gets +2.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "40"
+  },
+  "rarity": "uncommon",
+  "id": "40_URS",
+  "internal_name": "camilo madrigal_prankster"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Hercules",
+  "subtitle": "Divine Hero",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 6,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Resist"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Prince",
+    "Deity"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Hercules.) Resist +2 (Damage dealt to this character is reduced by 2.)",
+  "flavor_text": "A good guy to have around when something wrecks your inkworks.",
+  "set_id": {
+    "set": "ROF",
+    "number": "181"
+  },
+  "rarity": "rare",
+  "id": "181_ROF",
+  "internal_name": "hercules_divine hero"
+}

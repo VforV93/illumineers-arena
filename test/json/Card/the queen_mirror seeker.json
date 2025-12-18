@@ -1,0 +1,29 @@
+{
+  "name": "The Queen",
+  "subtitle": "Mirror Seeker",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "CALCULATING AND VAIN Whenever this character quests, you may look at the top 3 cards of your deck and put them back in any order.",
+  "flavor_text": "She has only one question, and she'd better like the answer.",
+  "set_id": {
+    "set": "INK",
+    "number": "156"
+  },
+  "rarity": "uncommon",
+  "id": "156_INK",
+  "internal_name": "the queen_mirror seeker"
+}

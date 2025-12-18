@@ -1,0 +1,30 @@
+{
+  "name": "Cinderella",
+  "subtitle": "Melody Weaver",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Singer 9 (This character counts as cost 9 to sing songs.) BEAUTIFUL VOICE Whenever this character sings a song, your other Princess characters get +1 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "URS",
+    "number": "4"
+  },
+  "rarity": "legendary",
+  "id": "4_URS",
+  "internal_name": "cinderella_melody weaver"
+}

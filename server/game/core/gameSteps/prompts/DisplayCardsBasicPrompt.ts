@@ -59,6 +59,7 @@ export class DisplayCardsBasicPrompt extends DisplayCardPrompt<IDisplayCardsBasi
             internalName: card.internalName,
             selectionState: DisplayCardSelectionState.ViewOnly,
             displayText: this.displayTextByCardUuid?.get(card.uuid),
+            ...(card.variant ? { variant: card.variant } : {}),
         }));
     }
 

@@ -160,6 +160,19 @@
     ]
   },
   {
+    "id": "2_AZS",
+    "variants": [
+      {
+        "id": "2_AZS",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "25P2_AZS",
+        "rarity": "special_glitter"
+      }
+    ]
+  },
+  {
     "id": "56_AZS",
     "variants": [
       {

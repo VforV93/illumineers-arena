@@ -75,12 +75,12 @@ export class DeckValidator {
         }
     }
 
-    public getUnimplementedCards(): { id: string; set_id: ISetCode; types: string; name_and_subtitle: string }[] {
-        const unimplementedCards: { id: string; set_id: ISetCode; types: string; name_and_subtitle: string }[] = [];
+    public getUnimplementedCards(): { id: string; set_id: ISetCode; types: string; name_and_subtitle: string; ink_colors: InkColor[] }[] {
+        const unimplementedCards: { id: string; set_id: ISetCode; types: string; name_and_subtitle: string; ink_colors: InkColor[] }[] = [];
 
         for (const [card_id, cardData] of this.cardData) {
             if (!cardData.implemented) {
-                unimplementedCards.push({ id: card_id, set_id: cardData.set_id, types: cardData.type, name_and_subtitle: cardData.name_and_subtitle });
+                unimplementedCards.push({ id: card_id, set_id: cardData.set_id, types: cardData.type, name_and_subtitle: cardData.name_and_subtitle, ink_colors: cardData.ink_colors });
             }
         }
 

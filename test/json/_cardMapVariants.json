@@ -82,6 +82,19 @@
     ]
   },
   {
+    "id": "70_INK",
+    "variants": [
+      {
+        "id": "70_INK",
+        "rarity": "rare"
+      },
+      {
+        "id": "7P3_FAB",
+        "rarity": "special_challenge"
+      }
+    ]
+  },
+  {
     "id": "90_INK",
     "variants": [
       {
@@ -281,6 +294,19 @@
       {
         "id": "211_WHI",
         "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "97_WHI",
+    "variants": [
+      {
+        "id": "97_WHI",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "231_WHI",
+        "rarity": "enchanted"
       }
     ]
   },

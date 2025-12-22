@@ -13,17 +13,20 @@ import { PromptType } from '../core/gameSteps/PromptInterfaces.js';
 
 export type IPlayCharacterActionProperties = IPlayCardActionProperties & {
     entersExerted?: boolean;
+    entersDamageAmount?: number;
 };
 
 
 export class PlayCharacterAction extends PlayCardAction {
     private entersExerted: boolean;
+    private entersDamageAmount: number;
 
     public constructor(game: Game, card: Card, properties: IPlayCharacterActionProperties) {
         super(game, card, properties);
 
         // default to false
         this.entersExerted = !!properties.entersExerted;
+        this.entersDamageAmount = properties.entersDamageAmount || 0;
     }
 
     public override executeHandler(context: PlayCardContext): void {
@@ -60,7 +63,8 @@ export class PlayCharacterAction extends PlayCardAction {
             new PutIntoPlaySystem({
                 target: context.source,
                 controller: context.player,
-                entersExerted: this.entersExerted
+                entersExerted: this.entersExerted,
+                entersDamageAmount: this.entersDamageAmount
             }).generateEvent(context),
             this.generateOnPlayEvent(context)
         ];

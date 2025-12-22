@@ -28,15 +28,12 @@ describe('Go Go Tomago Darting Dynamo', function() {
                     'Cancel'
                 ]);
                 context.player1.clickPrompt('Play Go Go Tomago');
+                expect(context.player1.exertedInkCount).toBe(2);
 
                 expect(context.player1).toBeAbleToSelectExactly([context.peteGamesReferee]);
                 context.player1.clickCard(context.peteGamesReferee);
 
-                expect(context.player1).toHaveEnabledPromptButtons([
-                    'Trigger',
-                    'Pass'
-                ]);
-                context.player1.clickPrompt('Trigger');
+                expect(context.player1.exertedInkCount).toBe(4);
 
                 expect(context.goGoTomagoDartingDynamo).toBeInZone('character');
                 expect(context.player1.lore).toBe(startingLore + context.peteGamesReferee.damage);
@@ -48,8 +45,10 @@ describe('Go Go Tomago Darting Dynamo', function() {
 
                 context.player1.clickCard(context.goGoTomagoDartingDynamo);
                 context.player1.clickPrompt('Play Go Go Tomago');
+                expect(context.player1.exertedInkCount).toBe(2);
 
                 context.player1.clickPrompt('Pass');
+                expect(context.player1.exertedInkCount).toBe(2);
 
                 expect(context.goGoTomagoDartingDynamo).toBeInZone('character');
                 expect(context.player1.lore).toBe(startingLore);

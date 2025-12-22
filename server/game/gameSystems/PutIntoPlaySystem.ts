@@ -4,11 +4,13 @@ import { CardTargetSystem, type ICardTargetSystemProperties } from '../core/game
 import type { Card } from '../core/card/Card';
 import type { Player } from '../core/Player';
 import * as EnumHelpers from '../core/utils/EnumHelpers';
+import { DamageSourceType } from '../IDamageOrDefeatSource';
 
 export interface IPutIntoPlayProperties extends ICardTargetSystemProperties {
     controller?: Player | RelativePlayer;
     overrideZone?: ZoneName;
     entersExerted?: boolean;
+    entersDamageAmount?: number;
 }
 
 export class PutIntoPlaySystem<TContext extends AbilityContext = AbilityContext> extends CardTargetSystem<TContext, IPutIntoPlayProperties> {
@@ -20,7 +22,8 @@ export class PutIntoPlaySystem<TContext extends AbilityContext = AbilityContext>
     protected override defaultProperties: IPutIntoPlayProperties = {
         controller: RelativePlayer.Self,
         overrideZone: null,
-        entersExerted: false
+        entersExerted: false,
+        entersDamageAmount: 0
     };
 
     public eventHandler(event): void {
@@ -34,6 +37,10 @@ export class PutIntoPlaySystem<TContext extends AbilityContext = AbilityContext>
 
         if (event.card.type === CardType.Character) {
             event.card.makeFreshInk();
+        }
+
+        if (event.entersDamageAmount > 0) {
+            event.card.addDamage(event.entersDamageAmount, { type: DamageSourceType.Ability, card: event.card, event: event });
         }
     }
 
@@ -64,7 +71,7 @@ export class PutIntoPlaySystem<TContext extends AbilityContext = AbilityContext>
 
     protected override addPropertiesToEvent(event, card: Card, context: TContext, additionalProperties: Partial<IPutIntoPlayProperties>): void {
         // TODO:rename this class and all related classes / methods as PutUnitIntoPlay
-        const { controller, overrideZone, entersExerted } = this.generatePropertiesFromContext(
+        const { controller, overrideZone, entersExerted, entersDamageAmount } = this.generatePropertiesFromContext(
             context,
             additionalProperties
         ) as IPutIntoPlayProperties;
@@ -73,6 +80,7 @@ export class PutIntoPlaySystem<TContext extends AbilityContext = AbilityContext>
         event.controller = controller;
         event.originalZone = overrideZone || card.zoneName;
         event.entersExerted = entersExerted || card.hasOngoingEffect(EffectName.EntersPlayExerted); /*  || (newController.hasOngoingEffect(EffectName.TokenUnitsEnterPlayReady) && EnumHelpers.isToken(card.type) )*/
+        event.entersDamageAmount = entersDamageAmount;
         event.newController = newController;
         event.setPreResolutionEffect((event) => {
             const card: Card = event.card;

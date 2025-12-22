@@ -179,6 +179,12 @@ export interface IAbilityProps<TContext extends AbilityContext> {
     cardName?: string;
 
     /**
+     * Cost required to be paid before the ability will activate. Can be a single cost, array of costs, or a function that returns cost(s).
+     */
+    cost?: ICost<TContext> | ICost<TContext>[] | ((context: TContext) => ICost<TContext> | ICost<TContext>[]);
+
+
+    /**
      * Indicates if triggering the ability is optional (in which case the player will be offered the
      * 'Pass' button on resolution) or if it is mandatory
      */

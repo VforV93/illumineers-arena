@@ -117,6 +117,10 @@
       {
         "id": "226_FAB",
         "rarity": "enchanted"
+      },
+      {
+        "id": "41P3_URS",
+        "rarity": "special_location"
       }
     ]
   },
@@ -130,6 +134,27 @@
       {
         "id": "210_URS",
         "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "84_URS",
+    "variants": [
+      {
+        "id": "84_URS",
+        "rarity": "common"
+      },
+      {
+        "id": "212_FAB",
+        "rarity": "epic"
+      },
+      {
+        "id": "1C2_FAB",
+        "rarity": "special_challenge_book"
+      },
+      {
+        "id": "5C2_FAB",
+        "rarity": "special_challenge_book"
       }
     ]
   },

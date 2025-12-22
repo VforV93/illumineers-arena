@@ -1,0 +1,25 @@
+import AbilityHelper from '../../../AbilityHelper';
+import { CharacterCard } from '../../../core/card/CharacterCard';
+import { CardType, RelativePlayer, ZoneName } from '../../../core/Constants';
+
+export default class FinnickTinyTerror extends CharacterCard {
+    protected override getImplementationId() {
+        return {
+            id: '74_WHI',
+            internalName: 'finnick_tiny terror'
+        };
+    }
+
+    public override setupCardAbilities() {
+        this.addWhenPlayedAbility({
+            title: '[YOU BETTER RUN] When you play this character, you may pay 2 to return chosen opposing character with 2 or less to their player\'s hand.',
+            optional: true,
+            cost: AbilityHelper.costs.abilityActivationResourceCost(2),
+            targetResolver: { cardTypeFilter: CardType.Character,
+                controller: RelativePlayer.Opponent,
+                zoneFilter: ZoneName.Character,
+                cardCondition: (card) => card.isCharacter() && card.getStrength() <= 2,
+                immediateEffect: AbilityHelper.immediateEffects.returnToHand() },
+        });
+    }
+}

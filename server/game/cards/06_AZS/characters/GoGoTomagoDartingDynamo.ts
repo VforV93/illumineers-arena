@@ -14,15 +14,13 @@ export default class GoGoTomagoDartingDynamo extends CharacterCard {
         this.addWhenPlayedAbility({
             title: '[STOP WHINING, WOMAN UP] When you play this character, you may pay 2 to gain lore equal to the damage on chosen opposing character.',
             optional: true,
+            cost: AbilityHelper.costs.abilityActivationResourceCost(2),
             targetResolver: { cardTypeFilter: CardType.Character,
                 controller: RelativePlayer.Opponent,
                 zoneFilter: ZoneName.Character,
                 immediateEffect: AbilityHelper.immediateEffects.noAction({ hasLegalTarget: true }) },
             ifYouDo: (ifYouDoContext) => ({
-                title: 'Pay 2 to gain lore equal to the damage on chosen opposing character.',
-                thenCondition: () => ifYouDoContext.target.damage > 0,
-                cost: AbilityHelper.costs.abilityActivationResourceCost(2),
-                optional: true,
+                title: 'Gain lore equal to the damage on chosen opposing character.',
                 immediateEffect: AbilityHelper.immediateEffects.gainLore({ type: GainLoreType.Other, loreAmount: ifYouDoContext.target.damage })
             })
         });

@@ -71,6 +71,8 @@ import type { IDiscardSpecificCardProperties } from './DiscardSpecificCardSystem
 import { DiscardSpecificCardSystem } from './DiscardSpecificCardSystem';
 import type { IShiftProperties } from './ShiftStepsSystem';
 import { ShiftStepsSystem } from './ShiftStepsSystem';
+import type { IPlayerPhaseLastingEffectProperties } from './PlayerPhaseLastingEffectSystem';
+import { PlayerPhaseLastingEffectSystem } from './PlayerPhaseLastingEffectSystem';
 
 
 type PropsFactory<Props, TContext extends AbilityContext = AbilityContext> = Props | ((context: TContext) => Props);
@@ -111,6 +113,10 @@ export function draw<TContext extends AbilityContext = AbilityContext>(propertyF
  */
 export function drawSpecificCard<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDrawSpecificCardProperties, TContext> = {}) {
     return new DrawSpecificCardSystem<TContext>(propertyFactory);
+}
+
+export function forThisPhasePlayerEffect<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IPlayerPhaseLastingEffectProperties, TContext>) {
+    return new PlayerPhaseLastingEffectSystem<TContext>(propertyFactory);
 }
 
 /**

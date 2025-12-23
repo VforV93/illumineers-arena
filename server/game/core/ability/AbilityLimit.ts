@@ -1,88 +1,28 @@
+import type EventEmitter from 'events';
 import { EventName } from '../Constants';
 import type { Player } from '../Player';
 import type { CardAbility } from './CardAbility';
-import { GameObjectBase, type IGameObjectBaseState } from '../GameObjectBase';
-import type Game from '../Game';
-import type { IEventRegistration } from '../../Interfaces';
 
 export interface IAbilityLimit {
-    get ability(): CardAbility | null;
-    set ability(value: CardAbility);
-    clone(): AbilityLimit;
+    ability?: CardAbility;
+    currentUser: null | string;
+    clone(): IAbilityLimit;
     isRepeatable(): boolean;
     isAtMax(player: Player): boolean;
     increment(player: Player): void;
     reset(): void;
-    registerEvents(): void;
-    unregisterEvents(): void;
+    registerEvents(eventEmitter: EventEmitter): void;
+    unregisterEvents(eventEmitter: EventEmitter): void;
+    isEpicActionLimit(): this is EpicActionLimit;
 }
 
-export interface IAbilityLimitState extends IGameObjectBaseState {
-    isRegistered: boolean;
-}
-
-export abstract class AbilityLimit<TState extends IAbilityLimitState = IAbilityLimitState> extends GameObjectBase<TState> implements IAbilityLimit {
-    public ability: CardAbility | null = null;
-
-    // eslint-disable-next-line @typescript-eslint/class-literal-property-style
-    public get alwaysTrackState(): boolean {
-        return true;
-    }
-
-    protected override setupDefaultState(): void {
-        super.setupDefaultState();
-
-        this.state.isRegistered = false;
-    }
-
-    protected override afterSetState(oldState: TState): void {
-        if (this.state.isRegistered !== oldState.isRegistered) {
-            if (this.state.isRegistered) {
-                this.registerEvents();
-            } else {
-                this.unregisterEvents();
-            }
-        }
-    }
-
-    public cleanupOnRemove(oldState: TState): void {
-        if (oldState.isRegistered) {
-            this.unregisterEvents();
-        }
-    }
-
-    public registerEvents(): void {
-        this.state.isRegistered = true;
-    }
-
-    public unregisterEvents(): void {
-        this.state.isRegistered = false;
-    }
-
-    public abstract clone(): AbilityLimit;
-    public abstract isRepeatable(): boolean;
-    public abstract isAtMax(player: Player): boolean;
-    public abstract increment(player: Player): void;
-    public abstract reset(): void;
-}
-
-interface IPerPlayerAbilityLimitState extends IAbilityLimitState {
-    useCount: Map<string, number>;
-}
-
-interface IPerGameAbilityLimitState extends IAbilityLimitState {
-    useCount: 0;
-}
-
-export class UnlimitedAbilityLimit extends AbilityLimit<IPerPlayerAbilityLimitState> {
-    protected override setupDefaultState(): void {
-        super.setupDefaultState();
-
-        this.state.useCount = new Map();
-    }
+export class UnlimitedAbilityLimit implements IAbilityLimit {
+    public ability?: CardAbility;
+    public currentUser: null | string = null;
+    private useCount = new Map<string, number>();
 
     public clone() {
-        return new UnlimitedAbilityLimit(this.game);
+        return new UnlimitedAbilityLimit();
     }
 
     public isRepeatable(): boolean {
@@ -95,78 +35,44 @@ export class UnlimitedAbilityLimit extends AbilityLimit<IPerPlayerAbilityLimitSt
 
     public increment(player: Player): void {
         const key = this.getKey(player.name);
-        this.state.useCount.set(key, this.currentForPlayer(player) + 1);
+        this.useCount.set(key, this.currentForPlayer(player) + 1);
     }
 
     public reset(): void {
-        this.state.useCount.clear();
+        this.useCount.clear();
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-empty-function
+    public registerEvents(eventEmitter: EventEmitter): void {}
+
+    // eslint-disable-next-line @typescript-eslint/no-empty-function
+    public unregisterEvents(eventEmitter: EventEmitter): void {}
+
     public currentForPlayer(player: Player) {
-        return this.state.useCount.get(this.getKey(player.name)) ?? 0;
+        return this.useCount.get(this.getKey(player.name)) ?? 0;
+    }
+
+    public isEpicActionLimit(): this is EpicActionLimit {
+        return false;
     }
 
     private getKey(player: string): string {
+        if (this.currentUser) {
+            return player + this.currentUser;
+        }
         return player;
     }
 }
 
-export class PerGameAbilityLimit extends AbilityLimit<IPerGameAbilityLimitState> {
+export class PerGameAbilityLimit implements IAbilityLimit {
+    public ability?: CardAbility;
     public currentUser: null | string = null;
-    public readonly max: number;
+    private useCount = new Map<string, number>();
 
-    public constructor(game: Game, max: number) {
-        super(game);
-        this.max = max;
-    }
-
-    protected override setupDefaultState(): void {
-        super.setupDefaultState();
-
-        this.state.useCount = 0;
-    }
+    public constructor(public max: number) {}
 
     public clone() {
-        return new PerGameAbilityLimit(this.game, this.max);
-    }
-
-    public isRepeatable(): boolean {
-        return false;
-    }
-
-    public isAtMax(player: Player): boolean {
-        return this.state.useCount >= this.max;
-    }
-
-    public increment(player: Player): void {
-        this.state.useCount++;
-    }
-
-    public reset(): void {
-        this.state.useCount = 0;
-    }
-
-    public currentForPlayer(): number {
-        return this.state.useCount;
-    }
-}
-
-export class PerPlayerPerGameAbilityLimit extends AbilityLimit<IPerPlayerAbilityLimitState> {
-    public readonly max: number;
-
-    public constructor(game: Game, max: number) {
-        super(game);
-        this.max = max;
-    }
-
-    protected override setupDefaultState(): void {
-        super.setupDefaultState();
-
-        this.state.useCount = new Map();
-    }
-
-    public clone() {
-        return new PerPlayerPerGameAbilityLimit(this.game, this.max);
+        return new PerGameAbilityLimit(this.max);
     }
 
     public isRepeatable(): boolean {
@@ -179,114 +85,106 @@ export class PerPlayerPerGameAbilityLimit extends AbilityLimit<IPerPlayerAbility
 
     public increment(player: Player): void {
         const key = this.getKey(player.name);
-        this.state.useCount.set(key, this.currentForPlayer(player) + 1);
+        this.useCount.set(key, this.currentForPlayer(player) + 1);
     }
 
     public reset(): void {
-        this.state.useCount.clear();
+        this.useCount.clear();
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-empty-function
+    public registerEvents(eventEmitter: EventEmitter): void {}
+
+    // eslint-disable-next-line @typescript-eslint/no-empty-function
+    public unregisterEvents(eventEmitter: EventEmitter): void {}
+
     public currentForPlayer(player: Player) {
-        return this.state.useCount.get(this.getKey(player.name)) ?? 0;
+        return this.useCount.get(this.getKey(player.name)) ?? 0;
+    }
+
+    public isEpicActionLimit(): this is EpicActionLimit {
+        return false;
     }
 
     private getKey(player: string): string {
+        if (this.currentUser) {
+            return player + this.currentUser;
+        }
         return player;
     }
 
     private getModifiedMax(player: Player): number {
-        const ability = this.ability;
-        return ability ? ability.card.getModifiedAbilityLimitMax(player, ability, this.max) : this.max;
+        return this.ability ? this.ability.card.getModifiedAbilityLimitMax(player, this.ability, this.max) : this.max;
     }
 }
 
-export class RepeatableAbilityLimit extends PerPlayerPerGameAbilityLimit {
-    private readonly eventName: Set<EventName>;
-    private eventRegistrations?: IEventRegistration[];
-
+export class RepeatableAbilityLimit extends PerGameAbilityLimit {
     public constructor(
-        game: Game,
         max: number,
-        eventName: Set<EventName>
+        private eventName: Set<EventName>
     ) {
-        super(game, max);
-        this.eventName = eventName;
+        super(max);
     }
 
     public override clone() {
-        return new RepeatableAbilityLimit(this.game, this.max, this.eventName);
+        return new RepeatableAbilityLimit(this.max, this.eventName);
     }
 
     public override isRepeatable(): boolean {
         return true;
     }
 
-    public override registerEvents(): void {
-        super.registerEvents();
-
-        if (this.eventRegistrations) {
-            return;
-        }
-
-        this.eventRegistrations = [...this.eventName].map((eventName) => ({
-            name: eventName,
-            handler: () => this.reset()
-        }));
-
-        for (const event of this.eventRegistrations) {
-            this.game.on(event.name, event.handler);
+    public override registerEvents(eventEmitter: EventEmitter): void {
+        for (const eventN of this.eventName) {
+            eventEmitter.on(eventN, () => this.reset());
         }
     }
 
-    public override unregisterEvents(): void {
-        super.unregisterEvents();
-
-        if (!this.eventRegistrations) {
-            return;
+    public override unregisterEvents(eventEmitter: EventEmitter): void {
+        for (const eventN of this.eventName) {
+            eventEmitter.removeListener(eventN, () => this.reset());
         }
-
-        for (const event of this.eventRegistrations) {
-            this.game.removeListener(event.name, event.handler);
-        }
-        this.eventRegistrations = null;
     }
 }
 
-export class AbilityLimitInstance {
-    private readonly game: Game;
-    public constructor(game: Game) {
-        this.game = game;
+export class EpicActionLimit extends PerGameAbilityLimit {
+    public constructor() {
+        super(1);
     }
 
-    public repeatable(max: number, eventName: EventName) {
-        return new RepeatableAbilityLimit(this.game, max, new Set([eventName]));
+    public override clone() {
+        return new EpicActionLimit();
     }
 
-    public perPhase(max: number) {
-        return new RepeatableAbilityLimit(this.game, max, new Set([EventName.OnPhaseEnded]));
+    public override isEpicActionLimit(): this is EpicActionLimit {
+        return true;
     }
 
-    public perRound(max: number) {
-        return new RepeatableAbilityLimit(this.game, max, new Set([EventName.OnRoundEnded]));
-    }
+    // this prevents the limit from being reset when a leader is defeated
+    // eslint-disable-next-line @typescript-eslint/no-empty-function
+    public override reset() {}
+}
 
-    /**
-     * A per-game ability limit that is tracked regardless of player.
-     *
-     * Use this ability for card effects whose limit applies to a card,
-     * rather than to a player.
-     *
-     * @param max The maximum number of times this ability can be used in a game.
-     */
-    public perGame(max: number) {
-        return new PerGameAbilityLimit(this.game, max);
-    }
+export function repeatable(max: number, eventName: EventName) {
+    return new RepeatableAbilityLimit(max, new Set([eventName]));
+}
 
-    public perPlayerPerGame(max: number) {
-        return new PerPlayerPerGameAbilityLimit(this.game, max);
-    }
+export function perPhase(max: number) {
+    return new RepeatableAbilityLimit(max, new Set([EventName.OnPhaseEnded]));
+}
 
-    public unlimited() {
-        return new UnlimitedAbilityLimit(this.game);
-    }
+export function perRound(max: number) {
+    return new RepeatableAbilityLimit(max, new Set([EventName.OnRoundEnded]));
+}
+
+export function perGame(max: number) {
+    return new PerGameAbilityLimit(max);
+}
+
+export function epicAction() {
+    return new EpicActionLimit();
+}
+
+export function unlimited() {
+    return new UnlimitedAbilityLimit();
 }

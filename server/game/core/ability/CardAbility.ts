@@ -10,7 +10,7 @@ import * as ChatHelpers from '../chat/ChatHelpers';
 import { CardAbilityStep } from './CardAbilityStep';
 import type { AbilityContext } from './AbilityContext';
 import type { GameSystem } from '../gameSystem/GameSystem';
-import { UnlimitedAbilityLimit } from './AbilityLimit';
+import * as AbilityLimit from './AbilityLimit';
 
 export abstract class CardAbility extends CardAbilityStep {
     public readonly abilityIdentifier: string;
@@ -21,8 +21,8 @@ export abstract class CardAbility extends CardAbilityStep {
     public constructor(game: Game, card: Card, properties, type = AbilityType.Effect) {
         super(game, card, properties, type);
 
-        this.limit = properties.limit || new UnlimitedAbilityLimit(this.game);
-        this.limit.registerEvents();
+        this.limit = properties.limit || AbilityLimit.unlimited();  // new UnlimitedAbilityLimit(this.game);
+        this.limit.registerEvents(game);
         this.limit.ability = this;
 
         this.printedAbility = properties.printedAbility ?? true;

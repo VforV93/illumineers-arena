@@ -76,7 +76,7 @@ export function getEffectMessage<TContext extends AbilityContext, TProperties ex
             durationStr = ' for this phase';
             break;
         case Duration.UntilEndOfRound:
-            durationStr = ' for the rest of the round';
+            durationStr = ' for the rest of the turn';
             break;
         case Duration.WhileSourceInPlay:
             durationStr = ' while in play';

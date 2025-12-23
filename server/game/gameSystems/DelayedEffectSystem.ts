@@ -3,7 +3,7 @@ import { Duration, EventName, GameStateChangeRequired } from '../core/Constants'
 import type { IGameSystemProperties } from '../core/gameSystem/GameSystem';
 import { GameSystem } from '../core/gameSystem/GameSystem';
 import type { IOngoingEffectFactory, WhenType } from '../Interfaces';
-import { PerPlayerPerGameAbilityLimit, type AbilityLimit } from '../core/ability/AbilityLimit';
+import { PerGameAbilityLimit, type IAbilityLimit } from '../core/ability/AbilityLimit';
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import * as Contract from '../core/utils/Contract';
 import * as Helpers from '../core/utils/Helpers';
@@ -22,7 +22,7 @@ export interface IDelayedEffectProperties extends IGameSystemProperties {
     title: string;
     when: WhenType;
     duration?: Duration;
-    limit?: AbilityLimit;
+    limit?: IAbilityLimit;
     immediateEffect: GameSystem<TriggeredAbilityContext>;
     delayedEffectType: DelayedEffectType;
     effectDescription?: string;
@@ -104,7 +104,7 @@ export class DelayedEffectSystem<TContext extends AbilityContext = AbilityContex
                 title,
                 when,
                 immediateEffect,
-                limit: limit ?? new PerPlayerPerGameAbilityLimit(context.game, 1),
+                limit: limit ?? new PerGameAbilityLimit(1),
             })
         };
 

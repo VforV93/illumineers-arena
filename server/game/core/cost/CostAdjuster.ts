@@ -109,7 +109,7 @@ export class CostAdjuster {
 
         this.limit = properties.limit;
         if (this.limit) {
-            this.limit.registerEvents();
+            this.limit.registerEvents(game);
         }
 
         this.matchAbilityCosts = !!properties.matchAbilityCosts;
@@ -153,7 +153,7 @@ export class CostAdjuster {
     }
 
     public unregisterEvents(): void {
-        this.limit?.unregisterEvents();
+        this.limit?.unregisterEvents(this.game);
     }
 
     private checkMatch(card: Card) {

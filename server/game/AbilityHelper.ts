@@ -2,10 +2,10 @@ import Effects from './ongoingEffects/OngoingEffectLibrary';
 import * as GameSystems from './gameSystems/GameSystemLibrary';
 // import StateWatcherLibrary from './stateWatchers/StateWatcherLibrary';
 import * as Costs from './costs/CostLibrary.js';
-import { AbilityLimitInstance } from './core/ability/AbilityLimit';
+import * as AbilityLimit from './core/ability/AbilityLimit';
 
 export = {
-    limit: AbilityLimitInstance,
+    limit: AbilityLimit,
     ongoingEffects: Effects,
     costs: Costs,
     immediateEffects: GameSystems,

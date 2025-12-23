@@ -491,7 +491,8 @@ export class Player extends GameObject<IPlayerState> {
      * @param {Card=} target BaseCard
      */
     public markUsedAdjusters(playingType: PlayType, card: Card, context: AbilityContext, target: Card | undefined = null) {
-        const matchingAdjusters = this.costAdjusters.filter((adjuster) => adjuster.canAdjust(card, context, { attachTarget: target }));  //  , penaltyAspect: aspects removed this!
+        const canAdjustProps: ICanAdjustProperties = { attachTarget: target, isAbilityCost: !context.ability.isPlayCardAbility() };
+        const matchingAdjusters = this.costAdjusters.filter((adjuster) => adjuster.canAdjust(card, context, canAdjustProps));
         matchingAdjusters.forEach((adjuster) => {
             adjuster.markUsed();
             if (adjuster.isExpired()) {

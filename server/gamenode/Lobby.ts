@@ -154,8 +154,7 @@ export class Lobby {
     private createLobbyLink(): string {
         return process.env.ENVIRONMENT === 'development'
             ? `http://localhost:3000/lobby?lobbyId=${this._id}`
-            // : `https://illumineers-arena.net/lobby?lobbyId=${this._id}`; // todo: uncomment this when the server is live
-            : `https://octopus-app-3m89b.ondigitalocean.app/lobby?lobbyId=${this._id}`;
+            : `https://illumineers-arena.ink/lobby?lobbyId=${this._id}`;
     }
 
     private updateUserLastActivity(id: string): void {

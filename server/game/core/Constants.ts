@@ -252,12 +252,16 @@ export enum Rarity {
     SuperRare = 'super_rare',
     Legendary = 'legendary',
     Enchanted = 'enchanted',
+    D23 = 'd23',
     Epic = 'epic',
     Iconic = 'iconic',
-    SpecialChallenge = 'special_challenge',
     SpecialDark = 'special_dark',
     SpecialStars = 'special_stars',
     SpecialGlitter = 'special_glitter',
+    SpecialLocation = 'special_location',
+    SpecialChallenge = 'special_challenge',
+    SpecialChallengeBook = 'special_challenge_book',
+    SpecialChallengeEnchanted = 'special_challenge_enchanted',
 }
 
 export enum KeywordName {

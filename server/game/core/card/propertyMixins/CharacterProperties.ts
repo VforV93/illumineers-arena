@@ -1062,7 +1062,15 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             const modifierEffects: IOngoingCardEffect[] = rawEffects.filter((effect) => effect.type === EffectName.ModifyStats);
             const wrappedStatsModifiers = modifierEffects.map((modifierEffect) => StatsModifierWrapper.fromEffect(modifierEffect, this));
 
-            if (!this.isShifted()) {
+            // exclusions.includes('challenger')
+            // Check if exclusions is a string or array of strings and does NOT include 'challenger'
+            let excludeChallenger = false;
+            if (typeof exclusions === 'string') {
+                excludeChallenger = exclusions === 'challenger';
+            } else if (Array.isArray(exclusions)) {
+                excludeChallenger = exclusions.includes('challenger');
+            }
+            if (!this.isShifted() && !excludeChallenger) {
                 const challengerAmount = this.getNumericKeywordTotal(KeywordName.Challenger);
                 if (this.isAttacking() && challengerAmount > 0) {
                     const challengerModifier = { strength: challengerAmount, willpower: 0, lore: 0, moveCost: 0, singerValue: 0 };
@@ -1302,7 +1310,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                     ...super.getSummary(activePlayer),
                     strength: this.getOriginalStatValue(StatType.Strength),  // this.getStrength(),
                     willpower: this.getOriginalStatValue(StatType.Willpower),  // this.getWillpower(),
-                    additionalStrength: this.getAdditionalStatValue(StatType.Strength),
+                    additionalStrength: this.getAdditionalStatValue(StatType.Strength, true, ['challenger']),
                     additionalWillpower: this.getAdditionalStatValue(StatType.Willpower),
                     questValue: this.getQuestValue(),
                     freshInk: this.state.freshInk,

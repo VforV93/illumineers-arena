@@ -1,0 +1,33 @@
+import AbilityHelper from '../../../AbilityHelper';
+import { CharacterCard } from '../../../core/card/CharacterCard';
+import { KeywordName } from '../../../core/Constants';
+
+export default class NalaUndauntedLioness extends CharacterCard {
+    protected override getImplementationId () {
+        return {
+            id: '173_FAB',
+            internalName: 'nala_undaunted lioness',
+        };
+    }
+
+    public override setupCardAbilities () {
+        this.addConstantAbility({
+            title: '[DETERMINED DIVERSION] While this character has no damage, she gets +1<LORE> and gains Resist +1.',
+            condition: (context) => context.source.damage === 0,
+            ongoingEffect: AbilityHelper.ongoingEffects.modifyStats({
+                strength: 0,
+                willpower: 0,
+                lore: 1,
+                moveCost: 0,
+                singerValue: 0
+            })
+        });
+
+        this.addConstantAbility({
+            title: '[DETERMINED DIVERSION] While this character has no damage, she gets +1<LORE> and gains Resist +1.',
+            condition: (context) => context.source.damage === 0,
+            ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Resist, amount: 1 })
+        });
+    }
+}
+

@@ -336,6 +336,19 @@
     ]
   },
   {
+    "id": "106_WHI",
+    "variants": [
+      {
+        "id": "106_WHI",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "214_WHI",
+        "rarity": "epic"
+      }
+    ]
+  },
+  {
     "id": "173_WHI",
     "variants": [
       {

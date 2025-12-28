@@ -239,7 +239,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
     /** @deprecated use title instead**/
     public override get name() {
-        return this.title;
+        return this.titleAndSubtitle;
     }
 
     public get setId(): ISetId {

@@ -1,6 +1,7 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, DamageCounterType, RelativePlayer, WildcardRelativePlayer, ZoneName } from '../../../core/Constants';
+import { CardTargetResolver } from '../../../core/ability/abilityTargets/CardTargetResolver';
 
 export default class MadamMimElephant extends CharacterCard {
     protected override getImplementationId() {
@@ -30,15 +31,27 @@ export default class MadamMimElephant extends CharacterCard {
         this.addTriggeredAbility({
             title: '[SNEAKY MOVE] At the start of your turn, you may move up to 2 damage counters from this character to chosen opposing character.',
             when: {
-                onSetPhase: (event, context) => context.game.actionPhaseActivePlayer === context.source.owner && context.source.owner.opponent.getPlayCharacters().length > 0
+                onSetPhase: (event, context) => context.game.actionPhaseActivePlayer === context.source.owner
             },
-            immediateEffect: AbilityHelper.immediateEffects.distributeHealingAmong({
-                cardCondition: (card, context) => card.isCharacter() && card.damage > 0 && card.uuid === context.source.uuid,
-                amountToDistribute: 2,
-                controller: WildcardRelativePlayer.Any,
-                canChooseNoTargets: true,
-                cardTypeFilter: CardType.Character,
-                maxTargets: 1,
+            immediateEffect: AbilityHelper.immediateEffects.conditional({
+                condition: (context) => {
+                    // Check if there are valid opposing character targets (considers Ward and other restrictions)
+                    const targetResolver = new CardTargetResolver('damageTarget', {
+                        cardTypeFilter: CardType.Character,
+                        controller: RelativePlayer.Opponent,
+                        zoneFilter: ZoneName.Character
+                    });
+                    return targetResolver.hasLegalTarget(context);
+                },
+                onTrue: AbilityHelper.immediateEffects.distributeHealingAmong({
+                    cardCondition: (card, context) => card.isCharacter() && card.damage > 0 && card.uuid === context.source.uuid,
+                    amountToDistribute: 2,
+                    controller: WildcardRelativePlayer.Any,
+                    canChooseNoTargets: true,
+                    cardTypeFilter: CardType.Character,
+                    maxTargets: 1,
+                }),
+                onFalse: AbilityHelper.immediateEffects.noAction()
             }),
             ifYouDo: (ifYouDoContext) => ({
                 title: 'Move the damage counters to chosen opposing character.',

@@ -1,6 +1,7 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, DamageCounterType, RelativePlayer, WildcardRelativePlayer, ZoneName } from '../../../core/Constants';
+import { CardTargetResolver } from '../../../core/ability/abilityTargets/CardTargetResolver';
 
 export default class BelleAccomplishedMystic extends CharacterCard {
     protected override getImplementationId () {
@@ -15,12 +16,16 @@ export default class BelleAccomplishedMystic extends CharacterCard {
             title: '[ENHANCED HEALING] When you play this character, move up to 3 damage counters from chosen character to chosen opposing character.',
             immediateEffect: AbilityHelper.immediateEffects.conditional({
                 condition: (context) => {
-                    // Check if there are opposing characters that could receive damage
-                    const opposingCharacters = context.player.opponent.getPlayCharacters();
-                    return opposingCharacters.length > 0;
+                    // Check if there are valid opposing character targets (considers Ward and other restrictions)
+                    const targetResolver = new CardTargetResolver('damageTarget', {
+                        cardTypeFilter: CardType.Character,
+                        controller: RelativePlayer.Opponent,
+                        zoneFilter: ZoneName.Character
+                    });
+                    return targetResolver.hasLegalTarget(context);
                 },
                 onTrue: AbilityHelper.immediateEffects.distributeHealingAmong({
-                    cardCondition: (card, context) => card.isCharacter() && card.damage > 0,
+                    cardCondition: (card) => card.isCharacter() && card.damage > 0,
                     amountToDistribute: 3,
                     controller: WildcardRelativePlayer.Any,
                     canChooseNoTargets: true,

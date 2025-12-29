@@ -14,7 +14,7 @@ export default class EmeraldChromicon extends ItemCard {
         this.addTriggeredAbility({
             title: '[EMERALD LIGHT] During opponents\' turns, whenever one of your characters is banished, you may return chosen character to their player\'s hand.',
             when: {
-                onCardBanished: (event, context) => context.game.actionPhaseActivePlayer === context.source.owner.opponent && event.card.isCharacter()
+                onCardBanished: (event, context) => context.game.actionPhaseActivePlayer === context.source.owner.opponent && event.card.isCharacter() && event.card.owner === context.source.owner
             },
             immediateEffect: AbilityHelper.immediateEffects.selectCard({
                 optional: true,

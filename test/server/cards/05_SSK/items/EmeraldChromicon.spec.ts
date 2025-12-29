@@ -93,6 +93,37 @@ describe('Emerald Chromicon', function() {
                     expect(context.player1).not.toHavePrompt('[EMERALD LIGHT] During opponents\' turns, whenever one of your characters is banished, you may return chosen character to their player\'s hand.');
                 });
             });
+
+            describe('when an opponent\'s character is banished', function() {
+                beforeEach(function () {
+                    return contextRef.setupTestAsync({
+                        phase: 'action',
+                        player1: {
+                            item: ['emerald chromicon'],
+                            character: ['basil_practiced detective'],
+                        },
+                        player2: {
+                            character: [{ card: 'elsa_snow queen', damage: 1 }],
+                            hand: ['fire the cannons!']
+                        }
+                    });
+                });
+
+                it('should not trigger when an opponent\'s character is banished during their turn', function () {
+                    const { context } = contextRef;
+
+                    context.player1.passAction();
+
+                    context.player2.clickCard(context.fireTheCannons);
+                    context.player2.clickPrompt('Play Fire the Cannons!');
+                    expect(context.player2).toBeAbleToSelectExactly([context.basilPracticedDetective, context.elsaSnowQueen]);
+                    context.player2.clickCard(context.elsaSnowQueen);
+
+                    // Emerald Chromicon ability should NOT trigger (opponent's character was banished, not player1's)
+                    expect(context.elsaSnowQueen).toBeInZone('discard');
+                    expect(context.player1).not.toHavePrompt('[EMERALD LIGHT] During opponents\' turns, whenever one of your characters is banished, you may return chosen character to their player\'s hand.');
+                });
+            });
         });
     });
 });

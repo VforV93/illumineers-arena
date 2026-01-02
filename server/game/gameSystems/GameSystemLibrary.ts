@@ -73,6 +73,7 @@ import type { IShiftProperties } from './ShiftStepsSystem';
 import { ShiftStepsSystem } from './ShiftStepsSystem';
 import type { IPlayerPhaseLastingEffectProperties } from './PlayerPhaseLastingEffectSystem';
 import { PlayerPhaseLastingEffectSystem } from './PlayerPhaseLastingEffectSystem';
+import type { ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
 
 
 type PropsFactory<Props, TContext extends AbilityContext = AbilityContext> = Props | ((context: TContext) => Props);
@@ -117,6 +118,15 @@ export function drawSpecificCard<TContext extends AbilityContext = AbilityContex
 
 export function forThisPhasePlayerEffect<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IPlayerPhaseLastingEffectProperties, TContext>) {
     return new PlayerPhaseLastingEffectSystem<TContext>(propertyFactory);
+}
+
+export function moveToTopOfDeck<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<ICardTargetSystemProperties, TContext>) {
+    return new MoveCardSystem<TContext>(
+        GameSystem.appendToPropertiesOrPropertyFactory<IMoveCardProperties, 'destination'>(
+            propertyFactory,
+            { destination: DeckZoneDestination.DeckTop }
+        )
+    );
 }
 
 /**

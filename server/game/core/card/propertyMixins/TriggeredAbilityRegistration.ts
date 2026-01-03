@@ -1,16 +1,20 @@
-import type { IReplacementEffectAbilityProps, ITriggeredAbilityProps, IWhenBanishTriggeredAbilityProps, IWhenQuestTriggeredAbilityProps } from '../../../Interfaces';
+import type { IDamageModificationAbilityProps, IReplacementEffectAbilityProps, ITriggeredAbilityProps, IWhenBanishTriggeredAbilityProps, IWhenQuestTriggeredAbilityProps } from '../../../Interfaces';
 import ReplacementEffectAbility from '../../ability/ReplacementEffectAbility';
 import type TriggeredAbility from '../../ability/TriggeredAbility';
 import type { Card, CardConstructor, ICardState } from '../Card';
 import * as Contract from '../../utils/Contract';
 import { EventName } from '../../Constants';
+import DamageModificationAbility from '../../ability/DamageModificationAbility';
 
 export interface ICardWithTriggeredAbilities {
     getTriggeredAbilities(): TriggeredAbility[];
+    addDamageModificationAbility(properties: IDamageModificationAbilityProps): DamageModificationAbility;
     addGainedTriggeredAbility(properties: ITriggeredAbilityProps): string;
     addGainedReplacementEffectAbility(properties: IReplacementEffectAbilityProps): string;
+    addGainedDamageModificationAbility(properties: IDamageModificationAbilityProps): string;
     removeGainedTriggeredAbility(removeAbilityUuid: string): void;
     removeGainedReplacementEffectAbility(removeAbilityUuid: string): void;
+    removeGainedDamageModificationAbility(removeAbilityUuid: string): void;
 }
 
 /** Mixin function that adds the ability to register triggered abilities to a base card class. */
@@ -64,6 +68,19 @@ export function WithTriggeredAbilities<TBaseClass extends CardConstructor<TState
             return new ReplacementEffectAbility(this.game, this, Object.assign(this.buildGeneralAbilityProps('replacement'), properties));
         }
 
+        public addDamageModificationAbility(properties: IDamageModificationAbilityProps<this>): DamageModificationAbility {
+            const ability = this.createDamageModificationAbility({ ...properties, printedAbility: true });
+
+            // for initialization and tracking purposes, a DamageModification is basically a Triggered ability
+            this.triggeredAbilities.push(ability);
+
+            return ability;
+        }
+
+        public createDamageModificationAbility<TSource extends Card = this>(properties: IDamageModificationAbilityProps<TSource>): DamageModificationAbility {
+            return new DamageModificationAbility(this.game, this, Object.assign(this.buildGeneralAbilityProps('replacement'), properties));
+        }
+
         // ******************************************** ABILITY STATE MANAGEMENT ********************************************
         /**
              * Adds a dynamically gained triggered ability to the card and immediately registers its triggers. Used for "gain ability" effects.
@@ -85,6 +102,19 @@ export function WithTriggeredAbilities<TBaseClass extends CardConstructor<TState
              */
         public addGainedReplacementEffectAbility(properties: IReplacementEffectAbilityProps): string {
             const addedAbility = this.createReplacementEffectAbility(properties);
+            this.triggeredAbilities.push(addedAbility);
+            addedAbility.registerEvents();
+
+            return addedAbility.uuid;
+        }
+
+        /**
+         * Adds a dynamically gained damage modification ability to the card and immediately registers its triggers. Used for "gain ability" effects.
+         *
+         * @returns The uuid of the created triggered ability
+         */
+        public addGainedDamageModificationAbility<TSource extends Card = this>(properties: IDamageModificationAbilityProps<TSource>): string {
+            const addedAbility = this.createDamageModificationAbility({ ...properties });
             this.triggeredAbilities.push(addedAbility);
             addedAbility.registerEvents();
 
@@ -117,6 +147,10 @@ export function WithTriggeredAbilities<TBaseClass extends CardConstructor<TState
         }
 
         public removeGainedReplacementEffectAbility(removeAbilityUuid: string): void {
+            this.removeGainedTriggeredAbility(removeAbilityUuid);
+        }
+
+        public removeGainedDamageModificationAbility(removeAbilityUuid: string): void {
             this.removeGainedTriggeredAbility(removeAbilityUuid);
         }
     };

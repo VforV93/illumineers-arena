@@ -1,3 +1,4 @@
+import type { ICardAbilityState } from './CardAbility';
 import { CardAbility } from './CardAbility';
 import { TriggeredAbilityContext } from './TriggeredAbilityContext';
 import { EventName, StandardTriggeredAbilityType } from '../Constants';
@@ -10,6 +11,10 @@ import type { TriggeredAbilityWindow } from '../gameSteps/abilityWindow/Triggere
 import * as Contract from '../utils/Contract';
 import type { ITriggeredAbilityTargetResolver } from '../../TargetInterfaces';
 
+
+export interface ITriggeredAbillityState extends ICardAbilityState {
+    isRegistered: boolean;
+}
 interface IEventRegistration {
     name: string;
     handler: (event: GameEvent, window: TriggeredAbilityWindow) => void;
@@ -42,7 +47,7 @@ interface IEventRegistration {
  *            be in order to activate the reaction. Defaults to 'play area'.
  */
 
-export default class TriggeredAbility extends CardAbility {
+export default class TriggeredAbility extends CardAbility<ITriggeredAbillityState> {
     public readonly when?: WhenType;
     public readonly aggregateWhen?: (events: GameEvent[], context: TriggeredAbilityContext) => boolean;
     public readonly anyPlayer: boolean;

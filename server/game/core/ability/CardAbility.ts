@@ -11,8 +11,13 @@ import { CardAbilityStep } from './CardAbilityStep';
 import type { AbilityContext } from './AbilityContext';
 import type { GameSystem } from '../gameSystem/GameSystem';
 import * as AbilityLimit from './AbilityLimit';
+import type { IPlayerOrCardAbilityState } from './PlayerOrCardAbility';
 
-export abstract class CardAbility extends CardAbilityStep {
+export interface ICardAbilityState extends IPlayerOrCardAbilityState {
+    placeholder?: false;
+}
+
+export abstract class CardAbility<T extends ICardAbilityState = ICardAbilityState> extends CardAbilityStep<T> {
     public readonly abilityIdentifier: string;
     public readonly gainAbilitySource: Card;
     public readonly zoneFilter: ZoneFilter | ZoneFilter[];

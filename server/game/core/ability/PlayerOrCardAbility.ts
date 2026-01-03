@@ -27,6 +27,10 @@ import type { EffectAbility } from './EffectAbility.js';
 import type { GameSystem } from '../gameSystem/GameSystem.js';
 import type { InitiateAttackAction } from '../../actions/InitiateAttackAction.js';
 import type { MsgArg } from '../chat/GameChat.js';
+import type { IGameObjectBaseState } from '../GameObjectBase.js';
+
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface IPlayerOrCardAbilityState extends IGameObjectBaseState { }
 
 export type IPlayerOrCardAbilityProps<TContext extends AbilityContext> = IAbilityPropsWithSystems<TContext> & {
     triggerHandlingMode?: TriggerHandlingMode;
@@ -43,7 +47,7 @@ export type IPlayerOrCardAbilityProps<TContext extends AbilityContext> = IAbilit
  * `player` that is executing the action, and the `source` card object that the
  * ability is generated from.
  */
-export abstract class PlayerOrCardAbility {
+export abstract class PlayerOrCardAbility<T extends IPlayerOrCardAbilityState = IPlayerOrCardAbilityState> {
     public title: string;
     public limit?: IAbilityLimit;
     public canResolveWithoutLegalTargets: boolean;

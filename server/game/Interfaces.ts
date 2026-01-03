@@ -1,6 +1,6 @@
 import type { AbilityContext } from './core/ability/AbilityContext';
 import type { Card, ICardVariant } from './core/card/Card';
-import type { AbilityType, CardType, InkColor, PhaseName, PlayType, RelativePlayer, RelativePlayerFilter, StandardTriggeredAbilityType } from './core/Constants';
+import type { AbilityType, CardType, DamageModificationType, InkColor, PhaseName, PlayType, RelativePlayer, RelativePlayerFilter, StandardTriggeredAbilityType } from './core/Constants';
 import { type CardTypeFilter, type EventName } from './core/Constants';
 import type { Duration, KeywordName, ZoneFilter } from './core/Constants';
 import type Game from './core/Game';
@@ -27,12 +27,34 @@ import type { LocationZone } from './core/zone/LocationZone';
 import type { OutsideTheGameZone } from './core/zone/OutsideTheGameZone';
 import type { ICharacterCard } from './core/card/propertyMixins/CharacterProperties';
 import type { UnderZone } from './core/zone/Under';
+import type { DamageSourceType } from './IDamageOrDefeatSource';
+import type { IReplacementEffectSystemProperties } from './gameSystems/ReplacementEffectSystem';
 
 // ********************************************** EXPORTED TYPES **********************************************
 
 /** Interface definition for addActionAbility */
 export type ITriggeredAbilityProps<TSource extends Card = Card> = ITriggeredAbilityWhenProps<TSource> | ITriggeredAbilityAggregateWhenProps<TSource>;
 export type IReplacementEffectAbilityProps<TSource extends Card = Card> = IReplacementEffectAbilityWhenProps<TSource> | IReplacementEffectAbilityAggregateWhenProps<TSource>;
+export type IDamageModificationAbilityProps<TSource extends Card = Card> = Omit<IReplacementEffectAbilityBaseProps<TSource>, 'when' | 'onlyIfYouDoEffect'> & {
+    modificationType: DamageModificationType;
+    onlyFromPlayer?: RelativePlayer; // TSTODO - update to accept an array
+    damageOfType?: DamageSourceType;
+    amount?: number;
+    replaceWithEffect?: GameSystem<TriggeredAbilityContext>;
+
+    /**
+     * This can be used to override the default assumption that modification applies to context.source
+     * @param card
+     * @param context
+     * @returns True if the card meets the defined condition
+     */
+    shouldCardHaveDamageModification?: (card: Card, context?: TriggeredAbilityContext) => boolean;
+
+    /**
+     * This is used for damage modification that requires some other system to resolve before modifying the damage, such as defeating a unit
+     */
+    onlyIfYouDoEffect?: GameSystem<TriggeredAbilityContext<TSource>>;
+};
 export type IWhenQuestTriggeredAbilityProps<TSource extends Card = Card> = ITriggeredAbilityBaseProps<TSource>;
 export type IWhenBanishTriggeredAbilityProps<TSource extends Card = Card> = ITriggeredAbilityBaseProps<TSource>;
 
@@ -116,11 +138,16 @@ export type IReplacementEffectAbilityPropsWithType<TSource extends Card = Card> 
     type: AbilityType.ReplacementEffect;
 };
 
+export type IDamageModificationEffectAbilityPropsWithType<TSource extends Card = Card> = IDamageModificationAbilityProps<TSource> & {
+    type: AbilityType.DamageModification;
+};
+
 export type IAbilityPropsWithType<TSource extends Card = Card> =
   ITriggeredAbilityPropsWithType<TSource> |
   IEffectAbilityPropsWithType<TSource> |
   IConstantAbilityPropsWithType<TSource> |
-  IReplacementEffectAbilityPropsWithType<TSource>;
+  IReplacementEffectAbilityPropsWithType<TSource> |
+  IDamageModificationEffectAbilityPropsWithType<TSource>;
 
 // exported for use in situations where we need to exclude "when" and "aggregateWhen"
 export type ITriggeredAbilityBaseProps<TSource extends Card = Card> = IAbilityPropsWithSystems<TriggeredAbilityContext<TSource>> & {
@@ -295,7 +322,8 @@ export interface IEventRegistration<Handler = () => void> {
 interface IReplacementEffectAbilityBaseProps<TSource extends Card = Card> extends Omit<ITriggeredAbilityBaseProps<TSource>,
         'immediateEffect' | 'targetResolver' | 'targetResolvers' | 'handler'
 > {
-    replaceWith?: null;  // IReplacementEffectSystemProperties<TriggeredAbilityContext<TSource>>;  TODO
+    replaceWith?: IReplacementEffectSystemProperties<TriggeredAbilityContext<TSource>>;
+    onlyIfYouDoEffect?: GameSystem<TriggeredAbilityContext<TSource>>;
 }
 
 type ITriggeredAbilityWhenProps<TSource extends Card> = ITriggeredAbilityBaseProps<TSource> & {

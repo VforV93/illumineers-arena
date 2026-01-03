@@ -95,6 +95,10 @@ export class GainAbility extends OngoingEffectValueWrapper<IAbilityPropsWithType
                 gainedAbilityUuid = target.addGainedReplacementEffectAbility(properties);
                 break;
 
+            case AbilityType.DamageModification:
+                gainedAbilityUuid = target.addGainedDamageModificationAbility(properties);
+                break;
+
             default:
                 Contract.fail(`Unknown ability type: ${this.abilityType}`);
         }
@@ -120,6 +124,10 @@ export class GainAbility extends OngoingEffectValueWrapper<IAbilityPropsWithType
 
             case AbilityType.ReplacementEffect:
                 target.removeGainedReplacementEffectAbility(this.abilityUuidByTargetCard.get(target));
+                break;
+
+            case AbilityType.DamageModification:
+                target.removeGainedDamageModificationAbility(this.abilityUuidByTargetCard.get(target));
                 break;
 
             default:

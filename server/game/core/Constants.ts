@@ -508,11 +508,19 @@ export enum AbilityRestriction {
     MoveToLocation = 'MoveToLocation',
 }
 
+export enum DamageModificationType {
+    PreventAll = 'all',
+    Increase = 'increase',
+    Reduce = 'reduce',
+    Replace = 'replace'
+}
+
 // Action became Exert
 // Song added
 export enum AbilityType {
     Effect = 'effect',  // It was Action in SWU, it can have exert as cost in Lorcana.
     Constant = 'constant',
+    DamageModification = 'damageModification',
     DelayedEffect = 'delayedEffect',
     Event = 'event',  // TODO: rename to Action
     Song = 'song',  // not sure if this is needed

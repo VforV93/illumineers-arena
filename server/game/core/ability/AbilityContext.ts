@@ -9,6 +9,7 @@ import type { PlayerOrCardAbility } from './PlayerOrCardAbility';
 import type { GameSystem } from '../gameSystem/GameSystem';
 import { OngoingEffectSource } from '../ongoingEffect/OngoingEffectSource';
 import type { TriggeredAbilityContext } from './TriggeredAbilityContext';
+import type { ReplacementEffectContext } from './ReplacementEffectContext';
 
 export interface IAbilityContextProperties {
     game: Game;
@@ -78,6 +79,10 @@ export class AbilityContext<TSource extends Card = Card> {
     }
 
     public isTriggered(): this is TriggeredAbilityContext<TSource> {
+        return false;
+    }
+
+    public isReplacement(): this is ReplacementEffectContext<TSource> {
         return false;
     }
 

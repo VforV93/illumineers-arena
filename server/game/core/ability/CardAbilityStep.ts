@@ -1,3 +1,4 @@
+import type { IPlayerOrCardAbilityState } from './PlayerOrCardAbility.js';
 import { PlayerOrCardAbility } from './PlayerOrCardAbility.js';
 import { AbilityType, RelativePlayer, WildcardRelativePlayer, SubStepCheck } from '../Constants.js';
 import { addInitiateAttackProperties } from '../attack/AttackHelpers.js';
@@ -17,7 +18,7 @@ import type { GameSystem } from '../gameSystem/GameSystem.js';
  * Represents one step from a card's text ability. Checks are simpler than for a
  * full card ability, since it is assumed the ability is already resolving (see `CardAbility.js`).
  */
-export class CardAbilityStep extends PlayerOrCardAbility {
+export class CardAbilityStep<T extends IPlayerOrCardAbilityState = IPlayerOrCardAbilityState> extends PlayerOrCardAbility<T> {
     private handler: (context: AbilityContext) => void;
 
     public constructor(game: Game, card: Card, properties, type = AbilityType.Effect) {
@@ -166,7 +167,7 @@ export class CardAbilityStep extends PlayerOrCardAbility {
         const then = this.getConcreteSubAbilityStepProperties(this.properties.then, context);
         const canBeTriggeredBy = this.getCanBeTriggeredBy(then, context);
         if (!then.thenCondition || then.thenCondition(context)) {
-            return this.buildSubAbilityStepContext(then, canBeTriggeredBy);
+            return this.buildSubAbilityStepContext(then, canBeTriggeredBy, context);
         }
 
         return null;
@@ -178,7 +179,8 @@ export class CardAbilityStep extends PlayerOrCardAbility {
             if (this.properties.ifYouDoNot) {
                 return this.buildSubAbilityStepContext(
                     this.getConcreteSubAbilityStepProperties(this.properties.ifYouDoNot, context),
-                    context.player
+                    context.player,
+                    context
                 );
             }
 
@@ -194,7 +196,7 @@ export class CardAbilityStep extends PlayerOrCardAbility {
             const canBeTriggeredBy = this.getCanBeTriggeredBy(concreteIfAbility, context);
 
             if (conditionalEvent.isResolvedOrReplacementResolved && (!concreteIfAbility.ifYouDoCondition || concreteIfAbility.ifYouDoCondition(context))) {
-                return this.buildSubAbilityStepContext(concreteIfAbility, canBeTriggeredBy);
+                return this.buildSubAbilityStepContext(concreteIfAbility, canBeTriggeredBy, context);
             }
         }
 
@@ -203,7 +205,7 @@ export class CardAbilityStep extends PlayerOrCardAbility {
             const canBeTriggeredBy = this.getCanBeTriggeredBy(concreteIfAbility, context);
 
             if (!conditionalEvent.isResolvedOrReplacementResolved) {
-                return this.buildSubAbilityStepContext(concreteIfAbility, canBeTriggeredBy);
+                return this.buildSubAbilityStepContext(concreteIfAbility, canBeTriggeredBy, context);
             }
         }
 
@@ -217,7 +219,7 @@ export class CardAbilityStep extends PlayerOrCardAbility {
         return { ...properties, triggerHandlingMode: TriggerHandlingMode.PassesTriggersToParentWindow };
     }
 
-    private buildSubAbilityStepContext(subAbilityStepProps, canBeTriggeredBy: Player) {
+    protected buildSubAbilityStepContext(subAbilityStepProps, canBeTriggeredBy: Player, parentContex: AbilityContext) {
         return this.buildSubAbilityStep(subAbilityStepProps).createContext(canBeTriggeredBy);
     }
 

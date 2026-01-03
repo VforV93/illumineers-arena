@@ -9,7 +9,7 @@ import type { PlayFromDiscardProperties } from '../core/ongoingEffect/effectImpl
 import type { StatsModifier } from '../core/ongoingEffect/effectImpl/StatsModifier';
 import StatsModifierWrapper from '../core/ongoingEffect/effectImpl/StatsModifierWrapper';
 import { OngoingEffectBuilder } from '../core/ongoingEffect/OngoingEffectBuilder';
-import type { IAbilityPropsWithType, ITriggeredAbilityProps, KeywordNameOrProperties } from '../Interfaces';
+import type { IAbilityPropsWithType, IDamageModificationEffectAbilityPropsWithType, ITriggeredAbilityProps, KeywordNameOrProperties } from '../Interfaces';
 import { cardCannot } from './CardCannot';
 import { modifyCost } from './ModifyCost';
 import { playerCannot } from './playerCannot';
@@ -17,6 +17,8 @@ import { playerCannot } from './playerCannot';
 
 export = {
     gainAbility: (properties: IAbilityPropsWithType) => OngoingEffectBuilder.card.static(EffectName.GainAbility, new GainAbility(properties)),
+    gainDamageModificationAbility: (properties: IDamageModificationEffectAbilityPropsWithType) =>
+        OngoingEffectBuilder.card.static(EffectName.GainAbility, new GainAbility(properties)),
     // TODO BUG: if multiple cards gain keywords from the same effect and one of them is blanked, they will all be blanked
     gainKeyword: (keywordOrKeywordProperties: KeywordNameOrProperties | CalculateOngoingEffect<KeywordNameOrProperties>) => {
         switch (typeof keywordOrKeywordProperties) {

@@ -67,11 +67,11 @@ describe('Palace Guard Spectral Sentry', function() {
                     // Player2 uses Luisa to challenge Palace Guard
                     context.player2.clickCard(context.luisaMadrigalMagicallyStrongOne);
                     expect(context.player2).toHaveEnabledPromptButtons([
-                        'Attack',
+                        'Challenge',
                         'Quest',
                         'Cancel'
                     ]);
-                    context.player2.clickPrompt('Attack');
+                    context.player2.clickPrompt('Challenge');
 
                     // Palace Guard should be targetable for challenge
                     expect(context.player2).toBeAbleToSelectExactly([context.palaceGuardSpectralSentry]);

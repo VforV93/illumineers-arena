@@ -23,7 +23,7 @@ describe('Cursed Merfolk Ursula\'s Handiwork', function() {
                     // Verify Cursed Merfolk starts in play
                     expect(cursedMerfolk).toBeInZone('character');
 
-                    // Quest with Cursed Merfolk to exert it (so it can be attacked)
+                    // Quest with Cursed Merfolk to exert it (so it can be challenged)
                     context.player1.clickCard(cursedMerfolk);
                     context.player1.clickPrompt('Quest');
                     expect(cursedMerfolk.exerted).toBe(true);
@@ -31,17 +31,17 @@ describe('Cursed Merfolk Ursula\'s Handiwork', function() {
                     // Pass player1's turn so player2 can act
                     context.player1.passAction();
 
-                    // Get hand count before attack
+                    // Get hand count before challenge
                     const handCountBeforeAttack = context.player2.hand.length;
 
-                    // Player2 uses Elsa to attack Cursed Merfolk
+                    // Player2 uses Elsa to challenge Cursed Merfolk
                     context.player2.clickCard(context.elsaSnowQueen);
                     expect(context.player2).toHaveEnabledPromptButtons([
-                        'Attack',
+                        'Challenge',
                         'Quest',
                         'Cancel'
                     ]);
-                    context.player2.clickPrompt('Attack');
+                    context.player2.clickPrompt('Challenge');
                     expect(context.player2).toBeAbleToSelectExactly([cursedMerfolk]);
                     context.player2.clickCard(cursedMerfolk);
 
@@ -86,14 +86,14 @@ describe('Cursed Merfolk Ursula\'s Handiwork', function() {
                     const cursedMerfolk = context.cursedMerfolkUrsulasHandiwork;
                     expect(cursedMerfolk.exerted).toBe(true);
 
-                    // Player1 uses Elsa to attack Cursed Merfolk
+                    // Player1 uses Elsa to challenge Cursed Merfolk
                     context.player1.clickCard(context.elsaSnowQueen);
                     expect(context.player1).toHaveEnabledPromptButtons([
-                        'Attack',
+                        'Challenge',
                         'Quest',
                         'Cancel'
                     ]);
-                    context.player1.clickPrompt('Attack');
+                    context.player1.clickPrompt('Challenge');
                     context.player1.clickCard(cursedMerfolk);
 
                     expect(context.player1).not.toHavePrompt('Choose a card to discard for Cursed Merfolk Ursula\'s Handiwork\'s effect');

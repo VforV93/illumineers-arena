@@ -45,7 +45,7 @@ describe('John Silver\'s Ships Cook', function() {
                 // Check that Basil cannot challenge
                 context.player2.clickCard(context.docBoldKnight);
                 expect(context.player2).not.toHaveEnabledPromptButtons([
-                    'Attack'
+                    'Challenge'
                 ]);
             });
 
@@ -66,10 +66,10 @@ describe('John Silver\'s Ships Cook', function() {
                 // Check that Elsa can still challenge on this turn (effect applies next turn)
                 context.player1.clickCard(context.elsaSnowQueen);
                 expect(context.player1).toHaveEnabledPromptButtons([
-                    'Attack',
+                    'Challenge',
                     'Cancel'
                 ]);
-                context.player1.clickPrompt('Attack');
+                context.player1.clickPrompt('Challenge');
                 expect(context.player1).toBeAbleToSelectExactly([context.docBoldKnight]);
                 context.player1.clickCard(context.docBoldKnight);
 
@@ -79,7 +79,7 @@ describe('John Silver\'s Ships Cook', function() {
                 // Quest with Basil
                 context.player2.clickCard(context.docBoldKnight);
                 expect(context.player2).toHaveEnabledPromptButtons([
-                    'Attack',
+                    'Challenge',
                     'Quest',
                     'Cancel'
                 ]);
@@ -91,14 +91,14 @@ describe('John Silver\'s Ships Cook', function() {
                 // Check that Elsa Snow Queen cannot challenge (effect from John Silver)
                 context.player1.clickCard(context.elsaSnowQueen);
                 expect(context.player1).not.toHaveEnabledPromptButtons([
-                    'Attack',
+                    'Challenge',
                 ]);
                 context.player1.clickPrompt('Cancel');
 
                 // Check that John Silver can challenge
                 context.player1.clickCard(context.johnSilverShipsCook);
                 expect(context.player1).toHaveEnabledPromptButtons([
-                    'Attack',
+                    'Challenge',
                     'Quest',
                     'Cancel'
                 ]);

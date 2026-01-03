@@ -176,13 +176,13 @@ describe('Scrooge McDuck S.H.U.S.H. Agent', function() {
                 // Pass the turn
                 context.player1.passAction();
 
-                // Player2 uses Doc (already exerted) to attack Scrooge
+                // Player2 uses Doc (already exerted) to challenge Scrooge
                 context.player2.clickCard(context.docBoldKnight);
                 expect(context.player2).toHaveEnabledPromptButtons([
-                    'Attack',
+                    'Challenge',
                     'Cancel'
                 ]);
-                context.player2.clickPrompt('Attack');
+                context.player2.clickPrompt('Challenge');
                 expect(context.player2).toBeAbleToSelectExactly([scroogeMcDuck]);
                 context.player2.clickCard(scroogeMcDuck);
 

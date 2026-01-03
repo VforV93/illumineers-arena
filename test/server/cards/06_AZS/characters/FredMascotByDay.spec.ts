@@ -39,14 +39,14 @@ describe('Fred Mascot By Day', function() {
                     // Pass player1's turn so player2 can act
                     context.player1.passAction();
 
-                    // Player2 uses Elsa to attack Fred
+                    // Player2 uses Elsa to challenge Fred
                     context.player2.clickCard(context.elsaSnowQueen);
                     expect(context.player2).toHaveEnabledPromptButtons([
-                        'Attack',
+                        'Challenge',
                         'Quest',
                         'Cancel'
                     ]);
-                    context.player2.clickPrompt('Attack');
+                    context.player2.clickPrompt('Challenge');
                     expect(context.player2).toBeAbleToSelectExactly([fred]);
                     context.player2.clickCard(fred);
 
@@ -94,7 +94,7 @@ describe('Fred Mascot By Day', function() {
                     });
                 });
 
-                it('should not gain lore when Fred attacks another character', function () {
+                it('should not gain lore when Fred challenges another character', function () {
                     const { context } = contextRef;
 
                     const fred = context.fredMascotByDay;
@@ -103,14 +103,14 @@ describe('Fred Mascot By Day', function() {
                     // Verify Fred starts in play
                     expect(fred).toBeInZone('character');
 
-                    // Player1 uses Fred to attack Basil (Fred is the challenger, not the challenged)
+                    // Player1 uses Fred to challenge Basil (Fred is the challenger, not the challenged)
                     context.player1.clickCard(fred);
                     expect(context.player1).toHaveEnabledPromptButtons([
-                        'Attack',
+                        'Challenge',
                         'Quest',
                         'Cancel'
                     ]);
-                    context.player1.clickPrompt('Attack');
+                    context.player1.clickPrompt('Challenge');
                     expect(context.player1).toBeAbleToSelectExactly([context.basilPracticedDetective]);
                     context.player1.clickCard(context.basilPracticedDetective);
 

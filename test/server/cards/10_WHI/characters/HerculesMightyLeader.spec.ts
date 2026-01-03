@@ -55,10 +55,10 @@ describe('Hercules Mighty Leader', function() {
                 // Hercules challenges Stitch (5 strength vs 5 willpower)
                 context.player1.clickCard(context.herculesMightyLeader);
                 expect(context.player1).toHaveEnabledPromptButtons([
-                    'Attack',
+                    'Challenge',
                     'Quest'
                 ]);
-                context.player1.clickPrompt('Attack');
+                context.player1.clickPrompt('Challenge');
                 expect(context.player1).toBeAbleToSelectExactly([context.stitchRockStar]);
                 context.player1.clickCard(context.stitchRockStar);
 
@@ -88,10 +88,10 @@ describe('Hercules Mighty Leader', function() {
                 // Doc challenges Hercules (1 strength vs 3 willpower)
                 context.player1.clickCard(context.docBoldKnight);
                 expect(context.player1).toHaveEnabledPromptButtons([
-                    'Attack',
+                    'Challenge',
                     'Quest'
                 ]);
-                context.player1.clickPrompt('Attack');
+                context.player1.clickPrompt('Challenge');
                 expect(context.player1).toBeAbleToSelectExactly([context.herculesMightyLeader]);
                 context.player1.clickCard(context.herculesMightyLeader);
 
@@ -205,10 +205,10 @@ describe('Hercules Mighty Leader', function() {
                 // Elsa challenges Doc (2 strength vs 3 willpower)
                 context.player2.clickCard(context.elsaSnowQueen);
                 expect(context.player2).toHaveEnabledPromptButtons([
-                    'Attack',
+                    'Challenge',
                     'Quest'
                 ]);
-                context.player2.clickPrompt('Attack');
+                context.player2.clickPrompt('Challenge');
                 expect(context.player2).toBeAbleToSelectExactly([context.docBoldKnight]);
                 context.player2.clickCard(context.docBoldKnight);
 
@@ -242,10 +242,10 @@ describe('Hercules Mighty Leader', function() {
                 // Maleficent challenges Basil (7 strength vs 1 willpower)
                 context.player1.clickCard(context.maleficentMonstrousDragon);
                 expect(context.player1).toHaveEnabledPromptButtons([
-                    'Attack',
+                    'Challenge',
                     'Quest'
                 ]);
-                context.player1.clickPrompt('Attack');
+                context.player1.clickPrompt('Challenge');
                 expect(context.player1).toBeAbleToSelectExactly([context.herculesMightyLeader, context.basilPracticedDetective]);
                 context.player1.clickCard(context.basilPracticedDetective);
 

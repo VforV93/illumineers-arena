@@ -119,11 +119,11 @@ describe('Lady Elegant Spaniel', function() {
                     // Tramp challenges Pete and gets banished
                     context.player1.clickCard(context.trampEnterprisingDog);
                     expect(context.player1).toHaveExactPromptButtons([
-                        'Attack',
+                        'Challenge',
                         'Quest',
                         'Cancel'
                     ]);
-                    context.player1.clickPrompt('Attack');
+                    context.player1.clickPrompt('Challenge');
                     expect(context.player1).toBeAbleToSelectExactly([context.peteGamesReferee]);
                     context.player1.clickCard(context.peteGamesReferee);
 

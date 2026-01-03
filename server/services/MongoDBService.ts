@@ -395,7 +395,7 @@ class MongoDBService {
             const collection = this.db.collection('decks');
             const results = await collection.find({
                 $or: [
-                    { userId: userId },
+                    { userId: userId, isDeleted: { $ne: true } },
                     { 'deck.isBuiltInDeck': true }
                 ]
             }).toArray();

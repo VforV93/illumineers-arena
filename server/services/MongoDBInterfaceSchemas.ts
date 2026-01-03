@@ -35,6 +35,10 @@ export const iDeckDataEntitySchema = z.object({
         ink_colors: z.array(z.string()),
     }),
     stats: iDeckStatsEntitySchema.optional(),
+    isDeleted: z.boolean().optional(),
+    createdAt: z.string().optional(),
+    updatedAt: z.string().optional(),
+    lastTimeDeletedAt: z.string().optional(),
 }) as unknown as z.ZodType<IDeckDataEntity>;
 
 export const iUserProfileDataEntitySchema = z.object({

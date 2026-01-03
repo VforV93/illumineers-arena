@@ -585,6 +585,14 @@ export class GameServer {
                 });
             } catch (err) {
                 logger.error('GameServer (save-deck) Server error: ', err);
+                // Handle custom status codes
+                if (err.statusCode) {
+                    res.status(err.statusCode).json({
+                        success: false,
+                        message: err.message
+                    });
+                    return;
+                }
                 next(err);
             }
         });
@@ -610,10 +618,10 @@ export class GameServer {
                     });
                 }
 
-                // Delete the decks
+                // Soft delete the decks
                 const removedDeckId: string[] = [];
                 for (const deckId of deckIds) {
-                    const deletedDeckId = await this.deckService.deleteDeckAsync(user.getId(), deckId);
+                    const deletedDeckId = await this.deckService.softDeleteDeckAsync(user.getId(), deckId);
                     removedDeckId.push(deletedDeckId);
                 }
                 return res.status(200).json({

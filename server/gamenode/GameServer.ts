@@ -21,7 +21,7 @@ import * as Contract from '../game/core/utils/Contract';
 import { LocalFolderCardDataGetter } from '../utils/cardData/LocalFolderCardDataGetter';
 import { DeckValidator } from '../utils/deck/DeckValidator';
 import { LorcanaGameFormat } from '../LorcanaGameFormat';
-import type { IDecklistInternal } from '../utils/deck/DeckInterfaces';
+import type { IDecklistInternal, IInternalCardEntry } from '../utils/deck/DeckInterfaces';
 import { authMiddleware } from '../middleware/AuthMiddleWare';
 import { UserFactory } from '../utils/user/UserFactory';
 import type { QueuedPlayer } from './QueueHandler';
@@ -542,6 +542,10 @@ export class GameServer {
                         message: 'Server error'
                     });
                 }
+                const decklist: IDecklistInternal = {
+                    deck: deck.deckJSON as IInternalCardEntry[],
+                    deckID: deck.deckID
+                };
 
                 return res.status(200).json({
                     success: true,
@@ -556,8 +560,9 @@ export class GameServer {
                             deckJSON: deck.deckJSON,
                             source: deck.source,
                             ink_colors: deck.ink_colors
-                        }
-                    }
+                        },
+                        unimplementedCards: this.deckValidator.getUnimplementedCardsInDeck(decklist)
+                    },
                 });
             } catch (err) {
                 logger.error('GameServer (get-deck/:deckId) Server error: ', err);

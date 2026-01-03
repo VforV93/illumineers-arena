@@ -88,8 +88,10 @@ export interface IDeckDataEntity {
         ink_colors: string[]; // Array of ink colors
     };
     stats?: IDeckStatsEntity;
-    createdAt?: Date;
-    updatedAt?: Date;
+    isDeleted?: boolean;
+    createdAt?: string; // ISO string format
+    updatedAt?: string; // ISO string format
+    lastTimeDeletedAt?: string; // ISO string format - tracks when deck was last soft-deleted
 }
 
 // Interface for game record

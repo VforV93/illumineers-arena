@@ -3,7 +3,6 @@ import type {
     ILocalStorageDeckData
 } from '../../services/MongoDBInterfaces';
 import { logger } from '../../logger';
-import { v4 as uuid } from 'uuid';
 import type { User } from '../user/User';
 import * as Contract from '../../game/core/utils/Contract';
 // import { ScoreType } from './DeckInterfaces';
@@ -64,21 +63,39 @@ export class DeckService {
             }
             const dbService = await this.dbServicePromise;
             // Check if a deck with this link id already exists for this user
-            const deckId = deckData.id;
+            const deckId = deckData.userId + '-' + deckData.id;
             let updatedDeckData = null;
             const existingDeck = await dbService.getDeckAsync(user.getId(), deckId);
-            if (deckId && existingDeck) {
-                // If the deck already exists don't do anything with it.
+            if (deckId && existingDeck && !existingDeck.isDeleted) {
+                // If the deck already exists and is not deleted, don't do anything with it.
                 logger.info(`DeckService: Deck with id ${deckId} already exists for user ${user.getUsername()}.`);
                 return existingDeck;
             }
+
+            if (existingDeck && existingDeck.isDeleted) {
+                // If the deck already exists and is deleted, undelete it.
+                logger.info(`DeckService: Deck with id ${deckId} is deleted for user ${user.getUsername()}. Un deleting it.`);
+                existingDeck.isDeleted = false;
+                existingDeck.deck.name = deckData.deck.name;
+                updatedDeckData = {
+                    ...existingDeck,
+                    updatedAt: new Date().toISOString()
+                };
+                await dbService.saveDeckAsync(updatedDeckData);
+                return updatedDeckData;
+            }
+
             // If no existing deck with the same link, or no link provided, create a new deck
-            const newDeckId = uuid();
+            const newDeckId = deckId;
+            const createdAndUpdatedAt = new Date().toISOString();
             deckData.deck.favourite = false;
             updatedDeckData = {
                 ...deckData,
                 userId: user.getId(),
                 id: newDeckId,
+                isDeleted: false,
+                createdAt: createdAndUpdatedAt,
+                updatedAt: createdAndUpdatedAt
             };
 
             // Save the new deck to the database
@@ -154,6 +171,53 @@ export class DeckService {
             throw error;
         }
     }
+
+    /**
+     * Soft delete a deck for a user by setting isDeleted to true
+     * @param userId The user ID
+     * @param deckId The deck ID to soft delete
+     * @returns Promise that resolves to the deck ID if successful, null if deck not found
+     */
+    public async softDeleteDeckAsync(userId: string, deckId: string): Promise<string | null> {
+        try {
+            const dbService = await this.dbServicePromise;
+            Contract.assertTrue(
+                userId && deckId.length > 0,
+                `DeckService: Invalid parameters for soft delete operation. userId: ${userId}, deckId: ${deckId}`
+            );
+
+            // Verify the deck belongs to this user before soft deleting
+            const deck = await dbService.getDeckAsync(userId, deckId);
+            if (!deck) {
+                logger.error(`DeckService: Deck ${deckId} not found for user ${userId}`);
+                return null;
+            }
+
+            // Check if the deck is already soft deleted
+            if (deck.isDeleted) {
+                logger.error(`DeckService: Deck ${deckId} is already deleted for user ${userId}`);
+                return null;
+            }
+
+            // Mark the deck as deleted
+            const deletedAt = new Date().toISOString();
+            const updatedDeck: IDeckDataEntity = {
+                ...deck,
+                isDeleted: true,
+                updatedAt: deletedAt,
+                lastTimeDeletedAt: deletedAt
+            };
+
+            // Save the updated deck
+            await dbService.saveDeckAsync(updatedDeck);
+            logger.info(`DeckService: Successfully soft deleted deck ${deckId} for user ${userId}`);
+            return deck.id;
+        } catch (error) {
+            logger.error(`DeckService: Error soft deleting deck ${deckId} for user ${userId}:`, { error: { message: error.message, stack: error.stack } });
+            throw error;
+        }
+    }
+
 
     /**
      * Get a deck by its ID

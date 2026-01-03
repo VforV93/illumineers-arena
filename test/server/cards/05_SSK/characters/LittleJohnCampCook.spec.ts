@@ -83,11 +83,11 @@ describe('Little John Camp Cook', function() {
                 // Little John challenges Stitch (0 strength vs 5 willpower)
                 context.player1.clickCard(context.littleJohnCampCook);
                 expect(context.player1).toHaveEnabledPromptButtons([
-                    'Attack',
+                    'Challenge',
                     'Quest',
                     'Cancel'
                 ]);
-                context.player1.clickPrompt('Attack');
+                context.player1.clickPrompt('Challenge');
                 expect(context.player1).toBeAbleToSelectExactly([context.stitchRockStar]);
                 context.player1.clickCard(context.stitchRockStar);
 
@@ -122,11 +122,11 @@ describe('Little John Camp Cook', function() {
                 // Player2 uses Elsa Queen Regent to challenge Little John (4 strength vs 4 willpower)
                 context.player2.clickCard(context.elsaQueenRegent);
                 expect(context.player2).toHaveEnabledPromptButtons([
-                    'Attack',
+                    'Challenge',
                     'Quest',
                     'Cancel'
                 ]);
-                context.player2.clickPrompt('Attack');
+                context.player2.clickPrompt('Challenge');
                 expect(context.player2).toBeAbleToSelectExactly([context.littleJohnCampCook]);
                 context.player2.clickCard(context.littleJohnCampCook);
 

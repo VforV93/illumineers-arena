@@ -112,8 +112,8 @@ describe('Sisu Emboldened Warrior', function() {
 
                 // Challenge Maleficent with Sisu
                 context.player1.clickCard(context.sisuEmboldenedWarrior);
-                expect(context.player1).toHaveEnabledPromptButtons(['Attack', 'Quest']);
-                context.player1.clickPrompt('Attack');
+                expect(context.player1).toHaveEnabledPromptButtons(['Challenge', 'Quest']);
+                context.player1.clickPrompt('Challenge');
                 context.player1.clickCard(context.maleficentMonstrousDragon);
 
                 // Sisu has 4 strength, Maleficent has 5 willpower, so Maleficent survives with 1 willpower

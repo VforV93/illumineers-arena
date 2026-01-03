@@ -28,14 +28,14 @@ describe('The Library: A Gift for Belle', function() {
 
                 const initialHandCount = context.player1.hand.length;
 
-                // Doc attacks Pete and defeats him
+                // Doc challenges Pete and defeats him
                 context.player1.clickCard(context.docBoldKnight);
                 expect(context.player1).toHaveEnabledPromptButtons([
-                    'Attack',
+                    'Challenge',
                     'Quest',
                     'Cancel'
                 ]);
-                context.player1.clickPrompt('Attack');
+                context.player1.clickPrompt('Challenge');
                 expect(context.player1).toBeAbleToSelectExactly([context.peteGamesReferee]);
                 context.player1.clickCard(context.peteGamesReferee);
 
@@ -82,14 +82,14 @@ describe('The Library: A Gift for Belle', function() {
 
                 const initialHandCount = context.player1.hand.length;
 
-                // Doc attacks Pete and defeats him
+                // Doc challenges Pete and defeats him
                 context.player1.clickCard(context.docBoldKnight);
                 expect(context.player1).toHaveEnabledPromptButtons([
-                    'Attack',
+                    'Challenge',
                     'Quest',
                     'Cancel'
                 ]);
-                context.player1.clickPrompt('Attack');
+                context.player1.clickPrompt('Challenge');
                 expect(context.player1).toBeAbleToSelectExactly([context.peteGamesReferee]);
                 context.player1.clickCard(context.peteGamesReferee);
 

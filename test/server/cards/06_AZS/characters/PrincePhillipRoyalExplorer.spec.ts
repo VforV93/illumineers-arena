@@ -58,11 +58,11 @@ describe('Prince Phillip Royal Explorer', function() {
                 // Player2 should be able to challenge Prince Phillip (Ward allows challenges)
                 context.player2.clickCard(context.elsaSnowQueen);
                 expect(context.player2).toHaveEnabledPromptButtons([
-                    'Attack',
+                    'Challenge',
                     'Quest',
                     'Cancel'
                 ]);
-                context.player2.clickPrompt('Attack');
+                context.player2.clickPrompt('Challenge');
 
                 // Prince Phillip should be selectable as a challenge target (Ward doesn't prevent challenges)
                 expect(context.player2).toBeAbleToSelectExactly([princePhillip]);

@@ -23,14 +23,14 @@ describe('Pegasus Gift for Hercules', function() {
             it('should be able to challenge Evasive characters', function () {
                 const { context } = contextRef;
 
-                // Player1 uses Pegasus to attack Ariel (who also has Evasive)
+                // Player1 uses Pegasus to challenge Ariel (who also has Evasive)
                 context.player1.clickCard(context.pegasusGiftForHercules);
                 expect(context.player1).toHaveEnabledPromptButtons([
-                    'Attack',
+                    'Challenge',
                     'Quest',
                     'Cancel'
                 ]);
-                context.player1.clickPrompt('Attack');
+                context.player1.clickPrompt('Challenge');
 
                 // Ariel should be targetable (Pegasus has Evasive, so can challenge other Evasive characters)
                 expect(context.player1).toBeAbleToSelectExactly([context.arielAdventurousCollector]);

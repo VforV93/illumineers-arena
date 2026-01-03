@@ -182,8 +182,8 @@ describe('Mickey Mouse Amber Champion', function() {
                     // Player 2 challenges and banishes Tiana
                     // Maleficent has 7 strength, Tiana has 4 base + 2 from Mickey = 6 willpower
                     context.player2.clickCard(context.maleficentMonstrousDragon);
-                    expect(context.player2).toHaveEnabledPromptButtons(['Attack', 'Quest']);
-                    context.player2.clickPrompt('Attack');
+                    expect(context.player2).toHaveEnabledPromptButtons(['Challenge', 'Quest']);
+                    context.player2.clickPrompt('Challenge');
                     context.player2.clickCard(context.tianaNaturalTalent);
 
                     // Tiana should be banished (6 willpower vs 7 strength)

@@ -29,14 +29,14 @@ describe('Rajah Devoted Protector', function() {
                 // Pass player1's turn
                 context.player1.passAction();
 
-                // Player2 uses Basil to attack
+                // Player2 uses Basil to challenge
                 context.player2.clickCard(context.basilPracticedDetective);
                 expect(context.player2).toHaveEnabledPromptButtons([
-                    'Attack',
+                    'Challenge',
                     'Quest',
                     'Cancel'
                 ]);
-                context.player2.clickPrompt('Attack');
+                context.player2.clickPrompt('Challenge');
 
                 // Should only be able to select Rajah (Bodyguard), not Ariel
                 expect(context.player2).toBeAbleToSelectExactly([context.rajahDevotedProtector]);
@@ -148,11 +148,11 @@ describe('Rajah Devoted Protector', function() {
                 // Rajah challenges Stitch (3 strength vs 5 willpower)
                 context.player1.clickCard(context.rajahDevotedProtector);
                 expect(context.player1).toHaveEnabledPromptButtons([
-                    'Attack',
+                    'Challenge',
                     'Quest',
                     'Cancel'
                 ]);
-                context.player1.clickPrompt('Attack');
+                context.player1.clickPrompt('Challenge');
                 expect(context.player1).toBeAbleToSelectExactly([context.stitchRockStar]);
                 context.player1.clickCard(context.stitchRockStar);
 
@@ -187,11 +187,11 @@ describe('Rajah Devoted Protector', function() {
                 // Player2 uses Mulan Imperial Soldier to challenge Rajah (5 strength vs 4 willpower)
                 context.player2.clickCard(context.mulanImperialSoldier);
                 expect(context.player2).toHaveEnabledPromptButtons([
-                    'Attack',
+                    'Challenge',
                     'Quest',
                     'Cancel'
                 ]);
-                context.player2.clickPrompt('Attack');
+                context.player2.clickPrompt('Challenge');
                 expect(context.player2).toBeAbleToSelectExactly([context.rajahDevotedProtector]);
                 context.player2.clickCard(context.rajahDevotedProtector);
 
@@ -225,14 +225,14 @@ describe('Rajah Devoted Protector', function() {
                 // Pass player1's turn
                 context.player1.passAction();
 
-                // Player2 uses Ariel to attack
+                // Player2 uses Ariel to challenge
                 context.player2.clickCard(context.arielAdventurousCollector);
                 expect(context.player2).toHaveEnabledPromptButtons([
-                    'Attack',
+                    'Challenge',
                     'Quest',
                     'Cancel'
                 ]);
-                context.player2.clickPrompt('Attack');
+                context.player2.clickPrompt('Challenge');
 
                 // Should only be able to select Rajah (Bodyguard), not Basil
                 // Bodyguard works even when the character is exerted
@@ -264,14 +264,14 @@ describe('Rajah Devoted Protector', function() {
                 // Pass player1's turn
                 context.player1.passAction();
 
-                // Player2 uses Ariel to attack
+                // Player2 uses Ariel to challenge
                 context.player2.clickCard(context.arielAdventurousCollector);
                 expect(context.player2).toHaveEnabledPromptButtons([
-                    'Attack',
+                    'Challenge',
                     'Quest',
                     'Cancel'
                 ]);
-                context.player2.clickPrompt('Attack');
+                context.player2.clickPrompt('Challenge');
 
                 // Should be able to select either Bodyguard, but not Basil
                 expect(context.player2).toBeAbleToSelectExactly([

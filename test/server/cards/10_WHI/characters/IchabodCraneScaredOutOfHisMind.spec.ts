@@ -20,14 +20,14 @@ describe('Ichabod Crane Scared Out of His Mind', function() {
 
                 const initialInkwellCount = context.player1.inkwell.length;
 
-                // Ichabod attacks and gets banished
+                // Ichabod challenges and gets banished
                 context.player1.clickCard(context.ichabodCraneScaredOutOfHisMind);
                 expect(context.player1).toHaveEnabledPromptButtons([
-                    'Attack',
+                    'Challenge',
                     'Quest',
                     'Cancel'
                 ]);
-                context.player1.clickPrompt('Attack');
+                context.player1.clickPrompt('Challenge');
                 expect(context.player1).toBeAbleToSelectExactly([context.elsaSnowQueen]);
                 context.player1.clickCard(context.elsaSnowQueen);
 
@@ -58,14 +58,14 @@ describe('Ichabod Crane Scared Out of His Mind', function() {
                 // Pass the turn
                 context.player1.passAction();
 
-                // Player2 uses Elsa Snow Queen to attack Ichabod
+                // Player2 uses Elsa Snow Queen to challenge Ichabod
                 context.player2.clickCard(context.elsaSnowQueen);
                 expect(context.player2).toHaveEnabledPromptButtons([
-                    'Attack',
+                    'Challenge',
                     'Quest',
                     'Cancel'
                 ]);
-                context.player2.clickPrompt('Attack');
+                context.player2.clickPrompt('Challenge');
                 expect(context.player2).toBeAbleToSelectExactly([context.ichabodCraneScaredOutOfHisMind]);
                 context.player2.clickCard(context.ichabodCraneScaredOutOfHisMind);
 

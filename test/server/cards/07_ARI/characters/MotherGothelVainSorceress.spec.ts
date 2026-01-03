@@ -25,7 +25,7 @@ describe('Mother Gothel - Vain Sorceress', function() {
 
                 // Challenge with Sleepy (0 strength, won't deal combat damage)
                 context.player1.clickCard(context.sleepySluggishKnight);
-                context.player1.clickPrompt('Attack');
+                context.player1.clickPrompt('Challenge');
                 context.player1.clickCard(context.elsaSnowQueen);
 
                 // Ability triggers and prompts to heal a damaged character (Pluto)
@@ -71,7 +71,7 @@ describe('Mother Gothel - Vain Sorceress', function() {
 
                 // Challenge with Sleepy (0 strength)
                 context.player1.clickCard(context.sleepySluggishKnight);
-                context.player1.clickPrompt('Attack');
+                context.player1.clickPrompt('Challenge');
                 context.player1.clickCard(context.elsaSnowQueen);
 
                 // Ability triggers and prompts to heal
@@ -122,7 +122,7 @@ describe('Mother Gothel - Vain Sorceress', function() {
 
                 // Challenge with Sleepy
                 context.player1.clickCard(context.sleepySluggishKnight);
-                context.player1.clickPrompt('Attack');
+                context.player1.clickPrompt('Challenge');
                 context.player1.clickCard(context.elsaSnowQueen);
 
                 // Ability triggers and prompts to heal
@@ -167,7 +167,7 @@ describe('Mother Gothel - Vain Sorceress', function() {
 
                 // Challenge with Sleepy
                 context.player1.clickCard(context.sleepySluggishKnight);
-                context.player1.clickPrompt('Attack');
+                context.player1.clickPrompt('Challenge');
                 context.player1.clickCard(context.elsaSnowQueen);
 
                 // Ability should not prompt since there are no damaged characters
@@ -234,7 +234,7 @@ describe('Mother Gothel - Vain Sorceress', function() {
 
                 // Challenge with Sleepy
                 context.player1.clickCard(context.sleepySluggishKnight);
-                context.player1.clickPrompt('Attack');
+                context.player1.clickPrompt('Challenge');
                 context.player1.clickCard(context.aliceSavvySailor);
 
                 // Ability should check for valid targets, find none (Ward), and not prompt
@@ -270,7 +270,7 @@ describe('Mother Gothel - Vain Sorceress', function() {
 
                 // Challenge with Mother Gothel (strength 1)
                 context.player1.clickCard(context.motherGothelVainSorceress);
-                context.player1.clickPrompt('Attack');
+                context.player1.clickPrompt('Challenge');
                 context.player1.clickCard(context.elsaSnowQueen);
 
                 // Ability triggers
@@ -316,7 +316,7 @@ describe('Mother Gothel - Vain Sorceress', function() {
 
                 // Opponent challenges with Elsa
                 context.player2.clickCard(context.elsaSnowQueen);
-                context.player2.clickPrompt('Attack');
+                context.player2.clickPrompt('Challenge');
                 context.player2.clickCard(context.basilPracticedDetective);
 
                 // Mother Gothel's ability should not trigger for opponent's challenges
@@ -352,7 +352,7 @@ describe('Mother Gothel - Vain Sorceress', function() {
 
                 // Challenge with Sleepy
                 context.player1.clickCard(context.sleepySluggishKnight);
-                context.player1.clickPrompt('Attack');
+                context.player1.clickPrompt('Challenge');
                 context.player1.clickCard(context.elsaSnowQueen);
 
                 // Ability triggers, decline by choosing 0 healing

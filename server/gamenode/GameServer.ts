@@ -585,6 +585,14 @@ export class GameServer {
                 });
             } catch (err) {
                 logger.error('GameServer (save-deck) Server error: ', err);
+                // Handle custom status codes
+                if (err.statusCode) {
+                    res.status(err.statusCode).json({
+                        success: false,
+                        message: err.message
+                    });
+                    return;
+                }
                 next(err);
             }
         });

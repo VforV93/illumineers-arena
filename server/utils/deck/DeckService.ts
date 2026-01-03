@@ -10,6 +10,21 @@ import * as Contract from '../../game/core/utils/Contract';
 import { getMongoDbServiceAsync } from '../../services/MongoDBService';
 
 /**
+ * Custom error class for HTTP errors with status codes
+ */
+class HttpError extends Error {
+    public statusCode: number;
+    public userMessage: string;
+
+    public constructor(message: string, statusCode: number) {
+        super(message);
+        this.statusCode = statusCode;
+        this.userMessage = message;
+        this.name = 'HttpError';
+    }
+}
+
+/**
  * Service class for handling deck-related operations
  */
 export class DeckService {
@@ -67,9 +82,12 @@ export class DeckService {
             let updatedDeckData = null;
             const existingDeck = await dbService.getDeckAsync(user.getId(), deckId);
             if (deckId && existingDeck && !existingDeck.isDeleted) {
-                // If the deck already exists and is not deleted, don't do anything with it.
+                // If the deck already exists and is not deleted, throw a 409 error
                 logger.info(`DeckService: Deck with id ${deckId} already exists for user ${user.getUsername()}.`);
-                return existingDeck;
+                throw new HttpError(
+                    'Deck already exists',
+                    409
+                );
             }
 
             if (existingDeck && existingDeck.isDeleted) {

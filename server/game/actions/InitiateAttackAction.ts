@@ -28,7 +28,7 @@ export class InitiateAttackAction extends PlayerAction {
             ? new GameSystemCost(new ExertSystem({ isCost: true }), true)
             : exhaustSelf();
 
-        super(game, card, 'Attack', [exhaustCost], {
+        super(game, card, 'Challenge', [exhaustCost], {
             mode: TargetMode.BetweenVariable,
             minNumCardsFunc: () => 1,
             maxNumCardsFunc: (context: AbilityContext) => (context.source as ICharacterCard).getMaxCharacterAttackLimit(),
@@ -37,8 +37,8 @@ export class InitiateAttackAction extends PlayerAction {
             immediateEffect: new AttackStepsSystem(Object.assign({}, attackProperties, { attacker: card })),
             zoneFilter: WildcardZoneName.AnyAttackable,
             attackTargetingHighlightAttacker: card,
-            activePromptTitle: 'Choose a target for attack',
-            waitingPromptTitle: `Waiting for opponent to choose a target for ${card.titleAndSubtitle} attack`
+            activePromptTitle: 'Choose a target for challenge',
+            waitingPromptTitle: `Waiting for opponent to choose a target for ${card.titleAndSubtitle} challenge`
         });
     }
 

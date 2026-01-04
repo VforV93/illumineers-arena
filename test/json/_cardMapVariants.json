@@ -310,6 +310,32 @@
     ]
   },
   {
+    "id": "55_WHI",
+    "variants": [
+      {
+        "id": "55_WHI",
+        "rarity": "legendary"
+      },
+      {
+        "id": "227_WHI",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "56_WHI",
+    "variants": [
+      {
+        "id": "56_WHI",
+        "rarity": "legendary"
+      },
+      {
+        "id": "242_WHI",
+        "rarity": "iconic"
+      }
+    ]
+  },
+  {
     "id": "73_WHI",
     "variants": [
       {
@@ -345,6 +371,19 @@
       {
         "id": "214_WHI",
         "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "125_WHI",
+    "variants": [
+      {
+        "id": "125_WHI",
+        "rarity": "legendary"
+      },
+      {
+        "id": "232_WHI",
+        "rarity": "enchanted"
       }
     ]
   },

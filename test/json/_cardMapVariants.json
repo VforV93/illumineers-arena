@@ -1,5 +1,18 @@
 [
   {
+    "id": "21_TFC",
+    "variants": [
+      {
+        "id": "21_TFC",
+        "rarity": "legendary"
+      },
+      {
+        "id": "206_TFC",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
     "id": "41_TFC",
     "variants": [
       {
@@ -288,6 +301,19 @@
       },
       {
         "id": "228_FAB",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "20_WHI",
+    "variants": [
+      {
+        "id": "20_WHI",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "224_WHI",
         "rarity": "enchanted"
       }
     ]

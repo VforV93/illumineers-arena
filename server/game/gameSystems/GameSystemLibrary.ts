@@ -205,17 +205,102 @@ export function cardLastingEffect<TContext extends AbilityContext = AbilityConte
 }
 
 /**
- * Creates a card lasting effect that lasts until the start of the source player's next turn.
- * This is a common duration in Lorcana for effects like "chosen character gains X until the start of your next turn."
+ * Creates a card lasting effect that lasts until the end of the current round.
+ * This is useful for effects that should last through all phases of the current turn.
  */
-export function cardLastingEffectUntilStartOfNextTurn<TContext extends AbilityContext = AbilityContext>(
+export function cardLastingEffectUntilEndOfRound<TContext extends AbilityContext = AbilityContext>(
     propertyFactory: PropsFactory<Omit<ICardLastingEffectProperties, 'duration'>, TContext>
 ) {
     const wrappedPropertyFactory: PropsFactory<ICardLastingEffectProperties, TContext> = (context: TContext) => {
         const properties = typeof propertyFactory === 'function' ? propertyFactory(context) : propertyFactory;
         return {
             ...properties,
-            duration: Duration.UntilStartOfNextTurn
+            duration: Duration.UntilEndOfRound
+        };
+    };
+
+    return new CardLastingEffectSystem<TContext>(wrappedPropertyFactory);
+}
+
+/**
+ * Creates a card lasting effect that lasts until the end of the target's owner's next turn.
+ * This is specifically for effects like "can't ready at the start of their next turn" where the
+ * restriction must be active during the Regroup phase, so it needs to last through the entire turn.
+ * The effect expires at the end of the target owner's turn, after all phases including Regroup.
+ */
+export function cardLastingEffectUntilEndOfTargetNextTurn<TContext extends AbilityContext = AbilityContext>(
+    propertyFactory: PropsFactory<Omit<ICardLastingEffectProperties, 'duration' | 'until'>, TContext>
+) {
+    const wrappedPropertyFactory: PropsFactory<ICardLastingEffectProperties, TContext> = (context: TContext) => {
+        const properties = typeof propertyFactory === 'function' ? propertyFactory(context) : propertyFactory;
+
+        // Use closure to track whether we've seen the target owner's turn begin
+        let hasSeenTargetOwnerTurnBegin = false;
+
+        return {
+            ...properties,
+            duration: Duration.Custom,
+            until: {
+                onBeginRound: (event, effectContext) => {
+                    // Track when the target owner's turn begins
+                    const target = effectContext.ongoingEffect.target;
+                    if (!target) {
+                        return false;
+                    }
+                    const targetOwner = Array.isArray(target) ? target[0]?.owner : target.owner;
+                    if (effectContext.game.actionPhaseActivePlayer === targetOwner) {
+                        hasSeenTargetOwnerTurnBegin = true;
+                    }
+                    return false;
+                },
+                onRoundEnded: (event, effectContext) => {
+                    // Expire at the end of the target owner's turn (after Regroup phase)
+                    const target = effectContext.ongoingEffect.target;
+                    if (!target) {
+                        return false;
+                    }
+                    const targetOwner = Array.isArray(target) ? target[0]?.owner : target.owner;
+                    return hasSeenTargetOwnerTurnBegin && effectContext.game.actionPhaseActivePlayer === targetOwner;
+                }
+            }
+        };
+    };
+
+    return new CardLastingEffectSystem<TContext>(wrappedPropertyFactory);
+}
+
+/**
+ * Creates a card lasting effect that lasts until the start of the target's owner's next turn.
+ * This is a common duration in Lorcana for effects like "chosen character gains X until the start of your next turn."
+ * The effect will expire at the beginning of the target owner's next turn, before the Regroup phase.
+ *
+ * Note: This uses Duration.Custom to check the target owner rather than the source controller,
+ * ensuring the effect expires based on whose turn it is for the affected card(s).
+ */
+export function cardLastingEffectUntilStartOfNextTurn<TContext extends AbilityContext = AbilityContext>(
+    propertyFactory: PropsFactory<Omit<ICardLastingEffectProperties, 'duration' | 'until'>, TContext>
+) {
+    const wrappedPropertyFactory: PropsFactory<ICardLastingEffectProperties, TContext> = (context: TContext) => {
+        const properties = typeof propertyFactory === 'function' ? propertyFactory(context) : propertyFactory;
+
+        return {
+            ...properties,
+            duration: Duration.Custom,
+            until: {
+                onBeginRound: (event, effectContext) => {
+                    // Get the target owner
+                    const target = effectContext.ongoingEffect.target;
+                    if (!target) {
+                        return false;
+                    }
+                    const targetOwner = Array.isArray(target) ? target[0]?.owner : target.owner;
+
+                    // Expire at the start of the target owner's next turn
+                    // Since onBeginRound fires before the effect is created, the next time
+                    // it fires for the target owner will be their "next turn"
+                    return effectContext.game.actionPhaseActivePlayer === targetOwner;
+                }
+            }
         };
     };
 

@@ -1,6 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { AbilityRestriction, Duration } from '../../../core/Constants';
+import { AbilityRestriction } from '../../../core/Constants';
 
 export default class MonstroInfamousWhale extends CharacterCard {
     protected override getImplementationId() {
@@ -16,8 +16,7 @@ export default class MonstroInfamousWhale extends CharacterCard {
             cost: [AbilityHelper.costs.discardCardFromOwnHand()],
             immediateEffect: AbilityHelper.immediateEffects.simultaneous([
                 AbilityHelper.immediateEffects.ready(),
-                AbilityHelper.immediateEffects.cardLastingEffect({
-                    duration: Duration.UntilEndOfRound,
+                AbilityHelper.immediateEffects.forThisTurnCardEffect({
                     effect: AbilityHelper.ongoingEffects.cardCannot({
                         cannot: AbilityRestriction.Quest
                     })

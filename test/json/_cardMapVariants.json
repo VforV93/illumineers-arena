@@ -250,6 +250,19 @@
     ]
   },
   {
+    "id": "82_ARI",
+    "variants": [
+      {
+        "id": "82_ARI",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "211_ARI",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
     "id": "110_ARI",
     "variants": [
       {
@@ -409,6 +422,19 @@
       },
       {
         "id": "232_WHI",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "129_WHI",
+    "variants": [
+      {
+        "id": "129_WHI",
+        "rarity": "rare"
+      },
+      {
+        "id": "234_WHI",
         "rarity": "enchanted"
       }
     ]

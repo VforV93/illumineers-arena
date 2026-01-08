@@ -29,7 +29,7 @@ export class DamageCounterSystem<TContext extends AbilityContext = AbilityContex
         const eventDamageAmount = event.amount;
 
         event.damageDealt = event.card.addDamage(eventDamageAmount, event.damageSource);
-        event.context.game.addMessage('{0} {1}s {2} damage {3} to {4}', event.player, event.type, eventDamageAmount, ChatHelpers.pluralize(eventDamageAmount, 'counter', 'counters'), event.card);
+        event.context.game.addMessage('{0} {1}s {2} to {3}', event.player, event.type, ChatHelpers.pluralize(eventDamageAmount, 'damage counter', 'damage counters'), event.card);
     }
 
     public override canAffectInternal(card: Card, context: TContext, additionalProperties: Partial<TProperties> = {}, mustChangeGameState = GameStateChangeRequired.None) {

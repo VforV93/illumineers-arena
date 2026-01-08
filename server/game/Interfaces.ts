@@ -303,6 +303,7 @@ export interface IPlayerSerializedState {
     discard?: string[];
     deck?: number | string[];
     isFirstPlayer?: boolean;
+    lore?: number;
 }
 
 export interface ISerializedGameState {

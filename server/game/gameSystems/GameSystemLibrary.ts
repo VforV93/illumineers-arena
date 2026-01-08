@@ -30,6 +30,8 @@ import { DiscardCardsFromHandSystem } from './DiscardCardsFromHandSystem';
 import { DamageType, DeckZoneDestination, Duration, PlayType, RelativePlayer, ZoneName } from '../core/Constants';
 import type { IAbilityDamageProperties, IDamageProperties } from './DamageSystem';
 import { DamageSystem } from './DamageSystem';
+import type { IHealProperties } from './HealSystem';
+import { HealSystem } from './HealSystem';
 import type { IOptionalSystemProperties } from './OptionalSystem';
 import { OptionalSystem } from './OptionalSystem';
 import type { IMoveCardProperties } from './MoveCardSystem';
@@ -334,6 +336,10 @@ export function delayedCardEffect<TContext extends AbilityContext = AbilityConte
             propertyFactory,
             { delayedEffectType: DelayedEffectType.Card }
         ));
+}
+
+export function heal<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IHealProperties, TContext>) {
+    return new HealSystem<TContext>(propertyFactory);
 }
 
 export function distributeHealingAmong<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDistributeHealingSystemProperties, TContext>) {

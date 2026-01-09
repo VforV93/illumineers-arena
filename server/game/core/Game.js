@@ -10,7 +10,7 @@ const { OngoingEffectEngine } = require('./ongoingEffect/OngoingEffectEngine.js'
 const { CharacterPropertiesCard } = require('./card/propertyMixins/CharacterProperties.js');
 const { GamePipeline } = require('./GamePipeline.js');
 const { Card } = require('./card/Card.js');
-const { AlertType, EventName } = require('./Constants.js');
+const { AlertType, EventName, GameEndReason } = require('./Constants.js');
 const { Spectator } = require('../../Spectator.js');
 const { GameChat } = require('./chat/GameChat.js');
 const GameOverPrompt = require('./gameSteps/prompts/GameOverPrompt.js');
@@ -40,6 +40,7 @@ const { DistributeAmongTargetsPrompt } = require('./gameSteps/prompts/Distribute
 const { DisplayCardsForSelectionPrompt } = require('./gameSteps/prompts/DisplayCardsForSelectionPrompt.js');
 const { validateGameConfiguration, validateGameOptions } = require('./GameInterfaces.js');
 const { DisplayCardsBasicPrompt } = require('./gameSteps/prompts/DisplayCardsBasicPrompt.js');
+const MenuPrompt = require('./gameSteps/prompts/MenuPrompt.js');
 
 
 class Game extends EventEmitter {
@@ -102,6 +103,10 @@ class Game extends EventEmitter {
         this.state.actionNumber = value;
     }
 
+    get winnerNames() {
+        return this.state.winnerNames;
+    }
+
     /**
      * @param {import('./GameInterfaces.js').GameConfiguration} details
      * @param {import('./GameInterfaces.js').GameOptions} options
@@ -133,7 +138,7 @@ class Game extends EventEmitter {
         this.userTimeoutDisconnect = details.userTimeoutDisconnect;
 
         // Debug flags, intended only for manual testing, and should always be false. Use the debug methods to temporarily flag these on.
-        this.#debug = { pipeline: true };
+        this.#debug = { pipeline: false };
         this.#experimental = { undo: false };
 
         /** @type { ActionWindow | null } */
@@ -156,7 +161,8 @@ class Game extends EventEmitter {
             actionPhaseActivePlayer: null,
             roundNumber: 1,
             allCards: [],
-            actionNumber: -1
+            actionNumber: -1,
+            winnerNames: []
         };
 
         this.stateWatcherRegistrar = new StateWatcherRegistrar(this);
@@ -207,7 +213,7 @@ class Game extends EventEmitter {
     addMessage() {
         // @ts-expect-error
         this.gameChat.addMessage(...arguments);
-        console.log(...arguments);
+        // console.log(...arguments);
     }
 
     /**
@@ -414,24 +420,28 @@ class Game extends EventEmitter {
         this.pipeline.handleCardClicked(player, card);
     }
 
+    /**
+     * Checks if the game has a winner, a player has reached 20 lore or a tie game
+     */
     checkWinCondition() {
-        // const losingPlayers = this.getPlayers().filter((player) => player.base.damage >= player.base.getHp());
         const winningPlayer = this.getPlayers().filter((player) => player.lore >= 20);
         if (winningPlayer.length === 1) {
-            this.endGame(winningPlayer[0], 'lore reached 20');
-        } else if (winningPlayer.length === 2) { // tie game - current/active player wins
-            this.endGame(this.getActivePlayer(), 'both players reached 20 lore');
+            this.endGame(winningPlayer[0], GameEndReason.GameRules);
+        } else if (winningPlayer.length === 2) { // tie game - both players win
+            this.endGame(this.getActivePlayer(), GameEndReason.GameRules);
         }
     }
 
     /**
      * Display message declaring victory for one player, and record stats for
      * the game
-     * @param {Player | Player[]} winner
-     * @param {String} reason
+     * @param {Player | Player[]} winnerPlayers
+     * @param {GameEndReason} reasonCode
      */
-    endGame(winner, reason) {
-        if (this.winner) {
+    endGame(winnerPlayers, reasonCode) {
+        this.gameEndReason = reasonCode;
+
+        if (this.state.winnerNames.length > 0) {
             // A winner has already been determined. This means the players have chosen to continue playing after game end. Do not trigger the game end again.
             return;
         }
@@ -445,22 +455,22 @@ class Game extends EventEmitter {
          * TODO this will likely change when we decide on how the popup will look like separately
          * TODO from the preference popup
          */
-        if (Array.isArray(winner)) {
-            this.winner = winner.map((w) => w.name);
+        const winners = Helpers.asArray(winnerPlayers);
+        if (winners.length > 1) {
+            winners.forEach((w) => this.state.winnerNames.push(w.name));
             this.addMessage('The game ends in a draw');
         } else {
-            this.winner = [winner.name];
-            this.addMessage('{0} has won the game', winner);
+            this.state.winnerNames.push(winners[0].name);
+            this.addMessage('{0} has won the game', winnerPlayers);
         }
         this.finishedAt = new Date();
-        this.gameEndReason = reason;
         // this.router.gameWon(this, reason, winner);
         // TODO Tests failed since this.router doesn't exist for them we use an if statement to unblock.
         // TODO maybe later on we could have a check here if the environment test?
         if (typeof this.router.sendGameState === 'function') {
             this.router.sendGameState(this); // call the function if it exists
         } else {
-            this.queueStep(new GameOverPrompt(this, winner));
+            this.queueStep(new GameOverPrompt(this));
         }
     }
 
@@ -849,7 +859,7 @@ class Game extends EventEmitter {
                 // }),
                 started: this.started,
                 gameMode: this.gameMode,
-                winner: this.winner ? this.winner : undefined, // TODO comment once we clarify how to display endgame screen
+                winners: this.winnerNames,
             };
 
             // // clean out any properies that are null or undefined to reduce the message size
@@ -1046,12 +1056,30 @@ class Game extends EventEmitter {
         }
     }
 
+    /**
+     * This is called by the client when a player clicks 'Concede'
+     * @param {String} playerId
+     */
     concede(playerId) {
-        throw new Error('concede: not implemented');
+        var player = this.getPlayerById(playerId);
+
+        if (!player) {
+            return;
+        }
+
+        this.addMessage('{0} concedes the game', player);
+
+        var otherPlayer = this.getOtherPlayer(player);
+
+        if (otherPlayer) {
+            this.endGame(otherPlayer, GameEndReason.Concede);
+        }
     }
 
     promptWithMenu(player, contextObj, properties) {
-        throw new Error('promptWithMenu: not implemented');
+        Contract.assertNotNullLike(player);
+
+        this.queueStep(new MenuPrompt(this, player, contextObj, properties));
     }
 
     promptDisplayCardsWithButtons(player, properties) {

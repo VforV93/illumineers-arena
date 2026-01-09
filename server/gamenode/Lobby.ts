@@ -708,7 +708,7 @@ export class Lobby {
 
             this.server.removeLobby(this);
         },
-            2000, 'Lobby: error requeueing user after disconnect');
+        2000, 'Lobby: error requeueing user after disconnect');
     }
 
     private buildSafeTimeout(callback: () => void, delayMs: number, errorMessage: string): NodeJS.Timeout {

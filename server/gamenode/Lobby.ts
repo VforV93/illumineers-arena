@@ -448,8 +448,8 @@ export class Lobby {
         if (user) {
             return user.socket?.id === socketId && user.state === 'disconnected';
         }
-        return true;
-        // TODO: implement spectator check
+        // If user is not in this lobby, they are not disconnected (they left)
+        return false;
         // const spectator = this.spectators.find((u) => u.id === id);
         // return spectator?.socket?.id === socketId && spectator?.state === 'disconnected';
     }
@@ -708,7 +708,7 @@ export class Lobby {
 
             this.server.removeLobby(this);
         },
-        2000, 'Lobby: error requeueing user after disconnect');
+            2000, 'Lobby: error requeueing user after disconnect');
     }
 
     private buildSafeTimeout(callback: () => void, delayMs: number, errorMessage: string): NodeJS.Timeout {

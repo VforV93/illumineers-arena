@@ -433,6 +433,8 @@ export class Lobby {
             return {
                 id: this.id,
                 isPrivate: this.isPrivate,
+                player1Id: player1.id,
+                player2Id: player2.id
             };
         } catch (error) {
             logger.error('Lobby: error retrieving lobby game data',

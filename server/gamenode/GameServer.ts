@@ -90,7 +90,7 @@ export class GameServer {
         return new gameStateBuilderClass();
     }
 
-    private readonly lobbies = new Map<string, any>();
+    private readonly lobbies = new Map<string, Lobby>();
     private readonly playerMatchmakingDisconnectedTime = new Map<string, Date>();
     private readonly userLobbyMap = new Map<string, ILobbyMapping>();
     private readonly io: IOServer;
@@ -640,6 +640,15 @@ export class GameServer {
             }
         });
 
+        app.get('/api/ongoing-games', (_, res, next) => {
+            try {
+                return res.json(this.getOngoingGamesData());
+            } catch (err) {
+                logger.error('GameServer (ongoing-games) Server Error: ', err);
+                next(err);
+            }
+        });
+
 
         app.post('/api/create-lobby', authMiddleware(), async (req, res, next) => {
             try {
@@ -829,9 +838,28 @@ export class GameServer {
     }
 
     private getOngoingGamesData() {
+        const ongoingGames = [];
+        let numberOfOngoingGames = 0;
+
+        // Loop through all lobbies and check if they have an ongoing game
+        // reverse the order of lobbies so newest games are first
+        for (const lobby of Array.from(this.lobbies.values()).reverse()) {
+            if (lobby.hasOngoingGame()) {
+                const gameState = lobby.getGamePreview();
+                if (gameState) {
+                    numberOfOngoingGames++;
+
+                    // don't show entries for private games
+                    if (lobby.gameType !== MatchType.Private) { // TODO: this is different compared to forceteki
+                        ongoingGames.push(gameState);
+                    }
+                }
+            }
+        }
+
         return {
-            numberOfOngoingGames: 0,
-            ongoingGames: []
+            numberOfOngoingGames,
+            ongoingGames
         };
     }
 

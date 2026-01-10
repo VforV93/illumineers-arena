@@ -75,10 +75,10 @@ export class Deck {
             try {
                 const preferences = await mongoService.getVariantCardPreferencesAsync(player.user.id);
                 if (preferences?.list) {
-                    console.log(`User ${player.user.id} has ${preferences.list.length} variant preferences`);
+                    // console.log(`User ${player.user.id} has ${preferences.list.length} variant preferences`);
                     // Create a map of cardId -> variantCardId for quick lookups
                     for (const pref of preferences.list) {
-                        console.log(`  Variant pref: ${pref.cardId} -> ${pref.variantCardId}`);
+                        // console.log(`  Variant pref: ${pref.cardId} -> ${pref.variantCardId}`);
                         variantCardPreferences.set(pref.cardId, { variantCardId: pref.variantCardId, rarity: pref.rarity });
                     }
                 }
@@ -88,17 +88,15 @@ export class Deck {
             }
         }
 
-        console.log(`Deck has ${this.deckCards.size} unique cards`);
-        for (const [setCode, count] of this.deckCards) {
-            console.log(`  Deck card: ${setCode} x${count}`);
-        }
+        // console.log(`Deck has ${this.deckCards.size} unique cards`);
+        // for (const [setCode, count] of this.deckCards) {
+        //     console.log(`  Deck card: ${setCode} x${count}`);
+        // }
 
         // TODO: get all card data at once to reduce async calls
 
         // deck
         for (const [cardSetCode, count] of this.deckCards ?? []) {
-            console.log('cardSetCode', cardSetCode);
-
             // Get card data to check for variant preference
             const cardData = await cardDataGetter.getCardBySetCodeAsync(cardSetCode);
 

@@ -201,7 +201,7 @@ export class Player extends GameObject<IPlayerState> {
     }
 
     private checkPlayerTimeoutConditions() {
-        return this.game.winner == null;
+        return this.game.winnerNames.length === 0;
     }
 
 

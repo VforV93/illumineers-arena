@@ -550,6 +550,12 @@ export enum StateWatcherName {  // TODO: remap Phase to Turn
     // - attacked with unit type: Medal Ceremony, Bo-Katan leader, Asajj Ventress
 }
 
+export enum GameEndReason {
+    Concede = 'concede',
+    GameRules = 'gameRules',
+    PlayerLeft = 'playerLeft',
+}
+
 /** For "canAffect" and target eligibility checks, indicates whether game state must be changed by the effect in order for the check to pass */
 export enum GameStateChangeRequired {
     /** Game state change is not required */

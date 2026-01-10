@@ -1,4 +1,3 @@
-import { logger } from '../../../logger';
 import type Game from '../Game';
 import type { Player } from '../Player';
 import * as Contract from '../utils/Contract';
@@ -81,10 +80,11 @@ export class StandardActionTimer implements IActionTimer {
 
         this.activeUiPromptId = this.game.getCurrentOpenPrompt()?.uuid;
 
-        // just log an error to avoid breaking the game
-        if (!this.activeUiPromptId) {
-            logger.error(`Attempting to start action timer for player ${this.player.id} when there is no active prompt`);
-        }
+        // TODO: start now doesn't require the player to have an active prompt
+        // // just log an error to avoid breaking the game
+        // if (!this.activeUiPromptId) {
+        //     logger.error(`Attempting to start action timer for player ${this.player.id} when there is no active prompt`);
+        // }
 
         this.lastPlayerActionId = this.player.lastActionId;
     }

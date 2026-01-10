@@ -10,7 +10,7 @@ const { OngoingEffectEngine } = require('./ongoingEffect/OngoingEffectEngine.js'
 const { CharacterPropertiesCard } = require('./card/propertyMixins/CharacterProperties.js');
 const { GamePipeline } = require('./GamePipeline.js');
 const { Card } = require('./card/Card.js');
-const { AlertType, EventName, GameEndReason } = require('./Constants.js');
+const { AlertType, EventName, GameEndReason, GameErrorSeverity } = require('./Constants.js');
 const { Spectator } = require('../../Spectator.js');
 const { GameChat } = require('./chat/GameChat.js');
 const GameOverPrompt = require('./gameSteps/prompts/GameOverPrompt.js');
@@ -19,7 +19,7 @@ const { GameEvent } = require('./event/GameEvent.js');
 const { StateWatcherRegistrar } = require('./stateWatcher/StateWatcherRegistrar.js');
 const { SimpleStep } = require('./gameSteps/SimpleStep.js');
 const { SetupPhase } = require('./gameSteps/phases/SetupPhase.js');
-const { ZoneName, WildcardZoneName, PhaseName } = require('./Constants.js');
+const { PhaseName } = require('./Constants.js');
 const { AbilityResolver } = require('./gameSteps/AbilityResolver');
 
 const { ActionPhase } = require('./gameSteps/phases/ActionPhase.js');
@@ -27,7 +27,6 @@ const HandlerMenuPrompt = require('./gameSteps/prompts/HandlerMenuPrompt.js');
 const HandlerMenuMultipleSelectionPrompt = require('./gameSteps/prompts/HandlerMenuMultipleSelectionPrompt.js');
 const { GameObjectBase } = require('./GameObjectBase.js');
 const Helpers = require('./utils/Helpers.js');
-const { ActionWindow } = require('./gameSteps/ActionWindow.js');
 const { RegroupPhase } = require('./gameSteps/phases/RegroupPhase');
 const { PlayZone } = require('./zone/PlayZone.js');
 const { SetPhase } = require('./gameSteps/phases/SetPhase.js');
@@ -107,6 +106,42 @@ class Game extends EventEmitter {
         return this.state.winnerNames;
     }
 
+    get serializationFailure() {
+        return this._serializationFailure;
+    }
+
+    get currentAbilityResolver() {
+        return this.currentlyResolving.abilityResolver;
+    }
+
+    set currentAbilityResolver(value) {
+        this.currentlyResolving.abilityResolver = value;
+    }
+
+    get currentActionWindow() {
+        return this.currentlyResolving.actionWindow;
+    }
+
+    set currentActionWindow(value) {
+        this.currentlyResolving.actionWindow = value;
+    }
+
+    get currentAttack() {
+        return this.currentlyResolving.attack;
+    }
+
+    set currentAttack(value) {
+        this.currentlyResolving.attack = value;
+    }
+
+    get currentEventWindow() {
+        return this.currentlyResolving.eventWindow;
+    }
+
+    set currentEventWindow(value) {
+        this.currentlyResolving.eventWindow = value;
+    }
+
     /**
      * @param {import('./GameInterfaces.js').GameConfiguration} details
      * @param {import('./GameInterfaces.js').GameOptions} options
@@ -137,23 +172,23 @@ class Game extends EventEmitter {
 
         this.userTimeoutDisconnect = details.userTimeoutDisconnect;
 
+        /** @private @type {boolean} */
+        this._serializationFailure = false;
+
+        /** @type {Map<string, boolean>} */
+        this.playerHasBeenPrompted = new Map();
+
         // Debug flags, intended only for manual testing, and should always be false. Use the debug methods to temporarily flag these on.
         this.#debug = { pipeline: false };
         this.#experimental = { undo: false };
 
-        /** @type { ActionWindow | null } */
-        this.currentActionWindow = null;
-
-
         this.manualMode = false;
         this.gameMode = details.gameMode;
 
-        /** @type { EventWindow } */
-        this.currentEventWindow = null;
-        this.currentAttack = null;
         this.currentPhase = null;
-        this.currentOpenPrompt = null;
         this.buildSafeTimeoutHandler = details.buildSafeTimeout;
+
+        this.initializeCurrentlyResolving();
 
         /** @type { import('./GameStateManager.js').IGameState } */
         this.state = {
@@ -188,10 +223,6 @@ class Game extends EventEmitter {
             this.playersAndSpectators[spectator.id] = new Spectator(spectator.id, spectator);
         });
 
-
-        /** type {AbilityResolver | null} */  // TODO: fix this
-        this.currentAbilityResolver = null;
-
         this.characterZone = new CharacterZone(this);
         this.locationZone = new LocationZone(this);
         this.itemZone = new ItemZone(this);
@@ -201,8 +232,18 @@ class Game extends EventEmitter {
         //     this.playersAndSpectators[spectator.id] = new Spectator(spectator.id, spectator);
         // });
 
-
         this.router = options.router;
+    }
+
+    initializeCurrentlyResolving() {
+        /** @type {import('./GameInterfaces.js').ICurrentlyResolving} */
+        this.currentlyResolving = {
+            abilityResolver: null,
+            actionWindow: null,
+            attack: null,
+            eventWindow: null,
+            openPrompt: null
+        };
     }
 
     /**
@@ -241,10 +282,11 @@ class Game extends EventEmitter {
     }
 
     /**
-     * returns last 30 gameChat log messages excluding player chat messages.
+     * returns last N gameChat log messages excluding player chat messages.
+     * @param {number} maxEntries - maximum number of entries to return (default 100)
      */
-    getLogMessages() {
-        const filteredMessages = this.gameChat.messages.filter((messageEntry) => {
+    getLogMessages(maxEntries = 100) {
+        let filteredMessages = this.gameChat.messages.filter((messageEntry) => {
             const message = messageEntry.message;
 
             // Check if it's an alert message (these should be included)
@@ -261,7 +303,13 @@ class Game extends EventEmitter {
             }
             return true;
         });
-        return filteredMessages.slice(-30);
+
+        if (maxEntries != null) {
+            Contract.assertPositiveNonZero(maxEntries);
+            filteredMessages = filteredMessages.slice(-maxEntries);
+        }
+
+        return filteredMessages;
     }
 
     /**
@@ -288,11 +336,32 @@ class Game extends EventEmitter {
     }
 
     /**
-     * Reports error from the game engine back to the router
-     * @param {Error} e
+     * Reports errors from the game engine back to the router, optionally halting the game if the error is severe.
+     * @param {Error} error
+     * @param {GameErrorSeverity} severity
      */
-    reportError(e, severeGameMessage = false) {
-        this.router.handleError(this, e, severeGameMessage);
+    reportError(error, severity = GameErrorSeverity.Normal) {
+        this.router.handleError(this, error, severity);
+    }
+
+    /**
+     * Reports that game state serialization failed.
+     * Sends an error report and cleans up the game, as the game is now in an invalid state.
+     * @param {Error} error
+     * @returns {never}
+     */
+    reportSerializationFailure(error) {
+        // if we've already seen a serialization failure, we may be in an infinite loop while try to report it, so just throw
+        if (this._serializationFailure) {
+            throw error;
+        }
+
+        this._serializationFailure = true;
+
+        this.router.handleSerializationFailure(this, error);
+
+        // we won't reach here, this is just to make TS happy about the return type
+        throw error;
     }
 
     /**
@@ -493,6 +562,38 @@ class Game extends EventEmitter {
             player.shuffleDeck(context);
         }
     }
+
+    getCurrentOpenPrompt() {
+        return this.currentlyResolving.openPrompt;
+    }
+
+    /** @param {any} currentPrompt */
+    setCurrentOpenPrompt(currentPrompt) {
+        if (currentPrompt) {
+            for (const player of this.getPlayers()) {
+                // Track which players have been prompted
+                // Note: activeCondition may not be accessible if it's protected
+                try {
+                    if (typeof currentPrompt.activeCondition === 'function' && currentPrompt.activeCondition(player)) {
+                        this.playerHasBeenPrompted.set(player.id, true);
+                    }
+                } catch (e) {
+                    // If we can't call activeCondition, just mark the player as prompted
+                    this.playerHasBeenPrompted.set(player.id, true);
+                }
+            }
+        }
+
+        this.currentlyResolving.openPrompt = currentPrompt;
+    }
+
+    resetPromptedPlayersTracking() {
+        this.playerHasBeenPrompted.clear();
+    }
+
+    // hasBeenPrompted(player) {  // Used for snapshot
+    //     return !!this.playerHasBeenPrompted.get(player.id);
+    // }
 
     /**
      * Prompts a player with a multiple choice menu
@@ -834,40 +935,58 @@ class Game extends EventEmitter {
     //  * This information is sent to the client
     //  */
     getState(notInactivePlayerId) {
-        let activePlayer = this.playersAndSpectators[notInactivePlayerId];  // || new AnonymousSpectator();
-        let playerState = {};
-        if (this.started) {
-            for (const player of this.getPlayers()) {
-                playerState[player.id] = player.getStateSummary(activePlayer);
+        try {
+            if (this._serializationFailure) {
+                const activePlayer = this.playersAndSpectators[notInactivePlayerId];
+                return {
+                    messages: [`A severe server error has occurred and made this game unplayable. This incident has been reported to the dev team. Please feel free to reach out on Discord to provide additional details (game id ${this.id}).`],
+                    playerUpdate: activePlayer ? activePlayer.name : 'Unknown',
+                    id: this.id,
+                    owner: this.owner,
+                    players: {},
+                    phase: this.currentPhase,
+                    clientUIProperties: {},
+                    spectators: [],
+                    winners: [],
+                };
             }
 
-            const gameState = {
-                playerUpdate: activePlayer.name,
-                id: this.id,
-                manualMode: this.manualMode,
-                owner: this.owner,
-                players: playerState,
-                phase: this.currentPhase,
-                messages: this.gameChat.messages,
-                clientUIProperties: this.clientUIProperties,
-                spectators: null,
-                // this.getSpectators().map((spectator) => {
-                //     return {
-                //         id: spectator.id,
-                //         name: spectator.name
-                //     };
-                // }),
-                started: this.started,
-                gameMode: this.gameMode,
-                winners: this.winnerNames,
-            };
+            let activePlayer = this.playersAndSpectators[notInactivePlayerId];  // || new AnonymousSpectator();
+            let playerState = {};
+            if (this.started) {
+                for (const player of this.getPlayers()) {
+                    playerState[player.id] = player.getStateSummary(activePlayer);
+                }
 
-            // // clean out any properies that are null or undefined to reduce the message size
-            Helpers.deleteEmptyPropertiesRecursiveInPlace(gameState);
+                const gameState = {
+                    playerUpdate: activePlayer ? activePlayer.name : 'Unknown',
+                    id: this.id,
+                    manualMode: this.manualMode,
+                    owner: this.owner,
+                    players: playerState,
+                    phase: this.currentPhase,
+                    messages: this.gameChat.messages,
+                    clientUIProperties: this.clientUIProperties,
+                    spectators: this.getSpectators().map((spectator) => {
+                        return {
+                            id: spectator.id,
+                            name: spectator.name
+                        };
+                    }),
+                    started: this.started,
+                    gameMode: this.gameMode,
+                    winners: this.winnerNames,
+                };
 
-            return gameState;
+                // Convert nulls to undefined so JSON.stringify strips them (reduces payload size)
+                Helpers.convertNullToUndefinedRecursiveInPlace(gameState);
+
+                return gameState;
+            }
+            return {};
+        } catch (e) {
+            this.reportSerializationFailure(e);
         }
-        return {};
     }
 
     join(socketId, user) {
@@ -906,16 +1025,28 @@ class Game extends EventEmitter {
         throw new Error(`Player with name ${playerName} not found`);
     }
 
+    /**
+     * Get all players (not spectators) with the first player at index 0
+     * @returns {Player[]} Array of Player objects
+     */
     getPlayersInInitiativeOrder() {
-        throw new Error('getPlayersInInitiativeOrder: not implemented');
+        return this.getPlayers().sort((a) => (a === this.initialFirstPlayer ? -1 : 1));
     }
 
+    /**
+     * Get all players and spectators in the game
+     * @returns {{[key: string]: Player | Spectator}} {name1: Player, name2: Player, name3: Spectator}
+     */
     getPlayersAndSpectators() {
-        throw new Error('getPlayersAndSpectators: not implemented');
+        return this.playersAndSpectators;
     }
 
+    /**
+     * Get all spectators in the game
+     * @returns {Spectator[]} Array of Spectator objects
+     */
     getSpectators() {
-        throw new Error('getSpectators: not implemented');
+        return Object.values(this.playersAndSpectators).filter((player) => this.isSpectator(player));
     }
 
     registerGlobalRulesListeners() {
@@ -1093,32 +1224,94 @@ class Game extends EventEmitter {
     }
 
     watch(socketId, user) {
-        throw new Error('watch: not implemented');
+        // Check if spectators are allowed (you may want to add this property to the constructor)
+        // if (!this.allowSpectators) {
+        //     return false;
+        // }
+
+        this.playersAndSpectators[user.username] = new Spectator(socketId, user);
+        this.addMessage('{0} has joined the game as a spectator', user.username);
+
+        return true;
     }
 
-    leave(playerName) {
-        throw new Error('leave: not implemented');
+    leave(playerName) {  // is this used?
+        var player = this.playersAndSpectators[playerName];
+
+        if (!player) {
+            return;
+        }
+
+        this.addMessage('{0} has left the game', playerName);
+
+        if (this.isSpectator(player) || !this.started) {
+            delete this.playersAndSpectators[playerName];
+        } else {
+            player.left = true;
+
+            if (!this.finishedAt) {
+                this.finishedAt = new Date();
+            }
+        }
     }
 
-    disconnect(playerName) {
-        throw new Error('disconnect: not implemented');
+    disconnect(playerName) {  // is this used?
+        var player = this.playersAndSpectators[playerName];
+
+        if (!player) {
+            return;
+        }
+
+        this.addMessage('{0} has disconnected', player);
+
+        if (this.isSpectator(player)) {
+            delete this.playersAndSpectators[playerName];
+        } else {
+            player.disconnected = true;
+            player.socket = undefined;
+        }
     }
 
-    failedConnect(playerName) {
-        throw new Error('failedConnect: not implemented');
+    failedConnect(playerName) {  // is this used?
+        var player = this.playersAndSpectators[playerName];
+
+        if (!player) {
+            return;
+        }
+
+        if (this.isSpectator(player) || !this.started) {
+            delete this.playersAndSpectators[playerName];
+        } else {
+            this.addMessage('{0} has failed to connect to the game', player);
+
+            player.disconnected = true;
+
+            if (!this.finishedAt) {
+                this.finishedAt = new Date();
+            }
+        }
     }
 
-    reconnect(socket, playerName) {
-        throw new Error('reconnect: not implemented');
+    reconnect(socket, playerName) {  // is this used?
+        var player = this.getPlayerByName(playerName);
+        if (!player) {
+            return;
+        }
+
+        player.id = socket.id;
+        player.socket = socket;
+        player.disconnected = false;
+
+        this.addMessage('{0} has reconnected', player);
     }
 
-    removeCostAdjusterFromAll(costAdjuster) {
-        throw new Error('removeCostAdjusterFromAll: not implemented');
+    /** @param {*} costAdjuster */
+    removeCostAdjusterFromAll(costAdjuster) {  // is this used?
+        for (const player of this.getPlayers()) {
+            player.removeCostAdjuster(costAdjuster);
+        }
     }
 
-    checkUniqueRule() {
-        throw new Error('checkUniqueRule: not implemented');
-    }
 
     takeSnapshot() {
         throw new Error('takeSnapshot: not implemented');

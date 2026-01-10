@@ -32,9 +32,7 @@ export class StandardActionTimer implements IActionTimer {
     }
 
     public get isRunning(): boolean {
-        return this.endTime !== null &&
-          this.pauseTime === null &&
-          Date.now() < this.endTime.getTime();
+        return this.endTime !== null && this.pauseTime === null && Date.now() < this.endTime.getTime();
     }
 
     public get timeRemainingStatus(): PlayerTimeRemainingStatus {
@@ -81,7 +79,7 @@ export class StandardActionTimer implements IActionTimer {
         this.stop();
         this.initializeTimersForTimeRemaining(this.getTimeLimitMs());
 
-        this.activeUiPromptId = this.game.currentOpenPrompt?.uuid;
+        this.activeUiPromptId = this.game.getCurrentOpenPrompt()?.uuid;
 
         // just log an error to avoid breaking the game
         if (!this.activeUiPromptId) {
@@ -163,7 +161,7 @@ export class StandardActionTimer implements IActionTimer {
         this.initializeTimersForTimeRemaining(timeRemainingMs);
 
         // Update the active prompt ID to the current prompt (like start() does)
-        this.activeUiPromptId = this.game.currentOpenPrompt?.uuid;
+        this.activeUiPromptId = this.game.getCurrentOpenPrompt()?.uuid;
         this.lastPlayerActionId = this.player.lastActionId;
     }
 

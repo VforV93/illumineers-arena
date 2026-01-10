@@ -33,6 +33,9 @@ export abstract class Phase extends BaseStepWithPipeline {
     }
 
     protected startPhase(): void {
+        // reset trackers indicating if a player has been prompted
+        this.game.resetPromptedPlayersTracking();
+
         this.game.createEventAndOpenWindow(EventName.OnPhaseStarted, null, { phase: this.name }, TriggerHandlingMode.ResolvesTriggers, () => {
             this.game.currentPhase = this.name;
             if (this.name !== PhaseName.Setup) {

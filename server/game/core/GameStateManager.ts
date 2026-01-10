@@ -1,5 +1,5 @@
 import type { Card } from './card/Card';
-import { SnapshotType } from './Constants';
+import { GameErrorSeverity, SnapshotType } from './Constants';
 import type Game from './Game';
 import type { GameObjectBase, GameObjectRef, IGameObjectBaseState } from './GameObjectBase';
 import type { Player } from './Player';
@@ -65,7 +65,14 @@ export class GameStateManager {
         }
 
         const ref = this.gameObjectMapping.get(gameObjectRef.uuid);
-        Contract.assertNotNullLike(ref, `Tried to get a Game Object but the UUID is not registered ${gameObjectRef.uuid}. This *VERY* bad and should not be possible w/o breaking the engine, stop everything and fix this now.`);
+        const errorMessage = `Tried to get a Game Object but the UUID is not registered: ${gameObjectRef.uuid}. This *VERY* bad and should not be possible w/o breaking the engine, stop everything and fix this now.`;
+        try {
+            Contract.assertNotNullLike(ref, errorMessage);
+        } catch (error) {
+            this.game.reportError(error, GameErrorSeverity.SevereHaltGame);
+
+            throw error;
+        }
         return ref as T;
     }
 
@@ -113,16 +120,16 @@ export class GameStateManager {
             if (playerSnapshots.length > maxPlayerSnapshots) {
                 playerSnapshots.splice(0, 1);
             }
-        // } else if (options.type === SnapshotType.Phase) {
-        //     let phaseSnapshots = this.allPhaseSnapshots.get(options.phaseName);
-        //     if (!phaseSnapshots) {
-        //         phaseSnapshots = [];
-        //         this.allPhaseSnapshots.set(options.phaseName, phaseSnapshots);
-        //     }
-        //     phaseSnapshots.push(this.snapshots.length - 1);
-        //     if (phaseSnapshots.length > maxPhaseSnapshots) {
-        //         phaseSnapshots.splice(0, 1);
-        //     }
+            // } else if (options.type === SnapshotType.Phase) {
+            //     let phaseSnapshots = this.allPhaseSnapshots.get(options.phaseName);
+            //     if (!phaseSnapshots) {
+            //         phaseSnapshots = [];
+            //         this.allPhaseSnapshots.set(options.phaseName, phaseSnapshots);
+            //     }
+            //     phaseSnapshots.push(this.snapshots.length - 1);
+            //     if (phaseSnapshots.length > maxPhaseSnapshots) {
+            //         phaseSnapshots.splice(0, 1);
+            //     }
         } else if (options.type === SnapshotType.Turn) {  // Turn is similar to Round in SWU
             this.roundSnapshots.push(this.snapshots.length - 1);
             if (this.roundSnapshots.length > maxRoundSnapshots) {
@@ -141,9 +148,9 @@ export class GameStateManager {
         if (settings.type === SnapshotType.Player) {
             snapshot = this.getSnapshotForPlayer(settings.playerRef);
             Contract.assertNotNullLike(snapshot, () => `Unable to find last snapshot for player ${this.get(settings.playerRef).name}`);
-        // } else if (settings.type === SnapshotType.Phase) {
-        //     snapshot = this.getSnapshotForPhase(settings.phaseName, settings.phaseOffset);
-        //     Contract.assertNotNullLike(snapshot, () => `Unable to find last snapshot for ${settings.phaseName} Phase`);
+            // } else if (settings.type === SnapshotType.Phase) {
+            //     snapshot = this.getSnapshotForPhase(settings.phaseName, settings.phaseOffset);
+            //     Contract.assertNotNullLike(snapshot, () => `Unable to find last snapshot for ${settings.phaseName} Phase`);
         } else if (settings.type === SnapshotType.Turn) {  // Turn is similar to Round in SWU
             snapshot = this.getSnapshotForRound(settings.round);
             Contract.assertNotNullLike(snapshot, () => `Unable to find last snapshot for Round ${settings.round}`);

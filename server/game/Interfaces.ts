@@ -276,6 +276,8 @@ export interface ISetId {
     number: number;
 }
 
+export type ISerializationError = Record<string, string>;
+
 export interface IInkState {
     readyCount: number;
     exertedCount: number;
@@ -321,7 +323,7 @@ export interface IEventRegistration<Handler = () => void> {
 
 // ********************************************** INTERNAL TYPES **********************************************
 interface IReplacementEffectAbilityBaseProps<TSource extends Card = Card> extends Omit<ITriggeredAbilityBaseProps<TSource>,
-        'immediateEffect' | 'targetResolver' | 'targetResolvers' | 'handler'
+    'immediateEffect' | 'targetResolver' | 'targetResolvers' | 'handler'
 > {
     replaceWith?: IReplacementEffectSystemProperties<TriggeredAbilityContext<TSource>>;
     onlyIfYouDoEffect?: GameSystem<TriggeredAbilityContext<TSource>>;

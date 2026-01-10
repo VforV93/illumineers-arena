@@ -37,8 +37,9 @@ export abstract class UiPrompt extends BaseStep {
 
     public override continue(): boolean {
         if (this.firstContinue) {
-            this.previousPrompt = this.game.currentOpenPrompt;
-            this.game.currentOpenPrompt = this;
+            this.previousPrompt = this.game.getCurrentOpenPrompt();
+            this.game.setCurrentOpenPrompt(this);
+
             for (const player of this.game.getPlayers()) {
                 this.playerIsNewlyActive.set(player, !player.activeForPreviousPrompt);
             }
@@ -67,7 +68,7 @@ export abstract class UiPrompt extends BaseStep {
 
     public complete(): void {
         this.completed = true;
-        this.game.currentOpenPrompt = this.previousPrompt;
+        this.game.setCurrentOpenPrompt(this.previousPrompt);
     }
 
     public override onMenuCommand(player: Player, arg: string, uuid: string, method: string): boolean {
@@ -88,8 +89,7 @@ export abstract class UiPrompt extends BaseStep {
                 if (this.firstContinue) {
                     // Check if this is an opponent response (player is not the action phase active player)
                     // If so, give them only 30 seconds instead of the full turn timer
-                    const isOpponentResponse = this.game.actionPhaseActivePlayer != null &&
-                      player !== this.game.actionPhaseActivePlayer;
+                    const isOpponentResponse = this.game.actionPhaseActivePlayer != null && player !== this.game.actionPhaseActivePlayer;
                     const timeLimit = isOpponentResponse ? 30 : undefined;
 
                     player.actionTimer.resume(timeLimit);

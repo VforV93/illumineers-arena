@@ -3,6 +3,8 @@ import * as Contract from './Contract';
 import type { CardTypeFilter } from '../Constants';
 import { CardType, ZoneName } from '../Constants';
 import * as EnumHelpers from './EnumHelpers';
+import type Game from '../Game';
+import type { ISerializationError } from '../../Interfaces';
 
 /* Randomize array in-place using Durstenfeld shuffle algorithm */
 export function shuffleArray<T>(array: T[], randomGenerator: seedrandom): void {
@@ -227,5 +229,42 @@ function deleteEmptyPropertiesRecursiveInPlaceInternal(obj, visited) {
     for (const key of keysToDelete) {
         // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
         delete obj[key];
+    }
+}
+
+/**
+ * Recurses through an object's properties and converts null values to undefined.
+ * This is an _in-place_ operation, meaning it modifies the original object.
+ * This is useful for JSON serialization where we want to strip null values from the payload.
+ */
+export function convertNullToUndefinedRecursiveInPlace(obj) {
+    convertNullToUndefinedRecursiveInPlaceInternal(obj, []);
+}
+
+function convertNullToUndefinedRecursiveInPlaceInternal(obj, visited) {
+    if (obj == null || visited.includes(obj)) {
+        return;
+    }
+
+    visited.push(obj);
+
+    for (const key in obj) {
+        if (obj[key] === null) {
+            obj[key] = undefined;
+        } else if (obj[key] instanceof Object) {
+            convertNullToUndefinedRecursiveInPlaceInternal(obj[key], visited);
+        }
+    }
+}
+
+export function safeSerialize<T>(game: Game, serialize: () => T, entityName?: string): T | ISerializationError {
+    try {
+        return serialize();
+    } catch (e) {
+        if (game.serializationFailure) {
+            return { [entityName ?? 'error']: `${(e as Error).message}\n${(e as Error).stack}` };
+        }
+
+        game.reportSerializationFailure(e);
     }
 }

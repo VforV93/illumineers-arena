@@ -18,7 +18,7 @@ import { logger } from '../logger';
 import { GameMode } from '../GameMode';
 import Game from '../game/core/Game';
 import { GameChat } from '../game/core/chat/GameChat';
-import { AlertType, GameEndReason } from '../game/core/Constants';
+import { AlertType, GameEndReason, GameErrorSeverity } from '../game/core/Constants';
 
 interface LobbySpectator {
     id: string;
@@ -723,7 +723,7 @@ export class Lobby {
     }
 
     // TODO: Review this to make sure we're getting the info we need for debugging
-    public handleError(game: Game, error: Error, severeGameMessage = false) {
+    public handleError(game: Game, error: Error, severity = GameErrorSeverity.Normal) {
         logger.error('Game: handleError', { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
 
         let maxErrorCountExceeded = false;
@@ -731,7 +731,7 @@ export class Lobby {
         this.gameMessageErrorCount++;
         if (this.gameMessageErrorCount > 100) {
             logger.error('Game: too many errors for request, halting', { lobbyId: this.id });
-            severeGameMessage = true;
+            severity = GameErrorSeverity.SevereHaltGame;
             maxErrorCountExceeded = true;
         }
 
@@ -755,7 +755,7 @@ export class Lobby {
         //     }
         // }
 
-        if (game && severeGameMessage) {
+        if (game && (severity === GameErrorSeverity.SevereGameMessageOnly || severity === GameErrorSeverity.SevereHaltGame)) {
             game.addMessage(
                 `A Server error has occured processing your game state, apologies.  Your game may now be in an inconsistent state, or you may be able to continue. The error has been logged. If this happens again, please take a screenshot and reach out in the Illumineers-arena discord (game id ${this.id})`,
             );
@@ -768,6 +768,35 @@ export class Lobby {
             // this is ugly since we're probably within an exception handler currently, but if we get here it's already crisis
             throw new Error('Maximum error count exceeded');
         }
+    }
+
+    /**
+     * Handles serialization failures by logging the error and cleaning up the game
+     * @param game The game that experienced the serialization failure
+     * @param error The error that occurred during serialization
+     */
+    public handleSerializationFailure(game: Game, error: Error): never {
+        logger.error('Game: Serialization failure - game is now unplayable', {
+            error: { message: error.message, stack: error.stack },
+            lobbyId: this.id,
+            gameId: game.id
+        });
+
+        // THIS IS FIXED WITH `add-report-bug`
+        // Attempt to send a final game state update to inform clients
+        try {
+            this.sendGameState(game);
+        } catch (sendError) {
+            logger.error('Failed to send game state after serialization failure', {
+                error: { message: sendError.message, stack: sendError.stack },
+                lobbyId: this.id
+            });
+        }
+
+        // Clean up the game
+        // Note: You may want to add additional cleanup logic here specific to your implementation
+
+        throw error;
     }
 
     /**

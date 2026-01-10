@@ -91,7 +91,11 @@ export class OngoingEffectEngine {
         if (effectTriggers.length > 0) {
             // TODO Implement the correct trigger window. We may need a subclass of TriggeredAbilityWindow for multiple simultaneous effects
             effectTriggers.forEach((trigger) => {
-                trigger.handler();
+                try {
+                    trigger.handler();
+                } catch (err) {
+                    this.game.reportError(err);
+                }
             });
         }
 

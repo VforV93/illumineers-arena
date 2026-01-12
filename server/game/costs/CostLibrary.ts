@@ -21,6 +21,7 @@ import { MetaActionCost } from '../core/cost/MetaActionCost';
 import type { ISelectCardProperties } from '../gameSystems/SelectCardSystem';
 import { SelectCardSystem } from '../gameSystems/SelectCardSystem';
 import type { CardTargetSystem } from '../core/gameSystem/CardTargetSystem';
+import { DefeatCardSystem } from '../gameSystems/DefeatCardSystem';
 
 export type SelectCostProperties<TContext extends AbilityContext = AbilityContext> = DistributiveOmit<ISelectCardProperties<TContext>, 'immediateEffect'>;  // ISelectCardProperties<TContext>
 
@@ -83,8 +84,7 @@ export function defeatSpecific<TContext extends AbilityContext = AbilityContext>
  * Cost that requires defeating the card that initiated the ability
  */
 export function defeatSelf<TContext extends AbilityContext = AbilityContext>(): ICost<TContext> {
-    // return new GameSystemCost<TContext>(new DefeatCardSystem<TContext>({ isCost: true }));
-    throw new Error('CostLibrary.defeatSelf is not implemented');
+    return new GameSystemCost<TContext>(new DefeatCardSystem<TContext>({ isCost: true }));
 }
 
 export function useTheForce<TContext extends AbilityContext = AbilityContext>(): ICost<TContext> {

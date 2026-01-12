@@ -28,7 +28,7 @@ export class BodyguardAbility extends TriggeredAbility {
     }
 
     public constructor(game: Game, card: Card) {
-        Contract.assertTrue(card.isUnit());
+        Contract.assertTrue(card.isCharacter());
 
         const properties = BodyguardAbility.buildAmbushAbilityProperties();
 

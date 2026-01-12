@@ -53,7 +53,7 @@ export class InitiateAttackSystem<TContext extends AbilityContext = AbilityConte
     public override canAffectInternal(card: Card, context: TContext, additionalProperties: Partial<IInitiateAttackProperties<TContext>> = {}): boolean {
         const properties = this.generatePropertiesFromContext(context, additionalProperties);
         if (
-            !card.isUnit() ||
+            !card.isCharacter() ||
             !super.canAffectInternal(card, context) ||
             !properties.attackerCondition(card, context)
         ) {

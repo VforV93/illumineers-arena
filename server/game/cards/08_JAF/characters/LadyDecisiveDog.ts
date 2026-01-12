@@ -15,7 +15,7 @@ export default class LadyDecisiveDog extends CharacterCard {
             title: '[PACK OF HER OWN] Whenever you play a character, this character gets +1<STRENGTH> this turn.',
             when: {
                 onUnitEntersPlay: (event, context) => {
-                    return event.card.owner === context.source.owner && event.card.isCharacter();
+                    return event.card.owner === context.source.owner && event.card.isCharacter() && event.card.uuid !== context.source.uuid;
                 }
             },
             immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect({

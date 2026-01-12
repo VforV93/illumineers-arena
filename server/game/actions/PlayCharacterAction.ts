@@ -30,7 +30,7 @@ export class PlayCharacterAction extends PlayCardAction {
     }
 
     public override executeHandler(context: PlayCardContext): void {
-        Contract.assertTrue(context.source.isUnit());
+        Contract.assertTrue(context.source.isCharacter());
 
         // If the card has Bodyguard keyword and entersExerted hasn't been set yet, prompt the player
         if (context.source.hasSomeKeyword(KeywordName.Bodyguard) && this.entersExerted === false) {

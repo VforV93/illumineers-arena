@@ -9,6 +9,7 @@ import { PlayCharacterAction } from './PlayCharacterAction';
 import * as Contract from '../core/utils/Contract';
 import { AbilityRestriction, KeywordName, RelativePlayer } from '../core/Constants';
 import { PromptType } from '../core/gameSteps/PromptInterfaces.js';
+import { TriggerHandlingMode } from '../core/event/EventWindow';
 
 export class PlayShiftCharacterAction extends PlayCharacterAction {
     private shiftEntersExerted?: boolean;
@@ -68,13 +69,16 @@ export class PlayShiftCharacterAction extends PlayCharacterAction {
         const shiftSystem = new ShiftStepsSystem((context) => ({ shiftingCharacter: context.source as ICharacterCard, entersExerted: this.shiftEntersExerted }));
         const events: GameEvent[] = [];
 
-        // Add the shift event
+        // Add the shift event (this will queue ShiftFlow)
         shiftSystem.queueGenerateEventGameSteps(events, context, { target: context.target });
 
-        // Add the OnCardPlayed event
-        events.push(this.generateOnPlayEvent(context, { attachTarget: context.target }));
-
+        // Open event window with shift event
         context.game.openEventWindow(events);
+
+        // Queue OnCardPlayed event to fire AFTER ShiftFlow completes (card will be in play by then)
+        context.game.queueSimpleStep(() => {
+            context.game.openEventWindow(this.generateOnPlayEvent(context, { attachTarget: context.target }), TriggerHandlingMode.ResolvesTriggers);
+        }, 'fire OnCardPlayed after shift');
     }
 
     public override meetsRequirements(context = this.createContext(), ignoredRequirements: string[] = []): string {

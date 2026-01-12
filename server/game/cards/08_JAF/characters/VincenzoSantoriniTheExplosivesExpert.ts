@@ -1,0 +1,24 @@
+import AbilityHelper from '../../../AbilityHelper';
+import { CharacterCard } from '../../../core/card/CharacterCard';
+import { CardType, ZoneName } from '../../../core/Constants';
+
+export default class VincenzoSantoriniTheExplosivesExpert extends CharacterCard {
+    protected override getImplementationId() {
+        return {
+            id: '197_JAF',
+            internalName: 'vincenzo santorini_the explosives expert'
+        };
+    }
+
+    public override setupCardAbilities() {
+        this.addWhenPlayedAbility({
+            title: '[I JUST LIKE TO BLOW THINGS UP] When you play this character, you may deal 3 damage to chosen character.',
+            optional: true,
+            targetResolver: {
+                cardTypeFilter: CardType.Character,
+                zoneFilter: ZoneName.Character,
+                immediateEffect: AbilityHelper.immediateEffects.damage({ amount: 3 })
+            }
+        });
+    }
+}

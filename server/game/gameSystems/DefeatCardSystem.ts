@@ -38,9 +38,9 @@ export interface ILastKnownInformation {
 export class DefeatCardSystem<TContext extends AbilityContext = AbilityContext, TProperties extends IDefeatCardPropertiesBase = IDefeatCardProperties> extends CardTargetSystem<TContext, TProperties> {
     public override readonly name = 'defeat';
     public override readonly eventName = EventName.OnCardBanished;
-    public override readonly costDescription = 'defeating {0}';
-    public override effectDescription = 'defeat {0}';
-    protected override readonly targetTypeFilter = [CardType.Character]; // TODO: PRIMA ERA WildcardCardType.unit e upgrade e event
+    public override readonly costDescription = 'banishing {0}';
+    public override effectDescription = 'banish {0}';
+    protected override readonly targetTypeFilter = [CardType.Character, CardType.Item, CardType.Location];
 
     protected override readonly defaultProperties: Partial<IDefeatCardPropertiesBase> = {
         defeatSource: DefeatSourceType.Ability

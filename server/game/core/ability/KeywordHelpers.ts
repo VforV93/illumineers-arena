@@ -61,6 +61,7 @@ export function keywordFromProperties(properties: IKeywordProperties, card: Card
             //     return new KeywordWithAbilityDefinition(properties.keyword, card, properties.ability);
         case KeywordName.Vanish:
             return new VanishKeywordInstance(properties.keyword, card, properties.ability);
+        case KeywordName.Alert:
         case KeywordName.Bodyguard:
         case KeywordName.Evasive:
         case KeywordName.Reckless:

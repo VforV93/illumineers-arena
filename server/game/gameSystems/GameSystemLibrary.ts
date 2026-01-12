@@ -430,6 +430,7 @@ export function deckSearch<TContext extends AbilityContext = AbilityContext>(pro
 }
 
 export function playCardFromHand<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<Omit<IPlayCardProperties, 'playType' | 'optional'>, TContext>) {
+    // TODO: implement playing with shift when playing a character with Shift keyword
     // TODO: implement a "nested" property in PlayCardSystem that controls whether triggered abilities triggered by playing the card resolve after that card play or after the whole ability
     // playType automatically defaults to PlayFromHand
     return new PlayCardSystem(propertyFactory);

@@ -79,7 +79,7 @@ export class AttackStepsSystem<TContext extends AbilityContext = AbilityContext>
         const target = event.target;
         const attacker = event.attacker;
 
-        Contract.assertTrue(attacker.isUnit());
+        Contract.assertTrue(attacker.isCharacter());
         if (!attacker.isInPlay()) {
             context.game.addMessage('The challenge cannot proceed as the challenging card is no longer in play');
             return;

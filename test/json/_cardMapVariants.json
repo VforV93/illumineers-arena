@@ -211,6 +211,19 @@
     ]
   },
   {
+    "id": "84_SSK",
+    "variants": [
+      {
+        "id": "84_SSK",
+        "rarity": "legendary"
+      },
+      {
+        "id": "211_SSK",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
     "id": "96_SSK",
     "variants": [
       {
@@ -245,6 +258,19 @@
       },
       {
         "id": "209_AZS",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "91_AZS",
+    "variants": [
+      {
+        "id": "91_AZS",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "212_AZS",
         "rarity": "enchanted"
       }
     ]

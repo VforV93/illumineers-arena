@@ -19,32 +19,50 @@ import type { Rarity } from '../game/core/Constants';
 
 // Global variable
 let mongoDbService: MongoDBService;
+let mongoDbServicePromise: Promise<MongoDBService | null> | null = null;
 
 /**
  * Get a properly initialized MongoDB service
  * This ensures the service is only created once and properly initialized
  */
 export async function getMongoDbServiceAsync() {
+    // If we already have a fully initialized service, return it
     if (mongoDbService) {
         return mongoDbService;
+    }
+
+    // If initialization is in progress, wait for it to complete
+    if (mongoDbServicePromise) {
+        return mongoDbServicePromise;
     }
 
     if (process.env.ENVIRONMENT === 'development' && process.env.USE_LOCAL_MONGODB !== 'true') {
         return null;
     }
 
-    // Create a new instance
-    mongoDbService = new MongoDBService();
+    // Create the initialization promise
+    mongoDbServicePromise = (async () => {
+        try {
+            // Create a new instance
+            const service = new MongoDBService();
 
-    // Initialize it (this will ensure connection is established)
-    try {
-        await mongoDbService.connectAsync();
-    } catch (err) {
-        logger.error(`Failed to connect to MongoDB: ${err}`);
-        return null;
-    }
+            // Initialize it (this will ensure connection is established)
+            await service.connectAsync();
 
-    return mongoDbService;
+            // Store the connected service
+            mongoDbService = service;
+
+            return service;
+        } catch (err) {
+            logger.error(`Failed to connect to MongoDB: ${err}`);
+            return null;
+        } finally {
+            // Clear the promise so future calls can retry if this failed
+            mongoDbServicePromise = null;
+        }
+    })();
+
+    return await mongoDbServicePromise;
 }
 
 class MongoDBService {

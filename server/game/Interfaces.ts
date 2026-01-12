@@ -402,6 +402,10 @@ interface IWardKeywordProperties extends IKeywordPropertiesBase {
     keyword: KeywordName.Ward;
 }
 
+interface IAlertKeywordProperties extends IKeywordPropertiesBase {
+    keyword: KeywordName.Alert;
+}
+
 interface ISingTogetherKeywordProperties extends INumericKeywordProperties {
     keyword: KeywordName.SingTogether;
 }
@@ -411,6 +415,7 @@ interface IBoostKeywordProperties extends INumericKeywordProperties {
 }
 
 export type IKeywordProperties =
+  | IAlertKeywordProperties
   | IBodyguardKeywordProperties
   | IChallengerKeywordProperties
   | IEvasiveKeywordProperties
@@ -454,6 +459,7 @@ export type EffectArg =
 
 /** List of keywords that don't have any additional parameters */
 export type NonParameterKeywordName =
+  | KeywordName.Alert
   | KeywordName.Bodyguard
   | KeywordName.Evasive
   | KeywordName.Reckless

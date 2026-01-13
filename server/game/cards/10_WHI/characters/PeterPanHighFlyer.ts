@@ -1,5 +1,6 @@
 import { CharacterCard } from '../../../core/card/CharacterCard';
 
+
 export default class PeterPanHighFlyer extends CharacterCard {
     protected override getImplementationId () {
         return {

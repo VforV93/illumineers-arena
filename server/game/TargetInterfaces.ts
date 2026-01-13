@@ -61,6 +61,9 @@ export interface ITargetResolverBase<TContext extends AbilityContext> {
     /** Selects which player is choosing the target (defaults to the player controlling the source card) */
     choosingPlayer?: ((context: TContext) => RelativePlayer) | RelativePlayer;
     hideIfNoLegalTargets?: boolean;
+
+    /** If true, hides the Cancel button during target selection */
+    hideCancel?: boolean;
     immediateEffect?: GameSystem<TContext>;
     dependsOn?: string;
     mustChangeGameState?: GameStateChangeRequired;

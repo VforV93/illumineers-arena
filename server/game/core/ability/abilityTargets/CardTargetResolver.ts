@@ -177,7 +177,7 @@ export class CardTargetResolver extends TargetResolver<ICardTargetsResolver<Abil
         }
 
         const buttons = [];
-        if (targetResults.canCancel) {
+        if (targetResults.canCancel && !this.properties.hideCancel) {
             buttons.push({ text: 'Cancel', arg: 'cancel' });
         }
 

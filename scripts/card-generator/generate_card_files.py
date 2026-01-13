@@ -20,15 +20,26 @@ def to_pascal_case(internal_name: str) -> str:
     """
     Convert internal_name to PascalCase class name.
     
+    Removes invalid characters (hyphens, commas, periods, etc.) and converts to valid TypeScript class name.
+    
     Examples:
     - "archimedes_exasperated owl" -> "ArchimedesExasperatedOwl"
     - "zero to hero" -> "ZeroToHero"
     - "zipper_astute decoy" -> "ZipperAstuteDecoy"
+    - "daisy duck_spotless food-fighter" -> "DaisyDuckSpotlessFoodFighter"
+    - "fix-it felix, jr._trusty builder" -> "FixItFelixJrTrustyBuilder"
     """
-    # Replace underscores and split by spaces/underscores
-    parts = re.split(r'[_\s]+', internal_name)
-    # Capitalize first letter of each part and join
-    return ''.join(word.capitalize() for word in parts if word)
+    # Replace special characters with spaces, then split by spaces/underscores
+    # Remove hyphens, commas, periods, apostrophes, and other special chars
+    cleaned = re.sub(r'[^\w\s]', ' ', internal_name)
+    # Split by spaces and underscores
+    parts = re.split(r'[\s_]+', cleaned)
+    # Capitalize first letter of each part and join, filtering out empty parts
+    result = ''.join(word.capitalize() for word in parts if word)
+    # Ensure it starts with a letter (not a number)
+    if result and result[0].isdigit():
+        result = 'Card' + result
+    return result
 
 
 def get_set_number(set_code: str) -> str:

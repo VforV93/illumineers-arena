@@ -1,7 +1,7 @@
 import { CharacterCard } from '../../../core/card/CharacterCard';
 
 
-export default class LudwigVonDrakeSelf-proclaimedGenius extends CharacterCard {
+export default class LudwigVonDrakeSelfProclaimedGenius extends CharacterCard {
     protected override getImplementationId () {
         return {
             id: '151_SSK',

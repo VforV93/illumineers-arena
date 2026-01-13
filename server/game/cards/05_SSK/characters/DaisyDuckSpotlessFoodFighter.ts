@@ -1,7 +1,7 @@
 import { CharacterCard } from '../../../core/card/CharacterCard';
 
 
-export default class DaisyDuckSpotlessFood-fighter extends CharacterCard {
+export default class DaisyDuckSpotlessFoodFighter extends CharacterCard {
     protected override getImplementationId () {
         return {
             id: '111_SSK',

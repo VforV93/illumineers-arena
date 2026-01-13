@@ -255,6 +255,7 @@ export enum Rarity {
     D23 = 'd23',
     Epic = 'epic',
     Iconic = 'iconic',
+    Special = 'special',
     SpecialDark = 'special_dark',
     SpecialStars = 'special_stars',
     SpecialGlitter = 'special_glitter',

@@ -75,21 +75,26 @@ Where `BaseCard` is replaced with the appropriate class:
 
 ---
 
-# SSK Character Card Filter
+# Character Card Filter
 
-The `filter_ssk_characters.py` script filters SSK character cards based on specific rules.
+The `filter_characters.py` script filters character cards by set code based on specific rules.
 
 ## Usage
 
 ```bash
-python filter_ssk_characters.py
+python filter_characters.py
+```
+
+The script will prompt you to enter the set code:
+```
+Enter set_id.set to filter by (e.g., SSK):
 ```
 
 ## Filtering Rules
 
 The script filters JSON files in `test/json/Card` folder by:
 - **Type**: `character`
-- **Set**: `SSK` (set_id.set = "SSK")
+- **Set**: The set code you provide (set_id.set = your input)
 
 Then applies the following rules:
 
@@ -100,14 +105,15 @@ Then applies the following rules:
 
 The script:
 - Prints a list of cards that passed the filters
-- Saves the filtered list to `filtered_ssk_characters.txt`
+- Saves the filtered list to `filtered_{set_code}_characters.txt` (e.g., `filtered_ssk_characters.txt`)
 - Shows which cards were filtered out and why
 
 ## Example Usage
 
 ```bash
-# Run the filter
-python filter_ssk_characters.py
+# Run the filter (will prompt for set code)
+python filter_characters.py
+# Enter: SSK
 
 # Use the filtered list to generate TypeScript files
 cat filtered_ssk_characters.txt | python generate_card_files.py

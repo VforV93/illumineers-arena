@@ -112,7 +112,12 @@ def generate_ts_file_content(
 ) -> str:
     """
     Generate the TypeScript file content.
+    
+    Escapes apostrophes in internal_name with backslash to handle them in single-quoted strings.
     """
+    # Escape apostrophes by replacing ' with \'
+    escaped_internal_name = internal_name.replace("'", "\\'")
+    
     return f"""import {{ {base_class} }} from '{import_path}{base_class}';
 
 
@@ -120,7 +125,7 @@ export default class {class_name} extends {base_class} {{
     protected override getImplementationId () {{
         return {{
             id: '{card_id}',
-            internalName: '{internal_name}',
+            internalName: '{escaped_internal_name}',
         }};
     }}
 }}
@@ -193,9 +198,10 @@ def generate_card_file(
     class_name = to_pascal_case(internal_name)
     
     # Determine file paths
+    # IMPORTANT: The filename must match the class name exactly
     set_folder = f"{set_number}_{set_code}"
     target_dir = base_dir / "server" / "game" / "cards" / set_folder / type_folder
-    ts_filename = f"{class_name}.ts"
+    ts_filename = f"{class_name}.ts"  # Filename matches class name
     ts_path = target_dir / ts_filename
     
     # Check if file already exists

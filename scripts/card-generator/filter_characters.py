@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Script to filter SSK character cards based on specific rules.
+Script to filter character cards based on specific rules.
 
 Filters JSON files in test/json/Card folder by:
 - type = "character"
-- set_id.set = "SSK"
+- set_id.set = (user input)
 
 Filtering rules:
 1. If keywords is empty: keep the JSON only if rules_text is empty or "" or undefined
@@ -94,9 +94,13 @@ def read_json_file(json_path: Path) -> Optional[dict]:
         return None
 
 
-def filter_ssk_characters(json_dir: Path) -> List[str]:
+def filter_ssk_characters(json_dir: Path, set_code: str) -> List[str]:
     """
-    Filter SSK character cards and return list of internal names.
+    Filter character cards by set code and return list of internal names.
+    
+    Args:
+        json_dir: Directory containing JSON card files
+        set_code: The set code to filter by (e.g., "SSK")
     
     Returns:
         List of internal names (filenames without .json extension) that passed filters
@@ -121,10 +125,10 @@ def filter_ssk_characters(json_dir: Path) -> List[str]:
         if card_type != 'character':
             continue
         
-        # Filter by set_id.set = "SSK"
+        # Filter by set_id.set = set_code
         set_id = card_data.get('set_id', {})
-        set_code = set_id.get('set', '')
-        if set_code != 'SSK':
+        card_set_code = set_id.get('set', '')
+        if card_set_code != set_code:
             continue
         
         # Apply filtering rules
@@ -166,10 +170,16 @@ def main():
         print(f"❌ JSON directory not found: {json_dir}")
         sys.exit(1)
     
-    print("🔍 Filtering SSK character cards...\n")
+    # Ask for set_id.set input
+    set_code = input("Enter set_id.set to filter by (e.g., SSK): ").strip()
+    if not set_code:
+        print("❌ Set code cannot be empty")
+        sys.exit(1)
+    
+    print(f"\n🔍 Filtering {set_code} character cards...\n")
     
     # Filter cards
-    filtered_list = filter_ssk_characters(json_dir)
+    filtered_list = filter_ssk_characters(json_dir, set_code)
     
     # Print summary
     print(f"\n📊 Summary:")
@@ -182,7 +192,7 @@ def main():
         print(f'  "{card_name}"')
     
     # Also save to a file for easy use
-    output_file = script_dir / "filtered_ssk_characters.txt"
+    output_file = script_dir / f"filtered_{set_code.lower()}_characters.txt"
     with open(output_file, 'w', encoding='utf-8') as f:
         for card_name in sorted(filtered_list):
             f.write(f"{card_name}\n")

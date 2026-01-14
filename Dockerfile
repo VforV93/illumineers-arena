@@ -1,5 +1,5 @@
 # Production Dockerfile for Backend (without corporate network certificates)
-FROM caddy:2.7.6-alpine
+FROM node:20-alpine
 
 # # Copy ZScaler certificate for SSL verification
 # COPY ./zscaler.pem /usr/local/share/ca-certificates/zscaler.crt
@@ -10,8 +10,8 @@ FROM caddy:2.7.6-alpine
 # ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
 # ENV REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
 
-# Install Node.js, npm, curl (for health checks), and tini
-RUN apk add --no-cache nodejs npm curl tini
+# Install curl (for health checks) and tini
+RUN apk add --no-cache curl tini
 
 # Set tini as the container's init system
 ENTRYPOINT ["/sbin/tini", "--"]
@@ -24,13 +24,6 @@ COPY ./server /app/server
 COPY ./test /app/test
 COPY ./node_modules /app/node_modules
 COPY ./package*.json /app/
-COPY ./Caddyfile /etc/caddy/Caddyfile
-
-# Create startup script
-RUN echo '#!/bin/sh' > /app/start.sh && \
-    echo 'caddy run --config /etc/caddy/Caddyfile --adapter caddyfile &' >> /app/start.sh && \
-    echo 'exec node ./app/server/gamenode/index.js' >> /app/start.sh && \
-    chmod +x /app/start.sh
 
 # Set default environment variables (can be overridden at runtime)
 ENV ENVIRONMENT="production"
@@ -44,7 +37,7 @@ EXPOSE 9500
 
 # Add health check
 HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
-  CMD curl -f http://localhost:9500/api/health || exit 1
+  CMD curl -f http://localhost:9500/health || exit 1
 
-# Start Caddy in background and keep Node in foreground for logs/health
-CMD ["/app/start.sh"]
+# Start Node.js directly
+CMD ["node", "./app/server/gamenode/index.js"]

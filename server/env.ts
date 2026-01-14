@@ -47,7 +47,7 @@ if (!parsedEnv.success) {
     throw Error(`Failed to initialize environment variables: ${(parsedEnv as any).error.message}`);
 }
 
-const defaultOrigins = ['http://localhost:3000', 'https://illumineers-arena.ink', 'https://www.illumineers-arena.ink', 'https://octopus-app-3m89b.ondigitalocean.app'];
+const defaultOrigins = ['http://localhost:3000', 'https://illumineers-arena.ink', 'https://www.illumineers-arena.ink', 'https://api.illumineers-arena.ink', 'https://octopus-app-3m89b.ondigitalocean.app'];
 
 export const corsOrigins = parsedEnv.data.ADDITIONAL_CORS_ORIGINS
     ? [

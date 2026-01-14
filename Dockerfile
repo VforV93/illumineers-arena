@@ -20,15 +20,15 @@ COPY ./package*.json /app/
 ENV ENVIRONMENT="production"
 ENV GAME_NODE_HOST="0.0.0.0"
 ENV GAME_NODE_NAME="production-node"
-ENV GAME_NODE_SOCKET_IO_PORT="8080"
+ENV GAME_NODE_SOCKET_IO_PORT="9500"
 # MONGODB_URI and EMAIL_WHITELIST are set as secrets in DigitalOcean
 
 # Expose ports
-EXPOSE 8080
+EXPOSE 9500
 
 # Add health check
 HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
-  CMD curl -f http://localhost:8080/api/health || exit 1
+  CMD curl -f http://localhost:9500/api/health || exit 1
 
 # Start Node.js directly
 CMD ["node", "./app/server/gamenode/index.js"]

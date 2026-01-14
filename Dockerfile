@@ -40,11 +40,12 @@ ENV GAME_NODE_SOCKET_IO_PORT="9500"
 # MONGODB_URI and EMAIL_WHITELIST are set as secrets in DigitalOcean
 
 # Expose ports
+EXPOSE 8080
 EXPOSE 9500
 
-# Add health check
+# Add health check (through Caddy on port 8080)
 HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
-  CMD curl -f http://localhost:9500/api/health || exit 1
+  CMD curl -f http://localhost:8080/api/health || exit 1
 
 # Start Caddy in background and keep Node in foreground for logs/health
 CMD ["/app/start.sh"]

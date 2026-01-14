@@ -1,37 +1,19 @@
-# Main server - handles backend API routes
-# DigitalOcean routes /game-api/* to this container and strips /game-api
-# Caddy receives /api/create-lobby and passes it through to Node.js
+# DigitalOcean App Platform handles SSL termination and routes api.illumineers-arena.ink to this container
+# Caddy just needs to proxy all requests to Node.js on port 9500
+# Disable automatic HTTPS since DigitalOcean handles it
+{
+  auto_https off
+}
+
+# Listen on port 8080 (matches http_port in app spec)
 :8080 {
-  # Handle /api/* - DON'T strip, backend expects /api/* routes
-  # DO routes: /game-api/api/create-lobby → strips /game-api
-  # Caddy receives: /api/create-lobby → passes through as-is
-  # Backend Node.js receives: /api/create-lobby ✅
-  handle /api/* {
-    reverse_proxy 127.0.0.1:9500 {
-      # Enable WebSocket support (for Socket.IO)
-      header_up Upgrade {http.request.header.Upgrade}
-      header_up Connection {http.request.header.Connection}
-      header_up X-Real-IP {http.request.header.X-Real-IP}
-      header_up X-Forwarded-For {http.request.header.X-Forwarded-For}
-      header_up X-Forwarded-Proto {http.request.header.X-Forwarded-Proto}
-    }
-  }
-  
-  # Handle /ws for WebSocket (after DO strips /game-api)
-  handle /ws* {
-    reverse_proxy 127.0.0.1:9500 {
-      header_up Upgrade {http.request.header.Upgrade}
-      header_up Connection {http.request.header.Connection}
-    }
-  }
-  
-  # Health check endpoint
-  handle /health* {
-    reverse_proxy 127.0.0.1:9500
-  }
-  
-  # Catch-all for any other requests
-  handle {
-    reverse_proxy 127.0.0.1:9500
+  # Proxy all requests to Node.js backend
+  reverse_proxy 127.0.0.1:9500 {
+    # Enable WebSocket support (for Socket.IO)
+    header_up Upgrade {http.request.header.Upgrade}
+    header_up Connection {http.request.header.Connection}
+    header_up X-Real-IP {http.request.header.X-Real-IP}
+    header_up X-Forwarded-For {http.request.header.X-Forwarded-For}
+    header_up X-Forwarded-Proto {http.request.header.X-Forwarded-Proto}
   }
 }

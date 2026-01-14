@@ -1,4 +1,4 @@
-import type { ICardDataJson, ICardMap, ICardMapEntry, ICardMapJson, ICardVariantsMap, ICardVariantsMapJson } from './CardDataInterfaces';
+import type { ICardDataJson, ICardMap, ICardMapEntry, ICardMapJson, ICardVariantsMap, ICardVariantsMapJson, IConstructedLegalityCardMap, IConstructedLegalityCardMapEntry, IConstructedLegalityCardMapJson } from './CardDataInterfaces';
 import * as Contract from '../../game/core/utils/Contract';
 
 export abstract class CardDataGetter {
@@ -8,9 +8,11 @@ export abstract class CardDataGetter {
     private readonly knownCardInternalNames: Set<string>;
     private readonly _playableCardTitles: string[];
     private readonly _setCodeMap: Map<string, string>;
+    private readonly _constructedLegalityCardMap: Map<string, IConstructedLegalityCardMapEntry>;
 
     protected static readonly setCodeMapFileName = '_setCodeMap.json';
     protected static readonly cardMapFileName = '_cardMap.json';
+    protected static readonly constructedLegalityCardMapFileName = '_constructedLegalityCardMap.json';
     protected static readonly playableCardTitlesFileName = '_playableCardTitles.json';
     protected static readonly cardMapVariantsFileName = '_cardMapVariants.json';
 
@@ -26,18 +28,28 @@ export abstract class CardDataGetter {
         return this._setCodeMap;
     }
 
+    public get constructedLegalityCardMap(): IConstructedLegalityCardMap {
+        return this._constructedLegalityCardMap;
+    }
+
     public constructor(
         cardMapJson: ICardMapJson,
+        constructedLegalityCardMapJson: IConstructedLegalityCardMapJson,
         playableCardTitles: string[],
         setCodeMap: Record<string, string>,
         cardVariantsMapJson: ICardVariantsMapJson
     ) {
         this.cardMap = new Map<string, ICardMapEntry>();
+        this._constructedLegalityCardMap = new Map<string, IConstructedLegalityCardMapEntry>();
         this.knownCardInternalNames = new Set<string>();
 
         for (const cardMapEntry of cardMapJson) {
             this.cardMap.set(cardMapEntry.id, cardMapEntry);
             this.knownCardInternalNames.add(cardMapEntry.internal_name);
+        }
+
+        for (const constructedLegalityCardMapEntry of constructedLegalityCardMapJson) {
+            this._constructedLegalityCardMap.set(constructedLegalityCardMapEntry.internal_name, constructedLegalityCardMapEntry);
         }
 
         this.cardVariantsMap = new Map();

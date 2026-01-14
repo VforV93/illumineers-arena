@@ -1,6 +1,6 @@
 import { CardType } from '../../server/game/core/Constants';
 
-const validDeck = {
+const infinityDeck = {
     deck: [
         { id: '1_TFC', count: 4, internalName: 'ariel_on human legs', type: CardType.Character },
         { id: '2_TFC', count: 4, internalName: 'ariel_spectacular singer', type: CardType.Character },
@@ -10,15 +10,53 @@ const validDeck = {
         { id: '33_TFC', count: 4, internalName: 'lantern', type: CardType.Item },
         { id: '48_TFC', count: 4, internalName: 'maleficent_biding her time', type: CardType.Character },
         { id: '49_TFC', count: 4, internalName: 'maleficent_sorceress', type: CardType.Character },
-        { id: '53_TFC', count: 4, internalName: 'pascal_rapunzel\'s companion', type: CardType.Character },
-        { id: '60_TFC', count: 4, internalName: 'yzma_alchemist', type: CardType.Character },
-        { id: '61_TFC', count: 4, internalName: 'zeus_god of lightning', type: CardType.Character },
-        { id: '62_TFC', count: 4, internalName: 'befuddle', type: CardType.Action },
-        { id: '64_TFC', count: 4, internalName: 'friends on the other side', type: CardType.Song },
-        { id: '66_TFC', count: 4, internalName: 'magic mirror', type: CardType.Item },
-        { id: '68_TFC', count: 4, internalName: 'white rabbit\'s pocket watch', type: CardType.Item }
+        { id: '53_WHI', count: 4, internalName: 'nana_canine caregiver', type: CardType.Character },
+        { id: '60_WHI', count: 4, internalName: 'cheshire cat_inexplicable', type: CardType.Character },
+        { id: '61_WHI', count: 4, internalName: 'begone!', type: CardType.Action },
+        { id: '62_WHI', count: 4, internalName: 'can\'t hold it back anymore', type: CardType.Song },
+        { id: '64_WHI', count: 4, internalName: 'performance review', type: CardType.Action },
+        { id: '66_WHI', count: 4, internalName: 'junior woodchuck guidebook', type: CardType.Item },
+        { id: '67_WHI', count: 4, internalName: 'grimorum arcanorum', type: CardType.Item }
     ]
 };
+
+const dalmatianSlipperDeck = {
+    deck: [
+        { id: '4a_INK', count: 25, internalName: 'dalmatian puppy_tail wagger', type: CardType.Character },
+        { id: '44_ARI', count: 2, internalName: 'the glass slipper', type: CardType.Item },
+        { id: '1_WHI', count: 4, internalName: 'baloo_friend and guardian', type: CardType.Character },
+        { id: '2_WHI', count: 4, internalName: 'gaston_frightful bully', type: CardType.Character },
+        { id: '4_WHI', count: 4, internalName: 'headless manhorse_manny', type: CardType.Character },
+        { id: '53_WHI', count: 4, internalName: 'nana_canine caregiver', type: CardType.Character },
+        { id: '60_WHI', count: 4, internalName: 'cheshire cat_inexplicable', type: CardType.Character },
+        { id: '61_WHI', count: 4, internalName: 'begone!', type: CardType.Action },
+        { id: '62_WHI', count: 4, internalName: 'can\'t hold it back anymore', type: CardType.Song },
+        { id: '64_WHI', count: 4, internalName: 'performance review', type: CardType.Action },
+        { id: '66_WHI', count: 4, internalName: 'junior woodchuck guidebook', type: CardType.Item },
+        { id: '67_WHI', count: 4, internalName: 'grimorum arcanorum', type: CardType.Item }
+    ]
+};
+
+const constructedDeck = {
+    deck: [
+        { id: '1_WHI', count: 4, internalName: 'baloo_friend and guardian', type: CardType.Character },
+        { id: '2_WHI', count: 4, internalName: 'gaston_frightful bully', type: CardType.Character },
+        { id: '4_WHI', count: 4, internalName: 'headless manhorse_manny', type: CardType.Character },
+        { id: '9_WHI', count: 4, internalName: 'webby vanderquack_knowledge seeker', type: CardType.Character },
+        { id: '27_WHI', count: 4, internalName: 'or rewrite history!', type: CardType.Song },
+        { id: '33_WHI', count: 4, internalName: 'munchings and crunchings', type: CardType.Item },
+        { id: '48_WHI', count: 4, internalName: 'nibs_lost boy', type: CardType.Character },
+        { id: '49_WHI', count: 4, internalName: 'the horned king_triumphant ghoul', type: CardType.Character },
+        { id: '53_WHI', count: 4, internalName: 'nana_canine caregiver', type: CardType.Character },
+        { id: '60_WHI', count: 4, internalName: 'cheshire cat_inexplicable', type: CardType.Character },
+        { id: '61_WHI', count: 4, internalName: 'begone!', type: CardType.Action },
+        { id: '62_WHI', count: 4, internalName: 'can\'t hold it back anymore', type: CardType.Song },
+        { id: '64_WHI', count: 4, internalName: 'performance review', type: CardType.Action },
+        { id: '66_WHI', count: 4, internalName: 'junior woodchuck guidebook', type: CardType.Item },
+        { id: '67_WHI', count: 4, internalName: 'grimorum arcanorum', type: CardType.Item }
+    ]
+};
+
 
 describe('DeckValidator tests', function() {
     integration(function (contextRef) {
@@ -26,8 +64,14 @@ describe('DeckValidator tests', function() {
         it('all cards can be successfully imported and instantiated from their json data', function() {
             const { internalClasses } = contextRef;
 
-            const result = internalClasses.deckValidator.validateInternalDeck(validDeck, internalClasses.LorcanaGameFormat.Constructed);
-            expect(result).toEqual({});
+            const constructedResult = internalClasses.deckValidator.validateInternalDeck(constructedDeck, internalClasses.LorcanaGameFormat.Constructed);
+            expect(constructedResult).toEqual({});
+
+            const dalmatianSlipperDeckResult = internalClasses.deckValidator.validateInternalDeck(dalmatianSlipperDeck, internalClasses.LorcanaGameFormat.Constructed);
+            expect(dalmatianSlipperDeckResult).toEqual({});
+
+            const infinityResult = internalClasses.deckValidator.validateInternalDeck(infinityDeck, internalClasses.LorcanaGameFormat.Infinity);
+            expect(infinityResult).toEqual({});
         });
 
 
@@ -52,36 +96,59 @@ describe('DeckValidator tests', function() {
         it('should reject deck with too many copies of a card', function() {
             const { internalClasses } = contextRef;
 
-            const deckWithTooManyCopies = validDeck;
-            deckWithTooManyCopies.deck[0] = { id: '1_TFC', count: 5, internalName: 'ariel_on human legs', type: CardType.Character };
+            const deckWithTooManyCopies = constructedDeck;
+            deckWithTooManyCopies.deck[0] = { id: '1_WHI', count: 5, internalName: 'baloo_friend and guardian', type: CardType.Character };
 
-            const result = internalClasses.deckValidator.validateInternalDeck(deckWithTooManyCopies, internalClasses.LorcanaGameFormat.Constructed);
+            let result = internalClasses.deckValidator.validateInternalDeck(deckWithTooManyCopies, internalClasses.LorcanaGameFormat.Constructed);
 
             expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard]).toBeDefined();
             expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard].length).toBe(1);
-            expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard][0].card.id).toBe('1_TFC');
+            expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard][0].card.id).toBe('1_WHI');
             expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard][0].maxCopies).toBe(4);
             expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard][0].actualCopies).toBe(5);
+
+            let dalmatianSlipperDeckTooManyCopies = { ...dalmatianSlipperDeck, deck: [...dalmatianSlipperDeck.deck] };
+            dalmatianSlipperDeckTooManyCopies.deck[1] = { id: '44_ARI', count: 3, internalName: 'the glass slipper', type: CardType.Item };
+
+            result = internalClasses.deckValidator.validateInternalDeck(dalmatianSlipperDeckTooManyCopies, internalClasses.LorcanaGameFormat.Constructed);
+
+            expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard]).toBeDefined();
+            expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard].length).toBe(1);
+            expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard][0].card.id).toBe('44_ARI');
+            expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard][0].maxCopies).toBe(2);
+            expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard][0].actualCopies).toBe(3);
+
+            dalmatianSlipperDeckTooManyCopies = { ...dalmatianSlipperDeck, deck: [...dalmatianSlipperDeck.deck] };
+            dalmatianSlipperDeckTooManyCopies.deck[0] = { id: '4a_INK', count: 100, internalName: 'dalmatian puppy_tail wagger', type: CardType.Character };
+
+            result = internalClasses.deckValidator.validateInternalDeck(dalmatianSlipperDeckTooManyCopies, internalClasses.LorcanaGameFormat.Constructed);
+
+            expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard]).toBeDefined();
+            console.log(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard]);
+            expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard].length).toBe(1);
+            expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard][0].card.id).toBe('4a_INK');
+            expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard][0].maxCopies).toBe(99);
+            expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard][0].actualCopies).toBe(100);
         });
 
         it('should reject deck with unknown card IDs', function() {
             const { internalClasses } = contextRef;
 
-            const deckNotValid = validDeck;
-            deckNotValid.deck[0] = { id: '999_TFC', count: 4, internalName: 'unknown_card', type: CardType.Character };
+            const deckNotValid = constructedDeck;
+            deckNotValid.deck[0] = { id: '999_WHI', count: 4, internalName: 'unknown_card', type: CardType.Character };
 
             const result = internalClasses.deckValidator.validateInternalDeck(deckNotValid, internalClasses.LorcanaGameFormat.Constructed);
 
             expect(result[internalClasses.deckValidationFailureReason.UnknownCardId]).toBeDefined();
             expect(result[internalClasses.deckValidationFailureReason.UnknownCardId].length).toBe(1);
-            expect(result[internalClasses.deckValidationFailureReason.UnknownCardId][0].id).toBe('999_TFC');
+            expect(result[internalClasses.deckValidationFailureReason.UnknownCardId][0].id).toBe('999_WHI');
         });
 
         it('should reject deck with negative card counts', function() {
             const { internalClasses } = contextRef;
 
-            const deckWithNegativeCounts = validDeck;
-            deckWithNegativeCounts.deck[0] = { id: '1_TFC', count: -1, internalName: 'ariel_on human legs', type: CardType.Character };
+            const deckWithNegativeCounts = constructedDeck;
+            deckWithNegativeCounts.deck[0] = { id: '1_WHI', count: -1, internalName: 'baloo_friend and guardian', type: CardType.Character };
 
             const result = internalClasses.deckValidator.validateInternalDeck(deckWithNegativeCounts, internalClasses.LorcanaGameFormat.Constructed);
             expect(result[internalClasses.deckValidationFailureReason.InvalidDeckData]).toBe(true);
@@ -90,8 +157,8 @@ describe('DeckValidator tests', function() {
         it('should reject deck with too many ink colors', function() {
             const { internalClasses } = contextRef;
 
-            const deckWithTooManyColors = validDeck;
-            deckWithTooManyColors.deck[0] = { id: '115_TFC', count: 4, internalName: 'mickey mouse_brave little tailor', type: CardType.Character };  // Ruby
+            const deckWithTooManyColors = constructedDeck;
+            deckWithTooManyColors.deck[0] = { id: '126_WHI', count: 4, internalName: 'mulan_standing her ground', type: CardType.Character };  // Ruby
 
             const result = internalClasses.deckValidator.validateInternalDeck(deckWithTooManyColors, internalClasses.LorcanaGameFormat.Constructed);
             expect(result[internalClasses.deckValidationFailureReason.TooManyInkColors]).toBeDefined();

@@ -26,6 +26,10 @@ export class MockUser extends User {
         return this.username === 'Anonymous';
     }
 
+    public override isDevTestUser(): boolean {
+        return true;
+    }
+
     public override getId(): string {
         return this.id;
     }

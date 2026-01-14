@@ -1,11 +1,15 @@
-export interface ILorcanaDbCardEntry {
+import type { IPlayableCard } from '../../game/core/card/baseClasses/PlayableCard';
+import type { Card } from '../../game/core/card/Card';
+import type { GameObjectRef } from '../../game/core/GameObjectBase';
+
+export interface ILorcanaDbFormatCardEntry {
     id: string;
     count: number;
     type: string;
     variant_card_id?: string;
 }
 
-export interface IInternalCardEntry extends ILorcanaDbCardEntry {
+export interface IInternalCardEntry extends ILorcanaDbFormatCardEntry {
     internalName: string;
     cost?: number;
 }
@@ -16,9 +20,19 @@ export enum ScoreType {
     Lose = 'Lose'
 }
 
-export interface IDecklistInternal {
-    deck: IInternalCardEntry[];
+export interface IDeckListBase {
     deckID?: string;
+}
+
+export type IDecklistInternal = IDeckListBase & {
+    deck: IInternalCardEntry[];
+};
+
+export interface IDeckListForLoading {
+    deckCards: GameObjectRef<IPlayableCard>[];
+    outOfPlayCards: any[];
+    outsideTheGameCards: GameObjectRef<Card>[];
+    allCards: GameObjectRef<Card>[];
 }
 
 export interface ICardIdAndName {

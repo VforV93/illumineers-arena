@@ -5,7 +5,7 @@ import type { InkColor } from '../../game/core/Constants';
 import type { CardType } from '../../game/core/Constants';
 import * as EnumHelpers from '../../game/core/utils/EnumHelpers';
 import type { IDeckValidationFailures } from './DeckInterfaces';
-import { DeckValidationFailureReason, type IDecklistInternal, type ILorcanaDbCardEntry } from './DeckInterfaces';
+import { DeckValidationFailureReason, type IDecklistInternal, type ILorcanaDbFormatCardEntry } from './DeckInterfaces';
 import { LorcanaGameFormat } from '../../LorcanaGameFormat';
 import { Card } from '../../game/core/card/Card';
 
@@ -102,7 +102,7 @@ export class DeckValidator {
         if (!deck) {
             return [];
         }
-        const deckCards: ILorcanaDbCardEntry[] = [...deck.deck];
+        const deckCards: ILorcanaDbFormatCardEntry[] = [...deck.deck];
         const unimplemented: { id: string; name: string }[] = [];
 
         // check other cards
@@ -133,7 +133,7 @@ export class DeckValidator {
                 [DeckValidationFailureReason.UnknownCardId]: [],
             };
 
-            const deckCards: ILorcanaDbCardEntry[] = [...deck.deck];  // TODO: do we need a copy to check this?
+            const deckCards: ILorcanaDbFormatCardEntry[] = [...deck.deck];  // TODO: do we need a copy to check this?
             const minDeckSize = this.getMinimumDeckSize(format);
             const decklistCardsCount = this.getTotalCardCount(deckCards);
             const inkColorsInDeck = new Set<InkColor>();
@@ -196,7 +196,7 @@ export class DeckValidator {
         }
     }
 
-    protected checkMaxCopiesOfCard(card: ILorcanaDbCardEntry, cardData: ICardCheckData, failures: IDeckValidationFailures) {
+    protected checkMaxCopiesOfCard(card: ILorcanaDbFormatCardEntry, cardData: ICardCheckData, failures: IDeckValidationFailures) {
         const maxCount = cardData.max_copies_of_card_override ?? 4;
 
         if (card.count > maxCount) {
@@ -214,7 +214,7 @@ export class DeckValidator {
         return this.cardData.get(cardId);
     }
 
-    private getTotalCardCount(card_list: ILorcanaDbCardEntry[]): number {
+    private getTotalCardCount(card_list: ILorcanaDbFormatCardEntry[]): number {
         return card_list.reduce((sum, card) => sum + card.count, 0);
     }
 }

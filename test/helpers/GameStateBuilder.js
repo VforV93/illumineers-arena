@@ -22,7 +22,7 @@ class GameStateBuilder {
         for (const cardId of this.cardDataGetter.cardIds) {
             allCardsData.push(this.cardDataGetter.getCardSync(cardId));
         }
-        this.deckValidator = new DeckValidator(allCardsData, this.cardDataGetter.setCodeMap);
+        this.deckValidator = new DeckValidator(allCardsData, this.cardDataGetter.setCodeMap, this.cardDataGetter.constructedLegalityCardMap);
     }
 
 

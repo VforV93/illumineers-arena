@@ -1,0 +1,1414 @@
+[
+    {
+        "id": "4a_INK",
+        "internal_name": "dalmatian puppy_tail wagger",
+        "ids": [
+            "4a_INK",
+            "4b_INK",
+            "4c_INK",
+            "4d_INK",
+            "4e_INK",
+            "38_JAF"
+        ]
+    },
+    {
+        "id": "12_INK",
+        "internal_name": "nani_protective sister",
+        "ids": [
+            "12_INK",
+            "17_FAB"
+        ]
+    },
+    {
+        "id": "17_INK",
+        "internal_name": "pluto_determined defender",
+        "ids": [
+            "17_INK",
+            "14_FAB"
+        ]
+    },
+    {
+        "id": "18_INK",
+        "internal_name": "pluto_friendly pooch",
+        "ids": [
+            "18_INK",
+            "21_FAB"
+        ]
+    },
+    {
+        "id": "19_INK",
+        "internal_name": "pongo_determined father",
+        "ids": [
+            "19_INK",
+            "2_FAB"
+        ]
+    },
+    {
+        "id": "20_INK",
+        "internal_name": "queen of hearts_wonderland empress",
+        "ids": [
+            "20_INK",
+            "23_FAB"
+        ]
+    },
+    {
+        "id": "22_INK",
+        "internal_name": "tinker bell_generous fairy",
+        "ids": [
+            "22_INK",
+            "12_FAB"
+        ]
+    },
+    {
+        "id": "26_INK",
+        "internal_name": "heal what has been hurt",
+        "ids": [
+            "26_INK",
+            "27_FAB"
+        ]
+    },
+    {
+        "id": "38_INK",
+        "internal_name": "genie_supportive friend",
+        "ids": [
+            "38_INK",
+            "54_FAB"
+        ]
+    },
+    {
+        "id": "41_INK",
+        "internal_name": "jafar_lamp thief",
+        "ids": [
+            "41_INK",
+            "59_FAB"
+        ]
+    },
+    {
+        "id": "52_INK",
+        "internal_name": "mama odie_voice of wisdom",
+        "ids": [
+            "52_INK",
+            "57_FAB"
+        ]
+    },
+    {
+        "id": "54_INK",
+        "internal_name": "rafiki_mystical fighter",
+        "ids": [
+            "54_INK",
+            "36_FAB"
+        ]
+    },
+    {
+        "id": "59_INK",
+        "internal_name": "ursula_sea witch",
+        "ids": [
+            "59_INK",
+            "37_FAB"
+        ]
+    },
+    {
+        "id": "62_INK",
+        "internal_name": "last-ditch effort",
+        "ids": [
+            "62_INK",
+            "62_FAB"
+        ]
+    },
+    {
+        "id": "70_INK",
+        "internal_name": "cursed merfolk_ursula's handiwork",
+        "ids": [
+            "70_INK",
+            "71_FAB"
+        ]
+    },
+    {
+        "id": "84_INK",
+        "internal_name": "robin hood_daydreamer",
+        "ids": [
+            "84_INK",
+            "70_FAB"
+        ]
+    },
+    {
+        "id": "85_INK",
+        "internal_name": "shenzi_hyena pack leader",
+        "ids": [
+            "85_INK",
+            "87_FAB"
+        ]
+    },
+    {
+        "id": "90_INK",
+        "internal_name": "ursula_deceiver",
+        "ids": [
+            "90_INK",
+            "90_FAB"
+        ]
+    },
+    {
+        "id": "92_INK",
+        "internal_name": "wildcat_mechanic",
+        "ids": [
+            "92_INK",
+            "91_FAB"
+        ]
+    },
+    {
+        "id": "103_INK",
+        "internal_name": "ariel_adventurous collector",
+        "ids": [
+            "103_INK",
+            "107_FAB"
+        ]
+    },
+    {
+        "id": "114_INK",
+        "internal_name": "maui_whale",
+        "ids": [
+            "114_INK",
+            "106_FAB"
+        ]
+    },
+    {
+        "id": "117_INK",
+        "internal_name": "moana_undeterred voyager",
+        "ids": [
+            "117_INK",
+            "116_FAB"
+        ]
+    },
+    {
+        "id": "123_INK",
+        "internal_name": "simba_scrappy cub",
+        "ids": [
+            "123_INK",
+            "105_FAB"
+        ]
+    },
+    {
+        "id": "134_INK",
+        "internal_name": "agrabah_marketplace",
+        "ids": [
+            "134_INK",
+            "136_FAB"
+        ]
+    },
+    {
+        "id": "139_INK",
+        "internal_name": "dewey_showy nephew",
+        "ids": [
+            "139_INK",
+            "139_FAB"
+        ]
+    },
+    {
+        "id": "145_INK",
+        "internal_name": "huey_savvy nephew",
+        "ids": [
+            "145_INK",
+            "138_FAB"
+        ]
+    },
+    {
+        "id": "149_INK",
+        "internal_name": "louie_chill nephew",
+        "ids": [
+            "149_INK",
+            "140_FAB"
+        ]
+    },
+    {
+        "id": "150_INK",
+        "internal_name": "maid marian_delightful dreamer",
+        "ids": [
+            "150_INK",
+            "158_FAB"
+        ]
+    },
+    {
+        "id": "151_INK",
+        "internal_name": "mama odie_mystical maven",
+        "ids": [
+            "151_INK",
+            "152_FAB"
+        ]
+    },
+    {
+        "id": "156_INK",
+        "internal_name": "the queen_mirror seeker",
+        "ids": [
+            "156_INK",
+            "149_FAB"
+        ]
+    },
+    {
+        "id": "163_INK",
+        "internal_name": "aurelian gyrosensor",
+        "ids": [
+            "163_INK",
+            "167_FAB"
+        ]
+    },
+    {
+        "id": "164_INK",
+        "internal_name": "heart of te fiti",
+        "ids": [
+            "164_INK",
+            "168_FAB"
+        ]
+    },
+    {
+        "id": "170_INK",
+        "internal_name": "motunui_island paradise",
+        "ids": [
+            "170_INK",
+            "170_FAB"
+        ]
+    },
+    {
+        "id": "172_INK",
+        "internal_name": "eeyore_overstuffed donkey",
+        "ids": [
+            "172_INK",
+            "183_FAB"
+        ]
+    },
+    {
+        "id": "176_INK",
+        "internal_name": "john silver_greedy treasure seeker",
+        "ids": [
+            "176_INK",
+            "192_FAB"
+        ]
+    },
+    {
+        "id": "182_INK",
+        "internal_name": "mickey mouse_trumpeter",
+        "ids": [
+            "182_INK",
+            "172_FAB"
+        ]
+    },
+    {
+        "id": "190_INK",
+        "internal_name": "robin hood_champion of sherwood",
+        "ids": [
+            "190_INK",
+            "177_FAB"
+        ]
+    },
+    {
+        "id": "202_INK",
+        "internal_name": "maui's place of exile_hidden island",
+        "ids": [
+            "202_INK",
+            "204_FAB"
+        ]
+    },
+    {
+        "id": "15_ROF",
+        "internal_name": "mulan_free spirit",
+        "ids": [
+            "15_ROF",
+            "10_FAB"
+        ]
+    },
+    {
+        "id": "20_ROF",
+        "internal_name": "rapunzel_sunshine",
+        "ids": [
+            "20_ROF",
+            "8_FAB"
+        ]
+    },
+    {
+        "id": "27_ROF",
+        "internal_name": "the queen_regal monarch",
+        "ids": [
+            "27_ROF",
+            "7_FAB"
+        ]
+    },
+    {
+        "id": "31_ROF",
+        "internal_name": "world's greatest criminal mind",
+        "ids": [
+            "31_ROF",
+            "30_FAB"
+        ]
+    },
+    {
+        "id": "39_ROF",
+        "internal_name": "elsa_gloves off",
+        "ids": [
+            "39_ROF",
+            "48_FAB"
+        ]
+    },
+    {
+        "id": "45_ROF",
+        "internal_name": "kuzco_wanted llama",
+        "ids": [
+            "45_ROF",
+            "49_FAB"
+        ]
+    },
+    {
+        "id": "55_ROF",
+        "internal_name": "peter pan's shadow_not sewn on",
+        "ids": [
+            "55_ROF",
+            "42_FAB"
+        ]
+    },
+    {
+        "id": "59_ROF",
+        "internal_name": "winnie the pooh_hunny wizard",
+        "ids": [
+            "59_ROF",
+            "41_FAB"
+        ]
+    },
+    {
+        "id": "63_ROF",
+        "internal_name": "i'm stuck!",
+        "ids": [
+            "63_ROF",
+            "63_FAB"
+        ]
+    },
+    {
+        "id": "76_ROF",
+        "internal_name": "daisy duck_secret agent",
+        "ids": [
+            "76_ROF",
+            "93_FAB"
+        ]
+    },
+    {
+        "id": "77_ROF",
+        "internal_name": "donald duck_perfect gentleman",
+        "ids": [
+            "77_ROF",
+            "85_FAB"
+        ]
+    },
+    {
+        "id": "78_ROF",
+        "internal_name": "donald duck_sleepwalker",
+        "ids": [
+            "78_ROF",
+            "83_FAB"
+        ]
+    },
+    {
+        "id": "80_ROF",
+        "internal_name": "enchantress_unexpected judge",
+        "ids": [
+            "80_ROF",
+            "81_FAB"
+        ]
+    },
+    {
+        "id": "95_ROF",
+        "internal_name": "virana_fang chief",
+        "ids": [
+            "95_ROF",
+            "82_FAB"
+        ]
+    },
+    {
+        "id": "99_ROF",
+        "internal_name": "improvise",
+        "ids": [
+            "99_ROF",
+            "96_FAB"
+        ]
+    },
+    {
+        "id": "105_ROF",
+        "internal_name": "card soldiers_full deck",
+        "ids": [
+            "105_ROF",
+            "122_FAB"
+        ]
+    },
+    {
+        "id": "119_ROF",
+        "internal_name": "queen of hearts_impulsive ruler",
+        "ids": [
+            "119_ROF",
+            "123_FAB"
+        ]
+    },
+    {
+        "id": "120_ROF",
+        "internal_name": "queen of hearts_sensing weakness",
+        "ids": [
+            "120_ROF",
+            "120_FAB"
+        ]
+    },
+    {
+        "id": "122_ROF",
+        "internal_name": "raya_headstrong",
+        "ids": [
+            "122_ROF",
+            "127_FAB"
+        ]
+    },
+    {
+        "id": "126_ROF",
+        "internal_name": "shere khan_menacing predator",
+        "ids": [
+            "126_ROF",
+            "104_FAB"
+        ]
+    },
+    {
+        "id": "133_ROF",
+        "internal_name": "you can fly!",
+        "ids": [
+            "133_ROF",
+            "131_FAB"
+        ]
+    },
+    {
+        "id": "134_ROF",
+        "internal_name": "dinner bell",
+        "ids": [
+            "134_ROF",
+            "135_FAB"
+        ]
+    },
+    {
+        "id": "137_ROF",
+        "internal_name": "alice_growing girl",
+        "ids": [
+            "137_ROF",
+            "160_FAB"
+        ]
+    },
+    {
+        "id": "144_ROF",
+        "internal_name": "cruella de vil_fashionable cruiser",
+        "ids": [
+            "144_ROF",
+            "145_FAB"
+        ]
+    },
+    {
+        "id": "148_ROF",
+        "internal_name": "grand pabbie_oldest and wisest",
+        "ids": [
+            "148_ROF",
+            "150_FAB"
+        ]
+    },
+    {
+        "id": "151_ROF",
+        "internal_name": "jasmine_heir of agrabah",
+        "ids": [
+            "151_ROF",
+            "155_FAB"
+        ]
+    },
+    {
+        "id": "152_ROF",
+        "internal_name": "judy hopps_optimistic officer",
+        "ids": [
+            "152_ROF",
+            "157_FAB"
+        ]
+    },
+    {
+        "id": "161_ROF",
+        "internal_name": "winnie the pooh_having a think",
+        "ids": [
+            "161_ROF",
+            "159_FAB"
+        ]
+    },
+    {
+        "id": "163_ROF",
+        "internal_name": "four dozen eggs",
+        "ids": [
+            "163_ROF",
+            "164_FAB"
+        ]
+    },
+    {
+        "id": "174_ROF",
+        "internal_name": "benja_guardian of the dragon gem",
+        "ids": [
+            "174_ROF",
+            "180_FAB"
+        ]
+    },
+    {
+        "id": "184_ROF",
+        "internal_name": "jafar_royal vizier",
+        "ids": [
+            "184_ROF",
+            "181_FAB"
+        ]
+    },
+    {
+        "id": "186_ROF",
+        "internal_name": "lawrence_jealous manservant",
+        "ids": [
+            "186_ROF",
+            "187_FAB"
+        ]
+    },
+    {
+        "id": "191_ROF",
+        "internal_name": "prince naveen_penniless royal",
+        "ids": [
+            "191_ROF",
+            "182_FAB"
+        ]
+    },
+    {
+        "id": "193_ROF",
+        "internal_name": "robin hood_capable fighter",
+        "ids": [
+            "193_ROF",
+            "184_FAB"
+        ]
+    },
+    {
+        "id": "197_ROF",
+        "internal_name": "tiana_diligent waitress",
+        "ids": [
+            "197_ROF",
+            "179_FAB"
+        ]
+    },
+    {
+        "id": "201_ROF",
+        "internal_name": "strength of a raging fire",
+        "ids": [
+            "201_ROF",
+            "201_FAB"
+        ]
+    },
+    {
+        "id": "3_TFC",
+        "internal_name": "cinderella_gentle and kind",
+        "ids": [
+            "3_TFC",
+            "19_FAB"
+        ]
+    },
+    {
+        "id": "12_TFC",
+        "internal_name": "mickey mouse_true friend",
+        "ids": [
+            "12_TFC",
+            "13_FAB"
+        ]
+    },
+    {
+        "id": "14_TFC",
+        "internal_name": "moana_of motunui",
+        "ids": [
+            "14_TFC",
+            "20_FAB"
+        ]
+    },
+    {
+        "id": "21_TFC",
+        "internal_name": "stitch_carefree surfer",
+        "ids": [
+            "21_TFC",
+            "24_FAB"
+        ]
+    },
+    {
+        "id": "23_TFC",
+        "internal_name": "stitch_rock star",
+        "ids": [
+            "23_TFC",
+            "3_FAB"
+        ]
+    },
+    {
+        "id": "25_TFC",
+        "internal_name": "be our guest",
+        "ids": [
+            "25_TFC",
+            "31_FAB"
+        ]
+    },
+    {
+        "id": "33_TFC",
+        "internal_name": "lantern",
+        "ids": [
+            "33_TFC",
+            "32_FAB"
+        ]
+    },
+    {
+        "id": "34_TFC",
+        "internal_name": "ursula's shell necklace",
+        "ids": [
+            "34_TFC",
+            "33_FAB"
+        ]
+    },
+    {
+        "id": "41_TFC",
+        "internal_name": "elsa_snow queen",
+        "ids": [
+            "41_TFC",
+            "53_FAB"
+        ]
+    },
+    {
+        "id": "42_TFC",
+        "internal_name": "elsa_spirit of winter",
+        "ids": [
+            "42_TFC",
+            "43_FAB"
+        ]
+    },
+    {
+        "id": "44_TFC",
+        "internal_name": "jafar_keeper of secrets",
+        "ids": [
+            "44_TFC",
+            "38_FAB"
+        ]
+    },
+    {
+        "id": "52_TFC",
+        "internal_name": "olaf_friendly snowman",
+        "ids": [
+            "52_TFC",
+            "55_FAB"
+        ]
+    },
+    {
+        "id": "55_TFC",
+        "internal_name": "sven_official ice deliverer",
+        "ids": [
+            "55_TFC",
+            "56_FAB"
+        ]
+    },
+    {
+        "id": "56_TFC",
+        "internal_name": "the queen_wicked and vain",
+        "ids": [
+            "56_TFC",
+            "35_FAB"
+        ]
+    },
+    {
+        "id": "66_TFC",
+        "internal_name": "magic mirror",
+        "ids": [
+            "66_TFC",
+            "65_FAB"
+        ]
+    },
+    {
+        "id": "68_TFC",
+        "internal_name": "white rabbit's pocket watch",
+        "ids": [
+            "68_TFC",
+            "66_FAB"
+        ]
+    },
+    {
+        "id": "69_TFC",
+        "internal_name": "aladdin_prince ali",
+        "ids": [
+            "69_TFC",
+            "92_FAB"
+        ]
+    },
+    {
+        "id": "82_TFC",
+        "internal_name": "john silver_alien pirate",
+        "ids": [
+            "82_TFC",
+            "89_FAB"
+        ]
+    },
+    {
+        "id": "84_TFC",
+        "internal_name": "kuzco_temperamental emperor",
+        "ids": [
+            "84_TFC",
+            "69_FAB"
+        ]
+    },
+    {
+        "id": "87_TFC",
+        "internal_name": "megara_pulling the strings",
+        "ids": [
+            "87_TFC",
+            "79_FAB"
+        ]
+    },
+    {
+        "id": "89_TFC",
+        "internal_name": "mickey mouse_steamboat pilot",
+        "ids": [
+            "89_TFC",
+            "80_FAB"
+        ]
+    },
+    {
+        "id": "93_TFC",
+        "internal_name": "tinker bell_most helpful",
+        "ids": [
+            "93_TFC",
+            "88_FAB"
+        ]
+    },
+    {
+        "id": "95_TFC",
+        "internal_name": "mother knows best",
+        "ids": [
+            "95_TFC",
+            "99_FAB"
+        ]
+    },
+    {
+        "id": "98_TFC",
+        "internal_name": "sudden chill",
+        "ids": [
+            "98_TFC",
+            "95_FAB"
+        ]
+    },
+    {
+        "id": "110_TFC",
+        "internal_name": "gaston_arrogant hunter",
+        "ids": [
+            "110_TFC",
+            "115_FAB"
+        ]
+    },
+    {
+        "id": "112_TFC",
+        "internal_name": "lefou_instigator",
+        "ids": [
+            "112_TFC",
+            "103_FAB"
+        ]
+    },
+    {
+        "id": "113_TFC",
+        "internal_name": "maleficent_monstrous dragon",
+        "ids": [
+            "113_TFC",
+            "108_FAB"
+        ]
+    },
+    {
+        "id": "121_TFC",
+        "internal_name": "rapunzel_letting down her hair",
+        "ids": [
+            "121_TFC",
+            "124_FAB"
+        ]
+    },
+    {
+        "id": "124_TFC",
+        "internal_name": "sergeant tibbs_courageous cat",
+        "ids": [
+            "124_TFC",
+            "128_FAB"
+        ]
+    },
+    {
+        "id": "130_TFC",
+        "internal_name": "dragon fire",
+        "ids": [
+            "130_TFC",
+            "133_WHI"
+        ]
+    },
+    {
+        "id": "139_TFC",
+        "internal_name": "aurora_dreaming guardian",
+        "ids": [
+            "139_TFC",
+            "153_FAB"
+        ]
+    },
+    {
+        "id": "140_TFC",
+        "internal_name": "aurora_regal princess",
+        "ids": [
+            "140_TFC",
+            "161_FAB"
+        ]
+    },
+    {
+        "id": "141_TFC",
+        "internal_name": "belle_inventive engineer",
+        "ids": [
+            "141_TFC",
+            "156_FAB"
+        ]
+    },
+    {
+        "id": "145_TFC",
+        "internal_name": "flounder_voice of reason",
+        "ids": [
+            "145_TFC",
+            "147_FAB"
+        ]
+    },
+    {
+        "id": "147_TFC",
+        "internal_name": "hades_infernal schemer",
+        "ids": [
+            "147_TFC",
+            "151_FAB"
+        ]
+    },
+    {
+        "id": "154_TFC",
+        "internal_name": "mickey mouse_detective",
+        "ids": [
+            "154_TFC",
+            "160_WHI"
+        ]
+    },
+    {
+        "id": "155_TFC",
+        "internal_name": "mufasa_king of the pride lands",
+        "ids": [
+            "155_TFC",
+            "144_FAB"
+        ]
+    },
+    {
+        "id": "157_TFC",
+        "internal_name": "robin hood_unrivaled archer",
+        "ids": [
+            "157_TFC",
+            "162_FAB"
+        ]
+    },
+    {
+        "id": "161_TFC",
+        "internal_name": "develop your brain",
+        "ids": [
+            "161_TFC",
+            "163_FAB"
+        ]
+    },
+    {
+        "id": "164_TFC",
+        "internal_name": "one jump ahead",
+        "ids": [
+            "164_TFC",
+            "165_FAB"
+        ]
+    },
+    {
+        "id": "166_TFC",
+        "internal_name": "coconut basket",
+        "ids": [
+            "166_TFC",
+            "169_FAB"
+        ]
+    },
+    {
+        "id": "173_TFC",
+        "internal_name": "captain hook_captain of the jolly roger",
+        "ids": [
+            "173_TFC",
+            "190_FAB"
+        ]
+    },
+    {
+        "id": "174_TFC",
+        "internal_name": "captain hook_forceful duelist",
+        "ids": [
+            "174_TFC",
+            "186_JAF"
+        ]
+    },
+    {
+        "id": "181_TFC",
+        "internal_name": "hercules_true hero",
+        "ids": [
+            "181_TFC",
+            "191_FAB"
+        ]
+    },
+    {
+        "id": "187_TFC",
+        "internal_name": "prince eric_dashing and brave",
+        "ids": [
+            "187_TFC",
+            "194_FAB"
+        ]
+    },
+    {
+        "id": "193_TFC",
+        "internal_name": "tinker bell_giant fairy",
+        "ids": [
+            "193_TFC",
+            "188_FAB"
+        ]
+    },
+    {
+        "id": "194_TFC",
+        "internal_name": "tinker bell_tiny tactician",
+        "ids": [
+            "194_TFC",
+            "189_FAB"
+        ]
+    },
+    {
+        "id": "197_TFC",
+        "internal_name": "fire the cannons!",
+        "ids": [
+            "197_TFC",
+            "200_FAB"
+        ]
+    },
+    {
+        "id": "200_TFC",
+        "internal_name": "smash",
+        "ids": [
+            "200_TFC",
+            "198_FAB"
+        ]
+    },
+    {
+        "id": "201_TFC",
+        "internal_name": "beast's mirror",
+        "ids": [
+            "201_TFC",
+            "203_FAB"
+        ]
+    },
+    {
+        "id": "3_URS",
+        "internal_name": "ariel_singing mermaid",
+        "ids": [
+            "3_URS",
+            "15_FAB"
+        ]
+    },
+    {
+        "id": "7_URS",
+        "internal_name": "daisy duck_musketeer spy",
+        "ids": [
+            "7_URS",
+            "11_FAB"
+        ]
+    },
+    {
+        "id": "13_URS",
+        "internal_name": "julieta madrigal_excellent cook",
+        "ids": [
+            "13_URS",
+            "18_FAB"
+        ]
+    },
+    {
+        "id": "20_URS",
+        "internal_name": "pluto_rescue dog",
+        "ids": [
+            "20_URS",
+            "16_FAB"
+        ]
+    },
+    {
+        "id": "23_URS",
+        "internal_name": "stitch_alien dancer",
+        "ids": [
+            "23_URS",
+            "9_FAB"
+        ]
+    },
+    {
+        "id": "25_URS",
+        "internal_name": "ursula_vanessa",
+        "ids": [
+            "25_URS",
+            "22_FAB"
+        ]
+    },
+    {
+        "id": "26_URS",
+        "internal_name": "bruno's return",
+        "ids": [
+            "26_URS",
+            "29_FAB"
+        ]
+    },
+    {
+        "id": "28_URS",
+        "internal_name": "look at this family",
+        "ids": [
+            "28_URS",
+            "25_FAB"
+        ]
+    },
+    {
+        "id": "29_URS",
+        "internal_name": "lost in the woods",
+        "ids": [
+            "29_URS",
+            "28_FAB"
+        ]
+    },
+    {
+        "id": "33_URS",
+        "internal_name": "atlantica_concert hall",
+        "ids": [
+            "33_URS",
+            "34_FAB"
+        ]
+    },
+    {
+        "id": "36_URS",
+        "internal_name": "belle_accomplished mystic",
+        "ids": [
+            "36_URS",
+            "40_FAB"
+        ]
+    },
+    {
+        "id": "37_URS",
+        "internal_name": "belle_untrained mystic",
+        "ids": [
+            "37_URS",
+            "39_FAB"
+        ]
+    },
+    {
+        "id": "39_URS",
+        "internal_name": "bruno madrigal_undetected uncle",
+        "ids": [
+            "39_URS",
+            "0_FAB"
+        ]
+    },
+    {
+        "id": "40_URS",
+        "internal_name": "camilo madrigal_prankster",
+        "ids": [
+            "40_URS",
+            "52_FAB"
+        ]
+    },
+    {
+        "id": "41_URS",
+        "internal_name": "dolores madrigal_easy listener",
+        "ids": [
+            "41_URS",
+            "51_FAB"
+        ]
+    },
+    {
+        "id": "47_URS",
+        "internal_name": "luisa madrigal_magically strong one",
+        "ids": [
+            "47_URS",
+            "58_FAB"
+        ]
+    },
+    {
+        "id": "56_URS",
+        "internal_name": "tick-tock_ever-present pursuer",
+        "ids": [
+            "56_URS",
+            "50_FAB"
+        ]
+    },
+    {
+        "id": "60_URS",
+        "internal_name": "poor unfortunate souls",
+        "ids": [
+            "60_URS",
+            "61_FAB"
+        ]
+    },
+    {
+        "id": "61_URS",
+        "internal_name": "second star to the right",
+        "ids": [
+            "61_URS",
+            "60_FAB"
+        ]
+    },
+    {
+        "id": "65_URS",
+        "internal_name": "rose lantern",
+        "ids": [
+            "65_URS",
+            "67_FAB"
+        ]
+    },
+    {
+        "id": "67_URS",
+        "internal_name": "casa madrigal_casita",
+        "ids": [
+            "67_URS",
+            "68_FAB"
+        ]
+    },
+    {
+        "id": "75_URS",
+        "internal_name": "heihei_bumbling rooster",
+        "ids": [
+            "75_URS",
+            "86_FAB"
+        ]
+    },
+    {
+        "id": "84_URS",
+        "internal_name": "pegasus_gift for hercules",
+        "ids": [
+            "84_URS",
+            "84_FAB"
+        ]
+    },
+    {
+        "id": "87_URS",
+        "internal_name": "prince phillip_vanquisher of foes",
+        "ids": [
+            "87_URS",
+            "73_FAB"
+        ]
+    },
+    {
+        "id": "88_URS",
+        "internal_name": "prince phillip_warden of the woods",
+        "ids": [
+            "88_URS",
+            "72_FAB"
+        ]
+    },
+    {
+        "id": "94_URS",
+        "internal_name": "make the potion",
+        "ids": [
+            "94_URS",
+            "98_FAB"
+        ]
+    },
+    {
+        "id": "95_URS",
+        "internal_name": "under the sea",
+        "ids": [
+            "95_URS",
+            "97_FAB"
+        ]
+    },
+    {
+        "id": "99_URS",
+        "internal_name": "signed contract",
+        "ids": [
+            "99_URS",
+            "101_FAB"
+        ]
+    },
+    {
+        "id": "101_URS",
+        "internal_name": "hidden cove_tranquil haven",
+        "ids": [
+            "101_URS",
+            "102_FAB"
+        ]
+    },
+    {
+        "id": "113_URS",
+        "internal_name": "lumiere_fiery friend",
+        "ids": [
+            "113_URS",
+            "121_FAB"
+        ]
+    },
+    {
+        "id": "114_URS",
+        "internal_name": "mulan_elite archer",
+        "ids": [
+            "114_URS",
+            "126_FAB"
+        ]
+    },
+    {
+        "id": "116_URS",
+        "internal_name": "mulan_injured soldier",
+        "ids": [
+            "116_URS",
+            "125_FAB"
+        ]
+    },
+    {
+        "id": "123_URS",
+        "internal_name": "sisu_daring visitor",
+        "ids": [
+            "123_URS",
+            "119_FAB"
+        ]
+    },
+    {
+        "id": "124_URS",
+        "internal_name": "sisu_emboldened warrior",
+        "ids": [
+            "124_URS",
+            "118_FAB"
+        ]
+    },
+    {
+        "id": "127_URS",
+        "internal_name": "tuk tuk_lively partner",
+        "ids": [
+            "127_URS",
+            "129_FAB"
+        ]
+    },
+    {
+        "id": "128_URS",
+        "internal_name": "a pirate's life",
+        "ids": [
+            "128_URS",
+            "132_FAB"
+        ]
+    },
+    {
+        "id": "129_URS",
+        "internal_name": "be king undisputed",
+        "ids": [
+            "129_URS",
+            "133_FAB"
+        ]
+    },
+    {
+        "id": "132_URS",
+        "internal_name": "medallion weights",
+        "ids": [
+            "132_URS",
+            "134_FAB"
+        ]
+    },
+    {
+        "id": "137_URS",
+        "internal_name": "anna_braving the storm",
+        "ids": [
+            "137_URS",
+            "146_FAB"
+        ]
+    },
+    {
+        "id": "138_URS",
+        "internal_name": "anna_true-hearted",
+        "ids": [
+            "138_URS",
+            "137_FAB"
+        ]
+    },
+    {
+        "id": "141_URS",
+        "internal_name": "aurora_tranquil princess",
+        "ids": [
+            "141_URS",
+            "154_FAB"
+        ]
+    },
+    {
+        "id": "146_URS",
+        "internal_name": "hans_noble scoundrel",
+        "ids": [
+            "146_URS",
+            "148_FAB"
+        ]
+    },
+    {
+        "id": "162_URS",
+        "internal_name": "dig a little deeper",
+        "ids": [
+            "162_URS",
+            "166_FAB"
+        ]
+    },
+    {
+        "id": "174_URS",
+        "internal_name": "ariel_determined mermaid",
+        "ids": [
+            "174_URS",
+            "196_FAB"
+        ]
+    },
+    {
+        "id": "175_URS",
+        "internal_name": "ariel_sonic warrior",
+        "ids": [
+            "175_URS",
+            "195_FAB"
+        ]
+    },
+    {
+        "id": "180_URS",
+        "internal_name": "hercules_beloved hero",
+        "ids": [
+            "180_URS",
+            "186_FAB"
+        ]
+    },
+    {
+        "id": "182_URS",
+        "internal_name": "li shang_imperial captain",
+        "ids": [
+            "182_URS",
+            "193_FAB"
+        ]
+    },
+    {
+        "id": "188_URS",
+        "internal_name": "mickey mouse_standard bearer",
+        "ids": [
+            "188_URS",
+            "185_FAB"
+        ]
+    },
+    {
+        "id": "190_URS",
+        "internal_name": "philoctetes_no-nonsense instructor",
+        "ids": [
+            "190_URS",
+            "171_FAB"
+        ]
+    },
+    {
+        "id": "196_URS",
+        "internal_name": "i find 'em, i flatten 'em",
+        "ids": [
+            "196_URS",
+            "199_FAB"
+        ]
+    },
+    {
+        "id": "197_URS",
+        "internal_name": "one last hope",
+        "ids": [
+            "197_URS",
+            "197_FAB"
+        ]
+    },
+    {
+        "id": "198_URS",
+        "internal_name": "the mob song",
+        "ids": [
+            "198_URS",
+            "202_FAB"
+        ]
+    }
+]

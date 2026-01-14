@@ -1,6 +1,6 @@
 import type { CardDataGetter } from '../cardData/CardDataGetter';
 import { cards, overrideNotImplementedCards } from '../../game/cards/Index';
-import type { ISetCode, ICardDataJson } from '../cardData/CardDataInterfaces';
+import type { ISetCode, ICardDataJson, IConstructedLegalityCardMap } from '../cardData/CardDataInterfaces';
 import type { InkColor } from '../../game/core/Constants';
 import type { CardType } from '../../game/core/Constants';
 import * as EnumHelpers from '../../game/core/utils/EnumHelpers';
@@ -22,11 +22,15 @@ enum LorcanaSet {
     WHI = 'whi',
 }
 
-const legalSets = [LorcanaSet.TFC, LorcanaSet.ROF, LorcanaSet.INK, LorcanaSet.URS, LorcanaSet.SSK, LorcanaSet.AZS, LorcanaSet.ARI, LorcanaSet.JAF, LorcanaSet.FAB, LorcanaSet.WHI];
+// Infinity: LorcanaSet.TFC, LorcanaSet.ROF, LorcanaSet.INK, LorcanaSet.URS,
+const legalSets = [LorcanaSet.SSK, LorcanaSet.AZS, LorcanaSet.ARI, LorcanaSet.JAF, LorcanaSet.FAB, LorcanaSet.WHI];
 
 const bannedCards = new Map([]);
 
-const maxCopiesOfCards = new Map([]);  // Use this later when Dalmatian Puppy is implemented
+const maxCopiesOfCards = new Map([
+    ['4a_INK', 99],  // Dalmatian Puppy - Tail Wagger
+    ['44_ARI', 2]  // The Glass Slipper
+]);
 
 interface ICardCheckData {
     set_id: ISetCode;
@@ -37,6 +41,7 @@ interface ICardCheckData {
     banned: boolean;
     implemented: boolean;
     max_copies_of_card_override?: number;
+    legality: LorcanaGameFormat;
 }
 
 export class DeckValidator {
@@ -49,10 +54,10 @@ export class DeckValidator {
             allCardsData.push(await cardDataGetter.getCardAsync(cardId));
         }
 
-        return new DeckValidator(allCardsData, cardDataGetter.setCodeMap);
+        return new DeckValidator(allCardsData, cardDataGetter.setCodeMap, cardDataGetter.constructedLegalityCardMap);
     }
 
-    private constructor(allCardsData: ICardDataJson[], setCodeToId: Map<string, string>) {
+    private constructor(allCardsData: ICardDataJson[], setCodeToId: Map<string, string>, constructedLegalityCardMap: IConstructedLegalityCardMap) {
         const implementedCardIds = new Set(cards.keys());
         const overrideNotImplementedCardIds = new Set(overrideNotImplementedCards.keys());
 
@@ -68,11 +73,26 @@ export class DeckValidator {
                 ink_colors: cardData.ink_colors,
                 banned: bannedCards.has(cardData.id),
                 implemented: !overrideNotImplementedCardIds.has(cardData.id) && (!Card.checkHasNonKeywordRulesText(cardData) || implementedCardIds.has(cardData.id)),
-                max_copies_of_card_override: maxCopiesOfCards.get(cardData.id) as number | undefined
+                max_copies_of_card_override: maxCopiesOfCards.get(cardData.id) as number | undefined,
+                legality: this.getLegality(cardData.internal_name, LorcanaSet[cardData.set_id.set as keyof typeof LorcanaSet], constructedLegalityCardMap)
             };
 
             this.cardData.set(cardData.id, cardCheckData);
         }
+    }
+
+    private getLegality(cardInternalName: string, set: LorcanaSet, constructedLegalityCardMap: IConstructedLegalityCardMap): LorcanaGameFormat {
+        const allLorcanaSets: LorcanaSet[] = Object.values(LorcanaSet).filter((v) => typeof v === 'string') as LorcanaSet[];
+        if (!allLorcanaSets.includes(set)) {
+            return LorcanaGameFormat.NextSetPreview;
+        }
+
+        const constructedLegalityCardMapEntry = constructedLegalityCardMap.get(cardInternalName);
+        if (legalSets.includes(set) || constructedLegalityCardMapEntry) {
+            return LorcanaGameFormat.Constructed;
+        }
+
+        return LorcanaGameFormat.Infinity;
     }
 
     public getUnimplementedCards(): { id: string; set_id: ISetCode; types: string; name_and_subtitle: string; ink_colors: InkColor[] }[] {
@@ -92,6 +112,8 @@ export class DeckValidator {
     public getMinimumDeckSize(format: LorcanaGameFormat): number {
         switch (format) {
             case LorcanaGameFormat.Constructed:
+                return 60;
+            case LorcanaGameFormat.Infinity:
                 return 60;
             default:
                 throw new Error(`Unexpected format: ${format}`);
@@ -158,7 +180,7 @@ export class DeckValidator {
                     inkColorsInDeck.add(ink_color);
                 }
 
-                this.checkFormatLegality(cardData, failures);
+                this.checkFormatLegality(cardData, format, failures);
 
                 if (card.count < 0) {
                     failures[DeckValidationFailureReason.InvalidDeckData] = true;
@@ -190,8 +212,8 @@ export class DeckValidator {
         }
     }
 
-    protected checkFormatLegality(cardData: ICardCheckData, failures: IDeckValidationFailures) {
-        if (cardData.banned || !legalSets.includes(cardData.set)) {
+    protected checkFormatLegality(cardData: ICardCheckData, format: LorcanaGameFormat, failures: IDeckValidationFailures) {
+        if (cardData.banned || (format === LorcanaGameFormat.Constructed && cardData.legality !== format)) {
             failures[DeckValidationFailureReason.IllegalInFormat].push({ id: cardData.set, name: cardData.name_and_subtitle });
         }
     }

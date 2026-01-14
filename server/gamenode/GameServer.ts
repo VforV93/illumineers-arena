@@ -170,7 +170,7 @@ export class GameServer {
                         }
                     }
 
-                    if (user) {
+                    if (user.isAuthenticatedUser()) {
                         socket.data.user = user;
                         return next();
                     }
@@ -998,7 +998,7 @@ export class GameServer {
             if (lobby.gameType === MatchType.Quick) {
                 if (!socket.eventContainsListener('requeue')) {
                     const lobbyUser = lobby.users.find((u) => u.id === user.getId());
-                    socket.registerEvent('requeue', () => this.requeueUser(socket, lobby.format, user, lobbyUser.deck.getDecklist()));
+                    socket.registerEvent('requeue', () => this.requeueUser(socket, lobby.format, user, lobbyUser?.deck?.originalDeckList));
                 }
             }
 
@@ -1079,7 +1079,7 @@ export class GameServer {
     /**
      * Put a user into the queue array. They always start with a null socket.
      */
-    private enterQueue(format: LorcanaGameFormat, user: User, deck: any): boolean {
+    private enterQueue(format: LorcanaGameFormat, user: User, deck: IDecklistInternal): boolean {
         this.queue.addPlayer(
             format,
             {
@@ -1187,7 +1187,7 @@ export class GameServer {
     /**
      * requeues the user and removes them from the previous lobby. If the lobby is empty, it cleans it up.
      */
-    public requeueUser(socket: Socket, format: LorcanaGameFormat, user: User, deck: any) {
+    public requeueUser(socket: Socket, format: LorcanaGameFormat, user: User, deck: IDecklistInternal) {
         try {
             if (!deck) {
                 logger.error(`GameServer: Cannot requeue user ${user.getId()} - no deck provided`);

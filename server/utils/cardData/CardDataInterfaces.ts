@@ -17,6 +17,15 @@ export interface ISetCode {
     number: number;
 }
 
+export interface IConstructedLegalityCardMapEntry {
+    id: string;
+    internal_name: string;
+    ids: string[];
+}
+
+export type IConstructedLegalityCardMapJson = IConstructedLegalityCardMapEntry[];
+export type IConstructedLegalityCardMap = Map<string, IConstructedLegalityCardMapEntry>;
+
 export interface ICardDataJson {
     variantCardId?: string;
     name: string;

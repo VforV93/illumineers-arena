@@ -5,7 +5,7 @@ import type { UserPreferences } from '../../server/services/MongoDBInterfaces';
 import { Deck } from '../../server/utils/deck/Deck';
 import { CardDataGetter } from '../../server/utils/cardData/CardDataGetter';
 import type { IDecklistInternal, IInternalCardEntry } from '../../server/utils/deck/DeckInterfaces';
-import type { ICardDataJson, ICardMapJson } from '../../server/utils/cardData/CardDataInterfaces';
+import type { ICardDataJson, ICardMapJson, IConstructedLegalityCardMapJson } from '../../server/utils/cardData/CardDataInterfaces';
 import { Rarity, CardType, InkColor } from '../../server/game/core/Constants';
 
 export class MockUser extends User {
@@ -24,6 +24,10 @@ export class MockUser extends User {
 
     public override isAnonymousUser(): boolean {
         return this.username === 'Anonymous';
+    }
+
+    public override isDevTestUser(): boolean {
+        return true;
     }
 
     public override getId(): string {
@@ -183,11 +187,15 @@ class MockCardDataGetter extends CardDataGetter {
             { id: 'mock-card-1', name: 'Mock Card 1', internal_name: 'Mock Card 1', ink_cost: 1, type: CardType.Character },
             { id: 'mock-card-2', name: 'Mock Card 2', internal_name: 'Mock Card 2', ink_cost: 2, type: CardType.Character }
         ];
+        const mockConstructedLegalityCardMapJson: IConstructedLegalityCardMapJson = [
+            { id: 'mock-card-1', internal_name: 'Mock Card 1', ids: ['mock-card-1'] },
+            { id: 'mock-card-2', internal_name: 'Mock Card 2', ids: ['mock-card-2'] }
+        ];
         const mockPlayableCardTitles = ['Mock Card 1', 'Mock Card 2'];
         const mockSetCodeMap = { MOCK001: 'mock-card-1', MOCK002: 'mock-card-2' };
         const mockCardRarityMapJson = [];
 
-        super(mockCardMapJson, mockPlayableCardTitles, mockSetCodeMap, mockCardRarityMapJson);
+        super(mockCardMapJson, mockConstructedLegalityCardMapJson, mockPlayableCardTitles, mockSetCodeMap, mockCardRarityMapJson);
     }
 
     protected getCardInternalAsync(relativePath: string): Promise<ICardDataJson> {

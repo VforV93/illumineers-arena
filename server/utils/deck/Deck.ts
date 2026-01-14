@@ -1,20 +1,11 @@
 import type { CardDataGetter } from '../cardData/CardDataGetter';
-import type { IDecklistInternal, IInternalCardEntry, ILorcanaDbCardEntry } from './DeckInterfaces';
+import type { IDeckListForLoading, IDecklistInternal, IInternalCardEntry, ILorcanaDbFormatCardEntry } from './DeckInterfaces';
 import * as CardHelpers from '../../game/core/card/CardHelpers';
 import * as Contract from '../../game/core/utils/Contract';
 import type { Player } from '../../game/core/Player';
-import type { GameObjectRef } from '../../game/core/GameObjectBase';
-import type { IPlayableCard } from '../../game/core/card/baseClasses/PlayableCard';
 import type { Card } from '../../game/core/card/Card';
 import { cards } from '../../game/cards/Index';
 import type { Rarity } from '../../game/core/Constants';
-
-export interface IDeckList {
-    deckCards: GameObjectRef<IPlayableCard>[];
-    outOfPlayCards: any[];
-    outsideTheGameCards: GameObjectRef<Card>[];
-    allCards: GameObjectRef<Card>[];
-}
 
 export class Deck {
     private static buildDecklistEntry(cardId: string, count: number, cardDataGetter: CardDataGetter, variantCardId?: string): IInternalCardEntry {
@@ -28,6 +19,7 @@ export class Deck {
     }
 
     public readonly id?: string;
+    public readonly originalDeckList: IDecklistInternal;
     private readonly cardDataGetter: CardDataGetter;
     private deckCards: Map<string, number>;
     private variantCards: Map<string, string>; // Map of cardId -> variantCardId
@@ -50,6 +42,7 @@ export class Deck {
         }
 
         this.cardDataGetter = cardDataGetter;
+        this.originalDeckList = decklist;
     }
 
     public getDecklist(): IDecklistInternal {
@@ -58,8 +51,8 @@ export class Deck {
         };
     }
 
-    public async buildCardsAsync(player: Player, cardDataGetter: CardDataGetter): Promise<IDeckList> {
-        const result: IDeckList = {
+    public async buildCardsAsync(player: Player, cardDataGetter: CardDataGetter): Promise<IDeckListForLoading> {
+        const result: IDeckListForLoading = {
             deckCards: [],
             outOfPlayCards: [],
             outsideTheGameCards: [],
@@ -135,7 +128,7 @@ export class Deck {
         return cardList;
     }
 
-    private convertCardListToMap(cardList: ILorcanaDbCardEntry[], allCardIds: Set<string>) {
+    private convertCardListToMap(cardList: ILorcanaDbFormatCardEntry[], allCardIds: Set<string>) {
         const cardsMap = new Map<string, number>();
         const missingCardIds = new Set(allCardIds);
 

@@ -1,5 +1,4 @@
 import type { IGameObjectState } from './GameObject';
-// import type { IDeckList } from '../../utils/deck/Deck';
 import { GameObject } from './GameObject';
 import type Game from './Game';
 import type { IUser } from '../../Settings';
@@ -20,7 +19,7 @@ import { DiscardZone } from './zone/DiscardZone';
 import { OutsideTheGameZone } from './zone/OutsideTheGameZone';
 import type { ICardWithExertProperty, IPlayableCard } from './card/baseClasses/PlayableCard';
 import { PlayableZone } from './PlayableZone';
-import type { Deck, IDeckList } from '../../utils/deck/Deck';
+import type { Deck } from '../../utils/deck/Deck';
 import type { ZoneAbstract } from './zone/ZoneAbstract';
 import { InkwellZone } from './zone/InkwellZone';
 import type { IInPlayCard } from './card/baseClasses/InPlayCard';
@@ -28,6 +27,8 @@ import type { IGetMatchingCostAdjusterProperties, IRunCostAdjustmentProperties }
 import { CostAdjustType, type CostAdjuster, type ICanAdjustProperties } from './cost/CostAdjuster';
 import type { IPlayZoneCardFilterProperties } from './zone/PlayZone';
 import * as EnumHelpers from './utils/EnumHelpers';
+import type { IDeckListForLoading } from '../../utils/deck/DeckInterfaces';
+import type { User } from '../../utils/user/User';
 
 export type IPlayForPlayerCardFilterProperties = Omit<IPlayZoneCardFilterProperties, 'controller'>;
 export type IPlayForPlayerSpecificTypeCardFilterProperties = Omit<IPlayForPlayerCardFilterProperties, 'type'>;
@@ -40,13 +41,14 @@ export interface IPlayerState extends IGameObjectState {
     outsideTheGameZone: GameObjectRef<OutsideTheGameZone>;
     deckZone: GameObjectRef<DeckZone>;
     passedActionPhase: boolean;
-    decklist: IDeckList;
+    decklist: IDeckListForLoading;
     numInkableCards: number;
     lore: number;
 }
 
 export class Player extends GameObject<IPlayerState> {
     public user: IUser;
+    private _lobbyUser?: User;
     public printedType: string;
     // TODO: INCOMPLETE
     public socket: any;
@@ -83,7 +85,7 @@ export class Player extends GameObject<IPlayerState> {
         this.state.passedActionPhase = value;
     }
 
-    public get decklist(): IDeckList {
+    public get decklist(): IDeckListForLoading {
         return this.state.decklist;
     }
 
@@ -101,6 +103,10 @@ export class Player extends GameObject<IPlayerState> {
 
     public get lastActionId() {
         return this._lastActionId;
+    }
+
+    public get lobbyUser(): User | undefined {
+        return this._lobbyUser;
     }
 
     private canTakeActionsThisPhase: null;
@@ -198,6 +204,11 @@ export class Player extends GameObject<IPlayerState> {
 
     public incrementActionId() {
         this._lastActionId++;
+    }
+
+    public setLobbyUser(lobbyUser: User): void {
+        Contract.assertIsNullLike(this._lobbyUser, 'lobbyUser is already set');
+        this._lobbyUser = lobbyUser;
     }
 
     private checkPlayerTimeoutConditions() {
@@ -522,6 +533,14 @@ export class Player extends GameObject<IPlayerState> {
         this.decklistNames = deck;
     }
 
+    /**
+     * Returns the lobby deck assigned to this player
+     * @returns {Deck | null} the deck or null if not set
+     */
+    public get lobbyDeck(): Deck | null {
+        return this.decklistNames;
+    }
+
     // TODO NOISY PR: rearrange this file into sections
     public get hand() {
         return this.handZone.cards;
@@ -638,7 +657,7 @@ export class Player extends GameObject<IPlayerState> {
         }
     }
 
-    public getDecklist(): IDeckList {
+    public getDecklist(): IDeckListForLoading {
         return this.state.decklist;
     }
 

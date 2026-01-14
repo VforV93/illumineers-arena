@@ -19,15 +19,17 @@ import { GameMode } from '../GameMode';
 import Game from '../game/core/Game';
 import { GameChat } from '../game/core/chat/GameChat';
 import { AlertType, GameEndReason, GameErrorSeverity } from '../game/core/Constants';
+import type { Player } from '../game/core/Player';
 
-interface LobbySpectator {
+interface LobbySpectatorWrapper {
     id: string;
     username: string;
     state: 'connected' | 'disconnected';
     socket?: Socket;
+    user?: User;
 }
 
-interface LobbyUser extends LobbySpectator {
+interface LobbyUserWrapper extends LobbySpectatorWrapper {
     avatar: number;
     state: 'connected' | 'disconnected';
     ready: boolean;
@@ -37,10 +39,6 @@ interface LobbyUser extends LobbySpectator {
     reportedBugs: number;
 }
 
-interface PlayerDetails {
-    user: User;
-    deckID: string;
-}
 
 export enum MatchType {
     Custom = 'Custom',
@@ -64,10 +62,11 @@ export class Lobby {
     private readonly testGameBuilder?: any;
     private readonly server: GameServer;
     private readonly lobbyCreateTime: Date = new Date();
+    private readonly previousAuthenticatedStatusByUser = new Map<string, boolean>();
 
     private game?: Game;
-    public users: LobbyUser[] = [];
-    // public spectators: LobbySpectator[] = [];
+    public users: LobbyUserWrapper[] = [];
+    // public spectators: LobbySpectatorWrapper[] = [];
     private lobbyOwnerId: string;
     public gameType: MatchType;
     public gameFormat: LorcanaGameFormat;
@@ -76,7 +75,6 @@ export class Lobby {
     private matchingCountdownText?: string;
     private matchingCountdownTimeoutHandle?: NodeJS.Timeout;
     private usersLeftCount = 0;
-    private playersDetails: PlayerDetails[] = [];
     private gameMessageErrorCount = 0;
 
     public constructor(
@@ -117,23 +115,24 @@ export class Lobby {
         return this.gameFormat;
     }
 
-    public getLobbyState(): any {
+    public getLobbyState(user?: LobbyUserWrapper): any {
         return {
             id: this._id,
             lobbyName: this._lobbyName,
-            users: this.users.map((u) => ({
-                id: u.id,
-                username: u.username,
-                avatar: u.avatar,
-                state: u.state,
-                ready: u.ready,
-                deck: u.deck?.getDecklist(),
-                reportedBugs: u.reportedBugs,
-                deckErrors: u.deckValidationErrors,
-                importDeckErrors: u.importDeckValidationErrors,
-                unimplementedCards: this.deckValidator.getUnimplementedCardsInDeck(u.deck?.getDecklist()),
-                minDeckSize: 60,  // u.deck?.base.id ? this.deckValidator.getMinimumSideboardedDeckSize(u.deck?.base.id) : 50,
-            })),
+            users: this.users.map((u) => this.buildLobbyUserData(u, user?.id === u.id)),
+            // this.users.map((u) => ({
+            //     id: u.id,
+            //     username: u.username,
+            //     avatar: u.avatar,
+            //     state: u.state,
+            //     ready: u.ready,
+            //     deck: u.deck?.getDecklist(),
+            //     reportedBugs: u.reportedBugs,
+            //     deckErrors: u.deckValidationErrors,
+            //     importDeckErrors: u.importDeckValidationErrors,
+            //     unimplementedCards: this.deckValidator.getUnimplementedCardsInDeck(u.deck?.getDecklist()),
+            //     minDeckSize: 60,  // u.deck?.base.id ? this.deckValidator.getMinimumSideboardedDeckSize(u.deck?.base.id) : 50,
+            // })),
             spectators: {},  // Not supported yet
             gameOngoing: !!this.game,
             gameChat: this.gameChat,
@@ -145,6 +144,43 @@ export class Lobby {
             rematchRequest: this.rematchRequest,
             matchingCountdownText: this.matchingCountdownText
         };
+    }
+
+    private buildLobbyUserData(user: LobbyUserWrapper, fullData = false) {
+        const authenticatedStatus = user.socket?.user.isDevTestUser() || user.socket?.user.isAuthenticatedUser();
+
+        const previousAuthenticatedStatus = this.previousAuthenticatedStatusByUser.get(user.id);
+        if (previousAuthenticatedStatus != null && previousAuthenticatedStatus !== authenticatedStatus) {
+            const prevAuthProps = { authenticated: previousAuthenticatedStatus, username: user.username };
+            const newAuthProps = { authenticated: authenticatedStatus, username: user.socket.user.getUsername() };
+
+            logger.warn(`Lobby: user ${user.id} authentication status changed. Previous value: ${JSON.stringify(prevAuthProps)}, new value: ${JSON.stringify(newAuthProps)}`, { lobbyId: this.id, userId: user.id });
+        }
+
+        this.previousAuthenticatedStatusByUser.set(user.id, authenticatedStatus);
+
+        const basicData = {
+            id: user.id,
+            username: user.username,
+            avatar: user.avatar,
+            state: user.state,
+            ready: user.ready,
+            authenticated: authenticatedStatus,
+            chatDisabled: false, // user.socket?.user.getModeration()?.moderationType === ModerationType.Mute || user.id === this.userWhoMutedChat,
+        };
+
+        const extendedData = fullData ? {
+            deck: user.deck?.getDecklist(),
+            reportedBugs: user.reportedBugs,
+            deckErrors: user.deckValidationErrors,
+            importDeckErrors: user.importDeckValidationErrors,
+            unimplementedCards: this.deckValidator.getUnimplementedCardsInDeck(user.deck?.getDecklist()),
+            minDeckSize: 60,  // user.deck?.base.id ? this.deckValidator.getMinimumSideboardedDeckSize(user.deck?.base.id, this.allow30CardsInMainBoard) : 50,
+        } : {
+            deck: user.deck?.getDecklist(),  // getLeaderBase(),  TODO: maybe return a summery
+        };
+
+        return { ...basicData, ...extendedData };
     }
 
     public getLastActivityForUser(userId: string): Date | null {
@@ -198,7 +234,7 @@ export class Lobby {
         this.updateUserLastActivity(user.getId());
     }
 
-    private checkUpdateSocket(user: LobbyUser | LobbySpectator, socket: Socket): void {
+    private checkUpdateSocket(user: LobbyUserWrapper | LobbySpectatorWrapper, socket: Socket): void {
         // clean up disconnect handlers on the old socket before removing it
         if (user.socket && user.socket.id !== socket.id) {
             user.socket.removeEventsListeners(['disconnect']);
@@ -251,12 +287,12 @@ export class Lobby {
                 socket.registerEvent(
                     'requeue',
                     () => {
-                        if (!existingUser?.deck || !existingUser.deck.getDecklist()) {
+                        if (!existingUser?.deck || !existingUser.deck.originalDeckList) {
                             logger.error(`Lobby: Cannot requeue user ${user.getId()} - no deck found`, { lobbyId: this.id, userId: user.getId() });
                             socket.send('connection_error', 'Unable to requeue: deck not found');
                             return;
                         }
-                        this.server.requeueUser(socket, this.format, user, existingUser.deck.getDecklist());
+                        this.server.requeueUser(socket, this.format, user, existingUser.deck.originalDeckList);
                     }
                 );
             }
@@ -563,13 +599,9 @@ export class Lobby {
 
             // For each user, if they have a deck, select it in the game
             this.users.forEach((user) => {
-                if (user.deck) {
-                    game.selectDeck(user.id, user.deck);
-                    this.playersDetails.push({
-                        user: user.socket.user,
-                        deckID: user.deck.id,
-                    });
-                }
+                Contract.assertNotNullLike(user.deck, `User ${user.id} doesn't have a deck assigned at game start for lobby ${this.id}`);
+                game.selectDeck(user.id, user.deck);
+                game.attachLobbyUser(user.id, user.socket.user);
             });
 
             await game.initialiseAsync();
@@ -702,7 +734,12 @@ export class Lobby {
         this.buildSafeTimeout(() => {
             for (const user of this.users) {
                 logger.error(`Lobby: requeueing user ${user.id} after matched user disconnected`);
-                this.server.requeueUser(user.socket, this.format, user.socket.user, { ...user.deck?.getDecklist(), deckID: user.deck?.id });
+                if (!user.deck || !user.deck.originalDeckList) {
+                    logger.error(`Lobby: Cannot requeue user ${user.id} - no deck found`, { lobbyId: this.id, userId: user.id });
+                    user.socket.send('connection_error', 'Unable to requeue: deck not found');
+                    continue;
+                }
+                this.server.requeueUser(user.socket, this.format, user.socket.user, user.deck?.originalDeckList);
                 user.socket.send('matchmakingFailed', 'Player disconnected');
             }
 
@@ -799,25 +836,48 @@ export class Lobby {
         throw error;
     }
 
+
     /**
-     * Private method to update a players stats
+     * Private method to update a players stats on Karabast
      */
-    private updatePlayerStatsAsync(playerUser: PlayerDetails, opponentPlayerUser: PlayerDetails, score: ScoreType) {
+    private async updateLorcanaPlayerStatsAsync(updatingPlayer: Player, opponentPlayer: Player, score: ScoreType): Promise<void> {  //  Promise<IStatsMessageFormat>
         // TODO: implement this once we are ready to store a bit fo stats
 
-        // if (!playerUser.user.isAuthenticatedUser()) {
-        //     return;
+        // try {
+        //     Contract.assertNotNullLike(updatingPlayer.lobbyDeck, `Updating player ${updatingPlayer.id} has no deck assigned at stats update time`);
+        //     Contract.assertNotNullLike(opponentPlayer.lobbyDeck, `Opponent player ${opponentPlayer.id} has no deck assigned at stats update time`);
+
+        //     if (!updatingPlayer.lobbyUser.isAuthenticatedUser()) {
+        //         return { type: StatsSaveStatus.Warning,
+        //             source: StatsSource.Karabast,
+        //             message: 'deck stats can only be saved for logged-in users' };
+        //     }
+        //     if (!updatingPlayer.lobbyDeck.isPresentInDb) {
+        //         return { type: StatsSaveStatus.Warning,
+        //             source: StatsSource.Karabast,
+        //             message: 'stats can only be updated for saved decks' };
+        //     }
+
+        //     // Get the deck service
+        //     const opponentPlayerLeaderId = await this.cardDataGetter.getCardBySetCodeAsync(opponentPlayer.lobbyDeck.leader.id);
+        //     const opponentPlayerBaseId = await this.cardDataGetter.getCardBySetCodeAsync(opponentPlayer.lobbyDeck.base.id);
+        //     await this.server.deckService.updateDeckStatsAsync(
+        //         updatingPlayer.lobbyUser.getId(),
+        //         updatingPlayer.lobbyDeck.id,
+        //         score,
+        //         opponentPlayerLeaderId.internalName,
+        //         opponentPlayerBaseId.internalName,
+        //     );
+        //     logger.info(`Lobby ${this.id}: Successfully updated deck stats in Karabast for game ${this.id}`, { lobbyId: this.id, userId: updatingPlayer.lobbyUser.getId() });
+        //     return { type: StatsSaveStatus.Success,
+        //         source: StatsSource.Karabast,
+        //         message: 'deck stats successfully updated' };
+        // } catch (error) {
+        //     logger.error(`Lobby ${this.id}: Error updating deck Karabast stats for a player:`, { error: { message: error.message, stack: error.stack }, lobbyId: this.id, userId: updatingPlayer.lobbyUser.getId() });
+        //     return { type: StatsSaveStatus.Error,
+        //         source: StatsSource.Karabast,
+        //         message: 'an error occurred while updating stats' };
         // }
-        // // Get the deck service
-        // const opponentPlayerLeaderId = await this.cardDataGetter.getCardBySetCodeAsync(opponentPlayerUser.leaderID);
-        // const opponentPlayerBaseId = await this.cardDataGetter.getCardBySetCodeAsync(opponentPlayerUser.baseID);
-        // await this.server.deckService.updateDeckStatsAsync(
-        //     playerUser.user.getId(),
-        //     playerUser.deckID,
-        //     score,
-        //     opponentPlayerLeaderId.internalName,
-        //     opponentPlayerBaseId.internalName,
-        // );
     }
 
     private async endGameUpdateStatsAsync(game: Game): Promise<void> {
@@ -855,20 +915,16 @@ export class Lobby {
             const player1Score = isDraw ? ScoreType.Draw : winner === player1 ? ScoreType.Win : ScoreType.Lose;
             const player2Score = isDraw ? ScoreType.Draw : winner === player1 ? ScoreType.Lose : ScoreType.Win;
 
-            // Get the user & deck information for each player
-            const player1User = this.playersDetails.find((u) => u.user.getId() === player1.id);
-            const player2User = this.playersDetails.find((u) => u.user.getId() === player2.id);
+            // Validate that lobby users are attached to players
+            Contract.assertNotNullLike(player1.lobbyUser, `Lobby ${this.id}: player1 ${player1.id} has no lobbyUser attached at stats send time`);
+            Contract.assertNotNullLike(player2.lobbyUser, `Lobby ${this.id}: player2 ${player2.id} has no lobbyUser attached at stats send time`);
+            Contract.assertNotNullLike(player1.lobbyDeck, `Lobby ${this.id}: player1 ${player1.id} has no deck assigned at stats send time`);
+            Contract.assertNotNullLike(player2.lobbyDeck, `Lobby ${this.id}: player2 ${player2.id} has no deck assigned at stats send time`);
 
-            if (!player1User) {
-                logger.error(`Lobby ${this.id}: Missing deck information (${player1User.deckID}) for player1 ${player1.id}`);
-                return;
-            }
-            if (!player2User) {
-                logger.error(`Lobby ${this.id}: Missing deck information (${player2User.deckID}) for player2 ${player2.id}`);
-                return;
-            }
-            await this.updatePlayerStatsAsync(player1User, player2User, player1Score);
-            await this.updatePlayerStatsAsync(player2User, player1User, player2Score);
+            // SWUStats TODO missing this part!
+
+            await this.updateLorcanaPlayerStatsAsync(player1, player2, player1Score);
+            await this.updateLorcanaPlayerStatsAsync(player2, player1, player2Score);
 
             logger.info(`Lobby ${this.id}: Successfully updated deck stats for game ${game.id}`);
         } catch (error) {

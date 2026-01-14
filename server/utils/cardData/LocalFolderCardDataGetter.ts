@@ -2,7 +2,7 @@ import path from 'path';
 import fs from 'fs';
 import * as Contract from '../../game/core/utils/Contract';
 import { CardDataGetter } from './CardDataGetter';
-import type { ICardDataJson, ICardMapJson, ICardVariantsMapJson } from './CardDataInterfaces';
+import type { ICardDataJson, ICardMapJson, ICardVariantsMapJson, IConstructedLegalityCardMapJson } from './CardDataInterfaces';
 
 
 export class LocalFolderCardDataGetter extends CardDataGetter {
@@ -10,6 +10,7 @@ export class LocalFolderCardDataGetter extends CardDataGetter {
         // LocalFolderCardDataGetter.validateFolderContents(folderRoot, isDevelopment);  TODO: to be implemented
 
         const cardMap: ICardMapJson = await LocalFolderCardDataGetter.readFileAsync(folderRoot, CardDataGetter.cardMapFileName) as ICardMapJson;
+        const constructedLegalityCardMap: IConstructedLegalityCardMapJson = await LocalFolderCardDataGetter.readFileAsync(folderRoot, CardDataGetter.constructedLegalityCardMapFileName) as IConstructedLegalityCardMapJson;
 
         const playableCardTitles = await (await LocalFolderCardDataGetter.readFileAsync(
             folderRoot,
@@ -21,17 +22,18 @@ export class LocalFolderCardDataGetter extends CardDataGetter {
 
         const cardVariantsMap: ICardVariantsMapJson = await LocalFolderCardDataGetter.readFileAsync(folderRoot, CardDataGetter.cardMapVariantsFileName) as ICardVariantsMapJson;
 
-        return new LocalFolderCardDataGetter(folderRoot, cardMap, playableCardTitles, setCodeMap, cardVariantsMap);
+        return new LocalFolderCardDataGetter(folderRoot, cardMap, constructedLegalityCardMap, playableCardTitles, setCodeMap, cardVariantsMap);
     }
 
     protected constructor(
         folderRoot: string,
         cardMapJson: ICardMapJson,
+        constructedLegalityCardMapJson: IConstructedLegalityCardMapJson,
         playableCardTitles: string[],
         setCodeMap: Record<string, string>,
         cardVariantsMapJson: ICardVariantsMapJson
     ) {
-        super(cardMapJson, playableCardTitles, setCodeMap, cardVariantsMapJson);
+        super(cardMapJson, constructedLegalityCardMapJson, playableCardTitles, setCodeMap, cardVariantsMapJson);
         this.folderRoot = folderRoot;
     }
 

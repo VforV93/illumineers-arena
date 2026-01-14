@@ -212,7 +212,7 @@ export class GameServer {
         // Mock data matching StoredDeck shape expected by the client
 
 
-        app.get('/api/get-unimplemented', (req, res, next) => {
+        app.get('/get-unimplemented', (req, res, next) => {
             try {
                 return res.json(this.deckValidator.getUnimplementedCards());
             } catch (err) {
@@ -223,7 +223,7 @@ export class GameServer {
 
         // *** Start of User Object calls ***
 
-        app.post('/api/get-user', authMiddleware('get-user'), (req, res, next) => {
+        app.post('/get-user', authMiddleware('get-user'), (req, res, next) => {
             try {
                 // const { decks, preferences } = req.body;
                 const user = req.user as User;
@@ -260,7 +260,7 @@ export class GameServer {
             }
         });
 
-        app.post('/api/toggle-welcome-message', authMiddleware(), async (req, res, next) => {
+        app.post('/toggle-welcome-message', authMiddleware(), async (req, res, next) => {
             try {
                 const user = req.user as User;
                 // Check if user is authenticated (not an anonymous user)
@@ -281,7 +281,7 @@ export class GameServer {
             }
         });
 
-        app.post('/api/get-change-username-info', authMiddleware(), async (req, res, next) => {
+        app.post('/get-change-username-info', authMiddleware(), async (req, res, next) => {
             try {
                 const user = req.user as User;
                 // Check if user is authenticated (not an anonymous user)
@@ -303,7 +303,7 @@ export class GameServer {
             }
         });
 
-        app.post('/api/change-username', authMiddleware(), async (req, res, next) => {
+        app.post('/change-username', authMiddleware(), async (req, res, next) => {
             try {
                 const { newUsername } = req.body;
                 const user = req.user as User;
@@ -354,7 +354,7 @@ export class GameServer {
             }
         });
 
-        app.post('/api/change-avatar', authMiddleware(), async (req, res, next) => {
+        app.post('/change-avatar', authMiddleware(), async (req, res, next) => {
             try {
                 const { newAvatar } = req.body;
                 const user = req.user as User;
@@ -394,7 +394,7 @@ export class GameServer {
         });
 
 
-        app.get('/api/get-card-map', authMiddleware(), (req, res, next) => {
+        app.get('/get-card-map', authMiddleware(), (req, res, next) => {
             try {
                 return res.json(Array.from(this.cardDataGetter.cardMap.values()));
             } catch (err) {
@@ -403,7 +403,7 @@ export class GameServer {
             }
         });
 
-        app.get('/api/get-card-variant-map', authMiddleware(), (req, res, next) => {
+        app.get('/get-card-variant-map', authMiddleware(), (req, res, next) => {
             try {
                 return res.json(this.cardDataGetter.getAllVariantsMappings());
             } catch (err) {
@@ -412,7 +412,7 @@ export class GameServer {
             }
         });
 
-        app.post('/api/save-card-variant', authMiddleware(), async (req, res, next) => {
+        app.post('/save-card-variant', authMiddleware(), async (req, res, next) => {
             try {
                 const { cardId, variantCardId, rarity } = req.body;
                 const user = req.user as User;
@@ -462,7 +462,7 @@ export class GameServer {
             }
         });
 
-        app.get('/api/get-user-variants-preferences', authMiddleware(), async (req, res, next) => {
+        app.get('/get-user-variants-preferences', authMiddleware(), async (req, res, next) => {
             try {
                 const user = req.user as User;
 
@@ -489,7 +489,7 @@ export class GameServer {
         });
 
         // user DECKS
-        app.post('/api/get-decks', authMiddleware('get-decks'), async (req, res, next) => {
+        app.post('/get-decks', authMiddleware('get-decks'), async (req, res, next) => {
             try {
                 const user = req.user as User;
                 if (user.isAnonymousUser()) {
@@ -513,7 +513,7 @@ export class GameServer {
         });
 
         // Add this to the setupAppRoutes method in GameServer.ts
-        app.post('/api/get-deck/:deckId', authMiddleware(), async (req, res, next) => {
+        app.post('/get-deck/:deckId', authMiddleware(), async (req, res, next) => {
             try {
                 const { deckId } = req.params;
                 const user = req.user;
@@ -570,7 +570,7 @@ export class GameServer {
             }
         });
 
-        app.post('/api/save-deck', authMiddleware(), async (req, res, next) => {
+        app.post('/save-deck', authMiddleware(), async (req, res, next) => {
             try {
                 const { deck } = req.body;
                 const user = req.user as User;
@@ -602,7 +602,7 @@ export class GameServer {
             }
         });
 
-        app.post('/api/delete-decks', authMiddleware(), async (req, res, next) => {
+        app.post('/delete-decks', authMiddleware(), async (req, res, next) => {
             try {
                 const { deckIds } = req.body;
                 const user = req.user as User;
@@ -640,7 +640,7 @@ export class GameServer {
             }
         });
 
-        app.get('/api/ongoing-games', (_, res, next) => {
+        app.get('/ongoing-games', (_, res, next) => {
             try {
                 return res.json(this.getOngoingGamesData());
             } catch (err) {
@@ -650,7 +650,7 @@ export class GameServer {
         });
 
 
-        app.post('/api/create-lobby', authMiddleware(), async (req, res, next) => {
+        app.post('/create-lobby', authMiddleware(), async (req, res, next) => {
             try {
                 const { deck, format, isPrivate, lobbyName } = req.body;
                 const user = req.user;
@@ -673,7 +673,7 @@ export class GameServer {
             }
         });
 
-        app.post('/api/join-lobby', authMiddleware(), (req, res, next) => {
+        app.post('/join-lobby', authMiddleware(), (req, res, next) => {
             try {
                 const { lobbyId } = req.body;
                 const user = req.user;
@@ -705,7 +705,7 @@ export class GameServer {
         });
 
 
-        app.get('/api/health', (_, res, next) => {
+        app.get('/health', (_, res, next) => {
             try {
                 return res.status(200).json({ success: true });
             } catch (err) {
@@ -714,7 +714,7 @@ export class GameServer {
             }
         });
 
-        app.get('/api/test-game-setups', (_, res, next) => {
+        app.get('/test-game-setups', (_, res, next) => {
             try {
                 const testSetupFilenames = this.getTestSetupGames();
                 return res.json(testSetupFilenames);
@@ -724,7 +724,7 @@ export class GameServer {
             }
         });
 
-        app.post('/api/start-test-game', async (req, res, next) => {
+        app.post('/start-test-game', async (req, res, next) => {
             const { filename } = req.body;
             try {
                 await this.startTestGame(filename);
@@ -735,7 +735,7 @@ export class GameServer {
             }
         });
 
-        app.post('/api/enter-queue', authMiddleware(), async (req, res, next) => {
+        app.post('/enter-queue', authMiddleware(), async (req, res, next) => {
             try {
                 const { format, deck } = req.body;
                 const user = req.user;

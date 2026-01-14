@@ -5,6 +5,8 @@ import { EventName, ZoneName, RelativePlayer, WildcardCardType, GameStateChangeR
 import type { GameEvent } from '../core/event/GameEvent';
 import { type ICardTargetSystemProperties, CardTargetSystem } from '../core/gameSystem/CardTargetSystem';
 import * as Contract from '../core/utils/Contract';
+import * as ChatHelpers from '../core/chat/ChatHelpers';
+import * as Helpers from '../core/utils/Helpers';
 import { ReadySystem } from './ReadySystem';
 
 export interface IInkCardProperties extends ICardTargetSystemProperties {
@@ -61,18 +63,31 @@ export class InkCardSystem<TContext extends AbilityContext = AbilityContext> ext
     public override getEffectMessage(context: TContext): [string, MsgArg[]] {
         const properties = this.generatePropertiesFromContext(context) as IInkCardProperties;
         const card = Array.isArray(properties.target) ? properties.target[0] : properties.target;
+        const numberOfTargets = Helpers.asArray(properties.target).length;
+
+        let suffix = '';
+        if (properties.readyResource) {
+            if (numberOfTargets === 1) {
+                suffix = ' and to ready it';
+            } else {
+                suffix = ' and to ready them';
+            }
+        }
 
         if (properties.targetPlayer === RelativePlayer.Self) {
-            if (card === context.source) {
-                return ['move {0} to their inkwell', [this.getTargetMessage(card, context)]];
+            if (numberOfTargets === 1 && card === context.source) {
+                return [`move {0} to their inkwell${suffix}`, [this.getTargetMessage(card, context)]];
             }
-            return ['move a card to their inkwell', []];
+            return [`move {0} to their inkwell${suffix}`, [ChatHelpers.pluralize(numberOfTargets, 'a card', 'cards')]];
         }
 
-        if (card === context.source) {
-            return ['move {0} to {1}\'s inkwell', [this.getTargetMessage(card, context), card.controller.opponent]];
+        if (numberOfTargets === 1 && card === context.source) {
+            return [`move {0} to {1}'s inkwell${suffix}`, [this.getTargetMessage(card, context), card.controller.opponent]];
         }
-        return ['move a card to {0}\'s inkwell', [card.controller.opponent]];
+        if (numberOfTargets === 1 && card === context.player.opponent.getTopCardOfDeck()) {
+            return [`move the top card of {0}'s deck to their inkwell${suffix}`, [context.player.opponent]];
+        }
+        return [`move {0} to {1}'s inkwell${suffix}`, [ChatHelpers.pluralize(numberOfTargets, 'a card', 'cards'), context.player.opponent]];
     }
 
     public override addPropertiesToEvent(event: any, card: Card, context: TContext, additionalProperties?: Partial<IInkCardProperties>): void {

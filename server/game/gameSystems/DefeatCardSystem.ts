@@ -1,8 +1,10 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
-import type { Card } from '../core/card/Card';
+import { Card } from '../core/card/Card';
 import type { ICharacterCard } from '../core/card/propertyMixins/CharacterProperties';
+import type { MsgArg } from '../core/chat/GameChat';
 import { AbilityRestriction, CardType, EventName, GameStateChangeRequired, ZoneName } from '../core/Constants';
 import { CardTargetSystem, type ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
+import type { PlayerOrCard } from '../core/gameSystem/GameSystem';
 import type { Player } from '../core/Player';
 import * as Contract from '../core/utils/Contract';
 import type { IDamageSource, IDefeatSource } from '../IDamageOrDefeatSource';
@@ -74,12 +76,12 @@ export class DefeatCardSystem<TContext extends AbilityContext = AbilityContext, 
             //     card.unattach(event);
             // }
 
-        // if (card.isToken()) {
-        //     // move the token out of the play area so that effect cleanup happens, then remove it from all card lists
-        //     card.moveTo(ZoneName.OutsideTheGame);
-        // } else if (card.isDeployableLeader() && card.deployed) {
-        //     card.undeploy();
-        // }
+            // if (card.isToken()) {
+            //     // move the token out of the play area so that effect cleanup happens, then remove it from all card lists
+            //     card.moveTo(ZoneName.OutsideTheGame);
+            // } else if (card.isDeployableLeader() && card.deployed) {
+            //     card.undeploy();
+            // }
         } else if (card.isCharacter() && card.isInPlay()) {
             for (const shiftedCharacter of card.shiftedCharacterCards) {
                 shiftedCharacter.moveTo(ZoneName.Discard);
@@ -94,6 +96,21 @@ export class DefeatCardSystem<TContext extends AbilityContext = AbilityContext, 
         } else {
             card.moveTo(ZoneName.Discard);
         }
+    }
+
+    public override getTargetMessage(targets: PlayerOrCard | PlayerOrCard[], context: TContext): MsgArg[] {
+        return super.getTargetMessage(targets, context).map((target) => {
+            if (target instanceof Card && target.canBeExerted() && target.zoneName === ZoneName.Inkwell) {
+                return {
+                    format: '{0} {1}',
+                    args: [
+                        target.exerted ? 'an exerted' : 'a ready',
+                        target,
+                    ]
+                };
+            }
+            return target;
+        });
     }
 
     public override canAffectInternal(card: Card, context: TContext, additionalProperties: Partial<TProperties> = {}, mustChangeGameState = GameStateChangeRequired.None): boolean {

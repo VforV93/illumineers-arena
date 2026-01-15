@@ -583,6 +583,19 @@
     ]
   },
   {
+    "id": "165_WHI",
+    "variants": [
+      {
+        "id": "165_WHI",
+        "rarity": "rare"
+      },
+      {
+        "id": "237_WHI",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
     "id": "173_WHI",
     "variants": [
       {

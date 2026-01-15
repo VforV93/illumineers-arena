@@ -51,7 +51,7 @@ describe('Benja Guardian of the Dragon Gem', function() {
 
                     // Should be prompted to choose an item, decline
                     expect(context.player1).toBeAbleToSelectExactly([context.emeraldChromicon]);
-                    context.player1.clickPrompt('Choose nothing');
+                    context.player1.clickPrompt('Pass');
 
                     // Verify item was not banished
                     expect(context.emeraldChromicon).toBeInZone('item');

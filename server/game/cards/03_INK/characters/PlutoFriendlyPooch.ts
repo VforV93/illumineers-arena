@@ -13,7 +13,7 @@ export default class PlutoFriendlyPooch extends CharacterCard {
 
     public override setupCardAbilities() {
         this.addActionAbility({
-            title: '[GOOD DOG] <EXERT> — You pay 1 less for the next 2 character you play this turn.',
+            title: '[GOOD DOG] <EXERT> — You pay 1 <INK_COST> less for the next character you play this turn.',
             cost: AbilityHelper.costs.exhaustSelf(),
             immediateEffect: AbilityHelper.immediateEffects.forThisPhasePlayerEffect({
                 ongoingEffectDescription: 'discount the next character played by',

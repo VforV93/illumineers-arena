@@ -1,6 +1,6 @@
 describe('Aurora Holding Court', function() {
     integration(function(contextRef) {
-        describe('Aurora Holding Court\'s ability [ROYAL WELCOME] Whenever this character quests, you pay 1 less for the next Princess or Queen character you play this turn.', function() {
+        describe('Aurora Holding Court\'s ability [ROYAL WELCOME] Whenever this character quests, you pay 1 <INK_COST> less for the next Princess or Queen character you play this turn.', function() {
             describe('when Aurora quests', function() {
                 beforeEach(function () {
                     return contextRef.setupTestAsync({
@@ -166,7 +166,7 @@ describe('Aurora Holding Court', function() {
 
                     // Activate Pluto's ability
                     context.player1.clickCard(context.plutoFriendlyPooch);
-                    context.player1.clickPrompt('[GOOD DOG] <EXERT> — You pay 1 less for the next 2 character you play this turn.');
+                    context.player1.clickPrompt('[GOOD DOG] <EXERT> — You pay 1 <INK_COST> less for the next character you play this turn.');
 
                     // Play Cinderella, should cost 4 (7 - 1 from Aurora - 1 from Huey - 1 from Pluto)
                     context.player1.clickCard(context.cinderellaStouthearted);

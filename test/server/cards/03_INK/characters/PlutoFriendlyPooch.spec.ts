@@ -1,6 +1,6 @@
 describe('Pluto Friendly Pooch', function() {
     integration(function(contextRef) {
-        describe('Pluto Friendly Pooch\'s ability [GOOD DOG] <EXERT> — You pay 1 less for the next 2 character you play this turn.', function() {
+        describe('Pluto Friendly Pooch\'s ability [GOOD DOG] <EXERT> — You pay 1 <INK_COST> less for the next character you play this turn.', function() {
             describe('when Pluto\'s ability exists', function() {
                 beforeEach(function () {
                     return contextRef.setupTestAsync({
@@ -18,10 +18,10 @@ describe('Pluto Friendly Pooch', function() {
                     // Activate Pluto's ability
                     context.player1.clickCard(context.plutoFriendlyPooch);
                     expect(context.player1).toHaveEnabledPromptButtons([
-                        '[GOOD DOG] <EXERT> — You pay 1 less for the next 2 character you play this turn.',
+                        '[GOOD DOG] <EXERT> — You pay 1 <INK_COST> less for the next character you play this turn.',
                         'Cancel'
                     ]);
-                    context.player1.clickPrompt('[GOOD DOG] <EXERT> — You pay 1 less for the next 2 character you play this turn.');
+                    context.player1.clickPrompt('[GOOD DOG] <EXERT> — You pay 1 <INK_COST> less for the next character you play this turn.');
 
                     expect(context.plutoFriendlyPooch.exerted).toBe(true);
                 });
@@ -43,7 +43,7 @@ describe('Pluto Friendly Pooch', function() {
 
                     // Activate Pluto's ability
                     context.player1.clickCard(context.plutoFriendlyPooch);
-                    context.player1.clickPrompt('[GOOD DOG] <EXERT> — You pay 1 less for the next 2 character you play this turn.');
+                    context.player1.clickPrompt('[GOOD DOG] <EXERT> — You pay 1 <INK_COST> less for the next character you play this turn.');
 
                     // Play Basil, should cost 0 instead of 1 (reduced to 0)
                     context.player1.clickCard(context.basilPracticedDetective);
@@ -97,7 +97,7 @@ describe('Pluto Friendly Pooch', function() {
 
                     // Activate Pluto's ability
                     context.player1.clickCard(context.plutoFriendlyPooch);
-                    context.player1.clickPrompt('[GOOD DOG] <EXERT> — You pay 1 less for the next 2 character you play this turn.');
+                    context.player1.clickPrompt('[GOOD DOG] <EXERT> — You pay 1 <INK_COST> less for the next character you play this turn.');
 
                     // Quest with Aurora
                     context.player1.clickCard(context.auroraHoldingCourt);

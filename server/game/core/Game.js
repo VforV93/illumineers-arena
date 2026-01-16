@@ -194,7 +194,7 @@ class Game extends EventEmitter {
         this.state = {
             initialFirstPlayer: null,  // TODO: rename this to decide first player
             actionPhaseActivePlayer: null,
-            roundNumber: 1,
+            roundNumber: 0,
             allCards: [],
             actionNumber: -1,
             winnerNames: []

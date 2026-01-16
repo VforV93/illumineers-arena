@@ -14,3 +14,4 @@ test/gameSetups/*.json
 *.zip
 zscaler.pem
 production.secrets
+.cursor/

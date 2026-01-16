@@ -683,6 +683,15 @@ export class Player extends GameObject<IPlayerState> {
     }
 
     /**
+     * @param {AbilityContext} context
+     * @param {number} amount
+     */
+    public getRandomInks(context: AbilityContext, amount: number) {
+        this.inkwellZone.rearrangeInkExertState(context);
+        return this.inkwellZone.getCards().splice(0, amount);
+    }
+
+    /**
      * Sets the passed cards as selected
      * @param {Card[]} cards
      */

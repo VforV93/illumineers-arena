@@ -76,6 +76,8 @@ import { ShiftStepsSystem } from './ShiftStepsSystem';
 import type { IPlayerPhaseLastingEffectProperties } from './PlayerPhaseLastingEffectSystem';
 import { PlayerPhaseLastingEffectSystem } from './PlayerPhaseLastingEffectSystem';
 import type { ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
+import type { IRandomSelectionSystemProperties } from './RandomSelectionSystem';
+import { RandomSelectionSystem } from './RandomSelectionSystem';
 
 
 type PropsFactory<Props, TContext extends AbilityContext = AbilityContext> = Props | ((context: TContext) => Props);
@@ -356,6 +358,10 @@ export function conditional<TContext extends AbilityContext = AbilityContext>(pr
 
 export function optional<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IOptionalSystemProperties<TContext>, TContext>) {
     return new OptionalSystem<TContext>(propertyFactory);
+}
+
+export function randomSelection<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IRandomSelectionSystemProperties<TContext>, TContext>) {
+    return new RandomSelectionSystem<TContext>(propertyFactory);
 }
 
 export function moveCard<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IMoveCardProperties, TContext>) {

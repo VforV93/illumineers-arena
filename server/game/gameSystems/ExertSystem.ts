@@ -1,11 +1,15 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import type { ICardWithExertProperty } from '../core/card/baseClasses/PlayableCard';
 import type { Card } from '../core/card/Card';
-import { AbilityRestriction, EventName, GameStateChangeRequired } from '../core/Constants';
+import { AbilityRestriction, EventName, GameStateChangeRequired, RelativePlayer } from '../core/Constants';
 import type { IExertSource } from '../IDamageOrDefeatSource';
 import { ExertSourceType } from '../IDamageOrDefeatSource';
 import type { IExertOrReadyProperties } from './ExertOrReadySystem';
 import { ExertOrReadySystem } from './ExertOrReadySystem';
+import * as EnumHelpers from '../core/utils/EnumHelpers';
+import * as Helpers from '../core/utils/Helpers';
+import * as ChatHelpers from '../core/chat/ChatHelpers';
+import type { MsgArg } from '../core/chat/GameChat';
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface IExertSystemProperties extends IExertOrReadyProperties {}
@@ -49,5 +53,18 @@ export class ExertSystem<TContext extends AbilityContext = AbilityContext> exten
         };
 
         event.exertSource = exertSource;
+    }
+
+    public override getEffectMessage(context: TContext, additionalProperties: Partial<IExertSystemProperties> = {}): [string, MsgArg[]] {
+        const properties = this.generatePropertiesFromContext(context, additionalProperties);
+        const targets = Helpers.asArray(properties.target);
+        let target: MsgArg | MsgArg[] = this.getTargetMessage(targets, context);
+
+        // If any of the targets are in a hidden zone, just show the count instead of listing all cards
+        if (targets.some((target) => EnumHelpers.isHiddenFromOpponent(target.zoneName, RelativePlayer.Self))) {
+            target = ChatHelpers.pluralize(targets.length, 'a card', 'cards');
+        }
+
+        return [`${ChatHelpers.verb(properties, 'exert', 'exerting')} {0}`, [target]];
     }
 }

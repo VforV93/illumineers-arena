@@ -10,6 +10,7 @@ import type { MatchType } from '../../gamenode/Lobby';
 interface IDiscordFormat {
     content: string;
     embeds: any[];
+    thread_name?: string;
 }
 
 type EitherPostResponseOrBoolean = string | boolean;
@@ -196,13 +197,13 @@ export class DiscordDispatcher implements IDiscordDispatcher {
             embeds: [
                 {
                     title: 'Bug Report',
-                    thread_name: threadName,
                     color: 0xFF0000, // Red color
                     description: embedDescription,
                     fields,
                     timestamp: new Date().toISOString(),
                 },
-            ]
+            ],
+            thread_name: threadName
         };
 
         // Add the message payload

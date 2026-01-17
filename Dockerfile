@@ -30,7 +30,7 @@ ENV ENVIRONMENT="production"
 ENV GAME_NODE_HOST="0.0.0.0"
 ENV GAME_NODE_NAME="production-node"
 ENV GAME_NODE_SOCKET_IO_PORT="9500"
-# MONGODB_URI and EMAIL_WHITELIST are set as secrets in DigitalOcean
+# MONGODB_URI is provided as a secret in DigitalOcean.
 
 # Expose ports
 EXPOSE 9500

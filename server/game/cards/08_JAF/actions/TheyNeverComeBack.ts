@@ -22,14 +22,11 @@ export default class TheyNeverComeBack extends ActionCard {
                         numCards: 2,
                         cardTypeFilter: CardType.Character,
                         zoneFilter: ZoneName.Character,
-                        immediateEffect: AbilityHelper.immediateEffects.sequential([
-                            AbilityHelper.immediateEffects.exert(),
-                            AbilityHelper.immediateEffects.cardLastingEffectUntilEndOfTargetNextTurn(() => ({
-                                effect: AbilityHelper.ongoingEffects.cardCannot({
-                                    cannot: AbilityRestriction.DoesNotReadyDuringRegroup
-                                })
-                            }))
-                        ])
+                        immediateEffect: AbilityHelper.immediateEffects.cardLastingEffectUntilEndOfTargetNextTurn(() => ({
+                            effect: AbilityHelper.ongoingEffects.cardCannot({
+                                cannot: AbilityRestriction.DoesNotReadyDuringRegroup
+                            })
+                        }))
                     })
                 })
             })

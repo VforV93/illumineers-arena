@@ -122,7 +122,7 @@ export class Lobby {
         return this.gameFormat;
     }
 
-    public getLobbyState(user?: LobbyUserWrapper): any {
+    public getLobbyState(user: LobbyUserWrapper): any {
         return {
             id: this._id,
             lobbyName: this._lobbyName,
@@ -992,7 +992,7 @@ export class Lobby {
     public sendLobbyState(forceSend = false): void {
         for (const user of this.users) {
             if (user.socket && (user.socket.socket.connected || forceSend)) {
-                user.socket.send('lobbystate', this.getLobbyState());
+                user.socket.send('lobbystate', this.getLobbyState(user));
             }
         }
     }

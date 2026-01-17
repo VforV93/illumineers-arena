@@ -123,3 +123,8 @@ export interface IVariantCardPreferencesEntity {
     updatedAt?: string;
 }
 
+export interface IEmailWhitelistEntry {
+    _id?: string; // MongoDB ObjectId
+    email: string;
+    createdAt?: string;
+}

@@ -18,6 +18,7 @@ USE_LOCAL_MONGODB=true
 MONGODB_URI=mongodb://illumineers-user:illumineers-password@localhost:27017/illumineers-global
 ENVIRONMENT=development
 
+# Email access control (optional; used to seed the MongoDB collection when empty)
 EMAIL_WHITELIST="order66@dev.local, thisistheway@dev.local"
 
 GAME_NODE_HOST="localhost"
@@ -44,11 +45,23 @@ node build/test/server/database/TestLocalMongoDBConnection.js
 - `userProfiles` - User account information
 - `decks` - User deck data
 - `variantCardPreferences` - User holographic card preferences
+- `emailWhitelist` - Allowed login email addresses (one document per email)
 
 ### Indexes:
 - User profiles: `id` (unique), `username` (unique)
 - Decks: `id` (unique), `userId`
 - Variant preferences: `userId` (unique)
+- Email whitelist: `email` (unique)
+
+### Email Whitelist Storage
+- The authentication whitelist now lives in the `emailWhitelist` collection.
+- If the collection is empty on startup and `EMAIL_WHITELIST` is set, the values are seeded into MongoDB automatically.
+- To add or remove entries manually (for example from a Mongo shell):
+  ```javascript
+  db.emailWhitelist.insertOne({ email: 'player@example.com', createdAt: new Date().toISOString() });
+  db.emailWhitelist.deleteOne({ email: 'olduser@example.com' });
+  ```
+- When the collection is empty, whitelist enforcement is disabled (all emails allowed).
 
 ## Production Considerations
 

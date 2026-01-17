@@ -20,6 +20,7 @@ db.createUser({
 db.createCollection('userProfiles');
 db.createCollection('decks');
 db.createCollection('variantCardPreferences');
+db.createCollection('emailWhitelist');
 
 // Create indexes for better performance
 db.userProfiles.createIndex({ id: 1 }, { unique: true });
@@ -29,5 +30,28 @@ db.decks.createIndex({ id: 1 }, { unique: true });
 db.decks.createIndex({ userId: 1 });
 
 db.variantCardPreferences.createIndex({ userId: 1 }, { unique: true });
+
+// Email whitelist index and seed dev emails
+db.emailWhitelist.createIndex({ email: 1 }, { unique: true });
+db.emailWhitelist.updateOne(
+    { email: 'order66@dev.local' },
+    {
+        $setOnInsert: {
+            email: 'order66@dev.local',
+            createdAt: new Date().toISOString(),
+        },
+    },
+    { upsert: true }
+);
+db.emailWhitelist.updateOne(
+    { email: 'thisistheway@dev.local' },
+    {
+        $setOnInsert: {
+            email: 'thisistheway@dev.local',
+            createdAt: new Date().toISOString(),
+        },
+    },
+    { upsert: true }
+);
 
 print('MongoDB initialization completed successfully!');

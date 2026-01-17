@@ -11,6 +11,17 @@ interface IDiscordFormat {
     content: string;
     embeds: any[];
     thread_name?: string;
+    thread_id?: string;
+}
+
+interface IDiscordWebhookResponse {
+    id: string;
+    channel_id: string;
+    guild_id?: string;
+    thread?: {
+        id: string;
+        name: string;
+    };
 }
 
 type EitherPostResponseOrBoolean = string | boolean;
@@ -74,6 +85,8 @@ export class DiscordDispatcher implements IDiscordDispatcher {
     private readonly _serverErrorWebhookUrl: string;
     private _serverErrorCount = 0;
     private _undoErrorCount = 0;
+    // Cache to store thread IDs by lobby ID for bug reports
+    private readonly _bugReportThreadCache = new Map<string, string>();
 
     public constructor() {
         this._bugReportWebhookUrl = process.env.DISCORD_BUG_REPORT_WEBHOOK_URL || '';
@@ -189,7 +202,8 @@ export class DiscordDispatcher implements IDiscordDispatcher {
         // Create FormData for sending file attachment
         const formData = new FormData();
 
-        // Create thread name from bug report data
+        // Check if we have an existing thread for this lobby
+        const existingThreadId = this._bugReportThreadCache.get(bugReport.lobbyId);
         const threadName = `Bug Report - ${bugReport.reporter.username} - ${bugReport.lobbyId}`;
 
         const data: IDiscordFormat = {
@@ -203,8 +217,23 @@ export class DiscordDispatcher implements IDiscordDispatcher {
                     timestamp: new Date().toISOString(),
                 },
             ],
-            thread_name: threadName
         };
+
+        // If we have an existing thread, use thread_id in URL query parameter
+        // Otherwise, use thread_name in payload to create a new thread
+        let webhookUrl = this._bugReportWebhookUrl;
+        if (existingThreadId) {
+            // Add thread_id as query parameter for existing thread
+            const url = new URL(webhookUrl);
+            url.searchParams.set('thread_id', existingThreadId);
+            webhookUrl = url.toString();
+        } else {
+            // Add thread_name to payload and wait=true to get response with thread_id
+            data.thread_name = threadName;
+            const url = new URL(webhookUrl);
+            url.searchParams.set('wait', 'true');
+            webhookUrl = url.toString();
+        }
 
         // Add the message payload
         formData.append('payload_json', JSON.stringify(data));
@@ -216,16 +245,51 @@ export class DiscordDispatcher implements IDiscordDispatcher {
         // Send to Discord webhook with file attachment using our custom function
         try {
             // Create Discord message content
-            await httpPostFormData(this._bugReportWebhookUrl, formData);
+            const responseBody = await httpPostFormData(webhookUrl, formData);
+
+            // If we created a new thread, parse the response to extract thread_id
+            if (!existingThreadId && responseBody) {
+                try {
+                    const responseData: IDiscordWebhookResponse = JSON.parse(responseBody);
+                    // Discord returns thread info in the response when creating a new thread
+                    const threadId = responseData.thread?.id || responseData.id;
+                    if (threadId) {
+                        this._bugReportThreadCache.set(bugReport.lobbyId, threadId);
+                        logger.info(`Stored thread ID for lobby ${bugReport.lobbyId}`, {
+                            lobbyId: bugReport.lobbyId,
+                            threadId: threadId
+                        });
+                    }
+                } catch (parseError) {
+                    // If parsing fails, log but don't fail the request
+                    logger.warn('Failed to parse Discord webhook response to extract thread_id', {
+                        error: parseError.message,
+                        responseBody: responseBody.substring(0, 200) // Log first 200 chars
+                    });
+                }
+            }
 
             logger.info(`Bug report successfully sent to Discord from user ${bugReport.reporter.username}`, {
-                lobbyId: bugReport.lobbyId
+                lobbyId: bugReport.lobbyId,
+                threadId: existingThreadId || 'new thread created'
             });
 
             return true;
         } catch (error) {
+            // If posting to existing thread fails (e.g., thread was deleted), clear cache and retry with new thread
+            const errorMessage = error?.message || '';
+            if (existingThreadId && (errorMessage.includes('404') || errorMessage.includes('10003'))) {
+                logger.warn('Thread not found, clearing cache and will create new thread on next report', {
+                    lobbyId: bugReport.lobbyId,
+                    threadId: existingThreadId
+                });
+                this._bugReportThreadCache.delete(bugReport.lobbyId);
+                // Retry with new thread creation
+                return this.formatAndSendBugReportAsync(bugReport);
+            }
+
             logger.error('Failed to send bug report to Discord', {
-                error: { message: error.message, stack: error.stack },
+                error: { message: errorMessage, stack: error?.stack },
                 lobbyId: bugReport.lobbyId
             });
             throw error;

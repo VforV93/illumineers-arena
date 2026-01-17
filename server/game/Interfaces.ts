@@ -310,6 +310,7 @@ export interface IPlayerSerializedState {
     discard?: ISafeSerializedArrayType<string>;
     deck?: ISafeSerializedType<number> | ISafeSerializedArrayType<string>;
     isFirstPlayer?: ISafeSerializedType<boolean>;
+    lore?: number;
 }
 
 export interface ISerializedGameState {

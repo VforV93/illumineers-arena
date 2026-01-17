@@ -19,8 +19,11 @@ export abstract class TriggerWindowBase extends BaseStep {
     /** Already resolved effects / abilities */
     protected resolved: { ability: TriggeredAbility; event: GameEvent }[] = [];
 
-    /** Chosen order of players to resolve in (SWU 7.6.10), null if not yet chosen */
+    /** Chosen order of players to resolve in (active player first), null if not yet chosen */
     private resolvePlayerOrder?: Player[] = null;
+
+    /** Index of the player currently resolving within resolvePlayerOrder */
+    private resolvingPlayerIndex = 0;
 
     /** The events that were triggered as part of this window */
     protected triggeringEvents: GameEvent[] = [];
@@ -28,7 +31,11 @@ export abstract class TriggerWindowBase extends BaseStep {
     protected choosePlayerResolutionOrderComplete = false;
 
     public get currentlyResolvingPlayer(): Player | null {
-        return this.resolvePlayerOrder?.[0] ?? null;
+        if (!this.resolvePlayerOrder || this.resolvePlayerOrder.length === 0) {
+            return null;
+        }
+
+        return this.resolvePlayerOrder[this.resolvingPlayerIndex] ?? null;
     }
 
     public get triggeredAbilities(): TriggeredAbilityContext[] {
@@ -89,15 +96,7 @@ export abstract class TriggerWindowBase extends BaseStep {
             }
 
             if (!this.choosePlayerResolutionOrderComplete) {
-                // if more than one player has triggered abilities, need to prompt for resolve order (SWU 7.6.10)
-                if (this.unresolved.size > 1) {
-                    this.promptForResolvePlayerOrder();
-                    return false;
-                }
-
-                // if only one player, that player is automatically the resolving player
-                this.resolvePlayerOrder = [this.unresolved.keys().next().value];
-                this.choosePlayerResolutionOrderComplete = true;
+                this.initializeResolvePlayerOrder();
             }
         }
 
@@ -120,7 +119,80 @@ export abstract class TriggerWindowBase extends BaseStep {
             } else {
                 this.unresolved.get(context.player).push(context);
             }
+
+            if (this.resolvePlayerOrder && !this.resolvePlayerOrder.includes(context.player)) {
+                this.resolvePlayerOrder.push(context.player);
+            }
+
+            // this.logBagState('addTriggeredAbilityToWindow');
         }
+    }
+
+    private initializeResolvePlayerOrder() {
+        const activePlayer = this.game.getActivePlayer();
+        const resolveOrder: Player[] = [];
+
+        if (activePlayer) {
+            resolveOrder.push(activePlayer);
+            if (activePlayer.opponent) {
+                resolveOrder.push(activePlayer.opponent);
+            }
+        }
+
+        for (const player of this.unresolved.keys()) {
+            if (!resolveOrder.includes(player)) {
+                resolveOrder.push(player);
+            }
+        }
+
+        if (resolveOrder.length === 0) {
+            return;
+        }
+
+        this.resolvePlayerOrder = resolveOrder;
+        this.resolvingPlayerIndex = 0;
+        this.choosePlayerResolutionOrderComplete = true;
+
+        for (const player of resolveOrder) {
+            if (!this.unresolved.has(player)) {
+                this.unresolved.set(player, []);
+            }
+        }
+    }
+
+    private advanceToNextResolvingPlayer() {
+        Contract.assertNotNullLike(this.resolvePlayerOrder);
+
+        if (this.resolvePlayerOrder.length === 0) {
+            return false;
+        }
+
+        const startingIndex = this.resolvingPlayerIndex;
+        const totalPlayers = this.resolvePlayerOrder.length;
+
+        for (let offset = 1; offset <= totalPlayers; offset++) {
+            const candidateIndex = (startingIndex + offset) % totalPlayers;
+            const candidatePlayer = this.resolvePlayerOrder[candidateIndex];
+
+            if (!this.unresolved.has(candidatePlayer)) {
+                this.unresolved.set(candidatePlayer, []);
+            }
+
+            const candidateAbilities = this.unresolved.get(candidatePlayer);
+
+            if (candidateAbilities.length === 0) {
+                continue;
+            }
+
+            if (this.canAnyAbilitiesResolve(candidateAbilities)) {
+                this.resolvingPlayerIndex = candidateIndex;
+                return true;
+            }
+
+            this.unresolved.set(candidatePlayer, []);
+        }
+
+        return false;
     }
 
     protected assertWindowResolutionNotStarted(triggerTypeName: string, source: Card) {
@@ -132,7 +204,9 @@ export abstract class TriggerWindowBase extends BaseStep {
 
         this.choosePlayerResolutionOrderComplete = true;
 
-        let abilitiesToResolve = this.unresolved.get(this.currentlyResolvingPlayer);
+        let abilitiesToResolve = this.unresolved.get(this.currentlyResolvingPlayer) ?? [];
+
+        // this.logBagState(`promptUnresolvedAbilities:start:${this.getPlayerDebugLabel(this.currentlyResolvingPlayer)}`);
 
         // if none of the player's remaining abilities can resolve, skip to the next player
         if (!this.canAnyAbilitiesResolve(abilitiesToResolve)) {
@@ -140,14 +214,17 @@ export abstract class TriggerWindowBase extends BaseStep {
             abilitiesToResolve = [];
         }
 
-        if (abilitiesToResolve.length === 0) {
-            // if the last resolving player is out of abilities to resolve, we're done
-            if (this.resolvePlayerOrder.length === 1) {
+        while (abilitiesToResolve.length === 0) {
+            if (!this.advanceToNextResolvingPlayer()) {
                 return true;
             }
 
-            this.resolvePlayerOrder.shift();
-            abilitiesToResolve = this.unresolved.get(this.currentlyResolvingPlayer);
+            abilitiesToResolve = this.unresolved.get(this.currentlyResolvingPlayer) ?? [];
+
+            if (!this.canAnyAbilitiesResolve(abilitiesToResolve)) {
+                this.unresolved.set(this.currentlyResolvingPlayer, []);
+                abilitiesToResolve = [];
+            }
         }
 
         // Check to if we're dealing with a multi-selection of the 'same' ability
@@ -173,6 +250,43 @@ export abstract class TriggerWindowBase extends BaseStep {
 
         this.resolveAbility(abilityContextToResolve);
         return false;
+    }
+
+    private getPlayerDebugLabel(player: Player | null | undefined) {
+        if (!player) {
+            return 'unknown-player';
+        }
+
+        const fallbackFields = player as unknown as { username?: string; name?: string; id?: string; state?: { id?: string } };
+
+        return player.user?.username ??
+          fallbackFields.username ??
+          fallbackFields.name ??
+          fallbackFields.state?.id ??
+          fallbackFields.id ??
+          'unknown-player';
+    }
+
+    /** Debug helper: prints the current bag of unresolved abilities */
+    private logBagState(origin: string) {
+        const snapshot = [...this.unresolved].map(([player, contexts]) => {
+            const playerLabel = this.getPlayerDebugLabel(player);
+
+            const abilities =
+                contexts.length > 0
+                    ? contexts.map((ctx) => {
+                        const sourceTitle = ctx.source?.title ?? ctx.source?.internalName ?? 'unknown-source';
+                        const abilityTitle = ctx.ability?.title ?? 'unknown-ability';
+                        return `${abilityTitle} @ ${sourceTitle}`;
+                    }).join('; ')
+                    : 'none';
+
+            return `${playerLabel}: [${abilities}]`;
+        });
+
+        const message = snapshot.length > 0 ? snapshot.join(' | ') : 'none';
+        // Debug log requested by user; leave as console.log for visibility
+        console.log(`[TriggerWindow][${origin}] pending abilities -> ${message}`);
     }
 
     /** Get the set of yet-unresolved abilities for the player whose turn it is to do resolution */
@@ -286,26 +400,6 @@ export abstract class TriggerWindowBase extends BaseStep {
         return Array.from(triggeringCards);
     }
 
-    private promptForResolvePlayerOrder() {
-        const activePlayer = this.game.getActivePlayer();
-        this.game.promptWithHandlerMenu(activePlayer, {
-            activePromptTitle: 'Both players have triggered abilities in response. Choose a player to resolve all of their abilities first:',
-            waitingPromptTitle: 'Waiting for opponent to choose a player to resolve their triggers first',
-            choices: ['You', 'Opponent'],
-            promptType: PromptType.Bag,
-            handlers: [
-                () => {
-                    this.resolvePlayerOrder = [activePlayer, activePlayer.opponent];
-                    this.promptUnresolvedAbilities();
-                },
-                () => {
-                    this.resolvePlayerOrder = [activePlayer.opponent, activePlayer];
-                    this.promptUnresolvedAbilities();
-                }
-            ]
-        });
-    }
-
     protected cleanUpTriggers() {
         // remove any triggered abilities from cancelled events
         // this is necessary because we trigger abilities before any events in the window are executed, so if any were cancelled at execution time we need to clean up
@@ -329,7 +423,7 @@ export abstract class TriggerWindowBase extends BaseStep {
         }
 
         const anyWithLegalTargets = this.canAnyAbilitiesResolve(
-            [...this.unresolved].map(([player, triggeredAbilityList]) => triggeredAbilityList).flat()
+            [...this.unresolved].map(([, triggeredAbilityList]) => triggeredAbilityList).flat()
         );
 
         if (!anyWithLegalTargets) {

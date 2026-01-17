@@ -163,7 +163,7 @@ export class GameServer {
                             const userData = typeof queryUser === 'string' ? JSON.parse(queryUser) : queryUser as any;
                             if (userData?.authenticated) {
                                 // Create authenticated user instance using provided data + token verification
-                                user = this.userFactory.verifyTokenAndCreateAuthenticatedUser(token, userData);
+                                user = await this.userFactory.verifyTokenAndCreateAuthenticatedUser(token, userData);
                             } else {
                                 user = await this.userFactory.createUserFromTokenAsync(token);
                             }

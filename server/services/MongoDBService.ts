@@ -4,6 +4,7 @@ import * as Contract from '../game/core/utils/Contract';
 import type {
     IDeckDataEntity,
     IDeckStatsEntity,
+    IEmailWhitelistEntry,
     IUserProfileDataEntity,
     UserPreferences,
     IVariantCardPreferencesEntity
@@ -12,6 +13,7 @@ import { z } from 'zod';
 import {
     iDeckDataEntitySchema,
     iDeckStatsEntitySchema,
+    iEmailWhitelistEntrySchema,
     iUserProfileDataEntitySchema,
     iVariantCardPreferencesEntitySchema
 } from './MongoDBInterfaceSchemas';
@@ -131,6 +133,10 @@ class MongoDBService {
             // Variant preferences collection indexes
             const variantCardPreferences = this.db.collection('variantCardPreferences');
             await variantCardPreferences.createIndex({ userId: 1 }, { unique: true });
+
+            // Email whitelist collection indexes
+            const emailWhitelist = this.db.collection('emailWhitelist');
+            await emailWhitelist.createIndex({ email: 1 }, { unique: true });
 
             logger.info('MongoDB indexes created successfully');
         } catch (error) {
@@ -360,6 +366,34 @@ class MongoDBService {
         }, 'Error checking email availability');
     }
 
+    // Email Whitelist Methods
+    public getEmailWhitelistAsync(): Promise<IEmailWhitelistEntry[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('emailWhitelist');
+            const results = await collection.find({}).toArray();
+
+            if (!results || results.length === 0) {
+                return [];
+            }
+
+            const validEntries: IEmailWhitelistEntry[] = [];
+
+            for (const entry of results) {
+                const validatedEntry = await this.validateAndHandleAsync<IEmailWhitelistEntry>(
+                    iEmailWhitelistEntrySchema,
+                    entry,
+                    `Get email whitelist entry ${entry.email}`,
+                    () => collection.deleteOne({ email: entry.email })
+                );
+
+                if (validatedEntry) {
+                    validEntries.push(validatedEntry);
+                }
+            }
+
+            return validEntries;
+        }, 'Error getting email whitelist');
+    }
 
     // User Deck Methods
     public saveDeckAsync(deckData: IDeckDataEntity) {
@@ -627,7 +661,7 @@ class MongoDBService {
         }
 
         return this.executeDbOperationAsync(async () => {
-            const collections = ['userProfiles', 'decks', 'variantCardPreferences'];
+            const collections = ['userProfiles', 'decks', 'variantCardPreferences', 'emailWhitelist'];
 
             for (const collectionName of collections) {
                 const collection = this.db.collection(collectionName);

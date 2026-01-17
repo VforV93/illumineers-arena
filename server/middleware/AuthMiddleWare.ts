@@ -34,7 +34,7 @@ export const authMiddleware = (routeName = null) => {
                 logger.info(`Auth ${routeName}: token found in cookies. Authenticating user.`);
             }
             if (req.body.user?.authenticated) {
-                req.user = userFactory.verifyTokenAndCreateAuthenticatedUser(token, req.body.user);
+                req.user = await userFactory.verifyTokenAndCreateAuthenticatedUser(token, req.body.user);
             } else {
                 req.user = await userFactory.createUserFromTokenAsync(token);
             }

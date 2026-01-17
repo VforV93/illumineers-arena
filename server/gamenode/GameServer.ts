@@ -30,6 +30,7 @@ import { usernameContainsProfanity } from '../utils/profanityFilter/ProfanityFil
 import { DeckService } from '../utils/deck/DeckService';
 import { VariantService } from '../utils/variantCardPreferences/VariantService';
 import { Rarity } from '../game/core/Constants';
+import { DiscordDispatcher } from '../game/core/DiscordDispatcher';
 
 /**
  * Represents additional Socket types we can leverage these later.
@@ -97,10 +98,11 @@ export class GameServer {
     private readonly cardDataGetter: CardDataGetter;
     private readonly deckValidator: DeckValidator;
     private readonly testGameBuilder?: any;
+    private readonly queue: QueueHandler = new QueueHandler();
     private readonly userFactory: UserFactory = new UserFactory();
     public readonly deckService: DeckService = new DeckService();
     public readonly variantService: VariantService = new VariantService();
-    private readonly queue: QueueHandler = new QueueHandler();
+    private readonly discordDispatcher = new DiscordDispatcher();
 
     private constructor(
         cardDataGetter: CardDataGetter,
@@ -889,6 +891,7 @@ export class GameServer {
             this.cardDataGetter,
             this.deckValidator,
             this,
+            this.discordDispatcher,
             this.testGameBuilder
         );
         this.lobbies.set(lobby.id, lobby);
@@ -905,6 +908,7 @@ export class GameServer {
             this.cardDataGetter,
             this.deckValidator,
             this,
+            this.discordDispatcher,
             this.testGameBuilder
         );
         this.lobbies.set(lobby.id, lobby);
@@ -1142,7 +1146,8 @@ export class GameServer {
             format,
             this.cardDataGetter,
             this.deckValidator,
-            this
+            this,
+            this.discordDispatcher
         );
 
         this.lobbies.set(lobby.id, lobby);

@@ -20,6 +20,8 @@ import Game from '../game/core/Game';
 import { GameChat } from '../game/core/chat/GameChat';
 import { AlertType, GameEndReason, GameErrorSeverity } from '../game/core/Constants';
 import type { Player } from '../game/core/Player';
+import { formatBugReport } from '../utils/bugreport/BugReportFormatter';
+import type { DiscordDispatcher } from '../game/core/DiscordDispatcher';
 
 interface LobbySpectatorWrapper {
     id: string;
@@ -52,6 +54,8 @@ export interface RematchRequest {
 }
 
 export class Lobby {
+    private static readonly MaxGameMessageErrors = 100;
+
     private readonly _id: string;
     private readonly _lobbyName: string;
     public readonly isPrivate: boolean;
@@ -63,6 +67,7 @@ export class Lobby {
     private readonly server: GameServer;
     private readonly lobbyCreateTime: Date = new Date();
     private readonly previousAuthenticatedStatusByUser = new Map<string, boolean>();
+    private readonly discordDispatcher: DiscordDispatcher;
 
     private game?: Game;
     public users: LobbyUserWrapper[] = [];
@@ -84,6 +89,7 @@ export class Lobby {
         cardDataGetter: CardDataGetter,
         deckValidator: DeckValidator,
         gameServer: GameServer,
+        discordDispatcher: DiscordDispatcher,
         testGameBuilder?: any
     ) {
         Contract.assertTrue(
@@ -101,6 +107,7 @@ export class Lobby {
         this.deckValidator = deckValidator;
         this.gameFormat = lobbyGameFormat;
         this.server = gameServer;
+        this.discordDispatcher = discordDispatcher;
     }
 
     public get id(): string {
@@ -614,6 +621,16 @@ export class Lobby {
                     { error: { message: error.message, stack: error.stack }, lobbyId: this.id }
                 );
                 this.matchmakingFailed(error);
+
+                this.discordDispatcher?.formatAndSendGameStartErrorAsync(
+                    'Game failed to start, lobby closed',
+                    error,
+                    this.id,
+                    this.gameFormat,
+                    this.gameType
+                ).catch((e) => {
+                    logger.error('Lobby: error sending game start error to discord', { error: { message: e.message, stack: e.stack }, lobbyId: this.id });
+                });
             }
         }
     }
@@ -761,77 +778,77 @@ export class Lobby {
 
     // TODO: Review this to make sure we're getting the info we need for debugging
     public handleError(game: Game, error: Error, severity = GameErrorSeverity.Normal) {
-        logger.error('Game: handleError', { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
+        logger.error('Lobby: handleError', { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
 
         let maxErrorCountExceeded = false;
 
         this.gameMessageErrorCount++;
-        if (this.gameMessageErrorCount > 100) {
-            logger.error('Game: too many errors for request, halting', { lobbyId: this.id });
+        if (this.gameMessageErrorCount > Lobby.MaxGameMessageErrors) {
+            logger.error('Lobby: too many errors for request, halting', { lobbyId: this.id });
             severity = GameErrorSeverity.SevereHaltGame;
             maxErrorCountExceeded = true;
         }
 
-        // const gameState = game.getState();
-        // const debugData: any = {};
-
-        // if (e.message.includes('Maximum call stack')) {
-        //     // debugData.badSerializaton = detectBinary(gameState);
-        // } else {
-        //     debugData.game = gameState;
-        //     debugData.game.players = undefined;
-
-        //     debugData.messages = game.messages;
-        //     debugData.game.messages = undefined;
-
-        //     debugData.pipeline = game.pipeline.getDebugInfo();
-        //     // debugData.effectEngine = game.effectEngine.getDebugInfo();
-
-        //     for (const player of game.getPlayers()) {
-        //         debugData[player.name] = player.getState(player);
-        //     }
-        // }
-
         if (game && (severity === GameErrorSeverity.SevereGameMessageOnly || severity === GameErrorSeverity.SevereHaltGame)) {
-            game.addMessage(
-                `A Server error has occured processing your game state, apologies.  Your game may now be in an inconsistent state, or you may be able to continue. The error has been logged. If this happens again, please take a screenshot and reach out in the Illumineers-arena discord (game id ${this.id})`,
-            );
-        }
+            const discordMessage = maxErrorCountExceeded
+                ? `Maximum error count ${Lobby.MaxGameMessageErrors} exceeded, game halted to prevent server crash`
+                : 'Severe game error reported, game is in an unrecoverable state';
 
-        if (maxErrorCountExceeded) {
+            const [player1Id, player2Id] = game.getPlayers().map((p) => p.id);
+
+            const gameState = this.game.captureGameState(player1Id);
+
+            this.discordDispatcher.formatAndSendServerErrorAsync(
+                discordMessage,
+                error,
+                gameState,
+                this.game.getLogMessages(),
+                this.id,
+                player1Id,
+                player2Id,
+                this.gameFormat,
+                this.gameType,  // matchmakingType
+                // this.game.gameStepsSinceLastUndo
+            )
+                .catch((e) => logger.error('Server error could not be sent to Discord: Unhandled error', { error: { message: e.message, stack: e.stack }, lobbyId: this.id }));
+
+            game.addMessage(
+                `A server error has occurred, apologies. Your game may now be in an inconsistent state, or you may be able to continue. The error has been reported to the dev team. If this happens again, please take a screenshot and reach out in the Karabast discord (game id ${this.id})`,
+            );
+
             // send game state so that the message can be seen
             this.sendGameState(this.game);
 
-            // this is ugly since we're probably within an exception handler currently, but if we get here it's already crisis
-            throw new Error('Maximum error count exceeded');
+            if (severity === GameErrorSeverity.SevereHaltGame) {
+                // this is ugly since we're probably within an exception handler currently, but if we get here it's already crisis
+                throw error;
+            }
         }
     }
 
-    /**
-     * Handles serialization failures by logging the error and cleaning up the game
-     * @param game The game that experienced the serialization failure
-     * @param error The error that occurred during serialization
-     */
     public handleSerializationFailure(game: Game, error: Error): never {
-        logger.error('Game: Serialization failure - game is now unplayable', {
-            error: { message: error.message, stack: error.stack },
-            lobbyId: this.id,
-            gameId: game.id
-        });
+        logger.error('Lobby: handleSerializationFailure', { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
 
-        // THIS IS FIXED WITH `add-report-bug`
-        // Attempt to send a final game state update to inform clients
-        try {
-            this.sendGameState(game);
-        } catch (sendError) {
-            logger.error('Failed to send game state after serialization failure', {
-                error: { message: sendError.message, stack: sendError.stack },
-                lobbyId: this.id
-            });
-        }
+        const [player1Id, player2Id] = game.getPlayers().map((p) => p.id);
 
-        // Clean up the game
-        // Note: You may want to add additional cleanup logic here specific to your implementation
+        const gameState = this.game.captureGameState(player1Id);
+
+        this.discordDispatcher.formatAndSendServerErrorAsync(
+            'Error during game state serialization, game is an unrecoverable state',
+            error,
+            gameState,
+            this.game.getLogMessages(),
+            this.id,
+            player1Id,
+            player2Id,
+            this.gameFormat,
+            this.gameType,  // .matchmakingType,
+            // this.game.gameStepsSinceLastUndo we still don't have Undo in place
+        )
+            .catch((e) => logger.error('Server error could not be sent to Discord: Unhandled error', { error: { message: e.message, stack: e.stack }, lobbyId: this.id }));
+
+        // send a failure game state to the players
+        this.sendGameState(this.game);
 
         throw error;
     }
@@ -977,6 +994,85 @@ export class Lobby {
             if (user.socket && (user.socket.socket.connected || forceSend)) {
                 user.socket.send('lobbystate', this.getLobbyState());
             }
+        }
+    }
+
+    // Report bug method; front-end RPC from sendLobbyMessage()
+    private async reportBug(socket: Socket, ...args: any): Promise<void> {
+        try {
+            // Parse description as JSON if it's in JSON format
+            const bugReportMessage = args[0];
+            let parsedDescription = '';
+            let screenResolution = null;
+            let viewport = null;
+            if (bugReportMessage && typeof bugReportMessage === 'object') {
+                parsedDescription = bugReportMessage.description || '';
+                screenResolution = bugReportMessage.screenResolution || null;
+                viewport = bugReportMessage.viewport || null;
+            } else {
+                // Take this as a string (backward compatibility)
+                parsedDescription = bugReportMessage;
+            }
+
+            if (!parsedDescription || parsedDescription.trim().length === 0) {
+                throw new Error('description is invalid');
+            }
+
+            // Create game state snapshot
+            const gameState = this.game
+                ? this.game.captureGameState(socket.user.getId())
+                : { phase: 'action', player1: {}, player2: {} };
+
+            const gameMessages = this.game.getLogMessages();
+            const opponent = this.users.find((u) => u.id !== socket.user.id);
+            // Create bug report
+            const bugReport = formatBugReport(
+                parsedDescription,
+                gameState,
+                socket.user,
+                opponent.socket.user,
+                gameMessages,
+                this.id,
+                this.gameFormat,
+                this.gameType,
+                // this.game?.snapshotManager.gameStepsSinceLastUndo,
+                this.game?.id,
+                screenResolution,
+                viewport
+            );
+
+            // Send to Discord
+            const success = await this.discordDispatcher.formatAndSendBugReportAsync(bugReport);
+            if (!success) {
+                throw new Error('Bug report failed to send to discord. See logs for details.');
+            }
+
+            // we find the user
+            const existingUser = this.users.find((u) => u.id === socket.user.getId());
+            existingUser.reportedBugs += success ? 1 : 0;
+
+            // Send success message to client
+            socket.send('bugReportResult', {
+                id: uuid(),
+                success: success,
+                message: 'Successfully sent bug report'
+            });
+
+            this.game.addAlert(AlertType.Notification, '{0} has submitted a bug report', existingUser.username);
+
+            this.sendLobbyState();
+        } catch (error) {
+            logger.error('Error processing bug report', {
+                error: { message: error.message, stack: error.stack },
+                lobbyId: this.id,
+                userId: socket.user.id
+            });
+            // Send error message to client
+            socket.send('bugReportResult', {
+                id: uuid(),
+                success: false,
+                message: 'An error occurred while processing your bug report.'
+            });
         }
     }
 }

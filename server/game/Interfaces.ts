@@ -29,6 +29,8 @@ import type { ICharacterCard } from './core/card/propertyMixins/CharacterPropert
 import type { UnderZone } from './core/zone/Under';
 import type { DamageSourceType } from './IDamageOrDefeatSource';
 import type { IReplacementEffectSystemProperties } from './gameSystems/ReplacementEffectSystem';
+import type { LorcanaGameFormat } from '../LorcanaGameFormat';
+import type { Lobby, MatchType } from '../gamenode/Lobby';
 
 // ********************************************** EXPORTED TYPES **********************************************
 
@@ -283,37 +285,78 @@ export interface IInkState {
     exertedCount: number;
 }
 
+type ISafeSerializedType<T> = T | ISerializationError;
+type ISafeSerializedArrayType<T> = (T | ISerializationError)[] | ISerializationError;
+
 export interface ISerializedCardState {
     card: string;
-    damage?: number;
-    parentCard?: string;
-    parentLocation?: string;
-    shiftedCharacters?: string[];
-    charactersIn?: string[];
-    exerted?: boolean;
-    owner?: string;
+    damage?: ISafeSerializedType<number>;
+    parentCard?: ISafeSerializedType<string>;
+    parentLocation?: ISafeSerializedType<string>;
+    shiftedCharacters?: ISafeSerializedArrayType<string>;
+    charactersIn?: ISafeSerializedArrayType<string>;
+    exerted?: ISafeSerializedType<boolean>;
+    owner?: ISafeSerializedType<string>;
 }
 
 export interface IPlayerSerializedState {
     hand?: number | string[];
-    inkwell?: number | IInkState | (string | ISerializedCardState)[];
-    play?: (string | ISerializedCardState)[];
-    character?: (string | ISerializedCardState)[];
-    location?: (string | ISerializedCardState)[];
-    item?: (string | ISerializedCardState)[];
-    shift?: (string | ISerializedCardState)[];
-    discard?: string[];
-    deck?: number | string[];
-    isFirstPlayer?: boolean;
-    lore?: number;
+    inkwell?: ISafeSerializedType<number | IInkState> | ISafeSerializedArrayType<string | ISerializedCardState>;
+    play?: ISafeSerializedArrayType<string | ISerializedCardState>;
+    character?: ISafeSerializedArrayType<string | ISerializedCardState>;
+    location?: ISafeSerializedArrayType<string | ISerializedCardState>;
+    item?: ISafeSerializedArrayType<string | ISerializedCardState>;
+    shift?: ISafeSerializedArrayType<string | ISerializedCardState>;
+    discard?: ISafeSerializedArrayType<string>;
+    deck?: ISafeSerializedType<number> | ISafeSerializedArrayType<string>;
+    isFirstPlayer?: ISafeSerializedType<boolean>;
 }
 
 export interface ISerializedGameState {
     phase?: string;
-    reportingPlayer?: IPlayerSerializedState;
-    opponent?: IPlayerSerializedState;
-    player1?: IPlayerSerializedState;
-    player2?: IPlayerSerializedState;
+    reportingPlayer?: ISafeSerializedType<IPlayerSerializedState>;
+    opponent?: ISafeSerializedType<IPlayerSerializedState>;
+    player1?: ISafeSerializedType<IPlayerSerializedState>;
+    player2?: ISafeSerializedType<IPlayerSerializedState>;
+    error?: string;
+}
+
+export type MessageText = string | (string | number)[];
+
+export interface ISerializedMessage {
+    date: Date;
+    message: MessageText | { alert: { type: string; message: string | string[] } };
+}
+
+export interface ISerializedReportState {
+    description: string;
+    gameState: ISerializedGameState;
+    reporter: {
+        id: string;
+        username: string;
+        playerInGameState: string;
+    };
+    opponent: {
+        id: string;
+        username: string;
+        playerInGameState: string;
+    };
+    lobbyId: string;
+    timestamp: string;
+    messages: ISerializedMessage[];
+    // gameStepsSinceLastUndo: string; // TODO: not implemented yet
+    gameId?: string;
+    screenResolution?: { width: number; height: number } | null;
+    viewport?: { width: number; height: number } | null;
+    gameFormat: LorcanaGameFormat;
+    matchType: MatchType;
+}
+
+export interface ISerializedUndoFailureState {
+    lobbyId: Lobby['id'];
+    gameId: Game['id'];
+    // settings: ISnapshotSettingsBase; // TODO: not implemented yet
+    preUndoState: ISerializedGameState;
 }
 
 export interface IEventRegistration<Handler = () => void> {

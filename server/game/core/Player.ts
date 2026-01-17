@@ -29,6 +29,8 @@ import type { IPlayZoneCardFilterProperties } from './zone/PlayZone';
 import * as EnumHelpers from './utils/EnumHelpers';
 import type { IDeckListForLoading } from '../../utils/deck/DeckInterfaces';
 import type { User } from '../../utils/user/User';
+import type { IPlayerSerializedState } from '../Interfaces';
+import { logger } from '../../logger';
 
 export type IPlayForPlayerCardFilterProperties = Omit<IPlayZoneCardFilterProperties, 'controller'>;
 export type IPlayForPlayerSpecificTypeCardFilterProperties = Omit<IPlayForPlayerCardFilterProperties, 'type'>;
@@ -771,6 +773,10 @@ export class Player extends GameObject<IPlayerState> {
         );
     }
 
+    public isFirstPlayer() {
+        return this.game.initialFirstPlayer === this;
+    }
+
     /**
      * @param {ZoneName} zone
      * @param {Player} activePlayer
@@ -916,5 +922,89 @@ export class Player extends GameObject<IPlayerState> {
      */
     public cleanupFromActionPhase() {
         this.passedActionPhase = null;
+    }
+
+    /**
+     * Captures a player's current state in readable format
+     * @param player The player string object
+     * @returns A simplified player state representation
+     */
+    public capturePlayerState(player: string): IPlayerSerializedState {
+        const state: IPlayerSerializedState = {};
+        try {
+            Contract.assertNotNullLike(this.game, `Game object in capturePlayerState is null for player ${this.id}`);
+            // Hand cards
+            if (this.handZone && this.handZone.cards && this.handZone.cards.length > 0) {
+                state.hand = this.handZone.cards.map((card) => card.internalName);
+            }
+
+            // Shift
+            const shift = this.game.getAllShiftedCards(this);
+            if (shift.length > 0) {
+                state.shift = shift
+                    .map((card) => Helpers.safeSerialize(this.game, () => card.getCardState(), card.internalName));
+            }
+
+            // Play
+            const play = this.getPlayCharacters();
+            if (play.length > 0) {
+                state.play = play
+                    .map((card) => Helpers.safeSerialize(this.game, () => card.getCardState(), card.internalName));
+            }
+
+            // Character
+            const character = this.getPlayCharacters();
+            if (character.length > 0) {
+                state.character = character
+                    .map((card) => Helpers.safeSerialize(this.game, () => card.getCardState(), card.internalName));
+            }
+
+            // Location
+            const location = this.getPlayLocations();
+            if (location.length > 0) {
+                state.location = location
+                    .map((card) => Helpers.safeSerialize(this.game, () => card.getCardState(), card.internalName));
+            }
+
+            // Item
+            const item = this.getPlayItems();
+            if (item.length > 0) {
+                state.item = item
+                    .map((card) => Helpers.safeSerialize(this.game, () => card.getCardState(), card.internalName));
+            }
+
+            // Discard pile
+            if (this.discardZone.count > 0) {
+                state.discard = this.discardZone.cards.map((card) => card.internalName);
+            }
+
+            // Deck (top few cards only to avoid excessive data)
+            state.deck = this.deckZone.cards.slice(0, 5).map((card) => card.internalName);
+
+            // Inkwell
+            if (this.inkwellZone.count > 0) {
+                // If it's ready, just return the card name
+                state.inkwell = this.inkwellZone.cards.map((card) =>
+                    (Helpers.safeSerialize(this.game, () =>
+                        (!card.exerted
+                            ? card.internalName
+                            : {
+                                card: card.internalName,
+                                exerted: card.exerted
+                            }), card.internalName
+                    )));
+            }
+
+            // Initiative
+            state.isFirstPlayer = this.isFirstPlayer();
+        } catch (error) {
+            logger.error('Error capturing player state', {
+                error: { message: error.message, stack: error.stack },
+                playerId: this.id
+            });
+            throw error;
+        }
+
+        return state;
     }
 }

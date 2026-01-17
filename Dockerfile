@@ -1,17 +1,17 @@
 # Production Dockerfile for Backend (without corporate network certificates)
 FROM node:20-alpine
 
-# # Copy ZScaler certificate for SSL verification
+# # Trust ZScaler before any apk network calls so TLS works under corporate proxy
 # COPY ./zscaler.pem /usr/local/share/ca-certificates/zscaler.crt
-
-# # Update certificate store
-# RUN apk add --no-cache ca-certificates && \
+# RUN set -eux; \
+#     mkdir -p /etc/ssl/certs; \
+#     cat /usr/local/share/ca-certificates/zscaler.crt >> /etc/ssl/certs/ca-certificates.crt; \
+#     ln -sf /etc/ssl/certs/ca-certificates.crt /etc/ssl/cert.pem; \
+#     apk add --no-cache ca-certificates curl tini; \
 #     update-ca-certificates
 # ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
 # ENV REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
-
-# Install curl (for health checks) and tini
-RUN apk add --no-cache curl tini
+# ENV NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt
 
 # Set tini as the container's init system
 ENTRYPOINT ["/sbin/tini", "--"]

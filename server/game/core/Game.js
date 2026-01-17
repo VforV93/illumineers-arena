@@ -40,6 +40,7 @@ const { DisplayCardsForSelectionPrompt } = require('./gameSteps/prompts/DisplayC
 const { validateGameConfiguration, validateGameOptions } = require('./GameInterfaces.js');
 const { DisplayCardsBasicPrompt } = require('./gameSteps/prompts/DisplayCardsBasicPrompt.js');
 const MenuPrompt = require('./gameSteps/prompts/MenuPrompt.js');
+const { Lobby } = require('../../gamenode/Lobby.js');
 
 
 class Game extends EventEmitter {
@@ -57,7 +58,6 @@ class Game extends EventEmitter {
     set actionPhaseActivePlayer(value) {
         this.state.actionPhaseActivePlayer = value?.getRef();
     }
-
 
     get roundNumber() {
         return this.state.roundNumber;
@@ -154,6 +154,9 @@ class Game extends EventEmitter {
         Contract.assertNotNullLike(options);
         validateGameOptions(options);
 
+        /** @private @readonly @type {Lobby} */
+        this._router = options.router;
+
         this.ongoingEffectEngine = new OngoingEffectEngine(this);
 
         this.gameChat = new GameChat(details.pushUpdate);
@@ -189,6 +192,9 @@ class Game extends EventEmitter {
         this.buildSafeTimeoutHandler = details.buildSafeTimeout;
 
         this.initializeCurrentlyResolving();
+
+        /** @private @type {boolean} */
+        this._serializationFailure = false;
 
         /** @type { import('./GameStateManager.js').IGameState } */
         this.state = {
@@ -1345,8 +1351,47 @@ class Game extends EventEmitter {
         throw new Error('enableUndo: not implemented');
     }
 
+    /**
+     * Captures the current game state for a bug report
+     * @param {string} reportingPlayer
+     * @returns {import('../Interfaces').ISerializedGameState} A simplified game state representation
+     */
     captureGameState(reportingPlayer) {
-        throw new Error('captureGameState: not implemented');
+        if (!this) {
+            return {
+                error: 'game not found'
+            };
+        }
+        const players = this.getPlayers();
+        if (players.length !== 2) {
+            return {
+                error: `invalid number of players: ${players.length}`
+            };
+        }
+        let player1, player2;
+
+        switch (reportingPlayer) {
+            case players[0].id:
+                player1 = players[0];
+                player2 = players[1];
+                break;
+            case players[1].id:
+                player1 = players[1];
+                player2 = players[0];
+                break;
+            case 'any':
+                player1 = players[0];
+                player2 = players[1];
+                break;
+            default:
+                Contract.fail(`Reporting player ${reportingPlayer} is not a player in this game`);
+        }
+
+        return {
+            phase: this.currentPhase,
+            player1: Helpers.safeSerialize(this, () => player1.capturePlayerState('player1'), null),
+            player2: Helpers.safeSerialize(this, () => player2.capturePlayerState('player2'), null),
+        };
     }
 
     filterCardFromList(removeCard, list) {

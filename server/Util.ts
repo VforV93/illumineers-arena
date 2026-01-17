@@ -98,25 +98,26 @@ export function setCodeToString(setCodeObj: ISetCode): string {
  */
 export function httpPostFormData(url: string, formData: any): Promise<string> {
     return new Promise((resolve, reject) => {
-        const lib = url.startsWith('https') ? https : http;
+        // Parse the URL to extract components
+        const urlObj = new URL(url);
+        const lib = urlObj.protocol === 'https:' ? https : http;
 
         // Get the form data as a buffer and the necessary headers
         const formDataBuffer = formData.getBuffer();
         const formDataHeaders = formData.getHeaders();
 
-        // Prepare request options
+        // Prepare request options with parsed URL components
         const options = {
+            hostname: urlObj.hostname,
+            port: urlObj.port || (urlObj.protocol === 'https:' ? 443 : 80),
+            path: urlObj.pathname + urlObj.search,
             method: 'POST',
             headers: {
                 ...formDataHeaders
             }
         };
 
-        const req = lib.request(url, options, (response) => {
-            if (response.statusCode < 200 || response.statusCode > 299) {
-                return reject(new Error(`Failed to request, status code: ${response.statusCode}`));
-            }
-
+        const req = lib.request(options, (response) => {
             const body: Buffer[] = [];
 
             response.on('data', (chunk) => {
@@ -124,7 +125,11 @@ export function httpPostFormData(url: string, formData: any): Promise<string> {
             });
 
             response.on('end', () => {
-                resolve(Buffer.concat(body).toString());
+                const responseBody = Buffer.concat(body).toString();
+                if (response.statusCode < 200 || response.statusCode > 299) {
+                    return reject(new Error(`Failed to request, status code: ${response.statusCode}. Response: ${responseBody}`));
+                }
+                resolve(responseBody);
             });
         });
 

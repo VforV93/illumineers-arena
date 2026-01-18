@@ -1,5 +1,18 @@
 [
   {
+    "id": "12_TFC",
+    "variants": [
+      {
+        "id": "12_TFC",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "10P3_FAB",
+        "rarity": "special_cruise"
+      }
+    ]
+  },
+  {
     "id": "21_TFC",
     "variants": [
       {
@@ -39,6 +52,58 @@
     ]
   },
   {
+    "id": "89_TFC",
+    "variants": [
+      {
+        "id": "89_TFC",
+        "rarity": "common"
+      },
+      {
+        "id": "231_FAB",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "115_TFC",
+    "variants": [
+      {
+        "id": "115_TFC",
+        "rarity": "legendary"
+      },
+      {
+        "id": "1D23_TFC",
+        "rarity": "d23"
+      }
+    ]
+  },
+  {
+    "id": "125_TFC",
+    "variants": [
+      {
+        "id": "125_TFC",
+        "rarity": "rare"
+      },
+      {
+        "id": "21P1_TFC",
+        "rarity": "d100"
+      }
+    ]
+  },
+  {
+    "id": "145_TFC",
+    "variants": [
+      {
+        "id": "145_TFC",
+        "rarity": "rare"
+      },
+      {
+        "id": "212_TFC",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
     "id": "147_TFC",
     "variants": [
       {
@@ -48,6 +113,19 @@
       {
         "id": "237_FAB",
         "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "151_TFC",
+    "variants": [
+      {
+        "id": "151_TFC",
+        "rarity": "rare"
+      },
+      {
+        "id": "22P1_TFC",
+        "rarity": "d100"
       }
     ]
   },
@@ -65,6 +143,19 @@
     ]
   },
   {
+    "id": "185_TFC",
+    "variants": [
+      {
+        "id": "185_TFC",
+        "rarity": "rare"
+      },
+      {
+        "id": "23P1_TFC",
+        "rarity": "d100"
+      }
+    ]
+  },
+  {
     "id": "193_TFC",
     "variants": [
       {
@@ -78,6 +169,58 @@
       {
         "id": "11P3_FAB",
         "rarity": "special_glitter"
+      }
+    ]
+  },
+  {
+    "id": "3_ROF",
+    "variants": [
+      {
+        "id": "3_ROF",
+        "rarity": "rare"
+      },
+      {
+        "id": "205_ROF",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "39_ROF",
+    "variants": [
+      {
+        "id": "39_ROF",
+        "rarity": "common"
+      },
+      {
+        "id": "19P1_ROF",
+        "rarity": "d100"
+      }
+    ]
+  },
+  {
+    "id": "59_ROF",
+    "variants": [
+      {
+        "id": "59_ROF",
+        "rarity": "common"
+      },
+      {
+        "id": "227_FAB",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "181_ROF",
+    "variants": [
+      {
+        "id": "181_ROF",
+        "rarity": "rare"
+      },
+      {
+        "id": "215_ROF",
+        "rarity": "enchanted"
       }
     ]
   },
@@ -168,6 +311,19 @@
       {
         "id": "5C2_FAB",
         "rarity": "special_challenge_book"
+      }
+    ]
+  },
+  {
+    "id": "23_URS",
+    "variants": [
+      {
+        "id": "23_URS",
+        "rarity": "common"
+      },
+      {
+        "id": "207_FAB",
+        "rarity": "epic"
       }
     ]
   },

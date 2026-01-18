@@ -130,14 +130,7 @@ describe('Basil - Disguised Detective', function() {
                 ]);
                 context.player1.clickPrompt('Play Tipo');
 
-                // Tipo's ability triggers - choose to ink a card from hand
-                expect(context.player1).toHaveEnabledPromptButtons([
-                    'Trigger',
-                    'Pass'
-                ]);
-                context.player1.clickPrompt('Trigger');
-
-                // Select card to ink
+                // Tipo's ability triggers - select card to ink (or can skip)
                 expect(context.player1).toBeAbleToSelectExactly([
                     context.elsaSnowQueen,
                     context.docBoldKnight
@@ -171,7 +164,6 @@ describe('Basil - Disguised Detective', function() {
                 context.player1.clickPrompt('Play Tipo');
 
                 // Tipo's ability triggers
-                context.player1.clickPrompt('Trigger');
                 context.player1.clickCard(context.elsaSnowQueen);
 
                 // Basil's ability should trigger - decline it

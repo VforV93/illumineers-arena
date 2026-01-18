@@ -104,7 +104,7 @@ export class DamageSystem<TContext extends AbilityContext = AbilityContext, TPro
 
     private getDamageAmountFromEvent(event: any): number {
         if (event.amount != null) {
-            return event.amount - (event.resistAmount || 0);
+            return Math.max(0, event.amount - (event.resistAmount || 0));
         }
 
         Contract.assertHasProperty(event, 'sourceEventForExcessDamage', 'Damage event does not have damage amount or source event to get excess damage amount from');

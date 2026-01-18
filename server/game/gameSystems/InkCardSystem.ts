@@ -22,7 +22,7 @@ export class InkCardSystem<TContext extends AbilityContext = AbilityContext> ext
     public override readonly eventName = EventName.OnCardInked;
 
     protected override defaultProperties: IInkCardProperties = {
-        targetPlayer: RelativePlayer.Self,
+        targetPlayer: RelativePlayer.Self,  // By default this is the target owner player
         readyResource: false,
         reduceInkableCards: false,
         isVisible: false
@@ -40,7 +40,17 @@ export class InkCardSystem<TContext extends AbilityContext = AbilityContext> ext
         if (event.reduceInkableCards) {
             event.player.numInkableCards--;
         }
-        event.context.game.addMessage('{0} has inked a card', event.player);
+    }
+
+    public override generatePropertiesFromContext(context, additionalProperties = {}): IInkCardProperties {
+        const properties = super.generatePropertiesFromContext(context, additionalProperties);
+        if (properties.target) {
+            const target = Array.isArray(properties.target) ? properties.target[0] : properties.target;
+            if (target?.owner) {
+                properties.targetPlayer = target.owner === context.player ? RelativePlayer.Self : RelativePlayer.Opponent;
+            }
+        }
+        return properties;
     }
 
     public override updateEvent(event: GameEvent, target: any, context: TContext, additionalProperties?: Partial<IInkCardProperties>): void {
@@ -57,7 +67,7 @@ export class InkCardSystem<TContext extends AbilityContext = AbilityContext> ext
 
     public override getCostMessage(context: TContext): [string, MsgArg[]] {
         const properties = this.generatePropertiesFromContext(context) as IInkCardProperties;
-        return ['moving {0} to inkwell', [this.getTargetMessage(properties.target, context)]];
+        return ['putting {0} into inkwell', [this.getTargetMessage(properties.target, context)]];
     }
 
     public override getEffectMessage(context: TContext): [string, MsgArg[]] {
@@ -76,18 +86,18 @@ export class InkCardSystem<TContext extends AbilityContext = AbilityContext> ext
 
         if (properties.targetPlayer === RelativePlayer.Self) {
             if (numberOfTargets === 1 && card === context.source) {
-                return [`move {0} to their inkwell${suffix}`, [this.getTargetMessage(card, context)]];
+                return [`put {0} into their inkwell${suffix}`, [this.getTargetMessage(card, context)]];
             }
-            return [`move {0} to their inkwell${suffix}`, [ChatHelpers.pluralize(numberOfTargets, 'a card', 'cards')]];
+            return [`put {0} into their inkwell${suffix}`, [ChatHelpers.pluralize(numberOfTargets, 'a card', 'cards')]];
         }
 
         if (numberOfTargets === 1 && card === context.source) {
-            return [`move {0} to {1}'s inkwell${suffix}`, [this.getTargetMessage(card, context), card.controller.opponent]];
+            return [`put {0} into {1}'s inkwell${suffix}`, [this.getTargetMessage(card, context), card.controller.opponent]];
         }
         if (numberOfTargets === 1 && card === context.player.opponent.getTopCardOfDeck()) {
-            return [`move the top card of {0}'s deck to their inkwell${suffix}`, [context.player.opponent]];
+            return [`put the top card of {0}'s deck into their inkwell${suffix}`, [context.player.opponent]];
         }
-        return [`move {0} to {1}'s inkwell${suffix}`, [ChatHelpers.pluralize(numberOfTargets, 'a card', 'cards'), context.player.opponent]];
+        return [`put {0} into {1}'s inkwell${suffix}`, [ChatHelpers.pluralize(numberOfTargets, 'a card', 'cards'), context.player.opponent]];
     }
 
     public override addPropertiesToEvent(event: any, card: Card, context: TContext, additionalProperties?: Partial<IInkCardProperties>): void {
@@ -95,14 +105,17 @@ export class InkCardSystem<TContext extends AbilityContext = AbilityContext> ext
         event.reduceInkableCards = !!properties.reduceInkableCards;
         event.isVisible = !!properties.isVisible;
         super.addPropertiesToEvent(event, card, context, additionalProperties);
+        event.inkControllingPlayer = this.getInkControllingPlayer(properties, context);
     }
 
     public override canAffectInternal(card: Card, context: TContext, additionalProperties: Partial<IInkCardProperties> = {}, mustChangeGameState = GameStateChangeRequired.None): boolean {
         const { targetPlayer } = this.generatePropertiesFromContext(context, additionalProperties) as IInkCardProperties;
+        const inkControllingPlayer = this.getInkControllingPlayer({ targetPlayer }, context);
 
-        // if the card is already resourced by the target player, no game state change will occur
+        // if the card is already inked by the target player, no game state change will occur
         if (
             mustChangeGameState !== GameStateChangeRequired.None &&
+            card.controller === inkControllingPlayer &&
             card.zoneName === ZoneName.Inkwell
         ) {
             return false;

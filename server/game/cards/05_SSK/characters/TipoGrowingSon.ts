@@ -13,8 +13,8 @@ export default class TipoGrowingSon extends CharacterCard {
     public override setupCardAbilities () {
         this.addWhenPlayedAbility({
             title: '[MEASURE ME AGAIN] When you play this character, you may put a card from your hand into your inkwell facedown and exerted.',
-            optional: true,
             immediateEffect: AbilityHelper.immediateEffects.selectCard({
+                canChooseNoCards: true,
                 controller: RelativePlayer.Self,
                 zoneFilter: ZoneName.Hand,
                 mustChangeGameState: GameStateChangeRequired.MustFullyResolve,

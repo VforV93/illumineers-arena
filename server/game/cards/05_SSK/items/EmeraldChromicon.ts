@@ -17,7 +17,7 @@ export default class EmeraldChromicon extends ItemCard {
                 onCardBanished: (event, context) => context.game.actionPhaseActivePlayer === context.source.owner.opponent && event.card.isCharacter() && event.card.owner === context.source.owner
             },
             immediateEffect: AbilityHelper.immediateEffects.selectCard({
-                optional: true,
+                canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,
                 immediateEffect: AbilityHelper.immediateEffects.returnToHand()

@@ -263,6 +263,19 @@
     ]
   },
   {
+    "id": "194_SSK",
+    "variants": [
+      {
+        "id": "194_SSK",
+        "rarity": "legendary"
+      },
+      {
+        "id": "221_SSK",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
     "id": "2_AZS",
     "variants": [
       {
@@ -570,6 +583,19 @@
     ]
   },
   {
+    "id": "150_WHI",
+    "variants": [
+      {
+        "id": "150_WHI",
+        "rarity": "rare"
+      },
+      {
+        "id": "235_WHI",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
     "id": "155_WHI",
     "variants": [
       {
@@ -604,6 +630,19 @@
       },
       {
         "id": "238_WHI",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "187_WHI",
+    "variants": [
+      {
+        "id": "187_WHI",
+        "rarity": "rare"
+      },
+      {
+        "id": "239_WHI",
         "rarity": "enchanted"
       }
     ]

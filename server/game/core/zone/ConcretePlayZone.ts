@@ -29,4 +29,17 @@ export abstract class ConcretePlayZone extends ConcreteOrMetaPlayZone implements
 
         return cards.filter(filterFn);
     }
+
+    public override hasSomeCard(filter: ICMPlayZoneCardFilterProperties): boolean {
+        const filterFn = this.buildFilterFn(filter);
+        for (const card of this.cards) {
+            if (filter?.controller && card.controller !== filter.controller) {
+                continue;
+            }
+            if (filterFn(card)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

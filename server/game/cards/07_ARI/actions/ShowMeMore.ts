@@ -12,12 +12,11 @@ export default class ShowMeMore extends ActionCard {
     public override setupCardAbilities () {
         this.setActionAbility({
             title: 'Each player draws 3 cards.',
-            immediateEffect: AbilityHelper.immediateEffects.chooseModalEffects({
-                amountOfChoices: 2,
-                choices: (context) => ({
-                    ['You Draw']: AbilityHelper.immediateEffects.draw({ amount: 3, target: context.player }),
-                    ['Opponent Draw']: AbilityHelper.immediateEffects.draw({ amount: 3, target: context.player.opponent })
-                })
+            immediateEffect: AbilityHelper.immediateEffects.sequential((context) => {
+                return [
+                    AbilityHelper.immediateEffects.draw({ amount: 3, target: context.player }),
+                    AbilityHelper.immediateEffects.draw({ amount: 3, target: context.player.opponent })
+                ];
             })
         });
     }

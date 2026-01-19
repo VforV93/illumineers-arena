@@ -31,58 +31,59 @@ describe('Show Me More!', function() {
                 ]);
                 context.player1.clickPrompt('Play Show Me More!');
 
-                // Should prompt for modal choices
-                expect(context.player1).toHaveExactPromptButtons([
-                    'You Draw',
-                    'Opponent Draw'
-                ]);
-
-                // Choose both effects (amountOfChoices: 2)
-                context.player1.clickPrompt('You Draw');
-                expect(context.player1).toHaveExactPromptButtons([
-                    'Opponent Draw'
-                ]);
-                context.player1.clickPrompt('Opponent Draw');
-
                 // Verify that player1 drew 3 cards (hand size: -1 for playing the card, +3 for drawing)
                 expect(context.player1.hand.length).toBe(initialPlayer1HandSize + 2);
                 expect(context.player1.deck.length).toBe(initialPlayer1DeckSize - 3);
+                expect(context.docBoldKnight).toBeInZone('hand');
+                expect(context.peteGamesReferee).toBeInZone('hand');
+                expect(context.bePrepared).toBeInZone('hand');
 
                 // Verify that player2 also drew 3 cards
                 expect(context.player2.hand.length).toBe(initialPlayer2HandSize + 3);
                 expect(context.player2.deck.length).toBe(initialPlayer2DeckSize - 3);
+                expect(context.jasmineQueenOfAgrabah).toBeInZone('hand');
+                expect(context.fireTheCannons).toBeInZone('hand');
+                expect(context.smash).toBeInZone('hand');
 
                 // Verify the action card is in discard
                 expect(context.showMeMore).toBeInZone('discard');
             });
 
-            it('should allow choosing the order of draws (opponent first)', function () {
-                const { context } = contextRef;
+            describe('when a player has fewer than 3 cards in deck', function () {
+                beforeEach(function () {
+                    return contextRef.setupTestAsync({
+                        phase: 'action',
+                        player1: {
+                            hand: ['show me more!'],
+                            inkwell: ['elsa_snow queen', 'basil_practiced detective'],
+                            deck: ['doc_bold knight', 'pete_games referee', 'be prepared']
+                        },
+                        player2: {
+                            deck: ['jasmine_queen of agrabah', 'fire the cannons!']
+                        }
+                    });
+                });
 
-                const initialPlayer1HandSize = context.player1.hand.length;
-                const initialPlayer1DeckSize = context.player1.deck.length;
-                const initialPlayer2HandSize = context.player2.hand.length;
-                const initialPlayer2DeckSize = context.player2.deck.length;
+                it('should draw as many cards as possible for that player', function () {
+                    const { context } = contextRef;
 
-                // Play Show Me More!
-                context.player1.clickCard(context.showMeMore);
-                context.player1.clickPrompt('Play Show Me More!');
+                    const initialPlayer1HandSize = context.player1.hand.length;
+                    const initialPlayer2HandSize = context.player2.hand.length;
 
-                // Choose effects in reverse order
-                context.player1.clickPrompt('Opponent Draw');
-                expect(context.player1).toHaveExactPromptButtons([
-                    'You Draw'
-                ]);
-                context.player1.clickPrompt('You Draw');
+                    context.player1.clickCard(context.showMeMore);
+                    context.player1.clickPrompt('Play Show Me More!');
 
-                // Verify that both players drew 3 cards
-                expect(context.player1.hand.length).toBe(initialPlayer1HandSize + 2);
-                expect(context.player1.deck.length).toBe(initialPlayer1DeckSize - 3);
-                expect(context.player2.hand.length).toBe(initialPlayer2HandSize + 3);
-                expect(context.player2.deck.length).toBe(initialPlayer2DeckSize - 3);
+                    expect(context.player1.hand.length).toBe(initialPlayer1HandSize + 2);
+                    expect(context.player1.deck.length).toBe(0);
+                    expect(context.docBoldKnight).toBeInZone('hand');
+                    expect(context.peteGamesReferee).toBeInZone('hand');
+                    expect(context.bePrepared).toBeInZone('hand');
 
-                // Verify the action card is in discard
-                expect(context.showMeMore).toBeInZone('discard');
+                    expect(context.player2.hand.length).toBe(initialPlayer2HandSize + 2);
+                    expect(context.player2.deck.length).toBe(0);
+                    expect(context.jasmineQueenOfAgrabah).toBeInZone('hand');
+                    expect(context.fireTheCannons).toBeInZone('hand');
+                });
             });
         });
     });

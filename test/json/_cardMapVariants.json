@@ -199,6 +199,19 @@
     ]
   },
   {
+    "id": "45_ROF",
+    "variants": [
+      {
+        "id": "45_ROF",
+        "rarity": "common"
+      },
+      {
+        "id": "209_FAB",
+        "rarity": "epic"
+      }
+    ]
+  },
+  {
     "id": "59_ROF",
     "variants": [
       {

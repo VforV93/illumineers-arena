@@ -13,7 +13,7 @@ export default class PrincePhillipVanquisherOfFoes extends CharacterCard {
         this.addWhenPlayedAbility({
             title: '[SWIFT AND SURE] When you play this character, banish all opposing damaged characters.',
             immediateEffect: AbilityHelper.immediateEffects.defeat((context) => (
-                { target: context.player.opponent.filterCardsInPlay((card) => card.isCharacter() && card.damage > 0) }))
+                { target: context.player.opponent.getPlayCharacters({ condition: (card) => card.isCharacter() && card.damage > 0 }) }))
         });
     }
 }

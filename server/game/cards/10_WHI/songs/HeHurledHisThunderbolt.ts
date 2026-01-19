@@ -19,7 +19,7 @@ export default class HeHurledHisThunderbolt extends SongCard {
                 immediateEffect: AbilityHelper.immediateEffects.simultaneous([
                     AbilityHelper.immediateEffects.damage({ amount: 4 }),
                     AbilityHelper.immediateEffects.forThisTurnCardEffect((context) => ({
-                        target: context.player.filterCardsInPlay((card) => card.isCharacter() && card.hasSomeSubtype(Subtype.Deity)),
+                        target: context.player.getPlayCharacters({ subtype: Subtype.Deity }),
                         effect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Challenger, amount: 2 })
                     }))
                 ])

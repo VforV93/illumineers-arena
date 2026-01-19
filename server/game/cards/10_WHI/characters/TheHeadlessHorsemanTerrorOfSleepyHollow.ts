@@ -29,7 +29,7 @@ export default class TheHeadlessHorsemanTerrorOfSleepyHollow extends CharacterCa
                     event.player === context.player && context.source.owner === context.game.actionPhaseActivePlayer && event.card.owner === context.player.opponent
             },
             immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect((context) => ({
-                target: context.source.owner.filterCardsInPlay((card) => card.isCharacter()),
+                target: context.source.owner.getPlayCharacters(),
                 effect: AbilityHelper.ongoingEffects.modifyStats({
                     strength: 1,
                     willpower: 0,

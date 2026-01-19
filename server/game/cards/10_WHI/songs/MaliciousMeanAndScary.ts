@@ -17,7 +17,7 @@ export default class MaliciousMeanAndScary extends SongCard {
             immediateEffect: AbilityHelper.immediateEffects.damageCounter((context) => (
                 { type: DamageCounterType.Add,
                     amount: 1,
-                    target: context.player.opponent.filterCardsInPlay((card) => card.isCharacter()) }))
+                    target: context.player.opponent.getPlayCharacters() }))
         });
     }
 }

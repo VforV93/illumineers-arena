@@ -51,6 +51,10 @@ export class InkAction extends PlayerAction {
         context.game.openEventWindow(inkEvents);
     }
 
+    public override displayMessage(context: AbilityContext): void {
+        context.game.addMessage('{0} puts a card into their inkwell', context.player);
+    }
+
     protected generateOnInkEvent(context: InkContext): GameEvent {
         return new GameEvent(EventName.OnInk, context, {
             player: context.player,

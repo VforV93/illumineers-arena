@@ -13,7 +13,7 @@ describe('Mowgli Man Cub', function() {
                 });
             });
 
-            it('should make the opponent discard a non-character card of their choice', function () {
+            it('should reveal the opponent hand and make them discard a non-character card of their choice', function () {
                 const { context } = contextRef;
                 const nonCharacterCards = context.player2.hand.filter((card) => !card.isCharacter());
                 const characterCards = context.player2.hand.filter((card) => card.isCharacter());
@@ -27,6 +27,13 @@ describe('Mowgli Man Cub', function() {
                 context.player1.clickPrompt('Play Mowgli');
 
                 expect(context.mowgliManCub).toBeInZone('character');
+
+                expect(context.player1).toHavePrompt('Opponent\'s hand');
+                expect(context.player1).toHaveExactDisplayPromptCards({
+                    viewOnly: context.player2.hand
+                });
+                context.player1.clickPrompt('Done');
+
                 expect(context.player2).toHavePrompt('Choose a card to discard for Mowgli Man Cub\'s effect');
                 expect(context.player2).toBeAbleToSelectExactly(nonCharacterCards);
 
@@ -43,6 +50,38 @@ describe('Mowgli Man Cub', function() {
                 if (remainingCharacter) {
                     expect(remainingCharacter).toBeInZone('hand');
                 }
+            });
+
+            describe('when the opponent has no non-character cards in hand', function () {
+                beforeEach(function () {
+                    return contextRef.setupTestAsync({
+                        phase: 'action',
+                        player1: {
+                            hand: ['mowgli_man cub']
+                        },
+                        player2: {
+                            hand: ['pete_games referee', 'basil_practiced detective']
+                        }
+                    });
+                });
+
+                it('should reveal the hand and not prompt for a discard', function () {
+                    const { context } = contextRef;
+
+                    const handCountBefore = context.player2.hand.length;
+
+                    context.player1.clickCard(context.mowgliManCub);
+                    context.player1.clickPrompt('Play Mowgli');
+
+                    expect(context.player1).toHavePrompt('Opponent\'s hand');
+                    expect(context.player1).toHaveExactDisplayPromptCards({
+                        viewOnly: context.player2.hand
+                    });
+                    context.player1.clickPrompt('Done');
+
+                    expect(context.player2).not.toHavePrompt('Choose a card to discard for Mowgli Man Cub\'s effect');
+                    expect(context.player2.hand.length).toBe(handCountBefore);
+                });
             });
         });
     });

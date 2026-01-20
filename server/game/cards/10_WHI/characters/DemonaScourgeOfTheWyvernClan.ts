@@ -14,7 +14,7 @@ export default class DemonaScourgeOfTheWyvernClan extends CharacterCard {
         this.addWhenPlayedAbility({
             title: '[AD SAXUM COMMUTATE] When you play this character, exert all opposing characters. Then, each player with fewer than 3 cards in their hand draws until they have 3. STONE BY DAY If you have 3 or more cards in your hand, this character can\'t ready.',
             immediateEffect: AbilityHelper.immediateEffects.sequential([
-                AbilityHelper.immediateEffects.exert((context) => ({ target: context.player.opponent.filterCardsInPlay((card) => card.isCharacter()) })),
+                AbilityHelper.immediateEffects.exert((context) => ({ target: context.player.opponent.getPlayCharacters() })),
                 AbilityHelper.immediateEffects.draw((context) => ({ target: context.player, amount: Math.max(0, 3 - context.player.hand.length) })),
                 AbilityHelper.immediateEffects.draw((context) => ({ target: context.player.opponent, amount: Math.max(0, 3 - context.player.opponent.hand.length) }))
             ])

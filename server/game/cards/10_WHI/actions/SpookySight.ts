@@ -14,10 +14,10 @@ export default class SpookySight extends ActionCard {
             title: 'Put all characters with cost 3 or less into their players\' inkwells facedown and exerted.',
             immediateEffect: AbilityHelper.immediateEffects.simultaneous([
                 AbilityHelper.immediateEffects.inkCard((context) => ({
-                    target: context.source.owner.opponent.filterCardsInPlay((card) => card.isCharacter() && card.hasCost() && card.cost <= 3)
+                    target: context.source.owner.opponent.getPlayCharacters({ condition: (card) => card.hasCost() && card.cost <= 3 })
                 })),
                 AbilityHelper.immediateEffects.inkCard((context) => ({
-                    target: context.source.owner.filterCardsInPlay((card) => card.isCharacter() && card.hasCost() && card.cost <= 3)
+                    target: context.source.owner.getPlayCharacters({ condition: (card) => card.hasCost() && card.cost <= 3 })
                 }))
             ])
         });

@@ -27,7 +27,7 @@ export default class CantHoldItBackAnymore extends SongCard {
 
                     // Get all characters in play from both players
                     const allCharacters = context.game.getPlayers().flatMap((player) =>
-                        player.filterCardsInPlay((card) => card.isCharacter())
+                        player.getPlayCharacters()
                     ) as ICharacterCard[];
 
                     // Filter out the exerted character and get only those with damage

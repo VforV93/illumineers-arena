@@ -10,8 +10,8 @@ export default class SwoopingStrike extends ActionCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.setActionAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.setActionAbility({
             title: 'Each opponent chooses and exerts one of their ready characters.',
             targetResolver: {
                 controller: RelativePlayer.Opponent,

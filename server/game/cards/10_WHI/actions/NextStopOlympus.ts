@@ -11,8 +11,8 @@ export default class NextStopOlympus extends ActionCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.addDecreaseCostAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.addDecreaseCostAbility({
             title: 'If you have a character with 5 or more in play, you pay 2 less to play this action.',
             condition: (context) => context.player.hasSomePlayCharacter({
                 condition: (card) => card.isCharacter() && card.getStrength() >= 5
@@ -20,7 +20,7 @@ export default class NextStopOlympus extends ActionCard {
             amount: 2
         });
 
-        this.setActionAbility({
+        registrar.setActionAbility({
             title: 'Ready chosen character. They can\'t quest for the rest of this turn. The next time they challenge another character this turn, gain 1 lore.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

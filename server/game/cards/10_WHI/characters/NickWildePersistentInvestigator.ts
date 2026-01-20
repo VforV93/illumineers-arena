@@ -11,8 +11,8 @@ export default class NickWildePersistentInvestigator extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.addTriggeredAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.addTriggeredAbility({
             title: '[CASE CLOSED] During your turn, whenever one of your Detective characters banishes another character in a challenge, draw a card.',
             when: {
                 onCardBanished: (event, context) => {

@@ -11,8 +11,8 @@ export default class LadyFamilyDog extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[SOMEONE TO CARE FOR] When you play this character, you may play a character with cost 2 or less for free.',
             targetResolver: {
                 zoneFilter: ZoneName.Hand,

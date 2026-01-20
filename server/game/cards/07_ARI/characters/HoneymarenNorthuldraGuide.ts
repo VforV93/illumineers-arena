@@ -10,8 +10,8 @@ export default class HoneymarenNorthuldraGuide extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[TALE OF THE FIFTH SPIRIT] When you play this character, if an opponent has an exerted character in play, gain 1 lore.',
             immediateEffect: AbilityHelper.immediateEffects.conditional({
                 condition: (context) => {

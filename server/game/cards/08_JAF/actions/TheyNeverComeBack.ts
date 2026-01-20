@@ -10,8 +10,8 @@ export default class TheyNeverComeBack extends ActionCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.setActionAbility({
             title: 'Up to 2 chosen characters can\'t ready at the start of their next turn. Draw a card.',
             immediateEffect: AbilityHelper.immediateEffects.chooseModalEffects({
                 amountOfChoices: 2,

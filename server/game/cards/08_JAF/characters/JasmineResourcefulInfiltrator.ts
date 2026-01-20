@@ -10,8 +10,8 @@ export default class JasmineResourcefulInfiltrator extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[JUST WHAT YOU NEED] When you play this character, you may give another chosen character Resist +1 until the start of your next turn.',
             targetResolver: {
                 canChooseNoCards: true,

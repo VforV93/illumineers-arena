@@ -10,8 +10,8 @@ export default class TheLibraryAGiftForBelle extends LocationCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addTriggeredAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addTriggeredAbility({
             title: '[LOST IN A BOOK] Whenever a character is banished while here, you may draw a card.',
             when: {
                 onCardBanished: (event, context) => this.isValidDefeat(event, context)

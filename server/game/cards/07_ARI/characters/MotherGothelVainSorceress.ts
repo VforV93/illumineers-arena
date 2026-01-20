@@ -11,8 +11,8 @@ export default class MotherGothelVainSorceress extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addTriggeredAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addTriggeredAbility({
             title: '[NOW YOU\'VE UPSET ME] Whenever one of your characters challenges, you may move 1 damage counter from chosen character to chosen opposing character.',
             when: {
                 onAttackDeclared: (event, context) => event.attack.attacker.owner === context.source.owner

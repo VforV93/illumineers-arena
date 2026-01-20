@@ -10,8 +10,8 @@ export default class JudyHoppsOnTheCase extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[HIDDEN CLUES] When you play this character, if you have another Detective character in play, you may put chosen item into its player\'s inkwell facedown and exerted.',
             immediateEffect: AbilityHelper.immediateEffects.conditional((context) => ({
                 condition: () => context.player.getPlayCharacters().some((card) => card !== context.source && card.hasSomeSubtype(Subtype.Detective)),

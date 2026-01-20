@@ -10,8 +10,8 @@ export default class VincenzoSantoriniTheExplosivesExpert extends CharacterCard 
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[I JUST LIKE TO BLOW THINGS UP] When you play this character, you may deal 3 damage to chosen character.',
             optional: true,
             targetResolver: {

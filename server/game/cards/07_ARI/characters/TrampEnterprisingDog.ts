@@ -10,14 +10,14 @@ export default class TrampEnterprisingDog extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addDecreaseCostAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addDecreaseCostAbility({
             title: '[HEY, PIDGE] If you have a character named Lady in play, you pay 1 <LORE> less to play this character.',
             condition: (context) => context.player.hasCardInPlayWithTitle('Lady', CardType.Character),
             amount: 1
         });
 
-        this.addWhenPlayedAbility({
+        registrar.addWhenPlayedAbility({
             title: '[NO TIME FOR WISECRACKS] When you play this character, chosen character of yours gets +1 <STRENGTH> this turn for each other character you have in play.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

@@ -10,8 +10,8 @@ export default class RhinoOneSixteenthWolf extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[TINY HOWL] When you play this character, chosen opposing character gets -1<STRENGTH> until the start of your next turn.',
             immediateEffect: AbilityHelper.immediateEffects.selectCard({
                 cardTypeFilter: CardType.Character,

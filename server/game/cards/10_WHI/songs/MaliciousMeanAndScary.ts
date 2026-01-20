@@ -11,8 +11,8 @@ export default class MaliciousMeanAndScary extends SongCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.setActionAbility({
             title: 'Put 1 damage counter on each opposing character.',
             immediateEffect: AbilityHelper.immediateEffects.damageCounter((context) => (
                 { type: DamageCounterType.Add,

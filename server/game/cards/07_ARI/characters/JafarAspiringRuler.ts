@@ -10,8 +10,8 @@ export default class JafarAspiringRuler extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[THAT\'S BETTER] When you play this character, chosen character gains Challenger +2 this turn.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

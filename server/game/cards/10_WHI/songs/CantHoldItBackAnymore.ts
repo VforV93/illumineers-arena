@@ -11,8 +11,8 @@ export default class CantHoldItBackAnymore extends SongCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.setActionAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.setActionAbility({
             title: 'Exert chosen opposing character. Move all damage counters from all other characters to that character.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

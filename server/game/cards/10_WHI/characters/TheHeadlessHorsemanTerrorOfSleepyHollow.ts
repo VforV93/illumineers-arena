@@ -10,8 +10,8 @@ export default class TheHeadlessHorsemanTerrorOfSleepyHollow extends CharacterCa
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[LEAVES NO TRACE] When you play this character, banish chosen opposing character with 2 or less.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,
@@ -22,7 +22,7 @@ export default class TheHeadlessHorsemanTerrorOfSleepyHollow extends CharacterCa
             }
         });
 
-        this.addTriggeredAbility({
+        registrar.addTriggeredAbility({
             title: '[GATHERING STRENGTH] During your turn, whenever an opposing character is banished, each of your characters gets +1<STRENGTH> this turn.',
             when: {
                 onCardBanished: (event, context) =>

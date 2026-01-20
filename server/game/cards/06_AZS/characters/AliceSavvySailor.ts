@@ -11,8 +11,8 @@ export default class AliceSavvySailor extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenQuestTriggeredAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenQuestTriggeredAbility({
             title: '[AHOY!] Whenever this character quests, another chosen character of yours gets +1<LORE> and gains Ward until the start of your next turn.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

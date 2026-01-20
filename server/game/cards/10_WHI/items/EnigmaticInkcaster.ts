@@ -18,8 +18,8 @@ export default class EnigmaticInkcaster extends ItemCard {
         this.cardsPlayedThisPhaseWatcher = AbilityHelper.stateWatchers.cardsPlayedThisPhase(registrar, this);
     }
 
-    public override setupCardAbilities () {
-        this.addActionAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.addActionAbility({
             title: '[ITS OWN REWARD] — If you\'ve played 2 or more cards this turn, gain 1 lore.',
             cost: AbilityHelper.costs.exhaustSelf(),
             immediateEffect: AbilityHelper.immediateEffects.conditional({

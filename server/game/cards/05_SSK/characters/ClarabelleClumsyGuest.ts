@@ -10,8 +10,8 @@ export default class ClarabelleClumsyGuest extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[BUTTERFINGERS] When you play this character, you may pay 2 <INK_COST> to banish chosen item.',
             optional: true,
             cost: AbilityHelper.costs.abilityActivationResourceCost(2),

@@ -10,8 +10,8 @@ export default class MrSmeeSteadfastMate extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addConstantAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addConstantAbility({
             title: '[GOOD CATCH] During your turn, this character gains Evasive.',
             condition: (context) => context.game.currentPhase === PhaseName.Action && context.source.owner === context.game.actionPhaseActivePlayer,
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword(KeywordName.Evasive)

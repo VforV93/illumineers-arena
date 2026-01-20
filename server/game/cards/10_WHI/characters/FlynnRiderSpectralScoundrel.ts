@@ -9,8 +9,8 @@ export default class FlynnRiderSpectralScoundrel extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addConstantAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addConstantAbility({
             title: '[I\'LL TAKE THAT] While there\'s a card under this character, he gets +2 <STRENGTH> and +1 <WILLPOWER>.',
             matchTarget: (card, context) => card.isCharacter() && card === context.source && card.hasCardUnder(),
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats({

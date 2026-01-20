@@ -9,8 +9,8 @@ export default class SisuEmboldenedWarrior extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.addConstantAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.addConstantAbility({
             title: '[SURGE OF POWER] This character gets +1<STRENGTH> for each card in opponents\' hands.',
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats((target) => ({
                 strength: target.controller.opponent.hand.length,

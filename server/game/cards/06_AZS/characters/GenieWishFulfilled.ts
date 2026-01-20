@@ -9,8 +9,8 @@ export default class GenieWishFulfilled extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[WHAT COMES NEXT?] When you play this character, draw a card.',
             immediateEffect: AbilityHelper.immediateEffects.draw()
         });

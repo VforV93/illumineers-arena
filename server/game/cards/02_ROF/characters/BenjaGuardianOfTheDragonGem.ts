@@ -10,8 +10,8 @@ export default class BenjaGuardianOfTheDragonGem extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[WE HAVE A CHOICE] When you play this character, you may banish chosen item.',
             optional: true,
             targetResolver: {

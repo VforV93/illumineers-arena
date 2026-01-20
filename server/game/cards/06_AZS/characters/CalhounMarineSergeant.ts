@@ -12,8 +12,8 @@ export default class CalhounMarineSergeant extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addTriggeredAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addTriggeredAbility({
             title: '[LEVEL UP] During your turn, whenever this character banishes another character in a challenge, gain 2 lore.',
             when: {
                 onCardBanished: (event, context) =>

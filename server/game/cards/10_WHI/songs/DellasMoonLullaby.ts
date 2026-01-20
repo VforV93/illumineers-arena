@@ -11,8 +11,8 @@ export default class DellasMoonLullaby extends SongCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.setActionAbility({
             title: 'Chosen opposing character gets -2<STRENGTH> until the start of your next turn. Draw a card.',
             immediateEffect: AbilityHelper.immediateEffects.chooseModalEffects({
                 amountOfChoices: 2,

@@ -10,8 +10,8 @@ export default class MowgliManCub extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[HAVE A BETTER LOOK] When you play this character, chosen opponent reveals their hand and discards a non-character card of their choice.',
             immediateEffect: AbilityHelper.immediateEffects.sequential((context) => {
                 return [

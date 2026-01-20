@@ -28,7 +28,7 @@ import type { CardAbility } from '../ability/CardAbility';
 import type { ICardWithTriggeredAbilities } from './propertyMixins/TriggeredAbilityRegistration';
 import type { ICardWithPreEnterPlayAbilities } from './propertyMixins/PreEnterPlayAbilityRegistration';
 import type { IActionCard } from './ActionCard';
-import type { IPlayableCard, IPlayableCardNoCost } from './baseClasses/PlayableCard';
+import type { IPlayableCard } from './baseClasses/PlayableCard';
 import type { ICardWithPrintedQuestValueProperty } from './propertyMixins/PrintedQuestValue';
 import type { ICardWithFreshInkProperty } from './propertyMixins/FreshInk';
 import type { ILocationCard } from './propertyMixins/LocationProperties';
@@ -458,6 +458,10 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return new TriggeredAbility(this.game, this, Object.assign(this.buildGeneralAbilityProps('triggered'), properties));
     }
 
+    protected getAbilityRegistrar() {
+        return { };
+    }
+
     protected buildGeneralAbilityProps(abilityTypeDescriptor: string) {
         return {
             cardName: this.title,
@@ -529,21 +533,21 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     /**
      * Returns true if the card is a type that can legally have triggered abilities.
      */
-    public canRegisterActionAbilities(): this is ICardWithActionAbilities {  // TODO: should be named EffectAbility or exert ability!!!
+    public canRegisterActionAbilities(): this is ICardWithActionAbilities<this> {  // TODO: should be named EffectAbility or exert ability!!!
         return false;
     }
 
     /**
      * Returns true if the card is a type that can legally have triggered abilities.
      */
-    public canRegisterConstantAbilities(): this is ICardWithConstantAbilities {
+    public canRegisterConstantAbilities(): this is ICardWithConstantAbilities<this> {
         return false;
     }
 
     /**
      * Returns true if the card is a type that can legally have triggered abilities.
      */
-    public canRegisterTriggeredAbilities(): this is ICardWithTriggeredAbilities {
+    public canRegisterTriggeredAbilities(): this is ICardWithTriggeredAbilities<this> {
         return false;
     }
 
@@ -556,7 +560,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
      * Returns true if the card is in a zone where it can legally be exerted.
      * The returned type set is equivalent to {@link CardWithExertProperty}.
      */
-    public canBeExerted(): this is IPlayableCardNoCost {
+    public canBeExerted(): this is IPlayableCard {
         return false;
     }
 
@@ -564,7 +568,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
      * Returns true if the card is in a zone where it can legally be dried.
      * The returned type set is equivalent to {@link CardWithExertProperty}.  TODO maybe make this CardWithExertDryProperty
      */
-    public canBeDried(): this is IPlayableCardNoCost {
+    public canBeDried(): this is IPlayableCard {
         return false;
     }
 

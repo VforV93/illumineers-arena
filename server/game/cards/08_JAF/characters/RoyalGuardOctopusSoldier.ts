@@ -10,8 +10,8 @@ export default class RoyalGuardOctopusSoldier extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addTriggeredAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addTriggeredAbility({
             title: '[HEAVILY ARMED] Whenever you draw a card, this character gains Challenger +1 this turn. (They get +1 while challenging.)',
             when: {
                 onCardsDrawn: (event, context) => event.player === context.source.owner

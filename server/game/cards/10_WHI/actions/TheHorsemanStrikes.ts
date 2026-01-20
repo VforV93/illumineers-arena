@@ -10,8 +10,8 @@ export default class TheHorsemanStrikes extends ActionCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.setActionAbility({
             title: 'Draw a card. You may banish chosen character with Evasive.',
             immediateEffect: AbilityHelper.immediateEffects.chooseModalEffects({
                 amountOfChoices: 2,

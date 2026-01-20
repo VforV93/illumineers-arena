@@ -9,8 +9,8 @@ export default class DiabloObedientRaven extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenDefeatedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenDefeatedAbility({
             title: '[FLY, MY PET!] When this character is banished, you may draw a card.',
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.draw()

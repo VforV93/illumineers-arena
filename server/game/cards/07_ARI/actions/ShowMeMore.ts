@@ -9,8 +9,8 @@ export default class ShowMeMore extends ActionCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.setActionAbility({
             title: 'Each player draws 3 cards.',
             immediateEffect: AbilityHelper.immediateEffects.sequential((context) => {
                 return [

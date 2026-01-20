@@ -11,8 +11,8 @@ export default class AuroraHoldingCourt extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenQuestTriggeredAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenQuestTriggeredAbility({
             title: '[ROYAL WELCOME] Whenever this character quests, you pay 1 <INK_COST> less for the next Princess or Queen character you play this turn.',
             immediateEffect: AbilityHelper.immediateEffects.forThisPhasePlayerEffect({
                 ongoingEffectDescription: 'discount the next Princess or Queen played by',

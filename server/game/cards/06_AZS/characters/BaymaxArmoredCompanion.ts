@@ -10,8 +10,8 @@ export default class BaymaxArmoredCompanion extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[THE TREATMENT IS WORKING] When you play this character, you may remove up to 2 damage from another chosen character of yours.',
             immediateEffect: this.immediateEffect(),
             ifYouDo: (ifYouDoContext) => ({
@@ -21,7 +21,7 @@ export default class BaymaxArmoredCompanion extends CharacterCard {
             })
         });
 
-        this.addWhenQuestTriggeredAbility({
+        registrar.addWhenQuestTriggeredAbility({
             title: '[THE TREATMENT IS WORKING] Whenever this character quests, you may remove up to 2 damage from another chosen character of yours.',
             immediateEffect: this.immediateEffect(),
             ifYouDo: (ifYouDoContext) => ({

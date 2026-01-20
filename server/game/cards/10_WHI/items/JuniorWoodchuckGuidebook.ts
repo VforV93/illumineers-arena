@@ -9,8 +9,8 @@ export default class JuniorWoodchuckGuidebook extends ItemCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.addActionAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.addActionAbility({
             title: '[THE BOOK KNOWS EVERYTHING] <EXERT>, <INK_COST> 1 - Banish this item — Draw 2 cards.',
             cost: [AbilityHelper.costs.abilityActivationResourceCost(1), AbilityHelper.costs.exhaustSelf(), AbilityHelper.costs.defeatSelf()],
             immediateEffect: AbilityHelper.immediateEffects.draw({ amount: 2 })

@@ -9,8 +9,8 @@ export default class MulanDisguisedSoldier extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[WHERE DO I SIGN IN?] When you play this character, you may draw a card, then choose and discard a card.',
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.draw(),

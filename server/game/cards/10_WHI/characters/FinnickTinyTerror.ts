@@ -10,8 +10,8 @@ export default class FinnickTinyTerror extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[YOU BETTER RUN] When you play this character, you may pay 2 to return chosen opposing character with 2 or less to their player\'s hand.',
             optional: true,
             cost: AbilityHelper.costs.abilityActivationResourceCost(2),

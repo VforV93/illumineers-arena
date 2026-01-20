@@ -9,8 +9,8 @@ export default class ClarabelleLightOnHerHooves extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addTriggeredAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addTriggeredAbility({
             title: '[KEEP IN STEP] At the end of your turn, if chosen opponent has more cards in their hand than you, you may draw cards until you have the same number.',
             when: {
                 onRoundEnded: (event, context) => {

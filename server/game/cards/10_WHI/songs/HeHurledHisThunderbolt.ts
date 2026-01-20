@@ -11,8 +11,8 @@ export default class HeHurledHisThunderbolt extends SongCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.setActionAbility({
             title: 'Deal 4 damage to chosen character. Your Deity characters gain Challenger +2 this turn.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

@@ -10,8 +10,8 @@ export default class IntoTheUnknown extends SongCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.setActionAbility({
             title: 'Put chosen exerted character into their player\'s inkwell facedown and exerted.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

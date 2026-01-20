@@ -10,8 +10,8 @@ export default class GoGoTomagoDartingDynamo extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[STOP WHINING, WOMAN UP] When you play this character, you may pay 2 to gain lore equal to the damage on chosen opposing character.',
             optional: true,
             cost: AbilityHelper.costs.abilityActivationResourceCost(2),

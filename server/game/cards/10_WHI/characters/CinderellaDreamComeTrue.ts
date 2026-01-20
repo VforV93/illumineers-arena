@@ -18,8 +18,8 @@ export default class CinderellaDreamComeTrue extends CharacterCard {
         this.cardsPlayedThisPhaseWatcher = AbilityHelper.stateWatchers.cardsPlayedThisPhase(registrar, this);
     }
 
-    public override setupCardAbilities() {
-        this.addTriggeredAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addTriggeredAbility({
             title: '[WHATEVER YOU WISH FOR] At the end of your turn, if you played a Princess character this turn, you may put a card from your hand into your inkwell facedown to draw a card.',
             when: {
                 onPhaseEnded: (event, context) => {

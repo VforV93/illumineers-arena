@@ -11,8 +11,8 @@ export default class GiantCobraGhostlySerpent extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[MYSTERIOUS ADVANTAGE] When you play this character, you may choose and discard a card to gain 2 lore.',
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.discardCardsFromOwnHand(

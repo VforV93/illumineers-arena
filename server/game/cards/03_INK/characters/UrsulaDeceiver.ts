@@ -9,8 +9,8 @@ export default class UrsulaDeceiver extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[YOU\'LL NEVER EVEN MISS IT] When you play this character, chosen opponent reveals their hand and discards a song card of your choice.',
             immediateEffect: AbilityHelper.immediateEffects.lookAtAndSelectCard((context) => ({
                 target: context.player.opponent.hand,

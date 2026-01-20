@@ -1,10 +1,15 @@
 import type { IEffectAbilityProps } from '../../../Interfaces';
 import type { EffectAbility } from '../../ability/EffectAbility';
-import type { CardConstructor, ICardState } from '../Card';
+import type { Card, CardConstructor, ICardState } from '../Card';
 import * as Contract from '../../utils/Contract';
 
-export interface ICardWithActionAbilities {
-    addGainedActionAbility(properties: IEffectAbilityProps): string;
+export interface IEffectAbilityRegistrar<T extends Card> {
+    addActionAbility(properties: IEffectAbilityProps<T>): EffectAbility;
+    addGainedActionAbility(properties: IEffectAbilityProps<T>): string;
+}
+
+export interface ICardWithActionAbilities<T extends Card> {
+    addGainedActionAbility(properties: IEffectAbilityProps<T>): string;
     removeGainedActionAbility(removeAbilityUuid: string): void;
 }
 
@@ -17,8 +22,20 @@ export function WithActionAbilities<TBaseClass extends CardConstructor<TState>, 
             return ability;
         }
 
-        public override canRegisterActionAbilities(): this is ICardWithActionAbilities {
+        public override canRegisterActionAbilities(): this is ICardWithActionAbilities<this> {
             return true;
+        }
+
+        protected override getAbilityRegistrar() {
+            const registrar: IEffectAbilityRegistrar<this> = {
+                addActionAbility: (properties: IEffectAbilityProps<this>) => this.addActionAbility(properties),
+                addGainedActionAbility: (properties: IEffectAbilityProps<this>) => this.addGainedActionAbility(properties)
+            };
+
+            return {
+                ...super.getAbilityRegistrar(),
+                ...registrar
+            };
         }
 
         // ******************************************** ABILITY STATE MANAGEMENT ********************************************

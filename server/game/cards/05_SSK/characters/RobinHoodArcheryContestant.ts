@@ -10,8 +10,8 @@ export default class RobinHoodArcheryContestant extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[TRICK SHOT] When you play this character, if an opponent has a damaged character in play, gain 1 lore.',
             immediateEffect: AbilityHelper.immediateEffects.conditional({
                 condition: (context) => context.player.opponent.hasSomePlayCharacter({ condition: (card) => card.damage > 0 }),

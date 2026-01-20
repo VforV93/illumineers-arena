@@ -11,8 +11,8 @@ export default class CircleOfLife extends SongCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.setActionAbility({
             title: 'Play a character from your discard for free.',
             targetResolver: {
                 zoneFilter: ZoneName.Discard,

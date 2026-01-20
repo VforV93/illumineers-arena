@@ -10,8 +10,8 @@ export default class JohnSilverAlienPirate extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[PICK YOUR FIGHTS] When you play this character, chosen opposing character gains Reckless during their next turn.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,
@@ -31,7 +31,7 @@ export default class JohnSilverAlienPirate extends CharacterCard {
             }
         });
 
-        this.addWhenQuestTriggeredAbility({
+        registrar.addWhenQuestTriggeredAbility({
             title: '[PICK YOUR FIGHTS] Whenever this character quests, chosen opposing character gains Reckless during their next turn.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

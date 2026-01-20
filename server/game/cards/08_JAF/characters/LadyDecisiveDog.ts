@@ -10,8 +10,8 @@ export default class LadyDecisiveDog extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addTriggeredAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addTriggeredAbility({
             title: '[PACK OF HER OWN] Whenever you play a character, this character gets +1<STRENGTH> this turn.',
             when: {
                 onUnitEntersPlay: (event, context) => {
@@ -29,7 +29,7 @@ export default class LadyDecisiveDog extends CharacterCard {
             })
         });
 
-        this.addConstantAbility({
+        registrar.addConstantAbility({
             title: '[TAKE THE LEAD] While this character has 3 <STRENGTH> or more, she gets +2 <LORE>.',
             matchTarget: (card, context) => card.isCharacter() && card === context.source && card.getStrength() >= 3,
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats({

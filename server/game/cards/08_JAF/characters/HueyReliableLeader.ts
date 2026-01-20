@@ -11,8 +11,8 @@ export default class HueyReliableLeader extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenQuestTriggeredAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenQuestTriggeredAbility({
             title: '[I KNOW THE WAY] Whenever this character quests, you pay 1 <INK_COST> less for the next character you play this turn.',
             immediateEffect: AbilityHelper.immediateEffects.forThisPhasePlayerEffect({
                 ongoingEffectDescription: 'discount the next character played by',

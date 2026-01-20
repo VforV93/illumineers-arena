@@ -11,8 +11,8 @@ export default class ElsaTheFifthSpirit extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[CRYSTALLIZE] When you play this character, exert chosen opposing character.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

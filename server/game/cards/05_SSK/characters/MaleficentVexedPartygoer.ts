@@ -10,8 +10,8 @@ export default class MaleficentVexedPartygoer extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenQuestTriggeredAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenQuestTriggeredAbility({
             title: '[WHAT AN AWKWARD SITUATION] Whenever this character quests, you may choose and discard a card to return chosen character, item, or location with cost 3 or less to their player\'s hand.',
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.discardCardsFromOwnHand(

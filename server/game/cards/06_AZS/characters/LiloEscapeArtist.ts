@@ -10,8 +10,8 @@ export default class LiloEscapeArtist extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addTriggeredAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addTriggeredAbility({
             title: '[NO PLACE I\'D RATHER BE] At the start of your turn, if this card is in your discard, you may play her and she enters play exerted.',
             when: {
                 onSetPhase: (event, context) => context.game.actionPhaseActivePlayer === context.source.owner

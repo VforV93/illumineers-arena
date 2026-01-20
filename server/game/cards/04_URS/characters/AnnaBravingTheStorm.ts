@@ -11,8 +11,8 @@ export default class AnnaBravingTheStorm extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addConstantAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addConstantAbility({
             title: '[I WAS BORN READY] If you have another Hero character in play, this character gets +1<LORE>.',
             condition: (context) => context.source.owner.getPlayCharacters().some((character) => character.hasSomeSubtype(Subtype.Hero) && character.uuid !== context.source.uuid),
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats({

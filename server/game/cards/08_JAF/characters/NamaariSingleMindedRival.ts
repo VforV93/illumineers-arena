@@ -9,8 +9,8 @@ export default class NamaariSingleMindedRival extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[STRATEGIC EDGE] When you play this character, you may draw a card, then choose and discard a card.',
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.draw(),
@@ -25,7 +25,7 @@ export default class NamaariSingleMindedRival extends CharacterCard {
             }
         });
 
-        this.addTriggeredAbility({
+        registrar.addTriggeredAbility({
             title: '[STRATEGIC EDGE] At the start of your turn, you may draw a card, then choose and discard a card.',
             when: {
                 onSetPhase: (event, context) => context.game.actionPhaseActivePlayer === context.source.owner
@@ -43,7 +43,7 @@ export default class NamaariSingleMindedRival extends CharacterCard {
             }
         });
 
-        this.addConstantAbility({
+        registrar.addConstantAbility({
             title: '[EXTREME FOCUS] This character gets +1 for each card in your discard.',
             matchTarget: (card, context) => card === context.source,
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats((card, context) => ({

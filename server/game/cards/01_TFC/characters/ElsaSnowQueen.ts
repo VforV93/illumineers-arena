@@ -11,8 +11,8 @@ export default class ElsaSnowQueen extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addActionAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addActionAbility({
             title: '[FREEZE] <EXERT> chosen opposing character.',
             cost: AbilityHelper.costs.exhaustSelf(),
             targetResolver: {

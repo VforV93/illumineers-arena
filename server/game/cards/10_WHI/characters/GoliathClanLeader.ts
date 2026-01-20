@@ -11,8 +11,8 @@ export default class GoliathClanLeader extends CharacterCard {
     }
 
 
-    public override setupCardAbilities() {
-        this.addTriggeredAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addTriggeredAbility({
             title: '[DUSK TO DAWN] At the end of each player\'s turn, if they have more than 2 cards in their hand, they choose and discard cards until they have 2. If they have fewer than 2 cards in their hand, they draw until they have 2.',
             when: {
                 onRoundEnded: (event, context) => {
@@ -34,7 +34,7 @@ export default class GoliathClanLeader extends CharacterCard {
             })
         });
 
-        this.addConstantAbility({
+        registrar.addConstantAbility({
             title: '[STONE BY DAY] If you have 3 or more cards in your hand, this character can\'t ready.',
             matchTarget: (card, context) => card === context.source && card.owner.hand.length >= 3,
             ongoingEffect: AbilityHelper.ongoingEffects.cardCannot({

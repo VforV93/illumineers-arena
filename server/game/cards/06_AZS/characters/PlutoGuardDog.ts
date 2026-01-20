@@ -9,8 +9,8 @@ export default class PlutoGuardDog extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addConstantAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addConstantAbility({
             title: '[GOOD BOY] While this character has no damage, he gets +4<STRENGTH>.',
             condition: (context) => context.source.damage === 0,
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats({

@@ -9,8 +9,8 @@ export default class PrincePhillipVanquisherOfFoes extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[SWIFT AND SURE] When you play this character, banish all opposing damaged characters.',
             immediateEffect: AbilityHelper.immediateEffects.defeat((context) => (
                 { target: context.player.opponent.getPlayCharacters({ condition: (card) => card.isCharacter() && card.damage > 0 }) }))

@@ -11,8 +11,8 @@ export default class ArthurKingVictorious extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[KNIGHTED BY THE KING] When you play this character, chosen character gains Challenger +2 and Resist +2 and can challenge ready characters this turn.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

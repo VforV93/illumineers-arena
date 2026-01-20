@@ -9,8 +9,8 @@ export default class InkGeyser extends ActionCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.setActionAbility({
             title: 'Each player exerts all the cards in their inkwell. Then each player with more than 3 cards in their inkwell returns cards at random from their inkwell to their hand until they have 3 cards in their inkwell.',
             immediateEffect: AbilityHelper.immediateEffects.sequential((context) => {
                 return [

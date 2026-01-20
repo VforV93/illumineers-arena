@@ -11,8 +11,8 @@ export default class TheWhiteRoseJewelOfTheGarden extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[A WEALTH OF HAPPINESS] When you play this character, gain 1 lore.',
             immediateEffect: AbilityHelper.immediateEffects.gainLore({ loreAmount: 1, type: GainLoreType.Other })
         });

@@ -20,7 +20,8 @@ import type { ICardWithCostProperty } from '../propertyMixins/Cost';
 import { WithCost } from '../propertyMixins/Cost';
 import type { ICardWithActionAbilities } from '../propertyMixins/EffectAbilityRegistration';
 import type { ICardWithTriggeredAbilities } from '../propertyMixins/TriggeredAbilityRegistration';
-import type { IDecreaseCostAbilityProps, IPlayableCardNoCost, IPlayableCardState } from './PlayableCard';
+import type { IBasicAbilityRegistrar, IInPlayCardAbilityRegistrar } from '../AbilityRegistrationInterfaces';
+import type { IDecreaseCostAbilityProps, IPlayableCard, IPlayableCardState } from './PlayableCard';
 import { PlayableCard } from './PlayableCard';
 
 const InPlayCardParent = WithAllAbilityTypes(WithCost(PlayableCard));
@@ -36,7 +37,7 @@ export interface IInPlayCardState extends IPlayableCardState {
     parentCard: GameObjectRef<ICharacterCard> | null;
 }
 
-export interface IInPlayCard extends IPlayableCardNoCost, ICardWithCostProperty, ICardWithActionAbilities, ICardWithConstantAbilities, ICardWithTriggeredAbilities {
+export interface IInPlayCard extends IPlayableCard, ICardWithCostProperty, ICardWithActionAbilities<IInPlayCard>, ICardWithConstantAbilities<IInPlayCard>, ICardWithTriggeredAbilities<IInPlayCard> {
     readonly printedUpgradeHp: number;
     readonly printedUpgradePower: number;
     get disableOngoingEffectsForDefeat(): boolean;
@@ -187,8 +188,10 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
     }
 
     public override getSummary(activePlayer: Player) {
-        return { ...super.getSummary(activePlayer),
-            parentCardId: this.state.parentCard ? this.state.parentCard.uuid : null };
+        return {
+            ...super.getSummary(activePlayer),
+            parentCardId: this.state.parentCard ? this.state.parentCard.uuid : null
+        };
     }
 
     // ********************************************* ABILITY SETUP *********************************************
@@ -222,6 +225,15 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
         super.registerMove(movedFromZone);
 
         this.movedFromZone = movedFromZone;
+    }
+
+    protected override getAbilityRegistrar(): IInPlayCardAbilityRegistrar<this> {
+        return {
+            ...super.getAbilityRegistrar() as IBasicAbilityRegistrar<this>,
+            addWhenPlayedAbility: (properties: ITriggeredAbilityBaseProps<this>) => this.addWhenPlayedAbility(properties),
+            addWhenDefeatedAbility: (properties: ITriggeredAbilityBaseProps<this>) => this.addWhenDefeatedAbility(properties),
+            addDecreaseCostAbility: (properties: IDecreaseCostAbilityProps<this>) => this.addDecreaseCostAbility(properties)
+        };
     }
 
     protected override initializeForCurrentZone(prevZone?: ZoneName) {

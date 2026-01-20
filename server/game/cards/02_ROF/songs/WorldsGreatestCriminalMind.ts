@@ -10,8 +10,8 @@ export default class WorldsGreatestCriminalMind extends SongCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.setActionAbility({
             title: 'Banish chosen character with 5 <STRENGTH> or more.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

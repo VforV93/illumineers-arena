@@ -11,8 +11,8 @@ export default class JohnSilverShipsCook extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[HUNK OF HARDWARE] When you play this character, chosen character can\'t challenge during their next turn.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

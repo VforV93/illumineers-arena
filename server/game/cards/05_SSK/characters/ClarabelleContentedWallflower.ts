@@ -9,8 +9,8 @@ export default class ClarabelleContentedWallflower extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[ONE STEP BEHIND] When you play this character, if an opponent has more cards in their hand than you, you may draw a card.',
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.conditional((context) => ({

@@ -10,8 +10,8 @@ export default class FredMascotByDay extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addTriggeredAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addTriggeredAbility({
             title: '[HOW COOL IS THAT] Whenever this character is challenged, gain 2 lore.',
             when: {
                 onAttackDeclared: (event, context) => event.attack.targets.includes(context.source)

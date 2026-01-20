@@ -10,8 +10,8 @@ export default class RafikiShamanDuelist extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[SURPRISING SKILL] When you play this character, he gains Challenger +4 this turn.',
             immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect({
                 effect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Challenger, amount: 4 })

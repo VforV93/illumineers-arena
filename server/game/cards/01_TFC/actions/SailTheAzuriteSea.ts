@@ -10,8 +10,8 @@ export default class SailTheAzuriteSea extends ActionCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.setActionAbility({
             title: 'This turn, you may put an additional card from your hand into your inkwell facedown.',
             immediateEffect: AbilityHelper.immediateEffects.simultaneous([
                 AbilityHelper.immediateEffects.draw(),

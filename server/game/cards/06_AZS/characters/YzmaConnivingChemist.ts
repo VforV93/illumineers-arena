@@ -9,8 +9,8 @@ export default class YzmaConnivingChemist extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addActionAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addActionAbility({
             title: '[FEEL THE POWER] — <EXERT>',
             cost: AbilityHelper.costs.exhaustSelf(),
             immediateEffect: AbilityHelper.immediateEffects.draw((context) => ({ amount: Math.max(0, 3 - context.player.hand.length) }))

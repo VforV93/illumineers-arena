@@ -9,8 +9,8 @@ export default class BendToMyWill extends ActionCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.setActionAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.setActionAbility({
             title: 'Each opponent discards all cards in their hand.',
             immediateEffect: AbilityHelper.immediateEffects.discardEntireHand((context) => ({
                 target: context.player.opponent

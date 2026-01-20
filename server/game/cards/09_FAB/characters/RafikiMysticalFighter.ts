@@ -10,8 +10,8 @@ export default class RafikiMysticalFighter extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.addTriggeredAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.addTriggeredAbility({
             title: '[ANCIENT SKILLS] Whenever he challenges a Hyena character, this character takes no damage from the challenge.',
             when: {
                 onAttackDeclared: (event, context) =>

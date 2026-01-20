@@ -10,8 +10,8 @@ export default class WebbyVanderquackMisteryEnthusiast extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[CONTAGIOUS ENERGY] When you play this character, chosen character gets +1 <STRENGTH> this turn.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

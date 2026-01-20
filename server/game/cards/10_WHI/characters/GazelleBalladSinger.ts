@@ -10,8 +10,8 @@ export default class GazelleBalladSinger extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[CROWD FAVORITE] When you play this character, you may put a song card from your discard on the top of your deck.',
             targetResolver: {
                 mode: TargetMode.UpTo,

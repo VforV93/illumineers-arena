@@ -10,8 +10,8 @@ export default class BasilUndercoverDetective extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[INCAPACITATE] When you play this character, you may return chosen character to their player\'s hand.',
             optional: true,
             targetResolver: {
@@ -21,7 +21,7 @@ export default class BasilUndercoverDetective extends CharacterCard {
             }
         });
 
-        this.addWhenQuestTriggeredAbility({
+        registrar.addWhenQuestTriggeredAbility({
             title: '[INTERFERE] Whenever this character quests, chosen opponent discards a card at random.',
             immediateEffect: AbilityHelper.immediateEffects.discardCardsFromOwnHand((context) => ({
                 target: context.player.opponent,

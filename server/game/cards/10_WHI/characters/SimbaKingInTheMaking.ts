@@ -11,8 +11,8 @@ export default class SimbaKingInTheMaking extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addTriggeredAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addTriggeredAbility({
             title: '[TIMELY ALLIANCE] Whenever you put a card under this character, you may reveal the top card of your deck. If it\'s a character card, you may play that character for free and they enter play exerted. Otherwise, put it on the bottom of your deck.',
             when: {
                 onPutCardUnder: (event, context) => event.card === context.source

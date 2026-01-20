@@ -10,8 +10,8 @@ export default class MotherKnowsBest extends SongCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.setActionAbility({
             title: 'Return chosen character to their player\'s hand.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

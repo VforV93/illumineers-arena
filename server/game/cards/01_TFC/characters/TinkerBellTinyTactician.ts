@@ -10,8 +10,8 @@ export default class TinkerBellTinyTactician extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addActionAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addActionAbility({
             title: '[BATTLE PLANS] <EXERT> — Draw a card, then choose and discard a card.',
             cost: AbilityHelper.costs.exhaustSelf(),
             immediateEffect: AbilityHelper.immediateEffects.draw({

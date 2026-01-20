@@ -10,8 +10,8 @@ export default class TimothyQMouseFlightInstructor extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.addConstantAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.addConstantAbility({
             title: '[LET\'S SHOW \'EM, DUMBO!] While you have a character with Evasive in play, this character gets +1<LORE>.',
             condition: (context) => context.source.owner.getPlayCharacters().some((card) => card.hasSomeKeyword(KeywordName.Evasive)),
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats({

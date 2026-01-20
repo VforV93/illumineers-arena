@@ -1,7 +1,7 @@
 import type { ICardWithCostProperty } from './propertyMixins/Cost';
 import { WithCost } from './propertyMixins/Cost';
 import { WithStandardAbilitySetup } from './propertyMixins/StandardAbilitySetup';
-import type { IDecreaseCostAbilityProps, IPlayableCardNoCost } from './baseClasses/PlayableCard';
+import type { IDecreaseCostAbilityProps } from './baseClasses/PlayableCard';
 import { PlayableCard, type IPlayableCard } from './baseClasses/PlayableCard';
 import type { Player } from '../Player';
 import type { ICardDataJson } from '../../../utils/cardData/CardDataInterfaces';
@@ -14,10 +14,11 @@ import type { InitializeCardStateOption } from './Card';
 import type { IActionAbilityProps } from '../../Interfaces';
 import { NoActionSystem } from '../../gameSystems/NoActionSystem';
 import { PlayActionAction } from '../../actions/PlayActionAction';
+import type { IActionCardAbilityRegistrar, IBasicAbilityRegistrar } from './AbilityRegistrationInterfaces';
 
 const ActionCardParent = WithCost(WithStandardAbilitySetup(PlayableCard));
 
-export interface IActionCard extends IPlayableCardNoCost, ICardWithCostProperty {
+export interface IActionCard extends IPlayableCard, ICardWithCostProperty {
     getActionAbility(): ActionAbility;
 }
 
@@ -49,7 +50,7 @@ export class ActionCard extends ActionCardParent {
     }
 
 
-    public override canBeDried(): this is IPlayableCardNoCost {
+    public override canBeDried(): this is IPlayableCard {
         return false;
     }
 
@@ -107,4 +108,20 @@ export class ActionCard extends ActionCardParent {
     protected addDecreaseCostAbility(properties: IDecreaseCostAbilityProps<this>): void {
         this.constantAbilities.push(this.createConstantAbility(this.generateDecreaseCostAbilityProps(properties)));
     }
+
+    protected override getAbilityRegistrar(): IActionCardAbilityRegistrar<this> {
+        return {
+            ...super.getAbilityRegistrar() as IBasicAbilityRegistrar<this>,
+            setActionAbility: (properties: IActionAbilityProps<this>) => this.setActionAbility(properties),
+            addDecreaseCostAbility: (properties: IDecreaseCostAbilityProps<this>) => this.addDecreaseCostAbility(properties),
+
+        };
+    }
+
+    protected override callSetupWithRegistrar() {
+        this.setupCardAbilities(this.getAbilityRegistrar());
+    }
+
+    // eslint-disable-next-line @typescript-eslint/no-empty-function
+    public override setupCardAbilities(registrar: IActionCardAbilityRegistrar<this>) { }
 }

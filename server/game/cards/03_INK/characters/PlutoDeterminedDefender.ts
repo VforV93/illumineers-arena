@@ -10,8 +10,8 @@ export default class PlutoDeterminedDefender extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addTriggeredAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addTriggeredAbility({
             title: '[GUARD DOG] At the start of your turn, remove up to 3 damage from this character.',
             when: {
                 onSetPhase: (event, context) => context.game.actionPhaseActivePlayer === context.source.owner

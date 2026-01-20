@@ -11,8 +11,8 @@ export default class UrsulaWhispersOfVanessa extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addConstantAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addConstantAbility({
             title: '[SLIPPERY SPELL] While there\'s a card under this character, she gets +1<LORE> and gains Evasive.',
             matchTarget: (card, context) => card.isCharacter() && card === context.source && card.hasCardUnder(),
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats({
@@ -24,7 +24,7 @@ export default class UrsulaWhispersOfVanessa extends CharacterCard {
             })
         });
 
-        this.addConstantAbility({
+        registrar.addConstantAbility({
             title: '[SLIPPERY SPELL] While there\'s a card under this character, she gets +1<LORE> and gains Evasive.',
             matchTarget: (card, context) => card.isCharacter() && card === context.source && card.hasCardUnder(),
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Evasive })

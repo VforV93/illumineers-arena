@@ -11,8 +11,8 @@ export default class FergusonMcDuck extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[TOUGHEN UP] When you play this character, chosen character of yours gains Ward until the start of your next turn.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

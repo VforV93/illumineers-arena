@@ -10,8 +10,8 @@ export default class MonstroInfamousWhale extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addActionAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addActionAbility({
             title: '[FULL BREACH] Choose and discard a card — Ready this character. He can\'t quest for the rest of this turn.',
             cost: [AbilityHelper.costs.discardCardFromOwnHand()],
             immediateEffect: AbilityHelper.immediateEffects.simultaneous([

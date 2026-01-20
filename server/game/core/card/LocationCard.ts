@@ -8,10 +8,11 @@ import * as Contract from '../utils/Contract';
 import { AbilityRestriction, CardType, EffectName, ZoneName } from '../Constants';
 import AbilityHelper from '../../AbilityHelper';
 import type { ICardWithPrintedQuestValueProperty } from './propertyMixins/PrintedQuestValue';
-import type { IPlayableCard, IPlayableCardNoCost } from './baseClasses/PlayableCard';
+import type { IPlayableCard } from './baseClasses/PlayableCard';
 import type { IPlayCardActionProperties } from '../ability/PlayCardAction';
 import { PlayLocationAction } from '../../actions/PlayLocationAction';
 import type { IOngoingCardEffect } from '../ongoingEffect/IOngoingCardEffect';
+import type { IBasicAbilityRegistrar } from './AbilityRegistrationInterfaces';
 
 const LocationCardParent = WithLocationProperties(WithStandardAbilitySetup(InPlayCard));
 
@@ -24,6 +25,10 @@ export class LocationCardInternal extends LocationCardParent implements ILocatio
 
     public override buildPlayCardAction(properties: IPlayCardActionProperties) {
         return new PlayLocationAction(this.game, this, properties);
+    }
+
+    protected override callSetupWithRegistrar() {
+        this.setupCardAbilities(this.getAbilityRegistrar() as IBasicAbilityRegistrar<this>);
     }
 
     protected override initializeForCurrentZone(prevZone?: ZoneName): void {
@@ -59,7 +64,7 @@ export class LocationCardInternal extends LocationCardParent implements ILocatio
         return true;
     }
 
-    public override canBeExerted(): this is IPlayableCardNoCost {
+    public override canBeExerted(): this is IPlayableCard {
         return true;
     }
 

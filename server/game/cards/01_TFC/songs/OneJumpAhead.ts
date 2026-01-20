@@ -9,8 +9,8 @@ export default class OneJumpAhead extends SongCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.setActionAbility({
             title: 'Put the top card of your deck into your inkwell facedown and exerted.',
             immediateEffect: AbilityHelper.immediateEffects.inkCard((context) => ({ target: context.player.getTopCardOfDeck() }))
         });

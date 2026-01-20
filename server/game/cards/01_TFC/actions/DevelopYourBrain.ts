@@ -10,8 +10,8 @@ export default class DevelopYourBrain extends ActionCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.setActionAbility({
             title: 'Look at the top 2 cards of your deck. Put one into your hand and the other on the bottom of the deck.',
             immediateEffect: AbilityHelper.immediateEffects.deckSearch(
                 {

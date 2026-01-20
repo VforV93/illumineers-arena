@@ -10,8 +10,8 @@ export default class ZeusMissingHisSpark extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addConstantAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addConstantAbility({
             title: '[I NEED MORE THUNDERBOLTS!] While there\'s a card under this character, he gets +2<STRENGTH> and +2<WILLPOWER>.',
             matchTarget: (card, context) => card.isCharacter() && card === context.source && card.hasCardUnder(),
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats({

@@ -10,8 +10,8 @@ export default class DaisyDuckDonaldsDate extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenQuestTriggeredAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenQuestTriggeredAbility({
             title: '[BIG PRIZE] Whenever this character quests, each opponent reveals the top card of their deck. If it\'s a character card, they may put it into their hand. Otherwise, they put it on the bottom of their deck.',
             immediateEffect: AbilityHelper.immediateEffects.sequential((context) => {
                 const topCard = context.player.opponent.getTopCardOfDeck();

@@ -10,8 +10,8 @@ export default class VisionOfTheFuture extends ActionCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.setActionAbility({
             title: 'Look at the top 5 cards of your deck. Put one into your hand and the rest on the bottom of your deck in any order.',
             immediateEffect: AbilityHelper.immediateEffects.deckSearch(
                 {

@@ -9,13 +9,13 @@ export default class TrampStreetSmartDog extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addDecreaseCostAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addDecreaseCostAbility({
             title: '[NOW IT\'S A PARTY] For each character you have in play, you pay 1 <LORE> less to play this character.',
             amount: (_card, player) => player.getPlayCharacters().length,
         });
 
-        this.addWhenPlayedAbility({
+        registrar.addWhenPlayedAbility({
             title: '[HOW\'S PICKINGS?] When you play this character, you may draw a card for each other character you have in play, then choose and discard that many cards.',
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.sequential((context) => [

@@ -10,13 +10,13 @@ export default class Inkrunner extends ItemCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[PREFLIGHT CHECK] When you play this item, draw a card.',
             immediateEffect: AbilityHelper.immediateEffects.draw()
         });
 
-        this.addActionAbility({
+        registrar.addActionAbility({
             title: '[READY TO RIDE] <EXERT>, <INK_COST> 1 — Chosen character gains Alert this turn.',
             cost: [AbilityHelper.costs.exhaustSelf(), AbilityHelper.costs.abilityActivationResourceCost(1)],
             targetResolver: {

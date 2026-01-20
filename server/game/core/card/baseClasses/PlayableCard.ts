@@ -46,10 +46,7 @@ export interface ICardWithExertProperty extends Card {
     ready();
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface IPlayableCardNoCost extends ICardWithExertProperty {}
-
-export interface IPlayableCard extends IPlayableCardNoCost, ICardWithCostProperty {
+export interface IPlayableCard extends ICardWithExertProperty, ICardWithCostProperty {
     getPlayCardActions(propertyOverrides?: IPlayCardActionOverrides): PlayCardAction[];
     getPlayCardFromOutOfPlayActions(propertyOverrides?: IPlayCardActionOverrides);
     buildPlayCardAction(properties: IPlayCardActionProperties): PlayCardAction;
@@ -64,7 +61,7 @@ export interface IPlayableCardState extends ICardState {
  * Implements the basic pieces for a card to be able to be played (non-leader) or deployed (leader),
  * as well as exhausted status.
  */
-export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> extends Card<T> implements IPlayableCardNoCost {
+export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> extends Card<T> implements ICardWithExertProperty {
     protected preEnterPlayAbilities: PreEnterPlayAbility[] = [];
 
     public get exerted(): boolean {
@@ -230,7 +227,7 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
         this.state.exerted = false;
     }
 
-    public override canBeExerted(): this is IPlayableCardNoCost {
+    public override canBeExerted(): this is IPlayableCard {
         return true;
     }
 

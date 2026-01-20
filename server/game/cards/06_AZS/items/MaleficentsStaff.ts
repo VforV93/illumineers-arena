@@ -11,8 +11,8 @@ export default class MaleficentsStaff extends ItemCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addTriggeredAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addTriggeredAbility({
             title: '[BACK, FOOLS!] Whenever one of your opponents\' characters, items, or locations is returned to their hand from play, gain 1 lore.',
             when: {
                 onCardMoved: (event, context) =>

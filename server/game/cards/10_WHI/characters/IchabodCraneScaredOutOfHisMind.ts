@@ -10,8 +10,8 @@ export default class IchabodCraneScaredOutOfHisMind extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenBanishTriggeredAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenDefeatedAbility({
             title: '[CHILLING TALE] When this character is banished, you may put this card into your inkwell facedown and exerted.',
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.inkCard()

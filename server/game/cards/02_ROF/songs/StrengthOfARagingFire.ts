@@ -12,8 +12,8 @@ export default class StrengthOfARagingFire extends SongCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.setActionAbility({
             title: 'Deal damage to chosen character equal to the number of characters you have in play.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

@@ -11,8 +11,8 @@ export default class CheshireCatInexplicable extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addTriggeredAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addTriggeredAbility({
             title: '[IT\'S LOADS OF FUN] Whenever you put a card under this character, you may move up to 2 damage counters from chosen character to chosen opposing character.',
             when: {
                 onPutCardUnder: (event, context) => event.card === context.source

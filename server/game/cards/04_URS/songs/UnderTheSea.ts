@@ -9,8 +9,8 @@ export default class UnderTheSea extends SongCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.setActionAbility({
             title: 'Put all opposing characters with 2<STRENGTH> or less on the bottom of their players\' decks in any order.',
             immediateEffect: AbilityHelper.immediateEffects.moveToBottomOfDeck((context) => ({
                 target: context.player.opponent.getPlayCharacters({ condition: (card) => card.getStrength() <= 2 })

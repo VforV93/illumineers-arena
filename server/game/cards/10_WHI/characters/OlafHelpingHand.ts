@@ -10,8 +10,8 @@ export default class OlafHelpingHand extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addTriggeredAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addTriggeredAbility({
             title: '[SECOND CHANCE] When this character leaves play, you may return chosen character of yours to your hand.',
             when: {
                 onCardLeavesPlay: (event, context) => event.card === context.source

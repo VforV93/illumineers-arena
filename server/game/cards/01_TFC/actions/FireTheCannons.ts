@@ -10,8 +10,8 @@ export default class FireTheCannons extends ActionCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.setActionAbility({
             title: 'Deal 2 damage to chosen character.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

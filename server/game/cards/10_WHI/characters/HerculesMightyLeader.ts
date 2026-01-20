@@ -11,21 +11,21 @@ export default class HerculesMightyLeader extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addDamageModificationAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addDamageModificationAbility({
             title: 'Prevent all damage that would be dealt to it by card abilities',
             modificationType: DamageModificationType.PreventAll,
             damageOfType: DamageSourceType.Ability
         });
 
-        this.addDamageModificationAbility({
+        registrar.addDamageModificationAbility({
             title: 'Prevent all damage that would be dealt to it when challenging',
             modificationType: DamageModificationType.PreventAll,
             onlyFromPlayer: RelativePlayer.Self,
             damageOfType: DamageSourceType.Attack
         });
 
-        this.addConstantAbility({
+        registrar.addConstantAbility({
             title: '[EVER VALIANT] While this character is exerted, your other Hero characters can\'t be dealt damage unless they\'re being challenged.',
             condition: (context) => context.source.exerted,
             matchTarget: (card, context) => card.owner === context.source.owner && card !== context.source && card.isCharacter() && card.hasSomeSubtype(Subtype.Hero),
@@ -37,7 +37,7 @@ export default class HerculesMightyLeader extends CharacterCard {
             })
         });
 
-        this.addConstantAbility({
+        registrar.addConstantAbility({
             title: '[EVER VALIANT] While this character is exerted, your other Hero characters can\'t be dealt damage unless they\'re being challenged.',
             condition: (context) => context.source.exerted,
             matchTarget: (card, context) => card.owner === context.source.owner && card !== context.source && card.isCharacter() && card.hasSomeSubtype(Subtype.Hero),

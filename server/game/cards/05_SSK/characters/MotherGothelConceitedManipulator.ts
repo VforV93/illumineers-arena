@@ -11,8 +11,8 @@ export default class MotherGothelConceitedManipulator extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[MOTHER KNOWS BEST] When you play this character, you may pay 3 to return chosen character to their player\'s hand.',
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.payInkCost((context) => ({

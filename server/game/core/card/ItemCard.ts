@@ -4,7 +4,7 @@ import type { IPlayCardActionProperties } from '../ability/PlayCardAction';
 import { ZoneName } from '../Constants';
 import type { Player } from '../Player';
 import { InPlayCard } from './baseClasses/InPlayCard';
-import type { IPlayableCard, IPlayableCardNoCost } from './baseClasses/PlayableCard';
+import type { IPlayableCard } from './baseClasses/PlayableCard';
 import type { IItemCard } from './propertyMixins/ItemProperties';
 import { WithItemProperties } from './propertyMixins/ItemProperties';
 import { WithStandardAbilitySetup } from './propertyMixins/StandardAbilitySetup';
@@ -19,6 +19,10 @@ export class ItemCardInternal extends ItemCardParent implements IItemCard {
 
     public override buildPlayCardAction(properties: IPlayCardActionProperties) {
         return new PlayItemAction(this.game, this, properties);
+    }
+
+    protected override callSetupWithRegistrar() {
+        this.setupCardAbilities(this.getAbilityRegistrar());
     }
 
     protected override initializeForCurrentZone(prevZone?: ZoneName): void {
@@ -39,7 +43,7 @@ export class ItemCardInternal extends ItemCardParent implements IItemCard {
         return true;
     }
 
-    public override canBeExerted(): this is IPlayableCardNoCost {
+    public override canBeExerted(): this is IPlayableCard {
         return true;
     }
 }

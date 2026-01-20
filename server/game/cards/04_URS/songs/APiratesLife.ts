@@ -10,8 +10,8 @@ export default class APiratesLife extends SongCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.setActionAbility({
             title: 'Each opponent loses 2 lore. You gain 2 lore.',
             immediateEffect: AbilityHelper.immediateEffects.simultaneous([
                 AbilityHelper.immediateEffects.gainLore((context) => ({

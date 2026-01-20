@@ -10,8 +10,8 @@ export default class DigALittleDeeper extends SongCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities (registrar) {
+        registrar.setActionAbility({
             title: 'Look at the top 7 cards of your deck. Put 2 into your hand and the rest on the bottom of your deck in any order.',
             immediateEffect: AbilityHelper.immediateEffects.deckSearch(
                 {

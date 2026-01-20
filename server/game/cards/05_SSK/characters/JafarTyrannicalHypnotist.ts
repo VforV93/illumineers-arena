@@ -11,8 +11,8 @@ export default class JafarTyrannicalHypnotist extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addConstantAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addConstantAbility({
             title: '[INTIMIDATING GAZE] Opposing characters with cost 4 or less can\'t challenge.',
             targetController: RelativePlayer.Opponent,
             matchTarget: (card, context) => card.isCharacter() && card.hasCost() && card.cost <= 4,

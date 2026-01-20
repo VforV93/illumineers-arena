@@ -11,8 +11,8 @@ export default class UrsulaVoiceStealer extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[SING FOR ME] Exert chosen opposing character.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

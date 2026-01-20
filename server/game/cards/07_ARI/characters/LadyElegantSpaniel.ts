@@ -10,8 +10,8 @@ export default class LadyElegantSpaniel extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addConstantAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addConstantAbility({
             title: '[A DOG\'S LIFE] While you have a character named Tramp in play, this character gets +1 <LORE>.',
             condition: (context) => context.player.hasCardInPlayWithTitle('Tramp', CardType.Character),
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats({

@@ -10,8 +10,8 @@ export default class DavidXanatosCharismaticLeader extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addTriggeredAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addTriggeredAbility({
             title: '[LEARN FROM EVERYTHING] During your turn, whenever one of your characters is banished, draw a card.',
             when: {
                 onCardBanished: (event, context) =>
@@ -20,7 +20,7 @@ export default class DavidXanatosCharismaticLeader extends CharacterCard {
             immediateEffect: AbilityHelper.immediateEffects.draw()
         });
 
-        this.addWhenQuestTriggeredAbility({
+        registrar.addWhenQuestTriggeredAbility({
             title: '[WHAT ARE YOU WAITING FOR?] Whenever this character quests, chosen character gains Rush this turn.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

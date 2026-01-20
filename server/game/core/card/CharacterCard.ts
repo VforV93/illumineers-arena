@@ -3,7 +3,7 @@ import type { Player } from '../Player';
 import { WithStandardAbilitySetup } from './propertyMixins/StandardAbilitySetup';
 import { CardType, PlayType, ZoneName } from '../Constants';
 import { InPlayCard } from './baseClasses/InPlayCard';
-import type { IPlayableCard, IPlayableCardNoCost } from './baseClasses/PlayableCard';
+import type { IPlayableCard } from './baseClasses/PlayableCard';
 import type { ICharacterCard } from './propertyMixins/CharacterProperties';
 import { WithCharacterProperties } from './propertyMixins/CharacterProperties';
 import * as Contract from '../utils/Contract';
@@ -14,7 +14,6 @@ import { PlayShiftCharacterAction } from '../../actions/PlayShiftCharacterAction
 import type { Card } from './Card';
 import type { AbilityContext } from '../ability/AbilityContext';
 import { subtypeMatches } from '../utils/EnumHelpers';
-
 
 const CharacterCardParent = WithCharacterProperties(WithStandardAbilitySetup(InPlayCard));
 
@@ -38,11 +37,11 @@ export class CharacterCardInternal extends CharacterCardParent implements IChara
         return true;
     }
 
-    public override canBeExerted(): this is IPlayableCardNoCost {
+    public override canBeExerted(): this is IPlayableCard {
         return true;
     }
 
-    public override canBeDried(): this is IPlayableCardNoCost {
+    public override canBeDried(): this is IPlayableCard {
         return true;
     }
 
@@ -50,6 +49,10 @@ export class CharacterCardInternal extends CharacterCardParent implements IChara
         return true;
     }
 
+    protected override callSetupWithRegistrar() {
+        const registrar = (this as unknown as { getAbilityRegistrar: () => unknown }).getAbilityRegistrar();
+        (this as unknown as { setupCardAbilities: (registrar: unknown) => void }).setupCardAbilities(registrar);
+    }
 
     protected override initializeForCurrentZone(prevZone?: ZoneName): void {
         super.initializeForCurrentZone(prevZone);
@@ -58,7 +61,7 @@ export class CharacterCardInternal extends CharacterCardParent implements IChara
             case ZoneName.Character:
                 this.setActiveAttackEnabled(true);
                 this.setDamageEnabled(true);
-                this.setExertEnabled(true);
+                this.setExertEnabledInternal(true);
                 this.setFreshInkEnabled(true);
                 this.setShiftZoneEnabled(true);
                 this.setUnderZoneEnabled(true);
@@ -70,10 +73,12 @@ export class CharacterCardInternal extends CharacterCardParent implements IChara
             case ZoneName.Inkwell:
                 this.setActiveAttackEnabled(false);
                 this.setDamageEnabled(false);
-                this.setExertEnabled(true);
+                this.setExertEnabledInternal(true);
                 this.setFreshInkEnabled(false);
                 this.setShiftZoneEnabled(false);
-                this.state.parentLocation = null;
+                if (this.isInAnyLocation()) {
+                    this.removeFromLocation();
+                }
                 this.setUnderZoneEnabled(false);
                 // this.setUpgradesEnabled(false);
                 // this.setCaptureZoneEnabled(false);
@@ -82,15 +87,21 @@ export class CharacterCardInternal extends CharacterCardParent implements IChara
             default:
                 this.setActiveAttackEnabled(false);
                 this.setDamageEnabled(false);
-                this.setExertEnabled(false);
+                this.setExertEnabledInternal(false);
                 this.setFreshInkEnabled(false);
                 this.setShiftZoneEnabled(false);
-                this.state.parentLocation = null;
+                if (this.isInAnyLocation()) {
+                    this.removeFromLocation();
+                }
                 this.setUnderZoneEnabled(false);
                 // this.setUpgradesEnabled(false);
                 // this.setCaptureZoneEnabled(false);
                 break;
         }
+    }
+
+    private setExertEnabledInternal(enabledStatus: boolean) {
+        (this as unknown as { setExertEnabled: (enabledStatus: boolean) => void }).setExertEnabled(enabledStatus);
     }
 }
 

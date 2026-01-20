@@ -10,8 +10,8 @@ export default class LadyMissParkAvenue extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[SOMETHING WONDERFUL] When you play this character, you may return up to 2 character cards with cost 2 or less each from your discard to your hand.',
             targetResolver: {
                 mode: TargetMode.UpTo,

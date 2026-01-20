@@ -12,15 +12,15 @@ export default class TinkerBellGiantFairy extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[ROCK THE BOAT] When you play this character, deal 1 damage to each opposing character.',
             immediateEffect: AbilityHelper.immediateEffects.damage((context) => {
                 return { amount: 1, target: context.player.opponent.getPlayCharacters({ arena: ZoneName.Character }) };
             })
         });
 
-        this.addTriggeredAbility({
+        registrar.addTriggeredAbility({
             title: '[PUNY PIRATE!] During your turn, whenever this character banishes another character in a challenge, you may deal 2 damage to chosen opposing character.',
             when: {
                 onCardBanished: (event, context) =>

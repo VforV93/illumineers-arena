@@ -10,8 +10,8 @@ export default class ElsaSpiritOfWinter extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar) {
+        registrar.addWhenPlayedAbility({
             title: '[DEEP FREEZE] When you play this character, exert up to 2 chosen characters. They can\'t ready at the start of their next turn.',
             targetResolver: {
                 mode: TargetMode.UpTo,

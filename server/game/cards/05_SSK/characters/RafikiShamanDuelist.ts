@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { KeywordName } from '../../../core/Constants';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class RafikiShamanDuelist extends CharacterCard {
     protected override getImplementationId () {
         return {
@@ -10,7 +12,7 @@ export default class RafikiShamanDuelist extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities (registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[SURPRISING SKILL] When you play this character, he gains Challenger +4 this turn.',
             immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect({

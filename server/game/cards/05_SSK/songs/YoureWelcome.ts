@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { SongCard } from '../../../core/card/SongCard';
 import { CardType, WildcardZoneName } from '../../../core/Constants';
 
+import type { ISongCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
+
 export default class YoureWelcome extends SongCard {
     protected override getImplementationId() {
         return {
@@ -10,7 +12,7 @@ export default class YoureWelcome extends SongCard {
         };
     }
 
-    public override setupCardAbilities(registrar) {
+    public override setupCardAbilities(registrar: ISongCardAbilityRegistrar) {
         registrar.setActionAbility({
             title: 'Shuffle chosen character, item, or location into their player\'s deck. That player draws 2 cards.',
             targetResolver: {

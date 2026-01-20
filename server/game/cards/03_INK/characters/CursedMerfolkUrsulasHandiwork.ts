@@ -1,6 +1,8 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class CursedMerfolkUrsulasHandiwork extends CharacterCard {
     protected override getImplementationId() {
         return {
@@ -9,7 +11,7 @@ export default class CursedMerfolkUrsulasHandiwork extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities(registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[POOR SOULS] Whenever this character is challenged, each opponent chooses and discards a card.',
             when: {

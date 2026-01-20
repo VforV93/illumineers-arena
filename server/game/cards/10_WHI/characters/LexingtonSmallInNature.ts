@@ -3,6 +3,8 @@ import { CharacterCard } from '../../../core/card/CharacterCard';
 import { AbilityRestriction } from '../../../core/Constants';
 
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class LexingtonSmallInNature extends CharacterCard {
     protected override getImplementationId () {
         return {
@@ -11,7 +13,7 @@ export default class LexingtonSmallInNature extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities(registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addConstantAbility({
             title: '[STONE BY DAY] If you have 3 or more cards in your hand, this character can\'t ready.',
             matchTarget: (card, context) => card === context.source && card.owner.hand.length >= 3,

@@ -4,6 +4,8 @@ import type { IPlayCardActionProperties } from '../../../core/ability/PlayCardAc
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, KeywordName, RelativePlayer, ZoneName } from '../../../core/Constants';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class LouisEndearingAlligator extends CharacterCard {
     protected override getImplementationId() {
         return {
@@ -19,7 +21,7 @@ export default class LouisEndearingAlligator extends CharacterCard {
         });
     }
 
-    public override setupCardAbilities(registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[FRIENDLIER THAN HE LOOKS] When you play this character, chosen opposing character gains Reckless during their next turn.',
             targetResolver: {

@@ -3,6 +3,8 @@ import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, DamageCounterType, RelativePlayer, WildcardRelativePlayer, ZoneName } from '../../../core/Constants';
 import { CardTargetResolver } from '../../../core/ability/abilityTargets/CardTargetResolver';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class CheshireCatInexplicable extends CharacterCard {
     protected override getImplementationId () {
         return {
@@ -11,7 +13,7 @@ export default class CheshireCatInexplicable extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities(registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[IT\'S LOADS OF FUN] Whenever you put a card under this character, you may move up to 2 damage counters from chosen character to chosen opposing character.',
             when: {

@@ -3,6 +3,8 @@ import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType } from '../../../core/Constants';
 import * as AbilityLimit from '../../../core/ability/AbilityLimit';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class PlutoFriendlyPooch extends CharacterCard {
     protected override getImplementationId () {
         return {
@@ -11,7 +13,7 @@ export default class PlutoFriendlyPooch extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities(registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addActionAbility({
             title: '[GOOD DOG] <EXERT> — You pay 1 <INK_COST> less for the next character you play this turn.',
             cost: AbilityHelper.costs.exhaustSelf(),

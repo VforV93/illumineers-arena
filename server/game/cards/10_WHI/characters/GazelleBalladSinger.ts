@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, RelativePlayer, TargetMode, ZoneName } from '../../../core/Constants';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class GazelleBalladSinger extends CharacterCard {
     protected override getImplementationId () {
         return {
@@ -10,7 +12,7 @@ export default class GazelleBalladSinger extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities(registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[CROWD FAVORITE] When you play this character, you may put a song card from your discard on the top of your deck.',
             targetResolver: {

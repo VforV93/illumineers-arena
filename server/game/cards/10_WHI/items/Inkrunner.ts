@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { ItemCard } from '../../../core/card/ItemCard';
 import { CardType, KeywordName, ZoneName } from '../../../core/Constants';
 
+import type { IInPlayCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
+
 export default class Inkrunner extends ItemCard {
     protected override getImplementationId () {
         return {
@@ -10,7 +12,7 @@ export default class Inkrunner extends ItemCard {
         };
     }
 
-    public override setupCardAbilities (registrar) {
+    public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[PREFLIGHT CHECK] When you play this item, draw a card.',
             immediateEffect: AbilityHelper.immediateEffects.draw()

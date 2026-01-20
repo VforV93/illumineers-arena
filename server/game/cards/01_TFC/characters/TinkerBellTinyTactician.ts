@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class TinkerBellTinyTactician extends CharacterCard {
     protected override getImplementationId () {
         return {
@@ -10,7 +12,7 @@ export default class TinkerBellTinyTactician extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities(registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addActionAbility({
             title: '[BATTLE PLANS] <EXERT> — Draw a card, then choose and discard a card.',
             cost: AbilityHelper.costs.exhaustSelf(),

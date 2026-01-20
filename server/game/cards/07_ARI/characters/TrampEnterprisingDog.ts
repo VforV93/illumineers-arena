@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, RelativePlayer, ZoneName } from '../../../core/Constants';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class TrampEnterprisingDog extends CharacterCard {
     protected override getImplementationId() {
         return {
@@ -10,7 +12,7 @@ export default class TrampEnterprisingDog extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities(registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addDecreaseCostAbility({
             title: '[HEY, PIDGE] If you have a character named Lady in play, you pay 1 <LORE> less to play this character.',
             condition: (context) => context.player.hasCardInPlayWithTitle('Lady', CardType.Character),

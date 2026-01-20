@@ -3,6 +3,8 @@ import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, RelativePlayer, ZoneName } from '../../../core/Constants';
 import { CostAdjustType } from '../../../core/cost/CostAdjuster';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class SimbaKingInTheMaking extends CharacterCard {
     protected override getImplementationId() {
         return {
@@ -11,7 +13,7 @@ export default class SimbaKingInTheMaking extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities(registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[TIMELY ALLIANCE] Whenever you put a card under this character, you may reveal the top card of your deck. If it\'s a character card, you may play that character for free and they enter play exerted. Otherwise, put it on the bottom of your deck.',
             when: {

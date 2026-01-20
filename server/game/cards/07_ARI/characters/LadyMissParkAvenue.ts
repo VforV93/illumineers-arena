@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, RelativePlayer, TargetMode, ZoneName } from '../../../core/Constants';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class LadyMissParkAvenue extends CharacterCard {
     protected override getImplementationId () {
         return {
@@ -10,7 +12,7 @@ export default class LadyMissParkAvenue extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities(registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[SOMETHING WONDERFUL] When you play this character, you may return up to 2 character cards with cost 2 or less each from your discard to your hand.',
             targetResolver: {

@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, ZoneName } from '../../../core/Constants';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class WebbyVanderquackMisteryEnthusiast extends CharacterCard {
     protected override getImplementationId () {
         return {
@@ -10,7 +12,7 @@ export default class WebbyVanderquackMisteryEnthusiast extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities(registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[CONTAGIOUS ENERGY] When you play this character, chosen character gets +1 <STRENGTH> this turn.',
             targetResolver: {

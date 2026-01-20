@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, WildcardZoneName } from '../../../core/Constants';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class MaleficentVexedPartygoer extends CharacterCard {
     protected override getImplementationId() {
         return {
@@ -10,7 +12,7 @@ export default class MaleficentVexedPartygoer extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities(registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenQuestTriggeredAbility({
             title: '[WHAT AN AWKWARD SITUATION] Whenever this character quests, you may choose and discard a card to return chosen character, item, or location with cost 3 or less to their player\'s hand.',
             optional: true,

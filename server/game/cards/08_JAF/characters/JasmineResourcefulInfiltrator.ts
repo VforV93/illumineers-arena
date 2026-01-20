@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, KeywordName, ZoneName } from '../../../core/Constants';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class JasmineResourcefulInfiltrator extends CharacterCard {
     protected override getImplementationId () {
         return {
@@ -10,7 +12,7 @@ export default class JasmineResourcefulInfiltrator extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities (registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[JUST WHAT YOU NEED] When you play this character, you may give another chosen character Resist +1 until the start of your next turn.',
             targetResolver: {

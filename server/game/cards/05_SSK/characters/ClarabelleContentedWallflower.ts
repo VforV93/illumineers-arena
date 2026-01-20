@@ -1,6 +1,8 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class ClarabelleContentedWallflower extends CharacterCard {
     protected override getImplementationId() {
         return {
@@ -9,7 +11,7 @@ export default class ClarabelleContentedWallflower extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities(registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[ONE STEP BEHIND] When you play this character, if an opponent has more cards in their hand than you, you may draw a card.',
             optional: true,

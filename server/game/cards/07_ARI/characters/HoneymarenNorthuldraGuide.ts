@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { GainLoreType } from '../../../core/Constants';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class HoneymarenNorthuldraGuide extends CharacterCard {
     protected override getImplementationId() {
         return {
@@ -10,7 +12,7 @@ export default class HoneymarenNorthuldraGuide extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities(registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[TALE OF THE FIFTH SPIRIT] When you play this character, if an opponent has an exerted character in play, gain 1 lore.',
             immediateEffect: AbilityHelper.immediateEffects.conditional({

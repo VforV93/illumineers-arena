@@ -3,6 +3,8 @@ import { CharacterCard } from '../../../core/card/CharacterCard';
 import { AbilityType, DamageModificationType, RelativePlayer, Subtype } from '../../../core/Constants';
 import { DamageSourceType } from '../../../IDamageOrDefeatSource';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class HerculesMightyLeader extends CharacterCard {
     protected override getImplementationId () {
         return {
@@ -11,7 +13,7 @@ export default class HerculesMightyLeader extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities(registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addDamageModificationAbility({
             title: 'Prevent all damage that would be dealt to it by card abilities',
             modificationType: DamageModificationType.PreventAll,

@@ -3,6 +3,8 @@ import { CharacterCard } from '../../../core/card/CharacterCard';
 import { GainLoreType } from '../../../core/Constants';
 
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class GiantCobraGhostlySerpent extends CharacterCard {
     protected override getImplementationId () {
         return {
@@ -11,7 +13,7 @@ export default class GiantCobraGhostlySerpent extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities(registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[MYSTERIOUS ADVANTAGE] When you play this character, you may choose and discard a card to gain 2 lore.',
             optional: true,

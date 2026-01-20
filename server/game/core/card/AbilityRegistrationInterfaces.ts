@@ -14,9 +14,9 @@ export type IBasicAbilityRegistrar<T extends Card> =
   IPreEnterPlayAbilityRegistrar<T>;
 
 export type IInPlayCardAbilityRegistrar<T extends Card> = IBasicAbilityRegistrar<T> & {
-    addDecreaseCostAbility(properties: IDecreaseCostAbilityProps): void;
-    addWhenPlayedAbility(properties: ITriggeredAbilityBaseProps): void;
-    addWhenDefeatedAbility(properties: ITriggeredAbilityBaseProps): void;
+    addDecreaseCostAbility(properties: IDecreaseCostAbilityProps<T>): void;
+    addWhenPlayedAbility(properties: ITriggeredAbilityBaseProps<T>): void;
+    addWhenDefeatedAbility(properties: ITriggeredAbilityBaseProps<T>): void;
 };
 
 export type IActionCardAbilityRegistrar<T extends Card> = IBasicAbilityRegistrar<T> & {

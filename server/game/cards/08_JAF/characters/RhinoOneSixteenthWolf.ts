@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, RelativePlayer, ZoneName } from '../../../core/Constants';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class RhinoOneSixteenthWolf extends CharacterCard {
     protected override getImplementationId() {
         return {
@@ -10,7 +12,7 @@ export default class RhinoOneSixteenthWolf extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities(registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[TINY HOWL] When you play this character, chosen opposing character gets -1<STRENGTH> until the start of your next turn.',
             immediateEffect: AbilityHelper.immediateEffects.selectCard({

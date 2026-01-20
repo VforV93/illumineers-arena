@@ -4,6 +4,8 @@ import { GainLoreType } from '../../../core/Constants';
 import { DefeatCardSystem } from '../../../gameSystems/DefeatCardSystem';
 
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class CalhounMarineSergeant extends CharacterCard {
     protected override getImplementationId () {
         return {
@@ -12,7 +14,7 @@ export default class CalhounMarineSergeant extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities(registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[LEVEL UP] During your turn, whenever this character banishes another character in a challenge, gain 2 lore.',
             when: {

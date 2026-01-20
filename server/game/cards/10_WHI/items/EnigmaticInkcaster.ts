@@ -4,6 +4,8 @@ import { GainLoreType } from '../../../core/Constants';
 import type { StateWatcherRegistrar } from '../../../core/stateWatcher/StateWatcherRegistrar';
 import type { CardsPlayedThisPhaseWatcher } from '../../../stateWatchers/CardsPlayedThisPhaseWatcher';
 
+import type { IInPlayCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
+
 export default class EnigmaticInkcaster extends ItemCard {
     private cardsPlayedThisPhaseWatcher: CardsPlayedThisPhaseWatcher;
 
@@ -18,7 +20,7 @@ export default class EnigmaticInkcaster extends ItemCard {
         this.cardsPlayedThisPhaseWatcher = AbilityHelper.stateWatchers.cardsPlayedThisPhase(registrar, this);
     }
 
-    public override setupCardAbilities (registrar) {
+    public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
         registrar.addActionAbility({
             title: '[ITS OWN REWARD] — If you\'ve played 2 or more cards this turn, gain 1 lore.',
             cost: AbilityHelper.costs.exhaustSelf(),

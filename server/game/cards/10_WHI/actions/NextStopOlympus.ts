@@ -3,6 +3,8 @@ import { ActionCard } from '../../../core/card/ActionCard';
 import { AbilityRestriction, AbilityType, CardType, GainLoreType, RelativePlayer, ZoneName } from '../../../core/Constants';
 import * as AbilityLimit from '../../../core/ability/AbilityLimit';
 
+import type { IActionCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
+
 export default class NextStopOlympus extends ActionCard {
     protected override getImplementationId () {
         return {
@@ -11,7 +13,7 @@ export default class NextStopOlympus extends ActionCard {
         };
     }
 
-    public override setupCardAbilities (registrar) {
+    public override setupCardAbilities(registrar: IActionCardAbilityRegistrar<this>) {
         registrar.addDecreaseCostAbility({
             title: 'If you have a character with 5 or more in play, you pay 2 less to play this action.',
             condition: (context) => context.player.hasSomePlayCharacter({

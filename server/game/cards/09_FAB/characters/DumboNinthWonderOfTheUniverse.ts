@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { AbilityType, GainLoreType, KeywordName } from '../../../core/Constants';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class DumboNinthWonderOfTheUniverse extends CharacterCard {
     protected override getImplementationId () {
         return {
@@ -10,7 +12,7 @@ export default class DumboNinthWonderOfTheUniverse extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities (registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addActionAbility({
             title: '[BREAKING RECORDS] <EXERT> 1<INK_COST> — Draw a card and gain 1 lore',
             cost: [AbilityHelper.costs.exhaustSelf(), AbilityHelper.costs.abilityActivationResourceCost(1)],

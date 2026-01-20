@@ -3,6 +3,8 @@ import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, DamageCounterType, RelativePlayer, WildcardRelativePlayer, ZoneName } from '../../../core/Constants';
 import { CardTargetResolver } from '../../../core/ability/abilityTargets/CardTargetResolver';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class MadamMimElephant extends CharacterCard {
     protected override getImplementationId() {
         return {
@@ -11,7 +13,7 @@ export default class MadamMimElephant extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities(registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[A LITTLE GAME] When you play this character, banish her or return another chosen character of yours to your hand.',
             immediateEffect: AbilityHelper.immediateEffects.selectCard({

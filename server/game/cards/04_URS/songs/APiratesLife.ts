@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { SongCard } from '../../../core/card/SongCard';
 import { GainLoreType } from '../../../core/Constants';
 
+import type { ISongCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
+
 export default class APiratesLife extends SongCard {
     protected override getImplementationId () {
         return {
@@ -10,7 +12,7 @@ export default class APiratesLife extends SongCard {
         };
     }
 
-    public override setupCardAbilities (registrar) {
+    public override setupCardAbilities(registrar: ISongCardAbilityRegistrar) {
         registrar.setActionAbility({
             title: 'Each opponent loses 2 lore. You gain 2 lore.',
             immediateEffect: AbilityHelper.immediateEffects.simultaneous([

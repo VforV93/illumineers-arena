@@ -3,6 +3,8 @@ import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, DamageCounterType, RelativePlayer, WildcardRelativePlayer, ZoneName } from '../../../core/Constants';
 import { CardTargetResolver } from '../../../core/ability/abilityTargets/CardTargetResolver';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class BelleAccomplishedMystic extends CharacterCard {
     protected override getImplementationId () {
         return {
@@ -11,7 +13,7 @@ export default class BelleAccomplishedMystic extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities(registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[ENHANCED HEALING] When you play this character, move up to 3 damage counters from chosen character to chosen opposing character.',
             immediateEffect: AbilityHelper.immediateEffects.conditional({

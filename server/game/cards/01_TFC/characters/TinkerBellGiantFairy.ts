@@ -4,6 +4,8 @@ import { CardType, RelativePlayer, ZoneName } from '../../../core/Constants';
 import { DefeatCardSystem } from '../../../gameSystems/DefeatCardSystem';
 
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class TinkerBellGiantFairy extends CharacterCard {
     protected override getImplementationId () {
         return {
@@ -12,7 +14,7 @@ export default class TinkerBellGiantFairy extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities(registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[ROCK THE BOAT] When you play this character, deal 1 damage to each opposing character.',
             immediateEffect: AbilityHelper.immediateEffects.damage((context) => {

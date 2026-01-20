@@ -3,6 +3,8 @@ import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, Subtype } from '../../../core/Constants';
 import * as AbilityLimit from '../../../core/ability/AbilityLimit';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class AuroraHoldingCourt extends CharacterCard {
     protected override getImplementationId() {
         return {
@@ -11,7 +13,7 @@ export default class AuroraHoldingCourt extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities(registrar) {
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenQuestTriggeredAbility({
             title: '[ROYAL WELCOME] Whenever this character quests, you pay 1 <INK_COST> less for the next Princess or Queen character you play this turn.',
             immediateEffect: AbilityHelper.immediateEffects.forThisPhasePlayerEffect({

@@ -1,6 +1,8 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { SongCard } from '../../../core/card/SongCard';
 
+import type { ISongCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
+
 export default class UnderTheSea extends SongCard {
     protected override getImplementationId () {
         return {
@@ -9,7 +11,7 @@ export default class UnderTheSea extends SongCard {
         };
     }
 
-    public override setupCardAbilities (registrar) {
+    public override setupCardAbilities(registrar: ISongCardAbilityRegistrar) {
         registrar.setActionAbility({
             title: 'Put all opposing characters with 2<STRENGTH> or less on the bottom of their players\' decks in any order.',
             immediateEffect: AbilityHelper.immediateEffects.moveToBottomOfDeck((context) => ({

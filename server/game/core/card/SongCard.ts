@@ -3,10 +3,11 @@ import type { MoveZoneDestination } from '../Constants';
 import { CardType, EffectName, ZoneName } from '../Constants';
 import type { Player } from '../Player';
 import type { IActionCard } from './ActionCard';
-import type { IDecreaseCostAbilityProps, IPlayableCard, IPlayableCardNoCost } from './baseClasses/PlayableCard';
+import type { IDecreaseCostAbilityProps, IPlayableCard } from './baseClasses/PlayableCard';
 import { PlayableCard } from './baseClasses/PlayableCard';
 import { WithCost } from './propertyMixins/Cost';
 import { WithStandardAbilitySetup } from './propertyMixins/StandardAbilitySetup';
+import { WithAllAbilityTypes } from './propertyMixins/AllAbilityTypeRegistrations';
 import * as Contract from '../utils/Contract';
 import type { IPlayCardActionProperties } from '../ability/PlayCardAction';
 import { ActionAbility } from '../ability/ActionAbility';
@@ -14,8 +15,9 @@ import { NoActionSystem } from '../../gameSystems/NoActionSystem';
 import type { IActionAbilityProps } from '../../Interfaces';
 import { PlaySongAction } from '../../actions/PlaySongAction';
 import type { InitializeCardStateOption } from './Card';
+import type { IBasicAbilityRegistrar, ISongCardAbilityRegistrar } from './AbilityRegistrationInterfaces';
 
-const SongCardParent = WithCost(WithStandardAbilitySetup(PlayableCard));
+const SongCardParent = WithStandardAbilitySetup(WithAllAbilityTypes(WithCost(PlayableCard)));
 
 export type ISongCard = IActionCard;
 
@@ -51,7 +53,7 @@ export class SongCard extends SongCardParent {
         return true;
     }
 
-    public override canBeDried(): this is IPlayableCardNoCost {
+    public override canBeDried(): this is IPlayableCard {
         return false;
     }
 
@@ -109,4 +111,19 @@ export class SongCard extends SongCardParent {
     protected addDecreaseCostAbility(properties: IDecreaseCostAbilityProps<this>): void {
         this.constantAbilities.push(this.createConstantAbility(this.generateDecreaseCostAbilityProps(properties)));
     }
+
+    protected override getAbilityRegistrar(): ISongCardAbilityRegistrar {
+        return {
+            ...super.getAbilityRegistrar() as IBasicAbilityRegistrar<this>,
+            setActionAbility: (properties: IActionAbilityProps<this>) => this.setActionAbility(properties),
+            addDecreaseCostAbility: (properties: IDecreaseCostAbilityProps<this>) => this.addDecreaseCostAbility(properties)
+        };
+    }
+
+    protected override callSetupWithRegistrar() {
+        this.setupCardAbilities(this.getAbilityRegistrar());
+    }
+
+    // eslint-disable-next-line @typescript-eslint/no-empty-function
+    public override setupCardAbilities(registrar: ISongCardAbilityRegistrar) { }
 }

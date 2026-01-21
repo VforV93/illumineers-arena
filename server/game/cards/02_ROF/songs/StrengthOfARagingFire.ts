@@ -4,6 +4,8 @@ import { SongCard } from '../../../core/card/SongCard';
 import { CardType } from '../../../core/Constants';
 
 
+import type { ISongCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
+
 export default class StrengthOfARagingFire extends SongCard {
     protected override getImplementationId () {
         return {
@@ -12,8 +14,8 @@ export default class StrengthOfARagingFire extends SongCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities(registrar: ISongCardAbilityRegistrar) {
+        registrar.setActionAbility({
             title: 'Deal damage to chosen character equal to the number of characters you have in play.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

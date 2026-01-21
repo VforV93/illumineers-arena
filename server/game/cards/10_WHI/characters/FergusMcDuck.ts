@@ -3,6 +3,8 @@ import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, KeywordName, RelativePlayer, ZoneName } from '../../../core/Constants';
 
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class FergusonMcDuck extends CharacterCard {
     protected override getImplementationId () {
         return {
@@ -11,8 +13,8 @@ export default class FergusonMcDuck extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        registrar.addWhenPlayedAbility({
             title: '[TOUGHEN UP] When you play this character, chosen character of yours gains Ward until the start of your next turn.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

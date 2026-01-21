@@ -1,5 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
 export default class KuzcoWantedLlama extends CharacterCard {
     protected override getImplementationId() {
@@ -9,8 +10,8 @@ export default class KuzcoWantedLlama extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenDefeatedAbility({
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        registrar.addWhenDefeatedAbility({
             title: '[OK, WHERE AM I?] When this character is banished, you may draw a card.',
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.draw()

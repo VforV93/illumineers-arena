@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { ItemCard } from '../../../core/card/ItemCard';
 import { RelativePlayer } from '../../../core/Constants';
 
+import type { IInPlayCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
+
 export default class AmethystChromicon extends ItemCard {
     protected override getImplementationId () {
         return {
@@ -10,8 +12,8 @@ export default class AmethystChromicon extends ItemCard {
         };
     }
 
-    // public override setupCardAbilities () {
-    //     this.addActionAbility({
+    // public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
+    //     registrar.addActionAbility({
     //         title: '[AMETHYST LIGHT] — Each player may draw a card.',
     //         cost: AbilityHelper.costs.exhaustSelf(),
     //         optional: true,
@@ -21,8 +23,8 @@ export default class AmethystChromicon extends ItemCard {
     //     });
     // }
 
-    public override setupCardAbilities () {
-        this.addActionAbility({
+    public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
+        registrar.addActionAbility({
             title: '[AMETHYST LIGHT] <EXERT> — Each player may draw a card.',
             cost: AbilityHelper.costs.exhaustSelf(),
             immediateEffect: AbilityHelper.immediateEffects.chooseModalEffects({

@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, RelativePlayer, ZoneName } from '../../../core/Constants';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class FinnickTinyTerror extends CharacterCard {
     protected override getImplementationId() {
         return {
@@ -10,8 +12,8 @@ export default class FinnickTinyTerror extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        registrar.addWhenPlayedAbility({
             title: '[YOU BETTER RUN] When you play this character, you may pay 2 to return chosen opposing character with 2 or less to their player\'s hand.',
             optional: true,
             cost: AbilityHelper.costs.abilityActivationResourceCost(2),

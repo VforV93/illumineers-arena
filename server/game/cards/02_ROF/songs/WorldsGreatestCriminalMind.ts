@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { SongCard } from '../../../core/card/SongCard';
 import { CardType, RelativePlayer, ZoneName } from '../../../core/Constants';
 
+import type { ISongCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
+
 export default class WorldsGreatestCriminalMind extends SongCard {
     protected override getImplementationId () {
         return {
@@ -10,8 +12,8 @@ export default class WorldsGreatestCriminalMind extends SongCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities(registrar: ISongCardAbilityRegistrar) {
+        registrar.setActionAbility({
             title: 'Banish chosen character with 5 <STRENGTH> or more.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

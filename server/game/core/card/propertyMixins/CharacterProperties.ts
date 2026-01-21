@@ -10,7 +10,7 @@ import { InitializeCardStateOption } from '../Card';
 import { WithDamage, type ICardWithDamageProperty } from './Damage';
 import { WithPrintedStrength, type ICardWithPrintedStrengthProperty } from './PrintedStrength';
 import * as Contract from '../../utils/Contract';
-import type { IAbilityPropsWithType, IConstantAbilityProps, ITriggeredAbilityBaseProps, ITriggeredAbilityProps, WhenTypeOrStandard, Zone } from '../../../Interfaces';
+import type { IAbilityPropsWithType, IConstantAbilityProps, ITriggeredAbilityBaseProps, ITriggeredAbilityProps, IWhenQuestTriggeredAbilityProps, WhenTypeOrStandard, Zone } from '../../../Interfaces';
 import type { SimpleZone } from '../../zone/SimpleZone';
 import type { ActionAbility } from '../../ability/ActionAbility';
 import type { IConstantAbility } from '../../ongoingEffect/IConstantAbility';
@@ -39,9 +39,17 @@ import { BoostAbility } from '../../../abilities/keyword/BoostAbility';
 import type { EffectAbility } from '../../ability/EffectAbility';
 import type { ICardWithUnderZoneProperty } from './UnderZone';
 import { WithUnderZone } from './UnderZone';
+import type { IInPlayCardAbilityRegistrar } from '../AbilityRegistrationInterfaces';
 
 
 export const CharacterPropertiesCard = WithCharacterProperties(InPlayCard);
+
+export interface ICharacterAbilityRegistar<T extends ICharacterCard> extends IInPlayCardAbilityRegistrar<T> {
+    addOnAttackAbility(properties: Omit<ITriggeredAbilityProps<T>, 'when' | 'aggregateWhen'>): void;
+    addVanishAbility(): TriggeredAbility;
+    addBoostAbility(): EffectAbility;
+    addWhenQuestTriggeredAbility(properties: IWhenQuestTriggeredAbilityProps<T>): TriggeredAbility;
+}
 
 export interface ICharacterPropertiesCardState extends IInPlayCardState {
     // defaultArenaInternal: Arena;
@@ -481,9 +489,32 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             return actions;
         }
 
+        protected override getAbilityRegistrar(): ICharacterAbilityRegistar<this> {
+            const baseRegistrar = super.getAbilityRegistrar() as IInPlayCardAbilityRegistrar<this>;
+            return {
+                ...baseRegistrar,
+                addOnAttackAbility: (properties: Omit<ITriggeredAbilityProps<this>, 'when' | 'aggregateWhen'>) => this.addOnAttackAbility(properties),
+                addVanishAbility: () => this.addVanishAbility(),
+                addBoostAbility: () => this.addBoostAbility(),
+                addWhenQuestTriggeredAbility: (properties: IWhenQuestTriggeredAbilityProps<this>) => this.addWhenQuestTriggeredAbility(properties)
+            };
+        }
+
         protected addOnAttackAbility(properties: Omit<ITriggeredAbilityProps<this>, 'when' | 'aggregateWhen'>): void {
             const when: WhenTypeOrStandard = { [StandardTriggeredAbilityType.OnAttack]: true };
             this.addTriggeredAbility({ ...properties, when });
+        }
+
+        protected addWhenQuestTriggeredAbility(properties: IWhenQuestTriggeredAbilityProps<this>): TriggeredAbility {
+            const ability = this.createTriggeredAbility({
+                ...properties, when: {
+                    [EventName.OnQuest]: (event, context) => {
+                        return event.card === context.source;
+                    }
+                }
+            });
+            this.triggeredAbilities.push(ability);
+            return ability;
         }
 
         protected addBountyAbility(properties: Omit<ITriggeredAbilityBaseProps<this>, 'canBeTriggeredBy'>): void {

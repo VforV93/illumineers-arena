@@ -2,6 +2,9 @@ import AbilityHelper from '../../../AbilityHelper';
 import { SongCard } from '../../../core/card/SongCard';
 import { CardType, DamageCounterType, RelativePlayer, ZoneName } from '../../../core/Constants';
 import type { ICharacterCard } from '../../../core/card/propertyMixins/CharacterProperties';
+import type { AbilityContext } from '../../../core/ability/AbilityContext';
+
+import type { ISongCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
 
 export default class CantHoldItBackAnymore extends SongCard {
     protected override getImplementationId() {
@@ -11,8 +14,8 @@ export default class CantHoldItBackAnymore extends SongCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.setActionAbility({
+    public override setupCardAbilities(registrar: ISongCardAbilityRegistrar) {
+        registrar.setActionAbility({
             title: 'Exert chosen opposing character. Move all damage counters from all other characters to that character.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,
@@ -44,14 +47,14 @@ export default class CantHoldItBackAnymore extends SongCard {
 
                     // First, heal all other characters (removing their damage)
                     const healEffects = otherCharactersWithDamage.map((card) =>
-                        AbilityHelper.immediateEffects.heal({
+                        AbilityHelper.immediateEffects.heal<AbilityContext<SongCard>>({
                             target: card,
                             amount: card.damage
                         })
                     );
 
                     // Then, add the damage to the exerted character
-                    const damageEffect = AbilityHelper.immediateEffects.damageCounter({
+                    const damageEffect = AbilityHelper.immediateEffects.damageCounter<AbilityContext<SongCard>>({
                         type: DamageCounterType.Move,
                         amount: totalDamage,
                         target: exertedCharacter

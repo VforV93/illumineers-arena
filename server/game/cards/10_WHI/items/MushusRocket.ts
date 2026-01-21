@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { ItemCard } from '../../../core/card/ItemCard';
 import { CardType, KeywordName, WildcardRelativePlayer, ZoneName } from '../../../core/Constants';
 
+import type { IInPlayCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
+
 export default class MushusRocket extends ItemCard {
     protected override getImplementationId () {
         return {
@@ -10,8 +12,8 @@ export default class MushusRocket extends ItemCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
+        registrar.addWhenPlayedAbility({
             title: '[I NEED FIREPOWER] When you play this item, chosen character gains Rush this turn.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,
@@ -23,7 +25,7 @@ export default class MushusRocket extends ItemCard {
             }
         });
 
-        this.addActionAbility({
+        registrar.addActionAbility({
             title: '[HITCH A RIDE] <INK_COST> 2, Banish this item — Chosen character gains Rush this turn.',
             cost: [AbilityHelper.costs.abilityActivationResourceCost(2), AbilityHelper.costs.defeatSelf()],
             targetResolver: {

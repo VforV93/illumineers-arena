@@ -1,6 +1,8 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class DocBoldKnight extends CharacterCard {
     protected override getImplementationId() {
         return {
@@ -9,8 +11,8 @@ export default class DocBoldKnight extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        registrar.addWhenPlayedAbility({
             title: '[DRASTIC MEASURES] When you play this character, you may discard your hand to draw 2 cards.',
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.discardEntireHand((context) => ({ target: context.player })),

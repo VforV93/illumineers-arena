@@ -3,6 +3,8 @@ import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, ZoneName } from '../../../core/Constants';
 import { CostAdjustType } from '../../../core/cost/CostAdjuster';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class LadyFamilyDog extends CharacterCard {
     protected override getImplementationId() {
         return {
@@ -11,8 +13,8 @@ export default class LadyFamilyDog extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        registrar.addWhenPlayedAbility({
             title: '[SOMEONE TO CARE FOR] When you play this character, you may play a character with cost 2 or less for free.',
             targetResolver: {
                 zoneFilter: ZoneName.Hand,

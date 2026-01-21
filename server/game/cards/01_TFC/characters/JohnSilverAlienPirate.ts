@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, KeywordName, RelativePlayer, ZoneName } from '../../../core/Constants';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class JohnSilverAlienPirate extends CharacterCard {
     protected override getImplementationId() {
         return {
@@ -10,8 +12,8 @@ export default class JohnSilverAlienPirate extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        registrar.addWhenPlayedAbility({
             title: '[PICK YOUR FIGHTS] When you play this character, chosen opposing character gains Reckless during their next turn.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,
@@ -31,7 +33,7 @@ export default class JohnSilverAlienPirate extends CharacterCard {
             }
         });
 
-        this.addWhenQuestTriggeredAbility({
+        registrar.addWhenQuestTriggeredAbility({
             title: '[PICK YOUR FIGHTS] Whenever this character quests, chosen opposing character gains Reckless during their next turn.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

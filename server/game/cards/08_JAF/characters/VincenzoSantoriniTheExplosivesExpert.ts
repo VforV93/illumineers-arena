@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, ZoneName } from '../../../core/Constants';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class VincenzoSantoriniTheExplosivesExpert extends CharacterCard {
     protected override getImplementationId() {
         return {
@@ -10,8 +12,8 @@ export default class VincenzoSantoriniTheExplosivesExpert extends CharacterCard 
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        registrar.addWhenPlayedAbility({
             title: '[I JUST LIKE TO BLOW THINGS UP] When you play this character, you may deal 3 damage to chosen character.',
             optional: true,
             targetResolver: {

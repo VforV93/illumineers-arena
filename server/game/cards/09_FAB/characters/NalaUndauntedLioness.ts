@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { KeywordName } from '../../../core/Constants';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class NalaUndauntedLioness extends CharacterCard {
     protected override getImplementationId () {
         return {
@@ -10,8 +12,8 @@ export default class NalaUndauntedLioness extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.addConstantAbility({
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        registrar.addConstantAbility({
             title: '[DETERMINED DIVERSION] While this character has no damage, she gets +1<LORE> and gains Resist +1.',
             condition: (context) => context.source.damage === 0,
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats({
@@ -23,7 +25,7 @@ export default class NalaUndauntedLioness extends CharacterCard {
             })
         });
 
-        this.addConstantAbility({
+        registrar.addConstantAbility({
             title: '[DETERMINED DIVERSION] While this character has no damage, she gets +1<LORE> and gains Resist +1.',
             condition: (context) => context.source.damage === 0,
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Resist, amount: 1 })

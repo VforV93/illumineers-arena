@@ -3,6 +3,8 @@ import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, ZoneName } from '../../../core/Constants';
 
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class MotherGothelConceitedManipulator extends CharacterCard {
     protected override getImplementationId () {
         return {
@@ -11,8 +13,8 @@ export default class MotherGothelConceitedManipulator extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        registrar.addWhenPlayedAbility({
             title: '[MOTHER KNOWS BEST] When you play this character, you may pay 3 to return chosen character to their player\'s hand.',
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.payInkCost((context) => ({

@@ -1,6 +1,8 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class YzmaConnivingChemist extends CharacterCard {
     protected override getImplementationId () {
         return {
@@ -9,8 +11,8 @@ export default class YzmaConnivingChemist extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addActionAbility({
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        registrar.addActionAbility({
             title: '[FEEL THE POWER] — <EXERT>',
             cost: AbilityHelper.costs.exhaustSelf(),
             immediateEffect: AbilityHelper.immediateEffects.draw((context) => ({ amount: Math.max(0, 3 - context.player.hand.length) }))

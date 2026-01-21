@@ -1,6 +1,8 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { ActionCard } from '../../../core/card/ActionCard';
 
+import type { IActionCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
+
 export default class SpookySight extends ActionCard {
     protected override getImplementationId() {
         return {
@@ -9,8 +11,8 @@ export default class SpookySight extends ActionCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.setActionAbility({
+    public override setupCardAbilities(registrar: IActionCardAbilityRegistrar<this>) {
+        registrar.setActionAbility({
             title: 'Put all characters with cost 3 or less into their players\' inkwells facedown and exerted.',
             immediateEffect: AbilityHelper.immediateEffects.simultaneous([
                 AbilityHelper.immediateEffects.inkCard((context) => ({

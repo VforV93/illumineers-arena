@@ -1,6 +1,8 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class BasilDisguisedDetective extends CharacterCard {
     protected override getImplementationId() {
         return {
@@ -9,8 +11,8 @@ export default class BasilDisguisedDetective extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addTriggeredAbility({
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        registrar.addTriggeredAbility({
             title: '[TWISTS AND TURNS] During your turn, whenever a card is put into your inkwell, you may pay 1 to have chosen opponent choose and discard a card.',
             when: {
                 onCardInked: (event, context) =>

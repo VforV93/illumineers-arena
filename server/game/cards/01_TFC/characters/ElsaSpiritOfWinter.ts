@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { AbilityRestriction, CardType, TargetMode, ZoneName } from '../../../core/Constants';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class ElsaSpiritOfWinter extends CharacterCard {
     protected override getImplementationId() {
         return {
@@ -10,8 +12,8 @@ export default class ElsaSpiritOfWinter extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addWhenPlayedAbility({
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        registrar.addWhenPlayedAbility({
             title: '[DEEP FREEZE] When you play this character, exert up to 2 chosen characters. They can\'t ready at the start of their next turn.',
             targetResolver: {
                 mode: TargetMode.UpTo,

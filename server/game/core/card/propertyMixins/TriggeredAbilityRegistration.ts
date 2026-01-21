@@ -1,17 +1,25 @@
-import type { IDamageModificationAbilityProps, IReplacementEffectAbilityProps, ITriggeredAbilityProps, IWhenBanishTriggeredAbilityProps, IWhenQuestTriggeredAbilityProps } from '../../../Interfaces';
+import type { IDamageModificationAbilityProps, IReplacementEffectAbilityProps, ITriggeredAbilityProps } from '../../../Interfaces';
 import ReplacementEffectAbility from '../../ability/ReplacementEffectAbility';
 import type TriggeredAbility from '../../ability/TriggeredAbility';
 import type { Card, CardConstructor, ICardState } from '../Card';
 import * as Contract from '../../utils/Contract';
-import { EventName } from '../../Constants';
 import DamageModificationAbility from '../../ability/DamageModificationAbility';
 
-export interface ICardWithTriggeredAbilities {
+export interface ITriggeredAbilityRegistrar<T extends Card> {
+    addTriggeredAbility(properties: ITriggeredAbilityProps<T>): TriggeredAbility;
+    addReplacementEffectAbility(properties: IReplacementEffectAbilityProps<T>): ReplacementEffectAbility;
+    addDamageModificationAbility(properties: IDamageModificationAbilityProps<T>): DamageModificationAbility;
+    addGainedTriggeredAbility(properties: ITriggeredAbilityProps<T>): string;
+    addGainedReplacementEffectAbility(properties: IReplacementEffectAbilityProps<T>): string;
+    addGainedDamageModificationAbility(properties: IDamageModificationAbilityProps<T>): string;
+}
+
+export interface ICardWithTriggeredAbilities<T extends Card> {
     getTriggeredAbilities(): TriggeredAbility[];
-    addDamageModificationAbility(properties: IDamageModificationAbilityProps): DamageModificationAbility;
-    addGainedTriggeredAbility(properties: ITriggeredAbilityProps): string;
-    addGainedReplacementEffectAbility(properties: IReplacementEffectAbilityProps): string;
-    addGainedDamageModificationAbility(properties: IDamageModificationAbilityProps): string;
+    addDamageModificationAbility(properties: IDamageModificationAbilityProps<T>): DamageModificationAbility;
+    addGainedTriggeredAbility(properties: ITriggeredAbilityProps<T>): string;
+    addGainedReplacementEffectAbility(properties: IReplacementEffectAbilityProps<T>): string;
+    addGainedDamageModificationAbility(properties: IDamageModificationAbilityProps<T>): string;
     removeGainedTriggeredAbility(removeAbilityUuid: string): void;
     removeGainedReplacementEffectAbility(removeAbilityUuid: string): void;
     removeGainedDamageModificationAbility(removeAbilityUuid: string): void;
@@ -29,28 +37,28 @@ export function WithTriggeredAbilities<TBaseClass extends CardConstructor<TState
             return this.triggeredAbilities;
         }
 
-        public override canRegisterTriggeredAbilities(): this is ICardWithTriggeredAbilities {
+        public override canRegisterTriggeredAbilities(): this is ICardWithTriggeredAbilities<this> {
             return true;
+        }
+
+        protected override getAbilityRegistrar() {
+            const registrar: ITriggeredAbilityRegistrar<this> = {
+                addTriggeredAbility: (properties: ITriggeredAbilityProps<this>) => this.addTriggeredAbility(properties),
+                addReplacementEffectAbility: (properties: IReplacementEffectAbilityProps<this>) => this.addReplacementEffectAbility(properties),
+                addDamageModificationAbility: (properties: IDamageModificationAbilityProps<this>) => this.addDamageModificationAbility(properties),
+                addGainedTriggeredAbility: (properties: ITriggeredAbilityProps<this>) => this.addGainedTriggeredAbility(properties),
+                addGainedReplacementEffectAbility: (properties: IReplacementEffectAbilityProps<this>) => this.addGainedReplacementEffectAbility(properties),
+                addGainedDamageModificationAbility: (properties: IDamageModificationAbilityProps<this>) => this.addGainedDamageModificationAbility(properties)
+            };
+
+            return {
+                ...super.getAbilityRegistrar(),
+                ...registrar
+            };
         }
 
         protected addTriggeredAbility(properties: ITriggeredAbilityProps<this>): TriggeredAbility {
             const ability = this.createTriggeredAbility(properties);
-            this.triggeredAbilities.push(ability);
-            return ability;
-        }
-
-        protected addWhenQuestTriggeredAbility(properties: IWhenQuestTriggeredAbilityProps<this>): TriggeredAbility {
-            const ability = this.createTriggeredAbility({ ...properties, when: { [EventName.OnQuest]: (event, context) => {
-                return event.card === context.source;
-            } } });
-            this.triggeredAbilities.push(ability);
-            return ability;
-        }
-
-        protected addWhenBanishTriggeredAbility(properties: IWhenBanishTriggeredAbilityProps<this>): TriggeredAbility {
-            const ability = this.createTriggeredAbility({ ...properties, when: { [EventName.OnCardBanished]: (event, context) => {
-                return event.card === context.source;
-            } } });
             this.triggeredAbilities.push(ability);
             return ability;
         }

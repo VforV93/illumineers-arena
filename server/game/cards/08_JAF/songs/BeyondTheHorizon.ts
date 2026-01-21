@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { SongCard } from '../../../core/card/SongCard';
 
 
+import type { ISongCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
+
 export default class BeyondTheHorizon extends SongCard {
     protected override getImplementationId () {
         return {
@@ -10,8 +12,8 @@ export default class BeyondTheHorizon extends SongCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities(registrar: ISongCardAbilityRegistrar) {
+        registrar.setActionAbility({
             title: 'Choose any number of players. They discard their hands and draw 3 cards each.',
             immediateEffect: AbilityHelper.immediateEffects.chooseModalEffects({
                 amountOfChoices: 1,

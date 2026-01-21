@@ -1,6 +1,8 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class ClarabelleLightOnHerHooves extends CharacterCard {
     protected override getImplementationId() {
         return {
@@ -9,8 +11,8 @@ export default class ClarabelleLightOnHerHooves extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addTriggeredAbility({
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        registrar.addTriggeredAbility({
             title: '[KEEP IN STEP] At the end of your turn, if chosen opponent has more cards in their hand than you, you may draw cards until you have the same number.',
             when: {
                 onRoundEnded: (event, context) => {

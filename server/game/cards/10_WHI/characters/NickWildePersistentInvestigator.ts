@@ -3,6 +3,8 @@ import { CharacterCard } from '../../../core/card/CharacterCard';
 import { PhaseName, Subtype } from '../../../core/Constants';
 import { DefeatCardSystem } from '../../../gameSystems/DefeatCardSystem';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class NickWildePersistentInvestigator extends CharacterCard {
     protected override getImplementationId () {
         return {
@@ -11,8 +13,8 @@ export default class NickWildePersistentInvestigator extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.addTriggeredAbility({
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        registrar.addTriggeredAbility({
             title: '[CASE CLOSED] During your turn, whenever one of your Detective characters banishes another character in a challenge, draw a card.',
             when: {
                 onCardBanished: (event, context) => {

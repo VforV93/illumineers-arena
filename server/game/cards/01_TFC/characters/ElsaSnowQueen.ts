@@ -3,6 +3,8 @@ import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, RelativePlayer, ZoneName } from '../../../core/Constants';
 
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class ElsaSnowQueen extends CharacterCard {
     protected override getImplementationId () {
         return {
@@ -11,8 +13,8 @@ export default class ElsaSnowQueen extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addActionAbility({
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        registrar.addActionAbility({
             title: '[FREEZE] <EXERT> chosen opposing character.',
             cost: AbilityHelper.costs.exhaustSelf(),
             targetResolver: {

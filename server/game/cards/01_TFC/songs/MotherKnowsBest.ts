@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { SongCard } from '../../../core/card/SongCard';
 import { CardType, ZoneName } from '../../../core/Constants';
 
+import type { ISongCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
+
 export default class MotherKnowsBest extends SongCard {
     protected override getImplementationId () {
         return {
@@ -10,8 +12,8 @@ export default class MotherKnowsBest extends SongCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities(registrar: ISongCardAbilityRegistrar) {
+        registrar.setActionAbility({
             title: 'Return chosen character to their player\'s hand.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

@@ -1,6 +1,8 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class LumiereFieryFriend extends CharacterCard {
     protected override getImplementationId () {
         return {
@@ -9,8 +11,8 @@ export default class LumiereFieryFriend extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.addConstantAbility({
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        registrar.addConstantAbility({
             title: '[FERVENT ADDRESS] Your other characters get +1<STRENGTH>.',
             matchTarget: (card, context) => card.owner === context.source.owner && card !== context.source && card.isCharacter(),
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats({

@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, GainLoreType, RelativePlayer, TargetMode, ZoneName } from '../../../core/Constants';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class MauiHalfShark extends CharacterCard {
     protected override getImplementationId() {
         return {
@@ -10,8 +12,8 @@ export default class MauiHalfShark extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addTriggeredAbility({
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        registrar.addTriggeredAbility({
             title: '[WAYFINDING] Whenever you play an action, gain 1 lore.',
             when: {
                 onCardPlayed: (event, context) => event.card.controller === context.source.controller && event.card.isAction()
@@ -19,7 +21,7 @@ export default class MauiHalfShark extends CharacterCard {
             immediateEffect: AbilityHelper.immediateEffects.gainLore({ loreAmount: 1, type: GainLoreType.Other })
         });
 
-        this.addTriggeredAbility({
+        registrar.addTriggeredAbility({
             title: '[CHEEEEHOOOO!] Whenever this character challenges another character, you may return an action card from your discard to your hand.',
             when: {
                 onAttackDeclared: (event, context) => event.attack.attacker === context.source

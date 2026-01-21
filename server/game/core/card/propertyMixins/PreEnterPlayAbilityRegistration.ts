@@ -1,6 +1,11 @@
 import type { IActionAbilityProps } from '../../../Interfaces';
 import type PreEnterPlayAbility from '../../ability/PreEnterPlayAbility';
+import type { Card } from '../Card';
 import type { IPlayableCardState, PlayableCardConstructor } from '../baseClasses/PlayableCard';
+
+export interface IPreEnterPlayAbilityRegistrar<T extends Card> {
+    addPreEnterPlayAbility(properties: IActionAbilityProps<T>): PreEnterPlayAbility;
+}
 
 export interface ICardWithPreEnterPlayAbilities {
     getPreEnterPlayAbilities(): PreEnterPlayAbility[];
@@ -21,6 +26,17 @@ export function WithPreEnterPlayAbilities<TBaseClass extends PlayableCardConstru
 
         public override canRegisterPreEnterPlayAbilities(): this is ICardWithPreEnterPlayAbilities {
             return true;
+        }
+
+        protected override getAbilityRegistrar() {
+            const registrar: IPreEnterPlayAbilityRegistrar<this> = {
+                addPreEnterPlayAbility: (properties: IActionAbilityProps<this>) => this.addPreEnterPlayAbility(properties)
+            };
+
+            return {
+                ...super.getAbilityRegistrar(),
+                ...registrar
+            };
         }
     };
 }

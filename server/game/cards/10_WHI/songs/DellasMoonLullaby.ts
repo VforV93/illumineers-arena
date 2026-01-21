@@ -3,6 +3,8 @@ import { SongCard } from '../../../core/card/SongCard';
 import { CardType, RelativePlayer, ZoneName } from '../../../core/Constants';
 
 
+import type { ISongCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
+
 export default class DellasMoonLullaby extends SongCard {
     protected override getImplementationId () {
         return {
@@ -11,8 +13,8 @@ export default class DellasMoonLullaby extends SongCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities(registrar: ISongCardAbilityRegistrar) {
+        registrar.setActionAbility({
             title: 'Chosen opposing character gets -2<STRENGTH> until the start of your next turn. Draw a card.',
             immediateEffect: AbilityHelper.immediateEffects.chooseModalEffects({
                 amountOfChoices: 2,

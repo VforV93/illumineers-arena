@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { AbilityType, GainLoreType, KeywordName } from '../../../core/Constants';
 
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
+
 export default class DumboNinthWonderOfTheUniverse extends CharacterCard {
     protected override getImplementationId () {
         return {
@@ -10,8 +12,8 @@ export default class DumboNinthWonderOfTheUniverse extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.addActionAbility({
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        registrar.addActionAbility({
             title: '[BREAKING RECORDS] <EXERT> 1<INK_COST> — Draw a card and gain 1 lore',
             cost: [AbilityHelper.costs.exhaustSelf(), AbilityHelper.costs.abilityActivationResourceCost(1)],
             immediateEffect: AbilityHelper.immediateEffects.simultaneous([
@@ -20,7 +22,7 @@ export default class DumboNinthWonderOfTheUniverse extends CharacterCard {
             ])
         });
 
-        this.addConstantAbility({
+        registrar.addConstantAbility({
             title: '[MAKING HISTORY] Your other characters with Evasive gain "<EXERT>, <COST> 1 — Draw a card and gain 1 lore."',
             matchTarget: (card, context) => card.owner === context.source.owner && card !== context.source && card.isCharacter() && card.hasSomeKeyword(KeywordName.Evasive),
             ongoingEffect: AbilityHelper.ongoingEffects.gainAbility({

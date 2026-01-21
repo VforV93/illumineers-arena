@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { LocationCard } from '../../../core/card/LocationCard';
 import { RelativePlayer } from '../../../core/Constants';
 
+import type { IInPlayCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
+
 export default class TheLibraryAGiftForBelle extends LocationCard {
     protected override getImplementationId () {
         return {
@@ -10,8 +12,8 @@ export default class TheLibraryAGiftForBelle extends LocationCard {
         };
     }
 
-    public override setupCardAbilities() {
-        this.addTriggeredAbility({
+    public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
+        registrar.addTriggeredAbility({
             title: '[LOST IN A BOOK] Whenever a character is banished while here, you may draw a card.',
             when: {
                 onCardBanished: (event, context) => this.isValidDefeat(event, context)

@@ -3,6 +3,8 @@ import { SongCard } from '../../../core/card/SongCard';
 import { CardType, KeywordName, Subtype } from '../../../core/Constants';
 
 
+import type { ISongCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
+
 export default class HeHurledHisThunderbolt extends SongCard {
     protected override getImplementationId () {
         return {
@@ -11,8 +13,8 @@ export default class HeHurledHisThunderbolt extends SongCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities(registrar: ISongCardAbilityRegistrar) {
+        registrar.setActionAbility({
             title: 'Deal 4 damage to chosen character. Your Deity characters gain Challenger +2 this turn.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,

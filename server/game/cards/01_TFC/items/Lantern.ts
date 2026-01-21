@@ -3,6 +3,8 @@ import { ItemCard } from '../../../core/card/ItemCard';
 import { CardType } from '../../../core/Constants';
 import * as AbilityLimit from '../../../core/ability/AbilityLimit';
 
+import type { IInPlayCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
+
 export default class Lantern extends ItemCard {
     protected override getImplementationId () {
         return {
@@ -11,8 +13,8 @@ export default class Lantern extends ItemCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.addActionAbility({
+    public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
+        registrar.addActionAbility({
             title: '[BIRTHDAY LIGHTS] <EXERT> — You pay 1 <INK_COST> less for the next character you play this turn.',
             cost: AbilityHelper.costs.exhaustSelf(),
             immediateEffect: AbilityHelper.immediateEffects.forThisPhasePlayerEffect({

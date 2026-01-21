@@ -2,6 +2,8 @@ import AbilityHelper from '../../../AbilityHelper';
 import { SongCard } from '../../../core/card/SongCard';
 import { TargetMode } from '../../../core/Constants';
 
+import type { ISongCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
+
 export default class DigALittleDeeper extends SongCard {
     protected override getImplementationId () {
         return {
@@ -10,8 +12,8 @@ export default class DigALittleDeeper extends SongCard {
         };
     }
 
-    public override setupCardAbilities () {
-        this.setActionAbility({
+    public override setupCardAbilities(registrar: ISongCardAbilityRegistrar) {
+        registrar.setActionAbility({
             title: 'Look at the top 7 cards of your deck. Put 2 into your hand and the rest on the bottom of your deck in any order.',
             immediateEffect: AbilityHelper.immediateEffects.deckSearch(
                 {

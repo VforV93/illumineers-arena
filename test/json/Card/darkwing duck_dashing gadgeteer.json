@@ -1,0 +1,29 @@
+{
+  "name": "Darkwing Duck",
+  "subtitle": "Dashing Gadgeteer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Super",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "MODERN MARVEL Whenever this character quests, you may put an item card from your discard on the bottom of your deck. If you do, you may play an item with cost 5 or less from your discard for free.",
+  "flavor_text": "I've got things in here that haven't even been tested yet!",
+  "set_id": {
+    "set": "WSP",
+    "number": "150"
+  },
+  "rarity": "super",
+  "id": "150_WSP",
+  "internal_name": "darkwing duck_dashing gadgeteer"
+}

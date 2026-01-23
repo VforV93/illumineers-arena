@@ -22498,5 +22498,401 @@
     ],
     "ink_cost": 2,
     "type": "location"
+  },
+  {
+    "id": "7_WSP",
+    "internal_name": "stitch_carefree snowboarder",
+    "name": "Stitch",
+    "subtitle": "Carefree Snowboarder",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "16_WSP",
+    "internal_name": "timon_snowball swiper",
+    "name": "Timon",
+    "subtitle": "Snowball Swiper",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "18_WSP",
+    "internal_name": "pleakley_arctic naturalist",
+    "name": "Pleakley",
+    "subtitle": "Arctic Naturalist",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "19_WSP",
+    "internal_name": "jumba jookiba_prolific inventor",
+    "name": "Jumba Jookiba",
+    "subtitle": "Prolific Inventor",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 8,
+    "type": "character"
+  },
+  {
+    "id": "21_WSP",
+    "internal_name": "reuben_sandwich expert",
+    "name": "Reuben",
+    "subtitle": "Sandwich Expert",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "22_WSP",
+    "internal_name": "pocahontas_peacekeeper",
+    "name": "Pocahontas",
+    "subtitle": "Peacekeeper",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "25_WSP",
+    "internal_name": "angel_siren singer",
+    "name": "Angel",
+    "subtitle": "Siren Singer",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "32_WSP",
+    "internal_name": "ohana means family",
+    "name": "Ohana Means Family",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3,
+    "type": "action"
+  },
+  {
+    "id": "48_WSP",
+    "internal_name": "tinker bell_snowflake collector",
+    "name": "Tinker Bell",
+    "subtitle": "Snowflake Collector",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "49_WSP",
+    "internal_name": "genie_magical researcher",
+    "name": "Genie",
+    "subtitle": "Magical Researcher",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "83_WSP",
+    "internal_name": "goofy_ghost of jacob marley",
+    "name": "Goofy",
+    "subtitle": "Ghost of Jacob Marley",
+    "set": "WSP",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "89_WSP",
+    "internal_name": "white rabbit_late again",
+    "name": "White Rabbit",
+    "subtitle": "Late Again",
+    "set": "WSP",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "91_WSP",
+    "internal_name": "mickey mouse_snowboard ace",
+    "name": "Mickey Mouse",
+    "subtitle": "Snowboard Ace",
+    "set": "WSP",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 6,
+    "type": "character"
+  },
+  {
+    "id": "93_WSP",
+    "internal_name": "donald duck_fred honeywell",
+    "name": "Donald Duck",
+    "subtitle": "Fred Honeywell",
+    "set": "WSP",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "95_WSP",
+    "internal_name": "snowball fight",
+    "name": "Snowball Fight",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2,
+    "type": "action"
+  },
+  {
+    "id": "112_WSP",
+    "internal_name": "elisa maza_transformed gargoyle",
+    "name": "Elisa Maza",
+    "subtitle": "Transformed Gargoyle",
+    "set": "WSP",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "116_WSP",
+    "internal_name": "negaduck_public enemy number one",
+    "name": "Negaduck",
+    "subtitle": "Public Enemy Number One",
+    "set": "WSP",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "118_WSP",
+    "internal_name": "beast_snowfield troublemaker",
+    "name": "Beast",
+    "subtitle": "Snowfield Troublemaker",
+    "set": "WSP",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "126_WSP",
+    "internal_name": "willie the giant_ghost of christmas present",
+    "name": "Willie the Giant",
+    "subtitle": "Ghost of Christmas Present",
+    "set": "WSP",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "146_WSP",
+    "internal_name": "jiminy cricket_ghost of christmas past",
+    "name": "Jiminy Cricket",
+    "subtitle": "Ghost of Christmas Past",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "148_WSP",
+    "internal_name": "gramma tala_connected to nature",
+    "name": "Gramma Tala",
+    "subtitle": "Connected to Nature",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 12,
+    "type": "character"
+  },
+  {
+    "id": "150_WSP",
+    "internal_name": "darkwing duck_dashing gadgeteer",
+    "name": "Darkwing Duck",
+    "subtitle": "Dashing Gadgeteer",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "152_WSP",
+    "internal_name": "scrooge mcduck_reformed ebenezer",
+    "name": "Scrooge McDuck",
+    "subtitle": "Reformed Ebenezer",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 6,
+    "type": "character"
+  },
+  {
+    "id": "154_WSP",
+    "internal_name": "pete_ghost of christmas future",
+    "name": "Pete",
+    "subtitle": "Ghost of Christmas Future",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "155_WSP",
+    "internal_name": "moana_curious explorer",
+    "name": "Moana",
+    "subtitle": "Curious Explorer",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "160_WSP",
+    "internal_name": "scrooge mcduck_miserly ebenezer",
+    "name": "Scrooge McDuck",
+    "subtitle": "Miserly Ebenezer",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "176_WSP",
+    "internal_name": "gantu_hamsterviel's accomplice",
+    "name": "Gantu",
+    "subtitle": "Hamsterviel's Accomplice",
+    "set": "WSP",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 1,
+    "type": "character"
+  },
+  {
+    "id": "177_WSP",
+    "internal_name": "launchpad_trusty sidekick",
+    "name": "Launchpad",
+    "subtitle": "Trusty Sidekick",
+    "set": "WSP",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "185_WSP",
+    "internal_name": "stitch_high badness level",
+    "name": "Stitch",
+    "subtitle": "High Badness Level",
+    "set": "WSP",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "186_WSP",
+    "internal_name": "dr. hamsterviel_infamous scientist",
+    "name": "Dr. Hamsterviel",
+    "subtitle": "Infamous Scientist",
+    "set": "WSP",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 8,
+    "type": "character"
+  },
+  {
+    "id": "191_WSP",
+    "internal_name": "angel_experiment 624",
+    "name": "Angel",
+    "subtitle": "Experiment 624",
+    "set": "WSP",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "192_WSP",
+    "internal_name": "darkwing duck_cool under pressure",
+    "name": "Darkwing Duck",
+    "subtitle": "Cool Under Pressure",
+    "set": "WSP",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 7,
+    "type": "character"
+  },
+  {
+    "id": "199_WSP",
+    "internal_name": "winterspell",
+    "name": "Winterspell",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 1,
+    "type": "action"
   }
 ]

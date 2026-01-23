@@ -1,0 +1,30 @@
+{
+  "name": "Pete",
+  "subtitle": "Ghost of Christmas Future",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Boost"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Ghost"
+  ],
+  "rules_text": "Boost 1 (Once during your turn, you may pay 1 to put the top card of your deck facedown under this character.) FOREBODING GLANCE Whenever this character quests, look at a number of cards from the top of your deck equal to the number of cards under him. Put one into your hand and put the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "154"
+  },
+  "rarity": "rare",
+  "id": "154_WSP",
+  "internal_name": "pete_ghost of christmas future"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "White Rabbit",
+  "subtitle": "Late Again",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "UNDERDOG If this is your first turn and you're not the first player, you pay 1 less to play this character. Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "89"
+  },
+  "rarity": "uncommon",
+  "id": "89_WSP",
+  "internal_name": "white rabbit_late again"
+}

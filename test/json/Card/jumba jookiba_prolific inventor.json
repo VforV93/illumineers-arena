@@ -1,0 +1,29 @@
+{
+  "name": "Jumba Jookiba",
+  "subtitle": "Prolific Inventor",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Alien",
+    "Inventor"
+  ],
+  "rules_text": "WELCOMING CROWD For each character you have in play, you pay 1 less to play this character. I AM HELPING Whenever this character quests, you may remove all damage from chosen character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "19"
+  },
+  "rarity": "rare",
+  "id": "19_WSP",
+  "internal_name": "jumba jookiba_prolific inventor"
+}

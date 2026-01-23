@@ -1,0 +1,28 @@
+{
+  "name": "Stitch",
+  "subtitle": "Carefree Snowboarder",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Alien"
+  ],
+  "rules_text": "BRING YOUR FRIENDS Whenever this character quests, if you have 2 or more other characters in play, you may draw a card.",
+  "flavor_text": "First one down the mountain gets all the marshmallows for their cocoa! —Lilo",
+  "set_id": {
+    "set": "WSP",
+    "number": "7"
+  },
+  "rarity": "rare",
+  "id": "7_WSP",
+  "internal_name": "stitch_carefree snowboarder"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Stitch",
+  "subtitle": "High Badness Level",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Alien"
+  ],
+  "rules_text": "AMPED UP While you have a character named Lilo in play, this character gains Challenger +3. (They get +3 while challenging.)",
+  "flavor_text": "No more caffeine for you. —Lilo",
+  "set_id": {
+    "set": "WSP",
+    "number": "185"
+  },
+  "rarity": "common",
+  "id": "185_WSP",
+  "internal_name": "stitch_high badness level"
+}

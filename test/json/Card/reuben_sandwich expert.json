@@ -1,0 +1,28 @@
+{
+  "name": "Reuben",
+  "subtitle": "Sandwich Expert",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Alien"
+  ],
+  "rules_text": "LUNCH SPECIAL — Remove up to 2 damage from chosen character of yours. For each 1 damage removed this way, you pay 1 less for the next character you play this turn.",
+  "flavor_text": "At least I'll be ready in case of a sandwich shortage.",
+  "set_id": {
+    "set": "WSP",
+    "number": "21"
+  },
+  "rarity": "rare",
+  "id": "21_WSP",
+  "internal_name": "reuben_sandwich expert"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Donald Duck",
+  "subtitle": "Fred Honeywell",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "SPIRIT OF GIVING Whenever you use the Boost ability of a character, you may put the top card of your deck under them facedown. WELL WISHES During opponents' turns, whenever one of your other characters is banished, you may draw a card for each card that was under them.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "93"
+  },
+  "rarity": "legendary",
+  "id": "93_WSP",
+  "internal_name": "donald duck_fred honeywell"
+}

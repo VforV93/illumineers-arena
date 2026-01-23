@@ -1,0 +1,27 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Snowboard Ace",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "SLIPPERY SLOPE When you play this character and when he leaves play, each opponent chooses and discards a card.",
+  "flavor_text": "Now, that's what I call shredding!",
+  "set_id": {
+    "set": "WSP",
+    "number": "91"
+  },
+  "rarity": "uncommon",
+  "id": "91_WSP",
+  "internal_name": "mickey mouse_snowboard ace"
+}

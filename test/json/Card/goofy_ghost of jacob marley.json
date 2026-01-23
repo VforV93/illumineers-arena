@@ -1,0 +1,30 @@
+{
+  "name": "Goofy",
+  "subtitle": "Ghost of Jacob Marley",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Boost"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Ghost"
+  ],
+  "rules_text": "Boost 2 (Once during your turn, you may pay 2 to put the top card of your deck facedown under this character.) GRAVE OUTCOME When this character is banished, each opponent chooses and discards a card for each card that was under him.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "83"
+  },
+  "rarity": "super",
+  "id": "83_WSP",
+  "internal_name": "goofy_ghost of jacob marley"
+}

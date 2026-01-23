@@ -1,0 +1,30 @@
+{
+  "name": "Angel",
+  "subtitle": "Siren Singer",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Alien"
+  ],
+  "rules_text": "UNDERDOG If this is your first turn and you're not the first player, you pay 1 less to play this character. Singer 3 (This character counts as cost 3 to sing songs.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "25"
+  },
+  "rarity": "uncommon",
+  "id": "25_WSP",
+  "internal_name": "angel_siren singer"
+}

@@ -1320,6 +1320,10 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             return super.hasCardUnder() || this.shiftZone?.getCards().length > 0;
         }
 
+        public override numberOfCardsUnder(): number {
+            return super.numberOfCardsUnder() + this.shiftZone?.getCards().length ?? 0;
+        }
+
         public getMaxCharacterAttackLimit(): number {
             let attackLimit = 1;
             if (this.hasOngoingEffect(EffectName.CanAttackMultipleUnitsSimultaneously)) {

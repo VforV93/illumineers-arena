@@ -28,6 +28,7 @@ export interface ILastKnownInformation {
     parentCard?: ICharacterCard;
     charactersIn?: ICharacterCard[];
     shiftedCharacters?: ICharacterCard[];
+    numberOfCardsUnder?: number;
 }
 
 
@@ -157,7 +158,8 @@ export abstract class GameSystem<TContext extends AbilityContext = AbilityContex
                 arena: card.zoneName,
                 controller: card.controller,
                 damage: card.damage,
-                shiftedCharacters: card.shiftedCharacterCards
+                shiftedCharacters: card.shiftedCharacterCards,
+                numberOfCardsUnder: card.numberOfCardsUnder()
             };
         }
 

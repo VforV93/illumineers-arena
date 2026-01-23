@@ -1,0 +1,29 @@
+{
+  "name": "Dr. Hamsterviel",
+  "subtitle": "Infamous Scientist",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Alien",
+    "Inventor"
+  ],
+  "rules_text": "CONTROLLED VARIABLES For each Alien character card in your discard, you pay 1 less to play this character. AWESTRUCK When you play this character, chosen opposing character can't challenge during their next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "186"
+  },
+  "rarity": "rare",
+  "id": "186_WSP",
+  "internal_name": "dr. hamsterviel_infamous scientist"
+}

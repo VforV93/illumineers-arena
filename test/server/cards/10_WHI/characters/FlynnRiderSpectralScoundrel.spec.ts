@@ -52,7 +52,8 @@ describe('Flynn Rider Spectral Scoundrel', function() {
                 // After using Boost, Flynn should have a card under him and gain the stat bonus
                 expect(context.flynnRiderSpectralScoundrel.hasCardUnder()).toBeTrue();
                 expect(context.flynnRiderSpectralScoundrel.getStrength()).toBe(3);  // Base 1 + 2 from ability
-                expect(context.flynnRiderSpectralScoundrel.getWillpower()).toBe(3);  // Base 2 + 1 from ability
+                expect(context.flynnRiderSpectralScoundrel.getWillpower()).toBe(2);  // Base 2 + 1 from ability
+                expect(context.flynnRiderSpectralScoundrel.getQuestValue()).toBe(2);  // Base 1 + 1 from ability
             });
         });
     });

@@ -1,0 +1,28 @@
+{
+  "name": "Gantu",
+  "subtitle": "Hamsterviel's Accomplice",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Alien",
+    "Captain"
+  ],
+  "rules_text": "EASY TARGET When you play this character, choose and discard a card.",
+  "flavor_text": "I'd better be getting paid for this.",
+  "set_id": {
+    "set": "WSP",
+    "number": "176"
+  },
+  "rarity": "uncommon",
+  "id": "176_WSP",
+  "internal_name": "gantu_hamsterviel's accomplice"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Genie",
+  "subtitle": "Magical Researcher",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Boost"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Whisper"
+  ],
+  "rules_text": "Boost 1 (Once during your turn, you may pay 1 to put the top card of your deck facedown under this character.) INCREASING WISDOM This character gets +1 for each card under him.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "49"
+  },
+  "rarity": "rare",
+  "id": "49_WSP",
+  "internal_name": "genie_magical researcher"
+}

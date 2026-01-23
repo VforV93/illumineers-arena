@@ -1,0 +1,27 @@
+{
+  "name": "Gramma Tala",
+  "subtitle": "Connected to Nature",
+  "type": "character",
+  "ink_cost": 12,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor"
+  ],
+  "rules_text": "ANCESTORS' GIFT For each card in your inkwell, you pay 1 less to play this character.",
+  "flavor_text": "Ice fishing? No, no—this is ice <feeding>!",
+  "set_id": {
+    "set": "WSP",
+    "number": "148"
+  },
+  "rarity": "rare",
+  "id": "148_WSP",
+  "internal_name": "gramma tala_connected to nature"
+}

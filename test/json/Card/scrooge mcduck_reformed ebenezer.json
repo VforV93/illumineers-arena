@@ -1,0 +1,29 @@
+{
+  "name": "Scrooge McDuck",
+  "subtitle": "Reformed Ebenezer",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Scrooge McDuck.) SPREADING JOY When you play this character, you may put a card from the top of your deck facedown under each of your other characters. If you do, those characters gain Ward until the start of your next turn. (Opponents can't choose them except to challenge.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "152"
+  },
+  "rarity": "legendary",
+  "id": "152_WSP",
+  "internal_name": "scrooge mcduck_reformed ebenezer"
+}

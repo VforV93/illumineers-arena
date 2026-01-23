@@ -1,0 +1,30 @@
+{
+  "name": "Beast",
+  "subtitle": "Snowfield Troublemaker",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.) DYNAMIC MANEUVER Whenever this character challenges, if he's at a location, he takes no damage from the challenge.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "118"
+  },
+  "rarity": "super",
+  "id": "118_WSP",
+  "internal_name": "beast_snowfield troublemaker"
+}

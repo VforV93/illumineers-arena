@@ -1,0 +1,30 @@
+{
+  "name": "Jiminy Cricket",
+  "subtitle": "Ghost of Christmas Past",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Boost"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Ghost"
+  ],
+  "rules_text": "Boost 2 (Once during your turn, you may pay 2 to put the top card of your deck facedown under this character.) LOOK INTO YOUR PAST Whenever you put a card under this character, you may put a card from your discard into your inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "146"
+  },
+  "rarity": "uncommon",
+  "id": "146_WSP",
+  "internal_name": "jiminy cricket_ghost of christmas past"
+}

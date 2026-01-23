@@ -1,0 +1,31 @@
+{
+  "name": "Darkwing Duck",
+  "subtitle": "Cool Under Pressure",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 6,
+  "willpower": 8,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "Shift 5 (You may pay 5 to play this on top of one of your characters named Darkwing Duck.) TAKE THAT! During your turn, whenever an item is banished, you may pay 1 to deal 2 damage to chosen character. EVILDOERS BEWARE! This character can challenge ready Villain characters.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "192"
+  },
+  "rarity": "legendary",
+  "id": "192_WSP",
+  "internal_name": "darkwing duck_cool under pressure"
+}

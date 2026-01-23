@@ -8,6 +8,7 @@ import type { IDeckValidationFailures } from './DeckInterfaces';
 import { DeckValidationFailureReason, type IDecklistInternal, type ILorcanaDbFormatCardEntry } from './DeckInterfaces';
 import { LorcanaGameFormat } from '../../LorcanaGameFormat';
 import { Card } from '../../game/core/card/Card';
+import * as Helpers from '../../game/core/utils/Helpers';
 
 enum LorcanaSet {
     TFC = 'tfc',
@@ -20,12 +21,37 @@ enum LorcanaSet {
     JAF = 'jaf',
     FAB = 'fab',
     WHI = 'whi',
+    WSP = 'wsp',
 }
 
-// Infinity: LorcanaSet.TFC, LorcanaSet.ROF, LorcanaSet.INK, LorcanaSet.URS,
-const legalSets = [LorcanaSet.SSK, LorcanaSet.AZS, LorcanaSet.ARI, LorcanaSet.JAF, LorcanaSet.FAB, LorcanaSet.WHI];
+enum LorcanaRotationBlock {
+    Block0,
+    BlockA,
+    BlockB
+}
 
-const bannedCards = new Map([]);
+const rotationBlocks = new Map<LorcanaRotationBlock, Set<LorcanaSet>>([
+    [LorcanaRotationBlock.Block0, new Set([LorcanaSet.TFC, LorcanaSet.ROF, LorcanaSet.INK, LorcanaSet.URS])],
+    [LorcanaRotationBlock.BlockA, new Set([LorcanaSet.SSK, LorcanaSet.AZS, LorcanaSet.ARI, LorcanaSet.JAF, LorcanaSet.FAB, LorcanaSet.WHI])],
+    [LorcanaRotationBlock.BlockB, new Set([LorcanaSet.WSP])],
+]);
+
+// // Infinity: LorcanaSet.TFC, LorcanaSet.ROF, LorcanaSet.INK, LorcanaSet.URS,
+// const legalSets = [LorcanaSet.SSK, LorcanaSet.AZS, LorcanaSet.ARI, LorcanaSet.JAF, LorcanaSet.FAB, LorcanaSet.WHI];
+
+const legalBlocksForFormat = new Map<LorcanaGameFormat, Set<LorcanaRotationBlock>>([
+    [LorcanaGameFormat.Constructed, new Set([LorcanaRotationBlock.BlockA])],
+    [LorcanaGameFormat.Infinity, new Set([LorcanaRotationBlock.Block0, LorcanaRotationBlock.BlockA])],
+    [LorcanaGameFormat.NextSetPreview, new Set([LorcanaRotationBlock.BlockA, LorcanaRotationBlock.BlockB])],
+]);
+
+const bannedConstructedCards = new Map<string, string>([]);
+
+const bannedCardsPerFormat = new Map<LorcanaGameFormat, Map<string, string>>([
+    [LorcanaGameFormat.Constructed, bannedConstructedCards],
+    [LorcanaGameFormat.Infinity, new Map<string, string>()],
+    [LorcanaGameFormat.NextSetPreview, bannedConstructedCards]
+]);
 
 const maxCopiesOfCards = new Map([
     ['4a_INK', 99],  // Dalmatian Puppy - Tail Wagger
@@ -38,10 +64,9 @@ interface ICardCheckData {
     type: CardType;
     ink_colors: InkColor[];
     set: LorcanaSet;
-    banned: boolean;
     implemented: boolean;
     max_copies_of_card_override?: number;
-    legality: LorcanaGameFormat;
+    legalFormats: Set<LorcanaGameFormat>;
 }
 
 export class DeckValidator {
@@ -57,9 +82,35 @@ export class DeckValidator {
         return new DeckValidator(allCardsData, cardDataGetter.setCodeMap, cardDataGetter.constructedLegalityCardMap);
     }
 
+    private static legalFormatsForCard(
+        cardData: ICardDataJson,
+        formatToSetMap: Map<LorcanaGameFormat, Set<LorcanaSet>>,
+        setCodes: LorcanaSet[]
+    ): Set<LorcanaGameFormat> {
+        const legalFormats = new Set<LorcanaGameFormat>();
+        // const sets = cardData.setCodes
+        //     ? cardData.setCodes.map((code) => EnumHelpers.checkConvertToEnum(code.set, LorcanaSet)[0])
+        //     : [EnumHelpers.checkConvertToEnum(cardData.set_id.set, LorcanaSet)[0]];
+
+        for (const [format, legalSets] of formatToSetMap) {
+            const hasSetCodeFromLegalSet = setCodes.some((set) => legalSets.has(set));
+
+            if (hasSetCodeFromLegalSet) {
+                legalFormats.add(format);
+            }
+        }
+
+        return legalFormats;
+    }
+
     private constructor(allCardsData: ICardDataJson[], setCodeToId: Map<string, string>, constructedLegalityCardMap: IConstructedLegalityCardMap) {
         const implementedCardIds = new Set(cards.keys());
         const overrideNotImplementedCardIds = new Set(overrideNotImplementedCards.keys());
+        const formatToSetsMap = Helpers.mapValues(legalBlocksForFormat, (blocks) =>
+            Helpers.reduceSet(blocks, new Set<LorcanaSet>(), (acc, block) =>
+                Helpers.setUnion(acc, rotationBlocks.get(block))
+            )
+        );
 
         this.cardData = new Map<string, ICardCheckData>();
         this.setCodeToId = setCodeToId;
@@ -71,28 +122,26 @@ export class DeckValidator {
                 type: Card.buildTypeFromPrinted(cardData.type),
                 set: EnumHelpers.checkConvertToEnum(cardData.set_id.set, LorcanaSet)[0],
                 ink_colors: cardData.ink_colors,
-                banned: bannedCards.has(cardData.id),
+                // banned: bannedCards.has(cardData.id),
                 implemented: !overrideNotImplementedCardIds.has(cardData.id) && (!Card.checkHasNonKeywordRulesText(cardData) || implementedCardIds.has(cardData.id)),
                 max_copies_of_card_override: maxCopiesOfCards.get(cardData.id) as number | undefined,
-                legality: this.getLegality(cardData.internal_name, LorcanaSet[cardData.set_id.set as keyof typeof LorcanaSet], constructedLegalityCardMap)
+                legalFormats: DeckValidator.legalFormatsForCard(cardData, formatToSetsMap, this.getSetCodes(cardData, constructedLegalityCardMap)),
             };
 
             this.cardData.set(cardData.id, cardCheckData);
         }
     }
 
-    private getLegality(cardInternalName: string, set: LorcanaSet, constructedLegalityCardMap: IConstructedLegalityCardMap): LorcanaGameFormat {
-        const allLorcanaSets: LorcanaSet[] = Object.values(LorcanaSet).filter((v) => typeof v === 'string') as LorcanaSet[];
-        if (!allLorcanaSets.includes(set)) {
-            return LorcanaGameFormat.NextSetPreview;
-        }
+    private getSetCodes(cardData: ICardDataJson, constructedLegalityCardMap: IConstructedLegalityCardMap): LorcanaSet[] {
+        const constructedLegalityCardMapEntry = constructedLegalityCardMap.get(cardData.internal_name);
+        const set = EnumHelpers.checkConvertToEnum(cardData.set_id.set, LorcanaSet)[0];
 
-        const constructedLegalityCardMapEntry = constructedLegalityCardMap.get(cardInternalName);
-        if (legalSets.includes(set) || constructedLegalityCardMapEntry) {
-            return LorcanaGameFormat.Constructed;
-        }
+        const reprintSets = constructedLegalityCardMapEntry?.ids.map((id) => {
+            const setCode = id.split('_')[1]?.toLowerCase();
+            return EnumHelpers.checkConvertToEnum(setCode, LorcanaSet)[0];
+        }) ?? [];
 
-        return LorcanaGameFormat.Infinity;
+        return [...new Set([set, ...reprintSets])] as LorcanaSet[];
     }
 
     public getUnimplementedCards(): { id: string; set_id: ISetCode; types: string; name_and_subtitle: string; ink_colors: InkColor[] }[] {
@@ -213,8 +262,22 @@ export class DeckValidator {
     }
 
     protected checkFormatLegality(cardData: ICardCheckData, format: LorcanaGameFormat, failures: IDeckValidationFailures) {
-        if (cardData.banned || (format === LorcanaGameFormat.Constructed && cardData.legality !== format)) {
-            failures[DeckValidationFailureReason.IllegalInFormat].push({ id: cardData.set, name: cardData.name_and_subtitle });
+        const setCode = `${String(cardData.set_id.number)}_${cardData.set_id.set}`;
+
+        if (!cardData.legalFormats.has(format)) {
+            failures[DeckValidationFailureReason.IllegalInFormat].push({
+                id: cardData.set,
+                name: cardData.name_and_subtitle
+            });
+            return;
+        }
+
+        const bannedCards = bannedCardsPerFormat.get(format);
+        if (bannedCards.has(this.setCodeToId.get(setCode))) {
+            failures[DeckValidationFailureReason.IllegalInFormat].push({
+                id: cardData.set,
+                name: cardData.name_and_subtitle
+            });
         }
     }
 

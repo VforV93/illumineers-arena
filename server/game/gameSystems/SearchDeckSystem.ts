@@ -216,7 +216,10 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
         const selectedCardsSet = new Set(selectedCards);
 
         const cardsToMove = allCards.filter((card) => !selectedCardsSet.has(card));
-        properties.remainingCardsHandler(context, event, cardsToMove);
+        // Handle remaining cards
+        if (properties.remainingCardsHandler !== null) {
+            properties.remainingCardsHandler(context, event, cardsToMove);
+        }
 
         this.searchCompleteHandler(properties, context, event, selectedCardsSet);
         if (properties.selectedCardsHandler === null) {
@@ -225,7 +228,7 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
             properties.selectedCardsHandler(context, event, selectedCards);
         }
 
-        if (this.shouldShuffle(this.properties.shuffleWhenDone, context)) {
+        if (this.shouldShuffle(properties.shuffleWhenDone, context)) {
             context.game.openEventWindow([
                 new ShuffleDeckSystem({}).generateEvent(context)
             ]);

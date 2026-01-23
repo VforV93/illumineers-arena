@@ -1,0 +1,28 @@
+{
+  "name": "Moana",
+  "subtitle": "Curious Explorer",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "ANCESTRAL LEGACY You can ink cards from your discard.",
+  "flavor_text": "I've never seen anything like this before! It's so dazzling, so beautiful. So . . . cold.",
+  "set_id": {
+    "set": "WSP",
+    "number": "155"
+  },
+  "rarity": "legendary",
+  "id": "155_WSP",
+  "internal_name": "moana_curious explorer"
+}

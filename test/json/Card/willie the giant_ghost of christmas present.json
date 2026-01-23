@@ -1,0 +1,31 @@
+{
+  "name": "Willie the Giant",
+  "subtitle": "Ghost of Christmas Present",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 7,
+  "willpower": 7,
+  "quest_value": 2,
+  "keywords": [
+    "Boost"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Ghost",
+    "Giant"
+  ],
+  "rules_text": "Boost 3 (Once during your turn, you may pay 3 to put the top card of your deck facedown under this character.) THE FOOD OF GENEROSITY This character can't quest or challenge unless you put a card under him this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "126"
+  },
+  "rarity": "rare",
+  "id": "126_WSP",
+  "internal_name": "willie the giant_ghost of christmas present"
+}

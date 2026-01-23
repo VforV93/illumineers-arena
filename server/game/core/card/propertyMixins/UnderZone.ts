@@ -8,6 +8,7 @@ export interface ICardWithUnderZoneProperty extends Card {
     get underZone(): UnderZone;
     hasCardUnder(): boolean;
     putCardUnder(card: Card): void;
+    numberOfCardsUnder(): number;
 }
 
 export interface IWithUnderZonekState extends ICardState {
@@ -38,6 +39,10 @@ export function WithUnderZone<TBaseClass extends CardConstructor<TState>, TState
 
         public putCardUnder(card: Card): void {
             this.underZone.addCard(card);
+        }
+
+        public numberOfCardsUnder(): number {
+            return this.underZone?.getCards().length ?? 0;
         }
     };
 }

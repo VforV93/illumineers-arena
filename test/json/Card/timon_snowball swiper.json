@@ -1,0 +1,27 @@
+{
+  "name": "Timon",
+  "subtitle": "Snowball Swiper",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "GET RID OF THAT When you play this character, chosen opponent reveals their hand and discards a non-character card of your choice.",
+  "flavor_text": "Okay, Pumbaa—hit it!",
+  "set_id": {
+    "set": "WSP",
+    "number": "16"
+  },
+  "rarity": "rare",
+  "id": "16_WSP",
+  "internal_name": "timon_snowball swiper"
+}

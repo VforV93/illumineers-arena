@@ -1,0 +1,21 @@
+{
+  "name": "Ohana Means Family",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Remove all damage from chosen character of yours. Draw a card for each 1 damage removed this way.",
+  "flavor_text": "Family means nobody is left behind. —Lilo",
+  "set_id": {
+    "set": "WSP",
+    "number": "32"
+  },
+  "rarity": "legendary",
+  "id": "32_WSP",
+  "internal_name": "ohana means family"
+}

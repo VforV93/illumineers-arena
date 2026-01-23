@@ -1,0 +1,28 @@
+{
+  "name": "Tinker Bell",
+  "subtitle": "Snowflake Collector",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Fairy"
+  ],
+  "rules_text": "FLURRY OF DELIGHT While you have 4 or more cards in your hand, this character gains Evasive. (Only characters with Evasive can challenge them.) SPECTACULAR FIND While you have 7 or more cards in your hand, this character gets +3.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "48"
+  },
+  "rarity": "legendary",
+  "id": "48_WSP",
+  "internal_name": "tinker bell_snowflake collector"
+}

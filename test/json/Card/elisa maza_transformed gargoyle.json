@@ -1,0 +1,29 @@
+{
+  "name": "Elisa Maza",
+  "subtitle": "Transformed Gargoyle",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Gargoyle",
+    "Detective"
+  ],
+  "rules_text": "FOREVER STRONG Your characters' can't be reduced below their printed value. STONE BY DAY If you have 3 or more cards in your hand, this character can't ready.",
+  "flavor_text": "I'll never get the hang of jumping off rooftops.",
+  "set_id": {
+    "set": "WSP",
+    "number": "112"
+  },
+  "rarity": "rare",
+  "id": "112_WSP",
+  "internal_name": "elisa maza_transformed gargoyle"
+}

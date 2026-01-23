@@ -21,7 +21,7 @@ export interface IPlayCardProperties extends ICardTargetSystemProperties {
     playType?: PlayType;
 
     /** This should be used to specify a card-type play restriction (i.e. Sneak Attack or Fine Addition) */
-    playAsType: WildcardCardType.Any | CardType.Character | CardType.Song | CardType.Location | CardType.Action;
+    playAsType: WildcardCardType.Any | CardType.Character | CardType.Song | CardType.Location | CardType.Action | CardType.Item;
     adjustCost?: ICostAdjusterProperties;
     nested?: boolean;
     canPlayFromAnyZone?: boolean;
@@ -36,7 +36,7 @@ export interface IPlayCardProperties extends ICardTargetSystemProperties {
 export class PlayCardSystem<TContext extends AbilityContext = AbilityContext> extends CardTargetSystem<TContext, IPlayCardProperties> {
     public override readonly name = 'playCard';
     public override readonly eventName = MetaEventName.PlayCard;
-    protected override readonly targetTypeFilter = [CardType.Character, CardType.Location, CardType.Action, CardType.Song];
+    protected override readonly targetTypeFilter = [CardType.Character, CardType.Location, CardType.Action, CardType.Song, CardType.Item];
     public override effectDescription = 'play {0}';
     protected override readonly defaultProperties: IPlayCardProperties = {
         ignoredRequirements: ['phase'],
@@ -132,7 +132,7 @@ export class PlayCardSystem<TContext extends AbilityContext = AbilityContext> ex
         return false;
     }
 
-    private checkActionPlayAsType(card: Card, playType: PlayType, playAsType: WildcardCardType.Any | CardType.Character | CardType.Song | CardType.Location | CardType.Action | null, action: PlayCardAction): boolean {
+    private checkActionPlayAsType(card: Card, playType: PlayType, playAsType: WildcardCardType.Any | CardType.Character | CardType.Song | CardType.Location | CardType.Action | CardType.Item | null, action: PlayCardAction): boolean {
         if (playAsType == null || playAsType === WildcardCardType.Any) {
             return true;
         }

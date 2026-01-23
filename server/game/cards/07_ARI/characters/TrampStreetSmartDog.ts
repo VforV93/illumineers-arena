@@ -13,7 +13,7 @@ export default class TrampStreetSmartDog extends CharacterCard {
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addDecreaseCostAbility({
-            title: '[NOW IT\'S A PARTY] For each character you have in play, you pay 1 <LORE> less to play this character.',
+            title: '[NOW IT\'S A PARTY] For each character you have in play, you pay 1 <INK_COST> less to play this character.',
             amount: (_card, player) => player.getPlayCharacters().length,
         });
 

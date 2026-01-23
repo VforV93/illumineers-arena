@@ -1,0 +1,21 @@
+{
+  "name": "Winterspell",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen location of yours can't be challenged until the start of your next turn. Draw a card.",
+  "flavor_text": "Well, that backfired. Anyone know how to thaw an Illuminary? —Shanzay, an Illumineer",
+  "set_id": {
+    "set": "WSP",
+    "number": "199"
+  },
+  "rarity": "uncommon",
+  "id": "199_WSP",
+  "internal_name": "winterspell"
+}

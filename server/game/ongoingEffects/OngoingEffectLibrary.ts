@@ -1,4 +1,4 @@
-import { EffectName } from '../core/Constants';
+import { EffectName, type SubtypeFilter } from '../core/Constants';
 import type { IIncreaseOrDecreaseCostAdjusterProperties } from '../core/cost/CostAdjuster';
 import { CostAdjustType } from '../core/cost/CostAdjuster';
 import type { CalculateOngoingEffect } from '../core/ongoingEffect/effectImpl/DynamicOngoingEffectImpl';
@@ -19,7 +19,12 @@ export = {
     gainAbility: (properties: IAbilityPropsWithType) => OngoingEffectBuilder.card.static(EffectName.GainAbility, new GainAbility(properties)),
     gainDamageModificationAbility: (properties: IDamageModificationEffectAbilityPropsWithType) =>
         OngoingEffectBuilder.card.static(EffectName.GainAbility, new GainAbility(properties)),
-    canAttackReadyCharacters: () => OngoingEffectBuilder.card.static(EffectName.CanAttackReadyCharacters),
+    canAttackReadyCharacters: (subtypeFilter?: SubtypeFilter) => {
+        if (subtypeFilter !== undefined) {
+            return OngoingEffectBuilder.card.static(EffectName.CanAttackReadyCharacters, subtypeFilter);
+        }
+        return OngoingEffectBuilder.card.static(EffectName.CanAttackReadyCharacters);
+    },
     // TODO BUG: if multiple cards gain keywords from the same effect and one of them is blanked, they will all be blanked
     gainKeyword: (keywordOrKeywordProperties: KeywordNameOrProperties | CalculateOngoingEffect<KeywordNameOrProperties>) => {
         switch (typeof keywordOrKeywordProperties) {

@@ -1,0 +1,21 @@
+{
+  "name": "Snowball Fight",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Each opponent chooses and discards a card. If you have a character with Evasive in play, gain 1 lore.",
+  "flavor_text": "Snowflakes compacted into sphere makes for excellent projectile. —Jumba Jookiba",
+  "set_id": {
+    "set": "WSP",
+    "number": "95"
+  },
+  "rarity": "common",
+  "id": "95_WSP",
+  "internal_name": "snowball fight"
+}

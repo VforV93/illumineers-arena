@@ -24,7 +24,7 @@ export default class MauiHalfShark extends CharacterCard {
         registrar.addTriggeredAbility({
             title: '[CHEEEEHOOOO!] Whenever this character challenges another character, you may return an action card from your discard to your hand.',
             when: {
-                onAttackDeclared: (event, context) => event.attack.attacker === context.source
+                onAttackDeclared: (event, context) => event.attack.attacker === context.source && event.attack.targets[0].isCharacter()
             },
             targetResolver: {
                 mode: TargetMode.UpTo,

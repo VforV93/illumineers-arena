@@ -1,5 +1,5 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
-import type { CardTypeFilter } from '../core/Constants';
+import type { CardTypeFilter, SubtypeFilter } from '../core/Constants';
 import {
     AbilityRestriction,
     CardType,
@@ -153,15 +153,22 @@ export class AttackStepsSystem<TContext extends AbilityContext = AbilityContext>
         const attackerEvasiveOrAlert = properties.attacker.hasSomeKeyword(KeywordName.Evasive) || properties.attacker.hasSomeKeyword(KeywordName.Alert);
         const targetEvasive = targetCard.hasSomeKeyword(KeywordName.Evasive);
         const targetIsCharacter = targetCard.isCharacter();
-        const canAttackReadyCharacters = properties.attacker.hasOngoingEffect(EffectName.CanAttackReadyCharacters) || (targetCard.isCharacter() && this.attackerGainsEffect(targetCard, context, EffectName.CanAttackReadyCharacters, additionalProperties));
+        const hasCanAttackReadyCharactersEffect = properties.attacker.hasOngoingEffect(EffectName.CanAttackReadyCharacters) || (targetCard.isCharacter() && this.attackerGainsEffect(targetCard, context, EffectName.CanAttackReadyCharacters, additionalProperties));
+        const canAttackReadyCharactersSubtypeFilterValues = hasCanAttackReadyCharactersEffect ? properties.attacker.getOngoingEffectValues<SubtypeFilter | boolean>(EffectName.CanAttackReadyCharacters) : [];
+
+        // Filter out 'true' values (which represent "no filter" - undefined gets converted to true in OngoingEffectValueWrapper) and only keep actual SubtypeFilter values
+        const validSubtypeFilters = canAttackReadyCharactersSubtypeFilterValues.filter((value): value is SubtypeFilter => value !== undefined && value !== null && value !== true && typeof value === 'string');
+        const canAttackReadyCharactersSubtypeFilter = validSubtypeFilters.length > 0 ? validSubtypeFilters[0] : undefined;
+
+        const canAttackReadyCharacters = hasCanAttackReadyCharactersEffect && (!canAttackReadyCharactersSubtypeFilter || (targetIsCharacter && EnumHelpers.subtypeMatches(targetCard.subtypes, canAttackReadyCharactersSubtypeFilter)));
         const targetExertedCharacter = targetIsCharacter && targetCard.exerted;
-        const targetControllerHasBodyguard = targetCard.controller.hasSomePlayCharacter({ keyword: KeywordName.Bodyguard,
+        const targetControllerHasBodyguard = targetCard.controller.hasSomePlayCharacter({
+            keyword: KeywordName.Bodyguard,
             condition: (card) => card.isCharacter() && !card.hasRestriction(AbilityRestriction.BeAttacked, context) && card.hasSomeKeyword(KeywordName.Bodyguard) &&
-              (attackerEvasiveOrAlert || attackerEvasiveOrAlert === card.hasSomeKeyword(KeywordName.Evasive)) && (card.exerted || canAttackReadyCharacters) });
+              (attackerEvasiveOrAlert || attackerEvasiveOrAlert === card.hasSomeKeyword(KeywordName.Evasive)) && (card.exerted || (canAttackReadyCharacters && (!canAttackReadyCharactersSubtypeFilter || EnumHelpers.subtypeMatches(card.subtypes, canAttackReadyCharactersSubtypeFilter))))
+        });
         const targetBodyguard = targetCard.hasSomeKeyword(KeywordName.Bodyguard);
 
-        // const canTargetGround = attackerZone === ZoneName.GroundArena || context.source.hasOngoingEffect(EffectName.CanAttackGroundArenaFromSpaceArena) || this.attackerGainsEffect(targetCard, context, EffectName.CanAttackGroundArenaFromSpaceArena, additionalProperties);
-        // const canTargetSpace = attackerZone === ZoneName.SpaceArena || context.source.hasOngoingEffect(EffectName.CanAttackSpaceArenaFromGroundArena) || this.attackerGainsEffect(targetCard, context, EffectName.CanAttackSpaceArenaFromGroundArena, additionalProperties);
         if (
             !(EnumHelpers.isAttackableZone(targetCard.zoneName) && EnumHelpers.isPlay(attackerZone))
         ) {

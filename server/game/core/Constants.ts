@@ -333,6 +333,8 @@ export enum Subtype {
     Titian = 'titan',
     Villain = 'villain',
     Whisper = 'whisper',
+    Ghost = 'ghost',
+    Super = 'super',
 
     Song = 'song'  // Song cards are type `Action`, subtype `Song`
 }

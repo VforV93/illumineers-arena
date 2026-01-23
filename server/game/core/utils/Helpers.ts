@@ -268,3 +268,40 @@ export function safeSerialize<T>(game: Game, serialize: () => T, entityName?: st
         game.reportSerializationFailure(e);
     }
 }
+
+/** Transform the values of a Map, based on the provided `transform` function */
+export function mapValues<TKey, TValue, TResult>(
+    inputMap: Map<TKey, TValue>,
+    transform: (value: TValue) => TResult
+): Map<TKey, TResult> {
+    const resultMap = new Map<TKey, TResult>();
+
+    inputMap.forEach((value, key) => {
+        resultMap.set(key, transform(value));
+    });
+
+    return resultMap;
+}
+
+/** Reduces the values of a set into an accumulating value, based on the provided `accumulator` function */
+export function reduceSet<TValue, TResult>(
+    inputSet: Set<TValue>,
+    initialValue: TResult,
+    accumulator: (accumulated: TResult, value: TValue) => TResult
+): TResult {
+    let result = initialValue;
+
+    inputSet.forEach((value) => {
+        result = accumulator(result, value);
+    });
+
+    return result;
+}
+
+export function setUnion<T>(setA: Set<T>, setB: Set<T>): Set<T> {
+    const union = new Set<T>(setA);
+    for (const item of setB) {
+        union.add(item);
+    }
+    return union;
+}

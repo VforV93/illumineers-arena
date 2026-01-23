@@ -335,6 +335,7 @@ export enum Subtype {
     Whisper = 'whisper',
     Ghost = 'ghost',
     Super = 'super',
+    Giant = 'giant',
 
     Song = 'song'  // Song cards are type `Action`, subtype `Song`
 }
@@ -541,6 +542,7 @@ export enum StateWatcherName {  // TODO: remap Phase to Turn
     CardsEnteredPlayThisPhase = 'cardsEnteredPlayThisPhase',
     CardsLeftPlayThisPhase = 'cardsLeftPlayThisPhase',
     CardsPlayedThisPhase = 'cardsPlayedThisPhase',
+    CardsPutUnderThisPhase = 'cardsPutUnderThisPhase',
     DamageDealtThisPhase = 'damageDealtThisPhase',
     LeadersDeployedThisPhase = 'leadersDeployedThisPhase',
     CharactersBanishedThisPhase = 'charactersBanishedThisPhase',

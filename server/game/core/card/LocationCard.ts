@@ -41,6 +41,7 @@ export class LocationCardInternal extends LocationCardParent implements ILocatio
                 this.setExertEnabled(true);
                 this.setCharactersInEnabled(true);
                 this.addOngoingEffect(AbilityHelper.ongoingEffects.cardCannot(AbilityRestriction.Ready)(this.game, this, {}) as unknown as IOngoingCardEffect);
+                this.setUnderZoneEnabled(true);
                 break;
 
             case ZoneName.Inkwell:
@@ -50,12 +51,14 @@ export class LocationCardInternal extends LocationCardParent implements ILocatio
                 this.setCharactersInEnabled(false);
                 this.getOngoingEffects().filter((e) => e.type === EffectName.AbilityRestrictions)
                     .forEach((e) => this.removeOngoingEffect(e));
+                this.setUnderZoneEnabled(false);
                 break;
             default:
                 this.setActiveAttackEnabled(false);
                 this.setDamageEnabled(false);
                 this.setExertEnabled(false);
                 this.setCharactersInEnabled(false);
+                this.setUnderZoneEnabled(false);
                 break;
         }
     }

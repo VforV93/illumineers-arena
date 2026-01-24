@@ -14,7 +14,7 @@ export default class JiminyCricketGhostOfChristmasPast extends CharacterCard {
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
-            title: '[LOOK INTO YOUR PAST] Whenever you put a card under this character, you may put the top card of your deck facedown under this character.',
+            title: '[LOOK INTO YOUR PAST] Whenever you put a card under this character, you may put a card from your discard into your inkwell facedown and exerted.',
             when: {
                 onPutCardUnder: (event, context) => event.card === context.source
             },

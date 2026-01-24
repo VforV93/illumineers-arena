@@ -17,13 +17,14 @@ import { WithPrintedMoveCost } from './PrintedMoveCost';
 import { WithPrintedQuestValue, type ICardWithPrintedQuestValueProperty } from './PrintedQuestValue';
 import * as Contract from '../../utils/Contract';
 import type { IOngoingCardEffect } from '../../ongoingEffect/IOngoingCardEffect';
-
+import { WithUnderZone, type ICardWithUnderZoneProperty } from './UnderZone';
+import * as EnumHelpers from '../../utils/EnumHelpers';
 
 export interface ILocationPropertiesCardState extends IInPlayCardState {
     charactersIn: GameObjectRef<ICharacterCard>[] | null;
 }
 
-export interface ILocationCard extends IInPlayCard, ICardWithDamageProperty, ICardWithPrintedMoveCostProperty, ICardWithPrintedQuestValueProperty {
+export interface ILocationCard extends IInPlayCard, ICardWithDamageProperty, ICardWithPrintedMoveCostProperty, ICardWithPrintedQuestValueProperty, ICardWithUnderZoneProperty {
     get defaultZone(): Play;
     readonly charactersIn: ICharacterCard[];
     addCharacter(character: ICharacterCard);
@@ -34,7 +35,7 @@ export interface ILocationCard extends IInPlayCard, ICardWithDamageProperty, ICa
 
 export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<TState>, TState extends IInPlayCardState>(BaseClass: TBaseClass) {
     // create a "base" class that has the damage, hp, and power properties from other mixins
-    const StatsAndDamageClass = WithDamage(WithPrintedMoveCost(WithPrintedQuestValue(BaseClass)));
+    const StatsAndDamageClass = WithUnderZone(WithDamage(WithPrintedMoveCost(WithPrintedQuestValue(BaseClass))));
 
     return class AsLocation extends (StatsAndDamageClass as typeof StatsAndDamageClass & InPlayCardConstructor<TState & ILocationPropertiesCardState>) implements ILocationCard {
         public static registerRulesListeners(game: Game) {
@@ -104,7 +105,11 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
 
 
         public override moveTo(targetZoneName: MoveZoneDestination, initializeCardState: InitializeCardStateOption = InitializeCardStateOption.Initialize) {
-            const preMoveZone = this.zoneName;
+            if (!EnumHelpers.isPlay(targetZoneName as any) && this.state.underZone != null) {
+                for (const cardUnder of this.underZone.cards) {
+                    cardUnder.moveTo(targetZoneName, initializeCardState);
+                }
+            }
 
             super.moveTo(targetZoneName, initializeCardState);
 
@@ -201,6 +206,7 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
                     hp: this.getWillpower(),
                     moveCost: this.getMoveCost(),
                     charactersInIds: this.charactersIn?.map((card) => card.uuid) || undefined,
+                    underCardIds: this.underZone?.getCards().map((card) => card.uuid) || undefined,
                     isDefender: this.isInPlay() && this.isDefending(),
                 };
             }

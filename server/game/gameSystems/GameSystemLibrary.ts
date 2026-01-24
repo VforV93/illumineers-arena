@@ -78,6 +78,7 @@ import { PlayerPhaseLastingEffectSystem } from './PlayerPhaseLastingEffectSystem
 import type { ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
 import type { IRandomSelectionSystemProperties } from './RandomSelectionSystem';
 import { RandomSelectionSystem } from './RandomSelectionSystem';
+import { PutCardUnderSystem, type IPutCardUnderProperties } from './PutCardUnderSystem';
 
 
 type PropsFactory<Props, TContext extends AbilityContext = AbilityContext> = Props | ((context: TContext) => Props);
@@ -158,6 +159,10 @@ export function ready<TContext extends AbilityContext = AbilityContext>(property
  */
 export function inkCard<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IInkCardProperties, TContext> = {}) {
     return new InkCardSystem<TContext>(propertyFactory);
+}
+
+export function putCardUnder<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IPutCardUnderProperties, TContext> = {}) {
+    return new PutCardUnderSystem<TContext>(propertyFactory);
 }
 
 export function selectCard<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<ISelectCardProperties<TContext>, TContext>) {

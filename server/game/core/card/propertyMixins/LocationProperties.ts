@@ -18,7 +18,7 @@ import { WithPrintedQuestValue, type ICardWithPrintedQuestValueProperty } from '
 import * as Contract from '../../utils/Contract';
 import type { IOngoingCardEffect } from '../../ongoingEffect/IOngoingCardEffect';
 import { WithUnderZone, type ICardWithUnderZoneProperty } from './UnderZone';
-
+import * as EnumHelpers from '../../utils/EnumHelpers';
 
 export interface ILocationPropertiesCardState extends IInPlayCardState {
     charactersIn: GameObjectRef<ICharacterCard>[] | null;
@@ -105,7 +105,11 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
 
 
         public override moveTo(targetZoneName: MoveZoneDestination, initializeCardState: InitializeCardStateOption = InitializeCardStateOption.Initialize) {
-            const preMoveZone = this.zoneName;
+            if (!EnumHelpers.isPlay(targetZoneName as any) && this.state.underZone != null) {
+                for (const cardUnder of this.underZone.cards) {
+                    cardUnder.moveTo(targetZoneName, initializeCardState);
+                }
+            }
 
             super.moveTo(targetZoneName, initializeCardState);
 

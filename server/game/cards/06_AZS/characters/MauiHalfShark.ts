@@ -27,6 +27,7 @@ export default class MauiHalfShark extends CharacterCard {
                 onAttackDeclared: (event, context) => event.attack.attacker === context.source && event.attack.targets[0].isCharacter()
             },
             targetResolver: {
+                canChooseNoCards: true,
                 mode: TargetMode.UpTo,
                 numCards: 1,
                 cardTypeFilter: CardType.Action,

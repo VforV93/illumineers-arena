@@ -68,8 +68,7 @@ export function exhaustFriendlyUnit<TContext extends AbilityContext = AbilityCon
  * predicate function.
  */
 export function defeat<TContext extends AbilityContext = AbilityContext>(properties: SelectCostProperties<TContext>): ICost<TContext> {
-    // return getSelectCost(new DefeatCardSystem<TContext>({ isCost: true }), properties, 'Choose a card to defeat');
-    throw new Error('CostLibrary.defeat is not implemented');
+    return getSelectCost(new DefeatCardSystem<TContext>({ isCost: true }), properties, 'Choose a card to banish');
 }
 
 /**

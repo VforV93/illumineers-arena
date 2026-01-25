@@ -3,9 +3,11 @@ import type { StateWatcherRegistrar } from '../core/stateWatcher/StateWatcherReg
 import { AttacksThisPhaseWatcher } from './AttacksThisPhaseWatchers';
 import { CardsPlayedThisPhaseWatcher } from './CardsPlayedThisPhaseWatcher';
 import { CardsPutUnderThisPhaseWatcher } from './CardsPutUnderThisPhaseWatcher';
+import { CharactersDefeatedThisPhaseWatcher } from './CharactersDefeatedThisPhaseWatcher';
 
 export = {
     attacksThisPhase: (registrar: StateWatcherRegistrar, card: Card) => new AttacksThisPhaseWatcher(registrar, card),
     cardsPlayedThisPhase: (registrar: StateWatcherRegistrar, card: Card) => new CardsPlayedThisPhaseWatcher(registrar, card),
     cardsPutUnderThisPhase: (registrar: StateWatcherRegistrar, card: Card) => new CardsPutUnderThisPhaseWatcher(registrar, card),
+    charactersDefeatedThisPhase: (registrar: StateWatcherRegistrar, card: Card) => new CharactersDefeatedThisPhaseWatcher(registrar, card),
 };

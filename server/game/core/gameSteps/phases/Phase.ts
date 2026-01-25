@@ -49,8 +49,10 @@ export abstract class Phase extends BaseStepWithPipeline {
         if (!skipEventWindow) {
             this.game.createEventAndOpenWindow(EventName.OnPhaseEnded, null, { phase: this.name }, TriggerHandlingMode.ResolvesTriggers, () => this.game.currentPhase = null);
 
-            // Queue this as a step so it happens AFTER the OnPhaseEnded event window completes
-            this.game.queueSimpleStep(() => this.game.emit(EventName.OnPhaseEndedCleanup, { name: EventName.OnPhaseEndedCleanup, phase: this.name }), 'phaseEndedCleanup');
+            // for post-phase state cleanup. emit directly, don't need a window.
+            this.game.emit(EventName.OnPhaseEndedCleanup, { phase: this.name });
+            // // Queue this as a step so it happens AFTER the OnPhaseEnded event window completes -> Removed this again as OnRoundEndedCleanup was added
+            // this.game.queueSimpleStep(() => this.game.emit(EventName.OnPhaseEndedCleanup, { name: EventName.OnPhaseEndedCleanup, phase: this.name }), 'phaseEndedCleanup');
         }
     }
 

@@ -6,7 +6,7 @@ import type { AbilityContext } from '../core/ability/AbilityContext';
 import * as Contract from '../core/utils/Contract';
 import * as EnumHelpers from '../core/utils/EnumHelpers';
 import * as Helpers from '../core/utils/Helpers';
-import { CardType, MetaEventName, PlayType, WildcardCardType } from '../core/Constants';
+import { CardType, MetaEventName, PlayType, RelativePlayer, WildcardCardType } from '../core/Constants';
 import type { PlayCardAction } from '../core/ability/PlayCardAction';
 import { TriggerHandlingMode } from '../core/event/EventWindow';
 import type { ICostAdjusterProperties } from '../core/cost/CostAdjuster';
@@ -25,6 +25,9 @@ export interface IPlayCardProperties extends ICardTargetSystemProperties {
     adjustCost?: ICostAdjusterProperties;
     nested?: boolean;
     canPlayFromAnyZone?: boolean;
+
+    /** Override which player is considered to be playing the card */
+    playerOverride?: RelativePlayer;
     exploitValue?: number;
     // TODO: implement a "nested" property that controls whether triggered abilities triggered by playing the card resolve after that card play or after the whole ability
 }
@@ -76,6 +79,11 @@ export class PlayCardSystem<TContext extends AbilityContext = AbilityContext> ex
 
         super.addPropertiesToEvent(event, target, context, additionalProperties);
 
+        if (properties.playerOverride != null) {
+            event.player = properties.playerOverride === RelativePlayer.Opponent ? context.player.opponent : context.player;
+        } else {
+            event.player = context.player;
+        }
         event.playCardAbilities = this.generateLegalPlayCardAbilities(target, properties, context);
         event.optional = properties.optional ?? context.ability.optional;
         event.ignoredRequirements = properties.ignoredRequirements ?? [];
@@ -112,6 +120,7 @@ export class PlayCardSystem<TContext extends AbilityContext = AbilityContext> ex
         Contract.assertTrue(card.isPlayable());
 
         const overrideProperties = this.buildPlayActionProperties(card, properties, context);
+        const actingPlayer = properties.playerOverride === RelativePlayer.Opponent ? context.player.opponent : context.player;
 
         const availableCardPlayActions = properties.playType === PlayType.PlayFromOutOfPlay
             ? card.getPlayCardFromOutOfPlayActions(overrideProperties)
@@ -119,7 +128,7 @@ export class PlayCardSystem<TContext extends AbilityContext = AbilityContext> ex
 
         // filter out actions that don't match the expected playType or aren't legal in the current play context (e.g. can't be paid for)
         return availableCardPlayActions.filter((action) => {
-            const newContext = action.createContext(context.player);
+            const newContext = action.createContext(actingPlayer);
             return this.checkActionPlayType(properties.playType, action.playType) && this.checkActionPlayAsType(card, action.playType, properties.playAsType, action) &&
               action.meetsRequirements(newContext, properties.ignoredRequirements) === '';
         });

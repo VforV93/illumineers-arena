@@ -817,6 +817,7 @@ class Game extends EventEmitter {
         //         this.removeTokenFromPlay(token);
         //     }
         // }
+        this.queueSimpleStep(() => this.emit(EventName.OnRoundEndedCleanup, { name: EventName.OnRoundEndedCleanup }), 'roundEndedCleanup');
     }
 
     getNextActionNumber() {

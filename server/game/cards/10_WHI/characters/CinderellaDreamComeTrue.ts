@@ -1,6 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { PhaseName, RelativePlayer, Subtype, ZoneName } from '../../../core/Constants';
+import { RelativePlayer, Subtype, ZoneName } from '../../../core/Constants';
 import type { StateWatcherRegistrar } from '../../../core/stateWatcher/StateWatcherRegistrar';
 import type { CardsPlayedThisPhaseWatcher } from '../../../stateWatchers/CardsPlayedThisPhaseWatcher';
 
@@ -24,8 +24,8 @@ export default class CinderellaDreamComeTrue extends CharacterCard {
         registrar.addTriggeredAbility({
             title: '[WHATEVER YOU WISH FOR] At the end of your turn, if you played a Princess character this turn, you may put a card from your hand into your inkwell facedown to draw a card.',
             when: {
-                onPhaseEnded: (event, context) => {
-                    return event.phase === PhaseName.Action && context.game.actionPhaseActivePlayer === context.source.owner && this.cardsPlayedThisPhaseWatcher.getCardsPlayed((playedCardEntry) => playedCardEntry.playedBy === context.source.owner && playedCardEntry.card.isCharacter() && playedCardEntry.card.hasSomeSubtype(Subtype.Princess)).length > 0;
+                onRoundEnded: (event, context) => {
+                    return context.game.actionPhaseActivePlayer === context.source.owner && this.cardsPlayedThisPhaseWatcher.getCardsPlayed((playedCardEntry) => playedCardEntry.playedBy === context.source.owner && playedCardEntry.card.isCharacter() && playedCardEntry.card.hasSomeSubtype(Subtype.Princess)).length > 0;
                 }
             },
             optional: true,

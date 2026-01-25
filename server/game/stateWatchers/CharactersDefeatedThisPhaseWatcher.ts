@@ -5,6 +5,7 @@ import type { Player } from '../core/Player';
 import type { Card } from '../core/card/Card';
 import * as EnumHelpers from '../core/utils/EnumHelpers';
 import type { ICharacterCard } from '../core/card/propertyMixins/CharacterProperties';
+import type { IDefeatSource } from '../IDamageOrDefeatSource';
 
 // TODO: add a "defeatedBy: Player" field here.
 export interface DefeatedCharacterEntry {
@@ -12,11 +13,15 @@ export interface DefeatedCharacterEntry {
     inPlayId: number;
     controlledBy: Player;
     defeatedBy?: Player;
+    defeatSource?: IDefeatSource;
+    defeatSourceType?: IDefeatSource['type'];
+    isDefeatedByAttacker?: boolean;
 }
 
 interface InCharacterUnit {
-    unit: ICharacterCard;
+    character: ICharacterCard;
     inPlayId: number;
+    defeatSourceType: IDefeatSource['type'];
 }
 
 export type ICharactersDefeatedThisPhase = DefeatedCharacterEntry[];
@@ -53,7 +58,7 @@ export class CharactersDefeatedThisPhaseWatcher extends StateWatcher<DefeatedCha
     public getDefeatedUnitsControlledByPlayerNew(controller: Player): InCharacterUnit[] {
         return this.getCurrentValue()
             .filter((entry) => entry.controlledBy === controller)
-            .map((entry) => ({ unit: entry.character, inPlayId: entry.inPlayId }));
+            .map((entry) => ({ character: entry.character, inPlayId: entry.inPlayId, defeatSourceType: entry.defeatSourceType }));
     }
 
     /** Check if a specific copy of a unit was defeated this phase */
@@ -80,8 +85,18 @@ export class CharactersDefeatedThisPhaseWatcher extends StateWatcher<DefeatedCha
             when: {
                 onCardBanished: (event) => EnumHelpers.isCharacter(event.lastKnownInformation.type)
             },
-            update: (currentState: ICharactersDefeatedThisPhase, event: any) =>
-                currentState.concat({ character: event.card, inPlayId: event.card.mostRecentInPlayId, controlledBy: event.lastKnownInformation.controller, defeatedBy: event.defeatSource.player })
+            update: (currentState: ICharactersDefeatedThisPhase, event: any) => [
+                ...currentState,
+                {
+                    character: event.card,
+                    inPlayId: event.card.mostRecentInPlayId,
+                    controlledBy: event.lastKnownInformation.controller,
+                    defeatedBy: event.defeatSource?.player,
+                    defeatSource: event.defeatSource,
+                    defeatSourceType: event.defeatSource?.type,
+                    isDefeatedByAttacker: event.isDefeatedByAttacker ?? false
+                }
+            ]
         });
     }
 

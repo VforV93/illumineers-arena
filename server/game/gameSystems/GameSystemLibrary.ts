@@ -80,6 +80,8 @@ import type { ICardTargetSystemProperties } from '../core/gameSystem/CardTargetS
 import type { IRandomSelectionSystemProperties } from './RandomSelectionSystem';
 import { RandomSelectionSystem } from './RandomSelectionSystem';
 import { PutCardUnderSystem, type IPutCardUnderProperties } from './PutCardUnderSystem';
+import type { IShuffleDeckProperties } from './ShuffleDeckSystem';
+import { ShuffleDeckSystem } from './ShuffleDeckSystem';
 
 
 type PropsFactory<Props, TContext extends AbilityContext = AbilityContext> = Props | ((context: TContext) => Props);
@@ -500,4 +502,8 @@ export function lookAtAndSelectCard<TContext extends AbilityContext = AbilityCon
             { interactMode: ViewCardInteractMode.SelectCards }
         )
     );
+}
+
+export function shuffleDeck<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IShuffleDeckProperties, TContext> = {}) {
+    return new ShuffleDeckSystem<TContext>(propertyFactory);
 }

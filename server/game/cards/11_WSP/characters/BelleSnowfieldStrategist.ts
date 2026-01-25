@@ -16,7 +16,7 @@ export default class BelleSnowfieldStrategist extends CharacterCard {
             title: '[WINTER STOCKPILE] Whenever one of your characters is banished, you may put that card from your discard into your inkwell facedown and exerted.',
             when: {
                 onCardBanished: (event, context) =>
-                    event.card.owner === context.player
+                    event.card.owner === context.player && event.card.isCharacter()
             },
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.inkCard((context) => ({ target: context.event.lastKnownInformation.card }))

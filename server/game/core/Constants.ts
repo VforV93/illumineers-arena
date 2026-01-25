@@ -420,7 +420,8 @@ export enum EventName {
     OnUnitEntersPlay = 'onUnitEntersPlay',
     OnCharacterEntersPlay = 'onCharacterEntersPlay',
     OnCharacterEntersLocation = 'onCharacterEntersLocation',
-    OnItemsEntersPlay = 'onItemsEntersPlay',
+    OnItemEntersPlay = 'onItemEntersPlay',
+    OnLocationEntersPlay = 'onLocationEntersPlay',
     OnUseWhenBanished = 'onUseWhenBanished',
 
     OnQuest = 'onQuest',

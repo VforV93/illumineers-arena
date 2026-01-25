@@ -15,7 +15,7 @@ export interface IPutIntoPlayProperties extends ICardTargetSystemProperties {
 
 export class PutIntoPlaySystem<TContext extends AbilityContext = AbilityContext> extends CardTargetSystem<TContext, IPutIntoPlayProperties> {
     public override readonly name = 'putIntoPlay';
-    public override readonly eventName = EventName.OnUnitEntersPlay;
+    public override readonly eventName: EventName = EventName.OnUnitEntersPlay;
     public override readonly costDescription = 'putting {0} into play';
 
     protected override readonly targetTypeFilter = [CardType.Character, CardType.Location, CardType.Item];
@@ -56,11 +56,11 @@ export class PutIntoPlaySystem<TContext extends AbilityContext = AbilityContext>
             return false;
         } else if (!card.canBeInPlay() || card.isInPlay()) {
             return false;
-        // } else if (
-        //     card.zoneName === ZoneName.Inkwell &&
-        //     !(context.playType === PlayType.Smuggle || context.playType === PlayType.PlayFromOutOfPlay)
-        // ) {
-        //     return false;
+            // } else if (
+            //     card.zoneName === ZoneName.Inkwell &&
+            //     !(context.playType === PlayType.Smuggle || context.playType === PlayType.PlayFromOutOfPlay)
+            // ) {
+            //     return false;
         } else if (card.hasRestriction(AbilityRestriction.EnterPlay, context)) {
             return false;
         } else if (player.hasRestriction(AbilityRestriction.PutIntoPlay, contextCopy)) {
@@ -100,4 +100,14 @@ export class PutIntoPlaySystem<TContext extends AbilityContext = AbilityContext>
     private getPutIntoPlayPlayer(context: AbilityContext, card: Card) {
         return context.player || card.owner;
     }
+}
+
+export class PutLocationIntoPlaySystem<TContext extends AbilityContext = AbilityContext> extends PutIntoPlaySystem<TContext> {
+    public override readonly eventName = EventName.OnLocationEntersPlay;
+    protected override readonly targetTypeFilter = [CardType.Location];
+}
+
+export class PutItemIntoPlaySystem<TContext extends AbilityContext = AbilityContext> extends PutIntoPlaySystem<TContext> {
+    public override readonly eventName = EventName.OnItemEntersPlay;
+    protected override readonly targetTypeFilter = [CardType.Item];
 }

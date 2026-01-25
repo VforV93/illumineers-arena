@@ -37,7 +37,7 @@ describe('Basil - Undercover Detective', function() {
 
                 // Should be able to select targets or pass
                 expect(context.player1).toBeAbleToSelectExactly([context.stitchCarefreeSurfer, context.basilUndercoverDetective]);
-                context.player1.clickPrompt('Pass');
+                context.player1.clickPrompt('Choose nothing');
 
                 // Both characters should still be in play
                 expect(context.basilUndercoverDetective).toBeInZone('character');

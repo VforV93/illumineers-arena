@@ -65,6 +65,7 @@ import type { IMoveSpecificCardProperties } from './MoveSpecificCardSystem';
 import { MoveSpecificCardSystem } from './MoveSpecificCardSystem';
 import type { IDelayedEffectProperties } from './DelayedEffectSystem';
 import { DelayedEffectSystem, DelayedEffectType } from './DelayedEffectSystem';
+import type { IViewCardWithPerCardButtonsProperties } from './ViewCardSystem';
 import { ViewCardInteractMode, type IViewAndSelectCardsProperties } from './ViewCardSystem';
 import type { IRevealProperties } from './RevealSystem';
 import { RevealSystem } from './RevealSystem';
@@ -479,6 +480,15 @@ export function revealAndSelectCard<TContext extends AbilityContext = AbilityCon
         GameSystem.appendToPropertiesOrPropertyFactory<IViewAndSelectCardsProperties, 'interactMode'>(
             propertyFactory,
             { interactMode: ViewCardInteractMode.SelectCards }
+        )
+    );
+}
+
+export function lookAtAndChooseOption<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<Omit<IViewCardWithPerCardButtonsProperties, 'interactMode'>, TContext>) {
+    return new LookAtSystem<TContext>(
+        GameSystem.appendToPropertiesOrPropertyFactory<IViewCardWithPerCardButtonsProperties, 'interactMode'>(
+            propertyFactory,
+            { interactMode: ViewCardInteractMode.PerCardButtons }
         )
     );
 }

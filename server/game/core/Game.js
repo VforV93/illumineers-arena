@@ -41,6 +41,7 @@ const { validateGameConfiguration, validateGameOptions } = require('./GameInterf
 const { DisplayCardsBasicPrompt } = require('./gameSteps/prompts/DisplayCardsBasicPrompt.js');
 const MenuPrompt = require('./gameSteps/prompts/MenuPrompt.js');
 const { Lobby } = require('../../gamenode/Lobby.js');
+const { DisplayCardsWithButtonsPrompt } = require('./gameSteps/prompts/DisplayCardsWithButtonsPrompt.js');
 
 
 class Game extends EventEmitter {
@@ -1231,8 +1232,14 @@ class Game extends EventEmitter {
         this.queueStep(new MenuPrompt(this, player, contextObj, properties));
     }
 
+    /**
+     *  @param {Player} player
+     *  @param {import('./gameSteps/PromptInterfaces.js').IDisplayCardsWithButtonsPromptProperties} properties
+     */
     promptDisplayCardsWithButtons(player, properties) {
-        throw new Error('promptDisplayCardsWithButtons: not implemented');
+        Contract.assertNotNullLike(player);
+
+        this.queueStep(new DisplayCardsWithButtonsPrompt(this, player, properties));
     }
 
     promptDisplayCardsForSelection(player, properties) {

@@ -122,6 +122,12 @@ export interface IDisplayCardsBasicPromptProperties extends IDisplayCardPromptPr
     displayTextByCardUuid?: Map<string, string>;
 }
 
+export interface IDisplayCardsWithButtonsPromptProperties extends IDisplayCardPromptPropertiesBase {
+    onCardButton: (card: Card, arg: string) => void;
+    perCardButtons: IButton[];
+    onComplete?: () => void;
+}
+
 export interface ISelectableCard {
     card: Card;
     selectionState: DisplayCardSelectionState;

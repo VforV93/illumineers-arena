@@ -20,9 +20,12 @@ export class DisplayCardsForSelectionPrompt extends DisplayCardPrompt<IDisplayCa
     private selectedCards: Card[] = [];
 
     public constructor(game: Game, choosingPlayer: Player, properties: IDisplayCardsSelectProperties) {
-        super(game, choosingPlayer, properties);
+        const maxCards = properties.maxCards || 1;
+        const selectCardMode = maxCards > 1 ? SelectCardMode.Multiple : SelectCardMode.Single;
 
-        this.maxCards = properties.maxCards || 1;
+        super(game, choosingPlayer, properties, selectCardMode);
+
+        this.maxCards = maxCards;
         this.selectedCardsHandler = properties.selectedCardsHandler;
         this.multiSelectCardCondition = properties.multiSelectCondition || (() => true);
 
@@ -62,8 +65,7 @@ export class DisplayCardsForSelectionPrompt extends DisplayCardPrompt<IDisplayCa
 
     public override activePromptDisplayCardInternal() {
         return {
-            buttons: this.doneButton ? [this.doneButton] : [],
-            selectCardMode: this.maxCards > 1 ? SelectCardMode.Multiple : SelectCardMode.Single,
+            buttons: this.doneButton ? [this.doneButton] : []
         };
     }
 

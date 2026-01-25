@@ -12,7 +12,6 @@ export class RegroupPhase extends Phase {
         super(game, PhaseName.Ready);
         this.initialise([
             new SimpleStep(game, () => this.readyAllCards(), 'readyAllCards'),
-            new SimpleStep(game, () => this.endPhase(), 'endPhase')
         ]);
     }
 

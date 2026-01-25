@@ -351,16 +351,16 @@ describe('Cheshire Cat Inexplicable', function() {
                         inkwell: 5
                     },
                     player2: {
-                        character: ['ariel_adventurous collector']
+                        character: [{ card: 'ariel_adventurous collector', damage: 1 }]
                     }
                 });
             });
 
-            it('should allow healing up to 3 damage at once', function () {
+            it('should allow healing up to 2 damage at once', function () {
                 const { context } = contextRef;
 
                 expect(context.plutoGuardDog.damage).toBe(4);
-                expect(context.arielAdventurousCollector.damage).toBe(0);
+                expect(context.arielAdventurousCollector.damage).toBe(1);
 
                 // Use Boost ability
                 context.player1.clickCard(context.cheshireCatInexplicable);
@@ -369,7 +369,7 @@ describe('Cheshire Cat Inexplicable', function() {
                 // Ability triggers automatically and prompts to heal
                 // Heal 3 damage
                 context.player1.setDistributeHealingPromptState(new Map([
-                    [context.plutoGuardDog, 3]
+                    [context.plutoGuardDog, 2]
                 ]));
 
                 // Should prompt to select opposing character
@@ -377,135 +377,106 @@ describe('Cheshire Cat Inexplicable', function() {
                 context.player1.clickCard(context.arielAdventurousCollector);
 
                 // Verify 3 damage was moved
-                expect(context.plutoGuardDog.damage).toBe(1);  // 4 - 3
+                expect(context.plutoGuardDog.damage).toBe(2);  // 4 - 2
                 expect(context.arielAdventurousCollector).toBeInZone('discard');
             });
         });
 
-        // describe('Cheshire Cat Inexplicable\'s ability [IT\'S LOADS OF FUN] when optional ability is declined', function() {
-        //     beforeEach(function () {
-        //         return contextRef.setupTestAsync({
-        //             phase: 'action',
-        //             player1: {
-        //                 character: [
-        //                     'cheshire cat_inexplicable',
-        //                     { card: 'elsa_snow queen', damage: 2 }
-        //                 ],
-        //                 deck: ['basil_practiced detective'],
-        //                 inkwell: 5
-        //             },
-        //             player2: {
-        //                 character: ['doc_bold knight']
-        //             }
-        //         });
-        //     });
+        describe('Cheshire Cat Inexplicable\'s ability [IT\'S LOADS OF FUN] when optional ability is declined', function() {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        character: [
+                            'cheshire cat_inexplicable',
+                            { card: 'elsa_snow queen', damage: 2 }
+                        ],
+                        deck: ['basil_practiced detective'],
+                        inkwell: 5
+                    },
+                    player2: {
+                        character: ['doc_bold knight']
+                    }
+                });
+            });
 
-        //     it('should allow declining to move damage by choosing 0', function () {
-        //         const { context } = contextRef;
+            it('should allow declining to move damage by choosing 0', function () {
+                const { context } = contextRef;
 
-        //         expect(context.elsaSnowQueen.damage).toBe(2);
-        //         expect(context.docBoldKnight.damage).toBe(0);
+                expect(context.elsaSnowQueen.damage).toBe(2);
+                expect(context.docBoldKnight.damage).toBe(0);
 
-        //         // Use Boost ability
-        //         context.player1.clickCard(context.cheshireCatInexplicable);
-        //         context.player1.clickPrompt('[Boost] 2<INK_COST>');
+                // Use Boost ability
+                context.player1.clickCard(context.cheshireCatInexplicable);
+                context.player1.clickPrompt('[Boost] 2<INK_COST>');
 
-        //         // Ability triggers automatically, decline by choosing 0 healing
-        //         context.player1.setDistributeHealingPromptState(new Map());
+                // Ability triggers automatically, decline by choosing 0 healing
+                context.player1.setDistributeHealingPromptState(new Map());
 
-        //         // Verify no damage was moved
-        //         expect(context.elsaSnowQueen.damage).toBe(2);  // unchanged
-        //         expect(context.docBoldKnight.damage).toBe(0);  // unchanged
-        //         expect(context.cheshireCatInexplicable.hasCardUnder()).toBeTrue();
-        //     });
-        // });
+                // Verify no damage was moved
+                expect(context.elsaSnowQueen.damage).toBe(2);  // unchanged
+                expect(context.docBoldKnight.damage).toBe(0);  // unchanged
+                expect(context.cheshireCatInexplicable.hasCardUnder()).toBeTrue();
+            });
+        });
 
-        // describe('Cheshire Cat Inexplicable\'s ability [IT\'S LOADS OF FUN] when triggered multiple times', function() {
-        //     beforeEach(function () {
-        //         return contextRef.setupTestAsync({
-        //             phase: 'action',
-        //             player1: {
-        //                 character: [
-        //                     'cheshire cat_inexplicable',
-        //                     { card: 'mulan_imperial soldier', damage: 5 }
-        //                 ],
-        //                 deck: ['basil_practiced detective', 'elsa_snow queen', 'doc_bold knight'],
-        //                 inkwell: 10
-        //             },
-        //             player2: {
-        //                 character: ['ariel_adventurous collector']
-        //             }
-        //         });
-        //     });
+        describe('Cheshire Cat Inexplicable\'s ability [IT\'S LOADS OF FUN] when triggered multiple times', function() {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        character: [
+                            'cheshire cat_inexplicable',
+                            { card: 'mulan_imperial soldier', damage: 3 }
+                        ],
+                        deck: ['basil_practiced detective', 'elsa_snow queen', 'doc_bold knight'],
+                        inkwell: 10
+                    },
+                    player2: {
+                        character: ['ariel_adventurous collector']
+                    }
+                });
+            });
 
-        //     it('should trigger the ability each time a card is put under Cheshire Cat', function () {
-        //         const { context } = contextRef;
+            it('should trigger the ability each time a card is put under Cheshire Cat', function () {
+                const { context } = contextRef;
 
-        //         expect(context.mulanImperialSoldier.damage).toBe(5);
-        //         expect(context.arielAdventurousCollector.damage).toBe(0);
+                expect(context.mulanImperialSoldier.damage).toBe(3);
+                expect(context.arielAdventurousCollector.damage).toBe(0);
 
-        //         // Use Boost ability first time
-        //         context.player1.clickCard(context.cheshireCatInexplicable);
-        //         context.player1.clickPrompt('[Boost] 2<INK_COST>');
+                // Use Boost ability first time
+                context.player1.clickCard(context.cheshireCatInexplicable);
+                context.player1.clickPrompt('[Boost] 2<INK_COST>');
 
-        //         // Ability triggers automatically and prompts to heal
-        //         // Heal 2 damage
-        //         context.player1.setDistributeHealingPromptState(new Map([
-        //             [context.mulanImperialSoldier, 2]
-        //         ]));
-        //         context.player1.clickCard(context.arielAdventurousCollector);
+                // Ability triggers automatically and prompts to heal
+                // Heal 2 damage
+                context.player1.setDistributeHealingPromptState(new Map([
+                    [context.mulanImperialSoldier, 2]
+                ]));
+                context.player1.clickCard(context.arielAdventurousCollector);
 
-        //         expect(context.mulanImperialSoldier.damage).toBe(3);  // 5 - 2
-        //         expect(context.arielAdventurousCollector.damage).toBe(2);  // 0 + 2
+                expect(context.mulanImperialSoldier.damage).toBe(1);  // 3 - 2
+                expect(context.arielAdventurousCollector.damage).toBe(2);  // 0 + 2
 
-        //         // Pass action and use Boost again
-        //         context.player1.passAction();
-        //         context.player2.passAction();
+                // Pass action and use Boost again
+                context.player1.passAction();
+                context.player2.passAction();
 
-        //         // Use Boost ability second time
-        //         context.player1.clickCard(context.cheshireCatInexplicable);
-        //         context.player1.clickPrompt('[Boost] 2<INK_COST>');
+                // Use Boost ability second time
+                context.player1.clickCard(context.cheshireCatInexplicable);
+                context.player1.clickPrompt('[Boost] 2<INK_COST>');
 
-        //         // Ability triggers automatically again and prompts to heal
-        //         // Heal 3 more damage
-        //         context.player1.setDistributeHealingPromptState(new Map([
-        //             [context.mulanImperialSoldier, 3]
-        //         ]));
-        //         context.player1.clickCard(context.arielAdventurousCollector);
+                // Ability triggers automatically again and prompts to heal
+                // Heal 3 more damage
+                context.player1.setDistributeHealingPromptState(new Map([
+                    [context.mulanImperialSoldier, 2]
+                ]));
+                context.player1.clickCard(context.arielAdventurousCollector);
 
-        //         expect(context.mulanImperialSoldier.damage).toBe(0);  // 3 - 3
-        //         expect(context.arielAdventurousCollector.damage).toBe(5);  // 2 + 3
-        //     });
-        // });
-
-        // describe('Cheshire Cat Inexplicable basic functionality', function() {
-        //     beforeEach(function () {
-        //         return contextRef.setupTestAsync({
-        //             phase: 'action',
-        //             player1: {
-        //                 character: ['cheshire cat_inexplicable']
-        //             }
-        //         });
-        //     });
-
-        //     it('should be able to quest and gain lore', function () {
-        //         const { context } = contextRef;
-
-        //         const initialLore = context.player1.lore;
-
-        //         // Quest with Cheshire Cat
-        //         context.player1.clickCard(context.cheshireCatInexplicable);
-        //         expect(context.player1).toHaveEnabledPromptButtons([
-        //             'Quest',
-        //             'Cancel'
-        //         ]);
-        //         context.player1.clickPrompt('Quest');
-
-        //         // Verify Cheshire Cat is exerted and lore was gained
-        //         expect(context.cheshireCatInexplicable.exerted).toBe(true);
-        //         expect(context.player1.lore).toBe(initialLore + 1);  // Quest value is 1
-        //     });
-        // });
+                expect(context.mulanImperialSoldier.damage).toBe(0);  // 1 - 1
+                expect(context.arielAdventurousCollector).toBeInZone('discard');  // 2 + 1
+            });
+        });
     });
 });
 

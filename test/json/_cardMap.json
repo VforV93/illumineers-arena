@@ -22500,6 +22500,18 @@
     "type": "location"
   },
   {
+    "id": "6_WSP",
+    "internal_name": "nakoma_waiting out the storm",
+    "name": "Nakoma",
+    "subtitle": "Waiting Out the Storm",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
     "id": "7_WSP",
     "internal_name": "stitch_carefree snowboarder",
     "name": "Stitch",
@@ -22509,6 +22521,18 @@
       "amber"
     ],
     "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "15_WSP",
+    "internal_name": "john smith_snow tracker",
+    "name": "John Smith",
+    "subtitle": "Snow Tracker",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2,
     "type": "character"
   },
   {
@@ -22572,6 +22596,18 @@
     "type": "character"
   },
   {
+    "id": "23_WSP",
+    "internal_name": "simba_playful pouncer",
+    "name": "Simba",
+    "subtitle": "Playful Pouncer",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
     "id": "25_WSP",
     "internal_name": "angel_siren singer",
     "name": "Angel",
@@ -22584,6 +22620,30 @@
     "type": "character"
   },
   {
+    "id": "27_WSP",
+    "internal_name": "percy_pupsicle",
+    "name": "Percy",
+    "subtitle": "Pupsicle",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "29_WSP",
+    "internal_name": "akood et emuti",
+    "name": "Akood et Emuti",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3,
+    "type": "song"
+  },
+  {
     "id": "32_WSP",
     "internal_name": "ohana means family",
     "name": "Ohana Means Family",
@@ -22594,6 +22654,126 @@
     ],
     "ink_cost": 3,
     "type": "action"
+  },
+  {
+    "id": "33_WSP",
+    "internal_name": "john smith's compass",
+    "name": "John Smith's Compass",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3,
+    "type": "item"
+  },
+  {
+    "id": "35_WSP",
+    "internal_name": "nala_romping in the snow",
+    "name": "Nala",
+    "subtitle": "Romping in the Snow",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "37_WSP",
+    "internal_name": "tigger_bouncing all the way",
+    "name": "Tigger",
+    "subtitle": "Bouncing All the Way",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "38_WSP",
+    "internal_name": "isis vanderchill_ice queen of st. canard",
+    "name": "Isis Vanderchill",
+    "subtitle": "Ice Queen of St. Canard",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "39_WSP",
+    "internal_name": "flit_reflective hummingbird",
+    "name": "Flit",
+    "subtitle": "Reflective Hummingbird",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 1,
+    "type": "character"
+  },
+  {
+    "id": "40_WSP",
+    "internal_name": "morgana macawber_self-centered spellcaster",
+    "name": "Morgana Macawber",
+    "subtitle": "Self-Centered Spellcaster",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "41_WSP",
+    "internal_name": "rabbit_fed up",
+    "name": "Rabbit",
+    "subtitle": "Fed Up",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "42_WSP",
+    "internal_name": "pocahontas_following the wind",
+    "name": "Pocahontas",
+    "subtitle": "Following the Wind",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "44_WSP",
+    "internal_name": "taran_magically armed",
+    "name": "Taran",
+    "subtitle": "Magically Armed",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "46_WSP",
+    "internal_name": "meeko_skittish scrounger",
+    "name": "Meeko",
+    "subtitle": "Skittish Scrounger",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 1,
+    "type": "character"
   },
   {
     "id": "48_WSP",
@@ -22615,6 +22795,126 @@
     "set": "WSP",
     "ink_colors": [
       "amethyst"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "50_WSP",
+    "internal_name": "anna_soothing sister",
+    "name": "Anna",
+    "subtitle": "Soothing Sister",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "53_WSP",
+    "internal_name": "marshmallow_cranky climber",
+    "name": "Marshmallow",
+    "subtitle": "Cranky Climber",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "56_WSP",
+    "internal_name": "lumpy_playful heffalump",
+    "name": "Lumpy",
+    "subtitle": "Playful Heffalump",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 6,
+    "type": "character"
+  },
+  {
+    "id": "61_WSP",
+    "internal_name": "do you want to build a snowman?",
+    "name": "Do You Want to Build A Snowman?",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3,
+    "type": "song"
+  },
+  {
+    "id": "63_WSP",
+    "internal_name": "swordplay",
+    "name": "Swordplay",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 1,
+    "type": "action"
+  },
+  {
+    "id": "64_WSP",
+    "internal_name": "colors of the wind",
+    "name": "Colors of the Wind",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4,
+    "type": "song"
+  },
+  {
+    "id": "67_WSP",
+    "internal_name": "pot of honey",
+    "name": "Pot of Honey",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 1,
+    "type": "item"
+  },
+  {
+    "id": "68_WSP",
+    "internal_name": "the frozen vine_monstrous plant",
+    "name": "The Frozen Vine",
+    "subtitle": "Monstrous Plant",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3,
+    "type": "location"
+  },
+  {
+    "id": "72_WSP",
+    "internal_name": "minnie mouse_spinning skater",
+    "name": "Minnie Mouse",
+    "subtitle": "Spinning Skater",
+    "set": "WSP",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "75_WSP",
+    "internal_name": "ling_snow warrior",
+    "name": "Ling",
+    "subtitle": "Snow Warrior",
+    "set": "WSP",
+    "ink_colors": [
+      "emerald"
     ],
     "ink_cost": 3,
     "type": "character"
@@ -22644,6 +22944,18 @@
     "type": "character"
   },
   {
+    "id": "90_WSP",
+    "internal_name": "tod_playful kit",
+    "name": "Tod",
+    "subtitle": "Playful Kit",
+    "set": "WSP",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
     "id": "91_WSP",
     "internal_name": "mickey mouse_snowboard ace",
     "name": "Mickey Mouse",
@@ -22668,6 +22980,18 @@
     "type": "character"
   },
   {
+    "id": "94_WSP",
+    "internal_name": "strike a good match",
+    "name": "Strike A Good Match",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2,
+    "type": "song"
+  },
+  {
     "id": "95_WSP",
     "internal_name": "snowball fight",
     "name": "Snowball Fight",
@@ -22678,6 +23002,66 @@
     ],
     "ink_cost": 2,
     "type": "action"
+  },
+  {
+    "id": "96_WSP",
+    "internal_name": "freeze the vine",
+    "name": "Freeze the Vine",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 4,
+    "type": "action"
+  },
+  {
+    "id": "98_WSP",
+    "internal_name": "snow fort",
+    "name": "Snow Fort",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3,
+    "type": "item"
+  },
+  {
+    "id": "99_WSP",
+    "internal_name": "rafiki's bakora staff",
+    "name": "Rafiki's Bakora Staff",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2,
+    "type": "item"
+  },
+  {
+    "id": "100_WSP",
+    "internal_name": "retro evolution device",
+    "name": "Retro Evolution Device",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3,
+    "type": "item"
+  },
+  {
+    "id": "101_WSP",
+    "internal_name": "battering ram",
+    "name": "Battering Ram",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 4,
+    "type": "item"
   },
   {
     "id": "112_WSP",
@@ -22716,6 +23100,30 @@
     "type": "character"
   },
   {
+    "id": "123_WSP",
+    "internal_name": "elsa_ice artisan",
+    "name": "Elsa",
+    "subtitle": "Ice Artisan",
+    "set": "WSP",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 6,
+    "type": "character"
+  },
+  {
+    "id": "125_WSP",
+    "internal_name": "elsa_concerned sister",
+    "name": "Elsa",
+    "subtitle": "Concerned Sister",
+    "set": "WSP",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
     "id": "126_WSP",
     "internal_name": "willie the giant_ghost of christmas present",
     "name": "Willie the Giant",
@@ -22725,6 +23133,66 @@
       "ruby"
     ],
     "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "128_WSP",
+    "internal_name": "force of a great typhoon",
+    "name": "Force of a Great Typhoon",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 2,
+    "type": "song"
+  },
+  {
+    "id": "130_WSP",
+    "internal_name": "the cold never bothered me",
+    "name": "The Cold Never Bothered Me",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 3,
+    "type": "song"
+  },
+  {
+    "id": "135_WSP",
+    "internal_name": "graveyard of christmas future_lonely resting place",
+    "name": "Graveyard of Christmas Future",
+    "subtitle": "Lonely Resting Place",
+    "set": "WSP",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 4,
+    "type": "location"
+  },
+  {
+    "id": "139_WSP",
+    "internal_name": "piglet_entranced by snow",
+    "name": "Piglet",
+    "subtitle": "Entranced by Snow",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "145_WSP",
+    "internal_name": "darkwing duck_drake mallard",
+    "name": "Darkwing Duck",
+    "subtitle": "Drake Mallard",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2,
     "type": "character"
   },
   {
@@ -22756,6 +23224,18 @@
     "internal_name": "darkwing duck_dashing gadgeteer",
     "name": "Darkwing Duck",
     "subtitle": "Dashing Gadgeteer",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "151_WSP",
+    "internal_name": "winnie the pooh_hungry bear",
+    "name": "Winnie the Pooh",
+    "subtitle": "Hungry Bear",
     "set": "WSP",
     "ink_colors": [
       "sapphire"
@@ -22800,6 +23280,30 @@
     "type": "character"
   },
   {
+    "id": "157_WSP",
+    "internal_name": "morty fieldmouse_tiny tim",
+    "name": "Morty Fieldmouse",
+    "subtitle": "Tiny Tim",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "158_WSP",
+    "internal_name": "belle_snowfield strategist",
+    "name": "Belle",
+    "subtitle": "Snowfield Strategist",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
     "id": "160_WSP",
     "internal_name": "scrooge mcduck_miserly ebenezer",
     "name": "Scrooge McDuck",
@@ -22809,6 +23313,102 @@
       "sapphire"
     ],
     "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "161_WSP",
+    "internal_name": "chief tui_weaving a tale",
+    "name": "Chief Tui",
+    "subtitle": "Weaving a Tale",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "163_WSP",
+    "internal_name": "let it go",
+    "name": "Let It Go",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 5,
+    "type": "song"
+  },
+  {
+    "id": "164_WSP",
+    "internal_name": "distract",
+    "name": "Distract",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2,
+    "type": "action"
+  },
+  {
+    "id": "168_WSP",
+    "internal_name": "darkwing's chair set",
+    "name": "Darkwing's Chair Set",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 3,
+    "type": "item"
+  },
+  {
+    "id": "169_WSP",
+    "internal_name": "darkwing's gas device",
+    "name": "Darkwing's Gas Device",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 3,
+    "type": "item"
+  },
+  {
+    "id": "170_WSP",
+    "internal_name": "hidden trap",
+    "name": "Hidden Trap",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2,
+    "type": "item"
+  },
+  {
+    "id": "171_WSP",
+    "internal_name": "rapunzel_ethereal protector",
+    "name": "Rapunzel",
+    "subtitle": "Ethereal Protector",
+    "set": "WSP",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "173_WSP",
+    "internal_name": "prince naveen_bundled up",
+    "name": "Prince Naveen",
+    "subtitle": "Bundled Up",
+    "set": "WSP",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 5,
     "type": "character"
   },
   {
@@ -22828,6 +23428,54 @@
     "internal_name": "launchpad_trusty sidekick",
     "name": "Launchpad",
     "subtitle": "Trusty Sidekick",
+    "set": "WSP",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "179_WSP",
+    "internal_name": "chief_seasoned tracker",
+    "name": "Chief",
+    "subtitle": "Seasoned Tracker",
+    "set": "WSP",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "180_WSP",
+    "internal_name": "amos slade_tenacious tracker",
+    "name": "Amos Slade",
+    "subtitle": "Tenacious Tracker",
+    "set": "WSP",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "181_WSP",
+    "internal_name": "mchorn_ice-cold officer",
+    "name": "McHorn",
+    "subtitle": "Ice-Cold Officer",
+    "set": "WSP",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "184_WSP",
+    "internal_name": "nani_no worries",
+    "name": "Nani",
+    "subtitle": "No Worries",
     "set": "WSP",
     "ink_colors": [
       "steel"
@@ -22882,6 +23530,42 @@
     ],
     "ink_cost": 7,
     "type": "character"
+  },
+  {
+    "id": "193_WSP",
+    "internal_name": "john smith_undaunted protector",
+    "name": "John Smith",
+    "subtitle": "Undaunted Protector",
+    "set": "WSP",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "196_WSP",
+    "internal_name": "keep the ancient ways",
+    "name": "Keep the Ancient Ways",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2,
+    "type": "song"
+  },
+  {
+    "id": "198_WSP",
+    "internal_name": "let's get dangerous",
+    "name": "Let's Get Dangerous",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 4,
+    "type": "song"
   },
   {
     "id": "199_WSP",

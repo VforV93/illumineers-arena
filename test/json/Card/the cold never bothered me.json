@@ -1,0 +1,23 @@
+{
+  "name": "The Cold Never Bothered Me",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can to sing this song for free.) Look at the top 4 cards of your deck. You may reveal a location card and put it into your hand. Put the rest into your discard. You pay 3 less for the next location you play this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "130"
+  },
+  "rarity": "rare",
+  "id": "130_WSP",
+  "internal_name": "the cold never bothered me"
+}

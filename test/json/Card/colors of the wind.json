@@ -1,0 +1,23 @@
+{
+  "name": "Colors of the Wind",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 4 or more can to sing this song for free.) Each player reveals the top card of their deck. Draw a card for each different ink type of cards revealed this way.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "64"
+  },
+  "rarity": "super",
+  "id": "64_WSP",
+  "internal_name": "colors of the wind"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Graveyard of Christmas Future",
+  "subtitle": "Lonely Resting Place",
+  "type": "location",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "willpower": 8,
+  "quest_value": 1,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "NEW ARRIVAL Whenever you move a character here, put the top card of your deck under this location facedown. ANOTHER CHANCE At the start of your turn, you may put all cards from under this location into your hand. If you do, banish this location.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "135"
+  },
+  "rarity": "rare",
+  "id": "135_WSP",
+  "internal_name": "graveyard of christmas future_lonely resting place"
+}

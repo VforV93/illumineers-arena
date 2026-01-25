@@ -1,0 +1,27 @@
+{
+  "name": "John Smith",
+  "subtitle": "Snow Tracker",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "FOLLOW THE TRACKS At the end of your turn, if this character is exerted and none of your characters challenged this turn, gain 1 lore.",
+  "flavor_text": "Interesting. These animal tracks lead away from the vine. But toward what?",
+  "set_id": {
+    "set": "WSP",
+    "number": "15"
+  },
+  "rarity": "uncommon",
+  "id": "15_WSP",
+  "internal_name": "john smith_snow tracker"
+}

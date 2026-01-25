@@ -1,0 +1,21 @@
+{
+  "name": "Swordplay",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen character gains Challenger +3 this turn. (They get +3 while challenging.)",
+  "flavor_text": "It takes a great hero to handle a sword like this! —Taran",
+  "set_id": {
+    "set": "WSP",
+    "number": "63"
+  },
+  "rarity": "common",
+  "id": "63_WSP",
+  "internal_name": "swordplay"
+}

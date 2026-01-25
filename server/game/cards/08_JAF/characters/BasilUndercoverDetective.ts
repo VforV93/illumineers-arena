@@ -15,8 +15,8 @@ export default class BasilUndercoverDetective extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[INCAPACITATE] When you play this character, you may return chosen character to their player\'s hand.',
-            optional: true,
             targetResolver: {
+                canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,
                 immediateEffect: AbilityHelper.immediateEffects.returnToHand()

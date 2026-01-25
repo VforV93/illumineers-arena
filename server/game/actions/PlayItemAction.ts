@@ -3,7 +3,7 @@ import { PlayCardAction } from '../core/ability/PlayCardAction';
 import type { Card } from '../core/card/Card';
 import * as Contract from '../core/utils/Contract.js';
 import type Game from '../core/Game';
-import { PutIntoPlaySystem } from '../gameSystems/PutIntoPlaySystem';
+import { PutItemIntoPlaySystem } from '../gameSystems/PutIntoPlaySystem';
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import * as ChatHelpers from '../core/chat/ChatHelpers.js';
 import type { FormatMessage } from '../core/chat/GameChat';
@@ -27,7 +27,7 @@ export class PlayItemAction extends PlayCardAction {
         Contract.assertTrue(context.source.isItem());
 
         const events = [
-            new PutIntoPlaySystem({
+            new PutItemIntoPlaySystem({
                 target: context.source,
                 controller: context.player,
                 entersExerted: this.entersExerted

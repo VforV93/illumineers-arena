@@ -1,0 +1,27 @@
+{
+  "name": "Marshmallow",
+  "subtitle": "Cranky Climber",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "ICY BLAST Whenever this character quests, each opponent can't ready more than 1 of their characters at the start of their next turn.",
+  "flavor_text": "GO AWAY!!",
+  "set_id": {
+    "set": "WSP",
+    "number": "53"
+  },
+  "rarity": "rare",
+  "id": "53_WSP",
+  "internal_name": "marshmallow_cranky climber"
+}

@@ -130,6 +130,23 @@
     ]
   },
   {
+    "id": "163_TFC",
+    "variants": [
+      {
+        "id": "163_TFC",
+        "rarity": "rare"
+      },
+      {
+        "id": "2C1_TFC",
+        "rarity": "special_challenge_enchanted"
+      },
+      {
+        "id": "163_WSP",
+        "rarity": "rare"
+      }
+    ]
+  },
+  {
     "id": "174_TFC",
     "variants": [
       {
@@ -273,6 +290,32 @@
       {
         "id": "3D23_INK",
         "rarity": "d23"
+      }
+    ]
+  },
+  {
+    "id": "96_INK",
+    "variants": [
+      {
+        "id": "96_INK",
+        "rarity": "common"
+      },
+      {
+        "id": "94_WSP",
+        "rarity": "common"
+      }
+    ]
+  },
+  {
+    "id": "159_INK",
+    "variants": [
+      {
+        "id": "159_INK",
+        "rarity": "common"
+      },
+      {
+        "id": "164_WSP",
+        "rarity": "common"
       }
     ]
   },

@@ -1,0 +1,27 @@
+{
+  "name": "Percy",
+  "subtitle": "Pupsicle",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "ICE BATH This character can't challenge.",
+  "flavor_text": "That's the strangest creature I've ever seen. —Grandmother Willow",
+  "set_id": {
+    "set": "WSP",
+    "number": "27"
+  },
+  "rarity": "common",
+  "id": "27_WSP",
+  "internal_name": "percy_pupsicle"
+}

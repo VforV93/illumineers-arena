@@ -1,0 +1,31 @@
+{
+  "name": "Darkwing Duck",
+  "subtitle": "Drake Mallard",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "The noble visage of one of history's greatest detectives, carved by one of history's other greatest detectives: me.",
+  "set_id": {
+    "set": "WSP",
+    "number": "145"
+  },
+  "rarity": "uncommon",
+  "id": "145_WSP",
+  "internal_name": "darkwing duck_drake mallard"
+}

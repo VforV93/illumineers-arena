@@ -1,0 +1,21 @@
+{
+  "name": "Pot of Honey",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "I'M STUCK! Banish this item — Chosen exerted character can't ready at the start of their next turn.",
+  "flavor_text": "Oh, bother. Not again... again.",
+  "set_id": {
+    "set": "WSP",
+    "number": "67"
+  },
+  "rarity": "common",
+  "id": "67_WSP",
+  "internal_name": "pot of honey"
+}

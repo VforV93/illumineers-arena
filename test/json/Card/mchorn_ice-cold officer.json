@@ -1,0 +1,30 @@
+{
+  "name": "McHorn",
+  "subtitle": "Ice-Cold Officer",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 6,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Detective"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "If this storm keeps up, <every> neighborhood will be like Tundratown.",
+  "set_id": {
+    "set": "WSP",
+    "number": "181"
+  },
+  "rarity": "common",
+  "id": "181_WSP",
+  "internal_name": "mchorn_ice-cold officer"
+}

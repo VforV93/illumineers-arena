@@ -1,0 +1,21 @@
+{
+  "name": "Darkwing's Chair Set",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "SECRET ENTRANCE When you play this item, you may put the top card of your deck into your inkwell facedown and exerted. SUDDEN SPIN , Banish this item — Remove up to 2 damage from chosen character. If a character named Darkwing Duck is chosen, remove up to 4 damage instead.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "168"
+  },
+  "rarity": "rare",
+  "id": "168_WSP",
+  "internal_name": "darkwing's chair set"
+}

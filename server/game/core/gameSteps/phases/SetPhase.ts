@@ -16,7 +16,6 @@ export class SetPhase extends Phase {
         this.initialise([
             new SimpleStep(game, () => this.gainLoreFromLocations(), 'gainLoreFromLocations'),
             new SimpleStep(game, () => this.dryAllCards(), 'dryAllCards'),
-            new SimpleStep(game, () => this.endPhase(), 'endPhase')
         ]);
     }
 

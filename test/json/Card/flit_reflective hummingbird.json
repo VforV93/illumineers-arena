@@ -1,0 +1,27 @@
+{
+  "name": "Flit",
+  "subtitle": "Reflective Hummingbird",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 0,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "LOOK OUT! When you play this character, move up to 1 damage from chosen character to chosen opposing character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "39"
+  },
+  "rarity": "uncommon",
+  "id": "39_WSP",
+  "internal_name": "flit_reflective hummingbird"
+}

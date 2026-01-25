@@ -1,0 +1,28 @@
+{
+  "name": "Chief Tui",
+  "subtitle": "Weaving a Tale",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "King"
+  ],
+  "rules_text": "AND THEN... Once during your turn, whenever a card is put into your inkwell, look at the top card of your deck. You may put it on either the top or the bottom of your deck.",
+  "flavor_text": "And still a spark of hope burned in their hearts...",
+  "set_id": {
+    "set": "WSP",
+    "number": "161"
+  },
+  "rarity": "common",
+  "id": "161_WSP",
+  "internal_name": "chief tui_weaving a tale"
+}

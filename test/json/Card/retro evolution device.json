@@ -1,0 +1,21 @@
+{
+  "name": "Retro Evolution Device",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "TURN INTO DINOSAUR , 1 , Banish chosen character of yours — Play a character with cost up to 2 more than the banished character for free.",
+  "flavor_text": "It's great for reheating leftovers, and it turns people into dinosaurs. —Stegmutt",
+  "set_id": {
+    "set": "WSP",
+    "number": "100"
+  },
+  "rarity": "rare",
+  "id": "100_WSP",
+  "internal_name": "retro evolution device"
+}

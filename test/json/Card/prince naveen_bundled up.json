@@ -1,0 +1,28 @@
+{
+  "name": "Prince Naveen",
+  "subtitle": "Bundled Up",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 7,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "",
+  "flavor_text": "Achidanza! I've never been this cold in my life. It's so... invigorating!",
+  "set_id": {
+    "set": "WSP",
+    "number": "173"
+  },
+  "rarity": "common",
+  "id": "173_WSP",
+  "internal_name": "prince naveen_bundled up"
+}

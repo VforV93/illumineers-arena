@@ -1,0 +1,21 @@
+{
+  "name": "Freeze the Vine",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Banish all locations. Draw 2 cards, then choose and discard a card.",
+  "flavor_text": "There's only one way to stop this vine. Wait, no... It's full of mixed ink? There's too much! I can't control it!",
+  "set_id": {
+    "set": "WSP",
+    "number": "96"
+  },
+  "rarity": "rare",
+  "id": "96_WSP",
+  "internal_name": "freeze the vine"
+}

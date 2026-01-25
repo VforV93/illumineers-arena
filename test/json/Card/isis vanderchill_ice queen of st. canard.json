@@ -1,0 +1,28 @@
+{
+  "name": "Isis Vanderchill",
+  "subtitle": "Ice Queen of St. Canard",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Villain"
+  ],
+  "rules_text": "CHILL OUT When you play this character, exert chosen opposing character.",
+  "flavor_text": "Darkwing: Just cool it, lady. Launchpad: I think you might want to rephrase that, DW.",
+  "set_id": {
+    "set": "WSP",
+    "number": "38"
+  },
+  "rarity": "common",
+  "id": "38_WSP",
+  "internal_name": "isis vanderchill_ice queen of st. canard"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Chief",
+  "subtitle": "Seasoned Tracker",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "GOOD RIDDANCE — If an opposing character was banished in a challenge this turn, draw a card.",
+  "flavor_text": "Sonny, you've got a lot of learnin' to do about a-sniffin' and a-smellin'.",
+  "set_id": {
+    "set": "WSP",
+    "number": "179"
+  },
+  "rarity": "uncommon",
+  "id": "179_WSP",
+  "internal_name": "chief_seasoned tracker"
+}

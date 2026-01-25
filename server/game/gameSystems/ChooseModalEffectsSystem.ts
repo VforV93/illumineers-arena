@@ -10,6 +10,7 @@ import { PromptType } from '../core/gameSteps/PromptInterfaces';
 export interface IPlayModalCardProperties<TContext extends AbilityContext = AbilityContext> extends ICardTargetSystemProperties {
     amountOfChoices: number;
     choices: IChoicesInterface | ((context: TContext) => IChoicesInterface);
+    decidingPlayer?: Player | ((context: TContext) => Player);
 }
 
 export class ChooseModalEffectsSystem<TContext extends AbilityContext = AbilityContext> extends CardTargetSystem<TContext, IPlayModalCardProperties> {
@@ -25,18 +26,15 @@ export class ChooseModalEffectsSystem<TContext extends AbilityContext = AbilityC
             typeof properties.choices === 'function'
                 ? properties.choices(context)
                 : properties.choices;
+        const decidingPlayer = this.resolveDecidingPlayer(properties, context);
 
         // recursively calls the function and removes handlers from the list until the player can't make anymore choices.
-        const choiceHandler = (
-            player: Player,
-            listOfAvailableEffects: IChoicesInterface,
-            amountOfRemainingChoices: number
-        ) => {
+        const choiceHandler = (listOfAvailableEffects: IChoicesInterface, amountOfRemainingChoices: number) => {
             if (amountOfRemainingChoices === 0) {
                 return;
             }
             // setup the choices for the modal card
-            context.game.promptWithHandlerMenu(player, {
+            context.game.promptWithHandlerMenu(decidingPlayer, {
                 activePromptTitle: Object.keys(listOfAvailableEffects).length !== amountOfRemainingChoices
                     ? `Choose ${amountOfRemainingChoices} of the following`
                     : 'Choose in which order to resolve the effects',
@@ -54,7 +52,7 @@ export class ChooseModalEffectsSystem<TContext extends AbilityContext = AbilityC
                 ))
             });
         };
-        choiceHandler(context.player, listOfAvailableEffects, properties.amountOfChoices);
+        choiceHandler(listOfAvailableEffects, properties.amountOfChoices);
     }
 
     // Helper method for pushing the correct event into the events array.
@@ -65,7 +63,7 @@ export class ChooseModalEffectsSystem<TContext extends AbilityContext = AbilityC
         context: TContext,
         amountOfRemainingChoices: number,
         listOfAvailableEffects: IChoicesInterface,
-        choiceHandler: (player: Player, choices: IChoicesInterface, amountOfChoices: number) => void,
+        choiceHandler: (choices: IChoicesInterface, amountOfChoices: number) => void,
     ) {
         // Add generate event to perform the gameSystem selected
         context.game.queueSimpleStep(() => {
@@ -84,7 +82,17 @@ export class ChooseModalEffectsSystem<TContext extends AbilityContext = AbilityC
         }, `check and add events for playModalCard system ${selectedSystem.name}`);
 
         // remove the selected choice from the list
-        const { [selectedPrompt]: removedKey, ...reducedListOfAvailableEffects } = listOfAvailableEffects;
-        choiceHandler(context.player, reducedListOfAvailableEffects, (amountOfRemainingChoices - 1));
+        const reducedListOfAvailableEffects = Object.fromEntries(
+            Object.entries(listOfAvailableEffects).filter(([key]) => key !== selectedPrompt)
+        );
+        choiceHandler(reducedListOfAvailableEffects, (amountOfRemainingChoices - 1));
+    }
+
+    private resolveDecidingPlayer(properties: IPlayModalCardProperties<TContext>, context: TContext): Player {
+        const decidingPlayer = properties.decidingPlayer;
+        if (typeof decidingPlayer === 'function') {
+            return decidingPlayer(context) || context.player;
+        }
+        return decidingPlayer ?? context.player;
     }
 }

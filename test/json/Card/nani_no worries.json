@@ -1,0 +1,27 @@
+{
+  "name": "Nani",
+  "subtitle": "No Worries",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "TAKE IT EASY While this character has no damage, she gets +1.",
+  "flavor_text": "For a warming winter tea, add the following Lorcana spices to your cup: frosted peppercorns, silver cardamom, wishing star anise. —Hana's Herborium",
+  "set_id": {
+    "set": "WSP",
+    "number": "184"
+  },
+  "rarity": "common",
+  "id": "184_WSP",
+  "internal_name": "nani_no worries"
+}

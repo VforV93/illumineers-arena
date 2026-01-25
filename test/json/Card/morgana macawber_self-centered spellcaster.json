@@ -1,0 +1,29 @@
+{
+  "name": "Morgana Macawber",
+  "subtitle": "Self-Centered Spellcaster",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 5,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "",
+  "flavor_text": "Sometimes I don't even know whose side you're on, Darkwing said. The same side I've always been on, Morgana replied. Mine.",
+  "set_id": {
+    "set": "WSP",
+    "number": "40"
+  },
+  "rarity": "common",
+  "id": "40_WSP",
+  "internal_name": "morgana macawber_self-centered spellcaster"
+}

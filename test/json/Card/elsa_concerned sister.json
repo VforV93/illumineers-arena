@@ -1,0 +1,29 @@
+{
+  "name": "Elsa",
+  "subtitle": "Concerned Sister",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "CLEAR THE WAY When you play this character, you pay 2 less for the next location you play this turn.",
+  "flavor_text": "The vine is worse than I thought. I'll have to take care of this myself.",
+  "set_id": {
+    "set": "WSP",
+    "number": "125"
+  },
+  "rarity": "uncommon",
+  "id": "125_WSP",
+  "internal_name": "elsa_concerned sister"
+}

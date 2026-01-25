@@ -1,0 +1,27 @@
+{
+  "name": "Tigger",
+  "subtitle": "Bouncing All the Way",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Tigger"
+  ],
+  "rules_text": "SPLENDERIFFIC BOUNCE When you play this character, you may return chosen character, item, or location with cost 2 or less to their player's hand.",
+  "flavor_text": "What do you mean, can Tiggers bounce in the snow? Just watch!",
+  "set_id": {
+    "set": "WSP",
+    "number": "37"
+  },
+  "rarity": "common",
+  "id": "37_WSP",
+  "internal_name": "tigger_bouncing all the way"
+}

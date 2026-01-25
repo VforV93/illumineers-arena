@@ -11,7 +11,6 @@ export class DrawPhase extends Phase {
         super(game, PhaseName.Draw);
         this.initialise([
             new SimpleStep(game, () => this.drawOne(), 'drawOne'),
-            new SimpleStep(game, () => this.endPhase(), 'endPhase')
         ]);
     }
 

@@ -1,0 +1,21 @@
+{
+  "name": "Battering Ram",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "FULL FORCE — Deal 1 damage to chosen damaged character. BREAK THROUGH , Banish this item — Banish chosen location.",
+  "flavor_text": "There's a right tool for every job.",
+  "set_id": {
+    "set": "WSP",
+    "number": "101"
+  },
+  "rarity": "rare",
+  "id": "101_WSP",
+  "internal_name": "battering ram"
+}

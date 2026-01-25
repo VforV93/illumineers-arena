@@ -1,0 +1,28 @@
+{
+  "name": "Simba",
+  "subtitle": "Playful Pouncer",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "YOU DON'T STAND A CHANCE When you play this character, chosen opposing character gets -2 until the start of your next turn.",
+  "flavor_text": "Like Zazu always says, practice makes perfect!",
+  "set_id": {
+    "set": "WSP",
+    "number": "23"
+  },
+  "rarity": "uncommon",
+  "id": "23_WSP",
+  "internal_name": "simba_playful pouncer"
+}

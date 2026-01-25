@@ -5,7 +5,7 @@ import type { Card } from '../core/card/Card';
 import type { FormatMessage } from '../core/chat/GameChat';
 import type Game from '../core/Game';
 import * as Contract from '../core/utils/Contract.js';
-import { PutIntoPlaySystem } from '../gameSystems/PutIntoPlaySystem';
+import { PutLocationIntoPlaySystem } from '../gameSystems/PutIntoPlaySystem';
 import * as ChatHelpers from '../core/chat/ChatHelpers.js';
 import { AbilityRestriction } from '../core/Constants';
 
@@ -18,7 +18,7 @@ export class PlayLocationAction extends PlayCardAction {
         Contract.assertTrue(context.source.isLocation());
 
         const events = [
-            new PutIntoPlaySystem({
+            new PutLocationIntoPlaySystem({
                 target: context.source,
                 controller: context.player,
                 entersExerted: true

@@ -1,0 +1,21 @@
+{
+  "name": "Hidden Trap",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "ALMOST READY This item enters play exerted. SNAP! , Banish this item — Choose one: • Banish chosen item. • Chosen opposing character gets -2 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "170"
+  },
+  "rarity": "uncommon",
+  "id": "170_WSP",
+  "internal_name": "hidden trap"
+}

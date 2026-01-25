@@ -1,0 +1,21 @@
+{
+  "name": "Darkwing's Gas Device",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "BLINDING CLOUD ,1 — Chosen character gets -1 this turn. If you have a character named Darkwing Duck in play, chosen character gets -2 this turn instead.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "169"
+  },
+  "rarity": "uncommon",
+  "id": "169_WSP",
+  "internal_name": "darkwing's gas device"
+}

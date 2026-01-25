@@ -31,7 +31,7 @@ export default class CheshireCatInexplicable extends CharacterCard {
                 },
                 onTrue: AbilityHelper.immediateEffects.distributeHealingAmong({
                     cardCondition: (card) => card.isCharacter() && card.damage > 0,
-                    amountToDistribute: 3,
+                    amountToDistribute: 2,
                     controller: WildcardRelativePlayer.Any,
                     canChooseNoTargets: true,
                     cardTypeFilter: CardType.Character,

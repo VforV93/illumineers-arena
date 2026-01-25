@@ -1,0 +1,27 @@
+{
+  "name": "Minnie Mouse",
+  "subtitle": "Spinning Skater",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "She's the epitome of grace, beauty, and a whole lot of fun.",
+  "set_id": {
+    "set": "WSP",
+    "number": "72"
+  },
+  "rarity": "common",
+  "id": "72_WSP",
+  "internal_name": "minnie mouse_spinning skater"
+}

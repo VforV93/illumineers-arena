@@ -1,0 +1,21 @@
+{
+  "name": "Rafiki's Bakora Staff",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "READ THE OMENS , 1 — Draw a card, then choose and discard a card. BONK! 1 , Banish this item — Deal 1 damage to chosen character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "99"
+  },
+  "rarity": "uncommon",
+  "id": "99_WSP",
+  "internal_name": "rafiki's bakora staff"
+}

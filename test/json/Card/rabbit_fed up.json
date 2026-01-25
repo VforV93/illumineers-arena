@@ -1,0 +1,29 @@
+{
+  "name": "Rabbit",
+  "subtitle": "Fed Up",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Challenger +3 (While challenging, this character gets +3.)",
+  "flavor_text": "Not another step. I've got a shovel full of snow, and I'm not afraid to use it!",
+  "set_id": {
+    "set": "WSP",
+    "number": "41"
+  },
+  "rarity": "uncommon",
+  "id": "41_WSP",
+  "internal_name": "rabbit_fed up"
+}

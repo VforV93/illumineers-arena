@@ -1,0 +1,28 @@
+{
+  "name": "Pocahontas",
+  "subtitle": "Following the Wind",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "WHAT IS MY PATH? Whenever this character quests, gain lore equal to another chosen exerted character's.",
+  "flavor_text": "She has her mother's spirit. She goes wherever the wind takes her. —Kekata",
+  "set_id": {
+    "set": "WSP",
+    "number": "42"
+  },
+  "rarity": "super",
+  "id": "42_WSP",
+  "internal_name": "pocahontas_following the wind"
+}

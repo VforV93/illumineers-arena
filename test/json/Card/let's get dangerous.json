@@ -1,0 +1,23 @@
+{
+  "name": "Let's Get Dangerous",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 4 or more can to sing this song for free.) Each player shuffles their deck and then reveals the top card. Each player who reveals a character card may play that character for free. Otherwise, put the revealed cards on the bottom of their player's deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "198"
+  },
+  "rarity": "rare",
+  "id": "198_WSP",
+  "internal_name": "let's get dangerous"
+}

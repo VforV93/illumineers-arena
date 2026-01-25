@@ -1,0 +1,27 @@
+{
+  "name": "Piglet",
+  "subtitle": "Entranced by Snow",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "I've always thought, said Pooh, that sometimes the smallest things are the best.",
+  "set_id": {
+    "set": "WSP",
+    "number": "139"
+  },
+  "rarity": "common",
+  "id": "139_WSP",
+  "internal_name": "piglet_entranced by snow"
+}

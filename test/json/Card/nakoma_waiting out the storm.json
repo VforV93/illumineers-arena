@@ -1,0 +1,27 @@
+{
+  "name": "Nakoma",
+  "subtitle": "Waiting Out the Storm",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Come sit by the fire. It will keep you warm until this storm blows over.",
+  "set_id": {
+    "set": "WSP",
+    "number": "6"
+  },
+  "rarity": "common",
+  "id": "6_WSP",
+  "internal_name": "nakoma_waiting out the storm"
+}

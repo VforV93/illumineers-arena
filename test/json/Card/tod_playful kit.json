@@ -1,0 +1,27 @@
+{
+  "name": "Tod",
+  "subtitle": "Playful Kit",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "LOOK AT THIS! Whenever this character quests, choose one: • Gain 1 lore. • Chosen character of yours gains Evasive until the start of your next turn. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "90"
+  },
+  "rarity": "rare",
+  "id": "90_WSP",
+  "internal_name": "tod_playful kit"
+}

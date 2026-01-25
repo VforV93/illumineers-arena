@@ -1,0 +1,23 @@
+{
+  "name": "Keep the Ancient Ways",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 2 or more can to sing this song for free.) Opponents can't play actions or items until the start of your next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "196"
+  },
+  "rarity": "uncommon",
+  "id": "196_WSP",
+  "internal_name": "keep the ancient ways"
+}

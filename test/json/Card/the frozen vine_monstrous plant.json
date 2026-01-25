@@ -1,0 +1,24 @@
+{
+  "name": "The Frozen Vine",
+  "subtitle": "Monstrous Plant",
+  "type": "location",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "willpower": 4,
+  "quest_value": 2,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "PERSISTENT PROBLEM When this location is banished, if there was an exerted character here, return this card from your discard to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "68"
+  },
+  "rarity": "uncommon",
+  "id": "68_WSP",
+  "internal_name": "the frozen vine_monstrous plant"
+}

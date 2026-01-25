@@ -1,0 +1,23 @@
+{
+  "name": "Do You Want to Build A Snowman?",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can to sing this song for free.) Chosen opponent chooses YES! or NO!: • YES! You gain 3 lore. • NO! They choose a character of theirs and put that card on the bottom of their deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "61"
+  },
+  "rarity": "rare",
+  "id": "61_WSP",
+  "internal_name": "do you want to build a snowman?"
+}

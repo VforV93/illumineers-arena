@@ -1,0 +1,23 @@
+{
+  "name": "Force of a Great Typhoon",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 2 or more can to sing this song for free.) Chosen character gets +5 this turn.",
+  "flavor_text": "Once you find your center You are sure to win",
+  "set_id": {
+    "set": "WSP",
+    "number": "128"
+  },
+  "rarity": "common",
+  "id": "128_WSP",
+  "internal_name": "force of a great typhoon"
+}

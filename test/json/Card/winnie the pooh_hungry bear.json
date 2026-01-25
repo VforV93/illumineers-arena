@@ -1,0 +1,27 @@
+{
+  "name": "Winnie the Pooh",
+  "subtitle": "Hungry Bear",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "LOOKING FOR A MORSEL When you play this character, you may return an item card from your discard to your hand.",
+  "flavor_text": "Oh, bother! Empty again!",
+  "set_id": {
+    "set": "WSP",
+    "number": "151"
+  },
+  "rarity": "common",
+  "id": "151_WSP",
+  "internal_name": "winnie the pooh_hungry bear"
+}

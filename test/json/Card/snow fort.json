@@ -1,0 +1,21 @@
+{
+  "name": "Snow Fort",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "THE HIGH GROUND Your characters get +1. BARRICADE During opponents' turns, your characters gain Resist +1. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "98"
+  },
+  "rarity": "uncommon",
+  "id": "98_WSP",
+  "internal_name": "snow fort"
+}

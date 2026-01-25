@@ -1,0 +1,27 @@
+{
+  "name": "Morty Fieldmouse",
+  "subtitle": "Tiny Tim",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "HOLIDAY SPIRIT Once during your turn, whenever you put a card under one of your other characters, put the top card of your deck facedown under this character. HOLIDAY CHEER This character gets +1 for each card under him.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "157"
+  },
+  "rarity": "rare",
+  "id": "157_WSP",
+  "internal_name": "morty fieldmouse_tiny tim"
+}

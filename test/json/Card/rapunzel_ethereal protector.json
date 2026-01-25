@@ -1,0 +1,31 @@
+{
+  "name": "Rapunzel",
+  "subtitle": "Ethereal Protector",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Boost"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess",
+    "Whisper"
+  ],
+  "rules_text": "Boost 2 (Once during your turn, you may pay 2 to put the top card of your deck facedown under this character.) CLONK! Whenever this character quests, if there's a card under her, chosen opposing character can't challenge until the start of your next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "171"
+  },
+  "rarity": "rare",
+  "id": "171_WSP",
+  "internal_name": "rapunzel_ethereal protector"
+}

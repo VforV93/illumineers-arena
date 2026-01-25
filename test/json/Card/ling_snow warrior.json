@@ -1,0 +1,27 @@
+{
+  "name": "Ling",
+  "subtitle": "Snow Warrior",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "BUILDING MUSCLES 1 — Chosen character gets +1 this turn.",
+  "flavor_text": "If I keep carrying these, I'll be as strong as Chien-Po!",
+  "set_id": {
+    "set": "WSP",
+    "number": "75"
+  },
+  "rarity": "rare",
+  "id": "75_WSP",
+  "internal_name": "ling_snow warrior"
+}

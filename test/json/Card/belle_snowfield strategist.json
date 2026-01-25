@@ -1,0 +1,28 @@
+{
+  "name": "Belle",
+  "subtitle": "Snowfield Strategist",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "WINTER STOCKPILE Whenever one of your characters is banished, you may put that card from your discard into your inkwell facedown and exerted.",
+  "flavor_text": "What the Beast didn't know was that her father had taught her how to throw a perfect snowball.",
+  "set_id": {
+    "set": "WSP",
+    "number": "158"
+  },
+  "rarity": "super",
+  "id": "158_WSP",
+  "internal_name": "belle_snowfield strategist"
+}

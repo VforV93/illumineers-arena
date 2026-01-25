@@ -1,0 +1,29 @@
+{
+  "name": "John Smith",
+  "subtitle": "Undaunted Protector",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) DO YOUR WORST Opponents must choose this character for actions and abilities if able.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "193"
+  },
+  "rarity": "super",
+  "id": "193_WSP",
+  "internal_name": "john smith_undaunted protector"
+}

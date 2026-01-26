@@ -1,0 +1,30 @@
+{
+  "name": "Maui",
+  "subtitle": "Snow Slider",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Deity"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.)",
+  "flavor_text": "This has to be worth at least <three> chee hoos!",
+  "set_id": {
+    "set": "WSP",
+    "number": "109"
+  },
+  "rarity": "common",
+  "id": "109_WSP",
+  "internal_name": "maui_snow slider"
+}

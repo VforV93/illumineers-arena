@@ -1,0 +1,31 @@
+{
+  "name": "Darkwing Duck",
+  "subtitle": "Darkwolf Dog",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.)",
+  "flavor_text": "I am the terrier that yaps in the night. I am the schnauzer that digs up your petunias. I am Darkwolf Dog!",
+  "set_id": {
+    "set": "WSP",
+    "number": "43"
+  },
+  "rarity": "common",
+  "id": "43_WSP",
+  "internal_name": "darkwing duck_darkwolf dog"
+}

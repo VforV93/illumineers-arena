@@ -1,0 +1,27 @@
+{
+  "name": "Pumbaa",
+  "subtitle": "Winter Warthog",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 5,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "SHAKE THINGS UP When you play this character, each opponent chooses and discards a card.",
+  "flavor_text": "See? I told ya he was hardheaded! —Timon",
+  "set_id": {
+    "set": "WSP",
+    "number": "4"
+  },
+  "rarity": "common",
+  "id": "4_WSP",
+  "internal_name": "pumbaa_winter warthog"
+}

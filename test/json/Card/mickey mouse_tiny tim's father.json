@@ -1,0 +1,27 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Tiny Tim's Father",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 6,
+  "willpower": 7,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "Tiny Tim loves seeing the Christmas decorations at the Winter Festival. His father, Bob Cratchit, loves every chance to spend time with him.",
+  "set_id": {
+    "set": "WSP",
+    "number": "140"
+  },
+  "rarity": "common",
+  "id": "140_WSP",
+  "internal_name": "mickey mouse_tiny tim's father"
+}

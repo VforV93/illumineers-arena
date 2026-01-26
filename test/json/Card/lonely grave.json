@@ -1,0 +1,21 @@
+{
+  "name": "Lonely Grave",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "HAUNTING PRESENCE , Banish chosen character of yours — Put the top card of your deck facedown under one of your characters or locations with Boost.",
+  "flavor_text": "A frightening prospect for the richest man in town.",
+  "set_id": {
+    "set": "WSP",
+    "number": "132"
+  },
+  "rarity": "uncommon",
+  "id": "132_WSP",
+  "internal_name": "lonely grave"
+}

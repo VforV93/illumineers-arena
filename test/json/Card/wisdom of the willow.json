@@ -1,0 +1,21 @@
+{
+  "name": "Wisdom of the Willow",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "For the rest of this turn, whenever one of your characters quests, you may draw a card.",
+  "flavor_text": "Ripples are so small at first, then look how they grow. But someone has to start them. —Grandmother Willow",
+  "set_id": {
+    "set": "WSP",
+    "number": "31"
+  },
+  "rarity": "uncommon",
+  "id": "31_WSP",
+  "internal_name": "wisdom of the willow"
+}

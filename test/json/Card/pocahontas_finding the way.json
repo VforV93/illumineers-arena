@@ -1,0 +1,28 @@
+{
+  "name": "Pocahontas",
+  "subtitle": "Finding the Way",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "DISCOVERY AWAITS When you play this character, chosen character gets +1 this turn.",
+  "flavor_text": "If you don't know the way, the spirits will show you. —Pocahontas",
+  "set_id": {
+    "set": "WSP",
+    "number": "8"
+  },
+  "rarity": "common",
+  "id": "8_WSP",
+  "internal_name": "pocahontas_finding the way"
+}

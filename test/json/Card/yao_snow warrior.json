@@ -1,0 +1,27 @@
+{
+  "name": "Yao",
+  "subtitle": "Snow Warrior",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "OOH, I'M SCARED During opponents' turns, this character gains Resist +2. (Damage dealt to them is reduced by 2.)",
+  "flavor_text": "In his mind, he was Snow-General Yao, surveying his frozen lands from atop his icy fortress.",
+  "set_id": {
+    "set": "WSP",
+    "number": "73"
+  },
+  "rarity": "common",
+  "id": "73_WSP",
+  "internal_name": "yao_snow warrior"
+}

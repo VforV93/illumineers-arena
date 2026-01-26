@@ -1,0 +1,29 @@
+{
+  "name": "Gigi",
+  "subtitle": "Best in Snow",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Alert"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Alien"
+  ],
+  "rules_text": "Alert (This character can challenge as if they had Evasive.) SO PRETTY While this character has no damage, she gets +2.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "189"
+  },
+  "rarity": "uncommon",
+  "id": "189_WSP",
+  "internal_name": "gigi_best in snow"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Nani",
+  "subtitle": "Stage Manager",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "THAT'S YOUR CUE When you play this character, look at the top 4 cards of your deck. You may reveal a character card with cost 2 or less and put it into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "20"
+  },
+  "rarity": "uncommon",
+  "id": "20_WSP",
+  "internal_name": "nani_stage manager"
+}

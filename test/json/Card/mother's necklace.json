@@ -1,0 +1,21 @@
+{
+  "name": "Mother's Necklace",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "PRECIOUS GIFT At the end of your turn, if none of your characters challenged this turn, chosen character of yours gains Evasive until the start of your next turn. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "It's more than a necklace—it's a connection to her past. —Chief Powhatan",
+  "set_id": {
+    "set": "WSP",
+    "number": "65"
+  },
+  "rarity": "uncommon",
+  "id": "65_WSP",
+  "internal_name": "mother's necklace"
+}

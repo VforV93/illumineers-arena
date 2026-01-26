@@ -1,0 +1,21 @@
+{
+  "name": "Kristoff's Lute",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "MOMENT OF INSPIRATION , 2 — Reveal the top card of your deck. You may play it as if it were in your hand. Otherwise, put it in your discard.",
+  "flavor_text": "A little music and a campfire is the best way to keep warm in winter . . . well, mostly the campfire. —Kristoff",
+  "set_id": {
+    "set": "WSP",
+    "number": "133"
+  },
+  "rarity": "rare",
+  "id": "133_WSP",
+  "internal_name": "kristoff's lute"
+}

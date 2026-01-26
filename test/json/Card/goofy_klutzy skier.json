@@ -1,0 +1,27 @@
+{
+  "name": "Goofy",
+  "subtitle": "Klutzy Skier",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "YAAAAAAA-HOO-HOO-HOO-HOOEY , Banish this character — Banish chosen character.",
+  "flavor_text": "Skiing really is quite simple, once you get the hang of it. —Narrator",
+  "set_id": {
+    "set": "WSP",
+    "number": "121"
+  },
+  "rarity": "rare",
+  "id": "121_WSP",
+  "internal_name": "goofy_klutzy skier"
+}

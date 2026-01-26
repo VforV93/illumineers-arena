@@ -1,0 +1,30 @@
+{
+  "name": "Li Shang",
+  "subtitle": "Solemn Son",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Captain"
+  ],
+  "rules_text": "Challenger +2 (While challenging, this character gets +2.)",
+  "flavor_text": "My father was strict and stern, but he made me who I am.",
+  "set_id": {
+    "set": "WSP",
+    "number": "175"
+  },
+  "rarity": "common",
+  "id": "175_WSP",
+  "internal_name": "li shang_solemn son"
+}

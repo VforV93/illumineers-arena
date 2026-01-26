@@ -1,0 +1,21 @@
+{
+  "name": "Tiny Tim's Crutch",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "AT YOUR SIDE — Chosen character gains Support this turn. (Whenever they quest, you may add their to another chosen character's this turn.)",
+  "flavor_text": "We all need a little help from time to time. —Mrs. Cratchit",
+  "set_id": {
+    "set": "WSP",
+    "number": "167"
+  },
+  "rarity": "common",
+  "id": "167_WSP",
+  "internal_name": "tiny tim's crutch"
+}

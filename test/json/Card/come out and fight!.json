@@ -1,0 +1,21 @@
+{
+  "name": "Come Out and Fight!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Put all cards from under chosen character, item, or location on the bottom of their player's deck in a random order. Draw a card.",
+  "flavor_text": "Mickey: All right, let's get that ghost! Goofy: How do you reckon we do that?",
+  "set_id": {
+    "set": "WSP",
+    "number": "62"
+  },
+  "rarity": "common",
+  "id": "62_WSP",
+  "internal_name": "come out and fight!"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Zootopia",
+  "subtitle": "Tundratown",
+  "type": "location",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "willpower": 5,
+  "quest_value": 1,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "",
+  "flavor_text": "Welcome to Tundratown. Please respect our hibernating inhabitants and keep noise to a minimum. —Zootopia Chamber of Commerce",
+  "set_id": {
+    "set": "WSP",
+    "number": "34"
+  },
+  "rarity": "common",
+  "id": "34_WSP",
+  "internal_name": "zootopia_tundratown"
+}

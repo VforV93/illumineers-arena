@@ -4,6 +4,7 @@ import type { MsgArg } from '../core/chat/GameChat';
 import { EventName } from '../core/Constants';
 import type { ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
 import { CardTargetSystem } from '../core/gameSystem/CardTargetSystem';
+import * as Helpers from '../core/utils/Helpers';
 
 
 export interface IPutCardUnderProperties extends ICardTargetSystemProperties {
@@ -33,8 +34,20 @@ export class PutCardUnderSystem<TContext extends AbilityContext = AbilityContext
     }
 
     protected override addPropertiesToEvent(event, card: Card, context: TContext, additionalProperties: Partial<IPutCardUnderProperties>): void {
-        const { cardToPutUnder } = this.generatePropertiesFromContext(context, additionalProperties);
+        const { cardToPutUnder, target } = this.generatePropertiesFromContext(context, additionalProperties);
         super.addPropertiesToEvent(event, card, context, additionalProperties);
-        event.cardToPutUnder = cardToPutUnder || context.player.getTopCardOfDeck();
+
+        let resolvedCardToPutUnder = cardToPutUnder;
+        if (!resolvedCardToPutUnder) {
+            const processedTargets = this.processTargets(target, context);
+            const targetsArray = Helpers.asArray(processedTargets);
+            const targetIndex = targetsArray.indexOf(card);
+
+            if (targetIndex >= 0) {
+                resolvedCardToPutUnder = context.player.drawDeck[targetIndex] ?? null;
+            }
+        }
+
+        event.cardToPutUnder = resolvedCardToPutUnder || context.player.getTopCardOfDeck();
     }
 }

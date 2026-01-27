@@ -1043,9 +1043,9 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                 this.game.queueSimpleStep(() => {
                     const responsiblePlayer = (defeatEvent as any).defeatSource?.player;
                     if (responsiblePlayer) {
-                        this.game.addMessage('{0}\'s {1} is banished by {2} due to having no remaining HP', this.controller, this, responsiblePlayer);
+                        this.game.addMessage('{0}\'s {1} is banished by {2} due to having no remaining Willpower', this.controller, this, responsiblePlayer);
                     } else {
-                        this.game.addMessage('{0}\'s {1} is banished due to having no remaining HP', this.controller, this);
+                        this.game.addMessage('{0}\'s {1} is banished due to having no remaining Willpower', this.controller, this);
                     }
                 }, `Log defeat message for ${this.internalName}`);
 

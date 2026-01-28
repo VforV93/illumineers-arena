@@ -336,6 +336,7 @@ export enum Subtype {
     Ghost = 'ghost',
     Super = 'super',
     Giant = 'giant',
+    Dinosaur = 'dinosaur',
 
     Song = 'song'  // Song cards are type `Action`, subtype `Song`
 }

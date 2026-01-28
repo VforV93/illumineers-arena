@@ -6,6 +6,7 @@ import type { Card, CardConstructor, ICardState } from '../Card';
 export interface ICardWithUnderZoneProperty extends Card {
     setUnderZoneEnabled(enabledStatus: boolean): void;
     get underZone(): UnderZone;
+    getCardsUnder(): Card[];
     hasCardUnder(): boolean;
     putCardUnder(card: Card): void;
     numberOfCardsUnder(): number;
@@ -31,6 +32,11 @@ export function WithUnderZone<TBaseClass extends CardConstructor<TState>, TState
         public get underZone(): UnderZone {
             this.assertPropertyEnabledForZone(this.state.underZone, 'underZone');
             return this.game.gameObjectManager.get(this.state.underZone);
+        }
+
+        public getCardsUnder(): Card[] {
+            this.assertPropertyEnabledForZone(this.state.underZone, 'underZone');
+            return this.underZone?.getCards();
         }
 
         public hasCardUnder(): boolean {

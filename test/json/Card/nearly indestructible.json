@@ -1,0 +1,21 @@
+{
+  "name": "Nearly Indestructible",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen character of yours gains Resist +2 until the start of your next turn. (Damage dealt to them is reduced by 2.)",
+  "flavor_text": "I designed this creature for to be unstoppable. —Jumba Jookiba",
+  "set_id": {
+    "set": "WSP",
+    "number": "200"
+  },
+  "rarity": "common",
+  "id": "200_WSP",
+  "internal_name": "nearly indestructible"
+}

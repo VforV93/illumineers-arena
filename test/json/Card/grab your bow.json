@@ -1,0 +1,23 @@
+{
+  "name": "Grab Your Bow",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 5 or more can to sing this song for free.) Banish up to 2 chosen characters with 2 or less.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "131"
+  },
+  "rarity": "uncommon",
+  "id": "131_WSP",
+  "internal_name": "grab your bow"
+}

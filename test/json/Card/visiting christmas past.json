@@ -1,0 +1,21 @@
+{
+  "name": "Visiting Christmas Past",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Put any number of cards from under your characters and locations into your inkwell facedown and exerted.",
+  "flavor_text": "What's wrong, Scrooge? I thought you enjoyed looking down on the world! —The Ghost of Christmas Past",
+  "set_id": {
+    "set": "WSP",
+    "number": "162"
+  },
+  "rarity": "rare",
+  "id": "162_WSP",
+  "internal_name": "visiting christmas past"
+}

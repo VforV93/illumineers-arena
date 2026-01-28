@@ -216,6 +216,19 @@
     ]
   },
   {
+    "id": "43_ROF",
+    "variants": [
+      {
+        "id": "43_ROF",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "58_WSP",
+        "rarity": "common"
+      }
+    ]
+  },
+  {
     "id": "45_ROF",
     "variants": [
       {

@@ -364,6 +364,14 @@
         ]
     },
     {
+        "id": "43_ROF",
+        "internal_name": "heihei_persistent presence",
+        "ids": [
+            "43_ROF",
+            "58_WSP"
+        ]
+    },
+    {
         "id": "45_ROF",
         "internal_name": "kuzco_wanted llama",
         "ids": [

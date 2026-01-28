@@ -1,0 +1,29 @@
+{
+  "name": "Minnie Mouse",
+  "subtitle": "Tiny Tim's Mother",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "She's always ready with a warm plate and a warm heart.",
+  "set_id": {
+    "set": "WSP",
+    "number": "141"
+  },
+  "rarity": "common",
+  "id": "141_WSP",
+  "internal_name": "minnie mouse_tiny tim's mother"
+}

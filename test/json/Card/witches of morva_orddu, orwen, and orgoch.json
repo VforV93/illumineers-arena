@@ -1,0 +1,28 @@
+{
+  "name": "Witches of Morva",
+  "subtitle": "Orddu, Orwen, and Orgoch",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "QUITE A BARGAIN When you play this character, you may return another chosen character of yours to your hand. If you do, gain 1 lore.",
+  "flavor_text": "What are you willing to give up in exchange for power?",
+  "set_id": {
+    "set": "WSP",
+    "number": "57"
+  },
+  "rarity": "rare",
+  "id": "57_WSP",
+  "internal_name": "witches of morva_orddu, orwen, and orgoch"
+}

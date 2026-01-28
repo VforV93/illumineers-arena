@@ -1,0 +1,29 @@
+{
+  "name": "David",
+  "subtitle": "Protective Snowboarder",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "These snowboards are pretty sweet—and they make great shields!",
+  "set_id": {
+    "set": "WSP",
+    "number": "9"
+  },
+  "rarity": "common",
+  "id": "9_WSP",
+  "internal_name": "david_protective snowboarder"
+}

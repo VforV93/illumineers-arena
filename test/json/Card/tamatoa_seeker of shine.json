@@ -1,0 +1,31 @@
+{
+  "name": "Tamatoa",
+  "subtitle": "Seeker of Shine",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [
+    "Boost",
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Whisper"
+  ],
+  "rules_text": "Boost 2 (Once during your turn, you may pay 2 to put the top card of your deck facedown under this character.) Ward (Opponents can't choose this character except to challenge.) ANYTHING THAT GLITTERS Whenever you put a card under one of your characters or locations, this character gets +1 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "156"
+  },
+  "rarity": "super",
+  "id": "156_WSP",
+  "internal_name": "tamatoa_seeker of shine"
+}

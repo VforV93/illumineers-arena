@@ -1,0 +1,27 @@
+{
+  "name": "Pudge",
+  "subtitle": "Controls the Weather",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Deity"
+  ],
+  "rules_text": "GOOD FRIEND If you have a character named Lilo in play, you can play this character for free.",
+  "flavor_text": "How many sandwiches will I need to feed you to make all this snow melt? —Lilo",
+  "set_id": {
+    "set": "WSP",
+    "number": "3"
+  },
+  "rarity": "uncommon",
+  "id": "3_WSP",
+  "internal_name": "pudge_controls the weather"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Infra-Pink Ultra Scan Specs",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "DETECTING EVIDENCE When you play this item, draw a card, then choose and discard a card. FOLLOW THE CLUES Banish this item — Chosen character gains Alert this turn. (They can challenge as if they had Evasive.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "201"
+  },
+  "rarity": "common",
+  "id": "201_WSP",
+  "internal_name": "infra-pink ultra scan specs"
+}

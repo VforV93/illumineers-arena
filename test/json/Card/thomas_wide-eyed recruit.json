@@ -1,0 +1,27 @@
+{
+  "name": "Thomas",
+  "subtitle": "Wide-Eyed Recruit",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 0,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "I've never seen a winter so beautiful! Look at the snow—pristine as far as the eye can see!",
+  "set_id": {
+    "set": "WSP",
+    "number": "1"
+  },
+  "rarity": "common",
+  "id": "1_WSP",
+  "internal_name": "thomas_wide-eyed recruit"
+}

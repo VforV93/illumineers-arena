@@ -1,0 +1,27 @@
+{
+  "name": "Eeyore",
+  "subtitle": "In the Way",
+  "type": "character",
+  "ink_cost": 9,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "THANKS FOR NOTICIN' ME For each exerted character in play, you pay 1 less to play this character. SORRY ABOUT THAT When you play this character, for each opposing player, you may choose a character of theirs. They can't ready at the start of their next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "45"
+  },
+  "rarity": "rare",
+  "id": "45_WSP",
+  "internal_name": "eeyore_in the way"
+}

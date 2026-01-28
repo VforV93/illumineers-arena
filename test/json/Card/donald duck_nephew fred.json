@@ -1,0 +1,27 @@
+{
+  "name": "Donald Duck",
+  "subtitle": "Nephew Fred",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Bob Cratchit: That Fred, always so full of kindness. Ebenezer Scrooge: Aye, he always was a little peculiar.",
+  "set_id": {
+    "set": "WSP",
+    "number": "105"
+  },
+  "rarity": "common",
+  "id": "105_WSP",
+  "internal_name": "donald duck_nephew fred"
+}

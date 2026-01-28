@@ -36,7 +36,7 @@ describe('Improvise', function() {
                 context.player1.clickPrompt('Draw a card');
 
                 // Then choose to give +1 strength
-                context.player1.clickPrompt('Give +1 strength');
+                context.player1.clickPrompt('Give +1 <STRENGTH>');
 
                 // Should prompt to select a character
                 expect(context.player1).toBeAbleToSelectExactly([pete, context.captainHookForcefulDuelist]);
@@ -61,7 +61,7 @@ describe('Improvise', function() {
                 context.player1.clickPrompt('Play Improvise');
 
                 // Choose order of effects - give strength first
-                context.player1.clickPrompt('Give +1 strength');
+                context.player1.clickPrompt('Give +1 <STRENGTH>');
 
                 // Select pete
                 context.player1.clickCard(pete);
@@ -93,7 +93,7 @@ describe('Improvise', function() {
                 context.player1.clickPrompt('Draw a card');
 
                 // Choose order of effects - give strength first
-                context.player1.clickPrompt('Give +1 strength');
+                context.player1.clickPrompt('Give +1 <STRENGTH>');
 
                 // Should be able to select opponent's character (draw happens automatically)
                 context.player1.clickCard(opponentCard);

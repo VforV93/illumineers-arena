@@ -22500,6 +22500,42 @@
     "type": "location"
   },
   {
+    "id": "1_WSP",
+    "internal_name": "thomas_wide-eyed recruit",
+    "name": "Thomas",
+    "subtitle": "Wide-Eyed Recruit",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 1,
+    "type": "character"
+  },
+  {
+    "id": "3_WSP",
+    "internal_name": "pudge_controls the weather",
+    "name": "Pudge",
+    "subtitle": "Controls the Weather",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "4_WSP",
+    "internal_name": "pumbaa_winter warthog",
+    "name": "Pumbaa",
+    "subtitle": "Winter Warthog",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 6,
+    "type": "character"
+  },
+  {
     "id": "6_WSP",
     "internal_name": "nakoma_waiting out the storm",
     "name": "Nakoma",
@@ -22516,6 +22552,42 @@
     "internal_name": "stitch_carefree snowboarder",
     "name": "Stitch",
     "subtitle": "Carefree Snowboarder",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "8_WSP",
+    "internal_name": "pocahontas_finding the way",
+    "name": "Pocahontas",
+    "subtitle": "Finding the Way",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "9_WSP",
+    "internal_name": "david_protective snowboarder",
+    "name": "David",
+    "subtitle": "Protective Snowboarder",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "10_WSP",
+    "internal_name": "fangmeyer_icy officer",
+    "name": "Fangmeyer",
+    "subtitle": "Icy Officer",
     "set": "WSP",
     "ink_colors": [
       "amber"
@@ -22569,6 +22641,18 @@
       "amber"
     ],
     "ink_cost": 8,
+    "type": "character"
+  },
+  {
+    "id": "20_WSP",
+    "internal_name": "nani_stage manager",
+    "name": "Nani",
+    "subtitle": "Stage Manager",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3,
     "type": "character"
   },
   {
@@ -22644,6 +22728,18 @@
     "type": "song"
   },
   {
+    "id": "31_WSP",
+    "internal_name": "wisdom of the willow",
+    "name": "Wisdom of the Willow",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 4,
+    "type": "action"
+  },
+  {
     "id": "32_WSP",
     "internal_name": "ohana means family",
     "name": "Ohana Means Family",
@@ -22668,6 +22764,18 @@
     "type": "item"
   },
   {
+    "id": "34_WSP",
+    "internal_name": "zootopia_tundratown",
+    "name": "Zootopia",
+    "subtitle": "Tundratown",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 1,
+    "type": "location"
+  },
+  {
     "id": "35_WSP",
     "internal_name": "nala_romping in the snow",
     "name": "Nala",
@@ -22677,6 +22785,18 @@
       "amethyst"
     ],
     "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "36_WSP",
+    "internal_name": "alice_well-read whisper",
+    "name": "Alice",
+    "subtitle": "Well-Read Whisper",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4,
     "type": "character"
   },
   {
@@ -22752,6 +22872,18 @@
     "type": "character"
   },
   {
+    "id": "43_WSP",
+    "internal_name": "darkwing duck_darkwolf dog",
+    "name": "Darkwing Duck",
+    "subtitle": "Darkwolf Dog",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
     "id": "44_WSP",
     "internal_name": "taran_magically armed",
     "name": "Taran",
@@ -22761,6 +22893,18 @@
       "amethyst"
     ],
     "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "45_WSP",
+    "internal_name": "eeyore_in the way",
+    "name": "Eeyore",
+    "subtitle": "In the Way",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 9,
     "type": "character"
   },
   {
@@ -22836,6 +22980,42 @@
     "type": "character"
   },
   {
+    "id": "57_WSP",
+    "internal_name": "witches of morva_orddu, orwen, and orgoch",
+    "name": "Witches of Morva",
+    "subtitle": "Orddu, Orwen, and Orgoch",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "58_WSP",
+    "internal_name": "heihei_persistent presence",
+    "name": "Heihei",
+    "subtitle": "Persistent Presence",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "59_WSP",
+    "internal_name": "pua_disgruntled pig",
+    "name": "Pua",
+    "subtitle": "Disgruntled Pig",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 1,
+    "type": "character"
+  },
+  {
     "id": "61_WSP",
     "internal_name": "do you want to build a snowman?",
     "name": "Do You Want to Build A Snowman?",
@@ -22846,6 +23026,18 @@
     ],
     "ink_cost": 3,
     "type": "song"
+  },
+  {
+    "id": "62_WSP",
+    "internal_name": "come out and fight!",
+    "name": "Come Out and Fight!",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 2,
+    "type": "action"
   },
   {
     "id": "63_WSP",
@@ -22870,6 +23062,30 @@
     ],
     "ink_cost": 4,
     "type": "song"
+  },
+  {
+    "id": "65_WSP",
+    "internal_name": "mother's necklace",
+    "name": "Mother's Necklace",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 2,
+    "type": "item"
+  },
+  {
+    "id": "66_WSP",
+    "internal_name": "mystical inkcaster",
+    "name": "Mystical Inkcaster",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3,
+    "type": "item"
   },
   {
     "id": "67_WSP",
@@ -22908,6 +23124,18 @@
     "type": "character"
   },
   {
+    "id": "73_WSP",
+    "internal_name": "yao_snow warrior",
+    "name": "Yao",
+    "subtitle": "Snow Warrior",
+    "set": "WSP",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
     "id": "75_WSP",
     "internal_name": "ling_snow warrior",
     "name": "Ling",
@@ -22917,6 +23145,18 @@
       "emerald"
     ],
     "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "79_WSP",
+    "internal_name": "stegmutt_clumsy dinosaur",
+    "name": "Stegmutt",
+    "subtitle": "Clumsy Dinosaur",
+    "set": "WSP",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 8,
     "type": "character"
   },
   {
@@ -23064,6 +23304,42 @@
     "type": "item"
   },
   {
+    "id": "105_WSP",
+    "internal_name": "donald duck_nephew fred",
+    "name": "Donald Duck",
+    "subtitle": "Nephew Fred",
+    "set": "WSP",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 1,
+    "type": "character"
+  },
+  {
+    "id": "107_WSP",
+    "internal_name": "copper_on the scent",
+    "name": "Copper",
+    "subtitle": "On the Scent",
+    "set": "WSP",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 6,
+    "type": "character"
+  },
+  {
+    "id": "109_WSP",
+    "internal_name": "maui_snow slider",
+    "name": "Maui",
+    "subtitle": "Snow Slider",
+    "set": "WSP",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
     "id": "112_WSP",
     "internal_name": "elisa maza_transformed gargoyle",
     "name": "Elisa Maza",
@@ -23073,6 +23349,18 @@
       "ruby"
     ],
     "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "115_WSP",
+    "internal_name": "negaduck_evil doppelganger",
+    "name": "Negaduck",
+    "subtitle": "Evil Doppelganger",
+    "set": "WSP",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 2,
     "type": "character"
   },
   {
@@ -23097,6 +23385,18 @@
       "ruby"
     ],
     "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "121_WSP",
+    "internal_name": "goofy_klutzy skier",
+    "name": "Goofy",
+    "subtitle": "Klutzy Skier",
+    "set": "WSP",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 3,
     "type": "character"
   },
   {
@@ -23160,6 +23460,42 @@
     "type": "song"
   },
   {
+    "id": "131_WSP",
+    "internal_name": "grab your bow",
+    "name": "Grab Your Bow",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 5,
+    "type": "song"
+  },
+  {
+    "id": "132_WSP",
+    "internal_name": "lonely grave",
+    "name": "Lonely Grave",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 1,
+    "type": "item"
+  },
+  {
+    "id": "133_WSP",
+    "internal_name": "kristoff's lute",
+    "name": "Kristoff's Lute",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 3,
+    "type": "item"
+  },
+  {
     "id": "135_WSP",
     "internal_name": "graveyard of christmas future_lonely resting place",
     "name": "Graveyard of Christmas Future",
@@ -23172,6 +23508,18 @@
     "type": "location"
   },
   {
+    "id": "136_WSP",
+    "internal_name": "beast's castle_winter gardens",
+    "name": "Beast's Castle",
+    "subtitle": "Winter Gardens",
+    "set": "WSP",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 1,
+    "type": "location"
+  },
+  {
     "id": "139_WSP",
     "internal_name": "piglet_entranced by snow",
     "name": "Piglet",
@@ -23181,6 +23529,30 @@
       "sapphire"
     ],
     "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "140_WSP",
+    "internal_name": "mickey mouse_tiny tim's father",
+    "name": "Mickey Mouse",
+    "subtitle": "Tiny Tim's Father",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 6,
+    "type": "character"
+  },
+  {
+    "id": "141_WSP",
+    "internal_name": "minnie mouse_tiny tim's mother",
+    "name": "Minnie Mouse",
+    "subtitle": "Tiny Tim's Mother",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 3,
     "type": "character"
   },
   {
@@ -23205,6 +23577,18 @@
       "sapphire"
     ],
     "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "147_WSP",
+    "internal_name": "piglet_cocoa maker",
+    "name": "Piglet",
+    "subtitle": "Cocoa Maker",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 5,
     "type": "character"
   },
   {
@@ -23280,6 +23664,18 @@
     "type": "character"
   },
   {
+    "id": "156_WSP",
+    "internal_name": "tamatoa_seeker of shine",
+    "name": "Tamatoa",
+    "subtitle": "Seeker of Shine",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 7,
+    "type": "character"
+  },
+  {
     "id": "157_WSP",
     "internal_name": "morty fieldmouse_tiny tim",
     "name": "Morty Fieldmouse",
@@ -23328,6 +23724,18 @@
     "type": "character"
   },
   {
+    "id": "162_WSP",
+    "internal_name": "visiting christmas past",
+    "name": "Visiting Christmas Past",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 3,
+    "type": "action"
+  },
+  {
     "id": "163_WSP",
     "internal_name": "let it go",
     "name": "Let It Go",
@@ -23350,6 +23758,18 @@
     ],
     "ink_cost": 2,
     "type": "action"
+  },
+  {
+    "id": "167_WSP",
+    "internal_name": "tiny tim's crutch",
+    "name": "Tiny Tim's Crutch",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 1,
+    "type": "item"
   },
   {
     "id": "168_WSP",
@@ -23412,6 +23832,18 @@
     "type": "character"
   },
   {
+    "id": "175_WSP",
+    "internal_name": "li shang_solemn son",
+    "name": "Li Shang",
+    "subtitle": "Solemn Son",
+    "set": "WSP",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
     "id": "176_WSP",
     "internal_name": "gantu_hamsterviel's accomplice",
     "name": "Gantu",
@@ -23433,6 +23865,18 @@
       "steel"
     ],
     "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "178_WSP",
+    "internal_name": "donald duck_along for the ride",
+    "name": "Donald Duck",
+    "subtitle": "Along for the Ride",
+    "set": "WSP",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 5,
     "type": "character"
   },
   {
@@ -23508,6 +23952,18 @@
     "type": "character"
   },
   {
+    "id": "189_WSP",
+    "internal_name": "gigi_best in snow",
+    "name": "Gigi",
+    "subtitle": "Best in Snow",
+    "set": "WSP",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
     "id": "191_WSP",
     "internal_name": "angel_experiment 624",
     "name": "Angel",
@@ -23578,5 +24034,125 @@
     ],
     "ink_cost": 1,
     "type": "action"
+  },
+  {
+    "id": "200_WSP",
+    "internal_name": "nearly indestructible",
+    "name": "Nearly Indestructible",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 1,
+    "type": "action"
+  },
+  {
+    "id": "201_WSP",
+    "internal_name": "infra-pink ultra scan specs",
+    "name": "Infra-Pink Ultra Scan Specs",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 1,
+    "type": "item"
+  },
+  {
+    "id": "210_WSP",
+    "internal_name": "genie_magical researcher",
+    "name": "Genie",
+    "subtitle": "Magical Researcher",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "218_WSP",
+    "internal_name": "jiminy cricket_ghost of christmas past",
+    "name": "Jiminy Cricket",
+    "subtitle": "Ghost of Christmas Past",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "222_WSP",
+    "internal_name": "rapunzel_ethereal protector",
+    "name": "Rapunzel",
+    "subtitle": "Ethereal Protector",
+    "set": "WSP",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "224_WSP",
+    "internal_name": "ohana means family",
+    "name": "Ohana Means Family",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3,
+    "type": "action"
+  },
+  {
+    "id": "226_WSP",
+    "internal_name": "eeyore_in the way",
+    "name": "Eeyore",
+    "subtitle": "In the Way",
+    "set": "WSP",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 9,
+    "type": "character"
+  },
+  {
+    "id": "231_WSP",
+    "internal_name": "freeze the vine",
+    "name": "Freeze the Vine",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 4,
+    "type": "action"
+  },
+  {
+    "id": "241_WSP",
+    "internal_name": "pocahontas_peacekeeper",
+    "name": "Pocahontas",
+    "subtitle": "Peacekeeper",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "242_WSP",
+    "internal_name": "moana_curious explorer",
+    "name": "Moana",
+    "subtitle": "Curious Explorer",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 5,
+    "type": "character"
   }
 ]

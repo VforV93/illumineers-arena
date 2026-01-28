@@ -1,0 +1,28 @@
+{
+  "name": "Negaduck",
+  "subtitle": "Evil Doppelganger",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Villain"
+  ],
+  "rules_text": "",
+  "flavor_text": "Only someone so dastardly, so despicable, so disdainful of the utterly defenseless would dare perform such a deed! —Darkwing Duck",
+  "set_id": {
+    "set": "WSP",
+    "number": "115"
+  },
+  "rarity": "common",
+  "id": "115_WSP",
+  "internal_name": "negaduck_evil doppelganger"
+}

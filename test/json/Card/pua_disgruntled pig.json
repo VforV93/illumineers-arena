@@ -1,0 +1,27 @@
+{
+  "name": "Pua",
+  "subtitle": "Disgruntled Pig",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Don't worry, buddy. We're going to have fun today, I promise! —Moana",
+  "set_id": {
+    "set": "WSP",
+    "number": "59"
+  },
+  "rarity": "common",
+  "id": "59_WSP",
+  "internal_name": "pua_disgruntled pig"
+}

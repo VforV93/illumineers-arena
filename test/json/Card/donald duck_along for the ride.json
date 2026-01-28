@@ -1,0 +1,27 @@
+{
+  "name": "Donald Duck",
+  "subtitle": "Along for the Ride",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "COMIN' THROUGH! When you play this character, you may banish chosen item.",
+  "flavor_text": "Where are the brakes on this doggone thing?!",
+  "set_id": {
+    "set": "WSP",
+    "number": "178"
+  },
+  "rarity": "common",
+  "id": "178_WSP",
+  "internal_name": "donald duck_along for the ride"
+}

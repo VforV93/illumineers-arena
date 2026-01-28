@@ -14,12 +14,12 @@ export default class Improvise extends ActionCard {
 
     public override setupCardAbilities(registrar: IActionCardAbilityRegistrar<this>) {
         registrar.setActionAbility({
-            title: 'Chosen character gets +1 this turn. Draw a card.',
+            title: 'Chosen character gets +1 <STRENGTH> this turn. Draw a card.',
             immediateEffect: AbilityHelper.immediateEffects.chooseModalEffects({
                 amountOfChoices: 2,
                 choices: () => ({
                     ['Draw a card']: AbilityHelper.immediateEffects.draw(),
-                    ['Give +1 strength']: AbilityHelper.immediateEffects.selectCard({
+                    ['Give +1 <STRENGTH>']: AbilityHelper.immediateEffects.selectCard({
                         cardTypeFilter: CardType.Character,
                         immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect({
                             effect: AbilityHelper.ongoingEffects.modifyStats({

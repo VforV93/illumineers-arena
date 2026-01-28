@@ -1,0 +1,30 @@
+{
+  "name": "Copper",
+  "subtitle": "On the Scent",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 8,
+  "willpower": 5,
+  "quest_value": 0,
+  "keywords": [
+    "Rush",
+    "Reckless"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "Rush (This character can challenge the turn they're played.) Reckless (This character can't quest and must challenge each turn if able.)",
+  "flavor_text": "I won't get lost, Chief. I can smell my way back.",
+  "set_id": {
+    "set": "WSP",
+    "number": "107"
+  },
+  "rarity": "uncommon",
+  "id": "107_WSP",
+  "internal_name": "copper_on the scent"
+}

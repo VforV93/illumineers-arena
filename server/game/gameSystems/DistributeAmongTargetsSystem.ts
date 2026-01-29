@@ -36,6 +36,7 @@ export interface IDistributeAmongTargetsSystemProperties<TContext extends Abilit
     cardCondition?: (card: Card, context: TContext) => boolean;
     selector?: BaseCardSelector<TContext>;
     maxTargets?: number;
+    maxPerTarget?: number;
 }
 
 
@@ -50,6 +51,7 @@ export abstract class DistributeAmongTargetsSystem<
         canChooseNoTargets: null,
         canDistributeLess: this.canDistributeLessDefault(),
         maxTargets: null,
+        maxPerTarget: null,
     };
 
     public abstract promptType: DistributePromptType;
@@ -150,7 +152,16 @@ export abstract class DistributeAmongTargetsSystem<
 
         // auto-select if there's only one legal target and the player isn't allowed to choose 0 targets
         if ((!properties.canChooseNoTargets && !context.ability.optional) && legalTargets.length === 1) {
-            events.push(this.generateEffectEvent(legalTargets[0], distributeEvent, context, amountToDistribute));
+            const perTargetAmount = properties.maxPerTarget != null
+                ? Math.min(amountToDistribute, properties.maxPerTarget)
+                : amountToDistribute;
+
+            Contract.assertFalse(
+                properties.maxPerTarget != null && !properties.canDistributeLess && amountToDistribute > properties.maxPerTarget,
+                `Illegal distribution configuration: required distribution (${amountToDistribute}) exceeds maxPerTarget (${properties.maxPerTarget}) with only one legal target`
+            );
+
+            events.push(this.generateEffectEvent(legalTargets[0], distributeEvent, context, perTargetAmount));
             return;
         }
 
@@ -161,6 +172,7 @@ export abstract class DistributeAmongTargetsSystem<
             canChooseNoTargets: properties.canChooseNoTargets || context.ability.optional,
             canDistributeLess: properties.canDistributeLess,
             maxTargets: properties.maxTargets,
+            maxPerTarget: properties.maxPerTarget,
             source: context.source,
             amount: amountToDistribute,
             resultsHandler: (results: IDistributeAmongTargetsPromptMapResults) =>

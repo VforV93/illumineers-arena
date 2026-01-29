@@ -1320,6 +1320,10 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             return super.hasCardUnder() || this.shiftZone?.getCards().length > 0;
         }
 
+        public override getCardsUnder(): Card[] {
+            return super.getCardsUnder().concat(this.shiftZone?.getCards() ?? []);
+        }
+
         public override numberOfCardsUnder(): number {
             return super.numberOfCardsUnder() + this.shiftZone?.getCards().length ?? 0;
         }

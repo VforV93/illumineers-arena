@@ -25,6 +25,9 @@ export class DistributeAmongTargetsPrompt extends UiPrompt {
         super(game);
 
         Contract.assertNonNegative(properties.amount);
+        if (properties.maxPerTarget != null) {
+            Contract.assertNonNegative(properties.maxPerTarget);
+        }
 
         if (!properties.waitingPromptTitle) {
             properties.waitingPromptTitle = 'Waiting for opponent to choose targets for ' + properties.source.title;
@@ -43,19 +46,23 @@ export class DistributeAmongTargetsPrompt extends UiPrompt {
 
         const actionText = this.properties.type === StatefulPromptType.MoveDamage ? 'Move' : 'Remove';
         const upToSourceText = this.properties.canDistributeLess ? 'up to ' : '';
-        const upToTargetText = this.properties.maxTargets > 1 ? `up to ${this.properties.maxTargets}` : '';
+        const perTargetAmount = this.properties.maxPerTarget ?? this.properties.amount;
+        const damageText = perTargetAmount > 1 ? 'damages' : 'damage';
         const prepositionText = this.properties.type === StatefulPromptType.MoveDamage ? 'to' : 'from';
-        const damageText = this.properties.amount > 1 ? 'damages' : 'damage';
-        const targetText = this.properties.maxTargets > 1 ? 'targets' : 'target';
+        const targetRangeText = this.properties.maxTargets
+            ? (this.properties.maxTargets > 1 ? `up to ${this.properties.maxTargets}` : '1')
+            : 'any number of';
+        const targetText = this.properties.maxTargets && this.properties.maxTargets > 1 ? 'targets' : 'target';
 
         let menuTitle = null;
 
-        menuTitle = `${actionText} ${upToSourceText}${this.properties.amount} ${damageText} ${prepositionText} ${upToTargetText}${this.properties.maxTargets} ${targetText}`;
+        menuTitle = `${actionText} ${upToSourceText}${perTargetAmount} ${damageText} ${prepositionText} ${targetRangeText} ${targetText}`;
 
         const promptData: IDistributeAmongTargetsPromptData = {
             type: this.properties.type,
             amount: this.properties.amount,
             canDistributeLess: this.properties.canDistributeLess,
+            maxPerTarget: this.properties.maxPerTarget,
             maxTargets: this.properties.maxTargets,
             canChooseNoTargets: this.properties.canChooseNoTargets
         };
@@ -159,6 +166,13 @@ export class DistributeAmongTargetsPrompt extends UiPrompt {
             distributedValues.some((value) => value < 0),
             `Illegal prompt results for '${this._activePrompt.menuTitle}', result contained negative values`
         );
+
+        if (this.properties.maxPerTarget != null) {
+            Contract.assertFalse(
+                distributedValues.some((value) => value > this.properties.maxPerTarget),
+                `Illegal prompt results for '${this._activePrompt.menuTitle}', distributed ${this.distributeType} should be distributed with a per-target maximum of ${this.properties.maxPerTarget}`
+            );
+        }
 
         const cardsDistributedTo = Array.from(results.valueDistribution.keys());
         const illegalCardsDistributedTo = cardsDistributedTo.filter((card) => !this.properties.legalTargets.includes(card));

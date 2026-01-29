@@ -14,7 +14,7 @@ export default class NearlyIndestructible extends ActionCard {
 
     public override setupCardAbilities(registrar: IActionCardAbilityRegistrar<this>) {
         registrar.setActionAbility({
-            title: 'Chosen character of yours gains Resist +2 until the start of your next turn. (Damage dealt to them is reduced by 2.)',
+            title: 'Chosen character of yours gains Resist +2 until the start of your next turn.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,
                 controller: RelativePlayer.Self,

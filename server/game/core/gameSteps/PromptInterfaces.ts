@@ -68,6 +68,7 @@ export interface IDistributeAmongTargetsPromptProperties extends IPromptProperti
     canChooseNoTargets: boolean;
     canDistributeLess: boolean;
     maxTargets?: number;
+    maxPerTarget?: number;
     legalTargets: Card[];
     resultsHandler: (results: IDistributeAmongTargetsPromptMapResults) => void;
 }
@@ -91,6 +92,7 @@ export interface IDistributeAmongTargetsPromptData {
     canDistributeLess: boolean;
     canChooseNoTargets: boolean;
     maxTargets?: number;
+    maxPerTarget?: number;
 }
 
 export interface ISelectCardPromptProperties extends IPromptPropertiesBase {

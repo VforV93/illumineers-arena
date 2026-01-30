@@ -140,6 +140,7 @@ export class MoveCardSystem<TContext extends AbilityContext = AbilityContext> ex
         const properties = this.generatePropertiesFromContext(context, additionalProperties);
         super.addPropertiesToEvent(event, card, context, additionalProperties);
 
+        event.originalZone = card.zoneName;
         event.destination = properties.destination;
         event.shuffle = properties.shuffle;
     }

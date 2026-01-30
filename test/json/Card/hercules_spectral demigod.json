@@ -1,0 +1,32 @@
+{
+  "name": "Hercules",
+  "subtitle": "Spectral Demigod",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 0,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Boost"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince",
+    "Deity",
+    "Whisper"
+  ],
+  "rules_text": "Boost 2 (Once during your turn, you may pay 2 to put the top card of your deck facedown under this character.) SUPERHUMAN STRENGTH While there's a card under this character, he gets +3.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "117"
+  },
+  "rarity": "common",
+  "id": "117_WSP",
+  "internal_name": "hercules_spectral demigod"
+}

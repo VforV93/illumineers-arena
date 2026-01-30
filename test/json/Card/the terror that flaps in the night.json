@@ -1,0 +1,21 @@
+{
+  "name": "The Terror That Flaps in the Night",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Deal 2 damage to chosen opposing character. If you have a character named Darkwing Duck in play, deal 3 damage instead.",
+  "flavor_text": "The first rule of superheroing is always utilize the element of surprise. —Darkwing Duck",
+  "set_id": {
+    "set": "WSP",
+    "number": "197"
+  },
+  "rarity": "common",
+  "id": "197_WSP",
+  "internal_name": "the terror that flaps in the night"
+}

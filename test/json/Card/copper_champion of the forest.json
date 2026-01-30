@@ -1,0 +1,29 @@
+{
+  "name": "Copper",
+  "subtitle": "Champion of the Forest",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero"
+  ],
+  "rules_text": "Shift 3 (You may pay 3 to play this on top of one of your characters named Copper.) MORE TO EXPLORE Whenever this character quests, your characters with Evasive get +1 this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "84"
+  },
+  "rarity": "rare",
+  "id": "84_WSP",
+  "internal_name": "copper_champion of the forest"
+}

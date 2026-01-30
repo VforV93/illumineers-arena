@@ -1,0 +1,27 @@
+{
+  "name": "Chernabog",
+  "subtitle": "Unnatural Force",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 5,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "DARK DANCE When you play this character, you may shuffle chosen opposing character into their player's deck. If you do, that player may play a character from their discard for free.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "77"
+  },
+  "rarity": "super",
+  "id": "77_WSP",
+  "internal_name": "chernabog_unnatural force"
+}

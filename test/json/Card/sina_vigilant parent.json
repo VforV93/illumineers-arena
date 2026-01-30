@@ -1,0 +1,29 @@
+{
+  "name": "Sina",
+  "subtitle": "Vigilant Parent",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [
+    "Alert"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Alert (This character can challenge as if they had Evasive.)",
+  "flavor_text": "Sometimes, people just need to know there's someone watching over them.",
+  "set_id": {
+    "set": "WSP",
+    "number": "142"
+  },
+  "rarity": "common",
+  "id": "142_WSP",
+  "internal_name": "sina_vigilant parent"
+}

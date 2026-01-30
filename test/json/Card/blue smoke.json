@@ -1,0 +1,21 @@
+{
+  "name": "Blue Smoke",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "THEATRICAL ENTRANCE If you have a character named Darkwing Duck in play, you pay 1 less to play this item. CLOUD OF MYSTERY , 1 , Banish this item — Chosen character gains Ward until the start of your next turn. (Opponents can't choose them except to challenge.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "166"
+  },
+  "rarity": "common",
+  "id": "166_WSP",
+  "internal_name": "blue smoke"
+}

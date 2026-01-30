@@ -1,0 +1,27 @@
+{
+  "name": "Widow Tweed",
+  "subtitle": "Kindly Soul",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 8,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "I'VE GOT YOU When you play this character, return a character card from your discard to your hand. If that character is named Tod, you may play him for free.",
+  "flavor_text": "No, I just can't leave you out here all alone.",
+  "set_id": {
+    "set": "WSP",
+    "number": "26"
+  },
+  "rarity": "rare",
+  "id": "26_WSP",
+  "internal_name": "widow tweed_kindly soul"
+}

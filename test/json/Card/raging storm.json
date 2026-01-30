@@ -1,0 +1,21 @@
+{
+  "name": "Raging Storm",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 8,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Banish all characters.",
+  "flavor_text": "The storm... it's too much, Lilo. We have to go back! —Nani",
+  "set_id": {
+    "set": "WSP",
+    "number": "28"
+  },
+  "rarity": "super",
+  "id": "28_WSP",
+  "internal_name": "raging storm"
+}

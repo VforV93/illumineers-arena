@@ -1,0 +1,27 @@
+{
+  "name": "Chien-Po",
+  "subtitle": "Snow Warrior",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 7,
+  "willpower": 7,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Stay right here, little snowball. I'll come get you when it's time for your date with Ling's face.",
+  "set_id": {
+    "set": "WSP",
+    "number": "74"
+  },
+  "rarity": "uncommon",
+  "id": "74_WSP",
+  "internal_name": "chien-po_snow warrior"
+}

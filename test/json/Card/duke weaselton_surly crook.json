@@ -1,0 +1,26 @@
+{
+  "name": "Duke Weaselton",
+  "subtitle": "Surly Crook",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "APPREHENDED When this character is banished, you may play a character with cost 2 or less for free.",
+  "flavor_text": "What'd you go and do that for?",
+  "set_id": {
+    "set": "WSP",
+    "number": "182"
+  },
+  "rarity": "rare",
+  "id": "182_WSP",
+  "internal_name": "duke weaselton_surly crook"
+}

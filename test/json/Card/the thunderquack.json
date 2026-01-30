@@ -1,0 +1,21 @@
+{
+  "name": "The Thunderquack",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "VIGILANTE JUSTICE All opposing characters gain the Villain classification. LAY OF THE LAND — If a character was banished in a challenge this turn, gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "202"
+  },
+  "rarity": "rare",
+  "id": "202_WSP",
+  "internal_name": "the thunderquack"
+}

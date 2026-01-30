@@ -1,0 +1,27 @@
+{
+  "name": "Aladdin",
+  "subtitle": "On the Edge of Adventure",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "QUICK ON HIS FEET Whenever you play an action, this character gains Evasive until the start of your next turn. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "81"
+  },
+  "rarity": "common",
+  "id": "81_WSP",
+  "internal_name": "aladdin_on the edge of adventure"
+}

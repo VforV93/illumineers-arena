@@ -1,0 +1,29 @@
+{
+  "name": "Lilo",
+  "subtitle": "Rock Star",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero"
+  ],
+  "rules_text": "Shift 4 (You may pay 4 to play this on top of one of your characters named Lilo.) I'LL COUNT YOU IN Whenever this character quests, you may play a character with cost 2 or less from your discard for free.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "17"
+  },
+  "rarity": "super",
+  "id": "17_WSP",
+  "internal_name": "lilo_rock star"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Wipe Out!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Put chosen character with Bodyguard or item into their player's inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "165"
+  },
+  "rarity": "uncommon",
+  "id": "165_WSP",
+  "internal_name": "wipe out!"
+}

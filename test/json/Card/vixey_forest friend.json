@@ -1,0 +1,29 @@
+{
+  "name": "Vixey",
+  "subtitle": "Forest Friend",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "SHOWIN' UP If you have a character named Tod in play, you pay 1 less to play this character. Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "86"
+  },
+  "rarity": "uncommon",
+  "id": "86_WSP",
+  "internal_name": "vixey_forest friend"
+}

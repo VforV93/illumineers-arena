@@ -1,0 +1,29 @@
+{
+  "name": "Big Mama",
+  "subtitle": "Clever and Calming",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "Ward (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "Gather 'round, little ones. Let Big Mama teach you how to stay warm in the snow!",
+  "set_id": {
+    "set": "WSP",
+    "number": "71"
+  },
+  "rarity": "uncommon",
+  "id": "71_WSP",
+  "internal_name": "big mama_clever and calming"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Kristoff",
+  "subtitle": "Icy Explorer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "HIDDEN DEPTHS When you play this character, if you have a character named Anna in play, you may put a card from chosen player's discard on the bottom of their deck. STROKE OF LUCK Once during your turn, whenever a card leaves your discard, draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "51"
+  },
+  "rarity": "rare",
+  "id": "51_WSP",
+  "internal_name": "kristoff_icy explorer"
+}

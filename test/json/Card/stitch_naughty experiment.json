@@ -1,0 +1,28 @@
+{
+  "name": "Stitch",
+  "subtitle": "Naughty Experiment",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Alien"
+  ],
+  "rules_text": "I DARE YOU! — Chosen opposing character gains Reckless until the start of your next turn. (They can't quest and must challenge if able.)",
+  "flavor_text": "Hi.",
+  "set_id": {
+    "set": "WSP",
+    "number": "70"
+  },
+  "rarity": "common",
+  "id": "70_WSP",
+  "internal_name": "stitch_naughty experiment"
+}

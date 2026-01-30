@@ -1,0 +1,27 @@
+{
+  "name": "Launchpad",
+  "subtitle": "Hideout Defender",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "STAND GUARD Your locations gain Resist +1. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "No one'll crash the gate while I'm here. And I know about crashing!",
+  "set_id": {
+    "set": "WSP",
+    "number": "172"
+  },
+  "rarity": "uncommon",
+  "id": "172_WSP",
+  "internal_name": "launchpad_hideout defender"
+}

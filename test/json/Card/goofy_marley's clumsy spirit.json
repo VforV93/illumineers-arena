@@ -1,0 +1,28 @@
+{
+  "name": "Goofy",
+  "subtitle": "Marley's Clumsy Spirit",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Ghost"
+  ],
+  "rules_text": "PREPARE YOURSELF When you play this character, you may ready chosen character. If you do, they can't quest for the rest of this turn.",
+  "flavor_text": "Tonight, you will be visited by three spirits. Listen to 'em.",
+  "set_id": {
+    "set": "WSP",
+    "number": "120"
+  },
+  "rarity": "common",
+  "id": "120_WSP",
+  "internal_name": "goofy_marley's clumsy spirit"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Gosalyn Mallard",
+  "subtitle": "Curious Child",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "KEEN GEAR When you play this character, look at the top 4 cards of your deck. You may reveal an item card and put it into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "149"
+  },
+  "rarity": "uncommon",
+  "id": "149_WSP",
+  "internal_name": "gosalyn mallard_curious child"
+}

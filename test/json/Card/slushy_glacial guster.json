@@ -1,0 +1,29 @@
+{
+  "name": "Slushy",
+  "subtitle": "Glacial Guster",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Alien"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "All right, Slushy. Do your stuff. —Lilo",
+  "set_id": {
+    "set": "WSP",
+    "number": "119"
+  },
+  "rarity": "uncommon",
+  "id": "119_WSP",
+  "internal_name": "slushy_glacial guster"
+}

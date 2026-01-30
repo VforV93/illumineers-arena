@@ -1,0 +1,28 @@
+{
+  "name": "Copper",
+  "subtitle": "Hound Pup",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Puppy"
+  ],
+  "rules_text": "FOUND YA When you play this character, chosen player reveals their hand.",
+  "flavor_text": "How's this for a huntin' dog? He's just a little runt now, but he'll grow. —Amos Slade",
+  "set_id": {
+    "set": "WSP",
+    "number": "85"
+  },
+  "rarity": "common",
+  "id": "85_WSP",
+  "internal_name": "copper_hound pup"
+}

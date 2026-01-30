@@ -1,0 +1,30 @@
+{
+  "name": "Darkwing Duck",
+  "subtitle": "Darkwarrior",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Detective"
+  ],
+  "rules_text": "Challenger +2 (While challenging, this character gets +2.) INSTA-ARMOR During your turn, whenever an item is banished, this character gains Resist +1 until the start of your next turn. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "188"
+  },
+  "rarity": "rare",
+  "id": "188_WSP",
+  "internal_name": "darkwing duck_darkwarrior"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Darkwing Duck",
+  "subtitle": "Crime Fighter",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "",
+  "flavor_text": "I am the terror that flaps in the night! I am the chill that runs up your spine! I am Darkwing Duck.",
+  "set_id": {
+    "set": "WSP",
+    "number": "174"
+  },
+  "rarity": "common",
+  "id": "174_WSP",
+  "internal_name": "darkwing duck_crime fighter"
+}

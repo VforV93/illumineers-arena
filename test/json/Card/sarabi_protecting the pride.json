@@ -1,0 +1,28 @@
+{
+  "name": "Sarabi",
+  "subtitle": "Protecting the Pride",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Queen"
+  ],
+  "rules_text": "FEARSOME SNARL — Chosen opposing character gets -4 until the start of your next turn.",
+  "flavor_text": "A loving mother, a cunning hunter, and a fierce warrior.",
+  "set_id": {
+    "set": "WSP",
+    "number": "12"
+  },
+  "rarity": "common",
+  "id": "12_WSP",
+  "internal_name": "sarabi_protecting the pride"
+}

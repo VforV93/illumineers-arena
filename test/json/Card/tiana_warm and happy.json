@@ -1,0 +1,30 @@
+{
+  "name": "Tiana",
+  "subtitle": "Warm and Happy",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "Support (Whenever this character quests, you may add their to another chosen character's this turn.)",
+  "flavor_text": "This cocoa will warm you up like a hug from your mama.",
+  "set_id": {
+    "set": "WSP",
+    "number": "5"
+  },
+  "rarity": "common",
+  "id": "5_WSP",
+  "internal_name": "tiana_warm and happy"
+}

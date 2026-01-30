@@ -1,0 +1,28 @@
+{
+  "name": "Mulan",
+  "subtitle": "Resourceful Recruit",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 0,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "RIGOROUS TRAINING Whenever this character quests, gain lore equal to her , to a maximum of 6 lore.",
+  "flavor_text": "Now remember, it's your first day of training, so listen to your teacher and no fightin', play nice with the other kids... —Mushu",
+  "set_id": {
+    "set": "WSP",
+    "number": "69"
+  },
+  "rarity": "super",
+  "id": "69_WSP",
+  "internal_name": "mulan_resourceful recruit"
+}

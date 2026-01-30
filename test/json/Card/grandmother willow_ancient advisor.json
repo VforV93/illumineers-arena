@@ -1,0 +1,27 @@
+{
+  "name": "Grandmother Willow",
+  "subtitle": "Ancient Advisor",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor"
+  ],
+  "rules_text": "SMOOTH THE WAY Once during your turn, you pay 1 less for the next character you play this turn.",
+  "flavor_text": "I haven't had this much excitement in 200 years.",
+  "set_id": {
+    "set": "WSP",
+    "number": "13"
+  },
+  "rarity": "uncommon",
+  "id": "13_WSP",
+  "internal_name": "grandmother willow_ancient advisor"
+}

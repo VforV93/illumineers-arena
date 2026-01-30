@@ -1,0 +1,27 @@
+{
+  "name": "Dinky",
+  "subtitle": "Has the Brains",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "GET HIM! When you play this character, each opponent chooses one of their characters and deals 1 damage to them.",
+  "flavor_text": "Nail him, Boomer! Sock it to him!",
+  "set_id": {
+    "set": "WSP",
+    "number": "78"
+  },
+  "rarity": "common",
+  "id": "78_WSP",
+  "internal_name": "dinky_has the brains"
+}

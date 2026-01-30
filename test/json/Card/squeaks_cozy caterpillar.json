@@ -1,0 +1,28 @@
+{
+  "name": "Squeaks",
+  "subtitle": "Cozy Caterpillar",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 0,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "Snug as a bug, while we're out here freezin' our b-b-beaks off! —Boomer",
+  "set_id": {
+    "set": "WSP",
+    "number": "80"
+  },
+  "rarity": "common",
+  "id": "80_WSP",
+  "internal_name": "squeaks_cozy caterpillar"
+}

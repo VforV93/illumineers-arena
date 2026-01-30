@@ -1,0 +1,27 @@
+{
+  "name": "Grand Councilwoman",
+  "subtitle": "Galactic Authority",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Alien"
+  ],
+  "rules_text": "",
+  "flavor_text": "Mr. Pleakley?! Are <you> responsible for this snowball? You are a member of the Galactic Council—have some self-respect!",
+  "set_id": {
+    "set": "WSP",
+    "number": "190"
+  },
+  "rarity": "rare",
+  "id": "190_WSP",
+  "internal_name": "grand councilwoman_galactic authority"
+}

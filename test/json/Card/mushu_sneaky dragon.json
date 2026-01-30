@@ -1,0 +1,28 @@
+{
+  "name": "Mushu",
+  "subtitle": "Sneaky Dragon",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Dragon"
+  ],
+  "rules_text": "SNOWY SURPRISE When you play this character, deal 2 damage to chosen character.",
+  "flavor_text": "You want a snowball? I'll <give> you a snowball. I'll give you the biggest snowball you've ever seen!",
+  "set_id": {
+    "set": "WSP",
+    "number": "82"
+  },
+  "rarity": "uncommon",
+  "id": "82_WSP",
+  "internal_name": "mushu_sneaky dragon"
+}

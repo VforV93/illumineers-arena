@@ -1,0 +1,27 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Bob Cratchit",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "HARD WORK Whenever this character quests, put the top card of your deck facedown under him. A GIVING HEART When this character is banished in a challenge, you may put all cards that were under him under another chosen character or location of yours.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "159"
+  },
+  "rarity": "rare",
+  "id": "159_WSP",
+  "internal_name": "mickey mouse_bob cratchit"
+}

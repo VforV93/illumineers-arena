@@ -1,0 +1,26 @@
+{
+  "name": "Scrooge's Counting House",
+  "subtitle": "Ebenezer's Office",
+  "type": "location",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "willpower": 4,
+  "quest_value": 1,
+  "move_cost": 1,
+  "keywords": [
+    "Boost"
+  ],
+  "subtypes": [],
+  "rules_text": "Boost 2 (Once during your turn, you may pay 2 to put the top card of your deck facedown under this location.) GOOD BUSINESS This location gets +1 and +1 for each card under it.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "134"
+  },
+  "rarity": "uncommon",
+  "id": "134_WSP",
+  "internal_name": "scrooge's counting house_ebenezer's office"
+}

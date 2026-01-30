@@ -1,0 +1,27 @@
+{
+  "name": "Scrooge McDuck",
+  "subtitle": "Ebenezer Scrooge",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "PAYMENT DUE Whenever this character quests, each opponent loses 1 lore. Draw a card for each 1 lore lost this way. FORECLOSURE At the end of your turn, if an opponent has 0 lore, you gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "124"
+  },
+  "rarity": "super",
+  "id": "124_WSP",
+  "internal_name": "scrooge mcduck_ebenezer scrooge"
+}

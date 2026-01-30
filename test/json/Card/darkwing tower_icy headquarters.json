@@ -1,0 +1,24 @@
+{
+  "name": "Darkwing Tower",
+  "subtitle": "Icy Headquarters",
+  "type": "location",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "willpower": 8,
+  "quest_value": 1,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "EVIL VANQUISHED During your turn, whenever an opposing Villain character is banished, you may ready a character here. If you do, they can't quest for the rest of this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "204"
+  },
+  "rarity": "uncommon",
+  "id": "204_WSP",
+  "internal_name": "darkwing tower_icy headquarters"
+}

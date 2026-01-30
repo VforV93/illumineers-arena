@@ -1,0 +1,30 @@
+{
+  "name": "Tod",
+  "subtitle": "Knows All the Tricks",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Evasive"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero"
+  ],
+  "rules_text": "Shift 5 (You may pay 5 to play this on top of one of your characters named Tod.) Evasive (Only characters with Evasive can challenge this character.) IMPRESSIVE LEAPS Twice during your turn, whenever this character is chosen for an action or an item's ability, you may ready him.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "92"
+  },
+  "rarity": "legendary",
+  "id": "92_WSP",
+  "internal_name": "tod_knows all the tricks"
+}

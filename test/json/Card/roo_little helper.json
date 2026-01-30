@@ -1,0 +1,28 @@
+{
+  "name": "Roo",
+  "subtitle": "Little Helper",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Whisper"
+  ],
+  "rules_text": "HOPPING IN — Put this character facedown under one of your characters or locations with Boost.",
+  "flavor_text": "Look, Mama—the icy magic is going away! Aren't the flowers pretty?",
+  "set_id": {
+    "set": "WSP",
+    "number": "137"
+  },
+  "rarity": "uncommon",
+  "id": "137_WSP",
+  "internal_name": "roo_little helper"
+}

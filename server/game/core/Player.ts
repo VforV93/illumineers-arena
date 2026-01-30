@@ -286,6 +286,22 @@ export class Player extends GameObject<IPlayerState> {
     }
 
     /**
+     * Returns ths top cards of the player's deck
+     * @param {number} numCard
+     * @returns {import('./card/baseClasses/PlayableOrDeployableCard').IPlayableCard[]} the Card, or null if the deck is empty
+     */
+    public getTopCardsOfDeck(numCard: number): IPlayableCard[] {
+        Contract.assertPositiveNonZero(numCard);
+        const deckLength = this.drawDeck.length;
+        const cardsToGet = Math.min(numCard, deckLength);
+
+        if (this.drawDeck.length > 0) {
+            return this.drawDeck.slice(0, cardsToGet);
+        }
+        return [];
+    }
+
+    /**
      * Draws the passed number of cards from the top of the deck into this players hand, shuffling if necessary
      * @param {number} numCards
      */

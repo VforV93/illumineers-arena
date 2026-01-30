@@ -1,0 +1,27 @@
+{
+  "name": "Cobra Bubbles",
+  "subtitle": "Dedicated Official",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "AURA OF AUTHORITY Whenever this character quests, chosen opposing character can't challenge and must quest during their next turn if able.",
+  "flavor_text": "No, it <can't> wait until this storm blows over!",
+  "set_id": {
+    "set": "WSP",
+    "number": "14"
+  },
+  "rarity": "rare",
+  "id": "14_WSP",
+  "internal_name": "cobra bubbles_dedicated official"
+}

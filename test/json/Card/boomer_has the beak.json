@@ -1,0 +1,27 @@
+{
+  "name": "Boomer",
+  "subtitle": "Has the Beak",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "SPOTTED HIM! When you play this character, you may exert chosen damaged character.",
+  "flavor_text": "Good work, Boomer. We'll get him this time. —Dinky",
+  "set_id": {
+    "set": "WSP",
+    "number": "76"
+  },
+  "rarity": "common",
+  "id": "76_WSP",
+  "internal_name": "boomer_has the beak"
+}

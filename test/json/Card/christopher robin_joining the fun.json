@@ -1,0 +1,27 @@
+{
+  "name": "Christopher Robin",
+  "subtitle": "Joining the Fun",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "UNDERDOG If this is your first turn and you're not the first player, you pay 1 less to play this character.",
+  "flavor_text": "The air was crisp and clear. A perfect morning for a snowball fight, said Christopher Robin.",
+  "set_id": {
+    "set": "WSP",
+    "number": "55"
+  },
+  "rarity": "uncommon",
+  "id": "55_WSP",
+  "internal_name": "christopher robin_joining the fun"
+}

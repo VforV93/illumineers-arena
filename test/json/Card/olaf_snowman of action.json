@@ -1,0 +1,27 @@
+{
+  "name": "Olaf",
+  "subtitle": "Snowman of Action",
+  "type": "character",
+  "ink_cost": 9,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "ABOUT TIME! For each action card in your discard, you pay 1 less to play this character. CHAOTIC COLLISION When you play this character, each opponent loses 2 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "122"
+  },
+  "rarity": "rare",
+  "id": "122_WSP",
+  "internal_name": "olaf_snowman of action"
+}

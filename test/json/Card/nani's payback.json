@@ -1,0 +1,21 @@
+{
+  "name": "Nani's Payback",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Each opponent loses lore equal to the damage on chosen character of yours, to a maximum of 4 lore each. Draw a card.",
+  "flavor_text": "Older sister's wrath is even more dangerous than Hamsterviel. —Jumba Jookiba",
+  "set_id": {
+    "set": "WSP",
+    "number": "127"
+  },
+  "rarity": "super",
+  "id": "127_WSP",
+  "internal_name": "nani's payback"
+}

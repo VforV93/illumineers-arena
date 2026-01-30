@@ -1,0 +1,23 @@
+{
+  "name": "Education or Elimination",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 4 or more can to sing this song for free.) Choose one: • Draw a card. Chosen character of yours gets +1 and gains Evasive until the start of your next turn. (Only characters with Evasive can challenge them.) • Banish chosen damaged character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "97"
+  },
+  "rarity": "uncommon",
+  "id": "97_WSP",
+  "internal_name": "education or elimination"
+}

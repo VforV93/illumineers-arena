@@ -1,0 +1,23 @@
+{
+  "name": "Marching Off to Battle",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 4 or more can to sing this song for free.) If a character was banished this turn, draw 2 cards.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "129"
+  },
+  "rarity": "common",
+  "id": "129_WSP",
+  "internal_name": "marching off to battle"
+}

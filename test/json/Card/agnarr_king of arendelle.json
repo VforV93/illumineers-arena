@@ -1,0 +1,28 @@
+{
+  "name": "Agnarr",
+  "subtitle": "King of Arendelle",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "King"
+  ],
+  "rules_text": "PROTECTIVE INSTINCT While you have a Queen character in play, this character gets +2.",
+  "flavor_text": "It's just as we feared.",
+  "set_id": {
+    "set": "WSP",
+    "number": "114"
+  },
+  "rarity": "common",
+  "id": "114_WSP",
+  "internal_name": "agnarr_king of arendelle"
+}

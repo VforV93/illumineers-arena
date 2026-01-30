@@ -1,0 +1,30 @@
+{
+  "name": "Chief Powhatan",
+  "subtitle": "Protective Leader",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "King"
+  ],
+  "rules_text": "Bodyguard (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) STANDS HIS GROUND This character can't challenge.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "11"
+  },
+  "rarity": "uncommon",
+  "id": "11_WSP",
+  "internal_name": "chief powhatan_protective leader"
+}

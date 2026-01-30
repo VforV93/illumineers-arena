@@ -1,0 +1,30 @@
+{
+  "name": "Iduna",
+  "subtitle": "Alarmed Queen",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Queen"
+  ],
+  "rules_text": "Evasive (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "Oh, dear. Look at the ice! Do you think this means...?",
+  "set_id": {
+    "set": "WSP",
+    "number": "113"
+  },
+  "rarity": "common",
+  "id": "113_WSP",
+  "internal_name": "iduna_alarmed queen"
+}

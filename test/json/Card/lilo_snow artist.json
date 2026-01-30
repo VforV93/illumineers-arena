@@ -1,0 +1,27 @@
+{
+  "name": "Lilo",
+  "subtitle": "Snow Artist",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "CREATIVE INSPIRATION While you have a character named Stitch in play, this character gets +1.",
+  "flavor_text": "A snow Stitch is like a snowman, but <even hungrier>.",
+  "set_id": {
+    "set": "WSP",
+    "number": "2"
+  },
+  "rarity": "common",
+  "id": "2_WSP",
+  "internal_name": "lilo_snow artist"
+}

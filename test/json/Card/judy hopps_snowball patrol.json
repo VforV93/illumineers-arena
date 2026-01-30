@@ -1,0 +1,30 @@
+{
+  "name": "Judy Hopps",
+  "subtitle": "Snowball Patrol",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Resist"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "UNDERDOG If this is your first turn and you're not the first player, you pay 1 less to play this character. Resist +1 (Damage dealt to this character is reduced by 1.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "194"
+  },
+  "rarity": "uncommon",
+  "id": "194_WSP",
+  "internal_name": "judy hopps_snowball patrol"
+}

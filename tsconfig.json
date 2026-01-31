@@ -22,7 +22,11 @@
         "noFallthroughCasesInSwitch": true,
         "noImplicitReturns": true,
         "noImplicitThis": true,
-        "resolveJsonModule": true
+        "resolveJsonModule": true,
+        "baseUrl": ".",
+        "paths": {
+            "@/*": ["server/*"]
+        }
     },
     // "include": ["server/jigoku/**/*"],
     "include": [

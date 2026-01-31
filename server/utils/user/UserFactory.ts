@@ -7,6 +7,7 @@ import * as Contract from '../../game/core/utils/Contract';
 import type { IUserDataEntity, IUserProfileDataEntity, UserPreferences } from '../../services/MongoDBInterfaces';
 import { getMongoDbServiceAsync } from '../../services/MongoDBService';
 import { ModerationType } from '../../services/MongoDBInterfaces';
+import { getGuildMember } from '../../lib/discord';
 
 
 const getDefaultSoundPreferences = () => ({
@@ -86,6 +87,11 @@ export class UserFactory {
             logger.info('Basic user authenticated, fetching profile', { userId: basicUser.id, username: basicUser.username });
 
             let userData = await dbService.getUserProfileAsync(basicUser.id);
+
+            const member = await this.getGuildMemberAsync(token);
+
+            console.log('member', member);
+
             if (!userData) {
                 logger.error(`User profile not found for authenticated user ${basicUser.id}`);
                 throw new Error(`User profile not found for authenticated user ${basicUser.id}`);
@@ -646,5 +652,43 @@ export class UserFactory {
     public async checkEmailWhitelist(email: string): Promise<boolean> {
         const result = await this.isEmailWhitelistedAsync(email);
         return result.allowed;
+    }
+
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    private async getGuildMemberAsync(token: string): Promise<any | null> {
+        try {
+            // Decode JWT to extract Discord access token
+            const secret = process.env.NEXTAUTH_SECRET;
+            if (!secret) {
+                logger.error('NEXTAUTH_SECRET not configured');
+                return null;
+            }
+
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            const decoded = jwt.verify(token, secret) as any;
+            const discordAccessToken = decoded.accessToken;
+
+            if (!discordAccessToken) {
+                logger.warn('No Discord access token found in JWT', { decoded });
+                return null;
+            }
+
+            const guildId = '1441407472601399328';
+            const member = await getGuildMember(guildId, discordAccessToken);
+
+            if (member) {
+                logger.info('Successfully retrieved Discord guild member', {
+                    userId: decoded.id,
+                    guildId,
+                    roles: member.roles?.length || 0
+                });
+            }
+
+            return member;
+        } catch (error) {
+            logger.error('Error getting guild member:', { error: { message: error.message, stack: error.stack } });
+            return null;
+        }
     }
 }

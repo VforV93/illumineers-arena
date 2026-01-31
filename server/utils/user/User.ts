@@ -87,7 +87,15 @@ export class AuthenticatedUser extends User {
     }
 
     public getPreferences(): UserPreferences {
-        return this.userData.preferences;
+        const prefs = this.userData.preferences;
+        const avatar = prefs?.avatar;
+        const role = this.userData.role;
+
+        if (avatar?.startsWith('legendary/') && role?.toLowerCase() === 'common') {
+            return { ...prefs, avatar: 'common/profile-1' };
+        }
+
+        return prefs;
     }
 
     public needsUsernameChange(): boolean {

@@ -8,7 +8,7 @@ import type { IUserDataEntity, IUserProfileDataEntity, UserPreferences } from '.
 import { getMongoDbServiceAsync } from '../../services/MongoDBService';
 import { ModerationType } from '../../services/MongoDBInterfaces';
 import { getGuildMemberWithRoleNames } from '../../lib/discord';
-import { DISCORD_BOT_TOKEN } from '../../env';
+import { InMemoryCache } from '../cache/InMemoryCache';
 
 
 const getDefaultSoundPreferences = () => ({
@@ -32,6 +32,44 @@ const getDefaultPreferences = (): UserPreferences => ({
 export class UserFactory {
     private dbServicePromise = getMongoDbServiceAsync();
     private readonly MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+    // Shared caches across all UserFactory instances (static)
+    // Cache for user profiles (3 minute TTL)
+    private static readonly userProfileCache = new InMemoryCache<IUserProfileDataEntity>(3 * 60 * 1000);
+
+    // Cache for email whitelist (2 minute TTL - shorter since it's security-related)
+    private static readonly whitelistCache = new InMemoryCache<string[]>(2 * 60 * 1000);
+
+    // Cache for Discord guild member roles (5 minute TTL - roles don't change frequently)
+    private static readonly guildMemberCache = new InMemoryCache<{ id: string; name: string }[]>(5 * 60 * 1000);
+
+    // Cache key for whitelist (single entry)
+    private static readonly WHITELIST_CACHE_KEY = 'email_whitelist';
+
+    /**
+     * Invalidate user profile cache for a specific user
+     * @param userId User ID to invalidate
+     */
+    public invalidateUserCache(userId: string): void {
+        UserFactory.userProfileCache.delete(userId);
+    }
+
+    /**
+     * Invalidate email whitelist cache
+     * Call this when the whitelist is updated
+     */
+    public invalidateWhitelistCache(): void {
+        UserFactory.whitelistCache.delete(UserFactory.WHITELIST_CACHE_KEY);
+    }
+
+    /**
+     * Invalidate guild member cache for a specific user
+     * @param userId User ID to invalidate
+     */
+    public invalidateGuildMemberCache(userId: string): void {
+        UserFactory.guildMemberCache.delete(userId);
+    }
+
     private normalizeEmail(email?: string): string | null {
         if (!email) {
             return null;
@@ -42,6 +80,12 @@ export class UserFactory {
     }
 
     private async getActiveWhitelistAsync(): Promise<string[]> {
+        // Check cache first
+        const cached = UserFactory.whitelistCache.get(UserFactory.WHITELIST_CACHE_KEY);
+        if (cached !== undefined) {
+            return cached;
+        }
+
         const dbService = await this.dbServicePromise;
 
         if (!dbService) {
@@ -51,9 +95,14 @@ export class UserFactory {
 
         const whitelistEntries = await dbService.getEmailWhitelistAsync();
 
-        return whitelistEntries
+        const whitelist = whitelistEntries
             .map((entry) => this.normalizeEmail(entry.email))
             .filter((email): email is string => !!email);
+
+        // Cache the result
+        UserFactory.whitelistCache.set(UserFactory.WHITELIST_CACHE_KEY, whitelist);
+
+        return whitelist;
     }
 
     private async isEmailWhitelistedAsync(email: string): Promise<{ allowed: boolean; whitelistEnabled: boolean }> {
@@ -87,11 +136,20 @@ export class UserFactory {
 
             logger.info('Basic user authenticated, fetching profile', { userId: basicUser.id, username: basicUser.username });
 
-            let userData = await dbService.getUserProfileAsync(basicUser.id);
+            // Check cache first
+            let userData = UserFactory.userProfileCache.get(basicUser.id);
 
             if (!userData) {
-                logger.error(`User profile not found for authenticated user ${basicUser.id}`);
-                throw new Error(`User profile not found for authenticated user ${basicUser.id}`);
+                // Cache miss - fetch from database
+                userData = await dbService.getUserProfileAsync(basicUser.id);
+
+                if (!userData) {
+                    logger.error(`User profile not found for authenticated user ${basicUser.id}`);
+                    throw new Error(`User profile not found for authenticated user ${basicUser.id}`);
+                }
+
+                // Cache the user profile
+                UserFactory.userProfileCache.set(basicUser.id, userData);
             }
 
             // Fetch Discord guild member roles and update user role in database
@@ -130,6 +188,8 @@ export class UserFactory {
                 try {
                     await dbService.updateUserProfileAsync(basicUser.id, { role: selectedRole });
                     userData.role = selectedRole;
+                    // Update cache with new role
+                    UserFactory.userProfileCache.set(basicUser.id, userData);
                     logger.info('Updated user role in database', {
                         userId: basicUser.id,
                         role: selectedRole,
@@ -160,6 +220,9 @@ export class UserFactory {
             logger.info('User profile found, processing moderation', { userId: userData.id, username: userData.username });
 
             userData = await this.processModerationAsync(userData);
+
+            // Update cache with potentially modified moderation data
+            UserFactory.userProfileCache.set(userData.id, userData);
 
             logger.info('Successfully created authenticated user', { userId: userData.id, username: userData.username });
             return new AuthenticatedUser(userData);
@@ -250,6 +313,8 @@ export class UserFactory {
             await dbService.updateUserProfileAsync(userId, {
                 showWelcomeMessage: false
             });
+            // Invalidate cache since user data changed
+            this.invalidateUserCache(userId);
             return true;
         } catch (error) {
             logger.error('Error setting showWelcomeMessage status:', { error: { message: error.message, stack: error.stack } });
@@ -395,6 +460,9 @@ export class UserFactory {
                 needsUsernameChange: false,
             });
 
+            // Invalidate cache since user data changed
+            this.invalidateUserCache(userId);
+
             logger.info(`Username for ${userId} changed to ${newUsername}`);
 
             return {
@@ -431,6 +499,9 @@ export class UserFactory {
                     avatar: newAvatar
                 },
             });
+
+            // Invalidate cache since user data changed
+            this.invalidateUserCache(userId);
 
             logger.info(`Avatar for ${userId} changed to ${newAvatar}`);
 
@@ -621,6 +692,9 @@ export class UserFactory {
                     moderation: userData.moderation
                 });
 
+                // Invalidate cache since user data changed
+                this.invalidateUserCache(userData.id);
+
                 logger.info(`UserFactory: Initialized moderation end date ${userData.moderation.endDate} with days remaining ${userData.moderation.daysRemaining} for user ${userData.id}`, {
                     userId: userData.id
                 });
@@ -636,6 +710,9 @@ export class UserFactory {
                 await dbService.updateUserProfileAsync(userData.id, {
                     moderation: null
                 });
+
+                // Invalidate cache since user data changed
+                this.invalidateUserCache(userData.id);
 
                 logger.info(`UserFactory: Cleared expired moderation for user ${userData.id}`, {
                     userId: userData.id,
@@ -668,6 +745,9 @@ export class UserFactory {
                 await dbService.updateUserProfileAsync(userId, {
                     moderation: userProfile.moderation
                 });
+
+                // Invalidate cache since user data changed
+                this.invalidateUserCache(userId);
 
                 logger.info(`UserFactory: Set moderation as seen for user ${userId}`, { userId: userId });
                 return true;
@@ -704,7 +784,7 @@ export class UserFactory {
 
     private async getGuildMemberAsync(token: string): Promise<{ id: string; name: string }[] | null> {
         try {
-            // Decode JWT to extract Discord access token
+            // Decode JWT to extract Discord access token and userId
             const secret = process.env.NEXTAUTH_SECRET;
             if (!secret) {
                 logger.error('NEXTAUTH_SECRET not configured');
@@ -713,6 +793,19 @@ export class UserFactory {
 
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const decoded = jwt.verify(token, secret) as any;
+            const userId = decoded.id;
+
+            if (!userId) {
+                logger.warn('No user ID found in JWT token');
+                return null;
+            }
+
+            // Check cache first
+            const cached = UserFactory.guildMemberCache.get(userId);
+            if (cached !== undefined) {
+                return cached;
+            }
+
             const discordAccessToken = decoded.accessToken;
 
             if (!discordAccessToken) {
@@ -721,11 +814,10 @@ export class UserFactory {
             }
 
             const guildId = '1441407472601399328';
-            const botToken = DISCORD_BOT_TOKEN || undefined;
-            if (!botToken) {
-                logger.warn('DISCORD_BOT_TOKEN not configured, role names may be unavailable', { guildId });
-            }
-            const member = await getGuildMemberWithRoleNames(guildId, discordAccessToken, botToken);
+
+            const member = await getGuildMemberWithRoleNames(guildId, discordAccessToken);
+
+            const roleNames = member?.roleNames || null;
 
             if (member) {
                 logger.info('Successfully retrieved Discord guild member', {
@@ -735,7 +827,12 @@ export class UserFactory {
                 });
             }
 
-            return member?.roleNames || [];
+            // Cache the result (even if null to avoid repeated API calls for users without roles)
+            if (roleNames !== null) {
+                UserFactory.guildMemberCache.set(userId, roleNames);
+            }
+
+            return roleNames;
         } catch (error) {
             logger.error('Error getting guild member:', { error: { message: error.message, stack: error.stack } });
             return null;

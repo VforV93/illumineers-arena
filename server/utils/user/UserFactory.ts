@@ -34,9 +34,6 @@ export class UserFactory {
     private readonly MS_PER_DAY = 24 * 60 * 60 * 1000;
 
     // Shared caches across all UserFactory instances (static)
-    // Cache for user profiles (3 minute TTL)
-    private static readonly userProfileCache = new InMemoryCache<IUserProfileDataEntity>(3 * 60 * 1000);
-
     // Cache for email whitelist (2 minute TTL - shorter since it's security-related)
     private static readonly whitelistCache = new InMemoryCache<string[]>(2 * 60 * 1000);
 
@@ -45,14 +42,6 @@ export class UserFactory {
 
     // Cache key for whitelist (single entry)
     private static readonly WHITELIST_CACHE_KEY = 'email_whitelist';
-
-    /**
-     * Invalidate user profile cache for a specific user
-     * @param userId User ID to invalidate
-     */
-    public invalidateUserCache(userId: string): void {
-        UserFactory.userProfileCache.delete(userId);
-    }
 
     /**
      * Invalidate email whitelist cache
@@ -136,20 +125,12 @@ export class UserFactory {
 
             logger.info('Basic user authenticated, fetching profile', { userId: basicUser.id, username: basicUser.username });
 
-            // Check cache first
-            let userData = UserFactory.userProfileCache.get(basicUser.id);
+            // Fetch from database
+            let userData = await dbService.getUserProfileAsync(basicUser.id);
 
             if (!userData) {
-                // Cache miss - fetch from database
-                userData = await dbService.getUserProfileAsync(basicUser.id);
-
-                if (!userData) {
-                    logger.error(`User profile not found for authenticated user ${basicUser.id}`);
-                    throw new Error(`User profile not found for authenticated user ${basicUser.id}`);
-                }
-
-                // Cache the user profile
-                UserFactory.userProfileCache.set(basicUser.id, userData);
+                logger.error(`User profile not found for authenticated user ${basicUser.id}`);
+                throw new Error(`User profile not found for authenticated user ${basicUser.id}`);
             }
 
             // Fetch Discord guild member roles and update user role in database
@@ -188,8 +169,6 @@ export class UserFactory {
                 try {
                     await dbService.updateUserProfileAsync(basicUser.id, { role: selectedRole });
                     userData.role = selectedRole;
-                    // Update cache with new role
-                    UserFactory.userProfileCache.set(basicUser.id, userData);
                     logger.info('Updated user role in database', {
                         userId: basicUser.id,
                         role: selectedRole,
@@ -220,9 +199,6 @@ export class UserFactory {
             logger.info('User profile found, processing moderation', { userId: userData.id, username: userData.username });
 
             userData = await this.processModerationAsync(userData);
-
-            // Update cache with potentially modified moderation data
-            UserFactory.userProfileCache.set(userData.id, userData);
 
             logger.info('Successfully created authenticated user', { userId: userData.id, username: userData.username });
             return new AuthenticatedUser(userData);
@@ -313,8 +289,6 @@ export class UserFactory {
             await dbService.updateUserProfileAsync(userId, {
                 showWelcomeMessage: false
             });
-            // Invalidate cache since user data changed
-            this.invalidateUserCache(userId);
             return true;
         } catch (error) {
             logger.error('Error setting showWelcomeMessage status:', { error: { message: error.message, stack: error.stack } });
@@ -460,9 +434,6 @@ export class UserFactory {
                 needsUsernameChange: false,
             });
 
-            // Invalidate cache since user data changed
-            this.invalidateUserCache(userId);
-
             logger.info(`Username for ${userId} changed to ${newUsername}`);
 
             return {
@@ -499,9 +470,6 @@ export class UserFactory {
                     avatar: newAvatar
                 },
             });
-
-            // Invalidate cache since user data changed
-            this.invalidateUserCache(userId);
 
             logger.info(`Avatar for ${userId} changed to ${newAvatar}`);
 
@@ -692,9 +660,6 @@ export class UserFactory {
                     moderation: userData.moderation
                 });
 
-                // Invalidate cache since user data changed
-                this.invalidateUserCache(userData.id);
-
                 logger.info(`UserFactory: Initialized moderation end date ${userData.moderation.endDate} with days remaining ${userData.moderation.daysRemaining} for user ${userData.id}`, {
                     userId: userData.id
                 });
@@ -710,9 +675,6 @@ export class UserFactory {
                 await dbService.updateUserProfileAsync(userData.id, {
                     moderation: null
                 });
-
-                // Invalidate cache since user data changed
-                this.invalidateUserCache(userData.id);
 
                 logger.info(`UserFactory: Cleared expired moderation for user ${userData.id}`, {
                     userId: userData.id,
@@ -745,9 +707,6 @@ export class UserFactory {
                 await dbService.updateUserProfileAsync(userId, {
                     moderation: userProfile.moderation
                 });
-
-                // Invalidate cache since user data changed
-                this.invalidateUserCache(userId);
 
                 logger.info(`UserFactory: Set moderation as seen for user ${userId}`, { userId: userId });
                 return true;

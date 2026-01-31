@@ -613,7 +613,7 @@ class MongoDBService {
                 () => collection.deleteOne({ userId })
             );
 
-            return validatedEntity?.list;
+            return validatedEntity?.list ?? [];
         }, 'Error getting variant preferences');
     }
 

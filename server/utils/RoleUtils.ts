@@ -38,3 +38,16 @@ export const selectHighestPriorityRole = (roleNames: { id: string; name: Role }[
 export const checkVariantCardsPermitted = (role: Role): boolean => {
     return role === Role.Iconic || role === Role.Enchanted;
 };
+
+/**
+ * Validates and returns an appropriate avatar based on the user's role
+ * @param avatar The avatar string to validate
+ * @param role The user's role
+ * @returns The validated avatar string, or default if avatar is not permitted for the role
+ */
+export const validateAvatarForRole = (avatar: string | undefined, role: Role): string => {
+    if (avatar?.startsWith('legendary/') && role?.toLowerCase() === 'common') {
+        return 'common/profile-1';
+    }
+    return avatar ?? 'common/profile-1';
+};

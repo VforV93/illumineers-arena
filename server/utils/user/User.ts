@@ -1,5 +1,6 @@
 import type { UserPreferences, IUserDataEntity, IModerationAction } from '../../services/MongoDBInterfaces';
 import { Role } from '../../game/core/Constants';
+import { validateAvatarForRole } from '../RoleUtils';
 
 /**
  * Abstract base User class
@@ -83,8 +84,9 @@ export class AuthenticatedUser extends User {
         const avatar = prefs?.avatar;
         const role = this.userData.role;
 
-        if (avatar?.startsWith('legendary/') && role?.toLowerCase() === 'common') {
-            return { ...prefs, avatar: 'common/profile-1' };
+        const validatedAvatar = validateAvatarForRole(avatar, role);
+        if (validatedAvatar !== avatar) {
+            return { ...prefs, avatar: validatedAvatar };
         }
 
         return prefs;

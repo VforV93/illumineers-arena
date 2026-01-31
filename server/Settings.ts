@@ -11,7 +11,7 @@ const defaultWindows = {
 
 const defaultSettings = {
     optionSettings: {
-        autoSingleTarget: true
+        autoSingleTarget: false
     },
     avatar: 'common/profile-1',
 };

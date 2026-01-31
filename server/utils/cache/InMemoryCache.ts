@@ -4,9 +4,53 @@
 export class InMemoryCache<T> {
     private cache = new Map<string, { value: T; expiresAt: number }>();
     private readonly defaultTtl: number; // in milliseconds
+    private cleanupInterval?: NodeJS.Timeout;
 
-    public constructor(defaultTtl: number = 5 * 60 * 1000) { // Default 5 minutes
+    public constructor(
+        defaultTtl: number = 5 * 60 * 1000, // Default 5 minutes
+        autoCleanup: boolean = true,
+        cleanupIntervalMs: number = 2 * 60 * 60 * 1000 // Default 2 hours
+    ) {
         this.defaultTtl = defaultTtl;
+
+        if (autoCleanup) {
+            this.startAutoCleanup(cleanupIntervalMs);
+        }
+    }
+
+    /**
+     * Start automatic cleanup of expired entries
+     * @param intervalMs Interval in milliseconds for running cleanup
+     */
+    private startAutoCleanup(intervalMs: number): void {
+        this.cleanupInterval = setInterval(() => {
+            const removed = this.cleanup();
+            if (removed > 0) {
+                // Optional: Add logging if needed
+                console.log(`{date: ${new Date().toISOString()}} InMemoryCache: Cleaned up ${removed} expired entries`);
+            }
+        }, intervalMs);
+
+        // Ensure cleanup doesn't prevent Node.js from exiting
+        this.cleanupInterval.unref();
+    }
+
+    /**
+     * Stop automatic cleanup
+     */
+    public stopAutoCleanup(): void {
+        if (this.cleanupInterval) {
+            clearInterval(this.cleanupInterval);
+            this.cleanupInterval = undefined;
+        }
+    }
+
+    /**
+     * Destroy the cache and stop all cleanup operations
+     */
+    public destroy(): void {
+        this.stopAutoCleanup();
+        this.clear();
     }
 
     /**

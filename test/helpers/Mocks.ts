@@ -39,7 +39,17 @@ export class MockUser extends User {
     }
 
     public override getPreferences(): UserPreferences {
-        return null;
+        return {
+            avatar: 'common/profile-1',
+            cardback: null,
+            sound: {
+                muteAllSound: false,
+                muteCardAndButtonClickSound: false,
+                muteChatSound: false,
+                muteYourTurn: false,
+                muteOpponentFoundSound: false,
+            }
+        };
     }
 
     public override toJSON(): Record<string, any> {

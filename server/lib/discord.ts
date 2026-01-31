@@ -6,6 +6,7 @@ import axios from 'axios';
 import { logger } from '../logger';
 import type { DiscordRoleName } from './variables';
 import { ROLES_NAMES } from './variables';
+import { Role } from '../game/core/Constants';
 
 const DISCORD_API_BASE = 'https://discord.com/api/v10';
 
@@ -48,7 +49,7 @@ export interface DiscordRole {
 
 export interface DiscordGuildMemberWithRoleNames extends Omit<DiscordGuildMember, 'roles'> {
     roles: string[];
-    roleNames: { id: string; name: string }[];
+    roleNames: { id: string; name: Role }[];
 }
 
 /**
@@ -188,15 +189,15 @@ export async function getDiscordUser(accessToken: string) {
 function _mapRoleIdsToNames(
     roleIds: string[],
     roles: DiscordRoleName[]
-): { id: string; name: string }[] {
+): { id: string; name: Role }[] {
     const roleMap = new Map(roles.map((role) => [role.id, role.name]));
 
     return roleIds
         .map((id) => ({
             id,
-            name: roleMap.get(id) || 'Unknown Role'
+            name: roleMap.get(id) as Role || Role.Common
         }))
-        .filter((role) => role.name !== 'Unknown Role' || roleIds.includes(role.id));
+        .filter((role) => role.name !== Role.Common.toString() || roleIds.includes(role.id));
 }
 
 /**

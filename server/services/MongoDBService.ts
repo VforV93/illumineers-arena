@@ -18,7 +18,7 @@ import {
     iVariantCardPreferencesEntitySchema
 } from './MongoDBInterfaceSchemas';
 import { type Rarity, type Role } from '../game/core/Constants';
-import { checkVariantCardsPermitted } from '@/utils/RoleUtils';
+import { checkVariantCardsPermitted } from '../utils/RoleUtils';
 
 // Global variable
 let mongoDbService: MongoDBService;

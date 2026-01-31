@@ -26,10 +26,14 @@ export class GainLoreSystem<TContext extends AbilityContext = AbilityContext, TP
         const eventLoreAmount = event.loreAmount;
 
         const players = Helpers.asArray(event.player);
+        let actualLoreChange = 0;
         for (const player of players) {
+            const loreBefore = player.lore;
             player.addLore(eventLoreAmount);
+            actualLoreChange += player.lore - loreBefore;
             event.context.game.addMessage('{0} gains {1} lore', player, eventLoreAmount);
         }
+        event.actualLoreChange = actualLoreChange;
     }
 
     protected override addPropertiesToEvent(event, player: Player, context: TContext, additionalProperties: Partial<TProperties>): void {
@@ -40,6 +44,7 @@ export class GainLoreSystem<TContext extends AbilityContext = AbilityContext, TP
 
         super.addPropertiesToEvent(event, player, context, additionalProperties);
         event.loreAmount = loreAmount;
+        event.actualLoreChange = 0;
     }
 
     public override defaultTargets(context: TContext): Player[] {

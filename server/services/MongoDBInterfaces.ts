@@ -21,6 +21,7 @@ export interface IUserDataEntity {
     showWelcomeMessage: boolean;
     needsUsernameChange?: boolean;
     moderation?: IModerationAction;
+    role?: string;
 }
 
 

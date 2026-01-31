@@ -47,6 +47,8 @@ export abstract class User {
     public abstract needsUsernameChange(): boolean;
 
     public abstract getModeration(): IModerationAction | null;
+
+    public abstract getRole(): string;
 }
 
 /**
@@ -95,6 +97,10 @@ export class AuthenticatedUser extends User {
 
     public getModeration(): IModerationAction | null {
         return this.userData.moderation ?? null;
+    }
+
+    public getRole(): string {
+        return this.userData.role ?? 'Common';
     }
 
     public toJSON(): Record<string, any> {
@@ -158,6 +164,10 @@ export class AnonymousUser extends User {
 
     public getModeration(): IModerationAction | null {
         return null;
+    }
+
+    public getRole(): string {
+        return 'Common';
     }
 
     public toJSON(): Record<string, any> {

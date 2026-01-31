@@ -63,6 +63,10 @@ export class MockUser extends User {
     public override getModeration(): any {
         return null;
     }
+
+    public override getRole(): string {
+        return 'Common';
+    }
 }
 
 export class MockSocket extends Socket {

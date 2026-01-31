@@ -254,6 +254,7 @@ export class GameServer {
                         preferences: user.getPreferences(),
                         needsUsernameChange: user.needsUsernameChange(),
                         moderation: user.getModeration(),
+                        role: user.getRole(),
                     }
                 });
             } catch (err) {

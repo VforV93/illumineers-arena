@@ -12,7 +12,7 @@ export class MockUser extends User {
     public id: string;
     public username: string;
 
-    public constructor(id: string, username: string = 'Anonymous') {
+    public constructor(id: string, username: string = 'Test User') {
         super();
         this.id = id;
         this.username = username;
@@ -20,10 +20,6 @@ export class MockUser extends User {
 
     public override isAuthenticatedUser(): boolean {
         return true;
-    }
-
-    public override isAnonymousUser(): boolean {
-        return this.username === 'Anonymous';
     }
 
     public override isDevTestUser(): boolean {
@@ -51,7 +47,6 @@ export class MockUser extends User {
             id: this.getId(),
             username: this.getUsername(),
             isAuthenticated: this.isAuthenticatedUser(),
-            isAnonymousUser: this.isAnonymousUser(),
             preferences: this.getPreferences(),
         };
     }

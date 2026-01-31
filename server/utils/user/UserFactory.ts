@@ -1,5 +1,5 @@
 import type { User } from './User';
-import { AnonymousUser, AuthenticatedUser } from './User';
+import { AuthenticatedUser } from './User';
 import { logger } from '../../logger';
 import { v4 as uuid } from 'uuid';
 import jwt from 'jsonwebtoken';
@@ -112,7 +112,7 @@ export class UserFactory {
     /**
      * Creates a user instance from a JWT token
      * @param _token JWT token (unused parameter)
-     * @returns A Promise that resolves to a User instance (either Authenticated or Anonymous)
+     * @returns A Promise that resolves to a User instance (Authenticated)
      */
     public async createUserFromTokenAsync(token: string): Promise<User> {
         try {
@@ -215,16 +215,6 @@ export class UserFactory {
     }
 
     /**
-     * Creates an anonymous user with a generated ID or provided ID
-     * @param id Optional ID for the anonymous user
-     * @param name Optional name for the anonymous user
-     * @returns An AnonymousUser instance
-     */
-    public createAnonymousUser(id?: string, name?: string): AnonymousUser {
-        return new AnonymousUser(id || uuid(), name || 'Anonymous');
-    }
-
-    /**
      * Fetches an existing authenticated user from the database by user ID
      * @param userId The ID of the user to fetch
      * @returns An AuthenticatedUser instance
@@ -246,7 +236,7 @@ export class UserFactory {
      * @param userData User data to create the AuthenticatedUser with
      * @returns AuthenticatedUser instance if token is valid, null otherwise
      */
-    public async verifyTokenAndCreateAuthenticatedUser(token: string, userData: IUserDataEntity): Promise<AuthenticatedUser | AnonymousUser | null> {
+    public async verifyTokenAndCreateAuthenticatedUser(token: string, userData: IUserDataEntity): Promise<AuthenticatedUser | null> {
         try {
             const secret = process.env.NEXTAUTH_SECRET;
             Contract.assertTrue(!!secret, 'NEXTAUTH_SECRET environment variable must be set and not empty for authentication to work');

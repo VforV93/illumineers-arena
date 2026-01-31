@@ -177,6 +177,7 @@ export class AnonymousUser extends User {
             isAuthenticated: this.isAuthenticatedUser(),
             isAnonymousUser: this.isAnonymousUser(),
             preferences: this.getPreferences(),
+            role: this.getRole(),
         };
     }
 }

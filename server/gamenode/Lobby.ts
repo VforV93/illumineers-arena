@@ -39,6 +39,7 @@ interface LobbyUserWrapper extends LobbySpectatorWrapper {
     deckValidationErrors?: IDeckValidationFailures;
     importDeckValidationErrors?: IDeckValidationFailures;
     reportedBugs: number;
+    role: string;
 }
 
 
@@ -172,6 +173,7 @@ export class Lobby {
             avatar: user.avatar,
             state: user.state,
             ready: user.ready,
+            role: user.role,
             authenticated: authenticatedStatus,
             chatDisabled: false, // user.socket?.user.getModeration()?.moderationType === ModerationType.Mute || user.id === this.userWhoMutedChat,
         };
@@ -233,7 +235,8 @@ export class Lobby {
             socket: null,
             deckValidationErrors: deck ? this.deckValidator.validateInternalDeck(deck.getDecklist(), this.gameFormat) : {},
             deck,
-            reportedBugs: 0
+            reportedBugs: 0,
+            role: user.getRole(),
         }));
         logger.info(`Lobby: creating username: ${user.getUsername()}, id: ${user.getId()} and adding to users list (${this.users.length} user(s))`, { lobbyId: this.id, userName: user.getUsername(), userId: user.getId() });
         this.gameChat.addMessage(`${user.getUsername()} has created and joined the lobby`);
@@ -275,7 +278,8 @@ export class Lobby {
                 state: 'connected',
                 ready: false,
                 socket,
-                reportedBugs: 0
+                reportedBugs: 0,
+                role: user.getRole(),
             });
             logger.info(`Lobby: adding username: ${user.getUsername()}, id: ${user.getId()}, socket id: ${socket.id} to users list (${this.users.length} user(s))`, { lobbyId: this.id, userName: user.getUsername(), userId: user.getId() });
             this.gameChat.addMessage(`${user.getUsername()} has joined the lobby`);
@@ -654,7 +658,8 @@ export class Lobby {
                         autoSingleTarget: false,
                     },
                     avatar: user.avatar,
-                }
+                },
+                role: user.role,
             })
         );
 

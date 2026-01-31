@@ -27,9 +27,10 @@ export interface IUser {
         }>;
         avatar: number;
     }>;
+    role: string;
 }
 
-export function getUserWithDefaultsSet(user?: Partial<IUser> & Pick<IUser, 'username' | 'id'>): IUser | undefined {
+export function getUserWithDefaultsSet(user?: Partial<IUser> & Pick<IUser, 'username' | 'id' | 'role'>): IUser | undefined {
     if (!user) {
         return undefined;
     }

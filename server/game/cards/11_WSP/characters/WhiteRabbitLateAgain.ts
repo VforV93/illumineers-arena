@@ -12,7 +12,7 @@ export default class WhiteRabbitLateAgain extends CharacterCard {
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addDecreaseCostAbility({
-            title: 'UNDERDOG If this is your first turn and you\'re not the first player, you pay 1 <INK_COST> less to play this character.',
+            title: '[UNDERDOG] If this is your first turn and you\'re not the first player, you pay 1 <INK_COST> less to play this character.',
             condition: (context) => context.game.roundNumber === 1 && context.player.opponent === context.game.initialFirstPlayer,
             amount: 1,
         });

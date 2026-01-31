@@ -204,8 +204,9 @@ export class EventWindow extends BaseStepWithPipeline {
             if (event.canResolve) {
                 this.game.emit(event.name + ':preResolve', event);
                 event.executeHandler();
-                this.game.emit(event.name, event);
-
+                if (!event.isCancelled) {
+                    this.game.emit(event.name, event);
+                }
                 this.resolvedEvents.push(event);
             }
         }
@@ -221,13 +222,14 @@ export class EventWindow extends BaseStepWithPipeline {
     private postResolutionTriggers() {
         // emit the events a second time post-resolution for the sake of potential keywords gained during
         // resolution (such as Ambush) which came online during resolveGameState() and need to register triggers
-        for (const event of this.resolvedEvents) {
+        const resolvedNonCancelled = this.resolvedEvents.filter((event) => !event.isCancelled);
+        for (const event of resolvedNonCancelled) {
             this.game.emit(event.name + ':postResolve', event);
         }
 
         // trigger again here to catch any events for cards that entered play during event resolution
         if (this.triggerHandlingMode !== TriggerHandlingMode.CannotHaveTriggers) {
-            this._triggeredAbilityWindow.emitEvents(this.resolvedEvents);
+            this._triggeredAbilityWindow.emitEvents(resolvedNonCancelled);
         }
     }
 

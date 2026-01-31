@@ -30,15 +30,24 @@ export interface IUser {
     role: Role;
 }
 
-export function getUserWithDefaultsSet(user?: Partial<IUser> & Pick<IUser, 'username' | 'id' | 'role'>): IUser | undefined {
-    if (!user) {
-        return undefined;
-    }
 
+interface IUserDefaults {
+    id: string;
+    username: string;
+    avatar: string;
+    role: Role;
+}
+
+export function getUserWithDefaultsSet(user: IUserDefaults): IUser {
     return {
+        id: user.id,
+        username: user.username,
+        role: user.role,
+        settings: {
+            ...defaultSettings,
+            avatar: user.avatar,
+        },
         blockList: [],
-        settings: defaultSettings,
         promptedActionWindows: defaultWindows,
-        ...user
     };
 }

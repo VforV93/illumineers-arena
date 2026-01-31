@@ -73,11 +73,9 @@ export class Deck {
             if (mongoService && player.user) {
                 try {
                     const preferences = await mongoService.getVariantCardPreferencesAsync(player.user.id);
-                    if (preferences?.list) {
-                        // Create a map of cardId -> variantCardId for quick lookups
-                        for (const pref of preferences.list) {
-                            variantCardPreferences.set(pref.cardId, { variantCardId: pref.variantCardId, rarity: pref.rarity });
-                        }
+                    // Create a map of cardId -> variantCardId for quick lookups
+                    for (const pref of preferences) {
+                        variantCardPreferences.set(pref.cardId, { variantCardId: pref.variantCardId, rarity: pref.rarity });
                     }
                 } catch (error) {
                     console.error('Failed to load variant preferences:', error);

@@ -107,6 +107,7 @@ export class AuthenticatedUser extends User {
         return {
             id: this.getId(),
             username: this.getUsername(),
+            role: this.getRole(),
             isAuthenticated: this.isAuthenticatedUser(),
             preferences: this.getPreferences(),
         };

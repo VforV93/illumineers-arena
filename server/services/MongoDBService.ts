@@ -458,7 +458,7 @@ class MongoDBService {
                 return [];
             }
 
-            const variantCardPreferences = checkVariantCardsPermitted(role) ? await this.getVariantCardPreferencesAsync(userId) : undefined;
+            const variantCardPreferences = checkVariantCardsPermitted(role) ? (await this.getVariantCardPreferencesAsync(userId)) : [];
             // Loop through each deck and validate
             const validDecks: IDeckDataEntity[] = [];
 
@@ -483,7 +483,7 @@ class MongoDBService {
                     deck: {
                         ...info.deck,
                         deckJSON: info.deck.deckJSON.map((card: Record<string, any>) => {
-                            const variantCardId = variantCardPreferences?.list?.find((pref: any) => pref.cardId === card.id)?.variantCardId;
+                            const variantCardId = variantCardPreferences.find((pref: any) => pref.cardId === card.id)?.variantCardId;
                             return {
                                 ...card,
                                 variant_card_id: variantCardId
@@ -603,15 +603,17 @@ class MongoDBService {
             const result = await collection.findOne({ userId });
 
             if (!result) {
-                return undefined;
+                return [];
             }
 
-            return this.validateAndHandleAsync<IVariantCardPreferencesEntity>(
+            const validatedEntity = await this.validateAndHandleAsync<IVariantCardPreferencesEntity>(
                 iVariantCardPreferencesEntitySchema,
                 result,
                 `Get variant preferences for user ${userId}`,
                 () => collection.deleteOne({ userId })
             );
+
+            return validatedEntity?.list;
         }, 'Error getting variant preferences');
     }
 

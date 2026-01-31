@@ -35,31 +35,8 @@ export class UserFactory {
     private dbServicePromise = getMongoDbServiceAsync();
     private readonly MS_PER_DAY = 24 * 60 * 60 * 1000;
 
-    // Shared caches across all UserFactory instances (static)
-    // Cache for email whitelist (2 minute TTL - shorter since it's security-related)
-    private static readonly whitelistCache = new InMemoryCache<string[]>(2 * 60 * 1000);
-
     // Cache for Discord guild member roles (5 minute TTL - roles don't change frequently)
     private static readonly guildMemberCache = new InMemoryCache<{ id: string; name: Role }[]>(5 * 60 * 1000);
-
-    // Cache key for whitelist (single entry)
-    private static readonly WHITELIST_CACHE_KEY = 'email_whitelist';
-
-    /**
-     * Invalidate email whitelist cache
-     * Call this when the whitelist is updated
-     */
-    public invalidateWhitelistCache(): void {
-        UserFactory.whitelistCache.delete(UserFactory.WHITELIST_CACHE_KEY);
-    }
-
-    /**
-     * Invalidate guild member cache for a specific user
-     * @param userId User ID to invalidate
-     */
-    public invalidateGuildMemberCache(userId: string): void {
-        UserFactory.guildMemberCache.delete(userId);
-    }
 
     private normalizeEmail(email?: string): string | null {
         if (!email) {
@@ -71,12 +48,6 @@ export class UserFactory {
     }
 
     private async getActiveWhitelistAsync(): Promise<string[]> {
-        // Check cache first
-        const cached = UserFactory.whitelistCache.get(UserFactory.WHITELIST_CACHE_KEY);
-        if (cached !== undefined) {
-            return cached;
-        }
-
         const dbService = await this.dbServicePromise;
 
         if (!dbService) {
@@ -89,9 +60,6 @@ export class UserFactory {
         const whitelist = whitelistEntries
             .map((entry) => this.normalizeEmail(entry.email))
             .filter((email): email is string => !!email);
-
-        // Cache the result
-        UserFactory.whitelistCache.set(UserFactory.WHITELIST_CACHE_KEY, whitelist);
 
         return whitelist;
     }

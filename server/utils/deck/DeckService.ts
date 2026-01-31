@@ -8,6 +8,7 @@ import * as Contract from '../../game/core/utils/Contract';
 // import { ScoreType } from './DeckInterfaces';
 // import type { CardDataGetter } from '../cardData/CardDataGetter';
 import { getMongoDbServiceAsync } from '../../services/MongoDBService';
+import { type Role } from '../RoleUtils';
 
 /**
  * Custom error class for HTTP errors with status codes
@@ -36,11 +37,11 @@ export class DeckService {
      * @param userId The user ID
      * @returns Array of user decks with favorites first
      */
-    public async getUserDecksAsync(userId: string): Promise<ILocalStorageDeckData[]> {
+    public async getUserDecksAsync(userId: string, role: Role): Promise<ILocalStorageDeckData[]> {
         try {
             const dbService = await this.dbServicePromise;
             // Get all decks for the user
-            const decks = await dbService.getUserDecksAsync(userId);
+            const decks = await dbService.getUserDecksAsync(userId, role);
             if (!decks || decks.length === 0) {
                 return [];
             }

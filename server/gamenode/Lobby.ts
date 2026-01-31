@@ -19,6 +19,7 @@ import { GameMode } from '../GameMode';
 import Game from '../game/core/Game';
 import { GameChat } from '../game/core/chat/GameChat';
 import { AlertType, GameEndReason, GameErrorSeverity } from '../game/core/Constants';
+import type { Role } from '../utils/RoleUtils';
 import type { Player } from '../game/core/Player';
 import { formatBugReport } from '../utils/bugreport/BugReportFormatter';
 import type { DiscordDispatcher } from '../game/core/DiscordDispatcher';
@@ -32,13 +33,14 @@ interface LobbySpectatorWrapper {
 }
 
 interface LobbyUserWrapper extends LobbySpectatorWrapper {
-    avatar: number;
+    avatar: string;
     state: 'connected' | 'disconnected';
     ready: boolean;
     deck?: Deck;
     deckValidationErrors?: IDeckValidationFailures;
     importDeckValidationErrors?: IDeckValidationFailures;
     reportedBugs: number;
+    role: Role;
 }
 
 
@@ -172,6 +174,7 @@ export class Lobby {
             avatar: user.avatar,
             state: user.state,
             ready: user.ready,
+            role: user.role,
             authenticated: authenticatedStatus,
             chatDisabled: false, // user.socket?.user.getModeration()?.moderationType === ModerationType.Mute || user.id === this.userWhoMutedChat,
         };
@@ -226,14 +229,15 @@ export class Lobby {
 
         this.users.push(({
             id: user.getId(),
-            avatar: user.getPreferences()?.avatar ?? 1,
+            avatar: user.getPreferences().avatar,
             username: user.getUsername(),
             state: null,
             ready: false,
             socket: null,
             deckValidationErrors: deck ? this.deckValidator.validateInternalDeck(deck.getDecklist(), this.gameFormat) : {},
             deck,
-            reportedBugs: 0
+            reportedBugs: 0,
+            role: user.getRole(),
         }));
         logger.info(`Lobby: creating username: ${user.getUsername()}, id: ${user.getId()} and adding to users list (${this.users.length} user(s))`, { lobbyId: this.id, userName: user.getUsername(), userId: user.getId() });
         this.gameChat.addMessage(`${user.getUsername()} has created and joined the lobby`);
@@ -270,12 +274,13 @@ export class Lobby {
         } else {
             this.users.push({
                 id: user.getId(),
-                avatar: user.getPreferences()?.avatar ?? 1,
+                avatar: user.getPreferences().avatar,
                 username: user.getUsername(),
                 state: 'connected',
                 ready: false,
                 socket,
-                reportedBugs: 0
+                reportedBugs: 0,
+                role: user.getRole(),
             });
             logger.info(`Lobby: adding username: ${user.getUsername()}, id: ${user.getId()}, socket id: ${socket.id} to users list (${this.users.length} user(s))`, { lobbyId: this.id, userName: user.getUsername(), userId: user.getId() });
             this.gameChat.addMessage(`${user.getUsername()} has joined the lobby`);
@@ -649,12 +654,8 @@ export class Lobby {
             getUserWithDefaultsSet({
                 id: user.id,
                 username: user.username,
-                settings: {
-                    optionSettings: {
-                        autoSingleTarget: false,
-                    },
-                    avatar: user.avatar,
-                }
+                avatar: user.avatar,
+                role: user.role,
             })
         );
 

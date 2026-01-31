@@ -1,5 +1,5 @@
 import type { User } from './User';
-import { AnonymousUser, AuthenticatedUser } from './User';
+import { AuthenticatedUser } from './User';
 import { logger } from '../../logger';
 import { v4 as uuid } from 'uuid';
 import jwt from 'jsonwebtoken';
@@ -7,7 +7,11 @@ import * as Contract from '../../game/core/utils/Contract';
 import type { IUserDataEntity, IUserProfileDataEntity, UserPreferences } from '../../services/MongoDBInterfaces';
 import { getMongoDbServiceAsync } from '../../services/MongoDBService';
 import { ModerationType } from '../../services/MongoDBInterfaces';
-
+import { getGuildMemberWithRoleNames } from '../discord/discord';
+import { InMemoryCache } from '../cache/InMemoryCache';
+import type { Role } from '../RoleUtils';
+import { selectHighestPriorityRole } from '../RoleUtils';
+import { GUILD_ID } from '../discord/variables';
 
 const getDefaultSoundPreferences = () => ({
     muteAllSound: false,
@@ -18,7 +22,7 @@ const getDefaultSoundPreferences = () => ({
 });
 
 const getDefaultPreferences = (): UserPreferences => ({
-    avatar: 1,
+    avatar: 'common/profile-1',
     cardback: null,
     sound: getDefaultSoundPreferences()
 });
@@ -30,6 +34,10 @@ const getDefaultPreferences = (): UserPreferences => ({
 export class UserFactory {
     private dbServicePromise = getMongoDbServiceAsync();
     private readonly MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+    // Cache for Discord guild member roles (5 minute TTL - roles don't change frequently)
+    private static readonly guildMemberCache = new InMemoryCache<{ id: string; name: Role }[]>(5 * 60 * 1000);
+
     private normalizeEmail(email?: string): string | null {
         if (!email) {
             return null;
@@ -49,9 +57,11 @@ export class UserFactory {
 
         const whitelistEntries = await dbService.getEmailWhitelistAsync();
 
-        return whitelistEntries
+        const whitelist = whitelistEntries
             .map((entry) => this.normalizeEmail(entry.email))
             .filter((email): email is string => !!email);
+
+        return whitelist;
     }
 
     private async isEmailWhitelistedAsync(email: string): Promise<{ allowed: boolean; whitelistEnabled: boolean }> {
@@ -71,7 +81,7 @@ export class UserFactory {
     /**
      * Creates a user instance from a JWT token
      * @param _token JWT token (unused parameter)
-     * @returns A Promise that resolves to a User instance (either Authenticated or Anonymous)
+     * @returns A Promise that resolves to a User instance (Authenticated)
      */
     public async createUserFromTokenAsync(token: string): Promise<User> {
         try {
@@ -85,10 +95,37 @@ export class UserFactory {
 
             logger.info('Basic user authenticated, fetching profile', { userId: basicUser.id, username: basicUser.username });
 
+            // Fetch from database
             let userData = await dbService.getUserProfileAsync(basicUser.id);
+
             if (!userData) {
                 logger.error(`User profile not found for authenticated user ${basicUser.id}`);
                 throw new Error(`User profile not found for authenticated user ${basicUser.id}`);
+            }
+
+            // Fetch Discord guild member roles and update user role in database
+            const roleNames = (userData.id === 'exe66' || userData.id === 'th3w4y') ? [{ id: userData.id, name: userData.role }] : await this.getGuildMemberAsync(token);
+
+            // Select the highest priority role from the available roles
+            const selectedRole = selectHighestPriorityRole(roleNames);
+
+            // Update role in database if it's different from current role
+            if (userData.role !== selectedRole) {
+                try {
+                    await dbService.updateUserProfileAsync(basicUser.id, { role: selectedRole });
+                    userData.role = selectedRole;
+                    logger.info('Updated user role in database', {
+                        userId: basicUser.id,
+                        role: selectedRole,
+                        hadRoles: roleNames?.length || 0
+                    });
+                } catch (error) {
+                    logger.error('Failed to update user role in database', {
+                        userId: basicUser.id,
+                        role: selectedRole,
+                        error: error instanceof Error ? error.message : String(error)
+                    });
+                }
             }
 
             // Re-check email whitelist on every request to ensure access is still valid
@@ -120,16 +157,6 @@ export class UserFactory {
     }
 
     /**
-     * Creates an anonymous user with a generated ID or provided ID
-     * @param id Optional ID for the anonymous user
-     * @param name Optional name for the anonymous user
-     * @returns An AnonymousUser instance
-     */
-    public createAnonymousUser(id?: string, name?: string): AnonymousUser {
-        return new AnonymousUser(id || uuid(), name || 'Anonymous');
-    }
-
-    /**
      * Fetches an existing authenticated user from the database by user ID
      * @param userId The ID of the user to fetch
      * @returns An AuthenticatedUser instance
@@ -151,7 +178,7 @@ export class UserFactory {
      * @param userData User data to create the AuthenticatedUser with
      * @returns AuthenticatedUser instance if token is valid, null otherwise
      */
-    public async verifyTokenAndCreateAuthenticatedUser(token: string, userData: IUserDataEntity): Promise<AuthenticatedUser | AnonymousUser | null> {
+    public async verifyTokenAndCreateAuthenticatedUser(token: string, userData: IUserDataEntity): Promise<AuthenticatedUser | null> {
         try {
             const secret = process.env.NEXTAUTH_SECRET;
             Contract.assertTrue(!!secret, 'NEXTAUTH_SECRET environment variable must be set and not empty for authentication to work');
@@ -355,9 +382,9 @@ export class UserFactory {
         }
     }
 
-    public async changeAvatarAsync(userId: string, newAvatar: number): Promise<{
+    public async changeAvatarAsync(userId: string, newAvatar: string): Promise<{
         success: boolean;
-        avatar?: number;
+        avatar?: string;
         message?: string;
     }> {
         try {
@@ -365,7 +392,7 @@ export class UserFactory {
             const userProfile = await dbService.getUserProfileAsync(userId);
             Contract.assertNotNullLike(userProfile, `No user profile found for userId ${userId}`);
 
-            if (!newAvatar || typeof newAvatar !== 'number') {
+            if (!newAvatar || typeof newAvatar !== 'string') {
                 return {
                     success: false,
                     message: 'Avatar invalid'
@@ -646,5 +673,57 @@ export class UserFactory {
     public async checkEmailWhitelist(email: string): Promise<boolean> {
         const result = await this.isEmailWhitelistedAsync(email);
         return result.allowed;
+    }
+
+
+    private async getGuildMemberAsync(token: string): Promise<{ id: string; name: Role }[] | null> {
+        try {
+            // Decode JWT to extract Discord access token and userId
+            const secret = process.env.NEXTAUTH_SECRET;
+            Contract.assertTrue(!!secret, 'NEXTAUTH_SECRET environment variable must be set and not empty for authentication to work');
+
+            const decoded = jwt.verify(token, secret) as { id: string; accessToken: string };
+            const userId = decoded.id;
+
+            if (!userId) {
+                logger.warn('No user ID found in JWT token');
+                return null;
+            }
+
+            // Check cache first
+            const cached = UserFactory.guildMemberCache.get(userId);
+            if (cached !== undefined) {
+                return cached;
+            }
+
+            const discordAccessToken = decoded.accessToken;
+
+            if (!discordAccessToken) {
+                logger.warn('No Discord access token found in JWT', { decoded });
+                return null;
+            }
+
+            const member = await getGuildMemberWithRoleNames(GUILD_ID, discordAccessToken);
+
+            const roleNames = member?.roleNames || null;
+
+            if (member) {
+                logger.info('Successfully retrieved Discord guild member', {
+                    userId: decoded.id,
+                    GUILD_ID,
+                    roles: member.roles?.length || 0
+                });
+            }
+
+            // Cache the result (even if null to avoid repeated API calls for users without roles)
+            if (roleNames !== null) {
+                UserFactory.guildMemberCache.set(userId, roleNames);
+            }
+
+            return roleNames;
+        } catch (error) {
+            logger.error('Error getting guild member:', { error: { message: error.message, stack: error.stack } });
+            return null;
+        }
     }
 }

@@ -54,12 +54,12 @@ export class VariantService {
                 throw new Error('MongoDB service not available');
             }
 
-            const preferences = await dbService.getVariantCardPreferencesAsync(userId);
+            const preferencesList = await dbService.getVariantCardPreferencesAsync(userId);
 
             // Return preferences or default structure if none exist
-            return preferences || {
+            return {
                 userId: userId,
-                list: []
+                list: preferencesList
             };
         } catch (error) {
             logger.error(`VariantService: Error retrieving variant preferences for user ${userId}:`, {

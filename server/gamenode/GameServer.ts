@@ -22,7 +22,7 @@ import { LocalFolderCardDataGetter } from '../utils/cardData/LocalFolderCardData
 import { DeckValidator } from '../utils/deck/DeckValidator';
 import { LorcanaGameFormat } from '../LorcanaGameFormat';
 import type { IDecklistInternal, IInternalCardEntry } from '../utils/deck/DeckInterfaces';
-import { authMiddleware } from '../middleware/AuthMiddleWare';
+import { authMiddleware, requireCardVariantHandler } from '../middleware/AuthMiddleWare';
 import { UserFactory } from '../utils/user/UserFactory';
 import type { QueuedPlayer } from './QueueHandler';
 import { QueueHandler } from './QueueHandler';
@@ -214,7 +214,7 @@ export class GameServer {
         // Mock data matching StoredDeck shape expected by the client
 
 
-        app.get('/get-unimplemented', (req, res, next) => {
+        app.get('/get-unimplemented', authMiddleware('get-unimplemented'), (req, res, next) => {
             try {
                 return res.json(this.deckValidator.getUnimplementedCards());
             } catch (err) {
@@ -254,6 +254,7 @@ export class GameServer {
                         preferences: user.getPreferences(),
                         needsUsernameChange: user.needsUsernameChange(),
                         moderation: user.getModeration(),
+                        role: user.getRole(),
                     }
                 });
             } catch (err) {
@@ -262,17 +263,10 @@ export class GameServer {
             }
         });
 
-        app.post('/toggle-welcome-message', authMiddleware(), async (req, res, next) => {
+        app.post('/toggle-welcome-message', authMiddleware('toggle-welcome-message'), async (req, res, next) => {
             try {
                 const user = req.user as User;
-                // Check if user is authenticated (not an anonymous user)
-                if (user.isAnonymousUser()) {
-                    logger.error(`GameServer (toogle-welcome-message): Anonymous user ${user.getId()} is attempting to retrieve toggle-welcome-message`);
-                    return res.status(401).json({
-                        success: false,
-                        message: 'Authentication required to retrieve toggle-welcome-message info'
-                    });
-                }
+
                 const result = await this.userFactory.setWelcomeMessageStatus(user.getId());
                 return res.status(200).json({
                     succeess: result,
@@ -283,17 +277,10 @@ export class GameServer {
             }
         });
 
-        app.post('/get-change-username-info', authMiddleware(), async (req, res, next) => {
+        app.get('/get-change-username-info', authMiddleware('get-change-username-info'), async (req, res, next) => {
             try {
                 const user = req.user as User;
-                // Check if user is authenticated (not an anonymous user)
-                if (user.isAnonymousUser()) {
-                    logger.error(`GameServer (change-username): Anonymous user ${user.getId()} is attempting to retrieve canchangeUsername info`);
-                    return res.status(401).json({
-                        success: false,
-                        message: 'Authentication required to retrieve canchangeUsername info'
-                    });
-                }
+
                 const result = await this.userFactory.canChangeUsernameAsync(user.getId());
                 return res.status(200).json({
                     succeess: true,
@@ -305,19 +292,10 @@ export class GameServer {
             }
         });
 
-        app.post('/change-username', authMiddleware(), async (req, res, next) => {
+        app.post('/change-username', authMiddleware('change-username'), async (req, res, next) => {
             try {
                 const { newUsername } = req.body;
                 const user = req.user as User;
-
-                // Check if user is authenticated (not an anonymous user)
-                if (user.isAnonymousUser()) {
-                    logger.error(`GameServer (change-username): Anonymous user ${user.getId()} is attempting to change username`);
-                    return res.status(401).json({
-                        success: false,
-                        message: 'Authentication required to change username'
-                    });
-                }
 
                 // Validate the new username
                 if (!newUsername || typeof newUsername !== 'string') {
@@ -356,20 +334,12 @@ export class GameServer {
             }
         });
 
-        app.post('/change-avatar', authMiddleware(), async (req, res, next) => {
+        app.post('/change-avatar', authMiddleware('change-avatar'), async (req, res, next) => {
             try {
                 const { newAvatar } = req.body;
                 const user = req.user as User;
 
-                if (user.isAnonymousUser()) {
-                    logger.error(`GameServer (change-avatar): Anonymous user ${user.getId()} is attempting to change avatar`);
-                    return res.status(401).json({
-                        success: false,
-                        message: 'Authentication required to change avatar'
-                    });
-                }
-
-                if (!newAvatar || typeof newAvatar !== 'number') {
+                if (!newAvatar || typeof newAvatar !== 'string') {
                     logger.error(`GameServer (change-avatar): User ${user.getId()} submitted a invalid avatar ${newAvatar}`);
                     return res.status(400).json({
                         success: false,
@@ -405,104 +375,86 @@ export class GameServer {
             }
         });
 
-        app.get('/get-card-variant-map', authMiddleware(), (req, res, next) => {
-            try {
-                return res.json(this.cardDataGetter.getAllVariantsMappings());
-            } catch (err) {
-                logger.error('GameServer (get-card-variant-map) Server error: ', err);
-                next(err);
-            }
-        });
-
-        app.post('/save-card-variant', authMiddleware(), async (req, res, next) => {
-            try {
-                const { cardId, variantCardId, rarity } = req.body;
-                const user = req.user as User;
-
-                // Check if user is authenticated
-                if (user.isAnonymousUser()) {
-                    logger.error(`GameServer (save-card-variant): Anonymous user ${user.getId()} attempted to save card variant`);
-                    return res.status(401).json({
-                        success: false,
-                        message: 'Authentication required to save card variants preferences'
-                    });
+        app.get('/get-card-variant-map', authMiddleware(),
+            requireCardVariantHandler(),
+            (req, res, next) => {
+                try {
+                    return res.json(this.cardDataGetter.getAllVariantsMappings());
+                } catch (err) {
+                    logger.error('GameServer (get-card-variant-map) Server error: ', err);
+                    next(err);
                 }
+            });
 
-                // Validate request body
-                if (!cardId || !variantCardId || !rarity) {
-                    logger.error(`GameServer (save-card-variants): User ${user.getId()} submitted invalid data - cardId: ${cardId}, variantCardId: ${variantCardId}, rarity: ${rarity}`);
-                    return res.status(400).json({
-                        success: false,
-                        message: 'Both cardId, variantCardId and rarity are required'
+        app.post('/save-card-variant', authMiddleware(),
+            requireCardVariantHandler(),
+            async (req, res, next) => {
+                try {
+                    const { cardId, variantCardId, rarity } = req.body;
+                    const user = req.user as User;
+
+                    // Validate request body
+                    if (!cardId || !variantCardId || !rarity) {
+                        logger.error(`GameServer (save-card-variants): User ${user.getId()} submitted invalid data - cardId: ${cardId}, variantCardId: ${variantCardId}, rarity: ${rarity}`);
+                        return res.status(400).json({
+                            success: false,
+                            message: 'Both cardId, variantCardId and rarity are required'
+                        });
+                    }
+
+                    const rarityLower = rarity.toLowerCase();
+                    const validRarities = Object.values(Rarity);
+                    if (!validRarities.includes(rarityLower as Rarity)) {
+                        logger.error(`GameServer (save-card-variant): User ${user.getId()} submitted invalid rarity ${rarity}`);
+                        return res.status(400).json({
+                            success: false,
+                            message: 'Invalid rarity'
+                        });
+                    }
+                    const rarityEnum = rarityLower as Rarity;
+
+                    // Save the card variant preference using VariantService
+                    await this.variantService.saveVariantPreferenceAsync(user.getId(), cardId, variantCardId, rarityEnum);
+
+                    return res.status(200).json({
+                        success: true,
+                        message: 'Card variant preference saved successfully',
+                        cardId,
+                        variantCardId,
+                        rarity
                     });
+                } catch (err) {
+                    logger.error('GameServer (save-card-variant) Server error: ', err);
+                    next(err);
                 }
+            });
 
-                const rarityLower = rarity.toLowerCase();
-                const validRarities = Object.values(Rarity);
-                if (!validRarities.includes(rarityLower as Rarity)) {
-                    logger.error(`GameServer (save-card-variant): User ${user.getId()} submitted invalid rarity ${rarity}`);
-                    return res.status(400).json({
-                        success: false,
-                        message: 'Invalid rarity'
+        app.get('/get-user-variants-preferences', authMiddleware(),
+            requireCardVariantHandler(),
+            async (req, res, next) => {
+                try {
+                    const user = req.user as User;
+
+                    // Get user's variant preferences using VariantService
+                    const preferences = await this.variantService.getUserVariantPreferencesAsync(user.getId());
+
+                    return res.status(200).json({
+                        success: true,
+                        preferences
                     });
+                } catch (err) {
+                    logger.error('GameServer (get-user-variants-preferences) Server error: ', err);
+                    next(err);
                 }
-                const rarityEnum = rarityLower as Rarity;
-
-                // Save the card variant preference using VariantService
-                await this.variantService.saveVariantPreferenceAsync(user.getId(), cardId, variantCardId, rarityEnum);
-
-                return res.status(200).json({
-                    success: true,
-                    message: 'Card variant preference saved successfully',
-                    cardId,
-                    variantCardId,
-                    rarity
-                });
-            } catch (err) {
-                logger.error('GameServer (save-card-variant) Server error: ', err);
-                next(err);
-            }
-        });
-
-        app.get('/get-user-variants-preferences', authMiddleware(), async (req, res, next) => {
-            try {
-                const user = req.user as User;
-
-                // Check if user is authenticated
-                if (user.isAnonymousUser()) {
-                    logger.error(`GameServer (get-user-variants-preferences): Anonymous user ${user.getId()} attempted to get variant preferences`);
-                    return res.status(401).json({
-                        success: false,
-                        message: 'Authentication required to retrieve variant preferences'
-                    });
-                }
-
-                // Get user's variant preferences using VariantService
-                const preferences = await this.variantService.getUserVariantPreferencesAsync(user.getId());
-
-                return res.status(200).json({
-                    success: true,
-                    preferences
-                });
-            } catch (err) {
-                logger.error('GameServer (get-user-variants-preferences) Server error: ', err);
-                next(err);
-            }
-        });
+            });
 
         // user DECKS
-        app.post('/get-decks', authMiddleware('get-decks'), async (req, res, next) => {
+        app.get('/get-decks', authMiddleware('get-decks'), async (req, res, next) => {
             try {
                 const user = req.user as User;
-                if (user.isAnonymousUser()) {
-                    logger.error(`GameServer (get-decks): Authentication error for anonymous user ${user.getId()}`);
-                    return res.status(401).json({
-                        success: false,
-                        message: 'Authentication error'
-                    });
-                }
+
                 try {
-                    const usersDecks = await this.deckService.getUserDecksAsync(user.getId());
+                    const usersDecks = await this.deckService.getUserDecksAsync(user.getId(), user.getRole());
                     return res.status(200).json(usersDecks);
                 } catch (err) {
                     logger.error(`GameServer (get-decks): Error in getting a users ${user.getId()} decks: `, err);
@@ -515,18 +467,10 @@ export class GameServer {
         });
 
         // Add this to the setupAppRoutes method in GameServer.ts
-        app.post('/get-deck/:deckId', authMiddleware(), async (req, res, next) => {
+        app.get('/get-deck/:deckId', authMiddleware(), async (req, res, next) => {
             try {
                 const { deckId } = req.params;
                 const user = req.user;
-
-                if (!user || user.isAnonymousUser()) {
-                    logger.error(`GameServer (get-deck/:deckId): Authentication error for user ${user} with id ${user.getId()}`);
-                    return res.status(401).json({
-                        success: false,
-                        message: 'Authentication error'
-                    });
-                }
 
                 if (!deckId) {
                     logger.error(`GameServer (get-deck/:deckId): User ${user.getId()} attempted to get deck with invalid deckId: ${deckId}`);
@@ -576,15 +520,12 @@ export class GameServer {
             try {
                 const { deck } = req.body;
                 const user = req.user as User;
-                if (user.isAnonymousUser()) {
-                    logger.error(`GameServer (save-deck): A anonymous user ${user.getId()} attempted to save deck ${deck.id}`);
-                    return res.status(401).json({
-                        success: false,
-                        message: 'Authentication error'
-                    });
-                }
                 // we save the deck
-                const newDeck = await this.deckService.saveDeckAsync(deck, user);
+                const deckWithUserId = {
+                    ...deck,
+                    userId: user.getId()
+                };
+                const newDeck = await this.deckService.saveDeckAsync(deckWithUserId, user);
                 return res.status(200).json({
                     success: true,
                     message: 'Deck saved successfully',
@@ -608,14 +549,6 @@ export class GameServer {
             try {
                 const { deckIds } = req.body;
                 const user = req.user as User;
-
-                if (!user || user.isAnonymousUser()) {
-                    logger.error(`GameServer (delete-decks): A anonymous user ${user.getId()} attempted to delete decks ${deckIds}`);
-                    return res.status(401).json({
-                        success: false,
-                        message: 'Authentication error'
-                    });
-                }
 
                 if (!deckIds || !Array.isArray(deckIds) || deckIds.length === 0) {
                     logger.error(`GameServer (delete-decks): Error in delete-decks received empty array of deck ids ${deckIds} from user ${user.getId()}`);
@@ -883,7 +816,7 @@ export class GameServer {
             throw new Error('User must be provided for public lobbies');
         }
 
-        // set default user if anonymous user is supplied for private lobbies
+        // set default user if anonymous user is supplied for private lobbies // TODO: da verificare che vuol dire sto commento
         const lobby = new Lobby(
             lobbyName,
             isPrivate ? MatchType.Private : MatchType.Custom,
@@ -1034,14 +967,6 @@ export class GameServer {
                 ioSocket.disconnect();
                 return Promise.resolve();
             }
-            // anonymous user joining existing game
-            /* if (!user.username) {
-                const newUser = { username: 'Player2', id: user.id };
-                await lobby.addLobbyUserAsync(newUser, socket);
-                this.userLobbyMap.set(newUser.id, { lobbyId: lobby.id, role: UserRole.Player });
-                this.registerDisconnect(socket, user.id);
-                return Promise.resolve();
-           }*/
 
             await lobby.addLobbyUserAsync(user, socket);
             this.userLobbyMap.set(user.getId(), { lobbyId: lobby.id, role: UserRole.Player });

@@ -5,7 +5,8 @@ import * as Contract from '../../game/core/utils/Contract';
 import type { Player } from '../../game/core/Player';
 import type { Card } from '../../game/core/card/Card';
 import { cards } from '../../game/cards/Index';
-import type { Rarity } from '../../game/core/Constants';
+import { type Rarity } from '../../game/core/Constants';
+import { checkVariantCardsPermitted } from '../RoleUtils';
 
 export class Deck {
     private static buildDecklistEntry(cardId: string, count: number, cardDataGetter: CardDataGetter, variantCardId?: string): IInternalCardEntry {
@@ -59,32 +60,29 @@ export class Deck {
             allCards: []
         };
 
-        // Fetch user's variant preferences from MongoDB
-        const { getMongoDbServiceAsync } = await import('../../services/MongoDBService');
-        const mongoService = await getMongoDbServiceAsync();
+        const role = player.lobbyUser?.getRole();
+
         const variantCardPreferences = new Map<string, { variantCardId: string; rarity: Rarity }>();
 
-        if (mongoService && player.user) {
-            try {
-                const preferences = await mongoService.getVariantCardPreferencesAsync(player.user.id);
-                if (preferences?.list) {
-                    // console.log(`User ${player.user.id} has ${preferences.list.length} variant preferences`);
+
+        if (checkVariantCardsPermitted(role)) {
+            // Fetch user's variant preferences from MongoDB
+            const { getMongoDbServiceAsync } = await import('../../services/MongoDBService');
+            const mongoService = await getMongoDbServiceAsync();
+
+            if (mongoService && player.user) {
+                try {
+                    const preferences = await mongoService.getVariantCardPreferencesAsync(player.user.id);
                     // Create a map of cardId -> variantCardId for quick lookups
-                    for (const pref of preferences.list) {
-                        // console.log(`  Variant pref: ${pref.cardId} -> ${pref.variantCardId}`);
+                    for (const pref of preferences) {
                         variantCardPreferences.set(pref.cardId, { variantCardId: pref.variantCardId, rarity: pref.rarity });
                     }
+                } catch (error) {
+                    console.error('Failed to load variant preferences:', error);
+                    // Continue without variant preferences if there's an error
                 }
-            } catch (error) {
-                console.error('Failed to load variant preferences:', error);
-                // Continue without variant preferences if there's an error
             }
         }
-
-        // console.log(`Deck has ${this.deckCards.size} unique cards`);
-        // for (const [setCode, count] of this.deckCards) {
-        //     console.log(`  Deck card: ${setCode} x${count}`);
-        // }
 
         // TODO: get all card data at once to reduce async calls
 

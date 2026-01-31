@@ -2,23 +2,19 @@ import type { Request, Response, NextFunction } from 'express';
 import { parse } from 'cookie';
 import { UserFactory } from '../utils/user/UserFactory';
 import { logger } from '../logger';
+import { Role } from '../utils/RoleUtils';
+import type { User } from '../utils/user/User';
 
 // Extend Express Request type
 declare global {
     namespace Express {
         interface Request {
-            user?: {
-                userId: string;
-                username: string;
-                email?: string;
-                image?: string;
-                provider?: string;
-            };
+            user?: User;
         }
     }
 }
 
-export const authMiddleware = (routeName = null) => {
+export const authMiddleware = (routeName: string | null = null) => {
     const userFactory = new UserFactory();
 
     return async (req: Request, res: Response, next: NextFunction) => {
@@ -33,12 +29,8 @@ export const authMiddleware = (routeName = null) => {
             if (routeName) {
                 logger.info(`Auth ${routeName}: token found in cookies. Authenticating user.`);
             }
-            if (req.body.user?.authenticated) {
-                req.user = await userFactory.verifyTokenAndCreateAuthenticatedUser(token, req.body.user);
-            } else {
-                req.user = await userFactory.createUserFromTokenAsync(token);
-            }
-
+            // Trust only the token; body is optional extra data, not for auth
+            req.user = await userFactory.createUserFromTokenAsync(token);
 
             if (routeName) {
                 logger.info(`Auth ${routeName}: finished authenticating user`);
@@ -51,3 +43,50 @@ export const authMiddleware = (routeName = null) => {
         }
     };
 };
+
+/**
+ * Middleware to check if the authenticated user has one of the required roles
+ * @param allowedRoles - One or more roles that are allowed to access the route
+ * @returns Express middleware function
+ *
+ * @example
+ * // Single role
+ * router.post('/legendary-only', authMiddleware(), requireRole(Role.Legendary), handler);
+ *
+ * // Multiple roles
+ * router.post('/admin', authMiddleware(), requireRole(Role.Legendary, Role.SuperMod), handler);
+ */
+export const requireRole = (...allowedRoles: Role[]) => {
+    return (req: Request, res: Response, next: NextFunction) => {
+        if (!req.user) {
+            return res.status(401).json({
+                success: false,
+                message: 'Authentication required'
+            });
+        }
+
+        const userRole = req.user.getRole();
+
+        if (!allowedRoles.includes(userRole)) {
+            logger.warn(`Access denied for user ${req.user.getId()} with role ${userRole}. Required: ${allowedRoles.join(', ')}`);
+            return res.status(403).json({
+                success: false,
+                message: 'Insufficient permissions'
+            });
+        }
+
+        next();
+    };
+};
+
+/**
+ * Middleware to check if the user has SuperMod role
+ * Allows: SuperMod only
+ */
+export const requireModerator = () => requireRole(Role.SuperMod);
+
+/**
+ * Middleware to check if the user can handle card variants
+ * Allows: Iconic, Enchanted
+ */
+export const requireCardVariantHandler = () => requireRole(Role.Iconic, Role.Enchanted);

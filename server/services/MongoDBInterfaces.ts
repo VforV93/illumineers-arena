@@ -1,4 +1,5 @@
 import type { Rarity } from '../game/core/Constants';
+import type { Role } from '../utils/RoleUtils';
 
 export enum ModerationType {
     Mute = 'Mute',
@@ -21,6 +22,7 @@ export interface IUserDataEntity {
     showWelcomeMessage: boolean;
     needsUsernameChange?: boolean;
     moderation?: IModerationAction;
+    role?: Role;
 }
 
 
@@ -42,7 +44,7 @@ export interface IDeckStatsEntity {
 
 export interface UserPreferences {
     cardback?: string;
-    avatar?: number;
+    avatar: string;
     sound?: {
         muteAllSound?: boolean;
         muteCardAndButtonClickSound?: boolean;
@@ -61,6 +63,7 @@ export interface IUserProfileDataEntity extends IUserDataEntity {
     createdAt: string;
     usernameLastUpdatedAt?: string; // When username was set/changed
     preferences?: UserPreferences;
+    role?: Role; // Discord role name (first role from guild member)
 }
 
 export interface ILocalStorageDeckData {

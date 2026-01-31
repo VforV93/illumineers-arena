@@ -1,4 +1,5 @@
 import type { PhaseName } from './game/core/Constants';
+import type { Role } from './utils/RoleUtils';
 
 const defaultWindows = {
     setup: true,
@@ -11,9 +12,9 @@ const defaultWindows = {
 
 const defaultSettings = {
     optionSettings: {
-        autoSingleTarget: true
+        autoSingleTarget: false
     },
-    avatar: 0,
+    avatar: 'common/profile-1',
 };
 
 export interface IUser {
@@ -25,19 +26,29 @@ export interface IUser {
         optionSettings: Partial<{
             autoSingleTarget: boolean;
         }>;
-        avatar: number;
+        avatar: string;
     }>;
+    role: Role;
 }
 
-export function getUserWithDefaultsSet(user?: Partial<IUser> & Pick<IUser, 'username' | 'id'>): IUser | undefined {
-    if (!user) {
-        return undefined;
-    }
 
+interface IUserDefaults {
+    id: string;
+    username: string;
+    avatar: string;
+    role: Role;
+}
+
+export function getUserWithDefaultsSet(user: IUserDefaults): IUser {
     return {
+        id: user.id,
+        username: user.username,
+        role: user.role,
+        settings: {
+            ...defaultSettings,
+            avatar: user.avatar,
+        },
         blockList: [],
-        settings: defaultSettings,
         promptedActionWindows: defaultWindows,
-        ...user
     };
 }

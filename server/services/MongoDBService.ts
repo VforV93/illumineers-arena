@@ -17,7 +17,8 @@ import {
     iUserProfileDataEntitySchema,
     iVariantCardPreferencesEntitySchema
 } from './MongoDBInterfaceSchemas';
-import type { Rarity } from '../game/core/Constants';
+import { type Rarity, type Role } from '../game/core/Constants';
+import { checkVariantCardsPermitted } from '@/utils/RoleUtils';
 
 // Global variable
 let mongoDbService: MongoDBService;
@@ -442,7 +443,7 @@ class MongoDBService {
     }
 
 
-    public getUserDecksAsync(userId: string) {
+    public getUserDecksAsync(userId: string, role: Role) {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection('decks');
             const results = await collection.find({
@@ -457,7 +458,7 @@ class MongoDBService {
                 return [];
             }
 
-            const variantCardPreferences = await this.getVariantCardPreferencesAsync(userId);
+            const variantCardPreferences = checkVariantCardsPermitted(role) ? await this.getVariantCardPreferencesAsync(userId) : undefined;
             // Loop through each deck and validate
             const validDecks: IDeckDataEntity[] = [];
 

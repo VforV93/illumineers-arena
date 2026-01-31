@@ -509,7 +509,7 @@ export class GameServer {
                 //     });
                 // }
                 try {
-                    const usersDecks = await this.deckService.getUserDecksAsync(user.getId());
+                    const usersDecks = await this.deckService.getUserDecksAsync(user.getId(), user.getRole());
                     return res.status(200).json(usersDecks);
                 } catch (err) {
                     logger.error(`GameServer (get-decks): Error in getting a users ${user.getId()} decks: `, err);
@@ -527,13 +527,13 @@ export class GameServer {
                 const { deckId } = req.params;
                 const user = req.user;
 
-                if (!user || user.isAnonymousUser()) {
-                    logger.error(`GameServer (get-deck/:deckId): Authentication error for user ${user} with id ${user.getId()}`);
-                    return res.status(401).json({
-                        success: false,
-                        message: 'Authentication error'
-                    });
-                }
+                // if (!user || user.isAnonymousUser()) {
+                //     logger.error(`GameServer (get-deck/:deckId): Authentication error for user ${user} with id ${user.getId()}`);
+                //     return res.status(401).json({
+                //         success: false,
+                //         message: 'Authentication error'
+                //     });
+                // }
 
                 if (!deckId) {
                     logger.error(`GameServer (get-deck/:deckId): User ${user.getId()} attempted to get deck with invalid deckId: ${deckId}`);

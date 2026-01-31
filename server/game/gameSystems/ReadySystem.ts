@@ -19,6 +19,11 @@ export class ReadySystem<TContext extends AbilityContext = AbilityContext> exten
     };
 
     public eventHandler(event): void {
+        const card = event.card as ICardWithExertProperty;
+        if (!card.exerted) {
+            event.cancel();
+            return;
+        }
         event.card.ready();
     }
 
@@ -29,8 +34,8 @@ export class ReadySystem<TContext extends AbilityContext = AbilityContext> exten
 
         const { isCost } = this.generatePropertiesFromContext(context);
 
-        // can safely cast here b/c the type was checked in super.canAffectInternal
-        if ((isCost || mustChangeGameState !== GameStateChangeRequired.None) && !(card as ICardWithExertProperty).exerted) {
+        // When paying as a cost, the card must be exerted (you ready it to pay). Per Lorcana rules, when not a cost, already-ready characters are still legal targets.
+        if (isCost && !(card as ICardWithExertProperty).exerted) {
             return false;
         }
 

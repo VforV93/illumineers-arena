@@ -112,7 +112,9 @@ export class GameEvent {
         if (this.handler) {
             this.handler(this);
         }
-        this.resolutionStatus = EventResolutionStatus.RESOLVED;
+        if (this.resolutionStatus === EventResolutionStatus.RESOLVING) {
+            this.resolutionStatus = EventResolutionStatus.RESOLVED;
+        }
     }
 
     public setHandler(newHandler) {

@@ -7,7 +7,8 @@ import * as Contract from '../../game/core/utils/Contract';
 import type { IUserDataEntity, IUserProfileDataEntity, UserPreferences } from '../../services/MongoDBInterfaces';
 import { getMongoDbServiceAsync } from '../../services/MongoDBService';
 import { ModerationType } from '../../services/MongoDBInterfaces';
-import { getGuildMember } from '../../lib/discord';
+import { getGuildMemberWithRoleNames } from '../../lib/discord';
+import { DISCORD_BOT_TOKEN } from '../../env';
 
 
 const getDefaultSoundPreferences = () => ({
@@ -675,7 +676,11 @@ export class UserFactory {
             }
 
             const guildId = '1441407472601399328';
-            const member = await getGuildMember(guildId, discordAccessToken);
+            const botToken = DISCORD_BOT_TOKEN || undefined;
+            if (!botToken) {
+                logger.warn('DISCORD_BOT_TOKEN not configured, role names may be unavailable', { guildId });
+            }
+            const member = await getGuildMemberWithRoleNames(guildId, discordAccessToken, botToken);
 
             if (member) {
                 logger.info('Successfully retrieved Discord guild member', {

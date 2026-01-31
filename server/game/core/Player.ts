@@ -243,6 +243,10 @@ export class Player extends GameObject<IPlayerState> {
         return this.game.playZone.getItemCards({ ...filter, controller: this });
     }
 
+    public getDiscardCards(filter: IPlayForPlayerCardFilterProperties = {}) {
+        return this.discardZone.getCards({ ...filter });
+    }
+
 
     public hasSomePlayCard(filter: IPlayForPlayerCardFilterProperties) {
         return this.game.playZone.hasSomeCard({ ...filter, controller: this });

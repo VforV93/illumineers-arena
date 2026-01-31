@@ -43,7 +43,7 @@ export interface IDeckStatsEntity {
 
 export interface UserPreferences {
     cardback?: string;
-    avatar?: number;
+    avatar?: string;
     sound?: {
         muteAllSound?: boolean;
         muteCardAndButtonClickSound?: boolean;

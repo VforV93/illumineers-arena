@@ -370,7 +370,7 @@ export class GameServer {
                     });
                 }
 
-                if (!newAvatar || typeof newAvatar !== 'number') {
+                if (!newAvatar || typeof newAvatar !== 'string') {
                     logger.error(`GameServer (change-avatar): User ${user.getId()} submitted a invalid avatar ${newAvatar}`);
                     return res.status(400).json({
                         success: false,

@@ -20,7 +20,7 @@ const getDefaultSoundPreferences = () => ({
 });
 
 const getDefaultPreferences = (): UserPreferences => ({
-    avatar: 1,
+    avatar: 'common/profile-1',
     cardback: null,
     sound: getDefaultSoundPreferences()
 });
@@ -408,9 +408,9 @@ export class UserFactory {
         }
     }
 
-    public async changeAvatarAsync(userId: string, newAvatar: number): Promise<{
+    public async changeAvatarAsync(userId: string, newAvatar: string): Promise<{
         success: boolean;
-        avatar?: number;
+        avatar?: string;
         message?: string;
     }> {
         try {
@@ -418,7 +418,7 @@ export class UserFactory {
             const userProfile = await dbService.getUserProfileAsync(userId);
             Contract.assertNotNullLike(userProfile, `No user profile found for userId ${userId}`);
 
-            if (!newAvatar || typeof newAvatar !== 'number') {
+            if (!newAvatar || typeof newAvatar !== 'string') {
                 return {
                     success: false,
                     message: 'Avatar invalid'

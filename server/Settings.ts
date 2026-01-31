@@ -13,7 +13,7 @@ const defaultSettings = {
     optionSettings: {
         autoSingleTarget: true
     },
-    avatar: 0,
+    avatar: 'common/profile-1',
 };
 
 export interface IUser {
@@ -25,7 +25,7 @@ export interface IUser {
         optionSettings: Partial<{
             autoSingleTarget: boolean;
         }>;
-        avatar: number;
+        avatar: string;
     }>;
     role: string;
 }

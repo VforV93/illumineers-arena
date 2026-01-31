@@ -214,7 +214,7 @@ export class GameServer {
         // Mock data matching StoredDeck shape expected by the client
 
 
-        app.get('/get-unimplemented', (req, res, next) => {
+        app.get('/get-unimplemented', authMiddleware('get-unimplemented'), (req, res, next) => {
             try {
                 return res.json(this.deckValidator.getUnimplementedCards());
             } catch (err) {
@@ -263,7 +263,7 @@ export class GameServer {
             }
         });
 
-        app.post('/toggle-welcome-message', authMiddleware(), async (req, res, next) => {
+        app.post('/toggle-welcome-message', authMiddleware('toggle-welcome-message'), async (req, res, next) => {
             try {
                 const user = req.user as User;
                 // Check if user is authenticated (not an anonymous user)
@@ -284,7 +284,7 @@ export class GameServer {
             }
         });
 
-        app.post('/get-change-username-info', authMiddleware(), async (req, res, next) => {
+        app.get('/get-change-username-info', authMiddleware('get-change-username-info'), async (req, res, next) => {
             try {
                 const user = req.user as User;
                 // Check if user is authenticated (not an anonymous user)
@@ -306,7 +306,7 @@ export class GameServer {
             }
         });
 
-        app.post('/change-username', authMiddleware(), async (req, res, next) => {
+        app.post('/change-username', authMiddleware('change-username'), async (req, res, next) => {
             try {
                 const { newUsername } = req.body;
                 const user = req.user as User;
@@ -357,7 +357,7 @@ export class GameServer {
             }
         });
 
-        app.post('/change-avatar', authMiddleware(), async (req, res, next) => {
+        app.post('/change-avatar', authMiddleware('change-avatar'), async (req, res, next) => {
             try {
                 const { newAvatar } = req.body;
                 const user = req.user as User;
@@ -492,16 +492,16 @@ export class GameServer {
         });
 
         // user DECKS
-        app.post('/get-decks', authMiddleware('get-decks'), async (req, res, next) => {
+        app.get('/get-decks', authMiddleware('get-decks'), async (req, res, next) => {
             try {
                 const user = req.user as User;
-                if (user.isAnonymousUser()) {
-                    logger.error(`GameServer (get-decks): Authentication error for anonymous user ${user.getId()}`);
-                    return res.status(401).json({
-                        success: false,
-                        message: 'Authentication error'
-                    });
-                }
+                // if (user.isAnonymousUser()) {
+                //     logger.error(`GameServer (get-decks): Authentication error for anonymous user ${user.getId()}`);
+                //     return res.status(401).json({
+                //         success: false,
+                //         message: 'Authentication error'
+                //     });
+                // }
                 try {
                     const usersDecks = await this.deckService.getUserDecksAsync(user.getId());
                     return res.status(200).json(usersDecks);
@@ -516,7 +516,7 @@ export class GameServer {
         });
 
         // Add this to the setupAppRoutes method in GameServer.ts
-        app.post('/get-deck/:deckId', authMiddleware(), async (req, res, next) => {
+        app.get('/get-deck/:deckId', authMiddleware(), async (req, res, next) => {
             try {
                 const { deckId } = req.params;
                 const user = req.user;
@@ -585,7 +585,11 @@ export class GameServer {
                     });
                 }
                 // we save the deck
-                const newDeck = await this.deckService.saveDeckAsync(deck, user);
+                const deckWithUserId = {
+                    ...deck,
+                    userId: user.getId()
+                };
+                const newDeck = await this.deckService.saveDeckAsync(deckWithUserId, user);
                 return res.status(200).json({
                     success: true,
                     message: 'Deck saved successfully',

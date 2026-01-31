@@ -18,7 +18,7 @@ declare global {
     }
 }
 
-export const authMiddleware = (routeName = null) => {
+export const authMiddleware = (routeName: string | null = null) => {
     const userFactory = new UserFactory();
 
     return async (req: Request, res: Response, next: NextFunction) => {
@@ -33,12 +33,8 @@ export const authMiddleware = (routeName = null) => {
             if (routeName) {
                 logger.info(`Auth ${routeName}: token found in cookies. Authenticating user.`);
             }
-            if (req.body.user?.authenticated) {
-                req.user = await userFactory.verifyTokenAndCreateAuthenticatedUser(token, req.body.user);
-            } else {
-                req.user = await userFactory.createUserFromTokenAsync(token);
-            }
-
+            // Trust only the token; body is optional extra data, not for auth
+            req.user = await userFactory.createUserFromTokenAsync(token);
 
             if (routeName) {
                 logger.info(`Auth ${routeName}: finished authenticating user`);

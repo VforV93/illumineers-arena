@@ -23,11 +23,7 @@
         "noFallthroughCasesInSwitch": true,
         "noImplicitReturns": true,
         "noImplicitThis": false,
-        "resolveJsonModule": true,
-        "baseUrl": "..",
-        "paths": {
-            "@/*": ["server/*"]
-        }
+        "resolveJsonModule": true
     },
     "include": [
         "../server/**/*",

@@ -24,11 +24,7 @@ export class InMemoryCache<T> {
      */
     private startAutoCleanup(intervalMs: number): void {
         this.cleanupInterval = setInterval(() => {
-            const removed = this.cleanup();
-            if (removed > 0) {
-                // Optional: Add logging if needed
-                console.log(`{date: ${new Date().toISOString()}} InMemoryCache: Cleaned up ${removed} expired entries`);
-            }
+            this.cleanup();
         }, intervalMs);
 
         // Ensure cleanup doesn't prevent Node.js from exiting

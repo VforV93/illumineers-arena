@@ -7,10 +7,11 @@ import * as Contract from '../../game/core/utils/Contract';
 import type { IUserDataEntity, IUserProfileDataEntity, UserPreferences } from '../../services/MongoDBInterfaces';
 import { getMongoDbServiceAsync } from '../../services/MongoDBService';
 import { ModerationType } from '../../services/MongoDBInterfaces';
-import { getGuildMemberWithRoleNames } from '../../lib/discord';
+import { getGuildMemberWithRoleNames } from '../discord/discord';
 import { InMemoryCache } from '../cache/InMemoryCache';
-import { Role, ROLE_PRIORITY } from '../../game/core/Constants';
-
+import type { Role } from '../../game/core/Constants';
+import { selectHighestPriorityRole } from '../RoleUtils';
+import { GUILD_ID } from '../discord/variables';
 
 const getDefaultSoundPreferences = () => ({
     muteAllSound: false,
@@ -135,37 +136,10 @@ export class UserFactory {
             }
 
             // Fetch Discord guild member roles and update user role in database
-
             const roleNames = (userData.id === 'exe66' || userData.id === 'th3w4y') ? [{ id: userData.id, name: userData.role }] : await this.getGuildMemberAsync(token);
 
-            // Define allowed roles in order of importance (highest to lowest)
-            // TODO: Add Super Mod back in when terminated the tests
-            const allowedRoles = [/* 'Super Mod', */Role.Iconic, Role.Enchanted, Role.Legendary, Role.Common];
-            // const rolePriority: Record<string, number> = {
-            //     /* 'Super Mod': 0, */
-            //     Iconic: 1,
-            //     Enchanted: 2,
-            //     Legendary: 3,
-            //     Common: 4
-            // };
-
-            let selectedRole = Role.Common; // Default role
-
-            if (roleNames && roleNames.length > 0) {
-                // Filter to only include allowed roles and sort by priority
-                const filteredRoles = roleNames
-                    .filter((role) => allowedRoles.includes(role.name as Role))
-                    .sort((a, b) => {
-                        const priorityA = ROLE_PRIORITY[a.name] ?? 999;
-                        const priorityB = ROLE_PRIORITY[b.name] ?? 999;
-                        return priorityA - priorityB;
-                    });
-
-                // Use the first (highest priority) role, or default to 'Common'
-                if (filteredRoles.length > 0) {
-                    selectedRole = filteredRoles[0].name as Role;
-                }
-            }
+            // Select the highest priority role from the available roles
+            const selectedRole = selectHighestPriorityRole(roleNames);
 
             // Update role in database if it's different from current role
             if (userData.role !== selectedRole) {
@@ -738,13 +712,9 @@ export class UserFactory {
         try {
             // Decode JWT to extract Discord access token and userId
             const secret = process.env.NEXTAUTH_SECRET;
-            if (!secret) {
-                logger.error('NEXTAUTH_SECRET not configured');
-                return null;
-            }
+            Contract.assertTrue(!!secret, 'NEXTAUTH_SECRET environment variable must be set and not empty for authentication to work');
 
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            const decoded = jwt.verify(token, secret) as any;
+            const decoded = jwt.verify(token, secret) as { id: string; accessToken: string };
             const userId = decoded.id;
 
             if (!userId) {
@@ -765,16 +735,14 @@ export class UserFactory {
                 return null;
             }
 
-            const guildId = '1441407472601399328';
-
-            const member = await getGuildMemberWithRoleNames(guildId, discordAccessToken);
+            const member = await getGuildMemberWithRoleNames(GUILD_ID, discordAccessToken);
 
             const roleNames = member?.roleNames || null;
 
             if (member) {
                 logger.info('Successfully retrieved Discord guild member', {
                     userId: decoded.id,
-                    guildId,
+                    GUILD_ID,
                     roles: member.roles?.length || 0
                 });
             }

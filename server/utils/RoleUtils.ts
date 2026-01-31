@@ -1,5 +1,40 @@
-import { Role } from '../game/core/Constants';
+import { Role, ROLE_PRIORITY } from '../game/core/Constants';
 
-export const checkVariantCardsPermitted = (role: Role | undefined) => {
+const _allowedRoles: Role[] = [Role.Iconic, Role.Enchanted, Role.Legendary, Role.Common];
+const _defaultRole: Role = Role.Common;
+
+/**
+ * Selects the highest priority role from a list of role names
+ * @param roleNames Array of role objects with id and name properties
+ * @returns The highest priority role from the allowed roles, or default role if none found
+ */
+export const selectHighestPriorityRole = (roleNames: { id: string; name: Role }[] | null): Role => {
+    if (!roleNames || roleNames.length === 0) {
+        return _defaultRole;
+    }
+
+    // Filter to only include allowed roles and sort by priority
+    const filteredRoles = roleNames
+        .filter((role) => _allowedRoles.includes(role.name as Role))
+        .sort((a, b) => {
+            const priorityA = ROLE_PRIORITY[a.name] ?? 999;
+            const priorityB = ROLE_PRIORITY[b.name] ?? 999;
+            return priorityA - priorityB;
+        });
+
+    // Use the first (highest priority) role, or default to 'Common'
+    if (filteredRoles.length > 0) {
+        return filteredRoles[0].name as Role;
+    }
+
+    return _defaultRole;
+};
+
+/**
+ * Checks if the given role is permitted to handle card variants
+ * @param role The role to check
+ * @returns True if the role is permitted to handle card variants, false otherwise
+ */
+export const checkVariantCardsPermitted = (role: Role): boolean => {
     return role === Role.Iconic || role === Role.Enchanted;
 };

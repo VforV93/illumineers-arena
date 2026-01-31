@@ -1,8 +1,8 @@
+export const GUILD_ID = '1441407472601399328';
 export interface DiscordRoleName {
     id: string;
     name: string;
 }
-
 
 export const ROLES_NAMES: DiscordRoleName[] = [
     // { id: '1441407472601399328', name: '@everyone' },

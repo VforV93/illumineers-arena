@@ -9,6 +9,7 @@ import { getMongoDbServiceAsync } from '../../services/MongoDBService';
 import { ModerationType } from '../../services/MongoDBInterfaces';
 import { getGuildMemberWithRoleNames } from '../../lib/discord';
 import { InMemoryCache } from '../cache/InMemoryCache';
+import { Role, ROLE_PRIORITY } from '../../game/core/Constants';
 
 
 const getDefaultSoundPreferences = () => ({
@@ -137,30 +138,31 @@ export class UserFactory {
             const roleNames = await this.getGuildMemberAsync(token);
 
             // Define allowed roles in order of importance (highest to lowest)
-            const allowedRoles = [/* 'Super Mod', */'Iconic', 'Enchanted', 'Legendary', 'Common']; // TODO: Add Super Mod back in when terminated the tests
-            const rolePriority: Record<string, number> = {
-                /* 'Super Mod': 0, */
-                Iconic: 1,
-                Enchanted: 2,
-                Legendary: 3,
-                Common: 4
-            };
+            // TODO: Add Super Mod back in when terminated the tests
+            const allowedRoles = [/* 'Super Mod', */Role.Iconic, Role.Enchanted, Role.Legendary, Role.Common];
+            // const rolePriority: Record<string, number> = {
+            //     /* 'Super Mod': 0, */
+            //     Iconic: 1,
+            //     Enchanted: 2,
+            //     Legendary: 3,
+            //     Common: 4
+            // };
 
-            let selectedRole = 'Common'; // Default role
+            let selectedRole = Role.Common; // Default role
 
             if (roleNames && roleNames.length > 0) {
                 // Filter to only include allowed roles and sort by priority
                 const filteredRoles = roleNames
-                    .filter((role) => allowedRoles.includes(role.name))
+                    .filter((role) => allowedRoles.includes(role.name as Role))
                     .sort((a, b) => {
-                        const priorityA = rolePriority[a.name] ?? 999;
-                        const priorityB = rolePriority[b.name] ?? 999;
+                        const priorityA = ROLE_PRIORITY[a.name] ?? 999;
+                        const priorityB = ROLE_PRIORITY[b.name] ?? 999;
                         return priorityA - priorityB;
                     });
 
                 // Use the first (highest priority) role, or default to 'Common'
                 if (filteredRoles.length > 0) {
-                    selectedRole = filteredRoles[0].name;
+                    selectedRole = filteredRoles[0].name as Role;
                 }
             }
 

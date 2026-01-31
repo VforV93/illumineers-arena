@@ -1,4 +1,4 @@
-import type { PhaseName } from './game/core/Constants';
+import type { PhaseName, Role } from './game/core/Constants';
 
 const defaultWindows = {
     setup: true,
@@ -27,7 +27,7 @@ export interface IUser {
         }>;
         avatar: string;
     }>;
-    role: string;
+    role: Role;
 }
 
 export function getUserWithDefaultsSet(user?: Partial<IUser> & Pick<IUser, 'username' | 'id' | 'role'>): IUser | undefined {

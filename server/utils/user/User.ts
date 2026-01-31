@@ -1,4 +1,5 @@
 import type { UserPreferences, IUserDataEntity, IModerationAction } from '../../services/MongoDBInterfaces';
+import { Role } from '../../game/core/Constants';
 
 /**
  * Abstract base User class
@@ -48,7 +49,7 @@ export abstract class User {
 
     public abstract getModeration(): IModerationAction | null;
 
-    public abstract getRole(): string;
+    public abstract getRole(): Role;
 }
 
 /**
@@ -107,8 +108,8 @@ export class AuthenticatedUser extends User {
         return this.userData.moderation ?? null;
     }
 
-    public getRole(): string {
-        return this.userData.role ?? 'Common';
+    public getRole(): Role {
+        return this.userData.role ?? Role.Common;
     }
 
     public toJSON(): Record<string, any> {
@@ -174,8 +175,8 @@ export class AnonymousUser extends User {
         return null;
     }
 
-    public getRole(): string {
-        return 'Common';
+    public getRole(): Role {
+        return Role.Common;
     }
 
     public toJSON(): Record<string, any> {

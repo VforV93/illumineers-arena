@@ -52,6 +52,7 @@ export const iUserProfileDataEntitySchema = z.object({
     swuStatsRefreshToken: z.string().optional(),
     showWelcomeMessage: z.boolean(),
     needsUsernameChange: z.boolean().optional(),
+    role: z.string().optional(),
 }) as unknown as z.ZodType<IUserProfileDataEntity>;
 
 export const iVariantCardPreferencesEntitySchema = z.object({

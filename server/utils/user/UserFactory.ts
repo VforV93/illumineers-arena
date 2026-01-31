@@ -89,13 +89,59 @@ export class UserFactory {
 
             let userData = await dbService.getUserProfileAsync(basicUser.id);
 
-            const member = await this.getGuildMemberAsync(token);
-
-            console.log('member', member);
-
             if (!userData) {
                 logger.error(`User profile not found for authenticated user ${basicUser.id}`);
                 throw new Error(`User profile not found for authenticated user ${basicUser.id}`);
+            }
+
+            // Fetch Discord guild member roles and update user role in database
+            const roleNames = await this.getGuildMemberAsync(token);
+
+            // Define allowed roles in order of importance (highest to lowest)
+            const allowedRoles = [/* 'Super Mod', */'Iconic', 'Enchanted', 'Legendary', 'Common']; // TODO: Add Super Mod back in when terminated the tests
+            const rolePriority: Record<string, number> = {
+                /* 'Super Mod': 0, */
+                Iconic: 1,
+                Enchanted: 2,
+                Legendary: 3,
+                Common: 4
+            };
+
+            let selectedRole = 'Common'; // Default role
+
+            if (roleNames && roleNames.length > 0) {
+                // Filter to only include allowed roles and sort by priority
+                const filteredRoles = roleNames
+                    .filter((role) => allowedRoles.includes(role.name))
+                    .sort((a, b) => {
+                        const priorityA = rolePriority[a.name] ?? 999;
+                        const priorityB = rolePriority[b.name] ?? 999;
+                        return priorityA - priorityB;
+                    });
+
+                // Use the first (highest priority) role, or default to 'Common'
+                if (filteredRoles.length > 0) {
+                    selectedRole = filteredRoles[0].name;
+                }
+            }
+
+            // Update role in database if it's different from current role
+            if (userData.role !== selectedRole) {
+                try {
+                    await dbService.updateUserProfileAsync(basicUser.id, { role: selectedRole });
+                    userData.role = selectedRole;
+                    logger.info('Updated user role in database', {
+                        userId: basicUser.id,
+                        role: selectedRole,
+                        hadRoles: roleNames?.length || 0
+                    });
+                } catch (error) {
+                    logger.error('Failed to update user role in database', {
+                        userId: basicUser.id,
+                        role: selectedRole,
+                        error: error instanceof Error ? error.message : String(error)
+                    });
+                }
             }
 
             // Re-check email whitelist on every request to ensure access is still valid
@@ -656,8 +702,7 @@ export class UserFactory {
     }
 
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    private async getGuildMemberAsync(token: string): Promise<any | null> {
+    private async getGuildMemberAsync(token: string): Promise<{ id: string; name: string }[] | null> {
         try {
             // Decode JWT to extract Discord access token
             const secret = process.env.NEXTAUTH_SECRET;
@@ -690,7 +735,7 @@ export class UserFactory {
                 });
             }
 
-            return member;
+            return member?.roleNames || [];
         } catch (error) {
             logger.error('Error getting guild member:', { error: { message: error.message, stack: error.stack } });
             return null;

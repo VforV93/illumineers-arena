@@ -61,6 +61,7 @@ export interface IUserProfileDataEntity extends IUserDataEntity {
     createdAt: string;
     usernameLastUpdatedAt?: string; // When username was set/changed
     preferences?: UserPreferences;
+    role?: string; // Discord role name (first role from guild member)
 }
 
 export interface ILocalStorageDeckData {

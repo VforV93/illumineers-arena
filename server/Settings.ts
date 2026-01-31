@@ -1,4 +1,5 @@
-import type { PhaseName, Role } from './game/core/Constants';
+import type { PhaseName } from './game/core/Constants';
+import type { Role } from './utils/RoleUtils';
 
 const defaultWindows = {
     setup: true,

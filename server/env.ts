@@ -15,7 +15,6 @@ const parsedEnv = z
         NEXTAUTH_SECRET: z.string().optional(),
         DISCORD_BUG_REPORT_WEBHOOK_URL: z.string().optional(),
         DISCORD_ERROR_REPORT_WEBHOOK_URL: z.string().optional(),
-        DISCORD_BOT_TOKEN: z.string().optional(),
         ADDITIONAL_CORS_ORIGINS: z.string().optional()
     })
     .safeParse(process.env);

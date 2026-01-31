@@ -17,7 +17,8 @@ import {
     iUserProfileDataEntitySchema,
     iVariantCardPreferencesEntitySchema
 } from './MongoDBInterfaceSchemas';
-import { type Rarity, type Role } from '../game/core/Constants';
+import { type Rarity } from '../game/core/Constants';
+import type { Role } from '../utils/RoleUtils';
 import { checkVariantCardsPermitted } from '../utils/RoleUtils';
 
 // Global variable

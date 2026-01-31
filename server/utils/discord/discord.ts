@@ -6,7 +6,7 @@ import axios from 'axios';
 import { logger } from '../../logger';
 import type { DiscordRoleName } from './variables';
 import { ROLES_NAMES } from './variables';
-import { Role } from '../../game/core/Constants';
+import { Role } from '../RoleUtils';
 
 const DISCORD_API_BASE = 'https://discord.com/api/v10';
 

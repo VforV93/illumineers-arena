@@ -8,7 +8,7 @@ import * as Contract from '../../game/core/utils/Contract';
 // import { ScoreType } from './DeckInterfaces';
 // import type { CardDataGetter } from '../cardData/CardDataGetter';
 import { getMongoDbServiceAsync } from '../../services/MongoDBService';
-import { type Role } from '../../game/core/Constants';
+import { type Role } from '../RoleUtils';
 
 /**
  * Custom error class for HTTP errors with status codes

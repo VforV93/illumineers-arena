@@ -613,19 +613,3 @@ export enum AlertType {
     Danger = 'danger',
     ReadyStatus = 'readyStatus',
 }
-
-export enum Role {
-    Common = 'Common',
-    Legendary = 'Legendary',
-    Enchanted = 'Enchanted',
-    Iconic = 'Iconic',
-    SuperMod = 'SuperMod',
-}
-
-export const ROLE_PRIORITY: Record<keyof typeof Role, number> = {
-    [Role.SuperMod]: 0,
-    [Role.Iconic]: 1,
-    [Role.Enchanted]: 2,
-    [Role.Legendary]: 3,
-    [Role.Common]: 4,
-};

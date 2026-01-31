@@ -1,5 +1,18 @@
-import { Role, ROLE_PRIORITY } from '../game/core/Constants';
+export enum Role {
+    Common = 'Common',
+    Legendary = 'Legendary',
+    Enchanted = 'Enchanted',
+    Iconic = 'Iconic',
+    SuperMod = 'SuperMod',
+}
 
+const ROLE_PRIORITY: Record<keyof typeof Role, number> = {
+    [Role.SuperMod]: 0,
+    [Role.Iconic]: 1,
+    [Role.Enchanted]: 2,
+    [Role.Legendary]: 3,
+    [Role.Common]: 4,
+};
 const _allowedRoles: Role[] = [Role.Iconic, Role.Enchanted, Role.Legendary, Role.Common];
 const _defaultRole: Role = Role.Common;
 

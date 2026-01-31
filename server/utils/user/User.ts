@@ -1,5 +1,5 @@
 import type { UserPreferences, IUserDataEntity, IModerationAction } from '../../services/MongoDBInterfaces';
-import { Role } from '../../game/core/Constants';
+import { Role } from '../RoleUtils';
 import { validateAvatarForRole } from '../RoleUtils';
 
 /**

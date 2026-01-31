@@ -2,7 +2,7 @@ import type { Request, Response, NextFunction } from 'express';
 import { parse } from 'cookie';
 import { UserFactory } from '../utils/user/UserFactory';
 import { logger } from '../logger';
-import { Role } from '../game/core/Constants';
+import { Role } from '../utils/RoleUtils';
 import type { User } from '../utils/user/User';
 
 // Extend Express Request type

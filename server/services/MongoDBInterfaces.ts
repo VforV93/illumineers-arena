@@ -1,4 +1,5 @@
-import type { Rarity, Role } from '../game/core/Constants';
+import type { Rarity } from '../game/core/Constants';
+import type { Role } from '../utils/RoleUtils';
 
 export enum ModerationType {
     Mute = 'Mute',

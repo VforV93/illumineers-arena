@@ -9,7 +9,7 @@ import { getMongoDbServiceAsync } from '../../services/MongoDBService';
 import { ModerationType } from '../../services/MongoDBInterfaces';
 import { getGuildMemberWithRoleNames } from '../discord/discord';
 import { InMemoryCache } from '../cache/InMemoryCache';
-import type { Role } from '../../game/core/Constants';
+import type { Role } from '../RoleUtils';
 import { selectHighestPriorityRole } from '../RoleUtils';
 import { GUILD_ID } from '../discord/variables';
 

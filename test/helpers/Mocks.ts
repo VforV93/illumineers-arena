@@ -6,7 +6,8 @@ import { Deck } from '../../server/utils/deck/Deck';
 import { CardDataGetter } from '../../server/utils/cardData/CardDataGetter';
 import type { IDecklistInternal, IInternalCardEntry } from '../../server/utils/deck/DeckInterfaces';
 import type { ICardDataJson, ICardMapJson, IConstructedLegalityCardMapJson } from '../../server/utils/cardData/CardDataInterfaces';
-import { Rarity, CardType, InkColor, Role } from '../../server/game/core/Constants';
+import { Rarity, CardType, InkColor } from '../../server/game/core/Constants';
+import { Role } from '../../server/utils/RoleUtils';
 
 export class MockUser extends User {
     public id: string;

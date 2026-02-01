@@ -37,6 +37,7 @@ export interface ILocationCard extends IInPlayCard, ICardWithDamageProperty, ICa
     removeCharacter(character: ICharacterCard);
     emptyLocation();
     checkRegisterWhenPlayedKeywordAbilities(event: GameEvent): void;
+    getNumericKeywordTotal(keywordName: KeywordName.Resist): number | null;
     addBoostAbility(): EffectAbility;
 }
 

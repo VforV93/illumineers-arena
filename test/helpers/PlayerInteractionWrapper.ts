@@ -261,7 +261,6 @@ export class PlayerInteractionWrapper {
         });
         // Move cards to the inkwell zone in reverse order
         // (helps with referring to cards by index)
-        console.log('newContents', newContents);
         newContents.reverse().forEach((inkCard) => {
             const name = typeof inkCard === 'string' ? inkCard : inkCard.card;
             const card = this.findCardByName(name, prevZones);

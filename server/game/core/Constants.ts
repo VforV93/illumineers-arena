@@ -187,7 +187,7 @@ export enum StandardTriggeredAbilityType {
     OnAttack = 'onAttack',
     WhenBanished = 'whenBanished',
     WhenPlayed = 'whenPlayed',
-    WhenPlayedUsingSmuggle = 'whenPlayedUsingSmuggle',  // When played differently???
+    WhenPlayedUsingShift = 'whenPlayedUsingShift'
 }
 
 export enum TargetMode {  // All necessary for us? FIXME
@@ -360,6 +360,7 @@ export enum EventName {
     OnBeginRound = 'onBeginRound',
     OnBountyCollected = 'onBountyCollected',
     OnCardAbilityInitiated = 'onCardAbilityInitiated',
+    OnBoostAbilityInitiated = 'onBoostAbilityInitiated',
     OnCardAbilityTriggered = 'onCardAbilityTriggered',
     OnCardCaptured = 'onCardCaptured',
     OnCardExerted = 'onCardExerted',
@@ -542,6 +543,7 @@ export enum StateWatcherName {  // TODO: remap Phase to Turn
     CardsDiscardedThisPhase = 'cardsDiscardedThisPhase',
     CardsDrawnThisPhase = 'cardsDrawnThisPhase',
     CardsEnteredPlayThisPhase = 'cardsEnteredPlayThisPhase',
+    CardsLeftDiscardThisTurn = 'cardsLeftDiscardThisTurn',
     CardsLeftPlayThisPhase = 'cardsLeftPlayThisPhase',
     CardsPlayedThisPhase = 'cardsPlayedThisPhase',
     CardsPutUnderThisPhase = 'cardsPutUnderThisPhase',

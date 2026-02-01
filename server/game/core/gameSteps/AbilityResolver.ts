@@ -169,6 +169,13 @@ export class AbilityResolver extends BaseStepWithPipeline {
                     card: this.context.source
                 }));
             }
+            if (this.context.ability.abilityIdentifier?.includes('_keyword_boost_')) {
+                this.events.push(new GameEvent(EventName.OnBoostAbilityInitiated, this.context, {
+                    player: this.context.player,
+                    card: this.context.source,
+                    ability: this.context.ability
+                }));
+            }
         }
         this.events.push(new GameEvent(eventName, this.context, eventProps, () => this.queueInitiateAbilitySteps()));
         this.game.openEventWindow(this.events, this.context.ability.triggerHandlingMode);

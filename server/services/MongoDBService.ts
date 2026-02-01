@@ -455,7 +455,6 @@ class MongoDBService {
             }).toArray();
 
             if (!results || results.length === 0) {
-                console.log('No user decks found for user', userId);
                 return [];
             }
 

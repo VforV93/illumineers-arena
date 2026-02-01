@@ -109,7 +109,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     protected disableWhenDefeatedCheck = false;
     protected disableOnAttackCheck = false;
     protected disableWhenPlayedCheck = false;
-    protected disableWhenPlayedUsingSmuggleCheck = false;
+    protected disableWhenPlayedUsingShift = false;
     protected triggeredAbilities: TriggeredAbility[] = [];
 
     protected get hiddenForController() {

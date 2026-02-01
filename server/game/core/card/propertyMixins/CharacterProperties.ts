@@ -1101,7 +1101,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             } else if (Array.isArray(exclusions)) {
                 excludeChallenger = exclusions.includes('challenger');
             }
-            if (!this.isShifted() && !excludeChallenger) {
+            if (this.isInPlay() && !this.isShifted() && !excludeChallenger) {
                 const challengerAmount = this.getNumericKeywordTotal(KeywordName.Challenger);
                 if (this.isAttacking() && challengerAmount > 0) {
                     const challengerModifier = { strength: challengerAmount, willpower: 0, lore: 0, moveCost: 0, singerValue: 0 };

@@ -356,7 +356,7 @@ export class Player extends GameObject<IPlayerState> {
     public async initialiseAsync() {
         this.opponent = this.game.getOtherPlayer(this);
         await this.prepareDecksAsync();
-        console.log('initialiseAsync');
+        // console.log('initialiseAsync');
         // this.game.generateToken(this, TokenCardName.Force);
     }
 

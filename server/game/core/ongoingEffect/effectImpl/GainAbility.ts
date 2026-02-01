@@ -21,8 +21,8 @@ export class GainAbility extends OngoingEffectValueWrapper<IAbilityPropsWithType
             if (props.when.whenPlayed) {
                 triggers.push('When Played');
             }
-            if (props.when.whenPlayedUsingSmuggle) {
-                triggers.push('When Played using Smuggle');
+            if (props.when.whenPlayedUsingShift) {
+                triggers.push('When Played using Shift');
             }
             if (props.when.onAttack) {
                 triggers.push('On Attack');

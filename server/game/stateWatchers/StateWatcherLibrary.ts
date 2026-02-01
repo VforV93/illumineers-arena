@@ -1,12 +1,14 @@
 import type { Card } from '../core/card/Card';
 import type { StateWatcherRegistrar } from '../core/stateWatcher/StateWatcherRegistrar';
 import { AttacksThisPhaseWatcher } from './AttacksThisPhaseWatchers';
+import { CardsLeftDiscardThisTurnWatcher } from './CardsLeftDiscardThisTurnWatcher';
 import { CardsPlayedThisPhaseWatcher } from './CardsPlayedThisPhaseWatcher';
 import { CardsPutUnderThisPhaseWatcher } from './CardsPutUnderThisPhaseWatcher';
 import { CharactersDefeatedThisPhaseWatcher } from './CharactersDefeatedThisPhaseWatcher';
 
 export = {
     attacksThisPhase: (registrar: StateWatcherRegistrar, card: Card) => new AttacksThisPhaseWatcher(registrar, card),
+    cardsLeftDiscardThisTurn: (registrar: StateWatcherRegistrar, card: Card) => new CardsLeftDiscardThisTurnWatcher(registrar, card),
     cardsPlayedThisPhase: (registrar: StateWatcherRegistrar, card: Card) => new CardsPlayedThisPhaseWatcher(registrar, card),
     cardsPutUnderThisPhase: (registrar: StateWatcherRegistrar, card: Card) => new CardsPutUnderThisPhaseWatcher(registrar, card),
     charactersDefeatedThisPhase: (registrar: StateWatcherRegistrar, card: Card) => new CharactersDefeatedThisPhaseWatcher(registrar, card),

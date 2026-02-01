@@ -1,4 +1,5 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
+import type { Player } from '../core/Player';
 import type { IFrameworkDefeatCardProperties } from './FrameworkDefeatCardSystem';
 import { FrameworkDefeatCardSystem } from './FrameworkDefeatCardSystem';
 import type { IMoveToLocationProperties } from './MoveToLocationSystem';
@@ -80,6 +81,8 @@ import type { ICardTargetSystemProperties } from '../core/gameSystem/CardTargetS
 import type { IRandomSelectionSystemProperties } from './RandomSelectionSystem';
 import { RandomSelectionSystem } from './RandomSelectionSystem';
 import { PutCardUnderSystem, type IPutCardUnderProperties } from './PutCardUnderSystem';
+import type { IPutSpecificCardsUnderProperties } from './PutSpecificCardsUnderSystem';
+import { PutSpecificCardsUnderSystem } from './PutSpecificCardsUnderSystem';
 import type { IShuffleDeckProperties } from './ShuffleDeckSystem';
 import { ShuffleDeckSystem } from './ShuffleDeckSystem';
 
@@ -166,6 +169,10 @@ export function inkCard<TContext extends AbilityContext = AbilityContext>(proper
 
 export function putCardUnder<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IPutCardUnderProperties, TContext> = {}) {
     return new PutCardUnderSystem<TContext>(propertyFactory);
+}
+
+export function putSpecificCardsUnder<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IPutSpecificCardsUnderProperties, TContext> = {}) {
+    return new PutSpecificCardsUnderSystem<TContext>(propertyFactory);
 }
 
 export function selectCard<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<ISelectCardProperties<TContext>, TContext>) {
@@ -282,24 +289,37 @@ export function cardLastingEffectUntilEndOfTargetNextTurn<TContext extends Abili
 }
 
 /**
- * Creates a card lasting effect that lasts until the start of the target's owner's next turn.
- * This is a common duration in Lorcana for effects like "chosen character gains X until the start of your next turn."
- * The effect will expire at the beginning of the target owner's next turn, before the Regroup phase.
+ * Creates a card lasting effect that lasts until the start of the next turn.
+ *
+ * By default, this expires at the start of the affected card's owner's next turn (i.e. the ongoing effect's target owner).
+ * This matches durations like "chosen character gains X until the start of their next turn."
+ *
+ * If you pass `targetPlayer`, the effect will instead expire at the start of that specific player's next turn.
+ * This enables durations like "until the start of your next turn" even when the affected card belongs to your opponent.
  *
  * Note: This uses Duration.Custom to check the target owner rather than the source controller,
- * ensuring the effect expires based on whose turn it is for the affected card(s).
+ * ensuring the effect expires based on whose turn it is for the affected card(s) (or the provided `targetPlayer`).
  */
 export function cardLastingEffectUntilStartOfNextTurn<TContext extends AbilityContext = AbilityContext>(
-    propertyFactory: PropsFactory<Omit<ICardLastingEffectProperties, 'duration' | 'until'>, TContext>
+    propertyFactory: PropsFactory<(Omit<ICardLastingEffectProperties, 'duration' | 'until'> & { targetPlayer?: Player }), TContext>
 ) {
     const wrappedPropertyFactory: PropsFactory<ICardLastingEffectProperties, TContext> = (context: TContext) => {
-        const properties = typeof propertyFactory === 'function' ? propertyFactory(context) : propertyFactory;
+        const propertiesWithTargetPlayer = typeof propertyFactory === 'function' ? propertyFactory(context) : propertyFactory;
+        const { targetPlayer: targetPlayerFromProps, ...properties } = propertiesWithTargetPlayer;
+        const resolvedTargetPlayer = targetPlayerFromProps ?? null;
 
         return {
             ...properties,
             duration: Duration.Custom,
             until: {
                 onBeginRound: (event, effectContext) => {
+                    if (resolvedTargetPlayer) {
+                        // Expire at the start of the chosen player's next turn.
+                        // Since onBeginRound fires before the effect is created, the next time
+                        // it fires for that player will be their "next turn".
+                        return effectContext.game.actionPhaseActivePlayer === resolvedTargetPlayer;
+                    }
+
                     // Get the target owner
                     const target = effectContext.ongoingEffect.target;
                     if (!target) {

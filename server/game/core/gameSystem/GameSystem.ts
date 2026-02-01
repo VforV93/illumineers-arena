@@ -29,6 +29,7 @@ export interface ILastKnownInformation {
     charactersIn?: ICharacterCard[];
     shiftedCharacters?: ICharacterCard[];
     numberOfCardsUnder?: number;
+    cardsUnder?: Card[];
 }
 
 
@@ -159,7 +160,8 @@ export abstract class GameSystem<TContext extends AbilityContext = AbilityContex
                 controller: card.controller,
                 damage: card.damage,
                 shiftedCharacters: card.shiftedCharacterCards,
-                numberOfCardsUnder: card.numberOfCardsUnder()
+                numberOfCardsUnder: card.numberOfCardsUnder(),
+                cardsUnder: card.getCardsUnder()
             };
         }
 
@@ -175,6 +177,8 @@ export abstract class GameSystem<TContext extends AbilityContext = AbilityContex
                 controller: card.controller,
                 damage: card.damage,
                 charactersIn: card.charactersIn,
+                numberOfCardsUnder: card.numberOfCardsUnder(),
+                cardsUnder: card.getCardsUnder()
             };
         }
         // TODO: non so se è giusto

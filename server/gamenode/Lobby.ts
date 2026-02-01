@@ -34,6 +34,7 @@ interface LobbySpectatorWrapper {
 
 interface LobbyUserWrapper extends LobbySpectatorWrapper {
     avatar: string;
+    cardback: string;
     state: 'connected' | 'disconnected';
     ready: boolean;
     deck?: Deck;
@@ -172,6 +173,7 @@ export class Lobby {
             id: user.id,
             username: user.username,
             avatar: user.avatar,
+            cardback: user.cardback,
             state: user.state,
             ready: user.ready,
             role: user.role,
@@ -229,6 +231,7 @@ export class Lobby {
 
         this.users.push(({
             id: user.getId(),
+            cardback: user.getPreferences()?.cardback ?? '1',
             avatar: user.getPreferences().avatar,
             username: user.getUsername(),
             state: null,
@@ -274,6 +277,7 @@ export class Lobby {
         } else {
             this.users.push({
                 id: user.getId(),
+                cardback: user.getPreferences()?.cardback ?? '1',
                 avatar: user.getPreferences().avatar,
                 username: user.getUsername(),
                 state: 'connected',
@@ -587,8 +591,8 @@ export class Lobby {
             setupData,
             this.cardDataGetter,
             router,
-            { id: 'exe66', username: 'Order66', settings: { optionSettings: { autoSingleTarget: false }, avatar: this.users[0].avatar } },
-            { id: 'th3w4y', username: 'ThisIsTheWay', settings: { optionSettings: { autoSingleTarget: false }, avatar: this.users[1].avatar } }
+            { id: 'exe66', username: 'Order66', settings: { optionSettings: { autoSingleTarget: false }, avatar: this.users[0].avatar, cardback: this.users[0].cardback } },
+            { id: 'th3w4y', username: 'ThisIsTheWay', settings: { optionSettings: { autoSingleTarget: false }, avatar: this.users[1].avatar, cardback: this.users[1].cardback } }
         );
 
         this.game = game;
@@ -655,6 +659,7 @@ export class Lobby {
                 id: user.id,
                 username: user.username,
                 avatar: user.avatar,
+                cardback: user.cardback,
                 role: user.role,
             })
         );

@@ -365,6 +365,37 @@ export class GameServer {
             }
         });
 
+        app.post('/change-cardback', authMiddleware('change-cardback'), async (req, res, next) => {
+            try {
+                const { newCardback } = req.body;
+                const user = req.user as User;
+
+                if (!newCardback || typeof newCardback !== 'string') {
+                    logger.error(`GameServer (change-cardback): User ${user.getId()} submitted an invalid cardback ${newCardback}`);
+                    return res.status(400).json({
+                        success: false,
+                        message: 'Cardback invalid'
+                    });
+                }
+
+                const result = await this.userFactory.changeCardbackAsync(user.getId(), newCardback);
+                if (result.success) {
+                    return res.status(200).json({
+                        success: true,
+                        message: 'Cardback successfully changed',
+                        cardback: result.cardback
+                    });
+                }
+                return res.status(403).json({
+                    success: result.success,
+                    message: result.message,
+                });
+            } catch (err) {
+                logger.error('GameServer (change-cardback) Server Error: ', err);
+                next(err);
+            }
+        });
+
 
         app.get('/get-card-map', authMiddleware(), (req, res, next) => {
             try {

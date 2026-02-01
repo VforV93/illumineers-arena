@@ -8,6 +8,7 @@ const { EventWindow, TriggerHandlingMode } = require('./event/EventWindow.js');
 const { GameStateManager } = require('./GameStateManager.js');
 const { OngoingEffectEngine } = require('./ongoingEffect/OngoingEffectEngine.js');
 const { CharacterPropertiesCard } = require('./card/propertyMixins/CharacterProperties.js');
+const { LocationCard } = require('./card/LocationCard.js');
 const { GamePipeline } = require('./GamePipeline.js');
 const { Card } = require('./card/Card.js');
 const { AlertType, EventName, GameEndReason, GameErrorSeverity } = require('./Constants.js');
@@ -1071,6 +1072,7 @@ class Game extends EventEmitter {
 
     registerGlobalRulesListeners() {
         CharacterPropertiesCard.registerRulesListeners(this);
+        LocationCard.registerRulesListeners(this);
     }
 
     /**

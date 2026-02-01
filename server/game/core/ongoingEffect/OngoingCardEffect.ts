@@ -43,7 +43,7 @@ export class OngoingCardEffect extends OngoingEffect<Card> {
         // TODO: rework getTargets() so that we can provide an array while still not searching all cards in the game every time
         Contract.assertFalse(Array.isArray(properties.targetZoneFilter), 'Target zone filter for an effect definition cannot be an array');
 
-        this.targetCardTypeFilter = properties.targetCardTypeFilter ? Helpers.asArray(properties.targetCardTypeFilter) : [CardType.Character];
+        this.targetCardTypeFilter = properties.targetCardTypeFilter ? Helpers.asArray(properties.targetCardTypeFilter) : [CardType.Character, CardType.Location];
     }
 
     /** @override */

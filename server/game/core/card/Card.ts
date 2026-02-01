@@ -709,7 +709,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
     public addCardUnder(card: ICardWithUnderZoneProperty, initializeCardState: InitializeCardStateOption = InitializeCardStateOption.Initialize) {
         const prevZone = this.zoneName;
-        Contract.assertTrue(prevZone === ZoneName.Deck);
+        Contract.assertTrue(prevZone === ZoneName.Deck || prevZone === ZoneName.Discard, `addCardUnder only supports cards from Deck or Discard, card was in ${prevZone}`);
         this.removeFromCurrentZone();
 
         this.zone = card.underZone;

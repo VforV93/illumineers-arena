@@ -80,6 +80,8 @@ import type { ICardTargetSystemProperties } from '../core/gameSystem/CardTargetS
 import type { IRandomSelectionSystemProperties } from './RandomSelectionSystem';
 import { RandomSelectionSystem } from './RandomSelectionSystem';
 import { PutCardUnderSystem, type IPutCardUnderProperties } from './PutCardUnderSystem';
+import type { IPutSpecificCardsUnderProperties } from './PutSpecificCardsUnderSystem';
+import { PutSpecificCardsUnderSystem } from './PutSpecificCardsUnderSystem';
 import type { IShuffleDeckProperties } from './ShuffleDeckSystem';
 import { ShuffleDeckSystem } from './ShuffleDeckSystem';
 
@@ -166,6 +168,10 @@ export function inkCard<TContext extends AbilityContext = AbilityContext>(proper
 
 export function putCardUnder<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IPutCardUnderProperties, TContext> = {}) {
     return new PutCardUnderSystem<TContext>(propertyFactory);
+}
+
+export function putSpecificCardsUnder<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IPutSpecificCardsUnderProperties, TContext> = {}) {
+    return new PutSpecificCardsUnderSystem<TContext>(propertyFactory);
 }
 
 export function selectCard<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<ISelectCardProperties<TContext>, TContext>) {

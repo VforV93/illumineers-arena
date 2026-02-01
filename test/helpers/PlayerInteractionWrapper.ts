@@ -470,7 +470,7 @@ export class PlayerInteractionWrapper {
             }
 
             const opponentControlled = options.hasOwnProperty('owner') && options.owner !== this.player.name;
-            const card = this.findCardByName(options.card, prevZones, opponentControlled ? 'opponent' : null);
+            const card = this.findCardByName(options.card, prevZones, opponentControlled ? 'opponent' : null) as ILocationCard;
 
             if ((card as ILocationCard).defaultZone !== locationZoneName) {
                 throw new TestSetupError(`Attempting to place ${card.internalName} in invalid arena '${locationZoneName}'`);
@@ -478,6 +478,11 @@ export class PlayerInteractionWrapper {
 
             // Move card to play
             this.moveCard(card, locationZoneName);
+
+            const hasBoost = card.hasSomeKeyword(KeywordName.Boost);
+            if (hasBoost) {
+                card.addBoostAbility();
+            }
 
             (card as ILocationCard).exert();
             if (options.damage != null) {

@@ -124,7 +124,6 @@ describe('DeckValidator tests', function() {
             result = internalClasses.deckValidator.validateInternalDeck(dalmatianSlipperDeckTooManyCopies, internalClasses.LorcanaGameFormat.Constructed);
 
             expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard]).toBeDefined();
-            console.log(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard]);
             expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard].length).toBe(1);
             expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard][0].card.id).toBe('4a_INK');
             expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard][0].maxCopies).toBe(99);

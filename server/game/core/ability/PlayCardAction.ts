@@ -287,7 +287,6 @@ export abstract class PlayCardAction extends PlayerAction {
                 inkColors: context.source.inkColors,
             };
         }
-        console.log('clientUIProperties', context.game.clientUIProperties);
     }
 
     public isShiftPlayAction(properties: IPlayCardActionProperties): properties is IShiftPlayActionProperties {

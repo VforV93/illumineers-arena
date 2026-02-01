@@ -283,7 +283,7 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
             !this.disableWhenPlayedUsingShift &&
             cardText && Helpers.hasSomeMatch(cardText, /(?:^|(?:[\n/]))When you play this character, if you used Shift\b/gi) &&
             !abilities.some((ability) => ability.isWhenPlayedUsingShift),
-            `Card ${this.internalName} has one or more 'When Played using Smuggle' keywords in its text but no corresponding ability definition or set property 'disableWhenPlayedUsingShift' to true on card implementation`
+            `Card ${this.internalName} has one or more 'When Played using Shift' keywords in its text but no corresponding ability definition or set property 'disableWhenPlayedUsingShift' to true on card implementation`
         );
     }
 

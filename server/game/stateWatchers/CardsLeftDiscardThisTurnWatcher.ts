@@ -29,14 +29,6 @@ export class CardsLeftDiscardThisTurnWatcher extends StateWatcher<ICardsLeftDisc
     }
 
     protected override setupWatcher() {
-        // // Reset each turn to align with "this turn" checks.
-        // this.addUpdater({
-        //     when: {
-        //         onTurnStarted: () => true,
-        //     },
-        //     update: () => []
-        // });
-
         this.addUpdater({
             when: {
                 onCardMoved: (event) => event.originalZone === ZoneName.Discard && event.newZone !== ZoneName.Discard

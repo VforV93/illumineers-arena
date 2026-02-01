@@ -22,7 +22,7 @@ export class BoostAbility extends EffectAbility {
 
 
     public override meetsRequirements(context: AbilityContext = this.createContext(), ignoredRequirements = [], thisStepOnly = false) {
-        if (!ignoredRequirements.includes('zone') && this.card.zoneName !== ZoneName.Character) {
+        if (!ignoredRequirements.includes('zone') && this.card.zoneName !== ZoneName.Character && this.card.zoneName !== ZoneName.Location) {
             return 'zone';
         }
 

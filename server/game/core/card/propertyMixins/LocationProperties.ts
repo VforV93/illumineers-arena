@@ -3,13 +3,14 @@ import type { IDamageSource } from '../../../IDamageOrDefeatSource';
 import { DefeatSourceType } from '../../../IDamageOrDefeatSource';
 import type { Zone } from '../../../Interfaces';
 import type { MoveZoneDestination, Play } from '../../Constants';
-import { EffectName, StatType, ZoneName } from '../../Constants';
+import { EffectName, EventName, KeywordName, StatType, ZoneName } from '../../Constants';
 import type Game from '../../Game';
 import type { GameObjectRef } from '../../GameObjectBase';
 import StatsModifierWrapper from '../../ongoingEffect/effectImpl/StatsModifierWrapper';
 import type { Player } from '../../Player';
 import type { IInPlayCard, IInPlayCardState, InPlayCardConstructor } from '../baseClasses/InPlayCard';
 import { InitializeCardStateOption } from '../Card';
+import type { Card } from '../Card';
 import type { ICharacterCard } from './CharacterProperties';
 import { WithDamage, type ICardWithDamageProperty } from './Damage';
 import type { ICardWithPrintedMoveCostProperty } from './PrintedMoveCost';
@@ -19,6 +20,11 @@ import * as Contract from '../../utils/Contract';
 import type { IOngoingCardEffect } from '../../ongoingEffect/IOngoingCardEffect';
 import { WithUnderZone, type ICardWithUnderZoneProperty } from './UnderZone';
 import * as EnumHelpers from '../../utils/EnumHelpers';
+import type { GameEvent } from '../../event/GameEvent';
+import type { KeywordWithNumericValue } from '../../ability/KeywordInstance';
+import { BoostAbility } from '../../../abilities/keyword/BoostAbility';
+import type { EffectAbility } from '../../ability/EffectAbility';
+import type { PlayerOrCardAbility } from '../../ability/PlayerOrCardAbility';
 
 export interface ILocationPropertiesCardState extends IInPlayCardState {
     charactersIn: GameObjectRef<ICharacterCard>[] | null;
@@ -30,6 +36,9 @@ export interface ILocationCard extends IInPlayCard, ICardWithDamageProperty, ICa
     addCharacter(character: ICharacterCard);
     removeCharacter(character: ICharacterCard);
     emptyLocation();
+    checkRegisterWhenPlayedKeywordAbilities(event: GameEvent): void;
+    getNumericKeywordTotal(keywordName: KeywordName.Resist): number | null;
+    addBoostAbility(): EffectAbility;
 }
 
 
@@ -39,11 +48,17 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
 
     return class AsLocation extends (StatsAndDamageClass as typeof StatsAndDamageClass & InPlayCardConstructor<TState & ILocationPropertiesCardState>) implements ILocationCard {
         public static registerRulesListeners(game: Game) {
-            // register listeners also here like CharacterProperties?
+            game.on(EventName.OnLocationEntersPlay + ':postResolve', (event) => {
+                const card = event.card as Card;
+                if (card.isLocation()) {
+                    card.checkRegisterWhenPlayedKeywordAbilities(event);
+                }
+            });
         }
 
         // ************************************* FIELDS AND PROPERTIES *************************************
 
+        protected boostActionAbility: EffectAbility;
         private expiredLastingEffectChangedRemainingHp = false;
 
         public get defaultZone(): ZoneName.Location {
@@ -84,6 +99,11 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
             this.state.charactersIn = null;
         }
 
+        protected override initializeStateForAbilitySetup() {
+            super.initializeStateForAbilitySetup();
+            this.boostActionAbility = null;
+        }
+
         // ****************************************** PROPERTY HELPERS ******************************************
         public override getWillpower(): number {
             return this.getModifiedStatValue(StatType.Willpower);
@@ -119,6 +139,37 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
         }
 
         // ***************************************** ABILITY HELPERS *****************************************
+
+        public checkRegisterWhenPlayedKeywordAbilities(event: GameEvent) {
+            if (!this.hasSomeKeyword(KeywordName.Boost)) {
+                return;
+            }
+            this.addBoostAbility();
+        }
+
+        public addBoostAbility(): EffectAbility {
+            const boostKeyword = this.getBoostKeyword();
+            const boostAbility = new BoostAbility(this.game, this, {
+                title: `[Boost] ${boostKeyword.value}<INK_COST>`,
+                boostCost: boostKeyword.value,
+                ...this.buildGeneralAbilityProps('keyword_boost')
+            });
+            this.boostActionAbility = boostAbility;
+            return boostAbility;
+        }
+
+        private getBoostKeyword(): KeywordWithNumericValue {
+            return this.getKeywords().filter((keyword) => keyword.name === KeywordName.Boost)
+                .map((keyword) => keyword as KeywordWithNumericValue)[0];
+        }
+
+        public override getActions(): PlayerOrCardAbility[] {
+            const actions = super.getActions();
+            if (this.boostActionAbility) {
+                actions.push(this.boostActionAbility);
+            }
+            return actions;
+        }
 
         // ***************************************** STAT HELPERS *****************************************
         public override addDamage(amount: number, source: IDamageSource): number {
@@ -173,6 +224,16 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
             this.expiredLastingEffectChangedRemainingHp = false;
         }
 
+        private getAdditionalStatValue(statType: StatType, floor = true, excludeModifiers: string[] = []) {
+            const wrappedModifiers = this.getStatModifiers(excludeModifiers);
+            return wrappedModifiers.reduce((total, wrappedModifier) => total + wrappedModifier.modifier[statType], 0);
+        }
+
+        private getOriginalStatValue(statType: StatType) {
+            const baseStatValue = StatsModifierWrapper.fromPrintedValues(this);
+            return baseStatValue.modifier[statType];
+        }
+
         private getModifiedStatValue(statType: StatType, floor = true, excludeModifiers: string[] = []) {
             const wrappedModifiers = this.getStatModifiers(excludeModifiers);
 
@@ -203,8 +264,15 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
             if (this.isInPlay()) {
                 return {
                     ...super.getSummary(activePlayer),
-                    hp: this.getWillpower(),
-                    moveCost: this.getMoveCost(),
+                    moveCost: this.getOriginalStatValue(StatType.MoveCost),
+                    willpower: this.getOriginalStatValue(StatType.Willpower),
+                    additionalMoveCost: this.getAdditionalStatValue(StatType.MoveCost),
+                    additionalWillpower: this.getAdditionalStatValue(StatType.Willpower),
+                    questValue: this.getQuestValue(),
+                    keywords: this.keywords.map((keyword) => ({
+                        name: keyword.name,
+                        ...(keyword.hasNumericValue() && { number: keyword.value })
+                    })),
                     charactersInIds: this.charactersIn?.map((card) => card.uuid) || undefined,
                     underCardIds: this.underZone?.getCards().map((card) => card.uuid) || undefined,
                     isDefender: this.isInPlay() && this.isDefending(),

@@ -219,7 +219,7 @@ export class DamageSystem<TContext extends AbilityContext = AbilityContext, TPro
             isOverwhelmDamage: false,
             event
         };
-        const resistAmount = card.isCharacter() ? card.getNumericKeywordTotal(KeywordName.Resist) : 0;
+        const resistAmount = this.getResistAmount(card);
         event.damageSource = attackDamageSource;
         event.amount = properties.amount;
         event.resistAmount = resistAmount;
@@ -280,7 +280,14 @@ export class DamageSystem<TContext extends AbilityContext = AbilityContext, TPro
 
         Contract.assertNotNullLike(properties.amount);
         event.amount = typeof properties.amount === 'function' ? (properties.amount as (Event) => number)(card) : properties.amount;
-        event.resistAmount = card.isCharacter() ? card.getNumericKeywordTotal(KeywordName.Resist) : 0;
+        event.resistAmount = this.getResistAmount(card);
+    }
+
+    private getResistAmount(card: Card): number {
+        if (card.isCharacter() || card.isLocation()) {
+            return card.getNumericKeywordTotal(KeywordName.Resist) ?? 0;
+        }
+        return 0;
     }
 
     protected override updateEvent(event, card: Card, context: TContext, additionalProperties): void {

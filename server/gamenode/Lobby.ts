@@ -229,10 +229,12 @@ export class Lobby {
             return;
         }
 
+        const { avatar, cardback } = user.getPreferences();
+
         this.users.push(({
             id: user.getId(),
-            cardback: user.getPreferences()?.cardback ?? '1',
-            avatar: user.getPreferences().avatar,
+            cardback: cardback,
+            avatar: avatar,
             username: user.getUsername(),
             state: null,
             ready: false,
@@ -275,10 +277,11 @@ export class Lobby {
             this.checkUpdateSocket(existingUser, socket);
             logger.info(`Lobby: setting state to connected for existing user ${user.getId()} with socket id ${socket.id}`, { lobbyId: this.id, userName: user.getUsername(), userId: user.getId() });
         } else {
+            const { avatar, cardback } = user.getPreferences();
             this.users.push({
                 id: user.getId(),
-                cardback: user.getPreferences()?.cardback ?? '1',
-                avatar: user.getPreferences().avatar,
+                cardback: cardback,
+                avatar: avatar,
                 username: user.getUsername(),
                 state: 'connected',
                 ready: false,

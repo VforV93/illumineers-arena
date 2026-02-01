@@ -82,7 +82,7 @@ export class AuthenticatedUser extends User {
         const prefs = this.userData.preferences;
         const role = this.userData.role;
 
-        const { avatar, cardback } = validatepreferencesForRole(prefs.avatar, prefs?.cardback, role);
+        const { avatar, cardback } = validatepreferencesForRole(prefs.avatar, prefs.cardback, role);
 
         return { ...prefs, avatar, cardback };
     }

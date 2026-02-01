@@ -15,6 +15,7 @@ const defaultSettings = {
         autoSingleTarget: false
     },
     avatar: 'common/profile-1',
+    cardback: '1',
 };
 
 export interface IUser {
@@ -27,6 +28,7 @@ export interface IUser {
             autoSingleTarget: boolean;
         }>;
         avatar: string;
+        cardback: string;
     }>;
     role: Role;
 }
@@ -36,6 +38,7 @@ interface IUserDefaults {
     id: string;
     username: string;
     avatar: string;
+    cardback: string;
     role: Role;
 }
 
@@ -47,6 +50,7 @@ export function getUserWithDefaultsSet(user: IUserDefaults): IUser {
         settings: {
             ...defaultSettings,
             avatar: user.avatar,
+            cardback: user.cardback,
         },
         blockList: [],
         promptedActionWindows: defaultWindows,

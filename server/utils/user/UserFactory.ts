@@ -23,7 +23,7 @@ const getDefaultSoundPreferences = () => ({
 
 const getDefaultPreferences = (): UserPreferences => ({
     avatar: 'common/profile-1',
-    cardback: null,
+    cardback: '1',
     sound: getDefaultSoundPreferences()
 });
 
@@ -415,6 +415,36 @@ export class UserFactory {
             };
         } catch (error) {
             logger.error('Error changing avatar:', { error: { message: error.message, stack: error.stack } });
+            throw error;
+        }
+    }
+
+    public async changeCardbackAsync(userId: string, newCardback: string): Promise<{
+        success: boolean;
+        cardback?: string;
+        message?: string;
+    }> {
+        try {
+            const dbService = await this.dbServicePromise;
+            const userProfile = await dbService.getUserProfileAsync(userId);
+            Contract.assertNotNullLike(userProfile, `No user profile found for userId ${userId}`);
+
+            await dbService.updateUserProfileAsync(userId, {
+                preferences: {
+                    ...userProfile.preferences,
+                    cardback: newCardback
+                },
+            });
+
+            logger.info(`Cardback for ${userId} changed to ${newCardback}`);
+
+            return {
+                success: true,
+                cardback: newCardback,
+                message: 'Cardback successfully changed',
+            };
+        } catch (error) {
+            logger.error('Error changing cardback:', { error: { message: error.message, stack: error.stack } });
             throw error;
         }
     }

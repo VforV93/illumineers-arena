@@ -53,14 +53,16 @@ export const checkVariantCardsPermitted = (role: Role): boolean => {
 };
 
 /**
- * Validates and returns an appropriate avatar based on the user's role
+ * Validates and returns an appropriate avatar and cardback based on the user's role
  * @param avatar The avatar string to validate
+ * @param cardback The cardback string to validate
  * @param role The user's role
- * @returns The validated avatar string, or default if avatar is not permitted for the role
+ * @returns The validated avatar and cardback strings
  */
-export const validateAvatarForRole = (avatar: string | undefined, role: Role): string => {
-    if (avatar?.startsWith('legendary/') && role?.toLowerCase() === 'common') {
-        return 'common/profile-1';
-    }
-    return avatar ?? 'common/profile-1';
+export const validatepreferencesForRole = (avatar: string, cardback: string, role: Role): { avatar: string; cardback: string } => {
+    const avatarToUse = avatar.startsWith('legendary/') && role.toLowerCase() === 'common' ? 'common/profile-1' : avatar;
+
+    const cardbackToUse = role.toLowerCase() === 'common' ? '1' : cardback;
+
+    return { avatar: avatarToUse, cardback: cardbackToUse };
 };

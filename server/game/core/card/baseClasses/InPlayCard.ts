@@ -279,11 +279,11 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
             !abilities.some((ability) => ability.isWhenPlayed),
             `Card ${this.internalName} has one or more 'When Played' keywords in its text but no corresponding ability definition or set property 'disableWhenPlayedCheck' to true on card implementation`
         );
-        Contract.assertFalse(
-            !this.disableWhenPlayedUsingSmuggleCheck &&
-            cardText && Helpers.hasSomeMatch(cardText, /(?:^|(?:[\n/]))When Played using Smuggle\b/gi) &&
-            !abilities.some((ability) => ability.isWhenPlayedUsingSmuggle),
-            `Card ${this.internalName} has one or more 'When Played using Smuggle' keywords in its text but no corresponding ability definition or set property 'disableWhenPlayedUsingSmuggleCheck' to true on card implementation`
+        Contract.assertFalse(  // TODO: And this???
+            !this.disableWhenPlayedUsingShift &&
+            cardText && Helpers.hasSomeMatch(cardText, /(?:^|(?:[\n/]))When you play this character, if you used Shift\b/gi) &&
+            !abilities.some((ability) => ability.isWhenPlayedUsingShift),
+            `Card ${this.internalName} has one or more 'When Played using Smuggle' keywords in its text but no corresponding ability definition or set property 'disableWhenPlayedUsingShift' to true on card implementation`
         );
     }
 

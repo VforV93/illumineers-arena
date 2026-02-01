@@ -187,7 +187,7 @@ export enum StandardTriggeredAbilityType {
     OnAttack = 'onAttack',
     WhenBanished = 'whenBanished',
     WhenPlayed = 'whenPlayed',
-    WhenPlayedUsingSmuggle = 'whenPlayedUsingSmuggle',  // When played differently???
+    WhenPlayedUsingShift = 'whenPlayedUsingShift',  // When played differently???
 }
 
 export enum TargetMode {  // All necessary for us? FIXME

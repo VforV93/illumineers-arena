@@ -1,7 +1,7 @@
 import type { ICardAbilityState } from './CardAbility';
 import { CardAbility } from './CardAbility';
 import { TriggeredAbilityContext } from './TriggeredAbilityContext';
-import { EventName, StandardTriggeredAbilityType } from '../Constants';
+import { EventName, PlayType, StandardTriggeredAbilityType } from '../Constants';
 import { AbilityType, GameStateChangeRequired, RelativePlayer, Stage } from '../Constants';
 import type { ITriggeredAbilityProps, WhenType, WhenTypeOrStandard } from '../../Interfaces';
 import type { GameEvent } from '../event/GameEvent';
@@ -72,12 +72,12 @@ export default class TriggeredAbility extends CardAbility<ITriggeredAbillityStat
     public get isWhenPlayed() {
         return this.standardTriggerTypes.some((trigger) =>
             trigger === StandardTriggeredAbilityType.WhenPlayed ||
-            trigger === StandardTriggeredAbilityType.WhenPlayedUsingSmuggle
+            trigger === StandardTriggeredAbilityType.WhenPlayedUsingShift
         );
     }
 
-    public get isWhenPlayedUsingSmuggle() {
-        return this.standardTriggerTypes.includes(StandardTriggeredAbilityType.WhenPlayedUsingSmuggle);
+    public get isWhenPlayedUsingShift() {
+        return this.standardTriggerTypes.includes(StandardTriggeredAbilityType.WhenPlayedUsingShift);
     }
 
     public constructor(
@@ -143,9 +143,9 @@ export default class TriggeredAbility extends CardAbility<ITriggeredAbillityStat
                     case StandardTriggeredAbilityType.WhenPlayed:
                         updatedWhen[EventName.OnCardPlayed] = (event, context) => event.card === context.source;
                         break;
-                    // case StandardTriggeredAbilityType.WhenPlayedUsingSmuggle:  TODO: remove this?
-                    //     updatedWhen[EventName.OnCardPlayed] = (event, context) => event.card === context.source && event.playType === PlayType.Smuggle;
-                    //     break;
+                    case StandardTriggeredAbilityType.WhenPlayedUsingShift:
+                        updatedWhen[EventName.OnCardPlayed] = (event, context) => event.card === context.source && event.playType === PlayType.PlayFromHandShift;
+                        break;
                     default:
                         Contract.fail(`Unexpected standard trigger type: ${trigger}`);
                 }

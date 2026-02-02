@@ -1,0 +1,23 @@
+{
+  "name": "Mother Will Protect You",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 2 or more can to sing this song for free.) Chosen character can't be challenged until the start of your next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "30"
+  },
+  "rarity": "common",
+  "id": "30_WSP",
+  "internal_name": "mother will protect you"
+}

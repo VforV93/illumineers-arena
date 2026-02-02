@@ -1,0 +1,24 @@
+{
+  "name": "Game Preserve",
+  "subtitle": "Protected Land",
+  "type": "location",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "willpower": 4,
+  "quest_value": 2,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "EASY TO MISS While there's a character with Evasive here, this location gains Evasive. (Only characters with Evasive can challenge it.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WSP",
+    "number": "102"
+  },
+  "rarity": "common",
+  "id": "102_WSP",
+  "internal_name": "game preserve_protected land"
+}

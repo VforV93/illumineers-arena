@@ -1,0 +1,28 @@
+{
+  "name": "Honker Muddlefoot",
+  "subtitle": "Timid Genius",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Inventor"
+  ],
+  "rules_text": "BE CAREFUL! Your characters named Darkwing Duck gain Resist +1. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "It's clear you're the brains of this operation, Honker. —Darkwing Duck",
+  "set_id": {
+    "set": "WSP",
+    "number": "143"
+  },
+  "rarity": "common",
+  "id": "143_WSP",
+  "internal_name": "honker muddlefoot_timid genius"
+}

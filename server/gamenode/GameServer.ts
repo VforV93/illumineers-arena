@@ -56,7 +56,7 @@ interface ILobbyMapping {
 type NewGameStartBlockReasonCode = 'MAINTENANCE_LOCKED' | 'TOO_MANY_ONGOING_GAMES';
 
 interface NewGameStartBlockReason {
-    status: 403 | 503;
+    status: 403;
     title: string;
     message: string;
     code: NewGameStartBlockReasonCode;
@@ -818,13 +818,11 @@ export class GameServer {
         }
 
         const maintenance = getMaintenanceLockInfo();
-        const message = maintenance.maintenanceAt && maintenance.lockStartsAt
-            ? 'Server in maintenance soon: new games are temporarily disabled.'
-            : 'Server maintenance in progress: new games are temporarily disabled';
+        const message = 'Server maintenance in progress: new games are temporarily disabled';
 
         return {
-            status: 503,
-            title: 'Maintenance scheduled',
+            status: 403,
+            title: 'Scheduled Maintenance',
             message,
             maintenance,
             code: 'MAINTENANCE_LOCKED',

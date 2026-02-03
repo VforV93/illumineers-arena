@@ -227,19 +227,13 @@ export class GameServer {
         // Mock data matching StoredDeck shape expected by the client
 
         // --- Runtime settings (live, in-memory) ---
-        app.get('/runtime-settings', (_req, res) => {
+        app.get('/runtime-settings', authMiddleware('get-runtime-settings'), (_req, res) => {
             return res.status(200).json({
                 success: true,
                 settings: getRuntimeSettings(),
             });
         });
 
-        app.get('/admin/runtime-settings', authMiddleware('admin-runtime-settings'), requireModerator(), (_req, res) => {
-            return res.status(200).json({
-                success: true,
-                settings: getRuntimeSettings(),
-            });
-        });
 
         app.post('/admin/runtime-settings', authMiddleware('admin-runtime-settings-update'), requireModerator(), async (req, res, next) => {
             try {
@@ -825,7 +819,7 @@ export class GameServer {
 
         const maintenance = getMaintenanceLockInfo();
         const message = maintenance.maintenanceAt && maintenance.lockStartsAt
-            ? `Server maintenance is scheduled for ${maintenance.maintenanceAt}. New games are disabled starting ${maintenance.lockStartsAt} (30 minutes before).`
+            ? `Server maintenance is scheduled for ${maintenance.maintenanceAt.toLocaleString()}. New games are disabled starting ${maintenance.lockStartsAt.toLocaleString()} (30 minutes before).`
             : 'Server maintenance is scheduled: new games are temporarily disabled';
 
         return {

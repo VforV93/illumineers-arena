@@ -22,7 +22,7 @@ import { LocalFolderCardDataGetter } from '../utils/cardData/LocalFolderCardData
 import { DeckValidator } from '../utils/deck/DeckValidator';
 import { LorcanaGameFormat } from '../LorcanaGameFormat';
 import type { IDecklistInternal, IInternalCardEntry } from '../utils/deck/DeckInterfaces';
-import { authMiddleware, requireCardBackHandler, requireCardVariantHandler } from '../middleware/AuthMiddleWare';
+import { authMiddleware, requireCardBackHandler, requireCardVariantHandler, requireModerator } from '../middleware/AuthMiddleWare';
 import { UserFactory } from '../utils/user/UserFactory';
 import type { QueuedPlayer } from './QueueHandler';
 import { QueueHandler } from './QueueHandler';
@@ -31,6 +31,7 @@ import { DeckService } from '../utils/deck/DeckService';
 import { VariantService } from '../utils/variantCardPreferences/VariantService';
 import { Rarity } from '../game/core/Constants';
 import { DiscordDispatcher } from '../game/core/DiscordDispatcher';
+import { areNewGamesBlocked, getMaintenanceLockInfo, getRuntimeSettings, loadRuntimeSettingsFromDisk, updateRuntimeSettings } from '../runtimeSettings';
 
 /**
  * Represents additional Socket types we can leverage these later.
@@ -52,6 +53,16 @@ interface ILobbyMapping {
     role: UserRole;
 }
 
+type NewGameStartBlockReasonCode = 'MAINTENANCE_LOCKED' | 'TOO_MANY_ONGOING_GAMES';
+
+interface NewGameStartBlockReason {
+    status: 403 | 503;
+    title: string;
+    message: string;
+    code: NewGameStartBlockReasonCode;
+    maintenance?: ReturnType<typeof getMaintenanceLockInfo>;
+}
+
 export class GameServer {
     public static async createAsync(): Promise<GameServer> {
         let cardDataGetter: CardDataGetter;
@@ -71,6 +82,8 @@ export class GameServer {
             // cardDataGetter = await GameServer.buildRemoteCardDataGetter();
         }
         console.log('SETUP: Card data downloaded.');
+
+        await loadRuntimeSettingsFromDisk();
 
         return new GameServer(
             cardDataGetter,
@@ -212,6 +225,33 @@ export class GameServer {
 
     private setupAppRoutes(app: express.Application) {
         // Mock data matching StoredDeck shape expected by the client
+
+        // --- Runtime settings (live, in-memory) ---
+        app.get('/runtime-settings', (_req, res) => {
+            return res.status(200).json({
+                success: true,
+                settings: getRuntimeSettings(),
+            });
+        });
+
+        app.get('/admin/runtime-settings', authMiddleware('admin-runtime-settings'), requireModerator(), (_req, res) => {
+            return res.status(200).json({
+                success: true,
+                settings: getRuntimeSettings(),
+            });
+        });
+
+        app.post('/admin/runtime-settings', authMiddleware('admin-runtime-settings-update'), requireModerator(), async (req, res, next) => {
+            try {
+                const updated = await updateRuntimeSettings(req.body ?? {});
+                return res.status(200).json({
+                    success: true,
+                    settings: updated,
+                });
+            } catch (err) {
+                next(err);
+            }
+        });
 
 
         app.get('/get-unimplemented', authMiddleware('get-unimplemented'), (req, res, next) => {
@@ -623,12 +663,11 @@ export class GameServer {
                 const { deck, format, isPrivate, lobbyName } = req.body;
                 const user = req.user;
 
-                const ongoingGames = this.getOngoingGamesData();
-                if (ongoingGames.numberOfOngoingGames > 30) {
-                    return res.status(403).json({
-                        success: false,
-                        message: 'Too many ongoing games'
-                    });
+                if (this.rejectIfNewGamesBlocked(res)) {
+                    return;
+                }
+                if (this.rejectIfOngoingGamesLimitReached(res, 'Creation not allowed')) {
+                    return;
                 }
 
                 // Check if the user is already in a lobby
@@ -637,7 +676,9 @@ export class GameServer {
                     logger.error(`GameServer (create-lobby): Error in create-lobby User ${user.getId()} attempted to create a different lobby while already being in a lobby`);
                     return res.status(403).json({
                         success: false,
-                        message: 'User is already in a lobby'
+                        title: 'Creation not allowed',
+                        message: 'You left the previous game/lobby abruptly or are still in one. You can reconnect or wait 20s before starting a new game/lobby. Please use the game/lobby exit buttons in the UI and avoid using the back button or closing the browser to leave games.',
+                        code: 'USER_ALREADY_IN_LOBBY'
                     });
                 }
                 await this.processDeckValidation(deck, format, res, () => {
@@ -655,11 +696,17 @@ export class GameServer {
                 const { lobbyId } = req.body;
                 const user = req.user;
 
+                if (this.rejectIfNewGamesBlocked(res)) {
+                    return;
+                }
+
                 if (!this.canUserJoinNewLobby(user.getId())) {
                     logger.error(`GameServer (join-lobby): Error in join-lobby User ${user.getId()} attempted to join a different lobby while already being in a lobby`);
                     return res.status(403).json({
                         success: false,
-                        message: 'User is already in a lobby'
+                        title: 'Join not allowed',
+                        message: 'You left the previous game/lobby abruptly or are still in one. You can reconnect or wait 20s before joining/starting a new game/lobby. Please use the game/lobby exit buttons in the UI and avoid using the back button or closing the browser to leave games.',
+                        code: 'USER_ALREADY_IN_LOBBY'
                     });
                 }
                 const lobby = this.lobbies.get(lobbyId);
@@ -704,6 +751,9 @@ export class GameServer {
         app.post('/start-test-game', async (req, res, next) => {
             const { filename } = req.body;
             try {
+                if (this.rejectIfNewGamesBlocked(res)) {
+                    return;
+                }
                 await this.startTestGame(filename);
                 return res.status(200).json({ success: true });
             } catch (err) {
@@ -717,19 +767,20 @@ export class GameServer {
                 const { format, deck } = req.body;
                 const user = req.user;
 
-                const ongoingGames = this.getOngoingGamesData();
-                if (ongoingGames.numberOfOngoingGames > 30) {
-                    return res.status(403).json({
-                        success: false,
-                        message: 'Too many ongoing games'
-                    });
+                if (this.rejectIfNewGamesBlocked(res)) {
+                    return;
+                }
+                if (this.rejectIfOngoingGamesLimitReached(res, 'Matchmaking not allowed')) {
+                    return;
                 }
                 // check if user is already in a lobby
                 if (!this.canUserJoinNewLobby(user.getId())) {
                     logger.error(`GameServer (enter-queue): Error in enter-queue User ${user.getId()} attempted to join queue while being in a lobby`);
                     return res.status(403).json({
                         success: false,
-                        message: 'User is already in a lobby'
+                        title: 'Matchmaking not allowed',
+                        message: 'You left the previous game/lobby abruptly or are still in one. You can reconnect or wait 20s before starting a new game/lobby. Please use the game/lobby exit buttons in the UI and avoid using the back button or closing the browser to leave games.',
+                        code: 'USER_ALREADY_IN_LOBBY'
                     });
                 }
 
@@ -751,6 +802,82 @@ export class GameServer {
                 next(err);
             }
         });
+    }
+
+    private rejectIfNewGamesBlocked(res: express.Response): boolean {
+        const reason = this.getMaintenanceBlockReason();
+        if (!reason) {
+            return false;
+        }
+
+        this.respondWithNewGameStartBlockReason(res, reason);
+        return true;
+    }
+
+    public getNewGameStartBlockReason(forbiddenTitle: string): NewGameStartBlockReason | null {
+        return this.getMaintenanceBlockReason() ?? this.getOngoingGamesLimitBlockReason(forbiddenTitle);
+    }
+
+    private getMaintenanceBlockReason(): NewGameStartBlockReason | null {
+        if (!areNewGamesBlocked()) {
+            return null;
+        }
+
+        const maintenance = getMaintenanceLockInfo();
+        const message = maintenance.maintenanceAt && maintenance.lockStartsAt
+            ? `Server maintenance is scheduled for ${maintenance.maintenanceAt}. New games are disabled starting ${maintenance.lockStartsAt} (30 minutes before).`
+            : 'Server maintenance is scheduled: new games are temporarily disabled';
+
+        return {
+            status: 503,
+            title: 'Maintenance scheduled',
+            message,
+            maintenance,
+            code: 'MAINTENANCE_LOCKED',
+        };
+    }
+
+    private getOngoingGamesLimitBlockReason(forbiddenTitle: string): NewGameStartBlockReason | null {
+        const maxOngoingGames = getRuntimeSettings().maxOngoingGames;
+        if (maxOngoingGames === -1) {
+            return null;
+        }
+
+        const ongoingGames = this.getOngoingGamesData();
+        if (ongoingGames.numberOfOngoingGames < maxOngoingGames) {
+            return null;
+        }
+
+        return {
+            status: 403,
+            title: forbiddenTitle,
+            message: `Max ongoing games reached.
+
+We’re thrilled to see you ready to jump in, but we’re at capacity right now.
+Please try again in a bit and, thanks a lot for your patience.`,
+            code: 'TOO_MANY_ONGOING_GAMES',
+        };
+    }
+
+    private respondWithNewGameStartBlockReason(
+        res: express.Response,
+        reason: NewGameStartBlockReason
+    ): void {
+        const { status, ...payload } = reason;
+        res.status(status).json({
+            success: false,
+            ...payload,
+        });
+    }
+
+    private rejectIfOngoingGamesLimitReached(res: express.Response, title: string): boolean {
+        const reason = this.getOngoingGamesLimitBlockReason(title);
+        if (!reason) {
+            return false;
+        }
+
+        this.respondWithNewGameStartBlockReason(res, reason);
+        return true;
     }
 
     private canUserJoinNewLobby(userId: string) {

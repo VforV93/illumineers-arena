@@ -13,7 +13,7 @@ const ROLE_PRIORITY: Record<keyof typeof Role, number> = {
     [Role.Legendary]: 3,
     [Role.Common]: 4,
 };
-const _allowedRoles: Role[] = [Role.Iconic, Role.Enchanted, Role.Legendary, Role.Common];
+const _allowedRoles: Role[] = [Role.SuperMod, Role.Iconic, Role.Enchanted, Role.Legendary, Role.Common];
 const _defaultRole: Role = Role.Common;
 
 /**

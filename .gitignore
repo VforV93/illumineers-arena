@@ -15,5 +15,5 @@ test/gameSetups/*.json
 zscaler.pem
 production.secrets
 .cursor/
-
+runtime-settings.json
 venv/*

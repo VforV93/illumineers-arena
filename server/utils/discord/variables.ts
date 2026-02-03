@@ -6,7 +6,7 @@ export interface DiscordRoleName {
 
 export const ROLES_NAMES: DiscordRoleName[] = [
     // { id: '1441407472601399328', name: '@everyone' },
-    { id: '1441444844747620352', name: 'Super Mod' },
+    { id: '1441444844747620352', name: 'SuperMod' },
     // { id: '1441459504829956238', name: 'Ko-fi Bot' },
     { id: '1441460038937088121', name: 'Iconic' },
     { id: '1441462195840880742', name: 'Enchanted' },

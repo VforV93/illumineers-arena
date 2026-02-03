@@ -218,8 +218,8 @@ describe('DeckValidator tests', function() {
             const { internalClasses } = contextRef;
 
             expect(() => {
-                internalClasses.deckValidator.getMinimumDeckSize(internalClasses.LorcanaGameFormat.NextSetPreview);  // Not supported at the moment
-            }).toThrowError('Unexpected format: nextSetPreview');
+                internalClasses.deckValidator.getMinimumDeckSize('UnknownFormat' as LorcanaGameFormat);  // Not supported at the moment
+            }).toThrowError('Unexpected format: UnknownFormat');
         });
 
         // Testing `getUnimplementedCardsInDeck`

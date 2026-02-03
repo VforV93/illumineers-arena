@@ -604,6 +604,17 @@ export class Lobby {
 
     private async onStartGameAsync() {
         try {
+            const blockReason = this.server.getNewGameStartBlockReason('Start not allowed');
+            if (blockReason) {
+                // Inform users in lobby chat and abort game start.
+                this.gameChat.addAlert(AlertType.Notification, blockReason.message);
+
+                // For quick matchmaking, treat this as a matchmaking failure so clients can react.
+                if (this.gameType === MatchType.Quick) {
+                    this.matchmakingFailed(new Error(blockReason.message));
+                }
+                return;
+            }
             this.rematchRequest = null;
             const game = new Game(this.buildGameSettings(), { router: this });
             this.game = game;

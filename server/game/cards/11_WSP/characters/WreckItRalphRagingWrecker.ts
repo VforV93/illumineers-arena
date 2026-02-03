@@ -31,7 +31,7 @@ export default class WreckItRalphRagingWrecker extends CharacterCard {
         registrar.addWhenDefeatedAbility({
             title: '[WHO\'S COMIN\' WITH ME?] When this character is banished, banish all characters with equal to or less <STRENGTH> than the <STRENGTH> he had in play.',
             immediateEffect: AbilityHelper.immediateEffects.defeat((context) => {
-                const ralphStrength = context.event.lastKnownInformation?.strength ?? 0;
+                const ralphStrength = context.event.lastKnownInformation.strength ?? 0;
                 const allCharacters = [
                     ...context.player.getPlayCharacters(),
                     ...context.player.opponent.getPlayCharacters()

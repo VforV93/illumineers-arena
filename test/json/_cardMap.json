@@ -22848,6 +22848,18 @@
     "type": "song"
   },
   {
+    "id": "30_WSP",
+    "internal_name": "mother will protect you",
+    "name": "Mother Will Protect You",
+    "subtitle": "",
+    "set": "WSP",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2,
+    "type": "song"
+  },
+  {
     "id": "31_WSP",
     "internal_name": "wisdom of the willow",
     "name": "Wisdom of the Willow",
@@ -23700,6 +23712,30 @@
     "type": "item"
   },
   {
+    "id": "102_WSP",
+    "internal_name": "game preserve_protected land",
+    "name": "Game Preserve",
+    "subtitle": "Protected Land",
+    "set": "WSP",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3,
+    "type": "location"
+  },
+  {
+    "id": "103_WSP",
+    "internal_name": "wreck-it ralph_raging wrecker",
+    "name": "Wreck-it Ralph",
+    "subtitle": "Raging Wrecker",
+    "set": "WSP",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 7,
+    "type": "character"
+  },
+  {
     "id": "104_WSP",
     "internal_name": "scrooge mcduck_ghostly ebenezer",
     "name": "Scrooge McDuck",
@@ -24160,6 +24196,18 @@
     "internal_name": "sina_vigilant parent",
     "name": "Sina",
     "subtitle": "Vigilant Parent",
+    "set": "WSP",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 1,
+    "type": "character"
+  },
+  {
+    "id": "143_WSP",
+    "internal_name": "honker muddlefoot_timid genius",
+    "name": "Honker Muddlefoot",
+    "subtitle": "Timid Genius",
     "set": "WSP",
     "ink_colors": [
       "sapphire"

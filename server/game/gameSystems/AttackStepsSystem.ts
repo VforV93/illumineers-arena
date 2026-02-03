@@ -184,6 +184,10 @@ export class AttackStepsSystem<TContext extends AbilityContext = AbilityContext>
             return false;
         }
 
+        if (targetEvasive && !attackerEvasiveOrAlert) {
+            return false;
+        }
+
         // normal targeting, exerted or can attack ready characters or target is a location
         if (!(targetExertedCharacter || (targetIsCharacter && canAttackReadyCharacters)) && !targetCard.isLocation()) {
             return false;

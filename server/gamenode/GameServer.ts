@@ -622,6 +622,15 @@ export class GameServer {
             try {
                 const { deck, format, isPrivate, lobbyName } = req.body;
                 const user = req.user;
+
+                const ongoingGames = this.getOngoingGamesData();
+                if (ongoingGames.numberOfOngoingGames > 30) {
+                    return res.status(403).json({
+                        success: false,
+                        message: 'Too many ongoing games'
+                    });
+                }
+
                 // Check if the user is already in a lobby
                 if (!this.canUserJoinNewLobby(user.getId())) {
                     // TODO shouldn't return 403
@@ -707,6 +716,14 @@ export class GameServer {
             try {
                 const { format, deck } = req.body;
                 const user = req.user;
+
+                const ongoingGames = this.getOngoingGamesData();
+                if (ongoingGames.numberOfOngoingGames > 30) {
+                    return res.status(403).json({
+                        success: false,
+                        message: 'Too many ongoing games'
+                    });
+                }
                 // check if user is already in a lobby
                 if (!this.canUserJoinNewLobby(user.getId())) {
                     logger.error(`GameServer (enter-queue): Error in enter-queue User ${user.getId()} attempted to join queue while being in a lobby`);

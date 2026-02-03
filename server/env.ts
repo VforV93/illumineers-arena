@@ -9,6 +9,8 @@ const parsedEnv = z
         GAME_NODE_HOST: z.string(),
         GAME_NODE_NAME: z.string(),
         GAME_NODE_SOCKET_IO_PORT: z.coerce.number().int(),
+        MAX_ONGOING_GAMES: z.coerce.number().int()
+            .optional(),
         AWS_REGION: z.string().optional(),
         AWS_ACCESS_KEY_ID: z.string().optional(),
         AWS_SECRET_ACCESS_KEY: z.string().optional(),
@@ -45,7 +47,7 @@ const parsedEnv = z
 */
 
 if (!parsedEnv.success) {
-    throw Error(`Failed to initialize environment variables: ${(parsedEnv as any).error.message}`);
+    throw Error(`Failed to initialize environment variables: ${parsedEnv.error.message}`);
 }
 
 const defaultOrigins = ['http://localhost:3000', 'https://illumineers-arena.ink', 'https://www.illumineers-arena.ink', 'https://api.illumineers-arena.ink', 'https://octopus-app-3m89b.ondigitalocean.app'];
@@ -70,6 +72,8 @@ export const gameNodeName = parsedEnv.data.GAME_NODE_NAME;
 // export const gameNodeOrigin = parsedEnv.data.GAME_NODE_ORIGIN;
 // export const gameNodeProxyPort = parsedEnv.data.GAME_NODE_PROXY_PORT;
 export const gameNodeSocketIoPort = parsedEnv.data.GAME_NODE_SOCKET_IO_PORT;
+// `-1` means "unlimited" (no max).
+export const defaultMaxOngoingGames = parsedEnv.data.MAX_ONGOING_GAMES ?? -1;
 // export const hmacSecret = parsedEnv.data.HMAC_SECRET;
 // export const https = parsedEnv.data.HTTPS;
 // export const lobbyPort = parsedEnv.data.LOBBY_PORT;

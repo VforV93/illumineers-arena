@@ -819,8 +819,8 @@ export class GameServer {
 
         const maintenance = getMaintenanceLockInfo();
         const message = maintenance.maintenanceAt && maintenance.lockStartsAt
-            ? `Server maintenance is scheduled for ${maintenance.maintenanceAt.toLocaleString()}. New games are disabled starting ${maintenance.lockStartsAt.toLocaleString()} (30 minutes before).`
-            : 'Server maintenance is scheduled: new games are temporarily disabled';
+            ? 'Server in maintenance soon: new games are temporarily disabled.'
+            : 'Server maintenance in progress: new games are temporarily disabled';
 
         return {
             status: 503,

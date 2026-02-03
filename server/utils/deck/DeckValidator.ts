@@ -164,6 +164,8 @@ export class DeckValidator {
                 return 60;
             case LorcanaGameFormat.Infinity:
                 return 60;
+            case LorcanaGameFormat.NextSetPreview:
+                return 60;
             default:
                 throw new Error(`Unexpected format: ${format}`);
         }

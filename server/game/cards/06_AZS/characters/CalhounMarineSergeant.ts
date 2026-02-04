@@ -19,7 +19,7 @@ export default class CalhounMarineSergeant extends CharacterCard {
             title: '[LEVEL UP] During your turn, whenever this character banishes another character in a challenge, gain 2 lore.',
             when: {
                 onCardBanished: (event, context) =>
-                    event.isDefeatedByAttacker && DefeatCardSystem.defeatSourceCard(event) === context.source && event.defeatSource.attack.targets[0]?.isCharacter()
+                    context.source.owner === context.game.actionPhaseActivePlayer && event.isDefeatedByAttacker && DefeatCardSystem.defeatSourceCard(event) === context.source && event.defeatSource.attack.targets[0]?.isCharacter()
             },
             immediateEffect: AbilityHelper.immediateEffects.gainLore({ loreAmount: 2, type: GainLoreType.Other })
         });

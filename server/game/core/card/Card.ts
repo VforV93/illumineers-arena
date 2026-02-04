@@ -1102,6 +1102,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return { ...super.getShortSummary(),
             controllerId: this.controller.id,
             setId: this.setId,
+            ...(this._variant ? { variant: this._variant } : {}),
             type: ChatObjectType.Card,
             printedType: this.printedType };
     }

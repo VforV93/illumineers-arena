@@ -147,7 +147,7 @@ export class Player extends GameObject<IPlayerState> {
 
         if (useTimer) {
             this.actionTimer = new StandardActionTimer(
-                60 * 5,
+                60 * 2.5,
                 this,
                 this.game,
                 () => this.game.onActionTimerExpired(this),

@@ -5,6 +5,8 @@ import { PlayerTargetSystem } from '../core/gameSystem/PlayerTargetSystem';
 import type { Player } from '../core/Player';
 // import { DamageSystem } from './DamageSystem';
 import * as ChatHelpers from '../core/chat/ChatHelpers';
+import * as Helpers from '../core/utils/Helpers';
+import type { FormatMessage } from '../core/chat/GameChat';
 
 export interface IDrawProperties extends IPlayerTargetSystemProperties {
     amount?: number;
@@ -24,7 +26,21 @@ export class DrawSystem<TContext extends AbilityContext = AbilityContext> extend
 
     public override getEffectMessage(context: TContext): [string, any[]] {
         const properties = this.generatePropertiesFromContext(context);
-        return ['draw {0}', [ChatHelpers.pluralize(properties.amount, 'a card', 'cards')]];
+        const players = Helpers.asArray(properties.target);
+        const cardPhrase = ChatHelpers.pluralize(properties.amount, 'a card', 'cards');
+
+        const effectMessage = (player: Player): FormatMessage => {
+            if (player === context.player) {
+                return { format: 'draw {0}', args: [cardPhrase] };
+            }
+            return { format: 'make {0} draw {1}', args: [player, cardPhrase] };
+        };
+
+        if (players.length === 1) {
+            const msg = effectMessage(players[0]);
+            return [msg.format, msg.args];
+        }
+        return [ChatHelpers.formatWithLength(players.length, 'to '), players.map((player) => effectMessage(player))];
     }
 
     public override canAffectInternal(player: Player, context: TContext, additionalProperties: Partial<IDrawProperties> = {}): boolean {

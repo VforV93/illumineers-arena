@@ -34,10 +34,10 @@ export default class DonaldDuckFredHoneywell extends CharacterCard {
                     context.game.actionPhaseActivePlayer === context.player.opponent &&
                     event.card !== context.source &&
                     event.card.isCharacter() &&
-                    event.lastKnownInformation?.controller === context.player
+                    event.lastKnownInformation.controller === context.player
             },
             immediateEffect: AbilityHelper.immediateEffects.draw((context) => ({
-                amount: context.event.lastKnownInformation?.numberOfCardsUnder ?? 0
+                amount: context.event.lastKnownInformation.numberOfCardsUnder ?? 0
             }))
         });
     }

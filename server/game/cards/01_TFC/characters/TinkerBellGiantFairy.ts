@@ -26,7 +26,7 @@ export default class TinkerBellGiantFairy extends CharacterCard {
             title: '[PUNY PIRATE!] During your turn, whenever this character banishes another character in a challenge, you may deal 2 damage to chosen opposing character.',
             when: {
                 onCardBanished: (event, context) =>
-                    event.isDefeatedByAttacker && DefeatCardSystem.defeatSourceCard(event) === context.source && event.defeatSource.attack.targets[0]?.isCharacter()
+                    context.source.owner === context.game.actionPhaseActivePlayer && event.isDefeatedByAttacker && DefeatCardSystem.defeatSourceCard(event) === context.source && event.defeatSource.attack.targets[0]?.isCharacter()
             },
             immediateEffect: AbilityHelper.immediateEffects.selectCard({
                 controller: RelativePlayer.Opponent,

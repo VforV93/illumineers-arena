@@ -104,6 +104,19 @@
     ]
   },
   {
+    "id": "139_TFC",
+    "variants": [
+      {
+        "id": "139_TFC",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "213_TFC",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
     "id": "147_TFC",
     "variants": [
       {
@@ -648,6 +661,19 @@
     ]
   },
   {
+    "id": "171_JAF",
+    "variants": [
+      {
+        "id": "171_JAF",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "221_JAF",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
     "id": "26_FAB",
     "variants": [
       {
@@ -682,6 +708,32 @@
       },
       {
         "id": "229_FAB",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "175_FAB",
+    "variants": [
+      {
+        "id": "175_FAB",
+        "rarity": "legendary"
+      },
+      {
+        "id": "239_FAB",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "178_FAB",
+    "variants": [
+      {
+        "id": "178_FAB",
+        "rarity": "rare"
+      },
+      {
+        "id": "240_FAB",
         "rarity": "enchanted"
       }
     ]

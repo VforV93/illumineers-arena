@@ -25,7 +25,52 @@ export class OptionalSystem<TContext extends AbilityContext = AbilityContext> ex
         const properties = this.generatePropertiesFromContext(context, additionalProperties);
 
         const [format, args] = properties.innerSystem.getEffectMessage(context);
+
+        if (properties.playerChoosingOptional === RelativePlayer.Opponent) {
+            // When the opponent chooses, use "let {0} choose whether to ..." so the message reads correctly
+            // e.g. "Order66 uses Kuzco to let ThisIsTheWay choose whether to draw a card"
+            if (format === 'make {0} draw {1}' && args[0] === context.player.opponent) {
+                return ['let {0} choose whether to draw {1}', [context.player.opponent, args[1]]];
+            }
+            return [`let {0} choose whether to ${format}`, [context.player.opponent, ...args]];
+        }
+
         return [`choose if they want to ${format}`, args];
+    }
+
+    private buildOptionalMessage(
+        context: TContext,
+        playerChoosingOptional: RelativePlayer,
+        effectMessage: string,
+        effectArgs: any[],
+        choseToTrigger: boolean
+    ): MsgArg[] {
+        if (playerChoosingOptional === RelativePlayer.Opponent) {
+            // When the opponent chooses, simplify "make {0} draw {1}" to "draw {1}" when {0} is the opponent
+            let [simplifiedFormat, simplifiedArgs] = [effectMessage, effectArgs];
+            if (effectMessage === 'make {0} draw {1}' && effectArgs[0] === context.player.opponent) {
+                simplifiedFormat = 'draw {0}';
+                simplifiedArgs = [effectArgs[1]];
+            }
+            const choiceVerb = choseToTrigger ? 'chooses to' : 'chooses not to';
+            return [
+                context.player,
+                ' uses ',
+                context.source,
+                '. ',
+                context.player.opponent,
+                ` ${choiceVerb} `,
+                { format: simplifiedFormat, args: simplifiedArgs }
+            ];
+        }
+        const choiceVerb = choseToTrigger ? 'choose to' : 'choose not to';
+        return [
+            context.player,
+            ' uses ',
+            context.source,
+            ' to ',
+            { format: `${choiceVerb} ${effectMessage}`, args: effectArgs }
+        ];
     }
 
     public override canAffectInternal(target: Player | Card, context: TContext, additionalProperties: Partial<IOptionalSystemProperties<TContext>> = {}, mustChangeGameState = GameStateChangeRequired.None): boolean {
@@ -53,7 +98,7 @@ export class OptionalSystem<TContext extends AbilityContext = AbilityContext> ex
                 () => {
                     context.game.queueSimpleStep(() => {
                         const [effectMessage, effectArgs] = properties.innerSystem.getEffectMessage(context);
-                        const messageArgs: MsgArg[] = [context.player, ' uses ', context.source, ' to ', { format: effectMessage, args: effectArgs }];
+                        const messageArgs = this.buildOptionalMessage(context, properties.playerChoosingOptional, effectMessage, effectArgs, true);
                         context.game.addMessage(`{${[...Array(messageArgs.length).keys()].join('}{')}}`, ...messageArgs);
 
                         // Create a new events array for the inner system
@@ -68,7 +113,11 @@ export class OptionalSystem<TContext extends AbilityContext = AbilityContext> ex
                         }, `open event window for optional ${this.name}`);
                     }, `queue generate event game steps for ${this.name}`);
                 },
-                () => undefined,
+                () => {
+                    const [effectMessage, effectArgs] = properties.innerSystem.getEffectMessage(context);
+                    const messageArgs = this.buildOptionalMessage(context, properties.playerChoosingOptional, effectMessage, effectArgs, false);
+                    context.game.addMessage(`{${[...Array(messageArgs.length).keys()].join('}{')}}`, ...messageArgs);
+                },
             ],
         });
     }

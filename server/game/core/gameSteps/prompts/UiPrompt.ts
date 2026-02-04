@@ -90,7 +90,7 @@ export abstract class UiPrompt extends BaseStep {
                     // Check if this is an opponent response (player is not the action phase active player)
                     // If so, give them only 30 seconds instead of the full turn timer
                     const isOpponentResponse = this.game.actionPhaseActivePlayer != null && player !== this.game.actionPhaseActivePlayer;
-                    const timeLimit = isOpponentResponse ? 30 : undefined;
+                    const timeLimit = isOpponentResponse ? 45 : undefined;
 
                     player.actionTimer.resume(timeLimit);
                 }

@@ -12,6 +12,7 @@ import { OngoingEffectBuilder } from '../core/ongoingEffect/OngoingEffectBuilder
 import type { IAbilityPropsWithType, IDamageModificationEffectAbilityPropsWithType, ITriggeredAbilityProps, KeywordNameOrProperties } from '../Interfaces';
 import { cardCannot } from './CardCannot';
 import { modifyCost } from './ModifyCost';
+import { playerCan } from './playerCan';
 import { playerCannot } from './playerCannot';
 
 
@@ -51,6 +52,7 @@ export = {
 
 
     cardCannot,
+    playerCan,
     playerCannot,
 
     delayedEffect: (properties: ITriggeredAbilityProps) => OngoingEffectBuilder.card.static(EffectName.DelayedEffect, properties),

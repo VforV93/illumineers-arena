@@ -76,6 +76,14 @@ export abstract class GameObject<T extends IGameObjectState = IGameObjectState> 
         );
     }
 
+    /**
+     * Returns true if this game object has the given ability permission.
+     * Permissions grant the ability to do something normally not allowed (e.g. ink from discard).
+     */
+    public hasPermission(permission: string): boolean {
+        return this.getOngoingEffectValues<string>(EffectName.AbilityPermissions).includes(permission);
+    }
+
     public getShortSummary() {
         return {
             id: this.id,

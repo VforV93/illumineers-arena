@@ -85,6 +85,7 @@ export enum GainLoreType {
 }
 
 export enum EffectName {
+    AbilityPermissions = 'abilityPermissions',
     AbilityRestrictions = 'abilityRestrictions',
     AdditionalAction = 'additionalActions',
     AdditionalActionAfterWindowCompleted = 'additionalActionsAfterWindowCompleted',
@@ -516,6 +517,10 @@ export enum AbilityRestriction {
     BeBanished = 'beBanished',
     ReturnToHand = 'returnToHand',
     MoveToLocation = 'MoveToLocation',
+}
+
+export enum AbilityPermission {
+    CanInkFromDiscard = 'canInkFromDiscard',
 }
 
 export enum DamageModificationType {

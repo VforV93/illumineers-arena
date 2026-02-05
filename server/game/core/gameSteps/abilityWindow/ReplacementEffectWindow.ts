@@ -1,7 +1,9 @@
+
+
 import type { PlayerOrCardAbility } from '../../ability/PlayerOrCardAbility';
 import { ReplacementEffectContext } from '../../ability/ReplacementEffectContext';
 import type { TriggeredAbilityContext } from '../../ability/TriggeredAbilityContext';
-import { AbilityType } from '../../Constants';
+import { AbilityType, ZoneName } from '../../Constants';
 import type { EventWindow } from '../../event/EventWindow';
 import type { GameEvent } from '../../event/GameEvent';
 import type Game from '../../Game';
@@ -134,6 +136,32 @@ export class ReplacementEffectWindow extends TriggerWindowBase {
                 this.postResolutionUpdate(resolver);
             }
         }, `Check resolution of replacement effect ${resolver.context.ability}`);
+    }
+
+    protected override postResolutionUpdate(resolver) {
+        super.postResolutionUpdate(resolver);
+
+        // When a replacement effect cancels/replaces an event, any other replacement effects that would have
+        // applied to the same event should also consume their limits (e.g. "next time" damage prevention).
+        if (resolver.context.event?.isCancelledOrReplaced) {
+            this.consumeReplacementEffectsForReplacedEvent(resolver.context.event);
+        }
+    }
+
+    private consumeReplacementEffectsForReplacedEvent(replacedEvent: GameEvent) {
+        for (const [player, triggeredAbilities] of this.unresolved) {
+            const remaining = [];
+            for (const context of triggeredAbilities) {
+                if (context.event === replacedEvent) {
+                    if (context.ability?.limit && context.source?.zoneName !== ZoneName.Hand) {
+                        context.ability.limit.increment(context.player);
+                    }
+                } else {
+                    remaining.push(context);
+                }
+            }
+            this.unresolved.set(player, remaining);
+        }
     }
 
     public override toString() {

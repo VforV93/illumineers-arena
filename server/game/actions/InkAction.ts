@@ -1,7 +1,7 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import { PlayerAction } from '../core/ability/PlayerAction';
 import type { Card } from '../core/card/Card';
-import { AbilityRestriction, EventName, RelativePlayer, ZoneName } from '../core/Constants';
+import { AbilityPermission, AbilityRestriction, EventName, RelativePlayer, ZoneName } from '../core/Constants';
 import { TriggerHandlingMode } from '../core/event/EventWindow';
 import { GameEvent } from '../core/event/GameEvent';
 import type Game from '../core/Game';
@@ -67,10 +67,11 @@ export class InkAction extends PlayerAction {
         if (context.player !== context.source.controller) {
             return 'player';
         }
-        if (
-            !ignoredRequirements.includes('zone') &&
-            !(context.source.zoneName === ZoneName.Hand)
-        ) {
+        const isInHand = context.source.zoneName === ZoneName.Hand;
+        const canInkFromDiscard = context.player.hasPermission(AbilityPermission.CanInkFromDiscard);
+        const isInDiscard = context.source.zoneName === ZoneName.Discard;
+        const zoneAllowed = isInHand || (canInkFromDiscard && isInDiscard);
+        if (!ignoredRequirements.includes('zone') && !zoneAllowed) {
             return 'zone';
         }
         if (

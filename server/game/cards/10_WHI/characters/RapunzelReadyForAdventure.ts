@@ -22,7 +22,6 @@ export default class RapunzelReadyForAdventure extends CharacterCard {
             immediateEffect: AbilityHelper.immediateEffects.cardLastingEffectUntilStartOfNextTurn((context) => ({
                 target: context.event.supportedCharacter,
                 targetPlayer: context.source.owner,
-                abilityIdentifier: 'rapunzel_act_of_kindness',
                 effect: AbilityHelper.ongoingEffects.gainDamageModificationAbility({
                     title: '[ACT OF KINDNESS] The next time this character would be dealt damage, they take no damage instead.',
                     type: AbilityType.DamageModification,

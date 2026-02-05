@@ -94,7 +94,16 @@ export class QuestAction extends PlayerAction {
             context.game.queueSimpleStep(() => {
                 const supportEvents = [];
                 supportEffectSystem.queueGenerateEventGameSteps(supportEvents, context);
-                context.game.queueSimpleStep(() => context.game.openEventWindow(supportEvents), 'open event window for quest support effect');
+                context.game.queueSimpleStep(() => {
+                    if (context.targets?.target) {
+                        supportEvents.unshift(new GameEvent(EventName.OnSupportChosen, context, {
+                            supportedCharacter: context.targets.target,
+                            supportingCharacter: context.source,
+                            player: context.player
+                        }));
+                    }
+                    context.game.openEventWindow(supportEvents);
+                }, 'open event window for quest support effect');
             }, 'set up quest support effect selection');
         }
     }

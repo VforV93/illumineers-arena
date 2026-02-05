@@ -429,6 +429,7 @@ export enum EventName {
     OnUseWhenBanished = 'onUseWhenBanished',
 
     OnQuest = 'onQuest',
+    OnSupportChosen = 'onSupportChosen',
     OnInk = 'onInk',
     OnPutCardUnder = 'onPutCardUnder',
     OnGainLore = 'onGainLore',

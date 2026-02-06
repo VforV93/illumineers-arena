@@ -618,6 +618,23 @@
     ]
   },
   {
+    "id": "4_ARI",
+    "variants": [
+      {
+        "id": "4_ARI",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "207_ARI",
+        "rarity": "enchanted"
+      },
+      {
+        "id": "223_ARI",
+        "rarity": "special_sands"
+      }
+    ]
+  },
+  {
     "id": "82_ARI",
     "variants": [
       {
@@ -894,6 +911,19 @@
       },
       {
         "id": "212_WHI",
+        "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "86_WHI",
+    "variants": [
+      {
+        "id": "86_WHI",
+        "rarity": "rare"
+      },
+      {
+        "id": "213_WHI",
         "rarity": "epic"
       }
     ]

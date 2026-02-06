@@ -260,6 +260,7 @@ export enum Rarity {
     Special = 'special',
     SpecialCruise = 'special_cruise',
     SpecialDark = 'special_dark',
+    SpecialSands = 'special_sands',
     SpecialStars = 'special_stars',
     SpecialGlitter = 'special_glitter',
     SpecialLocation = 'special_location',

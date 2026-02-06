@@ -1,6 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { AbilityType, DamageModificationType, EventName } from '../../../core/Constants';
+import { AbilityType, DamageModificationType, DamagePreventionScope, EventName } from '../../../core/Constants';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
@@ -26,6 +26,7 @@ export default class RapunzelReadyForAdventure extends CharacterCard {
                     title: '[ACT OF KINDNESS] The next time this character would be dealt damage, they take no damage instead.',
                     type: AbilityType.DamageModification,
                     modificationType: DamageModificationType.PreventAll,
+                    damagePreventionScope: DamagePreventionScope.Dealt,
                     limit: AbilityHelper.limit.perRound(1),
                 }),
             })),

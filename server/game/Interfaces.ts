@@ -1,6 +1,6 @@
 import type { AbilityContext } from './core/ability/AbilityContext';
 import type { Card, ICardVariant } from './core/card/Card';
-import type { AbilityType, CardType, DamageModificationType, InkColor, PhaseName, PlayType, RelativePlayer, RelativePlayerFilter, StandardTriggeredAbilityType } from './core/Constants';
+import type { AbilityType, CardType, DamageModificationType, DamagePreventionScope, InkColor, PhaseName, PlayType, RelativePlayer, RelativePlayerFilter, StandardTriggeredAbilityType } from './core/Constants';
 import { type CardTypeFilter, type EventName } from './core/Constants';
 import type { Duration, KeywordName, ZoneFilter } from './core/Constants';
 import type Game from './core/Game';
@@ -41,6 +41,14 @@ export type IDamageModificationAbilityProps<TSource extends Card = Card> = Omit<
     modificationType: DamageModificationType;
     onlyFromPlayer?: RelativePlayer; // TSTODO - update to accept an array
     damageOfType?: DamageSourceType;
+
+    /**
+     * Which damage sources this ability can prevent.
+     * - Dealt: only damage from DamageSystem (attacks, abilities that "deal" damage)
+     * - Put: only damage from DamageCounterSystem ("put X damage counters")
+     * - Both: prevent damage from either source (default)
+     */
+    damagePreventionScope?: DamagePreventionScope;
     amount?: number;
     replaceWithEffect?: GameSystem<TriggeredAbilityContext>;
 

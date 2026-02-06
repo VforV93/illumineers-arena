@@ -1,4 +1,5 @@
 import { DamageModificationSystem } from '../../gameSystems/DamageModificationSystem';
+import { DamagePreventionScope } from '../Constants';
 import type { IDamageModificationAbilityProps } from '../../Interfaces';
 import type { Card } from '../card/Card';
 import type Game from '../Game';
@@ -7,10 +8,17 @@ import ReplacementAbilityBase from './ReplacementAbilityBase';
 
 export default class DamageModificationAbility extends ReplacementAbilityBase {
     public constructor(game: Game, card: Card, properties: IDamageModificationAbilityProps) {
-        const { onlyIfYouDoEffect, ...otherProps } = properties;
+        const { onlyIfYouDoEffect, damagePreventionScope = DamagePreventionScope.Both, ...otherProps } = properties;
 
-        super(game, card, properties, new DamageModificationSystem(otherProps),
-            { onDamageDealt: (event, context) => this.buildDamageModificationTrigger(event, context, properties) });
+        const when: Record<string, (event: any, context: any) => boolean> = {};
+        if (damagePreventionScope === DamagePreventionScope.Dealt || damagePreventionScope === DamagePreventionScope.Both) {
+            when.onDamageDealt = (event, context) => this.buildDamageModificationTrigger(event, context, properties);
+        }
+        if (damagePreventionScope === DamagePreventionScope.Put || damagePreventionScope === DamagePreventionScope.Both) {
+            when.onPutDamageCounter = (event, context) => this.buildDamageModificationTrigger(event, context, properties);
+        }
+
+        super(game, card, properties, new DamageModificationSystem(otherProps), when);
     }
 
     private buildDamageModificationTrigger(event, context, properties: IDamageModificationAbilityProps): boolean {

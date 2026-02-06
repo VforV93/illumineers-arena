@@ -532,6 +532,18 @@ export enum DamageModificationType {
     Replace = 'replace'
 }
 
+/**
+ * Defines which damage sources a damage modification ability can prevent.
+ * - Dealt: damage from DamageSystem (onDamageDealt) - e.g. attacks, abilities that "deal" damage
+ * - Put: damage from DamageCounterSystem (onPutDamageCounter) - e.g. "put X damage counters"
+ * - Both: prevent damage from either source (default)
+ */
+export enum DamagePreventionScope {
+    Dealt = 'dealt',
+    Put = 'put',
+    Both = 'both'
+}
+
 // Action became Exert
 // Song added
 export enum AbilityType {

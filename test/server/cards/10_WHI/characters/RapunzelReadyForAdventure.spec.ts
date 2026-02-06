@@ -103,5 +103,51 @@ describe('Rapunzel - Ready for Adventure', function() {
                 expect(context.mulanImperialSoldier.damage).toBe(1);
             });
         });
+
+        describe('[ACT OF KINDNESS] does NOT prevent "put damage counter" - only "dealt" damage', function() {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        character: [
+                            'rapunzel_ready for adventure',
+                            'basil_practiced detective',
+                            { card: 'doc_bold knight', exerted: true }
+                        ]
+                    },
+                    player2: {
+                        hand: ['malicious, mean, and scary'],
+                        deck: ['elsa_snow queen'],
+                        character: []
+                    }
+                });
+            });
+
+            it('should allow damage from Malicious, Mean, and Scary (put damage counters) - ACT OF KINDNESS only prevents dealt damage', function () {
+                const { context } = contextRef;
+
+                const supportedCharacter = context.docBoldKnight;
+                expect(supportedCharacter.damage).toBe(0);
+
+                // Rapunzel quests and gives support to Doc (triggers ACT OF KINDNESS - "next time dealt damage")
+                context.player1.clickCard(context.rapunzelReadyForAdventure);
+                context.player1.clickPrompt('Quest');
+                context.player1.clickCard(supportedCharacter);
+
+                context.player1.clickCard(context.basilPracticedDetective);
+                context.player1.clickPrompt('Quest');
+                context.player1.clickPrompt('Choose nothing');
+
+                context.player1.passAction();
+
+                // P2 plays Malicious, Mean, and Scary - puts 1 damage counter on each opposing character
+                // "Put damage counter" is NOT "dealt damage" - so ACT OF KINDNESS does not apply
+                context.player2.clickCard(context.maliciousMeanAndScary);
+                context.player2.clickPrompt('Play Malicious, Mean, and Scary');
+
+                // Doc should take 1 damage (Rapunzel's ACT OF KINDNESS does not prevent put damage)
+                expect(supportedCharacter.damage).toBe(1);
+            });
+        });
     });
 });

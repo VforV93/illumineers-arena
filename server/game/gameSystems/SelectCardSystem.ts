@@ -4,6 +4,7 @@ import type { RelativePlayer } from '../core/Constants';
 import { type MetaEventName } from '../core/Constants';
 import { GameStateChangeRequired } from '../core/Constants';
 import { CardTargetSystem, type ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
+import { CardLastingEffectSystem } from './CardLastingEffectSystem';
 import type { GameEvent } from '../core/event/GameEvent';
 import { CardTargetResolver } from '../core/ability/abilityTargets/CardTargetResolver';
 import * as Helpers from '../core/utils/Helpers';
@@ -93,8 +94,12 @@ export class SelectCardSystem<TContext extends AbilityContext = AbilityContext> 
 
                 // Emit OnCardTarget for each selected card so abilities like Vanish trigger when
                 // an opponent's action targets a character via selectCard (e.g. chooseModalEffects).
+                // Skip when immediateEffect is CardLastingEffectSystem - it uses the parent's queueGenerateEventGameSteps
+                // and adds OnCardTarget itself (avoids duplicate). Other CardTargetSystem subclasses like
+                // DistributeHealingSystem override queueGenerateEventGameSteps and do NOT add OnCardTarget.
                 const selectedCards = context.targets[properties.name];
-                if (selectedCards != null && context.source?.isCard?.()) {
+                const immediateEffectAddsOnCardTarget = properties.immediateEffect instanceof CardLastingEffectSystem;
+                if (!immediateEffectAddsOnCardTarget && selectedCards != null && context.source?.isCard?.()) {
                     for (const card of Helpers.asArray(selectedCards)) {
                         this.addCardTargetEvent(events, card, context, true);
                     }

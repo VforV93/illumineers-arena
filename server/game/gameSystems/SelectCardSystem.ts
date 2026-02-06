@@ -1,11 +1,12 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import type { Card } from '../core/card/Card';
-import type { MetaEventName, RelativePlayer } from '../core/Constants';
+import type { RelativePlayer } from '../core/Constants';
+import { type MetaEventName } from '../core/Constants';
 import { GameStateChangeRequired } from '../core/Constants';
 import { CardTargetSystem, type ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
 import type { GameEvent } from '../core/event/GameEvent';
 import { CardTargetResolver } from '../core/ability/abilityTargets/CardTargetResolver';
-import type * as Helpers from '../core/utils/Helpers';
+import * as Helpers from '../core/utils/Helpers';
 import type { Player } from '../core/Player';
 import * as EnumHelpers from '../core/utils/EnumHelpers';
 import type { ICardTargetResolver } from '../TargetInterfaces';
@@ -88,6 +89,15 @@ export class SelectCardSystem<TContext extends AbilityContext = AbilityContext> 
             if (!targetResults.cancelled) {
                 if (!properties.isCost) {
                     this.addOnSelectEffectMessage(context, properties);
+                }
+
+                // Emit OnCardTarget for each selected card so abilities like Vanish trigger when
+                // an opponent's action targets a character via selectCard (e.g. chooseModalEffects).
+                const selectedCards = context.targets[properties.name];
+                if (selectedCards != null && context.source?.isCard?.()) {
+                    for (const card of Helpers.asArray(selectedCards)) {
+                        this.addCardTargetEvent(events, card, context, true);
+                    }
                 }
 
                 properties.immediateEffect.queueGenerateEventGameSteps(events, context, additionalProperties);

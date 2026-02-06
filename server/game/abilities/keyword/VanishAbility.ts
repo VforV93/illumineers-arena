@@ -26,6 +26,7 @@ export class VanishAbility extends TriggeredAbility {
             zoneFilter: zoneFilter,
             when: {
                 onCardTarget: (event, context) =>
+                    event.playerChoseTarget === true &&
                     event.source.isCard() &&
                     event.source.isAction() &&
                     event.source.owner === context.source.owner.opponent &&

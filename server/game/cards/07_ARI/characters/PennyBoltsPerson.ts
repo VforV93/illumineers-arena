@@ -27,18 +27,12 @@ export default class PennyBoltsPerson extends CharacterCard {
                             card.damage > 0 &&
                             card.uuid === context.target.uuid,
                         amountToDistribute: 2,
-                        // controller: RelativePlayer.Self,
                         canChooseNoTargets: true,
                         canDistributeLess: true,
                         cardTypeFilter: CardType.Character,
                         maxTargets: 1,
                         isRemoving: true,
                     }),
-                    // AbilityHelper.immediateEffects.heal((ctx) => ({
-                    //     target: ctx.target,
-                    //     amount: 2
-                    //     // amount: Math.min(2, ctx.target?.damage ?? 0)
-                    // })),
                     AbilityHelper.immediateEffects.cardLastingEffectUntilStartOfNextTurn((ctx) => ({
                         target: ctx.target,
                         effect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Resist, amount: 1 }),

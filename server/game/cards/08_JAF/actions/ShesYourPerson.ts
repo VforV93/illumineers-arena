@@ -20,7 +20,6 @@ export default class ShesYourPerson extends ActionCard {
                 choices: () => ({
                     ['Remove up to 3 damage from chosen character']: AbilityHelper.immediateEffects.selectCard({
                         cardTypeFilter: CardType.Character,
-                        // controller: RelativePlayer.Self,
                         zoneFilter: ZoneName.Character,
                         cardCondition: (card) => card.isCharacter(),
                         immediateEffect: AbilityHelper.immediateEffects.distributeHealingAmong({
@@ -28,7 +27,6 @@ export default class ShesYourPerson extends ActionCard {
                                 card.isCharacter() &&
                                 card.uuid === context.target.uuid,
                             amountToDistribute: 3,
-                            // controller: RelativePlayer.Self,
                             canChooseNoTargets: true,
                             canDistributeLess: true,
                             cardTypeFilter: CardType.Character,

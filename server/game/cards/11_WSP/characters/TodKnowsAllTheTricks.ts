@@ -18,6 +18,7 @@ export default class TodKnowsAllTheTricks extends CharacterCard {
             limit: AbilityHelper.limit.perRound(2),
             when: {
                 onCardTarget: (event, context) =>
+                    event.playerChoseTarget === true &&
                     event.card === context.source &&
                     event.source.isCard() &&
                     (event.source.isAction() || event.source.isItem()) &&

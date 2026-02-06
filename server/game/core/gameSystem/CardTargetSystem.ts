@@ -136,14 +136,21 @@ export abstract class CardTargetSystem<TContext extends AbilityContext = Ability
     }
 
     /**
-     * Helper method to add both the retargeted event and OnCardTarget event to the events array
+     * Helper method to add both the retargeted event and OnCardTarget event to the events array.
+     * Protected so that SelectCardSystem can emit OnCardTarget when it selects cards (it doesn't use
+     * the standard CardTargetSystem flow that would otherwise emit this event).
      */
-    private addCardTargetEvent(events: GameEvent[], card: Card, context: TContext): void {
-        // Emit OnCardTarget event for each targeted card
+    protected addCardTargetEvent(events: GameEvent[], card: Card, context: TContext, playerChoseTarget?: boolean): void {
+        // playerChoseTarget: true when the player explicitly selected this card via a prompt (targetResolver/selectCard).
+        // False when the target was determined by effect logic (e.g. "each opposing character"). Used by Vanish.
+        const targetsFromResolver = Object.values(context.targets || {}).flatMap((t) => Helpers.asArray(t));
+        const wasPlayerChosen = playerChoseTarget ?? targetsFromResolver.includes(card);
+
         const onCardTargetEvent = new GameEvent(EventName.OnCardTarget, context, {
             card: card,
             source: context.source,
-            targetingPlayer: context.choosingPlayerOverride || context.player
+            targetingPlayer: context.choosingPlayerOverride || context.player,
+            playerChoseTarget: wasPlayerChosen
         });
         events.push(onCardTargetEvent);
     }

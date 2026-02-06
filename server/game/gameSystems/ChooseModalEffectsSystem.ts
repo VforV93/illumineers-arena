@@ -71,12 +71,14 @@ export class ChooseModalEffectsSystem<TContext extends AbilityContext = AbilityC
             selectedSystem.queueGenerateEventGameSteps(eventsForThisAction, context);
             context.game.addMessage('{0} chooses "{1}"', context.source.owner, selectedPrompt);
             context.game.queueSimpleStep(() => {
-                for (const event of eventsForThisAction) {
-                    events.push(event);
-                }
-                // If this isn't the last choice open a seperate event window
                 if (amountOfRemainingChoices !== 1) {
+                    // Open separate window - do NOT push to main events or they'd be resolved twice
                     context.game.openEventWindow(eventsForThisAction);
+                } else {
+                    // Last choice: push to main events so the ability resolver opens them
+                    for (const event of eventsForThisAction) {
+                        events.push(event);
+                    }
                 }
             }, `open event window for playModalCard system ${selectedSystem.name}`);
         }, `check and add events for playModalCard system ${selectedSystem.name}`);

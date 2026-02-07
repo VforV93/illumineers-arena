@@ -266,6 +266,7 @@ export enum Rarity {
     SpecialLocation = 'special_location',
     SpecialChallenge = 'special_challenge',
     SpecialTentacles = 'special_tentacles',
+    SpecialBorderBook = 'special_border_book',
     SpecialChallengeBook = 'special_challenge_book',
     SpecialChallengeEnchanted = 'special_challenge_enchanted',
 }

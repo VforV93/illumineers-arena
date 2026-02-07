@@ -475,6 +475,19 @@
     ]
   },
   {
+    "id": "129_URS",
+    "variants": [
+      {
+        "id": "129_URS",
+        "rarity": "rare"
+      },
+      {
+        "id": "216_FAB",
+        "rarity": "epic"
+      }
+    ]
+  },
+  {
     "id": "137_URS",
     "variants": [
       {
@@ -484,6 +497,19 @@
       {
         "id": "218_FAB",
         "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "175_URS",
+    "variants": [
+      {
+        "id": "175_URS",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "220_FAB",
+        "rarity": "enchanted"
       }
     ]
   },
@@ -588,6 +614,19 @@
       {
         "id": "25P2_AZS",
         "rarity": "special_glitter"
+      }
+    ]
+  },
+  {
+    "id": "16_AZS",
+    "variants": [
+      {
+        "id": "16_AZS",
+        "rarity": "legendary"
+      },
+      {
+        "id": "206_AZS",
+        "rarity": "enchanted"
       }
     ]
   },
@@ -782,6 +821,23 @@
     ]
   },
   {
+    "id": "1_FAB",
+    "variants": [
+      {
+        "id": "1_FAB",
+        "rarity": "rare"
+      },
+      {
+        "id": "205_FAB",
+        "rarity": "epic"
+      },
+      {
+        "id": "3P3_FAB",
+        "rarity": "special_stars"
+      }
+    ]
+  },
+  {
     "id": "26_FAB",
     "variants": [
       {
@@ -816,6 +872,32 @@
       },
       {
         "id": "229_FAB",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "110_FAB",
+    "variants": [
+      {
+        "id": "110_FAB",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "233_FAB",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "143_FAB",
+    "variants": [
+      {
+        "id": "143_FAB",
+        "rarity": "legendary"
+      },
+      {
+        "id": "236_FAB",
         "rarity": "enchanted"
       }
     ]
@@ -1146,6 +1228,565 @@
       {
         "id": "222_WHI",
         "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "5_WSP",
+    "variants": [
+      {
+        "id": "5_WSP",
+        "rarity": "common"
+      },
+      {
+        "id": "205_WSP",
+        "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "13_WSP",
+    "variants": [
+      {
+        "id": "13_WSP",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "206_WSP",
+        "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "7_WSP",
+    "variants": [
+      {
+        "id": "7_WSP",
+        "rarity": "rare"
+      },
+      {
+        "id": "207_WSP",
+        "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "16_WSP",
+    "variants": [
+      {
+        "id": "16_WSP",
+        "rarity": "rare"
+      },
+      {
+        "id": "32P3_WSP",
+        "rarity": "special_border_book"
+      }
+    ]
+  },
+  {
+    "id": "17_WSP",
+    "variants": [
+      {
+        "id": "17_WSP",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "223_WSP",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "22_WSP",
+    "variants": [
+      {
+        "id": "22_WSP",
+        "rarity": "legendary"
+      },
+      {
+        "id": "241_WSP",
+        "rarity": "iconic"
+      }
+    ]
+  },
+  {
+    "id": "28_WSP",
+    "variants": [
+      {
+        "id": "28_WSP",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "225_WSP",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "32_WSP",
+    "variants": [
+      {
+        "id": "32_WSP",
+        "rarity": "legendary"
+      },
+      {
+        "id": "224_WSP",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "37_WSP",
+    "variants": [
+      {
+        "id": "37_WSP",
+        "rarity": "common"
+      },
+      {
+        "id": "208_WSP",
+        "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "45_WSP",
+    "variants": [
+      {
+        "id": "45_WSP",
+        "rarity": "rare"
+      },
+      {
+        "id": "226_WSP",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "48_WSP",
+    "variants": [
+      {
+        "id": "48_WSP",
+        "rarity": "legendary"
+      },
+      {
+        "id": "33P3_WSP",
+        "rarity": "special_challenge_book"
+      }
+    ]
+  },
+  {
+    "id": "49_WSP",
+    "variants": [
+      {
+        "id": "49_WSP",
+        "rarity": "rare"
+      },
+      {
+        "id": "210_WSP",
+        "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "50_WSP",
+    "variants": [
+      {
+        "id": "50_WSP",
+        "rarity": "legendary"
+      },
+      {
+        "id": "227_WSP",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "52_WSP",
+    "variants": [
+      {
+        "id": "52_WSP",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "209_WSP",
+        "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "64_WSP",
+    "variants": [
+      {
+        "id": "64_WSP",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "228_WSP",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "69_WSP",
+    "variants": [
+      {
+        "id": "69_WSP",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "229_WSP",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "81_WSP",
+    "variants": [
+      {
+        "id": "81_WSP",
+        "rarity": "common"
+      },
+      {
+        "id": "211_WSP",
+        "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "82_WSP",
+    "variants": [
+      {
+        "id": "82_WSP",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "212_WSP",
+        "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "88_WSP",
+    "variants": [
+      {
+        "id": "88_WSP",
+        "rarity": "rare"
+      },
+      {
+        "id": "213_WSP",
+        "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "89_WSP",
+    "variants": [
+      {
+        "id": "89_WSP",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "29P3_WSP",
+        "rarity": "special_border_book"
+      }
+    ]
+  },
+  {
+    "id": "92_WSP",
+    "variants": [
+      {
+        "id": "92_WSP",
+        "rarity": "legendary"
+      },
+      {
+        "id": "230_WSP",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "96_WSP",
+    "variants": [
+      {
+        "id": "96_WSP",
+        "rarity": "rare"
+      },
+      {
+        "id": "231_WSP",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "112_WSP",
+    "variants": [
+      {
+        "id": "112_WSP",
+        "rarity": "rare"
+      },
+      {
+        "id": "30P3_WSP",
+        "rarity": "special_border_book"
+      }
+    ]
+  },
+  {
+    "id": "116_WSP",
+    "variants": [
+      {
+        "id": "116_WSP",
+        "rarity": "rare"
+      },
+      {
+        "id": "232_WSP",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "117_WSP",
+    "variants": [
+      {
+        "id": "117_WSP",
+        "rarity": "common"
+      },
+      {
+        "id": "214_WSP",
+        "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "123_WSP",
+    "variants": [
+      {
+        "id": "123_WSP",
+        "rarity": "legendary"
+      },
+      {
+        "id": "233_WSP",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "125_WSP",
+    "variants": [
+      {
+        "id": "125_WSP",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "215_WSP",
+        "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "121_WSP",
+    "variants": [
+      {
+        "id": "121_WSP",
+        "rarity": "rare"
+      },
+      {
+        "id": "216_WSP",
+        "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "130_WSP",
+    "variants": [
+      {
+        "id": "130_WSP",
+        "rarity": "rare"
+      },
+      {
+        "id": "234_WSP",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "146_WSP",
+    "variants": [
+      {
+        "id": "146_WSP",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "218_WSP",
+        "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "148_WSP",
+    "variants": [
+      {
+        "id": "148_WSP",
+        "rarity": "rare"
+      },
+      {
+        "id": "28P3_WSP",
+        "rarity": "special_border_book"
+      }
+    ]
+  },
+  {
+    "id": "151_WSP",
+    "variants": [
+      {
+        "id": "151_WSP",
+        "rarity": "common"
+      },
+      {
+        "id": "217_WSP",
+        "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "152_WSP",
+    "variants": [
+      {
+        "id": "152_WSP",
+        "rarity": "legendary"
+      },
+      {
+        "id": "235_WSP",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "155_WSP",
+    "variants": [
+      {
+        "id": "155_WSP",
+        "rarity": "legendary"
+      },
+      {
+        "id": "242_WSP",
+        "rarity": "iconic"
+      }
+    ]
+  },
+  {
+    "id": "156_WSP",
+    "variants": [
+      {
+        "id": "156_WSP",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "237_WSP",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "158_WSP",
+    "variants": [
+      {
+        "id": "158_WSP",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "236_WSP",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "159_WSP",
+    "variants": [
+      {
+        "id": "159_WSP",
+        "rarity": "rare"
+      },
+      {
+        "id": "219_WSP",
+        "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "171_WSP",
+    "variants": [
+      {
+        "id": "171_WSP",
+        "rarity": "rare"
+      },
+      {
+        "id": "222_WSP",
+        "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "178_WSP",
+    "variants": [
+      {
+        "id": "178_WSP",
+        "rarity": "common"
+      },
+      {
+        "id": "220_WSP",
+        "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "191_WSP",
+    "variants": [
+      {
+        "id": "191_WSP",
+        "rarity": "legendary"
+      },
+      {
+        "id": "238_WSP",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "192_WSP",
+    "variants": [
+      {
+        "id": "192_WSP",
+        "rarity": "legendary"
+      },
+      {
+        "id": "239_WSP",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "194_WSP",
+    "variants": [
+      {
+        "id": "194_WSP",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "221_WSP",
+        "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "198_WSP",
+    "variants": [
+      {
+        "id": "198_WSP",
+        "rarity": "rare"
+      },
+      {
+        "id": "240_WSP",
+        "rarity": "enchanted"
       }
     ]
   }

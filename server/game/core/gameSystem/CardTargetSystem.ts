@@ -24,6 +24,26 @@ export interface ICardTargetSystemProperties extends IGameSystemProperties {
 export type AttachedUpgradeOverrideHandler = (card: any, context: AbilityContext) => CardTargetSystem<AbilityContext> | null; // TODO: fix any --> IUpgradeCard
 
 /**
+ * Single point for emitting OnCardTarget events. Used by CardTargetResolver, CardTargetSystem,
+ * and SelectCardSystem so abilities like Vanish trigger consistently regardless of targeting flow.
+ */
+export function emitOnCardTargetEvent(
+    events: GameEvent[],
+    card: Card,
+    context: AbilityContext,
+    playerChoseTarget?: boolean
+): void {
+    const targetsFromResolver = Object.values(context.targets || {}).flatMap((t) => Helpers.asArray(t));
+    const wasPlayerChosen = playerChoseTarget ?? targetsFromResolver.includes(card);
+    events.push(new GameEvent(EventName.OnCardTarget, context, {
+        card,
+        source: context.source,
+        targetingPlayer: context.choosingPlayerOverride || context.player,
+        playerChoseTarget: wasPlayerChosen
+    }));
+}
+
+/**
  * A {@link GameSystem} which targets a card or cards for its effect
  */
 // TODO: could we remove the default generic parameter so that all child classes are forced to declare it
@@ -123,36 +143,28 @@ export abstract class CardTargetSystem<TContext extends AbilityContext = Ability
                 context.game.queueSimpleStep(() => {
                     if (allCostsPaid) {
                         events.push(this.generateRetargetedEvent(card, context, additionalProperties));
-                        this.addCardTargetEvent(events, card, context);
+                        this.addOnCardTargetEventIfNeeded(events, card, context);
                     }
                 }, 'push card target event if targeting cost paid');
             } else {
                 if (allCostsPaid) {
                     events.push(this.generateRetargetedEvent(card, context, additionalProperties));
-                    this.addCardTargetEvent(events, card, context);
+                    this.addOnCardTargetEventIfNeeded(events, card, context);
                 }
             }
         }
     }
 
     /**
-     * Helper method to add both the retargeted event and OnCardTarget event to the events array.
-     * Protected so that SelectCardSystem can emit OnCardTarget when it selects cards (it doesn't use
-     * the standard CardTargetSystem flow that would otherwise emit this event).
+     * Emits OnCardTarget only when targets were NOT chosen via a target resolver.
+     * When targets come from target resolvers, CardTargetResolver's CardTargetEventEmitterSystem
+     * already emits OnCardTarget, so we skip to avoid duplicates.
      */
-    protected addCardTargetEvent(events: GameEvent[], card: Card, context: TContext, playerChoseTarget?: boolean): void {
-        // playerChoseTarget: true when the player explicitly selected this card via a prompt (targetResolver/selectCard).
-        // False when the target was determined by effect logic (e.g. "each opposing character"). Used by Vanish.
-        const targetsFromResolver = Object.values(context.targets || {}).flatMap((t) => Helpers.asArray(t));
-        const wasPlayerChosen = playerChoseTarget ?? targetsFromResolver.includes(card);
-
-        const onCardTargetEvent = new GameEvent(EventName.OnCardTarget, context, {
-            card: card,
-            source: context.source,
-            targetingPlayer: context.choosingPlayerOverride || context.player,
-            playerChoseTarget: wasPlayerChosen
-        });
-        events.push(onCardTargetEvent);
+    private addOnCardTargetEventIfNeeded(events: GameEvent[], card: Card, context: TContext, playerChoseTarget?: boolean): void {
+        const hasTargetResolvers = context.ability?.targetResolvers && context.ability.targetResolvers.length > 0;
+        if (!hasTargetResolvers) {
+            emitOnCardTargetEvent(events, card, context, playerChoseTarget);
+        }
     }
 
     // override the base class behavior with a version that forces properties.target to be a scalar value

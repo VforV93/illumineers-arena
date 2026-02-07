@@ -3,7 +3,7 @@ import type { Card } from '../core/card/Card';
 import type { RelativePlayer } from '../core/Constants';
 import { type MetaEventName } from '../core/Constants';
 import { GameStateChangeRequired } from '../core/Constants';
-import { CardTargetSystem, type ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
+import { CardTargetSystem, emitOnCardTargetEvent, type ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
 import { CardLastingEffectSystem } from './CardLastingEffectSystem';
 import type { GameEvent } from '../core/event/GameEvent';
 import { CardTargetResolver } from '../core/ability/abilityTargets/CardTargetResolver';
@@ -101,7 +101,7 @@ export class SelectCardSystem<TContext extends AbilityContext = AbilityContext> 
                 const immediateEffectAddsOnCardTarget = properties.immediateEffect instanceof CardLastingEffectSystem;
                 if (!immediateEffectAddsOnCardTarget && selectedCards != null && context.source?.isCard?.()) {
                     for (const card of Helpers.asArray(selectedCards)) {
-                        this.addCardTargetEvent(events, card, context, true);
+                        emitOnCardTargetEvent(events, card, context, true);
                     }
                 }
 

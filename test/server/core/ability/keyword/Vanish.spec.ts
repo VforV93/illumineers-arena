@@ -51,6 +51,74 @@ describe('Vanish keyword', function() {
             });
         });
 
+        describe('when opponent targets Vanish character with action (Everybody\'s Got a Weakness)', function() {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        character: ['giant cobra_ghostly serpent'],
+                        hand: []
+                    },
+                    player2: {
+                        hand: ['everybody\'s got a weakness'],
+                        character: [{ card: 'elsa_snow queen', damage: 1 }]  // has damaged character so condition is true
+                    }
+                });
+            });
+
+            it('should banish Giant Cobra when opponent plays Everybody\'s Got a Weakness and chooses it as target', function () {
+                const { context } = contextRef;
+
+                expect(context.giantCobraGhostlySerpent).toBeInZone('character');
+                expect(context.giantCobraGhostlySerpent.hasSomeKeyword('vanish')).toBe(true);
+
+                context.player1.passAction();
+
+                context.player2.clickCard(context.everybodysGotAWeakness);
+                context.player2.clickPrompt('Play Everybody\'s Got a Weakness');
+
+                // Target is opposing character only (controller: Opponent), so only Giant Cobra is selectable
+                expect(context.player2).toBeAbleToSelect(context.giantCobraGhostlySerpent);
+                context.player2.clickCard(context.giantCobraGhostlySerpent);
+
+                // Vanish triggers when targeted; Giant Cobra is banished before damage is moved
+                expect(context.giantCobraGhostlySerpent).toBeInZone('discard');
+            });
+        });
+
+        describe('when opponent targets Vanish character with Most Everyone\'s Mad Here (noAction immediateEffect)', function() {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        character: ['giant cobra_ghostly serpent'],
+                        hand: []
+                    },
+                    player2: {
+                        hand: ['most everyone\'s mad here'],
+                        character: ['elsa_snow queen']
+                    }
+                });
+            });
+
+            it('should banish Giant Cobra when opponent plays Most Everyone\'s Mad Here and chooses it as target', function () {
+                const { context } = contextRef;
+
+                expect(context.giantCobraGhostlySerpent).toBeInZone('character');
+
+                context.player1.passAction();
+
+                context.player2.clickCard(context.mostEveryonesMadHere);
+                context.player2.clickPrompt('Play Most Everyone\'s Mad Here');
+
+                expect(context.player2).toBeAbleToSelect(context.giantCobraGhostlySerpent);
+                context.player2.clickCard(context.giantCobraGhostlySerpent);
+
+                // Vanish should trigger when targeted (before the ifYouDo effect)
+                expect(context.giantCobraGhostlySerpent).toBeInZone('discard');
+            });
+        });
+
         describe('when opponent targets Vanish character with action (chooseModalEffects + selectCard)', function() {
             beforeEach(function () {
                 return contextRef.setupTestAsync({
@@ -66,7 +134,6 @@ describe('Vanish keyword', function() {
                 });
             });
 
-            // TODO: Vanish does not trigger for chooseModalEffects+selectCard - event window timing issue
             it('should banish Giant Cobra when opponent plays She\'s Your Person and chooses it for healing', function () {
                 const { context } = contextRef;
 
@@ -150,7 +217,6 @@ describe('Vanish keyword', function() {
                 });
             });
 
-            // TODO: Vanish does not trigger for chooseModalEffects+selectCard - event window timing issue
             it('should banish Giant Cobra when opponent plays Della\'s Moon Lullaby and chooses it for -2 STRENGTH', function () {
                 const { context } = contextRef;
 

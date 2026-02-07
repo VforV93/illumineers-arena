@@ -5,7 +5,7 @@ import { TargetResolver } from './TargetResolver';
 import * as CardSelectorFactory from '../../cardSelector/CardSelectorFactory';
 import type { Card } from '../../card/Card';
 import type { RelativePlayer, ZoneFilter, ZoneName } from '../../Constants';
-import { EffectName, GameStateChangeRequired, KeywordName, Stage, TargetMode } from '../../Constants';
+import { EffectName, GameStateChangeRequired, KeywordName, MetaEventName, Stage, TargetMode } from '../../Constants';
 import type { Player } from '../../Player';
 import * as Contract from '../../utils/Contract';
 import * as Helpers from '../../utils/Helpers.js';
@@ -14,8 +14,48 @@ import type { ISelectCardPromptProperties } from '../../gameSteps/PromptInterfac
 import { SelectCardMode } from '../../gameSteps/PromptInterfaces';
 import type { BaseCardSelector } from '../../cardSelector/BaseCardSelector';
 import type { IPassAbilityHandler } from '../../gameSteps/AbilityResolver';
-import type { GameSystem } from '../../gameSystem/GameSystem';
+import { GameSystem } from '../../gameSystem/GameSystem';
 import type { PlayerOrCardAbility } from '../PlayerOrCardAbility';
+import type { GameEvent } from '../../event/GameEvent';
+import { emitOnCardTargetEvent } from '../../gameSystem/CardTargetSystem';
+
+/**
+ * Minimal GameSystem that emits OnCardTarget for each target chosen via a CardTargetResolver.
+ * This ensures abilities like Vanish trigger when targeted by opponent's actions, even when
+ * the effect does nothing (e.g. EverybodySGotAWeakness with no damaged characters).
+ */
+class CardTargetEventEmitterSystem extends GameSystem {
+    public override readonly name = 'cardTargetEventEmitter';
+    public override readonly eventName = MetaEventName.ExecuteHandler;
+
+    public constructor(private readonly resolverName: string) {
+        super({});
+    }
+
+    public override hasLegalTarget(context: AbilityContext): boolean {
+        const targets = context.targets?.[this.resolverName];
+        return !!targets && Helpers.asArray(targets).length > 0;
+    }
+
+    public override queueGenerateEventGameSteps(events: GameEvent[], context: AbilityContext): void {
+        const targets = context.targets?.[this.resolverName];
+        if (!targets) {
+            return;
+        }
+
+        const cards = Helpers.asArray(targets).filter((t): t is Card => t?.isCard?.());
+        for (const card of cards) {
+            emitOnCardTargetEvent(events, card, context, true);
+        }
+    }
+
+    // eslint-disable-next-line @typescript-eslint/no-empty-function
+    public eventHandler(_event: GameEvent, _additionalProperties: Record<string, unknown>): void {}
+
+    protected isTargetTypeValid(): boolean {
+        return true;
+    }
+}
 
 /**
  * Target resolver for selecting cards for the target of an effect.
@@ -114,6 +154,18 @@ export class CardTargetResolver extends TargetResolver<ICardTargetsResolver<Abil
 
     public canTarget(card: Card, context: AbilityContext) {
         return this.selector.canTarget(card, context, []);
+    }
+
+    public override getGameSystems(context: AbilityContext): GameSystem | GameSystem[] {
+        const immediateEffect = this.properties.immediateEffect;
+        if (!immediateEffect) {
+            return [];
+        }
+
+        // Always emit OnCardTarget when a target was chosen via this resolver - even if the effect does nothing.
+        // This ensures Vanish and similar abilities trigger when targeted by opponent's actions.
+        const cardTargetEventEmitter = new CardTargetEventEmitterSystem(this.name);
+        return [cardTargetEventEmitter, immediateEffect];
     }
 
     protected override resolveInternal(player: Player, context: AbilityContext, targetResults: ITargetResult, passPrompt?: IPassAbilityHandler) {

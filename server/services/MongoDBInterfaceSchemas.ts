@@ -44,7 +44,8 @@ export const iDeckDataEntitySchema = z.object({
 export const iUserProfileDataEntitySchema = z.object({
     id: z.string(),
     username: z.string(),
-    email: z.string().email(),
+    email: z.string().email()
+        .optional(),
     lastLogin: z.string(),
     createdAt: z.string(),
     usernameLastUpdatedAt: z.string().optional(),

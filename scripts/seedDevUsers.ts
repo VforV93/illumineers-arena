@@ -41,7 +41,7 @@ async function main() {
 
     const users: IUserProfileDataEntity[] = [
         {
-            id: 'exe66',
+            id: 'dev_exe66',
             username: 'Order66',
             email: 'order66@dev.local',
             createdAt,
@@ -53,7 +53,7 @@ async function main() {
             moderation: undefined,
         },
         {
-            id: 'th3w4y',
+            id: 'dev_th3w4y',
             username: 'ThisIsTheWay',
             email: 'thisistheway@dev.local',
             createdAt,

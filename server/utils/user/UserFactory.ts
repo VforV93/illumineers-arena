@@ -1,7 +1,6 @@
 import type { User } from './User';
 import { AuthenticatedUser } from './User';
 import { logger } from '../../logger';
-import { v4 as uuid } from 'uuid';
 import jwt from 'jsonwebtoken';
 import * as Contract from '../../game/core/utils/Contract';
 import type { IUserDataEntity, IUserProfileDataEntity, UserPreferences } from '../../services/MongoDBInterfaces';
@@ -104,7 +103,7 @@ export class UserFactory {
             }
 
             // Fetch Discord guild member roles and update user role in database
-            const roleNames = (userData.id === 'exe66' || userData.id === 'th3w4y') ? [{ id: userData.id, name: userData.role }] : await this.getGuildMemberAsync(token);
+            const roleNames = (userData.id === 'dev_exe66' || userData.id === 'dev_th3w4y') ? [{ id: userData.id, name: userData.role }] : await this.getGuildMemberAsync(token);
 
             // Select the highest priority role from the available roles
             const selectedRole = selectHighestPriorityRole(roleNames);
@@ -490,86 +489,47 @@ export class UserFactory {
             });
 
             // Check if email is whitelisted (if whitelist is enabled)
-            if (email) {
-                const whitelistCheck = await this.isEmailWhitelistedAsync(email);
-                if (whitelistCheck.whitelistEnabled && !whitelistCheck.allowed) {
-                    logger.warn('Authentication denied: Email not in whitelist', {
-                        email,
-                        username,
-                        provider: _provider
-                    });
-                    throw new Error('Access denied: Your email address is not authorized to access this application.');
-                }
+            const whitelistCheck = await this.isEmailWhitelistedAsync(email ?? '');
+            if (whitelistCheck.whitelistEnabled && !whitelistCheck.allowed) {
+                logger.warn('Authentication denied: Email not in whitelist or missing where required', {
+                    email: email ? 'present' : 'missing',
+                    username,
+                    provider: _provider
+                });
+                throw new Error('Access denied: Your email address is not authorized to access this application.');
             }
 
-            // Try to find user by email first (since email is now integrated into user profiles)
-            let dbUserId = null;
+            // Look up user by decoded.id (stable OAuth identifier, never changes)
             let userProfile = null;
-            if (email) {
-                userProfile = await dbService.getUserProfileByEmailAsync(email);
-                if (userProfile) {
-                    dbUserId = userProfile.id;
-                }
+            if (decoded.id) {
+                userProfile = await dbService.getUserProfileAsync(decoded.id);
             }
 
-            // If we found a user by email, update login time and return
-            if (dbUserId && userProfile) {
-                // Update the last login time
-                await dbService.recordNewLoginAsync(dbUserId);
+            if (userProfile) {
+                await dbService.recordNewLoginAsync(userProfile.id);
                 return {
-                    id: dbUserId,
+                    id: userProfile.id,
                     username: userProfile.username
                 };
             }
 
-            // If we still haven't found a user, try to find by username as a fallback
-            // This handles cases where email is missing but the user profile exists
-            // if (!dbUserId && username) {
-            //     const cleanedUsername = username.trim()
-            //         .replace(/\s+/g, '')
-            //         .replace(/[^a-zA-Z0-9_]/g, '');
-
-            //     const existingUser = await dbService.getUserProfileByUsernameAsync(cleanedUsername);
-            //     if (existingUser) {
-            //         // Found user by username, update email if provided and not already set
-            //         if (email && !existingUser.email) {
-            //             await dbService.updateUserProfileAsync(existingUser.id, {
-            //                 email: email.toLowerCase()
-            //             });
-            //         }
-
-            //         // Update the last login time
-            //         await dbService.recordNewLoginAsync(existingUser.id);
-            //         return {
-            //             id: existingUser.id,
-            //             username: existingUser.username
-            //         };
-            //     }
-            // }
-
-            // Create a new user profile with email integrated
-            if (!email) {
-                logger.error('Email is required for user creation but not provided in JWT token', {
-                    username,
-                    decoded: { id: decoded.id, name: decoded.name, email: decoded.email }
-                });
-                throw new Error('Email is required for user creation');
-            }
-
-            const cleanedUsername = username.trim()
+            const cleanedUsername = (username ?? '').trim()
                 .replace(/\s+/g, '')
                 .replace(/[^a-zA-Z0-9_]/g, '');
 
-            logger.info('Creating new user profile', {
-                originalUsername: username,
-                cleanedUsername,
-                email: email.toLowerCase()
-            });
+            if (!cleanedUsername) {
+                logger.error('Username is required for user creation but not provided in JWT token', {
+                    decoded: { id: decoded.id, name: decoded.name, email: decoded.email }
+                });
+                throw new Error('Username is required for user creation');
+            }
 
+            // Create a new user profile (decoded.id is stable; email optional for providers like Discord)
+            const newUserId = decoded.id;
             const newUser = {
-                id: uuid(),
+                id: newUserId,
                 username: cleanedUsername,
-                email: email.toLowerCase(),
+                ...(email && { email: email.toLowerCase() }),
                 lastLogin: new Date().toISOString(),
                 createdAt: new Date().toISOString(),
                 usernameLastUpdatedAt: new Date().toISOString(),
@@ -581,7 +541,7 @@ export class UserFactory {
 
             // Save the user profile (may modify username if conflict exists)
             const saveResult = await dbService.saveUserProfileAsync(newUser);
-            logger.info(`Successfully created new user: ${newUser.id} (${saveResult.username || newUser.username}) with email ${email}`);
+            logger.info(`Successfully created new user: ${newUser.id} (${saveResult.username || newUser.username})${email ? ` with email ${email}` : ' (no email)'}`);
             return {
                 id: newUser.id,
                 username: saveResult.username || newUser.username,

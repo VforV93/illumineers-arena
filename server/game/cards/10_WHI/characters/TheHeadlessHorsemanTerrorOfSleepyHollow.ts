@@ -14,12 +14,12 @@ export default class TheHeadlessHorsemanTerrorOfSleepyHollow extends CharacterCa
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
-            title: '[LEAVES NO TRACE] When you play this character, banish chosen opposing character with 2 or less.',
+            title: '[LEAVES NO TRACE] When you play this character, banish chosen opposing character with 2 <STRENGTH> or less.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,
                 controller: RelativePlayer.Opponent,
                 zoneFilter: ZoneName.Character,
-                cardCondition: (card) => card.isCharacter() && card.damage <= 2,
+                cardCondition: (card) => card.isCharacter() && card.getStrength() <= 2,
                 immediateEffect: AbilityHelper.immediateEffects.defeat()
             }
         });

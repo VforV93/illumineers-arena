@@ -26,6 +26,19 @@
     ]
   },
   {
+    "id": "23_TFC",
+    "variants": [
+      {
+        "id": "23_TFC",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "30P1_TFC",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
     "id": "41_TFC",
     "variants": [
       {
@@ -276,6 +289,19 @@
       },
       {
         "id": "227_FAB",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "137_ROF",
+    "variants": [
+      {
+        "id": "137_ROF",
+        "rarity": "legendary"
+      },
+      {
+        "id": "213_ROF",
         "rarity": "enchanted"
       }
     ]
@@ -579,6 +605,19 @@
     ]
   },
   {
+    "id": "89_AZS",
+    "variants": [
+      {
+        "id": "89_AZS",
+        "rarity": "RARE"
+      },
+      {
+        "id": "14P3_AZS",
+        "rarity": "special_cruise"
+      }
+    ]
+  },
+  {
     "id": "91_AZS",
     "variants": [
       {
@@ -804,6 +843,19 @@
       {
         "id": "240_FAB",
         "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "17_WHI",
+    "variants": [
+      {
+        "id": "17_WHI",
+        "rarity": "rare"
+      },
+      {
+        "id": "241_WHI",
+        "rarity": "iconic"
       }
     ]
   },

@@ -24,7 +24,8 @@ export default class DemonaScourgeOfTheWyvernClan extends CharacterCard {
 
         registrar.addConstantAbility({
             title: '[STONE BY DAY] If you have 3 or more cards in your hand, this character can\'t ready.',
-            matchTarget: (card, context) => card === context.source && card.owner.hand.length >= 3,
+            condition: (context) => context.source.owner.hand.length >= 3,
+            matchTarget: (card, context) => card === context.source,
             ongoingEffect: AbilityHelper.ongoingEffects.cardCannot({
                 cannot: AbilityRestriction.Ready
             })

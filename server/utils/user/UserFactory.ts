@@ -103,7 +103,7 @@ export class UserFactory {
             }
 
             // Fetch Discord guild member roles and update user role in database
-            const roleNames = (userData.id === 'exe66' || userData.id === 'th3w4y') ? [{ id: userData.id, name: userData.role }] : await this.getGuildMemberAsync(token);
+            const roleNames = (userData.id === 'dev_exe66' || userData.id === 'dev_th3w4y') ? [{ id: userData.id, name: userData.role }] : await this.getGuildMemberAsync(token);
 
             // Select the highest priority role from the available roles
             const selectedRole = selectHighestPriorityRole(roleNames);

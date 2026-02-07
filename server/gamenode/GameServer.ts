@@ -1014,8 +1014,8 @@ Please try again in a bit and, thanks a lot for your patience.`,
             this.testGameBuilder
         );
         this.lobbies.set(lobby.id, lobby);
-        const order66 = await this.userFactory.getAuthenticatedUserByIdAsync('exe66');
-        const theWay = await this.userFactory.getAuthenticatedUserByIdAsync('th3w4y');
+        const order66 = await this.userFactory.getAuthenticatedUserByIdAsync('dev_exe66');
+        const theWay = await this.userFactory.getAuthenticatedUserByIdAsync('dev_th3w4y');
         lobby.createLobbyUser(order66);
         lobby.createLobbyUser(theWay);
         this.userLobbyMap.set(order66.getId(), { lobbyId: lobby.id, role: UserRole.Player });

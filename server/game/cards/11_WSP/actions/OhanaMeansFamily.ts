@@ -1,6 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { ActionCard } from '../../../core/card/ActionCard';
-import { CardType, RelativePlayer, ZoneName } from '../../../core/Constants';
+import { CardType, EventName, RelativePlayer, ZoneName } from '../../../core/Constants';
 
 import type { IActionCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
 
@@ -21,11 +21,15 @@ export default class OhanaMeansFamily extends ActionCard {
                 zoneFilter: ZoneName.Character,
                 immediateEffect: AbilityHelper.immediateEffects.heal((context) => ({ amount: context.target.damage }))
             },
-            ifYouDo: (ifYouDoContext) => ({
-                title: 'Draw a card for each 1 damage removed this way.',
-                thenCondition: () => ifYouDoContext.events[0].damageHealed > 0,
-                immediateEffect: AbilityHelper.immediateEffects.draw({ amount: ifYouDoContext.events[0].damageHealed })
-            })
+            ifYouDo: (ifYouDoContext) => {
+                const damageHealedEvent = ifYouDoContext.events.find((e) => e.name === EventName.OnDamageHealed);
+                const damageHealed = damageHealedEvent?.damageHealed ?? 0;
+                return {
+                    title: 'Draw a card for each 1 damage removed this way.',
+                    thenCondition: () => damageHealed > 0,
+                    immediateEffect: AbilityHelper.immediateEffects.draw({ amount: damageHealed })
+                };
+            }
         });
     }
 }

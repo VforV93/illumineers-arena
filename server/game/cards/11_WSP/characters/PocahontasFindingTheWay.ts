@@ -20,9 +20,9 @@ export default class PocahontasFindingTheWay extends CharacterCard {
                 zoneFilter: ZoneName.Character,
                 immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect({
                     effect: AbilityHelper.ongoingEffects.modifyStats({
-                        strength: 1,
+                        strength: 0,
                         willpower: 0,
-                        lore: 0,
+                        lore: 1,
                         moveCost: 0,
                         singerValue: 0
                     })

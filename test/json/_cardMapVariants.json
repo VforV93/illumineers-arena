@@ -385,6 +385,19 @@
     ]
   },
   {
+    "id": "212_INK",
+    "variants": [
+      {
+        "id": "212_INK",
+        "rarity": "rare"
+      },
+      {
+        "id": "212_WSP",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
     "id": "23_URS",
     "variants": [
       {

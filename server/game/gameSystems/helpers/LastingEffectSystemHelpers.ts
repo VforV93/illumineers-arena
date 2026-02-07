@@ -70,10 +70,10 @@ export function getEffectMessage<TContext extends AbilityContext, TProperties ex
     let durationStr: string;
     switch (properties.duration) {
         case Duration.UntilEndOfAttack:
-            durationStr = ' for this attack';
+            durationStr = ' for this challenge';
             break;
         case Duration.UntilEndOfPhase:
-            durationStr = ' for this phase';
+            durationStr = ' for this turn';
             break;
         case Duration.UntilEndOfRound:
             durationStr = ' for the rest of the turn';

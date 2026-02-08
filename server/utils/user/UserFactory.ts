@@ -35,7 +35,8 @@ export class UserFactory {
     private readonly MS_PER_DAY = 24 * 60 * 60 * 1000;
 
     // Cache for Discord guild member roles (5 minute TTL - roles don't change frequently)
-    private static readonly guildMemberCache = new InMemoryCache<{ id: string; name: Role }[]>(5 * 60 * 1000);
+    // Caches both roles (array) and null (user not in guild) to avoid repeated API calls
+    private static readonly guildMemberCache = new InMemoryCache<{ id: string; name: Role }[] | null>(5 * 60 * 1000);
 
     private normalizeEmail(email?: string): string | null {
         if (!email) {
@@ -705,10 +706,8 @@ export class UserFactory {
                 });
             }
 
-            // Cache the result (even if null to avoid repeated API calls for users without roles)
-            if (roleNames !== null) {
-                UserFactory.guildMemberCache.set(userId, roleNames);
-            }
+            // Cache the result (including null for users not in guild) to avoid repeated API calls
+            UserFactory.guildMemberCache.set(userId, roleNames);
 
             return roleNames;
         } catch (error) {

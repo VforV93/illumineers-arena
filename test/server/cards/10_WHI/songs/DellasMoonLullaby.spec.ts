@@ -100,6 +100,8 @@ describe('Della\'s Moon Lullaby', function() {
 
                 // Pass turn
                 context.player1.passAction();
+                expect(context.elsaSnowQueen.getStrength()).toBe(initialStrength - 2);
+
                 context.player2.passAction();
 
                 // At start of player1's next turn, strength should return to normal

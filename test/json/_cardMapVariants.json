@@ -169,6 +169,19 @@
     ]
   },
   {
+    "id": "154_TFC",
+    "variants": [
+      {
+        "id": "154_TFC",
+        "rarity": "common"
+      },
+      {
+        "id": "160_WHI",
+        "rarity": "common"
+      }
+    ]
+  },
+  {
     "id": "163_TFC",
     "variants": [
       {

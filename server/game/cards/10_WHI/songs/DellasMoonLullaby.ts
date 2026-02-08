@@ -24,7 +24,8 @@ export default class DellasMoonLullaby extends SongCard {
                         cardTypeFilter: CardType.Character,
                         controller: RelativePlayer.Opponent,
                         zoneFilter: ZoneName.Character,
-                        immediateEffect: AbilityHelper.immediateEffects.cardLastingEffectUntilStartOfNextTurn({
+                        immediateEffect: AbilityHelper.immediateEffects.cardLastingEffectUntilStartOfNextTurn((context) => ({
+                            targetPlayer: context.source.owner,
                             effect: AbilityHelper.ongoingEffects.modifyStats({
                                 strength: -2,
                                 willpower: 0,
@@ -32,7 +33,7 @@ export default class DellasMoonLullaby extends SongCard {
                                 moveCost: 0,
                                 singerValue: 0
                             })
-                        }),
+                        })),
                     }),
                 })
             })

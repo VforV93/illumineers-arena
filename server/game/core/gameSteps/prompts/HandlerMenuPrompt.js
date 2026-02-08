@@ -1,6 +1,7 @@
 const { AbilityContext } = require('../../ability/AbilityContext.js');
 const { OngoingEffectSource } = require('../../ongoingEffect/OngoingEffectSource.js');
 const { UiPrompt } = require('./UiPrompt.js');
+const { logger } = require('../../../../logger');
 
 /**
  * General purpose menu prompt. Takes a choices object with menu options and
@@ -125,6 +126,34 @@ class HandlerMenuPrompt extends UiPrompt {
     /** @override */
     waitingPrompt() {
         return { menuTitle: this.properties.waitingPromptTitle || 'Waiting for opponent' };
+    }
+
+    /**
+     * Handle card clicks - either when the client sends cardClicked for a prompt card button
+     * (instead of menuCommand), or when the user clicks a card in the game area. Return false
+     * to silently ignore unsupported clicks instead of throwing (avoids crashes from race
+     * conditions, double-clicks, or network latency in online games).
+     */
+    /** @override */
+    onCardClicked(player, card) {
+        logger.warn('HandlerMenuPrompt: unexpected onCardClicked received (should use menuCommand)', {
+            playerName: player.name,
+            cardInternalName: card.internalName,
+            hasCards: !!this.properties.cards,
+            hasCardHandler: !!this.properties.cardHandler
+        });
+        if (player !== this.player) {
+            return false;
+        }
+        if (this.properties.cards && this.properties.cardHandler) {
+            const cardInList = this.properties.cards.find((c) => c.uuid === card.uuid);
+            if (cardInList && this.cardCondition(cardInList, this.context)) {
+                this.properties.cardHandler(cardInList);
+                this.complete();
+                return true;
+            }
+        }
+        return false;
     }
 
     /** @override */

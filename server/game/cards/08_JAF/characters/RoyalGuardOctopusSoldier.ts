@@ -18,9 +18,9 @@ export default class RoyalGuardOctopusSoldier extends CharacterCard {
             when: {
                 onCardsDrawn: (event, context) => event.player === context.source.owner
             },
-            immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect({
-                effect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Challenger, amount: 1 })
-            })
+            immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect((context) => ({
+                effect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Challenger, amount: context.event.amount })
+            }))
         });
     }
 }

@@ -211,22 +211,16 @@ export async function getGuildMemberWithRoleNames(
     guildId: string,
     accessToken: string,
 ): Promise<DiscordGuildMemberWithRoleNames | null> {
-    try {
-        // Fetch member data first
-        const member = await _getGuildMember(guildId, accessToken);
-        if (!member) {
-            return null;
-        }
-
-        const roleNames = _mapRoleIdsToNames(member.roles, ROLES_NAMES);
-
-        return {
-            ...member,
-            roleNames
-        };
-    } catch (error) {
-        logger.error('Error fetching guild member with role names', { error, guildId });
-        throw error;
+    const member = await _getGuildMember(guildId, accessToken);
+    if (!member) {
+        return null;
     }
+
+    const roleNames = _mapRoleIdsToNames(member.roles, ROLES_NAMES);
+
+    return {
+        ...member,
+        roleNames
+    };
 }
 

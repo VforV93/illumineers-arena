@@ -1,6 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { CardType, RelativePlayer, ZoneName } from '../../../core/Constants';
+import { CardType, EventName, RelativePlayer, ZoneName } from '../../../core/Constants';
 import * as AbilityLimit from '../../../core/ability/AbilityLimit';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
@@ -29,19 +29,23 @@ export default class ReubenSandwichExpert extends CharacterCard {
                     maxTargets: 1,
                 }),
             },
-            ifYouDo: (ifYouDoContext) => ({
-                title: 'For each 1 damage removed this way, you pay 1 <INK_COST> less for the next character you play this turn.',
-                thenCondition: () => ifYouDoContext.events[0].totalDistributed > 0,
-                immediateEffect: AbilityHelper.immediateEffects.forThisPhasePlayerEffect({
-                    ongoingEffectDescription: 'discount the next character played by',
-                    ongoingEffectTargetDescription: 'them',
-                    effect: AbilityHelper.ongoingEffects.decreaseCost({
-                        cardTypeFilter: CardType.Character,
-                        limit: AbilityLimit.perRound(1),
-                        amount: ifYouDoContext.events[0].totalDistributed
+            ifYouDo: (ifYouDoContext) => {
+                const damageHealedEvent = ifYouDoContext.events.find((e) => e.name === EventName.OnDamageHealed);
+                const damageHealed = damageHealedEvent?.damageHealed ?? 0;
+                return {
+                    title: 'For each 1 damage removed this way, you pay 1 <INK_COST> less for the next character you play this turn.',
+                    thenCondition: () => damageHealed > 0,
+                    immediateEffect: AbilityHelper.immediateEffects.forThisPhasePlayerEffect({
+                        ongoingEffectDescription: 'discount the next character played by',
+                        ongoingEffectTargetDescription: 'them',
+                        effect: AbilityHelper.ongoingEffects.decreaseCost({
+                            cardTypeFilter: CardType.Character,
+                            limit: AbilityLimit.perRound(1),
+                            amount: damageHealed
+                        })
                     })
-                })
-            })
+                };
+            }
         });
     }
 }

@@ -119,6 +119,8 @@ export class PerGameAbilityLimit implements IAbilityLimit {
 }
 
 export class RepeatableAbilityLimit extends PerGameAbilityLimit {
+    private resetHandlers = new Map<string, () => void>();
+
     public constructor(
         max: number,
         private eventName: Set<EventName>
@@ -136,13 +138,19 @@ export class RepeatableAbilityLimit extends PerGameAbilityLimit {
 
     public override registerEvents(eventEmitter: EventEmitter): void {
         for (const eventN of this.eventName) {
-            eventEmitter.on(eventN, () => this.reset());
+            const handler = () => this.reset();
+            this.resetHandlers.set(eventN, handler);
+            eventEmitter.on(eventN, handler);
         }
     }
 
     public override unregisterEvents(eventEmitter: EventEmitter): void {
         for (const eventN of this.eventName) {
-            eventEmitter.removeListener(eventN, () => this.reset());
+            const handler = this.resetHandlers.get(eventN);
+            if (handler) {
+                eventEmitter.removeListener(eventN, handler);
+                this.resetHandlers.delete(eventN);
+            }
         }
     }
 }

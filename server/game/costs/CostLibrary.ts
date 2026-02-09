@@ -15,7 +15,7 @@ import { ExertSystem } from '../gameSystems/ExertSystem';
 import type { DistributiveOmit } from '../core/utils/Helpers';
 import { AbilityInkCost } from './AbilityInkCost';
 import { GameSystemCost } from '../core/cost/GameSystemCost';
-import { AbilityType, RelativePlayer, ZoneName } from '../core/Constants';
+import { AbilityType, DamageType, RelativePlayer, ZoneName } from '../core/Constants';
 import { DiscardSpecificCardSystem } from '../gameSystems/DiscardSpecificCardSystem';
 import { MetaActionCost } from '../core/cost/MetaActionCost';
 import type { ISelectCardProperties } from '../gameSystems/SelectCardSystem';
@@ -23,6 +23,7 @@ import { SelectCardSystem } from '../gameSystems/SelectCardSystem';
 import type { CardTargetSystem } from '../core/gameSystem/CardTargetSystem';
 import { DefeatCardSystem } from '../gameSystems/DefeatCardSystem';
 import { ReadySystem } from '../gameSystems/ReadySystem';
+import { DamageSystem } from '../gameSystems/DamageSystem';
 
 export type SelectCostProperties<TContext extends AbilityContext = AbilityContext> = DistributiveOmit<ISelectCardProperties<TContext>, 'immediateEffect'>;  // ISelectCardProperties<TContext>
 
@@ -111,16 +112,14 @@ export function discardCardFromOwnHand<TContext extends AbilityContext = Ability
  * the passed condition predicate function.
  */
 export function dealDamage<TContext extends AbilityContext = AbilityContext>(amount: number, properties: SelectCostProperties<TContext>): ICost<TContext> {
-    // return getSelectCost(new DamageSystem<TContext>({ type: DamageType.Ability, amount: amount, isCost: true }), properties, `Choose a card to deal ${amount} damage to`);
-    throw new Error('CostLibrary.dealDamage is not implemented');
+    return getSelectCost(new DamageSystem<TContext>({ type: DamageType.Ability, amount: amount, isCost: true }), properties, `Choose a card to deal ${amount} damage to`);
 }
 
 /**
  * Cost that requires dealing the given amount of damage to the specified target.
  */
 export function dealDamageSpecific<TContext extends AbilityContext = AbilityContext>(amount: number, target: IAttackableCard): ICost<TContext> {
-    // return new GameSystemCost<TContext>(new DamageSystem<TContext>({ type: DamageType.Ability, amount: amount, target, isCost: true }));
-    throw new Error('CostLibrary.dealDamageSpecific is not implemented');
+    return new GameSystemCost<TContext>(new DamageSystem<TContext>({ type: DamageType.Ability, amount: amount, target, isCost: true }));
 }
 
 /**

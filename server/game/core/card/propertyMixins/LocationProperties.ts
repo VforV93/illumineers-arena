@@ -36,6 +36,7 @@ export interface ILocationCard extends IInPlayCard, ICardWithDamageProperty, ICa
     addCharacter(character: ICharacterCard);
     removeCharacter(character: ICharacterCard);
     emptyLocation();
+    numberOfCharactersIn(): number;
     checkRegisterWhenPlayedKeywordAbilities(event: GameEvent): void;
     getNumericKeywordTotal(keywordName: KeywordName.Resist): number | null;
     addBoostAbility(): EffectAbility;
@@ -84,6 +85,10 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
             for (const character of this.charactersIn) {
                 character.removeFromLocation();
             }
+        }
+
+        public numberOfCharactersIn(): number {
+            return this.charactersIn.length;
         }
 
         // ****************************************** CONSTRUCTOR ******************************************

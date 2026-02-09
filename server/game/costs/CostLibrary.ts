@@ -22,6 +22,7 @@ import type { ISelectCardProperties } from '../gameSystems/SelectCardSystem';
 import { SelectCardSystem } from '../gameSystems/SelectCardSystem';
 import type { CardTargetSystem } from '../core/gameSystem/CardTargetSystem';
 import { DefeatCardSystem } from '../gameSystems/DefeatCardSystem';
+import { ReadySystem } from '../gameSystems/ReadySystem';
 
 export type SelectCostProperties<TContext extends AbilityContext = AbilityContext> = DistributiveOmit<ISelectCardProperties<TContext>, 'immediateEffect'>;  // ISelectCardProperties<TContext>
 
@@ -52,6 +53,13 @@ export function abilityActivationResourceCost<TContext extends AbilityContext<IC
  */
 export function exhaustSelf<TContext extends AbilityContext = AbilityContext>(): ICost<TContext> {
     return new GameSystemCost<TContext>(new ExertSystem<TContext>({ isCost: true }));
+}
+
+/**
+ * Cost that will ready the card that initiated the ability.
+ */
+export function readySelf<TContext extends AbilityContext = AbilityContext>(): ICost<TContext> {
+    return new GameSystemCost<TContext>(new ReadySystem<TContext>({ isCost: true }));
 }
 
 /**

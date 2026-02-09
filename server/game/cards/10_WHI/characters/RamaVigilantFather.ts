@@ -24,17 +24,12 @@ export default class RamaVigilantFather extends CharacterCard {
                     event.card.getStrength() >= 5
             },
             optional: true,
-            immediateEffect: AbilityHelper.immediateEffects.ready(),
-            ifYouDo: (ifYouDoContext) => {
-                return {
-                    title: 'He can\'t quest for the rest of this turn.',
-                    immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect(() => ({
-                        effect: AbilityHelper.ongoingEffects.cardCannot({
-                            cannot: AbilityRestriction.Quest
-                        })
-                    }))
-                };
-            }
+            cost: AbilityHelper.costs.readySelf(),
+            immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect(() => ({
+                effect: AbilityHelper.ongoingEffects.cardCannot({
+                    cannot: AbilityRestriction.Quest
+                })
+            }))
         });
     }
 }

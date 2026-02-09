@@ -2,6 +2,7 @@ import type { AbilityContext } from '../core/ability/AbilityContext';
 import type { Card } from '../core/card/Card';
 import type { MsgArg } from '../core/chat/GameChat';
 import { EventName, ZoneName, RelativePlayer, WildcardCardType, GameStateChangeRequired } from '../core/Constants';
+import * as EnumHelpers from '../core/utils/EnumHelpers';
 import type { GameEvent } from '../core/event/GameEvent';
 import { type ICardTargetSystemProperties, CardTargetSystem } from '../core/gameSystem/CardTargetSystem';
 import * as Contract from '../core/utils/Contract';
@@ -97,7 +98,10 @@ export class InkCardSystem<TContext extends AbilityContext = AbilityContext> ext
         if (numberOfTargets === 1 && card === context.player.opponent.getTopCardOfDeck()) {
             return [`put the top card of {0}'s deck into their inkwell${suffix}`, [context.player.opponent]];
         }
-        return [`put {0} into {1}'s inkwell${suffix}`, [ChatHelpers.pluralize(numberOfTargets, 'a card', 'cards'), context.player.opponent]];
+        const targets = Helpers.asArray(properties.target);
+        const fromHiddenZone = targets.some((target) => EnumHelpers.isHiddenFromOpponent(target.zoneName, RelativePlayer.Self));
+        const targetMsg = fromHiddenZone ? ChatHelpers.pluralize(numberOfTargets, 'a card', 'cards') : this.getTargetMessage(properties.target, context);
+        return [`put {0} into {1}'s inkwell${suffix}`, [targetMsg, context.player.opponent]];
     }
 
     public override addPropertiesToEvent(event: any, card: Card, context: TContext, additionalProperties?: Partial<IInkCardProperties>): void {

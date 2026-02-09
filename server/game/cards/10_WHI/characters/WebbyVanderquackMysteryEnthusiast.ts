@@ -4,7 +4,8 @@ import { CardType, ZoneName } from '../../../core/Constants';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
-export default class WebbyVanderquackMisteryEnthusiast extends CharacterCard {
+
+export default class WebbyVanderquackMysteryEnthusiast extends CharacterCard {
     protected override getImplementationId () {
         return {
             id: '73_WHI',

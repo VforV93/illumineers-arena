@@ -3,7 +3,8 @@ import { CharacterCard } from '../../../core/card/CharacterCard';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
-export default class MeekoSkittishScrouger extends CharacterCard {
+
+export default class MeekoSkittishScrounger extends CharacterCard {
     protected override getImplementationId() {
         return {
             id: '46_WSP',

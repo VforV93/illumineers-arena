@@ -4,7 +4,8 @@ import { Subtype } from '../../../core/Constants';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
-export default class PleakleyArticNaturalist extends CharacterCard {
+
+export default class PleakleyArcticNaturalist extends CharacterCard {
     protected override getImplementationId () {
         return {
             id: '18_WSP',

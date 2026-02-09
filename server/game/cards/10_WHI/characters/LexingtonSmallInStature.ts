@@ -5,7 +5,7 @@ import { AbilityRestriction } from '../../../core/Constants';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
-export default class LexingtonSmallInNature extends CharacterCard {
+export default class LexingtonSmallInStature extends CharacterCard {
     protected override getImplementationId () {
         return {
             id: '183_WHI',

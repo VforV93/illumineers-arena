@@ -7,7 +7,6 @@ import * as Contract from '../utils/Contract.js';
 import { TriggerHandlingMode } from '../event/EventWindow.js';
 import type Game from '../Game.js';
 import type { Card } from '../card/Card.js';
-// import type { GameSystem } from '../gameSystem/GameSystem.js';
 import type { GameEvent } from '../event/GameEvent.js';
 import type { Player } from '../Player.js';
 import type { AbilityContext } from './AbilityContext.js';
@@ -124,7 +123,12 @@ export class CardAbilityStep<T extends IPlayerOrCardAbilityState = IPlayerOrCard
         let effectArgs = [];
         let extraArgs = null;
         if (!effectMessage) {
-            const gameActions: GameSystem[] = this.getGameSystems(context).filter((gameSystem: GameSystem) => gameSystem.hasLegalTarget(context));
+            const gameActions: GameSystem[] = this.getGameSystems(context)
+                .filter((gameSystem: GameSystem) => gameSystem.hasLegalTarget(context))
+                .filter((gameSystem: GameSystem) => {  // This was added to ignore CardTargetEvent for Vanish trigger which doesn't have an effect message
+                    const [message] = gameSystem.getEffectMessage(context);
+                    return typeof message === 'string' && message.length > 0;
+                });
             if (gameActions.length === 1) {
                 [effectMessage, extraArgs] = gameActions[0].getEffectMessage(context);
             } else if (gameActions.length > 1) {

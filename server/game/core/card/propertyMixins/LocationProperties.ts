@@ -131,6 +131,10 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
                 }
             }
 
+            if (!EnumHelpers.isPlay(targetZoneName as any) && this.isInPlay()) {
+                this.emptyLocation();
+            }
+
             super.moveTo(targetZoneName, initializeCardState);
 
             // if (this.zoneName === preMoveZone && EnumHelpers.isPlay(this.zoneName)) {

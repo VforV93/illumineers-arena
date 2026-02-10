@@ -91,6 +91,23 @@
     ]
   },
   {
+    "id": "113_TFC",
+    "variants": [
+      {
+        "id": "113_TFC",
+        "rarity": "legendary"
+      },
+      {
+        "id": "4P3_FAB",
+        "rarity": "special_challenge"
+      },
+      {
+        "id": "5P3_FAB",
+        "rarity": "special_challenge_enchanted"
+      }
+    ]
+  },
+  {
     "id": "114_TFC",
     "variants": [
       {

@@ -36,6 +36,7 @@ export interface ILocationCard extends IInPlayCard, ICardWithDamageProperty, ICa
     addCharacter(character: ICharacterCard);
     removeCharacter(character: ICharacterCard);
     emptyLocation();
+    numberOfCharactersIn(): number;
     checkRegisterWhenPlayedKeywordAbilities(event: GameEvent): void;
     getNumericKeywordTotal(keywordName: KeywordName.Resist): number | null;
     addBoostAbility(): EffectAbility;
@@ -86,6 +87,10 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
             }
         }
 
+        public numberOfCharactersIn(): number {
+            return this.charactersIn.length;
+        }
+
         // ****************************************** CONSTRUCTOR ******************************************
         public constructor(...args: any[]) {
             super(...args);
@@ -129,6 +134,10 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
                 for (const cardUnder of this.underZone.cards) {
                     cardUnder.moveTo(targetZoneName, initializeCardState);
                 }
+            }
+
+            if (!EnumHelpers.isPlay(targetZoneName as any) && this.isInPlay()) {
+                this.emptyLocation();
             }
 
             super.moveTo(targetZoneName, initializeCardState);

@@ -2,10 +2,9 @@ import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, KeywordName, RelativePlayer, ZoneName } from '../../../core/Constants';
 
-
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
-export default class FergusonMcDuck extends CharacterCard {
+export default class FergusMcduckScroogesFather extends CharacterCard {
     protected override getImplementationId () {
         return {
             id: '144_WHI',
@@ -27,5 +26,3 @@ export default class FergusonMcDuck extends CharacterCard {
         });
     }
 }
-
-

@@ -1,6 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { AbilityRestriction, CardType, EventName, RelativePlayer, ZoneName } from '../../../core/Constants';
+import { AbilityRestriction, CardType, EventName, ZoneName } from '../../../core/Constants';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
@@ -18,7 +18,6 @@ export default class GoofyMarleysClumsySpirit extends CharacterCard {
             targetResolver: {
                 canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,
-                controller: RelativePlayer.Self,
                 zoneFilter: ZoneName.Character,
                 immediateEffect: AbilityHelper.immediateEffects.ready()
             },

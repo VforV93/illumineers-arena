@@ -1,3 +1,4 @@
+import type { Subtype } from '../core/Constants';
 import { EffectName, type SubtypeFilter } from '../core/Constants';
 import type { IIncreaseOrDecreaseCostAdjusterProperties } from '../core/cost/CostAdjuster';
 import { CostAdjustType } from '../core/cost/CostAdjuster';
@@ -9,6 +10,7 @@ import type { PlayFromDiscardProperties } from '../core/ongoingEffect/effectImpl
 import type { StatsModifier } from '../core/ongoingEffect/effectImpl/StatsModifier';
 import StatsModifierWrapper from '../core/ongoingEffect/effectImpl/StatsModifierWrapper';
 import { OngoingEffectBuilder } from '../core/ongoingEffect/OngoingEffectBuilder';
+import * as Helpers from '../core/utils/Helpers';
 import type { IAbilityPropsWithType, IDamageModificationEffectAbilityPropsWithType, ITriggeredAbilityProps, KeywordNameOrProperties } from '../Interfaces';
 import { cardCannot } from './CardCannot';
 import { modifyCost } from './ModifyCost';
@@ -17,6 +19,9 @@ import { playerCannot } from './playerCannot';
 
 
 export = {
+    gainSubtype: (subtype: Subtype) => OngoingEffectBuilder.card.static(EffectName.GainSubtype,
+        new OngoingEffectValueWrapper(subtype, { format: 'give the {0} classification', args: [Helpers.capitalize(subtype)] })
+    ),
     gainAbility: (properties: IAbilityPropsWithType) => OngoingEffectBuilder.card.static(EffectName.GainAbility, new GainAbility(properties)),
     gainDamageModificationAbility: (properties: IDamageModificationEffectAbilityPropsWithType) =>
         OngoingEffectBuilder.card.static(EffectName.GainAbility, new GainAbility(properties)),

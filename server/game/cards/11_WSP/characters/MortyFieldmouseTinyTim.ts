@@ -20,5 +20,17 @@ export default class MortyFieldmouseTinyTim extends CharacterCard {
             },
             immediateEffect: AbilityHelper.immediateEffects.putCardUnder((context) => ({ target: context.source }))
         });
+
+        registrar.addConstantAbility({
+            title: '[HOLIDAY CHEER] This character gets +1 <LORE> for each card under him.',
+            matchTarget: (card, context) => card === context.source && card.isCharacter() && card.hasCardUnder(),
+            ongoingEffect: AbilityHelper.ongoingEffects.modifyStats((card, context) => ({
+                strength: 0,
+                willpower: 0,
+                lore: card.numberOfCardsUnder(),
+                moveCost: 0,
+                singerValue: 0
+            }))
+        });
     }
 }

@@ -522,7 +522,23 @@ export class GameServer {
 
                 try {
                     const usersDecks = await this.deckService.getUserDecksAsync(user.getId(), user.getRole());
-                    return res.status(200).json(usersDecks);
+
+                    // For each deck, compute unimplemented cards using the same logic as the single-deck endpoint
+                    const decksWithUnimplemented = usersDecks.map((deck) => {
+                        const decklist: IDecklistInternal = {
+                            deck: deck.deckJSON as IInternalCardEntry[],
+                            deckID: deck.deckID,
+                        };
+
+                        const unimplementedCards = this.deckValidator.getUnimplementedCardsInDeck(decklist);
+
+                        return {
+                            ...deck,
+                            unimplementedCards,
+                        };
+                    });
+
+                    return res.status(200).json(decksWithUnimplemented);
                 } catch (err) {
                     logger.error(`GameServer (get-decks): Error in getting a users ${user.getId()} decks: `, err);
                     next(err);

@@ -49,7 +49,7 @@ export const selectHighestPriorityRole = (roleNames: { id: string; name: Role }[
  * @returns True if the role is permitted to handle card variants, false otherwise
  */
 export const checkVariantCardsPermitted = (role: Role): boolean => {
-    return role === Role.Iconic || role === Role.Enchanted;
+    return role === Role.SuperMod || role === Role.Iconic || role === Role.Enchanted;
 };
 
 /**
@@ -60,9 +60,9 @@ export const checkVariantCardsPermitted = (role: Role): boolean => {
  * @returns The validated avatar and cardback strings
  */
 export const validatepreferencesForRole = (avatar: string, cardback: string, role: Role): { avatar: string; cardback: string } => {
-    const avatarToUse = avatar.startsWith('legendary/') && role.toLowerCase() === 'common' ? 'common/profile-1' : avatar;
+    const avatarToUse = avatar.startsWith('legendary/') && role === Role.Common ? 'common/profile-1' : avatar;
 
-    const cardbackToUse = role.toLowerCase() === 'common' ? '1' : cardback;
+    const cardbackToUse = role === Role.Common ? '1' : cardback;
 
     return { avatar: avatarToUse, cardback: cardbackToUse };
 };

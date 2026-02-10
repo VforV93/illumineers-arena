@@ -565,7 +565,7 @@ export enum AbilityType {
 export enum StateWatcherName {  // TODO: remap Phase to Turn
     AttacksThisPhase = 'attacksThisPhase',
     CardsDiscardedThisPhase = 'cardsDiscardedThisPhase',
-    CardsDrawnThisPhase = 'cardsDrawnThisPhase',
+    CardsDrawnThisTurn = 'cardsDrawnThisTurn',
     CardsEnteredPlayThisPhase = 'cardsEnteredPlayThisPhase',
     CardsLeftDiscardThisTurn = 'cardsLeftDiscardThisTurn',
     CardsLeftPlayThisPhase = 'cardsLeftPlayThisPhase',

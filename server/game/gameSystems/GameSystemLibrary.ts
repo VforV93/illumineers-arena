@@ -428,8 +428,8 @@ export function discardSpecificCard<TContext extends AbilityContext = AbilityCon
 // //////////////
 // // PLAYER
 // //////////////
-export function discardCardsFromOwnHand<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<Omit<IDiscardCardsFromHandProperties, 'choosingPlayer'>, TContext>) {
-    const wrappedPropertyFactory: PropsFactory<IDiscardCardsFromHandProperties, TContext> = (context: TContext) => {
+export function discardCardsFromOwnHand<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<Omit<IDiscardCardsFromHandProperties<TContext>, 'choosingPlayer'>, TContext>) {
+    const wrappedPropertyFactory: PropsFactory<IDiscardCardsFromHandProperties<TContext>, TContext> = (context: TContext) => {
         const properties = typeof propertyFactory === 'function' ? propertyFactory(context) : propertyFactory;
         return {
             ...properties,

@@ -838,6 +838,23 @@
     ]
   },
   {
+    "id": "74_JAF",
+    "variants": [
+      {
+        "id": "74_JAF",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "32P2_JAF",
+        "rarity": "special_challenge"
+      },
+      {
+        "id": "33P2_JAF",
+        "rarity": "special_challenge_enchanted"
+      }
+    ]
+  },
+  {
     "id": "81_JAF",
     "variants": [
       {

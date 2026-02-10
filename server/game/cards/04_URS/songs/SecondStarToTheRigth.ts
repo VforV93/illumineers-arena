@@ -4,7 +4,7 @@ import { SongCard } from '../../../core/card/SongCard';
 
 import type { ISongCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
 
-export default class SecondStarToTheRigth extends SongCard {
+export default class SecondStarToTheRight extends SongCard {
     protected override getImplementationId () {
         return {
             id: '61_URS',

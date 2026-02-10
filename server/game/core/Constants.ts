@@ -152,6 +152,9 @@ export enum EffectName {
     CannotQuest = 'cannotQuest',
     CannotSing = 'cannotSing',
     AdditionalQuestCost = 'additionalQuestCost',
+
+    /** Maximum number of characters this player can ready during the Regroup phase. The player chooses which characters ready. */
+    MaxCharactersToReadyDuringRegroup = 'maxCharactersToReadyDuringRegroup',
 }
 
 export enum Duration {

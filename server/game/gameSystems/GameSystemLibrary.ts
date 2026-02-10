@@ -28,7 +28,7 @@ import type { IDiscardEntireHandSystemProperties } from './DiscardEntireHandSyst
 import { DiscardEntireHandSystem } from './DiscardEntireHandSystem';
 import type { IDiscardCardsFromHandProperties } from './DiscardCardsFromHandSystem';
 import { DiscardCardsFromHandSystem } from './DiscardCardsFromHandSystem';
-import { DamageType, DeckZoneDestination, Duration, PlayType, RelativePlayer, ZoneName } from '../core/Constants';
+import { DamageType, DeckZoneDestination, Duration, PhaseName, PlayType, RelativePlayer, ZoneName } from '../core/Constants';
 import type { IAbilityDamageProperties, IDamageProperties } from './DamageSystem';
 import { DamageSystem } from './DamageSystem';
 import type { IHealProperties } from './HealSystem';
@@ -195,6 +195,28 @@ export function playerLastingEffectUntilStartOfNextTurn<TContext extends Ability
         return {
             ...properties,
             duration: Duration.UntilStartOfNextTurn
+        };
+    };
+
+    return new PlayerLastingEffectSystem<TContext>(wrappedPropertyFactory);
+}
+
+/**
+ * Creates a player lasting effect that lasts until the end of the target player's Regroup phase (their next turn).
+ * Use for effects on an opponent that should apply during their next turn's ready step and then expire (e.g. "each opponent can't ready more than 1 character at the start of their next turn").
+ * Expires on OnPhaseEnded(Ready) so the effect is active during the whole Regroup phase.
+ */
+export function playerLastingEffectUntilEndReadyPhaseOfTargetNextTurn<TContext extends AbilityContext = AbilityContext>(
+    propertyFactory: PropsFactory<Omit<IPlayerLastingEffectProperties, 'duration' | 'until'>>
+) {
+    const wrappedPropertyFactory: PropsFactory<IPlayerLastingEffectProperties> = (context: TContext) => {
+        const properties = typeof propertyFactory === 'function' ? propertyFactory(context) : propertyFactory;
+        return {
+            ...properties,
+            duration: Duration.Custom,
+            until: {
+                onPhaseEnded: (event, effectContext) => event.phase === PhaseName.Ready && effectContext.game.actionPhaseActivePlayer === effectContext.ongoingEffect?.matchTarget
+            }
         };
     };
 

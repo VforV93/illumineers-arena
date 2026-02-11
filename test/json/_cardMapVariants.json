@@ -898,6 +898,32 @@
     ]
   },
   {
+    "id": "4_FAB",
+    "variants": [
+      {
+        "id": "4_FAB",
+        "rarity": "rare"
+      },
+      {
+        "id": "224_FAB",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "5_FAB",
+    "variants": [
+      {
+        "id": "5_FAB",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "241_FAB",
+        "rarity": "iconic"
+      }
+    ]
+  },
+  {
     "id": "26_FAB",
     "variants": [
       {
@@ -924,6 +950,19 @@
     ]
   },
   {
+    "id": "46_FAB",
+    "variants": [
+      {
+        "id": "46_FAB",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "1P3_FAB",
+        "rarity": "special_stars"
+      }
+    ]
+  },
+  {
     "id": "76_FAB",
     "variants": [
       {
@@ -933,6 +972,19 @@
       {
         "id": "229_FAB",
         "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "94_FAB",
+    "variants": [
+      {
+        "id": "94_FAB",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "213_FAB",
+        "rarity": "epic"
       }
     ]
   },
@@ -950,6 +1002,62 @@
     ]
   },
   {
+    "id": "111_FAB",
+    "variants": [
+      {
+        "id": "111_FAB",
+        "rarity": "legendary"
+      },
+      {
+        "id": "242_FAB",
+        "rarity": "iconic"
+      }
+    ]
+  },
+  {
+    "id": "117_FAB",
+    "variants": [
+      {
+        "id": "117_FAB",
+        "rarity": "rare"
+      },
+      {
+        "id": "215_FAB",
+        "rarity": "epic"
+      }
+    ]
+  },
+  {
+    "id": "141_FAB",
+    "variants": [
+      {
+        "id": "141_FAB",
+        "rarity": "rare"
+      },
+      {
+        "id": "217_FAB",
+        "rarity": "epic"
+      },
+      {
+        "id": "2P3_FAB",
+        "rarity": "special_stars"
+      }
+    ]
+  },
+  {
+    "id": "142_FAB",
+    "variants": [
+      {
+        "id": "142_FAB",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "235_FAB",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
     "id": "143_FAB",
     "variants": [
       {
@@ -958,6 +1066,19 @@
       },
       {
         "id": "236_FAB",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "174_FAB",
+    "variants": [
+      {
+        "id": "174_FAB",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "238_FAB",
         "rarity": "enchanted"
       }
     ]

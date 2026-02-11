@@ -7,6 +7,7 @@ import * as Contract from '../core/utils/Contract';
 import * as EnumHelpers from '../core/utils/EnumHelpers';
 import * as Helpers from '../core/utils/Helpers';
 import { CardType, MetaEventName, PlayType, RelativePlayer, WildcardCardType } from '../core/Constants';
+import type { MoveZoneDestination } from '../core/Constants';
 import type { PlayCardAction } from '../core/ability/PlayCardAction';
 import { TriggerHandlingMode } from '../core/event/EventWindow';
 import type { ICostAdjusterProperties } from '../core/cost/CostAdjuster';
@@ -29,6 +30,9 @@ export interface IPlayCardProperties extends ICardTargetSystemProperties {
     /** Override which player is considered to be playing the card */
     playerOverride?: RelativePlayer;
     exploitValue?: number;
+
+    /** For action/song plays: move the card here instead of discard after resolution (e.g. DeckZoneDestination.DeckBottom) */
+    destinationAfterPlay?: MoveZoneDestination;
     // TODO: implement a "nested" property that controls whether triggered abilities triggered by playing the card resolve after that card play or after the whole ability
 }
 
@@ -166,6 +170,7 @@ export class PlayCardSystem<TContext extends AbilityContext = AbilityContext> ex
             entersExerted: properties.entersExerted,
             canPlayFromAnyZone: properties.canPlayFromAnyZone,
             exploitValue: properties.exploitValue,
+            destinationAfterPlay: properties.destinationAfterPlay,
         };
     }
 }

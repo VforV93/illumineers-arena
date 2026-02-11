@@ -59,11 +59,11 @@ export class MoveCardSystem<TContext extends AbilityContext = AbilityContext> ex
             this.leavesPlayEventHandler(card, event.destination, event.context, () => card.moveTo(event.destination));
         } else {
             card.moveTo(event.destination);
+        }
 
-            // TODO: use ShuffleDeckSystem instead
-            if (event.destination === ZoneName.Deck && event.shuffle) {
-                card.owner.shuffleDeck();
-            }
+        // TODO: use ShuffleDeckSystem instead
+        if ((event.destination === ZoneName.Deck || EnumHelpers.isDeckMoveZone(event.destination)) && event.shuffle) {
+            card.owner.shuffleDeck();
         }
     }
 

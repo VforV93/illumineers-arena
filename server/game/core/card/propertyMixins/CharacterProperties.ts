@@ -1360,7 +1360,6 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                     // sentinel: hasSentinel,
                     // hidden: isHidden,
                     shiftedCharacterIds: this.shiftedCharacterCards?.map((card) => card.uuid) || undefined,
-                    underCardIds: this.underZone?.getCards().map((card) => card.uuid) || undefined,
                     parentLocationId: this.parentLocation?.uuid,
                     isAttacker: this.isInPlay() && this.isCharacter() && (this.isAttacking() || this.controller.getAttackerHighlightingState(this)),
                     isDefender: this.isInPlay() && this.isCharacter() && this.isDefending(),

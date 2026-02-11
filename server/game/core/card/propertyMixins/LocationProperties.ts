@@ -283,7 +283,6 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
                         ...(keyword.hasNumericValue() && { number: keyword.value })
                     })),
                     charactersInIds: this.charactersIn?.map((card) => card.uuid) || undefined,
-                    underCardIds: this.underZone?.getCards().map((card) => card.uuid) || undefined,
                     isDefender: this.isInPlay() && this.isDefending(),
                 };
             }

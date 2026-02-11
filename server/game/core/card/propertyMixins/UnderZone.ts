@@ -1,6 +1,8 @@
 import type { GameObjectRef } from '../../GameObjectBase';
+import type { Player } from '../../Player';
 import { UnderZone } from '../../zone/Under';
 import type { Card, CardConstructor, ICardState } from '../Card';
+import * as EnumHelpers from '../../utils/EnumHelpers';
 
 
 export interface ICardWithUnderZoneProperty extends Card {
@@ -49,6 +51,18 @@ export function WithUnderZone<TBaseClass extends CardConstructor<TState>, TState
 
         public numberOfCardsUnder(): number {
             return this.underZone?.getCards().length ?? 0;
+        }
+
+        public override getSummary(activePlayer: Player) {
+            const summary = super.getSummary(activePlayer);
+            if (EnumHelpers.isPlay(this.zoneName) && this.state.underZone) {
+                const zone = this.game.gameObjectManager.get(this.state.underZone);
+                return {
+                    ...summary,
+                    underCards: zone.getCards().map((card) => ({ id: card.uuid, facedown: card.facedown }))
+                };
+            }
+            return summary;
         }
     };
 }

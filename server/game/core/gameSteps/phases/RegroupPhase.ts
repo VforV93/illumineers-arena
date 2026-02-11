@@ -25,10 +25,14 @@ export class RegroupPhase extends Phase {
 
     private readyAllCards() {
         const player = this.game.actionPhaseActivePlayer;
-        const charactersThatCanReady = player.getPlayCharacters({ condition: (card) => canReadyDuringRegroup(card) }) as ICardWithExertProperty[];
+        // Include Characters, Items, and Locations - all exertable play cards can ready during Regroup
+        const playCardsThatCanReady = player.getPlayCards({ condition: (card) => canReadyDuringRegroup(card) }) as ICardWithExertProperty[];
+        const playCardsThatNeedReadying = playCardsThatCanReady.filter((card) => card.exerted);
 
-        // Only exerted characters need to be readied; already-ready characters are excluded from the limit and selection
+        // MaxCharactersToReadyDuringRegroup limits only characters; Items and Locations always ready
+        const charactersThatCanReady = playCardsThatCanReady.filter((card) => card.type === CardType.Character);
         const charactersThatNeedReadying = charactersThatCanReady.filter((card) => card.exerted);
+        const nonCharacterCardsThatNeedReadying = playCardsThatNeedReadying.filter((card) => card.type !== CardType.Character);
 
         const maxValues = player.getOngoingEffectValues<number>(EffectName.MaxCharactersToReadyDuringRegroup);
         const maxCharactersToReady = maxValues.length > 0 ? Math.min(...maxValues) : undefined;
@@ -36,7 +40,9 @@ export class RegroupPhase extends Phase {
         if (maxCharactersToReady !== undefined && maxCharactersToReady < charactersThatNeedReadying.length) {
             const max = Math.max(0, maxCharactersToReady);
             if (max === 0) {
-                this.readyCardsAndOpenEventWindow(player, [...player.inkwell] as ICardWithExertProperty[]);
+                // Only non-characters + inkwell when max is 0 (no characters can be readied)
+                const cardsToReady = [...nonCharacterCardsThatNeedReadying, ...player.inkwell] as ICardWithExertProperty[];
+                this.readyCardsAndOpenEventWindow(player, cardsToReady);
             } else {
                 const context = this.game.getFrameworkContext(player);
                 context.player = player;
@@ -73,7 +79,7 @@ export class RegroupPhase extends Phase {
                 }, 'prompt choose characters to ready');
 
                 this.game.queueSimpleStep(() => {
-                    const cardsToReady = [...chosenCharactersToReady, ...player.inkwell] as ICardWithExertProperty[];
+                    const cardsToReady = [...chosenCharactersToReady, ...nonCharacterCardsThatNeedReadying, ...player.inkwell] as ICardWithExertProperty[];
                     if (chosenCharactersToReady.length === 0) {
                         this.game.addMessage('{0} chooses to ready no characters at the start of their turn.', player);
                     } else if (chosenCharactersToReady.length === 1) {
@@ -89,8 +95,8 @@ export class RegroupPhase extends Phase {
         } else {
             // No prompt: ready all that need readying (or all if no limit) + inkwell; event is always emitted
             const cardsToReady: ICardWithExertProperty[] = maxCharactersToReady !== undefined
-                ? [...charactersThatNeedReadying, ...player.inkwell]
-                : [...charactersThatCanReady, ...player.inkwell];
+                ? [...charactersThatNeedReadying, ...nonCharacterCardsThatNeedReadying, ...player.inkwell]
+                : [...playCardsThatCanReady, ...nonCharacterCardsThatNeedReadying, ...player.inkwell];
             this.readyCardsAndOpenEventWindow(player, cardsToReady);
         }
     }

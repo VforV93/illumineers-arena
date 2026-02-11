@@ -14,6 +14,7 @@ import type { IAbilityPropsWithSystems, IConstantAbilityProps, IOngoingEffectGen
 import type { AbilityContext } from '../../ability/AbilityContext';
 import type { IIncreaseOrDecreaseCostAdjusterProperties } from '../../cost/CostAdjuster';
 import type { ICardWithCostProperty } from '../propertyMixins/Cost';
+import type { UnderZone } from '../../zone/Under';
 import { InkAction } from '../../../actions/InkAction';
 import OngoingEffectLibrary from '../../../ongoingEffects/OngoingEffectLibrary';
 
@@ -118,6 +119,13 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
                 // if (this.hasSomeKeyword(KeywordName.Piloting)) {  TODO remove this later!!!
                 //     playCardActions = playCardActions.concat(this.buildPlayCardActions(PlayType.Piloting, propertyOverrides));
                 // }
+            }
+        }
+
+        if (this.zoneName === ZoneName.Under && this.isCharacter()) {
+            const underZoneController = (this.zone as UnderZone).controller;
+            if (underZoneController.hasOngoingEffect(EffectName.CanPlayCharactersFromUnder)) {
+                playCardActions = playCardActions.concat(this.buildPlayCardActions(PlayType.PlayFromOutOfPlay, propertyOverrides));
             }
         }
 

@@ -101,6 +101,7 @@ export enum EffectName {
     CanBePlayedWithPilotingIgnoringPilotLimit = 'canBePlayedWithPilotingIgnoringPilotLimit',
     CannotBeDefeatedByDamage = 'cannotBeDefeatedByDamage',  // ??? And what this used for?
     CanPlayFromDiscard = 'canPlayFromDiscard',
+    CanPlayCharactersFromUnder = 'canPlayCharactersFromUnder',
     ChangeType = 'changeType',  // ??? is this constructed or limited?
     CostAdjuster = 'costAdjuster',
     DelayedEffect = 'delayedEffect',

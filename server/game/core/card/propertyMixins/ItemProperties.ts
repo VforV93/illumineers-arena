@@ -1,19 +1,25 @@
 import type { Zone } from '../../../Interfaces';
+import type { MoveZoneDestination } from '../../Constants';
 import { ZoneName, type Play } from '../../Constants';
 import type Game from '../../Game';
 import type { IInPlayCard, IInPlayCardState, InPlayCardConstructor } from '../baseClasses/InPlayCard';
+import { InitializeCardStateOption } from '../Card';
+import { WithUnderZone, type ICardWithUnderZoneProperty } from './UnderZone';
+import * as EnumHelpers from '../../utils/EnumHelpers';
 
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface IItemPropertiesCardState extends IInPlayCardState { }
 
-export interface IItemCard extends IInPlayCard {
+export interface IItemCard extends IInPlayCard, ICardWithUnderZoneProperty {
     get defaultZone(): Play;
 }
 
 
 export function WithItemProperties<TBaseClass extends InPlayCardConstructor<TState>, TState extends IInPlayCardState>(BaseClass: TBaseClass) {
-    return class AsItem extends (BaseClass as TBaseClass & InPlayCardConstructor<TState & IItemPropertiesCardState>) implements IItemCard {
+    const ItemWithUnderZoneClass = WithUnderZone(BaseClass);
+
+    return class AsItem extends (ItemWithUnderZoneClass as typeof ItemWithUnderZoneClass & InPlayCardConstructor<TState & IItemPropertiesCardState>) implements IItemCard {
         public static registerRulesListeners(game: Game) {
             // register listeners also here like CharacterProperties?
         }
@@ -29,6 +35,15 @@ export function WithItemProperties<TBaseClass extends InPlayCardConstructor<TSta
             const [Player, cardData] = this.unpackConstructorArgs(...args);
 
             // this._cardsPlayedThisWatcher = AbilityHelper.stateWatchers.cardsPlayedThisPhase(this.owner.game.stateWatcherRegistrar, this);  ???
+        }
+
+        public override moveTo(targetZoneName: MoveZoneDestination, initializeCardState: InitializeCardStateOption = InitializeCardStateOption.Initialize) {
+            if (!EnumHelpers.isPlay(targetZoneName as ZoneName) && this.state.underZone != null) {
+                for (const cardUnder of this.underZone.cards) {
+                    cardUnder.moveTo(targetZoneName, initializeCardState);
+                }
+            }
+            super.moveTo(targetZoneName, initializeCardState);
         }
 
         // ***************************************** ----- ----- ----- *****************************************

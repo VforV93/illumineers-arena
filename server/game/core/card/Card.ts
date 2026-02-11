@@ -707,7 +707,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         this.postMoveSteps(prevZone, initializeCardState);
     }
 
-    public addCardUnder(card: ICardWithUnderZoneProperty, initializeCardState: InitializeCardStateOption = InitializeCardStateOption.Initialize) {
+    public addCardUnder(card: ICardWithUnderZoneProperty, initializeCardState: InitializeCardStateOption = InitializeCardStateOption.Initialize, facedown?: boolean) {
         const prevZone = this.zoneName;
         Contract.assertTrue(prevZone === ZoneName.Deck || prevZone === ZoneName.Discard, `addCardUnder only supports cards from Deck or Discard, card was in ${prevZone}`);
         this.removeFromCurrentZone();
@@ -716,6 +716,10 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         card.putCardUnder(this);
 
         this.postMoveSteps(prevZone, initializeCardState);
+
+        if (facedown !== undefined) {
+            this.state.facedown = facedown;
+        }
     }
 
     protected removeFromCurrentZone() {

@@ -1021,6 +1021,15 @@ class Game extends EventEmitter {
     }
 
     /**
+     * Get all player's faceup(facedown `false`) cards under other cards
+     * @param {Player} player
+     * @returns {Array}
+     */
+    getAllFaceupCardsUnder(player) {
+        return this.findAnyCardsInPlay((card) => card.owner === player).flatMap((card) => (card.underZone.cards.filter((c) => !c.facedown)));
+    }
+
+    /**
      * Returns the Player object (not spectator) for a name
      * @param {String} playerName
      * @returns {Player}

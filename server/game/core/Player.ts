@@ -776,6 +776,8 @@ export class Player extends GameObject<IPlayerState> {
                 return this.game.playZone.getCards({ controller: this });
             case ZoneName.Shift:
                 return this.game.getAllShiftedCards(this);
+            case ZoneName.Under:
+                return this.game.getAllFaceupCardsUnder(this);
             case ZoneName.OutsideTheGame:
                 return this.outsideTheGameZone.cards;
             default:
@@ -836,8 +838,9 @@ export class Player extends GameObject<IPlayerState> {
                 character: this.getSummaryForZone(ZoneName.Character, activePlayer),
                 location: this.getSummaryForZone(ZoneName.Location, activePlayer),
                 item: this.getSummaryForZone(ZoneName.Item, activePlayer),
-                shift: this.getSummaryForZone(ZoneName.Shift, activePlayer),
                 discard: this.getSummaryForZone(ZoneName.Discard, activePlayer),
+                shift: this.getSummaryForZone(ZoneName.Shift, activePlayer),
+                under: this.getSummaryForZone(ZoneName.Under, activePlayer),
                 // we don't get the deck summary here, as it is not needed in the UI
             },
             avatar: this.user.settings.avatar,
@@ -911,6 +914,17 @@ export class Player extends GameObject<IPlayerState> {
                 .getOngoingEffectValues(EffectName.CanPlayFromDiscard)
                 .map((value) => value.player ?? card.owner)
                 .includes(this);
+        }
+
+        // Check if card can be played from under an item that has CanPlayCharactersFromUnder (e.g. The Black Cauldron)
+        if (
+            playingType === PlayType.PlayFromOutOfPlay &&
+            card.zoneName === ZoneName.Under &&
+            card.owner === this &&
+            card.isCharacter()
+        ) {
+            const underZoneController = (card.zone as { controller?: Card })?.controller;
+            return underZoneController?.hasOngoingEffect(EffectName.CanPlayCharactersFromUnder) ?? false;
         }
 
         // Default to checking if there is a zone that matches play type and includes the card

@@ -60,6 +60,8 @@ export = {
     playerCan,
     playerCannot,
 
+    /** Sets the maximum number of characters this player can ready during the next Regroup phase (they choose which ones). */
+    setMaxCharactersToReadyDuringRegroup: (max: number) => OngoingEffectBuilder.player.static(EffectName.MaxCharactersToReadyDuringRegroup, max),
     delayedEffect: (properties: ITriggeredAbilityProps) => OngoingEffectBuilder.card.static(EffectName.DelayedEffect, properties),
     decreaseCost: (properties: Omit<IIncreaseOrDecreaseCostAdjusterProperties, 'costAdjustType'>) => modifyCost({ costAdjustType: CostAdjustType.Decrease, ...properties }),
 };

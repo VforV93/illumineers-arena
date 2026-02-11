@@ -152,6 +152,9 @@ export enum EffectName {
     CannotQuest = 'cannotQuest',
     CannotSing = 'cannotSing',
     AdditionalQuestCost = 'additionalQuestCost',
+
+    /** Maximum number of characters this player can ready during the Regroup phase. The player chooses which characters ready. */
+    MaxCharactersToReadyDuringRegroup = 'maxCharactersToReadyDuringRegroup',
 }
 
 export enum Duration {
@@ -562,7 +565,7 @@ export enum AbilityType {
 export enum StateWatcherName {  // TODO: remap Phase to Turn
     AttacksThisPhase = 'attacksThisPhase',
     CardsDiscardedThisPhase = 'cardsDiscardedThisPhase',
-    CardsDrawnThisPhase = 'cardsDrawnThisPhase',
+    CardsDrawnThisTurn = 'cardsDrawnThisTurn',
     CardsEnteredPlayThisPhase = 'cardsEnteredPlayThisPhase',
     CardsLeftDiscardThisTurn = 'cardsLeftDiscardThisTurn',
     CardsLeftPlayThisPhase = 'cardsLeftPlayThisPhase',

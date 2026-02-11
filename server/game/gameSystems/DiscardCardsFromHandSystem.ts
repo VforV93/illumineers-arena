@@ -5,6 +5,7 @@ import type { Player } from '../core/Player';
 import type { IPlayerTargetSystemProperties } from '../core/gameSystem/PlayerTargetSystem';
 import { PlayerTargetSystem } from '../core/gameSystem/PlayerTargetSystem';
 import type { Card } from '../core/card/Card';
+import type { GameSystem } from '../core/gameSystem/GameSystem';
 import { DiscardSpecificCardSystem } from './DiscardSpecificCardSystem';
 import * as EnumHelpers from '../core/utils/EnumHelpers';
 import * as Helpers from '../core/utils/Helpers';
@@ -17,7 +18,7 @@ import { SelectCardMode } from '../core/gameSteps/PromptInterfaces';
 import type { GameEvent } from '../core/event/GameEvent';
 import type { FormatMessage, MsgArg } from '../core/chat/GameChat';
 
-export interface IDiscardCardsFromHandProperties extends IPlayerTargetSystemProperties {
+export interface IDiscardCardsFromHandProperties<TContext extends AbilityContext = AbilityContext> extends IPlayerTargetSystemProperties {
     amount: Derivable<number, Player>;
     random?: boolean;
 
@@ -25,10 +26,13 @@ export interface IDiscardCardsFromHandProperties extends IPlayerTargetSystemProp
     this may be necessary for a player discarding from their own hands if a card condition or filter exits to keep them honest */
     cardTypeFilter?: CardTypeFilter | CardTypeFilter[];
     cardCondition?: (card: Card, context: AbilityContext) => boolean;
+
+    /** If provided, runs after the discard events resolve, with the discarded cards. Used for "if you do, then ..." flows. */
+    ifYouDoWithDiscardedCards?: (context: TContext, discardedCards: Card[]) => GameSystem<TContext>;
 }
 
-export class DiscardCardsFromHandSystem<TContext extends AbilityContext = AbilityContext> extends PlayerTargetSystem<TContext, IDiscardCardsFromHandProperties> {
-    protected override defaultProperties: IDiscardCardsFromHandProperties = {
+export class DiscardCardsFromHandSystem<TContext extends AbilityContext = AbilityContext> extends PlayerTargetSystem<TContext, IDiscardCardsFromHandProperties<TContext>> {
+    protected override defaultProperties: IDiscardCardsFromHandProperties<TContext> = {
         amount: 1,
         random: false,
         cardTypeFilter: WildcardCardType.Any,
@@ -59,7 +63,7 @@ export class DiscardCardsFromHandSystem<TContext extends AbilityContext = Abilit
         return [ChatHelpers.formatWithLength(players.length, 'to '), players.map((player) => effectMessage(player))];
     }
 
-    public override canAffectInternal(playerOrPlayers: Player | Player[], context: TContext, additionalProperties: Partial<IDiscardCardsFromHandProperties> = {}, mustChangeGameState = GameStateChangeRequired.None): boolean {
+    public override canAffectInternal(playerOrPlayers: Player | Player[], context: TContext, additionalProperties: Partial<IDiscardCardsFromHandProperties<TContext>> = {}, mustChangeGameState = GameStateChangeRequired.None): boolean {
         for (const player of Helpers.asArray(playerOrPlayers)) {
             const properties = this.generatePropertiesFromContext(context, additionalProperties);
             const availableHand = player.hand.filter((card) => properties.cardCondition(card, context) && EnumHelpers.cardTypeMatches(card.type, properties.cardTypeFilter));
@@ -79,7 +83,7 @@ export class DiscardCardsFromHandSystem<TContext extends AbilityContext = Abilit
         return true;
     }
 
-    public override queueGenerateEventGameSteps(events: any[], context: TContext, additionalProperties: Partial<IDiscardCardsFromHandProperties> = {}): void {
+    public override queueGenerateEventGameSteps(events: any[], context: TContext, additionalProperties: Partial<IDiscardCardsFromHandProperties<TContext>> = {}): void {
         const properties = this.generatePropertiesFromContext(context, additionalProperties);
         for (const player of properties.target as Player[]) {
             const availableHand = player.hand.filter((card) => properties.cardCondition(card, context));
@@ -122,15 +126,31 @@ export class DiscardCardsFromHandSystem<TContext extends AbilityContext = Abilit
                 isOpponentEffect: choosingPlayer !== context.player,
                 selectCardMode: amount === 1 ? SelectCardMode.Single : SelectCardMode.Multiple,
                 onSelect: (cards) => {
-                    this.generateEventsForCards(Helpers.asArray(cards), context, events, additionalProperties);
-                    this.sendDiscardMessage(Helpers.asArray(cards), choosingPlayer, context);
+                    const discardedCards = Helpers.asArray(cards);
+                    this.generateEventsForCards(discardedCards, context, events, additionalProperties);
+                    this.sendDiscardMessage(discardedCards, choosingPlayer, context);
+                    const ifYouDo = properties.ifYouDoWithDiscardedCards;
+                    if (ifYouDo) {
+                        // Open the discard event window first so the card actually moves to discard before the follow-up runs
+                        context.game.queueSimpleStep(() => {
+                            context.game.openEventWindow(events);
+                        }, 'open discard event window before ifYouDoWithDiscardedCards');
+                        context.game.queueSimpleStep(() => {
+                            const followUpSystem = ifYouDo(context, discardedCards);
+                            const followUpEvents: GameEvent[] = [];
+                            followUpSystem.queueGenerateEventGameSteps(followUpEvents, context);
+                            if (followUpEvents.length > 0) {
+                                context.game.openEventWindow(followUpEvents);
+                            }
+                        }, 'run ifYouDoWithDiscardedCards after discard');
+                    }
                     return true;
                 }
             });
         }
     }
 
-    protected override updateEvent(event: GameEvent, target: any, context: TContext, additionalProperties: Partial<IDiscardCardsFromHandProperties> = {}): void {
+    protected override updateEvent(event: GameEvent, target: any, context: TContext, additionalProperties: Partial<IDiscardCardsFromHandProperties<TContext>> = {}): void {
         super.updateEvent(event, target, context, additionalProperties);
 
         // all the work for this system happens in the queueGenerateEventGameSteps method and the generated discard events,
@@ -155,7 +175,7 @@ export class DiscardCardsFromHandSystem<TContext extends AbilityContext = Abilit
         );
     }
 
-    private generateEventsForCards(cards: Card[], context: TContext, events: any[], additionalProperties: Partial<IDiscardCardsFromHandProperties>): void {
+    private generateEventsForCards(cards: Card[], context: TContext, events: any[], additionalProperties: Partial<IDiscardCardsFromHandProperties<TContext>>): void {
         cards.forEach((card) => {
             const specificDiscardEvent = new DiscardSpecificCardSystem({ target: card }).generateEvent(context);
             events.push(specificDiscardEvent);

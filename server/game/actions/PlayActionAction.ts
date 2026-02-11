@@ -1,3 +1,4 @@
+import type { MoveZoneDestination } from '../core/Constants.js';
 import { AbilityRestriction, EffectName, RelativePlayer, ZoneName } from '../core/Constants.js';
 import * as Contract from '../core/utils/Contract.js';
 import type { PlayCardContext, IPlayCardActionProperties } from '../core/ability/PlayCardAction.js';
@@ -22,7 +23,10 @@ export class PlayActionAction extends PlayCardAction {
             this.copyContextTargets(context, abilityContext);
         }
 
-        const abilityResolver = new AbilityResolver(context.game, abilityContext, false, null, this.earlyTargetResults, ['player']);
+        const destinationAfterPlay = this.createdWithProperties.destinationAfterPlay;
+        // When card is moved to an alternate destination (e.g. bottom of deck), skip zone requirement so the effect still resolves after the move.
+        const ignoredRequirements = destinationAfterPlay != null ? ['player', 'zone'] : ['player'];
+        const abilityResolver = new AbilityResolver(context.game, abilityContext, false, null, this.earlyTargetResults, ignoredRequirements);
 
         context.game.queueStep(abilityResolver);
         context.game.queueSimpleStep(() => {
@@ -114,9 +118,10 @@ export class PlayActionAction extends PlayCardAction {
     }
 
     public moveEventToDiscard(context: PlayCardContext) {
+        const destination: MoveZoneDestination = this.createdWithProperties.destinationAfterPlay ?? ZoneName.Discard;
         const cardPlayedAction = this.generateOnPlayEvent(context, {
             resolver: this,
-            handler: () => context.source.moveTo(ZoneName.Discard)
+            handler: () => context.source.moveTo(destination)
         });
 
         const events = [cardPlayedAction];

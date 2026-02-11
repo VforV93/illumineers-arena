@@ -4,6 +4,7 @@ import type { CardTypeFilter, SubtypeFilter } from '../Constants';
 import type { TargetMode } from '../Constants';
 import { CardType } from '../Constants';
 import { EffectName, EventName, KeywordName, PhaseName, PlayType, RelativePlayer, ZoneName } from '../Constants';
+import type { MoveZoneDestination } from '../Constants';
 import type { ICost } from '../cost/ICost';
 import type { AbilityContext } from './AbilityContext';
 import { PlayerAction } from './PlayerAction';
@@ -31,6 +32,9 @@ export interface IPlayCardActionPropertiesBase {
     additionalCosts?: ICost[];
     canPlayFromAnyZone?: boolean;
     attachTargetCondition?: (attachTarget: Card, context: AbilityContext) => boolean;
+
+    /** For action/song: move card here instead of discard after resolution (e.g. DeckZoneDestination.DeckBottom) */
+    destinationAfterPlay?: MoveZoneDestination;
 }
 
 interface IStandardPlayActionProperties extends IPlayCardActionPropertiesBase {

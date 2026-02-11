@@ -1,11 +1,19 @@
-import { AbilityRestriction, EventName, PhaseName } from '../../Constants';
+import { AbilityRestriction, CardType, EffectName, EventName, PhaseName, RelativePlayer, TargetMode, ZoneName } from '../../Constants';
 import type Game from '../../Game';
 import { Phase } from './Phase';
 import { SimpleStep } from '../SimpleStep';
 import { GameEvent } from '../../event/GameEvent';
 import * as GameSystemLibrary from '../../../gameSystems/GameSystemLibrary';
 import { TriggerHandlingMode } from '../../event/EventWindow';
+import type { Card } from '../../card/Card';
 import type { ICardWithExertProperty } from '../../card/baseClasses/PlayableCard';
+import type { Player } from '../../Player';
+import * as CardSelectorFactory from '../../cardSelector/CardSelectorFactory';
+import type { ISelectCardPromptProperties } from '../PromptInterfaces';
+import { SelectCardMode } from '../PromptInterfaces';
+
+const canReadyDuringRegroup = (card: { hasRestriction: (r: string) => boolean }) =>
+    !(card.hasRestriction(AbilityRestriction.DoesNotReadyDuringRegroup) || card.hasRestriction(AbilityRestriction.Ready));
 
 export class RegroupPhase extends Phase {
     public constructor(game: Game) {
@@ -16,17 +24,81 @@ export class RegroupPhase extends Phase {
     }
 
     private readyAllCards() {
-        const cardsToReady: ICardWithExertProperty[] = [];
-
         const player = this.game.actionPhaseActivePlayer;
-        cardsToReady.push(...player.getPlayCards({ condition: (card) => !(card.hasRestriction(AbilityRestriction.DoesNotReadyDuringRegroup) || card.hasRestriction(AbilityRestriction.Ready)) }));  // TODO: rename this to ...DuringReadyPhase
-        cardsToReady.push(...player.inkwell);
+        const charactersThatCanReady = player.getPlayCharacters({ condition: (card) => canReadyDuringRegroup(card) }) as ICardWithExertProperty[];
 
-        // create a single event for the ready cards step as well as individual events for readying each card
+        // Only exerted characters need to be readied; already-ready characters are excluded from the limit and selection
+        const charactersThatNeedReadying = charactersThatCanReady.filter((card) => card.exerted);
+
+        const maxValues = player.getOngoingEffectValues<number>(EffectName.MaxCharactersToReadyDuringRegroup);
+        const maxCharactersToReady = maxValues.length > 0 ? Math.min(...maxValues) : undefined;
+
+        if (maxCharactersToReady !== undefined && maxCharactersToReady < charactersThatNeedReadying.length) {
+            const max = Math.max(0, maxCharactersToReady);
+            if (max === 0) {
+                this.readyCardsAndOpenEventWindow(player, [...player.inkwell] as ICardWithExertProperty[]);
+            } else {
+                const context = this.game.getFrameworkContext(player);
+                context.player = player;
+
+                const selector = CardSelectorFactory.create({
+                    mode: TargetMode.UpTo,
+                    numCards: max,
+                    cardTypeFilter: CardType.Character,
+                    zoneFilter: ZoneName.Character,
+                    controller: RelativePlayer.Self,
+                    cardCondition: (card) => canReadyDuringRegroup(card) && (card as ICardWithExertProperty).exerted
+                });
+
+                // Capture selection here: when Done is pressed, onSelect runs then the prompt completes
+                // and clearPrompts() clears player.selectedCards, so we must not rely on it in the next step
+                let chosenCharactersToReady: Card[] = [];
+
+                const promptProperties: ISelectCardPromptProperties = {
+                    source: 'Regroup',
+                    isOpponentEffect: false,
+                    context,
+                    selector,
+                    selectCardMode: max === 1 ? SelectCardMode.Single : SelectCardMode.Multiple,
+                    activePromptTitle: `Choose up to ${max} character(s) to ready at the start of your turn`,
+                    onSelect: (cardParam) => {
+                        chosenCharactersToReady = Array.isArray(cardParam) ? cardParam : [cardParam];
+                        return true;
+                    }
+                };
+
+                this.game.queueSimpleStep(() => {
+                    const game = this.game as Game & { promptForSelect: (p: Player, props: ISelectCardPromptProperties) => void };
+                    game.promptForSelect(player, promptProperties);
+                }, 'prompt choose characters to ready');
+
+                this.game.queueSimpleStep(() => {
+                    const cardsToReady = [...chosenCharactersToReady, ...player.inkwell] as ICardWithExertProperty[];
+                    if (chosenCharactersToReady.length === 0) {
+                        this.game.addMessage('{0} chooses to ready no characters at the start of their turn.', player);
+                    } else if (chosenCharactersToReady.length === 1) {
+                        this.game.addMessage('{0} chooses to ready {1} at the start of their turn.', player, chosenCharactersToReady[0]);
+                    } else {
+                        const cardPlaceholders = chosenCharactersToReady.map((_, i) => `{${i + 1}}`).join(', ');
+                        const format = `{0} chooses to ready ${cardPlaceholders.replace(/, (\{\d+\})$/, ' and $1')} at the start of their turn.`;
+                        this.game.addMessage(format, player, ...chosenCharactersToReady);
+                    }
+                    this.readyCardsAndOpenEventWindow(player, cardsToReady);
+                }, 'ready chosen cards and inkwell');
+            }
+        } else {
+            // No prompt: ready all that need readying (or all if no limit) + inkwell; event is always emitted
+            const cardsToReady: ICardWithExertProperty[] = maxCharactersToReady !== undefined
+                ? [...charactersThatNeedReadying, ...player.inkwell]
+                : [...charactersThatCanReady, ...player.inkwell];
+            this.readyCardsAndOpenEventWindow(player, cardsToReady);
+        }
+    }
+
+    private readyCardsAndOpenEventWindow(player: Player, cardsToReady: ICardWithExertProperty[]) {
         const events = [new GameEvent(EventName.OnRegroupPhaseReadyCards, this.game.getFrameworkContext(), {})];
         GameSystemLibrary.ready({ isRegroupPhaseReadyStep: true, target: cardsToReady })
             .queueGenerateEventGameSteps(events, this.game.getFrameworkContext());
-
         this.game.queueSimpleStep(() => this.game.openEventWindow(events, TriggerHandlingMode.ResolvesTriggers), 'open event window for card readying effects');
     }
 }

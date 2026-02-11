@@ -1,5 +1,5 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
-import type { Card } from '../core/card/Card';
+import { InitializeCardStateOption, type Card } from '../core/card/Card';
 import type { MsgArg } from '../core/chat/GameChat';
 import { EventName } from '../core/Constants';
 import type { ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
@@ -9,6 +9,9 @@ import * as Helpers from '../core/utils/Helpers';
 
 export interface IPutCardUnderProperties extends ICardTargetSystemProperties {
     cardToPutUnder?: Card;
+
+    /** Whether the card is placed facedown. Defaults to true. Set to false for faceup cards under. */
+    facedown?: boolean;
 }
 
 export class PutCardUnderSystem<TContext extends AbilityContext = AbilityContext> extends CardTargetSystem<TContext, IPutCardUnderProperties> {
@@ -25,7 +28,8 @@ export class PutCardUnderSystem<TContext extends AbilityContext = AbilityContext
             return;
         }
 
-        cardToPutUnder.addCardUnder(event.card);
+        const facedown = event.facedown ?? true;
+        cardToPutUnder.addCardUnder(event.card, InitializeCardStateOption.Initialize, facedown);
     }
 
     public override getEffectMessage(context: TContext): [string, MsgArg[]] {
@@ -49,5 +53,6 @@ export class PutCardUnderSystem<TContext extends AbilityContext = AbilityContext
         }
 
         event.cardToPutUnder = resolvedCardToPutUnder || context.player.getTopCardOfDeck();
+        event.facedown = additionalProperties.facedown ?? true;
     }
 }

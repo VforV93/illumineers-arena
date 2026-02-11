@@ -23,13 +23,14 @@ export class PutCardUnderSystem<TContext extends AbilityContext = AbilityContext
     public override eventHandler(event, _additionalProperties: Partial<IPutCardUnderProperties>): void {
         void _additionalProperties;
 
-        const cardToPutUnder = event.cardToPutUnder;
-        if (!cardToPutUnder) {
+        const cardToPutUnder = event.cardToPutUnder; // the card that will go under (moving card)
+        const hostCard = event.card;                 // the card hosting (has the under zone)
+        if (!cardToPutUnder || !hostCard) {
             return;
         }
 
         const facedown = event.facedown ?? true;
-        cardToPutUnder.addCardUnder(event.card, InitializeCardStateOption.Initialize, facedown);
+        cardToPutUnder.addCardUnder(hostCard, InitializeCardStateOption.Initialize, facedown);
     }
 
     public override getEffectMessage(context: TContext): [string, MsgArg[]] {
@@ -38,21 +39,23 @@ export class PutCardUnderSystem<TContext extends AbilityContext = AbilityContext
     }
 
     protected override addPropertiesToEvent(event, card: Card, context: TContext, additionalProperties: Partial<IPutCardUnderProperties>): void {
-        const { cardToPutUnder, target } = this.generatePropertiesFromContext(context, additionalProperties);
+        const { cardToPutUnder, target, facedown } = this.generatePropertiesFromContext(context, additionalProperties);
         super.addPropertiesToEvent(event, card, context, additionalProperties);
 
-        let resolvedCardToPutUnder = cardToPutUnder;
-        if (!resolvedCardToPutUnder) {
+        // event.card = host (card that has the under zone), event.cardToPutUnder = card that will go under (moving card)
+        if (cardToPutUnder) {
+            // Host was provided (e.g. context.source): target from resolver is the moving card
+            event.card = cardToPutUnder;
+            event.cardToPutUnder = card;
+        } else {
+            // Default: target is the host (e.g. character/location), moving card is from deck
             const processedTargets = this.processTargets(target, context);
             const targetsArray = Helpers.asArray(processedTargets);
             const targetIndex = targetsArray.indexOf(card);
-
-            if (targetIndex >= 0) {
-                resolvedCardToPutUnder = context.player.drawDeck[targetIndex] ?? null;
-            }
+            const movingCard = targetIndex >= 0 ? context.player.drawDeck[targetIndex] ?? null : null;
+            event.cardToPutUnder = movingCard || context.player.getTopCardOfDeck();
         }
 
-        event.cardToPutUnder = resolvedCardToPutUnder || context.player.getTopCardOfDeck();
-        event.facedown = additionalProperties.facedown ?? true;
+        event.facedown = facedown ?? true;
     }
 }

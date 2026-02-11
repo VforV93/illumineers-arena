@@ -242,7 +242,12 @@ export class ActionWindow extends UiPrompt {
     }
 
     private getSelectableCards() {
-        const allPossibleCards: Card[] = this.game.findAnyCardsInPlay().concat(
+        const cardsInPlay = this.game.findAnyCardsInPlay();
+        const cardsUnderInPlay = cardsInPlay.flatMap((card) => {
+            return typeof card.getCardsUnder === 'function' ? card.getCardsUnder() : [];
+        });
+        const allPossibleCards: Card[] = cardsInPlay.concat(
+            cardsUnderInPlay,
             this.activePlayer.discardZone.cards,
             this.activePlayer.opponent.discardZone.cards,
             this.activePlayer.inkwellZone.cards,

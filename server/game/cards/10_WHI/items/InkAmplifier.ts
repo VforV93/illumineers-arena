@@ -29,17 +29,24 @@ export default class InkAmplifier extends ItemCard {
                     event.player === context.source.owner.opponent &&
                     context.game.actionPhaseActivePlayer === context.source.owner.opponent
             },
-            immediateEffect: AbilityHelper.immediateEffects.conditional((context) => ({
-                condition: () => this.cardsDrawnThisTurnWatcher.drawnCardsAmount(context.player.opponent) === 2,
-                onTrue: AbilityHelper.immediateEffects.optional((context) => ({
-                    title: 'Put the top card of your deck into your inkwell facedown and exerted?',
-                    playerChoosingOptional: RelativePlayer.Self,
-                    target: context.source.owner,
-                    innerSystem: AbilityHelper.immediateEffects.inkCard((ctx) => ({
-                        target: ctx.player.getTopCardOfDeck(),
+            immediateEffect: AbilityHelper.immediateEffects.conditional((context) => {
+                const opponent = context.source.owner.opponent;
+                const totalDrawnNow = this.cardsDrawnThisTurnWatcher.drawnCardsAmount(opponent);
+                const amountInThisEvent = context.event.cards?.length ?? context.event.amount ?? 1;
+                const drawnBeforeThisEvent = totalDrawnNow - amountInThisEvent;
+                const isSecondCardDraw = drawnBeforeThisEvent < 2 && totalDrawnNow >= 2;
+                return {
+                    condition: () => isSecondCardDraw,
+                    onTrue: AbilityHelper.immediateEffects.optional((context) => ({
+                        title: 'Put the top card of your deck into your inkwell facedown and exerted?',
+                        playerChoosingOptional: RelativePlayer.Self,
+                        target: context.source.owner,
+                        innerSystem: AbilityHelper.immediateEffects.inkCard((ctx) => ({
+                            target: ctx.player.getTopCardOfDeck(),
+                        })),
                     })),
-                })),
-            }))
+                };
+            }),
         });
     }
 }

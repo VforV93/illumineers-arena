@@ -25,9 +25,7 @@ export class RegroupPhase extends Phase {
 
     private readyAllCards() {
         const player = this.game.actionPhaseActivePlayer;
-        const charactersThatCanReady = player.getPlayCards({
-            condition: (card) => canReadyDuringRegroup(card)
-        }) as ICardWithExertProperty[];
+        const charactersThatCanReady = player.getPlayCharacters({ condition: (card) => canReadyDuringRegroup(card) }) as ICardWithExertProperty[];
 
         // Only exerted characters need to be readied; already-ready characters are excluded from the limit and selection
         const charactersThatNeedReadying = charactersThatCanReady.filter((card) => card.exerted);

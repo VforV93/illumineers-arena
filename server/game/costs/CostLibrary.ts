@@ -15,13 +15,14 @@ import { ExertSystem } from '../gameSystems/ExertSystem';
 import type { DistributiveOmit } from '../core/utils/Helpers';
 import { AbilityInkCost } from './AbilityInkCost';
 import { GameSystemCost } from '../core/cost/GameSystemCost';
-import { AbilityType, DamageType, RelativePlayer, ZoneName } from '../core/Constants';
+import { AbilityType, DamageType, DeckZoneDestination, RelativePlayer, ZoneName } from '../core/Constants';
 import { DiscardSpecificCardSystem } from '../gameSystems/DiscardSpecificCardSystem';
 import { MetaActionCost } from '../core/cost/MetaActionCost';
 import type { ISelectCardProperties } from '../gameSystems/SelectCardSystem';
 import { SelectCardSystem } from '../gameSystems/SelectCardSystem';
 import type { CardTargetSystem } from '../core/gameSystem/CardTargetSystem';
 import { DefeatCardSystem } from '../gameSystems/DefeatCardSystem';
+import { MoveCardSystem } from '../gameSystems/MoveCardSystem';
 import { ReadySystem } from '../gameSystems/ReadySystem';
 import { DamageSystem } from '../gameSystems/DamageSystem';
 
@@ -135,5 +136,16 @@ export function returnSelfToHandFromPlay<TContext extends AbilityContext = Abili
  */
 export function exertCards<TContext extends AbilityContext = AbilityContext>(properties: SelectCostProperties<TContext> = {}): ICost<TContext> {
     return getSelectCost(new ExertSystem<TContext>({ isCost: true }), properties, 'Choose a card to exert');
+}
+
+/**
+ * Cost that requires choosing a card from your discard and putting it on the bottom of your deck.
+ */
+export function moveCardToBottomOfDeckFromOwnDiscard<TContext extends AbilityContext = AbilityContext>(properties: SelectCostProperties<TContext> = {}): ICost<TContext> {
+    return getSelectCost(
+        new MoveCardSystem<TContext>({ destination: DeckZoneDestination.DeckBottom, isCost: true }),
+        { ...properties, zoneFilter: ZoneName.Discard, controller: RelativePlayer.Self },
+        'Choose a card to put on bottom of your deck'
+    );
 }
 

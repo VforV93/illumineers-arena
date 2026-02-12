@@ -22,7 +22,7 @@ export class ShiftFlow extends BaseStepWithPipeline {
         this.pipeline.initialise([
             // new SimpleStep(this.game, () => this.setCurrentShift(), 'setCurrentShift'),
             new SimpleStep(this.game, () => this.putShiftingCharacterIntoPlay(shiftedCharacterIndex), 'putShiftingCharacterIntoPlay'),
-            // new SimpleStep(this.game, () => this.declareShift(), 'declareShift'),
+            new SimpleStep(this.game, () => this.declareShift(), 'declareShift'),
             // new SimpleStep(this.game, () => this.openEnterPlayWindow(entersExerted), 'openEnterPlayWindow'),
             new SimpleStep(this.game, () => this.completePhysicalShift(entersExerted), 'completePhysicalShiftWindow'),
             // new SimpleStep(this.game, () => this.completeShift(), 'completeShift'),
@@ -65,14 +65,14 @@ export class ShiftFlow extends BaseStepWithPipeline {
         }, TriggerHandlingMode.ResolvesTriggers);
     }
 
-    /*
+
     private declareShift() {
         this.game.createEventAndOpenWindow(EventName.OnShiftDeclared, this.context, {
             shiftingCharacter: this.shiftingCharacter,
             shiftedCharacter: this.shiftedCharacter
         }, TriggerHandlingMode.ResolvesTriggers);
     }
-    */
+
     /*
     private openEnterPlayWindow(entersExerted: boolean): void {
         // This will trigger the OnUnitEntersPlay events for both characters

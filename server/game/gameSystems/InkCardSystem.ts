@@ -3,7 +3,7 @@ import type { Card } from '../core/card/Card';
 import type { MsgArg } from '../core/chat/GameChat';
 import { EventName, ZoneName, RelativePlayer, WildcardCardType, GameStateChangeRequired } from '../core/Constants';
 import * as EnumHelpers from '../core/utils/EnumHelpers';
-import type { GameEvent } from '../core/event/GameEvent';
+import { GameEvent } from '../core/event/GameEvent';
 import { type ICardTargetSystemProperties, CardTargetSystem } from '../core/gameSystem/CardTargetSystem';
 import * as Contract from '../core/utils/Contract';
 import * as ChatHelpers from '../core/chat/ChatHelpers';
@@ -58,11 +58,34 @@ export class InkCardSystem<TContext extends AbilityContext = AbilityContext> ext
         const properties = this.generatePropertiesFromContext(context, additionalProperties);
         const card = Array.isArray(properties.target) ? properties.target[0] : properties.target;
 
-        if (properties.readyResource) {
-            event.setContingentEventsGenerator((event) => {
-                return [new ReadySystem({ target: card }).generateEvent(context)];
+        const isLeavingPlay = EnumHelpers.isPlay(card.zoneName);
+        const needsReady = properties.readyResource;
+
+        // Set up contingent events for both leaving play and ready resource
+        if (isLeavingPlay || needsReady) {
+            // We need to generate all contingent events in one generator since it can only be set once
+            event.setContingentEventsGenerator(() => {
+                const contingentEvents = [];
+
+                // Add leaves play events if the card is leaving play
+                if (isLeavingPlay) {
+                    const onCardLeavesPlayEvent = new GameEvent(EventName.OnCardLeavesPlay, context, {
+                        player: context.player,
+                        card
+                    });
+                    this.addLastKnownInformationToEvent(onCardLeavesPlayEvent, card);
+                    contingentEvents.push(onCardLeavesPlayEvent);
+                }
+
+                // Add ready event if needed
+                if (needsReady) {
+                    contingentEvents.push(new ReadySystem({ target: card }).generateEvent(context));
+                }
+
+                return contingentEvents;
             });
         }
+
         super.updateEvent(event, target, context, additionalProperties);
     }
 

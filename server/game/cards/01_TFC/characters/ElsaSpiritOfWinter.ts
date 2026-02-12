@@ -25,7 +25,7 @@ export default class ElsaSpiritOfWinter extends CharacterCard {
             ifYouDo: (ifYouDoContext) => ({
                 title: 'They can\'t ready at the start of their next turn.',
                 thenCondition: () => ifYouDoContext.target.length > 0,
-                immediateEffect: AbilityHelper.immediateEffects.cardLastingEffectUntilStartOfNextTurn(
+                immediateEffect: AbilityHelper.immediateEffects.cardLastingEffectUntilEndOfTargetNextTurn(
                     (context) => ({
                         target: ifYouDoContext.target,
                         effect: AbilityHelper.ongoingEffects.cardCannot({

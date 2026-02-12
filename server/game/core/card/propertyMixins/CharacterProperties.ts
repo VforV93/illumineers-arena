@@ -443,14 +443,14 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             }
 
             if (targetZoneName !== ZoneName.Character && this.hasShifted()) {
-                for (const shiftedCharacter of this.shiftedCharacterCards) {
+                for (const shiftedCharacter of [...this.shiftedCharacterCards]) {
                     shiftedCharacter.moveTo(targetZoneName, initializeCardState);
                 }
             }
 
             // TODO: check the rules and understand what would happen if a boosted card is moved to a non-play zone
             if (!EnumHelpers.isPlay(targetZoneName as any) && this.state.underZone != null) {
-                for (const cardUnder of this.underZone.cards) {
+                for (const cardUnder of [...this.underZone.cards]) {
                     cardUnder.moveTo(targetZoneName, initializeCardState);
                 }
             }
@@ -1267,14 +1267,14 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                 }
             }
 
-            for (const character of shiftedCharacterCard.shiftZone?.cards ?? []) {
+            for (const character of [...(shiftedCharacterCard.shiftZone?.cards ?? [])]) {
                 (character as CharacterCard).removeFromCurrentZone();
                 this.shiftZone.addCard(character);
                 (character as CharacterCard).zone = this.shiftZone;
                 (character as CharacterCard).parentCard = this;
             }
 
-            for (const cardUnder of shiftedCharacterCard.underZone?.cards ?? []) {
+            for (const cardUnder of [...(shiftedCharacterCard.underZone?.cards ?? [])]) {
                 cardUnder.zone.removeCard(cardUnder);
                 this.putCardUnder(cardUnder);
             }

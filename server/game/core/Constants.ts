@@ -364,7 +364,7 @@ export enum EventName {
     OnAttackDamageResolved = 'onAttackDamageResolved',
     OnAttackDeclared = 'onAttackDeclared',
     // OnShiftCompleted = 'onShiftCompleted',  Not used
-    // OnShiftDeclared = 'onShiftDeclared',    Not used
+    OnShiftDeclared = 'onShiftDeclared',
     OnBeginRound = 'onBeginRound',
     OnBountyCollected = 'onBountyCollected',
     OnCardAbilityInitiated = 'onCardAbilityInitiated',

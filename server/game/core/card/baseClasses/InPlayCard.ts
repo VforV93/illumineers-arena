@@ -1,10 +1,10 @@
 import type { ICardDataJson } from '../../../../utils/cardData/CardDataInterfaces';
-import type { IConstantAbilityProps, ITriggeredAbilityBaseProps, WhenTypeOrStandard } from '../../../Interfaces';
+import type { IConstantAbilityProps, IPlayRestrictionAbilityProps, ITriggeredAbilityBaseProps, WhenTypeOrStandard } from '../../../Interfaces';
 import type { AbilityContext } from '../../ability/AbilityContext';
 import type TriggeredAbility from '../../ability/TriggeredAbility';
 import * as CardSelectorFactory from '../../cardSelector/CardSelectorFactory';
 import type { ZoneName } from '../../Constants';
-import { CardType, RelativePlayer, StandardTriggeredAbilityType, TargetMode, WildcardZoneName } from '../../Constants';
+import { AbilityRestriction, CardType, RelativePlayer, StandardTriggeredAbilityType, TargetMode, WildcardZoneName } from '../../Constants';
 import type { GameObjectRef } from '../../GameObjectBase';
 import type { ISelectCardPromptProperties } from '../../gameSteps/PromptInterfaces';
 import { SelectCardMode } from '../../gameSteps/PromptInterfaces';
@@ -23,6 +23,7 @@ import type { ICardWithTriggeredAbilities } from '../propertyMixins/TriggeredAbi
 import type { IBasicAbilityRegistrar, IInPlayCardAbilityRegistrar } from '../AbilityRegistrationInterfaces';
 import type { IDecreaseCostAbilityProps, IPlayableCard, IPlayableCardState } from './PlayableCard';
 import { PlayableCard } from './PlayableCard';
+import AbilityHelper from '../../../AbilityHelper';
 
 const InPlayCardParent = WithAllAbilityTypes(WithCost(PlayableCard));
 
@@ -211,6 +212,14 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
         return this.addConstantAbility(this.createConstantAbility(this.generateDecreaseCostAbilityProps(properties)));
     }
 
+    protected addPlayRestrictionAbility(properties: IPlayRestrictionAbilityProps): IConstantAbilityProps<this> {
+        return this.addConstantAbility(this.createConstantAbility({
+            title: properties.title,
+            sourceZoneFilter: WildcardZoneName.Any,
+            ongoingEffect: AbilityHelper.ongoingEffects.cardCannot({ cannot: AbilityRestriction.Play, restrictedActionCondition: properties.restrictedActionCondition })
+        }));
+    }
+
     // /** Add a constant ability on the card that ignores all aspect penalties under the given condition */
     // protected addIgnoreAllAspectPenaltiesAbility(properties: IIgnoreAllAspectPenaltiesProps<this>): IConstantAbilityProps<this> {
     //     return this.addConstantAbility(this.createConstantAbility(this.generateIgnoreAllAspectPenaltiesAbilityProps(properties)));
@@ -232,7 +241,8 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
             ...super.getAbilityRegistrar() as IBasicAbilityRegistrar<this>,
             addWhenPlayedAbility: (properties: ITriggeredAbilityBaseProps<this>) => this.addWhenPlayedAbility(properties),
             addWhenDefeatedAbility: (properties: ITriggeredAbilityBaseProps<this>) => this.addWhenDefeatedAbility(properties),
-            addDecreaseCostAbility: (properties: IDecreaseCostAbilityProps<this>) => this.addDecreaseCostAbility(properties)
+            addDecreaseCostAbility: (properties: IDecreaseCostAbilityProps<this>) => this.addDecreaseCostAbility(properties),
+            addPlayRestrictionAbility: (properties: IPlayRestrictionAbilityProps) => this.addPlayRestrictionAbility(properties)
         };
     }
 

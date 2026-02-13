@@ -572,7 +572,7 @@ export enum StateWatcherName {  // TODO: remap Phase to Turn
     CardsLeftPlayThisPhase = 'cardsLeftPlayThisPhase',
     CardsPlayedThisPhase = 'cardsPlayedThisPhase',
     CardsPutUnderThisPhase = 'cardsPutUnderThisPhase',
-    DamageDealtThisPhase = 'damageDealtThisPhase',
+    DamageThisPhase = 'damageThisPhase',
     LeadersDeployedThisPhase = 'leadersDeployedThisPhase',
     CharactersBanishedThisPhase = 'charactersBanishedThisPhase',
     CharactersHealedThisPhase = 'charactersHealedThisPhase',

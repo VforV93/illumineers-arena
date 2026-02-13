@@ -17,7 +17,7 @@ export default class PocahontasFollowingTheWind extends CharacterCard {
             title: '[WHAT IS MY PATH?] Whenever this character quests, gain lore equal to another chosen exerted character\'s <LORE>.',
             targetResolver: { cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,
-                cardCondition: (card) => card.isCharacter() && card.exerted,
+                cardCondition: (card, context) => card.isCharacter() && card.uuid !== context.source.uuid && card.exerted,
                 immediateEffect: AbilityHelper.immediateEffects.noAction({ hasLegalTarget: true }) },
             ifYouDo: (ifYouDoContext) => ({
                 title: 'Gain lore equal to chosen exerted character\'s <LORE>.',

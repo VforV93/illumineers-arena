@@ -22,7 +22,8 @@ export default class FixItFelixJrPintSizedHero extends CharacterCard {
                     event.player === context.source.owner &&
                     event.card.isCharacter() &&
                     event.card.hasSomeSubtype(Subtype.Racer) &&
-                    event.destination === ZoneName.Hand
+                    event.destination === ZoneName.Hand &&
+                    event.originalZone === ZoneName.Discard
             },
             targetResolver: {
                 cardTypeFilter: CardType.Character,

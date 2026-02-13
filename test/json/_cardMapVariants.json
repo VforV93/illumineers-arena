@@ -1011,6 +1011,19 @@
     ]
   },
   {
+    "id": "118_JAF",
+    "variants": [
+      {
+        "id": "118_JAF",
+        "rarity": "legendary"
+      },
+      {
+        "id": "215_JAF",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
     "id": "171_JAF",
     "variants": [
       {

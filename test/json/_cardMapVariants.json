@@ -402,6 +402,19 @@
     ]
   },
   {
+    "id": "118_INK",
+    "variants": [
+      {
+        "id": "118_INK",
+        "rarity": "legendary"
+      },
+      {
+        "id": "215_INK",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
     "id": "159_INK",
     "variants": [
       {
@@ -993,19 +1006,6 @@
       },
       {
         "id": "216_JAF",
-        "rarity": "enchanted"
-      }
-    ]
-  },
-  {
-    "id": "118_JAF",
-    "variants": [
-      {
-        "id": "118_JAF",
-        "rarity": "legendary"
-      },
-      {
-        "id": "215_JAF",
         "rarity": "enchanted"
       }
     ]

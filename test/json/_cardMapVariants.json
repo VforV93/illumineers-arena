@@ -842,6 +842,19 @@
     ]
   },
   {
+    "id": "133_ARI",
+    "variants": [
+      {
+        "id": "133_ARI",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "22P2_ARI",
+        "rarity": "special_challenge"
+      }
+    ]
+  },
+  {
     "id": "156_ARI",
     "variants": [
       {

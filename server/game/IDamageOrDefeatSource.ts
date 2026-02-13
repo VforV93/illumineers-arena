@@ -1,3 +1,4 @@
+import type { Attack } from './core/attack/Attack';
 import type { Card } from './core/card/Card';
 import type { ICharacterCard } from './core/card/propertyMixins/CharacterProperties';
 import type { DamageCounterType } from './core/Constants';
@@ -30,7 +31,7 @@ export enum ExertSourceType {
 
 export interface IDamagedOrDefeatedByAttack extends IDamageOrDefeatSourceBase {
     type: DamageSourceType.Attack | DefeatSourceType.Attack | DamageCounterType.Add | DamageCounterType.Move;
-    attack: any;  //  : Attack TODO still to be implemented!
+    attack: Attack;
     damageDealtBy: ICharacterCard[];
     isOverwhelmDamage: boolean;
     event: any;

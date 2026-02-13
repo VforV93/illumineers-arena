@@ -152,6 +152,11 @@ export type IDamageModificationEffectAbilityPropsWithType<TSource extends Card =
     type: AbilityType.DamageModification;
 };
 
+export interface IPlayRestrictionAbilityProps {
+    title: string;
+    restrictedActionCondition?: (context: AbilityContext, source: Card) => boolean;
+}
+
 export type IAbilityPropsWithType<TSource extends Card = Card> =
   ITriggeredAbilityPropsWithType<TSource> |
   IEffectAbilityPropsWithType<TSource> |

@@ -795,6 +795,19 @@
     ]
   },
   {
+    "id": "4_JAF",
+    "variants": [
+      {
+        "id": "4_JAF",
+        "rarity": "legendary"
+      },
+      {
+        "id": "223_JAF",
+        "rarity": "special_sands"
+      }
+    ]
+  },
+  {
     "id": "6_JAF",
     "variants": [
       {
@@ -804,6 +817,45 @@
       {
         "id": "35P2_JAF",
         "rarity": "special"
+      }
+    ]
+  },
+  {
+    "id": "24_JAF",
+    "variants": [
+      {
+        "id": "24_JAF",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "206_JAF",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "25_JAF",
+    "variants": [
+      {
+        "id": "25_JAF",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "30P2_JAF",
+        "rarity": "special_challenge"
+      }
+    ]
+  },
+  {
+    "id": "27_JAF",
+    "variants": [
+      {
+        "id": "27_JAF",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "207_JAF",
+        "rarity": "enchanted"
       }
     ]
   },
@@ -821,6 +873,19 @@
       {
         "id": "28P2_JAF",
         "rarity": "special_challenge"
+      }
+    ]
+  },
+  {
+    "id": "42_JAF",
+    "variants": [
+      {
+        "id": "42_JAF",
+        "rarity": "rare"
+      },
+      {
+        "id": "208_JAF",
+        "rarity": "enchanted"
       }
     ]
   },
@@ -851,6 +916,19 @@
       {
         "id": "33P2_JAF",
         "rarity": "special_challenge_enchanted"
+      }
+    ]
+  },
+  {
+    "id": "79_JAF",
+    "variants": [
+      {
+        "id": "79_JAF",
+        "rarity": "rare"
+      },
+      {
+        "id": "212_JAF",
+        "rarity": "enchanted"
       }
     ]
   },
@@ -889,6 +967,19 @@
       },
       {
         "id": "215_JAF",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "101_JAF",
+    "variants": [
+      {
+        "id": "101_JAF",
+        "rarity": "legendary"
+      },
+      {
+        "id": "214_JAF",
         "rarity": "enchanted"
       }
     ]

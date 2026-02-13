@@ -119,10 +119,20 @@ export class PlayActionAction extends PlayCardAction {
 
     public moveEventToDiscard(context: PlayCardContext) {
         const destination: MoveZoneDestination = this.createdWithProperties.destinationAfterPlay ?? ZoneName.Discard;
-        const cardPlayedAction = this.generateOnPlayEvent(context, {
+
+        const additionalProps: any = {
             resolver: this,
             handler: () => context.source.moveTo(destination)
-        });
+        };
+
+        // For Sing Together songs, add the singers to the event.
+        // SelectCardSystem stores the chosen characters in context.targets['cost'] during cost resolution.
+        if (context.playType === 'playFromHandSingTogether' && context.targets?.cost != null) {
+            const singers = Array.isArray(context.targets.cost) ? context.targets.cost : [context.targets.cost];
+            additionalProps.singers = singers;
+        }
+
+        const cardPlayedAction = this.generateOnPlayEvent(context, additionalProps);
 
         const events = [cardPlayedAction];
 

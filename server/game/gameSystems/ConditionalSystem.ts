@@ -3,7 +3,6 @@ import { GameStateChangeRequired, MetaEventName } from '../core/Constants';
 import type { GameEvent } from '../core/event/GameEvent';
 import type { GameSystem, IGameSystemProperties } from '../core/gameSystem/GameSystem';
 import { AggregateSystem } from '../core/gameSystem/AggregateSystem';
-import AbilityHelper from '../AbilityHelper';
 import { NoActionSystem } from './NoActionSystem';
 import * as Contract from '../core/utils/Contract';
 import type { Player } from '../core/Player';
@@ -15,13 +14,16 @@ export interface IConditionalSystemProperties<TContext extends AbilityContext = 
     onFalse?: GameSystem<TContext>;
 }
 
+/** Default no-op system used when onTrue/onFalse are omitted. Avoids AbilityHelper to prevent circular dependency at load time. */
+const defaultNoAction = new NoActionSystem({}) as GameSystem<AbilityContext>;
+
 export class ConditionalSystem<TContext extends AbilityContext = AbilityContext> extends AggregateSystem<TContext, IConditionalSystemProperties<TContext>> {
     public override readonly eventName = MetaEventName.Conditional;
 
     protected override readonly defaultProperties: IConditionalSystemProperties<TContext> = {
         condition: null,
-        onTrue: AbilityHelper.immediateEffects.noAction(),
-        onFalse: AbilityHelper.immediateEffects.noAction(),
+        onTrue: defaultNoAction as GameSystem<TContext>,
+        onFalse: defaultNoAction as GameSystem<TContext>,
     };
 
     public override getInnerSystems(properties: IConditionalSystemProperties<TContext>) {

@@ -894,6 +894,19 @@
     ]
   },
   {
+    "id": "200_ARI",
+    "variants": [
+      {
+        "id": "200_ARI",
+        "rarity": "legendary"
+      },
+      {
+        "id": "221_ARI",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
     "id": "201_ARI",
     "variants": [
       {

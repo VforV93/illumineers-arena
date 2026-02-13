@@ -752,6 +752,19 @@
     ]
   },
   {
+    "id": "2_ARI",
+    "variants": [
+      {
+        "id": "2_ARI",
+        "rarity": "rare"
+      },
+      {
+        "id": "21P2_ARI",
+        "rarity": "special_challenge"
+      }
+    ]
+  },
+  {
     "id": "4_ARI",
     "variants": [
       {
@@ -769,6 +782,19 @@
     ]
   },
   {
+    "id": "35_ARI",
+    "variants": [
+      {
+        "id": "35_ARI",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "206_ARI",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
     "id": "82_ARI",
     "variants": [
       {
@@ -778,6 +804,27 @@
       {
         "id": "211_ARI",
         "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "96_ARI",
+    "variants": [
+      {
+        "id": "96_ARI",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "214_ARI",
+        "rarity": "enchanted"
+      },
+      {
+        "id": "24AP2_ARI",
+        "rarity": "special_challenge"
+      },
+      {
+        "id": "24BP2_ARI",
+        "rarity": "special_challenge_enchanted"
       }
     ]
   },
@@ -804,6 +851,32 @@
       {
         "id": "26P2_ARI",
         "rarity": "special"
+      }
+    ]
+  },
+  {
+    "id": "178_ARI",
+    "variants": [
+      {
+        "id": "178_ARI",
+        "rarity": "rare"
+      },
+      {
+        "id": "220_ARI",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "201_ARI",
+    "variants": [
+      {
+        "id": "201_ARI",
+        "rarity": "rare"
+      },
+      {
+        "id": "222_ARI",
+        "rarity": "enchanted"
       }
     ]
   },

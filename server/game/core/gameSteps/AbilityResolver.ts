@@ -340,6 +340,12 @@ export class AbilityResolver extends BaseStepWithPipeline {
         this.context.ability.displayMessage(this.context);
         this.context.stage = Stage.Effect;
 
+        // Clear last-played-action-card when the player performs any move (quest, challenge, ink, etc.);
+        // PlayCardAction will set it again when playing an action card.
+        if (this.context.ability.isPlayerAction()) {
+            this.context.game.clientUIProperties.lastPlayedCard = undefined;
+        }
+
         this.context.ability.executeHandler(this.context);
     }
 

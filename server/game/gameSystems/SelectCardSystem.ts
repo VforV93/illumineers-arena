@@ -106,6 +106,15 @@ export class SelectCardSystem<TContext extends AbilityContext = AbilityContext> 
                 }
 
                 properties.immediateEffect.queueGenerateEventGameSteps(events, context, additionalProperties);
+                // When we add events asynchronously (after user selects), we must open the window here—callers
+                // check events.length before the user has selected, so they never open. Do NOT open when we're a
+                // cost: AbilityResolver.payCosts() will open costResults.events, so opening here would double-open.
+                if (events.length > 0 && !properties.isCost) {
+                    context.game.queueSimpleStep(
+                        () => context.game.openEventWindow(events),
+                        `Open event window for select card immediate effect "${properties.name}"`
+                    );
+                }
             } else {
                 properties.cancelHandler?.();
             }

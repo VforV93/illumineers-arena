@@ -136,12 +136,9 @@ export class DiscardCardsFromHandSystem<TContext extends AbilityContext = Abilit
                             context.game.openEventWindow(events);
                         }, 'open discard event window before ifYouDoWithDiscardedCards');
                         context.game.queueSimpleStep(() => {
-                            const followUpSystem = ifYouDo(context, discardedCards);
                             const followUpEvents: GameEvent[] = [];
+                            const followUpSystem = ifYouDo(context, discardedCards);
                             followUpSystem.queueGenerateEventGameSteps(followUpEvents, context);
-                            if (followUpEvents.length > 0) {
-                                context.game.openEventWindow(followUpEvents);
-                            }
                         }, 'run ifYouDoWithDiscardedCards after discard');
                     }
                     return true;

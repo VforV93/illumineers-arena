@@ -10,6 +10,9 @@ export interface IMoveToLocationProperties<TContext extends AbilityContext = Abi
     targetCondition?: (card: Card, context: TContext) => boolean;
     message?: string;
     originalReadyInksCount?: number;
+
+    /** When true, skip the ink-cost check (e.g. for "move for free" abilities). */
+    ignoreMoveCost?: boolean;
 }
 
 
@@ -39,9 +42,13 @@ export class MoveToLocationSystem<TContext extends AbilityContext = AbilityConte
     public override canAffectInternal(card: Card, context: TContext): boolean {
         const props = this.generatePropertiesFromContext(context);
 
-        if (!card.isLocation() || props.originalReadyInksCount < card.getMoveCost()) {
+        if (!card.isLocation()) {
             return false;
-        } else if (!super.canAffectInternal(card, context)) {
+        }
+        if (!props.ignoreMoveCost && (props.originalReadyInksCount ?? 0) < card.getMoveCost()) {
+            return false;
+        }
+        if (!super.canAffectInternal(card, context)) {
             return false;
         } else if (context.source.hasRestriction(AbilityRestriction.MoveToLocation, context)) {
             return false;

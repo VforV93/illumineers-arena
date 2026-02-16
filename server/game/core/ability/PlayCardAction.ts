@@ -290,6 +290,8 @@ export abstract class PlayCardAction extends PlayerAction {
                 playType: context.playType,
                 inkColors: context.source.inkColors,
             };
+        } else {
+            context.game.clientUIProperties.lastPlayedCard = undefined;
         }
     }
 

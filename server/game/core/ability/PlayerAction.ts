@@ -7,6 +7,10 @@ import type { AbilityContext } from './AbilityContext.js';
 export abstract class PlayerAction extends PlayerOrCardAbility {
     public cannotBeCancelled: boolean;
 
+    public override isPlayerAction(): boolean {
+        return true;
+    }
+
     public constructor(game: Game, card: Card, title: string, costs = [], targetResolver, triggerHandlingMode = TriggerHandlingMode.ResolvesTriggers) {
         const properties = { cost: costs, title, triggerHandlingMode, targetResolver: undefined };
         if (targetResolver) {

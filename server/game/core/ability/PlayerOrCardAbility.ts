@@ -406,6 +406,11 @@ export abstract class PlayerOrCardAbility<T extends IPlayerOrCardAbilityState = 
         return false;
     }
 
+    /** Indicates whether this ability is a player-initiated move (quest, challenge, play card, ink, move, etc.) */
+    public isPlayerAction(): boolean {
+        return false;
+    }
+
     /** Indicates whether this ability is an ability from card text as opposed to other types of actions like playing a card */
     public isCardAbility(): this is CardAbility {
         return false;

@@ -1,6 +1,6 @@
 describe('Moana - Kakamora Leader', function() {
     integration(function(contextRef) {
-        describe('[GATHERING FORCES] When you play this character, you may move any number of your characters to the same location for free.', function() {
+        describe('[GATHERING FORCES] When you play this character, you may move any number of your characters to the same location for free. If you do, gain 1 lore for each character you moved.', function() {
             describe('play her and move only her to a location (location already in play)', function() {
                 beforeEach(function () {
                     return contextRef.setupTestAsync({
@@ -202,7 +202,7 @@ describe('Moana - Kakamora Leader', function() {
 
                     // Sugar Rush trigger is "when you move a character here FROM A LOCATION" - from board has no parentLocation, so no trigger
                     expect(context.sugarRushSpeedwayFinishLine).toBeInZone('location');
-                    expect(context.player1.lore).toBe(initialLore);
+                    expect(context.player1.lore).toBe(initialLore + 1);
                     // Hand: played Moana (1 card), no Sugar Rush draw, so hand is empty
                     expect(context.player1.hand.length).toBe(initialHandSize - 1);
                 });
@@ -249,7 +249,7 @@ describe('Moana - Kakamora Leader', function() {
                     context.player1.clickPrompt('Trigger');
 
                     expect(context.sugarRushSpeedwayFinishLine).toBeInZone('discard');
-                    expect(context.player1.lore).toBe(initialLore + 3);
+                    expect(context.player1.lore).toBe(initialLore + 3 + 1); // 3 from Sugar Rush trigger + 1 from Moana (1 character moved)
                     // Hand: played Moana (-1), then draw 3 from Sugar Rush
                     expect(context.player1.hand.length).toBe(initialHandSize - 1 + 3);
                 });

@@ -1,6 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { CardType, RelativePlayer, TargetMode, ZoneName } from '../../../core/Constants';
+import { CardType, GainLoreType, RelativePlayer, TargetMode, ZoneName } from '../../../core/Constants';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
@@ -16,7 +16,7 @@ export default class MoanaKakamoraLeader extends CharacterCard {
 
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
-            title: '[GATHERING FORCES] When you play this character, you may move any number of your characters to the same location for free. If you do, gain 1 lore.',
+            title: '[GATHERING FORCES] When you play this character, you may move any number of your characters to the same location for free. If you do, gain 1 lore for each character you moved.',
             targetResolver: {
                 canChooseNoCards: true,
                 mode: TargetMode.Unlimited,
@@ -32,10 +32,17 @@ export default class MoanaKakamoraLeader extends CharacterCard {
                     controller: RelativePlayer.Self,
                     zoneFilter: ZoneName.Location,
                     cardCondition: (card, context) => card.isLocation() && context.source.owner.getPlayLocations().includes(card),
-                    immediateEffect: AbilityHelper.immediateEffects.moveToLocation({
-                        ignoreMoveCost: true,
-                        charactersToMove: ifYouDoContext.target
-                    })
+                    immediateEffect: AbilityHelper.immediateEffects.sequential([
+                        AbilityHelper.immediateEffects.moveToLocation({
+                            ignoreMoveCost: true,
+                            charactersToMove: ifYouDoContext.target
+                        }),
+                        AbilityHelper.immediateEffects.gainLore((context) => ({
+                            loreAmount: ifYouDoContext.target.length,
+                            type: GainLoreType.Other,
+                            target: context.source?.owner ?? context.player
+                        }))
+                    ])
                 },
             })
         });

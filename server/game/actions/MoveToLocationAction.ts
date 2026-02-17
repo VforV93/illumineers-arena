@@ -71,7 +71,7 @@ export class MoveToLocationAction extends PlayerAction {
         };
 
         const event = new MoveToLocationSystem(props).generateEvent(context, {}, true);
-        (event as any).lastKnownInformation.movingCharacterLocation = (context.source as CharacterCard).parentLocation ?? undefined;
+        (event as any).lastKnownInformation.parentLocation = (context.source as CharacterCard).parentLocation ?? undefined;
         context.game.addSubwindowEvents([event]);
     }
 

@@ -21,8 +21,8 @@ export default class SugarRushSpeedwayFinishLine extends LocationCard {
                 onCharacterMovesToLocation: (event, context) =>
                     event.toLocation === context.source &&
                     event.player === context.source.owner &&
-                    event.lastKnownInformation.movingCharacterLocation &&
-                    event.lastKnownInformation.movingCharacterLocation !== context.source
+                    (event.lastKnownInformation?.parentLocation != null) &&
+                    event.lastKnownInformation.parentLocation !== context.source
             },
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.defeat(),

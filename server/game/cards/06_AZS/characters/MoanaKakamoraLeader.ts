@@ -1,7 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { CardType, GainLoreType, RelativePlayer, ZoneName } from '../../../core/Constants';
-import { moveToLocation } from '../../../gameSystems/GameSystemLibrary';
+import { CardType, RelativePlayer, TargetMode, ZoneName } from '../../../core/Constants';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
@@ -17,19 +16,28 @@ export default class MoanaKakamoraLeader extends CharacterCard {
 
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
-            title: '[GATHERING FORCES] When you play this character, you may move this character to one of your locations for free. If you do, gain 1 lore.',
-            optional: true,
+            title: '[GATHERING FORCES] When you play this character, you may move any number of your characters to the same location for free. If you do, gain 1 lore.',
             targetResolver: {
                 canChooseNoCards: true,
-                cardTypeFilter: CardType.Location,
+                mode: TargetMode.Unlimited,
+                cardTypeFilter: CardType.Character,
                 controller: RelativePlayer.Self,
-                zoneFilter: ZoneName.Location,
-                cardCondition: (card, context) => card.isLocation() && context.source.owner.getPlayLocations().includes(card),
-                immediateEffect: AbilityHelper.immediateEffects.sequential(() => [
-                    moveToLocation({ ignoreMoveCost: true }),
-                    AbilityHelper.immediateEffects.gainLore({ loreAmount: 1, type: GainLoreType.Other })
-                ])
-            }
+                zoneFilter: ZoneName.Character,
+                immediateEffect: AbilityHelper.immediateEffects.noAction({ hasLegalTarget: true })
+            },
+            ifYouDo: (ifYouDoContext) => ({
+                title: 'Choose a location to move the chosen characters to.',
+                targetResolver: {
+                    cardTypeFilter: CardType.Location,
+                    controller: RelativePlayer.Self,
+                    zoneFilter: ZoneName.Location,
+                    cardCondition: (card, context) => card.isLocation() && context.source.owner.getPlayLocations().includes(card),
+                    immediateEffect: AbilityHelper.immediateEffects.moveToLocation({
+                        ignoreMoveCost: true,
+                        charactersToMove: ifYouDoContext.target
+                    })
+                },
+            })
         });
     }
 }

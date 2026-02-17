@@ -1,8 +1,7 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { ItemCard } from '../../../core/card/ItemCard';
 import type { IInPlayCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
-import { EffectName, GainLoreType, Subtype } from '../../../core/Constants';
-import { OngoingEffectBuilder } from '../../../core/ongoingEffect/OngoingEffectBuilder';
+import { GainLoreType, RelativePlayer, Subtype } from '../../../core/Constants';
 import type { StateWatcherRegistrar } from '../../../core/stateWatcher/StateWatcherRegistrar';
 import { DefeatSourceType } from '../../../IDamageOrDefeatSource';
 import type { CharactersDefeatedThisPhaseWatcher } from '../../../stateWatchers/CharactersDefeatedThisPhaseWatcher';
@@ -24,8 +23,9 @@ export default class TheThunderquack extends ItemCard {
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
         registrar.addConstantAbility({
             title: '[VIGILANTE JUSTICE] All opposing characters gain the Villain classification.',
-            matchTarget: (card, context) => card.isCharacter() && card.owner === context.source.owner.opponent,
-            ongoingEffect: OngoingEffectBuilder.card.static(EffectName.GainSubtype, Subtype.Villain)
+            targetController: RelativePlayer.Opponent,
+            matchTarget: (card) => card.isCharacter(),
+            ongoingEffect: AbilityHelper.ongoingEffects.gainSubtype(Subtype.Villain)
         });
 
         registrar.addActionAbility({

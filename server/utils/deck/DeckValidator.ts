@@ -55,7 +55,8 @@ const bannedCardsPerFormat = new Map<LorcanaGameFormat, Map<string, string>>([
 
 const maxCopiesOfCards = new Map([
     ['4a_INK', 99],  // Dalmatian Puppy - Tail Wagger
-    ['44_ARI', 2]  // The Glass Slipper
+    ['44_ARI', 2],  // The Glass Slipper
+    ['167_AZS', 99]  // Microbots
 ]);
 
 interface ICardCheckData {

@@ -12,6 +12,7 @@ import * as EnumHelpers from '../utils/EnumHelpers';
 // import type { ILastKnownInformation } from '../../gameSystems/DefeatCardSystem'; manca defeatCardSystem.ts
 import type { MsgArg } from '../chat/GameChat';
 import type { ICharacterCard } from '../card/propertyMixins/CharacterProperties';
+import type { ILocationCard } from '../card/propertyMixins/LocationProperties';
 
 /** Records the "last known information" of a card before it left the arena, in case ability text needs to refer back to it. See SWU 8.12. */
 export interface ILastKnownInformation {
@@ -30,6 +31,7 @@ export interface ILastKnownInformation {
     shiftedCharacters?: ICharacterCard[];
     numberOfCardsUnder?: number;
     cardsUnder?: Card[];
+    parentLocation?: ILocationCard;
 }
 
 
@@ -161,7 +163,8 @@ export abstract class GameSystem<TContext extends AbilityContext = AbilityContex
                 damage: card.damage,
                 shiftedCharacters: card.shiftedCharacterCards,
                 numberOfCardsUnder: card.numberOfCardsUnder(),
-                cardsUnder: card.getCardsUnder()
+                cardsUnder: card.getCardsUnder(),
+                parentLocation: card.parentLocation
             };
         }
 

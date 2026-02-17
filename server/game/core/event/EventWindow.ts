@@ -25,7 +25,7 @@ export class EventWindow extends BaseStepWithPipeline {
     private parentWindow?: EventWindow = null;
     private resolvedEvents: any[] = [];
     private subwindowEvents: any[] = [];
-    private subAbilityStepFn?: () => AbilityContext = null;
+    private subAbilityStepFn?: (resolvedEvents?: any[]) => AbilityContext = null;
     private windowDepth?: number = null;
 
     public get events() {
@@ -98,9 +98,10 @@ export class EventWindow extends BaseStepWithPipeline {
     /**
      * "Sub-ability-steps" are subsequent steps after the initial ability effect, such as "then" or "if you do."
      * This function sets a generator method which will be used to evaluate the context after event resolution and,
-     * if appropriate, create the sub-ability step to be resolved next
+     * if appropriate, create the sub-ability step to be resolved next.
+     * The callback receives the resolved events from this window so ifYouDo/ifYouDoNot can make decisions based on actual resolution.
      */
-    public setSubAbilityStep(subAbilityStepFn: () => AbilityContext) {
+    public setSubAbilityStep(subAbilityStepFn: (resolvedEvents?: any[]) => AbilityContext) {
         Contract.assertIsNullLike(this.subAbilityStepFn, 'Attempting to set event window\'s then ability but it is already set');
 
         this.subAbilityStepFn = subAbilityStepFn;
@@ -246,7 +247,7 @@ export class EventWindow extends BaseStepWithPipeline {
             return;
         }
 
-        const subAbilityStep = this.subAbilityStepFn();
+        const subAbilityStep = this.subAbilityStepFn(this.resolvedEvents);
         if (!!subAbilityStep) {
             this.game.resolveAbility(subAbilityStep);
         }

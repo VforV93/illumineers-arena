@@ -68,7 +68,9 @@ export class ChooseModalEffectsSystem<TContext extends AbilityContext = AbilityC
         // Add generate event to perform the gameSystem selected
         context.game.queueSimpleStep(() => {
             const eventsForThisAction = [];
-            selectedSystem.queueGenerateEventGameSteps(eventsForThisAction, context);
+            // When we open the window ourselves (non-last choice), tell child systems (e.g. SelectCardSystem) not to open it again
+            const callerOpensEventWindow = amountOfRemainingChoices !== 1;
+            selectedSystem.queueGenerateEventGameSteps(eventsForThisAction, context, { callerOpensEventWindow } as any);
             context.game.addMessage('{0} chooses "{1}"', context.source.owner, selectedPrompt);
             context.game.queueSimpleStep(() => {
                 if (amountOfRemainingChoices !== 1) {

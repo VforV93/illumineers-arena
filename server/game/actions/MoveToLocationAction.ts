@@ -10,6 +10,7 @@ import * as Contract from '../core/utils/Contract';
 import { GameEvent } from '../core/event/GameEvent';
 import { moveToLocation } from '../gameSystems/GameSystemLibrary';
 import AbilityHelper from '../AbilityHelper';
+import type { CharacterCard } from '../core/card/CharacterCard';
 
 export class MoveToLocationAction extends PlayerAction {
     public constructor(game: Game, card: Card, private moveToLocationProperties?: IMoveToLocationProperties) {
@@ -69,8 +70,9 @@ export class MoveToLocationAction extends PlayerAction {
             target: context.target,
         };
 
-        const events = [new MoveToLocationSystem(props).generateEvent(context)];
-        context.game.addSubwindowEvents(events);
+        const event = new MoveToLocationSystem(props).generateEvent(context, {}, true);
+        (event as any).lastKnownInformation.parentLocation = (context.source as CharacterCard).parentLocation ?? undefined;
+        context.game.addSubwindowEvents([event]);
     }
 
     protected generateOnMoveToLocationEvent(context: AbilityContext, additionalProps: any = {}) {

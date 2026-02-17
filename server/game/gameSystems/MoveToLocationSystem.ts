@@ -4,12 +4,23 @@ import type { CharacterCard } from '../core/card/CharacterCard';
 import { AbilityRestriction, CardType, EventName, type CardTypeFilter } from '../core/Constants';
 import { CardTargetSystem, type ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
 import * as Contract from '../core/utils/Contract';
+import * as Helpers from '../core/utils/Helpers';
+import type { GameEvent } from '../core/event/GameEvent';
 
 export interface IMoveToLocationProperties<TContext extends AbilityContext = AbilityContext> extends ICardTargetSystemProperties {
     title?: string;
     targetCondition?: (card: Card, context: TContext) => boolean;
     message?: string;
     originalReadyInksCount?: number;
+
+    /** When true, skip the ink-cost check (e.g. for "move for free" abilities). */
+    ignoreMoveCost?: boolean;
+
+    /**
+     * When set, move these characters to the target location instead of context.source.
+     * Target (location) still comes from the resolver or context.
+     */
+    charactersToMove?: Card | Card[] | ((context: TContext) => Card | Card[]);
 }
 
 
@@ -19,6 +30,38 @@ export class MoveToLocationSystem<TContext extends AbilityContext = AbilityConte
     public override readonly costDescription = 'moving {0} into Location';
 
     protected override readonly targetTypeFilter: CardTypeFilter[] = [CardType.Location, CardType.Character];
+
+    public override queueGenerateEventGameSteps(
+        events: GameEvent[],
+        context: TContext,
+        additionalProperties: Partial<IMoveToLocationProperties<TContext>> = {}
+    ): void {
+        const props = this.generatePropertiesFromContext(context, additionalProperties);
+        const charactersToMove = props.charactersToMove;
+
+        // Custom handling: move a provided list of characters one-by-one to the chosen location.
+        if (charactersToMove != null) {
+            const location = Helpers.asArray(props.target)[0];
+            if (!location?.isLocation?.()) {
+                return;
+            }
+
+            const characters = Helpers.asArray(
+                typeof charactersToMove === 'function' ? charactersToMove(context) : charactersToMove
+            ).filter((c) => c?.isCharacter?.());
+
+            // Generate one move event per character, preserving per-character context (source).
+            for (const char of characters) {
+                const contextCopy = context.copy({ source: char }) as TContext;
+                const mergedProps = { ...additionalProperties, ignoreMoveCost: props.ignoreMoveCost ?? true };
+                events.push(this.generateRetargetedEvent(location, contextCopy, mergedProps));
+            }
+            return;
+        }
+
+        // Default single-target behaviour.
+        super.queueGenerateEventGameSteps(events, context, additionalProperties);
+    }
 
     public override eventHandler(event): void {
         const character = event.fromCharacter;
@@ -39,9 +82,13 @@ export class MoveToLocationSystem<TContext extends AbilityContext = AbilityConte
     public override canAffectInternal(card: Card, context: TContext): boolean {
         const props = this.generatePropertiesFromContext(context);
 
-        if (!card.isLocation() || props.originalReadyInksCount < card.getMoveCost()) {
+        if (!card.isLocation()) {
             return false;
-        } else if (!super.canAffectInternal(card, context)) {
+        }
+        if (!props.ignoreMoveCost && (props.originalReadyInksCount ?? 0) < card.getMoveCost()) {
+            return false;
+        }
+        if (!super.canAffectInternal(card, context)) {
             return false;
         } else if (context.source.hasRestriction(AbilityRestriction.MoveToLocation, context)) {
             return false;
@@ -50,6 +97,11 @@ export class MoveToLocationSystem<TContext extends AbilityContext = AbilityConte
         }
 
         return true;
+    }
+
+    public override updateEvent(event: GameEvent, target: any, context: TContext, additionalProperties: any): void {
+        this.addLastKnownInformationToEvent(event, context.source);
+        super.updateEvent(event, target, context, additionalProperties);
     }
 
     protected override addPropertiesToEvent(event, card: Card, context: TContext, additionalProperties: any): void {

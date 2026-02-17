@@ -110,8 +110,21 @@ export class SelectCardSystem<TContext extends AbilityContext = AbilityContext> 
                 // check events.length before the user has selected, so they never open. Do NOT open when we're a
                 // cost: AbilityResolver.payCosts() will open costResults.events, so opening here would double-open.
                 if (events.length > 0 && !properties.isCost) {
+                    // mark to defer ifYouDo/ifYouDoNot resolution until this window resolves
+                    (context as any).deferIfYouDoSubStep = true;
                     context.game.queueSimpleStep(
-                        () => context.game.openEventWindow(events),
+                        () => {
+                            const window = context.game.openEventWindow(events);
+                            // If the parent ability has ifYouDo/ifYouDoNot, set the sub-ability step so it evaluates
+                            // based on the events that actually resolved here (e.g., return-to-hand), preventing
+                            // false ifYouDoNot on async selectCard flows (MadamMim).
+                            const ability = context.ability as any;
+                            if (ability?.getSubAbilityStepContext && (ability.properties?.ifYouDo || ability.properties?.ifYouDoNot)) {
+                                window.setSubAbilityStep((resolvedEvents) =>
+                                    ability.getSubAbilityStepContext(context, resolvedEvents ?? [])
+                                );
+                            }
+                        },
                         `Open event window for select card immediate effect "${properties.name}"`
                     );
                 }

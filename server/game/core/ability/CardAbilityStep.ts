@@ -182,9 +182,14 @@ export class CardAbilityStep<T extends IPlayerOrCardAbilityState = IPlayerOrCard
             const eventsToResolve = context.events.filter((event) => event.canResolve);
             if (eventsToResolve.length > 0) {
                 const window = this.openEventWindow(eventsToResolve);
-                window.setSubAbilityStep(() => this.getSubAbilityStepContext(context, eventsToResolve));
+                window.setSubAbilityStep((resolvedEvents) => this.getSubAbilityStepContext(context, resolvedEvents ?? eventsToResolve));
                 // if no events for the current step, skip directly to the "then" step (if any)
             } else {
+                // Some systems (e.g., selectCard) add events asynchronously after user input.
+                // In those cases, defer sub-ability resolution to the window they open.
+                if ((context as any).deferIfYouDoSubStep) {
+                    return;
+                }
                 const subAbilityStep = this.getSubAbilityStepContext(context, []);
                 if (!!subAbilityStep) {
                     this.game.resolveAbility(subAbilityStep);

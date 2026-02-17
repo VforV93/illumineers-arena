@@ -75,6 +75,12 @@ export class SelectCardSystem<TContext extends AbilityContext = AbilityContext> 
 
         const properties = this.generatePropertiesFromContext(context, additionalProperties);
         const canCancel = properties.cancelHandler != null;
+        // When used inside ChooseModalEffectsSystem with amountOfChoices > 1, the caller opens the event window
+        // for the same events; we must not open again or we get duplicate windows and double triggers.
+        const callerOpensEventWindow = (additionalProperties as any)?.callerOpensEventWindow === true;
+        if (callerOpensEventWindow) {
+            (context as any).callerOpensEventWindow = true;
+        }
 
         const targetResolver = this.generateTargetResolver(context, additionalProperties);
         const targetResults = context.ability?.getDefaultTargetResults(context, canCancel) ?? {
@@ -109,7 +115,8 @@ export class SelectCardSystem<TContext extends AbilityContext = AbilityContext> 
                 // When we add events asynchronously (after user selects), we must open the window here—callers
                 // check events.length before the user has selected, so they never open. Do NOT open when we're a
                 // cost: AbilityResolver.payCosts() will open costResults.events, so opening here would double-open.
-                if (events.length > 0 && !properties.isCost) {
+                // Do NOT open when caller (e.g. ChooseModalEffectsSystem with amountOfChoices > 1) opens the window.
+                if (events.length > 0 && !properties.isCost && !(context as any).callerOpensEventWindow) {
                     // mark to defer ifYouDo/ifYouDoNot resolution until this window resolves
                     (context as any).deferIfYouDoSubStep = true;
                     context.game.queueSimpleStep(

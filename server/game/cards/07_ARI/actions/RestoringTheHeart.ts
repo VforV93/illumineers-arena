@@ -18,16 +18,21 @@ export default class RestoringTheHeart extends ActionCard {
             title: 'Remove up to 3 damage from chosen character or location. Draw a card.',
             immediateEffect: AbilityHelper.immediateEffects.sequential([
                 AbilityHelper.immediateEffects.draw(),
-                AbilityHelper.immediateEffects.distributeHealingAmong({
-                    cardCondition: (card) => (card.isCharacter() || card.isLocation()) && (card.damage ?? 0) > 0,
-                    amountToDistribute: 3,
-                    maxPerTarget: 3,
-                    maxTargets: 1,
-                    canChooseNoTargets: true,
-                    canDistributeLess: true,
+                AbilityHelper.immediateEffects.selectCard({
+                    canChooseNoCards: true,
                     cardTypeFilter: [CardType.Character, CardType.Location],
                     zoneFilter: WildcardZoneName.AnyPlay,
-                    isRemoving: true,
+                    cardCondition: (card) => card.isCharacter() || card.isLocation(),
+                    immediateEffect: AbilityHelper.immediateEffects.distributeHealingAmong({
+                        cardCondition: (card) => (card.isCharacter() || card.isLocation()) && card.damage > 0,
+                        amountToDistribute: 3,
+                        maxPerTarget: 3,
+                        canChooseNoTargets: true,
+                        canDistributeLess: true,
+                        cardTypeFilter: [CardType.Character, CardType.Location],
+                        zoneFilter: WildcardZoneName.AnyPlay,
+                        isRemoving: true,
+                    }),
                 })
             ])
         });

@@ -26,8 +26,7 @@ export default class DarkwingsChairSet extends ItemCard {
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,
                 immediateEffect: AbilityHelper.immediateEffects.distributeHealingAmong((context) => ({
-                    target: context.target,
-                    cardCondition: (card, context) => card.isCharacter() && card.damage > 0 && card.uuid === context.target.uuid,
+                    cardCondition: (card) => card.isCharacter() && card.damage > 0,
                     amountToDistribute: context.target.title === 'Darkwing Duck' ? 4 : 2,
                     controller: WildcardRelativePlayer.Any,
                     canChooseNoTargets: true,

@@ -31,8 +31,8 @@ export default class BaymaxPersonalHealthcareCompanion extends CharacterCard {
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,
                 controller: WildcardRelativePlayer.Any,
-                cardCondition: (card, context) => card.uuid !== context.source.uuid && card.isCharacter() && (card.damage ?? 0) > 0,
-                immediateEffect: AbilityHelper.immediateEffects.distributeHealingAmong((context) => ({
+                cardCondition: (card, context) => card.isCharacter() && card.uuid !== context.source.uuid,
+                immediateEffect: AbilityHelper.immediateEffects.distributeHealingAmong({
                     amountToDistribute: 1,
                     maxPerTarget: 1,
                     canDistributeLess: true,
@@ -40,10 +40,10 @@ export default class BaymaxPersonalHealthcareCompanion extends CharacterCard {
                     controller: WildcardRelativePlayer.Any,
                     cardTypeFilter: CardType.Character,
                     zoneFilter: ZoneName.Character,
-                    cardCondition: (card) => context.target != null && card === context.target,
+                    cardCondition: (card) => card.isCharacter() && card.damage > 0,
                     isRemoving: true,
                     maxTargets: 1
-                }))
+                })
             }
         });
     }

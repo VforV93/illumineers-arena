@@ -1,6 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { CardType, GainLoreType, RelativePlayer, ZoneName } from '../../../core/Constants';
+import { CardType, EventName, GainLoreType, RelativePlayer, ZoneName } from '../../../core/Constants';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
@@ -32,7 +32,7 @@ export default class BaymaxArmoredCompanion extends CharacterCard {
                 })
             }),
             ifYouDo: (ifYouDoContext) => {
-                const healedEvent = ifYouDoContext.events.find((e) => e.name === 'onDamageHealed');
+                const healedEvent = ifYouDoContext.events.find((e) => e.name === EventName.OnDamageHealed);
                 const damageHealed = healedEvent?.damageHealed ?? 0;
                 return {
                     title: 'Gain 1 lore for each 1 damage removed this way.',
@@ -61,7 +61,7 @@ export default class BaymaxArmoredCompanion extends CharacterCard {
                 })
             }),
             ifYouDo: (ifYouDoContext) => {
-                const healedEvent = ifYouDoContext.events.find((e) => e.name === 'onDamageHealed');
+                const healedEvent = ifYouDoContext.events.find((e) => e.name === EventName.OnDamageHealed);
                 const damageHealed = healedEvent?.damageHealed ?? 0;
                 return {
                     title: 'Gain 1 lore for each 1 damage removed this way.',

@@ -75,7 +75,8 @@ describe('Nala Undaunted Lioness', function() {
                 expect(context.baymaxArmoredCompanion).toBeInZone('character');
 
                 // Baymax's ability allows healing another character
-                expect(context.player1).toBeAbleToSelectExactly([context.nalaUndauntedLioness]);
+                expect(context.player1).toBeAbleToSelectExactly([context.nalaUndauntedLioness, context.basilPracticedDetective]);
+                context.player1.clickCard(context.nalaUndauntedLioness);
                 context.player1.setDistributeHealingPromptState(new Map([
                     [context.nalaUndauntedLioness, 2],
                 ]));

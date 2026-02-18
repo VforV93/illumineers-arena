@@ -111,6 +111,7 @@ describe('Rhino Power Hamster', function() {
 
                 // Baymax's ability allows healing another character
                 expect(context.player1).toBeAbleToSelectExactly([context.rhinoPowerHamster]);
+                context.player1.clickCard(context.rhinoPowerHamster);
                 context.player1.setDistributeHealingPromptState(new Map([
                     [context.rhinoPowerHamster, 2],
                 ]));

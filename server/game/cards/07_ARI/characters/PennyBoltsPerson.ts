@@ -22,10 +22,7 @@ export default class PennyBoltsPerson extends CharacterCard {
                 zoneFilter: ZoneName.Character,
                 immediateEffect: AbilityHelper.immediateEffects.sequential((context) => [
                     AbilityHelper.immediateEffects.distributeHealingAmong({
-                        cardCondition: (card, context) =>
-                            card.isCharacter() &&
-                            card.damage > 0 &&
-                            card.uuid === context.target.uuid,
+                        cardCondition: (card) => card.isCharacter() && card.damage > 0,
                         amountToDistribute: 2,
                         canChooseNoTargets: true,
                         canDistributeLess: true,
@@ -35,8 +32,8 @@ export default class PennyBoltsPerson extends CharacterCard {
                     }),
                     AbilityHelper.immediateEffects.cardLastingEffectUntilStartOfNextTurn((ctx) => ({
                         target: ctx.target,
+                        targetPlayer: ctx.player,
                         effect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Resist, amount: 1 }),
-                        targetPlayer: ctx.player
                     }))
                 ])
             }

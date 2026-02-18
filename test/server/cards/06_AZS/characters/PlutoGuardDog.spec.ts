@@ -1,3 +1,4 @@
+
 describe('Pluto Guard Dog', function() {
     integration(function(contextRef) {
         describe('Pluto Guard Dog\'s ability, [GOOD BOY] While this character has no damage, he gets +4<STRENGTH>', function() {
@@ -56,7 +57,8 @@ describe('Pluto Guard Dog', function() {
                 expect(context.baymaxArmoredCompanion).toBeInZone('character');
 
                 // Baymax's ability allows healing another character
-                expect(context.player1).toBeAbleToSelectExactly([context.plutoGuardDog]);
+                expect(context.player1).toBeAbleToSelectExactly([context.plutoGuardDog, context.elsaSnowQueen]);
+                context.player1.clickCard(context.plutoGuardDog);
                 context.player1.setDistributeHealingPromptState(new Map([
                     [context.plutoGuardDog, 2],
                 ]));

@@ -32,8 +32,8 @@ describe('Baymax Armored Companion', function() {
                 ]);
                 context.player1.clickPrompt('Play Baymax');
                 expect(context.baymaxArmoredCompanion).toBeInZone('character');
-
                 expect(context.player1).toBeAbleToSelectExactly([context.aliceSavvySailor, context.johnSilverShipsCook]);
+                context.player1.clickCard(context.aliceSavvySailor);
                 context.player1.setDistributeHealingPromptState(new Map([
                     [context.aliceSavvySailor, 2],
                 ]));
@@ -49,7 +49,8 @@ describe('Baymax Armored Companion', function() {
                     'Cancel'
                 ]);
                 context.player1.clickPrompt('Quest');
-                expect(context.player1).toBeAbleToSelectExactly([context.johnSilverShipsCook]);
+                expect(context.player1).toBeAbleToSelectExactly([context.aliceSavvySailor, context.johnSilverShipsCook]);
+                context.player1.clickCard(context.johnSilverShipsCook);
                 context.player1.setDistributeHealingPromptState(new Map([
                     [context.johnSilverShipsCook, 1],
                 ]));

@@ -111,6 +111,9 @@ export class SelectCardSystem<TContext extends AbilityContext = AbilityContext> 
                     }
                 }
 
+                // So immediateEffect (e.g. DistributeHealingSystem) restricts to selected cards only, like targetResolver flow
+                properties.immediateEffect.setDefaultTargetFn((ctx) => ctx.targets[properties.name]);
+                (context as any).targetsFromSelectCard = true;
                 properties.immediateEffect.queueGenerateEventGameSteps(events, context, additionalProperties);
                 // When we add events asynchronously (after user selects), we must open the window here—callers
                 // check events.length before the user has selected, so they never open. Do NOT open when we're a

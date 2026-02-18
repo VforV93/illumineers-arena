@@ -19,13 +19,12 @@ export default class ShesYourPerson extends ActionCard {
                 amountOfChoices: 1,
                 choices: () => ({
                     ['Remove up to 3 damage from chosen character']: AbilityHelper.immediateEffects.selectCard({
+                        canChooseNoCards: true,
                         cardTypeFilter: CardType.Character,
                         zoneFilter: ZoneName.Character,
                         cardCondition: (card) => card.isCharacter(),
                         immediateEffect: AbilityHelper.immediateEffects.distributeHealingAmong({
-                            cardCondition: (card, context) =>
-                                card.isCharacter() &&
-                                card.uuid === context.target.uuid,
+                            cardCondition: (card) => card.isCharacter() && card.damage > 0,
                             amountToDistribute: 3,
                             canChooseNoTargets: true,
                             canDistributeLess: true,

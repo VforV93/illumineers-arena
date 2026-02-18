@@ -23,6 +23,7 @@ export default class ReubenSandwichExpert extends CharacterCard {
                 immediateEffect: AbilityHelper.immediateEffects.distributeHealingAmong({
                     cardCondition: (card) => card.isCharacter() && card.damage > 0,
                     amountToDistribute: 2,
+                    canDistributeLess: true,
                     controller: RelativePlayer.Self,
                     canChooseNoTargets: true,
                     cardTypeFilter: CardType.Character,

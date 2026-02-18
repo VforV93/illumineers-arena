@@ -687,6 +687,19 @@
     ]
   },
   {
+    "id": "35_AZS",
+    "variants": [
+      {
+        "id": "35_AZS",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "207_AZS",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
     "id": "56_AZS",
     "variants": [
       {
@@ -696,6 +709,23 @@
       {
         "id": "209_AZS",
         "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "81_AZS",
+    "variants": [
+      {
+        "id": "81_AZS",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "211_AZS",
+        "rarity": "enchanted"
+      },
+      {
+        "id": "16P3_AZS",
+        "rarity": "special_cruise"
       }
     ]
   },
@@ -739,6 +769,66 @@
     ]
   },
   {
+    "id": "103_AZS",
+    "variants": [
+      {
+        "id": "103_AZS",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "13P3_AZS",
+        "rarity": "special_cruise"
+      },
+      {
+        "id": "18P2_AZS",
+        "rarity": "special_glitter"
+      }
+    ]
+  },
+  {
+    "id": "107_AZS",
+    "variants": [
+      {
+        "id": "107_AZS",
+        "rarity": "rare"
+      },
+      {
+        "id": "214_AZS",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "120_AZS",
+    "variants": [
+      {
+        "id": "120_AZS",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "12P2_AZS",
+        "rarity": "special"
+      },
+      {
+        "id": "17P3_AZS",
+        "rarity": "special_cruise"
+      }
+    ]
+  },
+  {
+    "id": "142_AZS",
+    "variants": [
+      {
+        "id": "142_AZS",
+        "rarity": "legendary"
+      },
+      {
+        "id": "6D23_AZS",
+        "rarity": "special_d23"
+      }
+    ]
+  },
+  {
     "id": "157_AZS",
     "variants": [
       {
@@ -748,6 +838,45 @@
       {
         "id": "9C1_AZS",
         "rarity": "special_challenge_enchanted"
+      }
+    ]
+  },
+  {
+    "id": "150_AZS",
+    "variants": [
+      {
+        "id": "150_AZS",
+        "rarity": "legendary"
+      },
+      {
+        "id": "217_AZS",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "162_AZS",
+    "variants": [
+      {
+        "id": "162_AZS",
+        "rarity": "rare"
+      },
+      {
+        "id": "219_AZS",
+        "rarity": "enchanted"
+      }
+    ]
+  },
+  {
+    "id": "192_AZS",
+    "variants": [
+      {
+        "id": "192_AZS",
+        "rarity": "super_rare"
+      },
+      {
+        "id": "221_AZS",
+        "rarity": "enchanted"
       }
     ]
   },

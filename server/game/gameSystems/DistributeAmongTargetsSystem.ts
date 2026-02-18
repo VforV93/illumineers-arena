@@ -138,14 +138,30 @@ export abstract class DistributeAmongTargetsSystem<
             return;
         }
 
-        if (!properties.selector.hasEnoughTargets(context)) {
+        // When used with a target resolver or selectCard, restrict distribution to the selected cards only
+        const hasTargetResolvers = context.ability?.targetResolvers && context.ability.targetResolvers.length > 0;
+        const targetsFromSelectCard = (context as any).targetsFromSelectCard === true;
+        let legalTargets: Card[];
+        if ((hasTargetResolvers || targetsFromSelectCard) && properties.target != null) {
+            const resolverTargets = Helpers.asArray(properties.target).filter(Boolean) as Card[];
+            if (resolverTargets.length === 0) {
+                return;
+            }
+            legalTargets = resolverTargets.filter((card) => properties.selector.canTarget(card, context));
+        } else {
+            if (!properties.selector.hasEnoughTargets(context)) {
+                return;
+            }
+            legalTargets = properties.selector.getAllLegalTargets(context);
+        }
+
+        if (legalTargets.length === 0) {
             return;
         }
 
-        const legalTargets = properties.selector.getAllLegalTargets(context);
-
-        // generate the meta-event for the entire distribution effect
-        const distributeEvent = this.generateEvent(context) as any;
+        // generate the meta-event for the entire distribution effect (CardTargetSystem.generateEvent expects single target; use first legal target as placeholder)
+        const singleTargetProps: Partial<IDistributeAmongTargetsSystemProperties<TContext>> = { target: legalTargets[0] };
+        const distributeEvent = this.generateEvent(context, singleTargetProps as Partial<TProperties>) as any;
         distributeEvent.individualEvents = [];
         distributeEvent.checkCondition = () => true;
         events.push(distributeEvent);
@@ -203,6 +219,16 @@ export abstract class DistributeAmongTargetsSystem<
 
     public override hasLegalTarget(context: TContext, additionalProperties: Partial<TProperties> = {}): boolean {
         const properties = this.generatePropertiesFromContext(context, additionalProperties);
+        // When used with a target resolver or selectCard, having selected 0 targets is legal if canChooseNoTargets
+        const hasTargetResolvers = context.ability?.targetResolvers && context.ability.targetResolvers.length > 0;
+        const targetsFromSelectCard = (context as any).targetsFromSelectCard === true;
+        if ((hasTargetResolvers || targetsFromSelectCard) && properties.target != null) {
+            const resolverTargets = Helpers.asArray(properties.target).filter(Boolean) as Card[];
+            if (resolverTargets.length === 0) {
+                return (properties.canChooseNoTargets || context.ability.optional) === true;
+            }
+            return resolverTargets.some((card) => this.canAffect(card, context, additionalProperties));
+        }
         return properties.selector.hasEnoughTargets(context);
     }
 

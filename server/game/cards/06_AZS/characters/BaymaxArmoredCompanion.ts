@@ -17,7 +17,9 @@ export default class BaymaxArmoredCompanion extends CharacterCard {
             title: '[THE TREATMENT IS WORKING] When you play this character, you may remove up to 2 damage from another chosen character of yours.',
             immediateEffect: AbilityHelper.immediateEffects.selectCard({
                 cardTypeFilter: CardType.Character,
+                controller: RelativePlayer.Self,
                 zoneFilter: ZoneName.Character,
+                canChooseNoCards: true,
                 cardCondition: (card, context) => card.isCharacter() && card.uuid !== context.source.uuid,
                 immediateEffect: AbilityHelper.immediateEffects.distributeHealingAmong({
                     cardCondition: (card) => card.isCharacter() && card.damage > 0,
@@ -44,7 +46,9 @@ export default class BaymaxArmoredCompanion extends CharacterCard {
             title: '[THE TREATMENT IS WORKING] Whenever this character quests, you may remove up to 2 damage from another chosen character of yours.',
             immediateEffect: AbilityHelper.immediateEffects.selectCard({
                 cardTypeFilter: CardType.Character,
+                controller: RelativePlayer.Self,
                 zoneFilter: ZoneName.Character,
+                canChooseNoCards: true,
                 cardCondition: (card, context) => card.isCharacter() && card.uuid !== context.source.uuid,
                 immediateEffect: AbilityHelper.immediateEffects.distributeHealingAmong({
                     cardCondition: (card) => card.isCharacter() && card.damage > 0,

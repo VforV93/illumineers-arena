@@ -1,24 +1,15 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { PlayType } from '../../../core/Constants';
-import type { StateWatcherRegistrar } from '../../../core/stateWatcher/StateWatcherRegistrar';
-import type { CardsPlayedThisPhaseWatcher } from '../../../stateWatchers/CardsPlayedThisPhaseWatcher';
-
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
 // rules_text: THE MIRACLE IS YOU Once during your turn, whenever one or more of your characters sings a song, you may ready those characters.
 export default class AlmaMadrigalAcceptingGrandmother extends CharacterCard {
-    private cardsPlayedThisPhaseWatcher: CardsPlayedThisPhaseWatcher;
-
     protected override getImplementationId() {
         return {
             id: '34_JAF',
             internalName: 'alma madrigal_accepting grandmother',
         };
-    }
-
-    protected override setupStateWatchers(registrar: StateWatcherRegistrar): void {
-        this.cardsPlayedThisPhaseWatcher = AbilityHelper.stateWatchers.cardsPlayedThisPhase(registrar, this);
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {

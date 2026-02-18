@@ -1,6 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { ActionCard } from '../../../core/card/ActionCard';
-import { CardType, KeywordName, RelativePlayer, ZoneName } from '../../../core/Constants';
+import { CardType, KeywordName, WildcardRelativePlayer, ZoneName } from '../../../core/Constants';
 
 import type { IActionCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
 
@@ -19,7 +19,7 @@ export default class Twitterpated extends ActionCard {
             targetResolver: {
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,
-                controller: RelativePlayer.Self,
+                controller: WildcardRelativePlayer.Any,
                 immediateEffect: AbilityHelper.immediateEffects.cardLastingEffectUntilStartOfNextTurn((context) => ({
                     targetPlayer: context.player,
                     effect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Evasive }),

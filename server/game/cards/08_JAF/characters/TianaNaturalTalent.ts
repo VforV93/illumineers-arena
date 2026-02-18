@@ -30,25 +30,6 @@ export default class TianaNaturalTalent extends CharacterCard {
                     singerValue: 0,
                 }),
             })),
-
-            // AbilityHelper.immediateEffects.sequential((context) => {
-            //     const opposingCharacters = context.player.opponent.getPlayCharacters({
-            //         arena: ZoneName.Character,
-            //     });
-            //     return opposingCharacters.map((card) =>
-            //         AbilityHelper.immediateEffects.cardLastingEffectUntilStartOfNextTurn((ctx) => ({
-            //             target: card,
-            //             targetPlayer: ctx.player,
-            //             effect: AbilityHelper.ongoingEffects.modifyStats({
-            //                 strength: -1,
-            //                 willpower: 0,
-            //                 lore: 0,
-            //                 moveCost: 0,
-            //                 singerValue: 0,
-            //             }),
-            //         }))
-            //     );
-            // }),
         });
     }
 }

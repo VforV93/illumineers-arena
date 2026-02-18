@@ -18,6 +18,7 @@ export default class ArielEtherealVoice extends CharacterCard {
             limit: AbilityHelper.limit.perRound(1),
             when: {
                 onCardPlayed: (event, context) =>
+                    context.source.owner === context.game.actionPhaseActivePlayer &&
                     event.card.controller === context.source.controller &&
                     event.card.isSong() &&
                     context.source.hasCardUnder()

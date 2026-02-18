@@ -14,7 +14,8 @@ export default class KidaCreativeThinker extends CharacterCard {
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addActionAbility({
-            title: '[KEY TO THE PUZZLE] Look at the top 2 cards of your deck. Put one into your inkwell facedown and exerted and the other on the top of your deck.',
+            title: '[KEY TO THE PUZZLE] <EXERT> — Look at the top 2 cards of your deck. Put one into your inkwell facedown and exerted and the other on the top of your deck.',
+            cost: AbilityHelper.costs.exhaustSelf(),
             immediateEffect: AbilityHelper.immediateEffects.deckSearch({
                 targetMode: TargetMode.Single,
                 revealSelected: false,

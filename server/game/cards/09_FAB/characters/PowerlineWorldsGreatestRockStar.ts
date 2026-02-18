@@ -22,7 +22,7 @@ export default class PowerlineWorldsGreatestRockStar extends CharacterCard {
                     context.source.owner === context.game.actionPhaseActivePlayer &&
                     event.card.controller === context.source.controller &&
                     event.card.isSong() &&
-                    event.playType === PlayType.PlayFromHandSing &&
+                    (event.playType === PlayType.PlayFromHandSing || event.playType === PlayType.PlayFromHandSingTogether) &&
                     event.context?.targets?.cost === context.source // check this if it makes sense
             },
             immediateEffect: AbilityHelper.immediateEffects.deckSearch({

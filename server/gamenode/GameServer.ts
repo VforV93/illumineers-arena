@@ -660,7 +660,12 @@ export class GameServer {
 
         app.get('/ongoing-games', (_, res, next) => {
             try {
-                return res.json(this.getOngoingGamesData());
+                const ongoingGames = this.getOngoingGamesData();
+                const queueLengths = this.queue.getQueueLengthFormats();
+                return res.json({
+                    ongoingGames,
+                    queueLengths
+                });
             } catch (err) {
                 logger.error('GameServer (ongoing-games) Server Error: ', err);
                 next(err);

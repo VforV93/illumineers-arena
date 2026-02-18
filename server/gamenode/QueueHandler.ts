@@ -15,6 +15,11 @@ export enum QueuedPlayerState {
     WaitingForConnection = 'waitingForConnection',
 }
 
+export interface QueueLength {
+    format: LorcanaGameFormat;
+    length: number;
+}
+
 export interface QueuedPlayer extends QueuedPlayerToAdd {
     state: QueuedPlayerState;
 }
@@ -178,5 +183,10 @@ export class QueueHandler {
         return Array.from(this.queues.entries())
             .filter(([_, queue]) => queue.length >= 2)
             .map(([format]) => format);
+    }
+
+    public getQueueLengthFormats(): QueueLength[] {
+        return Array.from(this.queues.entries())
+            .map(([format, queue]) => ({ format, length: queue.length })) as QueueLength[];
     }
 }

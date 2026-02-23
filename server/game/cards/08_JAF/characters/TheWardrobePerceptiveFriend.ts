@@ -14,7 +14,7 @@ export default class TheWardrobePerceptiveFriend extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
-        registrar.addWhenPlayedAbility({
+        registrar.addActionAbility({
             title: '[I HAVE JUST THE THING!] <EXERT>, Choose and discard an item card — Draw 2 cards.',
             cost: [AbilityHelper.costs.exhaustSelf(), AbilityHelper.costs.discardCardFromOwnHand({ cardTypeFilter: CardType.Item })],
             immediateEffect: AbilityHelper.immediateEffects.draw({ amount: 2 })

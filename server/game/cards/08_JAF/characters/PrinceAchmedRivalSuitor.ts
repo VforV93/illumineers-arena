@@ -1,6 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { CardType, RelativePlayer, ZoneName } from '../../../core/Constants';
+import { CardType, ZoneName } from '../../../core/Constants';
 import { Subtype } from '../../../core/Constants';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
@@ -21,7 +21,6 @@ export default class PrinceAchmedRivalSuitor extends CharacterCard {
                 canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,
-                controller: RelativePlayer.Self,
                 cardCondition: (card) => card.isCharacter() && card.hasSomeSubtype(Subtype.Princess),
                 immediateEffect: AbilityHelper.immediateEffects.exert(),
             },

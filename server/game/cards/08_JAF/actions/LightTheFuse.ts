@@ -1,6 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { ActionCard } from '../../../core/card/ActionCard';
-import { CardType, RelativePlayer, ZoneName } from '../../../core/Constants';
+import { CardType, ZoneName } from '../../../core/Constants';
 
 import type { IActionCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
 
@@ -19,7 +19,6 @@ export default class LightTheFuse extends ActionCard {
             targetResolver: {
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,
-                controller: RelativePlayer.Self,
                 immediateEffect: AbilityHelper.immediateEffects.damage((context) => {
                     const exertedCount = context.player.getPlayCharacters({ condition: (card) => card.isCharacter() && card.exerted }).length;
                     return { amount: exertedCount };

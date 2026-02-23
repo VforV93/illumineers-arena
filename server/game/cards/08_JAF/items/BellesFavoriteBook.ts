@@ -16,7 +16,7 @@ export default class BellesFavoriteBook extends ItemCard {
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
         registrar.addActionAbility({
             title: '[CHAPTER THREE] <EXERT>, Banish one of your other items — Put the top card of your deck into your inkwell facedown and exerted.',
-            cost: [AbilityHelper.costs.exhaustSelf(), AbilityHelper.costs.defeat({ zoneFilter: ZoneName.Item, controller: RelativePlayer.Self })],
+            cost: [AbilityHelper.costs.exhaustSelf(), AbilityHelper.costs.defeat({ zoneFilter: ZoneName.Item, controller: RelativePlayer.Self, cardCondition: (card, context) => card.uuid !== context.source.uuid })],
             immediateEffect: AbilityHelper.immediateEffects.inkCard((context) => ({
                 target: context.player.getTopCardOfDeck(),
             }))

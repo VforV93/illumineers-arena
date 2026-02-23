@@ -85,6 +85,8 @@ import type { IPutSpecificCardsUnderProperties } from './PutSpecificCardsUnderSy
 import { PutSpecificCardsUnderSystem } from './PutSpecificCardsUnderSystem';
 import type { IShuffleDeckProperties } from './ShuffleDeckSystem';
 import { ShuffleDeckSystem } from './ShuffleDeckSystem';
+import type { ISearchEntireDeckProperties } from './SearchEntireDeckSystem';
+import { SearchEntireDeckSystem } from './SearchEntireDeckSystem';
 
 
 type PropsFactory<Props, TContext extends AbilityContext = AbilityContext> = Props | ((context: TContext) => Props);
@@ -483,6 +485,10 @@ export function discardEntireHand<TContext extends AbilityContext = AbilityConte
  */
 export function deckSearch<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<ISearchDeckProperties<TContext>, TContext>) {
     return new SearchDeckSystem<TContext>(propertyFactory);
+}
+
+export function entireDeckSearch<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<ISearchEntireDeckProperties<TContext>, TContext>) {
+    return new SearchEntireDeckSystem<TContext>(propertyFactory);
 }
 
 export function playCardFromHand<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<Omit<IPlayCardProperties, 'playType' | 'optional'>, TContext>) {

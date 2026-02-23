@@ -214,7 +214,7 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
         };
     }
 
-    private onSearchComplete(properties: ISearchDeckProperties, context: TContext, event: any, selectedCards: Card[], allCards: Card[]): void {
+    protected onSearchComplete(properties: ISearchDeckProperties, context: TContext, event: any, selectedCards: Card[], allCards: Card[]): void {
         event.selectedCards = selectedCards;
         context.selectedPromptCards = Array.from(selectedCards);
 

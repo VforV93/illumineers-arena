@@ -30,9 +30,8 @@ export default class MotherGothelKnowsWhatsBest extends CharacterCard {
             },
             ifYouDo: (ifYouDoContext) => ({
                 title: 'That character gains Challenger +1 and "When this character is banished in a challenge, return this card to your hand" this turn.',
-                // thenCondition: () => (ifYouDoContext.target?.length ?? 0) > 0,
                 immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect(() => ({
-                    target: ifYouDoContext.target[0],
+                    target: ifYouDoContext.target,
                     effect: [
                         AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Challenger, amount: 1 }),
                         AbilityHelper.ongoingEffects.gainAbility({

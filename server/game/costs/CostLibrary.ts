@@ -15,7 +15,7 @@ import { ExertSystem } from '../gameSystems/ExertSystem';
 import type { DistributiveOmit } from '../core/utils/Helpers';
 import { AbilityInkCost } from './AbilityInkCost';
 import { GameSystemCost } from '../core/cost/GameSystemCost';
-import { AbilityType, DamageType, DeckZoneDestination, RelativePlayer, ZoneName } from '../core/Constants';
+import { AbilityType, CardType, DamageType, DeckZoneDestination, RelativePlayer, ZoneName } from '../core/Constants';
 import { DiscardSpecificCardSystem } from '../gameSystems/DiscardSpecificCardSystem';
 import { MetaActionCost } from '../core/cost/MetaActionCost';
 import type { ISelectCardProperties } from '../gameSystems/SelectCardSystem';
@@ -67,9 +67,8 @@ export function readySelf<TContext extends AbilityContext = AbilityContext>(): I
 /**
  * Cost that will exhaust a unit
  */
-export function exhaustFriendlyUnit<TContext extends AbilityContext = AbilityContext>(): ICost<TContext> {  // TODO: make this Exert!
-    // return getSelectCost(new ExhaustSystem<TContext>({ isCost: true }), { controller: RelativePlayer.Self, cardTypeFilter: CardType.Character }, 'Choose a unit to exhaust');
-    throw new Error('CostLibrary.exhaustFriendlyUnit is not implemented');
+export function exertFriendlyCharacter<TContext extends AbilityContext = AbilityContext>(): ICost<TContext> {
+    return getSelectCost(new ExertSystem<TContext>({ isCost: true }), { controller: RelativePlayer.Self, cardTypeFilter: CardType.Character }, 'Choose a character to exert');
 }
 // TODO: maybe add ExertFriendlyItem???
 

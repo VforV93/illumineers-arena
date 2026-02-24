@@ -1,5 +1,5 @@
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { CardType, RelativePlayer, WildcardZoneName } from '../../../core/Constants';
+import { CardType, RelativePlayer, ZoneName } from '../../../core/Constants';
 import { CostAdjustType } from '../../../core/cost/CostAdjuster';
 import { modifyCost } from '../../../ongoingEffects/ModifyCost';
 
@@ -17,7 +17,7 @@ export default class PudgeControlsTheWeather extends CharacterCard {
         registrar.addConstantAbility({
             title: '[GOOD FRIEND] If you have a character named Lilo in play, you can play this character for free.',
             condition: (context) => context.player.hasCardInPlayWithTitle('Lilo', CardType.Character),
-            sourceZoneFilter: WildcardZoneName.Any,
+            sourceZoneFilter: ZoneName.Hand,
             targetController: RelativePlayer.Self,
             ongoingEffect: modifyCost({
                 costAdjustType: CostAdjustType.Free,

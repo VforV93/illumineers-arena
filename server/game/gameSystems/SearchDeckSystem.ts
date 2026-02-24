@@ -175,18 +175,23 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
             }
         }
 
-        context.game.promptDisplayCardsForSelection(
-            choosingPlayer,
-            this.buildPromptProperties(
-                cards,
-                properties,
-                context,
-                title,
-                selectAmount,
-                event,
-                additionalProperties
-            )
+        const promptProperties = this.buildPromptProperties(
+            cards,
+            properties,
+            context,
+            title,
+            selectAmount,
+            event,
+            additionalProperties
         );
+
+        if (promptProperties === null) {
+            // Subclass (e.g. SearchEntireDeckSystem) returns null when there are no selectable cards; complete without prompting
+            this.onSearchComplete(properties, context, event, [], cards);
+            return;
+        }
+
+        context.game.promptDisplayCardsForSelection(choosingPlayer, promptProperties);
     }
 
     protected buildPromptProperties(
@@ -197,7 +202,7 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
         selectAmount: number,
         event: any,
         additionalProperties: Partial<TProperties>
-    ): IDisplayCardsSelectProperties {
+    ): IDisplayCardsSelectProperties | null {
         return {
             activePromptTitle: title,
             source: context.source,
@@ -214,7 +219,7 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
         };
     }
 
-    private onSearchComplete(properties: ISearchDeckProperties, context: TContext, event: any, selectedCards: Card[], allCards: Card[]): void {
+    protected onSearchComplete(properties: ISearchDeckProperties, context: TContext, event: any, selectedCards: Card[], allCards: Card[]): void {
         event.selectedCards = selectedCards;
         context.selectedPromptCards = Array.from(selectedCards);
 

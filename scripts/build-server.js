@@ -11,6 +11,6 @@ function runCommand(command) {
 rimraf.sync('./build/');
 fs.mkdirSync('./build/server', { recursive: true });
 
-runCommand('tsc');
+runCommand('node --max-old-space-size=8192 node_modules/typescript/bin/tsc');
 runCommand('cpy ./test/json/ ./build/');
 runCommand('cpy ./card-data-version.txt ./build/server/');

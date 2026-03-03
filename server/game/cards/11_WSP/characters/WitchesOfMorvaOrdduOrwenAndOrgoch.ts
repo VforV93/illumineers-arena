@@ -15,7 +15,6 @@ export default class WitchesOfMorvaOrdduOrwenAndOrgoch extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[QUITE A BARGAIN] When you play this character, you may return another chosen character of yours to your hand. If you do, gain 1 lore.',
-            optional: true,
             targetResolver: {
                 canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,

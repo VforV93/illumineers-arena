@@ -21,8 +21,8 @@ export default class DuckworthGhostButler extends CharacterCard {
                     event.card === context.source &&
                     context.game.actionPhaseActivePlayer === context.source.owner
             },
-            optional: true,
             targetResolver: {
+                canChooseNoCards: true,
                 cardTypeFilter: [CardType.Character, CardType.Location],
                 zoneFilter: WildcardZoneName.AnyPlay,
                 controller: RelativePlayer.Self,

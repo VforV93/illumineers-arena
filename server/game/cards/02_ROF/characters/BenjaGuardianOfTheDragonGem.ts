@@ -15,8 +15,8 @@ export default class BenjaGuardianOfTheDragonGem extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[WE HAVE A CHOICE] When you play this character, you may banish chosen item.',
-            optional: true,
             targetResolver: {
+                canChooseNoCards: true,
                 cardTypeFilter: CardType.Item,
                 zoneFilter: WildcardZoneName.AnyPlay,
                 immediateEffect: AbilityHelper.immediateEffects.defeat()

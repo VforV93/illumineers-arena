@@ -24,8 +24,8 @@ export default class MickeyMouseBobCratchit extends CharacterCard {
                 [EventName.OnCardBanished]: (event, context) =>
                     event.isDefeatedByAttacker && event.card === context.source
             },
-            optional: true,
             targetResolver: {
+                canChooseNoCards: true,
                 cardTypeFilter: [CardType.Character, CardType.Location],
                 zoneFilter: WildcardZoneName.AnyPlay,
                 controller: RelativePlayer.Self,

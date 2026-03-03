@@ -15,8 +15,8 @@ export default class WasabiMethodicalEngineer extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[BLADES OF FURY] When you play this character, you may banish chosen item. Its player gains 1 lore.',
-            optional: true,
             targetResolver: {
+                canChooseNoCards: true,
                 cardTypeFilter: CardType.Item,
                 zoneFilter: WildcardZoneName.AnyPlay,
                 immediateEffect: AbilityHelper.immediateEffects.defeat()

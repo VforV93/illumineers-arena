@@ -18,7 +18,7 @@ export default class PerditaDeterminedMother extends CharacterCard {
             title: '[QUICK, EVERYONE HIDE] When you play this character, you may put all Puppy character cards from your discard into your inkwell facedown and exerted.',
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.sequential((context) => {
-                const puppyCards = context.player.discard.filter((card) => card.isCharacter() && card.hasSomeSubtype(Subtype.Puppy));
+                const puppyCards = context.player.getDiscardCards({ condition: (card) => card.isCharacter() && card.hasSomeSubtype(Subtype.Puppy) });
                 return puppyCards.map((card) => AbilityHelper.immediateEffects.inkCard(() => ({ target: card })));
             })
         });

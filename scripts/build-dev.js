@@ -13,8 +13,8 @@ function runCommand(command) {
 rimraf.sync('./build/');
 fs.mkdirSync('./build/server', { recursive: true });
 
-// Run TypeScript compilation
-runCommand('concurrently "tsc" "tsc -p ./test/tsconfig.json"');
+// Run TypeScript compilation with increased heap to handle the large codebase
+runCommand('cross-env NODE_OPTIONS="--max-old-space-size=8192" concurrently "tsc" "tsc -p ./test/tsconfig.json"');
 
 runCommand('cpy ./test/json/ ./build/');
 runCommand('cpy ./test/helpers/ ./build/');

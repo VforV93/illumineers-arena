@@ -1,6 +1,7 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { ActionCard } from '../../../core/card/ActionCard';
 import { RelativePlayer, TargetMode, ZoneName } from '../../../core/Constants';
+import * as Helpers from '../../../core/utils/Helpers';
 
 import type { IActionCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
 
@@ -29,13 +30,10 @@ export default class DesperatePlan extends ActionCard {
                     zoneFilter: ZoneName.Hand,
                     controller: RelativePlayer.Self,
                     activePromptTitle: 'Choose any number of cards to discard, then draw that many.',
-                    immediateEffect: AbilityHelper.immediateEffects.sequential((ccontext) => {
-                        const cards = Array.isArray(ccontext.target) ? ccontext.target : (ccontext.target ? [ccontext.target] : []);
-                        return [
-                            AbilityHelper.immediateEffects.discardSpecificCard({ target: ccontext.target }),
-                            AbilityHelper.immediateEffects.draw({ amount: cards.length, target: ccontext.player })
-                        ];
-                    })
+                    immediateEffect: AbilityHelper.immediateEffects.sequential((ccontext) => [
+                        AbilityHelper.immediateEffects.discardSpecificCard({ target: ccontext.target }),
+                        AbilityHelper.immediateEffects.draw({ amount: Helpers.asArray(ccontext.target).length, target: ccontext.player })
+                    ])
                 })
             })
         });

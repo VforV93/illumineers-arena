@@ -18,8 +18,8 @@ export default class OlafHelpingHand extends CharacterCard {
             when: {
                 onCardLeavesPlay: (event, context) => event.card === context.source
             },
-            optional: true,
             targetResolver: {
+                canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,
                 controller: RelativePlayer.Self,
                 zoneFilter: ZoneName.Character,

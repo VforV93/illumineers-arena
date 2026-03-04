@@ -15,8 +15,8 @@ export default class HadesInfernalSchemer extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[IS THERE A DOWNSIDE TO THIS?] When you play this character, you may put chosen opposing character into their player\'s inkwell facedown.',
-            optional: true,
             targetResolver: {
+                canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,
                 controller: RelativePlayer.Opponent,
                 zoneFilter: ZoneName.Character,

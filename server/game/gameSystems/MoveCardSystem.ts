@@ -65,6 +65,13 @@ export class MoveCardSystem<TContext extends AbilityContext = AbilityContext> ex
         if ((event.destination === ZoneName.Deck || EnumHelpers.isDeckMoveZone(event.destination)) && event.shuffle) {
             card.owner.shuffleDeck();
         }
+
+        if (EnumHelpers.isDeckMoveZone(event.destination)) {
+            const [format, args] = this.getEffectMessage(event.context, { target: card, destination: event.destination });
+            if (format && args.length > 0) {
+                event.context.game.addMessage('{0} moves {1} to {2}', event.context.player, ...args);
+            }
+        }
     }
 
     public override getCostMessage(context: TContext): [string, any[]] {

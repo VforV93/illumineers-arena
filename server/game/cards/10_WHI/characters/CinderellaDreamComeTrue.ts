@@ -28,8 +28,8 @@ export default class CinderellaDreamComeTrue extends CharacterCard {
                     return context.game.actionPhaseActivePlayer === context.source.owner && this.cardsPlayedThisPhaseWatcher.getCardsPlayed((playedCardEntry) => playedCardEntry.playedBy === context.source.owner && playedCardEntry.card.isCharacter() && playedCardEntry.card.hasSomeSubtype(Subtype.Princess)).length > 0;
                 }
             },
-            optional: true,
             targetResolver: {
+                canChooseNoCards: true,
                 hideCancel: true,
                 controller: RelativePlayer.Self,
                 zoneFilter: ZoneName.Hand,

@@ -17,7 +17,6 @@ export default class GeppettoSkilledCraftsman extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenQuestTriggeredAbility({
             title: '[SEEKING INSPIRATION] Whenever this character quests, you may choose and discard any number of item cards to gain 1 lore for each item card discarded this way.',
-            optional: true,
             targetResolver: {
                 mode: TargetMode.Unlimited,
                 canChooseNoCards: true,

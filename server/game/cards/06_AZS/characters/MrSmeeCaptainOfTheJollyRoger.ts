@@ -17,7 +17,6 @@ export default class MrSmeeCaptainOfTheJollyRoger extends CharacterCard {
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[RAISE THE COLORS] When you play this character, you may deal damage to chosen character equal to the number of your other Pirate characters in play.',
-            // optional: true,
             targetResolver: {
                 canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,

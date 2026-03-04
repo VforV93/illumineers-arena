@@ -15,8 +15,8 @@ export default class VincenzoSantoriniTheExplosivesExpert extends CharacterCard 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[I JUST LIKE TO BLOW THINGS UP] When you play this character, you may deal 3 damage to chosen character.',
-            optional: true,
             targetResolver: {
+                canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,
                 immediateEffect: AbilityHelper.immediateEffects.damage({ amount: 3 })

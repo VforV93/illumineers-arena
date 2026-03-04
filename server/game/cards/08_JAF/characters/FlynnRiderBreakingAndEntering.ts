@@ -1,6 +1,7 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { GainLoreType, RelativePlayer, TargetMode, ZoneName } from '../../../core/Constants';
+import * as Helpers from '../../../core/utils/Helpers';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
@@ -27,14 +28,14 @@ export default class FlynnRiderBreakingAndEntering extends CharacterCard {
                 choosingPlayer: RelativePlayer.Opponent,
                 zoneFilter: ZoneName.Hand,
                 immediateEffect: AbilityHelper.immediateEffects.conditional((context) => ({
-                    condition: () => (Array.isArray(context.target) ? context.target.length : context.target ? 1 : 0) > 0,
+                    condition: () => Helpers.asArray(context.target).length > 0,
                     onTrue: AbilityHelper.immediateEffects.discardSpecificCard(),
                     onFalse: AbilityHelper.immediateEffects.noAction(),
                 })),
             },
             then: (thenContext) => ({
                 title: 'If they didn\'t discard, you gain 2 lore.',
-                thenCondition: () => (Array.isArray(thenContext.target) ? thenContext.target.length : thenContext.target ? 1 : 0) === 0,
+                thenCondition: () => Helpers.asArray(thenContext.target).length === 0,
                 immediateEffect: AbilityHelper.immediateEffects.gainLore({ loreAmount: 2, type: GainLoreType.Other }),
             }),
         });

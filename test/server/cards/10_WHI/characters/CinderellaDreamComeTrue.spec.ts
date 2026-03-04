@@ -28,7 +28,7 @@ describe('Cinderella - Dream Come True', function() {
                 context.player1.passAction();
 
                 // Ability should trigger - should be able to select a card from hand to ink
-                expect(context.player1).toHaveEnabledPromptButton('Pass');
+                expect(context.player1).toHaveEnabledPromptButton('Choose nothing');
                 expect(context.player1).toBeAbleToSelectExactly(context.player1.hand);
                 const cardToInk = context.player1.hand[0];
                 context.player1.clickCard(cardToInk);
@@ -53,8 +53,8 @@ describe('Cinderella - Dream Come True', function() {
                 context.player1.passAction();
 
                 // Pass on the ability
-                expect(context.player1).toHaveEnabledPromptButton('Pass');
-                context.player1.clickPrompt('Pass');
+                expect(context.player1).toHaveEnabledPromptButton('Choose nothing');
+                context.player1.clickPrompt('Choose nothing');
 
                 // Inkwell should remain unchanged
                 expect(context.player1.inkwell.length).toBe(initialInkwellCount);
@@ -109,7 +109,7 @@ describe('Cinderella - Dream Come True', function() {
                 expect(context.player1).toHavePrompt('[WHATEVER YOU WISH FOR] At the end of your turn, if you played a Princess character this turn, you may put a card from your hand into your inkwell facedown to draw a card.');
 
                 // Ability should still trigger (only once though)
-                expect(context.player1).toHaveEnabledPromptButton('Pass');
+                expect(context.player1).toHaveEnabledPromptButton('Choose nothing');
 
                 // Should be able to select a card from hand to ink
                 const cardToInk = context.player1.hand[0];
@@ -145,7 +145,7 @@ describe('Cinderella - Dream Come True', function() {
                 expect(context.player1).toHavePrompt('[WHATEVER YOU WISH FOR] At the end of your turn, if you played a Princess character this turn, you may put a card from your hand into your inkwell facedown to draw a card.');
 
                 // Ability triggers on turn 1 - select a card to ink (not Cinderella, we want to play her next turn)
-                expect(context.player1).toHaveEnabledPromptButton('Pass');
+                expect(context.player1).toHaveEnabledPromptButton('Choose nothing');
                 // After playing Aurora, hand is: [cinderella, elsa, stitch]. Ink Elsa instead of Cinderella
                 context.player1.clickCard(context.elsaSnowQueen);
 
@@ -164,7 +164,7 @@ describe('Cinderella - Dream Come True', function() {
                 expect(context.player1).toHavePrompt('[WHATEVER YOU WISH FOR] At the end of your turn, if you played a Princess character this turn, you may put a card from your hand into your inkwell facedown to draw a card.');
 
                 // Ability triggers on turn 2 - select a different card to ink (not Cinderella who's now in play)
-                expect(context.player1).toHaveEnabledPromptButton('Pass');
+                expect(context.player1).toHaveEnabledPromptButton('Choose nothing');
                 const secondCardToInk = context.player1.hand[0];
                 context.player1.clickCard(secondCardToInk);
 
@@ -198,7 +198,7 @@ describe('Cinderella - Dream Come True', function() {
                 expect(context.player1).toHavePrompt('[WHATEVER YOU WISH FOR] At the end of your turn, if you played a Princess character this turn, you may put a card from your hand into your inkwell facedown to draw a card.');
 
                 // Should trigger this time - there should be a Pass button and selectable cards
-                expect(context.player1).toHaveEnabledPromptButton('Pass');
+                expect(context.player1).toHaveEnabledPromptButton('Choose nothing');
                 expect(context.player1).toBeAbleToSelectExactly(context.player1.hand);
             });
         });
@@ -302,7 +302,7 @@ describe('Cinderella - Dream Come True', function() {
 
                 // Ability should trigger because Cinderella (a Princess) was played this turn
                 expect(context.player1).toHavePrompt('[WHATEVER YOU WISH FOR] At the end of your turn, if you played a Princess character this turn, you may put a card from your hand into your inkwell facedown to draw a card.');
-                expect(context.player1).toHaveEnabledPromptButton('Pass');
+                expect(context.player1).toHaveEnabledPromptButton('Choose nothing');
 
                 // Select a card to ink
                 expect(context.player1).toBeAbleToSelectExactly(context.player1.hand);

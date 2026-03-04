@@ -15,8 +15,8 @@ export default class HadesLookingForADeal extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[WHAT D\'YA SAY?] When you play this character, you may choose an opposing character. If you do, draw 2 cards unless that character\'s player puts that card on the bottom of their deck.',
-            optional: true,
             targetResolver: {
+                canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,
                 controller: RelativePlayer.Opponent,
                 zoneFilter: ZoneName.Character,

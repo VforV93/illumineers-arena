@@ -47,7 +47,7 @@ describe('Wasabi - Methodical Engineer', function() {
                 context.player1.clickPrompt('Play Wasabi');
 
                 // Pass on selecting an item
-                context.player1.clickPrompt('Pass');
+                context.player1.clickPrompt('Choose nothing');
 
                 // Item should still be in play
                 expect(inkrunner).toBeInZone('item');

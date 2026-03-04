@@ -67,7 +67,7 @@ describe('Vincenzo Santorini The Explosives Expert', function() {
                     context.player1.clickPrompt('Play Vincenzo Santorini');
 
                     // Pass the optional ability
-                    context.player1.clickPrompt('Pass');
+                    context.player1.clickPrompt('Choose nothing');
 
                     // Mickey should have no damage
                     expect(mickey.damage).toBe(initialMickeyDamage);

@@ -109,11 +109,11 @@ describe('Hades Looking For A Deal', function() {
                 context.player1.clickPrompt('Play Hades');
 
                 // Should have option to choose or pass
-                expect(context.player1).toHaveEnabledPromptButtons(['Pass']);
+                expect(context.player1).toHaveEnabledPromptButtons(['Choose nothing']);
                 expect(context.player1).toBeAbleToSelectExactly([context.stitchRockStar]);
 
                 // Decline by passing
-                context.player1.clickPrompt('Pass');
+                context.player1.clickPrompt('Choose nothing');
 
                 // No one should draw, opponent should not be prompted
                 expect(context.player1.hand.length).toBe(initialHandSize - 1); // -1 for playing Hades

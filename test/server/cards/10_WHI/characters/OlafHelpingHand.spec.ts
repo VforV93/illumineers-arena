@@ -54,7 +54,7 @@ describe('Olaf Helping Hand', function() {
                 // Ability should trigger - shows target selection immediately
                 expect(context.player1).toHavePrompt('[SECOND CHANCE] When this character leaves play, you may return chosen character of yours to your hand.');
                 expect(context.player1).toBeAbleToSelectExactly([elsa]);
-                expect(context.player1).toHaveExactPromptButtons(['Pass']);
+                expect(context.player1).toHaveExactPromptButtons(['Choose nothing']);
                 context.player1.clickCard(elsa);
 
                 // Verify Elsa was returned to hand
@@ -103,8 +103,8 @@ describe('Olaf Helping Hand', function() {
 
                 // Decline the ability by clicking Pass
                 expect(context.player1).toHavePrompt('[SECOND CHANCE] When this character leaves play, you may return chosen character of yours to your hand.');
-                expect(context.player1).toHaveExactPromptButtons(['Pass']);
-                context.player1.clickPrompt('Pass');
+                expect(context.player1).toHaveExactPromptButtons(['Choose nothing']);
+                context.player1.clickPrompt('Choose nothing');
 
                 // No character should be returned - Elsa should still be in play
                 expect(elsa).toBeInZone('character');

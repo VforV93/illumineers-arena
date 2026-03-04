@@ -29,7 +29,7 @@ export default class SevenDwarfsMineSecureFortress extends LocationCard {
                 controller: WildcardRelativePlayer.Any,
                 zoneFilter: WildcardZoneName.AnyPlay,
                 immediateEffect: AbilityHelper.immediateEffects.damage((context) => ({
-                    amount: context.event.card?.hasSomeSubtype(Subtype.Knight) ? 2 : 1
+                    amount: context.event.fromCharacter?.hasSomeSubtype(Subtype.Knight) ? 2 : 1
                 }))
             }
         });

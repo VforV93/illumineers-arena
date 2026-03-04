@@ -29,22 +29,6 @@ export default class PrinceNaveenUkulelePlayer extends CharacterCard {
                     adjustCost: { costAdjustType: CostAdjustType.Free },
                 })
             },
-            // optional: true,
-            // immediateEffect: AbilityHelper.immediateEffects.selectCard({
-            //     controller: RelativePlayer.Self,
-            //     zoneFilter: ZoneName.Hand,
-            //     cardCondition: (card) => card.isSong() && card.hasCost() && card.cost <= 6,
-            //     canChooseNoCards: true,
-            //     immediateEffect: AbilityHelper.immediateEffects.noAction({ hasLegalTarget: true }),
-            // }),
-            // ifYouDo: (ifYouDoContext) => ({
-            //     title: 'Play song for free.',
-            //     immediateEffect: AbilityHelper.immediateEffects.playCardFromHand({
-            //         playAsType: CardType.Song,
-            //         adjustCost: { costAdjustType: CostAdjustType.Free },
-            //         target: ifYouDoContext.target,
-            //     }),
-            // }),
         });
     }
 }

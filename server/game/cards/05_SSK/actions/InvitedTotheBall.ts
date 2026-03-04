@@ -20,7 +20,7 @@ export default class InvitedTotheBall extends ActionCard {
                 targetMode: TargetMode.UpTo,
                 canChooseFewer: true,
                 revealSelected: true,
-                selectCount: 1,
+                selectCount: 2,
                 searchCount: 2,
                 cardCondition: (card) => card.isCharacter(),
                 selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard(),

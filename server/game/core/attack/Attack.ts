@@ -13,6 +13,7 @@ export class Attack {
     public readonly attackingPlayer: Player;
     public readonly attackerInPlayId: number;
     public readonly isRush: boolean;
+    public readonly challengedDamagedCharacter: boolean;
     public readonly targetInPlayMap = new Map<IAttackableCard, number>();
 
     private readonly attackerCombatDamageOverride?: (attack: Attack, context: AbilityContext) => number;
@@ -42,6 +43,7 @@ export class Attack {
         this.attackerInPlayId = attacker.inPlayId;
 
         this.isRush = isRush;
+        this.challengedDamagedCharacter = targets.some((t) => t.isCharacter() && (t.damage ?? 0) > 0);
     }
 
     public getAttackerCombatDamage(context: AbilityContext): number | null {

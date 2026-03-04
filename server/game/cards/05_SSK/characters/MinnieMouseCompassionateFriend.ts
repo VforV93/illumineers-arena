@@ -17,7 +17,6 @@ export default class MinnieMouseCompassionateFriend extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenQuestTriggeredAbility({
             title: '[PATCH THEM UP] Whenever this character quests, you may remove up to 2 damage from chosen character.',
-            optional: true,
             targetResolver: {
                 cardTypeFilter: CardType.Character,
                 controller: WildcardRelativePlayer.Any,

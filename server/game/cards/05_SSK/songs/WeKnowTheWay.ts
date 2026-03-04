@@ -44,9 +44,17 @@ export default class WeKnowTheWay extends SongCard {
                                 target: topCard
                             })
                         }),
-                        onFalse: AbilityHelper.immediateEffects.moveSpecificCard({
-                            target: topCard
-                        })
+                        onFalse: AbilityHelper.immediateEffects.sequential([
+                            AbilityHelper.immediateEffects.reveal({
+                                target: topCard,
+                                useDisplayPrompt: false,
+                                promptedPlayer: RelativePlayer.Opponent,
+                                activePromptTitle: 'Reveal the top card of your deck'
+                            }),
+                            AbilityHelper.immediateEffects.moveSpecificCard({
+                                target: topCard
+                            })
+                        ])
                     };
                 })
             })

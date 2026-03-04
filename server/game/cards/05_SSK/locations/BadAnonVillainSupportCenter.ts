@@ -34,7 +34,7 @@ export default class BadAnonVillainSupportCenter extends LocationCard {
                     controller: RelativePlayer.Self,
                     zoneFilter: ZoneName.Hand,
                     cardCondition: (card, context) => card.title === context.source.title,
-                    immediateEffect: AbilityHelper.immediateEffects.playCardFromOutOfPlay({
+                    immediateEffect: AbilityHelper.immediateEffects.playCardFromHand({
                         playAsType: CardType.Character,
                         adjustCost: { costAdjustType: CostAdjustType.Free }
                     })

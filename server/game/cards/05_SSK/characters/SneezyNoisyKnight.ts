@@ -2,7 +2,7 @@
 
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { CardType, KeywordName, Subtype, ZoneName } from '../../../core/Constants';
+import { CardType, KeywordName, Subtype, WildcardRelativePlayer, ZoneName } from '../../../core/Constants';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
@@ -20,6 +20,7 @@ export default class SneezyNoisyKnight extends CharacterCard {
             targetResolver: {
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,
+                controller: WildcardRelativePlayer.Any,
                 cardCondition: (card) => card.isCharacter() && card.hasSomeSubtype(Subtype.Knight),
                 immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect({
                     effect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Challenger, amount: 2 })

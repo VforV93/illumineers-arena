@@ -2,7 +2,7 @@
 
 import AbilityHelper from '../../../AbilityHelper';
 import { SongCard } from '../../../core/card/SongCard';
-import { CardType, WildcardCardType, RelativePlayer, ZoneName } from '../../../core/Constants';
+import { WildcardCardType, RelativePlayer, ZoneName } from '../../../core/Constants';
 import * as Helpers from '../../../core/utils/Helpers';
 import { CostAdjustType } from '../../../core/cost/CostAdjuster';
 
@@ -39,7 +39,7 @@ export default class WeKnowTheWay extends SongCard {
                             title: `Play ${topCard.title} for free?`,
                             playerChoosingOptional: RelativePlayer.Self,
                             innerSystem: AbilityHelper.immediateEffects.playCardFromOutOfPlay({
-                                playAsType: topCard.isCharacter() ? CardType.Character : topCard.isItem() ? CardType.Item : CardType.Location,
+                                playAsType: topCard.type,
                                 adjustCost: { costAdjustType: CostAdjustType.Free },
                                 target: topCard
                             })

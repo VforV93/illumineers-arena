@@ -1,4 +1,5 @@
 import type { Rarity } from '../game/core/Constants';
+import type { LorcanaGameFormat } from '../LorcanaGameFormat';
 import type { Role } from '../utils/RoleUtils';
 
 export enum ModerationType {
@@ -75,6 +76,8 @@ export interface ILocalStorageDeckData {
     deckList: string;
     deckID?: string;
     source?: string;
+    gameFormats?: LorcanaGameFormat[];
+    lastTimeGameFormatUpdatedAt?: string;
 }
 
 // Interface for deck data
@@ -89,12 +92,19 @@ export interface IDeckDataEntity {
         source?: string;
         deckJSON?: Record<string, any>[]; // Array of card objects
         ink_colors: string[]; // Array of ink colors
+        gameFormats?: LorcanaGameFormat[];
     };
     stats?: IDeckStatsEntity;
     isDeleted?: boolean;
     createdAt?: string; // ISO string format
     updatedAt?: string; // ISO string format
     lastTimeDeletedAt?: string; // ISO string format - tracks when deck was last soft-deleted
+    lastTimeGameFormatUpdatedAt?: string; // ISO string format - tracks last legality refresh
+}
+
+export interface IServerSettingsEntity {
+    _id?: string; // Fixed document id (e.g., "global")
+    gameFormatLastUpdatedAt?: string; // ISO string format
 }
 
 // Interface for game record

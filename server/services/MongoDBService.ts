@@ -7,7 +7,8 @@ import type {
     IEmailWhitelistEntry,
     IUserProfileDataEntity,
     UserPreferences,
-    IVariantCardPreferencesEntity
+    IVariantCardPreferencesEntity,
+    IServerSettingsEntity
 } from './MongoDBInterfaces';
 import { z } from 'zod';
 import {
@@ -15,7 +16,8 @@ import {
     iDeckStatsEntitySchema,
     iEmailWhitelistEntrySchema,
     iUserProfileDataEntitySchema,
-    iVariantCardPreferencesEntitySchema
+    iVariantCardPreferencesEntitySchema,
+    iServerSettingsEntitySchema
 } from './MongoDBInterfaceSchemas';
 import { type Rarity } from '../game/core/Constants';
 import type { Role } from '../utils/RoleUtils';
@@ -494,6 +496,44 @@ class MongoDBService {
             });
             return validDecksWithVariants;
         }, 'Error getting user decks');
+    }
+
+    public getServerSettingsAsync(): Promise<IServerSettingsEntity | undefined> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection<IServerSettingsEntity>('serverSettings');
+            const result = await collection.findOne({ _id: 'global' });
+
+            if (!result) {
+                return undefined;
+            }
+
+            return this.validateAndHandleAsync<IServerSettingsEntity>(
+                iServerSettingsEntitySchema,
+                result,
+                'Get server settings',
+                () => collection.deleteOne({ _id: 'global' })
+            );
+        }, 'Error getting server settings');
+    }
+
+    public updateDeckGameFormatsAsync(userId: string, deckId: string, gameFormats: string[], lastCheckedAt: string) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('decks');
+            const filter: Record<string, any> = { id: deckId };
+            if (userId) {
+                filter.userId = userId;
+            }
+            await collection.updateOne(
+                filter,
+                {
+                    $set: {
+                        'deck.gameFormats': gameFormats,
+                        lastTimeGameFormatUpdatedAt: lastCheckedAt,
+                        updatedAt: new Date().toISOString()
+                    }
+                }
+            );
+        }, `Error updating deck game formats for deck ${deckId}, user ${userId}`);
     }
 
     public deleteDeckAsync(userId: string, deckId: string) {

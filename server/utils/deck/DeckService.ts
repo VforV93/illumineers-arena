@@ -9,6 +9,9 @@ import * as Contract from '../../game/core/utils/Contract';
 // import type { CardDataGetter } from '../cardData/CardDataGetter';
 import { getMongoDbServiceAsync } from '../../services/MongoDBService';
 import { type Role } from '../RoleUtils';
+import type { DeckValidator } from './DeckValidator';
+import type { IDecklistInternal, IInternalCardEntry } from './DeckInterfaces';
+import { LorcanaGameFormat } from '../../LorcanaGameFormat';
 
 /**
  * Custom error class for HTTP errors with status codes
@@ -37,17 +40,42 @@ export class DeckService {
      * @param userId The user ID
      * @returns Array of user decks with favorites first
      */
-    public async getUserDecksAsync(userId: string, role: Role): Promise<ILocalStorageDeckData[]> {
+    public async getUserDecksAsync(userId: string, role: Role, deckValidator?: DeckValidator): Promise<ILocalStorageDeckData[]> {
         try {
             const dbService = await this.dbServicePromise;
+            const serverSettings = await dbService.getServerSettingsAsync();
+            const serverGameFormatLastUpdatedAt = serverSettings?.gameFormatLastUpdatedAt;
             // Get all decks for the user
             const decks = await dbService.getUserDecksAsync(userId, role);
             if (!decks || decks.length === 0) {
                 return [];
             }
 
-            return decks
-                .map((deckData) => ({
+            const shouldRefreshLegality = Boolean(deckValidator && serverGameFormatLastUpdatedAt);
+
+            const decksWithLegality = await Promise.all(decks.map(async (deckData) => {
+                let gameFormats = deckData.deck.gameFormats || [];
+                let lastTimeGameFormatUpdatedAt = deckData.lastTimeGameFormatUpdatedAt;
+
+                const decklist: IDecklistInternal = {
+                    deck: (deckData.deck.deckJSON || []) as IInternalCardEntry[],
+                    deckID: deckData.id
+                };
+
+                const needsRefresh = shouldRefreshLegality && (!lastTimeGameFormatUpdatedAt || lastTimeGameFormatUpdatedAt < serverGameFormatLastUpdatedAt);
+
+                if (needsRefresh && deckValidator) {
+                    gameFormats = this.getLegalGameFormats(decklist, deckValidator);
+                    lastTimeGameFormatUpdatedAt = serverGameFormatLastUpdatedAt;
+                    try {
+                        const deckOwnerId = deckData.deck.isBuiltInDeck ? undefined : deckData.userId;
+                        await dbService.updateDeckGameFormatsAsync(deckOwnerId, deckData.id, gameFormats, lastTimeGameFormatUpdatedAt);
+                    } catch (error) {
+                        logger.error(`DeckService: Error updating game formats for deck ${deckData.id}`, { error: { message: error.message, stack: error.stack } });
+                    }
+                }
+
+                return {
                     // Extract just the inner deck object which matches ILocalStorageDeckData
                     name: deckData.deck.name,
                     favourite: deckData.deck.favourite,
@@ -56,8 +84,13 @@ export class DeckService {
                     ink_colors: deckData.deck.ink_colors || [],
                     deckList: '', // Default empty string for deckList
                     deckID: deckData.id,
-                    source: deckData.deck.source || 'Lorcana'
-                }));
+                    source: deckData.deck.source || 'Lorcana',
+                    gameFormats,
+                    lastTimeGameFormatUpdatedAt
+                };
+            }));
+
+            return decksWithLegality;
         } catch (error) {
             logger.error(`Error retrieving decks for user ${userId}:`, { error: { message: error.message, stack: error.stack } });
             throw error;
@@ -125,6 +158,18 @@ export class DeckService {
             logger.error(`Error saving deck for user ${user.getId()}:`, { error: { message: error.message, stack: error.stack } });
             throw error;
         }
+    }
+
+    private getLegalGameFormats(decklist: IDecklistInternal, deckValidator: DeckValidator): LorcanaGameFormat[] {
+        const legalFormats: LorcanaGameFormat[] = [];
+        for (const format of Object.values(LorcanaGameFormat)) {
+            const validation = deckValidator.validateInternalDeck(decklist, format);
+            const isLegal = Object.keys(validation).length === 0;
+            if (isLegal) {
+                legalFormats.push(format);
+            }
+        }
+        return legalFormats;
     }
 
     // /**

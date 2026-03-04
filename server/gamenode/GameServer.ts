@@ -521,7 +521,7 @@ export class GameServer {
                 const user = req.user as User;
 
                 try {
-                    const usersDecks = await this.deckService.getUserDecksAsync(user.getId(), user.getRole());
+                    const usersDecks = await this.deckService.getUserDecksAsync(user.getId(), user.getRole(), this.deckValidator);
 
                     // For each deck, compute unimplemented cards using the same logic as the single-deck endpoint
                     const decksWithUnimplemented = usersDecks.map((deck) => {

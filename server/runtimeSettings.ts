@@ -1,8 +1,7 @@
 import { z } from 'zod';
-import path from 'path';
-import fs from 'node:fs/promises';
 import { logger } from './logger';
 import { defaultMaxOngoingGames } from './env';
+import { getMongoDbServiceAsync } from './services/MongoDBService';
 
 const MaxOngoingGamesSchema = z
     .coerce
@@ -26,20 +25,23 @@ const RuntimeSettingsSchema = z
         maxOngoingGames: MaxOngoingGamesSchema,
         // ISO timestamp, or null when no maintenance is scheduled.
         maintenanceAt: MaintenanceAtSchema.optional(),
+        gameFormatLastUpdatedAt: z
+            .string()
+            .nullable()
+            .optional(),
     })
     .transform((data) => ({
         ...data,
         maintenanceAt: data.maintenanceAt ?? null,
+        gameFormatLastUpdatedAt: data.gameFormatLastUpdatedAt ?? null,
     }));
 
 export type RuntimeSettings = z.infer<typeof RuntimeSettingsSchema>;
 
-// Persist outside the build folder so rebuilds don't wipe it.
-const SETTINGS_FILE_PATH = path.resolve(process.cwd(), 'data/runtime-settings.json');
-
 let runtimeSettings: RuntimeSettings = {
     maxOngoingGames: defaultMaxOngoingGames,
     maintenanceAt: null,
+    gameFormatLastUpdatedAt: null,
 };
 
 export function getRuntimeSettings(): RuntimeSettings {
@@ -71,44 +73,39 @@ export function areNewGamesBlocked(nowMs: number = Date.now()): boolean {
     return getMaintenanceLockInfo(nowMs).isLocked;
 }
 
-async function persistRuntimeSettingsToDisk(): Promise<void> {
+export async function loadRuntimeSettingsFromDb(): Promise<void> {
     try {
-        await fs.mkdir(path.dirname(SETTINGS_FILE_PATH), { recursive: true });
-        await fs.writeFile(SETTINGS_FILE_PATH, JSON.stringify(runtimeSettings, null, 2), 'utf8');
-    } catch (error) {
-        logger.error('runtimeSettings: failed to persist settings', {
-            error: { message: (error as Error).message, stack: (error as Error).stack },
-            filePath: SETTINGS_FILE_PATH,
-        });
-    }
-}
+        const dbService = await getMongoDbServiceAsync();
+        if (!dbService) {
+            logger.warn('runtimeSettings: MongoDB service unavailable; using defaults');
+            return;
+        }
 
-export async function loadRuntimeSettingsFromDisk(): Promise<void> {
-    try {
-        const raw = await fs.readFile(SETTINGS_FILE_PATH, 'utf8');
-        const parsed = RuntimeSettingsSchema.safeParse(JSON.parse(raw));
+        const serverSettings = await dbService.getServerSettingsAsync();
+        if (!serverSettings) {
+            logger.warn('runtimeSettings: no server settings found; using defaults');
+            return;
+        }
+
+        const parsed = RuntimeSettingsSchema.safeParse({
+            maxOngoingGames: serverSettings.maxOngoingGames ?? defaultMaxOngoingGames,
+            maintenanceAt: serverSettings.maintenanceAt ?? null,
+            gameFormatLastUpdatedAt: serverSettings.gameFormatLastUpdatedAt ?? null,
+        });
+
         if (!parsed.success) {
-            logger.warn('runtimeSettings: invalid settings file, ignoring', {
-                filePath: SETTINGS_FILE_PATH,
+            logger.warn('runtimeSettings: invalid server settings; using defaults', {
                 error: parsed.error.message,
             });
             return;
         }
 
         runtimeSettings = parsed.data;
-        logger.info('runtimeSettings: loaded settings from disk', {
-            filePath: SETTINGS_FILE_PATH,
-            runtimeSettings,
-        });
+        logger.info('runtimeSettings: loaded settings from database', { runtimeSettings });
     } catch (error) {
-        // Missing file is expected on first run; keep defaults.
-        const err = error as NodeJS.ErrnoException;
-        if (err?.code !== 'ENOENT') {
-            logger.warn('runtimeSettings: failed to read settings file, using defaults', {
-                filePath: SETTINGS_FILE_PATH,
-                error: { message: err.message, stack: err.stack, code: err.code },
-            });
-        }
+        logger.warn('runtimeSettings: failed to load from database; using defaults', {
+            error: { message: (error as Error).message, stack: (error as Error).stack },
+        });
     }
 }
 
@@ -121,6 +118,9 @@ export async function updateRuntimeSettings(patch: Partial<RuntimeSettings>): Pr
     if (patch.maintenanceAt !== undefined) {
         cleanedPatch.maintenanceAt = patch.maintenanceAt;
     }
+    if (patch.gameFormatLastUpdatedAt !== undefined) {
+        cleanedPatch.gameFormatLastUpdatedAt = patch.gameFormatLastUpdatedAt;
+    }
 
     const merged = { ...runtimeSettings, ...cleanedPatch };
 
@@ -131,7 +131,18 @@ export async function updateRuntimeSettings(patch: Partial<RuntimeSettings>): Pr
     }
 
     runtimeSettings = parsed.data;
-    await persistRuntimeSettingsToDisk();
+    const dbService = await getMongoDbServiceAsync();
+    if (dbService) {
+        try {
+            await dbService.upsertServerSettingsAsync(runtimeSettings);
+        } catch (error) {
+            logger.error('runtimeSettings: failed to persist to database', {
+                error: { message: (error as Error).message, stack: (error as Error).stack },
+            });
+        }
+    } else {
+        logger.warn('runtimeSettings: MongoDB service unavailable; settings not persisted');
+    }
 
     logger.info('runtimeSettings: updated', { runtimeSettings });
 

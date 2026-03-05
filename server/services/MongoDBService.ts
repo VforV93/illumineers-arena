@@ -516,6 +516,29 @@ class MongoDBService {
         }, 'Error getting server settings');
     }
 
+    public upsertServerSettingsAsync(settings: Partial<IServerSettingsEntity>): Promise<IServerSettingsEntity> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection<IServerSettingsEntity>('serverSettings');
+
+            const existing = await collection.findOne({ _id: 'global' }) ?? {};
+            const merged: IServerSettingsEntity = {
+                ...existing,
+                ...settings,
+                _id: 'global'
+            };
+
+            const parsed = iServerSettingsEntitySchema.parse(merged);
+
+            await collection.updateOne(
+                { _id: 'global' },
+                { $set: parsed },
+                { upsert: true }
+            );
+
+            return parsed;
+        }, 'Error updating server settings');
+    }
+
     public updateDeckGameFormatsAsync(userId: string, deckId: string, gameFormats: string[], lastCheckedAt: string) {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection('decks');

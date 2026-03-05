@@ -75,5 +75,14 @@ export const iEmailWhitelistEntrySchema = z.object({
 
 export const iServerSettingsEntitySchema = z.object({
     _id: z.string().optional(),
-    gameFormatLastUpdatedAt: z.string().optional(),
+    maxOngoingGames: z.number().int()
+        .min(-1)
+        .max(500)
+        .optional(),
+    maintenanceAt: z.string().datetime()
+        .nullable()
+        .optional(),
+    gameFormatLastUpdatedAt: z.string().datetime()
+        .nullable()
+        .optional(),
 }) as unknown as z.ZodType<IServerSettingsEntity>;

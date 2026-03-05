@@ -31,7 +31,7 @@ import { DeckService } from '../utils/deck/DeckService';
 import { VariantService } from '../utils/variantCardPreferences/VariantService';
 import { Rarity } from '../game/core/Constants';
 import { DiscordDispatcher } from '../game/core/DiscordDispatcher';
-import { areNewGamesBlocked, getMaintenanceLockInfo, getRuntimeSettings, loadRuntimeSettingsFromDisk, updateRuntimeSettings } from '../runtimeSettings';
+import { areNewGamesBlocked, getMaintenanceLockInfo, getRuntimeSettings, loadRuntimeSettingsFromDb, updateRuntimeSettings } from '../runtimeSettings';
 
 /**
  * Represents additional Socket types we can leverage these later.
@@ -83,7 +83,7 @@ export class GameServer {
         }
         console.log('SETUP: Card data downloaded.');
 
-        await loadRuntimeSettingsFromDisk();
+        await loadRuntimeSettingsFromDb();
 
         return new GameServer(
             cardDataGetter,

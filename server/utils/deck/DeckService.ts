@@ -12,6 +12,7 @@ import { type Role } from '../RoleUtils';
 import type { DeckValidator } from './DeckValidator';
 import type { IDecklistInternal, IInternalCardEntry } from './DeckInterfaces';
 import { LorcanaGameFormat } from '../../LorcanaGameFormat';
+import { getRuntimeSettings } from '../../runtimeSettings';
 
 /**
  * Custom error class for HTTP errors with status codes
@@ -43,8 +44,8 @@ export class DeckService {
     public async getUserDecksAsync(userId: string, role: Role, deckValidator?: DeckValidator): Promise<ILocalStorageDeckData[]> {
         try {
             const dbService = await this.dbServicePromise;
-            const serverSettings = await dbService.getServerSettingsAsync();
-            const serverGameFormatLastUpdatedAt = serverSettings?.gameFormatLastUpdatedAt;
+
+            const serverGameFormatLastUpdatedAt = getRuntimeSettings().gameFormatLastUpdatedAt || undefined;
             // Get all decks for the user
             const decks = await dbService.getUserDecksAsync(userId, role);
             if (!decks || decks.length === 0) {

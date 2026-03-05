@@ -104,7 +104,9 @@ export interface IDeckDataEntity {
 
 export interface IServerSettingsEntity {
     _id?: string; // Fixed document id (e.g., "global")
-    gameFormatLastUpdatedAt?: string; // ISO string format
+    maxOngoingGames?: number;
+    maintenanceAt?: string | null;
+    gameFormatLastUpdatedAt?: string | null; // ISO string format
 }
 
 // Interface for game record

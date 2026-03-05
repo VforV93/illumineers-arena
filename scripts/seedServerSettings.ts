@@ -2,6 +2,7 @@ import * as dotenv from 'dotenv';
 import { MongoClient } from 'mongodb';
 import process from 'process';
 import type { IServerSettingsEntity } from '../server/services/MongoDBInterfaces';
+import { defaultMaxOngoingGames } from '../server/env';
 
 dotenv.config();
 
@@ -41,6 +42,8 @@ async function upsertServerSettings() {
 
         const doc: IServerSettingsEntity = {
             _id: SERVER_SETTINGS_ID,
+            maxOngoingGames: defaultMaxOngoingGames,
+            maintenanceAt: null,
             gameFormatLastUpdatedAt: nowIso()
         };
 

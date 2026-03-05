@@ -539,12 +539,14 @@ class MongoDBService {
         }, 'Error updating server settings');
     }
 
-    public updateDeckGameFormatsAsync(userId: string, deckId: string, gameFormats: string[], lastCheckedAt: string) {
+    public updateDeckGameFormatsAsync(userId: string | undefined, deckId: string, gameFormats: string[], lastCheckedAt: string) {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection('decks');
-            const filter: Record<string, any> = { id: deckId };
-            if (userId) {
+            const filter: Record<string, unknown> = { id: deckId };
+            if (userId !== undefined && userId !== '') {
                 filter.userId = userId;
+            } else {
+                filter['deck.isBuiltInDeck'] = true;
             }
             await collection.updateOne(
                 filter,

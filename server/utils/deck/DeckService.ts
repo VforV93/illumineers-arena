@@ -304,6 +304,7 @@ export class DeckService {
                     isBuiltInDeck: deck.deck.isBuiltInDeck || false,
                     deckJSON: deck.deck.deckJSON || [],
                     ink_colors: deck.deck.ink_colors || [],
+                    gameFormats: deck.deck.gameFormats || [],
                     deckList: '', // Default empty string for deckList
                     deckID: deck.id,
                     source: deck.deck.source || 'Lorcana'

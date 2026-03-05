@@ -42,7 +42,7 @@ const rotationBlocks = new Map<LorcanaRotationBlock, Set<LorcanaSet>>([
 const legalBlocksForFormat = new Map<LorcanaGameFormat, Set<LorcanaRotationBlock>>([
     [LorcanaGameFormat.Constructed, new Set([LorcanaRotationBlock.BlockA])],
     [LorcanaGameFormat.Infinity, new Set([LorcanaRotationBlock.Block0, LorcanaRotationBlock.BlockA])],
-    [LorcanaGameFormat.NextSetPreview, new Set([LorcanaRotationBlock.BlockA, LorcanaRotationBlock.BlockB])],
+    // [LorcanaGameFormat.NextSetPreview, new Set([LorcanaRotationBlock.BlockA, LorcanaRotationBlock.BlockB])],
 ]);
 
 const bannedConstructedCards = new Map<string, string>([]);

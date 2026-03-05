@@ -33,7 +33,7 @@ enum LorcanaRotationBlock {
 const rotationBlocks = new Map<LorcanaRotationBlock, Set<LorcanaSet>>([
     [LorcanaRotationBlock.Block0, new Set([LorcanaSet.TFC, LorcanaSet.ROF, LorcanaSet.INK, LorcanaSet.URS])],
     [LorcanaRotationBlock.BlockA, new Set([LorcanaSet.SSK, LorcanaSet.AZS, LorcanaSet.ARI, LorcanaSet.JAF, LorcanaSet.FAB, LorcanaSet.WHI, LorcanaSet.WSP])],
-    [LorcanaRotationBlock.BlockB, new Set([LorcanaSet.WSP])],
+    [LorcanaRotationBlock.BlockB, new Set([])],
 ]);
 
 // // Infinity: LorcanaSet.TFC, LorcanaSet.ROF, LorcanaSet.INK, LorcanaSet.URS,

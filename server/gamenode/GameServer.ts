@@ -588,6 +588,7 @@ export class GameServer {
                             isBuiltInDeck: deck.isBuiltInDeck || false,
                             deckJSON: deck.deckJSON,
                             source: deck.source,
+                            gameFormats: deck.gameFormats,
                             ink_colors: deck.ink_colors
                         },
                         unimplementedCards: this.deckValidator.getUnimplementedCardsInDeck(decklist)
@@ -608,7 +609,7 @@ export class GameServer {
                     ...deck,
                     userId: user.getId()
                 };
-                const newDeck = await this.deckService.saveDeckAsync(deckWithUserId, user);
+                const newDeck = await this.deckService.saveDeckAsync(deckWithUserId, user, this.deckValidator);
                 return res.status(200).json({
                     success: true,
                     message: 'Deck saved successfully',

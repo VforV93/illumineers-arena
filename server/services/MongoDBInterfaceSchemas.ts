@@ -31,6 +31,7 @@ export const iDeckDataEntitySchema = z.object({
         favourite: z.boolean(),
         isBuiltInDeck: z.boolean(),
         source: z.string().optional(),
+        setCode: z.string().optional(),
         deckJSON: z.array(z.record(z.any())).optional(),
         ink_colors: z.array(z.string()),
         gameFormats: z.array(z.string()).optional(),

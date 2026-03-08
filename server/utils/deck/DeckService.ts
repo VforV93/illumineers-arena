@@ -86,6 +86,7 @@ export class DeckService {
                     deckList: '', // Default empty string for deckList
                     deckID: deckData.id,
                     source: deckData.deck.source || 'Lorcana',
+                    setCode: deckData.deck.setCode,
                     gameFormats,
                     lastTimeGameFormatUpdatedAt
                 };
@@ -333,7 +334,8 @@ export class DeckService {
                     gameFormats: deck.deck.gameFormats || [],
                     deckList: '', // Default empty string for deckList
                     deckID: deck.id,
-                    source: deck.deck.source || 'Lorcana'
+                    source: deck.deck.source || 'Lorcana',
+                    setCode: deck.deck.setCode
                 };
             }
             return null;

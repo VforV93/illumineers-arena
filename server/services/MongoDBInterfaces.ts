@@ -76,6 +76,7 @@ export interface ILocalStorageDeckData {
     deckList: string;
     deckID?: string;
     source?: string;
+    setCode?: string; // Set code key (e.g. "TFC", "ROF") for built-in decks; set by developer in populate script
     gameFormats?: LorcanaGameFormat[];
     lastTimeGameFormatUpdatedAt?: string;
 }
@@ -90,6 +91,7 @@ export interface IDeckDataEntity {
         favourite: boolean;
         isBuiltInDeck: boolean;
         source?: string;
+        setCode?: string; // Set code key (e.g. "TFC", "ROF") for built-in decks; set by developer in populate script
         deckJSON?: Record<string, any>[]; // Array of card objects
         ink_colors: string[]; // Array of ink colors
         gameFormats?: LorcanaGameFormat[];

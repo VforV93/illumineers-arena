@@ -7,7 +7,8 @@ import type {
     IEmailWhitelistEntry,
     IUserProfileDataEntity,
     UserPreferences,
-    IVariantCardPreferencesEntity
+    IVariantCardPreferencesEntity,
+    IServerSettingsEntity
 } from './MongoDBInterfaces';
 import { z } from 'zod';
 import {
@@ -15,11 +16,15 @@ import {
     iDeckStatsEntitySchema,
     iEmailWhitelistEntrySchema,
     iUserProfileDataEntitySchema,
-    iVariantCardPreferencesEntitySchema
+    iVariantCardPreferencesEntitySchema,
+    iServerSettingsEntitySchema
 } from './MongoDBInterfaceSchemas';
 import { type Rarity } from '../game/core/Constants';
 import type { Role } from '../utils/RoleUtils';
 import { checkVariantCardsPermitted } from '../utils/RoleUtils';
+
+/** Database name used by the application. */
+export const MONGODB_DATABASE_NAME = 'illumineers-global';
 
 // Global variable
 let mongoDbService: MongoDBService;
@@ -77,7 +82,7 @@ class MongoDBService {
 
     public constructor() {
         this.isLocalMode = process.env.ENVIRONMENT === 'development';
-        this.databaseName = 'illumineers-global';
+        this.databaseName = MONGODB_DATABASE_NAME;
 
         // Configure MongoDB connection
         let connectionString: string;
@@ -494,6 +499,70 @@ class MongoDBService {
             });
             return validDecksWithVariants;
         }, 'Error getting user decks');
+    }
+
+    public getServerSettingsAsync(): Promise<IServerSettingsEntity | undefined> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection<IServerSettingsEntity>('serverSettings');
+            const result = await collection.findOne({ _id: 'global' });
+
+            if (!result) {
+                return undefined;
+            }
+
+            // Do not pass deleteCorruptedData: singleton must not be deleted on validation failure.
+            return this.validateAndHandleAsync<IServerSettingsEntity>(
+                iServerSettingsEntitySchema,
+                result,
+                'Get server settings'
+            );
+        }, 'Error getting server settings');
+    }
+
+    public upsertServerSettingsAsync(settings: Partial<IServerSettingsEntity>): Promise<IServerSettingsEntity> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection<IServerSettingsEntity>('serverSettings');
+
+            const existing = await collection.findOne({ _id: 'global' }) ?? {};
+            const merged: IServerSettingsEntity = {
+                ...existing,
+                ...settings,
+                _id: 'global'
+            };
+
+            const parsed = iServerSettingsEntitySchema.parse(merged);
+            const { _id: _skipId, ...setFields } = parsed;
+            void _skipId; // omit _id from $set — MongoDB rejects updates to immutable _id
+            await collection.updateOne(
+                { _id: 'global' },
+                { $set: setFields },
+                { upsert: true }
+            );
+
+            return parsed;
+        }, 'Error updating server settings');
+    }
+
+    public updateDeckGameFormatsAsync(userId: string | undefined, deckId: string, gameFormats: string[], lastCheckedAt: string) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('decks');
+            const filter: Record<string, unknown> = { id: deckId };
+            if (userId !== undefined && userId !== '') {
+                filter.userId = userId;
+            } else {
+                filter['deck.isBuiltInDeck'] = true;
+            }
+            await collection.updateOne(
+                filter,
+                {
+                    $set: {
+                        'deck.gameFormats': gameFormats,
+                        lastTimeGameFormatUpdatedAt: lastCheckedAt,
+                        updatedAt: new Date().toISOString()
+                    }
+                }
+            );
+        }, `Error updating deck game formats for deck ${deckId}, user ${userId}`);
     }
 
     public deleteDeckAsync(userId: string, deckId: string) {

@@ -31,7 +31,7 @@ import { DeckService } from '../utils/deck/DeckService';
 import { VariantService } from '../utils/variantCardPreferences/VariantService';
 import { Rarity } from '../game/core/Constants';
 import { DiscordDispatcher } from '../game/core/DiscordDispatcher';
-import { areNewGamesBlocked, getMaintenanceLockInfo, getRuntimeSettings, loadRuntimeSettingsFromDisk, updateRuntimeSettings } from '../runtimeSettings';
+import { areNewGamesBlocked, getMaintenanceLockInfo, getRuntimeSettings, loadRuntimeSettingsFromDb, updateRuntimeSettings } from '../runtimeSettings';
 
 /**
  * Represents additional Socket types we can leverage these later.
@@ -83,7 +83,7 @@ export class GameServer {
         }
         console.log('SETUP: Card data downloaded.');
 
-        await loadRuntimeSettingsFromDisk();
+        await loadRuntimeSettingsFromDb();
 
         return new GameServer(
             cardDataGetter,
@@ -521,7 +521,7 @@ export class GameServer {
                 const user = req.user as User;
 
                 try {
-                    const usersDecks = await this.deckService.getUserDecksAsync(user.getId(), user.getRole());
+                    const usersDecks = await this.deckService.getUserDecksAsync(user.getId(), user.getRole(), this.deckValidator);
 
                     // For each deck, compute unimplemented cards using the same logic as the single-deck endpoint
                     const decksWithUnimplemented = usersDecks.map((deck) => {
@@ -588,6 +588,7 @@ export class GameServer {
                             isBuiltInDeck: deck.isBuiltInDeck || false,
                             deckJSON: deck.deckJSON,
                             source: deck.source,
+                            gameFormats: deck.gameFormats,
                             ink_colors: deck.ink_colors
                         },
                         unimplementedCards: this.deckValidator.getUnimplementedCardsInDeck(decklist)
@@ -608,7 +609,7 @@ export class GameServer {
                     ...deck,
                     userId: user.getId()
                 };
-                const newDeck = await this.deckService.saveDeckAsync(deckWithUserId, user);
+                const newDeck = await this.deckService.saveDeckAsync(deckWithUserId, user, this.deckValidator);
                 return res.status(200).json({
                     success: true,
                     message: 'Deck saved successfully',

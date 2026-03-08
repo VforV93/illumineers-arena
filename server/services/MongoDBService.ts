@@ -528,10 +528,11 @@ class MongoDBService {
             };
 
             const parsed = iServerSettingsEntitySchema.parse(merged);
-
+            const { _id: _skipId, ...setFields } = parsed;
+            void _skipId; // omit _id from $set — MongoDB rejects updates to immutable _id
             await collection.updateOne(
                 { _id: 'global' },
-                { $set: parsed },
+                { $set: setFields },
                 { upsert: true }
             );
 

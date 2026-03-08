@@ -46,10 +46,11 @@ async function upsertServerSettings() {
             maintenanceAt: null,
             gameFormatLastUpdatedAt: nowIso()
         };
+        const { _id: _omit, ...setFields } = doc;
 
         await collection.updateOne(
             { _id: SERVER_SETTINGS_ID },
-            { $set: doc },
+            { $set: setFields },
             { upsert: true }
         );
 

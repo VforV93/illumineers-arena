@@ -507,11 +507,11 @@ class MongoDBService {
                 return undefined;
             }
 
+            // Do not pass deleteCorruptedData: singleton must not be deleted on validation failure.
             return this.validateAndHandleAsync<IServerSettingsEntity>(
                 iServerSettingsEntitySchema,
                 result,
-                'Get server settings',
-                () => collection.deleteOne({ _id: 'global' })
+                'Get server settings'
             );
         }, 'Error getting server settings');
     }

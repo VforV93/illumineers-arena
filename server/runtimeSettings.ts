@@ -25,8 +25,10 @@ const RuntimeSettingsSchema = z
         maxOngoingGames: MaxOngoingGamesSchema,
         // ISO timestamp, or null when no maintenance is scheduled.
         maintenanceAt: MaintenanceAtSchema.optional(),
+        // ISO datetime; null/undefined when format refresh timestamp is not set.
         gameFormatLastUpdatedAt: z
             .string()
+            .datetime()
             .nullable()
             .optional(),
     })

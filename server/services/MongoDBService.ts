@@ -23,6 +23,9 @@ import { type Rarity } from '../game/core/Constants';
 import type { Role } from '../utils/RoleUtils';
 import { checkVariantCardsPermitted } from '../utils/RoleUtils';
 
+/** Database name used by the application. */
+export const MONGODB_DATABASE_NAME = 'illumineers-global';
+
 // Global variable
 let mongoDbService: MongoDBService;
 let mongoDbServicePromise: Promise<MongoDBService | null> | null = null;
@@ -79,7 +82,7 @@ class MongoDBService {
 
     public constructor() {
         this.isLocalMode = process.env.ENVIRONMENT === 'development';
-        this.databaseName = 'illumineers-global';
+        this.databaseName = MONGODB_DATABASE_NAME;
 
         // Configure MongoDB connection
         let connectionString: string;

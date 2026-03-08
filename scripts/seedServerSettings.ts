@@ -2,6 +2,7 @@ import * as dotenv from 'dotenv';
 import { MongoClient } from 'mongodb';
 import process from 'process';
 import type { IServerSettingsEntity } from '../server/services/MongoDBInterfaces';
+import { MONGODB_DATABASE_NAME } from '../server/services/MongoDBService';
 import { defaultMaxOngoingGames } from '../server/env';
 
 dotenv.config();
@@ -19,25 +20,13 @@ function nowIso(): string {
     return new Date().toISOString();
 }
 
-function getDatabaseNameFromUri(uriString: string): string {
-    const uri = new URL(uriString);
-    const dbNameFromUri = uri.pathname.replace(/^\/+/, '');
-    if (!dbNameFromUri) {
-        throw new Error(
-            'MONGODB_URI must include a database name (e.g., "mongodb://user:pass@host:27017/your-db").'
-        );
-    }
-    return dbNameFromUri;
-}
-
 async function upsertServerSettings() {
     const client = new MongoClient(MONGODB_URI);
     console.log('Connecting to MongoDB...');
     await client.connect();
 
     try {
-        const dbName = getDatabaseNameFromUri(MONGODB_URI);
-        const db = client.db(dbName);
+        const db = client.db(MONGODB_DATABASE_NAME);
         const collection = db.collection<IServerSettingsEntity>('serverSettings');
 
         const doc: IServerSettingsEntity = {

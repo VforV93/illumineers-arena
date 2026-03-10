@@ -2,6 +2,7 @@ import type { User } from './User';
 import { AuthenticatedUser } from './User';
 import { logger } from '../../logger';
 import jwt from 'jsonwebtoken';
+import axios from 'axios';
 import * as Contract from '../../game/core/utils/Contract';
 import type { IUserDataEntity, IUserProfileDataEntity, UserPreferences } from '../../services/MongoDBInterfaces';
 import { getMongoDbServiceAsync } from '../../services/MongoDBService';
@@ -668,13 +669,14 @@ export class UserFactory {
 
 
     private async getGuildMemberAsync(token: string): Promise<{ id: string; name: Role }[] | null> {
+        let userId: string | undefined;
         try {
             // Decode JWT to extract Discord access token and userId
             const secret = process.env.NEXTAUTH_SECRET;
             Contract.assertTrue(!!secret, 'NEXTAUTH_SECRET environment variable must be set and not empty for authentication to work');
 
             const decoded = jwt.verify(token, secret) as { id: string; accessToken: string };
-            const userId = decoded.id;
+            userId = decoded.id;
 
             if (!userId) {
                 logger.warn('No user ID found in JWT token');
@@ -711,6 +713,14 @@ export class UserFactory {
 
             return roleNames;
         } catch (error) {
+            // Discord 401 = access token expired or revoked; force re-login so user gets a fresh token
+            if (axios.isAxiosError(error) && error.response?.status === 401) {
+                if (userId) {
+                    UserFactory.guildMemberCache.delete(userId);
+                }
+                logger.warn('Discord access token expired or invalid; user must re-login', { userId });
+                throw error;
+            }
             logger.error('Error getting guild member:', { error: { message: error.message, stack: error.stack } });
             return null;
         }

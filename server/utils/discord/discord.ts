@@ -80,11 +80,18 @@ async function _getGuildMember(
                 logger.info('User is not a member of guild', { guildId });
                 return null;
             }
-            logger.error('Discord API error', {
-                status: error.response?.status,
-                statusText: error.response?.statusText,
-                guildId
-            });
+            if (error.response?.status === 401) {
+                logger.warn('Discord API 401: access token expired or invalid; user should re-login', {
+                    status: 401,
+                    guildId
+                });
+            } else {
+                logger.error('Discord API error', {
+                    status: error.response?.status,
+                    statusText: error.response?.statusText,
+                    guildId
+                });
+            }
         } else {
             logger.error('Error fetching guild member', { error, guildId });
         }

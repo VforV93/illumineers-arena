@@ -55,6 +55,7 @@ export = {
 
     canPlayFromDiscard: (properties: PlayFromDiscardProperties = {}) => OngoingEffectBuilder.card.static(EffectName.CanPlayFromDiscard, properties),
     canPlayCharactersFromUnder: () => OngoingEffectBuilder.card.static(EffectName.CanPlayCharactersFromUnder, {}),
+    mustQuest: () => OngoingEffectBuilder.card.static(EffectName.MustQuest, {}),
 
     cardCannot,
     playerCan,

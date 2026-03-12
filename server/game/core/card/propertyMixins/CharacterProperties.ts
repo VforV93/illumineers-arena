@@ -1,5 +1,5 @@
 import type { CardType, MoveZoneDestination, Play } from '../../Constants';
-import { AbilityRestriction, AbilityType, EffectName, EventName, KeywordName, StandardTriggeredAbilityType, StatType, WildcardRelativePlayer, ZoneName } from '../../Constants';
+import { AbilityRestriction, AbilityType, CardActionType, EffectName, EventName, KeywordName, StandardTriggeredAbilityType, StatType, WildcardRelativePlayer, ZoneName } from '../../Constants';
 import type { GameEvent } from '../../event/GameEvent';
 import type Game from '../../Game';
 import type { GameObjectRef } from '../../GameObjectBase';
@@ -484,6 +484,10 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             // This is used by cards such as Give In to Your Anger
             if (this.hasOngoingEffect(EffectName.MustAttack) && actions.some((action) => action.isAttackAction() && action.meetsRequirements() === '')) {
                 return actions.filter((action) => action.isAttackAction());
+            }
+
+            if (this.hasOngoingEffect(EffectName.MustQuest) && actions.some((action) => action.getActionType() === CardActionType.Quest && action.meetsRequirements() === '')) {
+                return actions.filter((action) => action.getActionType() === CardActionType.Quest);
             }
 
             return actions;

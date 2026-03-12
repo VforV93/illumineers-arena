@@ -9,8 +9,15 @@ import * as EnumHelpers from '../core/utils/EnumHelpers.js';
 import * as Contract from '../core/utils/Contract';
 import { GameEvent } from '../core/event/GameEvent';
 import { moveToLocation } from '../gameSystems/GameSystemLibrary';
-import AbilityHelper from '../AbilityHelper';
 import type { CharacterCard } from '../core/card/CharacterCard';
+import type { ILocationCard } from '../core/card/propertyMixins/LocationProperties';
+import {
+    type IMoveCostDiscount,
+    type IMoveCostDiscountProvider,
+    MoveCostDiscountChoiceCost,
+    MoveToLocationInkCost
+} from '../core/cost/MoveToLocationCosts';
+import * as Helpers from '../core/utils/Helpers';
 
 export class MoveToLocationAction extends PlayerAction {
     public constructor(game: Game, card: Card, private moveToLocationProperties?: IMoveToLocationProperties) {
@@ -29,11 +36,13 @@ export class MoveToLocationAction extends PlayerAction {
 
     public override getCosts(context: AbilityContext): ICost[] {
         const superCosts = super.getCosts(context);
-        if (context.target) {
-            Contract.assertTrue(context.target.isLocation());
-            const cost = AbilityHelper.costs.abilityActivationResourceCost(context.target.getMoveCost());
-
-            return superCosts.concat(cost);
+        const targetArray = context.target ? Helpers.asArray(context.target) : [];
+        Contract.assertTrue(targetArray.length <= 1, 'MoveToLocationAction expects at most one target');
+        const target = targetArray.length === 1 && targetArray[0]?.isLocation?.()
+            ? targetArray[0] as ILocationCard
+            : undefined;
+        if (target) {
+            return superCosts.concat(this.buildMoveCosts(context, target));
         }
 
         return superCosts;
@@ -71,11 +80,13 @@ export class MoveToLocationAction extends PlayerAction {
         };
 
         const event = new MoveToLocationSystem(props).generateEvent(context, {}, true);
-        (event as any).lastKnownInformation.parentLocation = (context.source as CharacterCard).parentLocation ?? undefined;
+        const moveEvent = event as GameEvent & { lastKnownInformation?: Record<string, unknown> };
+        moveEvent.lastKnownInformation = moveEvent.lastKnownInformation ?? {};
+        moveEvent.lastKnownInformation.parentLocation = (context.source as CharacterCard).parentLocation ?? undefined;
         context.game.addSubwindowEvents([event]);
     }
 
-    protected generateOnMoveToLocationEvent(context: AbilityContext, additionalProps: any = {}) {
+    protected generateOnMoveToLocationEvent(context: AbilityContext, additionalProps: { handler?: () => void } = {}) {
         const handler = () => {
             if (additionalProps.handler) {
                 additionalProps.handler();
@@ -88,5 +99,23 @@ export class MoveToLocationAction extends PlayerAction {
             originalZone: context.source.zoneName,
             handler
         });
+    }
+
+    private buildMoveCosts(context: AbilityContext, target: ILocationCard): ICost[] {
+        const costs: ICost[] = [];
+        const getDiscount = (context: AbilityContext) => this.getMoveCostDiscount(context, target);
+
+        if (getDiscount(context)) {
+            costs.push(new MoveCostDiscountChoiceCost(getDiscount));
+        }
+
+        costs.push(new MoveToLocationInkCost(target.getMoveCost(), getDiscount));
+
+        return costs;
+    }
+
+    private getMoveCostDiscount(context: AbilityContext, target: Card): IMoveCostDiscount | null {
+        const source = context.source as IMoveCostDiscountProvider;
+        return source.getMoveCostDiscount?.(context, target) ?? null;
     }
 }

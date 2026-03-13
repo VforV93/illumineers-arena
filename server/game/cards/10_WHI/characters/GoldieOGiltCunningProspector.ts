@@ -23,10 +23,11 @@ export default class GoldieOGiltCunningProspector extends CharacterCard {
                         promptedPlayer: RelativePlayer.Self,
                         activePromptTitle: 'Opponent\'s hand'
                     }),
-                    AbilityHelper.immediateEffects.discardCardsFromOwnHand((context) => ({
-                        target: context.player.opponent,
-                        cardCondition: (card) => card.isLocation(),
-                        amount: 1
+                    AbilityHelper.immediateEffects.lookAtAndSelectCard((context) => ({
+                        target: context.player.opponent.hand,
+                        canChooseFewer: false,
+                        immediateEffect: AbilityHelper.immediateEffects.discardSpecificCard(),
+                        cardCondition: (card) => card.isLocation()
                     }))
                 ]),
         });

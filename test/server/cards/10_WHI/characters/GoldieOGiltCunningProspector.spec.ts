@@ -29,9 +29,12 @@ describe('Goldie O\'Gilt - Cunning Prospector', function() {
                 });
                 context.player1.clickPrompt('Done');
 
-                expect(context.player2).toHavePrompt('Choose a card to discard for Goldie O\'Gilt Cunning Prospector\'s effect');
-                expect(context.player2).toBeAbleToSelectExactly([context.theBitterwoodUndergroundForest]);
-                context.player2.clickCard(context.theBitterwoodUndergroundForest);
+                expect(context.player1).toHaveExactDisplayPromptCards({
+                    selectable: [context.theBitterwoodUndergroundForest],
+                    invalid: [context.elsaSnowQueen]
+                });
+                expect(context.player2).not.toHavePrompt('Choose a card to discard for Goldie O\'Gilt Cunning Prospector\'s effect');
+                context.player1.clickCardInDisplayCardPrompt(context.theBitterwoodUndergroundForest);
 
                 // The location should be discarded
                 expect(context.theBitterwoodUndergroundForest).toBeInZone('discard');

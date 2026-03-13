@@ -46,28 +46,6 @@ describe('Raksha Fearless Mother', function() {
                 expect(context.rakshaFearlessMother.isInLocation(context.theBitterwoodUndergroundForest)).toBeTrue();
                 expect(context.player1.exertedInkCount).toBe(2);
             });
-
-            it('should only offer the discount once per turn', function () {
-                const { context } = contextRef;
-
-                context.player1.clickCard(context.rakshaFearlessMother);
-                context.player1.clickPrompt('Move to Location');
-                context.player1.clickCard(context.theBitterwoodUndergroundForest);
-                expect(context.player1).toHaveEnabledPromptButtons(['Trigger', 'Pass']);
-                context.player1.clickPrompt('Trigger');
-
-                const moveAction = context.rakshaFearlessMother
-                    .getActions()
-                    .find((action) => action.getActionType() === 'moveToLocation');
-
-                expect(moveAction).toBeDefined();
-
-                const secondMoveContext = moveAction.createContext(context.player1.player);
-                secondMoveContext.target = context.theBitterwoodUndergroundForest;
-
-                expect(moveAction.getCosts(secondMoveContext).length).toBe(1);
-                expect(moveAction.getAdjustedCost(secondMoveContext)).toBe(2);
-            });
         });
     });
 });

@@ -20,6 +20,7 @@ export default class TheHeadlessHorsemanCursedRider extends CharacterCard {
         registrar.addWhenPlayedAbility({
             title: '[WITCHING HOUR] When you play this character, each player draws 3 cards, then discards 3 cards at random. Choose an opposing character and deal 2 damage to them for each action card discarded this way.',
             immediateEffect: AbilityHelper.immediateEffects.sequential((context) => {
+                actionCardsDiscarded.count = 0;
                 return [
                     AbilityHelper.immediateEffects.draw({ target: context.player, amount: 3 }),
                     AbilityHelper.immediateEffects.discardCardsFromOwnHand((innerContext) => ({

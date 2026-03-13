@@ -1,6 +1,7 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { EventName } from '../../../core/Constants';
+import { DefeatSourceType } from '../../../IDamageOrDefeatSource';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
@@ -17,8 +18,9 @@ export default class NibsLostBoy extends CharacterCard {
             title: '[LOOK WHO\'S BACK] When this character is banished in a challenge, return this card to your hand.',
             when: {
                 [EventName.OnCardBanished]: (event, context) =>
+                    event.card === context.source &&
                     event.isDefeatedByAttacker &&
-                    event.card === context.source
+                    event.defeatSource?.type === DefeatSourceType.Attack
             },
             immediateEffect: AbilityHelper.immediateEffects.returnToHand()
         });

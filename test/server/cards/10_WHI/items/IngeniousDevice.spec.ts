@@ -62,7 +62,6 @@ describe('Ingenious Device', function() {
                 context.player1.clickPrompt('[SURPRISE PACKAGE] <EXERT>, 2 <INK_COST>, Banish this item — Draw a card, then choose and discard a card.');
 
                 // Draw triggers first, then discard
-                context.player1.hand[0]; // just accessed
                 context.player1.clickCard(context.player1.hand[0]);
 
                 // TIME GROWS SHORT triggers - select a target for 3 damage

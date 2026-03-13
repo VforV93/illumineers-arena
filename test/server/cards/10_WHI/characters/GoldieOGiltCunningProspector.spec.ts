@@ -5,7 +5,7 @@ describe('Goldie O\'Gilt - Cunning Prospector', function() {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        hand: ["goldie o'gilt_cunning prospector"],
+                        hand: ['goldie o\'gilt_cunning prospector'],
                         inkwell: 6
                     },
                     player2: {
@@ -21,7 +21,7 @@ describe('Goldie O\'Gilt - Cunning Prospector', function() {
                 const initialP2HandSize = context.player2.hand.length;
 
                 context.player1.clickCard(goldie);
-                context.player1.clickPrompt("Play Goldie O'Gilt");
+                context.player1.clickPrompt('Play Goldie O\'Gilt');
 
                 expect(context.player1).toHavePrompt('Opponent\'s hand');
                 expect(context.player1).toHaveExactDisplayPromptCards({
@@ -44,7 +44,7 @@ describe('Goldie O\'Gilt - Cunning Prospector', function() {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        character: ["goldie o'gilt_cunning prospector"],
+                        character: ['goldie o\'gilt_cunning prospector'],
                         lore: 0
                     },
                     player2: {

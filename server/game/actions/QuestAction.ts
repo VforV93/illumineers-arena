@@ -108,6 +108,10 @@ export class QuestAction extends PlayerAction {
         }
     }
 
+    public override isQuestAction(): boolean {
+        return true;
+    }
+
     protected generateOnQuestEvent(context: QuestContext, additionalProps: any = {}) {
         const handler = () => {
             if (additionalProps.handler) {

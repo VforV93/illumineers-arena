@@ -58,6 +58,44 @@ export class PlayerInteractionWrapper {
         this.game.continue();
     }
 
+    /**
+     * Clicks a per-card button in a DisplayCardsWithButtons prompt.
+     * Used for prompts like lookAtAndChooseOption where each displayed card has action buttons.
+     * @param card - the card displayed in the prompt (or the first/only display card if null)
+     * @param text - the button text to click (e.g. 'Put on top', 'Put on bottom')
+     */
+    public clickPerCardButton(text: string, card?: Card) {
+        text = text.toString();
+        const currentPrompt = this.player.currentPrompt();
+
+        const perCardButton = currentPrompt.perCardButtons?.find(
+            (button) => button.text.toString().toLowerCase() === text.toLowerCase()
+        );
+
+        if (!perCardButton || perCardButton.disabled) {
+            throw new TestSetupError(
+                `Couldn't click per-card button '${text}' for ${this.player.name}. Current prompt is:\n${Util.formatBothPlayerPrompts(this.testContext)}`
+            );
+        }
+
+        let cardUuid: string;
+        if (card) {
+            cardUuid = card.uuid;
+        } else {
+            // Use the first display card when only one card is shown
+            const displayCard = currentPrompt.displayCards?.[0];
+            if (!displayCard) {
+                throw new TestSetupError(
+                    `No display cards found when clicking per-card button '${text}' for ${this.player.name}. Current prompt is:\n${Util.formatBothPlayerPrompts(this.testContext)}`
+                );
+            }
+            cardUuid = displayCard.cardUuid;
+        }
+
+        this.game.perCardMenuButton(this.player.id, perCardButton.arg, cardUuid, currentPrompt.promptUuid, perCardButton.command);
+        this.game.continue();
+    }
+
     public setDistributeHealingPromptState(cardDistributionMap: Map<Card, number>) {
         this.setDistributeAmongTargetsPromptState(cardDistributionMap, 'distributeHealing');
     }

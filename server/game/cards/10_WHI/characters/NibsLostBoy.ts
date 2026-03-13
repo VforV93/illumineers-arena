@@ -19,7 +19,6 @@ export default class NibsLostBoy extends CharacterCard {
             when: {
                 [EventName.OnCardBanished]: (event, context) =>
                     event.card === context.source &&
-                    event.isDefeatedByAttacker &&
                     event.defeatSource?.type === DefeatSourceType.Attack
             },
             immediateEffect: AbilityHelper.immediateEffects.returnToHand()

@@ -1,5 +1,5 @@
 import { UiPrompt } from './prompts/UiPrompt.js';
-import { CardActionType, EffectName, EventName, KeywordName } from '../Constants.js';
+import { EffectName, EventName, KeywordName } from '../Constants.js';
 import * as EnumHelpers from '../utils/EnumHelpers.js';
 import * as Contract from '../utils/Contract.js';
 import type Game from '../Game.js';
@@ -264,7 +264,7 @@ export class ActionWindow extends UiPrompt {
             if (card.hasSomeKeyword(KeywordName.Reckless) && legalActions.some((action) => action.isAttackAction())) {
                 recklessCardAction = true;
             }
-            if (card.hasOngoingEffect(EffectName.MustQuest) && legalActions.some((action) => action.getActionType() === CardActionType.Quest)) {
+            if (card.hasOngoingEffect(EffectName.MustQuest) && legalActions.some((action) => action.isQuestAction())) {
                 mustQuestCardAction = true;
             }
 

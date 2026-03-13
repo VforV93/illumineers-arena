@@ -20,7 +20,6 @@ export default class MaleficentVexedPartygoer extends CharacterCard {
                 (context) => ({
                     target: context.player,
                     amount: 1,
-                    canChooseNoCards: true,
                     ifYouDoWithDiscardedCards: () => AbilityHelper.immediateEffects.selectCard({
                         cardTypeFilter: [CardType.Character, CardType.Item, CardType.Location],
                         zoneFilter: WildcardZoneName.AnyPlay,

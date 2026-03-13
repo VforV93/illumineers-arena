@@ -1,6 +1,8 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
+import type { Card } from '../../../core/card/Card';
 import { ZoneName } from '../../../core/Constants';
+import type { Player } from '../../../core/Player';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
@@ -19,17 +21,9 @@ export default class GoofyGalumphingGumshoe extends CharacterCard {
                 const opposingCharacters = context.player.opponent.getPlayCharacters({ arena: ZoneName.Character });
 
                 return opposingCharacters.map((card) =>
-                    AbilityHelper.immediateEffects.cardLastingEffectUntilStartOfNextTurn((ctx) => ({
-                        target: card,
-                        targetPlayer: ctx.player,
-                        effect: AbilityHelper.ongoingEffects.modifyStats({
-                            strength: -1,
-                            willpower: 0,
-                            lore: 0,
-                            moveCost: 0,
-                            singerValue: 0,
-                        }),
-                    }))
+                    AbilityHelper.immediateEffects.cardLastingEffectUntilStartOfNextTurn((ctx) =>
+                        this.buildHotPursuitEffect(card, ctx.player)
+                    )
                 );
             }),
         });
@@ -40,19 +34,25 @@ export default class GoofyGalumphingGumshoe extends CharacterCard {
                 const opposingCharacters = context.player.opponent.getPlayCharacters({ arena: ZoneName.Character });
 
                 return opposingCharacters.map((card) =>
-                    AbilityHelper.immediateEffects.cardLastingEffectUntilStartOfNextTurn((ctx) => ({
-                        target: card,
-                        targetPlayer: ctx.player,
-                        effect: AbilityHelper.ongoingEffects.modifyStats({
-                            strength: -1,
-                            willpower: 0,
-                            lore: 0,
-                            moveCost: 0,
-                            singerValue: 0,
-                        }),
-                    }))
+                    AbilityHelper.immediateEffects.cardLastingEffectUntilStartOfNextTurn((ctx) =>
+                        this.buildHotPursuitEffect(card, ctx.player)
+                    )
                 );
             }),
         });
+    }
+
+    private buildHotPursuitEffect(card: Card, targetPlayer: Player) {
+        return {
+            target: card,
+            targetPlayer,
+            effect: AbilityHelper.ongoingEffects.modifyStats({
+                strength: -1,
+                willpower: 0,
+                lore: 0,
+                moveCost: 0,
+                singerValue: 0,
+            }),
+        };
     }
 }

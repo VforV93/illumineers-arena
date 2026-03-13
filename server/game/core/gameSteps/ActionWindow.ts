@@ -1,5 +1,5 @@
 import { UiPrompt } from './prompts/UiPrompt.js';
-import { EventName, KeywordName } from '../Constants.js';
+import { EffectName, EventName, KeywordName } from '../Constants.js';
 import * as EnumHelpers from '../utils/EnumHelpers.js';
 import * as Contract from '../utils/Contract.js';
 import type Game from '../Game.js';
@@ -137,13 +137,14 @@ export class ActionWindow extends UiPrompt {
     }
 
     public override activePromptInternal(player: Player): IPlayerPromptStateProperties {
-        const { recklessCardAction, overrideActionPromptTitle } = this.getSelectableCards();
+        const { recklessCardAction, mustQuestCardAction, overrideActionPromptTitle } = this.getSelectableCards();
+        const passDisabled = recklessCardAction || mustQuestCardAction;
 
         const buttons: IButton[] = [
-            { text: 'Pass', arg: 'pass', disabled: recklessCardAction },
+            { text: 'Pass', arg: 'pass', disabled: passDisabled },
         ];
         if (this.game.manualMode) {
-            buttons.unshift({ text: 'Manual Action', arg: 'manual', disabled: recklessCardAction });
+            buttons.unshift({ text: 'Manual Action', arg: 'manual', disabled: passDisabled });
         }
         return {
             menuTitle: overrideActionPromptTitle ?? 'Choose an action',
@@ -256,11 +257,15 @@ export class ActionWindow extends UiPrompt {
 
         let overrideActionPromptTitle: string | undefined;
         let recklessCardAction = false;
+        let mustQuestCardAction = false;
         const cardsWithLegalActions: Card[] = [];
         for (const card of allPossibleCards) {
             const legalActions = this.getCardLegalActions(card, this.activePlayer);
             if (card.hasSomeKeyword(KeywordName.Reckless) && legalActions.some((action) => action.isAttackAction())) {
                 recklessCardAction = true;
+            }
+            if (card.hasOngoingEffect(EffectName.MustQuest) && legalActions.some((action) => action.isQuestAction())) {
+                mustQuestCardAction = true;
             }
 
             if (legalActions.length > 0) {
@@ -268,7 +273,7 @@ export class ActionWindow extends UiPrompt {
             }
         }
 
-        return { cardsWithLegalActions, recklessCardAction: recklessCardAction, overrideActionPromptTitle };
+        return { cardsWithLegalActions, recklessCardAction: recklessCardAction, mustQuestCardAction, overrideActionPromptTitle };
     }
 
     // IMPORTANT: the below code is referenced in the debugging guide (docs/debugging-guide.md). If you make changes here, make sure to update that document as well.

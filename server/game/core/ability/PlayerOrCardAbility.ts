@@ -433,6 +433,10 @@ export abstract class PlayerOrCardAbility<T extends IPlayerOrCardAbilityState = 
         return false;
     }
 
+    public isQuestAction(): boolean {
+        return false;
+    }
+
     // eslint-disable-next-line @typescript-eslint/class-literal-property-style
     public get isEpicAction(): boolean {
         return false;

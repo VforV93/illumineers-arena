@@ -17,6 +17,7 @@ import * as CardSelectorFactory from '../core/cardSelector/CardSelectorFactory';
 import { SelectCardMode } from '../core/gameSteps/PromptInterfaces';
 import type { GameEvent } from '../core/event/GameEvent';
 import type { FormatMessage, MsgArg } from '../core/chat/GameChat';
+import { SelectCardSystem } from './SelectCardSystem';
 
 export interface IDiscardCardsFromHandProperties<TContext extends AbilityContext = AbilityContext> extends IPlayerTargetSystemProperties {
     amount: Derivable<number, Player>;
@@ -129,18 +130,10 @@ export class DiscardCardsFromHandSystem<TContext extends AbilityContext = Abilit
                     const discardedCards = Helpers.asArray(cards);
                     this.generateEventsForCards(discardedCards, context, events, additionalProperties);
                     this.sendDiscardMessage(discardedCards, choosingPlayer, context);
-                    const ifYouDo = properties.ifYouDoWithDiscardedCards;
-                    if (ifYouDo) {
-                        // Open the discard event window first so the card actually moves to discard before the follow-up runs
-                        context.game.queueSimpleStep(() => {
-                            context.game.openEventWindow(events);
-                        }, 'open discard event window before ifYouDoWithDiscardedCards');
-                        context.game.queueSimpleStep(() => {
-                            const followUpEvents: GameEvent[] = [];
-                            const followUpSystem = ifYouDo(context, discardedCards);
-                            followUpSystem.queueGenerateEventGameSteps(followUpEvents, context);
-                        }, 'run ifYouDoWithDiscardedCards after discard');
-                    }
+                    // When cards are chosen asynchronously, the caller will not reopen the event window for these generated events.
+                    context.game.queueSimpleStep(() => {
+                        context.game.openEventWindow(events);
+                    }, 'open discard event window after selecting cards');
                     return true;
                 }
             });
@@ -179,7 +172,32 @@ export class DiscardCardsFromHandSystem<TContext extends AbilityContext = Abilit
         });
         // TODO: Update this to include partial resolution once added for discards that could not be done to fullest extent.
 
-        // Add a final event to convey overall event resolution status.
-        events.push(this.generateEvent(context, additionalProperties));
+        // Add a final event to convey overall event resolution status and trigger any follow-up that depends on discarded cards.
+        const overallDiscardEvent = this.generateEvent(context, additionalProperties);
+        const ifYouDo = this.generatePropertiesFromContext(context, additionalProperties).ifYouDoWithDiscardedCards;
+        if (ifYouDo) {
+            const followUpSystem = ifYouDo(context, cards);
+
+            if (followUpSystem instanceof SelectCardSystem) {
+                overallDiscardEvent.addCleanupHandler(() => {
+                    const followUpEvents: GameEvent[] = [];
+                    followUpSystem.queueGenerateEventGameSteps(followUpEvents, context);
+
+                    if (followUpEvents.length > 0) {
+                        context.game.queueSimpleStep(() => {
+                            context.game.openEventWindow(followUpEvents);
+                        }, 'resolve discard follow-up effect');
+                    }
+                });
+            } else {
+                overallDiscardEvent.setContingentEventsGenerator(() => {
+                    const followUpEvents: GameEvent[] = [];
+                    followUpSystem.queueGenerateEventGameSteps(followUpEvents, context);
+                    return followUpEvents;
+                });
+            }
+        }
+
+        events.push(overallDiscardEvent);
     }
 }

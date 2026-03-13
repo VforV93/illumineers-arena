@@ -75,6 +75,9 @@ describe('Maleficent Vexed Partygoer', function() {
                     ]);
                     context.player1.clickCard(context.arielAdventurousCollector);
 
+                    // The discard must resolve before the bounce target prompt opens.
+                    expect(context.arielAdventurousCollector).toBeInZone('discard');
+
                     // Should now be able to target characters with cost 3 or less
                     expect(context.player1).toBeAbleToSelectExactly([
                         context.basilPracticedDetective,

@@ -124,6 +124,7 @@ export enum EffectName {
     ModifyStats = 'modifyStats', // ??? what are the stats? And what this used for?
     MultiplyNumericKeyword = 'multiplyNumericKeyword',
     MustAttack = 'mustAttack',
+    MustQuest = 'mustQuest',
     MustBeChosen = 'mustBeChosen',
     NoMulligan = 'noMulligan',  // ??? what this is used for?
     PrintedAttributesOverride = 'printedAttributesOverride',

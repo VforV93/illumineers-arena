@@ -2,10 +2,22 @@ const { execSync } = require('child_process');
 const fs = require('fs');
 const rimraf = require('rimraf');
 
-function runCommand(command) {
+const defaultNodeOptions = process.env.NODE_OPTIONS || '--max-old-space-size=6144';
+
+function runCommand(command, env = {}) {
     console.log('----------------------');
     console.log('RUNNING: ' + command);
-    execSync(command, { stdio: 'inherit' });
+    execSync(command, {
+        stdio: 'inherit',
+        env: {
+            ...process.env,
+            ...env
+        }
+    });
+}
+
+function runTypeScriptCommand(command) {
+    runCommand(command, { NODE_OPTIONS: defaultNodeOptions });
 }
 
 const isFast = process.argv.length > 2 && process.argv[2] === '--fast-build';
@@ -26,13 +38,12 @@ if (!buildAll && !fs.existsSync('./build/test/json')) {
 }
 
 if (!buildAll) {
-    runCommand('tsc -p ./test/tsconfig.json');
+    runTypeScriptCommand('tsc -p ./test/tsconfig.json');
 } else {
-    /*
-    // Backup if concurrently breaks anything.
-    runCommand('tsc -p tsconfig.testserver.json && tsc -p tsconfig.test.json && cpy ./test/json/ ./build/');
-    */
-    runCommand('cross-env NODE_OPTIONS="--max-old-space-size=8192" concurrently "tsc" "tsc -p ./test/tsconfig.json" "cpy ./test/json/ ./build/"');
+    // Running both compilers in parallel can overwhelm CI runners because the
+    // test config also includes the server sources. Build them sequentially
+    // instead to keep memory usage predictable.
+    runTypeScriptCommand('tsc && tsc -p ./test/tsconfig.json && cpy ./test/json/ ./build/');
 }
 
 runCommand('cpy ./card-data-version.txt ./build/server/');

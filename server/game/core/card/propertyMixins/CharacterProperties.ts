@@ -486,6 +486,10 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                 return actions.filter((action) => action.isAttackAction());
             }
 
+            if (this.hasOngoingEffect(EffectName.MustQuest) && actions.some((action) => action.isQuestAction() && action.meetsRequirements() === '')) {
+                return actions.filter((action) => action.isQuestAction());
+            }
+
             return actions;
         }
 

@@ -62,33 +62,33 @@ export class DrawSystem<TContext extends AbilityContext = AbilityContext> extend
     protected override updateEvent(event, player: Player, context: TContext, additionalProperties: Partial<IDrawProperties>): void {
         super.updateEvent(event, player, context, additionalProperties);
 
-        // TODO: convert damage on draw to be a real replacement effect once we have partial replacement working
-        event.setContingentEventsGenerator((event) => {
-            // Add a contingent event to deal damage for any cards the player fails to draw due to not having enough left in their deck.
-            const contingentEvents = [];
-            if (event.amount > event.player.drawDeck.length) {
-                const cannotDrawCount = event.amount - event.player.drawDeck.length;
-                const damageAmount = 3 * cannotDrawCount;
+        // // TODO: convert damage on draw to be a real replacement effect once we have partial replacement working
+        // event.setContingentEventsGenerator((event) => {
+        //     // Add a contingent event to deal damage for any cards the player fails to draw due to not having enough left in their deck.
+        //     const contingentEvents = [];
+        //     if (event.amount > event.player.drawDeck.length) {
+        //         const cannotDrawCount = event.amount - event.player.drawDeck.length;
+        //         const damageAmount = 3 * cannotDrawCount;
 
-                context.game.addMessage('{0} attempts to draw {1} cards from their empty deck and takes {2} damage instead',
-                    event.player, cannotDrawCount, damageAmount
-                );
+        //         context.game.addMessage('{0} attempts to draw {1} cards from their empty deck and takes {2} damage instead',
+        //             event.player, cannotDrawCount, damageAmount
+        //         );
 
-                // Here we generate a damage event with a new context that contains just the player,
-                // this way the damage is attributed to the player and not the card that triggered the draw (or its controller).
-                // As per rules, the player that is drawing is also the player that is causing the damage and
-                // this is important for cards like Forced Surrender. (FFG ruling confirms this)
-                // The downside is that we lose any connection with the original card that triggered the draw,
-                // which shouldn't matter for any of the existing cards.
+        //         // Here we generate a damage event with a new context that contains just the player,
+        //         // this way the damage is attributed to the player and not the card that triggered the draw (or its controller).
+        //         // As per rules, the player that is drawing is also the player that is causing the damage and
+        //         // this is important for cards like Forced Surrender. (FFG ruling confirms this)
+        //         // The downside is that we lose any connection with the original card that triggered the draw,
+        //         // which shouldn't matter for any of the existing cards.
 
-                // TODO: manca DamageSystem.ts
-                // contingentEvents.push(new DamageSystem({
-                //     type: DamageType.Ability,
-                //     target: event.player.base,
-                //     amount: damageAmount
-                // }).generateEvent(context.game.getFrameworkContext(event.player)));
-            }
-            return contingentEvents;
-        });
+        //         // TODO: manca DamageSystem.ts
+        //         // contingentEvents.push(new DamageSystem({
+        //         //     type: DamageType.Ability,
+        //         //     target: event.player.base,
+        //         //     amount: damageAmount
+        //         // }).generateEvent(context.game.getFrameworkContext(event.player)));
+        //     }
+        //     return contingentEvents;
+        // });
     }
 }

@@ -19,18 +19,16 @@ export default class MaleficentVexedPartygoer extends CharacterCard {
             immediateEffect: AbilityHelper.immediateEffects.discardCardsFromOwnHand(
                 (context) => ({
                     target: context.player,
-                    amount: 1
+                    amount: 1,
+                    canChooseNoCards: true,
+                    ifYouDoWithDiscardedCards: () => AbilityHelper.immediateEffects.selectCard({
+                        cardTypeFilter: [CardType.Character, CardType.Item, CardType.Location],
+                        zoneFilter: WildcardZoneName.AnyPlay,
+                        cardCondition: (card, innerContext) => card !== innerContext.source && card.hasCost() && card.cost <= 3,
+                        immediateEffect: AbilityHelper.immediateEffects.returnToHand()
+                    })
                 })
             ),
-            ifYouDo: {
-                title: 'Return chosen character, item, or location with cost 3 or less to their player\'s hand.',
-                targetResolver: {
-                    cardTypeFilter: [CardType.Character, CardType.Item, CardType.Location],
-                    zoneFilter: WildcardZoneName.AnyPlay,
-                    cardCondition: (card, context) => card !== context.source && card.hasCost() && card.cost <= 3,
-                    immediateEffect: AbilityHelper.immediateEffects.returnToHand()
-                }
-            }
         });
     }
 }

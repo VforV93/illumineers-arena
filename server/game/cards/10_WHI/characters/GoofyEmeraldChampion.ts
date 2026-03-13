@@ -22,7 +22,7 @@ export default class GoofyEmeraldChampion extends CharacterCard {
                         return false;
                     }
 
-                    return event.card.owner === context.source.owner &&
+                    return event.card.controller === context.source.controller &&
                       event.card.inkColors.includes(InkColor.Emerald) &&
                       !!DefeatCardSystem.defeatSourceCard(event);
                 },
@@ -37,7 +37,7 @@ export default class GoofyEmeraldChampion extends CharacterCard {
             matchTarget: (card, context) =>
                 card.isCharacter() &&
                 card !== context.source &&
-                card.owner === context.source.owner &&
+                card.controller === context.source.controller &&
                 card.inkColors.includes(InkColor.Emerald),
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Ward }),
         });

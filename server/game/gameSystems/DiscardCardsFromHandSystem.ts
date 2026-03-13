@@ -17,6 +17,7 @@ import * as CardSelectorFactory from '../core/cardSelector/CardSelectorFactory';
 import { SelectCardMode } from '../core/gameSteps/PromptInterfaces';
 import type { GameEvent } from '../core/event/GameEvent';
 import type { FormatMessage, MsgArg } from '../core/chat/GameChat';
+import { SelectCardSystem } from './SelectCardSystem';
 
 export interface IDiscardCardsFromHandProperties<TContext extends AbilityContext = AbilityContext> extends IPlayerTargetSystemProperties {
     amount: Derivable<number, Player>;
@@ -175,12 +176,26 @@ export class DiscardCardsFromHandSystem<TContext extends AbilityContext = Abilit
         const overallDiscardEvent = this.generateEvent(context, additionalProperties);
         const ifYouDo = this.generatePropertiesFromContext(context, additionalProperties).ifYouDoWithDiscardedCards;
         if (ifYouDo) {
-            overallDiscardEvent.setContingentEventsGenerator(() => {
-                const followUpEvents: GameEvent[] = [];
-                const followUpSystem = ifYouDo(context, cards);
-                followUpSystem.queueGenerateEventGameSteps(followUpEvents, context);
-                return followUpEvents;
-            });
+            const followUpSystem = ifYouDo(context, cards);
+
+            if (followUpSystem instanceof SelectCardSystem) {
+                overallDiscardEvent.addCleanupHandler(() => {
+                    const followUpEvents: GameEvent[] = [];
+                    followUpSystem.queueGenerateEventGameSteps(followUpEvents, context);
+
+                    if (followUpEvents.length > 0) {
+                        context.game.queueSimpleStep(() => {
+                            context.game.openEventWindow(followUpEvents);
+                        }, 'resolve discard follow-up effect');
+                    }
+                });
+            } else {
+                overallDiscardEvent.setContingentEventsGenerator(() => {
+                    const followUpEvents: GameEvent[] = [];
+                    followUpSystem.queueGenerateEventGameSteps(followUpEvents, context);
+                    return followUpEvents;
+                });
+            }
         }
 
         events.push(overallDiscardEvent);

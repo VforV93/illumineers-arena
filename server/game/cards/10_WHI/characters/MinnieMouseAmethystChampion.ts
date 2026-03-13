@@ -21,7 +21,7 @@ export default class MinnieMouseAmethystChampion extends CharacterCard {
                     event.isDefeatedByAttacker &&
                     event.card !== context.source &&
                     event.card.isCharacter() &&
-                    event.card.owner === context.source.owner &&
+                    event.card.controller === context.source.controller &&
                     event.card.inkColors.includes(InkColor.Amethyst)
             },
             immediateEffect: AbilityHelper.immediateEffects.draw()

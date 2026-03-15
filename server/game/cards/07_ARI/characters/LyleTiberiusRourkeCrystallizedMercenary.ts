@@ -3,8 +3,6 @@ import { CharacterCard } from '../../../core/card/CharacterCard';
 import { EventName } from '../../../core/Constants';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
-import type { StateWatcherRegistrar } from '../../../core/stateWatcher/StateWatcherRegistrar';
-
 // rules_text: EXPLOSIVE Once during your turn, whenever a card is put into your inkwell, deal 2 damage to each character in play.
 // flavor_text: He got what he wanted—just not the way he planned.
 
@@ -15,9 +13,6 @@ export default class LyleTiberiusRourkeCrystallizedMercenary extends CharacterCa
             internalName: 'lyle tiberius rourke_crystallized mercenary',
         };
     }
-
-    // Kept for symmetry with other watchers if needed later
-    protected override setupStateWatchers (_registrar: StateWatcherRegistrar): void {}
 
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({

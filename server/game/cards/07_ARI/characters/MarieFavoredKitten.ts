@@ -1,6 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { CardType, RelativePlayer, WildcardRelativePlayer, ZoneName } from '../../../core/Constants';
+import { CardType, WildcardRelativePlayer, ZoneName } from '../../../core/Constants';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 

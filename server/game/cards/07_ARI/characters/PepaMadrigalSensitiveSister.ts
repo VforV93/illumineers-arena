@@ -23,7 +23,7 @@ export default class PepaMadrigalSensitiveSister extends CharacterCard {
                     event.card.controller === context.player &&
                     event.card.isSong() &&
                     (event.playType === PlayType.PlayFromHandSing ||
-                        event.playType === PlayType.PlayFromHandSingTogether)
+                      event.playType === PlayType.PlayFromHandSingTogether)
             },
             immediateEffect: AbilityHelper.immediateEffects.gainLore({
                 loreAmount: 1,

@@ -1,6 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { AbilityRestriction, CardType, KeywordName, RelativePlayer, WildcardRelativePlayer, ZoneName, WildcardZoneName, TargetMode } from '../../../core/Constants';
+import { AbilityRestriction, CardType, WildcardRelativePlayer, WildcardZoneName, TargetMode } from '../../../core/Constants';
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
 // rules_text: Shift 4 (You may pay 4 to play this on top of one of your characters named Elsa.) WINTER WALL Whenever this character quests, you may exert chosen character. If you do and you have a character named Anna in play, the chosen character can't ready at the start of their next turn.

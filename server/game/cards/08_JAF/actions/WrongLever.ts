@@ -19,7 +19,7 @@ export default class WrongLever extends ActionCard {
             title: 'Choose one: • Return chosen character to their player\'s hand. • Put a card named Pull the Lever! from your discard on the bottom of your deck to put chosen character on the bottom of their player\'s deck.',
             immediateEffect: AbilityHelper.immediateEffects.chooseModalEffects((context) => {
                 const pullTheLeverCost = AbilityHelper.costs.moveCardToBottomOfDeckFromOwnDiscard({
-                    cardCondition: (card) => card.title?.toLowerCase() === 'pull the lever!',
+                    cardCondition: (card) => card.title.toLowerCase() === 'pull the lever!',
                 });
                 return {
                     amountOfChoices: 1,
@@ -34,7 +34,7 @@ export default class WrongLever extends ActionCard {
                                 AbilityHelper.immediateEffects.selectCard({
                                     zoneFilter: ZoneName.Discard,
                                     controller: RelativePlayer.Self,
-                                    cardCondition: (card) => card.title?.toLowerCase() === 'pull the lever!',
+                                    cardCondition: (card) => card.title.toLowerCase() === 'pull the lever!',
                                     activePromptTitle: 'Choose Pull the Lever! from your discard to put on bottom of your deck',
                                     immediateEffect: AbilityHelper.immediateEffects.moveToBottomOfDeck()
                                 }),

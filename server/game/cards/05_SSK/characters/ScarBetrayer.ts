@@ -22,7 +22,7 @@ export default class ScarBetrayer extends CharacterCard {
                 cardTypeFilter: CardType.Character,
                 controller: WildcardRelativePlayer.Any,
                 zoneFilter: ZoneName.Character,
-                cardCondition: (card) => card.title === 'Mufasa',
+                cardCondition: (card) => card.title.toLowerCase() === 'mufasa',
                 immediateEffect: AbilityHelper.immediateEffects.defeat()
             }
         });

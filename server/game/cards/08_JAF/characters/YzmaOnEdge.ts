@@ -18,8 +18,8 @@ export default class YzmaOnEdge extends CharacterCard {
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.conditional((context) => ({
                 condition: () =>
-                    context.player.discardZone.getCards().some((card) => card.title === 'Pull the Lever!'),
-                onTrue: AbilityHelper.immediateEffects.entireDeckSearch({ cardCondition: (card) => card.title === 'Wrong Lever!',
+                    context.player.discardZone.getCards().some((card) => card.title.toLowerCase() === 'pull the lever!'),
+                onTrue: AbilityHelper.immediateEffects.entireDeckSearch({ cardCondition: (card) => card.title.toLowerCase() === 'wrong lever!',
                     selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard(),
                     shuffleWhenDone: true }),
                 onFalse: AbilityHelper.immediateEffects.noAction(),

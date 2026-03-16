@@ -29,6 +29,10 @@ export class SequentialMulliganPrompt extends SinglePlayerPrompt {
         this.isFirstPlayer = firstPlayerMulliganCount === -1;
     }
 
+    protected override getTimerDurationSeconds(): number {
+        return 45;
+    }
+
     public override completionCondition(_player: Player) {
         return this.isDone;
     }

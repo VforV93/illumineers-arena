@@ -46,6 +46,17 @@ export class SequentialMulliganStep extends SimpleStep {
             const nextPlayerToMulligan = this.game.getOtherPlayer(player);
 
             this.game.queueSimpleStep(() => this.executeSequentialMulligan(nextPlayerToMulligan), 'continueSequentialMulligan');
+        } else {
+            // All mulligans complete — reset timers for round start
+            this.game.queueSimpleStep(() => this.resetTimersForRoundStart(), 'resetTimersAfterMulligan');
+        }
+    }
+
+    private resetTimersForRoundStart() {
+        for (const player of this.game.getPlayers()) {
+            player.actionTimer.stop();
+            player.actionTimer.start();
+            player.actionTimer.pause();
         }
     }
 }

@@ -1,4 +1,7 @@
-const Util = require('../../server/Util.js');
+const path = require('path');
+
+const buildServerRoot = path.join(process.cwd(), 'build/server');
+const Util = require(path.join(buildServerRoot, 'Util.js'));
 const TestSetupError = require('./TestSetupError.js');
 
 // card can be a single or an array

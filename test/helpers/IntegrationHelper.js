@@ -35,6 +35,7 @@ global.integration = function (definitions) {
         const contextRef = {
             context: null,
             internalClasses: null,
+            gameFlowWrapperOptions: {},
             setupTestAsync: async function (options) {
                 await this.context.setupTestAsync(options);
             }
@@ -52,7 +53,8 @@ global.integration = function (definitions) {
                 gameStateBuilder.cardDataGetter,
                 gameRouter,
                 { id: '111', username: 'player1', settings: { optionSettings: { autoSingleTarget: false } } },
-                { id: '222', username: 'player2', settings: { optionSettings: { autoSingleTarget: false } } }
+                { id: '222', username: 'player2', settings: { optionSettings: { autoSingleTarget: false } } },
+                contextRef.gameFlowWrapperOptions
             );
 
             /** @type {LorcanaTestContext} */
@@ -74,6 +76,9 @@ global.integration = function (definitions) {
             internalClasses.DeckValidator = DeckValidator;
             internalClasses.deckValidationFailureReason = DeckValidationFailureReason;
             internalClasses.deckValidator = gameStateBuilder.deckValidator;
+            internalClasses.deckBuilder = gameStateBuilder.deckBuilder;
+            internalClasses.cardDataGetter = gameStateBuilder.cardDataGetter;
+            internalClasses.gameStateBuilder = gameStateBuilder;
             internalClasses.Helpers = Helpers;
             internalClasses.MockSocket = MockSocket;
             internalClasses.user1 = new MockUser('id_1', 'Player1');
@@ -88,6 +93,7 @@ global.integration = function (definitions) {
 
             gameStateBuilder.attachTestInfoToObj(this, gameFlowWrapper, 'player1', 'player2');
             gameStateBuilder.attachTestInfoToObj(newContext, gameFlowWrapper, 'player1', 'player2');
+            gameStateBuilder.attachTestInfoToObj(contextRef, gameFlowWrapper, 'player1', 'player2');
 
             /**
              *

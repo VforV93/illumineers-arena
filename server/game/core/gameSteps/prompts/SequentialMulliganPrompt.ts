@@ -2,20 +2,22 @@ import type { Card } from '../../card/Card';
 import type Game from '../../Game';
 import type { Player } from '../../Player';
 import type { IPlayerPromptStateProperties } from '../../PlayerPromptState';
-import * as Contract from '../../utils/Contract';
 import { SinglePlayerPrompt } from './SinglePlayerPrompt';
-import { PromptType, SelectCardMode } from '../PromptInterfaces';
 import { DeckZoneDestination } from '../../Constants';
+import {
+    DisplayCardSelectionState,
+    type IDisplayCard,
+    PromptType,
+    SelectCardMode,
+} from '../PromptInterfaces';
 
 export class SequentialMulliganPrompt extends SinglePlayerPrompt {
     protected selectedCards: Card[] = [];
-    protected selectableCards: Card[] = [];
     protected isDone = false;
     protected firstPlayerMulliganCount: number;
     protected isFirstPlayer: boolean;
 
     private maxCardsToMulligan = 7;
-
 
     public constructor(
         game: Game,
@@ -25,10 +27,9 @@ export class SequentialMulliganPrompt extends SinglePlayerPrompt {
         super(game, player);
         this.firstPlayerMulliganCount = firstPlayerMulliganCount;
         this.isFirstPlayer = firstPlayerMulliganCount === -1;
-        this.selectableCards = player.hand;
     }
 
-    public override completionCondition(player: Player) {
+    public override completionCondition(_player: Player) {
         return this.isDone;
     }
 
@@ -42,13 +43,22 @@ export class SequentialMulliganPrompt extends SinglePlayerPrompt {
         return super.continue();
     }
 
+    /** No cards in hand are selectable on the board; all are shown in the displayCards popup. */
     protected override highlightSelectableCards() {
-        if (!this.selectableCards && !this.completionCondition(this.player)) {
-            this.selectableCards = this.player.hand;
-        } else if (this.completionCondition(this.player)) {
-            this.selectableCards = [];
-        }
-        this.player.setSelectableCards(this.selectableCards);
+        this.player.setSelectableCards([]);
+    }
+
+    /** Returns all hand cards as displayCards; user selects which to mulligan in the popup. */
+    private getDisplayCards(): IDisplayCard[] {
+        return this.player.hand.map((card) => ({
+            cardUuid: card.uuid,
+            setId: card.setId,
+            internalName: card.internalName,
+            selectionState: this.selectedCards.includes(card)
+                ? DisplayCardSelectionState.Selected
+                : DisplayCardSelectionState.Selectable,
+            ...(card.variant ? { variant: card.variant } : {}),
+        }));
     }
 
     public override activePromptInternal(): IPlayerPromptStateProperties {
@@ -57,37 +67,14 @@ export class SequentialMulliganPrompt extends SinglePlayerPrompt {
             : `Select up to 7 cards to mulligan (opponent mulliganed ${this.firstPlayerMulliganCount} cards)`;
 
         return {
-            selectCardMode: SelectCardMode.Single,
-            menuTitle: menuTitle,
+            promptType: PromptType.DisplayCards,
+            selectCardMode: SelectCardMode.Multiple,
+            menuTitle,
             buttons: [{ text: 'Done', arg: 'done' }],
             promptTitle: 'Mulligan Step',
             promptUuid: this.uuid,
-            promptType: PromptType.Ink
+            displayCards: this.getDisplayCards(),
         };
-    }
-
-    public override onCardClicked(player: Player, card: Card) {
-        Contract.assertNotNullLike(player);
-        Contract.assertNotNullLike(card);
-
-        if (
-            !this.activeCondition(player) || !player.handZone.hasCard(card)
-        ) {
-            return false;
-        }
-
-        if (!this.selectedCards.includes(card)) {
-            if (this.selectedCards.length > this.maxCardsToMulligan) {
-                return false;
-            }
-
-            this.selectedCards.push(card);
-        } else {
-            this.selectedCards = this.selectedCards.filter((c) => c !== card);
-        }
-
-        player.setSelectedCards(this.selectedCards);
-        return true;
     }
 
     public override waitingPrompt() {
@@ -96,21 +83,33 @@ export class SequentialMulliganPrompt extends SinglePlayerPrompt {
         };
     }
 
-    public override menuCommand(player: Player, arg: string): boolean {
+    public override menuCommand(player: Player, arg: string, _uuid: string): boolean {
         if (arg === 'done') {
             if (this.completionCondition(player)) {
                 return false;
             }
-
             if (this.selectedCards.length > this.maxCardsToMulligan) {
                 return false;
             }
-
             this.isDone = true;
             return true;
         }
-        // in the case the command comes as an invalid one
-        Contract.fail(`Unexpected menu command: '${arg}'`);
+
+        const card = this.player.hand.find((c) => c.uuid === arg);
+        if (!card || !this.player.handZone.hasCard(card)) {
+            return false;
+        }
+
+        if (this.selectedCards.includes(card)) {
+            this.selectedCards = this.selectedCards.filter((c) => c !== card);
+        } else {
+            if (this.selectedCards.length >= this.maxCardsToMulligan) {
+                return false;
+            }
+            this.selectedCards.push(card);
+        }
+
+        return false;
     }
 
     protected mulliganSelectedCards() {

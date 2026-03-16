@@ -23,7 +23,7 @@ export default class YokaiScientificSupervillain extends CharacterCard {
             ongoingEffect: modifyCost({
                 costAdjustType: CostAdjustType.Free,
                 cardTypeFilter: CardType.Item,
-                match: (card) => card.isItem() && card.title === 'Microbots'
+                match: (card) => card.isItem() && card.title.toLowerCase() === 'microbots'
             })
         });
 

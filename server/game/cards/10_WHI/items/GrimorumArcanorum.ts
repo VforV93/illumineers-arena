@@ -32,7 +32,7 @@ export default class GrimorumArcanorum extends ItemCard {
             matchTarget: (card, context) =>
                 card.owner === context.source.owner &&
                 card.isCharacter() &&
-                card.title?.toLowerCase().includes('demona'),
+                card.title.toLowerCase().includes('demona'),
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Rush })
         });
     }

@@ -18,7 +18,7 @@ export default class HonkerMuddlefootTimidGenius extends CharacterCard {
             matchTarget: (card, context) =>
                 card.owner === context.source.owner &&
                 card.isCharacter() &&
-                card.title === 'Darkwing Duck',
+                card.title.toLowerCase() === 'darkwing duck',
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Resist, amount: 1 }),
         });
     }

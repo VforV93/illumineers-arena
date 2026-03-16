@@ -5,7 +5,7 @@ import type { FormatMessage } from '../core/chat/GameChat';
 import { CardType, RelativePlayer, TargetMode, type CardTypeFilter, type RelativePlayerFilter, type ZoneFilter } from '../core/Constants';
 import type { GameEvent } from '../core/event/GameEvent';
 import type { DistributePromptType, IDistributeAmongTargetsPromptMapResults, IDistributeAmongTargetsPromptProperties } from '../core/gameSteps/PromptInterfaces';
-import { CardTargetSystem, type ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
+import { CardTargetSystem, emitOnCardTargetEvent, type ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
 import * as CardSelectorFactory from '../core/cardSelector/CardSelectorFactory';
 import type { DamageSystem } from './DamageSystem';
 import type { HealSystem } from './HealSystem';
@@ -142,6 +142,8 @@ export abstract class DistributeAmongTargetsSystem<
         const hasTargetResolvers = context.ability?.targetResolvers && context.ability.targetResolvers.length > 0;
         const targetsFromSelectCard = (context as any).targetsFromSelectCard === true;
         let legalTargets: Card[];
+        const distributeSystemChoosesTargets = !(hasTargetResolvers || targetsFromSelectCard);
+
         if ((hasTargetResolvers || targetsFromSelectCard) && properties.target != null) {
             const resolverTargets = Helpers.asArray(properties.target).filter(Boolean) as Card[];
             if (resolverTargets.length === 0) {
@@ -177,6 +179,9 @@ export abstract class DistributeAmongTargetsSystem<
                 `Illegal distribution configuration: required distribution (${amountToDistribute}) exceeds maxPerTarget (${properties.maxPerTarget}) with only one legal target`
             );
 
+            if (distributeSystemChoosesTargets) {
+                emitOnCardTargetEvent(events, legalTargets[0], context, true);
+            }
             events.push(this.generateEffectEvent(legalTargets[0], distributeEvent, context, perTargetAmount));
             return;
         }
@@ -192,7 +197,15 @@ export abstract class DistributeAmongTargetsSystem<
             source: context.source,
             amount: amountToDistribute,
             resultsHandler: (results: IDistributeAmongTargetsPromptMapResults) =>
-                results.valueDistribution.forEach((amount, card) => events.push(this.generateEffectEvent(card, distributeEvent, context, amount)))
+                results.valueDistribution.forEach((amount, card) => {
+                    if (amount <= 0) {
+                        return;
+                    }
+                    if (distributeSystemChoosesTargets) {
+                        emitOnCardTargetEvent(events, card, context, true);
+                    }
+                    events.push(this.generateEffectEvent(card, distributeEvent, context, amount));
+                })
         };
 
         context.game.promptDistributeAmongTargets(player, promptProperties);

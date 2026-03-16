@@ -19,7 +19,7 @@ export default class MinnieMouseSweetheartPrincess extends CharacterCard {
             matchTarget: (card, context) =>
                 card.owner === context.source.owner &&
                 card.isCharacter() &&
-                card.title?.toLowerCase().includes('mickey mouse'),
+                card.title.toLowerCase().includes('mickey mouse'),
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Support })
         });
 

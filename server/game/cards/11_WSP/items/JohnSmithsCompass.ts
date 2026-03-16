@@ -45,7 +45,7 @@ export default class JohnSmithsCompass extends ItemCard {
                     canChooseFewer: true,
                     revealSelected: true,
                     searchCount: 1,
-                    cardCondition: (card) => card.isCharacter() && (card.cost <= 3 || card.title === 'Pocahontas'),
+                    cardCondition: (card) => card.isCharacter() && (card.cost <= 3 || card.title.toLowerCase() === 'pocahontas'),
                     selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard()
                 }
             )

@@ -27,7 +27,7 @@ export default class BelleAccomplishedMystic extends CharacterCard {
                     return targetResolver.hasLegalTarget(context);
                 },
                 onTrue: AbilityHelper.immediateEffects.distributeHealingAmong({
-                    cardCondition: (card) => card.isCharacter() && card.damage > 0,
+                    cardCondition: (card) => card.isCharacter(),
                     amountToDistribute: 3,
                     controller: WildcardRelativePlayer.Any,
                     canChooseNoTargets: true,

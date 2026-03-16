@@ -87,6 +87,8 @@ import type { IShuffleDeckProperties } from './ShuffleDeckSystem';
 import { ShuffleDeckSystem } from './ShuffleDeckSystem';
 import type { ISearchEntireDeckProperties } from './SearchEntireDeckSystem';
 import { SearchEntireDeckSystem } from './SearchEntireDeckSystem';
+import type { IDiscardFromDeckProperties } from './DiscardFromDeckSystem';
+import { DiscardFromDeckSystem } from './DiscardFromDeckSystem';
 
 
 type PropsFactory<Props, TContext extends AbilityContext = AbilityContext> = Props | ((context: TContext) => Props);
@@ -443,6 +445,10 @@ export function returnToHand<TContext extends AbilityContext = AbilityContext>(p
 
 export function defeat<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDefeatCardProperties, TContext> = {}) {
     return new DefeatCardSystem<TContext>(propertyFactory);
+}
+
+export function discardFromDeck<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDiscardFromDeckProperties, TContext> = {}) {
+    return new DiscardFromDeckSystem<TContext>(propertyFactory);
 }
 
 export function discardSpecificCard<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDiscardSpecificCardProperties, TContext> = {}) {

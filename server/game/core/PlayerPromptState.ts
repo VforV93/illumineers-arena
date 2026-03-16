@@ -7,6 +7,7 @@ export interface IPlayerPromptStateProperties {
     gameObject?: string;
     controls?: IControls[];
     menuTitle: string;
+    hideMenuTitle?: boolean;
     promptUuid: string;
     playerIsNewlyActive?: boolean;
     promptTitle?: string;
@@ -36,6 +37,7 @@ export class PlayerPromptState {
     public selectOrder = false;
     public distributeAmongTargets?: IDistributeAmongTargetsPromptData = null;
     public menuTitle = '';
+    public hideMenuTitle = false;
     public promptTitle = '';
     public promptUuid = '';
     public promptType = '';
@@ -86,6 +88,7 @@ export class PlayerPromptState {
         this.selectCardMode = prompt.selectCardMode;
         this.selectOrder = prompt.selectOrder ?? false;
         this.menuTitle = prompt.menuTitle ?? '';
+        this.hideMenuTitle = prompt.hideMenuTitle ?? false;
         this.distributeAmongTargets = prompt.distributeAmongTargets;
         this.dropdownListOptions = prompt.dropdownListOptions ?? [];
         this.promptUuid = prompt.promptUuid;
@@ -104,6 +107,7 @@ export class PlayerPromptState {
     public cancelPrompt() {
         this.selectCardMode = null;
         this.menuTitle = '';
+        this.hideMenuTitle = false;
         this.buttons = [];
         this.gameObject = undefined;
         this.controls = [];
@@ -140,6 +144,7 @@ export class PlayerPromptState {
             distributeAmongTargets: this.distributeAmongTargets,
             dropdownListOptions: this.dropdownListOptions,
             menuTitle: this.menuTitle,
+            hideMenuTitle: this.hideMenuTitle,
             promptTitle: this.promptTitle,
             buttons: this.buttons,
             gameObject: this.gameObject,

@@ -75,6 +75,7 @@ class HandlerMenuPrompt extends UiPrompt {
         }
         return {
             menuTitle: this.properties.activePromptTitle || 'Select one',
+            hideMenuTitle: this.properties.hideMenuTitle ?? false,
             buttons: buttons,
             controls: this.getAdditionalPromptControls(),
             ...(this.properties.gameObject && { gameObject: this.properties.gameObject }),

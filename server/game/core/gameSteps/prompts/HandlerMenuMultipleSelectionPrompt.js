@@ -56,6 +56,7 @@ class HandlerMenuMultipleSelectionPrompt extends HandlerMenuPrompt {
               (this.properties.maxSelected
                   ? `Select up to ${this.properties.maxSelected} choices and then choose "Done"`
                   : 'Select any number of choices and then choose "Done"'),
+            hideMenuTitle: this.properties.hideMenuTitle ?? false,
             buttons,
             ...(this.properties.gameObject && { gameObject: this.properties.gameObject }),
             controls: this.getAdditionalPromptControls(),

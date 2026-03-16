@@ -94,7 +94,7 @@ export class DiscardFromDeckSystem<TContext extends AbilityContext = AbilityCont
 
             if (amount === 0) {
                 events.push(this.generateEvent(context, additionalProperties));
-                return;
+                continue;
             }
 
             const topCards = player.getTopCardsOfDeck(amount);

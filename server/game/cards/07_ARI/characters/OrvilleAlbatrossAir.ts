@@ -20,8 +20,8 @@ export default class OrvilleAlbatrossAir extends CharacterCard {
             title: '[WELCOME ABOARD, FOLKS] During your turn, while you have a character named Miss Bianca or Bernard in play, this character gains Evasive.',
             condition: (context) =>
                 context.game.actionPhaseActivePlayer === context.source.owner &&
-                context.player.hasCardInPlayWithTitle('Miss Bianca', CardType.Character) ||
-                context.player.hasCardInPlayWithTitle('Bernard', CardType.Character),
+                (context.player.hasCardInPlayWithTitle('Miss Bianca', CardType.Character) ||
+                  context.player.hasCardInPlayWithTitle('Bernard', CardType.Character)),
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Evasive })
         });
     }

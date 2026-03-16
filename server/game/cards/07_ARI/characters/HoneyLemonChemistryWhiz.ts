@@ -1,6 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { CardType, RelativePlayer, Subtype, ZoneName } from '../../../core/Constants';
+import { CardType, Subtype, WildcardRelativePlayer, ZoneName } from '../../../core/Constants';
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
 // rules_text: PRETTY GREAT, HUH? Whenever you play a Floodborn character, if you used Shift to play them, you may remove up to 2 damage from chosen character.
@@ -22,17 +22,17 @@ export default class HoneyLemonChemistryWhiz extends CharacterCard {
                     event.context.player === context.source.owner &&
                     event.shiftingCharacter.hasSomeSubtype(Subtype.Floodborn)
             },
-            immediateEffect: AbilityHelper.immediateEffects.distributeHealingAmong((context) => ({
+            immediateEffect: AbilityHelper.immediateEffects.distributeHealingAmong({
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,
-                controller: RelativePlayer.Self,
+                controller: WildcardRelativePlayer.Any,
                 amountToDistribute: 2,
                 maxPerTarget: 2,
                 maxTargets: 1,
                 canChooseNoTargets: true,
                 canDistributeLess: true,
                 isRemoving: true
-            }))
+            })
         });
     }
 }

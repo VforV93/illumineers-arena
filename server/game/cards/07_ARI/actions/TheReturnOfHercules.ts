@@ -43,8 +43,12 @@ export default class TheReturnOfHercules extends ActionCard {
                 title: 'Play the selected characters for free.',
                 immediateEffect: AbilityHelper.immediateEffects.sequential(() => {
                     const systems = [];
-                    const selfChoice = thenContext.targets.selfChoice?.[0] ?? thenContext.targets.selfChoice;
-                    const opponentChoice = thenContext.targets.opponentChoice?.[0] ?? thenContext.targets.opponentChoice;
+                    const selfChoice = Array.isArray(thenContext.targets.selfChoice)
+                        ? thenContext.targets.selfChoice[0]
+                        : thenContext.targets.selfChoice;
+                    const opponentChoice = Array.isArray(thenContext.targets.opponentChoice)
+                        ? thenContext.targets.opponentChoice[0]
+                        : thenContext.targets.opponentChoice;
 
                     if (selfChoice) {
                         systems.push(

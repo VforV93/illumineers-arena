@@ -35,6 +35,7 @@ export class MoveCostDiscountChoiceCost implements ICost<AbilityContext> {
             activePromptTitle: `Use ${discount.title} to pay ${discount.amount} less?`,
             waitingPromptTitle: `Waiting for opponent to choose whether to use ${discount.title}`,
             promptType: PromptType.ChooseModal,
+            gameObject: context.source.uuid,
             choices: ['Trigger', 'Pass'],
             handlers: [
                 () => {

@@ -5,6 +5,7 @@ type Rarity = import('../../server/utils/cardData/CardDataInterfaces').Rarity;
 type QueuedPlayerState = import('../../server/gamenode/QueueHandler').QueuedPlayerState;
 type LorcanaGameFormat = import('../../server/utils/cardData/CardDataInterfaces').LorcanaGameFormat;
 type DeckValidator = import('../../server/utils/deck/DeckValidator').DeckValidator;
+type CardDataGetter = import('../../server/utils/cardData/CardDataGetter').CardDataGetter;
 type Helpers = import('../../server/game/core/utils/Helpers');
 type Card = import('../../server/game/core/card/Card');
 type MockSocket = import('./Mocks').MockSocket;
@@ -12,6 +13,8 @@ type MockUser = import('./Mocks').MockUser;
 type QueueHandler = import('../../server/gamenode/QueueHandler').QueueHandler;
 type PlayerInteractionWrapper = import('./PlayerInteractionWrapper.js').PlayerInteractionWrapper;
 type ISerializedGameState = import('../../server/game/Interfaces').ISerializedGameState;
+type Game = import('../../server/game/core/Game').default;
+type Player = import('../../server/game/core/Player').Player;
 
 declare let integration: (definitions: ((contextRef: LorcanaTestContextRef) => void) | (() => void)) => void;
 
@@ -30,8 +33,20 @@ interface LorcanaSetupTestOptions extends ISerializedGameState {
 interface LorcanaTestContextRef {
     context: LorcanaTestContext;
     internalClasses: ClassesTestContext;
+    game: Game;
+    player1Object: Player;
+    player2Object: Player;
+    player1Name: string;
+    player2Name: string;
+    player1: PlayerInteractionWrapper;
+    player2: PlayerInteractionWrapper;
+    gameFlowWrapperOptions: {
+        useActionTimer?: boolean;
+    };
     snapshotId?: number;
     setupTestAsync: (options?: LorcanaSetupTestOptions) => Promise;
+    startGameAsync(): Promise;
+    advancePhases(endphase: string, transitionHandler?: (phase: PhaseName) => void): void;
 }
 
 interface LorcanaTestContext {
@@ -66,6 +81,9 @@ interface ClassesTestContext {
 
     deckValidationFailureReason: DeckValidationFailureReason;
     deckValidator: DeckValidator;
+    deckBuilder: any;
+    cardDataGetter: CardDataGetter;
+    gameStateBuilder: any;
 
     Helpers: Helpers;
     MockSocket: typeof MockSocket;

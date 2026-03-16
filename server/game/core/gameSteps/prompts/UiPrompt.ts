@@ -80,6 +80,11 @@ export abstract class UiPrompt extends BaseStep {
         return { menuTitle: 'Waiting for opponent' };
     }
 
+    /** Override in subclasses to request a specific timer duration (in seconds) for this prompt */
+    protected getTimerDurationSeconds(): number | undefined {
+        return undefined;
+    }
+
     public setPrompt(): void {
         for (const player of this.game.getPlayers()) {
             if (this.activeCondition(player)) {
@@ -87,12 +92,20 @@ export abstract class UiPrompt extends BaseStep {
                 player.setPrompt(this.addButtonDefaultsToPrompt(this.activePrompt(player)));
 
                 if (this.firstContinue) {
-                    // Check if this is an opponent response (player is not the action phase active player)
-                    // If so, give them only 30 seconds instead of the full turn timer
-                    const isOpponentResponse = this.game.actionPhaseActivePlayer != null && player !== this.game.actionPhaseActivePlayer;
-                    const timeLimit = isOpponentResponse ? 45 : undefined;
+                    const promptTimerDuration = this.getTimerDurationSeconds();
+                    if (promptTimerDuration != null) {
+                        // Use stop + start to guarantee the timer restarts with the specified duration,
+                        // even if it's already running from a previous prompt
+                        player.actionTimer.stop();
+                        player.actionTimer.start(promptTimerDuration);
+                    } else {
+                        // Check if this is an opponent response (player is not the action phase active player)
+                        // If so, give them only 30 seconds instead of the full turn timer
+                        const isOpponentResponse = this.game.actionPhaseActivePlayer != null && player !== this.game.actionPhaseActivePlayer;
+                        const timeLimit = isOpponentResponse ? 45 : undefined;
 
-                    player.actionTimer.resume(timeLimit);
+                        player.actionTimer.resume(timeLimit);
+                    }
                 }
             } else {
                 player.activeForPreviousPrompt = false;

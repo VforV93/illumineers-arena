@@ -30,6 +30,7 @@ export class SetupPhase extends Phase {
             activePromptTitle: 'You won the die. Choose the player to start:',
             waitingPromptTitle: 'Waiting for opponent to choose the player to start',
             source: 'Choose First Player',
+            timerDurationSeconds: 30,
             choices: ['Yourself', 'Opponent'],
             handlers: [
                 () => {

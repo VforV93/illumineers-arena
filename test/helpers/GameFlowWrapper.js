@@ -1,22 +1,29 @@
-const Game = require('../../server/game/core/Game.js');
-const Settings = require('../../server/Settings.js');
-const { GameMode } = require('../../server/GameMode.js');
-const { PlayerInteractionWrapper } = require('./PlayerInteractionWrapper.js');
+const path = require('path');
+
+const buildServerRoot = path.join(process.cwd(), 'build/server');
+const buildTestHelpersRoot = path.join(process.cwd(), 'build/test/helpers');
+const Game = require(path.join(buildServerRoot, 'game/core/Game.js'));
+const Settings = require(path.join(buildServerRoot, 'Settings.js'));
+const { GameMode } = require(path.join(buildServerRoot, 'GameMode.js'));
+const { PlayerInteractionWrapper } = require(path.join(buildTestHelpersRoot, 'PlayerInteractionWrapper.js'));
 const Util = require('./Util.js');
 
 class GameFlowWrapper {
     /**
+     * @param {import('../../server/utils/cardData/CardDataGetter').CardDataGetter} cardDataGetter
      * @param {any} router
      * @param {PlayerInfo} player1Info
      * @param {PlayerInfo} player2Info
+     * @param {{ useActionTimer?: boolean }} options
      */
-    constructor(cardDataGetter, router, player1Info, player2Info) {
+    constructor(cardDataGetter, router, player1Info, player2Info, options = {}) {
         /** @type {import('../../server/game/core/GameInterfaces.js').GameConfiguration} */
         var details = {
             name: `${player1Info.username}'s game`,
-            id: 12345,
+            id: '12345',
             owner: player1Info.username,
             saveGameId: 12345,
+            allowSpectators: false,
             gameMode: GameMode.Constructed,
             players: [
                 Settings.getUserWithDefaultsSet(player1Info),
@@ -26,6 +33,7 @@ class GameFlowWrapper {
             pushUpdate: () => true,
             buildSafeTimeout: () => undefined,
             userTimeoutDisconnect: () => undefined,
+            useActionTimer: options.useActionTimer ?? false,
         };
 
         this.game = new Game(details, { router });

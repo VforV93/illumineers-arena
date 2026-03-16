@@ -1,6 +1,9 @@
-const { setCodeToString } = require('../../server/Util.js');
-const Contract = require('../../server/game/core/utils/Contract.js');
-const { Deck } = require('../../server/utils/deck/Deck.js');
+const path = require('path');
+
+const buildServerRoot = path.join(process.cwd(), 'build/server');
+const { setCodeToString } = require(path.join(buildServerRoot, 'Util.js'));
+const Contract = require(path.join(buildServerRoot, 'game/core/utils/Contract.js'));
+const { Deck } = require(path.join(buildServerRoot, 'utils/deck/Deck.js'));
 
 const playerCardProperties = ['hand', 'inkwell', 'character', 'location', 'item', 'shift', 'discard', 'deck'];
 const deckFillerCard = 'mickey mouse_brave little tailor';

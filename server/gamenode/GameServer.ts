@@ -443,7 +443,6 @@ export class GameServer {
         });
 
         app.get('/get-card-variant-map', authMiddleware(),
-            requireCardVariantHandler(),
             (req, res, next) => {
                 try {
                     return res.json(this.cardDataGetter.getAllVariantsMappings());

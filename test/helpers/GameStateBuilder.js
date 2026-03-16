@@ -1,10 +1,14 @@
 const fs = require('fs');
-const { UnitTestCardDataGetter } = require('../../server/utils/cardData/UnitTestCardDataGetter');
-const { DeckValidator } = require('../../server/utils/deck/DeckValidator');
-const { LorcanaGameFormat } = require('../../server/LorcanaGameFormat');
+const path = require('path');
+
+const buildServerRoot = path.join(process.cwd(), 'build/server');
+const { UnitTestCardDataGetter } = require(path.join(buildServerRoot, 'utils/cardData/UnitTestCardDataGetter.js'));
+const { DeckValidator } = require(path.join(buildServerRoot, 'utils/deck/DeckValidator.js'));
+const { LorcanaGameFormat } = require(path.join(buildServerRoot, 'LorcanaGameFormat.js'));
 const DeckBuilder = require('./DeckBuilder.js');
 const GameFlowWrapper = require('./GameFlowWrapper.js');
-const { ZoneName } = require('../../server/game/core/Constants');
+
+const { ZoneName } = require(path.join(buildServerRoot, 'game/core/Constants.js'));
 const Util = require('./Util');
 
 class GameStateBuilder {
@@ -57,14 +61,16 @@ class GameStateBuilder {
      * @param {any} router
      * @param {PlayerInfo} player1Info
      * @param {PlayerInfo} player2Info
+     * @param {{ useActionTimer?: boolean }} gameFlowWrapperOptions
      * @returns {Game}
      */
-    async setUpTestGameAsync(setupTestOptions, cardDataGetter, router, player1Info, player2Info) {
+    async setUpTestGameAsync(setupTestOptions, cardDataGetter, router, player1Info, player2Info, gameFlowWrapperOptions = {}) {
         const gameFlowWrapper = new GameFlowWrapper(
             cardDataGetter,
             router,
             player1Info,
-            player2Info
+            player2Info,
+            gameFlowWrapperOptions
         );
 
         const testContext = {};

@@ -65,8 +65,11 @@ class HandlerMenuPrompt extends UiPrompt {
             });
         }
         buttons = buttons.concat(this.properties.choices.map((choice, index) => {
-            return { text: choice, arg: index };
+            // Gracefully handle if gameObjects is missing or not an array
+            const gameObjects = Array.isArray(this.properties.gameObjects) ? this.properties.gameObjects : [];
+            return { text: choice, gameObject: gameObjects[index], arg: index };
         }));
+
         if (this.game.manualMode && (!this.properties.choices || this.properties.choices.every((choice) => choice !== 'Cancel'))) {
             buttons = buttons.concat({ text: 'Cancel Prompt', arg: 'cancel' });
         }
@@ -74,6 +77,7 @@ class HandlerMenuPrompt extends UiPrompt {
             menuTitle: this.properties.activePromptTitle || 'Select one',
             buttons: buttons,
             controls: this.getAdditionalPromptControls(),
+            ...(this.properties.gameObject && { gameObject: this.properties.gameObject }),
             promptTitle: this.properties.source.name,
             promptUuid: this.uuid,
             promptType: this.properties.promptType

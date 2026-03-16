@@ -1,9 +1,11 @@
 import type { Card } from './card/Card';
-import type { IButton, IDisplayCard, IDistributeAmongTargetsPromptData, PromptType, SelectCardMode } from './gameSteps/PromptInterfaces';
+import type { IButton, IControls, IDisplayCard, IDistributeAmongTargetsPromptData, PromptType, SelectCardMode } from './gameSteps/PromptInterfaces';
 import type { Player } from './Player';
 
 export interface IPlayerPromptStateProperties {
     buttons?: IButton[];
+    gameObject?: string;
+    controls?: IControls[];
     menuTitle: string;
     promptUuid: string;
     playerIsNewlyActive?: boolean;
@@ -38,6 +40,8 @@ export class PlayerPromptState {
     public promptUuid = '';
     public promptType = '';
     public buttons = [];
+    public gameObject = undefined;
+    public controls = [];
     public dropdownListOptions: string[] = [];
     public displayCards: IDisplayCard[] = [];
     public perCardButtons: IButton[] = [];
@@ -86,6 +90,8 @@ export class PlayerPromptState {
         this.dropdownListOptions = prompt.dropdownListOptions ?? [];
         this.promptUuid = prompt.promptUuid;
         this.buttons = prompt.buttons ?? [];
+        this.gameObject = prompt.gameObject ?? undefined;
+        this.controls = prompt.controls ?? [];
         this.displayCards = prompt.displayCards ?? [];
         this.perCardButtons = prompt.perCardButtons ?? [];
         this.isOpponentEffect = prompt.isOpponentEffect;
@@ -99,6 +105,8 @@ export class PlayerPromptState {
         this.selectCardMode = null;
         this.menuTitle = '';
         this.buttons = [];
+        this.gameObject = undefined;
+        this.controls = [];
         this.clearSelectableCards();
         this.clearSelectedCards();
     }
@@ -134,6 +142,8 @@ export class PlayerPromptState {
             menuTitle: this.menuTitle,
             promptTitle: this.promptTitle,
             buttons: this.buttons,
+            gameObject: this.gameObject,
+            controls: this.controls,
             promptUuid: this.promptUuid,
             promptType: this.promptType,
             displayCards: this.displayCards,

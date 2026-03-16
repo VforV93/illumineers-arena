@@ -327,6 +327,7 @@ export abstract class TriggerWindowBase extends BaseStep {
 
         // If its a multi-select, append the card name at the end of the ability name to differentiate them
         choices = abilitiesToResolve.map((context) => this.getChoiceTitle(context, isMultiSelectAbility));
+        const gameObjects = abilitiesToResolve.map((context) => context.source.uuid);
         if (isMultiSelectAbility) {
             handlers = abilitiesToResolve.map((context) => () => this.resolveAbility(context.createCopy({ overrideTitle: this.getOverrideTitle(context) })));
         } else {
@@ -338,6 +339,7 @@ export abstract class TriggerWindowBase extends BaseStep {
             waitingPromptTitle: 'Waiting for opponent to resolve the bag',
             source: 'Choose Triggered Ability Resolution Order',
             choices,
+            gameObjects,
             handlers,
             promptType: PromptType.Bag
         });

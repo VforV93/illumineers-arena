@@ -87,7 +87,9 @@ export class DiscardFromDeckSystem<TContext extends AbilityContext = AbilityCont
 
     public override queueGenerateEventGameSteps(events: any[], context: TContext, additionalProperties: Partial<IDiscardFromDeckProperties> = {}): void {
         const properties = this.generatePropertiesFromContext(context, additionalProperties);
-        for (const player of properties.target as Player[]) {
+        const players = Helpers.asArray(properties.target) as Player[];
+
+        for (const player of players) {
             const availableDeck = player.drawDeck;
 
             const amount = Math.min(availableDeck.length, properties.amount);

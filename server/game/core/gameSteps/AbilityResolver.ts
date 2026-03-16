@@ -258,7 +258,8 @@ export class AbilityResolver extends BaseStepWithPipeline {
             this.game.promptWithHandlerMenu(this.passAbilityHandler.playerChoosing, {
                 activePromptTitle: `Trigger the ability \n'${this.getAbilityPromptTitle(this.context)}'\n or pass`,
                 waitingPromptTitle: `Waiting for opponent to resolve ${this.context.source.titleAndSubtitle} triggered ability`,
-                promptType: PromptType.Bag,
+                promptType: PromptType.ChooseModal,
+                gameObject: this.context.source.uuid,
                 choices: ['Trigger', this.passAbilityHandler.buttonText],
                 handlers: [
                     () => undefined,

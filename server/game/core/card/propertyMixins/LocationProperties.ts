@@ -288,7 +288,8 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
             }
 
             return {
-                ...super.getSummary(activePlayer)
+                ...super.getSummary(activePlayer),
+                moveCost: this.getOriginalStatValue(StatType.MoveCost)
             };
         }
 

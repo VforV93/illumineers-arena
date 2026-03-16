@@ -196,6 +196,8 @@ export class ActionWindow extends UiPrompt {
             this.game.addMessage('{0} passes', this.activePlayer);
         }
 
+        this.game.clientUIProperties.lastPlayedCard = undefined;
+
         // if (this.prevPlayerPassed) {
         //     // in the (unusual) case that both players pass without claiming initiative, phase ends and initiative stays where it is
         //     this.activePlayer.passedActionPhase = true;

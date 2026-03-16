@@ -20,6 +20,7 @@ export default class Winterspell extends ActionCard {
                 choices: () => ({
                     ['Draw a card']: AbilityHelper.immediateEffects.draw(),
                     ['Chosen location of yours can\'t be challenged until the start of your next turn']: AbilityHelper.immediateEffects.selectCard({
+                        activePromptTitle: 'Chosen location of yours can\'t be challenged until the start of your next turn.',
                         cardTypeFilter: CardType.Location,
                         controller: RelativePlayer.Self,
                         zoneFilter: ZoneName.Location,

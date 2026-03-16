@@ -20,6 +20,7 @@ export default class TheHorsemanStrikes extends ActionCard {
                 choices: () => ({
                     ['Draw a card']: AbilityHelper.immediateEffects.draw(),
                     ['Banish chosen Evasive']: AbilityHelper.immediateEffects.selectCard({
+                        activePromptTitle: 'Banish chosen Evasive.',
                         cardTypeFilter: CardType.Character,
                         optional: true,
                         cardCondition: (card) => card.isCharacter() && card.hasSomeKeyword(KeywordName.Evasive),

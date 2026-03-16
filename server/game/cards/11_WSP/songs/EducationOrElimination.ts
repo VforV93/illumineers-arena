@@ -21,6 +21,7 @@ export default class EducationOrElimination extends SongCard {
                     ['Draw a card. Chosen character of yours gets +1<LORE> and gains Evasive until the start of your next turn']: AbilityHelper.immediateEffects.sequential(() => [
                         AbilityHelper.immediateEffects.draw(),
                         AbilityHelper.immediateEffects.selectCard({
+                            activePromptTitle: 'Chosen character of yours gets +1<LORE> and gains Evasive until the start of your next turn.',
                             cardTypeFilter: CardType.Character,
                             controller: RelativePlayer.Self,
                             zoneFilter: ZoneName.Character,
@@ -39,6 +40,7 @@ export default class EducationOrElimination extends SongCard {
                         })
                     ]),
                     ['Banish chosen damaged character']: AbilityHelper.immediateEffects.selectCard({
+                        activePromptTitle: 'Banish chosen damaged character.',
                         cardTypeFilter: CardType.Character,
                         zoneFilter: ZoneName.Character,
                         cardCondition: (card) => card.isCharacter() && card.damage > 0,

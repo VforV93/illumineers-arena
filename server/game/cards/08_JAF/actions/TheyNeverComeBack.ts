@@ -20,6 +20,7 @@ export default class TheyNeverComeBack extends ActionCard {
                 choices: () => ({
                     ['Draw a card']: AbilityHelper.immediateEffects.draw(),
                     ['Choose characters that can\'t ready']: AbilityHelper.immediateEffects.selectCard({
+                        activePromptTitle: 'Choose up to 2 characters that can\'t ready at the start of their next turn.',
                         mode: TargetMode.UpTo,
                         numCards: 2,
                         cardTypeFilter: CardType.Character,

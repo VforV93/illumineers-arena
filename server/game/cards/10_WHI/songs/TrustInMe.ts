@@ -22,6 +22,7 @@ export default class TrustInMe extends SongCard {
                         const opposingCharacters = context.player.opponent.getPlayCharacters({ arena: ZoneName.Character });
                         return opposingCharacters.map((card) =>
                             AbilityHelper.immediateEffects.cardLastingEffectUntilStartOfNextTurn((ctx) => ({
+                                activePromptTitle: 'Each opposing character gets -1 <LORE> until the start of your next turn.',
                                 target: card,
                                 targetPlayer: ctx.player,
                                 effect: AbilityHelper.ongoingEffects.modifyStats({
@@ -35,6 +36,7 @@ export default class TrustInMe extends SongCard {
                         );
                     }),
                     ['Each opponent chooses and discards 2 cards']: AbilityHelper.immediateEffects.discardCardsFromOwnHand((context) => ({
+                        activePromptTitle: 'Each opponent chooses and discards 2 cards.',
                         target: context.player.opponent,
                         amount: 2
                     }))

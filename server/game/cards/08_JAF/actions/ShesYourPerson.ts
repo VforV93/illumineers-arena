@@ -19,6 +19,7 @@ export default class ShesYourPerson extends ActionCard {
                 amountOfChoices: 1,
                 choices: () => ({
                     ['Remove up to 3 damage from chosen character']: AbilityHelper.immediateEffects.selectCard({
+                        activePromptTitle: 'Remove up to 3 damage from chosen character.',
                         canChooseNoCards: true,
                         cardTypeFilter: CardType.Character,
                         zoneFilter: ZoneName.Character,
@@ -43,6 +44,7 @@ export default class ShesYourPerson extends ActionCard {
                                         card.hasSomeKeyword(KeywordName.Bodyguard)
                                 );
                             return {
+                                activePromptTitle: 'Remove up to 3 damage from each of your characters with Bodyguard.',
                                 amountToDistribute: bodyguardCharactersWithDamage.length * 3,
                                 maxPerTarget: 3,
                                 canDistributeLess: true,

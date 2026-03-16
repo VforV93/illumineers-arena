@@ -24,7 +24,8 @@ export default class MagicalManeuvers extends ActionCard {
                         zoneFilter: ZoneName.Character,
                         immediateEffect: AbilityHelper.immediateEffects.returnToHand()
                     }),
-                    ['Exert']: AbilityHelper.immediateEffects.selectCard({
+                    ['Exert chosen character']: AbilityHelper.immediateEffects.selectCard({
+                        activePromptTitle: 'Exert chosen character.',
                         cardTypeFilter: CardType.Character,
                         immediateEffect: AbilityHelper.immediateEffects.exert(),
                     })

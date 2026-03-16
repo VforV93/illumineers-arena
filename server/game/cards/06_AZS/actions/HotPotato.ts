@@ -22,11 +22,13 @@ export default class HotPotato extends ActionCard {
                 amountOfChoices: 1,
                 choices: () => ({
                     ['Deal 2 damage to chosen character']: AbilityHelper.immediateEffects.selectCard({
+                        activePromptTitle: 'Deal 2 damage to chosen character.',
                         cardTypeFilter: CardType.Character,
                         zoneFilter: ZoneName.Character,
                         immediateEffect: AbilityHelper.immediateEffects.damage({ amount: 2 })
                     }),
                     ['Banish chosen item']: AbilityHelper.immediateEffects.selectCard({
+                        activePromptTitle: 'Banish chosen item.',
                         cardTypeFilter: CardType.Item,
                         zoneFilter: WildcardZoneName.AnyPlay,
                         immediateEffect: AbilityHelper.immediateEffects.defeat()

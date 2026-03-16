@@ -20,6 +20,7 @@ export default class Distract extends ActionCard {
                 choices: () => ({
                     ['Draw a card']: AbilityHelper.immediateEffects.draw(),
                     ['Give -2 <STRENGTH>']: AbilityHelper.immediateEffects.selectCard({
+                        activePromptTitle: 'Chosen character gets -2 <STRENGTH> this turn.',
                         cardTypeFilter: CardType.Character,
                         zoneFilter: ZoneName.Character,
                         immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect({

@@ -20,6 +20,7 @@ export default class HypnoticStrength extends ActionCard {
                 choices: () => ({
                     ['Draw a card']: AbilityHelper.immediateEffects.draw(),
                     ['Give Challenger +2']: AbilityHelper.immediateEffects.selectCard({
+                        activePromptTitle: 'Chosen character gains Challenger +2 this turn.',
                         cardTypeFilter: CardType.Character,
                         immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect({
                             effect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Challenger, amount: 2 })

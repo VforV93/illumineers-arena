@@ -21,6 +21,7 @@ export default class JasmineRoyalSeafarer extends CharacterCard {
                 amountOfChoices: 1,
                 choices: () => ({
                     ['Exert chosen damaged character']: AbilityHelper.immediateEffects.selectCard({
+                        activePromptTitle: 'Exert chosen damaged character.',
                         cardTypeFilter: CardType.Character,
                         zoneFilter: ZoneName.Character,
                         controller: WildcardRelativePlayer.Any,
@@ -28,6 +29,7 @@ export default class JasmineRoyalSeafarer extends CharacterCard {
                         immediateEffect: AbilityHelper.immediateEffects.exert()
                     }),
                     ['Chosen opposing character gains Reckless during their next turn']: AbilityHelper.immediateEffects.selectCard({
+                        activePromptTitle: 'Chosen opposing character gains Reckless during their next turn.',
                         cardTypeFilter: CardType.Character,
                         controller: RelativePlayer.Opponent,
                         zoneFilter: ZoneName.Character,

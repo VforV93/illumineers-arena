@@ -28,12 +28,14 @@ export default class AnnaDiplomaticQueen extends CharacterCard {
                     amountOfChoices: 1,
                     choices: () => ({
                         ['Each opponent chooses and discards a card']: AbilityHelper.immediateEffects.selectCard({
+                            activePromptTitle: 'Each opponent chooses and discards a card.',
                             controller: RelativePlayer.Opponent,
                             choosingPlayer: RelativePlayer.Opponent,
                             zoneFilter: ZoneName.Hand,
                             immediateEffect: AbilityHelper.immediateEffects.discardSpecificCard(),
                         }),
                         ['Chosen character gets +2 <STRENGTH> this turn']: AbilityHelper.immediateEffects.selectCard({
+                            activePromptTitle: 'Chosen character gets +2 <STRENGTH> this turn.',
                             cardTypeFilter: CardType.Character,
                             controller: WildcardRelativePlayer.Any,
                             zoneFilter: ZoneName.Character,
@@ -48,6 +50,7 @@ export default class AnnaDiplomaticQueen extends CharacterCard {
                             }),
                         }),
                         ['Banish chosen damaged character']: AbilityHelper.immediateEffects.selectCard({
+                            activePromptTitle: 'Banish chosen damaged character.',
                             cardTypeFilter: CardType.Character,
                             controller: WildcardRelativePlayer.Any,
                             zoneFilter: ZoneName.Character,

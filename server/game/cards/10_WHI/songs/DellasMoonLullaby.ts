@@ -21,6 +21,7 @@ export default class DellasMoonLullaby extends SongCard {
                 choices: () => ({
                     ['Draw a card']: AbilityHelper.immediateEffects.draw(),
                     ['Opposing character gets -2<STRENGTH>']: AbilityHelper.immediateEffects.selectCard({
+                        activePromptTitle: 'Chosen opposing character gets -2 <STRENGTH> until the start of your next turn.',
                         cardTypeFilter: CardType.Character,
                         controller: RelativePlayer.Opponent,
                         zoneFilter: ZoneName.Character,

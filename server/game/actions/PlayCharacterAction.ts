@@ -39,7 +39,8 @@ export class PlayCharacterAction extends PlayCardAction {
                     activePromptTitle: `Do you want to play ${context.source.titleAndSubtitle} as Bodyguard?`,
                     // waitingPromptTitle: `Waiting for opponent to choose how to play ${context.source.titleAndSubtitle}`,
                     source: context.source,
-                    promptType: PromptType.Bag,
+                    gameObject: this.card.uuid,
+                    promptType: PromptType.ChooseModal,
                     choices: ['Play Exerted', 'Play Ready'],
                     handlers: [
                         () => {

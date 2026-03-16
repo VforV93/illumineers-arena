@@ -92,7 +92,8 @@ export class EffectAbility extends CardAbility {
             this.game.promptWithHandlerMenu(context.player, {
                 activePromptTitle: `The ability "${this.title}" will have no effect. Are you sure you want to use it?`,
                 choices: ['Use it anyway', 'Cancel'],
-                promptType: PromptType.Bag,
+                promptType: PromptType.ChooseModal,
+                gameObject: this.card.uuid,
                 handlers: [
                     () => undefined,
                     () => {

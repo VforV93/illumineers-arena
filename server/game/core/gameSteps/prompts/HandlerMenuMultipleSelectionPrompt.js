@@ -44,7 +44,9 @@ class HandlerMenuMultipleSelectionPrompt extends HandlerMenuPrompt {
     activePromptInternal() {
         let buttons = [];
         buttons = buttons.concat(this.properties.choices.map((choice, index) => {
-            return { text: choice, arg: index, selected: this.selectedOptions.includes(choice) };
+            // Gracefully handle if gameObjects is missing or not an array
+            const gameObjects = Array.isArray(this.properties.gameObjects) ? this.properties.gameObjects : [];
+            return { text: choice, gameObject: gameObjects[index], arg: index, selected: this.selectedOptions.includes(choice) };
         }));
         if (this.game.manualMode && (!this.properties.choices || this.properties.choices.every((choice) => choice !== 'Cancel'))) {
             buttons = buttons.concat({ text: 'Cancel Prompt', arg: 'cancel' });
@@ -54,7 +56,9 @@ class HandlerMenuMultipleSelectionPrompt extends HandlerMenuPrompt {
               (this.properties.maxSelected
                   ? `Select up to ${this.properties.maxSelected} choices and then choose "Done"`
                   : 'Select any number of choices and then choose "Done"'),
+            hideMenuTitle: this.properties.hideMenuTitle ?? false,
             buttons,
+            ...(this.properties.gameObject && { gameObject: this.properties.gameObject }),
             controls: this.getAdditionalPromptControls(),
             promptTitle: this.properties.source.name,
             promptUuid: this.uuid,

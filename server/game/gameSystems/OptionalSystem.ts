@@ -92,8 +92,9 @@ export class OptionalSystem<TContext extends AbilityContext = AbilityContext> ex
         context.game.promptWithHandlerMenu(player, {
             activePromptTitle: `Trigger the ability '${properties.title}' or pass`,
             waitingPromptTitle: `Waiting for opponent to resolve \`${properties.title}\` optional ability`,
-            promptType: PromptType.Bag,
+            promptType: PromptType.ChooseModal,
             choices: ['Trigger', 'Pass'],
+            gameObject: context.source.uuid,
             handlers: [
                 () => {
                     context.game.queueSimpleStep(() => {

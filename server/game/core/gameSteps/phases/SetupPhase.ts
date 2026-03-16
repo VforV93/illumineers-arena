@@ -26,7 +26,7 @@ export class SetupPhase extends Phase {
         const firstPlayer = randomItem(this.game.getPlayers(), this.game.randomGenerator);
 
         this.game.promptWithHandlerMenu(firstPlayer, {
-            promptType: PromptType.Bag,
+            promptType: PromptType.ChooseModal,
             activePromptTitle: 'You won the die. Choose the player to start:',
             waitingPromptTitle: 'Waiting for opponent to choose the player to start',
             source: 'Choose First Player',

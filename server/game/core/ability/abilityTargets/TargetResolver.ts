@@ -80,6 +80,7 @@ export abstract class TargetResolver<TProps extends ITargetResolverBase<AbilityC
         const activePromptTitleConcrete = typeof this.properties.activePromptTitle === 'function' ? this.properties.activePromptTitle(context) : this.properties.activePromptTitle;
 
         let defaultWaitingPromptTitle: string;
+        let defaultHideMenuTitle = false;
         if ('waitingPromptTitle' in this.properties) {
             defaultWaitingPromptTitle = this.properties.waitingPromptTitle as string;
         } else if (context.ability?.isCardAbility() && context.source && 'title' in context.source && context.source.title) {
@@ -87,6 +88,7 @@ export abstract class TargetResolver<TProps extends ITargetResolverBase<AbilityC
             defaultWaitingPromptTitle = `Waiting for opponent to resolve ${context.source.titleAndSubtitle}`;
         } else if (context.ability?.type === 'effect') {
             defaultWaitingPromptTitle = 'Waiting for opponent to take an action or pass';
+            defaultHideMenuTitle = true;
         } else {
             defaultWaitingPromptTitle = 'Waiting for opponent';
         }
@@ -94,6 +96,7 @@ export abstract class TargetResolver<TProps extends ITargetResolverBase<AbilityC
         return {
             activePromptTitle: activePromptTitleConcrete,
             waitingPromptTitle: defaultWaitingPromptTitle,
+            hideMenuTitle: defaultHideMenuTitle,
             context: context,
             source: context.source
         };

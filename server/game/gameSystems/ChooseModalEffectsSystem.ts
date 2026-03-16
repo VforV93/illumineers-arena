@@ -6,6 +6,8 @@ import type { IChoicesInterface } from '../TargetInterfaces';
 import type { GameSystem } from '../core/gameSystem/GameSystem';
 import type { Player } from '../core/Player';
 import { PromptType } from '../core/gameSteps/PromptInterfaces';
+import * as Contract from '../core/utils/Contract';
+import * as Helpers from '../core/utils/Helpers';
 
 export interface IPlayModalCardProperties<TContext extends AbilityContext = AbilityContext> extends ICardTargetSystemProperties {
     amountOfChoices: number;
@@ -29,7 +31,7 @@ export class ChooseModalEffectsSystem<TContext extends AbilityContext = AbilityC
         const decidingPlayer = this.resolveDecidingPlayer(properties, context);
 
         // recursively calls the function and removes handlers from the list until the player can't make anymore choices.
-        const choiceHandler = (listOfAvailableEffects: IChoicesInterface, amountOfRemainingChoices: number) => {
+        const choiceHandler = (listOfAvailableEffects: IChoicesInterface, amountOfRemainingChoices: number, gameObject: string) => {
             if (amountOfRemainingChoices === 0) {
                 return;
             }
@@ -39,8 +41,9 @@ export class ChooseModalEffectsSystem<TContext extends AbilityContext = AbilityC
                     ? `Choose ${amountOfRemainingChoices} of the following`
                     : 'Choose in which order to resolve the effects',
                 waitingPromptTitle: 'Waiting for opponent to resolve the Bag',
-                promptType: PromptType.Bag,
+                promptType: PromptType.ChooseModal,
                 choices: Object.keys(listOfAvailableEffects),
+                gameObject: gameObject,
                 handlers: Object.entries(listOfAvailableEffects).map((selectedEffect: [string, GameSystem]) => () => this.pushEvent(
                     events,
                     selectedEffect[0],
@@ -48,11 +51,17 @@ export class ChooseModalEffectsSystem<TContext extends AbilityContext = AbilityC
                     context,
                     amountOfRemainingChoices,
                     listOfAvailableEffects,
+                    gameObject,
                     choiceHandler
                 ))
             });
         };
-        choiceHandler(listOfAvailableEffects, properties.amountOfChoices);
+
+        Contract.assertTrue(
+            !Array.isArray(properties.target) || properties.target.length <= 1 || properties.target.every((t) => t.uuid === properties.target[0].uuid),
+            'ChooseModalEffectsSystem: target array contains elements with different uuids'
+        );
+        choiceHandler(listOfAvailableEffects, properties.amountOfChoices, Helpers.asArray(properties.target ?? [])[0]?.uuid);
     }
 
     // Helper method for pushing the correct event into the events array.
@@ -63,7 +72,8 @@ export class ChooseModalEffectsSystem<TContext extends AbilityContext = AbilityC
         context: TContext,
         amountOfRemainingChoices: number,
         listOfAvailableEffects: IChoicesInterface,
-        choiceHandler: (choices: IChoicesInterface, amountOfChoices: number) => void,
+        gameObject: string,
+        choiceHandler: (choices: IChoicesInterface, amountOfChoices: number, gameObject: string) => void,
     ) {
         // Add generate event to perform the gameSystem selected
         context.game.queueSimpleStep(() => {
@@ -86,10 +96,10 @@ export class ChooseModalEffectsSystem<TContext extends AbilityContext = AbilityC
         }, `check and add events for playModalCard system ${selectedSystem.name}`);
 
         // remove the selected choice from the list
-        const reducedListOfAvailableEffects = Object.fromEntries(
-            Object.entries(listOfAvailableEffects).filter(([key]) => key !== selectedPrompt)
-        );
-        choiceHandler(reducedListOfAvailableEffects, (amountOfRemainingChoices - 1));
+        const entries = Object.entries(listOfAvailableEffects);
+        const reducedListOfAvailableEffects = Object.fromEntries(entries.filter(([key]) => key !== selectedPrompt));
+
+        choiceHandler(reducedListOfAvailableEffects, (amountOfRemainingChoices - 1), gameObject);
     }
 
     private resolveDecidingPlayer(properties: IPlayModalCardProperties<TContext>, context: TContext): Player {

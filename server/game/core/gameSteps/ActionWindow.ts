@@ -66,6 +66,7 @@ export class ActionWindow extends UiPrompt {
         this.game.promptWithHandlerMenu(player, {
             activePromptTitle: (EnumHelpers.isPlay(card.zoneName) ? 'Choose an ability:' : 'Play ' + card.titleAndSubtitle + ':'),
             waitingPromptTitle: EnumHelpers.isPlay(card.zoneName) ? 'Waiting for opponent to use ' + card.titleAndSubtitle : 'Waiting for opponent to take an action or pass',
+            hideMenuTitle: true,
             source: card,
             // promptType: PromptType.Bag,
             choices: legalActions.map((action) => action.title).concat('Cancel'),
@@ -148,6 +149,7 @@ export class ActionWindow extends UiPrompt {
         }
         return {
             menuTitle: overrideActionPromptTitle ?? 'Choose an action',
+            hideMenuTitle: true,
             buttons: buttons,
             promptTitle: ActionWindow.title,
             promptUuid: this.uuid,
@@ -156,7 +158,7 @@ export class ActionWindow extends UiPrompt {
     }
 
     public override waitingPrompt() {
-        return { menuTitle: 'Waiting for opponent to take an action or pass' };
+        return { menuTitle: 'Waiting for opponent to take an action or pass', hideMenuTitle: true };
     }
 
     public override menuCommand(player: Player, choice: string, uuid: string) {

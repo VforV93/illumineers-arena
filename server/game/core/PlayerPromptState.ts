@@ -1,10 +1,13 @@
 import type { Card } from './card/Card';
-import type { IButton, IDisplayCard, IDistributeAmongTargetsPromptData, PromptType, SelectCardMode } from './gameSteps/PromptInterfaces';
+import type { IButton, IControls, IDisplayCard, IDistributeAmongTargetsPromptData, PromptType, SelectCardMode } from './gameSteps/PromptInterfaces';
 import type { Player } from './Player';
 
 export interface IPlayerPromptStateProperties {
     buttons?: IButton[];
+    gameObject?: string;
+    controls?: IControls[];
     menuTitle: string;
+    hideMenuTitle?: boolean;
     promptUuid: string;
     playerIsNewlyActive?: boolean;
     promptTitle?: string;
@@ -34,10 +37,13 @@ export class PlayerPromptState {
     public selectOrder = false;
     public distributeAmongTargets?: IDistributeAmongTargetsPromptData = null;
     public menuTitle = '';
+    public hideMenuTitle = false;
     public promptTitle = '';
     public promptUuid = '';
     public promptType = '';
     public buttons = [];
+    public gameObject = undefined;
+    public controls = [];
     public dropdownListOptions: string[] = [];
     public displayCards: IDisplayCard[] = [];
     public perCardButtons: IButton[] = [];
@@ -82,10 +88,13 @@ export class PlayerPromptState {
         this.selectCardMode = prompt.selectCardMode;
         this.selectOrder = prompt.selectOrder ?? false;
         this.menuTitle = prompt.menuTitle ?? '';
+        this.hideMenuTitle = prompt.hideMenuTitle ?? false;
         this.distributeAmongTargets = prompt.distributeAmongTargets;
         this.dropdownListOptions = prompt.dropdownListOptions ?? [];
         this.promptUuid = prompt.promptUuid;
         this.buttons = prompt.buttons ?? [];
+        this.gameObject = prompt.gameObject ?? undefined;
+        this.controls = prompt.controls ?? [];
         this.displayCards = prompt.displayCards ?? [];
         this.perCardButtons = prompt.perCardButtons ?? [];
         this.isOpponentEffect = prompt.isOpponentEffect;
@@ -98,7 +107,10 @@ export class PlayerPromptState {
     public cancelPrompt() {
         this.selectCardMode = null;
         this.menuTitle = '';
+        this.hideMenuTitle = false;
         this.buttons = [];
+        this.gameObject = undefined;
+        this.controls = [];
         this.clearSelectableCards();
         this.clearSelectedCards();
     }
@@ -132,8 +144,11 @@ export class PlayerPromptState {
             distributeAmongTargets: this.distributeAmongTargets,
             dropdownListOptions: this.dropdownListOptions,
             menuTitle: this.menuTitle,
+            hideMenuTitle: this.hideMenuTitle,
             promptTitle: this.promptTitle,
             buttons: this.buttons,
+            gameObject: this.gameObject,
+            controls: this.controls,
             promptUuid: this.promptUuid,
             promptType: this.promptType,
             displayCards: this.displayCards,

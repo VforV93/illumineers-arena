@@ -18,6 +18,7 @@ export enum PromptType {  // TODO: clean this up
     Initiative = 'initiative',
     Ink = 'ink',
     Bag = 'bag',
+    ChooseModal = 'chooseModal',
     ActionWindow = 'actionWindow',
     DisplayCards = 'displayCards',
     DistributeAmongTargets = 'distributeAmongTargets',
@@ -29,6 +30,12 @@ export interface IButton {
     arg: string;
     command?: string;
     disabled?: boolean;
+}
+
+export interface IControls {
+    type: string;
+    source: any;
+    targets: { hidden?: boolean; id: string; name: string; uuid: string }[];
 }
 
 export interface IDisplayCard {

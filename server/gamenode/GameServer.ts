@@ -671,12 +671,17 @@ export class GameServer {
                 }
 
                 const ink_colors = req.body.ink_colors as string[] | undefined;
-                const newDeck = await this.deckService.editDeckAsync(user.getId(), deckId, {
-                    name,
-                    deckJSON,
-                    contentDeckId: contentDeckId.trim(),
-                    ...(Array.isArray(ink_colors) && ink_colors.length > 0 ? { ink_colors } : {})
-                });
+                const newDeck = await this.deckService.editDeckAsync(
+                    user.getId(),
+                    deckId,
+                    {
+                        name,
+                        deckJSON,
+                        contentDeckId: contentDeckId.trim(),
+                        ...(Array.isArray(ink_colors) && ink_colors.length > 0 ? { ink_colors } : {})
+                    },
+                    this.deckValidator
+                );
 
                 if (!newDeck) {
                     logger.error(`GameServer (edit-deck): Deck ${deckId} not found or already deleted for user ${user.getId()}`);

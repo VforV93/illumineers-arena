@@ -320,15 +320,18 @@ export class DeckService {
      * @param userId User ID
      * @param deckId Current deck id (composite userId-contentId)
      * @param payload New name, deckJSON (card list), contentDeckId (computed by client from card list), and optional ink_colors
+     * @param deckValidator Optional validator to compute and store gameFormats (same as saveDeckAsync)
      * @returns Promise that resolves to the updated or new deck entity; null if deck not found or deleted; throws HttpError 409 when no changes or duplicate deck
      */
     public async editDeckAsync(
         userId: string,
         deckId: string,
-        payload: { name: string; deckJSON: Record<string, unknown>[]; contentDeckId: string; ink_colors?: string[] }
+        payload: { name: string; deckJSON: Record<string, unknown>[]; contentDeckId: string; ink_colors?: string[] },
+        deckValidator?: DeckValidator
     ): Promise<IDeckDataEntity | null> {
         try {
             const dbService = await this.dbServicePromise;
+            const serverGameFormatLastUpdatedAt = getRuntimeSettings().gameFormatLastUpdatedAt ?? undefined;
             Contract.assertTrue(
                 userId && deckId?.length > 0,
                 `DeckService: Invalid parameters for edit. userId: ${userId}, deckId: ${deckId}`
@@ -370,9 +373,10 @@ export class DeckService {
                     },
                     updatedAt: new Date().toISOString()
                 };
-                await dbService.saveDeckAsync(updatedDeck);
+                const enrichedUpdated = this.enrichDeckWithGameFormats(updatedDeck, deckValidator, serverGameFormatLastUpdatedAt);
+                await dbService.saveDeckAsync(enrichedUpdated);
                 logger.info(`DeckService: Updated deck ${deckId} name for user ${userId}`);
-                return updatedDeck;
+                return enrichedUpdated;
             }
 
             // Cards changed – new content id
@@ -398,7 +402,8 @@ export class DeckService {
                 updatedAt: now
             };
 
-            await dbService.saveDeckAsync(newDeck);
+            const enrichedNew = this.enrichDeckWithGameFormats(newDeck, deckValidator, serverGameFormatLastUpdatedAt);
+            await dbService.saveDeckAsync(enrichedNew);
             logger.info(`DeckService: Created new deck ${newFullId} for edit of ${deckId} (user ${userId})`);
 
             try {
@@ -410,7 +415,7 @@ export class DeckService {
                 );
             }
 
-            return newDeck;
+            return enrichedNew;
         } catch (error) {
             if (error instanceof HttpError) {
                 throw error;

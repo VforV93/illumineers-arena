@@ -312,6 +312,115 @@ export class DeckService {
 
 
     /**
+     * Edit a deck. Id is derived from the card list (same as Add deck):
+     * - Same cards, only name changed: update name in place, same id.
+     * - Same cards, same name: throw "Deck already exists" (no changes).
+     * - Cards changed: new content id; create new deck with that id, soft-delete old deck.
+     *
+     * @param userId User ID
+     * @param deckId Current deck id (composite userId-contentId)
+     * @param payload New name, deckJSON (card list), contentDeckId (computed by client from card list), and optional ink_colors
+     * @returns Promise that resolves to the updated or new deck entity; null if deck not found or deleted; throws HttpError 409 when no changes or duplicate deck
+     */
+    public async editDeckAsync(
+        userId: string,
+        deckId: string,
+        payload: { name: string; deckJSON: Record<string, unknown>[]; contentDeckId: string; ink_colors?: string[] }
+    ): Promise<IDeckDataEntity | null> {
+        try {
+            const dbService = await this.dbServicePromise;
+            Contract.assertTrue(
+                userId && deckId?.length > 0,
+                `DeckService: Invalid parameters for edit. userId: ${userId}, deckId: ${deckId}`
+            );
+            Contract.assertTrue(
+                typeof payload.contentDeckId === 'string' && payload.contentDeckId.length > 0,
+                'DeckService: contentDeckId (computed from deck list) is required'
+            );
+
+            const deck = await dbService.getDeckAsync(userId, deckId);
+            if (!deck) {
+                logger.error(`DeckService: Deck ${deckId} not found for user ${userId}`);
+                return null;
+            }
+            if (deck.isDeleted) {
+                logger.error(`DeckService: Deck ${deckId} is already deleted for user ${userId}`);
+                return null;
+            }
+
+            const deckJSON = payload.deckJSON ?? deck.deck.deckJSON ?? [];
+            const newFullId = userId + '-' + payload.contentDeckId;
+            const ink_colors = Array.isArray(payload.ink_colors) && payload.ink_colors.length > 0
+                ? payload.ink_colors
+                : (deck.deck.ink_colors ?? []);
+
+            // Same deck (same card list) – update name in place or error if nothing changed
+            if (newFullId === deckId) {
+                const nameUnchanged = payload.name.trim() === (deck.deck.name ?? '').trim();
+                if (nameUnchanged) {
+                    throw new HttpError('No changes to save.', 409);
+                }
+                const updatedDeck: IDeckDataEntity = {
+                    ...deck,
+                    deck: {
+                        ...deck.deck,
+                        name: payload.name.trim(),
+                        deckJSON,
+                        ink_colors
+                    },
+                    updatedAt: new Date().toISOString()
+                };
+                await dbService.saveDeckAsync(updatedDeck);
+                logger.info(`DeckService: Updated deck ${deckId} name for user ${userId}`);
+                return updatedDeck;
+            }
+
+            // Cards changed – new content id
+            const existingNew = await dbService.getDeckAsync(userId, newFullId);
+            if (existingNew && !existingNew.isDeleted) {
+                throw new HttpError('Deck already exists.', 409);
+            }
+
+            const now = new Date().toISOString();
+            const newDeck: IDeckDataEntity = {
+                id: newFullId,
+                userId,
+                deck: {
+                    name: payload.name.trim(),
+                    favourite: deck.deck.favourite,
+                    isBuiltInDeck: false,
+                    source: deck.deck.source || 'Lorcana',
+                    deckJSON,
+                    ink_colors
+                },
+                isDeleted: false,
+                createdAt: now,
+                updatedAt: now
+            };
+
+            await dbService.saveDeckAsync(newDeck);
+            logger.info(`DeckService: Created new deck ${newFullId} for edit of ${deckId} (user ${userId})`);
+
+            try {
+                await this.softDeleteDeckAsync(userId, deckId);
+            } catch (softDeleteError) {
+                logger.error(
+                    `DeckService: Failed to soft-delete old deck ${deckId} after creating ${newFullId}; new deck was saved.`,
+                    { error: (softDeleteError as Error).message }
+                );
+            }
+
+            return newDeck;
+        } catch (error) {
+            if (error instanceof HttpError) {
+                throw error;
+            }
+            logger.error(`DeckService: Error editing deck ${deckId} for user ${userId}:`, { error: { message: (error as Error).message, stack: (error as Error).stack } });
+            throw error;
+        }
+    }
+
+    /**
      * Get a deck by its ID
      * @param userId User ID
      * @param deckId Deck ID, deckID to search for

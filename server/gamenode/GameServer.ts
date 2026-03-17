@@ -257,6 +257,16 @@ export class GameServer {
             }
         });
 
+
+        app.get('/get-implemented', authMiddleware('get-implemented'), (req, res, next) => {
+            try {
+                return res.json(this.deckValidator.getImplementedCards());
+            } catch (err) {
+                logger.error('GameServer (get-implemented) Server error: ', err);
+                next(err);
+            }
+        });
+
         // *** Start of User Object calls ***
 
         app.post('/get-user', authMiddleware('get-user'), (req, res, next) => {
@@ -617,6 +627,72 @@ export class GameServer {
             } catch (err) {
                 logger.error('GameServer (save-deck) Server error: ', err);
                 // Handle custom status codes
+                if (err.statusCode) {
+                    res.status(err.statusCode).json({
+                        success: false,
+                        message: err.message
+                    });
+                    return;
+                }
+                next(err);
+            }
+        });
+
+        app.post('/edit-deck/:deckId', authMiddleware(), async (req, res, next) => {
+            try {
+                const { deckId } = req.params;
+                const { name, deckJSON, contentDeckId } = req.body;
+                const user = req.user as User;
+
+                if (!deckId) {
+                    logger.error(`GameServer (edit-deck): User ${user.getId()} attempted to edit deck with invalid deckId: ${deckId}`);
+                    return res.status(400).json({
+                        success: false,
+                        message: 'Server error'
+                    });
+                }
+                if (!name || typeof name !== 'string') {
+                    return res.status(400).json({
+                        success: false,
+                        message: 'Invalid or missing deck name'
+                    });
+                }
+                if (!deckJSON || !Array.isArray(deckJSON)) {
+                    return res.status(400).json({
+                        success: false,
+                        message: 'Invalid or missing deck card list (deckJSON)'
+                    });
+                }
+                if (typeof contentDeckId !== 'string' || !contentDeckId.trim()) {
+                    return res.status(400).json({
+                        success: false,
+                        message: 'Invalid or missing content deck id (computed from card list)'
+                    });
+                }
+
+                const ink_colors = req.body.ink_colors as string[] | undefined;
+                const newDeck = await this.deckService.editDeckAsync(user.getId(), deckId, {
+                    name,
+                    deckJSON,
+                    contentDeckId: contentDeckId.trim(),
+                    ...(Array.isArray(ink_colors) && ink_colors.length > 0 ? { ink_colors } : {})
+                });
+
+                if (!newDeck) {
+                    logger.error(`GameServer (edit-deck): Deck ${deckId} not found or already deleted for user ${user.getId()}`);
+                    return res.status(404).json({
+                        success: false,
+                        message: 'Deck not found or already deleted'
+                    });
+                }
+
+                return res.status(200).json({
+                    success: true,
+                    message: 'Deck updated successfully',
+                    deck: newDeck
+                });
+            } catch (err) {
+                logger.error('GameServer (edit-deck) Server error:', err);
                 if (err.statusCode) {
                     res.status(err.statusCode).json({
                         success: false,

@@ -159,6 +159,20 @@ export class DeckValidator {
         return unimplementedCards;
     }
 
+    public getImplementedCards(): { id: string; set_id: ISetCode; types: string; name_and_subtitle: string; ink_colors: InkColor[] }[] {
+        const implementedCards: { id: string; set_id: ISetCode; types: string; name_and_subtitle: string; ink_colors: InkColor[] }[] = [];
+
+        for (const [card_id, cardData] of this.cardData) {
+            if (cardData.implemented) {
+                implementedCards.push({ id: card_id, set_id: cardData.set_id, types: cardData.type, name_and_subtitle: cardData.name_and_subtitle, ink_colors: cardData.ink_colors });
+            }
+        }
+
+        implementedCards.sort((a, b) => a.set_id.set.localeCompare(b.set_id.set) || a.name_and_subtitle.localeCompare(b.name_and_subtitle));
+
+        return implementedCards;
+    }
+
     public getMinimumDeckSize(format: LorcanaGameFormat): number {
         switch (format) {
             case LorcanaGameFormat.Constructed:

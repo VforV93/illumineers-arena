@@ -70,6 +70,14 @@ interface ICardCheckData {
     legalFormats: Set<LorcanaGameFormat>;
 }
 
+export interface ICardSummary {
+    id: string;
+    set_id: ISetCode;
+    types: string;
+    name_and_subtitle: string;
+    ink_colors: InkColor[];
+}
+
 export class DeckValidator {
     private readonly cardData: Map<string, ICardCheckData>;
     private readonly setCodeToId: Map<string, string>;
@@ -145,18 +153,25 @@ export class DeckValidator {
         return [...new Set([set, ...reprintSets])] as LorcanaSet[];
     }
 
-    public getUnimplementedCards(): { id: string; set_id: ISetCode; types: string; name_and_subtitle: string; ink_colors: InkColor[] }[] {
-        const unimplementedCards: { id: string; set_id: ISetCode; types: string; name_and_subtitle: string; ink_colors: InkColor[] }[] = [];
-
+    private getCardsByImplementedFilter(
+        predicate: (cardData: ICardCheckData) => boolean
+    ): ICardSummary[] {
+        const result: ICardSummary[] = [];
         for (const [card_id, cardData] of this.cardData) {
-            if (!cardData.implemented) {
-                unimplementedCards.push({ id: card_id, set_id: cardData.set_id, types: cardData.type, name_and_subtitle: cardData.name_and_subtitle, ink_colors: cardData.ink_colors });
+            if (predicate(cardData)) {
+                result.push({ id: card_id, set_id: cardData.set_id, types: cardData.type, name_and_subtitle: cardData.name_and_subtitle, ink_colors: cardData.ink_colors });
             }
         }
+        result.sort((a, b) => a.set_id.set.localeCompare(b.set_id.set) || a.name_and_subtitle.localeCompare(b.name_and_subtitle));
+        return result;
+    }
 
-        unimplementedCards.sort((a, b) => a.set_id.set.localeCompare(b.set_id.set) || a.name_and_subtitle.localeCompare(b.name_and_subtitle));
+    public getUnimplementedCards(): ICardSummary[] {
+        return this.getCardsByImplementedFilter((cardData) => !cardData.implemented);
+    }
 
-        return unimplementedCards;
+    public getImplementedCards(): ICardSummary[] {
+        return this.getCardsByImplementedFilter((cardData) => cardData.implemented);
     }
 
     public getMinimumDeckSize(format: LorcanaGameFormat): number {

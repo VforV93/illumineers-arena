@@ -243,6 +243,7 @@ export class Lobby {
             deck,
             reportedBugs: 0,
             role: user.getRole(),
+            user,
         }));
         logger.info(`Lobby: creating username: ${user.getUsername()}, id: ${user.getId()} and adding to users list (${this.users.length} user(s))`, { lobbyId: this.id, userName: user.getUsername(), userId: user.getId() });
         this.gameChat.addMessage(`${user.getUsername()} has created and joined the lobby`);
@@ -288,6 +289,7 @@ export class Lobby {
                 socket,
                 reportedBugs: 0,
                 role: user.getRole(),
+                user,
             });
             logger.info(`Lobby: adding username: ${user.getUsername()}, id: ${user.getId()}, socket id: ${socket.id} to users list (${this.users.length} user(s))`, { lobbyId: this.id, userName: user.getUsername(), userId: user.getId() });
             this.gameChat.addMessage(`${user.getUsername()} has joined the lobby`);
@@ -595,7 +597,10 @@ export class Lobby {
             this.cardDataGetter,
             router,
             { id: 'dev_exe66', username: 'Order66', settings: { optionSettings: { autoSingleTarget: false }, avatar: this.users[0].avatar, cardback: this.users[0].cardback } },
-            { id: 'dev_th3w4y', username: 'ThisIsTheWay', settings: { optionSettings: { autoSingleTarget: false }, avatar: this.users[1].avatar, cardback: this.users[1].cardback } }
+            { id: 'dev_th3w4y', username: 'ThisIsTheWay', settings: { optionSettings: { autoSingleTarget: false }, avatar: this.users[1].avatar, cardback: this.users[1].cardback } },
+            undefined,
+            this.users[0].user,
+            this.users[1].user
         );
 
         this.game = game;

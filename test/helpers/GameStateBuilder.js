@@ -62,9 +62,11 @@ class GameStateBuilder {
      * @param {PlayerInfo} player1Info
      * @param {PlayerInfo} player2Info
      * @param {{ useActionTimer?: boolean }} gameFlowWrapperOptions
+     * @param {import('../../server/utils/user/User').User} [lobbyUser1] - Optional lobby user for player 1 (enables variant preferences in test games)
+     * @param {import('../../server/utils/user/User').User} [lobbyUser2] - Optional lobby user for player 2 (enables variant preferences in test games)
      * @returns {Game}
      */
-    async setUpTestGameAsync(setupTestOptions, cardDataGetter, router, player1Info, player2Info, gameFlowWrapperOptions = {}) {
+    async setUpTestGameAsync(setupTestOptions, cardDataGetter, router, player1Info, player2Info, gameFlowWrapperOptions = {}, lobbyUser1, lobbyUser2) {
         const gameFlowWrapper = new GameFlowWrapper(
             cardDataGetter,
             router,
@@ -75,7 +77,7 @@ class GameStateBuilder {
 
         const testContext = {};
         this.attachTestInfoToObj(testContext, gameFlowWrapper, player1Info.username, player2Info.username);
-        await this.setupGameStateAsync(testContext, setupTestOptions);
+        await this.setupGameStateAsync(testContext, setupTestOptions, lobbyUser1, lobbyUser2);
 
         return gameFlowWrapper.game;
     }
@@ -83,8 +85,10 @@ class GameStateBuilder {
     /**
      * @param {LorcanaTestContext} context
      * @param {LorcanaSetupTestOptions} options
+     * @param {import('../../server/utils/user/User').User} [lobbyUser1]
+     * @param {import('../../server/utils/user/User').User} [lobbyUser2]
      */
-    async setupGameStateAsync(context, options = {}) {
+    async setupGameStateAsync(context, options = {}, lobbyUser1, lobbyUser2) {
         // Set defaults
         if (!options.player1) {
             options.player1 = {};
@@ -113,6 +117,14 @@ class GameStateBuilder {
             const autoSingleTarget = !!options.autoSingleTarget;
             context.player1Object.user.settings.optionSettings.autoSingleTarget = autoSingleTarget;
             context.player2Object.user.settings.optionSettings.autoSingleTarget = autoSingleTarget;
+        }
+
+        // Set lobby users so that variant preferences are loaded when building cards (e.g. enchanted artwork for dev players)
+        if (lobbyUser1) {
+            context.player1Object.setLobbyUser(lobbyUser1);
+        }
+        if (lobbyUser2) {
+            context.player2Object.setLobbyUser(lobbyUser2);
         }
 
         // pass decklists to players. they are initialized into real card objects in the startGame() call

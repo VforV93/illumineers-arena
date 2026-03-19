@@ -10,7 +10,7 @@ import { UiPrompt } from './UiPrompt';
 export abstract class DisplayCardPrompt<TProperties extends IDisplayCardPromptPropertiesBase> extends UiPrompt {
     protected readonly properties: TProperties;
 
-    private readonly choosingPlayer: Player;
+    protected readonly choosingPlayer: Player;
     private readonly promptTitle: string;
     private readonly source: OngoingEffectSource;
     private readonly selectCardMode: SelectCardMode;

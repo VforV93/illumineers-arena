@@ -26,10 +26,31 @@ export interface ICombatDamageProperties extends IDamagePropertiesBase {
     source?: Card;
 }
 
+/** Resolved numeric damage from an ability amount function (some call sites return `{ amount: n }`). */
+export type AbilityDamageAmountFnResult = number | { amount: number };
+export type AbilityDamageAmountCardFn = (card: ICharacterCard) => AbilityDamageAmountFnResult;
+export type AbilityDamageAmountContextFn<TContext extends AbilityContext = AbilityContext> = (context: TContext, card: Card) => AbilityDamageAmountFnResult;
+
+export interface IContextualAbilityDamageAmount<TContext extends AbilityContext = AbilityContext> {
+    mode: 'withContext';
+    amountFn: AbilityDamageAmountContextFn<TContext>;
+}
+
+export function contextualAbilityDamageAmount<TContext extends AbilityContext = AbilityContext>(
+    amountFn: AbilityDamageAmountContextFn<TContext>
+): IContextualAbilityDamageAmount<TContext> {
+    return {
+        mode: 'withContext',
+        amountFn
+    };
+}
+
 /** Used for when an ability is directly dealing damage to a target (most common case for card implementations) */
 export interface IAbilityDamageProperties extends IDamagePropertiesBase {
     type: DamageType.Ability;
-    amount: number | ((card: ICharacterCard) => number);
+
+    /** Use `(card) => ...` for target-dependent amounts, or `contextualAbilityDamageAmount((context, card) => ...)` for context-dependent amounts. */
+    amount: number | AbilityDamageAmountCardFn | IContextualAbilityDamageAmount;
 
     /** The source of the damage, if different from the card that triggered the ability */
     source?: Card;
@@ -113,6 +134,27 @@ export class DamageSystem<TContext extends AbilityContext = AbilityContext, TPro
         return event.sourceEventForExcessDamage.availableExcessDamage;
     }
 
+    private normalizeAbilityAmountRaw(raw: AbilityDamageAmountFnResult): number {
+        return typeof raw === 'object' && raw !== null && 'amount' in raw ? raw.amount : Number(raw);
+    }
+
+    private isContextualAbilityDamageAmount(
+        value: IAbilityDamageProperties['amount']
+    ): value is IContextualAbilityDamageAmount<TContext> {
+        return typeof value === 'object' && value !== null && value.mode === 'withContext' && typeof value.amountFn === 'function';
+    }
+
+    private invokeAbilityAmountFunction(
+        amountFn: AbilityDamageAmountCardFn | IContextualAbilityDamageAmount<TContext>,
+        context: TContext,
+        card: Card
+    ): number {
+        const raw = this.isContextualAbilityDamageAmount(amountFn)
+            ? amountFn.amountFn(context, card)
+            : amountFn(card as ICharacterCard);
+        return this.normalizeAbilityAmountRaw(raw);
+    }
+
     public override canAffectInternal(card: Card, context: TContext, additionalProperties: Partial<TProperties> = {}, mustChangeGameState = GameStateChangeRequired.None): boolean {
         const properties = this.generatePropertiesFromContext(context);
         // if (
@@ -138,13 +180,23 @@ export class DamageSystem<TContext extends AbilityContext = AbilityContext, TPro
             if ('amount' in properties) {
                 if (typeof properties.amount === 'function') {
                     Contract.assertTrue(card.isCharacter());
-
-                    if (properties.amount(card) === 0) {
+                    const amountFn = properties.amount as AbilityDamageAmountCardFn;
+                    const amountValue = this.invokeAbilityAmountFunction(amountFn, context, card);
+                    if (amountValue === 0) {
                         return false;
                     }
                 }
 
-                if (properties.amount === 0) {
+                if (this.isContextualAbilityDamageAmount(properties.amount)) {
+                    Contract.assertTrue(card.isCharacter());
+                    const amountFn = properties.amount as IContextualAbilityDamageAmount<TContext>;
+                    const amountValue = this.invokeAbilityAmountFunction(amountFn, context, card);
+                    if (amountValue === 0) {
+                        return false;
+                    }
+                }
+
+                if (typeof properties.amount === 'number' && properties.amount === 0) {
                     return false;
                 }
             }
@@ -279,7 +331,15 @@ export class DamageSystem<TContext extends AbilityContext = AbilityContext, TPro
         event.damageSource = abilityDamageSource;
 
         Contract.assertNotNullLike(properties.amount);
-        event.amount = typeof properties.amount === 'function' ? (properties.amount as (Event) => number)(card) : properties.amount;
+        if (typeof properties.amount === 'function') {
+            const amountFn = properties.amount as AbilityDamageAmountCardFn;
+            event.amount = this.invokeAbilityAmountFunction(amountFn, context, card);
+        } else if (this.isContextualAbilityDamageAmount(properties.amount)) {
+            const amountFn = properties.amount as IContextualAbilityDamageAmount<TContext>;
+            event.amount = this.invokeAbilityAmountFunction(amountFn, context, card);
+        } else {
+            event.amount = properties.amount;
+        }
         event.resistAmount = this.getResistAmount(card);
     }
 
@@ -300,7 +360,16 @@ export class DamageSystem<TContext extends AbilityContext = AbilityContext, TPro
         const properties = this.generatePropertiesFromContext(context);
 
         if (properties.type === DamageType.Ability) {
-            return ['dealing {0} damage to {1}', [String(Helpers.derive(properties.amount, properties.target)), this.getTargetMessage(properties.target, context)]];
+            let amountStr: string;
+            if (typeof properties.amount === 'function' || this.isContextualAbilityDamageAmount(properties.amount)) {
+                const amountFn = properties.amount as AbilityDamageAmountCardFn | IContextualAbilityDamageAmount<TContext>;
+                const firstTarget = Helpers.asArray(properties.target)[0] as Card;
+                const resolved = this.invokeAbilityAmountFunction(amountFn, context, firstTarget);
+                amountStr = String(resolved);
+            } else {
+                amountStr = String(properties.amount);
+            }
+            return ['dealing {0} damage to {1}', [amountStr, this.getTargetMessage(properties.target, context)]];
         }
 
         return super.getCostMessage(context);

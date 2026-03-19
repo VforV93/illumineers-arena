@@ -12,28 +12,33 @@ import { PromptType } from '../core/gameSteps/PromptInterfaces.js';
 
 
 export type IPlayCharacterActionProperties = IPlayCardActionProperties & {
-    entersExerted?: boolean;
+    entersExerted?: boolean | ((context: PlayCardContext) => boolean);
     entersDamageAmount?: number;
 };
 
 
 export class PlayCharacterAction extends PlayCardAction {
-    private entersExerted: boolean;
-    private entersDamageAmount: number;
+    private readonly entersExerted: boolean | ((context: PlayCardContext) => boolean);
+    private readonly entersDamageAmount: number;
 
     public constructor(game: Game, card: Card, properties: IPlayCharacterActionProperties) {
         super(game, card, properties);
 
-        // default to false
-        this.entersExerted = !!properties.entersExerted;
+        this.entersExerted = properties.entersExerted ?? false;
         this.entersDamageAmount = properties.entersDamageAmount || 0;
+    }
+
+    private getResolvedEntersExerted(context: PlayCardContext): boolean {
+        return typeof this.entersExerted === 'function' ? this.entersExerted(context) : !!this.entersExerted;
     }
 
     public override executeHandler(context: PlayCardContext): void {
         Contract.assertTrue(context.source.isCharacter());
 
+        const resolvedExerted = this.getResolvedEntersExerted(context);
+
         // If the card has Bodyguard keyword and entersExerted hasn't been set yet, prompt the player
-        if (context.source.hasSomeKeyword(KeywordName.Bodyguard) && this.entersExerted === false) {
+        if (context.source.hasSomeKeyword(KeywordName.Bodyguard) && resolvedExerted === false) {
             context.game.queueSimpleStep(() => {
                 context.game.promptWithHandlerMenu(context.player, {
                     activePromptTitle: `Do you want to play ${context.source.titleAndSubtitle} as Bodyguard?`,
@@ -44,27 +49,26 @@ export class PlayCharacterAction extends PlayCardAction {
                     choices: ['Play Exerted', 'Play Ready'],
                     handlers: [
                         () => {
-                            this.entersExerted = true;
-                            context.game.queueSimpleStep(() => this.executePlayCharacter(context), 'execute play character exerted(Bodyguard)');
+                            context.game.queueSimpleStep(() => this.executePlayCharacter(context, true), 'execute play character exerted(Bodyguard)');
                         },
                         () => {
-                            this.entersExerted = false;
-                            context.game.queueSimpleStep(() => this.executePlayCharacter(context), 'execute play character ready(Bodyguard)');
+                            context.game.queueSimpleStep(() => this.executePlayCharacter(context, false), 'execute play character ready(Bodyguard)');
                         }
                     ]
                 });
             }, 'prompt for bodyguard choice');
         } else {
-            this.executePlayCharacter(context);
+            this.executePlayCharacter(context, resolvedExerted);
         }
     }
 
-    private executePlayCharacter(context: PlayCardContext): void {
+    private executePlayCharacter(context: PlayCardContext, overrideEntersExerted?: boolean): void {
+        const entersExerted = overrideEntersExerted !== undefined ? overrideEntersExerted : this.getResolvedEntersExerted(context);
         const events = [
             new PutIntoPlaySystem({
                 target: context.source,
                 controller: context.player,
-                entersExerted: this.entersExerted,
+                entersExerted,
                 entersDamageAmount: this.entersDamageAmount
             }).generateEvent(context),
             this.generateOnPlayEvent(context)

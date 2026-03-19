@@ -1,8 +1,7 @@
 import AbilityHelper from '../../../AbilityHelper';
+import { contextualAbilityDamageAmount } from '../../../gameSystems/DamageSystem';
 import { ActionCard } from '../../../core/card/ActionCard';
-import type { Card } from '../../../core/card/Card';
 import { CardType, WildcardRelativePlayer, ZoneName } from '../../../core/Constants';
-import type { AbilityContext } from '../../../core/ability/AbilityContext';
 
 import type { IActionCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
 
@@ -25,9 +24,9 @@ export default class Ambush extends ActionCard {
                 zoneFilter: ZoneName.Character,
                 controller: WildcardRelativePlayer.Any,
                 immediateEffect: AbilityHelper.immediateEffects.damage(() => ({
-                    amount: (ctx: AbilityContext, _card: Card) => {
+                    amount: contextualAbilityDamageAmount((ctx) => {
                         return ctx.targets.cost?.getStrength?.() ?? 0;
-                    },
+                    }),
                 })),
             },
         });

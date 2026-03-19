@@ -1,4 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
+import type { IPlayCardActionProperties } from '../../../core/ability/PlayCardAction';
+import { PlayCharacterAction } from '../../../actions/PlayCharacterAction';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, Subtype, ZoneName } from '../../../core/Constants';
 
@@ -12,14 +14,14 @@ export default class FlashRecordsSpecialist extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
-        registrar.addWhenPlayedAbility({
-            title: '[HOLD... YOUR HORSES] This character enters play exerted.',
-            immediateEffect: AbilityHelper.immediateEffects.exert((context) => ({
-                target: context.source,
-            })),
+    public override buildPlayCardAction(properties: IPlayCardActionProperties) {
+        return new PlayCharacterAction(this.game, this, {
+            ...properties,
+            entersExerted: true,
         });
+    }
 
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenQuestTriggeredAbility({
             title: '[DEEP RESEARCH] Whenever this character quests, you may give chosen Detective character +2 <STRENGTH> this turn.',
             targetResolver: {

@@ -1355,6 +1355,8 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                     willpower: this.getOriginalStatValue(StatType.Willpower),  // this.getWillpower(),
                     additionalStrength: this.getAdditionalStatValue(StatType.Strength, true, ['challenger']),
                     additionalWillpower: this.getAdditionalStatValue(StatType.Willpower),
+                    singerValue: this.getOriginalStatValue(StatType.SingerValue),
+                    additionalSingerValue: this.getAdditionalStatValue(StatType.SingerValue),
                     questValue: this.getQuestValue(),
                     freshInk: this.state.freshInk,
                     keywords: this.keywords.map((keyword) => ({

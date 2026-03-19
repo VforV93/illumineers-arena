@@ -26,12 +26,15 @@ export interface ICombatDamageProperties extends IDamagePropertiesBase {
     source?: Card;
 }
 
+/** Resolved numeric damage from an ability amount function (some call sites return `{ amount: n }`). */
+export type AbilityDamageAmountFnResult = number | { amount: number };
+
 /** Used for when an ability is directly dealing damage to a target (most common case for card implementations) */
 export interface IAbilityDamageProperties extends IDamagePropertiesBase {
     type: DamageType.Ability;
 
     /** When a function: (card) for target-dependent amount, or (context, card) when amount depends on context (e.g. cost-paid character). */
-    amount: number | ((card: ICharacterCard) => number) | ((context: AbilityContext, card: Card) => number);
+    amount: number | ((card: ICharacterCard) => AbilityDamageAmountFnResult) | ((context: AbilityContext, card: Card) => AbilityDamageAmountFnResult);
 
     /** The source of the damage, if different from the card that triggered the ability */
     source?: Card;
@@ -115,6 +118,22 @@ export class DamageSystem<TContext extends AbilityContext = AbilityContext, TPro
         return event.sourceEventForExcessDamage.availableExcessDamage;
     }
 
+    private normalizeAbilityAmountRaw(raw: AbilityDamageAmountFnResult): number {
+        return typeof raw === 'object' && raw !== null && 'amount' in raw ? raw.amount : Number(raw);
+    }
+
+    private invokeAbilityAmountFunction(
+        amountFn: ((card: Card) => AbilityDamageAmountFnResult) | ((context: TContext, card: Card) => AbilityDamageAmountFnResult),
+        context: TContext,
+        card: Card
+    ): number {
+        const raw =
+            amountFn.length >= 2
+                ? (amountFn as (context: TContext, card: Card) => AbilityDamageAmountFnResult)(context, card)
+                : (amountFn as (card: Card) => AbilityDamageAmountFnResult)(card);
+        return this.normalizeAbilityAmountRaw(raw);
+    }
+
     public override canAffectInternal(card: Card, context: TContext, additionalProperties: Partial<TProperties> = {}, mustChangeGameState = GameStateChangeRequired.None): boolean {
         const properties = this.generatePropertiesFromContext(context);
         // if (
@@ -140,8 +159,10 @@ export class DamageSystem<TContext extends AbilityContext = AbilityContext, TPro
             if ('amount' in properties) {
                 if (typeof properties.amount === 'function') {
                     Contract.assertTrue(card.isCharacter());
-                    const amountFn = properties.amount as ((card: Card) => number) | ((context: TContext, card: Card) => number);
-                    const amountValue = amountFn.length >= 2 ? (amountFn as (context: TContext, card: Card) => number)(context, card) : (amountFn as (card: Card) => number)(card);
+                    const amountFn = properties.amount as
+                        | ((card: Card) => AbilityDamageAmountFnResult)
+                        | ((context: TContext, card: Card) => AbilityDamageAmountFnResult);
+                    const amountValue = this.invokeAbilityAmountFunction(amountFn, context, card);
                     if (amountValue === 0) {
                         return false;
                     }
@@ -283,19 +304,10 @@ export class DamageSystem<TContext extends AbilityContext = AbilityContext, TPro
 
         Contract.assertNotNullLike(properties.amount);
         if (typeof properties.amount === 'function') {
-            // `amount` can be either:
-            // - (card) => number
-            // - (context, card) => number
-            // Use arity inspection to avoid passing `context` as the `card` parameter.
-            type AmountFn =
-                | ((context: TContext, card: Card) => number | { amount: number })
-                | ((card: Card) => number | { amount: number });
-            const amountFn = properties.amount as AmountFn;
-            const raw =
-                amountFn.length >= 2
-                    ? (amountFn as (context: TContext, card: Card) => number | { amount: number })(context, card)
-                    : (amountFn as (card: Card) => number | { amount: number })(card);
-            event.amount = typeof raw === 'object' && raw !== null && 'amount' in raw ? (raw as { amount: number }).amount : Number(raw);
+            const amountFn = properties.amount as
+                | ((card: Card) => AbilityDamageAmountFnResult)
+                | ((context: TContext, card: Card) => AbilityDamageAmountFnResult);
+            event.amount = this.invokeAbilityAmountFunction(amountFn, context, card);
         } else {
             event.amount = properties.amount;
         }
@@ -321,11 +333,17 @@ export class DamageSystem<TContext extends AbilityContext = AbilityContext, TPro
         if (properties.type === DamageType.Ability) {
             let amountStr: string;
             if (typeof properties.amount === 'function') {
-                const amountFn = properties.amount as ((card: Card) => number) | ((context: TContext, card: Card) => number);
+                const amountFn = properties.amount as
+                    | ((card: Card) => AbilityDamageAmountFnResult)
+                    | ((context: TContext, card: Card) => AbilityDamageAmountFnResult);
                 const firstTarget = Helpers.asArray(properties.target)[0];
-                amountStr = String(amountFn.length >= 2
-                    ? (amountFn as (context: TContext, card: Card) => number)(context, firstTarget)
-                    : Helpers.derive(amountFn as (card: Card) => number, properties.target));
+                const resolved =
+                    amountFn.length >= 2
+                        ? this.invokeAbilityAmountFunction(amountFn, context, firstTarget)
+                        : this.normalizeAbilityAmountRaw(
+                            (amountFn as (target: ICardTargetSystemProperties['target']) => AbilityDamageAmountFnResult)(properties.target)
+                        );
+                amountStr = String(resolved);
             } else {
                 amountStr = String(properties.amount);
             }

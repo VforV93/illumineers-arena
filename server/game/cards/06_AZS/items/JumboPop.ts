@@ -17,7 +17,7 @@ export default class JumboPop extends ItemCard {
             title: '[HERE YOU GO] Banish this item — Remove up to 2 damage from each of your characters. Draw a card.',
             cost: AbilityHelper.costs.defeatSelf(),
             immediateEffect: AbilityHelper.immediateEffects.chooseModalEffects({
-                amountOfChoices: 1,
+                amountOfChoices: 2,
                 choices: () => ({
                     ['Remove up to 2 damage from each of your characters']: AbilityHelper.immediateEffects.distributeHealingAmong((context) => {
                         const myCharacters = context.player.getPlayCharacters({ condition: (card) => card.isCharacter() });

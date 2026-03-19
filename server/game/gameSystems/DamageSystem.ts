@@ -283,7 +283,18 @@ export class DamageSystem<TContext extends AbilityContext = AbilityContext, TPro
 
         Contract.assertNotNullLike(properties.amount);
         if (typeof properties.amount === 'function') {
-            const raw = (properties.amount as (context: TContext, card: Card) => number | { amount: number })(context, card);
+            // `amount` can be either:
+            // - (card) => number
+            // - (context, card) => number
+            // Use arity inspection to avoid passing `context` as the `card` parameter.
+            type AmountFn =
+                | ((context: TContext, card: Card) => number | { amount: number })
+                | ((card: Card) => number | { amount: number });
+            const amountFn = properties.amount as AmountFn;
+            const raw =
+                amountFn.length >= 2
+                    ? (amountFn as (context: TContext, card: Card) => number | { amount: number })(context, card)
+                    : (amountFn as (card: Card) => number | { amount: number })(card);
             event.amount = typeof raw === 'object' && raw !== null && 'amount' in raw ? (raw as { amount: number }).amount : Number(raw);
         } else {
             event.amount = properties.amount;

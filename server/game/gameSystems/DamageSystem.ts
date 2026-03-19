@@ -29,7 +29,9 @@ export interface ICombatDamageProperties extends IDamagePropertiesBase {
 /** Used for when an ability is directly dealing damage to a target (most common case for card implementations) */
 export interface IAbilityDamageProperties extends IDamagePropertiesBase {
     type: DamageType.Ability;
-    amount: number | ((card: ICharacterCard) => number);
+
+    /** When a function: (card) for target-dependent amount, or (context, card) when amount depends on context (e.g. cost-paid character). */
+    amount: number | ((card: ICharacterCard) => number) | ((context: AbilityContext, card: Card) => number);
 
     /** The source of the damage, if different from the card that triggered the ability */
     source?: Card;
@@ -138,13 +140,14 @@ export class DamageSystem<TContext extends AbilityContext = AbilityContext, TPro
             if ('amount' in properties) {
                 if (typeof properties.amount === 'function') {
                     Contract.assertTrue(card.isCharacter());
-
-                    if (properties.amount(card) === 0) {
+                    const amountFn = properties.amount as ((card: Card) => number) | ((context: TContext, card: Card) => number);
+                    const amountValue = amountFn.length >= 2 ? (amountFn as (context: TContext, card: Card) => number)(context, card) : (amountFn as (card: Card) => number)(card);
+                    if (amountValue === 0) {
                         return false;
                     }
                 }
 
-                if (properties.amount === 0) {
+                if (typeof properties.amount === 'number' && properties.amount === 0) {
                     return false;
                 }
             }
@@ -279,7 +282,12 @@ export class DamageSystem<TContext extends AbilityContext = AbilityContext, TPro
         event.damageSource = abilityDamageSource;
 
         Contract.assertNotNullLike(properties.amount);
-        event.amount = typeof properties.amount === 'function' ? (properties.amount as (Event) => number)(card) : properties.amount;
+        if (typeof properties.amount === 'function') {
+            const raw = (properties.amount as (context: TContext, card: Card) => number | { amount: number })(context, card);
+            event.amount = typeof raw === 'object' && raw !== null && 'amount' in raw ? (raw as { amount: number }).amount : Number(raw);
+        } else {
+            event.amount = properties.amount;
+        }
         event.resistAmount = this.getResistAmount(card);
     }
 
@@ -300,7 +308,17 @@ export class DamageSystem<TContext extends AbilityContext = AbilityContext, TPro
         const properties = this.generatePropertiesFromContext(context);
 
         if (properties.type === DamageType.Ability) {
-            return ['dealing {0} damage to {1}', [String(Helpers.derive(properties.amount, properties.target)), this.getTargetMessage(properties.target, context)]];
+            let amountStr: string;
+            if (typeof properties.amount === 'function') {
+                const amountFn = properties.amount as ((card: Card) => number) | ((context: TContext, card: Card) => number);
+                const firstTarget = Helpers.asArray(properties.target)[0];
+                amountStr = String(amountFn.length >= 2
+                    ? (amountFn as (context: TContext, card: Card) => number)(context, firstTarget)
+                    : Helpers.derive(amountFn as (card: Card) => number, properties.target));
+            } else {
+                amountStr = String(properties.amount);
+            }
+            return ['dealing {0} damage to {1}', [amountStr, this.getTargetMessage(properties.target, context)]];
         }
 
         return super.getCostMessage(context);

@@ -23,6 +23,7 @@ export default class TrainingDummy extends ItemCard {
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,
                 immediateEffect: AbilityHelper.immediateEffects.cardLastingEffectUntilStartOfNextTurn((context) => ({
+                    target: context.target,
                     targetPlayer: context.source.owner,
                     effect: AbilityHelper.ongoingEffects.gainKeyword(KeywordName.Bodyguard),
                 })),

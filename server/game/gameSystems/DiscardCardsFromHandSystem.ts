@@ -119,6 +119,11 @@ export class DiscardCardsFromHandSystem<TContext extends AbilityContext = Abilit
                 cardCondition: (card) => properties.cardCondition(card, context)
             });
 
+            const abilityStep = context.ability as any;
+            if (abilityStep?.getSubAbilityStepContext && (abilityStep.properties?.ifYouDo || abilityStep.properties?.ifYouDoNot)) {
+                (context as any).deferIfYouDoSubStep = true;
+            }
+
             context.game.promptForSelect(choosingPlayer, {
                 activePromptTitle: `Choose ${amount === 1 ? 'a card' : amount + ' cards'} to discard for ${context.source.titleAndSubtitle}'s effect`,
                 source: context.source,
@@ -132,7 +137,12 @@ export class DiscardCardsFromHandSystem<TContext extends AbilityContext = Abilit
                     this.sendDiscardMessage(discardedCards, choosingPlayer, context);
                     // When cards are chosen asynchronously, the caller will not reopen the event window for these generated events.
                     context.game.queueSimpleStep(() => {
-                        context.game.openEventWindow(events);
+                        const window = context.game.openEventWindow(events);
+                        if (abilityStep?.getSubAbilityStepContext && (abilityStep.properties?.ifYouDo || abilityStep.properties?.ifYouDoNot)) {
+                            window.setSubAbilityStep((resolvedEvents) =>
+                                abilityStep.getSubAbilityStepContext(context, resolvedEvents ?? [])
+                            );
+                        }
                     }, 'open discard event window after selecting cards');
                     return true;
                 }

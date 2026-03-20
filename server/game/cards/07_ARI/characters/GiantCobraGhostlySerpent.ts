@@ -16,10 +16,6 @@ export default class GiantCobraGhostlySerpent extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[MYSTERIOUS ADVANTAGE] When you play this character, you may choose and discard a card to gain 2 lore.',
-            // optional: true,
-            // immediateEffect: AbilityHelper.immediateEffects.discardCardsFromOwnHand(
-            //     (context) => ({ target: context.player, amount: 1, optional: true })
-            // ),
             targetResolver: {
                 canChooseNoCards: true,
                 mode: TargetMode.Exactly,

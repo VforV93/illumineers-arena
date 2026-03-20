@@ -22,7 +22,8 @@ export default class NaniStageManager extends CharacterCard {
                 selectCount: 1,
                 searchCount: 4,
                 cardCondition: (card) => card.isCharacter() && card.hasCost() && card.cost <= 2,
-                selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard()
+                selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard(),
+                orderRemainingCards: true,
             })
         });
     }

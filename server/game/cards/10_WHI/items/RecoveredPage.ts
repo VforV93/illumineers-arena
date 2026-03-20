@@ -23,7 +23,8 @@ export default class RecoveredPage extends ItemCard {
                 searchCount: 4,
                 cardCondition: (card) => card.isCharacter(),
                 selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard(),
-                remainingCardsImmediateEffect: AbilityHelper.immediateEffects.moveToBottomOfDeck({})
+                remainingCardsImmediateEffect: AbilityHelper.immediateEffects.moveToBottomOfDeck({}),
+                orderRemainingCards: true,
             })
         });
 

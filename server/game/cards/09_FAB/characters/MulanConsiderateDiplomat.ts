@@ -23,7 +23,8 @@ export default class MulanConsiderateDiplomat extends CharacterCard {
                 selectCount: 1,
                 searchCount: 4,
                 cardCondition: (card) => card.isCharacter() && card.hasSomeSubtype(Subtype.Princess),
-                selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard()
+                selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard(),
+                orderRemainingCards: true,
             })
         });
     }

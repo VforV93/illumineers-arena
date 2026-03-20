@@ -22,7 +22,8 @@ export default class DigALittleDeeper extends SongCard {
                     revealSelected: false,
                     selectCount: 2,
                     searchCount: 7,
-                    selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard()
+                    selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard(),
+                    orderRemainingCards: true,
                 }
             )
         });

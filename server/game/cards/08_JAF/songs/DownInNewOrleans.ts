@@ -31,7 +31,8 @@ export default class DownInNewOrleans extends SongCard {
                     adjustCost: {
                         costAdjustType: CostAdjustType.Free
                     }
-                })
+                }),
+                orderRemainingCards: true,
             })
         });
     }

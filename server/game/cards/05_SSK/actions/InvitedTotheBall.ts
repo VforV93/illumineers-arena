@@ -24,7 +24,8 @@ export default class InvitedTotheBall extends ActionCard {
                 searchCount: 2,
                 cardCondition: (card) => card.isCharacter(),
                 selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard(),
-                remainingCardsImmediateEffect: AbilityHelper.immediateEffects.moveToBottomOfDeck({})
+                remainingCardsImmediateEffect: AbilityHelper.immediateEffects.moveToBottomOfDeck({}),
+                orderRemainingCards: true,
             })
         });
     }

@@ -28,7 +28,8 @@ export default class WaterHasMemory extends ActionCard {
                         selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveToTopOfDeck({}),
                         remainingCardsImmediateEffect: AbilityHelper.immediateEffects.moveToBottomOfDeck({}),
                         message: '{0} puts a card on top of their deck',
-                        messageArgs: (context) => [context.player]
+                        messageArgs: (context) => [context.player],
+                        orderRemainingCards: true,
                     }),
                     ['Opponent\'s deck']: AbilityHelper.immediateEffects.deckSearch((context) => ({
                         player: context.player.opponent,
@@ -40,7 +41,8 @@ export default class WaterHasMemory extends ActionCard {
                         selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveToTopOfDeck({}),
                         remainingCardsImmediateEffect: AbilityHelper.immediateEffects.moveToBottomOfDeck({}),
                         message: '{0} puts a card on top of {1}\'s deck',
-                        messageArgs: (ctx) => [ctx.player, ctx.player.opponent]
+                        messageArgs: (ctx) => [ctx.player, ctx.player.opponent],
+                        orderRemainingCards: true,
                     }))
                 })
             })

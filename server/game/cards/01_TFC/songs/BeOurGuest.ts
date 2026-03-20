@@ -22,7 +22,8 @@ export default class BeOurGuest extends SongCard {
                 selectCount: 1,
                 searchCount: 4,
                 cardCondition: (card) => card.isCharacter(),
-                selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard()
+                selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard(),
+                orderRemainingCards: true,
             })
         });
     }

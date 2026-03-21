@@ -65,16 +65,18 @@ export class DisplayCardsForOrderingPrompt extends UiPrompt {
         const cardsByUuid = new Map<string, Card>(this.displayCards.map((card) => [card.uuid, card]));
 
         const orderedCards: Card[] = [];
+        const placedUuids = new Set<string>();
         for (const cardUuid of orderedUuids) {
             const card = cardsByUuid.get(cardUuid);
-            if (card != null) {
+            if (card != null && !placedUuids.has(card.uuid)) {
+                placedUuids.add(card.uuid);
                 orderedCards.push(card);
             }
         }
 
         // Fall back to original order for any cards not included in the ordering message
         for (const card of this.displayCards) {
-            if (!orderedCards.includes(card)) {
+            if (!placedUuids.has(card.uuid)) {
                 orderedCards.push(card);
             }
         }

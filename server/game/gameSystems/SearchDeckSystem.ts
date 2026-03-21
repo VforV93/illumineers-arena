@@ -246,7 +246,7 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
                         } else if (properties.remainingCardsImmediateEffect !== null) {
                             this.remainingCardsImmediateEffectHandler(properties, context, event, orderedCards);
                         } else {
-                            this.orderedRemainingCardsDefaultHandler(context, event, orderedCards);
+                            this.remainingCardsDefaultHandler(context, event, orderedCards, false);
                         }
                     }
                 };
@@ -259,7 +259,7 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
             } else if (properties.remainingCardsImmediateEffect !== null) {
                 this.remainingCardsImmediateEffectHandler(properties, context, event, cardsToMove);
             } else {
-                this.remainingCardsDefaultHandler(context, event, cardsToMove);
+                this.remainingCardsDefaultHandler(context, event, cardsToMove, true);
             }
         }
 
@@ -277,23 +277,11 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
         }
     }
 
-    private orderedRemainingCardsDefaultHandler(context: TContext, event: any, cardsToMove: Card[]) {
+    private remainingCardsDefaultHandler(context: TContext, event: any, cardsToMove: Card[], shuffleBeforeMoveToBottom: boolean) {
         if (cardsToMove.length > 0) {
-            for (const card of cardsToMove) {
-                card.moveTo(DeckZoneDestination.DeckBottom);
+            if (shuffleBeforeMoveToBottom) {
+                shuffleArray(cardsToMove, context.game.randomGenerator);
             }
-            context.game.addMessage(
-                '{0} puts {1} card{2} on the bottom of their deck',
-                event.player,
-                cardsToMove.length,
-                cardsToMove.length > 1 ? 's' : ''
-            );
-        }
-    }
-
-    private remainingCardsDefaultHandler(context: TContext, event: any, cardsToMove: Card[]) {
-        if (cardsToMove.length > 0) {
-            shuffleArray(cardsToMove, context.game.randomGenerator);
             for (const card of cardsToMove) {
                 card.moveTo(DeckZoneDestination.DeckBottom);
             }

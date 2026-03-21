@@ -101,6 +101,29 @@ describe('DisplayCardsForOrderingPrompt', function () {
                 expect(bottomFour[2].internalName).toBe('pete_games referee');
                 expect(bottomFour[3].internalName).toBe('captain hook_forceful duelist');
             });
+
+            it('should deduplicate repeated UUIDs in the ordering submission (same length and order as valid input)', function () {
+                const { context } = contextRef;
+
+                context.player1.clickCard(context.visionOfTheFuture);
+                context.player1.clickPrompt('Play Vision of the Future');
+                context.player1.clickCardInDisplayCardPrompt(context.docBoldKnight);
+
+                const prompt = context.player1.currentPrompt();
+                const uuids = prompt.displayCards.map((dc) => dc.cardUuid);
+                const badArg = [uuids[0], uuids[0], ...uuids.slice(1)].join(',');
+
+                context.game.menuButton(context.player1.player.id, badArg, prompt.promptUuid, 'menuButton');
+                context.game.continue();
+
+                expect(context.docBoldKnight).toBeInZone('hand');
+                expect([
+                    context.captainHookForcefulDuelist,
+                    context.peteGamesReferee,
+                    context.genieWishFulfilled,
+                    context.elsaTheFifthSpirit,
+                ]).toAllBeInBottomOfDeck(context.player1, 4);
+            });
         });
 
         describe('when only 1 remaining card after selection (no ordering prompt)', function () {

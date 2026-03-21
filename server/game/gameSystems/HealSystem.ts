@@ -7,6 +7,9 @@ import type { ICharacterCard } from '../core/card/propertyMixins/CharacterProper
 
 export interface IHealProperties extends ICardTargetSystemProperties {
     amount: number | ((card: ICharacterCard) => number);
+
+    /** True when damage is being removed (not moved). */
+    isRemoving?: boolean;
 }
 
 export class HealSystem<TContext extends AbilityContext = AbilityContext> extends CardTargetSystem<TContext, IHealProperties> {
@@ -39,9 +42,10 @@ export class HealSystem<TContext extends AbilityContext = AbilityContext> extend
     }
 
     protected override addPropertiesToEvent(event, card: Card, context: TContext, additionalProperties: Partial<IHealProperties>): void {
-        const { amount } = this.generatePropertiesFromContext(context, additionalProperties);
+        const { amount, isRemoving } = this.generatePropertiesFromContext(context, additionalProperties);
         super.addPropertiesToEvent(event, card, context, additionalProperties);
         event.healAmount = typeof amount === 'function' ? (amount as (Event) => number)(card) : amount;
         event.damageHealed = 0; // initialize damageHealed in case the event is cancelled
+        event.isRemoving = isRemoving || false;
     }
 }

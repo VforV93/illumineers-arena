@@ -20,8 +20,8 @@ export class DistributeHealingSystem<TContext extends AbilityContext = AbilityCo
 
     public override promptType: DistributePromptType = StatefulPromptType.DistributeHealing;
 
-    protected override generateEffectSystem(target: Card = null, amount = 1): HealSystem {
-        return new HealSystem({ target, amount });
+    protected override generateEffectSystem(target: Card = null, amount = 1, properties?): HealSystem {
+        return new HealSystem({ target, amount, isRemoving: properties?.isRemoving || false });
     }
 
     // most "distribute healing" abilities do not require all healing to be dealt

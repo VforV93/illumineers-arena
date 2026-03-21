@@ -89,6 +89,8 @@ import type { ISearchEntireDeckProperties } from './SearchEntireDeckSystem';
 import { SearchEntireDeckSystem } from './SearchEntireDeckSystem';
 import type { IDiscardFromDeckProperties } from './DiscardFromDeckSystem';
 import { DiscardFromDeckSystem } from './DiscardFromDeckSystem';
+import type { IDisplayCardsOrderProperties } from '../core/gameSteps/PromptInterfaces';
+import { DisplayCardsForOrderingSystem } from './DisplayCardsForOrderingSystem';
 
 
 type PropsFactory<Props, TContext extends AbilityContext = AbilityContext> = Props | ((context: TContext) => Props);
@@ -142,6 +144,10 @@ export function moveToTopOfDeck<TContext extends AbilityContext = AbilityContext
             { destination: DeckZoneDestination.DeckTop }
         )
     );
+}
+
+export function displayCardsForOrdering<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDisplayCardsOrderProperties, TContext>) {
+    return new DisplayCardsForOrderingSystem<TContext>(propertyFactory);
 }
 
 /**

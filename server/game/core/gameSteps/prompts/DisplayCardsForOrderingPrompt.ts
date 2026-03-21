@@ -5,6 +5,7 @@ import type { Player } from '../../Player';
 import type { IPlayerPromptStateProperties } from '../../PlayerPromptState';
 import type { IDisplayCardsOrderProperties } from '../PromptInterfaces';
 import { DisplayCardSelectionState, PromptType } from '../PromptInterfaces';
+import * as Contract from '../../utils/Contract';
 import { UiPrompt } from './UiPrompt';
 
 export class DisplayCardsForOrderingPrompt extends UiPrompt {
@@ -20,6 +21,7 @@ export class DisplayCardsForOrderingPrompt extends UiPrompt {
 
         this.choosingPlayer = choosingPlayer;
         this.displayCards = properties.displayCards;
+        Contract.assertNotNullLike(properties.orderedCardsHandler);
         this.orderedCardsHandler = properties.orderedCardsHandler;
 
         if (typeof properties.source === 'string') {

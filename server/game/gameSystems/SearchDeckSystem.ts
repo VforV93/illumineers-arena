@@ -46,6 +46,12 @@ export interface ISearchDeckProperties<TContext extends AbilityContext = Ability
     /** This determines what to do with the remaining cards (if a custom remainingCardsHandler is not provided). */
     remainingCardsImmediateEffect?: GameSystem<TContext>;
 
+    /**
+     * When true, pass remaining (ordered) cards to `remainingCardsImmediateEffect` in reverse array order.
+     * Use with `moveToTopOfDeck` when the first card in the player's order should stay the top of the deck.
+     */
+    reverseRemainingCardsImmediateEffectTargets?: boolean;
+
     /** Used to override default logic for handling the remaining cards. Otherwise it will fall back to a specified remainingCardsImmediateEffect.  If neither is set, cards are placed on the bottom of the deck. */
     remainingCardsHandler?: (context: TContext, event: any, cards: Card[]) => void;
 
@@ -130,6 +136,25 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
 
     private getNumCards(numCards: Derivable<number>, context: TContext): number {
         return typeof numCards === 'function' ? numCards(context) : numCards;
+    }
+
+    /** Max number of cards the selection prompt allows (used e.g. to skip "takes nothing" when `selectCount` is 0). */
+    private getResolvedSelectAmount(properties: ISearchDeckProperties, context: AbilityContext): number {
+        switch (properties.targetMode) {
+            case TargetMode.UpTo:
+            case TargetMode.UpToVariable: {
+                const selectCount = properties.selectCount;
+                return typeof selectCount === 'function'
+                    ? (selectCount as (c: AbilityContext) => number)(context)
+                    : selectCount;
+            }
+            case TargetMode.Single:
+                return 1;
+            case TargetMode.Unlimited:
+                return -1;
+            default:
+                Contract.fail(`Invalid targetMode: ${properties.targetMode}`);
+        }
     }
 
     private computeSearchCount(searchCount: Derivable<number>, context: TContext): number {
@@ -297,8 +322,9 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
     private remainingCardsImmediateEffectHandler(properties: ISearchDeckProperties, context: TContext, event: any, remainingCards: Card[]): void {
         const gameSystem = properties.remainingCardsImmediateEffect;
         if (gameSystem && remainingCards.length > 0) {
+            const targets = properties.reverseRemainingCardsImmediateEffectTargets ? [...remainingCards].reverse() : remainingCards;
             const events = [];
-            gameSystem.setDefaultTargetFn(() => remainingCards);
+            gameSystem.setDefaultTargetFn(() => targets);
             gameSystem.queueGenerateEventGameSteps(events, context);
 
             context.game.queueSimpleStep(() => {
@@ -334,6 +360,9 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
         }
 
         if (selectedCards.size === 0) {
+            if (this.getResolvedSelectAmount(properties, context) === 0) {
+                return;
+            }
             return this.chooseNothingHandler(properties, context, event);
         }
 

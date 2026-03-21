@@ -215,7 +215,7 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
         );
 
         if (promptProperties === null) {
-            // Subclass (e.g. SearchEntireDeckSystem) returns null when there are no selectable cards; complete without prompting
+            // Returns null when there are no selectable cards; complete without prompting
             this.onSearchComplete(properties, context, event, [], cards);
             return;
         }

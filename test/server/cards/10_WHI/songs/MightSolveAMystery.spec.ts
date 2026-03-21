@@ -33,6 +33,7 @@ describe('Might Solve A Mystery', function() {
                 context.player1.clickCardInDisplayCardPrompt(context.elsaSnowQueen);
                 context.player1.clickCardInDisplayCardPrompt(context.inkrunner);
                 context.player1.clickPrompt('Done');
+                context.player1.chooseCardOrder();
 
                 // Both should be in hand
                 expect(context.elsaSnowQueen).toBeInZone('hand');
@@ -55,6 +56,7 @@ describe('Might Solve A Mystery', function() {
                 // Select only 1 card (a character)
                 context.player1.clickCardInDisplayCardPrompt(context.elsaSnowQueen);
                 context.player1.clickPrompt('Done');
+                context.player1.chooseCardOrder();
 
                 expect(context.elsaSnowQueen).toBeInZone('hand');
                 expect(context.player1.hand.length).toBe(initialHandSize - 1 + 1);

@@ -22,7 +22,8 @@ export default class VisionOfTheFuture extends ActionCard {
                     revealSelected: false,
                     selectCount: 1,
                     searchCount: 5,
-                    selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard()
+                    selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard(),
+                    orderRemainingCards: true,
                 }
             )
         });

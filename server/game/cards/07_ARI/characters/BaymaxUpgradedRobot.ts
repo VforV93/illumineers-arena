@@ -24,7 +24,8 @@ export default class BaymaxUpgradedRobot extends CharacterCard {
                 searchCount: 4,
                 cardCondition: (card) => card.isCharacter() && card.hasSomeSubtype(Subtype.Floodborn),
                 selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard(),
-                remainingCardsImmediateEffect: AbilityHelper.immediateEffects.moveToBottomOfDeck({})
+                remainingCardsImmediateEffect: AbilityHelper.immediateEffects.moveToBottomOfDeck({}),
+                orderRemainingCards: true,
             })
         });
     }

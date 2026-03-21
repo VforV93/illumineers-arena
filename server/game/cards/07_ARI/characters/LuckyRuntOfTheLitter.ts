@@ -24,7 +24,8 @@ export default class LuckyRuntOfTheLitter extends CharacterCard {
                 searchCount: 2,
                 cardCondition: (card) => card.isCharacter() && card.hasSomeSubtype(Subtype.Puppy),
                 selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard(),
-                remainingCardsImmediateEffect: AbilityHelper.immediateEffects.moveToBottomOfDeck({})
+                remainingCardsImmediateEffect: AbilityHelper.immediateEffects.moveToBottomOfDeck({}),
+                orderRemainingCards: true,
             })
         });
     }

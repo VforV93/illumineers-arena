@@ -24,7 +24,8 @@ export default class TheQueenCrownOfTheCouncil extends CharacterCard {
                 selectCount: 3,
                 searchCount: 3,
                 cardCondition: (card) => card.isCharacter() && card.title.toLowerCase() === 'the queen',
-                selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard()
+                selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard(),
+                orderRemainingCards: true,
             })
         });
     }

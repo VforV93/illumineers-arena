@@ -42,7 +42,8 @@ export default class TheFamilyMadrigal extends SongCard {
                     return false;
                 },
                 selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard(),
-                remainingCardsImmediateEffect: AbilityHelper.immediateEffects.moveToTopOfDeck({})
+                remainingCardsImmediateEffect: AbilityHelper.immediateEffects.moveToTopOfDeck({}),
+                orderRemainingCards: true,
             })
         });
     }

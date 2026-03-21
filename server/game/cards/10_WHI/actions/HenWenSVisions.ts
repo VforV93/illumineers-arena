@@ -24,7 +24,8 @@ export default class HenWenSVisions extends ActionCard {
                 selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveToTopOfDeck({}),
                 remainingCardsImmediateEffect: AbilityHelper.immediateEffects.moveToBottomOfDeck({}),
                 message: '{0} moves a card on top of their deck',
-                messageArgs: (context) => [context.player]
+                messageArgs: (context) => [context.player],
+                orderRemainingCards: true,
             })
         });
     }

@@ -31,6 +31,7 @@ describe('Dig a Little Deeper', function() {
                 context.player1.clickCardInDisplayCardPrompt(context.belleAccomplishedMystic);
                 expect(context.player1).toHaveEnabledPromptButton('Done');
                 context.player1.clickPrompt('Done');
+                context.player1.chooseCardOrder();
                 expect(context.player1.hand.length).toBe(3);
                 expect([
                     context.captainHookForcefulDuelist,

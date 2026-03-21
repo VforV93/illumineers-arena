@@ -29,7 +29,8 @@ export default class BasilsMagnifyingGlass extends ItemCard {
                 searchCount: 3,
                 cardCondition: (card) => card.isItem(),
                 selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard(),
-                remainingCardsImmediateEffect: AbilityHelper.immediateEffects.moveToBottomOfDeck()
+                remainingCardsImmediateEffect: AbilityHelper.immediateEffects.moveToBottomOfDeck(),
+                orderRemainingCards: true,
             })
         });
     }

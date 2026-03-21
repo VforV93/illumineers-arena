@@ -12,7 +12,7 @@ import type { Player } from '../core/Player.js';
 import { shuffleArray } from '../core/utils/Helpers.js';
 import * as Contract from '../core/utils/Contract.js';
 import * as ChatHelpers from '../core/chat/ChatHelpers.js';
-import type { IDisplayCardsSelectProperties } from '../core/gameSteps/PromptInterfaces.js';
+import type { IDisplayCardsOrderProperties, IDisplayCardsSelectProperties } from '../core/gameSteps/PromptInterfaces.js';
 import type { DeckZone } from '../core/zone/DeckZone.js';
 import { ShuffleDeckSystem } from './ShuffleDeckSystem';
 
@@ -53,6 +53,9 @@ export interface ISearchDeckProperties<TContext extends AbilityContext = Ability
     cardCondition?: (card: Card, context: TContext) => boolean;
     chooseNothingImmediateEffect?: GameSystem<TContext>;
     multiSelectCondition?: (card: Card, currentlySelectedCards: Card[], context: TContext) => boolean;
+
+    /** When true, the player is prompted to drag-and-drop remaining cards into their preferred order before they are placed on the bottom of the deck. Only active when cardsToMove.length > 1. */
+    orderRemainingCards?: boolean;
 }
 
 export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, TProperties extends ISearchDeckProperties<TContext> = ISearchDeckProperties<TContext>> extends PlayerTargetSystem<TContext, TProperties> {
@@ -70,7 +73,8 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
         cardCondition: () => true,
         multiSelectCondition: () => true,
         remainingCardsHandler: null,
-        remainingCardsImmediateEffect: null
+        remainingCardsImmediateEffect: null,
+        orderRemainingCards: false
     };
 
     // eslint-disable-next-line @typescript-eslint/no-empty-function
@@ -227,13 +231,36 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
 
         const cardsToMove = allCards.filter((card) => !selectedCardsSet.has(card));
 
-        // Handle remaining cards
-        if (properties.remainingCardsHandler !== null) {
-            properties.remainingCardsHandler(context, event, cardsToMove);
-        } else if (properties.remainingCardsImmediateEffect !== null) {
-            this.remainingCardsImmediateEffectHandler(properties, context, event, cardsToMove);
+        if (properties.orderRemainingCards && cardsToMove.length > 1) {
+            // Queue the ordering prompt; remaining-cards handling happens inside its callback
+            const choosingPlayer = properties.choosingPlayer || event.player;
+            context.game.queueSimpleStep(() => {
+                const orderProperties: IDisplayCardsOrderProperties = {
+                    activePromptTitle: 'Choose the order for the remaining cards',
+                    waitingPromptTitle: 'Waiting for opponent to order cards',
+                    source: context.source,
+                    displayCards: cardsToMove,
+                    orderedCardsHandler: (orderedCards: Card[]) => {
+                        if (properties.remainingCardsHandler !== null) {
+                            properties.remainingCardsHandler(context, event, orderedCards);
+                        } else if (properties.remainingCardsImmediateEffect !== null) {
+                            this.remainingCardsImmediateEffectHandler(properties, context, event, orderedCards);
+                        } else {
+                            this.remainingCardsDefaultHandler(context, event, orderedCards, false);
+                        }
+                    }
+                };
+                context.game.promptDisplayCardsForOrdering(choosingPlayer, orderProperties);
+            }, 'order remaining cards');
         } else {
-            this.remainingCardsDefaultHandler(context, event, cardsToMove);
+            // Handle remaining cards immediately (default path, no ordering prompt)
+            if (properties.remainingCardsHandler !== null) {
+                properties.remainingCardsHandler(context, event, cardsToMove);
+            } else if (properties.remainingCardsImmediateEffect !== null) {
+                this.remainingCardsImmediateEffectHandler(properties, context, event, cardsToMove);
+            } else {
+                this.remainingCardsDefaultHandler(context, event, cardsToMove, true);
+            }
         }
 
         this.searchCompleteHandler(properties, context, event, selectedCardsSet);
@@ -250,9 +277,11 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
         }
     }
 
-    private remainingCardsDefaultHandler(context: TContext, event: any, cardsToMove: Card[]) {
+    private remainingCardsDefaultHandler(context: TContext, event: any, cardsToMove: Card[], shuffleBeforeMoveToBottom: boolean) {
         if (cardsToMove.length > 0) {
-            shuffleArray(cardsToMove, context.game.randomGenerator);
+            if (shuffleBeforeMoveToBottom) {
+                shuffleArray(cardsToMove, context.game.randomGenerator);
+            }
             for (const card of cardsToMove) {
                 card.moveTo(DeckZoneDestination.DeckBottom);
             }

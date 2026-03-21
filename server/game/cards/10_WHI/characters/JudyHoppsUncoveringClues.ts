@@ -22,7 +22,8 @@ export default class JudyHoppsUncoveringClues extends CharacterCard {
                 selectCount: 1,
                 searchCount: 3,
                 cardCondition: (card) => card.isCharacter() && card.hasSomeSubtype(Subtype.Detective),
-                selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard()
+                selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard(),
+                orderRemainingCards: true,
             })
         });
 
@@ -35,7 +36,8 @@ export default class JudyHoppsUncoveringClues extends CharacterCard {
                 selectCount: 1,
                 searchCount: 3,
                 cardCondition: (card) => card.isCharacter() && card.hasSomeSubtype(Subtype.Detective),
-                selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard()
+                selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard(),
+                orderRemainingCards: true,
             })
         });
     }

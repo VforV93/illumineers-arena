@@ -23,6 +23,7 @@ export enum PromptType {  // TODO: clean this up
     DisplayCards = 'displayCards',
     DistributeAmongTargets = 'distributeAmongTargets',
     TriggerWindow = 'triggerWindow',
+    OrderCards = 'orderCards',
 }
 
 export interface IButton {
@@ -151,4 +152,8 @@ export interface IDisplayCardsSelectProperties extends IDisplayCardPromptPropert
     noSelectedCardsButtonText?: string;
     selectedCardsButtonText?: string;
     showSelectionOrder?: boolean;
+}
+
+export interface IDisplayCardsOrderProperties extends IDisplayCardPromptPropertiesBase {
+    orderedCardsHandler: (cards: Card[]) => void;
 }

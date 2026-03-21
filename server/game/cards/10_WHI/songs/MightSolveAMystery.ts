@@ -37,7 +37,8 @@ export default class MightSolveAMystery extends SongCard {
                     return true;
                 },
                 selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard(),
-                remainingCardsImmediateEffect: AbilityHelper.immediateEffects.moveToBottomOfDeck({})
+                remainingCardsImmediateEffect: AbilityHelper.immediateEffects.moveToBottomOfDeck({}),
+                orderRemainingCards: true,
             })
         });
     }

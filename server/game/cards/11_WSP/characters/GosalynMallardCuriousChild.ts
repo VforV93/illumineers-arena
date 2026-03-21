@@ -22,7 +22,8 @@ export default class GosalynMallardCuriousChild extends CharacterCard {
                 selectCount: 1,
                 searchCount: 4,
                 cardCondition: (card) => card.isItem(),
-                selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard()
+                selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard(),
+                orderRemainingCards: true,
             })
         });
     }

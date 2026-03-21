@@ -37,7 +37,8 @@ export default class PowerlineWorldsGreatestRockStar extends CharacterCard {
                     adjustCost: {
                         costAdjustType: CostAdjustType.Free
                     }
-                })
+                }),
+                orderRemainingCards: true,
             })
         });
     }

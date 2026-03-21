@@ -19,6 +19,7 @@ export default class PeteGhostOfChristmasFuture extends CharacterCard {
                 selectCount: 1,
                 searchCount: context.source.numberOfCardsUnder(),
                 selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard(),
+                orderRemainingCards: true,
             }))
         });
     }

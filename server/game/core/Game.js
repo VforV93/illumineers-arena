@@ -43,6 +43,7 @@ const { DisplayCardsBasicPrompt } = require('./gameSteps/prompts/DisplayCardsBas
 const MenuPrompt = require('./gameSteps/prompts/MenuPrompt.js');
 const { Lobby } = require('../../gamenode/Lobby.js');
 const { DisplayCardsWithButtonsPrompt } = require('./gameSteps/prompts/DisplayCardsWithButtonsPrompt.js');
+const { DisplayCardsForOrderingPrompt } = require('./gameSteps/prompts/DisplayCardsForOrderingPrompt.js');
 
 
 class Game extends EventEmitter {
@@ -1258,6 +1259,12 @@ class Game extends EventEmitter {
         Contract.assertNotNullLike(player);
 
         this.queueStep(new DisplayCardsForSelectionPrompt(this, player, properties));
+    }
+
+    promptDisplayCardsForOrdering(player, properties) {
+        Contract.assertNotNullLike(player);
+
+        this.queueStep(new DisplayCardsForOrderingPrompt(this, player, properties));
     }
 
     watch(socketId, user) {

@@ -5,17 +5,29 @@ import { GameEvent } from '../core/event/GameEvent';
 import * as Contract from '../core/utils/Contract.js';
 import type { CostAdjuster } from '../core/cost/CostAdjuster';
 import type { Card } from '../core/card/Card';
+import type {
+    IAbilityCostAdjustmentProperties,
+    ICostAdjustEvaluationIntermediateResult,
+    ICostAdjustTriggerResult
+} from '../core/cost/CostInterfaces';
+import { CostAdjustStage } from '../core/cost/CostInterfaces';
+import * as CostHelpers from '../core/cost/CostHelpers';
+import { AdjustedCostEvaluator } from '../core/cost/evaluation/AdjustedCostEvaluator';
+import { SimpleAdjustedCost } from '../core/cost/evaluation/SimpleAdjustedCost';
 
 /**
- * Represents the resource cost of playing a card. When calculated / paid, will account for
- * any cost adjusters in play that increase or decrease the play cost for the relevant card.
+ * Represents the resource (ink) cost of playing a card or activating an ability.
+ * Uses a two-pass model:
+ *   1. resolve()                              — evaluate pass: determine affordability and which adjusters apply
+ *   2. queueGameStepsForAdjustmentsAndPayment() — trigger pass: apply adjustments and exhaust ink
  */
 export abstract class InkCost<TCard extends Card = Card> implements ICost<AbilityContext<TCard>> {
     public readonly resources: number;
 
-    public abstract readonly isPlayCost;
+    /** Subclasses set this to distinguish play costs from ability costs. */
+    public abstract readonly isPlayCost: boolean;
 
-    // used for extending this class if any cards have unique after pay hooks
+    /** Optional hook called after ink has been exerted. */
     protected afterPayHook?: ((event: any) => void) = null;
 
     public constructor(resources: number) {
@@ -26,52 +38,153 @@ export abstract class InkCost<TCard extends Card = Card> implements ICost<Abilit
         return true;
     }
 
-    public canPay(context: AbilityContext<TCard>): boolean {
-        // get the minimum cost we could possibly pay for this card to see if we have the resources available
-        // (aspect penalty is included in this calculation, if relevant)
-        const minCost = this.getAdjustedCost(context);
+    public isMetaActionCost(): boolean {
+        return false;
+    }
 
+    // -------------------------------------------------------------------------
+    // canPay
+    // -------------------------------------------------------------------------
+
+    public canPay(context: AbilityContext<TCard>): boolean {
+        const minCost = this.getAdjustedCost(context);
         return context.player.readyInksCount >= minCost;
     }
 
-    protected getMatchingCostAdjusters(context: AbilityContext<TCard>): CostAdjuster[] {
-        return context.player.getMatchingCostAdjusters(context);
+    /** Returns the adjusted cost by running the evaluation pass. */
+    public getAdjustedCost(context: AbilityContext<TCard>): number {
+        return this.resolveCostAdjustments(context).adjustedCost.value;
     }
 
-    public resolve(context: AbilityContext<TCard>, result: ICostResult): void {
+    // -------------------------------------------------------------------------
+    // Evaluate pass
+    // -------------------------------------------------------------------------
+
+    /**
+     * Evaluate pass. Checks affordability and stores adjuster context in `abilityCostResult.costAdjustments`.
+     * If the cost cannot be paid, sets `abilityCostResult.cancelled = true`.
+     */
+    public resolve(context: AbilityContext<TCard>, abilityCostResult: ICostResult): void {
+        const costAdjustmentEvaluation = this.resolveCostAdjustments(context);
         const availableInk = context.player.readyInksCount;
-        const adjustedCost = this.getAdjustedCost(context);
-        if (adjustedCost > availableInk) {
-            result.cancelled = true;
-            return;
+
+        if (costAdjustmentEvaluation.adjustedCost.value > availableInk) {
+            abilityCostResult.cancelled = true;
+        } else {
+            abilityCostResult.costAdjustments = costAdjustmentEvaluation;
         }
     }
 
-    public getAdjustedCost(context: AbilityContext<TCard>): number {
-        return context.player.getAdjustedPlayCardCost(this.resources, context);
+    /**
+     * Runs through all cost adjusters by stage (in evaluation order) and builds up an
+     * {@link ICostAdjustEvaluationIntermediateResult} with the final adjusted cost and which adjusters matched.
+     */
+    /**
+     * Returns the base ink cost before player-level adjusters are applied.
+     * Subclasses may override this to apply their own pre-adjuster discount (e.g. move cost discounts).
+     */
+    protected getBaseResourceCost(_context: AbilityContext<TCard>): number {
+        return this.resources;
     }
 
-    public queueGenerateEventGameSteps(events: GameEvent[], context: AbilityContext<TCard>, result: ICostResult) {
-        Contract.assertNotNullLike(result);
+    protected resolveCostAdjustments(context: AbilityContext<TCard>): ICostAdjustEvaluationIntermediateResult {
+        const adjustersByStage = this.getCostAdjustersByStage(context);
 
+        const evaluationResult: ICostAdjustEvaluationIntermediateResult = {
+            adjustedCost: new AdjustedCostEvaluator(this.getBaseResourceCost(context)),
+            adjustStage: CostAdjustStage.Increase_2,
+            matchingAdjusters: new Map<CostAdjustStage, CostAdjuster[]>(
+                CostHelpers.getCostAdjustStagesInEvaluationOrder().map((s) => [s, []])
+            )
+        };
 
-        for (const costAdjuster of this.getMatchingCostAdjusters(context)) {
-            costAdjuster.queueGenerateEventGameSteps(events, context, this, result);
+        for (const stage of CostHelpers.getCostAdjustStagesInEvaluationOrder()) {
+            evaluationResult.adjustStage = stage;
+            for (const adjuster of adjustersByStage.get(stage) ?? []) {
+                adjuster.resolveCostAdjustment(context.source, context, evaluationResult);
+            }
+        }
+
+        return evaluationResult;
+    }
+
+    // -------------------------------------------------------------------------
+    // Trigger (apply) pass
+    // -------------------------------------------------------------------------
+
+    /**
+     * Trigger pass. Uses the pre-built adjuster context from the evaluate pass to apply
+     * adjustments and queue the ink exhaustion event.
+     */
+    public queueGameStepsForAdjustmentsAndPayment(events: GameEvent[], context: AbilityContext<TCard>, abilityCostResult: ICostResult): void {
+        Contract.assertNotNullLike(abilityCostResult.costAdjustments, 'Expected cost adjustment results to be populated before generating InkCost events');
+
+        const costAdjustTriggerResult = this.initializeTriggerResult(abilityCostResult.costAdjustments, context);
+
+        for (const stage of CostHelpers.getCostAdjustStagesInTriggerOrder()) {
+            costAdjustTriggerResult.adjustStage = stage;
+            for (const adjuster of costAdjustTriggerResult.matchingAdjusters.get(stage) ?? []) {
+                adjuster.checkApplyCostAdjustment(context.source, context, costAdjustTriggerResult);
+            }
         }
 
         context.game.queueSimpleStep(() => {
-            if (!result.cancelled) {
-                events.push(this.getExhaustResourceEvent(context));
+            if (!abilityCostResult.cancelled) {
+                events.push(this.getExhaustResourceEvent(context, costAdjustTriggerResult));
             }
-        }, `generate exhaust resources event for ${context.source.internalName}`);
+        }, `generate exhaust ink event for ${context.source.internalName}`);
     }
 
-    protected getExhaustResourceEvent(context: AbilityContext<TCard>): GameEvent {
-        return new GameEvent(EventName.OnExertInk, context, { amount: this.getAdjustedCost(context) }, (event) => {
-            const amount = this.getAdjustedCost(context); // or event.amount
+    /**
+     * Builds the trigger-pass result object.
+     * Starts from the BASE resource cost (not the evaluate-pass adjusted cost) so that
+     * the matching adjusters are applied exactly once, converging to the same final cost
+     * as the evaluate pass without double-counting.
+     */
+    protected initializeTriggerResult(evaluationResult: IAbilityCostAdjustmentProperties, context: AbilityContext<TCard>): ICostAdjustTriggerResult {
+        return {
+            adjustedCost: new SimpleAdjustedCost(this.getBaseResourceCost(context)),
+            adjustStage: CostAdjustStage.Standard_0,
+            matchingAdjusters: evaluationResult.matchingAdjusters,
+            triggeredAdjusters: new Set<CostAdjuster>()
+        };
+    }
+
+    // -------------------------------------------------------------------------
+    // Adjuster collection
+    // -------------------------------------------------------------------------
+
+    /** Collects all player-level cost adjusters and groups them by stage. Subclasses may add more. */
+    protected getCostAdjustersByStage(context: AbilityContext<TCard>): Map<CostAdjustStage, CostAdjuster[]> {
+        const allAdjusters = context.player.getCostAdjusters();
+        const byStage = new Map<CostAdjustStage, CostAdjuster[]>(
+            CostHelpers.getCostAdjustStagesInEvaluationOrder().map((s) => [s, []])
+        );
+
+        for (const adjuster of allAdjusters) {
+            byStage.get(adjuster.costAdjustStage)?.push(adjuster);
+        }
+
+        return byStage;
+    }
+
+    // -------------------------------------------------------------------------
+    // Payment event
+    // -------------------------------------------------------------------------
+
+    protected getExhaustResourceEvent(context: AbilityContext<TCard>, adjustResult: ICostAdjustTriggerResult): GameEvent {
+        return new GameEvent(EventName.OnExertInk, context, { amount: adjustResult.adjustedCost.value }, (event) => {
+            const amount = adjustResult.adjustedCost.value;
             context.costs.resources = amount;
 
-            event.context.player.markUsedAdjusters(context.playType, event.context.source, context, event.context.target);
+            // Mark used and remove expired adjusters
+            for (const adjuster of adjustResult.triggeredAdjusters) {
+                adjuster.markUsed();
+                if (adjuster.isExpired()) {
+                    event.context.player.removeCostAdjuster(adjuster);
+                }
+            }
+
             event.context.player.exertInks(amount);
 
             if (this.afterPayHook) {

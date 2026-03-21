@@ -5,11 +5,9 @@ import type { CardTypeFilter } from '../Constants';
 import { WildcardCardType } from '../Constants';
 import type Game from '../Game';
 import type { Player } from '../Player';
-import * as Contract from '../../core/utils/Contract';
-// import type { ExploitCostAdjuster } from '../../abilities/keyword/exploit/ExploitCostAdjuster';
-import type { ICostResult } from './ICost';
 import * as EnumHelpers from '../utils/EnumHelpers';
-import type { InkCost } from '../../costs/InkCost';
+import type { ICostAdjustEvaluationIntermediateResult, ICostAdjustmentResolutionProperties, ICostAdjustTriggerResult } from './CostInterfaces';
+import type { CostAdjustStage } from './CostInterfaces';
 
 export enum CostAdjustType {
     Increase = 'increase',
@@ -18,19 +16,6 @@ export enum CostAdjustType {
     ModifyPayStage = 'modifyPayStage'
 }
 
-/**
- * Technically there are two stages of the cost step in SWU: calculating and paying.
- * Almost all cost adjustments happen at the calculate stage, but some (like Starhawk) happen at the pay stage.
- */
-export enum CostStage {
-    Calculate = 'calculate',
-    Pay = 'pay'
-}
-
-// TODO: refactor so we can add TContext for attachTargetCondition
-// TODO: Add paying characters by exerting items
-// TODO: Add paying characters by banishing items
-// TODO: Add paying characters by using shift ability
 export interface ICostAdjusterPropertiesBase {
 
     /** The type of cards that can be reduced */
@@ -48,7 +33,7 @@ export interface ICostAdjusterPropertiesBase {
     /** Whether the cost adjuster should adjust activation costs for abilities. Defaults to false. */
     matchAbilityCosts?: boolean;
 
-    /** If the cost adjustment is related to upgrades, this creates a condition for the card that the upgrade is being attached to */
+    /** If the cost adjustment is related to attach targets, this creates a condition for the card being attached to */
     attachTargetCondition?: (attachTarget: Card, adjusterSource: Card, context: AbilityContext) => boolean;
 }
 
@@ -66,8 +51,8 @@ export interface IForFreeCostAdjusterProperties extends ICostAdjusterPropertiesB
 export interface IModifyPayStageCostAdjusterProperties extends ICostAdjusterPropertiesBase {
     costAdjustType: CostAdjustType.ModifyPayStage;
 
-    /** The amount to adjust the cost by */
-    amount?: number | ((card: Card, player: Player, context: AbilityContext, currentAmount: number) => number);
+    /** Function that receives the current cost and returns the modified cost */
+    payStageAmount: (currentAmount: number) => number;
 }
 
 export type ICostAdjusterProperties =
@@ -75,32 +60,32 @@ export type ICostAdjusterProperties =
   | IForFreeCostAdjusterProperties
   | IModifyPayStageCostAdjusterProperties;
 
-export interface ICanAdjustProperties {
-    attachTarget?: Card;  // TODO: keeping this because can be converted to shift functionality
-    costStage?: CostStage;
-    isAbilityCost?: boolean;
-}
-
-export class CostAdjuster {
+export abstract class CostAdjuster {
     public readonly costAdjustType: CostAdjustType;
-    private readonly amount?: number | ((card: Card, player: Player, context: AbilityContext, currentAmount?: number) => number);
+    public readonly costAdjustStage: CostAdjustStage;
+
+    protected readonly limit?: IAbilityLimit;
+
+    private readonly amount?: number | ((card: Card, player: Player, context: AbilityContext) => number);
     private readonly match?: (card: Card, adjusterSource: Card) => boolean;
     private readonly cardTypeFilter?: CardTypeFilter;
     private readonly attachTargetCondition?: (attachTarget: Card, adjusterSource: Card, context: AbilityContext<any>) => boolean;
-    private readonly limit?: IAbilityLimit;
-    private readonly costStage: CostStage;
     private readonly matchAbilityCosts: boolean;
 
     public constructor(
         protected game: Game,
         protected source: Card,
+        costStage: CostAdjustStage,
         properties: ICostAdjusterProperties
     ) {
         this.costAdjustType = properties.costAdjustType;
-        if (properties.costAdjustType === CostAdjustType.Increase ||
-          properties.costAdjustType === CostAdjustType.Decrease ||
-          properties.costAdjustType === CostAdjustType.ModifyPayStage) {
-            this.amount = properties.amount || 1;
+        this.costAdjustStage = costStage;
+
+        if (
+            properties.costAdjustType === CostAdjustType.Increase ||
+            properties.costAdjustType === CostAdjustType.Decrease
+        ) {
+            this.amount = properties.amount;
         }
 
         this.match = properties.match;
@@ -115,16 +100,61 @@ export class CostAdjuster {
         this.matchAbilityCosts = !!properties.matchAbilityCosts;
     }
 
-    // public isExploit(): this is ExploitCostAdjuster {
-    //     return false;
-    // }
+    /**
+     * Subclasses implement this to apply their specific adjustment to the cost tracker.
+     * Called during both the evaluation pass and the trigger (apply) pass.
+     */
+    protected abstract applyMaxAdjustmentAmount(card: Card, context: AbilityContext, result: ICostAdjustmentResolutionProperties): void;
 
-    public canAdjust(card: Card, context: AbilityContext, adjustParams?: ICanAdjustProperties): boolean {
+    // -------------------------------------------------------------------------
+    // Evaluate pass
+    // -------------------------------------------------------------------------
+
+    /**
+     * Called during the evaluation pass. If this adjuster can apply, registers it in
+     * `evaluationResult.matchingAdjusters` and calls `applyMaxAdjustmentAmount` to update the cost.
+     */
+    public resolveCostAdjustment(card: Card, context: AbilityContext, evaluationResult: ICostAdjustEvaluationIntermediateResult): void {
+        if (!this.canAdjust(card, context)) {
+            return;
+        }
+
+        evaluationResult.matchingAdjusters.get(this.costAdjustStage).push(this);
+
+        if (evaluationResult.adjustedCost.value === 0) {
+            return;
+        }
+
+        this.applyMaxAdjustmentAmount(card, context, evaluationResult);
+    }
+
+    // -------------------------------------------------------------------------
+    // Trigger (apply) pass
+    // -------------------------------------------------------------------------
+
+    /**
+     * Called during the trigger (apply) pass. Applies the adjustment and tracks this adjuster
+     * in `triggeredAdjusters` so limits can be incremented after payment.
+     */
+    public checkApplyCostAdjustment(card: Card, context: AbilityContext, triggerResult: ICostAdjustTriggerResult): void {
+        if (!this.canAdjust(card, context)) {
+            return;
+        }
+
+        triggerResult.triggeredAdjusters.add(this);
+        this.applyMaxAdjustmentAmount(card, context, triggerResult);
+    }
+
+    // -------------------------------------------------------------------------
+    // Shared helpers
+    // -------------------------------------------------------------------------
+
+    public canAdjust(card: Card, context: AbilityContext): boolean {
         if (this.limit && this.limit.isAtMax(this.source.controller)) {
             return false;
         }
 
-        if (adjustParams?.isAbilityCost && !this.matchAbilityCosts) {
+        if (!context.ability.isPlayCardAbility() && !this.matchAbilityCosts) {
             return false;
         }
 
@@ -132,16 +162,11 @@ export class CostAdjuster {
 
         return EnumHelpers.cardTypeMatches(cardType, this.cardTypeFilter) &&
           this.checkMatch(card) &&
-          this.checkAttachTargetCondition(context, adjustParams?.attachTarget);
+          this.checkAttachTargetCondition(context);
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-empty-function
-    public queueGenerateEventGameSteps(events: any[], context: AbilityContext, resourceCost: InkCost, result?: ICostResult): void {}
-
-    public getAmount(card: Card, player: Player, context: AbilityContext, currentAmount: number = null): number {
-        Contract.assertFalse(this.costAdjustType === CostAdjustType.ModifyPayStage && currentAmount === null, 'currentAmount must be provided for ModifyPayStage cost adjusters');
-
-        return typeof this.amount === 'function' ? this.amount(card, player, context, currentAmount) : this.amount;
+    protected getAmount(card: Card, player: Player, context: AbilityContext): number {
+        return typeof this.amount === 'function' ? this.amount(card, player, context) : (this.amount ?? 1);
     }
 
     public markUsed(): void {
@@ -160,7 +185,16 @@ export class CostAdjuster {
         return !this.match || this.match(card, this.source);
     }
 
-    private checkAttachTargetCondition(context: AbilityContext, target?: Card) {
-        return !this.attachTargetCondition || (target && this.attachTargetCondition(target, this.source, context));
+    private checkAttachTargetCondition(context: AbilityContext) {
+        if (!this.attachTargetCondition) {
+            return true;
+        }
+
+        // If a target has been selected (e.g. during cost stage), check against it
+        if (context.target != null) {
+            return this.attachTargetCondition(context.target as Card, this.source, context);
+        }
+
+        return true;
     }
 }

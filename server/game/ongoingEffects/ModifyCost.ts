@@ -1,7 +1,8 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import { EffectName } from '../core/Constants';
 import type { ICostAdjusterProperties } from '../core/cost/CostAdjuster';
-import { CostAdjuster } from '../core/cost/CostAdjuster';
+import type { CostAdjuster } from '../core/cost/CostAdjuster';
+import * as CostAdjusterFactory from '../core/cost/CostAdjusterFactory';
 import type { Player } from '../core/Player';
 import { OngoingEffectBuilder } from '../core/ongoingEffect/OngoingEffectBuilder';
 
@@ -11,7 +12,7 @@ export function modifyCost(properties: ICostAdjusterProperties) {
             // since the properties object of modifyCost is generated once and then captured, need to copy the limit every
             // time the properties are used so that each instance of the cost adjuster has a unique limit
             const propertiesWithClonedLimit = Object.assign(properties, { limit: properties.limit?.clone() });
-            const adjuster = new CostAdjuster(context.game, context.source, propertiesWithClonedLimit);
+            const adjuster = CostAdjusterFactory.create(context.game, context.source, propertiesWithClonedLimit);
 
             player.addCostAdjuster(adjuster);
             return adjuster;

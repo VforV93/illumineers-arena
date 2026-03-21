@@ -50,7 +50,7 @@ export class DiscardCardCost<TCard extends Card = Card> implements ICost<Ability
     //     throw new Error('Method not implemented.');
     // }
 
-    public queueGenerateEventGameSteps(events: GameEvent[], context: AbilityContext<TCard>, result: ICostResult): void {
+    public queueGameStepsForAdjustmentsAndPayment(events: GameEvent[], context: AbilityContext<TCard>, result: ICostResult): void {
         Contract.assertNotNullLike(result);
 
         context.game.queueSimpleStep(() => {

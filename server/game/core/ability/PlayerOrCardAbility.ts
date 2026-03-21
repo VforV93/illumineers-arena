@@ -16,7 +16,6 @@ import { v4 as uuidv4 } from 'uuid';
 import type { IActionTargetResolver, ITargetResolverBase } from '../../TargetInterfaces.js';
 import { CardTargetResolver } from './abilityTargets/CardTargetResolver.js';
 import { SelectTargetResolver } from './abilityTargets/SelectTargetResolver.js';
-import { GameEvent } from '../event/GameEvent.js';
 import type { IPassAbilityHandler } from '../gameSteps/AbilityResolver.js';
 import { DropdownListTargetResolver } from './abilityTargets/DropdownListTargetResolver.js';
 import { PlayerTargetResolver } from './abilityTargets/PlayerTargetResolver.js';
@@ -243,24 +242,16 @@ export abstract class PlayerOrCardAbility<T extends IPlayerOrCardAbilityState = 
         for (const cost of this.getCosts(context, results.playCosts, results.triggerCosts)) {
             context.game.queueSimpleStep(() => {
                 if (!results.cancelled) {
-                    if (cost.queueGenerateEventGameSteps) {
-                        cost.queueGenerateEventGameSteps(results.events, context, results);
-                    } else {
-                        if (cost.resolve) {
-                            cost.resolve(context, results);
-                        }
-                        context.game.queueSimpleStep(() => {
-                            if (!results.cancelled) {
-                                const newEvents = cost.payEvents
-                                    ? cost.payEvents(context)
-                                    : [new GameEvent('payCost', context, {}, () => cost.pay(context))];
-
-                                results.events = results.events.concat(newEvents);
-                            }
-                        }, `Generate cost events for ${cost.gameSystem ? cost.gameSystem : cost.constructor.name} for ${this}`);
+                    // Evaluate pass: check affordability and populate costAdjustments (InkCost only).
+                    if (cost.resolve) {
+                        cost.resolve(context, results);
+                    }
+                    // Trigger pass: apply adjustments and queue payment events.
+                    if (!results.cancelled) {
+                        cost.queueGameStepsForAdjustmentsAndPayment(results.events, context, results);
                     }
                 }
-            }, `Resolve cost '${cost.gameSystem ? cost.gameSystem : cost.constructor.name}' for ${this}`);
+            }, `Resolve cost '${cost.constructor.name}' for ${this}`);
         }
     }
 

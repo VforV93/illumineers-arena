@@ -1,7 +1,7 @@
 import type { AbilityContext } from '../ability/AbilityContext';
 import { AbilityType } from '../Constants';
 import type { Card } from '../card/Card';
-import type { ICost } from './ICost';
+import type { ICost, ICostResult } from './ICost';
 import type { GameEvent } from '../event/GameEvent';
 import { PromptType } from '../gameSteps/PromptInterfaces';
 import { AbilityInkCost } from '../../costs/AbilityInkCost';
@@ -25,7 +25,7 @@ export class MoveCostDiscountChoiceCost implements ICost<AbilityContext> {
         return false;
     }
 
-    public queueGenerateEventGameSteps(_events: GameEvent[], context: AbilityContext): void {
+    public queueGameStepsForAdjustmentsAndPayment(_events: GameEvent[], context: AbilityContext, _result: ICostResult): void {
         const discount = this.getDiscount(context);
         if (!discount) {
             return;
@@ -73,12 +73,13 @@ export class MoveToLocationInkCost extends AbilityInkCost {
         return context.player.readyInksCount >= minimumCost;
     }
 
-    public override getAdjustedCost(context: AbilityContext, ignoreExploit = false): number {
+    /**
+     * Returns the base cost after applying the move-cost discount chosen by the player.
+     * Player-level cost adjusters then run on top of this in the base class.
+     */
+    protected override getBaseResourceCost(context: AbilityContext): number {
         const selectedDiscount = (context.costs.moveCostDiscount as IMoveCostDiscount | undefined)?.amount ?? 0;
-        const baseCost = Math.max(this.resources - selectedDiscount, 0);
-        const runCostAdjustmentProperties = { ignoreExploit };
-
-        return context.player.getAdjustedPlayCardCost(baseCost, context, runCostAdjustmentProperties);
+        return Math.max(this.resources - selectedDiscount, 0);
     }
 }
 

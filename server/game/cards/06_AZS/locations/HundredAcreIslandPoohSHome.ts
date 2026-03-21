@@ -20,7 +20,7 @@ export default class HundredAcreIslandPoohSHome extends LocationCard {
             when: {
                 onCardBanished: (event, context) =>
                     event.card.isCharacter() &&
-                    context.source.charactersIn.includes(event.card) &&
+                    event.lastKnownInformation?.parentLocation === context.source &&
                     context.game.actionPhaseActivePlayer === context.source.owner.opponent
             },
             immediateEffect: AbilityHelper.immediateEffects.gainLore({

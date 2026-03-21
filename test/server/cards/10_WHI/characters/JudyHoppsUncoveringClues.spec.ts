@@ -31,6 +31,7 @@ describe('Judy Hopps - Uncovering Clues', function() {
 
                 // Select Basil (Detective) from the displayed cards
                 context.player1.clickCardInDisplayCardPrompt(context.basilUndercoverDetective);
+                context.player1.chooseCardOrder();
 
                 // Basil should be in hand
                 expect(context.basilUndercoverDetective).toBeInZone('hand');
@@ -114,6 +115,7 @@ describe('Judy Hopps - Uncovering Clues', function() {
                     invalid: [context.elsaSnowQueen]
                 });
                 context.player1.clickCardInDisplayCardPrompt(context.basilPracticedDetective);
+                context.player1.chooseCardOrder();
 
                 // Practiced Detective should be in hand
                 expect(context.basilPracticedDetective).toBeInZone('hand');
@@ -149,6 +151,7 @@ describe('Judy Hopps - Uncovering Clues', function() {
 
                 // Select Basil from the displayed cards
                 context.player1.clickCardInDisplayCardPrompt(context.basilUndercoverDetective);
+                context.player1.chooseCardOrder();
 
                 // Basil should be in hand
                 expect(context.basilUndercoverDetective).toBeInZone('hand');
@@ -201,6 +204,7 @@ describe('Judy Hopps - Uncovering Clues', function() {
                     invalid: [context.elsaSnowQueen]
                 });
                 context.player1.clickCardInDisplayCardPrompt(context.basilUndercoverDetective);
+                context.player1.chooseCardOrder();
 
                 expect(context.basilUndercoverDetective).toBeInZone('hand');
                 expect(context.player1.hand.length).toBe(initialHandCount); // -1 for Judy, +1 for Basil

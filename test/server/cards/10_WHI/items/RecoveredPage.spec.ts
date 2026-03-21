@@ -35,6 +35,7 @@ describe('Recovered Page', function() {
                 });
 
                 context.player1.clickCardInDisplayCardPrompt(context.elsaSnowQueen);
+                context.player1.chooseCardOrder();
 
                 // Elsa should be in hand
                 expect(context.elsaSnowQueen).toBeInZone('hand');

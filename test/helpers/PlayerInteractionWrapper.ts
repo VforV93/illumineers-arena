@@ -59,6 +59,32 @@ export class PlayerInteractionWrapper {
     }
 
     /**
+     * Submits the ordering for a DisplayCardsForOrderingPrompt.
+     * Sends comma-separated card UUIDs to the prompt in the specified order.
+     * @param orderedCards - optional array of cards in the desired order. If omitted, accepts the default display order.
+     */
+    public chooseCardOrder(orderedCards?: Card[]) {
+        const currentPrompt = this.player.currentPrompt();
+
+        if (currentPrompt.promptType !== 'orderCards') {
+            throw new TestSetupError(
+                `Expected an orderCards prompt for ${this.player.name}, but current prompt is:\n${Util.formatBothPlayerPrompts(this.testContext)}`
+            );
+        }
+
+        let uuids: string;
+        if (orderedCards) {
+            uuids = orderedCards.map((card) => card.uuid).join(',');
+        } else {
+            // Accept the default display order
+            uuids = currentPrompt.displayCards.map((dc) => dc.cardUuid).join(',');
+        }
+
+        this.game.menuButton(this.player.id, uuids, currentPrompt.promptUuid, 'menuButton');
+        this.game.continue();
+    }
+
+    /**
      * Clicks a per-card button in a DisplayCardsWithButtons prompt.
      * Used for prompts like lookAtAndChooseOption where each displayed card has action buttons.
      * @param card - the card displayed in the prompt (or the first/only display card if null)

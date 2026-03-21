@@ -30,6 +30,7 @@ describe('Vision of the Future', function() {
                 // expect(context.player1).toHaveEnabledPromptButton('Take nothing'); it's not optional
 
                 context.player1.clickCardInDisplayCardPrompt(context.docBoldKnight);
+                context.player1.chooseCardOrder();
                 expect(context.player1.hand.length).toBe(2);
                 expect([
                     context.captainHookForcefulDuelist,

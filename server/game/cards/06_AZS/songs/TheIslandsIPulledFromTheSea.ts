@@ -14,7 +14,7 @@ export default class TheIslandsIPulledFromTheSea extends SongCard {
     public override setupCardAbilities(registrar: ISongCardAbilityRegistrar) {
         registrar.setActionAbility({
             title: 'Search your deck for a location card, reveal that card to all players, and put it into your hand. Then, shuffle your deck.',
-            immediateEffect: AbilityHelper.immediateEffects.entireDeckSearch({
+            immediateEffect: AbilityHelper.immediateEffects.deckSearch({
                 cardCondition: (card) => card.isLocation(),
                 revealSelected: true,
                 selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard(),

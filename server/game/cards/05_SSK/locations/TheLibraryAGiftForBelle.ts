@@ -24,7 +24,11 @@ export default class TheLibraryAGiftForBelle extends LocationCard {
 
     private isValidDefeat(event, context) {
         const eventCard = event.card;
-        return eventCard?.isCharacter() && context.source.owner === context.player && context.source.charactersIn.includes(eventCard);
+        return (
+            eventCard?.isCharacter() &&
+            context.source.owner === context.player &&
+            event.lastKnownInformation?.parentLocation === context.source
+        );
     }
 }
 

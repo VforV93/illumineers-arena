@@ -3,17 +3,17 @@
 
 import type { AbilityContext } from '../core/ability/AbilityContext.js';
 import type { Card } from '../core/card/Card.js';
-import { EventName, DeckZoneDestination, TargetMode, ZoneName } from '../core/Constants.js';
+import { DeckZoneDestination, EventName, TargetMode, ZoneName } from '../core/Constants.js';
 import type { GameEvent } from '../core/event/GameEvent.js';
 import type { GameSystem } from '../core/gameSystem/GameSystem.js';
 import type { IPlayerTargetSystemProperties } from '../core/gameSystem/PlayerTargetSystem.js';
 import { PlayerTargetSystem } from '../core/gameSystem/PlayerTargetSystem.js';
 import type { Player } from '../core/Player.js';
-import { shuffleArray } from '../core/utils/Helpers.js';
 import * as Contract from '../core/utils/Contract.js';
 import * as ChatHelpers from '../core/chat/ChatHelpers.js';
 import type { IDisplayCardsOrderProperties, IDisplayCardsSelectProperties } from '../core/gameSteps/PromptInterfaces.js';
 import type { DeckZone } from '../core/zone/DeckZone.js';
+import { MoveCardSystem } from './MoveCardSystem.js';
 import { ShuffleDeckSystem } from './ShuffleDeckSystem';
 
 type Derivable<T, TContext extends AbilityContext = AbilityContext> = T | ((context: TContext) => T);
@@ -45,6 +45,12 @@ export interface ISearchDeckProperties<TContext extends AbilityContext = Ability
 
     /** This determines what to do with the remaining cards (if a custom remainingCardsHandler is not provided). */
     remainingCardsImmediateEffect?: GameSystem<TContext>;
+
+    /**
+     * When true, pass remaining (ordered) cards to `remainingCardsImmediateEffect` in reverse array order.
+     * Use with `moveToTopOfDeck` when the first card in the player's order should stay the top of the deck.
+     */
+    reverseRemainingCardsImmediateEffectTargets?: boolean;
 
     /** Used to override default logic for handling the remaining cards. Otherwise it will fall back to a specified remainingCardsImmediateEffect.  If neither is set, cards are placed on the bottom of the deck. */
     remainingCardsHandler?: (context: TContext, event: any, cards: Card[]) => void;
@@ -132,6 +138,25 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
         return typeof numCards === 'function' ? numCards(context) : numCards;
     }
 
+    /** Max number of cards the selection prompt allows (used e.g. to skip "takes nothing" when `selectCount` is 0). */
+    private getResolvedSelectAmount(properties: ISearchDeckProperties, context: AbilityContext): number {
+        switch (properties.targetMode) {
+            case TargetMode.UpTo:
+            case TargetMode.UpToVariable: {
+                const selectCount = properties.selectCount;
+                return typeof selectCount === 'function'
+                    ? (selectCount as (c: AbilityContext) => number)(context)
+                    : selectCount;
+            }
+            case TargetMode.Single:
+                return 1;
+            case TargetMode.Unlimited:
+                return -1;
+            default:
+                Contract.fail(`Invalid targetMode: ${properties.targetMode}`);
+        }
+    }
+
     private computeSearchCount(searchCount: Derivable<number>, context: TContext): number {
         return typeof searchCount === 'function' ? searchCount(context) : searchCount;
     }
@@ -190,7 +215,7 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
         );
 
         if (promptProperties === null) {
-            // Subclass (e.g. SearchEntireDeckSystem) returns null when there are no selectable cards; complete without prompting
+            // Returns null when there are no selectable cards; complete without prompting
             this.onSearchComplete(properties, context, event, [], cards);
             return;
         }
@@ -278,27 +303,38 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
     }
 
     private remainingCardsDefaultHandler(context: TContext, event: any, cardsToMove: Card[], shuffleBeforeMoveToBottom: boolean) {
-        if (cardsToMove.length > 0) {
-            if (shuffleBeforeMoveToBottom) {
-                shuffleArray(cardsToMove, context.game.randomGenerator);
-            }
-            for (const card of cardsToMove) {
-                card.moveTo(DeckZoneDestination.DeckBottom);
-            }
-            context.game.addMessage(
-                '{0} puts {1} card{2} on the bottom of their deck',
-                event.player,
-                cardsToMove.length,
-                cardsToMove.length > 1 ? 's' : ''
-            );
+        if (cardsToMove.length === 0) {
+            return;
         }
+        const moveSystem = new MoveCardSystem({
+            destination: DeckZoneDestination.DeckBottom,
+            shuffleMovedCards: shuffleBeforeMoveToBottom,
+            suppressEffectChatMessage: true
+        });
+        moveSystem.setDefaultTargetFn(() => cardsToMove);
+        const events = [];
+        moveSystem.queueGenerateEventGameSteps(events, context);
+        const count = cardsToMove.length;
+        const deckOwner = event.player;
+        context.game.queueSimpleStep(() => {
+            context.game.openEventWindow(events);
+            context.game.queueSimpleStep(() => {
+                context.game.addMessage(
+                    '{0} puts {1} card{2} on the bottom of their deck',
+                    deckOwner,
+                    count,
+                    count > 1 ? 's' : ''
+                );
+            }, 'search deck remaining cards chat');
+        }, 'move remaining search cards to deck bottom');
     }
 
     private remainingCardsImmediateEffectHandler(properties: ISearchDeckProperties, context: TContext, event: any, remainingCards: Card[]): void {
         const gameSystem = properties.remainingCardsImmediateEffect;
         if (gameSystem && remainingCards.length > 0) {
+            const targets = properties.reverseRemainingCardsImmediateEffectTargets ? [...remainingCards].reverse() : remainingCards;
             const events = [];
-            gameSystem.setDefaultTargetFn(() => remainingCards);
+            gameSystem.setDefaultTargetFn(() => targets);
             gameSystem.queueGenerateEventGameSteps(events, context);
 
             context.game.queueSimpleStep(() => {
@@ -334,6 +370,9 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
         }
 
         if (selectedCards.size === 0) {
+            if (this.getResolvedSelectAmount(properties, context) === 0) {
+                return;
+            }
             return this.chooseNothingHandler(properties, context, event);
         }
 

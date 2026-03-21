@@ -154,6 +154,33 @@ export interface IDisplayCardsSelectProperties extends IDisplayCardPromptPropert
     showSelectionOrder?: boolean;
 }
 
-export interface IDisplayCardsOrderProperties extends IDisplayCardPromptPropertiesBase {
-    orderedCardsHandler: (cards: Card[]) => void;
+export interface IDisplayCardsOrderProperties<TContext extends AbilityContext = AbilityContext> extends Omit<IDisplayCardPromptPropertiesBase, 'displayCards'> {
+
+    /**
+     * Card list to show and reorder. Omit when using {@link orderCount} (or supply both; `orderCount` wins at resolution).
+     */
+    displayCards?: Card[];
+
+    /**
+     * Use the top N cards of the targeted player's deck (`target[0].drawDeck`, defaulting to `context.player`) as `displayCards`.
+     */
+    orderCount?: number | ((context: TContext) => number);
+
+    /**
+     * Called when the player confirms order (runs before `orderedCardsImmediateEffect` if both are set).
+     */
+    orderedCardsHandler?: (cards: Card[]) => void;
+
+    /**
+     * Same idea as `remainingCardsImmediateEffect` on deck search when `orderRemainingCards` is used:
+     * resolved in an event window with `target` set to the ordered cards once the player confirms.
+     */
+    orderedCardsImmediateEffect?: GameSystem<TContext>;
+
+    /**
+     * When true, pass cards to `orderedCardsImmediateEffect` in reverse array order.
+     * Use with `moveToTopOfDeck`: `MoveCardSystem` moves targets in order so the last target ends up on top;
+     * reversing keeps index `0` of the player's order as the top card of the deck.
+     */
+    reverseOrderedCardsImmediateEffectTargets?: boolean;
 }

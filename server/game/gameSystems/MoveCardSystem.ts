@@ -28,11 +28,13 @@ import type { FormatMessage, MsgArg } from '../core/chat/GameChat';
  * @property destination - The target zone for the card. Excludes discard pile, space arena, ground arena, and resources.
  * @property shuffle - Indicates whether the card should be shuffled into the destination.
  * @property shuffleMovedCards - Indicates whether all targets should be shuffled before added into the destination.
+ * @property suppressEffectChatMessage - When true, skips the default per-move chat line for deck moves (callers may emit a single batched message).
  */
 export interface IMoveCardProperties extends ICardTargetSystemProperties {
     destination: Exclude<MoveZoneDestination, ZoneName.Discard | ZoneName.Character | ZoneName.Item | ZoneName.Location>;
     shuffle?: boolean;
     shuffleMovedCards?: boolean;
+    suppressEffectChatMessage?: boolean;
     attachedUpgradeOverrideHandler?: AttachedUpgradeOverrideHandler;
 }
 
@@ -66,7 +68,7 @@ export class MoveCardSystem<TContext extends AbilityContext = AbilityContext> ex
             card.owner.shuffleDeck();
         }
 
-        if (EnumHelpers.isDeckMoveZone(event.destination)) {
+        if (EnumHelpers.isDeckMoveZone(event.destination) && !event.suppressEffectChatMessage) {
             const [format, args] = this.getEffectMessage(event.context, { target: card, destination: event.destination });
             if (format && args.length > 0) {
                 event.context.game.addMessage('{0} moves {1} to {2}', event.context.player, ...args);
@@ -150,6 +152,7 @@ export class MoveCardSystem<TContext extends AbilityContext = AbilityContext> ex
         event.originalZone = card.zoneName;
         event.destination = properties.destination;
         event.shuffle = properties.shuffle;
+        event.suppressEffectChatMessage = properties.suppressEffectChatMessage ?? false;
     }
 
     public override canAffectInternal(card: Card, context: TContext, additionalProperties: Partial<IMoveCardProperties> = {}, mustChangeGameState = GameStateChangeRequired.None): boolean {

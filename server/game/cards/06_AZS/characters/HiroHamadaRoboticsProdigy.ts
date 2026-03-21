@@ -19,7 +19,7 @@ export default class HiroHamadaRoboticsProdigy extends CharacterCard {
                 AbilityHelper.costs.exhaustSelf(),
                 AbilityHelper.costs.abilityActivationResourceCost(2),
             ],
-            immediateEffect: AbilityHelper.immediateEffects.entireDeckSearch({
+            immediateEffect: AbilityHelper.immediateEffects.deckSearch({
                 cardCondition: (card) => card.isItem() || (card.isCharacter() && card.hasSomeSubtype(Subtype.Robot)),
                 selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveToTopOfDeck({}),
                 shuffleWhenDone: true,

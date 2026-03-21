@@ -85,10 +85,10 @@ import type { IPutSpecificCardsUnderProperties } from './PutSpecificCardsUnderSy
 import { PutSpecificCardsUnderSystem } from './PutSpecificCardsUnderSystem';
 import type { IShuffleDeckProperties } from './ShuffleDeckSystem';
 import { ShuffleDeckSystem } from './ShuffleDeckSystem';
-import type { ISearchEntireDeckProperties } from './SearchEntireDeckSystem';
-import { SearchEntireDeckSystem } from './SearchEntireDeckSystem';
 import type { IDiscardFromDeckProperties } from './DiscardFromDeckSystem';
 import { DiscardFromDeckSystem } from './DiscardFromDeckSystem';
+import type { IDisplayCardsOrderProperties } from '../core/gameSteps/PromptInterfaces';
+import { DisplayCardsForOrderingSystem } from './DisplayCardsForOrderingSystem';
 
 
 type PropsFactory<Props, TContext extends AbilityContext = AbilityContext> = Props | ((context: TContext) => Props);
@@ -142,6 +142,10 @@ export function moveToTopOfDeck<TContext extends AbilityContext = AbilityContext
             { destination: DeckZoneDestination.DeckTop }
         )
     );
+}
+
+export function displayCardsForOrdering<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDisplayCardsOrderProperties, TContext>) {
+    return new DisplayCardsForOrderingSystem<TContext>(propertyFactory);
 }
 
 /**
@@ -491,10 +495,6 @@ export function discardEntireHand<TContext extends AbilityContext = AbilityConte
  */
 export function deckSearch<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<ISearchDeckProperties<TContext>, TContext>) {
     return new SearchDeckSystem<TContext>(propertyFactory);
-}
-
-export function entireDeckSearch<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<ISearchEntireDeckProperties<TContext>, TContext>) {
-    return new SearchEntireDeckSystem<TContext>(propertyFactory);
 }
 
 export function playCardFromHand<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<Omit<IPlayCardProperties, 'playType' | 'optional'>, TContext>) {

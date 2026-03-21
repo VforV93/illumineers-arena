@@ -1,6 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { CardType, RelativePlayer, Subtype } from '../../../core/Constants';
+import { CardType, Subtype, WildcardRelativePlayer } from '../../../core/Constants';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
@@ -22,7 +22,7 @@ export default class CinderellaGentleAndKind extends CharacterCard {
                 amountToDistribute: 3,
                 canDistributeLess: true,
                 canChooseNoTargets: true,
-                controller: RelativePlayer.Self,
+                controller: WildcardRelativePlayer.Any,
                 cardTypeFilter: CardType.Character,
                 maxTargets: 1,
                 isRemoving: true,

@@ -3,17 +3,17 @@
 
 import type { AbilityContext } from '../core/ability/AbilityContext.js';
 import type { Card } from '../core/card/Card.js';
-import { EventName, DeckZoneDestination, TargetMode, ZoneName } from '../core/Constants.js';
+import { DeckZoneDestination, EventName, TargetMode, ZoneName } from '../core/Constants.js';
 import type { GameEvent } from '../core/event/GameEvent.js';
 import type { GameSystem } from '../core/gameSystem/GameSystem.js';
 import type { IPlayerTargetSystemProperties } from '../core/gameSystem/PlayerTargetSystem.js';
 import { PlayerTargetSystem } from '../core/gameSystem/PlayerTargetSystem.js';
 import type { Player } from '../core/Player.js';
-import { shuffleArray } from '../core/utils/Helpers.js';
 import * as Contract from '../core/utils/Contract.js';
 import * as ChatHelpers from '../core/chat/ChatHelpers.js';
 import type { IDisplayCardsOrderProperties, IDisplayCardsSelectProperties } from '../core/gameSteps/PromptInterfaces.js';
 import type { DeckZone } from '../core/zone/DeckZone.js';
+import { MoveCardSystem } from './MoveCardSystem.js';
 import { ShuffleDeckSystem } from './ShuffleDeckSystem';
 
 type Derivable<T, TContext extends AbilityContext = AbilityContext> = T | ((context: TContext) => T);
@@ -303,20 +303,30 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
     }
 
     private remainingCardsDefaultHandler(context: TContext, event: any, cardsToMove: Card[], shuffleBeforeMoveToBottom: boolean) {
-        if (cardsToMove.length > 0) {
-            if (shuffleBeforeMoveToBottom) {
-                shuffleArray(cardsToMove, context.game.randomGenerator);
-            }
-            for (const card of cardsToMove) {
-                card.moveTo(DeckZoneDestination.DeckBottom);
-            }
-            context.game.addMessage(
-                '{0} puts {1} card{2} on the bottom of their deck',
-                event.player,
-                cardsToMove.length,
-                cardsToMove.length > 1 ? 's' : ''
-            );
+        if (cardsToMove.length === 0) {
+            return;
         }
+        const moveSystem = new MoveCardSystem({
+            destination: DeckZoneDestination.DeckBottom,
+            shuffleMovedCards: shuffleBeforeMoveToBottom,
+            suppressEffectChatMessage: true
+        });
+        moveSystem.setDefaultTargetFn(() => cardsToMove);
+        const events = [];
+        moveSystem.queueGenerateEventGameSteps(events, context);
+        const count = cardsToMove.length;
+        const deckOwner = event.player;
+        context.game.queueSimpleStep(() => {
+            context.game.openEventWindow(events);
+            context.game.queueSimpleStep(() => {
+                context.game.addMessage(
+                    '{0} puts {1} card{2} on the bottom of their deck',
+                    deckOwner,
+                    count,
+                    count > 1 ? 's' : ''
+                );
+            }, 'search deck remaining cards chat');
+        }, 'move remaining search cards to deck bottom');
     }
 
     private remainingCardsImmediateEffectHandler(properties: ISearchDeckProperties, context: TContext, event: any, remainingCards: Card[]): void {

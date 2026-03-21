@@ -17,6 +17,7 @@ export default class LeFouCakeThief extends CharacterCard {
         registrar.addActionAbility({
             title: '[ALL FOR ME] <EXERT>, Banish one of your items — Chosen opponent loses 1 lore and you gain 1 lore.',
             cost: [AbilityHelper.costs.exhaustSelf(), AbilityHelper.costs.defeat({ zoneFilter: ZoneName.Item, controller: RelativePlayer.Self })],
+            cannotTargetFirst: true,
             immediateEffect: AbilityHelper.immediateEffects.sequential((context) => [
                 AbilityHelper.immediateEffects.gainLore({
                     type: GainLoreType.Other,

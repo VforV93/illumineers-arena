@@ -10,6 +10,7 @@ const GameFlowWrapper = require('./GameFlowWrapper.js');
 
 const { ZoneName } = require(path.join(buildServerRoot, 'game/core/Constants.js'));
 const Util = require('./Util');
+const TestSetupError = require('./TestSetupError.js');
 
 class GameStateBuilder {
     constructor() {

@@ -9,6 +9,7 @@ const playerCardProperties = ['hand', 'inkwell', 'character', 'location', 'item'
 const deckFillerCard = 'mickey mouse_brave little tailor';
 const defaultInkwellCount = 20;
 const defaultDeckSize = 8;
+const TestSetupError = require('./TestSetupError.js');
 
 class DeckBuilder {
     /** @param {import('../../server/utils/cardData/UnitTestCardDataGetter.js').UnitTestCardDataGetter} cardDataGetter */

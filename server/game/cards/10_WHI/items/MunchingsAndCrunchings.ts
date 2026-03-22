@@ -33,7 +33,7 @@ export default class MunchingsAndCrunchings extends ItemCard {
 
         registrar.addDecreaseCostAbility({
             title: '[COME ON OUT] You pay 1 less to play characters named Gurgi.',
-            condition: (context) => context.source.isCharacter() && context.source.title?.toLowerCase() === 'gurgi',
+            condition: (context) => context.source.isCharacter() && context.source.hasName('Gurgi'),
             amount: 1
         });
     }

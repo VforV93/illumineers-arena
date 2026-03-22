@@ -15,7 +15,7 @@ export default class ChipRangerLeader extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addConstantAbility({
             title: '[THE VALUE OF FRIENDSHIP] While you have a character named Dale in play, this character gains Support.',
-            condition: (context) => context.player.hasSomePlayCharacter({ condition: (card) => card.title.toLowerCase() === 'dale' }),
+            condition: (context) => context.player.hasSomePlayCharacter({ condition: (card) => card.hasName('Dale') }),
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword(KeywordName.Support),
         });
     }

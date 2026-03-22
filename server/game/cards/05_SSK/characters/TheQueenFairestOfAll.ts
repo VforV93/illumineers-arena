@@ -18,7 +18,7 @@ export default class TheQueenFairestOfAll extends CharacterCard {
             title: '[REFLECTIONS OF VANITY] For each other character named The Queen you have in play, this character gets +1 <LORE>.',
             matchTarget: (card, context) => card === context.source,
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats((_card, context) => {
-                const queenCount = context.source.owner.getPlayCharacters({ condition: (c) => c.title === 'The Queen' && c !== context.source }).length;
+                const queenCount = context.source.owner.getPlayCharacters({ condition: (c) => c.hasName('The Queen') && c !== context.source }).length;
                 return {
                     strength: 0,
                     willpower: 0,

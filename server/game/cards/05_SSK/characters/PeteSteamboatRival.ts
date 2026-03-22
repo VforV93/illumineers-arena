@@ -16,7 +16,7 @@ export default class PeteSteamboatRival extends CharacterCard {
         registrar.addWhenPlayedAbility({
             title: '[SCRAM!] When you play this character, if you have another character named Pete in play, you may banish chosen opposing character.',
             immediateEffect: AbilityHelper.immediateEffects.conditional((context) => ({
-                condition: () => context.player.getPlayCharacters().some((c) => c.title === 'Pete' && c !== context.source),
+                condition: () => context.player.getPlayCharacters().some((c) => c.hasName('Pete') && c !== context.source),
                 onTrue: AbilityHelper.immediateEffects.selectCard({
                     controller: RelativePlayer.Opponent,
                     cardTypeFilter: CardType.Character,

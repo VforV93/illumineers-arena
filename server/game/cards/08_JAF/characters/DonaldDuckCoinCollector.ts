@@ -17,7 +17,7 @@ export default class DonaldDuckCoinCollector extends CharacterCard {
         registrar.addDecreaseCostAbility({
             title: '[HERE, PIGGY, PIGGY] For each item named The Nephews\' Piggy Bank you have in play, you pay 2 less to play this character.',
             amount: (_card, player) =>
-                player.getPlayItems().filter((item) => item.title === 'The Nephews\' Piggy Bank').length * 2,
+                player.getPlayItems().filter((item) => item.hasName("The Nephews' Piggy Bank")).length * 2,
         });
 
         registrar.addWhenPlayedAbility({

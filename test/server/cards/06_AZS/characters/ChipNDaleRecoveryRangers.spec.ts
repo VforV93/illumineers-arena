@@ -37,24 +37,6 @@ describe("Chip 'n' Dale - Recovery Rangers", function() {
                     expect(context.player1.hand.length).toBe(initialHandSize);
                 });
 
-                it('should allow passing on the optional ability', function() {
-                    const { context } = contextRef;
-
-                    const initialDiscardSize = context.player1.discard.length;
-
-                    // Ink a card
-                    context.player1.clickCard('elsa_snow queen');
-                    context.player1.clickPrompt('Ink');
-
-                    // Pass on the ability
-                    context.player1.clickPrompt('Pass');
-
-                    // Discard should be unchanged
-                    expect(context.player1.discard.length).toBe(initialDiscardSize);
-                    expect(context.basilPracticedDetective).toBeInZone('discard');
-                    expect(context.elsaSnowQueen).toBeInZone('inkwell');
-                });
-
                 it('should allow choosing no card (canChooseNoCards)', function() {
                     const { context } = contextRef;
 

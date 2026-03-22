@@ -16,7 +16,7 @@ export default class MickeyMouseEnthusiasticDancer extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addConstantAbility({
             title: '[PERFECT PARTNERS] While you have a character named Minnie Mouse in play, this character gets +2 <STRENGTH>.',
-            condition: (context) => context.source.owner.getPlayCharacters({ condition: (c) => c.title === 'Minnie Mouse' }).length > 0,
+            condition: (context) => context.source.owner.getPlayCharacters({ condition: (c) => c.hasName('Minnie Mouse') }).length > 0,
             matchTarget: (card, context) => card === context.source,
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats({
                 strength: 2, willpower: 0, lore: 0, moveCost: 0, singerValue: 0

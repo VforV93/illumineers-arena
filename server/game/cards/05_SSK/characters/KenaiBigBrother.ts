@@ -18,7 +18,7 @@ export default class KenaiBigBrother extends CharacterCard {
         registrar.addConstantAbility({
             title: '[BROTHERS FOREVER] While this character is exerted, your characters named Koda can\'t be challenged.',
             condition: (context) => context.source.exerted === true,
-            matchTarget: (card, context) => card.isCharacter() && card.owner === context.source.owner && card.title.toLowerCase() === 'koda',
+            matchTarget: (card, context) => card.isCharacter() && card.owner === context.source.owner && card.hasName('Koda'),
             ongoingEffect: AbilityHelper.ongoingEffects.cardCannot({ cannot: AbilityRestriction.BeAttacked }),
         });
     }

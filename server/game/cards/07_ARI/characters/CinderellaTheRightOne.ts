@@ -26,7 +26,7 @@ export default class CinderellaTheRightOne extends CharacterCard {
                 cardTypeFilter: CardType.Item,
                 controller: RelativePlayer.Self,
                 zoneFilter: ZoneName.Discard,
-                cardCondition: (card) => card.title.toLowerCase() === 'the glass slipper',
+                cardCondition: (card) => card.hasName('The Glass Slipper'),
                 immediateEffect: AbilityHelper.immediateEffects.moveToBottomOfDeck()
             },
             ifYouDo: {

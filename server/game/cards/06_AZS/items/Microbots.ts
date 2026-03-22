@@ -21,7 +21,7 @@ export default class Microbots extends ItemCard {
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,
                 immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect((context) => {
-                    const microbotsCount = context.player.getPlayItems().filter((item) => item.title === 'Microbots').length;
+                    const microbotsCount = context.player.getPlayItems().filter((item) => item.hasName('Microbots')).length;
                     return {
                         effect: AbilityHelper.ongoingEffects.modifyStats({
                             strength: -microbotsCount,

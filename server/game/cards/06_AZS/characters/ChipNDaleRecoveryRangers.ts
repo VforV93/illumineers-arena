@@ -33,7 +33,6 @@ export default class ChipNDaleRecoveryRangers extends CharacterCard {
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Discard,
                 controller: RelativePlayer.Self,
-                cardCondition: (card) => card.isCharacter(),
                 immediateEffect: AbilityHelper.immediateEffects.returnToHand(),
             },
         });

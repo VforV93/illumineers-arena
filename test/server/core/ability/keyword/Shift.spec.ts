@@ -55,7 +55,7 @@ describe('Shift Keyword', function() {
                     phase: 'action',
                     player1: {
                         character: ['chip_ranger leader', 'dale_mischievous ranger'],
-                        hand: ["chip 'n' dale_recovery rangers"],
+                        hand: ['chip \'n\' dale_recovery rangers'],
                     },
                     player2: {}
                 });
@@ -69,12 +69,12 @@ describe('Shift Keyword', function() {
 
                 context.player1.clickCard(context.chipNDaleRecoveryRangers);
                 expect(context.player1).toHaveEnabledPromptButtons([
-                    "Play Chip 'n' Dale",
-                    "Play Chip 'n' Dale with Shift",
+                    'Play Chip \'n\' Dale',
+                    'Play Chip \'n\' Dale with Shift',
                     'Cancel'
                 ]);
 
-                context.player1.clickPrompt("Play Chip 'n' Dale with Shift");
+                context.player1.clickPrompt('Play Chip \'n\' Dale with Shift');
                 // Chip Ranger Leader (named "Chip") should be a valid shift target
                 expect(context.player1).toBeAbleToSelectAllOf([context.chipRangerLeader]);
                 context.player1.clickCard(context.chipRangerLeader);
@@ -88,12 +88,12 @@ describe('Shift Keyword', function() {
 
                 context.player1.clickCard(context.chipNDaleRecoveryRangers);
                 expect(context.player1).toHaveEnabledPromptButtons([
-                    "Play Chip 'n' Dale",
-                    "Play Chip 'n' Dale with Shift",
+                    'Play Chip \'n\' Dale',
+                    'Play Chip \'n\' Dale with Shift',
                     'Cancel'
                 ]);
 
-                context.player1.clickPrompt("Play Chip 'n' Dale with Shift");
+                context.player1.clickPrompt('Play Chip \'n\' Dale with Shift');
                 // Dale Mischievous Ranger (named "Dale") should be a valid shift target
                 expect(context.player1).toBeAbleToSelectAllOf([context.daleMischievousRanger]);
                 context.player1.clickCard(context.daleMischievousRanger);
@@ -107,12 +107,12 @@ describe('Shift Keyword', function() {
 
                 context.player1.clickCard(context.chipNDaleRecoveryRangers);
                 expect(context.player1).toHaveEnabledPromptButtons([
-                    "Play Chip 'n' Dale",
-                    "Play Chip 'n' Dale with Shift",
+                    'Play Chip \'n\' Dale',
+                    'Play Chip \'n\' Dale with Shift',
                     'Cancel'
                 ]);
 
-                context.player1.clickPrompt("Play Chip 'n' Dale with Shift");
+                context.player1.clickPrompt('Play Chip \'n\' Dale with Shift');
                 // Both Chip and Dale characters are valid targets; neither is "unrelated"
                 // (This test verifies the correct set of valid targets)
                 expect(context.player1).toBeAbleToSelectExactly([

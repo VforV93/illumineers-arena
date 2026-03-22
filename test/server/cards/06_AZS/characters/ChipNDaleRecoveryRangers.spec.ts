@@ -1,12 +1,12 @@
-describe("Chip 'n' Dale - Recovery Rangers", function() {
+describe('Chip \'n\' Dale - Recovery Rangers', function() {
     integration(function(contextRef) {
-        describe("[SEARCH AND RESCUE] During your turn, whenever a card is put into your inkwell, you may return a character card from your discard to your hand.", function() {
+        describe('[SEARCH AND RESCUE] During your turn, whenever a card is put into your inkwell, you may return a character card from your discard to your hand.', function() {
             describe('when the controller inks a card during their turn', function() {
                 beforeEach(function() {
                     return contextRef.setupTestAsync({
                         phase: 'action',
                         player1: {
-                            character: ["chip 'n' dale_recovery rangers"],
+                            character: ['chip \'n\' dale_recovery rangers'],
                             hand: ['elsa_snow queen', 'doc_bold knight'],
                             discard: ['basil_practiced detective', 'pete_games referee'],
                         },
@@ -59,7 +59,7 @@ describe("Chip 'n' Dale - Recovery Rangers", function() {
                     return contextRef.setupTestAsync({
                         phase: 'action',
                         player1: {
-                            character: ["chip 'n' dale_recovery rangers"],
+                            character: ['chip \'n\' dale_recovery rangers'],
                             hand: ['elsa_snow queen'],
                             discard: [],
                         },
@@ -78,12 +78,12 @@ describe("Chip 'n' Dale - Recovery Rangers", function() {
                 });
             });
 
-            describe("when a card is put into the opponent's inkwell during opponent's turn", function() {
+            describe('when a card is put into the opponent\'s inkwell during opponent\'s turn', function() {
                 beforeEach(function() {
                     return contextRef.setupTestAsync({
                         phase: 'action',
                         player1: {
-                            character: ["chip 'n' dale_recovery rangers"],
+                            character: ['chip \'n\' dale_recovery rangers'],
                             discard: ['basil_practiced detective'],
                         },
                         player2: {

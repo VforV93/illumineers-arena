@@ -1,6 +1,6 @@
-describe("Dale - Friend in Need", function() {
+describe('Dale - Friend in Need', function() {
     integration(function(contextRef) {
-        describe("enters play exerted if no character named Chip is in play", function() {
+        describe('enters play exerted if no character named Chip is in play', function() {
             beforeEach(function() {
                 return contextRef.setupTestAsync({
                     phase: 'action',
@@ -21,7 +21,7 @@ describe("Dale - Friend in Need", function() {
             });
         });
 
-        describe("enters play ready if a character named Chip is in play", function() {
+        describe('enters play ready if a character named Chip is in play', function() {
             beforeEach(function() {
                 return contextRef.setupTestAsync({
                     phase: 'action',
@@ -43,12 +43,12 @@ describe("Dale - Friend in Need", function() {
             });
         });
 
-        describe("enters play ready if Chip 'n' Dale Recovery Rangers is in play (counts as Chip)", function() {
+        describe('enters play ready if Chip \'n\' Dale Recovery Rangers is in play (counts as Chip)', function() {
             beforeEach(function() {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        character: ["chip 'n' dale_recovery rangers"],
+                        character: ['chip \'n\' dale_recovery rangers'],
                         hand: ['dale_friend in need'],
                         inkwell: 20,
                     },
@@ -56,7 +56,7 @@ describe("Dale - Friend in Need", function() {
                 });
             });
 
-            it("should enter play ready because Chip 'n' Dale counts as Chip", function() {
+            it('should enter play ready because Chip \'n\' Dale counts as Chip', function() {
                 const { context } = contextRef;
                 context.player1.clickCard('dale_friend in need');
                 context.player1.clickPrompt('Play Dale');

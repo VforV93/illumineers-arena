@@ -36,7 +36,7 @@ export default class MauriceUnconventionalInventor extends CharacterCard {
                     return [
                         AbilityHelper.immediateEffects.draw({ amount: 1 }),
                         AbilityHelper.immediateEffects.conditional(() => ({
-                            condition: () => sacrificed?.hasName("Maurice's Machine"),
+                            condition: () => sacrificed?.hasName('Maurice\'s Machine'),
                             onTrue: AbilityHelper.immediateEffects.selectCard({
                                 canChooseNoCards: true,
                                 cardTypeFilter: CardType.Character,

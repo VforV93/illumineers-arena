@@ -14,12 +14,14 @@ export function getCostAdjustStagesInEvaluationOrder(): CostAdjustStage[] {
 
 /**
  * Returns cost adjust stages in trigger (apply) order.
- * Increase_2 is evaluation-only and is not re-applied during payment.
+ * Must mirror {@link getCostAdjustStagesInEvaluationOrder} so the trigger pass replays the same
+ * transformations as the evaluate pass (starting from the base resource cost each time).
  */
 export function getCostAdjustStagesInTriggerOrder(): CostAdjustStage[] {
     return [
-        CostAdjustStage.Standard_0,
-        CostAdjustStage.PayStage_1
+        CostAdjustStage.Increase_2,
+        CostAdjustStage.PayStage_1,
+        CostAdjustStage.Standard_0
     ];
 }
 

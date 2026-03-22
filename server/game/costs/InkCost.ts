@@ -137,14 +137,13 @@ export abstract class InkCost<TCard extends Card = Card> implements ICost<Abilit
 
     /**
      * Builds the trigger-pass result object.
-     * Starts from the BASE resource cost (not the evaluate-pass adjusted cost) so that
-     * the matching adjusters are applied exactly once, converging to the same final cost
-     * as the evaluate pass without double-counting.
+     * Starts from the base resource cost and replays stages in trigger order (same as evaluation)
+     * so the final cost matches the evaluate pass without copying state.
      */
     protected initializeTriggerResult(evaluationResult: IAbilityCostAdjustmentProperties, context: AbilityContext<TCard>): ICostAdjustTriggerResult {
         return {
             adjustedCost: new SimpleAdjustedCost(this.getBaseResourceCost(context)),
-            adjustStage: CostAdjustStage.Standard_0,
+            adjustStage: CostAdjustStage.Increase_2,
             matchingAdjusters: evaluationResult.matchingAdjusters,
             triggeredAdjusters: new Set<CostAdjuster>()
         };

@@ -6,17 +6,17 @@ import type { SimpleAdjustedCost } from './evaluation/SimpleAdjustedCost';
  * The ordered stages of cost adjustment in Lorcana.
  *
  * Evaluation and trigger passes both iterate in the same order so affordability matches payment:
- * Increase_2 → PayStage_1 → Standard_0
+ * Increase_2 → Standard_0 → PayStage_1
  */
 export enum CostAdjustStage {
 
-    /** Simple discount / free adjusters (most common) */
+    /** Simple discount / free adjusters (after increases, before pay-stage override) */
     Standard_0 = 'standard_0',
 
-    /** ModifyPayStage adjuster — overrides the remaining cost after discounts */
+    /** ModifyPayStage — runs last; `payStageAmount` receives the cost after increases and standard adjusters */
     PayStage_1 = 'payStage_1',
 
-    /** Cost increases — evaluated first so discounts can see the full cost */
+    /** Cost increases — first so later stages see the raised cost */
     Increase_2 = 'increase_2'
 }
 

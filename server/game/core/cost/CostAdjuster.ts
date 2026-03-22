@@ -106,6 +106,15 @@ export abstract class CostAdjuster {
      */
     protected abstract applyMaxAdjustmentAmount(card: Card, context: AbilityContext, result: ICostAdjustmentResolutionProperties): void;
 
+    /**
+     * When the cost is already zero, the evaluate pass skips {@link applyMaxAdjustmentAmount} but still
+     * records the adjuster in `matchingAdjusters`. The trigger pass must skip applying and limit tracking
+     * the same way, or {@link markUsed} would fire for adjusters that did not change the cost.
+     */
+    protected shouldSkipApplyBecauseCostAlreadyZero(result: ICostAdjustmentResolutionProperties): boolean {
+        return result.adjustedCost.value === 0;
+    }
+
     // -------------------------------------------------------------------------
     // Evaluate pass
     // -------------------------------------------------------------------------
@@ -121,7 +130,7 @@ export abstract class CostAdjuster {
 
         evaluationResult.matchingAdjusters.get(this.costAdjustStage).push(this);
 
-        if (evaluationResult.adjustedCost.value === 0) {
+        if (this.shouldSkipApplyBecauseCostAlreadyZero(evaluationResult)) {
             return;
         }
 
@@ -138,6 +147,10 @@ export abstract class CostAdjuster {
      */
     public checkApplyCostAdjustment(card: Card, context: AbilityContext, triggerResult: ICostAdjustTriggerResult): void {
         if (!this.canAdjust(card, context)) {
+            return;
+        }
+
+        if (this.shouldSkipApplyBecauseCostAlreadyZero(triggerResult)) {
             return;
         }
 

@@ -1,28 +1,29 @@
 import { CostAdjustStage } from './CostInterfaces';
 
 /**
- * Returns cost adjust stages in evaluation order (backwards: increases first so they are visible
- * to later stages, then discounts).
+ * Single canonical stage order for both evaluation and trigger passes.
+ * Increases first so later stages see the raised cost; then pay-stage overrides; then standard discounts.
+ * Evaluation and trigger must use the same sequence or affordability and payment can disagree.
+ */
+const costAdjustStagesOrder: readonly CostAdjustStage[] = [
+    CostAdjustStage.Increase_2,
+    CostAdjustStage.PayStage_1,
+    CostAdjustStage.Standard_0
+];
+
+/**
+ * Returns cost adjust stages in evaluation order (increases → pay-stage → standard discounts).
  */
 export function getCostAdjustStagesInEvaluationOrder(): CostAdjustStage[] {
-    return [
-        CostAdjustStage.Increase_2,
-        CostAdjustStage.PayStage_1,
-        CostAdjustStage.Standard_0
-    ];
+    return [...costAdjustStagesOrder];
 }
 
 /**
  * Returns cost adjust stages in trigger (apply) order.
- * Must mirror {@link getCostAdjustStagesInEvaluationOrder} so the trigger pass replays the same
- * transformations as the evaluate pass (starting from the base resource cost each time).
+ * Same sequence as {@link getCostAdjustStagesInEvaluationOrder}.
  */
 export function getCostAdjustStagesInTriggerOrder(): CostAdjustStage[] {
-    return [
-        CostAdjustStage.Increase_2,
-        CostAdjustStage.PayStage_1,
-        CostAdjustStage.Standard_0
-    ];
+    return [...costAdjustStagesOrder];
 }
 
 /**

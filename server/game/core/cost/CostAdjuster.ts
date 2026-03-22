@@ -1,7 +1,7 @@
 import type { AbilityContext } from '../ability/AbilityContext';
 import type { IAbilityLimit } from '../ability/AbilityLimit';
 import type { Card } from '../card/Card';
-import type { CardTypeFilter } from '../Constants';
+import type { CardTypeFilter, PlayType } from '../Constants';
 import { WildcardCardType } from '../Constants';
 import type Game from '../Game';
 import type { Player } from '../Player';
@@ -32,6 +32,9 @@ export interface ICostAdjusterPropertiesBase {
 
     /** Whether the cost adjuster should adjust activation costs for abilities. Defaults to false. */
     matchAbilityCosts?: boolean;
+
+    /** If set, this adjuster only applies when the card is played with the specified PlayType (e.g. Shift only). */
+    playType?: PlayType;
 
     /** If the cost adjustment is related to attach targets, this creates a condition for the card being attached to */
     attachTargetCondition?: (attachTarget: Card, adjusterSource: Card, context: AbilityContext) => boolean;
@@ -69,8 +72,10 @@ export abstract class CostAdjuster {
     private readonly amount?: number | ((card: Card, player: Player, context: AbilityContext) => number);
     private readonly match?: (card: Card, adjusterSource: Card) => boolean;
     private readonly cardTypeFilter?: CardTypeFilter;
+    private readonly playType?: PlayType;
     private readonly attachTargetCondition?: (attachTarget: Card, adjusterSource: Card, context: AbilityContext<any>) => boolean;
     private readonly matchAbilityCosts: boolean;
+    private _isCancelled = false;
 
     public constructor(
         protected game: Game,
@@ -90,6 +95,7 @@ export abstract class CostAdjuster {
 
         this.match = properties.match;
         this.cardTypeFilter = properties.cardTypeFilter ?? WildcardCardType.Any;
+        this.playType = properties.playType ?? null;
         this.attachTargetCondition = properties.attachTargetCondition;
 
         this.limit = properties.limit;
@@ -110,8 +116,14 @@ export abstract class CostAdjuster {
      * When the cost is already zero, the evaluate pass skips {@link applyMaxAdjustmentAmount} but still
      * records the adjuster in `matchingAdjusters`. The trigger pass must skip applying and limit tracking
      * the same way, or {@link markUsed} would fire for adjusters that did not change the cost.
+     *
+     * {@link CostAdjustType.Increase} is excluded: increases run first and must be able to raise a 0 base cost
+     * (e.g. a free or discounted-to-zero card under a cost-increase effect).
      */
     protected shouldSkipApplyBecauseCostAlreadyZero(result: ICostAdjustmentResolutionProperties): boolean {
+        if (this.costAdjustType === CostAdjustType.Increase) {
+            return false;
+        }
         return result.adjustedCost.value === 0;
     }
 
@@ -124,7 +136,7 @@ export abstract class CostAdjuster {
      * `evaluationResult.matchingAdjusters` and calls `applyMaxAdjustmentAmount` to update the cost.
      */
     public resolveCostAdjustment(card: Card, context: AbilityContext, evaluationResult: ICostAdjustEvaluationIntermediateResult): void {
-        if (!this.canAdjust(card, context)) {
+        if (this._isCancelled || !this.canAdjust(card, context)) {
             return;
         }
 
@@ -146,7 +158,7 @@ export abstract class CostAdjuster {
      * in `triggeredAdjusters` so limits can be incremented after payment.
      */
     public checkApplyCostAdjustment(card: Card, context: AbilityContext, triggerResult: ICostAdjustTriggerResult): void {
-        if (!this.canAdjust(card, context)) {
+        if (this._isCancelled || !this.canAdjust(card, context)) {
             return;
         }
 
@@ -171,6 +183,10 @@ export abstract class CostAdjuster {
             return false;
         }
 
+        if (this.playType && this.playType !== context.playType) {
+            return false;
+        }
+
         const cardType = card.type;
 
         return EnumHelpers.cardTypeMatches(cardType, this.cardTypeFilter) &&
@@ -190,7 +206,12 @@ export abstract class CostAdjuster {
         return !!this.limit && this.limit.isAtMax(this.source.controller) && !this.limit.isRepeatable();
     }
 
+    public cancel(): void {
+        this._isCancelled = true;
+    }
+
     public unregisterEvents(): void {
+        this._isCancelled = true;
         this.limit?.unregisterEvents(this.game);
     }
 

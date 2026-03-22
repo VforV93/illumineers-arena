@@ -34,3 +34,4 @@ export function getCostAdjustStagesInTriggerOrder(): CostAdjustStage[] {
 export function isInteractiveCostAdjusterStage(_stage: CostAdjustStage): boolean {
     return false;
 }
+

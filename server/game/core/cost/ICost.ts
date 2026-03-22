@@ -8,7 +8,6 @@ import type { IAbilityCostAdjustmentProperties } from './CostInterfaces';
 export interface ICostResult {
     canCancel: boolean;
     cancelled: boolean;
-    events: GameEvent[];
     playCosts: boolean;
     triggerCosts: boolean;
 

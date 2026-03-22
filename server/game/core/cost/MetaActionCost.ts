@@ -2,14 +2,14 @@ import type { AbilityContext } from '../ability/AbilityContext';
 import { WildcardZoneName, RelativePlayer } from '../Constants';
 import type { ICost, ICostResult } from './ICost';
 import type { GameSystem } from '../gameSystem/GameSystem';
-// import type { ISelectCardProperties } from '../../gameSystems/SelectCardSystem';
+import type { ISelectCardProperties } from '../../gameSystems/SelectCardSystem';
 import { GameSystemCost } from './GameSystemCost';
 import type { GameEvent } from '../event/GameEvent';
 import type { Player } from '../Player';
 
 export class MetaActionCost<TContext extends AbilityContext = AbilityContext> extends GameSystemCost<TContext> implements ICost<TContext> {
     public constructor(
-        public override gameSystem: GameSystem<TContext, any>,  //  ISelectCardProperties  TODO
+        public override gameSystem: GameSystem<TContext, ISelectCardProperties<TContext>>,
         public activePromptTitle: string
     ) {
         super(gameSystem);

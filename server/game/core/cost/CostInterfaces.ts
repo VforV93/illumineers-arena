@@ -44,5 +44,5 @@ export interface ICostAdjustTriggerResult extends ICostAdjustmentResolutionPrope
 export interface ICostAdjustEvaluationIntermediateResult extends ICostAdjustmentResolutionProperties {
     adjustedCost: AdjustedCostEvaluator;
 }
-
 export type ICostAdjustResult = ICostAdjustTriggerResult | ICostAdjustEvaluationIntermediateResult;
+

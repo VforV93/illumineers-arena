@@ -11,7 +11,7 @@ export function modifyCost(properties: ICostAdjusterProperties) {
         apply: (player: Player, context: AbilityContext) => {
             // since the properties object of modifyCost is generated once and then captured, need to copy the limit every
             // time the properties are used so that each instance of the cost adjuster has a unique limit
-            const propertiesWithClonedLimit = Object.assign(properties, { limit: properties.limit?.clone() });
+            const propertiesWithClonedLimit = { ...properties, limit: properties.limit?.clone() };
             const adjuster = CostAdjusterFactory.create(context.game, context.source, propertiesWithClonedLimit);
 
             player.addCostAdjuster(adjuster);

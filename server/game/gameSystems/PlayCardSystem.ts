@@ -29,7 +29,6 @@ export interface IPlayCardProperties extends ICardTargetSystemProperties {
 
     /** Override which player is considered to be playing the card */
     playerOverride?: RelativePlayer;
-    exploitValue?: number;
 
     /** For action/song plays: move the card here instead of discard after resolution (e.g. DeckZoneDestination.DeckBottom) */
     destinationAfterPlay?: MoveZoneDestination;
@@ -169,7 +168,6 @@ export class PlayCardSystem<TContext extends AbilityContext = AbilityContext> ex
             costAdjusters,
             entersExerted: properties.entersExerted,
             canPlayFromAnyZone: properties.canPlayFromAnyZone,
-            exploitValue: properties.exploitValue,
             destinationAfterPlay: properties.destinationAfterPlay,
         };
     }

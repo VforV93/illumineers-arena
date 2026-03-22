@@ -8,7 +8,7 @@ import type { RelativePlayerFilter } from '../Constants.js';
 import { AbilityType, GameStateChangeRequired, Stage, SubStepCheck, TargetMode } from '../Constants.js';
 import { RelativePlayer } from '../Constants.js';
 import type { Card } from '../card/Card.js';
-import type { ICost, ICostResult } from '../cost/ICost.js';
+import type { ICost } from '../cost/ICost.js';
 import type { Player } from '../Player.js';
 import * as Contract from '../utils/Contract.js';
 import * as Helpers from '../utils/Helpers.js';
@@ -236,23 +236,6 @@ export abstract class PlayerOrCardAbility<T extends IPlayerOrCardAbilityState = 
         }
 
         return costs;
-    }
-
-    public resolveCosts(context: AbilityContext, results: ICostResult) {
-        for (const cost of this.getCosts(context, results.playCosts, results.triggerCosts)) {
-            context.game.queueSimpleStep(() => {
-                if (!results.cancelled) {
-                    // Evaluate pass: check affordability and populate costAdjustments (InkCost only).
-                    if (cost.resolve) {
-                        cost.resolve(context, results);
-                    }
-                    // Trigger pass: apply adjustments and queue payment events.
-                    if (!results.cancelled) {
-                        cost.queueGameStepsForAdjustmentsAndPayment(results.events, context, results);
-                    }
-                }
-            }, `Resolve cost '${cost.constructor.name}' for ${this}`);
-        }
     }
 
     protected getCostsMessages(context: AbilityContext): MsgArg[] {

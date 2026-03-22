@@ -190,11 +190,14 @@ export abstract class CostAdjuster {
             return true;
         }
 
-        // If a target has been selected (e.g. during cost stage), check against it
-        if (context.target != null) {
-            return this.attachTargetCondition(context.target as Card, this.source, context);
+        // Match pre-refactor behavior: ICanAdjustProperties.attachTarget was context.target.
+        // Without a chosen attach/shift target, do not match — otherwise adjusters that only
+        // gate on playType inside attachTargetCondition would apply to every play (cost runs
+        // with the correct playType but target is still unset for non-shift plays).
+        if (context.target == null) {
+            return false;
         }
 
-        return true;
+        return this.attachTargetCondition(context.target as Card, this.source, context);
     }
 }

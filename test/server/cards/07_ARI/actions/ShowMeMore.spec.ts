@@ -7,7 +7,7 @@ describe('Show Me More!', function() {
                     player1: {
                         hand: ['show me more!'],
                         inkwell: ['elsa_snow queen', 'basil_practiced detective'],
-                        deck: ['doc_bold knight', 'pete_games referee', 'be prepared']
+                        deck: ['doc_bold knight', 'pete_games referee', 'be prepared', 'genie_wish fulfilled']
                     },
                     player2: {
                         deck: ['jasmine_queen of agrabah', 'fire the cannons!', 'smash']
@@ -56,10 +56,10 @@ describe('Show Me More!', function() {
                         player1: {
                             hand: ['show me more!'],
                             inkwell: ['elsa_snow queen', 'basil_practiced detective'],
-                            deck: ['doc_bold knight', 'pete_games referee', 'be prepared']
+                            deck: ['doc_bold knight', 'pete_games referee', 'be prepared', 'smash']
                         },
                         player2: {
-                            deck: ['jasmine_queen of agrabah', 'fire the cannons!']
+                            deck: ['jasmine_queen of agrabah', 'fire the cannons!', 'smash']
                         }
                     });
                 });

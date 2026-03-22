@@ -170,7 +170,7 @@ describe('They Never Come Back', function() {
                     phase: 'action',
                     player1: {
                         hand: ['they never come back'],
-                        deck: ['basil_practiced detective'],
+                        deck: ['basil_practiced detective', 'pete_games referee', 'mickey mouse_brave little tailor'],
                         character: [
                             { card: 'elsa_snow queen', exerted: true },
                             { card: 'doc_bold knight', exerted: true }

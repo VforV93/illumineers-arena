@@ -1,5 +1,5 @@
 import { DrawSystem } from '../../../gameSystems/DrawSystem';
-import { PhaseName } from '../../Constants';
+import { GameEndReason, PhaseName } from '../../Constants';
 import { TriggerHandlingMode } from '../../event/EventWindow';
 import type Game from '../../Game';
 import { SimpleStep } from '../SimpleStep';
@@ -16,6 +16,12 @@ export class DrawPhase extends Phase {
 
     private drawOne() {
         const player = this.game.actionPhaseActivePlayer;
+
+        if (player.drawDeck.length === 0) {
+            this.game.addMessage('{0} cannot draw a card and loses the game', player);
+            this.game.endGame(player.opponent, GameEndReason.DeckOut);
+            return;
+        }
 
         // create a single event for drawing cards step
         new DrawSystem({ amount: 1 }).resolve(

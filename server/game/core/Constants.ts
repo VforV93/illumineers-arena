@@ -609,6 +609,7 @@ export enum GameErrorSeverity {
 
 export enum GameEndReason {
     Concede = 'concede',
+    DeckOut = 'deckOut',
     GameRules = 'gameRules',
     PlayerLeft = 'playerLeft',
 }

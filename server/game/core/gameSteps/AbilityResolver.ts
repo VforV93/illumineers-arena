@@ -5,7 +5,8 @@ import { GameEvent } from '../event/GameEvent.js';
 import type Game from '../Game.js';
 import type { AbilityContext } from '../ability/AbilityContext.js';
 import type { ITargetResult } from '../ability/abilityTargets/TargetResolver.js';
-import type { ICostResult } from '../cost/ICost.js';
+import type { ICost, ICostResult } from '../cost/ICost.js';
+import * as Helpers from '../utils/Helpers.js';
 import type { Player } from '../Player';
 import { PromptType } from './PromptInterfaces.js';
 
@@ -198,7 +199,6 @@ export class AbilityResolver extends BaseStepWithPipeline {
     private queueInitiateAbilitySteps() {
         this.game.queueSimpleStep(() => this.resolveCosts(), 'resolveCosts');
         this.game.queueSimpleStep(() => this.payCosts(), 'payCosts');
-        this.game.queueSimpleStep(() => this.checkCostsWerePaid(), 'checkCostsWerePaid');
         this.game.queueSimpleStep(() => this.resolveTargets(), 'resolveTargets');
         this.game.queueSimpleStep(() => this.checkForCancel(), 'checkForCancel');
         this.game.queueSimpleStep(() => this.executeHandler(), 'executeHandler');
@@ -225,21 +225,10 @@ export class AbilityResolver extends BaseStepWithPipeline {
         }
     }
 
-    // TODO: add passHandler support here
-    private resolveCosts() {
-        if (this.cancelled) {
-            return;
-        }
-        this.costResults.canCancel = this.canCancel;
-        this.context.stage = Stage.Cost;
-        this.context.ability.resolveCosts(this.context, this.costResults);
-    }
-
     private getCostResults(): ICostResult {
         return {
             cancelled: false,
             canCancel: this.canCancel,
-            events: [],
             playCosts: true,
             triggerCosts: true
         };
@@ -278,28 +267,94 @@ export class AbilityResolver extends BaseStepWithPipeline {
         return context.ability.title;
     }
 
-    private payCosts() {
+    /**
+     * Evaluate pass for all costs.
+     * Runs `cost.resolve()` on each cost to check affordability and populate
+     * adjuster context (e.g. `costAdjustments` for InkCost). If any cost
+     * cancels, the entire ability is cancelled before any payment commits.
+     */
+    // TODO: add passHandler support here
+    private resolveCosts() {
         if (this.cancelled) {
             return;
-        } else if (this.costResults.cancelled) {
-            this.cancelled = true;
-            return;
         }
+        this.costResults.canCancel = this.canCancel;
+        this.context.stage = Stage.Cost;
 
-        this.resolutionComplete = true;
-        if (this.costResults.events.length > 0) {
-            this.game.openEventWindow(this.costResults.events);
+        const abilityCosts = this.context.ability.getCosts(this.context, this.costResults.playCosts, this.costResults.triggerCosts);
+        for (const cost of abilityCosts) {
+            if (cost.resolve) {
+                cost.resolve(this.context, this.costResults);
+
+                if (this.costResults.cancelled) {
+                    this.cancelled = true;
+                    return;
+                }
+            }
         }
     }
 
-    private checkCostsWerePaid() {
+    /**
+     * Trigger (apply) pass for all costs, with interactive cost reordering.
+     * MetaActionCosts (e.g. "defeat a card") are prioritised so the player
+     * can cancel before non-interactive costs (ink) are committed.
+     * Each cost gets its own event window.
+     */
+    private payCosts() {
         if (this.cancelled) {
             return;
         }
-        this.cancelled = this.costResults.events.some((event) => event.isCancelled);
-        if (this.cancelled) {
-            this.game.addMessage('{0} attempted to use {1}, but did not successfully pay the required costs', this.context.player, this.context.source);
+
+        const abilityCosts = this.context.ability.getCosts(this.context, this.costResults.playCosts, this.costResults.triggerCosts);
+
+        // Prioritize interactive costs (MetaActionCost) so the player can cancel before ink is exerted
+        const { trueAra: metaActionCosts, falseAra: otherCosts } = Helpers.splitArray(
+            abilityCosts,
+            (cost) => !!cost.isMetaActionCost?.()
+        );
+        const orderedCosts = metaActionCosts.concat(otherCosts);
+
+        for (const cost of orderedCosts) {
+            this.game.queueSimpleStep(
+                () => this.queueGameStepsForCost(cost),
+                `queue cost '${cost.constructor.name}'`
+            );
         }
+
+        this.game.queueSimpleStep(() => {
+            if (!this.cancelled && !this.costResults.cancelled) {
+                this.resolutionComplete = true;
+            }
+        }, 'mark resolution committed');
+    }
+
+    /**
+     * Queues the trigger pass for a single cost, then a check step that opens
+     * a per-cost event window. Matches the forceteki per-cost payment pattern.
+     */
+    private queueGameStepsForCost(cost: ICost) {
+        if (this.cancelled) {
+            return;
+        }
+
+        const costEvents: GameEvent[] = [];
+        cost.queueGameStepsForAdjustmentsAndPayment(costEvents, this.context, this.costResults);
+
+        this.game.queueSimpleStep(() => {
+            if (this.costResults.cancelled) {
+                if (this.resolutionComplete) {
+                    this.game.addMessage('{0} attempted to use {1}, but did not successfully pay the required costs', this.context.player, this.context.source);
+                }
+                this.cancelled = true;
+                return;
+            }
+
+            if (costEvents.length > 0) {
+                this.costResults.canCancel = false;
+                this.resolutionComplete = true;
+                this.game.openEventWindow(costEvents);
+            }
+        }, `check + pay cost '${cost.constructor.name}'`);
     }
 
     private resolveTargets() {
@@ -310,7 +365,12 @@ export class AbilityResolver extends BaseStepWithPipeline {
 
         const ability = this.context.ability;
 
-        if (this.context.ability.hasTargets() && !ability.hasSomeLegalTarget(this.context) && !ability.canResolveWithoutLegalTargets) {
+        if (
+            this.context.ability.hasTargets() &&
+            !ability.checkAllTargets(this.context) &&
+            !ability.hasSomeLegalTarget(this.context) &&
+            !ability.canResolveWithoutLegalTargets
+        ) {
             // Ability cannot resolve, so display a message and cancel it
             this.game.addMessage('{0} attempted to use {1}, but there are insufficient legal targets', this.context.player, this.context.source);
             this.cancelled = true;

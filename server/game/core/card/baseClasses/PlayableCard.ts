@@ -155,10 +155,6 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
     }
 
     protected buildPlayCardActions(playType: PlayType = PlayType.PlayFromHand, propertyOverrides: IPlayCardActionOverrides = null): PlayCardAction[] {
-        // add this card's Exploit amount onto any that come from the property overrides
-        // const exploitValue = this.getNumericKeywordTotal(KeywordName.Exploit);  TODO clean this function!!!
-        // const propertyOverridesWithExploit = Helpers.mergeNumericProperty(propertyOverrides, 'exploitValue', exploitValue);
-
         let defaultPlayAction: PlayCardAction = null;
         // if (playType === PlayType.Piloting) {  Add here the sing a song function?
         //     if (this.hasSomeKeyword(KeywordName.Piloting)) {

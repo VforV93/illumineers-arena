@@ -47,5 +47,35 @@ describe('Raksha Fearless Mother', function() {
                 expect(context.player1.exertedInkCount).toBe(2);
             });
         });
+
+        describe('[ON PATROL] with ink that only covers discounted move cost', function () {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        character: ['raksha_fearless mother'],
+                        location: ['the bitterwood_underground forest', 'the great illuminary_abandoned laboratory'],
+                        inkwell: 1
+                    },
+                    player2: {}
+                });
+            });
+
+            it('should complete move when only the discounted cost is affordable (evaluate pass must not assume full cost)', function () {
+                const { context } = contextRef;
+
+                expect(context.player1.player.readyInksCount).toBe(1);
+
+                context.player1.clickCard(context.rakshaFearlessMother);
+                context.player1.clickPrompt('Move to Location');
+                context.player1.clickCard(context.theBitterwoodUndergroundForest);
+                expect(context.player1).toHaveEnabledPromptButtons(['Trigger', 'Pass']);
+                context.player1.clickPrompt('Trigger');
+
+                expect(context.rakshaFearlessMother.isInLocation(context.theBitterwoodUndergroundForest)).toBeTrue();
+                expect(context.player1.exertedInkCount).toBe(1);
+                expect(context.player1.player.readyInksCount).toBe(0);
+            });
+        });
     });
 });

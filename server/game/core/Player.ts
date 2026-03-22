@@ -23,8 +23,7 @@ import type { Deck } from '../../utils/deck/Deck';
 import type { ZoneAbstract } from './zone/ZoneAbstract';
 import { InkwellZone } from './zone/InkwellZone';
 import type { IInPlayCard } from './card/baseClasses/InPlayCard';
-import type { IGetMatchingCostAdjusterProperties, IRunCostAdjustmentProperties } from './cost/CostInterfaces';
-import { CostAdjustType, type CostAdjuster, type ICanAdjustProperties } from './cost/CostAdjuster';
+import type { CostAdjuster } from './cost/CostAdjuster';
 import type { IPlayZoneCardFilterProperties } from './zone/PlayZone';
 import * as EnumHelpers from './utils/EnumHelpers';
 import type { IDeckListForLoading } from '../../utils/deck/DeckInterfaces';
@@ -419,123 +418,9 @@ export class Player extends GameObject<IPlayerState> {
     }
 
 
-    /**
-     * Checks if any Cost Adjusters on this Player apply to the passed card/target, and returns the cost to play the cost if they are used.
-     * Accounts for aspect penalties and any modifiers to those specifically
-     * @param cost
-     * @param aspects
-     * @param context
-     * @param properties Additional parameters for determining cost adjustment
-     */
-    public getAdjustedPlayCardCost(cost: number, context: AbilityContext, properties: IRunCostAdjustmentProperties = null) {  //  aspects: Aspect[]  TODO: think a way of implementing the shift
-        Contract.assertNonNegative(cost);
-
-        const card = context.source;
-
-        // if any aspect penalties, check modifiers for them separately
-        const aspectPenaltiesTotal = 0;
-
-        // const penaltyAspects = this.getPenaltyAspects(aspects);
-        // for (const penaltyAspect of penaltyAspects) {
-        //     const penaltyAspectParams = { ...properties, penaltyAspect };
-        //     aspectPenaltiesTotal += this.runAdjustersForAspectPenalties(2, context, penaltyAspectParams);
-        // }
-
-        const penalizedCost = cost + aspectPenaltiesTotal;
-        return this.runAdjustersForCost(penalizedCost, card, context, properties);
-    }
-
-    /**
-     * Runs the Adjusters for a specific cost type - either base cost or an aspect penalty - and returns the modified result
-     * @param baseCost
-     * @param card
-     * @param target
-     * @param properties Additional parameters for determining cost adjustment
-     */
-    public runAdjustersForCost(baseCost: number, card, context, properties: IRunCostAdjustmentProperties) {
-        const matchingAdjusters = this.getMatchingCostAdjusters(context, properties);
-        const costIncreases = matchingAdjusters
-            .filter((adjuster) => adjuster.costAdjustType === CostAdjustType.Increase)
-            .reduce((cost, adjuster) => cost + adjuster.getAmount(card, this, context), 0);
-        const costDecreases = matchingAdjusters
-            .filter((adjuster) => adjuster.costAdjustType === CostAdjustType.Decrease)
-            .reduce((cost, adjuster) => cost + adjuster.getAmount(card, this, context), 0);
-
-        baseCost += costIncreases;
-        let reducedCost = baseCost - costDecreases;
-
-        if (matchingAdjusters.some((adjuster) => adjuster.costAdjustType === CostAdjustType.Free)) {
-            reducedCost = 0;
-        }
-
-        // run any cost adjusters that affect the "pay costs" stage last
-        const payStageAdjustment = matchingAdjusters
-            .filter((adjuster) => adjuster.costAdjustType === CostAdjustType.ModifyPayStage)
-            .reduce((cost, adjuster) => cost + adjuster.getAmount(card, this, context, reducedCost), 0);
-
-        reducedCost += payStageAdjustment;
-
-        return Math.max(reducedCost, 0);
-    }
-
-    /**
-     * @param context
-     * @param properties Additional parameters for determining cost adjustment
-     */
-    public getMatchingCostAdjusters(context: AbilityContext, properties: IGetMatchingCostAdjusterProperties = null): CostAdjuster[] {
-        const canAdjustProps: ICanAdjustProperties = { ...properties, isAbilityCost: !context.ability.isPlayCardAbility() };
-
-        const allMatchingAdjusters = this.costAdjusters.concat(properties?.additionalCostAdjusters ?? [])
-            .filter((adjuster) => {
-                // TODO: logic to handle upgrade!!! remove if not needed
-                // // TODO: Make this work with Piloting
-                // if (context.stage === Stage.Cost && !context.target && context.source.isUpgrade()) {
-                //     const upgrade = context.source;
-                //     return context.game.getArenaUnits()  getPlayCharacters??
-                //         .filter((unit) => upgrade.canShift(unit, context, this))
-                //         .some((unit) => adjuster.canAdjust(upgrade, context, { attachTarget: unit, ...canAdjustProps }));
-                // }
-
-                return adjuster.canAdjust(context.source, context, { attachTarget: context.target, ...canAdjustProps });
-            });
-
-        // TODO: logic to handle exploit!!! remove if not needed
-        // if (properties?.ignoreExploit) {
-        //     return allMatchingAdjusters.filter((adjuster) => !adjuster.isExploit());
-        // }
-
-        // const { trueAra: exploitAdjusters, falseAra: nonExploitAdjusters } =
-        //             Helpers.splitArray(allMatchingAdjusters, (adjuster) => adjuster.isExploit());
-
-        // // if there are multiple Exploit adjusters, generate a single merged one to represent the total Exploit value
-        // const costAdjusters = nonExploitAdjusters;
-        // if (exploitAdjusters.length > 1) {
-        //     Contract.assertTrue(exploitAdjusters.every((adjuster) => adjuster.isExploit()));
-        //     Contract.assertTrue(context.source.hasCost());
-        //     costAdjusters.unshift(new MergedExploitCostAdjuster(exploitAdjusters, context.source, context));
-        // } else {
-        //     costAdjusters.unshift(...exploitAdjusters);
-        // }
-
-        return allMatchingAdjusters;
-    }
-
-    /**
-     * Mark all cost adjusters which are valid for this card/target/playingType as used, and remove them if they have no uses remaining
-     * @param {PlayType} playingType
-     * @param {Card} card DrawCard
-     * @param {AbilityContext} context
-     * @param {Card=} target BaseCard
-     */
-    public markUsedAdjusters(playingType: PlayType, card: Card, context: AbilityContext, target: Card | undefined = null) {
-        const canAdjustProps: ICanAdjustProperties = { attachTarget: target, isAbilityCost: !context.ability.isPlayCardAbility() };
-        const matchingAdjusters = this.costAdjusters.filter((adjuster) => adjuster.canAdjust(card, context, canAdjustProps));
-        matchingAdjusters.forEach((adjuster) => {
-            adjuster.markUsed();
-            if (adjuster.isExpired()) {
-                this.removeCostAdjuster(adjuster);
-            }
-        });
+    /** Returns a copy of the player's active cost adjusters. Used by InkCost for the two-pass evaluation. */
+    public getCostAdjusters(): CostAdjuster[] {
+        return [...this.costAdjusters];
     }
 
     /**

@@ -1,7 +1,7 @@
 import type { AbilityContext } from '../ability/AbilityContext';
 import { AbilityType } from '../Constants';
 import type { Card } from '../card/Card';
-import type { ICost } from './ICost';
+import type { ICost, ICostResult } from './ICost';
 import type { GameEvent } from '../event/GameEvent';
 import { PromptType } from '../gameSteps/PromptInterfaces';
 import { AbilityInkCost } from '../../costs/AbilityInkCost';
@@ -25,7 +25,7 @@ export class MoveCostDiscountChoiceCost implements ICost<AbilityContext> {
         return false;
     }
 
-    public queueGenerateEventGameSteps(_events: GameEvent[], context: AbilityContext): void {
+    public queueGameStepsForAdjustmentsAndPayment(_events: GameEvent[], context: AbilityContext, _result: ICostResult): void {
         const discount = this.getDiscount(context);
         if (!discount) {
             return;
@@ -55,12 +55,9 @@ export class MoveToLocationInkCost extends AbilityInkCost {
         private readonly getDiscount: (context: AbilityContext) => IMoveCostDiscount | null
     ) {
         super(AbilityType.Effect, resources);
-
-        this.afterPayHook = (event) => {
-            const discount = event.context.costs.moveCostDiscount as IMoveCostDiscount | undefined;
-            discount?.markUsed();
-            event.context.costs.moveCostDiscount = null;
-        };
+        // Discount limit is applied in {@link MoveToLocationSystem.eventHandler} after the move resolves.
+        // Doing it in afterPayHook would run before AbilityResolver.resolveTargets(), so legality checks would
+        // see the discount as already spent while ready ink is reduced, and the ability would cancel.
     }
 
     public override canPay(context: AbilityContext): boolean {
@@ -73,12 +70,25 @@ export class MoveToLocationInkCost extends AbilityInkCost {
         return context.player.readyInksCount >= minimumCost;
     }
 
-    public override getAdjustedCost(context: AbilityContext, ignoreExploit = false): number {
-        const selectedDiscount = (context.costs.moveCostDiscount as IMoveCostDiscount | undefined)?.amount ?? 0;
-        const baseCost = Math.max(this.resources - selectedDiscount, 0);
-        const runCostAdjustmentProperties = { ignoreExploit };
-
-        return context.player.getAdjustedPlayCardCost(baseCost, context, runCostAdjustmentProperties);
+    /**
+     * Returns the base ink for move before player-level adjusters.
+     *
+     * - Before {@link MoveCostDiscountChoiceCost} runs, `context.costs.moveCostDiscount` is unset: the evaluate
+     *   pass must assume the maximum discount (same as {@link canPay}) or affordability disagrees with the action.
+     * - After the player chooses Trigger, the discount object is stored and used.
+     * - After Pass, `moveCostDiscount` is explicitly `null` and the full move cost applies.
+     */
+    protected override getBaseResourceCost(context: AbilityContext): number {
+        const applied = context.costs.moveCostDiscount as IMoveCostDiscount | null | undefined;
+        let discountAmount: number;
+        if (applied === null) {
+            discountAmount = 0;
+        } else if (applied !== undefined) {
+            discountAmount = applied.amount;
+        } else {
+            discountAmount = this.getDiscount(context)?.amount ?? 0;
+        }
+        return Math.max(this.resources - discountAmount, 0);
     }
 }
 

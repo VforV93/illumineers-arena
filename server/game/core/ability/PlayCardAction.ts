@@ -64,7 +64,6 @@ export type PlayCardContext = AbilityContext & { onPlayCardSource: any };
 
 export abstract class PlayCardAction extends PlayerAction {
     public readonly costAdjusters: CostAdjuster[];
-    // public readonly exploitValue?: number;  TODO: no exploit in Lorcana
     public readonly playType: PlayType;
     public readonly canPlayFromAnyZone: boolean;
 
@@ -83,17 +82,6 @@ export abstract class PlayCardAction extends PlayerAction {
             ...properties,
             costAdjusters: Helpers.asArray(properties.costAdjusters)
         };
-
-        // Contract.assertFalse(   TODO: no exploit in Lorcana but sing a song cost?
-        //     Helpers.asArray(propertiesWithDefaults.costAdjusters).some(((adjuster) => adjuster && adjuster.isExploit())),
-        //     `PlayCardAction for ${card.internalName} has an exploit adjuster already included in properties`
-        // );
-
-        // if (!!properties.exploitValue) {  TODO: no exploit in Lorcana but sing a song cost?
-        //     propertiesWithDefaults = Helpers.mergeArrayProperty(
-        //         propertiesWithDefaults, 'costAdjusters', [new ExploitCostAdjuster(card.game, card, { exploitKeywordAmount: properties.exploitValue })]
-        //     );
-        // }
 
         let appendToTitle: boolean = null;
         let playCost;
@@ -142,7 +130,6 @@ export abstract class PlayCardAction extends PlayerAction {
         this.playType = propertiesWithDefaults.playType;
         this.playCost = playCost;
         this.costAdjusters = Helpers.asArray(propertiesWithDefaults.costAdjusters);
-        // this.exploitValue = properties.exploitValue;  No exploit in Lorcana
         this.createdWithProperties = { ...properties };
         this.canPlayFromAnyZone = !!properties.canPlayFromAnyZone;
     }

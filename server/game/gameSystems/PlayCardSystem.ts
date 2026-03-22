@@ -11,7 +11,7 @@ import type { MoveZoneDestination } from '../core/Constants';
 import type { PlayCardAction } from '../core/ability/PlayCardAction';
 import { TriggerHandlingMode } from '../core/event/EventWindow';
 import type { ICostAdjusterProperties } from '../core/cost/CostAdjuster';
-import { CostAdjuster } from '../core/cost/CostAdjuster';
+import * as CostAdjusterFactory from '../core/cost/CostAdjusterFactory';
 
 export interface IPlayCardProperties extends ICardTargetSystemProperties {
     ignoredRequirements?: string[];
@@ -29,7 +29,6 @@ export interface IPlayCardProperties extends ICardTargetSystemProperties {
 
     /** Override which player is considered to be playing the card */
     playerOverride?: RelativePlayer;
-    exploitValue?: number;
 
     /** For action/song plays: move the card here instead of discard after resolution (e.g. DeckZoneDestination.DeckBottom) */
     destinationAfterPlay?: MoveZoneDestination;
@@ -114,7 +113,7 @@ export class PlayCardSystem<TContext extends AbilityContext = AbilityContext> ex
     }
 
     private makeCostAdjuster(properties: ICostAdjusterProperties | null, context: TContext) {
-        return properties ? new CostAdjuster(context.game, context.source, properties) : null;
+        return properties ? CostAdjusterFactory.create(context.game, context.source, properties) : null;
     }
 
     /**
@@ -169,7 +168,6 @@ export class PlayCardSystem<TContext extends AbilityContext = AbilityContext> ex
             costAdjusters,
             entersExerted: properties.entersExerted,
             canPlayFromAnyZone: properties.canPlayFromAnyZone,
-            exploitValue: properties.exploitValue,
             destinationAfterPlay: properties.destinationAfterPlay,
         };
     }

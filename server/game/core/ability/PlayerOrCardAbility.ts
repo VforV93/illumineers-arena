@@ -8,7 +8,7 @@ import type { RelativePlayerFilter } from '../Constants.js';
 import { AbilityType, GameStateChangeRequired, Stage, SubStepCheck, TargetMode } from '../Constants.js';
 import { RelativePlayer } from '../Constants.js';
 import type { Card } from '../card/Card.js';
-import type { ICost, ICostResult } from '../cost/ICost.js';
+import type { ICost } from '../cost/ICost.js';
 import type { Player } from '../Player.js';
 import * as Contract from '../utils/Contract.js';
 import * as Helpers from '../utils/Helpers.js';
@@ -16,7 +16,6 @@ import { v4 as uuidv4 } from 'uuid';
 import type { IActionTargetResolver, ITargetResolverBase } from '../../TargetInterfaces.js';
 import { CardTargetResolver } from './abilityTargets/CardTargetResolver.js';
 import { SelectTargetResolver } from './abilityTargets/SelectTargetResolver.js';
-import { GameEvent } from '../event/GameEvent.js';
 import type { IPassAbilityHandler } from '../gameSteps/AbilityResolver.js';
 import { DropdownListTargetResolver } from './abilityTargets/DropdownListTargetResolver.js';
 import { PlayerTargetResolver } from './abilityTargets/PlayerTargetResolver.js';
@@ -237,31 +236,6 @@ export abstract class PlayerOrCardAbility<T extends IPlayerOrCardAbilityState = 
         }
 
         return costs;
-    }
-
-    public resolveCosts(context: AbilityContext, results: ICostResult) {
-        for (const cost of this.getCosts(context, results.playCosts, results.triggerCosts)) {
-            context.game.queueSimpleStep(() => {
-                if (!results.cancelled) {
-                    if (cost.queueGenerateEventGameSteps) {
-                        cost.queueGenerateEventGameSteps(results.events, context, results);
-                    } else {
-                        if (cost.resolve) {
-                            cost.resolve(context, results);
-                        }
-                        context.game.queueSimpleStep(() => {
-                            if (!results.cancelled) {
-                                const newEvents = cost.payEvents
-                                    ? cost.payEvents(context)
-                                    : [new GameEvent('payCost', context, {}, () => cost.pay(context))];
-
-                                results.events = results.events.concat(newEvents);
-                            }
-                        }, `Generate cost events for ${cost.gameSystem ? cost.gameSystem : cost.constructor.name} for ${this}`);
-                    }
-                }
-            }, `Resolve cost '${cost.gameSystem ? cost.gameSystem : cost.constructor.name}' for ${this}`);
-        }
     }
 
     protected getCostsMessages(context: AbilityContext): MsgArg[] {

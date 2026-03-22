@@ -7,6 +7,7 @@ const Settings = require(path.join(buildServerRoot, 'Settings.js'));
 const { GameMode } = require(path.join(buildServerRoot, 'GameMode.js'));
 const { PlayerInteractionWrapper } = require(path.join(buildTestHelpersRoot, 'PlayerInteractionWrapper.js'));
 const Util = require('./Util.js');
+const TestSetupError = require('./TestSetupError.js');
 
 class GameFlowWrapper {
     /**

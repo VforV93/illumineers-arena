@@ -41,7 +41,7 @@ export default class MaidMarianBadmintonAce extends CharacterCard {
             matchTarget: (card, context) =>
                 card.owner === context.source.owner &&
                 card.isCharacter() &&
-                card.title.toLowerCase() === 'lady kluck',
+                card.hasName('Lady Kluck'),
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({
                 keyword: KeywordName.Resist,
                 amount: 1

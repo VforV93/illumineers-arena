@@ -92,6 +92,8 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     protected readonly _internalName: string;
     protected readonly _subtitle?: string;
     protected readonly _title: string;
+    private readonly _alsoKnownAs: string[];
+    private readonly _alsoKnownAsForShift: string[];
     protected readonly _id: string;
     protected readonly _unique: boolean;
     protected readonly _printedType: CardType;
@@ -229,6 +231,27 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return this.title + (this.subtitle ? ' ' + this.subtitle : '');
     }
 
+    /** Names this card counts as for ALL name-based effects */
+    public get alsoKnownAs(): string[] {
+        return this._alsoKnownAs;
+    }
+
+    /**
+     * Returns true if this card counts as having the given name for any effect.
+     * Checks the card's printed title plus any names declared in `also_known_as`.
+     */
+    public hasName(name: string): boolean {
+        return this.title === name || this._alsoKnownAs.includes(name);
+    }
+
+    /**
+     * Returns true if this card counts as having the given name for Shift targeting.
+     * Checks `hasName` plus any names declared in `also_known_as_for_shift`.
+     */
+    public hasNameForShift(name: string): boolean {
+        return this.hasName(name) || this._alsoKnownAsForShift.includes(name);
+    }
+
     public get unique(): boolean {
         return this._unique;
     }
@@ -296,6 +319,8 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         this._internalName = cardData.internal_name;
         this._subtitle = cardData.subtitle === '' ? null : cardData.subtitle;
         this._title = cardData.name;
+        this._alsoKnownAs = cardData.also_known_as ?? [];
+        this._alsoKnownAsForShift = cardData.also_known_as_for_shift ?? [];
         this._printedType = Card.buildTypeFromPrinted(cardData.type);
         this._variant = cardData.variantCardId ? { variantCardId: cardData.variantCardId, rarity: cardData.rarity } : undefined;
         this.controller = owner;

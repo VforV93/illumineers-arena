@@ -15,7 +15,7 @@ export default class ChiefBogoGazelleFan extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addConstantAbility({
             title: '[YOU LIKE GAZELLE TOO?] While you have a character named Gazelle in play, this character gains Singer 6.',
-            condition: (context) => context.player.hasSomePlayCharacter({ condition: (card) => card.title?.toLowerCase() === 'gazelle' }),
+            condition: (context) => context.player.hasSomePlayCharacter({ condition: (card) => card.hasName('Gazelle') }),
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Singer, amount: 6 }),
         });
     }

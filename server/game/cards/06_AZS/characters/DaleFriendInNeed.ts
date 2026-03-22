@@ -15,7 +15,7 @@ export default class DaleFriendInNeed extends CharacterCard {
             ...properties,
             entersExerted: (context) =>
                 !context.player.hasSomePlayCharacter({
-                    condition: (card) => card.title?.toLowerCase() === 'chip',
+                    condition: (card) => card.hasName('Chip'),
                 }),
         });
     }

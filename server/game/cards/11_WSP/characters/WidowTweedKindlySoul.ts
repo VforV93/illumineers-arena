@@ -24,7 +24,7 @@ export default class WidowTweedKindlySoul extends CharacterCard {
             },
             ifYouDo: (ifYouDoContext) => ({
                 title: 'Play Tod for free?',
-                thenCondition: () => ifYouDoContext.target?.title === 'Tod',
+                thenCondition: () => ifYouDoContext.target?.hasName('Tod'),
                 immediateEffect: AbilityHelper.immediateEffects.optional({
                     title: 'Play Tod for free?',
                     playerChoosingOptional: RelativePlayer.Self,

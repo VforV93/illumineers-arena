@@ -19,7 +19,7 @@ export default class MaleficentFormidableQueen extends CharacterCard {
             title: '[LISTEN WELL, ALL OF YOU] When you play this character, for each of your characters named Maleficent in play, return a chosen opposing character, item, or location with cost 3 or less to their player\'s hand.',
             immediateEffect: AbilityHelper.immediateEffects.selectCard((context) => ({
                 mode: TargetMode.UpTo,
-                numCards: context.player.getPlayCharacters({ condition: (c) => c.title === 'Maleficent' }).length,
+                numCards: context.player.getPlayCharacters({ condition: (c) => c.hasName('Maleficent') }).length,
                 cardTypeFilter: [CardType.Character, CardType.Item, CardType.Location],
                 controller: RelativePlayer.Opponent,
                 zoneFilter: WildcardZoneName.AnyPlay,

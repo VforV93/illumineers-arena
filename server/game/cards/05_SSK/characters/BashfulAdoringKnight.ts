@@ -17,7 +17,7 @@ export default class BashfulAdoringKnight extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addConstantAbility({
             title: '[IMPRESS THE PRINCESS] While you have a character named Snow White in play, this character gains Bodyguard.',
-            condition: (context) => context.source.owner.getPlayCharacters().some((c) => c.title === 'Snow White'),
+            condition: (context) => context.source.owner.getPlayCharacters().some((c) => c.hasName('Snow White')),
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Bodyguard })
         });
     }

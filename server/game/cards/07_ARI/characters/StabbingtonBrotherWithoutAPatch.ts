@@ -21,7 +21,7 @@ export default class StabbingtonBrotherWithoutAPatch extends CharacterCard {
                 card.owner === context.source.owner &&
                 card !== context.source &&
                 card.isCharacter() &&
-                card.title.toLowerCase().includes('stabbington brother'),
+                card.hasName('Stabbington Brother'),
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({
                 keyword: KeywordName.Rush
             })

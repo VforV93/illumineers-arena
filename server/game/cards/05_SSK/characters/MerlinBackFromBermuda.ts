@@ -20,7 +20,7 @@ export default class MerlinBackFromBermuda extends CharacterCard {
             matchTarget: (card, context) =>
                 card.isCharacter() &&
                 card.controller === context.source.controller &&
-                card.title.toLowerCase() === 'arthur',
+                card.hasName('Arthur'),
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Resist, amount: 1 })
         });
     }

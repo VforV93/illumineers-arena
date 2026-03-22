@@ -61,7 +61,7 @@ export default class MysticalTreeMamaOdiesHome extends LocationCard {
             },
             immediateEffect: AbilityHelper.immediateEffects.conditional((context) => ({
                 condition: () =>
-                    context.source.charactersIn.some((card) => card.title.toLowerCase() === 'mama odie'),
+                    context.source.charactersIn.some((card) => card.hasName('Mama Odie')),
                 onTrue: AbilityHelper.immediateEffects.gainLore({ loreAmount: 1, type: GainLoreType.Other }),
                 onFalse: AbilityHelper.immediateEffects.noAction(),
             })),

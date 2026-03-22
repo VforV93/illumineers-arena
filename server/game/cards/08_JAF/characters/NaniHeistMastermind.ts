@@ -32,7 +32,7 @@ export default class NaniHeistMastermind extends CharacterCard {
             matchTarget: (card, context) =>
                 card.owner === context.source.owner &&
                 card.isCharacter() &&
-                card.title.toLowerCase() === 'lilo',
+                card.hasName('Lilo'),
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Support }),
         });
     }

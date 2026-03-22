@@ -20,7 +20,7 @@ export default class MinnieMouseDazzlingDancer extends CharacterCard {
             when: {
                 onAttackDeclared: (event, context) =>
                     event.attack.attacker.owner === context.source.owner &&
-                    (event.attack.attacker === context.source || event.attack.attacker.title === 'Mickey Mouse')
+                    (event.attack.attacker === context.source || event.attack.attacker.hasName('Mickey Mouse'))
             },
             immediateEffect: AbilityHelper.immediateEffects.gainLore({ type: GainLoreType.Other, loreAmount: 1 })
         });

@@ -29,7 +29,7 @@ export default class PeteWrestlingChamp extends CharacterCard {
                         activePromptTitle: 'Reveal the top card of your deck'
                     }),
                     AbilityHelper.immediateEffects.conditional({
-                        condition: () => topCard.isCharacter() && topCard.title.toLowerCase() === 'pete',
+                        condition: () => topCard.isCharacter() && topCard.hasName('Pete'),
                         onTrue: AbilityHelper.immediateEffects.optional({
                             title: 'Play the revealed Pete character for free?',
                             playerChoosingOptional: RelativePlayer.Self,

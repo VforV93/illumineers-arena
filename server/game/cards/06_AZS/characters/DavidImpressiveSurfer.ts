@@ -15,7 +15,7 @@ export default class DavidImpressiveSurfer extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addConstantAbility({
             title: '[SHOWING OFF] While you have a character named Nani in play, this character gets +2 <STRENGTH>.',
-            condition: (context) => context.player.hasSomePlayCharacter({ condition: (card) => card.title.toLowerCase() === 'nani' }),
+            condition: (context) => context.player.hasSomePlayCharacter({ condition: (card) => card.hasName('Nani') }),
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats({
                 strength: 2,
                 willpower: 0,

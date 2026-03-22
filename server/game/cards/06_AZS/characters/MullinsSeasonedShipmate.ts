@@ -15,7 +15,7 @@ export default class MullinsSeasonedShipmate extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addConstantAbility({
             title: '[FALL IN LINE] While you have a character named Mr. Smee in play, this character gains Resist +1.',
-            condition: (context) => context.player.hasSomePlayCharacter({ condition: (card) => card.title.toLowerCase() === 'mr. smee' }),
+            condition: (context) => context.player.hasSomePlayCharacter({ condition: (card) => card.hasName('Mr. Smee') }),
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Resist, amount: 1 }),
         });
     }

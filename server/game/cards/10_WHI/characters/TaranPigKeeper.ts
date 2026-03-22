@@ -22,7 +22,7 @@ export default class TaranPigKeeper extends CharacterCard {
                 cardTypeFilter: CardType.Character,
                 controller: RelativePlayer.Self,
                 zoneFilter: ZoneName.Discard,
-                cardCondition: (card) => card.isCharacter() && card.title.toLowerCase() === 'hen wen',
+                cardCondition: (card) => card.isCharacter() && card.hasName('Hen Wen'),
                 immediateEffect: AbilityHelper.immediateEffects.returnToHand()
             }
         });

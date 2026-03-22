@@ -2,7 +2,7 @@
 
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { RelativePlayer, ZoneName } from '../../../core/Constants';
+import { RelativePlayer, TargetMode, ZoneName } from '../../../core/Constants';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
@@ -23,6 +23,8 @@ export default class KingCandySweetAbomination extends CharacterCard {
                 title: 'Put a card from your hand on the bottom of your deck.',
                 immediateEffect: AbilityHelper.immediateEffects.selectCard({
                     controller: RelativePlayer.Self,
+                    mode: TargetMode.Exactly,
+                    numCards: 1,
                     zoneFilter: ZoneName.Hand,
                     immediateEffect: AbilityHelper.immediateEffects.moveToBottomOfDeck()
                 })

@@ -46,6 +46,12 @@ export interface ICardDataJson {
     id: string;
     set_id: ISetCode;
     internal_name: string;
+
+    /** Names this card counts as for ALL name-based effects (e.g. targeting, shift) */
+    also_known_as?: string[];
+
+    /** Names this card counts as ONLY for Shift targeting */
+    also_known_as_for_shift?: string[];
 }
 
 interface IVariantCard {

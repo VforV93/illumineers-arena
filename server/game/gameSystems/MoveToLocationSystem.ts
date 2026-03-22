@@ -2,6 +2,7 @@ import type { AbilityContext } from '../core/ability/AbilityContext';
 import type { Card } from '../core/card/Card';
 import type { CharacterCard } from '../core/card/CharacterCard';
 import { AbilityRestriction, CardType, EventName, type CardTypeFilter } from '../core/Constants';
+import type { IMoveCostDiscount, IMoveCostDiscountProvider } from '../core/cost/MoveToLocationCosts';
 import { CardTargetSystem, type ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
 import * as Contract from '../core/utils/Contract';
 import * as Helpers from '../core/utils/Helpers';
@@ -72,6 +73,12 @@ export class MoveToLocationSystem<TContext extends AbilityContext = AbilityConte
 
         (character as CharacterCard).moveToLocation(location);
         event.context.game.addMessage('{0} moves {1} to {2}', event.player, character, location);
+
+        const appliedDiscount = event.context.costs.moveCostDiscount as IMoveCostDiscount | null | undefined;
+        if (appliedDiscount) {
+            appliedDiscount.markUsed();
+        }
+        event.context.costs.moveCostDiscount = null;
     }
 
     public override getEffectMessage(context: TContext): [string, any[]] {
@@ -85,8 +92,16 @@ export class MoveToLocationSystem<TContext extends AbilityContext = AbilityConte
         if (!card.isLocation()) {
             return false;
         }
-        if (!props.ignoreMoveCost && (props.originalReadyInksCount ?? 0) < card.getMoveCost()) {
-            return false;
+        if (!props.ignoreMoveCost) {
+            let minInkRequired = card.getMoveCost();
+            const discountSource = context.source as IMoveCostDiscountProvider;
+            const discount = discountSource.getMoveCostDiscount?.(context, card);
+            if (discount) {
+                minInkRequired = Math.max(minInkRequired - discount.amount, 0);
+            }
+            if ((props.originalReadyInksCount ?? 0) < minInkRequired) {
+                return false;
+            }
         }
         if (!super.canAffectInternal(card, context)) {
             return false;

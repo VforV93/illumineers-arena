@@ -365,7 +365,12 @@ export class AbilityResolver extends BaseStepWithPipeline {
 
         const ability = this.context.ability;
 
-        if (this.context.ability.hasTargets() && !ability.hasSomeLegalTarget(this.context) && !ability.canResolveWithoutLegalTargets) {
+        if (
+            this.context.ability.hasTargets() &&
+            !ability.checkAllTargets(this.context) &&
+            !ability.hasSomeLegalTarget(this.context) &&
+            !ability.canResolveWithoutLegalTargets
+        ) {
             // Ability cannot resolve, so display a message and cancel it
             this.game.addMessage('{0} attempted to use {1}, but there are insufficient legal targets', this.context.player, this.context.source);
             this.cancelled = true;

@@ -5,7 +5,6 @@ import type { CostAdjuster } from '../core/cost/CostAdjuster';
 import type { ICardWithCostProperty } from '../core/card/propertyMixins/Cost';
 import { InkCost } from './InkCost.js';
 import type { CostAdjustStage } from '../core/cost/CostInterfaces';
-import * as CostHelpers from '../core/cost/CostHelpers';
 
 /**
  * Represents the ink cost of playing a card from hand.

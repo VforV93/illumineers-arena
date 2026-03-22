@@ -11,6 +11,7 @@ export interface ICostResult {
     events: GameEvent[];
     playCosts: boolean;
     triggerCosts: boolean;
+
     /** Populated by InkCost.resolve() during the evaluate pass; consumed by queueGameStepsForAdjustmentsAndPayment(). */
     costAdjustments?: IAbilityCostAdjustmentProperties;
 }

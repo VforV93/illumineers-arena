@@ -11,7 +11,6 @@ import type { MoveZoneDestination } from '../core/Constants';
 import type { PlayCardAction } from '../core/ability/PlayCardAction';
 import { TriggerHandlingMode } from '../core/event/EventWindow';
 import type { ICostAdjusterProperties } from '../core/cost/CostAdjuster';
-import type { CostAdjuster } from '../core/cost/CostAdjuster';
 import * as CostAdjusterFactory from '../core/cost/CostAdjusterFactory';
 
 export interface IPlayCardProperties extends ICardTargetSystemProperties {

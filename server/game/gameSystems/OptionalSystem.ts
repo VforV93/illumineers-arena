@@ -90,7 +90,7 @@ export class OptionalSystem<TContext extends AbilityContext = AbilityContext> ex
 
         const player = properties.playerChoosingOptional === RelativePlayer.Opponent ? context.player.opponent : context.player;
         context.game.promptWithHandlerMenu(player, {
-            activePromptTitle: `Trigger the ability '${properties.title}' or pass`,
+            activePromptTitle: properties.title,
             waitingPromptTitle: `Waiting for opponent to resolve \`${properties.title}\` optional ability`,
             promptType: PromptType.ChooseModal,
             choices: ['Trigger', 'Pass'],

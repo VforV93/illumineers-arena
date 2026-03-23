@@ -39,7 +39,7 @@ describe('The Library: A Gift for Belle', function() {
                 expect(context.player1).toBeAbleToSelectExactly([context.peteGamesReferee]);
                 context.player1.clickCard(context.peteGamesReferee);
 
-                expect(context.player1).toHavePrompt('Trigger the ability \'Draw a card\' or pass');
+                expect(context.player1).toHavePrompt('Draw a card');
                 // The Library ability should trigger
                 expect(context.player1).toHaveEnabledPromptButtons([
                     'Trigger',
@@ -93,7 +93,7 @@ describe('The Library: A Gift for Belle', function() {
                 expect(context.player1).toBeAbleToSelectExactly([context.peteGamesReferee]);
                 context.player1.clickCard(context.peteGamesReferee);
 
-                expect(context.player1).toHavePrompt('Trigger the ability \'Draw a card\' or pass');
+                expect(context.player1).toHavePrompt('Draw a card');
                 // The Library ability should trigger
                 expect(context.player1).toHaveEnabledPromptButtons([
                     'Trigger',

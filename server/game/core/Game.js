@@ -793,6 +793,10 @@ class Game extends EventEmitter {
                 this.roundNumber++;
             }
         }, 'incrementRoundNumber');
+        // Hide inked-this-turn cards for the active player at the start of their own turn
+        this.queueSimpleStep(() => {
+            this.actionPhaseActivePlayer.inkwellZone.hideInkedThisTurnCards();
+        }, 'hideInkedThisTurnCards');
         if (!isFirstRound) {
             this.queueStep(new RegroupPhase(this));
             this.queueStep(new SetPhase(this));
@@ -1095,8 +1099,6 @@ class Game extends EventEmitter {
             { player: this.actionPhaseActivePlayer, actionWindow: this },
             TriggerHandlingMode.ResolvesTriggers,
             () => {
-                // Hide inked cards for the player who just passed their turn
-                this.actionPhaseActivePlayer.inkwellZone.hideInkedThisTurnCards();
                 // Rotate active player
                 this.actionPhaseActivePlayer = this.actionPhaseActivePlayer.opponent;
 

@@ -155,12 +155,12 @@ export class Player extends GameObject<IPlayerState> {
             this.actionTimer.addSpecificTimeHandler(20,
                 (updateTimerStatusHandler) => {
                     updateTimerStatusHandler(PlayerTimeRemainingStatus.Warning);
-                    this.game.addAlert(AlertType.Warning, '{0} has 20 seconds remaining to take an action before being kicked for inactivity', this);
+                    this.game.addAlert(AlertType.Warning, '{0} has 20 seconds remaining to take an action', this);
                 });
             this.actionTimer.addSpecificTimeHandler(10,
                 (updateTimerStatusHandler) => {
                     updateTimerStatusHandler(PlayerTimeRemainingStatus.Danger);
-                    this.game.addAlert(AlertType.Danger, '{0} has 10 seconds remaining to take an action before being kicked for inactivity', this);
+                    this.game.addAlert(AlertType.Danger, '{0} has 10 seconds remaining to take an action', this);
                 });
         } else {
             this.actionTimer = new NoopActionTimer();

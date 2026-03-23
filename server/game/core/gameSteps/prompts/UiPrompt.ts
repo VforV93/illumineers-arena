@@ -98,6 +98,13 @@ export abstract class UiPrompt extends BaseStep {
                         // even if it's already running from a previous prompt
                         player.actionTimer.stop();
                         player.actionTimer.start(promptTimerDuration);
+
+                        // A fresh timer started for this player — if they were the timed-out claim target,
+                        // the game has advanced to a new phase (e.g. choose-first-player → mulligan).
+                        // Clear claim state so the opponent can no longer claim victory.
+                        if (this.game.claimVictoryAvailable && this.game.claimVictoryTargetPlayerId === player.id) {
+                            this.game.clearClaimVictory();
+                        }
                     } else {
                         // Check if this is an opponent response (player is not the action phase active player)
                         // If so, give them only 30 seconds instead of the full turn timer
@@ -111,6 +118,13 @@ export abstract class UiPrompt extends BaseStep {
                 player.activeForPreviousPrompt = false;
                 player.setPrompt(this.waitingPrompt());
                 player.actionTimer.pause();
+
+                // If this is a new prompt with a timer duration and the waiting player was the
+                // claim target, the game has advanced (e.g. it's now the opponent's mulligan turn).
+                if (this.firstContinue && this.getTimerDurationSeconds() != null &&
+                  this.game.claimVictoryAvailable && this.game.claimVictoryTargetPlayerId === player.id) {
+                    this.game.clearClaimVictory();
+                }
             }
         }
 

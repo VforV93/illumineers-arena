@@ -36,7 +36,7 @@ describe('Daisy Duck Donald\'s Date', function() {
                     expect(context.player2).toHavePrompt('Reveal the top card of your deck');
                     context.player2.clickPrompt('Done');
 
-                    expect(context.player2).toHavePrompt('Trigger the ability \'Put the revealed card into your hand?\' or pass');
+                    expect(context.player2).toHavePrompt('Put the revealed card into your hand?');
                     expect(context.player2).toHaveEnabledPromptButtons([
                         'Trigger',
                         'Pass'
@@ -70,7 +70,7 @@ describe('Daisy Duck Donald\'s Date', function() {
                     expect(context.player2).toHavePrompt('Reveal the top card of your deck');
                     context.player2.clickPrompt('Done');
 
-                    expect(context.player2).toHavePrompt('Trigger the ability \'Put the revealed card into your hand?\' or pass');
+                    expect(context.player2).toHavePrompt('Put the revealed card into your hand?');
                     expect(context.player2).toHaveEnabledPromptButtons([
                         'Trigger',
                         'Pass'

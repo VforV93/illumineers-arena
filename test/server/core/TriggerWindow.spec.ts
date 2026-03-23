@@ -63,7 +63,7 @@ describe('Bodyguard keyword', function() {
                 expect(context.player1.lore).toBe(2); // ---> This is still true. OK!
 
                 context.player2.clickCard(context.diabloObedientRaven);  // Error :( - The moment Diablo is selected and onMoveCard is triggered, Player1's `maleficent's staff` ability is immediately executed...
-                expect(context.player2).toHavePrompt('Trigger the ability \'Draw a card\' or pass');
+                expect(context.player2).toHavePrompt('Draw a card');
 
                 // This should be 2 but currently not working properly...
                 // expect(context.player1.lore).toBe(2); // ... and the lore went already to 3 before Player2's last ability is resolved!!!

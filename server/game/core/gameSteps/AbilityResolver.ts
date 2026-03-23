@@ -245,7 +245,7 @@ export class AbilityResolver extends BaseStepWithPipeline {
         if (this.passAbilityHandler && !this.passAbilityHandler.hasBeenShown) {
             this.passAbilityHandler.hasBeenShown = true;
             this.game.promptWithHandlerMenu(this.passAbilityHandler.playerChoosing, {
-                activePromptTitle: `Trigger the ability \n'${this.getAbilityPromptTitle(this.context)}'\n or pass`,
+                activePromptTitle: this.getAbilityPromptTitle(this.context),
                 waitingPromptTitle: `Waiting for opponent to resolve ${this.context.source.titleAndSubtitle} triggered ability`,
                 promptType: PromptType.ChooseModal,
                 gameObject: this.context.source.uuid,

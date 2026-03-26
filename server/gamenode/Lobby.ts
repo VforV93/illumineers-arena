@@ -731,6 +731,9 @@ export class Lobby {
             };
         }
 
+        // Cancel the auto-transition timer — the set is over, no next game should start
+        this.clearBo3TransitionTimer();
+
         // Add message to game chat if game exists
         if (this.game) {
             this.game.gameChat.addMessage('{0} concedes the best-of-three set', this.game.getPlayerById(userId));
@@ -1871,6 +1874,11 @@ export class Lobby {
 
         if (this.isBo3SetComplete()) {
             logger.warn('Lobby: Bo3 transition timer expired but set is already complete', { lobbyId: this.id });
+            return;
+        }
+
+        if (this.winHistory.setEndResult) {
+            logger.warn('Lobby: Bo3 transition timer expired but set already has an end result (concede or timeout)', { lobbyId: this.id });
             return;
         }
 

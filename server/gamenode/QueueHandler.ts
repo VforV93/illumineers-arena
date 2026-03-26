@@ -68,27 +68,28 @@ export class QueueHandler {
     }
 
     /** Adds an entry for a player, but they can't match until they actually connect */
-    public addPlayer(format: IQueueFormatKey, player: QueuedPlayerToAdd) {
+    public addPlayer(format: IQueueFormatKey | LorcanaGameFormat, player: QueuedPlayerToAdd) {
         Contract.assertNotNullLike(player);
         Contract.assertNotNullLike(format);
+        const formatKey = this.normalizeFormatKey(format);
 
         const queueEntry = this.findPlayerInQueue(player.user.getId());
         if (queueEntry) {
-            logger.info(`QueueHandler: User ${player.user.getId()} is already in queue for ${this.queueKeyToString(queueEntry.format)}, rejoining into queue for format ${this.queueKeyToString(format)}`);
+            logger.info(`QueueHandler: User ${player.user.getId()} is already in queue for ${this.queueKeyToString(queueEntry.format)}, rejoining into queue for format ${this.queueKeyToString(formatKey)}`);
             this.removePlayer(player.user.getId(), 'Rejoining into queue');
         }
 
         const notConnectedPlayerEntry = this.findNotConnectedPlayer(player.user.getId());
         if (notConnectedPlayerEntry) {
-            logger.info(`QueueHandler:  ${player.user.getId()} is already in waiting-to-queue list for ${this.queueKeyToString(notConnectedPlayerEntry.format)}, rejoining into queue for format ${this.queueKeyToString(format)}`);
+            logger.info(`QueueHandler:  ${player.user.getId()} is already in waiting-to-queue list for ${this.queueKeyToString(notConnectedPlayerEntry.format)}, rejoining into queue for format ${this.queueKeyToString(formatKey)}`);
             this.removePlayer(player.user.getId(), 'Rejoining into queue');
         }
 
         this.playersWaitingToConnect.push({
-            format,
+            format: formatKey,
             player: { ...player, state: QueuedPlayerState.WaitingForConnection },
         });
-        logger.info(`QueueHandler: Added user ${player.user.getId()} to waiting list for format ${this.queueKeyToString(format)} until they connect`);
+        logger.info(`QueueHandler: Added user ${player.user.getId()} to waiting list for format ${this.queueKeyToString(formatKey)} until they connect`);
 
         // if the player has an active socket, immediately connect them
         if (player.socket) {
@@ -220,8 +221,8 @@ export class QueueHandler {
     }
 
     // Get the next two players from a format queue
-    public getNextMatchPair(format: IQueueFormatKey): [QueuedPlayer, QueuedPlayer] | null {
-        const queue = this.getQueueByFormat(format);
+    public getNextMatchPair(format: IQueueFormatKey | LorcanaGameFormat): [QueuedPlayer, QueuedPlayer] | null {
+        const queue = this.getQueueByFormat(this.normalizeFormatKey(format));
         if (!queue || queue.length < 2) {
             return null;
         }
@@ -282,6 +283,17 @@ export class QueueHandler {
 
     private queueKeyToString(key: IQueueFormatKey): string {
         return `(${key.LorcanaFormat} / ${key.gamesToWinMode})`;
+    }
+
+    private normalizeFormatKey(format: IQueueFormatKey | LorcanaGameFormat): IQueueFormatKey {
+        if (typeof format === 'string') {
+            return {
+                LorcanaFormat: format,
+                gamesToWinMode: GamesToWinMode.BestOfOne,
+            };
+        }
+
+        return format;
     }
 
     private getQueueByFormat(key: IQueueFormatKey): QueuedPlayer[] | null {

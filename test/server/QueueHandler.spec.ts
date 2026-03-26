@@ -13,7 +13,8 @@ describe('QueueHandler tests', function() {
                 const foundPlayer = internalClasses.queueHandler.findPlayer(internalClasses.user1.getId());
                 expect(foundPlayer).toBeDefined();
                 expect(foundPlayer.player.state).toBe(internalClasses.QueuedPlayerState.WaitingForConnection);
-                expect(foundPlayer.format).toBe(internalClasses.LorcanaGameFormat.Constructed);
+                expect(foundPlayer.format.LorcanaFormat).toBe(internalClasses.LorcanaGameFormat.Constructed);
+                expect(foundPlayer.format.gamesToWinMode).toBe('bestOfOne');
             });
 
             it('should immediately connect player when socket is provided', function() {
@@ -50,7 +51,8 @@ describe('QueueHandler tests', function() {
 
                 // Should only be in NextSetPreview format now
                 const constructedPlayer = internalClasses.queueHandler.findPlayer(internalClasses.user1.getId());
-                expect(constructedPlayer?.format).toBe(internalClasses.LorcanaGameFormat.NextSetPreview);
+                expect(constructedPlayer?.format.LorcanaFormat).toBe(internalClasses.LorcanaGameFormat.NextSetPreview);
+                expect(constructedPlayer?.format.gamesToWinMode).toBe('bestOfOne');
             });
 
             it('should throw error when player is null', function() {
@@ -255,7 +257,8 @@ describe('QueueHandler tests', function() {
                 const foundPlayer = internalClasses.queueHandler.findPlayer(internalClasses.user1.getId());
                 expect(foundPlayer).toBeDefined();
                 expect(foundPlayer.player.user.getId()).toBe(internalClasses.user1.getId());
-                expect(foundPlayer.format).toBe(internalClasses.LorcanaGameFormat.Constructed);
+                expect(foundPlayer.format.LorcanaFormat).toBe(internalClasses.LorcanaGameFormat.Constructed);
+                expect(foundPlayer.format.gamesToWinMode).toBe('bestOfOne');
             });
 
             it('should find waiting player', function() {
@@ -269,7 +272,8 @@ describe('QueueHandler tests', function() {
                 const foundPlayer = internalClasses.queueHandler.findPlayer(internalClasses.user1.getId());
                 expect(foundPlayer).toBeDefined();
                 expect(foundPlayer.player.user.getId()).toBe(internalClasses.user1.getId());
-                expect(foundPlayer.format).toBe(internalClasses.LorcanaGameFormat.Constructed);
+                expect(foundPlayer.format.LorcanaFormat).toBe(internalClasses.LorcanaGameFormat.Constructed);
+                expect(foundPlayer.format.gamesToWinMode).toBe('bestOfOne');
             });
 
             it('should return null for non-existent player', function() {
@@ -386,8 +390,8 @@ describe('QueueHandler tests', function() {
                 });
 
                 const readyFormats = internalClasses.queueHandler.findReadyFormats();
-                expect(readyFormats).toContain(internalClasses.LorcanaGameFormat.Constructed);
-                expect(readyFormats).not.toContain(internalClasses.LorcanaGameFormat.NextSetPreview);
+                expect(readyFormats.map((format) => format.LorcanaFormat)).toContain(internalClasses.LorcanaGameFormat.Constructed);
+                expect(readyFormats.map((format) => format.LorcanaFormat)).not.toContain(internalClasses.LorcanaGameFormat.NextSetPreview);
             });
 
             it('should return multiple formats when multiple have enough players', function() {
@@ -418,8 +422,8 @@ describe('QueueHandler tests', function() {
                 });
 
                 const readyFormats = internalClasses.queueHandler.findReadyFormats();
-                expect(readyFormats).toContain(internalClasses.LorcanaGameFormat.Constructed);
-                expect(readyFormats).toContain(internalClasses.LorcanaGameFormat.NextSetPreview);
+                expect(readyFormats.map((format) => format.LorcanaFormat)).toContain(internalClasses.LorcanaGameFormat.Constructed);
+                expect(readyFormats.map((format) => format.LorcanaFormat)).toContain(internalClasses.LorcanaGameFormat.NextSetPreview);
                 expect(readyFormats.length).toBe(2);
             });
         });
@@ -532,7 +536,8 @@ describe('QueueHandler tests', function() {
 
                 // Should only be in NextSetPreview format
                 const foundPlayer = internalClasses.queueHandler.findPlayer(internalClasses.user1.getId());
-                expect(foundPlayer?.format).toBe(internalClasses.LorcanaGameFormat.NextSetPreview);
+                expect(foundPlayer?.format.LorcanaFormat).toBe(internalClasses.LorcanaGameFormat.NextSetPreview);
+                expect(foundPlayer?.format.gamesToWinMode).toBe('bestOfOne');
 
                 // Constructed should be empty
                 const readyFormats = internalClasses.queueHandler.findReadyFormats();
@@ -564,7 +569,7 @@ describe('QueueHandler tests', function() {
 
                 // Should have 2 ready players for matchmaking
                 const readyFormats = internalClasses.queueHandler.findReadyFormats();
-                expect(readyFormats).toContain(internalClasses.LorcanaGameFormat.Constructed);
+                expect(readyFormats.map((format) => format.LorcanaFormat)).toContain(internalClasses.LorcanaGameFormat.Constructed);
 
                 // Should be able to get a match pair
                 const pair = internalClasses.queueHandler.getNextMatchPair(internalClasses.LorcanaGameFormat.Constructed);

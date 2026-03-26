@@ -106,17 +106,6 @@ export class Lobby {
     private claimVictoryAvailable = false;
     private claimVictoryTargetPlayerId: string | null = null;
     private claimVictoryAutoForfeitTimer: NodeJS.Timeout | null = null;
-    private static readonly clientLobbyCommands = new Set([
-        'setReadyStatus',
-        'sendChatMessage',
-        'requestRematch',
-        'changeDeck',
-        'requestFreeChat',
-        'respondFreeChat',
-        'proceedToNextBo3Game',
-        'concedeBo3',
-        'reportBug',
-    ]);
 
     public constructor(
         lobbyName: string,
@@ -1306,8 +1295,8 @@ export class Lobby {
 
     private async onLobbyMessage(socket: Socket, command: string, ...args): Promise<void> {
         try {
-            if (!Lobby.clientLobbyCommands.has(command)) {
-                logger.warn('Lobby: rejected unsupported lobby command', { lobbyId: this.id, userId: socket.user.getId(), command });
+            if (command === 'clearBo3TransitionTimer') {
+                logger.warn('Lobby: rejected disallowed lobby command', { lobbyId: this.id, userId: socket.user.getId(), command });
                 return;
             }
 

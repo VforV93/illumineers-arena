@@ -122,6 +122,11 @@ export class SimpleActionTimer {
         Contract.assertNotNullLike(this.pauseTime, 'Attempting to resume timer when it is not paused');
 
         const timeRemainingMs = this.endTime.getTime() - this.pauseTime.getTime();
+
+        // Clear endTime and pauseTime before reinitializing; initializeTimersForTimeRemaining requires endTime null.
+        this.endTime = null;
+        this.pauseTime = null;
+
         this.initializeTimersForTimeRemaining(timeRemainingMs);
     }
 

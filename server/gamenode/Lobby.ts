@@ -1596,7 +1596,7 @@ export class Lobby {
                     ${!game.finishedAt ? 'game finishedAt missing' : ''} `);
             }
 
-            if (this.game.roundNumber <= 1) {
+            if (game.roundNumber <= 1) {
                 player1IllumineersArenaStatus.message = 'stats not updated due to game ending before round 2';
                 player1IllumineersArenaStatus.type = StatsSaveStatus.Warning;
                 player2IllumineersArenaStatus.message = 'stats not updated due to game ending before round 2';

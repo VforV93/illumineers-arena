@@ -37,6 +37,37 @@ export interface IQueueFormatKey {
     gamesToWinMode: GamesToWinMode;
 }
 
+/**
+ * Stable string key for a queue format (matches map keys e.g. in ongoing-games grouping).
+ * Inverse of {@link parseQueueKey}.
+ */
+export function getQueueKey(key: IQueueFormatKey): string {
+    return `${key.LorcanaFormat}:${key.gamesToWinMode}`;
+}
+
+/**
+ * Parses a string produced by {@link getQueueKey} back into a queue format key.
+ */
+export function parseQueueKey(str: string): IQueueFormatKey {
+    const parts = str.split(':');
+    Contract.assertTrue(parts.length === 2, `Invalid queue key string (expected "LorcanaFormat:gamesToWinMode"): ${str}`);
+
+    const [lorcanaFormatRaw, gamesToWinModeRaw] = parts;
+    Contract.assertTrue(
+        (Object.values(LorcanaGameFormat) as string[]).includes(lorcanaFormatRaw),
+        `Invalid Lorcana format in queue key: ${lorcanaFormatRaw}`
+    );
+    Contract.assertTrue(
+        (Object.values(GamesToWinMode) as string[]).includes(gamesToWinModeRaw),
+        `Invalid gamesToWinMode in queue key: ${gamesToWinModeRaw}`
+    );
+
+    return {
+        LorcanaFormat: lorcanaFormatRaw as LorcanaGameFormat,
+        gamesToWinMode: gamesToWinModeRaw as GamesToWinMode,
+    };
+}
+
 export interface PreviousMatchEntry {
     opponentUserId: string;
     endTimestamp: number;

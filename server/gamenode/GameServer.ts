@@ -1566,7 +1566,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
                         logger.error('GameServer: Error in setTimeout for onSocketDisconnected (matchmaking):', err);
                     }
                 }, timeoutValue);
-            } else if (lobby?.gameType === MatchType.Private) {
+            } else if (lobby?.gameType === MatchmakingType.Private) {
                 // Private games do not use action timers. Keep the old timeout cleanup to avoid zombie lobbies/games.
                 const timeoutValue = timeoutSeconds * 1000;
 

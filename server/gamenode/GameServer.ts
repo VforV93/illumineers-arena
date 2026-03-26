@@ -1049,7 +1049,17 @@ Please try again in a bit and, thanks a lot for your patience.`,
     }
 
     private getOngoingGamesData() {
-        const ongoingGames = [];
+        const ongoingGames = this.queue.getQueueLengthFormats().map(({ format }) => ({
+            format,
+            numberOfOngoingGames: 0,
+            ongoingGames: [],
+        }));
+        const ongoingGamesByFormat = new Map(
+            ongoingGames.map((entry) => [
+                `${entry.format.LorcanaFormat}:${entry.format.gamesToWinMode}`,
+                entry,
+            ])
+        );
         let numberOfOngoingGames = 0;
 
         // Loop through all lobbies and check if they have an ongoing game
@@ -1059,10 +1069,24 @@ Please try again in a bit and, thanks a lot for your patience.`,
                 const gameState = lobby.getGamePreview();
                 if (gameState) {
                     numberOfOngoingGames++;
+                    const formatKey = `${lobby.format}:${lobby.gamesToWinMode}`;
+                    let formatEntry = ongoingGamesByFormat.get(formatKey);
+
+                    if (!formatEntry) {
+                        formatEntry = {
+                            format: lobby.queueFormatKey,
+                            numberOfOngoingGames: 0,
+                            ongoingGames: [],
+                        };
+                        ongoingGamesByFormat.set(formatKey, formatEntry);
+                        ongoingGames.push(formatEntry);
+                    }
+
+                    formatEntry.numberOfOngoingGames++;
 
                     // don't show entries for private games
                     if (lobby.matchmakingType !== MatchmakingType.Private) { // TODO: this is different compared to forceteki
-                        ongoingGames.push(gameState);
+                        formatEntry.ongoingGames.push(gameState);
                     }
                 }
             }

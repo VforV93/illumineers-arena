@@ -87,6 +87,30 @@ class Game extends EventEmitter {
         this.state.initialFirstPlayer = value?.getRef();
     }
 
+    /** @returns { Player | null } */
+    get firstPlayerChooser() {
+        return this.gameObjectManager.get(this.state.firstPlayerChooser);
+    }
+
+    /**
+     * @argument {Player | null} value
+     */
+    set firstPlayerChooser(value) {
+        this.state.firstPlayerChooser = value?.getRef();
+    }
+
+    /** @returns { Player | null } */
+    get currentMulliganPlayer() {
+        return this.gameObjectManager.get(this.state.currentMulliganPlayer);
+    }
+
+    /**
+     * @argument {Player | null} value
+     */
+    set currentMulliganPlayer(value) {
+        this.state.currentMulliganPlayer = value?.getRef();
+    }
+
     get isDebugPipeline() {
         return this.#debug.pipeline;
     }
@@ -209,6 +233,8 @@ class Game extends EventEmitter {
         /** @type { import('./GameStateManager.js').IGameState } */
         this.state = {
             initialFirstPlayer: null,  // TODO: rename this to decide first player
+            firstPlayerChooser: null,
+            currentMulliganPlayer: null,
             actionPhaseActivePlayer: null,
             roundNumber: 0,
             allCards: [],

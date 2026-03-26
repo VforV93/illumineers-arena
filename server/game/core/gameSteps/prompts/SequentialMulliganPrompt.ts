@@ -13,6 +13,8 @@ export class SequentialMulliganPrompt extends DisplayCardsForSelectionPrompt {
         player: Player,
         firstPlayerMulliganCount: number,
     ) {
+        game.currentMulliganPlayer = player;
+
         const isFirstPlayer = firstPlayerMulliganCount === -1;
         const maxCardsToMulligan = 7;
 
@@ -55,6 +57,8 @@ export class SequentialMulliganPrompt extends DisplayCardsForSelectionPrompt {
         } else {
             this.game.addMessage('{0} has not mulliganed any cards', this.choosingPlayer);
         }
+
+        this.game.currentMulliganPlayer = null;
     }
 
     public getMulliganCount(): number {

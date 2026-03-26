@@ -707,14 +707,13 @@ export class Player extends GameObject<IPlayerState> {
 
 
     public getStateSummary(activePlayer) {
-        const isActivePlayer = activePlayer === this;
-        const promptState = isActivePlayer ? this.promptState.getState() : {};
+        const isViewingPlayer = activePlayer === this;
+        const promptState = isViewingPlayer ? this.promptState.getState() : {};
         const { ...safeUser } = this.user;
-
-        let isActionPhaseActivePlayer = null;
-        if (this.game.actionPhaseActivePlayer != null) {
-            isActionPhaseActivePlayer = this.game.actionPhaseActivePlayer === this;
-        }
+        const isActivePlayer =
+            this.game.actionPhaseActivePlayer === this ||
+            this.game.firstPlayerChooser === this ||
+            this.game.currentMulliganPlayer === this;
 
         const summary = {
             cardPiles: {
@@ -745,7 +744,7 @@ export class Player extends GameObject<IPlayerState> {
             user: safeUser,
             promptState: promptState,
             canUndo: this.game.gameObjectManager.canUndo(this),
-            isActionPhaseActivePlayer,
+            isActivePlayer,
             clock: undefined,
             ...(this.actionTimer.isRunning ? { timeRemaining: this.actionTimer.timeRemaining } : {}),
             timeRemainingStatus: this.actionTimer.timeRemainingStatus,

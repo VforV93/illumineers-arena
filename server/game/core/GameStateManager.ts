@@ -18,6 +18,8 @@ export interface IGameSnapshot {
 export interface IGameState {
     roundNumber: number;
     initialFirstPlayer: GameObjectRef<Player> | null;
+    firstPlayerChooser: GameObjectRef<Player> | null;
+    currentMulliganPlayer: GameObjectRef<Player> | null;
     actionPhaseActivePlayer: GameObjectRef<Player> | null;
     allCards: GameObjectRef<Card>[];
     actionNumber: number;

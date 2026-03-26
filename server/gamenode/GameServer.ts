@@ -1503,9 +1503,23 @@ Please try again in a bit and, thanks a lot for your patience.`,
                         logger.error('GameServer: Error in setTimeout for onSocketDisconnected (matchmaking):', err);
                     }
                 }, timeoutValue);
+            } else if (lobby?.gameType === MatchType.Private) {
+                // Private games do not use action timers. Keep the old timeout cleanup to avoid zombie lobbies/games.
+                const timeoutValue = timeoutSeconds * 1000;
+
+                setTimeout(() => {
+                    try {
+                        if (lobby?.isDisconnected(id, socket.id)) {
+                            logger.info(`GameServer: User ${id} on socket id ${socket.id} is disconnected from private lobby ${lobby.id} for more than ${timeoutSeconds}s, removing from lobby`, { userId: id, lobbyId: lobby.id });
+                            this.userLobbyMap.delete(id);
+                            this.removeUserMaybeCleanupLobby(lobby, id);
+                        }
+                    } catch (err) {
+                        logger.error('GameServer: Error in setTimeout for onSocketDisconnected (private):', err);
+                    }
+                }, timeoutValue);
             } else {
-                // For in-game disconnects: mark as disconnected for reconnection but do NOT end the game.
-                // The turn timer will handle game-end via claim victory if the player is inactive long enough.
+                // Timed games (Quick/Custom) can rely on action timer + claim victory flow.
                 logger.info(`GameServer: User ${id} disconnected from lobby ${lobby?.id ?? 'unknown'}, marked as disconnected for reconnection`, { userId: id });
             }
         } catch (err) {

@@ -645,9 +645,3 @@ export enum AlertType {
     Danger = 'danger',
     ReadyStatus = 'readyStatus',
 }
-
-export enum LorcanaGameFormat {
-    Constructed = 'constructed',
-    NextSetPreview = 'nextSetPreview',
-    Infinity = 'infinity',
-}

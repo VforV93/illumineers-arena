@@ -1,12 +1,11 @@
 const GameStateBuilder = require('./GameStateBuilder.js');
 const { MockUser, MockSocket } = require('./Mocks');
 const { QueueHandler, parseQueueKey, getQueueKey } = require('../../server/gamenode/QueueHandler');
-const { GamesToWinMode } = require('../../server/GamesToWinMode');
 const { CardType } = require('../../server/game/core/Constants');
 const { InkColor } = require('../../server/game/core/Constants');
 const { Rarity } = require('../../server/game/core/Constants');
 const { QueuedPlayerState } = require('../../server/gamenode/QueueHandler');
-const { LorcanaGameFormat } = require('../../server/LorcanaGameFormat');
+const { LorcanaGameFormat, GamesToWinMode } = require('../../server/LorcanaGameFormat');
 const { DeckValidator } = require('../../server/utils/deck/DeckValidator');
 const { Card } = require('../../server/game/core/card/Card');
 const Helpers = require('../../server/game/core/utils/Helpers');

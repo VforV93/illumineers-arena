@@ -664,7 +664,7 @@ export class Lobby {
      * Both players must call this method to confirm they are ready to proceed.
      * The winner is determined server-side from the game state.
      */
-    private proceedToNextBo3Game(socket: Socket): void {
+    private async proceedToNextBo3Game(socket: Socket): Promise<void> {
         Contract.assertTrue(this.gamesToWinMode === GamesToWinMode.BestOfThree);
         Contract.assertNotNullLike(this.game, 'Cannot proceed to next game when no game exists');
         Contract.assertTrue(this.game.finishedAt != null, 'Cannot proceed to next game when current game has not finished');
@@ -682,7 +682,7 @@ export class Lobby {
 
         // Check if both players have confirmed
         if (this.bo3NextGameConfirmedBy.size >= 2) {
-            this.transitionToNextBo3Game('Both players confirmed');
+            await this.transitionToNextBo3Game('Both players confirmed');
         } else {
             this.gameChat.addAlert(AlertType.Notification, `${user.username} is ready for the next game.`);
             this.sendLobbyState();
@@ -1083,6 +1083,11 @@ export class Lobby {
                 ).catch((e) => {
                     logger.error('Lobby: error sending game start error to discord', { error: { message: e.message, stack: e.stack }, lobbyId: this.id });
                 });
+            } else {
+                logger.error(
+                    'Lobby: error attempting to start game',
+                    { error: { message: error.message, stack: error.stack }, lobbyId: this.id }
+                );
             }
         }
     }
@@ -1747,7 +1752,7 @@ export class Lobby {
      * called when both players confirm or when the transition timer expires.
      * @param alertPrefix The message prefix for the alert (e.g., "Both players confirmed" or "Time expired")
      */
-    private transitionToNextBo3Game(alertPrefix: string): void {
+    private async transitionToNextBo3Game(alertPrefix: string): Promise<void> {
         this.clearBo3TransitionTimer();
 
         Contract.assertTrue(this.winHistory.gamesToWinMode === GamesToWinMode.BestOfThree);
@@ -1770,7 +1775,7 @@ export class Lobby {
         logger.info(`Lobby: ${alertPrefix.toLowerCase()}, proceeding to Bo3 game ${this.winHistory.currentGameNumber}`, { lobbyId: this.id });
 
         // Start next game immediately with same decks — skip lobby/Ready screen
-        this.startGameAsync();
+        await this.startGameAsync();
     }
 
     /**
@@ -1803,7 +1808,9 @@ export class Lobby {
 
         // Handler at 0 seconds (timer expired)
         this.bo3LobbyReadyTimer.addSpecificTimeHandler(0, () => {
-            this.onBo3LobbyReadyTimerExpired();
+            void this.onBo3LobbyReadyTimerExpired().catch((error) => {
+                logger.error('Lobby: error handling Bo3 lobby ready timer expiry', { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
+            });
         });
     }
 
@@ -1811,7 +1818,7 @@ export class Lobby {
      * Called when the Bo3 lobby ready timer expires.
      * Handles three cases: both ready, one ready, neither ready.
      */
-    private onBo3LobbyReadyTimerExpired(): void {
+    private async onBo3LobbyReadyTimerExpired(): Promise<void> {
         Contract.assertTrue(this.winHistory.gamesToWinMode === GamesToWinMode.BestOfThree);
 
         const readyUsers = this.users.filter((u) => u.ready);
@@ -1820,7 +1827,7 @@ export class Lobby {
         if (readyUsers.length >= 2) {
             // Both players are ready - start the game
             logger.info('Lobby: Bo3 lobby ready timer expired, both players ready - starting game', { lobbyId: this.id });
-            this.startGameAsync();
+            await this.startGameAsync();
         } else if (readyUsers.length === 1 && notReadyUsers.length === 1) {
             // One player ready, one not - timeout the player who is not ready
             const timeoutPlayer = notReadyUsers[0];
@@ -1878,7 +1885,9 @@ export class Lobby {
 
         logger.info('Lobby: Bo3 transition timer expired, auto-transitioning to next game', { lobbyId: this.id });
 
-        this.transitionToNextBo3Game('Time expired');
+        void this.transitionToNextBo3Game('Time expired').catch((error) => {
+            logger.error('Lobby: error transitioning to next Bo3 game after transition timer expired', { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
+        });
     }
 
     public sendGameState(game: Game, forceSend = false): void {

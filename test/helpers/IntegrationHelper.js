@@ -1,6 +1,7 @@
 const GameStateBuilder = require('./GameStateBuilder.js');
 const { MockUser, MockSocket } = require('./Mocks');
-const { QueueHandler } = require('../../server/gamenode/QueueHandler');
+const { QueueHandler, parseQueueKey, getQueueKey } = require('../../server/gamenode/QueueHandler');
+const { GamesToWinMode } = require('../../server/GamesToWinMode');
 const { CardType } = require('../../server/game/core/Constants');
 const { InkColor } = require('../../server/game/core/Constants');
 const { Rarity } = require('../../server/game/core/Constants');
@@ -44,7 +45,7 @@ global.integration = function (definitions) {
         beforeEach(function () {
             process.env.ENVIRONMENT = 'development';
 
-            var gameRouter = jasmine.createSpyObj('gameRouter', ['gameWon', 'playerLeft', 'handleError']);
+            var gameRouter = jasmine.createSpyObj('gameRouter', ['gameWon', 'playerLeft', 'handleError', 'handleGameEnd']);
             gameRouter.handleError.and.callFake((game, error) => {
                 throw error;
             });
@@ -72,6 +73,9 @@ global.integration = function (definitions) {
             internalClasses.InkColor = InkColor;
             internalClasses.QueuedPlayerState = QueuedPlayerState;
             internalClasses.LorcanaGameFormat = LorcanaGameFormat;
+            internalClasses.GamesToWinMode = GamesToWinMode;
+            internalClasses.parseQueueKey = parseQueueKey;
+            internalClasses.getQueueKey = getQueueKey;
             internalClasses.Card = Card;
             internalClasses.DeckValidator = DeckValidator;
             internalClasses.deckValidationFailureReason = DeckValidationFailureReason;

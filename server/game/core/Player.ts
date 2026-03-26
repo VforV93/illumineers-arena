@@ -2,7 +2,7 @@ import type { IGameObjectState } from './GameObject';
 import { GameObject } from './GameObject';
 import type Game from './Game';
 import type { IUser } from '../../Settings';
-import { StandardActionTimer } from './actionTimer/StandardActionTimer';
+import { GameActionTimer } from './actionTimer/GameActionTimer';
 import { PlayerTimeRemainingStatus, type IActionTimer } from './actionTimer/IActionTimer';
 import * as Helpers from './utils/Helpers';
 import type { Card } from './card/Card';
@@ -145,7 +145,7 @@ export class Player extends GameObject<IPlayerState> {
         this.state.lore = 0;
 
         if (useTimer) {
-            this.actionTimer = new StandardActionTimer(
+            this.actionTimer = new GameActionTimer(
                 60 * 2.5,
                 this,
                 this.game,

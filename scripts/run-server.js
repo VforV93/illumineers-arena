@@ -14,7 +14,8 @@ function createEnvFile() {
         GAME_NODE_HOST: 'localhost',
         GAME_NODE_NAME: 'test1',
         GAME_NODE_SOCKET_IO_PORT: '9500',
-        NEXTAUTH_SECRET: 'verysecret'
+        NEXTAUTH_SECRET: 'verysecret',
+        USE_LOCAL_ACTION_TIMER: 'true'
     };
     return fs.writeFile(
         envPath,

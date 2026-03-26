@@ -5,7 +5,7 @@ import type { ISerializedGameState, ISerializedMessage, ISerializedReportState, 
 import { logger } from '../../logger';
 import * as Helpers from './utils/Helpers';
 import type { LorcanaGameFormat } from '../../LorcanaGameFormat';
-import type { MatchType } from '../../gamenode/Lobby';
+import type { MatchmakingType } from '../../gamenode/Lobby';
 
 interface IDiscordFormat {
     content: string;
@@ -58,7 +58,7 @@ export interface IDiscordDispatcher {
         player1Id: string,
         player2Id: string,
         gameFormat: LorcanaGameFormat,
-        matchType: MatchType,
+        matchType: MatchmakingType,
         // gameStepsSinceLastUndo?: number,
     ): Promise<EitherPostResponseOrBoolean>;
 
@@ -74,7 +74,7 @@ export interface IDiscordDispatcher {
         error: Error,
         lobbyId: string,
         gameFormat: LorcanaGameFormat,
-        matchType: MatchType,
+        matchType: MatchmakingType,
     ): Promise<EitherPostResponseOrBoolean>;
 }
 
@@ -401,7 +401,7 @@ export class DiscordDispatcher implements IDiscordDispatcher {
         player1Id: string,
         player2Id: string,
         gameFormat: LorcanaGameFormat,
-        matchType: MatchType,
+        matchType: MatchmakingType,
         // gameStepsSinceLastUndo?: number
     ): Promise<EitherPostResponseOrBoolean> {
         if (!this._serverErrorWebhookUrl) {
@@ -488,7 +488,7 @@ export class DiscordDispatcher implements IDiscordDispatcher {
         error: Error,
         lobbyId: string,
         gameFormat: LorcanaGameFormat,
-        matchType: MatchType,
+        matchType: MatchmakingType,
     ): Promise<EitherPostResponseOrBoolean> {
         if (!this._serverErrorWebhookUrl) {
             // If no webhook URL is configured, just log it

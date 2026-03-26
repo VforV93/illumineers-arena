@@ -89,6 +89,12 @@ export class Lobby {
     private claimVictoryAvailable = false;
     private claimVictoryTargetPlayerId: string | null = null;
     private claimVictoryAutoForfeitTimer: NodeJS.Timeout | null = null;
+    private static readonly clientLobbyCommands = new Set([
+        'setReadyStatus',
+        'sendChatMessage',
+        'requestRematch',
+        'changeDeck',
+    ]);
 
     public constructor(
         lobbyName: string,
@@ -775,7 +781,7 @@ export class Lobby {
      * Called when the active player passes their turn (cancelling the claim window)
      * or when the game ends via claim.
      */
-    public clearClaimVictoryState() {
+    private clearClaimVictoryState() {
         this.claimVictoryAvailable = false;
         this.claimVictoryTargetPlayerId = null;
 
@@ -824,6 +830,11 @@ export class Lobby {
 
     private async onLobbyMessage(socket: Socket, command: string, ...args): Promise<void> {
         try {
+            if (!Lobby.clientLobbyCommands.has(command)) {
+                logger.warn('Lobby: rejected unsupported lobby command', { lobbyId: this.id, userId: socket.user.getId(), command });
+                return;
+            }
+
             if (!this[command] || typeof this[command] !== 'function') {
                 throw new Error(`Incorrect command or command format expected function but got: ${command}`);
             }

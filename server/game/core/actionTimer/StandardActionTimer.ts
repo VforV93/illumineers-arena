@@ -72,6 +72,13 @@ export class StandardActionTimer implements IActionTimer {
     public start(overrideTimeLimitSeconds?: number) {
         Contract.assertTrue(overrideTimeLimitSeconds == null || overrideTimeLimitSeconds > 0, `Received invalid time limit, must be null or greater than 0: ${overrideTimeLimitSeconds}`);
 
+        // A fresh timer is starting for this player. If they were the timed-out claim target,
+        // the game has advanced (e.g. mulligan → next phase, round transition, etc.).
+        // Clear claim state so the opponent can no longer claim victory from the previous phase.
+        if (this.game.claimVictoryAvailable && this.game.claimVictoryTargetPlayerId === this.player.id) {
+            this.game.clearClaimVictory();
+        }
+
         this.timerOverrideValueSeconds = overrideTimeLimitSeconds;
         this._timeRemainingStatus = PlayerTimeRemainingStatus.NoAlert;
 

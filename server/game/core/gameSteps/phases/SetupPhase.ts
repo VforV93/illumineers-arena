@@ -36,6 +36,7 @@ export class SetupPhase extends Phase {
             firstPlayer = randomItem(this.game.getPlayers(), this.game.randomGenerator);
             activePromptTitle = 'You won the die. Choose the player to start:';
         }
+        this.game.firstPlayerChooser = firstPlayer;
 
         this.game.promptWithHandlerMenu(firstPlayer, {
             promptType: PromptType.ChooseModal,

@@ -1377,14 +1377,12 @@ Please try again in a bit and, thanks a lot for your patience.`,
 
         if (needsTimedRetry) {
             this.matchmakingTimer = setTimeout(() => {
-                try {
-                    this.matchmakeAllQueuesAsync();
-                } catch (error) {
+                void this.matchmakeAllQueuesAsync().catch((error) => {
                     logger.error(
                         'GameServer: Error in scheduled matchmaking retry:',
                         { error: { message: error.message, stack: error.stack } }
                     );
-                }
+                });
             }, QueueHandler.COOLDOWN_INTERVAL_SECONDS * 1000);
         }
 
@@ -1470,7 +1468,9 @@ Please try again in a bit and, thanks a lot for your patience.`,
             // add user to queue
             this.queue.addPlayer(format, { user, deck, socket });
 
-            this.matchmakeAllQueuesAsync();
+            void this.matchmakeAllQueuesAsync().catch((err) => {
+                logger.error('GameServer: Error in requeueUser matchmaking:', err);
+            });
         } catch (err) {
             logger.error('GameServer: Error in requeueUser:', err);
         }
@@ -1566,7 +1566,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
                         logger.error('GameServer: Error in setTimeout for onSocketDisconnected (matchmaking):', err);
                     }
                 }, timeoutValue);
-            } else if (lobby?.gameType === MatchmakingType.Private) {
+            } else if (lobby?.matchmakingType === MatchmakingType.Private) {
                 // Private games do not use action timers. Keep the old timeout cleanup to avoid zombie lobbies/games.
                 const timeoutValue = timeoutSeconds * 1000;
 

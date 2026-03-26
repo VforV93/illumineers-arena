@@ -61,10 +61,10 @@ export class QueueHandler {
             formatMap.set(GamesToWinMode.BestOfThree, []);
 
             this.queues.set(format, formatMap);
-
-            // Cleanup previous match entries periodically
-            setInterval(() => this.cleanupPreviousMatchEntries(), 3600000); // 1 hour
         }
+
+        // Cleanup previous match entries periodically (shared map; one interval for all formats)
+        setInterval(() => this.cleanupPreviousMatchEntries(), 3600000); // 1 hour
     }
 
     /** Adds an entry for a player, but they can't match until they actually connect */

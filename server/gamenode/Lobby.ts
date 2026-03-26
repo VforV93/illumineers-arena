@@ -111,6 +111,11 @@ export class Lobby {
         'sendChatMessage',
         'requestRematch',
         'changeDeck',
+        'requestFreeChat',
+        'respondFreeChat',
+        'proceedToNextBo3Game',
+        'concedeBo3',
+        'reportBug',
     ]);
 
     public constructor(

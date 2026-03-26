@@ -21,6 +21,7 @@ export interface GameConfiguration {
     pushUpdate: () => void;
     buildSafeTimeout: (callback: () => void, delayMs: number, errorMessage: string) => NodeJS.Timeout;
     userTimeoutDisconnect: (userId: string) => void;
+    clearClaimVictory?: () => void;
 }
 
 export interface ICurrentlyResolving {

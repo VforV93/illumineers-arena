@@ -612,6 +612,8 @@ export enum GameEndReason {
     DeckOut = 'deckOut',
     GameRules = 'gameRules',
     PlayerLeft = 'playerLeft',
+    ClaimVictory = 'claimVictory',
+    TimerAutoForfeit = 'timerAutoForfeit',
 }
 
 /** For "canAffect" and target eligibility checks, indicates whether game state must be changed by the effect in order for the check to pass */

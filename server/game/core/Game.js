@@ -87,6 +87,30 @@ class Game extends EventEmitter {
         this.state.initialFirstPlayer = value?.getRef();
     }
 
+    /** @returns { Player | null } */
+    get firstPlayerChooser() {
+        return this.gameObjectManager.get(this.state.firstPlayerChooser);
+    }
+
+    /**
+     * @argument {Player | null} value
+     */
+    set firstPlayerChooser(value) {
+        this.state.firstPlayerChooser = value?.getRef();
+    }
+
+    /** @returns { Player | null } */
+    get currentMulliganPlayer() {
+        return this.gameObjectManager.get(this.state.currentMulliganPlayer);
+    }
+
+    /**
+     * @argument {Player | null} value
+     */
+    set currentMulliganPlayer(value) {
+        this.state.currentMulliganPlayer = value?.getRef();
+    }
+
     get isDebugPipeline() {
         return this.#debug.pipeline;
     }
@@ -177,6 +201,13 @@ class Game extends EventEmitter {
         this.gameObjectManager = new GameStateManager(this);
 
         this.userTimeoutDisconnect = details.userTimeoutDisconnect;
+        this.clearClaimVictory = details.clearClaimVictory || (() => {});
+
+        // Claim victory state (set by lobby, serialized to clients)
+        this.claimVictoryAvailable = false;
+        this.claimVictoryTargetPlayerName = null;
+        this.claimVictoryTargetPlayerId = null;
+        this.claimVictoryDeadline = null;
 
         /** @private @type {boolean} */
         this._serializationFailure = false;
@@ -202,6 +233,8 @@ class Game extends EventEmitter {
         /** @type { import('./GameStateManager.js').IGameState } */
         this.state = {
             initialFirstPlayer: null,  // TODO: rename this to decide first player
+            firstPlayerChooser: null,
+            currentMulliganPlayer: null,
             actionPhaseActivePlayer: null,
             roundNumber: 0,
             allCards: [],
@@ -469,10 +502,14 @@ class Game extends EventEmitter {
 
     /** @param {Player} player */
     onActionTimerExpired(player) {
-        player.opponent.actionTimer.stop();
+        // Stop the expired player's timer so it's in a clean state.
+        // Without this, subsequent UiPrompt.setPrompt() calls would try to resume()
+        // the timer and throw because it's in an invalid expired state (endTime in past, pauseTime null).
+        // The player can continue playing with no timer; it resets when they pass their turn.
+        player.actionTimer.stop();
 
+        // Lobby's userTimeoutDisconnect activates the claim victory window and adds its own alert
         this.userTimeoutDisconnect(player.id);
-        this.addAlert(AlertType.Danger, '{0} has been removed due to inactivity.', player);
         return null;
     }
 
@@ -526,6 +563,11 @@ class Game extends EventEmitter {
 
         for (const player of this.getPlayers()) {
             player.actionTimer.stop();
+        }
+
+        // Clear claim victory state if active (e.g. game ended via lore win while claim window was open)
+        if (this.claimVictoryAvailable) {
+            this.clearClaimVictory();
         }
 
         /**
@@ -990,6 +1032,10 @@ class Game extends EventEmitter {
                     started: this.started,
                     gameMode: this.gameMode,
                     winners: this.winnerNames,
+                    claimVictoryAvailable: this.claimVictoryAvailable,
+                    claimVictoryTargetPlayerName: this.claimVictoryTargetPlayerName,
+                    claimVictoryTargetPlayerId: this.claimVictoryTargetPlayerId,
+                    claimVictoryDeadline: this.claimVictoryDeadline,
                 };
 
                 // Convert nulls to undefined so JSON.stringify strips them (reduces payload size)
@@ -1099,6 +1145,13 @@ class Game extends EventEmitter {
             { player: this.actionPhaseActivePlayer, actionWindow: this },
             TriggerHandlingMode.ResolvesTriggers,
             () => {
+                // Clear claim victory state if active (player passed their turn, game continues)
+                if (this.claimVictoryAvailable) {
+                    this.clearClaimVictory();
+                }
+
+                // Hide inked cards for the player who just passed their turn
+                this.actionPhaseActivePlayer.inkwellZone.hideInkedThisTurnCards();
                 // Rotate active player
                 this.actionPhaseActivePlayer = this.actionPhaseActivePlayer.opponent;
 

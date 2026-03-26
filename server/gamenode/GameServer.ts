@@ -1476,21 +1476,20 @@ Please try again in a bit and, thanks a lot for your patience.`,
             lobby?.setUserDisconnected(id, socket.id);
             this.queue.disconnectPlayer(id, socket.id);
 
-            const timeoutValue = timeoutSeconds * 1000;
+            if (isMatchmaking) {
+                const timeoutValue = timeoutSeconds * 1000;
 
-            setTimeout(() => {
-                try {
-                    if (isMatchmaking && !this.queue.isConnected(id, socket.id)) {
-                        this.queue.removePlayer(id, `Timeout disconnect on socket id ${socket.id}`);
-                    }
+                setTimeout(() => {
+                    try {
+                        if (!this.queue.isConnected(id, socket.id)) {
+                            this.queue.removePlayer(id, `Timeout disconnect on socket id ${socket.id}`);
+                        }
 
-                    // Check if the user is still disconnected after the timer
-                    if (lobby?.isDisconnected(id, socket.id)) {
-                        logger.info(`GameServer: User ${id} on socket id ${socket.id} is disconnected from lobby ${lobby.id} for more than ${timeoutSeconds}s, removing from lobby`, { userId: id, lobbyId: lobby.id });
+                        if (lobby?.isDisconnected(id, socket.id)) {
+                            logger.info(`GameServer: User ${id} on socket id ${socket.id} is disconnected from matchmaking lobby ${lobby.id} for more than ${timeoutSeconds}s`, { userId: id, lobbyId: lobby.id });
 
-                        this.userLobbyMap.delete(id);
+                            this.userLobbyMap.delete(id);
 
-                        if (isMatchmaking) {
                             logger.info(
                                 `GameServer: User ${id} disconnected from matchmaking during countdown for lobby ${lobby.id}, setting 20s restriction for joining new game`,
                                 { userId: id }
@@ -1499,14 +1498,30 @@ Please try again in a bit and, thanks a lot for your patience.`,
 
                             lobby.removeUser(id);
                             lobby.handleMatchmakingDisconnect();
-                        } else {
+                        }
+                    } catch (err) {
+                        logger.error('GameServer: Error in setTimeout for onSocketDisconnected (matchmaking):', err);
+                    }
+                }, timeoutValue);
+            } else if (lobby?.gameType === MatchType.Private) {
+                // Private games do not use action timers. Keep the old timeout cleanup to avoid zombie lobbies/games.
+                const timeoutValue = timeoutSeconds * 1000;
+
+                setTimeout(() => {
+                    try {
+                        if (lobby?.isDisconnected(id, socket.id)) {
+                            logger.info(`GameServer: User ${id} on socket id ${socket.id} is disconnected from private lobby ${lobby.id} for more than ${timeoutSeconds}s, removing from lobby`, { userId: id, lobbyId: lobby.id });
+                            this.userLobbyMap.delete(id);
                             this.removeUserMaybeCleanupLobby(lobby, id);
                         }
+                    } catch (err) {
+                        logger.error('GameServer: Error in setTimeout for onSocketDisconnected (private):', err);
                     }
-                } catch (err) {
-                    logger.error('GameServer: Error in setTimeout for onSocketDisconnected:', err);
-                }
-            }, timeoutValue);
+                }, timeoutValue);
+            } else {
+                // Timed games (Quick/Custom) can rely on action timer + claim victory flow.
+                logger.info(`GameServer: User ${id} disconnected from lobby ${lobby?.id ?? 'unknown'}, marked as disconnected for reconnection`, { userId: id });
+            }
         } catch (err) {
             logger.error('GameServer: Error in onSocketDisconnected:', err);
         }

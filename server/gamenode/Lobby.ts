@@ -85,6 +85,17 @@ export class Lobby {
     private usersLeftCount = 0;
     private gameMessageErrorCount = 0;
 
+    /** Claim victory state: set when an action timer expires */
+    private claimVictoryAvailable = false;
+    private claimVictoryTargetPlayerId: string | null = null;
+    private claimVictoryAutoForfeitTimer: NodeJS.Timeout | null = null;
+    private static readonly clientLobbyCommands = new Set([
+        'setReadyStatus',
+        'sendChatMessage',
+        'requestRematch',
+        'changeDeck',
+    ]);
+
     public constructor(
         lobbyName: string,
         lobbyGameType: MatchType,
@@ -695,26 +706,135 @@ export class Lobby {
             buildSafeTimeout: (callback: () => void, delayMs: number, errorMessage: string) =>
                 this.buildSafeTimeout(callback, delayMs, errorMessage),
             userTimeoutDisconnect: (userId: string) => this.userTimeoutDisconnect(userId),
+            clearClaimVictory: () => this.clearClaimVictoryState(),
         };
     }
 
+    /**
+     * Called when the action timer expires for a player. This is now informational only —
+     * it does NOT disconnect the socket or end the game. Instead it sets up the "claim victory"
+     * window for the opponent.
+     */
     private userTimeoutDisconnect(userId: string) {
         const socket = this.users.find((u) => u.id === userId)?.socket;
 
-        Contract.assertNotNullLike(socket, `Unable to find socket for user ${userId} in lobby ${this.id} while attempting to disconnect`);
+        // Emit inactiveDisconnect as an informational event so the frontend can show a toast.
+        // Do NOT force-disconnect the socket or call handleIntentionalDisconnect.
+        if (socket) {
+            socket.send('inactiveDisconnect');
+        }
 
-        socket.socket.data.forceDisconnect = true;
+        logger.info(`Lobby: action timer expired for user ${userId} — entering claim victory window`, { lobbyId: this.id, userId });
 
-        socket.send('inactiveDisconnect');
-        socket.disconnect();
+        this.activateClaimVictory(userId);
+    }
 
-        this.server.handleIntentionalDisconnect(userId, false, this);
+    /**
+     * Activates the claim victory state after a player's action timer expires.
+     * The opponent has 5 minutes to claim victory; if they don't, the game auto-forfeits.
+     */
+    private activateClaimVictory(timedOutUserId: string) {
+        if (!this.game) {
+            return;
+        }
 
-        logger.info(`Lobby: user ${userId} was disconnected due to inactivity`, { lobbyId: this.id, userId });
+        this.claimVictoryAvailable = true;
+        this.claimVictoryTargetPlayerId = timedOutUserId;
+
+        const timedOutUser = this.users.find((u) => u.id === timedOutUserId);
+        const timedOutPlayerName = timedOutUser?.username ?? timedOutUserId;
+
+        const AUTO_FORFEIT_MS = 5 * 60 * 1000;
+        const deadline = Date.now() + AUTO_FORFEIT_MS;
+
+        // Store deadline on the game state so it is serialized to clients
+        this.game.claimVictoryDeadline = deadline;
+        this.game.claimVictoryAvailable = true;
+        this.game.claimVictoryTargetPlayerName = timedOutPlayerName;
+        this.game.claimVictoryTargetPlayerId = timedOutUserId;
+
+        this.game.addAlert(AlertType.Warning, `${timedOutPlayerName}'s time has expired. Opponent may claim victory.`);
+
+        this.sendGameState(this.game);
+
+        // Clear any existing auto-forfeit timer
+        if (this.claimVictoryAutoForfeitTimer) {
+            clearTimeout(this.claimVictoryAutoForfeitTimer);
+        }
+
+        this.claimVictoryAutoForfeitTimer = this.buildSafeTimeout(() => {
+            if (!this.claimVictoryAvailable || !this.game) {
+                return;
+            }
+            const opponent = this.game.getPlayers().find((p) => p.id !== timedOutUserId);
+            if (opponent) {
+                this.game.addAlert(AlertType.Danger, `${timedOutPlayerName} has been removed due to timer auto-forfeit.`);
+
+                this.clearClaimVictoryState();
+                this.game.endGame(opponent, GameEndReason.TimerAutoForfeit);
+            }
+        }, AUTO_FORFEIT_MS, 'Lobby: error in claim victory auto-forfeit timer');
+    }
+
+    /**
+     * Clears all claim victory state and cancels the auto-forfeit timer.
+     * Called when the active player passes their turn (cancelling the claim window)
+     * or when the game ends via claim.
+     */
+    private clearClaimVictoryState() {
+        this.claimVictoryAvailable = false;
+        this.claimVictoryTargetPlayerId = null;
+
+        if (this.claimVictoryAutoForfeitTimer) {
+            clearTimeout(this.claimVictoryAutoForfeitTimer);
+            this.claimVictoryAutoForfeitTimer = null;
+        }
+
+        if (this.game) {
+            this.game.claimVictoryAvailable = false;
+            this.game.claimVictoryTargetPlayerName = null;
+            this.game.claimVictoryTargetPlayerId = null;
+            this.game.claimVictoryDeadline = null;
+        }
+    }
+
+    /**
+     * Handles a "claimVictory" game message from the opponent of the timed-out player.
+     * Ends the game with the claiming player as winner.
+     */
+    private handleClaimVictory(socket: Socket) {
+        if (!this.claimVictoryAvailable || !this.game) {
+            logger.warn('Lobby: claimVictory called but no claim is available', { lobbyId: this.id, userId: socket.user.getId() });
+            return;
+        }
+
+        const claimingUserId = socket.user.getId();
+
+        // Verify the claiming player is NOT the one whose timer expired
+        if (claimingUserId === this.claimVictoryTargetPlayerId) {
+            logger.warn('Lobby: claimVictory called by the timed-out player', { lobbyId: this.id, userId: claimingUserId });
+            return;
+        }
+
+        const claimingPlayer = this.game.getPlayers().find((p) => p.id === claimingUserId);
+        if (!claimingPlayer) {
+            logger.warn('Lobby: claimVictory caller not found in game players', { lobbyId: this.id, userId: claimingUserId });
+            return;
+        }
+
+        this.game.addAlert(AlertType.Danger, `${claimingPlayer.name} has claimed victory due to opponent's expired timer.`);
+
+        this.clearClaimVictoryState();
+        this.game.endGame(claimingPlayer, GameEndReason.ClaimVictory);
     }
 
     private async onLobbyMessage(socket: Socket, command: string, ...args): Promise<void> {
         try {
+            if (!Lobby.clientLobbyCommands.has(command)) {
+                logger.warn('Lobby: rejected unsupported lobby command', { lobbyId: this.id, userId: socket.user.getId(), command });
+                return;
+            }
+
             if (!this[command] || typeof this[command] !== 'function') {
                 throw new Error(`Incorrect command or command format expected function but got: ${command}`);
             }
@@ -740,6 +860,10 @@ export class Lobby {
             // if (command === 'leavegame') {
             //     return this.onLeaveGame(socket);
             // }
+
+            if (command === 'claimVictory') {
+                return this.handleClaimVictory(socket);
+            }
 
             if (!this.game[command] || typeof this.game[command] !== 'function') {
                 return;

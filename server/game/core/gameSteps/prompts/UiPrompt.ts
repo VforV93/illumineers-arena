@@ -111,6 +111,13 @@ export abstract class UiPrompt extends BaseStep {
                 player.activeForPreviousPrompt = false;
                 player.setPrompt(this.waitingPrompt());
                 player.actionTimer.pause();
+
+                // If this is a new prompt with a timer duration and the waiting player was the
+                // claim target, the game has advanced (e.g. it's now the opponent's mulligan turn).
+                if (this.firstContinue && this.getTimerDurationSeconds() != null &&
+                  this.game.claimVictoryAvailable && this.game.claimVictoryTargetPlayerId === player.id) {
+                    this.game.clearClaimVictory();
+                }
             }
         }
 

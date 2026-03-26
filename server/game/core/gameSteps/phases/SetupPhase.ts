@@ -24,6 +24,7 @@ export class SetupPhase extends Phase {
 
     private chooseFirstPlayer() {
         const firstPlayer = randomItem(this.game.getPlayers(), this.game.randomGenerator);
+        this.game.firstPlayerChooser = firstPlayer;
 
         this.game.promptWithHandlerMenu(firstPlayer, {
             promptType: PromptType.ChooseModal,
@@ -35,9 +36,11 @@ export class SetupPhase extends Phase {
             handlers: [
                 () => {
                     this.game.initialFirstPlayer = firstPlayer;
+                    this.game.firstPlayerChooser = null;
                 },
                 () => {
                     this.game.initialFirstPlayer = firstPlayer.opponent;
+                    this.game.firstPlayerChooser = null;
                 }
             ]
         });

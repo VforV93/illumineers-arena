@@ -155,12 +155,12 @@ export class Player extends GameObject<IPlayerState> {
             this.actionTimer.addSpecificTimeHandler(20,
                 (updateTimerStatusHandler) => {
                     updateTimerStatusHandler(PlayerTimeRemainingStatus.Warning);
-                    this.game.addAlert(AlertType.Warning, '{0} has 20 seconds remaining to take an action before being kicked for inactivity', this);
+                    this.game.addAlert(AlertType.Warning, '{0} has 20 seconds remaining to take an action', this);
                 });
             this.actionTimer.addSpecificTimeHandler(10,
                 (updateTimerStatusHandler) => {
                     updateTimerStatusHandler(PlayerTimeRemainingStatus.Danger);
-                    this.game.addAlert(AlertType.Danger, '{0} has 10 seconds remaining to take an action before being kicked for inactivity', this);
+                    this.game.addAlert(AlertType.Danger, '{0} has 10 seconds remaining to take an action', this);
                 });
         } else {
             this.actionTimer = new NoopActionTimer();
@@ -707,14 +707,13 @@ export class Player extends GameObject<IPlayerState> {
 
 
     public getStateSummary(activePlayer) {
-        const isActivePlayer = activePlayer === this;
-        const promptState = isActivePlayer ? this.promptState.getState() : {};
+        const isViewingPlayer = activePlayer === this;
+        const promptState = isViewingPlayer ? this.promptState.getState() : {};
         const { ...safeUser } = this.user;
-
-        let isActionPhaseActivePlayer = null;
-        if (this.game.actionPhaseActivePlayer != null) {
-            isActionPhaseActivePlayer = this.game.actionPhaseActivePlayer === this;
-        }
+        const isActivePlayer =
+            this.game.actionPhaseActivePlayer === this ||
+            this.game.firstPlayerChooser === this ||
+            this.game.currentMulliganPlayer === this;
 
         const summary = {
             cardPiles: {
@@ -745,7 +744,7 @@ export class Player extends GameObject<IPlayerState> {
             user: safeUser,
             promptState: promptState,
             canUndo: this.game.gameObjectManager.canUndo(this),
-            isActionPhaseActivePlayer,
+            isActivePlayer,
             clock: undefined,
             ...(this.actionTimer.isRunning ? { timeRemaining: this.actionTimer.timeRemaining } : {}),
             timeRemainingStatus: this.actionTimer.timeRemainingStatus,

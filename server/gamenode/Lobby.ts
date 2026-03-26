@@ -762,6 +762,8 @@ export class Lobby {
             }
             const opponent = this.game.getPlayers().find((p) => p.id !== timedOutUserId);
             if (opponent) {
+                this.game.addAlert(AlertType.Danger, `${timedOutPlayerName} has been removed due to timer auto-forfeit.`);
+
                 this.clearClaimVictoryState();
                 this.game.endGame(opponent, GameEndReason.TimerAutoForfeit);
             }
@@ -813,6 +815,8 @@ export class Lobby {
             logger.warn('Lobby: claimVictory caller not found in game players', { lobbyId: this.id, userId: claimingUserId });
             return;
         }
+
+        this.game.addAlert(AlertType.Danger, `${claimingPlayer.name} has claimed victory due to opponent's expired timer.`);
 
         this.clearClaimVictoryState();
         this.game.endGame(claimingPlayer, GameEndReason.ClaimVictory);

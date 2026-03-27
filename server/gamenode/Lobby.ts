@@ -638,6 +638,29 @@ export class Lobby {
         this.sendLobbyState();
     }
 
+    /**
+     * Cancels a pending free-chat request triggered by `leavingUserId` disconnecting or leaving,
+     * and notifies the other player so their UI is not left in a waiting state.
+     */
+    private cancelPendingFreeChatRequest(leavingUserId: string): void {
+        if (this.freeChatRequestInitiatorId == null) {
+            return;
+        }
+
+        const initiatorId = this.freeChatRequestInitiatorId;
+        this.freeChatRequestInitiatorId = null;
+
+        if (initiatorId !== leavingUserId) {
+            // Responder left/disconnected — notify initiator so they are not stuck waiting.
+            const initiator = this.users.find((u) => u.id === initiatorId);
+            initiator?.socket?.send('freeChatResponse', { accepted: false });
+        } else {
+            // Initiator left/disconnected — notify responder so the pending prompt can dismiss.
+            const responder = this.users.find((u) => u.id !== initiatorId);
+            responder?.socket?.send('freeChatResponse', { accepted: false });
+        }
+    }
+
     private requestRematch(socket: Socket, ...args: any[]): void {
         Contract.assertTrue(args.length === 1, 'Expected rematch mode argument but argument length is: ' + args.length);
 
@@ -916,19 +939,7 @@ export class Lobby {
 
             // Pending free chat requires both players connected; removeUser handles explicit leaves,
             // but Quick/Custom disconnects only mark state here until reconnect or timeout removal.
-            if (this.freeChatRequestInitiatorId != null) {
-                const initiatorId = this.freeChatRequestInitiatorId;
-                this.freeChatRequestInitiatorId = null;
-                if (initiatorId !== id) {
-                    // Responder disconnected — notify initiator so they are not stuck waiting.
-                    const initiator = this.users.find((u) => u.id === initiatorId);
-                    initiator?.socket?.send('freeChatResponse', { accepted: false });
-                } else {
-                    // Initiator disconnected — notify responder so the pending prompt can dismiss.
-                    const responder = this.users.find((u) => u.id !== initiatorId);
-                    responder?.socket?.send('freeChatResponse', { accepted: false });
-                }
-            }
+            this.cancelPendingFreeChatRequest(id);
         }
 
         // const spectator = this.spectators.find((u) => u.id === id);
@@ -1021,19 +1032,7 @@ export class Lobby {
         }
         // Free chat consent is between the current two players; invalidate when either leaves.
         // Notify the remaining player if a request was pending so their UI does not get stuck.
-        if (this.freeChatRequestInitiatorId != null) {
-            const initiatorId = this.freeChatRequestInitiatorId;
-            this.freeChatRequestInitiatorId = null;
-            if (initiatorId !== id) {
-                // Responder left — notify initiator so they are not stuck waiting.
-                const initiator = this.users.find((u) => u.id === initiatorId);
-                initiator?.socket?.send('freeChatResponse', { accepted: false });
-            } else {
-                // Initiator left — notify responder so the pending prompt can dismiss.
-                const responder = this.users.find((u) => u.id !== id);
-                responder?.socket?.send('freeChatResponse', { accepted: false });
-            }
-        }
+        this.cancelPendingFreeChatRequest(id);
         this.freeChatEnabled = false;
         this.users = this.users.filter((u) => u.id !== id);
         logger.info(`Lobby: removing user ${user.username}, id: ${user.id}. User list size = ${this.users.length}`, { lobbyId: this.id, userName: user.username, userId: user.id });

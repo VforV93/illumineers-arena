@@ -639,6 +639,18 @@ export enum SubStepCheck {
     All = 'all'
 }
 
+export enum CardActionType {
+    Quest = 'quest',
+    Challenge = 'challenge',
+    MoveToLocation = 'moveToLocation',
+    Play = 'play',
+    PlayWithSing = 'playWithSing',
+    PlayWithShift = 'playWithShift',
+    PlayWithSingTogether = 'playWithSingTogether',
+    Ink = 'ink',
+    Other = 'other',
+}
+
 export enum AlertType {
     Notification = 'notification',
     Warning = 'warning',

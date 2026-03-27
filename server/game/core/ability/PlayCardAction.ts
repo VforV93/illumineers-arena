@@ -2,7 +2,7 @@ import type { IActionTargetResolver } from '../../TargetInterfaces';
 import type { Card } from '../card/Card';
 import type { CardTypeFilter, SubtypeFilter } from '../Constants';
 import type { TargetMode } from '../Constants';
-import { CardType } from '../Constants';
+import { CardActionType, CardType } from '../Constants';
 import { EffectName, EventName, KeywordName, PhaseName, PlayType, RelativePlayer, ZoneName } from '../Constants';
 import type { MoveZoneDestination } from '../Constants';
 import type { ICost } from '../cost/ICost';
@@ -159,6 +159,19 @@ export abstract class PlayCardAction extends PlayerAction {
         }
 
         return updatedTitle;
+    }
+
+    public override getActionType(): CardActionType {
+        switch (this.playType) {
+            case PlayType.PlayFromHandShift:
+                return CardActionType.PlayWithShift;
+            case PlayType.PlayFromHandSing:
+                return CardActionType.PlayWithSing;
+            case PlayType.PlayFromHandSingTogether:
+                return CardActionType.PlayWithSingTogether;
+            default:
+                return CardActionType.Play;
+        }
     }
 
     public abstract clone(overrideProperties: Partial<IPlayCardActionProperties>): PlayCardAction;

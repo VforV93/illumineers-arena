@@ -141,7 +141,14 @@ export class CardTargetResolver extends TargetResolver<ICardTargetsResolver<Abil
     }
 
     protected override setTargetResult(context: AbilityContext, target: Card | Card[]): void {
-        super.setTargetResult(context, this.targetMode === TargetMode.Single ? target : Helpers.asArray(target));
+        // For Single mode, unwrap an array to a scalar so that context.targets[name] and context.target
+        // always hold a single Card (not [Card]).  This is important for the preInjectedTargets fast-path in
+        // TargetResolver.resolve(), which calls setTargetResult with the raw injected value (which is always
+        // an array coming from directAction).
+        const normalized = this.targetMode === TargetMode.Single
+            ? (Array.isArray(target) ? target[0] : target)
+            : Helpers.asArray(target);
+        super.setTargetResult(context, normalized);
     }
 
     public override hasLegalTarget(context: AbilityContext) {

@@ -1,6 +1,6 @@
 import type { IOngoingEffectSourceState } from '../ongoingEffect/OngoingEffectSource';
 import type { ICardDataJson } from '../../../utils/cardData/CardDataInterfaces';
-import { AbilityRestriction, CardType, ChatObjectType, DeckZoneDestination, Duration, EffectName, EventName, RelativePlayer, WildcardRelativePlayer, WildcardZoneName } from '../Constants';
+import { AbilityRestriction, CardActionType, CardType, ChatObjectType, DeckZoneDestination, Duration, EffectName, EventName, RelativePlayer, WildcardRelativePlayer, WildcardZoneName } from '../Constants';
 import type { KeywordInstance, KeywordWithCostValues, KeywordWithNumericValue } from '../ability/KeywordInstance';
 import type { KeywordName, MoveZoneDestination, Rarity } from '../Constants';
 import { Subtype, InkColor, ZoneName } from '../Constants';
@@ -1097,6 +1097,27 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
             return { ...state, ...selectionState };
         }
 
+        const legalActions = activePlayer.getLegalActionsForCard(this.uuid);
+        let legalActionDetails: { challenge?: { legalTargetUuids: string[] }; playWithSing?: { legalSingerUuids: string[] }; moveToLocation?: { legalTargetUuids: string[] }; playWithShift?: { legalTargetUuids: string[] } } | undefined;
+        if (legalActions?.length) {
+            legalActionDetails = {};
+            if (legalActions.includes(CardActionType.Challenge)) {
+                legalActionDetails.challenge = { legalTargetUuids: activePlayer.getLegalChallengeTargetsForCard(this.uuid) ?? [] };
+            }
+            if (legalActions.includes(CardActionType.PlayWithSing)) {
+                legalActionDetails.playWithSing = { legalSingerUuids: activePlayer.getLegalSingerTargetsForCard(this.uuid) ?? [] };
+            }
+            if (legalActions.includes(CardActionType.MoveToLocation)) {
+                legalActionDetails.moveToLocation = { legalTargetUuids: activePlayer.getLegalMoveToLocationTargetsForCard(this.uuid) ?? [] };
+            }
+            if (legalActions.includes(CardActionType.PlayWithShift)) {
+                legalActionDetails.playWithShift = { legalTargetUuids: activePlayer.getLegalShiftTargetsForCard(this.uuid) ?? [] };
+            }
+            if (Object.keys(legalActionDetails).length === 0) {
+                legalActionDetails = undefined;
+            }
+        }
+
         const state = {
             id: this.cardData.id,
             ...(this._variant ? { variant: this._variant } : {}),
@@ -1113,6 +1134,8 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
             type: this.type,
             uuid: this.uuid,
             printedType: this.printedType,
+            legalActions: legalActions ?? undefined,
+            legalActionDetails,
             ...selectionState
         };
 

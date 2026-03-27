@@ -212,7 +212,6 @@ class Game extends EventEmitter {
         /** @public @readonly @type {string | undefined} Player ID who gets to choose who starts with initiative, or undefined for random selection */
         this.preselectedFirstPlayerId = details.preselectedFirstPlayerId;
 
-
         /** @private @type {boolean} */
         this._serializationFailure = false;
 
@@ -537,6 +536,88 @@ class Game extends EventEmitter {
 
         // Check to see if the current step in the pipeline is waiting for input
         this.pipeline.handleCardClicked(player, card);
+    }
+
+    /**
+     * Handles a direct action request from the client (e.g. drag-and-drop quest).
+     * Auto-dispatched by Lobby via onGameMessage.
+     * @param {String} playerId
+     * @param {Object} payload - { sourceCardUuid, actionType, targetCardUuids? }
+     */
+    directAction(playerId, payload) {
+        const player = this.getPlayerById(playerId);
+        if (!player || player !== this.actionPhaseActivePlayer) {
+            return;
+        }
+
+        const { sourceCardUuid, actionType, targetCardUuids = [] } = payload;
+        const sourceCard = this.findAnyCardInAnyList(sourceCardUuid);
+        if (!sourceCard) {
+            return;
+        }
+
+        const legalActions = sourceCard.getActions().filter(
+            (action) => action.meetsRequirements(action.createContext(player)) === '' &&
+              action.getActionType() === actionType
+        );
+
+        if (legalActions.length === 0) {
+            return;
+        }
+
+        const action = legalActions[0];
+        const context = action.createContext(player);
+
+        // Pre-inject targets so TargetResolver skips its selection prompt.
+        // Sing actions pass singer UUIDs as costs, not effect targets, so skip target-resolver injection for them.
+        if (targetCardUuids.length > 0 && action.targetResolvers && action.targetResolvers.length > 0 &&
+          actionType !== 'playWithSing' && actionType !== 'playWithSingTogether') {
+            const targetCards = targetCardUuids
+                .map((uuid) => this.findAnyCardInAnyList(uuid))
+                .filter(Boolean);
+
+            if (targetCards.length > 0) {
+                const resolverName = action.targetResolvers[0].name;
+                context.targets[resolverName] = targetCards;
+                context.target = targetCards;
+                context.preInjectedTargets = true;
+            }
+        }
+
+        // Pre-inject cost target for Sing actions so ExertCardCost skips its selection prompt.
+        // The singer character is a cost (ExertCardCost), not a target resolver, so we inject
+        // into context.targets['cost'] which is the name used by SelectCardSystem for costs.
+        if (targetCardUuids.length > 0 && actionType === 'playWithSing') {
+            const targetCards = targetCardUuids
+                .map((uuid) => this.findAnyCardInAnyList(uuid))
+                .filter(Boolean);
+
+            if (targetCards.length > 0) {
+                context.targets['cost'] = targetCards[0];
+                context.preInjectedTargets = true;
+            }
+        }
+
+        // Pre-inject cost targets for SingTogether (multi-select: multiple characters to exert)
+        if (targetCardUuids.length > 0 && actionType === 'playWithSingTogether') {
+            const targetCards = targetCardUuids
+                .map((uuid) => this.findAnyCardInAnyList(uuid))
+                .filter(Boolean);
+
+            if (targetCards.length > 0) {
+                context.targets['cost'] = targetCards;
+                context.preInjectedTargets = true;
+            }
+        }
+
+        // Route through the ActionWindow's resolveAbility wrapper so the post-resolution step
+        // that calls complete() is queued. Calling Game.resolveAbility directly would skip that
+        // step and leave the action window permanently open (same player's turn forever).
+        if (this.currentActionWindow) {
+            this.currentActionWindow.resolveDirectAction(context);
+        } else {
+            this.resolveAbility(context);
+        }
     }
 
     /**

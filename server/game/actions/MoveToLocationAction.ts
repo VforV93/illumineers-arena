@@ -1,12 +1,13 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import { PlayerAction } from '../core/ability/PlayerAction';
 import type { Card } from '../core/card/Card';
-import { EventName, RelativePlayer, TargetMode } from '../core/Constants';
+import { CardActionType, EventName, RelativePlayer, TargetMode } from '../core/Constants';
 import type { ICost } from '../core/cost/ICost';
 import type Game from '../core/Game';
 import { MoveToLocationSystem, type IMoveToLocationProperties } from '../gameSystems/MoveToLocationSystem';
 import * as EnumHelpers from '../core/utils/EnumHelpers.js';
 import * as Contract from '../core/utils/Contract';
+import * as Helpers from '../core/utils/Helpers';
 import { GameEvent } from '../core/event/GameEvent';
 import { moveToLocation } from '../gameSystems/GameSystemLibrary';
 import type { CharacterCard } from '../core/card/CharacterCard';
@@ -17,7 +18,6 @@ import {
     MoveCostDiscountChoiceCost,
     MoveToLocationInkCost
 } from '../core/cost/MoveToLocationCosts';
-import * as Helpers from '../core/utils/Helpers';
 
 export class MoveToLocationAction extends PlayerAction {
     public constructor(game: Game, card: Card, private moveToLocationProperties?: IMoveToLocationProperties) {
@@ -34,6 +34,10 @@ export class MoveToLocationAction extends PlayerAction {
         });
     }
 
+    public override getActionType(): CardActionType {
+        return CardActionType.MoveToLocation;
+    }
+
     public override getCosts(context: AbilityContext): ICost[] {
         const superCosts = super.getCosts(context);
         const targetArray = context.target ? Helpers.asArray(context.target) : [];
@@ -44,7 +48,6 @@ export class MoveToLocationAction extends PlayerAction {
         if (target) {
             return superCosts.concat(this.buildMoveCosts(context, target));
         }
-
         return superCosts;
     }
 
@@ -72,11 +75,14 @@ export class MoveToLocationAction extends PlayerAction {
     }
 
     public override executeHandler(context: AbilityContext): void {
+        const targetArray = context.target ? Helpers.asArray(context.target) : [];
+        Contract.assertTrue(targetArray.length === 1, 'MoveToLocationAction requires exactly one target');
+        const target = targetArray[0];
         const props = {
             originalReadyInksCount: this.moveToLocationProperties.originalReadyInksCount,
             controller: context.player,
             source: context.source,
-            target: context.target,
+            target,
         };
 
         const event = new MoveToLocationSystem(props).generateEvent(context, {}, true);

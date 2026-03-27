@@ -1,6 +1,6 @@
 import type { AbilityContext } from '../core/ability/AbilityContext.js';
 import { PlayerAction } from '../core/ability/PlayerAction.js';
-import { AbilityRestriction, KeywordName, TargetMode, WildcardZoneName } from '../core/Constants.js';
+import { AbilityRestriction, CardActionType, KeywordName, TargetMode, WildcardZoneName } from '../core/Constants.js';
 import * as EnumHelpers from '../core/utils/EnumHelpers.js';
 import { exhaustSelf } from '../costs/CostLibrary.js';
 import type { Card } from '../core/card/Card';
@@ -40,6 +40,10 @@ export class InitiateAttackAction extends PlayerAction {
             activePromptTitle: 'Choose a target for challenge',
             waitingPromptTitle: `Waiting for opponent to choose a target for ${card.titleAndSubtitle} challenge`
         });
+    }
+
+    public override getActionType(): CardActionType {
+        return CardActionType.Challenge;
     }
 
     public override meetsRequirements(context = this.createContext(), ignoredRequirements: string[] = []): string {

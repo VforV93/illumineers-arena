@@ -169,7 +169,7 @@ export class Lobby {
 
     private get useActionTimers(): boolean {
         return (
-            (this.matchmakingType === MatchmakingType.Quick) &&
+            (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Custom) &&
             (process.env.ENVIRONMENT !== 'development' || process.env.USE_LOCAL_ACTION_TIMER === 'true')
         );
     }

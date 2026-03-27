@@ -920,8 +920,13 @@ export class Lobby {
                 const initiatorId = this.freeChatRequestInitiatorId;
                 this.freeChatRequestInitiatorId = null;
                 if (initiatorId !== id) {
+                    // Responder disconnected — notify initiator so they are not stuck waiting.
                     const initiator = this.users.find((u) => u.id === initiatorId);
                     initiator?.socket?.send('freeChatResponse', { accepted: false });
+                } else {
+                    // Initiator disconnected — notify responder so the pending prompt can dismiss.
+                    const responder = this.users.find((u) => u.id !== initiatorId);
+                    responder?.socket?.send('freeChatResponse', { accepted: false });
                 }
             }
         }

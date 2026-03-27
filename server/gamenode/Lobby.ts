@@ -103,6 +103,9 @@ export class Lobby {
     private bo3Transitioning = false;
     private freeChatEnabled = false;
 
+    /** Set while a free-chat invite is pending; only the other player may call respondFreeChat. */
+    private freeChatRequestInitiatorId: string | null = null;
+
     /** Claim victory state: set when an action timer expires */
     private claimVictoryAvailable = false;
     private claimVictoryTargetPlayerId: string | null = null;
@@ -565,10 +568,18 @@ export class Lobby {
             return;
         }
 
-        const opponent = this.users.find((u) => u.id !== socket.user.getId());
-        if (opponent?.socket) {
-            opponent.socket.send('freeChatRequest');
+        if (this.freeChatRequestInitiatorId != null) {
+            return;
         }
+
+        const userId = socket.user.getId();
+        const opponent = this.users.find((u) => u.id !== userId);
+        if (!opponent?.socket) {
+            return;
+        }
+
+        this.freeChatRequestInitiatorId = userId;
+        opponent.socket.send('freeChatRequest');
     }
 
     private respondFreeChat(socket: Socket, accepted: boolean): void {
@@ -576,7 +587,19 @@ export class Lobby {
             return;
         }
 
-        const requester = this.users.find((u) => u.id !== socket.user.getId());
+        const initiatorId = this.freeChatRequestInitiatorId;
+        if (initiatorId == null) {
+            return;
+        }
+
+        const responderId = socket.user.getId();
+        if (responderId === initiatorId) {
+            return;
+        }
+
+        this.freeChatRequestInitiatorId = null;
+
+        const initiator = this.users.find((u) => u.id === initiatorId);
 
         if (accepted) {
             this.freeChatEnabled = true;
@@ -593,8 +616,8 @@ export class Lobby {
             }
         }
 
-        if (requester?.socket) {
-            requester.socket.send('freeChatResponse', { accepted });
+        if (initiator?.socket) {
+            initiator.socket.send('freeChatResponse', { accepted });
         }
 
         this.sendLobbyState();
@@ -965,6 +988,9 @@ export class Lobby {
             const newOwner = this.users.find((u) => u.id !== id);
             this.lobbyOwnerId = newOwner?.id;
         }
+        if (this.freeChatRequestInitiatorId === id) {
+            this.freeChatRequestInitiatorId = null;
+        }
         this.users = this.users.filter((u) => u.id !== id);
         logger.info(`Lobby: removing user ${user.username}, id: ${user.id}. User list size = ${this.users.length}`, { lobbyId: this.id, userName: user.username, userId: user.id });
 
@@ -1073,6 +1099,7 @@ export class Lobby {
 
             this.bo3LobbyReadyTimer?.stop();
             this.rematchRequest = null;
+            this.freeChatRequestInitiatorId = null;
             this.statsUpdateStatus.clear();
             const game = new Game(this.buildGameSettings(), { router: this });
             this.game = game;

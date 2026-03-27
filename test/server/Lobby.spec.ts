@@ -109,6 +109,14 @@ describe('Lobby freeChat tests', function () {
                 expect(sendSpy).not.toHaveBeenCalled();
                 expect((lobby as any).freeChatRequestInitiatorId).toBeNull();
             });
+
+            it('is a no-op when the opponent is disconnected (socket retained but state is disconnected)', function () {
+                lobby.users[1].state = 'disconnected';
+                const sendSpy = spyOn(socket2, 'send');
+                (lobby as any).requestFreeChat(socket1);
+                expect(sendSpy).not.toHaveBeenCalled();
+                expect((lobby as any).freeChatRequestInitiatorId).toBeNull();
+            });
         });
 
         // ─── respondFreeChat ──────────────────────────────────────────────────────

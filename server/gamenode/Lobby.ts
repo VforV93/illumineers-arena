@@ -575,7 +575,7 @@ export class Lobby {
 
         const userId = socket.user.getId();
         const opponent = this.users.find((u) => u.id !== userId);
-        if (!opponent?.socket) {
+        if (!opponent?.socket || opponent.state !== 'connected') {
             return;
         }
 

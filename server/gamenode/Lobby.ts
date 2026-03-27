@@ -101,6 +101,7 @@ export class Lobby {
     private bo3LobbyReadyTimer?: SimpleActionTimer;
     private bo3LobbyLoadedAt?: Date;
     private bo3Transitioning = false;
+    private freeChatEnabled = false;
 
     /** Claim victory state: set when an action timer expires */
     private claimVictoryAvailable = false;
@@ -269,6 +270,7 @@ export class Lobby {
             bo3Transitioning: this.bo3Transitioning,
             proceedToNextGameCountdownEndsAt: this.bo3TransitionCountdownEndsAt,
             sideboardTimeoutStatus: this.bo3LobbyReadyTimer?.timeRemainingStatus,
+            freeChatEnabled: this.freeChatEnabled,
         };
     }
 
@@ -555,6 +557,46 @@ export class Lobby {
 
         logger.info(`Lobby: user ${existingUser.username} sent chat message: ${args[0]}`, { lobbyId: this.id, userName: existingUser.username, userId: existingUser.id });
         this.gameChat.addChatMessage(existingUser, args[0]);
+        this.sendLobbyState();
+    }
+
+    private requestFreeChat(socket: Socket): void {
+        if (this.freeChatEnabled) {
+            return;
+        }
+
+        const opponent = this.users.find((u) => u.id !== socket.user.getId());
+        if (opponent?.socket) {
+            opponent.socket.send('freeChatRequest');
+        }
+    }
+
+    private respondFreeChat(socket: Socket, accepted: boolean): void {
+        if (this.freeChatEnabled) {
+            return;
+        }
+
+        const requester = this.users.find((u) => u.id !== socket.user.getId());
+
+        if (accepted) {
+            this.freeChatEnabled = true;
+            if (this.game) {
+                this.game.addAlert(AlertType.Notification, 'Chat is now open for both players.');
+            } else {
+                this.gameChat.addAlert(AlertType.Notification, 'Chat is now open for both players.');
+            }
+        } else {
+            if (this.game) {
+                this.game.addAlert(AlertType.Notification, 'Free chat request was declined.');
+            } else {
+                this.gameChat.addAlert(AlertType.Notification, 'Free chat request was declined.');
+            }
+        }
+
+        if (requester?.socket) {
+            requester.socket.send('freeChatResponse', { accepted });
+        }
+
         this.sendLobbyState();
     }
 

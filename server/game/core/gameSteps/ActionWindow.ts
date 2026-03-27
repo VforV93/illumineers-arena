@@ -10,6 +10,7 @@ import type { AbilityResolver } from './AbilityResolver.js';
 import type { AbilityContext } from '../ability/AbilityContext.js';
 import type { CardTargetResolver } from '../ability/abilityTargets/CardTargetResolver.js';
 import type { SelectCardSystem } from '../../gameSystems/SelectCardSystem.js';
+import type { PlayerOrCardAbility } from '../ability/PlayerOrCardAbility.js';
 import { PromptType, type IButton } from './PromptInterfaces.js';
 // import type { SnapshotManager } from '../snapshot/SnapshotManager.js';
 
@@ -264,16 +265,16 @@ export class ActionWindow extends UiPrompt {
     /**
      * Computes legal actions and their target lists for each card, then stores them on the active player
      * (and clears the opponent's). Used so the client can show context menus and enable correct drag-and-drop.
+     * Accepts the pre-computed legalActionsPerCard map from getSelectableCards() to avoid recomputing.
      */
-    private setPlayerLegalActionDetails(cardsWithLegalActions: Card[]) {
+    private setPlayerLegalActionDetails(legalActionsPerCard: Map<Card, PlayerOrCardAbility[]>) {
         const actionsMap = new Map<string, CardActionType[]>();
         const challengeTargetsMap = new Map<string, string[]>();
         const singerTargetsMap = new Map<string, string[]>();
         const moveToLocationTargetsMap = new Map<string, string[]>();
         const shiftTargetsMap = new Map<string, string[]>();
 
-        for (const card of cardsWithLegalActions) {
-            const legalActions = this.getCardLegalActions(card, this.activePlayer);
+        for (const [card, legalActions] of legalActionsPerCard) {
             const actionTypes = legalActions.map((action) => action.getActionType());
             actionsMap.set(card.uuid, actionTypes);
 
@@ -331,8 +332,8 @@ export class ActionWindow extends UiPrompt {
     }
 
     protected override highlightSelectableCards() {
-        const { cardsWithLegalActions } = this.getSelectableCards();
-        this.setPlayerLegalActionDetails(cardsWithLegalActions);
+        const { cardsWithLegalActions, legalActionsPerCard } = this.getSelectableCards();
+        this.setPlayerLegalActionDetails(legalActionsPerCard);
         this.activePlayer.setSelectableCards(cardsWithLegalActions);
         this.activePlayer.opponent.setSelectableCards([]);
     }
@@ -354,6 +355,7 @@ export class ActionWindow extends UiPrompt {
         let recklessCardAction = false;
         let mustQuestCardAction = false;
         const cardsWithLegalActions: Card[] = [];
+        const legalActionsPerCard = new Map<Card, PlayerOrCardAbility[]>();
         for (const card of allPossibleCards) {
             const legalActions = this.getCardLegalActions(card, this.activePlayer);
             if (card.hasSomeKeyword(KeywordName.Reckless) && legalActions.some((action) => action.isAttackAction())) {
@@ -365,10 +367,11 @@ export class ActionWindow extends UiPrompt {
 
             if (legalActions.length > 0) {
                 cardsWithLegalActions.push(card);
+                legalActionsPerCard.set(card, legalActions);
             }
         }
 
-        return { cardsWithLegalActions, recklessCardAction: recklessCardAction, mustQuestCardAction, overrideActionPromptTitle };
+        return { cardsWithLegalActions, legalActionsPerCard, recklessCardAction: recklessCardAction, mustQuestCardAction, overrideActionPromptTitle };
     }
 
     // IMPORTANT: the below code is referenced in the debugging guide (docs/debugging-guide.md). If you make changes here, make sure to update that document as well.

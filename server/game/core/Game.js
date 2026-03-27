@@ -568,8 +568,10 @@ class Game extends EventEmitter {
         const action = legalActions[0];
         const context = action.createContext(player);
 
-        // Pre-inject targets so TargetResolver skips its selection prompt
-        if (targetCardUuids.length > 0 && action.targetResolvers && action.targetResolvers.length > 0) {
+        // Pre-inject targets so TargetResolver skips its selection prompt.
+        // Sing actions pass singer UUIDs as costs, not effect targets, so skip target-resolver injection for them.
+        if (targetCardUuids.length > 0 && action.targetResolvers && action.targetResolvers.length > 0 &&
+          actionType !== 'playWithSing' && actionType !== 'playWithSingTogether') {
             const targetCards = targetCardUuids
                 .map((uuid) => this.findAnyCardInAnyList(uuid))
                 .filter(Boolean);

@@ -1,42 +1,18 @@
 import type Game from '../Game';
 import type { Player } from '../Player';
 import * as Contract from '../utils/Contract';
-import type { IActionTimerHandler } from './IActionTimer';
 import { PlayerTimeRemainingStatus, type IActionTimer } from './IActionTimer';
+import { SimpleActionTimer } from './SimpleActionTimer';
 
-interface ISpecificTimeHandler {
-    fireOnRemainingTimeMs: number;
-    handler: IActionTimerHandler;
-}
-
-export class StandardActionTimer implements IActionTimer {
+export class GameActionTimer extends SimpleActionTimer implements IActionTimer {
     private readonly game: Game;
     private readonly player: Player;
-    private readonly timeLimitMs: number;
 
     /** safety check method to ensure that game state still matches when the timer was created to avoid accidentally kicking a player */
-    private checkLiveStatus: (promptUuid: string, playerActionId: number) => boolean;
-    private endTime: Date | null = null;
-    private onSpecificTimeHandlers: ISpecificTimeHandler[];
-    private pauseTime: Date | null = null;
-    private _timeRemainingStatus: PlayerTimeRemainingStatus = PlayerTimeRemainingStatus.NoAlert;
-    private timerOverrideValueSeconds: number | null = null;
-    private timers: NodeJS.Timeout[] = [];
+    private readonly checkLiveStatus: (promptUuid: string, playerActionId: number) => boolean;
 
     private lastPlayerActionId: number | null = null;
     private activeUiPromptId: string | null = null;
-
-    public get isPaused(): boolean {
-        return this.endTime !== null && this.pauseTime !== null;
-    }
-
-    public get isRunning(): boolean {
-        return this.endTime !== null && this.pauseTime === null && Date.now() < this.endTime.getTime();
-    }
-
-    public get timeRemainingStatus(): PlayerTimeRemainingStatus {
-        return this._timeRemainingStatus;
-    }
 
     public get timeRemaining(): number {
         return this.endTime ? Math.floor((this.endTime.getTime() - Date.now()) / 1000) : null;
@@ -46,12 +22,14 @@ export class StandardActionTimer implements IActionTimer {
         timeLimitSeconds: number,
         player: Player,
         game: Game,
-        onTimeout: () => undefined,
+        onTimeout: () => void,
         checkLiveStatus: (promptUuid: string, playerActionId: number) => boolean
     ) {
-        Contract.assertPositiveNonZero(timeLimitSeconds);
+        super(
+            timeLimitSeconds,
+            (callback, delayMs) => game.buildSafeTimeout(callback, delayMs, `Error in action timer handler for player ${player.name}`)
+        );
 
-        this.timeLimitMs = timeLimitSeconds * 1000;
         this.player = player;
         this.game = game;
         this.checkLiveStatus = checkLiveStatus;
@@ -59,17 +37,7 @@ export class StandardActionTimer implements IActionTimer {
         this.onSpecificTimeHandlers = [{ fireOnRemainingTimeMs: 0, handler: onTimeout }];
     }
 
-    public addSpecificTimeHandler(timeSeconds: number, handler: IActionTimerHandler) {
-        Contract.assertPositiveNonZero(timeSeconds);
-        Contract.assertTrue(timeSeconds * 1000 < this.timeLimitMs, `Target time for handler (${timeSeconds}) must be less than the time limit (${this.timeLimitMs / 1000})`);
-
-        this.onSpecificTimeHandlers.push({
-            fireOnRemainingTimeMs: timeSeconds * 1000,
-            handler,
-        });
-    }
-
-    public start(overrideTimeLimitSeconds?: number) {
+    public override start(overrideTimeLimitSeconds?: number) {
         Contract.assertTrue(overrideTimeLimitSeconds == null || overrideTimeLimitSeconds > 0, `Received invalid time limit, must be null or greater than 0: ${overrideTimeLimitSeconds}`);
 
         // A fresh timer is starting for this player. If they were the timed-out claim target,
@@ -106,7 +74,7 @@ export class StandardActionTimer implements IActionTimer {
     }
 
     /** @deprecated this is not tested yet */
-    public pause() {
+    public override pause() {
         // If the timer is not running (either stopped or already paused), no need to pause
         if (!this.isRunning) {
             return;
@@ -123,7 +91,7 @@ export class StandardActionTimer implements IActionTimer {
     }
 
     /** @deprecated this is not tested yet */
-    public resume(overrideTimeLimitSeconds?: number) {
+    public override resume(overrideTimeLimitSeconds?: number) {
         // If the timer is already running, no need to resume
         if (this.isRunning) {
             return;
@@ -172,7 +140,7 @@ export class StandardActionTimer implements IActionTimer {
         this.lastPlayerActionId = this.player.lastActionId;
     }
 
-    public stop() {
+    public override stop() {
         for (const timer of this.timers) {
             clearTimeout(timer);
         }
@@ -186,43 +154,12 @@ export class StandardActionTimer implements IActionTimer {
         this.activeUiPromptId = null;
     }
 
-    private getTimeLimitMs() {
-        return this.timerOverrideValueSeconds ? this.timerOverrideValueSeconds * 1000 : this.timeLimitMs;
-    }
-
-    private initializeTimersForTimeRemaining(timeRemainingMs: number) {
-        Contract.assertIsNullLike(this.endTime, 'End time must be cleared before initializing timers');
-        Contract.assertPositiveNonZero(timeRemainingMs);
-        Contract.assertTrue(this.timers.length === 0, 'Timers must be cleared before initializing new timers');
-
-        // Use the actual timeRemainingMs, not the full timer limit
-        this.endTime = new Date(Date.now() + timeRemainingMs);
-        this.pauseTime = null;
-
-        const safeCallHandler = (handler: IActionTimerHandler) => {
-            // safety check to ensure that the player being timed is still active for the prompt and hasn't issued any new game messages.
-            // this prevents us from accidentally booting a player because their turn timer didn't get cleared for some reason
-            if (!this.checkLiveStatus(this.activeUiPromptId, this.lastPlayerActionId)) {
-                this.stop();
-                return;
-            }
-
-            handler((newStatus: PlayerTimeRemainingStatus) => this._timeRemainingStatus = newStatus);
-        };
-
-        for (const handler of this.onSpecificTimeHandlers) {
-            if (timeRemainingMs >= handler.fireOnRemainingTimeMs) {
-                const delayMs = timeRemainingMs - handler.fireOnRemainingTimeMs;
-
-                // Schedule the timeout (use Math.max to ensure at least 0ms delay)
-                const timer = this.game.buildSafeTimeout(
-                    () => safeCallHandler(handler.handler),
-                    Math.max(0, delayMs),
-                    `Error in action timer handler for player ${this.player.name}`
-                );
-
-                this.timers.push(timer);
-            }
-        }
+    /**
+     * Safety check to ensure the player being timed is still active for the prompt
+     * and hasn't issued any new game messages. This prevents accidentally booting
+     * a player because their turn timer didn't get cleared for some reason.
+     */
+    protected override shouldFireHandler(): boolean {
+        return this.checkLiveStatus(this.activeUiPromptId, this.lastPlayerActionId);
     }
 }

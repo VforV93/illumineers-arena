@@ -3,7 +3,7 @@ import type {
     ISerializedGameState,
     ISerializedReportState, MessageText
 } from '../../game/Interfaces';
-import type { MatchType } from '../../gamenode/Lobby';
+import type { MatchmakingType } from '../../gamenode/Lobby';
 import type { LorcanaGameFormat } from '../../LorcanaGameFormat';
 
 // Helper function to sanitize strings for JSON
@@ -42,7 +42,7 @@ export function formatBugReport(
     messages: { date: Date; message: MessageText | { alert: { type: string; message: string | string[] } } }[],
     lobbyId: string,
     gameFormat: LorcanaGameFormat,
-    matchType: MatchType,
+    matchType: MatchmakingType,
     // gameStepsSinceLastUndo?: number,
     gameId?: string,
     screenResolution?: { width: number; height: number } | null,

@@ -11,6 +11,8 @@ const parsedEnv = z
         GAME_NODE_SOCKET_IO_PORT: z.coerce.number().int(),
         MAX_ONGOING_GAMES: z.coerce.number().int()
             .optional(),
+        USE_LOCAL_ACTION_TIMER: z.enum(['true', 'false'])
+            .optional(),
         AWS_REGION: z.string().optional(),
         AWS_ACCESS_KEY_ID: z.string().optional(),
         AWS_SECRET_ACCESS_KEY: z.string().optional(),
@@ -74,6 +76,7 @@ export const gameNodeName = parsedEnv.data.GAME_NODE_NAME;
 export const gameNodeSocketIoPort = parsedEnv.data.GAME_NODE_SOCKET_IO_PORT;
 // `-1` means "unlimited" (no max).
 export const defaultMaxOngoingGames = parsedEnv.data.MAX_ONGOING_GAMES ?? -1;
+export const useLocalActionTimer = parsedEnv.data.USE_LOCAL_ACTION_TIMER === 'true';
 // export const hmacSecret = parsedEnv.data.HMAC_SECRET;
 // export const https = parsedEnv.data.HTTPS;
 // export const lobbyPort = parsedEnv.data.LOBBY_PORT;

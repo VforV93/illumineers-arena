@@ -30,7 +30,7 @@ import type { UnderZone } from './core/zone/Under';
 import type { DamageSourceType } from './IDamageOrDefeatSource';
 import type { IReplacementEffectSystemProperties } from './gameSystems/ReplacementEffectSystem';
 import type { LorcanaGameFormat } from '../LorcanaGameFormat';
-import type { Lobby, MatchType } from '../gamenode/Lobby';
+import type { Lobby, MatchmakingType } from '../gamenode/Lobby';
 
 // ********************************************** EXPORTED TYPES **********************************************
 
@@ -363,7 +363,7 @@ export interface ISerializedReportState {
     screenResolution?: { width: number; height: number } | null;
     viewport?: { width: number; height: number } | null;
     gameFormat: LorcanaGameFormat;
-    matchType: MatchType;
+    matchType: MatchmakingType;
 }
 
 export interface ISerializedUndoFailureState {

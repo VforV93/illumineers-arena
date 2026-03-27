@@ -209,6 +209,10 @@ class Game extends EventEmitter {
         this.claimVictoryTargetPlayerId = null;
         this.claimVictoryDeadline = null;
 
+        /** @public @readonly @type {string | undefined} Player ID who gets to choose who starts with initiative, or undefined for random selection */
+        this.preselectedFirstPlayerId = details.preselectedFirstPlayerId;
+
+
         /** @private @type {boolean} */
         this._serializationFailure = false;
 
@@ -584,6 +588,7 @@ class Game extends EventEmitter {
             this.addMessage('{0} has won the game', winnerPlayers);
         }
         this.finishedAt = new Date();
+        this._router.handleGameEnd();
         // this.router.gameWon(this, reason, winner);
         // TODO Tests failed since this.router doesn't exist for them we use an if statement to unblock.
         // TODO maybe later on we could have a check here if the environment test?

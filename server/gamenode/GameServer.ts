@@ -11,7 +11,7 @@ import { logger } from '../logger';
 import * as Helpers from '../game/core/utils/Helpers';
 import * as EnumHelpers from '../game/core/utils/EnumHelpers';
 
-import { Lobby, MatchType } from './Lobby';
+import { Lobby, MatchmakingType } from './Lobby';
 import Socket from '../socket';
 import type { User } from '../utils/user/User';
 import * as env from '../env';
@@ -20,11 +20,11 @@ import type { CardDataGetter } from '../utils/cardData/CardDataGetter';
 import * as Contract from '../game/core/utils/Contract';
 import { LocalFolderCardDataGetter } from '../utils/cardData/LocalFolderCardDataGetter';
 import { DeckValidator } from '../utils/deck/DeckValidator';
-import { LorcanaGameFormat } from '../LorcanaGameFormat';
+import { GamesToWinMode, LorcanaGameFormat } from '../LorcanaGameFormat';
 import type { IDecklistInternal, IInternalCardEntry } from '../utils/deck/DeckInterfaces';
 import { authMiddleware, requireCardBackHandler, requireCardVariantHandler, requireModerator } from '../middleware/AuthMiddleWare';
 import { UserFactory } from '../utils/user/UserFactory';
-import type { QueuedPlayer } from './QueueHandler';
+import type { IQueueFormatKey, QueuedPlayer } from './QueueHandler';
 import { QueueHandler } from './QueueHandler';
 import { usernameContainsProfanity } from '../utils/profanityFilter/ProfanityFilter';
 import { DeckService } from '../utils/deck/DeckService';
@@ -112,6 +112,7 @@ export class GameServer {
     private readonly deckValidator: DeckValidator;
     private readonly testGameBuilder?: any;
     private readonly queue: QueueHandler = new QueueHandler();
+    private matchmakingTimer?: NodeJS.Timeout;
     private readonly userFactory: UserFactory = new UserFactory();
     public readonly deckService: DeckService = new DeckService();
     public readonly variantService: VariantService = new VariantService();
@@ -173,7 +174,7 @@ export class GameServer {
                     if (token) {
                         const queryUser = socket.handshake.query.user as unknown;
                         if (queryUser) {
-                            const userData = typeof queryUser === 'string' ? JSON.parse(queryUser) : queryUser as any;
+                            const userData = typeof queryUser === 'string' ? JSON.parse(queryUser) : queryUser;
                             if (userData?.authenticated) {
                                 // Create authenticated user instance using provided data + token verification
                                 user = await this.userFactory.verifyTokenAndCreateAuthenticatedUser(token, userData);
@@ -218,7 +219,8 @@ export class GameServer {
         this.cardDataGetter = cardDataGetter;
         this.testGameBuilder = testGameBuilder;
         this.deckValidator = deckValidator;
-        // this.bugReportHandler = new BugReportHandler();  TODO implement this
+        // this.LorcanaStatsHandler = new SwuStatsHandler(this.userFactory);  TODO!!!
+
         // set up queue heartbeat every 500ms
         setInterval(() => this.queue.sendHeartbeat(), 500);
     }
@@ -756,7 +758,7 @@ export class GameServer {
 
         app.post('/create-lobby', authMiddleware(), async (req, res, next) => {
             try {
-                const { deck, format, isPrivate, lobbyName } = req.body;
+                const { deck, format, isPrivate, gamesToWinMode, lobbyName } = req.body;
                 const user = req.user;
 
                 if (this.rejectIfNewGamesBlocked(res)) {
@@ -778,7 +780,7 @@ export class GameServer {
                     });
                 }
                 await this.processDeckValidation(deck, format, res, () => {
-                    this.createLobby(lobbyName, user, deck, format, isPrivate);
+                    this.createLobby(lobbyName, user, deck, format, gamesToWinMode, isPrivate);
                     res.status(200).json({ success: true });
                 });
             } catch (err) {
@@ -860,8 +862,11 @@ export class GameServer {
 
         app.post('/enter-queue', authMiddleware(), async (req, res, next) => {
             try {
-                const { format, deck } = req.body;
+                const { format, deck, gamesToWinMode: reqGamesToWinMode } = req.body;
                 const user = req.user;
+                const gamesToWinMode = EnumHelpers.isEnumValue(reqGamesToWinMode, GamesToWinMode)
+                    ? reqGamesToWinMode
+                    : GamesToWinMode.BestOfOne;
 
                 if (this.rejectIfNewGamesBlocked(res)) {
                     return;
@@ -886,7 +891,7 @@ export class GameServer {
                 }
 
                 await this.processDeckValidation(deck, format, res, () => {
-                    const success = this.enterQueue(format, user, deck);
+                    const success = this.enterQueue(format, gamesToWinMode, user, deck);
                     if (!success) {
                         logger.error(`GameServer (enter-queue): Error in enter-queue User ${user.getId()} failed to enter queue`);
                         return res.status(500).json({ success: false, message: 'Failed to enter queue' });
@@ -1044,7 +1049,17 @@ Please try again in a bit and, thanks a lot for your patience.`,
     }
 
     private getOngoingGamesData() {
-        const ongoingGames = [];
+        const ongoingGames = this.queue.getQueueLengthFormats().map(({ format }) => ({
+            format,
+            numberOfOngoingGames: 0,
+            ongoingGames: [],
+        }));
+        const ongoingGamesByFormat = new Map(
+            ongoingGames.map((entry) => [
+                `${entry.format.LorcanaFormat}:${entry.format.gamesToWinMode}`,
+                entry,
+            ])
+        );
         let numberOfOngoingGames = 0;
 
         // Loop through all lobbies and check if they have an ongoing game
@@ -1054,10 +1069,24 @@ Please try again in a bit and, thanks a lot for your patience.`,
                 const gameState = lobby.getGamePreview();
                 if (gameState) {
                     numberOfOngoingGames++;
+                    const formatKey = `${lobby.format}:${lobby.gamesToWinMode}`;
+                    let formatEntry = ongoingGamesByFormat.get(formatKey);
+
+                    if (!formatEntry) {
+                        formatEntry = {
+                            format: lobby.queueFormatKey,
+                            numberOfOngoingGames: 0,
+                            ongoingGames: [],
+                        };
+                        ongoingGamesByFormat.set(formatKey, formatEntry);
+                        ongoingGames.push(formatEntry);
+                    }
+
+                    formatEntry.numberOfOngoingGames++;
 
                     // don't show entries for private games
-                    if (lobby.gameType !== MatchType.Private) { // TODO: this is different compared to forceteki
-                        ongoingGames.push(gameState);
+                    if (lobby.matchmakingType !== MatchmakingType.Private) { // TODO: this is different compared to forceteki
+                        formatEntry.ongoingGames.push(gameState);
                     }
                 }
             }
@@ -1079,7 +1108,14 @@ Please try again in a bit and, thanks a lot for your patience.`,
      * @param {boolean} isPrivate - Whether or not this lobby is private.
      * @returns {string} The ID of the user who owns and created the newly created lobby.
      */
-    private createLobby(lobbyName: string, user: User, deck: Deck, format: LorcanaGameFormat, isPrivate: boolean) {
+    private createLobby(
+        lobbyName: string,
+        user: User,
+        deck: Deck,
+        format: LorcanaGameFormat,
+        gamesToWinMode: GamesToWinMode = GamesToWinMode.BestOfOne,
+        isPrivate: boolean
+    ) {
         if (!user) {
             throw new Error('User must be provided to create a lobby');
         }
@@ -1087,11 +1123,11 @@ Please try again in a bit and, thanks a lot for your patience.`,
             throw new Error('User must be provided for public lobbies');
         }
 
-        // set default user if anonymous user is supplied for private lobbies // TODO: da verificare che vuol dire sto commento
         const lobby = new Lobby(
             lobbyName,
-            isPrivate ? MatchType.Private : MatchType.Custom,
+            isPrivate ? MatchmakingType.Private : MatchmakingType.Custom,
             format,
+            gamesToWinMode,
             this.cardDataGetter,
             this.deckValidator,
             this,
@@ -1107,8 +1143,9 @@ Please try again in a bit and, thanks a lot for your patience.`,
     private async startTestGame(filename: string) {
         const lobby = new Lobby(
             'Test Game',
-            MatchType.Custom,
+            MatchmakingType.Custom,
             LorcanaGameFormat.Infinity,
+            GamesToWinMode.BestOfOne,
             this.cardDataGetter,
             this.deckValidator,
             this,
@@ -1203,10 +1240,10 @@ Please try again in a bit and, thanks a lot for your patience.`,
 
             // If a user refreshes while they are matched with another player in the queue they lose the requeue listener
             // this is why we reinitialize the requeue listener
-            if (lobby.gameType === MatchType.Quick) {
+            if (lobby.matchmakingType === MatchmakingType.Quick) {
                 if (!socket.eventContainsListener('requeue')) {
                     const lobbyUser = lobby.users.find((u) => u.id === user.getId());
-                    socket.registerEvent('requeue', () => this.requeueUser(socket, lobby.format, user, lobbyUser?.deck?.originalDeckList));
+                    socket.registerEvent('requeue', () => this.requeueUser(socket, lobby.queueFormatKey, user, lobbyUser?.deck?.originalDeckList));
                 }
             }
 
@@ -1223,12 +1260,12 @@ Please try again in a bit and, thanks a lot for your patience.`,
                 return Promise.resolve();
             }
 
-            // // check if the lobby is full
-            // if (lobby.isFilled() || lobby.hasOngoingGame()) {
-            //     logger.warn(`GameServer: Requested lobby ${requestedLobby.lobbyId} is full or already in game, disconnecting user ${user.getId()}`);
-            //     ioSocket.disconnect();
-            //     return Promise.resolve();
-            // }
+            // check if the lobby is full
+            if (lobby.isFilled() || lobby.hasOngoingGame()) {
+                logger.warn(`GameServer: Requested lobby ${requestedLobby.lobbyId} is full or already in game, disconnecting user ${user.getId()}`);
+                ioSocket.disconnect();
+                return Promise.resolve();
+            }
 
             const socket = new Socket(ioSocket);
 
@@ -1279,9 +1316,14 @@ Please try again in a bit and, thanks a lot for your patience.`,
     /**
      * Put a user into the queue array. They always start with a null socket.
      */
-    private enterQueue(format: LorcanaGameFormat, user: User, deck: IDecklistInternal): boolean {
+    private enterQueue(format: LorcanaGameFormat, gamesToWinMode: GamesToWinMode, user: User, deck: IDecklistInternal): boolean {
+        const formatKey: IQueueFormatKey = {
+            LorcanaFormat: format,
+            gamesToWinMode
+        };
+
         this.queue.addPlayer(
-            format,
+            formatKey,
             {
                 user,
                 deck,
@@ -1293,7 +1335,14 @@ Please try again in a bit and, thanks a lot for your patience.`,
     }
 
     private async matchmakeAllQueuesAsync(): Promise<void> {
+        // If there's a pending timer-based matchmaking task, clear it out
+        if (this.matchmakingTimer) {
+            clearTimeout(this.matchmakingTimer);
+            this.matchmakingTimer = undefined;
+        }
+
         const formatsWithMatches = this.queue.findReadyFormats();
+        let needsTimedRetry = false;
 
         for (const format of formatsWithMatches) {
             // track exceptions to avoid getting stuck in a loop
@@ -1305,26 +1354,36 @@ Please try again in a bit and, thanks a lot for your patience.`,
                 // try-catch here so that all matchmaking doesn't halt on a single failure
                 try {
                     matchedPlayers = this.queue.getNextMatchPair(format);
+
                     if (!matchedPlayers) {
+                        // If matchmaking failed to find a pair, flag that we need a timed retry
+                        needsTimedRetry = true;
                         break;
                     }
-
                     await this.matchmakeQueuePlayersAsync(format, matchedPlayers);
                 } catch (error) {
                     logger.error(
-                        `GameServer: Error matchmaking players ${matchedPlayers?.map((p) => p?.user?.getId()).join(', ')} for format ${format}`,
+                        `GameServer: Error matchmaking players ${matchedPlayers?.map((p) => p?.user?.getId()).join(', ')} for queue ${format}`,
                         { error: { message: error.message, stack: error.stack } }
                     );
-
                     exceptionCount++;
-
                     if (exceptionCount > 10) {
-                        // TODO: should we flush the queue here?
                         logger.error(`GameServer: Too many exceptions in matchmaking for format ${format}, moving to next queue`);
                         break;
                     }
                 }
             }
+        }
+
+        if (needsTimedRetry) {
+            this.matchmakingTimer = setTimeout(() => {
+                void this.matchmakeAllQueuesAsync().catch((error) => {
+                    logger.error(
+                        'GameServer: Error in scheduled matchmaking retry:',
+                        { error: { message: error.message, stack: error.stack } }
+                    );
+                });
+            }, QueueHandler.COOLDOWN_INTERVAL_SECONDS * 1000);
         }
 
         return Promise.resolve();
@@ -1333,13 +1392,15 @@ Please try again in a bit and, thanks a lot for your patience.`,
     /**
      * Matchmake two users in a queue
      */
-    private async matchmakeQueuePlayersAsync(format: LorcanaGameFormat, [p1, p2]: [QueuedPlayer, QueuedPlayer]): Promise<void> {
+    private async matchmakeQueuePlayersAsync(format: IQueueFormatKey, [p1, p2]: [QueuedPlayer, QueuedPlayer]): Promise<void> {
         Contract.assertFalse(p1.user.getId() === p2.user.getId(), 'Cannot matchmake the same user');
+
         // Create a new Lobby
         const lobby = new Lobby(
             'Quick Game',
-            MatchType.Quick,
-            format,
+            MatchmakingType.Quick,
+            format.LorcanaFormat,
+            format.gamesToWinMode,
             this.cardDataGetter,
             this.deckValidator,
             this,
@@ -1369,7 +1430,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
         return Promise.resolve();
     }
 
-    private async setupQueueSocketAsync(player: QueuedPlayer, lobby: Lobby, format: LorcanaGameFormat): Promise<void> {
+    private async setupQueueSocketAsync(player: QueuedPlayer, lobby: Lobby, format: IQueueFormatKey): Promise<void> {
         const socket = player?.socket;
         if (!socket) {
             return Promise.resolve();
@@ -1377,7 +1438,6 @@ Please try again in a bit and, thanks a lot for your patience.`,
 
         await lobby.addLobbyUserAsync(player.user, socket);
         socket.registerEvent('disconnect', () => this.onQueueSocketDisconnected(socket.socket, player));
-
         if (!socket.eventContainsListener('requeue')) {
             socket.registerEvent('requeue', () => this.requeueUser(socket, format, player.user, player.deck));
         }
@@ -1386,9 +1446,9 @@ Please try again in a bit and, thanks a lot for your patience.`,
     }
 
     /**
-     * requeues the user and removes them from the previous lobby. If the lobby is empty, it cleans it up.
+     * Requeues the user and removes them from the previous lobby. If the lobby is empty, it cleans it up.
      */
-    public requeueUser(socket: Socket, format: LorcanaGameFormat, user: User, deck: IDecklistInternal) {
+    public requeueUser(socket: Socket, format: IQueueFormatKey, user: User, deck: IDecklistInternal) {
         try {
             if (!deck) {
                 logger.error(`GameServer: Cannot requeue user ${user.getId()} - no deck provided`);
@@ -1408,9 +1468,22 @@ Please try again in a bit and, thanks a lot for your patience.`,
             // add user to queue
             this.queue.addPlayer(format, { user, deck, socket });
 
-            this.matchmakeAllQueuesAsync();
+            void this.matchmakeAllQueuesAsync().catch((err) => {
+                logger.error('GameServer: Error in requeueUser matchmaking:', err);
+            });
         } catch (err) {
             logger.error('GameServer: Error in requeueUser:', err);
+        }
+    }
+
+    private removeUserMaybeCleanupLobby(lobby: Lobby | null, userId: string) {
+        lobby?.removeUser(userId);
+        // lobby?.removeSpectator(userId);  TODO: implement this when introducing spectator
+        // Check if lobby is empty
+        if (lobby?.isEmpty()) {
+            // Start the cleanup process
+            lobby.cleanLobby();
+            this.lobbies.delete(lobby.id);
         }
     }
 
@@ -1425,16 +1498,6 @@ Please try again in a bit and, thanks a lot for your patience.`,
         lobby.cleanLobby();
     }
 
-    private removeUserMaybeCleanupLobby(lobby: Lobby | null, userId: string) {
-        lobby?.removeUser(userId);
-        // lobby?.removeSpectator(userId);  TODO: implement this when introducing spectator
-        // Check if lobby is empty
-        if (lobby?.isEmpty()) {
-            // Start the cleanup process
-            lobby.cleanLobby();
-            this.lobbies.delete(lobby.id);
-        }
-    }
 
     public onQueueSocketDisconnected(socket: Socket, player: QueuedPlayer) {
         this.onSocketDisconnected(socket.socket, player.user.getId(), 3, true);
@@ -1492,7 +1555,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
 
                             logger.info(
                                 `GameServer: User ${id} disconnected from matchmaking during countdown for lobby ${lobby.id}, setting 20s restriction for joining new game`,
-                                { userId: id }
+                                { userId: id, lobbyId: lobby.id }
                             );
                             this.playerMatchmakingDisconnectedTime.set(id, new Date());
 
@@ -1503,7 +1566,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
                         logger.error('GameServer: Error in setTimeout for onSocketDisconnected (matchmaking):', err);
                     }
                 }, timeoutValue);
-            } else if (lobby?.gameType === MatchType.Private) {
+            } else if (lobby?.matchmakingType === MatchmakingType.Private) {
                 // Private games do not use action timers. Keep the old timeout cleanup to avoid zombie lobbies/games.
                 const timeoutValue = timeoutSeconds * 1000;
 
@@ -1525,5 +1588,13 @@ Please try again in a bit and, thanks a lot for your patience.`,
         } catch (err) {
             logger.error('GameServer: Error in onSocketDisconnected:', err);
         }
+    }
+
+    /**
+     * Records matchmaking info (opponent and game end time) for future matchmaking.
+     * Called when a lobby ends or a player leaves, to prevent immediate rematches.
+     */
+    public recordExpiringMatchmakingEntry(player1Id: string, player2Id: string, endTimestamp: number): void {
+        this.queue.setPreviousMatchEntry(player1Id, player2Id, endTimestamp);
     }
 }

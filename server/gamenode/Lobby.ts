@@ -63,6 +63,13 @@ export interface RematchRequest {
     mode: RematchMode;
 }
 
+/** Internal-only methods must not be invokable via `onLobbyMessage`'s `this[command]` dispatch. */
+const DISALLOWED_LOBBY_COMMANDS = new Set([
+    'clearBo3TransitionTimer',
+    'cancelPendingFreeChatRequest',
+    'resendPendingFreeChatRequestIfReconnectingUser',
+]);
+
 export class Lobby {
     private static readonly MaxGameMessageErrors = 100;
     private static readonly Bo3TransitionCountdownSeconds = 10;
@@ -1144,7 +1151,14 @@ export class Lobby {
 
             this.bo3LobbyReadyTimer?.stop();
             this.rematchRequest = null;
-            this.freeChatRequestInitiatorId = null;
+            // Both players need dismissal — neither is "leaving", so cancelPendingFreeChatRequest
+            // (which only notifies the non-departing player) cannot be reused here.
+            if (this.freeChatRequestInitiatorId != null) {
+                for (const u of this.users) {
+                    u.socket?.send('freeChatResponse', { accepted: false });
+                }
+                this.freeChatRequestInitiatorId = null;
+            }
             this.statsUpdateStatus.clear();
             const game = new Game(this.buildGameSettings(), { router: this });
             this.game = game;
@@ -1414,7 +1428,7 @@ export class Lobby {
 
     private async onLobbyMessage(socket: Socket, command: string, ...args): Promise<void> {
         try {
-            if (command === 'clearBo3TransitionTimer') {
+            if (DISALLOWED_LOBBY_COMMANDS.has(command)) {
                 logger.warn('Lobby: rejected disallowed lobby command', { lobbyId: this.id, userId: socket.user.getId(), command });
                 return;
             }

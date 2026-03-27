@@ -263,6 +263,41 @@ describe('Lobby freeChat tests', function () {
             });
         });
 
+        // ─── startGameAsync ───────────────────────────────────────────────────────
+
+        describe('startGameAsync', function () {
+            beforeEach(function () {
+                // Stop execution before new Game(…) — the freechat cancellation happens
+                // before buildGameSettings is called, so spies are already captured.
+                spyOn(lobby as any, 'buildGameSettings').and.throwError('stop-before-game');
+                gameServer.getNewGameStartBlockReason.and.returnValue(null);
+            });
+
+            it('notifies both players and clears the request when a game starts with a pending free-chat invite', async function () {
+                (lobby as any).freeChatRequestInitiatorId = user1.getId();
+                const sendSpy1 = spyOn(socket1, 'send');
+                const sendSpy2 = spyOn(socket2, 'send');
+
+                // startGameAsync catches all errors internally; the promise always resolves.
+                await (lobby as any).startGameAsync();
+
+                expect((lobby as any).freeChatRequestInitiatorId).toBeNull();
+                expect(sendSpy1).toHaveBeenCalledWith('freeChatResponse', { accepted: false });
+                expect(sendSpy2).toHaveBeenCalledWith('freeChatResponse', { accepted: false });
+            });
+
+            it('is a no-op for free-chat when no request was pending', async function () {
+                const sendSpy1 = spyOn(socket1, 'send');
+                const sendSpy2 = spyOn(socket2, 'send');
+
+                await (lobby as any).startGameAsync();
+
+                expect((lobby as any).freeChatRequestInitiatorId).toBeNull();
+                expect(sendSpy1).not.toHaveBeenCalledWith('freeChatResponse', jasmine.anything());
+                expect(sendSpy2).not.toHaveBeenCalledWith('freeChatResponse', jasmine.anything());
+            });
+        });
+
         // ─── cleanLobby ───────────────────────────────────────────────────────────
 
         describe('cleanLobby', function () {
@@ -272,6 +307,44 @@ describe('Lobby freeChat tests', function () {
                 lobby.cleanLobby();
                 expect((lobby as any).freeChatEnabled).toBe(false);
                 expect((lobby as any).freeChatRequestInitiatorId).toBeNull();
+            });
+        });
+
+        // ─── onLobbyMessage (disallowed dispatch) ─────────────────────────────────
+
+        describe('onLobbyMessage', function () {
+            it('rejects cancelPendingFreeChatRequest so state and responder UI stay consistent', async function () {
+                (lobby as any).freeChatRequestInitiatorId = user1.getId();
+                const sendSpy1 = spyOn(socket1, 'send');
+                const sendSpy2 = spyOn(socket2, 'send');
+                const cancelSpy = jasmine.createSpy('cancelPendingFreeChatRequest');
+                (lobby as any).cancelPendingFreeChatRequest = cancelSpy;
+
+                await (lobby as any).onLobbyMessage(socket2, 'cancelPendingFreeChatRequest');
+
+                expect(cancelSpy).not.toHaveBeenCalled();
+                expect((lobby as any).freeChatRequestInitiatorId).toBe(user1.getId());
+                expect(sendSpy1).not.toHaveBeenCalled();
+                expect(sendSpy2).not.toHaveBeenCalled();
+            });
+
+            it('rejects resendPendingFreeChatRequestIfReconnectingUser', async function () {
+                (lobby as any).freeChatRequestInitiatorId = user1.getId();
+                const resendSpy = jasmine.createSpy('resendPendingFreeChatRequestIfReconnectingUser');
+                (lobby as any).resendPendingFreeChatRequestIfReconnectingUser = resendSpy;
+
+                await (lobby as any).onLobbyMessage(socket2, 'resendPendingFreeChatRequestIfReconnectingUser');
+
+                expect(resendSpy).not.toHaveBeenCalled();
+            });
+
+            it('rejects clearBo3TransitionTimer', async function () {
+                const clearSpy = jasmine.createSpy('clearBo3TransitionTimer');
+                (lobby as any).clearBo3TransitionTimer = clearSpy;
+
+                await (lobby as any).onLobbyMessage(socket1, 'clearBo3TransitionTimer');
+
+                expect(clearSpy).not.toHaveBeenCalled();
             });
         });
 

@@ -47,6 +47,8 @@ export class AbilityContext<TSource extends Card = Card> {
     public target: any;
     public select: string;
     public subResolution = false;
+    /** Set to true when targets have been pre-injected by directAction so TargetResolver can skip its selection prompt. */
+    public preInjectedTargets = false;
     public choosingPlayerOverride: Player = null;
     public gameActionsResolutionChain: GameSystem[] = [];
     public playType?: PlayType;

@@ -67,8 +67,10 @@ export abstract class TargetResolver<TProps extends ITargetResolverBase<AbilityC
             return;
         }
 
-        // If the target was pre-injected (e.g. by directAction) and is already valid, skip the selection prompt
-        if (this.checkTarget(context)) {
+        // If the target was pre-injected by directAction and is already valid, skip the selection prompt.
+        // This guard is intentionally scoped to preInjectedTargets so that the normal retargeting path
+        // (resolveRemainingTargets) always re-prompts the player even when a stale target is still legal.
+        if (context.preInjectedTargets && this.checkTarget(context)) {
             return;
         }
 

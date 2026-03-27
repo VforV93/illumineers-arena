@@ -1098,7 +1098,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         }
 
         const legalActions = activePlayer.getLegalActionsForCard(this.uuid);
-        let legalActionDetails: { challenge?: { legalTargetUuids: string[] }; playWithSing?: { legalSingerUuids: string[] }; moveToLocation?: { legalTargetUuids: string[] }; playShift?: { legalTargetUuids: string[] } } | undefined;
+        let legalActionDetails: { challenge?: { legalTargetUuids: string[] }; playWithSing?: { legalSingerUuids: string[] }; moveToLocation?: { legalTargetUuids: string[] }; playWithShift?: { legalTargetUuids: string[] } } | undefined;
         if (legalActions?.length) {
             legalActionDetails = {};
             if (legalActions.includes(CardActionType.Challenge)) {
@@ -1111,7 +1111,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
                 legalActionDetails.moveToLocation = { legalTargetUuids: activePlayer.getLegalMoveToLocationTargetsForCard(this.uuid) ?? [] };
             }
             if (legalActions.includes(CardActionType.PlayWithShift)) {
-                legalActionDetails.playShift = { legalTargetUuids: activePlayer.getLegalShiftTargetsForCard(this.uuid) ?? [] };
+                legalActionDetails.playWithShift = { legalTargetUuids: activePlayer.getLegalShiftTargetsForCard(this.uuid) ?? [] };
             }
             if (Object.keys(legalActionDetails).length === 0) {
                 legalActionDetails = undefined;

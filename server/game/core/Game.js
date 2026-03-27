@@ -580,6 +580,7 @@ class Game extends EventEmitter {
                 const resolverName = action.targetResolvers[0].name;
                 context.targets[resolverName] = targetCards;
                 context.target = targetCards;
+                context.preInjectedTargets = true;
             }
         }
 
@@ -593,6 +594,7 @@ class Game extends EventEmitter {
 
             if (targetCards.length > 0) {
                 context.targets['cost'] = targetCards[0];
+                context.preInjectedTargets = true;
             }
         }
 
@@ -604,6 +606,7 @@ class Game extends EventEmitter {
 
             if (targetCards.length > 0) {
                 context.targets['cost'] = targetCards;
+                context.preInjectedTargets = true;
             }
         }
 

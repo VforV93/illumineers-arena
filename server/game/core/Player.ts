@@ -6,7 +6,7 @@ import { GameActionTimer } from './actionTimer/GameActionTimer';
 import { PlayerTimeRemainingStatus, type IActionTimer } from './actionTimer/IActionTimer';
 import * as Helpers from './utils/Helpers';
 import type { Card } from './card/Card';
-import type { MoveZoneDestination, ZoneFilter } from './Constants';
+import type { MoveZoneDestination, ZoneFilter, CardActionType } from './Constants';
 import { AlertType, CardType, ChatObjectType, EffectName, PlayType, RelativePlayer, WildcardRelativePlayer, WildcardZoneName, ZoneName } from './Constants';
 import { NoopActionTimer } from './actionTimer/NoopActionTimer';
 import type { AbilityContext } from './ability/AbilityContext';
@@ -578,6 +578,71 @@ export class Player extends GameObject<IPlayerState> {
         this.promptState.setSelectableCards(cards);
     }
 
+    private _cardLegalActionsMap = new Map<string, CardActionType[]>();
+    private _cardLegalChallengeTargetsMap = new Map<string, string[]>();
+    private _cardLegalSingerTargetsMap = new Map<string, string[]>();
+    private _cardLegalMoveToLocationTargetsMap = new Map<string, string[]>();
+    private _cardLegalShiftTargetsMap = new Map<string, string[]>();
+
+    public setCardLegalActionsMap(map: Map<string, CardActionType[]>): void {
+        this._cardLegalActionsMap = map;
+    }
+
+    public clearCardLegalActionsMap(): void {
+        this._cardLegalActionsMap = new Map();
+    }
+
+    public getLegalActionsForCard(cardUuid: string): CardActionType[] | undefined {
+        return this._cardLegalActionsMap.get(cardUuid);
+    }
+
+    public setCardLegalChallengeTargetsMap(map: Map<string, string[]>): void {
+        this._cardLegalChallengeTargetsMap = map;
+    }
+
+    public clearCardLegalChallengeTargetsMap(): void {
+        this._cardLegalChallengeTargetsMap = new Map();
+    }
+
+    public getLegalChallengeTargetsForCard(cardUuid: string): string[] | undefined {
+        return this._cardLegalChallengeTargetsMap.get(cardUuid);
+    }
+
+    public setCardLegalSingerTargetsMap(map: Map<string, string[]>): void {
+        this._cardLegalSingerTargetsMap = map;
+    }
+
+    public clearCardLegalSingerTargetsMap(): void {
+        this._cardLegalSingerTargetsMap = new Map();
+    }
+
+    public getLegalSingerTargetsForCard(cardUuid: string): string[] | undefined {
+        return this._cardLegalSingerTargetsMap.get(cardUuid);
+    }
+
+    public setCardLegalMoveToLocationTargetsMap(map: Map<string, string[]>): void {
+        this._cardLegalMoveToLocationTargetsMap = map;
+    }
+
+    public clearCardLegalMoveToLocationTargetsMap(): void {
+        this._cardLegalMoveToLocationTargetsMap = new Map();
+    }
+
+    public getLegalMoveToLocationTargetsForCard(cardUuid: string): string[] | undefined {
+        return this._cardLegalMoveToLocationTargetsMap.get(cardUuid);
+    }
+
+    public setCardLegalShiftTargetsMap(map: Map<string, string[]>): void {
+        this._cardLegalShiftTargetsMap = map;
+    }
+
+    public clearCardLegalShiftTargetsMap(): void {
+        this._cardLegalShiftTargetsMap = new Map();
+    }
+
+    public getLegalShiftTargetsForCard(cardUuid: string): string[] | undefined {
+        return this._cardLegalShiftTargetsMap.get(cardUuid);
+    }
 
     public getAttackerHighlightingState(card: Card) {
         return this.promptState.attackTargetingHighlightAttacker === card;

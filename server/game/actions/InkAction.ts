@@ -1,7 +1,7 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import { PlayerAction } from '../core/ability/PlayerAction';
 import type { Card } from '../core/card/Card';
-import { AbilityPermission, AbilityRestriction, EventName, RelativePlayer, ZoneName } from '../core/Constants';
+import { AbilityPermission, AbilityRestriction, CardActionType, EventName, RelativePlayer, ZoneName } from '../core/Constants';
 import { TriggerHandlingMode } from '../core/event/EventWindow';
 import { GameEvent } from '../core/event/GameEvent';
 import type Game from '../core/Game';
@@ -33,6 +33,10 @@ export class InkAction extends PlayerAction {
             propertiesWithDefaults.targetResolver,
             propertiesWithDefaults.triggerHandlingMode
         );
+    }
+
+    public override getActionType(): CardActionType {
+        return CardActionType.Ink;
     }
 
     public override executeHandler(context: InkContext): void {

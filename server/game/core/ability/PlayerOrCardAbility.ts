@@ -5,7 +5,7 @@ import type { IAbilityLimit } from './AbilityLimit.js';
 import type { ITargetResult, TargetResolver } from './abilityTargets/TargetResolver.js';
 import type Game from '../Game.js';
 import type { RelativePlayerFilter } from '../Constants.js';
-import { AbilityType, GameStateChangeRequired, Stage, SubStepCheck, TargetMode } from '../Constants.js';
+import { AbilityType, CardActionType, GameStateChangeRequired, Stage, SubStepCheck, TargetMode } from '../Constants.js';
 import { RelativePlayer } from '../Constants.js';
 import type { Card } from '../card/Card.js';
 import type { ICost } from '../cost/ICost.js';
@@ -378,6 +378,10 @@ export abstract class PlayerOrCardAbility<T extends IPlayerOrCardAbilityState = 
      */
     public isPlayCardAbility(): this is PlayCardAction {
         return false;
+    }
+
+    public getActionType(): CardActionType {
+        return CardActionType.Other;
     }
 
     /** Indicates whether this ability is a player-initiated move (quest, challenge, play card, ink, move, etc.) */

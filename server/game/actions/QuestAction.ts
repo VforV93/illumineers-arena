@@ -1,7 +1,7 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import { PlayerAction } from '../core/ability/PlayerAction';
 import type { Card } from '../core/card/Card';
-import { AbilityRestriction, EffectName, EventName, GainLoreType, KeywordName, PhaseName } from '../core/Constants';
+import { AbilityRestriction, CardActionType, EffectName, EventName, GainLoreType, KeywordName, PhaseName } from '../core/Constants';
 import type { CostAdjuster } from '../core/cost/CostAdjuster';
 import type { ICost } from '../core/cost/ICost';
 import { TriggerHandlingMode } from '../core/event/EventWindow';
@@ -52,6 +52,10 @@ export class QuestAction extends PlayerAction {
         );
 
         this.costAdjusters = Helpers.asArray(propertiesWithDefaults.costAdjusters);
+    }
+
+    public override getActionType(): CardActionType {
+        return CardActionType.Quest;
     }
 
     public override executeHandler(context: QuestContext): void {

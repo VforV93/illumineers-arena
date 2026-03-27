@@ -7,6 +7,7 @@ import type { GameEvent } from '../core/event/GameEvent';
 import { ShiftStepsSystem } from '../gameSystems/ShiftStepsSystem';
 import { PlayCharacterAction } from './PlayCharacterAction';
 import * as Contract from '../core/utils/Contract';
+import * as Helpers from '../core/utils/Helpers';
 import { AbilityRestriction, KeywordName, RelativePlayer } from '../core/Constants';
 import { PromptType } from '../core/gameSteps/PromptInterfaces.js';
 import { TriggerHandlingMode } from '../core/event/EventWindow';
@@ -36,8 +37,14 @@ export class PlayShiftCharacterAction extends PlayCharacterAction {
         Contract.assertTrue(context.source.isCharacter());
         Contract.assertTrue(context.source.canBeInPlay());
 
+        const targetArray = Helpers.asArray(context.target);
+        Contract.assertTrue(targetArray.length === 1, 'PlayShiftCharacterAction expects exactly one target');
+        const targetCard = targetArray[0];
+        Contract.assertTrue(targetCard?.isCharacter?.(), 'Shift target must be a character');
+        context.target = targetCard;
+
         // If the shifting character has Bodyguard keyword and shiftEntersExerted hasn't been set yet, prompt the player
-        if (context.source.hasSomeKeyword(KeywordName.Bodyguard) && this.shiftEntersExerted === undefined && !context.target.exerted) {
+        if (context.source.hasSomeKeyword(KeywordName.Bodyguard) && this.shiftEntersExerted === undefined && !targetCard.exerted) {
             context.game.queueSimpleStep(() => {
                 context.game.promptWithHandlerMenu(context.player, {
                     activePromptTitle: `Do you want to play ${context.source.titleAndSubtitle} as Bodyguard?`,
@@ -63,7 +70,8 @@ export class PlayShiftCharacterAction extends PlayCharacterAction {
     }
 
     private executeShift(context: PlayCardContext): void {
-        Contract.assertTrue(context.target?.isCharacter(), 'Shift target must be a character');
+        Contract.assertTrue(context.target != null, 'Shift target is required');
+        Contract.assertTrue(context.target.isCharacter(), 'Shift target must be a character');
         Contract.assertTrue(context.source.isCharacter(), 'Shifting character must be a character');
 
         const shiftSystem = new ShiftStepsSystem((context) => ({ shiftingCharacter: context.source as ICharacterCard, entersExerted: this.shiftEntersExerted }));

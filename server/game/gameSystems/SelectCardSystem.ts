@@ -68,6 +68,12 @@ export class SelectCardSystem<TContext extends AbilityContext = AbilityContext> 
         return targetResolver.hasLegalTarget(context);
     }
 
+    /** Returns all cards that can be legally selected (e.g. legal singers for a Sing cost). */
+    public getAllLegalTargets(context: TContext, additionalProperties: Partial<ISelectCardProperties<TContext>> = {}): Card[] {
+        const targetResolver = this.generateTargetResolver(context, additionalProperties);
+        return targetResolver.getAllLegalTargets(context);
+    }
+
     public override queueGenerateEventGameSteps(events: GameEvent[], context: TContext, additionalProperties: Partial<ISelectCardProperties<TContext>> = {}): void {
         if (!this.hasLegalTarget(context, additionalProperties)) {
             return;

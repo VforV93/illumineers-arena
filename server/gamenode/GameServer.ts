@@ -298,6 +298,7 @@ export class GameServer {
                         username: user.getUsername(),
                         showWelcomeMessage: user.getShowWelcomeMessage(),
                         preferences: user.getPreferences(),
+                        createdAt: user.getCreatedAt(),
                         needsUsernameChange: user.needsUsernameChange(),
                         moderation: user.getModeration(),
                         role: user.getRole(),

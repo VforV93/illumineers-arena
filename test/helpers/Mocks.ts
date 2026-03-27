@@ -73,6 +73,10 @@ export class MockUser extends User {
     public override getRole(): Role {
         return Role.Common;
     }
+
+    public override getCreatedAt(): string {
+        return new Date().toISOString();
+    }
 }
 
 export class MockSocket extends Socket {

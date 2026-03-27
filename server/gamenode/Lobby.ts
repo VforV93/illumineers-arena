@@ -31,6 +31,8 @@ import type { IQueueFormatKey } from './QueueHandler';
 import { SimpleActionTimer } from '../game/core/actionTimer/SimpleActionTimer';
 import { PlayerTimeRemainingStatus } from '../game/core/actionTimer/IActionTimer';
 
+const MAX_CHAT_MESSAGE_LENGTH = 500;
+
 interface LobbySpectatorWrapper {
     id: string;
     username: string;
@@ -429,6 +431,7 @@ export class Lobby {
         // if the game is already going, send game state and stop here
         if (this.game) {
             this.sendGameState(this.game);
+            this.sendLobbyState();
             return Promise.resolve();
         }
 
@@ -563,6 +566,10 @@ export class Lobby {
         Contract.assertNotNullLike(existingUser, `Unable to find user with id ${socket.user.getId()} in lobby ${this.id}`);
         Contract.assertTrue(args.length === 1 && typeof args[0] === 'string', 'Chat message arguments are not present or not of type string');
         if (!existingUser) {
+            return;
+        }
+
+        if (args[0].length > MAX_CHAT_MESSAGE_LENGTH) {
             return;
         }
 
@@ -1461,6 +1468,13 @@ export class Lobby {
 
             if (command === 'claimVictory') {
                 return this.handleClaimVictory(socket);
+            }
+
+            if (command === 'chat') {
+                const msg = args[0];
+                if (typeof msg !== 'string' || msg.length > MAX_CHAT_MESSAGE_LENGTH) {
+                    return;
+                }
             }
 
             if (!this.game[command] || typeof this.game[command] !== 'function') {

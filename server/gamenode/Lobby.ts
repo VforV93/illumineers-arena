@@ -1019,10 +1019,22 @@ export class Lobby {
             const newOwner = this.users.find((u) => u.id !== id);
             this.lobbyOwnerId = newOwner?.id;
         }
-        // Free chat consent is between the current two players; invalidate when either leaves
-        // (including pending requests if the non-initiator disconnects).
+        // Free chat consent is between the current two players; invalidate when either leaves.
+        // Notify the remaining player if a request was pending so their UI does not get stuck.
+        if (this.freeChatRequestInitiatorId != null) {
+            const initiatorId = this.freeChatRequestInitiatorId;
+            this.freeChatRequestInitiatorId = null;
+            if (initiatorId !== id) {
+                // Responder left — notify initiator so they are not stuck waiting.
+                const initiator = this.users.find((u) => u.id === initiatorId);
+                initiator?.socket?.send('freeChatResponse', { accepted: false });
+            } else {
+                // Initiator left — notify responder so the pending prompt can dismiss.
+                const responder = this.users.find((u) => u.id !== id);
+                responder?.socket?.send('freeChatResponse', { accepted: false });
+            }
+        }
         this.freeChatEnabled = false;
-        this.freeChatRequestInitiatorId = null;
         this.users = this.users.filter((u) => u.id !== id);
         logger.info(`Lobby: removing user ${user.username}, id: ${user.id}. User list size = ${this.users.length}`, { lobbyId: this.id, userName: user.username, userId: user.id });
 

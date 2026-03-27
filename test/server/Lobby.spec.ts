@@ -237,6 +237,30 @@ describe('Lobby freeChat tests', function () {
                 expect((lobby as any).freeChatEnabled).toBe(false);
                 expect((lobby as any).freeChatRequestInitiatorId).toBeNull();
             });
+
+            it('initiator leaves - notifies responder with freeChatResponse { accepted: false }', function () {
+                (lobby as any).freeChatRequestInitiatorId = user1.getId();
+                const sendSpy = spyOn(socket2, 'send');
+                lobby.removeUser(user1.getId());
+                expect((lobby as any).freeChatRequestInitiatorId).toBeNull();
+                expect(sendSpy).toHaveBeenCalledWith('freeChatResponse', { accepted: false });
+            });
+
+            it('responder leaves - notifies initiator with freeChatResponse { accepted: false }', function () {
+                (lobby as any).freeChatRequestInitiatorId = user1.getId();
+                const sendSpy = spyOn(socket1, 'send');
+                lobby.removeUser(user2.getId());
+                expect((lobby as any).freeChatRequestInitiatorId).toBeNull();
+                expect(sendSpy).toHaveBeenCalledWith('freeChatResponse', { accepted: false });
+            });
+
+            it('no notification when no request was pending', function () {
+                const sendSpy1 = spyOn(socket1, 'send');
+                const sendSpy2 = spyOn(socket2, 'send');
+                lobby.removeUser(user1.getId());
+                expect(sendSpy1).not.toHaveBeenCalled();
+                expect(sendSpy2).not.toHaveBeenCalled();
+            });
         });
 
         // ─── cleanLobby ───────────────────────────────────────────────────────────

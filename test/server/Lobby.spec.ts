@@ -1,0 +1,261 @@
+import { Lobby, MatchmakingType } from '../../server/gamenode/Lobby';
+import { LorcanaGameFormat, GamesToWinMode } from '../../server/LorcanaGameFormat';
+import type { MockUser, MockSocket } from '../helpers/Mocks';
+
+describe('Lobby freeChat tests', function () {
+    integration(function (contextRef) {
+        let lobby: Lobby;
+        let gameServer: jasmine.SpyObj<any>;
+        let user1: MockUser;
+        let user2: MockUser;
+        let socket1: MockSocket;
+        let socket2: MockSocket;
+
+        function buildLobby(): Lobby {
+            const cardDataGetter = jasmine.createSpyObj('cardDataGetter', ['getCardData']);
+            const deckValidator = jasmine.createSpyObj('deckValidator', ['validateInternalDeck', 'getUnimplementedCardsInDeck']);
+            deckValidator.validateInternalDeck.and.returnValue({});
+            deckValidator.getUnimplementedCardsInDeck.and.returnValue([]);
+            const discordDispatcher = jasmine.createSpyObj('discordDispatcher', ['dispatch']);
+
+            gameServer = jasmine.createSpyObj('gameServer', [
+                'getUserLobbyId',
+                'removeLobby',
+                'requeueUser',
+                'recordExpiringMatchmakingEntry',
+                'getNewGameStartBlockReason',
+                'registerDisconnect',
+            ]);
+
+            return new Lobby(
+                'Test Lobby',
+                MatchmakingType.Custom,
+                LorcanaGameFormat.Constructed,
+                GamesToWinMode.BestOfOne,
+                cardDataGetter,
+                deckValidator,
+                gameServer,
+                discordDispatcher
+            );
+        }
+
+        function addBothUsers(l: Lobby): void {
+            l.users.push({
+                id: user1.getId(),
+                username: user1.getUsername(),
+                state: 'connected',
+                socket: socket1,
+                ready: false,
+                reportedBugs: 0,
+                role: null,
+                user: user1,
+                cardback: null,
+                avatar: 'test',
+            } as any);
+            l.users.push({
+                id: user2.getId(),
+                username: user2.getUsername(),
+                state: 'connected',
+                socket: socket2,
+                ready: false,
+                reportedBugs: 0,
+                role: null,
+                user: user2,
+                cardback: null,
+                avatar: 'test',
+            } as any);
+        }
+
+        beforeEach(function () {
+            const { internalClasses } = contextRef;
+            user1 = internalClasses.user1;
+            user2 = internalClasses.user2;
+            socket1 = internalClasses.socket1;
+            socket2 = internalClasses.socket2;
+
+            lobby = buildLobby();
+            addBothUsers(lobby);
+        });
+
+        // ─── requestFreeChat ──────────────────────────────────────────────────────
+
+        describe('requestFreeChat', function () {
+            it('sends freeChatRequest to opponent socket and records initiator', function () {
+                const sendSpy = spyOn(socket2, 'send');
+                (lobby as any).requestFreeChat(socket1);
+                expect(sendSpy).toHaveBeenCalledWith('freeChatRequest');
+                expect((lobby as any).freeChatRequestInitiatorId).toBe(user1.getId());
+            });
+
+            it('is a no-op when freeChatEnabled is already true', function () {
+                (lobby as any).freeChatEnabled = true;
+                const sendSpy = spyOn(socket2, 'send');
+                (lobby as any).requestFreeChat(socket1);
+                expect(sendSpy).not.toHaveBeenCalled();
+            });
+
+            it('is a no-op when a request is already pending', function () {
+                (lobby as any).freeChatRequestInitiatorId = user1.getId();
+                const sendSpy = spyOn(socket2, 'send');
+                (lobby as any).requestFreeChat(socket1);
+                expect(sendSpy).not.toHaveBeenCalled();
+                expect((lobby as any).freeChatRequestInitiatorId).toBe(user1.getId());
+            });
+
+            it('is a no-op when the opponent has no socket', function () {
+                lobby.users = [lobby.users[0]];
+                const sendSpy = spyOn(socket2, 'send');
+                (lobby as any).requestFreeChat(socket1);
+                expect(sendSpy).not.toHaveBeenCalled();
+                expect((lobby as any).freeChatRequestInitiatorId).toBeNull();
+            });
+        });
+
+        // ─── respondFreeChat ──────────────────────────────────────────────────────
+
+        describe('respondFreeChat', function () {
+            beforeEach(function () {
+                (lobby as any).freeChatRequestInitiatorId = user1.getId();
+            });
+
+            it('accepted: enables free chat and notifies initiator', function () {
+                const sendSpy = spyOn(socket1, 'send');
+                (lobby as any).respondFreeChat(socket2, true);
+                expect((lobby as any).freeChatEnabled).toBe(true);
+                expect((lobby as any).freeChatRequestInitiatorId).toBeNull();
+                expect(sendSpy).toHaveBeenCalledWith('freeChatResponse', { accepted: true });
+            });
+
+            it('declined: does not enable free chat and notifies initiator', function () {
+                const sendSpy = spyOn(socket1, 'send');
+                (lobby as any).respondFreeChat(socket2, false);
+                expect((lobby as any).freeChatEnabled).toBe(false);
+                expect((lobby as any).freeChatRequestInitiatorId).toBeNull();
+                expect(sendSpy).toHaveBeenCalledWith('freeChatResponse', { accepted: false });
+            });
+
+            it('initiator cannot respond to their own request', function () {
+                const sendSpy = spyOn(socket1, 'send');
+                (lobby as any).respondFreeChat(socket1, true);
+                expect((lobby as any).freeChatEnabled).toBe(false);
+                expect((lobby as any).freeChatRequestInitiatorId).toBe(user1.getId());
+                expect(sendSpy).not.toHaveBeenCalled();
+            });
+
+            it('is a no-op when freeChatEnabled is already true', function () {
+                (lobby as any).freeChatEnabled = true;
+                (lobby as any).freeChatRequestInitiatorId = null;
+                const sendSpy = spyOn(socket1, 'send');
+                (lobby as any).respondFreeChat(socket2, true);
+                expect(sendSpy).not.toHaveBeenCalled();
+            });
+
+            it('is a no-op when no request is pending', function () {
+                (lobby as any).freeChatRequestInitiatorId = null;
+                const sendSpy = spyOn(socket1, 'send');
+                (lobby as any).respondFreeChat(socket2, true);
+                expect((lobby as any).freeChatEnabled).toBe(false);
+                expect(sendSpy).not.toHaveBeenCalled();
+            });
+        });
+
+        // ─── setUserDisconnected ──────────────────────────────────────────────────
+
+        describe('setUserDisconnected', function () {
+            it('initiator disconnects - notifies responder and clears request', function () {
+                (lobby as any).freeChatRequestInitiatorId = user1.getId();
+                const sendSpy = spyOn(socket2, 'send');
+                lobby.setUserDisconnected(user1.getId(), socket1.id);
+                expect((lobby as any).freeChatRequestInitiatorId).toBeNull();
+                expect(sendSpy).toHaveBeenCalledWith('freeChatResponse', { accepted: false });
+            });
+
+            it('responder disconnects - notifies initiator and clears request', function () {
+                (lobby as any).freeChatRequestInitiatorId = user1.getId();
+                const sendSpy = spyOn(socket1, 'send');
+                lobby.setUserDisconnected(user2.getId(), socket2.id);
+                expect((lobby as any).freeChatRequestInitiatorId).toBeNull();
+                expect(sendSpy).toHaveBeenCalledWith('freeChatResponse', { accepted: false });
+            });
+
+            it('no notification when no request was pending', function () {
+                const sendSpy1 = spyOn(socket1, 'send');
+                const sendSpy2 = spyOn(socket2, 'send');
+                lobby.setUserDisconnected(user1.getId(), socket1.id);
+                expect(sendSpy1).not.toHaveBeenCalled();
+                expect(sendSpy2).not.toHaveBeenCalled();
+            });
+        });
+
+        // ─── resendPendingFreeChatRequestIfReconnectingUser ───────────────────────
+
+        describe('resendPendingFreeChatRequestIfReconnectingUser', function () {
+            it('resends freeChatRequest to the reconnecting responder', function () {
+                (lobby as any).freeChatRequestInitiatorId = user1.getId();
+                const sendSpy = spyOn(socket2, 'send');
+                (lobby as any).resendPendingFreeChatRequestIfReconnectingUser(user2.getId());
+                expect(sendSpy).toHaveBeenCalledWith('freeChatRequest');
+            });
+
+            it('skips resend when reconnecting user is the initiator', function () {
+                (lobby as any).freeChatRequestInitiatorId = user1.getId();
+                const sendSpy = spyOn(socket1, 'send');
+                (lobby as any).resendPendingFreeChatRequestIfReconnectingUser(user1.getId());
+                expect(sendSpy).not.toHaveBeenCalled();
+            });
+
+            it('skips resend when freeChatEnabled', function () {
+                (lobby as any).freeChatEnabled = true;
+                (lobby as any).freeChatRequestInitiatorId = user1.getId();
+                const sendSpy = spyOn(socket2, 'send');
+                (lobby as any).resendPendingFreeChatRequestIfReconnectingUser(user2.getId());
+                expect(sendSpy).not.toHaveBeenCalled();
+            });
+
+            it('skips resend when no request is pending', function () {
+                const sendSpy = spyOn(socket2, 'send');
+                (lobby as any).resendPendingFreeChatRequestIfReconnectingUser(user2.getId());
+                expect(sendSpy).not.toHaveBeenCalled();
+            });
+        });
+
+        // ─── removeUser ───────────────────────────────────────────────────────────
+
+        describe('removeUser', function () {
+            it('clears freeChatEnabled and pending request when a user leaves', function () {
+                (lobby as any).freeChatEnabled = true;
+                (lobby as any).freeChatRequestInitiatorId = user1.getId();
+                lobby.removeUser(user1.getId());
+                expect((lobby as any).freeChatEnabled).toBe(false);
+                expect((lobby as any).freeChatRequestInitiatorId).toBeNull();
+            });
+        });
+
+        // ─── cleanLobby ───────────────────────────────────────────────────────────
+
+        describe('cleanLobby', function () {
+            it('clears freeChatEnabled and pending request', function () {
+                (lobby as any).freeChatEnabled = true;
+                (lobby as any).freeChatRequestInitiatorId = user1.getId();
+                lobby.cleanLobby();
+                expect((lobby as any).freeChatEnabled).toBe(false);
+                expect((lobby as any).freeChatRequestInitiatorId).toBeNull();
+            });
+        });
+
+        // ─── getLobbyState ────────────────────────────────────────────────────────
+
+        describe('getLobbyState', function () {
+            it('includes freeChatEnabled: true when chat is open', function () {
+                (lobby as any).freeChatEnabled = true;
+                const state = (lobby as any).getLobbyState(lobby.users[0]);
+                expect(state.freeChatEnabled).toBe(true);
+            });
+
+            it('includes freeChatEnabled: false by default', function () {
+                const state = (lobby as any).getLobbyState(lobby.users[0]);
+                expect(state.freeChatEnabled).toBe(false);
+            });
+        });
+    });
+});

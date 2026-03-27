@@ -63,6 +63,13 @@ export interface RematchRequest {
     mode: RematchMode;
 }
 
+/** Internal-only methods must not be invokable via `onLobbyMessage`'s `this[command]` dispatch. */
+const DISALLOWED_LOBBY_COMMANDS = new Set([
+    'clearBo3TransitionTimer',
+    'cancelPendingFreeChatRequest',
+    'resendPendingFreeChatRequestIfReconnectingUser',
+]);
+
 export class Lobby {
     private static readonly MaxGameMessageErrors = 100;
     private static readonly Bo3TransitionCountdownSeconds = 10;
@@ -101,6 +108,10 @@ export class Lobby {
     private bo3LobbyReadyTimer?: SimpleActionTimer;
     private bo3LobbyLoadedAt?: Date;
     private bo3Transitioning = false;
+    private freeChatEnabled = false;
+
+    /** Set while a free-chat invite is pending; only the other player may call respondFreeChat. */
+    private freeChatRequestInitiatorId: string | null = null;
 
     /** Claim victory state: set when an action timer expires */
     private claimVictoryAvailable = false;
@@ -269,6 +280,7 @@ export class Lobby {
             bo3Transitioning: this.bo3Transitioning,
             proceedToNextGameCountdownEndsAt: this.bo3TransitionCountdownEndsAt,
             sideboardTimeoutStatus: this.bo3LobbyReadyTimer?.timeRemainingStatus,
+            freeChatEnabled: this.freeChatEnabled,
         };
     }
 
@@ -392,6 +404,7 @@ export class Lobby {
         if (existingUser) {
             existingUser.state = 'connected';
             this.checkUpdateSocket(existingUser, socket);
+            this.resendPendingFreeChatRequestIfReconnectingUser(user.getId());
             logger.info(`Lobby: setting state to connected for existing user ${user.getId()} with socket id ${socket.id}`, { lobbyId: this.id, userName: user.getUsername(), userId: user.getId() });
         } else {
             const { avatar, cardback } = user.getPreferences();
@@ -556,6 +569,103 @@ export class Lobby {
         logger.info(`Lobby: user ${existingUser.username} sent chat message: ${args[0]}`, { lobbyId: this.id, userName: existingUser.username, userId: existingUser.id });
         this.gameChat.addChatMessage(existingUser, args[0]);
         this.sendLobbyState();
+    }
+
+    private requestFreeChat(socket: Socket): void {
+        if (this.freeChatEnabled) {
+            return;
+        }
+
+        if (this.freeChatRequestInitiatorId != null) {
+            return;
+        }
+
+        const userId = socket.user.getId();
+        const opponent = this.users.find((u) => u.id !== userId);
+        if (!opponent?.socket || opponent.state !== 'connected') {
+            return;
+        }
+
+        this.freeChatRequestInitiatorId = userId;
+        opponent.socket.send('freeChatRequest');
+    }
+
+    /**
+     * After reconnect, `checkUpdateSocket` replaces the user's socket before the old socket's
+     * disconnect runs; `setUserDisconnected` then ignores that disconnect (stale socket id), so the
+     * one-shot `freeChatRequest` is never cleared and must be delivered again on the new socket.
+     */
+    private resendPendingFreeChatRequestIfReconnectingUser(userId: string): void {
+        const initiatorId = this.freeChatRequestInitiatorId;
+        if (this.freeChatEnabled || initiatorId == null || userId === initiatorId) {
+            return;
+        }
+        const responder = this.users.find((u) => u.id === userId);
+        responder?.socket?.send('freeChatRequest');
+    }
+
+    private respondFreeChat(socket: Socket, accepted: boolean): void {
+        if (this.freeChatEnabled) {
+            return;
+        }
+
+        const initiatorId = this.freeChatRequestInitiatorId;
+        if (initiatorId == null) {
+            return;
+        }
+
+        const responderId = socket.user.getId();
+        if (responderId === initiatorId) {
+            return;
+        }
+
+        this.freeChatRequestInitiatorId = null;
+
+        const initiator = this.users.find((u) => u.id === initiatorId);
+
+        if (accepted) {
+            this.freeChatEnabled = true;
+            if (this.game) {
+                this.game.addAlert(AlertType.Notification, 'Chat is now open for both players.');
+            } else {
+                this.gameChat.addAlert(AlertType.Notification, 'Chat is now open for both players.');
+            }
+        } else {
+            if (this.game) {
+                this.game.addAlert(AlertType.Notification, 'Free chat request was declined.');
+            } else {
+                this.gameChat.addAlert(AlertType.Notification, 'Free chat request was declined.');
+            }
+        }
+
+        if (initiator?.socket) {
+            initiator.socket.send('freeChatResponse', { accepted });
+        }
+
+        this.sendLobbyState();
+    }
+
+    /**
+     * Cancels a pending free-chat request triggered by `leavingUserId` disconnecting or leaving,
+     * and notifies the other player so their UI is not left in a waiting state.
+     */
+    private cancelPendingFreeChatRequest(leavingUserId: string): void {
+        if (this.freeChatRequestInitiatorId == null) {
+            return;
+        }
+
+        const initiatorId = this.freeChatRequestInitiatorId;
+        this.freeChatRequestInitiatorId = null;
+
+        if (initiatorId !== leavingUserId) {
+            // Responder left/disconnected — notify initiator so they are not stuck waiting.
+            const initiator = this.users.find((u) => u.id === initiatorId);
+            initiator?.socket?.send('freeChatResponse', { accepted: false });
+        } else {
+            // Initiator left/disconnected — notify responder so the pending prompt can dismiss.
+            const responder = this.users.find((u) => u.id !== initiatorId);
+            responder?.socket?.send('freeChatResponse', { accepted: false });
+        }
     }
 
     private requestRematch(socket: Socket, ...args: any[]): void {
@@ -833,6 +943,10 @@ export class Lobby {
 
             user.state = 'disconnected';
             logger.info(`Lobby: setting user ${user.username} to disconnected on socket id ${socketId}`, { lobbyId: this.id, userName: user.username, userId: user.id });
+
+            // Pending free chat requires both players connected; removeUser handles explicit leaves,
+            // but Quick/Custom disconnects only mark state here until reconnect or timeout removal.
+            this.cancelPendingFreeChatRequest(id);
         }
 
         // const spectator = this.spectators.find((u) => u.id === id);
@@ -923,6 +1037,10 @@ export class Lobby {
             const newOwner = this.users.find((u) => u.id !== id);
             this.lobbyOwnerId = newOwner?.id;
         }
+        // Free chat consent is between the current two players; invalidate when either leaves.
+        // Notify the remaining player if a request was pending so their UI does not get stuck.
+        this.cancelPendingFreeChatRequest(id);
+        this.freeChatEnabled = false;
         this.users = this.users.filter((u) => u.id !== id);
         logger.info(`Lobby: removing user ${user.username}, id: ${user.id}. User list size = ${this.users.length}`, { lobbyId: this.id, userName: user.username, userId: user.id });
 
@@ -979,6 +1097,8 @@ export class Lobby {
         this.clearBo3TransitionTimer();
         this.bo3LobbyReadyTimer?.stop();
         this.game = null;
+        this.freeChatEnabled = false;
+        this.freeChatRequestInitiatorId = null;
         this.users = [];
         // this.spectators = [];
         logger.info('Lobby: cleaning lobby', { lobbyId: this.id });
@@ -1031,6 +1151,14 @@ export class Lobby {
 
             this.bo3LobbyReadyTimer?.stop();
             this.rematchRequest = null;
+            // Both players need dismissal — neither is "leaving", so cancelPendingFreeChatRequest
+            // (which only notifies the non-departing player) cannot be reused here.
+            if (this.freeChatRequestInitiatorId != null) {
+                for (const u of this.users) {
+                    u.socket?.send('freeChatResponse', { accepted: false });
+                }
+                this.freeChatRequestInitiatorId = null;
+            }
             this.statsUpdateStatus.clear();
             const game = new Game(this.buildGameSettings(), { router: this });
             this.game = game;
@@ -1300,7 +1428,7 @@ export class Lobby {
 
     private async onLobbyMessage(socket: Socket, command: string, ...args): Promise<void> {
         try {
-            if (command === 'clearBo3TransitionTimer') {
+            if (DISALLOWED_LOBBY_COMMANDS.has(command)) {
                 logger.warn('Lobby: rejected disallowed lobby command', { lobbyId: this.id, userId: socket.user.getId(), command });
                 return;
             }

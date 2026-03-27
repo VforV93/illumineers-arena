@@ -77,6 +77,15 @@ export class ActionWindow extends UiPrompt {
         return true;
     }
 
+    /**
+     * Public entry point for resolving an ability that originated outside the normal card-click flow
+     * (e.g. a drag-and-drop direct action from the client). Identical to the private resolveAbility path
+     * so that the post-resolution step that calls complete() is always queued.
+     */
+    public resolveDirectAction(context: AbilityContext): void {
+        this.resolveAbility(context);
+    }
+
     private resolveAbility(context: AbilityContext) {
         const resolver = this.game.resolveAbility(context);
         this.game.queueSimpleStep(() => {

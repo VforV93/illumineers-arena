@@ -63,12 +63,12 @@ export abstract class TargetResolver<TProps extends ITargetResolverBase<AbilityC
             return;
         }
 
-        // If the target was pre-injected (e.g. by directAction) and is already valid, skip the selection prompt
-        if (this.checkTarget(context)) {
+        if ('condition' in this.properties && typeof this.properties.condition === 'function' && !this.properties.condition(context)) {
             return;
         }
 
-        if ('condition' in this.properties && typeof this.properties.condition === 'function' && !this.properties.condition(context)) {
+        // If the target was pre-injected (e.g. by directAction) and is already valid, skip the selection prompt
+        if (this.checkTarget(context)) {
             return;
         }
 

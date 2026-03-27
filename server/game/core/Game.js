@@ -212,11 +212,6 @@ class Game extends EventEmitter {
         /** @public @readonly @type {string | undefined} Player ID who gets to choose who starts with initiative, or undefined for random selection */
         this.preselectedFirstPlayerId = details.preselectedFirstPlayerId;
 
-
-        /** @public @readonly @type {string | undefined} Player ID who gets to choose who starts with initiative, or undefined for random selection */
-        this.preselectedFirstPlayerId = details.preselectedFirstPlayerId;
-
-
         /** @private @type {boolean} */
         this._serializationFailure = false;
 
@@ -610,7 +605,14 @@ class Game extends EventEmitter {
             }
         }
 
-        this.resolveAbility(context);
+        // Route through the ActionWindow's resolveAbility wrapper so the post-resolution step
+        // that calls complete() is queued. Calling Game.resolveAbility directly would skip that
+        // step and leave the action window permanently open (same player's turn forever).
+        if (this.currentActionWindow) {
+            this.currentActionWindow.resolveDirectAction(context);
+        } else {
+            this.resolveAbility(context);
+        }
     }
 
     /**

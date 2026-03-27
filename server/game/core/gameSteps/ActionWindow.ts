@@ -113,7 +113,6 @@ export class ActionWindow extends UiPrompt {
         const completed = super.continue();
 
         if (!completed) {
-            this.highlightSelectableCards();
             this.game.currentActionWindow = this;
         } else {
             this.game.currentActionWindow = null;

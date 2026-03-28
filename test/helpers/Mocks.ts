@@ -73,6 +73,10 @@ export class MockUser extends User {
     public override getRole(): Role {
         return Role.Common;
     }
+
+    public override getCreatedAt(): string {
+        return '2026-01-01T00:00:00.000Z';
+    }
 }
 
 export class MockSocket extends Socket {

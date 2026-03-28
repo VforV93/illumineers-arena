@@ -24,6 +24,7 @@ export interface IUserDataEntity {
     needsUsernameChange?: boolean;
     moderation?: IModerationAction;
     role?: Role;
+    createdAt: string;
 }
 
 

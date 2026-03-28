@@ -45,6 +45,8 @@ export abstract class User {
     public abstract getModeration(): IModerationAction | null;
 
     public abstract getRole(): Role;
+
+    public abstract getCreatedAt(): string;
 }
 
 /**
@@ -98,6 +100,10 @@ export class AuthenticatedUser extends User {
 
     public getRole(): Role {
         return this.userData.role ?? Role.Common;
+    }
+
+    public getCreatedAt(): string {
+        return this.userData.createdAt;
     }
 
     public toJSON(): Record<string, any> {

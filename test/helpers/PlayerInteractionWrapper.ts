@@ -225,6 +225,13 @@ export class PlayerInteractionWrapper {
     }
 
     /**
+     * Triggers the "Quest All" action for the active player, questing with all eligible characters.
+     */
+    public questAll() {
+        this.clickPrompt('Quest All');
+    }
+
+    /**
      * Moves all cards other than leader + base to the RemovedFromTheGame zone so they can
      * be moved into their proper starting zones for the test.
      */

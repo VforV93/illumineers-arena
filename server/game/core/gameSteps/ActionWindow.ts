@@ -6,7 +6,6 @@ import type Game from '../Game.js';
 import type { Player } from '../Player.js';
 import type { Card } from '../card/Card.js';
 import type { IPlayerPromptStateProperties } from '../PlayerPromptState.js';
-import type { AbilityResolver } from './AbilityResolver.js';
 import type { AbilityContext } from '../ability/AbilityContext.js';
 import type { CardTargetResolver } from '../ability/abilityTargets/CardTargetResolver.js';
 import type { SelectCardSystem } from '../../gameSystems/SelectCardSystem.js';
@@ -23,6 +22,8 @@ export class ActionWindow extends UiPrompt {
     private readonly prevPlayerPassed: boolean;
     private readonly setPassStatus: (passed: boolean) => boolean;
     // private readonly snapshotManager: SnapshotManager;
+
+    private autoQuestCards: Card[] = [];
 
     public constructor(
         game: Game,
@@ -87,19 +88,83 @@ export class ActionWindow extends UiPrompt {
         this.resolveAbility(context);
     }
 
-    private resolveAbility(context: AbilityContext) {
+    /** Starts the quest-all chain. Called from handleQuestAll. */
+    private initiateQuestAll(cards: Card[]) {
+        this.autoQuestCards = cards.slice(); // full array — tryQuestNextCard pops from front
+        this.tryQuestNextCard();
+    }
+
+    /**
+     * Resolves an ability and queues the post-resolution step.
+     *
+     * @param continueQuestAll - when true the post-resolution step calls
+     *   tryQuestNextCard() to advance the quest-all chain.  When false (the
+     *   default for every normal card-click / direct-action path) it calls
+     *   complete() and defensively clears any stale autoQuestCards so a
+     *   mid-chain interruption can never bleed into an unrelated resolution.
+     */
+    private resolveAbility(context: AbilityContext, continueQuestAll = false) {
         const resolver = this.game.resolveAbility(context);
         this.game.queueSimpleStep(() => {
             if (resolver.resolutionComplete) {
-                this.postResolutionUpdate(resolver);
+                this.setPassStatus(false);
+                if (continueQuestAll) {
+                    this.tryQuestNextCard();
+                } else {
+                    this.autoQuestCards = [];
+                    this.complete();
+                }
             }
         }, `Check and pass priority for ${resolver.context.ability}`);
     }
 
-    private postResolutionUpdate(resolver: AbilityResolver) {
-        this.setPassStatus(false);
+    /**
+     * Pops the next card from autoQuestCards and resolves its quest action.
+     * Skips cards that can no longer quest (banished, restricted, etc.).
+     * Calls complete() when the queue is empty.
+     */
+    private tryQuestNextCard(): void {
+        while (this.autoQuestCards.length > 0) {
+            const card = this.autoQuestCards.shift();
+            if (card === undefined) {
+                break;
+            }
+            const questAction = card.getActions().find((a) => a.isQuestAction());
+            if (questAction && questAction.meetsRequirements(questAction.createContext(this.activePlayer)) === '') {
+                this.resolveAbility(questAction.createContext(this.activePlayer), true);
+                return; // more cards pending — do NOT complete the window yet
+            }
+            // card can no longer quest — skip silently
+        }
+        this.complete(); // queue exhausted
+    }
 
-        this.complete();
+    /**
+     * Returns all in-play characters controlled by the active player
+     * that currently have a legal quest action.
+     */
+    private getQuestableCards(): Card[] {
+        return this.game.findAnyCardsInPlay()
+            .filter((card) => card.controller === this.activePlayer)
+            .filter((card) =>
+                this.getCardLegalActions(card, this.activePlayer).some((a) => a.isQuestAction())
+            );
+    }
+
+    /**
+     * Public entry point for the Quest All command.
+     * Guards that the requesting player is the active player, collects
+     * questable cards, and starts the quest-all chain.
+     */
+    public handleQuestAll(player: Player): void {
+        if (player !== this.activePlayer) {
+            return;
+        }
+        const questableCards = this.getQuestableCards();
+        if (questableCards.length === 0) {
+            return;
+        }
+        this.initiateQuestAll(questableCards);
     }
 
     public override continue() {
@@ -149,10 +214,11 @@ export class ActionWindow extends UiPrompt {
     }
 
     public override activePromptInternal(player: Player): IPlayerPromptStateProperties {
-        const { recklessCardAction, mustQuestCardAction, overrideActionPromptTitle } = this.getSelectableCards();
+        const { recklessCardAction, mustQuestCardAction, overrideActionPromptTitle, hasQuestableCharacters } = this.getSelectableCards();
         const passDisabled = recklessCardAction || mustQuestCardAction;
 
         const buttons: IButton[] = [
+            { text: 'Quest All', arg: 'questAll', disabled: !hasQuestableCharacters },
             { text: 'Pass', arg: 'pass', disabled: passDisabled },
         ];
         if (this.game.manualMode) {
@@ -164,7 +230,7 @@ export class ActionWindow extends UiPrompt {
             buttons: buttons,
             promptTitle: ActionWindow.title,
             promptUuid: this.uuid,
-            promptType: PromptType.ActionWindow
+            promptType: PromptType.ActionWindow,
         };
     }
 
@@ -188,6 +254,10 @@ export class ActionWindow extends UiPrompt {
             //         }
             //     });
             //     return true;
+
+            case 'questAll':
+                this.handleQuestAll(player);
+                return true;
 
             case 'pass':
                 this.pass();
@@ -353,6 +423,7 @@ export class ActionWindow extends UiPrompt {
         let overrideActionPromptTitle: string | undefined;
         let recklessCardAction = false;
         let mustQuestCardAction = false;
+        let hasQuestableCharacters = false;
         const cardsWithLegalActions: Card[] = [];
         const legalActionsPerCard = new Map<Card, PlayerOrCardAbility[]>();
         for (const card of allPossibleCards) {
@@ -364,13 +435,20 @@ export class ActionWindow extends UiPrompt {
                 mustQuestCardAction = true;
             }
 
+            if (
+                !hasQuestableCharacters &&
+                legalActions.some((action) => action.isQuestAction())
+            ) {
+                hasQuestableCharacters = true;
+            }
+
             if (legalActions.length > 0) {
                 cardsWithLegalActions.push(card);
                 legalActionsPerCard.set(card, legalActions);
             }
         }
 
-        return { cardsWithLegalActions, legalActionsPerCard, recklessCardAction: recklessCardAction, mustQuestCardAction, overrideActionPromptTitle };
+        return { cardsWithLegalActions, legalActionsPerCard, recklessCardAction: recklessCardAction, mustQuestCardAction, overrideActionPromptTitle, hasQuestableCharacters };
     }
 
     // IMPORTANT: the below code is referenced in the debugging guide (docs/debugging-guide.md). If you make changes here, make sure to update that document as well.

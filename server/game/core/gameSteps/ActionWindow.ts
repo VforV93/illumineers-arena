@@ -6,7 +6,6 @@ import type Game from '../Game.js';
 import type { Player } from '../Player.js';
 import type { Card } from '../card/Card.js';
 import type { IPlayerPromptStateProperties } from '../PlayerPromptState.js';
-import type { AbilityResolver } from './AbilityResolver.js';
 import type { AbilityContext } from '../ability/AbilityContext.js';
 import type { CardTargetResolver } from '../ability/abilityTargets/CardTargetResolver.js';
 import type { SelectCardSystem } from '../../gameSystems/SelectCardSystem.js';
@@ -95,19 +94,28 @@ export class ActionWindow extends UiPrompt {
         this.tryQuestNextCard();
     }
 
-    private resolveAbility(context: AbilityContext) {
+    /**
+     * Resolves an ability and queues the post-resolution step.
+     *
+     * @param continueQuestAll - when true the post-resolution step calls
+     *   tryQuestNextCard() to advance the quest-all chain.  When false (the
+     *   default for every normal card-click / direct-action path) it calls
+     *   complete() and defensively clears any stale autoQuestCards so a
+     *   mid-chain interruption can never bleed into an unrelated resolution.
+     */
+    private resolveAbility(context: AbilityContext, continueQuestAll = false) {
         const resolver = this.game.resolveAbility(context);
         this.game.queueSimpleStep(() => {
             if (resolver.resolutionComplete) {
-                this.postResolutionUpdate(resolver);
+                this.setPassStatus(false);
+                if (continueQuestAll) {
+                    this.tryQuestNextCard();
+                } else {
+                    this.autoQuestCards = [];
+                    this.complete();
+                }
             }
         }, `Check and pass priority for ${resolver.context.ability}`);
-    }
-
-    /** Called after each resolved quest. Marks the window active and drains the queue. */
-    private postResolutionUpdate(resolver: AbilityResolver) {
-        this.setPassStatus(false);
-        this.tryQuestNextCard();
     }
 
     /**
@@ -123,7 +131,7 @@ export class ActionWindow extends UiPrompt {
             }
             const questAction = card.getActions().find((a) => a.isQuestAction());
             if (questAction && questAction.meetsRequirements(questAction.createContext(this.activePlayer)) === '') {
-                this.resolveAbility(questAction.createContext(this.activePlayer));
+                this.resolveAbility(questAction.createContext(this.activePlayer), true);
                 return; // more cards pending — do NOT complete the window yet
             }
             // card can no longer quest — skip silently

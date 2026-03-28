@@ -1063,7 +1063,13 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
         private getAdditionalStatValue(statType: StatType, floor = true, excludeModifiers: string[] = []) {
             const wrappedModifiers = this.getStatModifiers(excludeModifiers);
-            return wrappedModifiers.reduce((total, wrappedModifier) => total + wrappedModifier.modifier[statType], 0);
+            const additional = wrappedModifiers.reduce((total, wrappedModifier) => total + wrappedModifier.modifier[statType], 0);
+
+            if (statType === StatType.Strength && this.hasOngoingEffect(EffectName.StrengthFloor)) {
+                return Math.max(additional, 0);
+            }
+
+            return additional;
         }
 
         private getOriginalStatValue(statType: StatType, excludeModifiers: string[] = []) {

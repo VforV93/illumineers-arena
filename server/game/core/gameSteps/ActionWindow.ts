@@ -415,6 +415,7 @@ export class ActionWindow extends UiPrompt {
         let overrideActionPromptTitle: string | undefined;
         let recklessCardAction = false;
         let mustQuestCardAction = false;
+        let hasQuestableCharacters = false;
         const cardsWithLegalActions: Card[] = [];
         const legalActionsPerCard = new Map<Card, PlayerOrCardAbility[]>();
         for (const card of allPossibleCards) {
@@ -426,13 +427,18 @@ export class ActionWindow extends UiPrompt {
                 mustQuestCardAction = true;
             }
 
+            if (
+                !hasQuestableCharacters &&
+                legalActions.some((action) => action.isQuestAction())
+            ) {
+                hasQuestableCharacters = true;
+            }
+
             if (legalActions.length > 0) {
                 cardsWithLegalActions.push(card);
                 legalActionsPerCard.set(card, legalActions);
             }
         }
-
-        const hasQuestableCharacters = this.getQuestableCards().length > 0;
 
         return { cardsWithLegalActions, legalActionsPerCard, recklessCardAction: recklessCardAction, mustQuestCardAction, overrideActionPromptTitle, hasQuestableCharacters };
     }

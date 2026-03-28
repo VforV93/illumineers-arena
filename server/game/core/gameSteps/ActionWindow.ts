@@ -210,6 +210,7 @@ export class ActionWindow extends UiPrompt {
         const passDisabled = recklessCardAction || mustQuestCardAction;
 
         const buttons: IButton[] = [
+            { text: 'Quest All', arg: 'questAll', disabled: !hasQuestableCharacters },
             { text: 'Pass', arg: 'pass', disabled: passDisabled },
         ];
         if (this.game.manualMode) {
@@ -222,7 +223,6 @@ export class ActionWindow extends UiPrompt {
             promptTitle: ActionWindow.title,
             promptUuid: this.uuid,
             promptType: PromptType.ActionWindow,
-            questAllAvailable: hasQuestableCharacters
         };
     }
 
@@ -246,6 +246,10 @@ export class ActionWindow extends UiPrompt {
             //         }
             //     });
             //     return true;
+
+            case 'questAll':
+                this.handleQuestAll(player);
+                return true;
 
             case 'pass':
                 this.pass();

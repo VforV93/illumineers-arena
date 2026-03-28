@@ -20,7 +20,6 @@ export interface IPlayerPromptStateProperties {
     displayCards?: IDisplayCard[];
     perCardButtons?: IButton[];
     isOpponentEffect?: boolean;
-    questAllAvailable?: boolean;
 
     // not included in the state passed to the FE
     attackTargetingHighlightAttacker?: Card;
@@ -50,7 +49,6 @@ export class PlayerPromptState {
     public perCardButtons: IButton[] = [];
     public isOpponentEffect = null;
     public playerIsNewlyActive = false;
-    public questAllAvailable?: boolean = undefined;
 
     // not included in the state passed to the FE
     public attackTargetingHighlightAttacker?: Card = null;
@@ -101,7 +99,6 @@ export class PlayerPromptState {
         this.perCardButtons = prompt.perCardButtons ?? [];
         this.isOpponentEffect = prompt.isOpponentEffect;
         this.playerIsNewlyActive = prompt.playerIsNewlyActive;
-        this.questAllAvailable = prompt.questAllAvailable;
 
         // not included in the state passed to the FE
         this.attackTargetingHighlightAttacker = prompt.attackTargetingHighlightAttacker;
@@ -158,7 +155,6 @@ export class PlayerPromptState {
             perCardButtons: this.perCardButtons,
             isOpponentEffect: this.isOpponentEffect,
             playerIsNewlyActive: this.playerIsNewlyActive,
-            questAllAvailable: this.questAllAvailable,
             // attackTargetingHighlightAttacker is explicitly not included, it's not for passing to the FE
         };
     }

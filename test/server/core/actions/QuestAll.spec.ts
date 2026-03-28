@@ -1,9 +1,9 @@
 describe('QuestAll action', function () {
     integration(function (contextRef) {
         // -----------------------------------------------------------------------
-        // Suite 1: questAllAvailable prompt flag
+        // Suite 1: Quest All button state
         // -----------------------------------------------------------------------
-        describe('questAllAvailable prompt flag', function () {
+        describe('Quest All button state', function () {
             describe('when there is one dry character in play', function () {
                 beforeEach(function () {
                     return contextRef.setupTestAsync({
@@ -17,10 +17,11 @@ describe('QuestAll action', function () {
                     });
                 });
 
-                it('should set questAllAvailable to true', function () {
+                it('should include an enabled Quest All button', function () {
                     const { context } = contextRef;
-
-                    expect(context.player1.currentPrompt().questAllAvailable).toBe(true);
+                    const button = context.player1.currentPrompt().buttons.find((b) => b.arg === 'questAll');
+                    expect(button).toBeDefined();
+                    expect(button.disabled).toBe(false);
                 });
             });
 
@@ -37,10 +38,11 @@ describe('QuestAll action', function () {
                     });
                 });
 
-                it('should set questAllAvailable to false', function () {
+                it('should include a disabled Quest All button', function () {
                     const { context } = contextRef;
-
-                    expect(context.player1.currentPrompt().questAllAvailable).toBe(false);
+                    const button = context.player1.currentPrompt().buttons.find((b) => b.arg === 'questAll');
+                    expect(button).toBeDefined();
+                    expect(button.disabled).toBe(true);
                 });
             });
         });
@@ -221,7 +223,7 @@ describe('QuestAll action', function () {
         });
 
         // -----------------------------------------------------------------------
-        // Suite 7: No questable characters — no-op
+        // Suite 7: No questable characters — button is disabled
         // -----------------------------------------------------------------------
         describe('when all characters are exerted', function () {
             beforeEach(function () {
@@ -239,13 +241,10 @@ describe('QuestAll action', function () {
                 });
             });
 
-            it('should not gain any lore and leave all characters exerted', function () {
+            it('should throw an error because the Quest All button is disabled', function () {
                 const { context } = contextRef;
 
-                // questAll is a no-op when there are no questable characters
-                context.player1.questAll();
-
-                expect(context.player1.lore).toBe(0);
+                expect(() => context.player1.questAll()).toThrowError();
             });
         });
 

@@ -531,6 +531,9 @@ export enum AbilityRestriction {
 
 export enum AbilityPermission {
     CanInkFromDiscard = 'canInkFromDiscard',
+
+    /** Suppresses the "Stone by Day" constant ability on Gargoyle characters (granted by Angela - Night Warrior). */
+    IgnoreStoneByDay = 'ignoreStoneByDay',
 }
 
 export enum DamageModificationType {

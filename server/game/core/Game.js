@@ -621,6 +621,18 @@ class Game extends EventEmitter {
     }
 
     /**
+    * Quests all questable characters controlled by the active player.
+     * Called from the client via the Lobby socket command routing.
+     * @param {String} playerId - id of the requesting player
+     */
+    questAll(playerId) {
+        const player = this.getPlayerById(playerId);
+        if (player && this.currentActionWindow) {
+            this.currentActionWindow.handleQuestAll(player);
+        }
+    }
+
+    /**
      * Checks if the game has a winner, a player has reached 20 lore or a tie game
      */
     checkWinCondition() {

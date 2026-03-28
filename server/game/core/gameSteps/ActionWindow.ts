@@ -24,6 +24,8 @@ export class ActionWindow extends UiPrompt {
     private readonly setPassStatus: (passed: boolean) => boolean;
     // private readonly snapshotManager: SnapshotManager;
 
+    private autoQuestCards: Card[] = [];
+
     public constructor(
         game: Game,
         prevPlayerPassed: boolean,
@@ -87,6 +89,12 @@ export class ActionWindow extends UiPrompt {
         this.resolveAbility(context);
     }
 
+    /** Starts the quest-all chain. Called from handleQuestAll. */
+    private initiateQuestAll(cards: Card[]) {
+        this.autoQuestCards = cards.slice(); // full array — tryQuestNextCard pops from front
+        this.tryQuestNextCard();
+    }
+
     private resolveAbility(context: AbilityContext) {
         const resolver = this.game.resolveAbility(context);
         this.game.queueSimpleStep(() => {
@@ -96,10 +104,59 @@ export class ActionWindow extends UiPrompt {
         }, `Check and pass priority for ${resolver.context.ability}`);
     }
 
+    /** Called after each resolved quest. Marks the window active and drains the queue. */
     private postResolutionUpdate(resolver: AbilityResolver) {
         this.setPassStatus(false);
+        this.tryQuestNextCard();
+    }
 
-        this.complete();
+    /**
+     * Pops the next card from autoQuestCards and resolves its quest action.
+     * Skips cards that can no longer quest (banished, restricted, etc.).
+     * Calls complete() when the queue is empty.
+     */
+    private tryQuestNextCard(): void {
+        while (this.autoQuestCards.length > 0) {
+            const card = this.autoQuestCards.shift();
+            if (card === undefined) {
+                break;
+            }
+            const questAction = card.getActions().find((a) => a.isQuestAction());
+            if (questAction && questAction.meetsRequirements(questAction.createContext(this.activePlayer)) === '') {
+                this.resolveAbility(questAction.createContext(this.activePlayer));
+                return; // more cards pending — do NOT complete the window yet
+            }
+            // card can no longer quest — skip silently
+        }
+        this.complete(); // queue exhausted
+    }
+
+    /**
+     * Returns all in-play characters controlled by the active player
+     * that currently have a legal quest action.
+     */
+    private getQuestableCards(): Card[] {
+        return this.game.findAnyCardsInPlay()
+            .filter((card) => card.controller === this.activePlayer)
+            .filter((card) =>
+                this.getCardLegalActions(card, this.activePlayer).some((a) => a.isQuestAction())
+            );
+    }
+
+    /**
+     * Public entry point for the Quest All command.
+     * Guards that the requesting player is the active player, collects
+     * questable cards, and starts the quest-all chain.
+     */
+    public handleQuestAll(player: Player): void {
+        if (player !== this.activePlayer) {
+            return;
+        }
+        const questableCards = this.getQuestableCards();
+        if (questableCards.length === 0) {
+            return;
+        }
+        this.initiateQuestAll(questableCards);
     }
 
     public override continue() {
@@ -149,7 +206,7 @@ export class ActionWindow extends UiPrompt {
     }
 
     public override activePromptInternal(player: Player): IPlayerPromptStateProperties {
-        const { recklessCardAction, mustQuestCardAction, overrideActionPromptTitle } = this.getSelectableCards();
+        const { recklessCardAction, mustQuestCardAction, overrideActionPromptTitle, hasQuestableCharacters } = this.getSelectableCards();
         const passDisabled = recklessCardAction || mustQuestCardAction;
 
         const buttons: IButton[] = [
@@ -164,7 +221,8 @@ export class ActionWindow extends UiPrompt {
             buttons: buttons,
             promptTitle: ActionWindow.title,
             promptUuid: this.uuid,
-            promptType: PromptType.ActionWindow
+            promptType: PromptType.ActionWindow,
+            questAllAvailable: hasQuestableCharacters
         };
     }
 
@@ -370,7 +428,9 @@ export class ActionWindow extends UiPrompt {
             }
         }
 
-        return { cardsWithLegalActions, legalActionsPerCard, recklessCardAction: recklessCardAction, mustQuestCardAction, overrideActionPromptTitle };
+        const hasQuestableCharacters = this.getQuestableCards().length > 0;
+
+        return { cardsWithLegalActions, legalActionsPerCard, recklessCardAction: recklessCardAction, mustQuestCardAction, overrideActionPromptTitle, hasQuestableCharacters };
     }
 
     // IMPORTANT: the below code is referenced in the debugging guide (docs/debugging-guide.md). If you make changes here, make sure to update that document as well.

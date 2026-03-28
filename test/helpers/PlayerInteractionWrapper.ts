@@ -225,6 +225,17 @@ export class PlayerInteractionWrapper {
     }
 
     /**
+     * Triggers the "Quest All" action for the active player, questing with all eligible characters.
+     */
+    public questAll() {
+        if (!this.canAct) {
+            throw new TestSetupError(`${this.name} can't use questAll, because they don't have priority`);
+        }
+        this.game.questAll(this.player.id);
+        this.game.continue();
+    }
+
+    /**
      * Moves all cards other than leader + base to the RemovedFromTheGame zone so they can
      * be moved into their proper starting zones for the test.
      */

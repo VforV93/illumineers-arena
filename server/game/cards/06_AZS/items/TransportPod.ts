@@ -15,14 +15,25 @@ export default class TransportPod extends ItemCard {
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
         registrar.addTriggeredAbility({
             title: '[GIVE \'EM A SHOW] At the start of your turn, you may move a character of yours to a location for free.',
+            optional: true,
             when: {
                 onSetPhase: (_event, context) => context.game.actionPhaseActivePlayer === context.source.owner,
             },
             targetResolver: {
-                canChooseNoCards: true,
+                hideCancel: true,
                 cardTypeFilter: CardType.Character,
                 controller: RelativePlayer.Self,
                 zoneFilter: ZoneName.Character,
+                cardCondition: (card, context) => {
+                    if (!card.isCharacter()) {
+                        return false;
+                    }
+                    const locations = context.source.owner.getPlayLocations();
+                    if (locations.length === 0) {
+                        return false;
+                    }
+                    return !card.parentLocation || locations.some((loc) => !card.isInLocation(loc));
+                },
                 immediateEffect: AbilityHelper.immediateEffects.noAction({ hasLegalTarget: true }),
             },
             ifYouDo: (ifYouDoContext) => ({
@@ -31,6 +42,7 @@ export default class TransportPod extends ItemCard {
                     cardTypeFilter: CardType.Location,
                     controller: RelativePlayer.Self,
                     zoneFilter: ZoneName.Location,
+                    cardCondition: (loc) => ifYouDoContext.target?.isCharacter() && !ifYouDoContext.target.isInLocation(loc),
                     immediateEffect: AbilityHelper.immediateEffects.moveToLocation({
                         ignoreMoveCost: true,
                         charactersToMove: [ifYouDoContext.target],

@@ -51,6 +51,10 @@ export class BetweenVariableXYCardSelector<TContext extends AbilityContext = Abi
         return selectedCards.length > this.maxNumCardsFunc(context);
     }
 
+    public override getMaxSelectableCards(context: TContext): number {
+        return this.maxNumCardsFunc(context);
+    }
+
     public override hasEnoughSelected(selectedCards: Card[], context: TContext) {
         return selectedCards.length >= this.minNumCardsFunc(context);
     }

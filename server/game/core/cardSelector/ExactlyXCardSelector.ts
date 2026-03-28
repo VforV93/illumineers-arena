@@ -42,6 +42,10 @@ export class ExactlyXCardSelector<TContext extends AbilityContext = AbilityConte
         return numMatchingCards >= this.numCards;
     }
 
+    public override getMaxSelectableCards(): number {
+        return this.numCards;
+    }
+
     public override hasReachedLimit(selectedCards: Card[]) {
         return selectedCards.length >= this.numCards;
     }

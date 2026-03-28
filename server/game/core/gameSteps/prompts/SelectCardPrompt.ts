@@ -101,9 +101,9 @@ export class SelectCardPrompt extends UiPrompt {
 
         this.selectedCards = [];
         if (properties.mustSelect && properties.mustSelect.length > 0) {
-            Contract.assertHasProperty(this.selector, 'numCards');
+            const maxSelectable = this.selector.getMaxSelectableCards(properties.context);
 
-            if (this.selector.hasEnoughSelected(properties.mustSelect, properties.context) && this.selector.numCards > 0 && properties.mustSelect.length >= this.selector.numCards) {
+            if (this.selector.hasEnoughSelected(properties.mustSelect, properties.context) && maxSelectable > 0 && properties.mustSelect.length >= maxSelectable) {
                 this.onlyMustSelectMayBeChosen = true;
             } else {
                 this.selectedCards = [...properties.mustSelect];

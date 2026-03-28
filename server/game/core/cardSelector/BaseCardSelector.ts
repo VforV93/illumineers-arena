@@ -208,6 +208,14 @@ export abstract class BaseCardSelector<TContext extends AbilityContext> {
         return this.optional || selectedCards.length > 0;
     }
 
+    /**
+     * Returns the maximum number of cards that can be selected, or `Infinity` for unlimited selectors.
+     * Used by {@link SelectCardPrompt} to determine if mustSelect cards fully satisfy the selection.
+     */
+    public getMaxSelectableCards(_context: TContext): number {
+        return 1;
+    }
+
     public hasEnoughTargets(context: TContext) {
         return this.findPossibleCards(context).some((card) => this.canTarget(card, context));
     }

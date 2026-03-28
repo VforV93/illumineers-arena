@@ -14,4 +14,8 @@ export class UnlimitedCardSelector<TContext extends AbilityContext = AbilityCont
     public constructor(properties: IUnlimitedCardSelectorProperties<TContext>) {
         super(properties);
     }
+
+    public override getMaxSelectableCards(): number {
+        return Infinity;
+    }
 }

@@ -40,15 +40,44 @@ export class DistributeAmongTargetsPrompt extends UiPrompt {
             case StatefulPromptType.DistributeHealing:
                 this.distributeType = 'healing';
                 break;
+            case StatefulPromptType.DistributeInk:
+                this.distributeType = 'ink';
+                break;
             default:
                 Contract.fail(`Unknown prompt type: ${this.properties.type}`);
         }
 
-        const actionText = this.properties.type === StatefulPromptType.MoveDamage ? 'Move' : 'Remove';
+        let actionText = 'Move';
+        let unitSingular = 'damage';
+        let unitPlural = 'damages';
+        let prepositionText = 'to';
+
+        switch (this.properties.type) {
+            case StatefulPromptType.MoveDamage:
+                actionText = 'Move';
+                unitSingular = 'damage';
+                unitPlural = 'damages';
+                prepositionText = 'to';
+                break;
+            case StatefulPromptType.DistributeHealing:
+                actionText = 'Remove';
+                unitSingular = 'damage';
+                unitPlural = 'damages';
+                prepositionText = 'from';
+                break;
+            case StatefulPromptType.DistributeInk:
+                actionText = 'Move';
+                unitSingular = 'card';
+                unitPlural = 'cards';
+                prepositionText = 'from';
+                break;
+            default:
+                Contract.fail(`Unknown prompt type: ${this.properties.type}`);
+        }
+
         const upToSourceText = this.properties.canDistributeLess ? 'up to ' : '';
         const perTargetAmount = this.properties.maxPerTarget ?? this.properties.amount;
-        const damageText = perTargetAmount > 1 ? 'damages' : 'damage';
-        const prepositionText = this.properties.type === StatefulPromptType.MoveDamage ? 'to' : 'from';
+        const unitText = perTargetAmount > 1 ? unitPlural : unitSingular;
         const targetRangeText = this.properties.maxTargets
             ? (this.properties.maxTargets > 1 ? `up to ${this.properties.maxTargets}` : '1')
             : 'any number of';
@@ -56,7 +85,7 @@ export class DistributeAmongTargetsPrompt extends UiPrompt {
 
         let menuTitle = null;
 
-        menuTitle = `${actionText} ${upToSourceText}${perTargetAmount} ${damageText} ${prepositionText} ${targetRangeText} ${targetText}`;
+        menuTitle = `${actionText} ${upToSourceText}${perTargetAmount} ${unitText} ${prepositionText} ${targetRangeText} ${targetText}`;
 
         const promptData: IDistributeAmongTargetsPromptData = {
             type: this.properties.type,

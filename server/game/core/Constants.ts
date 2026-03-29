@@ -457,6 +457,7 @@ export enum MetaEventName {
     ChooseModalEffects = 'ChooseModalEffects',
     MoveDamage = 'moveDamage',
     DistributeHealing = 'distributeHealing',
+    DistributeInk = 'distributeInk',
     ExecuteHandler = 'executeHandler',
     InitiateAttack = 'initiateAttack',
     GameLost = 'gameLost',

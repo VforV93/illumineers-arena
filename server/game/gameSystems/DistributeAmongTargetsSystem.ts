@@ -7,10 +7,11 @@ import type { GameEvent } from '../core/event/GameEvent';
 import type { DistributePromptType, IDistributeAmongTargetsPromptMapResults, IDistributeAmongTargetsPromptProperties } from '../core/gameSteps/PromptInterfaces';
 import { CardTargetSystem, emitOnCardTargetEvent, type ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
 import * as CardSelectorFactory from '../core/cardSelector/CardSelectorFactory';
-import type { DamageSystem } from './DamageSystem';
-import type { HealSystem } from './HealSystem';
 import * as Contract from '../core/utils/Contract';
 import * as Helpers from '../core/utils/Helpers';
+import type { DamageSystem } from './DamageSystem';
+import type { HealSystem } from './HealSystem';
+import type { InkCardsFromUnderSystem } from './DistributeInkSystem';
 
 
 export interface IDistributeAmongTargetsSystemProperties<TContext extends AbilityContext = AbilityContext> extends ICardTargetSystemProperties {
@@ -56,7 +57,7 @@ export abstract class DistributeAmongTargetsSystem<
 
     public abstract promptType: DistributePromptType;
     protected abstract canDistributeLessDefault(): boolean;
-    protected abstract generateEffectSystem(target?: Card, amount?: number, properties?): DamageSystem | HealSystem;
+    protected abstract generateEffectSystem(target?: Card, amount?: number, properties?): DamageSystem | HealSystem | InkCardsFromUnderSystem;
     protected abstract getDistributedAmountFromEvent(event: any): number;
     protected abstract getDistributionType(amount: number): string | FormatMessage;
 

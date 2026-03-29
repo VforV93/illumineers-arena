@@ -1,7 +1,7 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import type { Card } from '../core/card/Card';
 import type { MsgArg } from '../core/chat/GameChat';
-import { EventName, ZoneName, RelativePlayer, WildcardCardType, GameStateChangeRequired } from '../core/Constants';
+import { AbilityRestriction, EventName, ZoneName, RelativePlayer, WildcardCardType, GameStateChangeRequired } from '../core/Constants';
 import * as EnumHelpers from '../core/utils/EnumHelpers';
 import { GameEvent } from '../core/event/GameEvent';
 import { type ICardTargetSystemProperties, CardTargetSystem } from '../core/gameSystem/CardTargetSystem';
@@ -59,7 +59,8 @@ export class InkCardSystem<TContext extends AbilityContext = AbilityContext> ext
         const card = Array.isArray(properties.target) ? properties.target[0] : properties.target;
 
         const isLeavingPlay = EnumHelpers.isPlay(card.zoneName);
-        const needsReady = properties.readyResource;
+        const inkControllingPlayer = this.getInkControllingPlayer(properties, context);
+        const needsReady = properties.readyResource && !inkControllingPlayer.hasRestriction(AbilityRestriction.InkEntersExerted);
 
         // Set up contingent events for both leaving play and ready resource
         if (isLeavingPlay || needsReady) {

@@ -528,6 +528,9 @@ export enum AbilityRestriction {
     BeBanished = 'beBanished',
     ReturnToHand = 'returnToHand',
     MoveToLocation = 'MoveToLocation',
+
+    /** Restricts a player's inked cards from being readied when entering the inkwell (they enter exerted instead). */
+    InkEntersExerted = 'inkEntersExerted',
 }
 
 export enum AbilityPermission {

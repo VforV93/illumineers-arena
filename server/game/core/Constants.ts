@@ -531,6 +531,9 @@ export enum AbilityRestriction {
 
     /** Restricts a player's inked cards from being readied when entering the inkwell (they enter exerted instead). */
     InkEntersExerted = 'inkEntersExerted',
+
+    /** Restricts a player from drawing during their Draw step. */
+    SkipDrawStep = 'skipDrawStep',
 }
 
 export enum AbilityPermission {

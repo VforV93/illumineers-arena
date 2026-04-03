@@ -697,7 +697,7 @@ export class Player extends GameObject<IPlayerState> {
     }
 
     public isTopCardShown(activePlayer: Player = this) {
-        if (activePlayer.drawDeck && activePlayer.drawDeck.length <= 0) {
+        if (this.drawDeck && this.drawDeck.length <= 0) {
             return false;
         }
 
@@ -830,7 +830,7 @@ export class Player extends GameObject<IPlayerState> {
         };
 
         if (this.isTopCardShown(activePlayer)) {
-            const topCard = activePlayer.getTopCardOfDeck();
+            const topCard = this.getTopCardOfDeck();
             summary.topCardOfDeck = topCard.getSummary(activePlayer, true);
         }
 

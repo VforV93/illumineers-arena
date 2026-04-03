@@ -415,6 +415,32 @@ var customMatchers = {
             }
         };
     },
+
+    toHaveExactDropdownListOptions: function () {
+        return {
+            compare: function (player, expectedOptions) {
+                let result = {};
+
+                if (!Array.isArray(expectedOptions)) {
+                    throw new TestSetupError(`Parameter 'options' is not an array: ${expectedOptions}`);
+                }
+
+                const actualOptions = player.currentPrompt().dropdownListOptions;
+
+                result.pass = stringArraysEqual(actualOptions, expectedOptions);
+
+                if (result.pass) {
+                    result.message = `Expected ${player.name} not to have this exact list of options but it does: '${Util.formatDropdownListOptions(expectedOptions)}'`;
+                } else {
+                    result.message = `Expected ${player.name} to have this exact list of options: '${Util.formatDropdownListOptions(expectedOptions)}'`;
+                }
+
+                result.message += `\n\n${generatePromptHelpMessage(player.testContext)}`;
+
+                return result;
+            }
+        };
+    },
 };
 
 function generatePromptHelpMessage(testContext) {

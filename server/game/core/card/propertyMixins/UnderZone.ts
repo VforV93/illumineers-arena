@@ -53,8 +53,8 @@ export function WithUnderZone<TBaseClass extends CardConstructor<TState>, TState
             return this.underZone?.getCards().length ?? 0;
         }
 
-        public override getSummary(activePlayer: Player) {
-            const summary = super.getSummary(activePlayer);
+        public override getSummary(activePlayer: Player, overrideHidden: boolean = false) {
+            const summary = super.getSummary(activePlayer, overrideHidden);
             if (EnumHelpers.isPlay(this.zoneName) && this.state.underZone) {
                 const zone = this.game.gameObjectManager.get(this.state.underZone);
                 return {

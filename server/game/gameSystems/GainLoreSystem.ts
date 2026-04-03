@@ -30,8 +30,13 @@ export class GainLoreSystem<TContext extends AbilityContext = AbilityContext, TP
         for (const player of players) {
             const loreBefore = player.lore;
             player.addLore(eventLoreAmount);
-            actualLoreChange += player.lore - loreBefore;
-            event.context.game.addMessage('{0} gains {1} lore', player, eventLoreAmount);
+            const playerActualChange = player.lore - loreBefore;
+            actualLoreChange += playerActualChange;
+            if (playerActualChange > 0) {
+                event.context.game.addMessage('{0} gains {1} lore', player, playerActualChange);
+            } else if (playerActualChange < 0) {
+                event.context.game.addMessage('{0} loses {1} lore', player, -playerActualChange);
+            }
         }
         event.actualLoreChange = actualLoreChange;
     }
@@ -58,7 +63,19 @@ export class GainLoreSystem<TContext extends AbilityContext = AbilityContext, TP
     }
 
     public override getEffectMessage(context: TContext): [string, any[]] {
-        const nothing = 0;
-        return ['gain {0} lore', [nothing]];
+        const properties = this.generatePropertiesFromContext(context);
+        const loreAmount = properties.loreAmount;
+        const targets = Helpers.asArray(properties.target).filter(Boolean);
+        const isSelfTarget = targets.length === 0 || targets.every((t) => t === context.source.controller);
+        if (isSelfTarget) {
+            if (loreAmount < 0) {
+                return ['lose {0} lore', [-loreAmount]];
+            }
+            return ['gain {0} lore', [loreAmount]];
+        }
+        if (loreAmount < 0) {
+            return ['have {0} lose {1} lore', [this.getTargetMessage(properties.target, context), -loreAmount]];
+        }
+        return ['have {0} gain {1} lore', [this.getTargetMessage(properties.target, context), loreAmount]];
     }
 }

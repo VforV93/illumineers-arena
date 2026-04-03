@@ -269,10 +269,10 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
 
 
         // ***************************************** ----- ----- ----- *****************************************
-        public override getSummary(activePlayer: Player) {
+        public override getSummary(activePlayer: Player, overrideHidden: boolean = false) {
             if (this.isInPlay()) {
                 return {
-                    ...super.getSummary(activePlayer),
+                    ...super.getSummary(activePlayer, overrideHidden),
                     moveCost: this.getOriginalStatValue(StatType.MoveCost),
                     willpower: this.getOriginalStatValue(StatType.Willpower),
                     additionalMoveCost: this.getAdditionalStatValue(StatType.MoveCost),
@@ -288,7 +288,7 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
             }
 
             return {
-                ...super.getSummary(activePlayer),
+                ...super.getSummary(activePlayer, overrideHidden),
                 moveCost: this.getOriginalStatValue(StatType.MoveCost)
             };
         }

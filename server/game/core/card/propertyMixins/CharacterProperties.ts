@@ -1350,13 +1350,13 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             return attackLimit;
         }
 
-        public override getSummary(activePlayer: Player) {
+        public override getSummary(activePlayer: Player, overrideHidden: boolean = false) {
             if (this.isInPlay()) {
                 // const hasSentinel = this.hasSomeKeyword(KeywordName.Sentinel);
                 // const isHidden = !hasSentinel && this.hasSomeKeyword(KeywordName.Hidden) && this.wasPlayedThisPhase();
 
                 return {
-                    ...super.getSummary(activePlayer),
+                    ...super.getSummary(activePlayer, overrideHidden),
                     strength: this.getOriginalStatValue(StatType.Strength),  // this.getStrength(),
                     willpower: this.getOriginalStatValue(StatType.Willpower),  // this.getWillpower(),
                     additionalStrength: this.getAdditionalStatValue(StatType.Strength, true, ['challenger']),
@@ -1379,7 +1379,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             }
 
             return {
-                ...super.getSummary(activePlayer),
+                ...super.getSummary(activePlayer, overrideHidden),
                 freshInk: this.state.freshInk,
             };
         }

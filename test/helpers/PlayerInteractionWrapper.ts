@@ -85,6 +85,20 @@ export class PlayerInteractionWrapper {
         this.game.continue();
     }
 
+    public chooseListOption(text: any) {
+        const currentPrompt = this.player.currentPrompt();
+        if (!currentPrompt.dropdownListOptions.includes(text)) {
+            throw new TestSetupError(
+                `Couldn't choose list option '${text}' for ${this.player.name}. Current prompt is:\n${Util.formatBothPlayerPrompts(this.testContext)}`
+            );
+        }
+
+        // @ts-ignore
+        this.game.menuButton(this.player.id, text, currentPrompt.promptUuid);
+        this.game.continue();
+        // this.checkUnserializableGameState();
+    }
+
     /**
      * Clicks a per-card button in a DisplayCardsWithButtons prompt.
      * Used for prompts like lookAtAndChooseOption where each displayed card has action buttons.

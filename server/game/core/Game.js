@@ -40,6 +40,7 @@ const { DistributeAmongTargetsPrompt } = require('./gameSteps/prompts/Distribute
 const { DisplayCardsForSelectionPrompt } = require('./gameSteps/prompts/DisplayCardsForSelectionPrompt.js');
 const { validateGameConfiguration, validateGameOptions } = require('./GameInterfaces.js');
 const { DisplayCardsBasicPrompt } = require('./gameSteps/prompts/DisplayCardsBasicPrompt.js');
+const { DropdownListPrompt } = require('./gameSteps/prompts/DropdownListPrompt.js');
 const MenuPrompt = require('./gameSteps/prompts/MenuPrompt.js');
 const { Lobby } = require('../../gamenode/Lobby.js');
 const { DisplayCardsWithButtonsPrompt } = require('./gameSteps/prompts/DisplayCardsWithButtonsPrompt.js');
@@ -633,10 +634,10 @@ class Game extends EventEmitter {
     }
 
     /**
-     * Checks if the game has a winner, a player has reached 20 lore or a tie game
+     * Checks if the game has a winner, a player has reached their lore threshold or a tie game
      */
     checkWinCondition() {
-        const winningPlayer = this.getPlayers().filter((player) => player.lore >= 20);
+        const winningPlayer = this.getPlayers().filter((player) => player.lore >= player.loreToWin);
         if (winningPlayer.length === 1) {
             this.endGame(winningPlayer[0], GameEndReason.GameRules);
         } else if (winningPlayer.length === 2) { // tie game - both players win
@@ -776,7 +777,7 @@ class Game extends EventEmitter {
     promptWithDropdownListMenu(player, properties) {
         Contract.assertNotNullLike(player);
 
-        this.queueStep(null);  // new DropdownListPrompt(this, player, properties)  TODO: put this back once DropdownListPrompt is implemented
+        this.queueStep(new DropdownListPrompt(this, player, properties));
     }
 
     /**

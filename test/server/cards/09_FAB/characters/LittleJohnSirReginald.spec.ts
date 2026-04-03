@@ -20,18 +20,14 @@ describe('Little John - Sir Reginald', function() {
                 context.player1.clickCard(context.littleJohnSirReginald);
                 context.player1.clickPrompt('Play Little John');
 
-                // Should see modal choices
                 expect(context.player1).toHaveEnabledPromptButtons([
                     'Chosen Hero character gains Resist +2 this turn',
                     'Deal 2 damage to chosen Villain character'
                 ]);
 
                 context.player1.clickPrompt('Chosen Hero character gains Resist +2 this turn');
-
-                // Should select a Hero character
                 context.player1.clickCard(context.robinHoodChampionOfSherwood);
 
-                // Robin Hood should have Resist +2
                 expect(context.robinHoodChampionOfSherwood.hasSomeKeyword('resist')).toBe(true);
             });
 
@@ -44,12 +40,36 @@ describe('Little John - Sir Reginald', function() {
                 context.player1.clickPrompt('Play Little John');
 
                 context.player1.clickPrompt('Deal 2 damage to chosen Villain character');
-
-                // Should select a Villain character
                 context.player1.clickCard(context.maleficentMonstrousDragon);
 
-                // Maleficent should have 2 damage
                 expect(context.maleficentMonstrousDragon.damage).toBe(maleficentDamageBefore + 2);
+            });
+        });
+
+        describe('when no valid targets exist for a choice', function() {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ['little john_sir reginald']
+                    },
+                    player2: {
+                        character: ['maleficent_monstrous dragon']
+                    }
+                });
+            });
+
+            it('should still allow choosing the Villain damage option when no Heroes are in play', function () {
+                const { context } = contextRef;
+
+                context.player1.clickCard(context.littleJohnSirReginald);
+                context.player1.clickPrompt('Play Little John');
+
+                // No Hero characters in play — damage option should still work
+                context.player1.clickPrompt('Deal 2 damage to chosen Villain character');
+                context.player1.clickCard(context.maleficentMonstrousDragon);
+
+                expect(context.maleficentMonstrousDragon.damage).toBe(2);
             });
         });
     });

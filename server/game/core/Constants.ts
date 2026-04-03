@@ -159,6 +159,9 @@ export enum EffectName {
 
     /** Maximum number of characters this player can ready during the Regroup phase. The player chooses which characters ready. */
     MaxCharactersToReadyDuringRegroup = 'maxCharactersToReadyDuringRegroup',
+
+    /** Overrides the amount of lore a player needs to win the game (default 20). */
+    LoreToWin = 'loreToWin',
 }
 
 export enum Duration {
@@ -534,6 +537,9 @@ export enum AbilityRestriction {
 
     /** Restricts a player from drawing during their Draw step. */
     SkipDrawStep = 'skipDrawStep',
+
+    /** Restricts a player from losing lore. */
+    LoseLore = 'loseLore',
 }
 
 export enum AbilityPermission {

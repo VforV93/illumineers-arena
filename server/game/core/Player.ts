@@ -7,7 +7,7 @@ import { PlayerTimeRemainingStatus, type IActionTimer } from './actionTimer/IAct
 import * as Helpers from './utils/Helpers';
 import type { Card } from './card/Card';
 import type { MoveZoneDestination, ZoneFilter, CardActionType } from './Constants';
-import { AlertType, CardType, ChatObjectType, EffectName, PlayType, RelativePlayer, WildcardRelativePlayer, WildcardZoneName, ZoneName } from './Constants';
+import { AbilityRestriction, AlertType, CardType, ChatObjectType, EffectName, PlayType, RelativePlayer, WildcardRelativePlayer, WildcardZoneName, ZoneName } from './Constants';
 import { NoopActionTimer } from './actionTimer/NoopActionTimer';
 import type { AbilityContext } from './ability/AbilityContext';
 import { DeckZone } from './zone/DeckZone';
@@ -493,6 +493,12 @@ export class Player extends GameObject<IPlayerState> {
         return this.state.lore;
     }
 
+    /** Returns the amount of lore this player needs to win (default 20, can be modified by effects). */
+    public get loreToWin(): number {
+        const overrides = this.getOngoingEffectValues<number>(EffectName.LoreToWin);
+        return overrides.length > 0 ? Math.max(...overrides) : 20;
+    }
+
 
     /**
      * Moves a card from its current zone to the resource zone
@@ -543,6 +549,11 @@ export class Player extends GameObject<IPlayerState> {
      */
     public addLore(amount: number): void {
         Contract.assertInteger(amount, 'Lore amount must be an integer');
+
+        if (amount < 0 && this.hasRestriction(AbilityRestriction.LoseLore)) {
+            return;
+        }
+
         this.state.lore = Math.max(0, this.state.lore + amount);
     }
 
@@ -815,7 +826,13 @@ export class Player extends GameObject<IPlayerState> {
             timeRemainingStatus: this.actionTimer.timeRemainingStatus,
             numCardsInDeck: this.drawDeck?.length ?? 0,
             lore: this.lore,
+            topCardOfDeck: undefined
         };
+
+        if (this.isTopCardShown(activePlayer)) {
+            const topCard = activePlayer.getTopCardOfDeck();
+            summary.topCardOfDeck = topCard.getSummary(activePlayer, true);
+        }
 
         // if (this.showDeck) {
         //     state.showDeck = true;

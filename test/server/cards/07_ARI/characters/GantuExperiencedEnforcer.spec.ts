@@ -22,7 +22,6 @@ describe('Gantu - Experienced Enforcer', function() {
                 const { context } = contextRef;
 
                 // Lantern costs 2, +2 tax = 4. Player1 has 3 ink — can't afford it
-                // The card should not be selectable at all
                 expect(context.lantern).toBeInZone('hand');
             });
 
@@ -49,7 +48,6 @@ describe('Gantu - Experienced Enforcer', function() {
                         character: ['gantu_experienced enforcer']
                     },
                     player2: {
-                        // Doc Bold Knight costs 3, no tax on characters
                         hand: ['doc_bold knight'],
                         inkwell: ['elsa_snow queen', 'ariel_adventurous collector', 'basil_practiced detective']
                     }
@@ -66,6 +64,35 @@ describe('Gantu - Experienced Enforcer', function() {
                 context.player2.clickCard(context.docBoldKnight);
                 expect(context.player2).toHaveEnabledPromptButtons([
                     'Play Doc',
+                    'Cancel'
+                ]);
+            });
+        });
+
+        describe('[DON\'T GET ANY IDEAS] should also increase cost of actions', function() {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        character: ['gantu_experienced enforcer']
+                    },
+                    player2: {
+                        // Fire the Cannons costs 3, with +2 tax = 5. Player2 has 4 ink — can't afford it
+                        hand: ['fire the cannons!'],
+                        inkwell: ['elsa_snow queen', 'ariel_adventurous collector', 'doc_bold knight', 'basil_practiced detective']
+                    }
+                });
+            });
+
+            it('should also increase the cost of actions by 2', function () {
+                const { context } = contextRef;
+
+                // Pass to opponent's turn
+                context.player1.passAction();
+
+                // Fire the Cannons costs 3, +2 tax = 5. Player2 has 4 ink — can't afford it
+                context.player2.clickCard(context.fireTheCannons);
+                expect(context.player2).toHaveEnabledPromptButtons([
                     'Cancel'
                 ]);
             });

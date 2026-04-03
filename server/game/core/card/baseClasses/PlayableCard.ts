@@ -235,8 +235,8 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
         return true;
     }
 
-    public override getSummary(activePlayer: Player) {
-        return { ...super.getSummary(activePlayer),
+    public override getSummary(activePlayer: Player, overrideHidden: boolean = false) {
+        return { ...super.getSummary(activePlayer, overrideHidden),
             exerted: this.state.exerted };
     }
 

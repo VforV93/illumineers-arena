@@ -2,7 +2,8 @@ import type { AbilityContext } from '../core/ability/AbilityContext';
 import type { Card } from '../core/card/Card';
 import { BaseCardSelector } from '../core/cardSelector/BaseCardSelector';
 import type { FormatMessage } from '../core/chat/GameChat';
-import { CardType, RelativePlayer, TargetMode, type CardTypeFilter, type RelativePlayerFilter, type ZoneFilter } from '../core/Constants';
+import { CardType, KeywordName, RelativePlayer, TargetMode, type CardTypeFilter, type RelativePlayerFilter, type ZoneFilter } from '../core/Constants';
+import * as EnumHelpers from '../core/utils/EnumHelpers';
 import type { GameEvent } from '../core/event/GameEvent';
 import type { DistributePromptType, IDistributeAmongTargetsPromptMapResults, IDistributeAmongTargetsPromptProperties } from '../core/gameSteps/PromptInterfaces';
 import { CardTargetSystem, emitOnCardTargetEvent, type ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
@@ -219,8 +220,20 @@ export abstract class DistributeAmongTargetsSystem<
 
         if (!properties.selector) {
             const effectSystem = this.generateEffectSystem(null, 1, properties);
-            const cardCondition = (card, context) =>
-                effectSystem.canAffect(card, context) && properties.cardCondition(card, context);
+            const cardCondition = (card: Card, context: TContext) => {
+                // Ward keyword check: Opponents can't choose this character except to challenge
+                const choosingPlayer = context.choosingPlayerOverride ||
+                  (properties.player === RelativePlayer.Opponent ? context.player.opponent : context.player);
+                if (
+                    card.hasSomeKeyword(KeywordName.Ward) &&
+                    EnumHelpers.isPlay(card.zoneName) &&
+                    choosingPlayer === card.controller.opponent &&
+                    !context.ability?.isAttackAction()
+                ) {
+                    return false;
+                }
+                return effectSystem.canAffect(card, context) && properties.cardCondition(card, context);
+            };
             properties.selector = CardSelectorFactory.create(Object.assign({}, properties, { cardCondition, mode: TargetMode.Unlimited }));
         }
         return properties;

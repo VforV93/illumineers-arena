@@ -45,7 +45,11 @@ export class DropdownListTargetResolver extends TargetResolver<IDropdownListTarg
             context.select = choice;
         }
         const abilitySource = context.ability.gainAbilitySource != null ? context.ability.gainAbilitySource : context.source;
-        context.game.addMessage('{0} names {1} using {2}', context.player, choice, abilitySource.title);
+        // Defer this message so it appears after the primary "plays X" message in the chat log
+        context.deferredMessages.push({
+            format: '{0} names {1} using {2}',
+            args: [context.player, choice, abilitySource]
+        });
     }
 
     public override checkTarget(context: AbilityContext): boolean {

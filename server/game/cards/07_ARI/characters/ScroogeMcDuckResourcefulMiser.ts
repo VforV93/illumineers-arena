@@ -1,18 +1,49 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { CardType, TargetMode } from '../../../core/Constants';
-
+import { RelativePlayer, TargetMode, PlayType, ZoneName } from '../../../core/Constants';
+import { CostAdjustType } from '../../../core/cost/CostAdjuster';
+import * as CostAdjusterFactory from '../../../core/cost/CostAdjusterFactory';
+import type { IPlayCardActionOverrides } from '../../../core/card/baseClasses/PlayableCard';
+import type { IPlayCardActionProperties, PlayCardAction } from '../../../core/ability/PlayCardAction';
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
-// TODO: PUT IT TO GOOD USE — "You may exert 4 items of yours to play this character for free."
-// This alternate play cost requires a new PlayType and custom cost mechanism in PlayCardAction.
-// It is not yet implemented; only the FORTUNE HUNTER when-played ability is functional.
 export default class ScroogeMcDuckResourcefulMiser extends CharacterCard {
     protected override getImplementationId() {
         return {
             id: '154_ARI',
             internalName: 'scrooge mcduck_resourceful miser',
         };
+    }
+
+    private static generateAlternatePlayProperties(
+        card: ScroogeMcDuckResourcefulMiser,
+        propertyOverrides: IPlayCardActionOverrides = null
+    ): IPlayCardActionProperties {
+        const exertItemsCost = AbilityHelper.costs.exertCards({
+            mode: TargetMode.Exactly,
+            numCards: 4,
+            zoneFilter: ZoneName.Item,
+            controller: RelativePlayer.Self,
+        });
+        return {
+            playType: PlayType.PlayFromHand,
+            title: '[PUT IT TO GOOD USE] Exert 4 of your items to play this character for free.',
+            costAdjusters: [CostAdjusterFactory.create(card.game, card, { costAdjustType: CostAdjustType.Free })],
+            additionalCosts: [exertItemsCost],
+            ...propertyOverrides,
+        };
+    }
+
+    public override getPlayCardActions(propertyOverrides: IPlayCardActionOverrides = null): PlayCardAction[] {
+        const actions = super.getPlayCardActions(propertyOverrides);
+        if (this.zoneName === ZoneName.Hand) {
+            actions.push(
+                this.buildPlayCardAction(
+                    ScroogeMcDuckResourcefulMiser.generateAlternatePlayProperties(this, propertyOverrides)
+                )
+            );
+        }
+        return actions;
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {

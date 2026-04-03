@@ -282,7 +282,7 @@ export class Player extends GameObject<IPlayerState> {
      * @returns {import('./card/baseClasses/PlayableCard').IPlayableCard | null} the Card,© or null if the deck is empty
      */
     public getTopCardOfDeck(): IPlayableCard | null {
-        if (this.drawDeck.length > 0) {
+        if (this.drawDeck && this.drawDeck.length > 0) {
             return this.drawDeck[0];
         }
         return null;
@@ -697,7 +697,7 @@ export class Player extends GameObject<IPlayerState> {
     }
 
     public isTopCardShown(activePlayer: Player = this) {
-        if (this.drawDeck && this.drawDeck.length <= 0) {
+        if (!this.drawDeck || this.drawDeck.length <= 0) {
             return false;
         }
 
@@ -831,7 +831,7 @@ export class Player extends GameObject<IPlayerState> {
 
         if (this.isTopCardShown(activePlayer)) {
             const topCard = this.getTopCardOfDeck();
-            summary.topCardOfDeck = topCard.getSummary(activePlayer, true);
+            summary.topCardOfDeck = topCard?.getSummary(activePlayer, true);
         }
 
         // if (this.showDeck) {

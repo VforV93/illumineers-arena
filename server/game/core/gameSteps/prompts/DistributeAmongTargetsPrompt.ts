@@ -33,39 +33,28 @@ export class DistributeAmongTargetsPrompt extends UiPrompt {
             properties.waitingPromptTitle = 'Waiting for opponent to choose targets for ' + properties.source.title;
         }
 
+        let actionText: string;
+        let unitSingular: string;
+        let unitPlural: string;
+        let prepositionText: string;
+
         switch (this.properties.type) {
             case StatefulPromptType.MoveDamage:
                 this.distributeType = 'damage';
-                break;
-            case StatefulPromptType.DistributeHealing:
-                this.distributeType = 'healing';
-                break;
-            case StatefulPromptType.DistributeInk:
-                this.distributeType = 'ink';
-                break;
-            default:
-                Contract.fail(`Unknown prompt type: ${this.properties.type}`);
-        }
-
-        let actionText = 'Move';
-        let unitSingular = 'damage';
-        let unitPlural = 'damages';
-        let prepositionText = 'to';
-
-        switch (this.properties.type) {
-            case StatefulPromptType.MoveDamage:
                 actionText = 'Move';
                 unitSingular = 'damage';
                 unitPlural = 'damages';
                 prepositionText = 'to';
                 break;
             case StatefulPromptType.DistributeHealing:
+                this.distributeType = 'healing';
                 actionText = 'Remove';
                 unitSingular = 'damage';
                 unitPlural = 'damages';
                 prepositionText = 'from';
                 break;
             case StatefulPromptType.DistributeInk:
+                this.distributeType = 'ink';
                 actionText = 'Move';
                 unitSingular = 'card';
                 unitPlural = 'cards';

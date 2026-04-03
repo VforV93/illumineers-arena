@@ -1,6 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { LocationCard } from '../../../core/card/LocationCard';
-import { AbilityType, CardType, KeywordName, RelativePlayer, WildcardRelativePlayer, ZoneName } from '../../../core/Constants';
+import { AbilityType, CardType, KeywordName, WildcardRelativePlayer, ZoneName } from '../../../core/Constants';
 
 import type { IInPlayCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
 

@@ -225,6 +225,7 @@ export class DeckService {
             }
 
             deckEntity.deck.favourite = isFavorite;
+            deckEntity.updatedAt = new Date().toISOString();
             await dbService.saveDeckAsync(deckEntity);
 
             logger.info(`DeckService: Successfully ${isFavorite ? 'added' : 'removed'} deck ${deckId} as favourite for user ${userId}`);

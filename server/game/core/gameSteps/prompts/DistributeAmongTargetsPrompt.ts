@@ -43,14 +43,14 @@ export class DistributeAmongTargetsPrompt extends UiPrompt {
                 this.distributeType = 'damage';
                 actionText = 'Move';
                 unitSingular = 'damage';
-                unitPlural = 'damages';
+                unitPlural = 'damage';
                 prepositionText = 'to';
                 break;
             case StatefulPromptType.DistributeHealing:
                 this.distributeType = 'healing';
                 actionText = 'Remove';
                 unitSingular = 'damage';
-                unitPlural = 'damages';
+                unitPlural = 'damage';
                 prepositionText = 'from';
                 break;
             case StatefulPromptType.DistributeInk:

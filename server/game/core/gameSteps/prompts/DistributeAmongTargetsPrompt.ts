@@ -70,7 +70,7 @@ export class DistributeAmongTargetsPrompt extends UiPrompt {
         const targetRangeText = this.properties.maxTargets
             ? (this.properties.maxTargets > 1 ? `up to ${this.properties.maxTargets}` : '1')
             : 'any number of';
-        const targetText = this.properties.maxTargets && this.properties.maxTargets > 1 ? 'targets' : 'target';
+        const targetText = !this.properties.maxTargets || this.properties.maxTargets > 1 ? 'targets' : 'target';
 
         let menuTitle = null;
 

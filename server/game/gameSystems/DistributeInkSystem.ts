@@ -1,10 +1,12 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import type { Card } from '../core/card/Card';
-import type { FormatMessage } from '../core/chat/GameChat';
-import { MetaEventName, CardType } from '../core/Constants';
+
+import { MetaEventName, CardType, RelativePlayer } from '../core/Constants';
 import { GameSystem, type IGameSystemProperties } from '../core/gameSystem/GameSystem';
 import type { GameEvent } from '../core/event/GameEvent';
 import { StatefulPromptType, type DistributePromptType } from '../core/gameSteps/PromptInterfaces';
+import { BaseCardSelector } from '../core/cardSelector/BaseCardSelector';
+import * as Helpers from '../core/utils/Helpers';
 import { DistributeAmongTargetsSystem, type IDistributeAmongTargetsSystemProperties } from './DistributeAmongTargetsSystem';
 import { InkCardSystem } from './InkCardSystem';
 import type { ICardWithUnderZoneProperty } from '../core/card/propertyMixins/UnderZone';
@@ -107,8 +109,38 @@ export class DistributeInkSystem<TContext extends AbilityContext = AbilityContex
         return cardsInked ?? 0;
     }
 
-    protected override getDistributionType(amount: number): string | FormatMessage {
-        const plural = amount === 1 ? 'card' : 'cards';
-        return `${plural} to inkwell`;
+    protected override getDistributionType(amount: number): string {
+        return amount === 1 ? 'card' : 'cards';
+    }
+
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    protected override getChatMessage(totalDistributed: number, _isRemoving: boolean): string {
+        if (totalDistributed === 0) {
+            return '{0} doesn\'t move any cards into the inkwell from {1}';
+        }
+        return '{0} uses {1} to move {2} into the inkwell';
+    }
+
+    public override getEffectMessage(context: TContext, additionalProperties?: Partial<IDistributeAmongTargetsSystemProperties<TContext>>): [string, any[]] {
+        const properties = this.generatePropertiesFromContext(context, additionalProperties);
+        const amountToDistribute = Helpers.derive(properties.amountToDistribute, context);
+        const amountDescription = properties.canDistributeLess ? `up to ${amountToDistribute}` : `${amountToDistribute}`;
+        const unit = this.getDistributionType(amountToDistribute);
+
+        if (properties.maxTargets && properties.maxTargets === 1) {
+            const filterDescription = BaseCardSelector.cardTypeFilterDescription(properties.cardTypeFilter || [], false);
+            const controllerDescriptor = properties.controller === RelativePlayer.Self ? 'a friendly' : properties.controller === RelativePlayer.Opponent ? 'an enemy' : filterDescription.article;
+            return [
+                'move {0} {1} from {2} {3} into the inkwell',
+                [amountDescription, unit, controllerDescriptor, filterDescription.description],
+            ];
+        }
+
+        const filterDescription = BaseCardSelector.cardTypeFilterDescription(properties.cardTypeFilter || [], true);
+        const controllerDescriptor = properties.controller === RelativePlayer.Self ? 'friendly ' : properties.controller === RelativePlayer.Opponent ? 'enemy ' : '';
+        return [
+            'move {0} {1} from {2}{3} into the inkwell',
+            [amountDescription, unit, controllerDescriptor, filterDescription.description],
+        ];
     }
 }

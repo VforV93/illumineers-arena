@@ -40,22 +40,28 @@ describe('Kronk - Laid Back', function() {
                     phase: 'action',
                     player1: {
                         character: ['kronk_laid back'],
-                        hand: ['elsa_snow queen', 'ariel_adventurous collector'],
+                        // Same draw-then-discard setup as MagicaDeSpellCruelSorceress "own turn" test;
+                        // Kronk blocks the discard here, Magica does not.
+                        hand: ['mulan_disguised soldier', 'elsa_snow queen', 'ariel_adventurous collector'],
                         deck: ['doc_bold knight', 'basil_practiced detective']
                     },
-                    player2: {
-                        hand: ['timon_snowball swiper']
-                    }
+                    player2: {}
                 });
             });
 
             it('should prevent discarding during own turn (unlike Magica)', function () {
                 const { context } = contextRef;
 
-                // Kronk's ability has no turn restriction — it prevents ALL effect-based discards
-                // Verify Kronk is in play and the ability is active
-                expect(context.kronkLaidBack).toBeInZone('character');
-                expect(context.kronkLaidBack.hasSomeKeyword('ward')).toBe(true);
+                const player1HandBefore = context.player1.hand.length;
+
+                // Play Mulan on own turn — she draws a card, then an effect would discard;
+                // Kronk's replacement prevents the discard (no discard prompt, hand unchanged net).
+                context.player1.clickCard(context.mulanDisguisedSoldier);
+                context.player1.clickPrompt('Play Mulan');
+                context.player1.clickPrompt('Trigger');
+
+                expect(context.elsaSnowQueen).toBeInZone('hand');
+                expect(context.player1.hand.length).toBe(player1HandBefore);
             });
         });
     });

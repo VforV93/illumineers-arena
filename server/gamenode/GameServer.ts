@@ -742,6 +742,24 @@ export class GameServer {
             }
         });
 
+        app.put('/toggle-deck-favorite/:deckId', authMiddleware(), async (req, res, next) => {
+            try {
+                const user = req.user as User;
+                const { deckId } = req.params;
+                const { isFavorite } = req.body;
+
+                if (!deckId || isFavorite == null) {
+                    return res.status(400).json({ success: false, message: 'Missing deckId or isFavorite' });
+                }
+
+                await this.deckService.toggleDeckFavoriteAsync(user.getId(), deckId, isFavorite);
+                return res.status(200).json({ success: true, message: 'Deck favourite status updated' });
+            } catch (err) {
+                logger.error('GameServer (toggle-deck-favorite) Server error:', err);
+                next(err);
+            }
+        });
+
         app.get('/ongoing-games', (_, res, next) => {
             try {
                 const ongoingGames = this.getOngoingGamesData();

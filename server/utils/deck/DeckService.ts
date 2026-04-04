@@ -200,39 +200,36 @@ export class DeckService {
         return legalFormats;
     }
 
-    // /**
-    //  * Toggle the favorite status of a deck
-    //  * @param userId User ID
-    //  * @param deckId Deck ID
-    //  * @param isFavorite Whether the deck should be marked as favorite
-    //  * @returns Promise resolving to true if successful, false otherwise
-    //  */
-    // public async toggleDeckFavoriteAsync(userId: string, deckId: string, isFavorite: boolean): Promise<IDeckDataEntity> {
-    //     Contract.assertTrue(userId && deckId && isFavorite != null, `userId ${userId} or deckId ${deckId} or isFavorite ${isFavorite} doesn't exist`);
-    //     try {
-    //         const dbService = await this.dbServicePromise;
-    //         // Get the deck using our flexible lookup method
-    //         const deck = await this.getDeckByIdAsync(userId, deckId);
+    /**
+     * Toggle the favorite status of a deck
+     * @param userId User ID
+     * @param deckId Deck ID
+     * @param isFavorite Whether the deck should be marked as favorite
+     */
+    public async toggleDeckFavoriteAsync(userId: string, deckId: string, isFavorite: boolean): Promise<void> {
+        Contract.assertTrue(userId != null && deckId != null && isFavorite != null, `userId ${userId} or deckId ${deckId} or isFavorite ${isFavorite} doesn't exist`);
+        try {
+            const dbService = await this.dbServicePromise;
+            const deckEntity = await dbService.getDeckAsync(userId, deckId);
 
-    //         // If not found, return false
-    //         if (!deck) {
-    //             logger.error(`DeckService: Deck ${deckId} not found for user ${userId} when trying to toggle favorite`);
-    //             throw new Error(`DeckService: Deck ${deckId} not found for user ${userId} when trying to toggle favorite`);
-    //         }
+            if (!deckEntity) {
+                logger.error(`DeckService: Deck ${deckId} not found for user ${userId} when trying to toggle favourite`);
+                throw new Error(`Deck ${deckId} not found for user ${userId}`);
+            }
 
-    //         // Update the favorite status
-    //         deck.favourite = isFavorite;
+            if (deckEntity.deck.isBuiltInDeck) {
+                throw new Error('Cannot toggle favourite on built-in decks');
+            }
 
-    //         // Save the updated deck
-    //         await dbService.saveDeckAsync(deck);
+            deckEntity.deck.favourite = isFavorite;
+            await dbService.saveDeckAsync(deckEntity);
 
-    //         logger.info(`DeckService: Successfully ${isFavorite ? 'added' : 'removed'} deck ${deckId} as favorite for user ${userId}`);
-    //         return deck;
-    //     } catch (error) {
-    //         logger.error(`DeckService: Error toggling favorite for deck ${deckId}, user ${userId}:`, { error: { message: error.message, stack: error.stack } });
-    //         throw error;
-    //     }
-    // }
+            logger.info(`DeckService: Successfully ${isFavorite ? 'added' : 'removed'} deck ${deckId} as favourite for user ${userId}`);
+        } catch (error) {
+            logger.error(`DeckService: Error toggling favourite for deck ${deckId}, user ${userId}:`, { error: { message: error.message, stack: error.stack } });
+            throw error;
+        }
+    }
 
     /**
      * Delete multiple decks for a user

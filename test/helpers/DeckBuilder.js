@@ -5,7 +5,7 @@ const { setCodeToString } = require(path.join(buildServerRoot, 'Util.js'));
 const Contract = require(path.join(buildServerRoot, 'game/core/utils/Contract.js'));
 const { Deck } = require(path.join(buildServerRoot, 'utils/deck/Deck.js'));
 
-const playerCardProperties = ['hand', 'inkwell', 'character', 'location', 'item', 'shift', 'discard', 'deck'];
+const playerCardProperties = ['hand', 'inkwell', 'character', 'location', 'item', 'shift', 'discard', 'deck', 'cardsUnder'];
 const deckFillerCard = 'mickey mouse_brave little tailor';
 const defaultInkwellCount = 20;
 const defaultDeckSize = 8;
@@ -105,6 +105,9 @@ class DeckBuilder {
             if (playerEntry.hasOwnProperty('characterIn')) {
                 namedCards = namedCards.concat(this.getCharacterInFromCard(playerEntry));
             }
+            if (playerEntry.hasOwnProperty('cardsUnder')) {
+                namedCards = namedCards.concat(this.getNamedCardsInPlayerEntry(playerEntry.cardsUnder));
+            }
         } else {
             throw new TestSetupError(`Unknown test card specifier format: '${playerEntry}'`);
         }
@@ -189,6 +192,11 @@ class DeckBuilder {
                 }
                 if (card.characterIn) {
                     inPlayCards.push(...this.getInPlayCardsForPlayZone(card.characterIn));
+                }
+                if (card.cardsUnder) {
+                    for (const underCard of card.cardsUnder) {
+                        inPlayCards.push(typeof underCard === 'string' ? underCard : underCard.card);
+                    }
                 }
             }
         }

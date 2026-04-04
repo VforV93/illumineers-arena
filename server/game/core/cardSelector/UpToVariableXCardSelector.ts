@@ -26,6 +26,10 @@ export class UpToVariableXCardSelector<TContext extends AbilityContext = Ability
         return `${verb} ${numCards === 1 ? article : `up to ${numCards}`} ${description}`;
     }
 
+    public override getMaxSelectableCards(context: TContext): number {
+        return this.numCardsFunc(context);
+    }
+
     public override hasReachedLimit(selectedCards: Card[], context: TContext) {
         return selectedCards.length >= this.numCardsFunc(context);
     }

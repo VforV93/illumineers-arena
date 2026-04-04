@@ -1,11 +1,11 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import type { Card } from '../core/card/Card';
 import type { ICost, ICostResult } from '../core/cost/ICost';
-import { GameEvent } from '../core/event/GameEvent';
+import type { GameEvent } from '../core/event/GameEvent';
 import { DiscardCardsFromHandSystem, type IDiscardCardsFromHandProperties } from '../gameSystems/DiscardCardsFromHandSystem';
 import type { InkCost } from './InkCost';
 import * as Contract from '../core/utils/Contract.js';
-import { EventName, WildcardCardType } from '../core/Constants';
+import { WildcardCardType } from '../core/Constants';
 
 
 export class DiscardCardCost<TCard extends Card = Card> implements ICost<AbilityContext<TCard>> {
@@ -39,16 +39,9 @@ export class DiscardCardCost<TCard extends Card = Card> implements ICost<Ability
 
         context.game.queueSimpleStep(() => {
             if (!result.cancelled) {
-                events.push(this.getDiscardCardEvent(context));
+                this.discardCardsFromHands.queueGenerateEventGameSteps(events, context, this.discardCardProperties);
             }
         }, `generate discard action event for ${context.source.internalName}`);
-    }
-
-    protected getDiscardCardEvent(context: AbilityContext<TCard>): GameEvent {
-        return new GameEvent(EventName.OnCardsDiscardedFromHand, context, {}, (event) => {
-            const discardCardsFromHands = new DiscardCardsFromHandSystem(this.discardCardProperties);
-            discardCardsFromHands.queueGenerateEventGameSteps([event], context, this.discardCardProperties);
-        });
     }
 
     public isInkCost(): this is InkCost {

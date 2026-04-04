@@ -1,5 +1,6 @@
 import type { Subtype } from '../core/Constants';
 import { EffectName, type SubtypeFilter } from '../core/Constants';
+import type { Card } from '../core/card/Card';
 import type { IIncreaseOrDecreaseCostAdjusterProperties } from '../core/cost/CostAdjuster';
 import { CostAdjustType } from '../core/cost/CostAdjuster';
 import type { CalculateOngoingEffect } from '../core/ongoingEffect/effectImpl/DynamicOngoingEffectImpl';
@@ -25,9 +26,9 @@ export = {
     gainAbility: (properties: IAbilityPropsWithType) => OngoingEffectBuilder.card.static(EffectName.GainAbility, new GainAbility(properties)),
     gainDamageModificationAbility: (properties: IDamageModificationEffectAbilityPropsWithType) =>
         OngoingEffectBuilder.card.static(EffectName.GainAbility, new GainAbility(properties)),
-    canAttackReadyCharacters: (subtypeFilter?: SubtypeFilter) => {
-        if (subtypeFilter !== undefined) {
-            return OngoingEffectBuilder.card.static(EffectName.CanAttackReadyCharacters, subtypeFilter);
+    canAttackReadyCharacters: (filter?: SubtypeFilter | ((card: Card) => boolean)) => {
+        if (filter !== undefined) {
+            return OngoingEffectBuilder.card.static(EffectName.CanAttackReadyCharacters, filter);
         }
         return OngoingEffectBuilder.card.static(EffectName.CanAttackReadyCharacters);
     },
@@ -53,6 +54,7 @@ export = {
         }
     },
 
+    strengthFloorAtPrinted: () => OngoingEffectBuilder.card.static(EffectName.StrengthFloor, {}),
     canPlayFromDiscard: (properties: PlayFromDiscardProperties = {}) => OngoingEffectBuilder.card.static(EffectName.CanPlayFromDiscard, properties),
     canPlayCharactersFromUnder: () => OngoingEffectBuilder.card.static(EffectName.CanPlayCharactersFromUnder, {}),
     mustQuest: () => OngoingEffectBuilder.card.static(EffectName.MustQuest, {}),

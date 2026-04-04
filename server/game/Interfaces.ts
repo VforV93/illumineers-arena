@@ -308,6 +308,7 @@ export interface ISerializedCardState {
     parentLocation?: ISafeSerializedType<string>;
     shiftedCharacters?: ISafeSerializedArrayType<string>;
     charactersIn?: ISafeSerializedArrayType<string>;
+    cardsUnder?: string[];
     exerted?: ISafeSerializedType<boolean>;
     owner?: ISafeSerializedType<string>;
 }

@@ -5,6 +5,7 @@ import { ICardWithDamageProperty } from '../../server/game/core/card/propertyMix
 import { ICardWithFreshInkProperty } from '../../server/game/core/card/propertyMixins/FreshInk';
 import { IItemCard } from '../../server/game/core/card/propertyMixins/ItemProperties';
 import { ILocationCard } from '../../server/game/core/card/propertyMixins/LocationProperties';
+import { ICardWithUnderZoneProperty } from '../../server/game/core/card/propertyMixins/UnderZone';
 import { DeckZoneDestination, KeywordName, WildcardZoneName, ZoneFilter, ZoneName } from '../../server/game/core/Constants';
 import Game from '../../server/game/core/Game';
 import { Player } from '../../server/game/core/Player';
@@ -84,6 +85,20 @@ export class PlayerInteractionWrapper {
         this.game.continue();
     }
 
+    public chooseListOption(text: any) {
+        const currentPrompt = this.player.currentPrompt();
+        if (!currentPrompt.dropdownListOptions.includes(text)) {
+            throw new TestSetupError(
+                `Couldn't choose list option '${text}' for ${this.player.name}. Current prompt is:\n${Util.formatBothPlayerPrompts(this.testContext)}`
+            );
+        }
+
+        // @ts-ignore
+        this.game.menuButton(this.player.id, text, currentPrompt.promptUuid);
+        this.game.continue();
+        // this.checkUnserializableGameState();
+    }
+
     /**
      * Clicks a per-card button in a DisplayCardsWithButtons prompt.
      * Used for prompts like lookAtAndChooseOption where each displayed card has action buttons.
@@ -124,6 +139,10 @@ export class PlayerInteractionWrapper {
 
     public setDistributeHealingPromptState(cardDistributionMap: Map<Card, number>) {
         this.setDistributeAmongTargetsPromptState(cardDistributionMap, 'distributeHealing');
+    }
+
+    public setDistributeInkPromptState(cardDistributionMap: Map<Card, number>) {
+        this.setDistributeAmongTargetsPromptState(cardDistributionMap, 'distributeInk');
     }
 
     private setDistributeAmongTargetsPromptState(cardDistributionMap, type) {
@@ -505,6 +524,20 @@ export class PlayerInteractionWrapper {
                     (card as ICharacterCard).shiftTo(shiftCardObject as ICharacterCard);
                 }
             }
+
+            if (options.cardsUnder) {
+                for (const underCardName of options.cardsUnder) {
+                    const underCard = this.findCardByName(
+                        typeof underCardName === 'string' ? underCardName : underCardName.card,
+                        [ZoneName.OutsideTheGame, ZoneName.Deck]
+                    );
+                    // Move to deck first if needed — addCardUnder requires card to be in Deck or Discard
+                    if (underCard.zoneName !== ZoneName.Deck && underCard.zoneName !== ZoneName.Discard) {
+                        this.moveCard(underCard, ZoneName.Deck);
+                    }
+                    underCard.addCardUnder(card as unknown as ICardWithUnderZoneProperty);
+                }
+            }
         });
 
         Util.refreshGameState(this.game);
@@ -564,6 +597,19 @@ export class PlayerInteractionWrapper {
                 for (const CharacterCard of options.charactersIn) {
                     const CharacterCardObject = this.findCardByName(CharacterCard, [ZoneName.Character]);
                     (CharacterCardObject as ICharacterCard).moveToLocation((card as ILocationCard));
+                }
+            }
+
+            if (options.cardsUnder) {
+                for (const underCardName of options.cardsUnder) {
+                    const underCard = this.findCardByName(
+                        typeof underCardName === 'string' ? underCardName : underCardName.card,
+                        [ZoneName.OutsideTheGame, ZoneName.Deck]
+                    );
+                    if (underCard.zoneName !== ZoneName.Deck && underCard.zoneName !== ZoneName.Discard) {
+                        this.moveCard(underCard, ZoneName.Deck);
+                    }
+                    underCard.addCardUnder(card as unknown as ICardWithUnderZoneProperty);
                 }
             }
         });

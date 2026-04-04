@@ -155,8 +155,13 @@ export enum EffectName {
     CannotSing = 'cannotSing',
     AdditionalQuestCost = 'additionalQuestCost',
 
+    StrengthFloor = 'strengthFloor',
+
     /** Maximum number of characters this player can ready during the Regroup phase. The player chooses which characters ready. */
     MaxCharactersToReadyDuringRegroup = 'maxCharactersToReadyDuringRegroup',
+
+    /** Overrides the amount of lore a player needs to win the game (default 20). */
+    LoreToWin = 'loreToWin',
 }
 
 export enum Duration {
@@ -455,6 +460,7 @@ export enum MetaEventName {
     ChooseModalEffects = 'ChooseModalEffects',
     MoveDamage = 'moveDamage',
     DistributeHealing = 'distributeHealing',
+    DistributeInk = 'distributeInk',
     ExecuteHandler = 'executeHandler',
     InitiateAttack = 'initiateAttack',
     GameLost = 'gameLost',
@@ -525,10 +531,22 @@ export enum AbilityRestriction {
     BeBanished = 'beBanished',
     ReturnToHand = 'returnToHand',
     MoveToLocation = 'MoveToLocation',
+
+    /** Restricts a player's inked cards from being readied when entering the inkwell (they enter exerted instead). */
+    InkEntersExerted = 'inkEntersExerted',
+
+    /** Restricts a player from drawing during their Draw step. */
+    SkipDrawStep = 'skipDrawStep',
+
+    /** Restricts a player from losing lore. */
+    LoseLore = 'loseLore',
 }
 
 export enum AbilityPermission {
     CanInkFromDiscard = 'canInkFromDiscard',
+
+    /** Suppresses the "Stone by Day" constant ability on Gargoyle characters (granted by Angela - Night Warrior). */
+    IgnoreStoneByDay = 'ignoreStoneByDay',
 }
 
 export enum DamageModificationType {

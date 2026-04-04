@@ -399,6 +399,14 @@ export class AbilityResolver extends BaseStepWithPipeline {
         }
 
         this.context.ability.displayMessage(this.context);
+
+        // Flush messages deferred during target resolution (e.g., "names X using Y" from DropdownListTargetResolver).
+        // Deferring ensures they appear after the primary ability message ("plays X").
+        for (const msg of this.context.deferredMessages) {
+            this.game.addMessage(msg.format, ...msg.args);
+        }
+        this.context.deferredMessages = [];
+
         this.context.stage = Stage.Effect;
 
         // Clear last-played-action-card when the player performs any move (quest, challenge, ink, etc.);

@@ -1,5 +1,5 @@
 import { DrawSystem } from '../../../gameSystems/DrawSystem';
-import { GameEndReason, PhaseName } from '../../Constants';
+import { AbilityRestriction, GameEndReason, PhaseName } from '../../Constants';
 import { TriggerHandlingMode } from '../../event/EventWindow';
 import type Game from '../../Game';
 import { SimpleStep } from '../SimpleStep';
@@ -16,6 +16,11 @@ export class DrawPhase extends Phase {
 
     private drawOne() {
         const player = this.game.actionPhaseActivePlayer;
+
+        if (player.hasRestriction(AbilityRestriction.SkipDrawStep)) {
+            this.game.addMessage('{0} skips their draw step', player);
+            return;
+        }
 
         if (player.drawDeck.length === 0) {
             this.game.addMessage('{0} cannot draw a card and loses the game', player);

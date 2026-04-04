@@ -52,6 +52,7 @@ export interface IDisplayCard {
 export enum StatefulPromptType {
     MoveDamage = 'moveDamage',
     DistributeHealing = 'distributeHealing',  // Change this to remove Damage?
+    DistributeInk = 'distributeInk',
 }
 
 export enum SelectCardMode {
@@ -59,7 +60,7 @@ export enum SelectCardMode {
     Multiple = 'multiple',
 }
 
-export type DistributePromptType = StatefulPromptType.MoveDamage | StatefulPromptType.DistributeHealing;
+export type DistributePromptType = StatefulPromptType.MoveDamage | StatefulPromptType.DistributeHealing | StatefulPromptType.DistributeInk;
 
 export type IStatefulPromptResults = IDistributeAmongTargetsPromptResults;
 

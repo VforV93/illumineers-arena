@@ -55,6 +55,7 @@ export class AbilityContext<TSource extends Card = Card> {
     public playType?: PlayType;
     public cardStateWhenInitiated: any = null;
     public selectedPromptCards: Card[] = [];
+    public deferredMessages: { format: string; args: any[] }[] = [];
 
     public constructor(properties: IAbilityContextProperties) {
         this.game = properties.game;

@@ -1063,7 +1063,13 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
         private getAdditionalStatValue(statType: StatType, floor = true, excludeModifiers: string[] = []) {
             const wrappedModifiers = this.getStatModifiers(excludeModifiers);
-            return wrappedModifiers.reduce((total, wrappedModifier) => total + wrappedModifier.modifier[statType], 0);
+            const additional = wrappedModifiers.reduce((total, wrappedModifier) => total + wrappedModifier.modifier[statType], 0);
+
+            if (statType === StatType.Strength && this.hasOngoingEffect(EffectName.StrengthFloor)) {
+                return Math.max(additional, 0);
+            }
+
+            return additional;
         }
 
         private getOriginalStatValue(statType: StatType, excludeModifiers: string[] = []) {
@@ -1344,13 +1350,13 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             return attackLimit;
         }
 
-        public override getSummary(activePlayer: Player) {
+        public override getSummary(activePlayer: Player, overrideHidden: boolean = false) {
             if (this.isInPlay()) {
                 // const hasSentinel = this.hasSomeKeyword(KeywordName.Sentinel);
                 // const isHidden = !hasSentinel && this.hasSomeKeyword(KeywordName.Hidden) && this.wasPlayedThisPhase();
 
                 return {
-                    ...super.getSummary(activePlayer),
+                    ...super.getSummary(activePlayer, overrideHidden),
                     strength: this.getOriginalStatValue(StatType.Strength),  // this.getStrength(),
                     willpower: this.getOriginalStatValue(StatType.Willpower),  // this.getWillpower(),
                     additionalStrength: this.getAdditionalStatValue(StatType.Strength, true, ['challenger']),
@@ -1373,7 +1379,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             }
 
             return {
-                ...super.getSummary(activePlayer),
+                ...super.getSummary(activePlayer, overrideHidden),
                 freshInk: this.state.freshInk,
             };
         }

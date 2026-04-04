@@ -154,18 +154,19 @@ export class AttackStepsSystem<TContext extends AbilityContext = AbilityContext>
         const targetEvasive = targetCard.hasSomeKeyword(KeywordName.Evasive);
         const targetIsCharacter = targetCard.isCharacter();
         const hasCanAttackReadyCharactersEffect = properties.attacker.hasOngoingEffect(EffectName.CanAttackReadyCharacters) || (targetCard.isCharacter() && this.attackerGainsEffect(targetCard, context, EffectName.CanAttackReadyCharacters, additionalProperties));
-        const canAttackReadyCharactersSubtypeFilterValues = hasCanAttackReadyCharactersEffect ? properties.attacker.getOngoingEffectValues<SubtypeFilter | boolean>(EffectName.CanAttackReadyCharacters) : [];
+        const canAttackReadyCharactersFilterValues = hasCanAttackReadyCharactersEffect ? properties.attacker.getOngoingEffectValues<SubtypeFilter | ((card: Card) => boolean) | boolean>(EffectName.CanAttackReadyCharacters) : [];
 
-        // Filter out 'true' values (which represent "no filter" - undefined gets converted to true in OngoingEffectValueWrapper) and only keep actual SubtypeFilter values
-        const validSubtypeFilters = canAttackReadyCharactersSubtypeFilterValues.filter((value): value is SubtypeFilter => value !== undefined && value !== null && value !== true && typeof value === 'string');
-        const canAttackReadyCharactersSubtypeFilter = validSubtypeFilters.length > 0 ? validSubtypeFilters[0] : undefined;
+        // Filter out 'true' values (which represent "no filter" — undefined coerces to true in OngoingEffectValueWrapper)
+        const validFilters = canAttackReadyCharactersFilterValues.filter(
+            (value): value is SubtypeFilter | ((card: Card) => boolean) => value !== true
+        );
 
-        const canAttackReadyCharacters = hasCanAttackReadyCharactersEffect && (!canAttackReadyCharactersSubtypeFilter || (targetIsCharacter && EnumHelpers.subtypeMatches(targetCard.subtypes, canAttackReadyCharactersSubtypeFilter)));
+        const canAttackReadyCharacters = hasCanAttackReadyCharactersEffect && this.passesCanAttackReadyFilter(targetCard, validFilters);
         const targetExertedCharacter = targetIsCharacter && targetCard.exerted;
         const targetControllerHasBodyguard = targetCard.controller.hasSomePlayCharacter({
             keyword: KeywordName.Bodyguard,
             condition: (card) => card.isCharacter() && !card.hasRestriction(AbilityRestriction.BeAttacked, context) && card.hasSomeKeyword(KeywordName.Bodyguard) &&
-              (attackerEvasiveOrAlert || attackerEvasiveOrAlert === card.hasSomeKeyword(KeywordName.Evasive)) && (card.exerted || (canAttackReadyCharacters && (!canAttackReadyCharactersSubtypeFilter || EnumHelpers.subtypeMatches(card.subtypes, canAttackReadyCharactersSubtypeFilter))))
+              (attackerEvasiveOrAlert || attackerEvasiveOrAlert === card.hasSomeKeyword(KeywordName.Evasive)) && (card.exerted || (hasCanAttackReadyCharactersEffect && this.passesCanAttackReadyFilter(card, validFilters)))
         });
         const targetBodyguard = targetCard.hasSomeKeyword(KeywordName.Bodyguard);
 
@@ -347,6 +348,24 @@ export class AttackStepsSystem<TContext extends AbilityContext = AbilityContext>
     //         return keyword === KeywordName.Saboteur;
     //     });
     // }
+
+    private passesCanAttackReadyFilter(
+        card: Card,
+        validFilters: (SubtypeFilter | ((card: Card) => boolean))[]
+    ): boolean {
+        if (!card.isCharacter()) {
+            return false;
+        }
+        if (validFilters.length === 0) {
+            return true; // no filter → matches all characters
+        }
+        return validFilters.some((filter) => {
+            if (typeof filter === 'function') {
+                return filter(card);
+            }
+            return EnumHelpers.subtypeMatches(card.subtypes, filter);
+        });
+    }
 
     private attackerGainsEffect(attackTarget: IAttackableCard, context: TContext, effect: EffectName, additionalProperties?: Partial<IAttackProperties<TContext>>) {
         return this.attackerGains(attackTarget, context, additionalProperties, (e) => e.impl.type === effect);

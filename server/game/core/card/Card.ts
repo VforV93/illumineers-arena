@@ -1081,13 +1081,13 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     /*
     * This is the infomation for each card that is sent to the client.
     */
-    public getSummary(activePlayer: Player): any {
+    public getSummary(activePlayer: Player, overrideHidden: boolean = false): any {
         const isActivePlayer = activePlayer === this.controller;
         const selectionState = activePlayer.getCardSelectionState(this);
         const isInkedThisTurnVisible = this.isInkwell() && !!this.inkedThisTurnVisible;
 
-        // If it is not the active player and in opposing hand or deck - return facedown card
-        if (!isInkedThisTurnVisible && (this.zone.hiddenForPlayers === WildcardRelativePlayer.Any || (!isActivePlayer && this.zone.hiddenForPlayers === RelativePlayer.Opponent))) {
+        // If it is not the active player, not overrideHidden, and in opposing hand or deck - return facedown card
+        if (!overrideHidden && !isInkedThisTurnVisible && (this.zone.hiddenForPlayers === WildcardRelativePlayer.Any || (!isActivePlayer && this.zone.hiddenForPlayers === RelativePlayer.Opponent))) {
             const state = {
                 controllerId: this.controller.id,
                 ownerId: this.owner.id,

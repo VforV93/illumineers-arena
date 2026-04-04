@@ -822,7 +822,7 @@ export class Player extends GameObject<IPlayerState> {
             canUndo: this.game.gameObjectManager.canUndo(this),
             isActivePlayer,
             clock: undefined,
-            ...(this.actionTimer ? this.actionTimer.timeRemaining ? { timeRemaining: this.actionTimer.timeRemaining } : { timeRemaining: 0 } : {}),
+            ...(!(this.actionTimer instanceof NoopActionTimer) ? { timeRemaining: this.actionTimer.timeRemaining ?? 0 } : {}),
             timeRemainingStatus: this.actionTimer.timeRemainingStatus,
             numCardsInDeck: this.drawDeck?.length ?? 0,
             lore: this.lore,

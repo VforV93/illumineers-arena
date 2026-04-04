@@ -207,14 +207,19 @@ export class DeckService {
      * @param isFavorite Whether the deck should be marked as favorite
      */
     public async toggleDeckFavoriteAsync(userId: string, deckId: string, isFavorite: boolean): Promise<void> {
-        Contract.assertTrue(userId != null && deckId != null && isFavorite != null, `userId ${userId} or deckId ${deckId} or isFavorite ${isFavorite} doesn't exist`);
         try {
+            Contract.assertTrue(userId != null && deckId != null && isFavorite != null, `userId ${userId} or deckId ${deckId} or isFavorite ${isFavorite} doesn't exist`);
             const dbService = await this.dbServicePromise;
             const deckEntity = await dbService.getDeckAsync(userId, deckId);
 
             if (!deckEntity) {
                 logger.error(`DeckService: Deck ${deckId} not found for user ${userId} when trying to toggle favourite`);
                 throw new Error(`Deck ${deckId} not found for user ${userId}`);
+            }
+
+            if (deckEntity.isDeleted) {
+                logger.error(`DeckService: Deck ${deckId} is already deleted for user ${userId}`);
+                throw new Error(`Deck ${deckId} is already deleted for user ${userId}`);
             }
 
             if (deckEntity.deck.isBuiltInDeck) {

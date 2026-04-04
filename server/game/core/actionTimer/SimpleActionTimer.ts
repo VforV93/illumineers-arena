@@ -24,6 +24,7 @@ export class SimpleActionTimer {
     protected endTime: Date | null = null;
     protected pauseTime: Date | null = null;
     protected _timeRemainingStatus: PlayerTimeRemainingStatus = PlayerTimeRemainingStatus.NoAlert;
+    protected _timedOut = false;
     protected onSpecificTimeHandlers: ISpecificTimeHandler[] = [];
     protected timerOverrideValueSeconds: number | null = null;
 
@@ -77,7 +78,7 @@ export class SimpleActionTimer {
         Contract.assertTrue(overrideTimeLimitSeconds == null || overrideTimeLimitSeconds > 0, `Received invalid time limit, must be null or greater than 0: ${overrideTimeLimitSeconds}`);
 
         this.timerOverrideValueSeconds = overrideTimeLimitSeconds;
-        this._timeRemainingStatus = PlayerTimeRemainingStatus.NoAlert;
+        this._timedOut = false;
 
         this.stop();
         this.initializeTimersForTimeRemaining(this.getTimeLimitMs());
@@ -93,7 +94,10 @@ export class SimpleActionTimer {
             clearTimeout(timer);
         }
 
-        this._timeRemainingStatus = PlayerTimeRemainingStatus.NoAlert;
+        if (!this._timedOut) {
+            this._timeRemainingStatus = PlayerTimeRemainingStatus.NoAlert;
+        }
+        this._timedOut = false;
 
         this.timers = [];
         this.endTime = null;
@@ -171,19 +175,23 @@ export class SimpleActionTimer {
         this.endTime = new Date(Date.now() + timeRemainingMs);
         this.pauseTime = null;
 
-        const safeCallHandler = (handler: IActionTimerHandler) => {
+        const safeCallHandler = (handler: IActionTimerHandler, isTimeoutHandler: boolean) => {
             if (!this.shouldFireHandler()) {
                 this.stop();
                 return;
             }
 
+            if (isTimeoutHandler) {
+                this._timedOut = true;
+            }
             handler((newStatus: PlayerTimeRemainingStatus) => this._timeRemainingStatus = newStatus);
         };
 
         for (const handler of this.onSpecificTimeHandlers) {
             if (timeRemainingMs >= handler.fireOnRemainingTimeMs) {
+                const isTimeoutHandler = handler.fireOnRemainingTimeMs === 0;
                 const timer = this.buildSafeTimeout(
-                    () => safeCallHandler(handler.handler),
+                    () => safeCallHandler(handler.handler, isTimeoutHandler),
                     Math.max(0, timeRemainingMs - handler.fireOnRemainingTimeMs)
                 );
 

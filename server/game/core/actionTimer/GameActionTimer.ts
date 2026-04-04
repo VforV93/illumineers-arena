@@ -48,7 +48,7 @@ export class GameActionTimer extends SimpleActionTimer implements IActionTimer {
         }
 
         this.timerOverrideValueSeconds = overrideTimeLimitSeconds;
-        this._timeRemainingStatus = PlayerTimeRemainingStatus.NoAlert;
+        this._timedOut = false;
 
         this.stop();
         this.initializeTimersForTimeRemaining(this.getTimeLimitMs());
@@ -145,7 +145,10 @@ export class GameActionTimer extends SimpleActionTimer implements IActionTimer {
             clearTimeout(timer);
         }
 
-        this._timeRemainingStatus = PlayerTimeRemainingStatus.NoAlert;
+        if (!this._timedOut) {
+            this._timeRemainingStatus = PlayerTimeRemainingStatus.NoAlert;
+        }
+        this._timedOut = false;
 
         this.timers = [];
         this.endTime = null;

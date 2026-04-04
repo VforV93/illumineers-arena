@@ -213,12 +213,10 @@ export class DeckService {
             const deckEntity = await dbService.getDeckAsync(userId, deckId);
 
             if (!deckEntity) {
-                logger.error(`DeckService: Deck ${deckId} not found for user ${userId} when trying to toggle favourite`);
                 throw new Error(`Deck ${deckId} not found for user ${userId}`);
             }
 
             if (deckEntity.isDeleted) {
-                logger.error(`DeckService: Deck ${deckId} is already deleted for user ${userId}`);
                 throw new Error(`Deck ${deckId} is already deleted for user ${userId}`);
             }
 

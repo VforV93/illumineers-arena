@@ -34,9 +34,10 @@ export default class OneLastHope extends SongCard {
                             const target = context.target;
                             return !!(target?.isCharacter?.() && target.hasSomeSubtype(Subtype.Hero));
                         },
-                        onTrue: AbilityHelper.immediateEffects.forThisTurnCardEffect({
+                        onTrue: AbilityHelper.immediateEffects.forThisTurnCardEffect((context) => ({
+                            target: context.target,
                             effect: AbilityHelper.ongoingEffects.canAttackReadyCharacters(),
-                        }),
+                        })),
                         onFalse: AbilityHelper.immediateEffects.noAction(),
                     })),
                 ]),

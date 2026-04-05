@@ -16,7 +16,6 @@ export default class MamaOdieVoiceOfWisdom extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenQuestTriggeredAbility({
             title: '[LISTEN TO YOUR MAMA NOW] Whenever this character quests, you may move up to 2 damage counters from chosen character to chosen opposing character.',
-            optional: true,
             immediateEffect: AbilityHelper.immediateEffects.conditional({
                 condition: (context) => {
                     const targetResolver = new CardTargetResolver('damageTarget', {

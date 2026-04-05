@@ -36,7 +36,7 @@ export default class MamaOdieVoiceOfWisdom extends CharacterCard {
             }),
             ifYouDo: (ifYouDoContext) => ({
                 title: 'Move the damage counters to chosen opposing character.',
-                thenCondition: () => (ifYouDoContext.events[0]?.totalDistributed ?? 0) > 0,
+                ifYouDoCondition: () => (ifYouDoContext.events[0]?.totalDistributed ?? 0) > 0,
                 targetResolver: {
                     cardTypeFilter: CardType.Character,
                     controller: RelativePlayer.Opponent,

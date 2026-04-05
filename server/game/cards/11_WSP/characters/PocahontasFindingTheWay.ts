@@ -14,7 +14,7 @@ export default class PocahontasFindingTheWay extends CharacterCard {
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
-            title: '[DISCOVERY AWAITS] When you play this character, chosen character gets +1 <STRENGTH> this turn.',
+            title: '[DISCOVERY AWAITS] When you play this character, chosen character gets +1 <LORE> this turn.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,

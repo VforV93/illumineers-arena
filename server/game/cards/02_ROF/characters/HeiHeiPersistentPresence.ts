@@ -17,7 +17,7 @@ export default class HeiHeiPersistentPresence extends CharacterCard {
             title: '[HE\'S BACK!] When this character is banished in a challenge, return this card to your hand.',
             when: {
                 onCardBanished: (event, context) =>
-                    event.isDefeatedByAttacker && event.card === context.source && event.defeatSource?.type === DefeatSourceType.Attack
+                    event.card === context.source && event.defeatSource?.type === DefeatSourceType.Attack
             },
             immediateEffect: AbilityHelper.immediateEffects.returnToHand()
         });

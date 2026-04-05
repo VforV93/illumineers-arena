@@ -18,7 +18,7 @@ export default class GaleWindSpirit extends CharacterCard {
         registrar.addTriggeredAbility({
             title: '[RECURRING GUST] When this character is banished in a challenge, return this card to your hand.',
             when: {
-                onCardBanished: (event, context) => event.card === context.source && event.isDefeatedByAttacker && event.defeatSource?.type === DefeatSourceType.Attack
+                onCardBanished: (event, context) => event.card === context.source && event.defeatSource?.type === DefeatSourceType.Attack
             },
             immediateEffect: AbilityHelper.immediateEffects.returnToHand(),
         });

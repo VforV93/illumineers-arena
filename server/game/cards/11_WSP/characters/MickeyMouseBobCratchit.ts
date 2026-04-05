@@ -1,6 +1,7 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, EventName, RelativePlayer, WildcardZoneName } from '../../../core/Constants';
+import { DefeatSourceType } from '../../../IDamageOrDefeatSource';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
@@ -22,7 +23,8 @@ export default class MickeyMouseBobCratchit extends CharacterCard {
             title: '[A GIVING HEART] When this character is banished in a challenge, you may put all cards that were under him under another chosen character or location of yours.',
             when: {
                 [EventName.OnCardBanished]: (event, context) =>
-                    event.isDefeatedByAttacker && event.card === context.source
+                    event.card === context.source &&
+                    event.defeatSource?.type === DefeatSourceType.Attack
             },
             targetResolver: {
                 canChooseNoCards: true,

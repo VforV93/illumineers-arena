@@ -1,6 +1,7 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { InkColor } from '../../../core/Constants';
+import { DefeatSourceType } from '../../../IDamageOrDefeatSource';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
@@ -18,7 +19,7 @@ export default class MinnieMouseAmethystChampion extends CharacterCard {
             optional: true,
             when: {
                 onCardBanished: (event, context) =>
-                    event.isDefeatedByAttacker &&
+                    event.defeatSource?.type === DefeatSourceType.Attack &&
                     event.card !== context.source &&
                     event.card.isCharacter() &&
                     event.card.controller === context.source.controller &&

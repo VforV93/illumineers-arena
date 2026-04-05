@@ -18,7 +18,6 @@ export default class CamiloMadrigalCenterStage extends CharacterCard {
             title: '[ENCORE! ENCORE!] When this character is banished in a challenge, return this card to your hand.',
             when: {
                 onCardBanished: (event, context) =>
-                    event.isDefeatedByAttacker &&
                     event.card === context.source &&
                     event.defeatSource?.type === DefeatSourceType.Attack,
             },

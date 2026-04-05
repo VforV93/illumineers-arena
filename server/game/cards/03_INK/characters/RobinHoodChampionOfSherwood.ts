@@ -39,7 +39,6 @@ export default class RobinHoodChampionOfSherwood extends CharacterCard {
             when: {
                 onCardBanished: (event, context) =>
                     event.card === context.source &&
-                    event.isDefeatedByAttacker &&
                     event.defeatSource?.type === DefeatSourceType.Attack,
             },
             immediateEffect: AbilityHelper.immediateEffects.draw(),

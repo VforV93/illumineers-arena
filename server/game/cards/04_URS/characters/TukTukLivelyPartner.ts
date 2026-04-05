@@ -1,6 +1,7 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, RelativePlayer, TargetMode, ZoneName } from '../../../core/Constants';
+import * as Helpers from '../../../core/utils/Helpers';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
@@ -29,6 +30,7 @@ export default class TukTukLivelyPartner extends CharacterCard {
             },
             ifYouDo: (ifYouDoContext) => ({
                 title: 'Choose a location to move to.',
+                ifYouDoCondition: () => Helpers.asArray(ifYouDoContext.target).length > 0,
                 targetResolver: {
                     cardTypeFilter: CardType.Location,
                     controller: RelativePlayer.Self,

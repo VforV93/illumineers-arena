@@ -207,7 +207,7 @@ describe('DeckValidator tests', function() {
         });
 
         // Testing `getMinimumDeckSize`
-        it('should return 60 for Constructed format', function() {
+        it('should return 60 for Core format', function() {
             const { internalClasses } = contextRef;
 
             const result = internalClasses.deckValidator.getMinimumDeckSize(internalClasses.LorcanaGameFormat.Core);

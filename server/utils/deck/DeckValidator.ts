@@ -45,12 +45,12 @@ const legalBlocksForFormat = new Map<LorcanaGameFormat, Set<LorcanaRotationBlock
     // [LorcanaGameFormat.NextSetPreview, new Set([LorcanaRotationBlock.BlockA, LorcanaRotationBlock.BlockB])],
 ]);
 
-const bannedConstructedCards = new Map<string, string>([]);
+const bannedCoreCards = new Map<string, string>([]);
 
 const bannedCardsPerFormat = new Map<LorcanaGameFormat, Map<string, string>>([
-    [LorcanaGameFormat.Core, bannedConstructedCards],
+    [LorcanaGameFormat.Core, bannedCoreCards],
     [LorcanaGameFormat.Infinity, new Map<string, string>()],
-    [LorcanaGameFormat.NextSetPreview, bannedConstructedCards]
+    [LorcanaGameFormat.NextSetPreview, bannedCoreCards]
 ]);
 
 const maxCopiesOfCards = new Map([

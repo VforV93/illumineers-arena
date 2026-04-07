@@ -63,10 +63,12 @@ async function runCommand() {
     // then automatically restarts the server via --onSuccess.
     console.log('Starting TypeScript watch mode...');
     console.log('Server will start after the first compile. Save any .ts file to trigger a rebuild + restart.');
+    // Use --maxNodeMem to limit heap for the compiler only; the game server
+    // inherits the spawned environment, so NODE_OPTIONS must not be set here.
     const watchProcess = childProcess.spawn(
         'npx',
-        ['tsc-watch', '--incremental', '--onSuccess', 'node ./build/server/gamenode'],
-        { stdio: 'inherit', env: { ...process.env, NODE_OPTIONS: '--max-old-space-size=8192' } }
+        ['tsc-watch', '--incremental', '--maxNodeMem', '8192', '--onSuccess', 'node ./build/server/gamenode'],
+        { stdio: 'inherit' }
     );
 
     watchProcess.on('exit', (code) => {

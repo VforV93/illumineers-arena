@@ -115,6 +115,9 @@ export class Lobby {
     /** Set while a free-chat invite is pending; only the other player may call respondFreeChat. */
     private freeChatRequestInitiatorId: string | null = null;
 
+    /** When true, this lobby hosts a bot game (no action timers, auto-start on connect) */
+    public isBotGame = false;
+
     /** Claim victory state: set when an action timer expires */
     private claimVictoryAvailable = false;
     private claimVictoryTargetPlayerId: string | null = null;
@@ -181,10 +184,24 @@ export class Lobby {
     }
 
     private get useActionTimers(): boolean {
+        if (this.isBotGame) return false;
         return (
             (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Custom) &&
             (process.env.ENVIRONMENT !== 'development' || process.env.USE_LOCAL_ACTION_TIMER === 'true')
         );
+    }
+
+    public getGame(): Game | undefined {
+        return this.game;
+    }
+
+    public async startBotGameAsync(): Promise<void> {
+        if (this.users.length !== 2) {
+            throw new Error(`Cannot start bot game: expected 2 users, got ${this.users.length}`);
+        }
+        // Mark both users as ready so startGameAsync proceeds
+        this.users.forEach((u) => u.ready = true);
+        await this.startGameAsync();
     }
 
     private setBo1History(winnerId?: string): void {
@@ -272,6 +289,7 @@ export class Lobby {
             isPrivate: this.isPrivate,
             connectionLink: this.connectionLink,
             gameType: this.matchmakingType,
+            isBotGame: this.isBotGame,
             gameFormat: this.gameFormat,
             rematchRequest: this.rematchRequest,
             matchingCountdownText: this.matchingCountdownText,

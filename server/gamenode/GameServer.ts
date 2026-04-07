@@ -21,6 +21,10 @@ import * as Contract from '../game/core/utils/Contract';
 import { LocalFolderCardDataGetter } from '../utils/cardData/LocalFolderCardDataGetter';
 import { DeckValidator } from '../utils/deck/DeckValidator';
 import { GamesToWinMode, LorcanaGameFormat } from '../LorcanaGameFormat';
+import { BotUser } from '../bot/BotUser';
+import { BotSocket } from '../bot/BotSocket';
+import { BotPlayer } from '../bot/BotPlayer';
+import { BotDeckProvider } from '../bot/BotDeckProvider';
 import type { IDecklistInternal, IInternalCardEntry } from '../utils/deck/DeckInterfaces';
 import { authMiddleware, requireCardBackHandler, requireCardVariantHandler, requireModerator } from '../middleware/AuthMiddleWare';
 import { UserFactory } from '../utils/user/UserFactory';
@@ -107,6 +111,7 @@ export class GameServer {
     private readonly lobbies = new Map<string, Lobby>();
     private readonly playerMatchmakingDisconnectedTime = new Map<string, Date>();
     private readonly userLobbyMap = new Map<string, ILobbyMapping>();
+    private readonly botPlayersByLobby = new Map<string, BotPlayer>();
     private readonly io: IOServer;
     private readonly cardDataGetter: CardDataGetter;
     private readonly deckValidator: DeckValidator;
@@ -808,6 +813,42 @@ export class GameServer {
             }
         });
 
+        app.get('/get-bot-opponents', authMiddleware(), (_req, res) => {
+            res.json(BotDeckProvider.getBotOpponents());
+        });
+
+        app.post('/create-bot-game', authMiddleware(), async (req, res, next) => {
+            try {
+                const { deck, botOpponent } = req.body;
+                const user = req.user;
+
+                if (this.rejectIfNewGamesBlocked(res)) {
+                    return;
+                }
+                if (this.rejectIfOngoingGamesLimitReached(res, 'Creation not allowed')) {
+                    return;
+                }
+                if (!this.canUserJoinNewLobby(user.getId())) {
+                    logger.error(`GameServer (create-bot-game): User ${user.getId()} attempted to create bot game while already in a lobby`);
+                    return res.status(403).json({
+                        success: false,
+                        title: 'Creation not allowed',
+                        message: 'You left the previous game/lobby abruptly or are still in one. You can reconnect or wait 20s before starting a new game/lobby.',
+                        code: 'USER_ALREADY_IN_LOBBY'
+                    });
+                }
+
+                const format = LorcanaGameFormat.Constructed;
+                await this.processDeckValidation(deck, format, res, async () => {
+                    this.createBotGame(user, deck, format, botOpponent);
+                    res.status(200).json({ success: true });
+                });
+            } catch (err) {
+                logger.error('GameServer (create-bot-game) Server error:', err);
+                next(err);
+            }
+        });
+
         app.post('/join-lobby', authMiddleware(), (req, res, next) => {
             try {
                 const { lobbyId } = req.body;
@@ -1159,6 +1200,59 @@ Please try again in a bit and, thanks a lot for your patience.`,
         this.userLobbyMap.set(user.getId(), { lobbyId: lobby.id, role: UserRole.Player });
     }
 
+    private async createBotGame(
+        user: User,
+        deck: any,
+        format: LorcanaGameFormat,
+        botOpponentName?: string
+    ) {
+        // Create bot user, socket, and player
+        const botUser = new BotUser(botOpponentName ?? 'Ursula');
+        // We pass a gameGetter so the bot can lazily resolve the game reference
+        // (the game doesn't exist yet when the bot is created).
+        // onAfterAction pushes game state to all players after the bot acts,
+        // so follow-up prompts (e.g. ability menus after cardClicked) are delivered.
+        let lobbyRef: Lobby | null = null;
+        const botPlayerInstance = new BotPlayer(
+            botUser.getId(),
+            () => lobbyRef?.getGame(),
+            () => { const g = lobbyRef?.getGame(); if (g) lobbyRef?.sendGameState(g); }
+        );
+        const botSocket = new BotSocket(botUser, (state) => botPlayerInstance.onGameStateReceived(state));
+
+        // Create lobby
+        const lobby = new Lobby(
+            'Bot Game',
+            MatchmakingType.Private,
+            format,
+            GamesToWinMode.BestOfOne,
+            this.cardDataGetter,
+            this.deckValidator,
+            this,
+            this.discordDispatcher,
+            this.testGameBuilder
+        );
+        lobby.isBotGame = true;
+        lobbyRef = lobby;
+
+        this.lobbies.set(lobby.id, lobby);
+
+        // Add human player
+        lobby.createLobbyUser(user, deck);
+        lobby.setLobbyOwner(user.getId());
+        this.userLobbyMap.set(user.getId(), { lobbyId: lobby.id, role: UserRole.Player });
+
+        // Add bot player with its deck and socket
+        const botDeck = BotDeckProvider.getDeckByName(botOpponentName ?? 'Ursula');
+        lobby.createLobbyUser(botUser, botDeck);
+        await lobby.addLobbyUserAsync(botUser, botSocket);
+
+        // Store bot player reference for later (when human connects and game starts)
+        this.botPlayersByLobby.set(lobby.id, botPlayerInstance);
+
+        logger.info(`GameServer: created bot game, lobby ${lobby.id} for user ${user.getId()}`);
+    }
+
     private async startTestGame(filename: string) {
         const lobby = new Lobby(
             'Test Game',
@@ -1256,6 +1350,18 @@ Please try again in a bit and, thanks a lot for your patience.`,
             }
 
             socket.send('connectedUser', user.getId());
+
+            // Auto-start bot games when the human player connects
+            if (lobby.isBotGame && !lobby.hasOngoingGame()) {
+                try {
+                    await lobby.startBotGameAsync();
+                    logger.info(`GameServer: bot game auto-started for lobby ${lobbyId}`);
+                } catch (err) {
+                    logger.error('GameServer: error auto-starting bot game', { error: err?.message, stack: err?.stack, lobbyId });
+                }
+                this.registerDisconnect(socket, user.getId());
+                return Promise.resolve();
+            }
 
             // If a user refreshes while they are matched with another player in the queue they lose the requeue listener
             // this is why we reinitialize the requeue listener
@@ -1508,6 +1614,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
 
     public removeLobby(lobby: Lobby, errorMessage?: string) {
         this.lobbies.delete(lobby.id);
+        this.botPlayersByLobby.delete(lobby.id);
 
         for (const user of lobby.users) {
             this.userLobbyMap.delete(user.id);

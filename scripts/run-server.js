@@ -43,7 +43,7 @@ async function runCommand() {
     }
 
     // Copy static card data on first run (these files don't change during development)
-    const cardDataBuildPath = './build/json';
+    const cardDataBuildPath = './build/test/json';
     if (!await fileExists(cardDataBuildPath)) {
         console.log('Copying card data (first run only)...');
         childProcess.execSync('cpy ./test/json/ ./build/', { stdio: 'inherit' });

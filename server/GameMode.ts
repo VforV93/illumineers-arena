@@ -1,4 +1,4 @@
 export enum GameMode {
-    Constructed = 'constructed',
+    Core = 'core',
     Infinity = 'infinity'
 }

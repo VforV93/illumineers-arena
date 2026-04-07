@@ -64,10 +64,10 @@ describe('DeckValidator tests', function() {
         it('all cards can be successfully imported and instantiated from their json data', function() {
             const { internalClasses } = contextRef;
 
-            const constructedResult = internalClasses.deckValidator.validateInternalDeck(constructedDeck, internalClasses.LorcanaGameFormat.Constructed);
+            const constructedResult = internalClasses.deckValidator.validateInternalDeck(constructedDeck, internalClasses.LorcanaGameFormat.Core);
             expect(constructedResult).toEqual({});
 
-            const dalmatianSlipperDeckResult = internalClasses.deckValidator.validateInternalDeck(dalmatianSlipperDeck, internalClasses.LorcanaGameFormat.Constructed);
+            const dalmatianSlipperDeckResult = internalClasses.deckValidator.validateInternalDeck(dalmatianSlipperDeck, internalClasses.LorcanaGameFormat.Core);
             expect(dalmatianSlipperDeckResult).toEqual({});
 
             const infinityResult = internalClasses.deckValidator.validateInternalDeck(infinityDeck, internalClasses.LorcanaGameFormat.Infinity);
@@ -86,7 +86,7 @@ describe('DeckValidator tests', function() {
                 ]
             };
 
-            const result = internalClasses.deckValidator.validateInternalDeck(smallDeck, internalClasses.LorcanaGameFormat.Constructed);
+            const result = internalClasses.deckValidator.validateInternalDeck(smallDeck, internalClasses.LorcanaGameFormat.Core);
 
             expect(result[internalClasses.deckValidationFailureReason.MinDecklistSizeNotMet]).toBeDefined();
             expect(result[internalClasses.deckValidationFailureReason.MinDecklistSizeNotMet].minDecklistSize).toBe(60);
@@ -99,7 +99,7 @@ describe('DeckValidator tests', function() {
             const deckWithTooManyCopies = constructedDeck;
             deckWithTooManyCopies.deck[0] = { id: '1_WHI', count: 5, internalName: 'baloo_friend and guardian', type: CardType.Character };
 
-            let result = internalClasses.deckValidator.validateInternalDeck(deckWithTooManyCopies, internalClasses.LorcanaGameFormat.Constructed);
+            let result = internalClasses.deckValidator.validateInternalDeck(deckWithTooManyCopies, internalClasses.LorcanaGameFormat.Core);
 
             expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard]).toBeDefined();
             expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard].length).toBe(1);
@@ -110,7 +110,7 @@ describe('DeckValidator tests', function() {
             let dalmatianSlipperDeckTooManyCopies = { ...dalmatianSlipperDeck, deck: [...dalmatianSlipperDeck.deck] };
             dalmatianSlipperDeckTooManyCopies.deck[1] = { id: '44_ARI', count: 3, internalName: 'the glass slipper', type: CardType.Item };
 
-            result = internalClasses.deckValidator.validateInternalDeck(dalmatianSlipperDeckTooManyCopies, internalClasses.LorcanaGameFormat.Constructed);
+            result = internalClasses.deckValidator.validateInternalDeck(dalmatianSlipperDeckTooManyCopies, internalClasses.LorcanaGameFormat.Core);
 
             expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard]).toBeDefined();
             expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard].length).toBe(1);
@@ -121,7 +121,7 @@ describe('DeckValidator tests', function() {
             dalmatianSlipperDeckTooManyCopies = { ...dalmatianSlipperDeck, deck: [...dalmatianSlipperDeck.deck] };
             dalmatianSlipperDeckTooManyCopies.deck[0] = { id: '4a_INK', count: 100, internalName: 'dalmatian puppy_tail wagger', type: CardType.Character };
 
-            result = internalClasses.deckValidator.validateInternalDeck(dalmatianSlipperDeckTooManyCopies, internalClasses.LorcanaGameFormat.Constructed);
+            result = internalClasses.deckValidator.validateInternalDeck(dalmatianSlipperDeckTooManyCopies, internalClasses.LorcanaGameFormat.Core);
 
             expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard]).toBeDefined();
             expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard].length).toBe(1);
@@ -136,7 +136,7 @@ describe('DeckValidator tests', function() {
             const deckNotValid = constructedDeck;
             deckNotValid.deck[0] = { id: '999_WHI', count: 4, internalName: 'unknown_card', type: CardType.Character };
 
-            const result = internalClasses.deckValidator.validateInternalDeck(deckNotValid, internalClasses.LorcanaGameFormat.Constructed);
+            const result = internalClasses.deckValidator.validateInternalDeck(deckNotValid, internalClasses.LorcanaGameFormat.Core);
 
             expect(result[internalClasses.deckValidationFailureReason.UnknownCardId]).toBeDefined();
             expect(result[internalClasses.deckValidationFailureReason.UnknownCardId].length).toBe(1);
@@ -149,7 +149,7 @@ describe('DeckValidator tests', function() {
             const deckWithNegativeCounts = constructedDeck;
             deckWithNegativeCounts.deck[0] = { id: '1_WHI', count: -1, internalName: 'baloo_friend and guardian', type: CardType.Character };
 
-            const result = internalClasses.deckValidator.validateInternalDeck(deckWithNegativeCounts, internalClasses.LorcanaGameFormat.Constructed);
+            const result = internalClasses.deckValidator.validateInternalDeck(deckWithNegativeCounts, internalClasses.LorcanaGameFormat.Core);
             expect(result[internalClasses.deckValidationFailureReason.InvalidDeckData]).toBe(true);
         });
 
@@ -159,7 +159,7 @@ describe('DeckValidator tests', function() {
             const deckWithTooManyColors = constructedDeck;
             deckWithTooManyColors.deck[0] = { id: '126_WHI', count: 4, internalName: 'mulan_standing her ground', type: CardType.Character };  // Ruby
 
-            const result = internalClasses.deckValidator.validateInternalDeck(deckWithTooManyColors, internalClasses.LorcanaGameFormat.Constructed);
+            const result = internalClasses.deckValidator.validateInternalDeck(deckWithTooManyColors, internalClasses.LorcanaGameFormat.Core);
             expect(result[internalClasses.deckValidationFailureReason.TooManyInkColors]).toBeDefined();
             expect(result[internalClasses.deckValidationFailureReason.TooManyInkColors].maxInkColors).toBe(2);
             expect(result[internalClasses.deckValidationFailureReason.TooManyInkColors].actualInkColors).toBe(3);
@@ -168,10 +168,10 @@ describe('DeckValidator tests', function() {
         it('should reject null or undefined deck', function() {
             const { internalClasses } = contextRef;
 
-            const result1 = internalClasses.deckValidator.validateInternalDeck(null, internalClasses.LorcanaGameFormat.Constructed);
+            const result1 = internalClasses.deckValidator.validateInternalDeck(null, internalClasses.LorcanaGameFormat.Core);
             expect(result1[internalClasses.deckValidationFailureReason.InvalidDeckData]).toBe(true);
 
-            const result2 = internalClasses.deckValidator.validateInternalDeck(undefined, internalClasses.LorcanaGameFormat.Constructed);
+            const result2 = internalClasses.deckValidator.validateInternalDeck(undefined, internalClasses.LorcanaGameFormat.Core);
             expect(result2[internalClasses.deckValidationFailureReason.InvalidDeckData]).toBe(true);
         });
 
@@ -182,7 +182,7 @@ describe('DeckValidator tests', function() {
                 deck: []
             };
 
-            const result = internalClasses.deckValidator.validateInternalDeck(emptyDeck, internalClasses.LorcanaGameFormat.Constructed);
+            const result = internalClasses.deckValidator.validateInternalDeck(emptyDeck, internalClasses.LorcanaGameFormat.Core);
             expect(result[internalClasses.deckValidationFailureReason.InvalidDeckData]).toBe(true);
         });
 
@@ -198,7 +198,7 @@ describe('DeckValidator tests', function() {
                 ]
             };
 
-            const result = internalClasses.deckValidator.validateInternalDeck(invalidDeck, internalClasses.LorcanaGameFormat.Constructed);
+            const result = internalClasses.deckValidator.validateInternalDeck(invalidDeck, internalClasses.LorcanaGameFormat.Core);
 
             // Should have multiple failure types
             expect(result[internalClasses.deckValidationFailureReason.TooManyCopiesOfCard]).toBeDefined();
@@ -210,7 +210,7 @@ describe('DeckValidator tests', function() {
         it('should return 60 for Constructed format', function() {
             const { internalClasses } = contextRef;
 
-            const result = internalClasses.deckValidator.getMinimumDeckSize(internalClasses.LorcanaGameFormat.Constructed);
+            const result = internalClasses.deckValidator.getMinimumDeckSize(internalClasses.LorcanaGameFormat.Core);
             expect(result).toBe(60);
         });
 

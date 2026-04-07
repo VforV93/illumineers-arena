@@ -1302,7 +1302,7 @@ export class Lobby {
             id: uuid(),
             allowSpectators: false,
             owner: 'Order66',
-            gameMode: GameMode.Constructed,
+            gameMode: GameMode.Core,
             players,
             cardDataGetter: this.cardDataGetter,
             useActionTimer: this.useActionTimers,

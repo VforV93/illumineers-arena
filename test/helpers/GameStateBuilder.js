@@ -103,7 +103,7 @@ class GameStateBuilder {
         this.validatePlayerOptions(options.player1, 'player1', options.phase);
         this.validatePlayerOptions(options.player2, 'player2', options.phase);
 
-        context.game.gameMode = LorcanaGameFormat.Constructed;
+        context.game.gameMode = LorcanaGameFormat.Core;
 
         if (options.player1.isFirstPlayer) {
             context.game.isFirstPlayer = context.player1Object;

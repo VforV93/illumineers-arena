@@ -8,12 +8,12 @@ function runCommand(command, options = {}) {
     execSync(command, { stdio: 'inherit', ...options });
 }
 
-// Clean up the build directory
-rimraf.sync('./build/');
+// Ensure build directories exist
 fs.mkdirSync('./build/server', { recursive: true });
 
-// Run TypeScript compilation with increased heap to handle the large codebase
-runCommand('npx concurrently "tsc" "tsc -p ./test/tsconfig.json"', {
+// Run TypeScript compilation with increased heap to handle the large codebase.
+// Run `npm run build` for a clean production build.
+runCommand('npx concurrently "tsc --incremental" "tsc --incremental -p ./test/tsconfig.json"', {
     env: { ...process.env, NODE_OPTIONS: '--max-old-space-size=8192' }
 });
 

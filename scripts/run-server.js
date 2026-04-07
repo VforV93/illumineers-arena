@@ -42,19 +42,37 @@ async function runCommand() {
         await createEnvFile();
     }
 
-    console.log('Building the server.');
-    childProcess.execSync('npm run build-dev');
+    // Copy static card data on first run (these files don't change during development)
+    const cardDataBuildPath = './build/test/json';
+    if (!await fileExists(cardDataBuildPath)) {
+        console.log('Copying card data (first run only)...');
+        childProcess.execSync('cpy ./test/json/ ./build/', { stdio: 'inherit' });
+        childProcess.execSync('cpy ./test/helpers/ ./build/', { stdio: 'inherit' });
+        childProcess.execSync('cpy ./card-data-version.txt ./build/server/', { stdio: 'inherit' });
+    }
 
-    const serverProcess = childProcess.spawn('node', ['./build/server/gamenode']);
+    // Compile test helpers once — GameServer requires them at runtime and they are
+    // not covered by the main tsconfig watch (which outputs to build/server/).
+    console.log('Compiling test helpers...');
+    childProcess.execSync('npx tsc --incremental -p ./test/tsconfig.json', {
+        stdio: 'inherit',
+        env: { ...process.env, NODE_OPTIONS: '--max-old-space-size=8192' }
+    });
 
-    // pipe the server output to the current shell
-    // so the dev can see it.
-    serverProcess.stdout.pipe(process.stdout);
-    serverProcess.stderr.pipe(process.stdout);
+    // Watch mode: tsc-watch recompiles only changed files on each save,
+    // then automatically restarts the server via --onSuccess.
+    console.log('Starting TypeScript watch mode...');
+    console.log('Server will start after the first compile. Save any .ts file to trigger a rebuild + restart.');
+    // Use --maxNodeMem to limit heap for the compiler only; the game server
+    // inherits the spawned environment, so NODE_OPTIONS must not be set here.
+    const watchProcess = childProcess.spawn(
+        'npx',
+        ['tsc-watch', '--incremental', '--maxNodeMem', '8192', '--onSuccess', 'node ./build/server/gamenode'],
+        { stdio: 'inherit' }
+    );
 
-    // Disconnect the pipe on exit
-    serverProcess.on('exit', () => {
-        serverProcess.stdout.unpipe(process.stdout);
+    watchProcess.on('exit', (code) => {
+        process.exit(code ?? 0);
     });
 }
 

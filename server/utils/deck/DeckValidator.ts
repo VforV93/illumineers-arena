@@ -83,10 +83,9 @@ export class DeckValidator {
     private readonly setCodeToId: Map<string, string>;
 
     public static async createAsync(cardDataGetter: CardDataGetter): Promise<DeckValidator> {
-        const allCardsData: ICardDataJson[] = [];
-        for (const cardId of cardDataGetter.cardIds) {
-            allCardsData.push(await cardDataGetter.getCardAsync(cardId));
-        }
+        const allCardsData = await Promise.all(
+            cardDataGetter.cardIds.map((cardId) => cardDataGetter.getCardAsync(cardId))
+        );
 
         return new DeckValidator(allCardsData, cardDataGetter.setCodeMap, cardDataGetter.constructedLegalityCardMap);
     }

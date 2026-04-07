@@ -25,7 +25,7 @@ class GameFlowWrapper {
             owner: player1Info.username,
             saveGameId: 12345,
             allowSpectators: false,
-            gameMode: GameMode.Constructed,
+            gameMode: GameMode.Core,
             players: [
                 Settings.getUserWithDefaultsSet(player1Info),
                 Settings.getUserWithDefaultsSet(player2Info),

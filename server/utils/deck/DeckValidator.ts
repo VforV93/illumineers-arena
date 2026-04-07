@@ -40,17 +40,17 @@ const rotationBlocks = new Map<LorcanaRotationBlock, Set<LorcanaSet>>([
 // const legalSets = [LorcanaSet.SSK, LorcanaSet.AZS, LorcanaSet.ARI, LorcanaSet.JAF, LorcanaSet.FAB, LorcanaSet.WHI];
 
 const legalBlocksForFormat = new Map<LorcanaGameFormat, Set<LorcanaRotationBlock>>([
-    [LorcanaGameFormat.Constructed, new Set([LorcanaRotationBlock.BlockA])],
+    [LorcanaGameFormat.Core, new Set([LorcanaRotationBlock.BlockA])],
     [LorcanaGameFormat.Infinity, new Set([LorcanaRotationBlock.Block0, LorcanaRotationBlock.BlockA])],
     // [LorcanaGameFormat.NextSetPreview, new Set([LorcanaRotationBlock.BlockA, LorcanaRotationBlock.BlockB])],
 ]);
 
-const bannedConstructedCards = new Map<string, string>([]);
+const bannedCoreCards = new Map<string, string>([]);
 
 const bannedCardsPerFormat = new Map<LorcanaGameFormat, Map<string, string>>([
-    [LorcanaGameFormat.Constructed, bannedConstructedCards],
+    [LorcanaGameFormat.Core, bannedCoreCards],
     [LorcanaGameFormat.Infinity, new Map<string, string>()],
-    [LorcanaGameFormat.NextSetPreview, bannedConstructedCards]
+    [LorcanaGameFormat.NextSetPreview, bannedCoreCards]
 ]);
 
 const maxCopiesOfCards = new Map([
@@ -175,7 +175,7 @@ export class DeckValidator {
 
     public getMinimumDeckSize(format: LorcanaGameFormat): number {
         switch (format) {
-            case LorcanaGameFormat.Constructed:
+            case LorcanaGameFormat.Core:
                 return 60;
             case LorcanaGameFormat.Infinity:
                 return 60;

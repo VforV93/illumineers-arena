@@ -30,7 +30,7 @@ describe('Lobby freeChat tests', function () {
             return new Lobby(
                 'Test Lobby',
                 MatchmakingType.Custom,
-                LorcanaGameFormat.Constructed,
+                LorcanaGameFormat.Core,
                 GamesToWinMode.BestOfOne,
                 cardDataGetter,
                 deckValidator,

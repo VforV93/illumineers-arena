@@ -12,6 +12,7 @@ export class BotPlayer {
     private readonly delayMax: number;
     private pendingTimeout: NodeJS.Timeout | null = null;
     private lastPromptUuid: string | null = null;
+    private samePromptCount = 0;
     private processing = false;
 
     public constructor(
@@ -113,7 +114,25 @@ export class BotPlayer {
                 }
             }
 
+            // Track same-prompt loops: if the prompt UUID hasn't changed, we might be stuck
+            if (prompt.promptUuid === this.lastPromptUuid) {
+                this.samePromptCount++;
+            } else {
+                this.samePromptCount = 0;
+            }
             this.lastPromptUuid = prompt.promptUuid;
+
+            // If we've been stuck on the same prompt for 2+ attempts, force a button click
+            // to break out of loops (e.g. cardClicked not resolving a triggered ability prompt)
+            if (this.samePromptCount >= 2) {
+                logger.warn(`BotPlayer: stuck on prompt "${prompt.promptTitle}" (${this.samePromptCount}x), forcing button click`);
+                const fallbackBtn = prompt.buttons?.find((b: any) => !b.disabled);
+                if (fallbackBtn) {
+                    const arg = /^\d+$/.test(String(fallbackBtn.arg)) ? parseInt(fallbackBtn.arg, 10) : fallbackBtn.arg;
+                    this.executeDecision(game, { type: 'menuButton', arg: arg as any, uuid: prompt.promptUuid, method: fallbackBtn.command });
+                    return;
+                }
+            }
 
             const decision = this.decisionEngine.decide(game, player, prompt);
             logger.info(`BotPlayer: decision — type="${decision.type}" ${decision.type === 'menuButton' ? `arg="${decision.arg}"` : ''} ${decision.type === 'cardClicked' ? `card="${decision.cardUuid}"` : ''}`);

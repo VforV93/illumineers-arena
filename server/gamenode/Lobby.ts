@@ -1131,6 +1131,7 @@ export class Lobby {
     public cleanLobby(): void {
         this.clearBo3TransitionTimer();
         this.bo3LobbyReadyTimer?.stop();
+        this.clearBotGameInactivityTimer();
         this.game = null;
         this.freeChatEnabled = false;
         this.freeChatRequestInitiatorId = null;

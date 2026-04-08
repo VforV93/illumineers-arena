@@ -162,6 +162,7 @@ export class BotPlayer {
     private makeDecisionKey(decision: ReturnType<BotDecisionEngine['decide']>): string {
         switch (decision.type) {
             case 'menuButton': return `menuButton:${decision.uuid}:${decision.arg}`;
+            case 'perCardMenuButton': return `perCardMenuButton:${decision.uuid}:${decision.cardUuid}:${decision.arg}`;
             case 'cardClicked': return `cardClicked:${decision.cardUuid}`;
             case 'directAction': return `directAction:${decision.sourceCardUuid}:${decision.actionType}`;
             case 'statefulPromptResults': return `statefulPromptResults:${decision.uuid}`;
@@ -179,6 +180,9 @@ export class BotPlayer {
                 case 'menuButton':
                     // arg may be a number (handler index) or string (card id / keyword)
                     game.menuButton(this.botPlayerId, decision.arg as any, decision.uuid, decision.method);
+                    break;
+                case 'perCardMenuButton':
+                    game.perCardMenuButton(this.botPlayerId, decision.arg as any, decision.cardUuid, decision.uuid, decision.method);
                     break;
                 case 'cardClicked':
                     game.cardClicked(this.botPlayerId, decision.cardUuid);

@@ -8,6 +8,7 @@ import { botLog, botError } from './BotLogger';
 
 export type BotDecision =
   | { type: 'menuButton'; arg: string | number; uuid: string; method?: string }
+  | { type: 'perCardMenuButton'; arg: string | number; cardUuid: string; uuid: string; method?: string }
   | { type: 'cardClicked'; cardUuid: string }
   | { type: 'directAction'; sourceCardUuid: string; actionType: string; targetCardUuids?: string[] }
   | { type: 'statefulPromptResults'; results: any; uuid: string }
@@ -764,8 +765,15 @@ export class BotDecisionEngine {
             return this.clickFirstEnabledButton(prompt) ?? { type: 'none' };
         }
 
+        // Per-card button prompts require game.perCardMenuButton(playerId, arg, cardUuid, uuid, method).
+        // Pick the first display card and the first enabled button (e.g. "Put on top").
+        const cardUuid = prompt.displayCards?.[0]?.cardUuid;
+        if (!cardUuid) {
+            return this.clickFirstEnabledButton(prompt) ?? { type: 'none' };
+        }
+
         const btn = enabledBtns[0];
-        return { type: 'menuButton', arg: this.parseArg(btn.arg), uuid: prompt.promptUuid, method: btn.command };
+        return { type: 'perCardMenuButton', arg: this.parseArg(btn.arg), cardUuid, uuid: prompt.promptUuid, method: btn.command };
     }
 
     // =====================================================================

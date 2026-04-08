@@ -15,6 +15,7 @@ export class BotPlayer {
     private lastDecisionKey: string | null = null;
     private sameDecisionCount = 0;
     private processing = false;
+    private destroyed = false;
 
     public constructor(
         botPlayerId: string,
@@ -34,21 +35,39 @@ export class BotPlayer {
         this.game = game;
     }
 
+    /**
+     * Cancel any pending action and permanently disable this bot. Call when the
+     * associated lobby is torn down so the scheduled timeout cannot fire against
+     * a stale, finished game.
+     */
+    public destroy(): void {
+        this.destroyed = true;
+        if (this.pendingTimeout) {
+            clearTimeout(this.pendingTimeout);
+            this.pendingTimeout = null;
+        }
+        this.game = null;
+        botLog('BotPlayer: destroyed');
+    }
+
     private resolveGame(): Game | null {
+        // When the game was injected directly via setGame(), use it.
         if (this.game) {
             return this.game;
         }
+        // When a gameGetter is provided, always re-query it rather than caching
+        // the result. This ensures that after cleanLobby() nulls the lobby's game
+        // reference, resolveGame() returns null instead of a stale cached copy.
         if (this.gameGetter) {
-            const game = this.gameGetter();
-            if (game) {
-                this.game = game;
-                return game;
-            }
+            return this.gameGetter() ?? null;
         }
         return null;
     }
 
     public onGameStateReceived(_state: any): void {
+        if (this.destroyed) {
+            return;
+        }
         const game = this.resolveGame();
         if (!game) {
             botWarn('BotPlayer: game not yet resolved, skipping');
@@ -95,6 +114,9 @@ export class BotPlayer {
     }
 
     private processPrompt(): void {
+        if (this.destroyed) {
+            return;
+        }
         const game = this.resolveGame();
         if (!game || this.processing) {
             return;

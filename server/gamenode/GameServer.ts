@@ -111,6 +111,7 @@ export class GameServer {
     private readonly lobbies = new Map<string, Lobby>();
     private readonly playerMatchmakingDisconnectedTime = new Map<string, Date>();
     private readonly userLobbyMap = new Map<string, ILobbyMapping>();
+    private readonly botPlayers = new Map<string, BotPlayer>();
     private readonly io: IOServer;
     private readonly cardDataGetter: CardDataGetter;
     private readonly deckValidator: DeckValidator;
@@ -1250,6 +1251,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
         lobbyRef = lobby;
 
         this.lobbies.set(lobby.id, lobby);
+        this.botPlayers.set(lobby.id, botPlayerInstance);
 
         // Add human player
         lobby.createLobbyUser(user, deck);
@@ -1612,6 +1614,15 @@ Please try again in a bit and, thanks a lot for your patience.`,
         }
     }
 
+    /** Destroy and deregister the bot player attached to a lobby, if any. */
+    private destroyBotPlayer(lobbyId: string): void {
+        const bot = this.botPlayers.get(lobbyId);
+        if (bot) {
+            bot.destroy();
+            this.botPlayers.delete(lobbyId);
+        }
+    }
+
     private removeUserMaybeCleanupLobby(lobby: Lobby | null, userId: string) {
         lobby?.removeUser(userId);
         // lobby?.removeSpectator(userId);  TODO: implement this when introducing spectator
@@ -1623,6 +1634,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
         // bot user keeps isEmpty() returning false, which would leave a zombie lobby indefinitely.
         const shouldCleanUp = lobby.isEmpty() || lobby.matchmakingType === MatchmakingType.Bot;
         if (shouldCleanUp) {
+            this.destroyBotPlayer(lobby.id);
             lobby.cleanLobby();
             this.lobbies.delete(lobby.id);
         }
@@ -1630,6 +1642,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
 
     public removeLobby(lobby: Lobby, errorMessage?: string) {
         this.lobbies.delete(lobby.id);
+        this.destroyBotPlayer(lobby.id);
 
         for (const user of lobby.users) {
             this.userLobbyMap.delete(user.id);

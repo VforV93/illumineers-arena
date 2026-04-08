@@ -143,10 +143,10 @@ export class BotPlayer {
 
             if (this.sameDecisionCount >= 2) {
                 botWarn(`BotPlayer: stuck on prompt "${prompt.promptTitle}" — decision "${decisionKey}" repeated ${this.sameDecisionCount}x, forcing button click`);
+                this.sameDecisionCount = 0;
                 const fallbackBtn = prompt.buttons?.find((b: any) => !b.disabled);
                 if (fallbackBtn) {
                     const arg = (/^\d+$/).test(String(fallbackBtn.arg)) ? parseInt(fallbackBtn.arg, 10) : fallbackBtn.arg;
-                    this.sameDecisionCount = 0;
                     this.executeDecision(game, { type: 'menuButton', arg: arg as any, uuid: prompt.promptUuid, method: fallbackBtn.command });
                     return;
                 }

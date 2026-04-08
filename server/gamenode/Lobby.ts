@@ -2069,11 +2069,9 @@ export class Lobby {
     }
 
     private safeSetUserConnected(userId: string): void {
-        try {
-            const user = this.getUser(userId);
+        const user = this.users.find((u) => u.id === userId);
+        if (user) {
             user.state = 'connected';
-        } catch (error) {
-            logger.error(`Lobby: error setting user ${userId} connected`, { error: { message: error.message, stack: error.stack }, lobbyId: this.id, userId });
         }
     }
 

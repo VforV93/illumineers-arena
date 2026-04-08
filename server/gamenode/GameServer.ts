@@ -955,8 +955,8 @@ export class GameServer {
                 }
 
                 const format = LorcanaGameFormat.Core;
-                await this.processDeckValidation(deck, format, res, () => {
-                    this.createBotGame(user, deck, format, botOpponent);
+                await this.processDeckValidation(deck, format, res, async () => {
+                    await this.createBotGame(user, deck, format, botOpponent);
                     res.status(200).json({ success: true });
                 });
             } catch (err) {
@@ -1122,11 +1122,21 @@ Please try again in a bit and, thanks a lot for your patience.`,
             ])
         );
         let numberOfOngoingGames = 0;
+        let numberOfOngoingBotGames = 0;
 
         // Loop through all lobbies and check if they have an ongoing game
         // reverse the order of lobbies so newest games are first
         for (const lobby of Array.from(this.lobbies.values()).reverse()) {
+            if (lobby.matchmakingType === MatchmakingType.Private) {
+                continue;
+            }
+
             if (lobby.hasOngoingGame()) {
+                if (lobby.matchmakingType === MatchmakingType.Bot) {
+                    numberOfOngoingBotGames++;
+                    continue;
+                }
+
                 const gameState = lobby.getGamePreview();
                 if (gameState) {
                     numberOfOngoingGames++;
@@ -1144,17 +1154,14 @@ Please try again in a bit and, thanks a lot for your patience.`,
                     }
 
                     formatEntry.numberOfOngoingGames++;
-
-                    // don't show entries for private or bot games
-                    if (lobby.matchmakingType !== MatchmakingType.Private && lobby.matchmakingType !== MatchmakingType.Bot) {
-                        formatEntry.ongoingGames.push(gameState);
-                    }
+                    formatEntry.ongoingGames.push(gameState);
                 }
             }
         }
 
         return {
             numberOfOngoingGames,
+            numberOfOngoingBotGames,
             ongoingGames
         };
     }
@@ -1609,11 +1616,18 @@ Please try again in a bit and, thanks a lot for your patience.`,
     private removeUserMaybeCleanupLobby(lobby: Lobby | null, userId: string) {
         lobby?.removeUser(userId);
         // lobby?.removeSpectator(userId);  TODO: implement this when introducing spectator
-        // Check if lobby is empty
-        if (lobby?.isEmpty()) {
-            // Start the cleanup process
+        if (!lobby) {
+            return;
+        }
+
+        // Bot lobbies have no meaningful state once the human leaves — the remaining
+        // bot user keeps isEmpty() returning false, which would leave a zombie lobby
+        // and a dangling botPlayersByLobby entry indefinitely.
+        const shouldCleanUp = lobby.isEmpty() || lobby.matchmakingType === MatchmakingType.Bot;
+        if (shouldCleanUp) {
             lobby.cleanLobby();
             this.lobbies.delete(lobby.id);
+            this.botPlayersByLobby.delete(lobby.id);
         }
     }
 

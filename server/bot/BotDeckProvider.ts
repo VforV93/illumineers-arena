@@ -34,6 +34,7 @@ const SCAR_DECK: IDecklistInternal = {
     deckID: 'bot-scar-deck',
     deck: [
         card('106_WHI', 'tinker bell_fancy footwork', 4, 1, 'Character'),
+        card('131_ARI', 'toby_dogged companion', 2, 1, 'Character'),
         card('111_WSP', 'liquidator_iced over', 4, 2, 'Character'),
         card('104_WSP', 'scrooge mcduck_ghostly ebenezer', 4, 2, 'Character'),
         card('13_WSP', 'grandmother willow_ancient advisor', 4, 2, 'Character'),
@@ -60,10 +61,6 @@ const BOT_OPPONENTS: IBotOpponentConfig[] = [
     { name: 'Ursula' },
     { name: 'Scar' },
 ];
-
-export function getDefaultDeck(): IDecklistInternal {
-    return URSULA_DECK;
-}
 
 export function getBotOpponents(): IBotOpponentConfig[] {
     return BOT_OPPONENTS;

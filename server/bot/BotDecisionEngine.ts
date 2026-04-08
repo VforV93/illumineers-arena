@@ -650,7 +650,7 @@ export class BotDecisionEngine {
         const nonCancelButtons = prompt.buttons.filter((b) => !b.disabled && b.text.toLowerCase() !== 'cancel');
         if (nonCancelButtons.length > 0) {
             const btn = nonCancelButtons[0];
-            return { type: 'menuButton', arg: btn.arg, uuid: prompt.promptUuid, method: btn.command };
+            return { type: 'menuButton', arg: this.parseArg(btn.arg), uuid: prompt.promptUuid, method: btn.command };
         }
 
         return this.clickFirstEnabledButton(prompt) ?? { type: 'none' };
@@ -770,7 +770,7 @@ export class BotDecisionEngine {
         }
 
         const btn = enabledBtns[0];
-        return { type: 'menuButton', arg: btn.arg, uuid: prompt.promptUuid, method: btn.command };
+        return { type: 'menuButton', arg: this.parseArg(btn.arg), uuid: prompt.promptUuid, method: btn.command };
     }
 
     // =====================================================================

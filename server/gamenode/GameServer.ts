@@ -111,7 +111,6 @@ export class GameServer {
     private readonly lobbies = new Map<string, Lobby>();
     private readonly playerMatchmakingDisconnectedTime = new Map<string, Date>();
     private readonly userLobbyMap = new Map<string, ILobbyMapping>();
-    private readonly botPlayersByLobby = new Map<string, BotPlayer>();
     private readonly io: IOServer;
     private readonly cardDataGetter: CardDataGetter;
     private readonly deckValidator: DeckValidator;
@@ -1259,9 +1258,6 @@ Please try again in a bit and, thanks a lot for your patience.`,
         lobby.createLobbyUser(botUser, botDeck);
         await lobby.addLobbyUserAsync(botUser, botSocket);
 
-        // Store bot player reference for later (when human connects and game starts)
-        this.botPlayersByLobby.set(lobby.id, botPlayerInstance);
-
         logger.info(`GameServer: created bot game, lobby ${lobby.id} for user ${user.getId()}`);
     }
 
@@ -1621,19 +1617,16 @@ Please try again in a bit and, thanks a lot for your patience.`,
         }
 
         // Bot lobbies have no meaningful state once the human leaves — the remaining
-        // bot user keeps isEmpty() returning false, which would leave a zombie lobby
-        // and a dangling botPlayersByLobby entry indefinitely.
+        // bot user keeps isEmpty() returning false, which would leave a zombie lobby indefinitely.
         const shouldCleanUp = lobby.isEmpty() || lobby.matchmakingType === MatchmakingType.Bot;
         if (shouldCleanUp) {
             lobby.cleanLobby();
             this.lobbies.delete(lobby.id);
-            this.botPlayersByLobby.delete(lobby.id);
         }
     }
 
     public removeLobby(lobby: Lobby, errorMessage?: string) {
         this.lobbies.delete(lobby.id);
-        this.botPlayersByLobby.delete(lobby.id);
 
         for (const user of lobby.users) {
             this.userLobbyMap.delete(user.id);

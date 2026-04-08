@@ -207,7 +207,6 @@ export class BotDecisionEngine {
         }
 
         // 6. Pass (only if no character can challenge or quest at all)
-        this.hasInkedThisTurn = false;
         return this.clickButton(prompt, 'Pass') ?? this.clickFirstEnabledButton(prompt) ?? { type: 'none' };
     }
 

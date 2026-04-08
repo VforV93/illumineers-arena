@@ -361,7 +361,8 @@ export class BotDecisionEngine {
             botLog('[Bot] Challenge result: N/A — no candidate scored > 0');
             return null;
         }
-        const bestTarget = this.asCharacter(game.findAnyCardInAnyList(best.targetUuid));
+        const bestTargetCard = game.findAnyCardInAnyList(best.targetUuid);
+        const bestTarget = bestTargetCard ? this.asCharacter(bestTargetCard) : null;
         botLog(`[Bot] Challenge result: ${best.card.title} → ${bestTarget?.title ?? best.targetUuid} | score=${best.score}`);
         return {
             decision: {

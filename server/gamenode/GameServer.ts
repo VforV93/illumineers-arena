@@ -955,7 +955,7 @@ export class GameServer {
                 }
 
                 const format = LorcanaGameFormat.Core;
-                await this.processDeckValidation(deck, format, res, async () => {
+                await this.processDeckValidation(deck, format, res, () => {
                     this.createBotGame(user, deck, format, botOpponent);
                     res.status(200).json({ success: true });
                 });

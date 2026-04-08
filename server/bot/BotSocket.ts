@@ -1,4 +1,3 @@
-// @ts-nocheck — Socket base class is untyped JS, so override/type checks don't apply
 import Socket from '../socket';
 import type { BotUser } from './BotUser';
 
@@ -14,13 +13,13 @@ export class BotSocket extends Socket {
             connected: true,
             data: { user: botUser },
             request: { user: botUser },
-            on: () => {},
-            removeAllListeners: () => {},
-            eventNames: () => [],
-            join: () => {},
-            leave: () => {},
-            emit: () => {},
-            disconnect: () => {},
+            on: () => { /* no-op */ },
+            removeAllListeners: () => { /* no-op */ },
+            eventNames: () => [] as string[],
+            join: () => { /* no-op */ },
+            leave: () => { /* no-op */ },
+            emit: () => { /* no-op */ },
+            disconnect: () => { /* no-op */ },
         };
 
         super(mockSocketObj);
@@ -28,31 +27,31 @@ export class BotSocket extends Socket {
         this.onGameStateCallback = onGameStateCallback;
     }
 
-    get id() {
+    public override get id() {
         return this._botId;
     }
 
-    removeEventsListeners(_events) {
+    public override removeEventsListeners(_events) {
         // no-op
     }
 
-    registerEvent(_event, _callback) {
+    public override registerEvent(_event, _callback) {
         // no-op — bot doesn't listen for socket events
     }
 
-    eventContainsListener(_event) {
+    public override eventContainsListener(_event) {
         return false;
     }
 
-    joinChannel(channelName) {
+    public override joinChannel(channelName) {
         this._botChannels.add(channelName);
     }
 
-    leaveChannel(channelName) {
+    public override leaveChannel(channelName) {
         this._botChannels.delete(channelName);
     }
 
-    send(message, ...args) {
+    public override send(message, ...args) {
         if (message === 'gamestate' && this.onGameStateCallback) {
             const state = args[0];
             const ackCallback = args[1];
@@ -65,23 +64,23 @@ export class BotSocket extends Socket {
         }
     }
 
-    disconnect() {
+    public override disconnect() {
         // no-op
     }
 
-    async onSocketEvent(_callback, ..._args) {
+    public override async onSocketEvent(_callback, ..._args) {
         // no-op
     }
 
-    onAuthenticate(_token) {
+    public override onAuthenticate(_token) {
         // no-op
     }
 
-    onDisconnect(_reason) {
+    public override onDisconnect(_reason) {
         // no-op
     }
 
-    onError(_err) {
+    public override onError(_err) {
         // no-op
     }
 }

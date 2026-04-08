@@ -58,6 +58,7 @@ export enum MatchmakingType {
     Custom = 'Custom',
     Private = 'Private',
     Quick = 'Quick',
+    Bot = 'Bot',
 }
 
 export interface RematchRequest {
@@ -115,6 +116,16 @@ export class Lobby {
     /** Set while a free-chat invite is pending; only the other player may call respondFreeChat. */
     private freeChatRequestInitiatorId: string | null = null;
 
+    /** When true, this lobby hosts a bot game (no action timers, auto-start on connect) */
+    public isBotGame = false;
+
+    /** Player ID of the bot in a bot game, used to award the win on inactivity timeout */
+    public botUserId: string | null = null;
+
+    /** Inactivity watchdog for bot games: ends the game if no action occurs within the TTL */
+    private static readonly BOT_GAME_INACTIVITY_TIMEOUT_MS = 10 * 60 * 1000; // 10 minutes
+    private botGameInactivityTimer: NodeJS.Timeout | null = null;
+
     /** Claim victory state: set when an action timer expires */
     private claimVictoryAvailable = false;
     private claimVictoryTargetPlayerId: string | null = null;
@@ -132,14 +143,14 @@ export class Lobby {
         testGameBuilder?: any
     ) {
         Contract.assertTrue(
-            [MatchmakingType.Custom, MatchmakingType.Private, MatchmakingType.Quick].includes(matchmakingType),
+            [MatchmakingType.Custom, MatchmakingType.Private, MatchmakingType.Quick, MatchmakingType.Bot].includes(matchmakingType),
             `Lobby game type ${matchmakingType} doesn't match any MatchmakingType values`
         );
         this._id = uuid();
         this._lobbyName = lobbyName || `Game #${this._id.substring(0, 6)}`;
         this.gameChat = new GameChat(() => this.sendLobbyState());
-        this.connectionLink = matchmakingType !== MatchmakingType.Quick ? this.createLobbyLink() : null;
-        this.isPrivate = matchmakingType === MatchmakingType.Private;
+        this.connectionLink = (matchmakingType !== MatchmakingType.Quick && matchmakingType !== MatchmakingType.Bot) ? this.createLobbyLink() : null;
+        this.isPrivate = matchmakingType === MatchmakingType.Private || matchmakingType === MatchmakingType.Bot;
         this.matchmakingType = matchmakingType;
         this.cardDataGetter = cardDataGetter;
         this.testGameBuilder = testGameBuilder;
@@ -181,10 +192,26 @@ export class Lobby {
     }
 
     private get useActionTimers(): boolean {
+        if (this.isBotGame) {
+            return false;
+        }
         return (
             (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Custom) &&
             (process.env.ENVIRONMENT !== 'development' || process.env.USE_LOCAL_ACTION_TIMER === 'true')
         );
+    }
+
+    public getGame(): Game | undefined {
+        return this.game;
+    }
+
+    public async startBotGameAsync(): Promise<void> {
+        if (this.users.length !== 2) {
+            throw new Error(`Cannot start bot game: expected 2 users, got ${this.users.length}`);
+        }
+        // Mark both users as ready so startGameAsync proceeds
+        this.users.forEach((u) => u.ready = true);
+        await this.startGameAsync();
     }
 
     private setBo1History(winnerId?: string): void {
@@ -272,6 +299,7 @@ export class Lobby {
             isPrivate: this.isPrivate,
             connectionLink: this.connectionLink,
             gameType: this.matchmakingType,
+            isBotGame: this.isBotGame,
             gameFormat: this.gameFormat,
             rematchRequest: this.rematchRequest,
             matchingCountdownText: this.matchingCountdownText,
@@ -1103,6 +1131,7 @@ export class Lobby {
     public cleanLobby(): void {
         this.clearBo3TransitionTimer();
         this.bo3LobbyReadyTimer?.stop();
+        this.clearBotGameInactivityTimer();
         this.game = null;
         this.freeChatEnabled = false;
         this.freeChatRequestInitiatorId = null;
@@ -2040,6 +2069,15 @@ export class Lobby {
                 user.socket.send('gamestate', game.getState(user.id), () => this.safeSetUserConnected(user.id));
             }
         }
+
+        // Bot game inactivity watchdog: reset the timer on every state push while the game is live.
+        if (this.isBotGame) {
+            if (game.winnerNames.length === 0) {
+                this.resetBotGameInactivityTimer();
+            } else {
+                this.clearBotGameInactivityTimer();
+            }
+        }
         // for (const user of this.spectators) {
         //     if (user.socket && (user.socket.socket.connected || forceSend)) {
         //         user.socket.send('gamestate', game.getState(user.id), () => this.safeSetUserConnected(user.id));
@@ -2047,12 +2085,46 @@ export class Lobby {
         // }
     }
 
+    private resetBotGameInactivityTimer(): void {
+        if (this.botGameInactivityTimer) {
+            clearTimeout(this.botGameInactivityTimer);
+        }
+        this.botGameInactivityTimer = this.buildSafeTimeout(
+            () => this.onBotGameInactivityTimeout(),
+            Lobby.BOT_GAME_INACTIVITY_TIMEOUT_MS,
+            'Lobby: error in bot game inactivity timer'
+        );
+    }
+
+    private clearBotGameInactivityTimer(): void {
+        if (this.botGameInactivityTimer) {
+            clearTimeout(this.botGameInactivityTimer);
+            this.botGameInactivityTimer = null;
+        }
+    }
+
+    private onBotGameInactivityTimeout(): void {
+        if (!this.game || this.game.winnerNames.length > 0) {
+            return;
+        }
+
+        logger.warn('Lobby: bot game inactivity timeout — ending game in favor of bot', { lobbyId: this.id });
+
+        const botPlayer = this.botUserId ? this.game.getPlayerById(this.botUserId) : null;
+        if (!botPlayer) {
+            logger.warn('Lobby: bot game inactivity timeout but bot player not found in game', { lobbyId: this.id, botUserId: this.botUserId });
+            return;
+        }
+
+        this.game.addAlert(AlertType.Danger, 'Game ended due to inactivity.');
+        this.game.endGame(botPlayer, GameEndReason.TimerAutoForfeit);
+        this.sendGameState(this.game);
+    }
+
     private safeSetUserConnected(userId: string): void {
-        try {
-            const user = this.getUser(userId);
+        const user = this.users.find((u) => u.id === userId);
+        if (user) {
             user.state = 'connected';
-        } catch (error) {
-            logger.error(`Lobby: error setting user ${userId} connected`, { error: { message: error.message, stack: error.stack }, lobbyId: this.id, userId });
         }
     }
 

@@ -1126,13 +1126,16 @@ Please try again in a bit and, thanks a lot for your patience.`,
         // Loop through all lobbies and check if they have an ongoing game
         // reverse the order of lobbies so newest games are first
         for (const lobby of Array.from(this.lobbies.values()).reverse()) {
-            if (lobby.matchmakingType === MatchmakingType.Private) {
-                continue;
-            }
-
             if (lobby.hasOngoingGame()) {
                 if (lobby.matchmakingType === MatchmakingType.Bot) {
                     numberOfOngoingBotGames++;
+                    continue;
+                }
+
+                // Private games count toward the server capacity limit but are
+                // excluded from the public display list.
+                if (lobby.matchmakingType === MatchmakingType.Private) {
+                    numberOfOngoingGames++;
                     continue;
                 }
 

@@ -670,13 +670,8 @@ export class BotDecisionEngine {
             return this.clickButton(prompt, 'Done') ?? this.clickButton(prompt, 'Cancel') ?? this.clickFirstEnabledButton(prompt) ?? { type: 'none' };
         }
 
-        if (prompt.selectCardMode === 'single') {
-            const best = this.pickBestTarget(player, selectableCards);
-            return { type: 'cardClicked', cardUuid: best.uuid };
-        }
-
-        const first = this.pickBestTarget(player, selectableCards);
-        return { type: 'cardClicked', cardUuid: first.uuid };
+        const best = this.pickBestTarget(player, selectableCards);
+        return { type: 'cardClicked', cardUuid: best.uuid };
     }
 
     private pickBestTarget(player: Player, cards: Card[]): Card {

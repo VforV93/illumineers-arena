@@ -335,7 +335,8 @@ export class CardTargetResolver extends TargetResolver<ICardTargetsResolver<Abil
 
     public override checkTarget(context: AbilityContext): boolean {
         if (!context.targets[this.name]) {
-            return false;
+            // If the selector is optional (e.g. canChooseNoCards), choosing nothing is a valid selection
+            return this.selector.optional;
         } else if (context.choosingPlayerOverride && this.getChoosingPlayer(context) === context.player) {
             return false;
         }

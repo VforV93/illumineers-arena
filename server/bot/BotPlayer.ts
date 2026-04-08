@@ -140,11 +140,13 @@ export class BotPlayer {
                 return;
             }
 
-            // Detect new turn by checking if we're the active player in action window
+            // Reset per-turn bot state whenever a genuinely new action window starts.
+            // Each action window is a distinct UiPrompt with a unique UUID, so a UUID
+            // change reliably signals a new turn without depending on playerIsNewlyActive,
+            // which becomes false after the first game.continue() and is never true again
+            // if any between-turn prompt (e.g. trigger resolution) left the bot active.
             if (prompt.promptType === 'actionWindow' && prompt.promptUuid !== this.lastPromptUuid) {
-                if (this.lastPromptUuid === null || prompt.playerIsNewlyActive) {
-                    this.decisionEngine.resetTurnState();
-                }
+                this.decisionEngine.resetTurnState();
             }
 
             const decision = this.decisionEngine.decide(game, player, prompt);

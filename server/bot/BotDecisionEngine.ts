@@ -78,7 +78,7 @@ export class BotDecisionEngine {
 
             // Handle button prompts (menus, choices, etc.)
             if (prompt.buttons?.length > 0) {
-                return this.handleButtonPrompt(game, player, prompt);
+                return this.handleButtonPrompt(prompt);
             }
 
             return { type: 'none' };
@@ -149,11 +149,11 @@ export class BotDecisionEngine {
         const opponentLore = player.opponent?.lore ?? 0;
         const opponentCloseToWinning = opponentLore >= 14;
 
-        // 1. Ink
-        const alreadyInked = player.inkwellZone?.cards?.some((c) =>
-            (c as unknown as { inkedThisTurnVisible?: boolean }).inkedThisTurnVisible
-        );
-        if (!alreadyInked && !this.hasInkedThisTurn) {
+        // 1. Ink — InkCardSystem defaults isVisible:false, so inkedThisTurnVisible is
+        // always false after a normal ink action and cannot be used as a reliable guard.
+        // hasInkedThisTurn is the sole source of truth; it is reset by resetTurnState()
+        // which is called on every new action window UUID (new turn) in BotPlayer.
+        if (!this.hasInkedThisTurn) {
             const inkDecision = this.tryInkCard(player, selectableCards);
             if (inkDecision) {
                 this.hasInkedThisTurn = true;
@@ -189,7 +189,11 @@ export class BotDecisionEngine {
             return bestChallenge.decision;
         }
 
-        // Challenge always preferred over quest
+        // Pick whichever action scores higher; challenges win ties
+        if (bestChallenge && bestQuest) {
+            botLog(`[Bot] Challenge(${bestChallenge.score}) vs Quest(${bestQuest.score}) — picking ${bestChallenge.score >= bestQuest.score ? 'challenge' : 'quest'}`);
+            return bestChallenge.score >= bestQuest.score ? bestChallenge.decision : bestQuest.decision;
+        }
         if (bestChallenge) {
             return bestChallenge.decision;
         }
@@ -627,7 +631,7 @@ export class BotDecisionEngine {
     // BUTTON PROMPTS — menus, choices, initiative, mulligan
     // =====================================================================
 
-    private handleButtonPrompt(game: Game, player: Player, prompt: PromptState): BotDecision {
+    private handleButtonPrompt(prompt: PromptState): BotDecision {
         const title = (prompt.promptTitle || prompt.menuTitle || '').toLowerCase();
 
         if (title.includes('choose starting player') || title.includes('first player') || title.includes('choose who begins')) {

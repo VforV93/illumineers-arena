@@ -119,6 +119,13 @@ export class Lobby {
     /** When true, this lobby hosts a bot game (no action timers, auto-start on connect) */
     public isBotGame = false;
 
+    /** Player ID of the bot in a bot game, used to award the win on inactivity timeout */
+    public botUserId: string | null = null;
+
+    /** Inactivity watchdog for bot games: ends the game if no action occurs within the TTL */
+    private static readonly BOT_GAME_INACTIVITY_TIMEOUT_MS = 10 * 60 * 1000; // 10 minutes
+    private botGameInactivityTimer: NodeJS.Timeout | null = null;
+
     /** Claim victory state: set when an action timer expires */
     private claimVictoryAvailable = false;
     private claimVictoryTargetPlayerId: string | null = null;
@@ -2061,11 +2068,56 @@ export class Lobby {
                 user.socket.send('gamestate', game.getState(user.id), () => this.safeSetUserConnected(user.id));
             }
         }
+
+        // Bot game inactivity watchdog: reset the timer on every state push while the game is live.
+        if (this.isBotGame) {
+            if (game.winnerNames.length === 0) {
+                this.resetBotGameInactivityTimer();
+            } else {
+                this.clearBotGameInactivityTimer();
+            }
+        }
         // for (const user of this.spectators) {
         //     if (user.socket && (user.socket.socket.connected || forceSend)) {
         //         user.socket.send('gamestate', game.getState(user.id), () => this.safeSetUserConnected(user.id));
         //     }
         // }
+    }
+
+    private resetBotGameInactivityTimer(): void {
+        if (this.botGameInactivityTimer) {
+            clearTimeout(this.botGameInactivityTimer);
+        }
+        this.botGameInactivityTimer = this.buildSafeTimeout(
+            () => this.onBotGameInactivityTimeout(),
+            Lobby.BOT_GAME_INACTIVITY_TIMEOUT_MS,
+            'Lobby: error in bot game inactivity timer'
+        );
+    }
+
+    private clearBotGameInactivityTimer(): void {
+        if (this.botGameInactivityTimer) {
+            clearTimeout(this.botGameInactivityTimer);
+            this.botGameInactivityTimer = null;
+        }
+    }
+
+    private onBotGameInactivityTimeout(): void {
+        if (!this.game || this.game.winnerNames.length > 0) {
+            return;
+        }
+
+        logger.warn('Lobby: bot game inactivity timeout — ending game in favor of bot', { lobbyId: this.id });
+
+        const botPlayer = this.botUserId ? this.game.getPlayerById(this.botUserId) : null;
+        if (!botPlayer) {
+            logger.warn('Lobby: bot game inactivity timeout but bot player not found in game', { lobbyId: this.id, botUserId: this.botUserId });
+            return;
+        }
+
+        this.game.addAlert(AlertType.Danger, 'Game ended due to inactivity.');
+        this.game.endGame(botPlayer, GameEndReason.TimerAutoForfeit);
+        this.sendGameState(this.game);
     }
 
     private safeSetUserConnected(userId: string): void {

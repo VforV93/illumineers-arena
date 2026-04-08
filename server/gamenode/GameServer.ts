@@ -1248,6 +1248,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
             this.testGameBuilder
         );
         lobby.isBotGame = true;
+        lobby.botUserId = botUser.getId();
         lobbyRef = lobby;
 
         this.lobbies.set(lobby.id, lobby);

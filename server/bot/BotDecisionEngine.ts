@@ -466,7 +466,7 @@ export class BotDecisionEngine {
 
             botLog(`[Bot] Quest candidate: ${card.title} | score=${score} qv=${qv} isLethal=${isLethal} cost=${cost}`);
 
-            if (!best || score > best.score) {
+            if (score > 0 && (!best || score > best.score)) {
                 best = { card, score, isLethal };
             }
         }

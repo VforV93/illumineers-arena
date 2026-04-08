@@ -813,42 +813,6 @@ export class GameServer {
             }
         });
 
-        app.get('/get-bot-opponents', authMiddleware(), (_req, res) => {
-            res.json(BotDeckProvider.getBotOpponents());
-        });
-
-        app.post('/create-bot-game', authMiddleware(), async (req, res, next) => {
-            try {
-                const { deck, botOpponent } = req.body;
-                const user = req.user;
-
-                if (this.rejectIfNewGamesBlocked(res)) {
-                    return;
-                }
-                if (this.rejectIfOngoingGamesLimitReached(res, 'Creation not allowed')) {
-                    return;
-                }
-                if (!this.canUserJoinNewLobby(user.getId())) {
-                    logger.error(`GameServer (create-bot-game): User ${user.getId()} attempted to create bot game while already in a lobby`);
-                    return res.status(403).json({
-                        success: false,
-                        title: 'Creation not allowed',
-                        message: 'You left the previous game/lobby abruptly or are still in one. You can reconnect or wait 20s before starting a new game/lobby.',
-                        code: 'USER_ALREADY_IN_LOBBY'
-                    });
-                }
-
-                const format = LorcanaGameFormat.Core;
-                await this.processDeckValidation(deck, format, res, async () => {
-                    this.createBotGame(user, deck, format, botOpponent);
-                    res.status(200).json({ success: true });
-                });
-            } catch (err) {
-                logger.error('GameServer (create-bot-game) Server error:', err);
-                next(err);
-            }
-        });
-
         app.post('/join-lobby', authMiddleware(), (req, res, next) => {
             try {
                 const { lobbyId } = req.body;
@@ -960,6 +924,43 @@ export class GameServer {
                 });
             } catch (err) {
                 logger.error('GameServer (enter-queue) Server error: ', err);
+                next(err);
+            }
+        });
+
+        // Bot API routes
+        app.get('/get-bot-opponents', authMiddleware(), (_req, res) => {
+            res.json(BotDeckProvider.getBotOpponents());
+        });
+
+        app.post('/create-bot-game', authMiddleware(), async (req, res, next) => {
+            try {
+                const { deck, botOpponent } = req.body;
+                const user = req.user;
+
+                if (this.rejectIfNewGamesBlocked(res)) {
+                    return;
+                }
+                if (this.rejectIfOngoingGamesLimitReached(res, 'Creation not allowed')) {
+                    return;
+                }
+                if (!this.canUserJoinNewLobby(user.getId())) {
+                    logger.error(`GameServer (create-bot-game): User ${user.getId()} attempted to create bot game while already in a lobby`);
+                    return res.status(403).json({
+                        success: false,
+                        title: 'Creation not allowed',
+                        message: 'You left the previous game/lobby abruptly or are still in one. You can reconnect or wait 20s before starting a new game/lobby.',
+                        code: 'USER_ALREADY_IN_LOBBY'
+                    });
+                }
+
+                const format = LorcanaGameFormat.Core;
+                await this.processDeckValidation(deck, format, res, async () => {
+                    this.createBotGame(user, deck, format, botOpponent);
+                    res.status(200).json({ success: true });
+                });
+            } catch (err) {
+                logger.error('GameServer (create-bot-game) Server error:', err);
                 next(err);
             }
         });
@@ -1216,7 +1217,11 @@ Please try again in a bit and, thanks a lot for your patience.`,
         const botPlayerInstance = new BotPlayer(
             botUser.getId(),
             () => lobbyRef?.getGame(),
-            () => { const g = lobbyRef?.getGame(); if (g) lobbyRef?.sendGameState(g); }
+            () => {
+                const g = lobbyRef?.getGame(); if (g) {
+                    lobbyRef?.sendGameState(g);
+                }
+            }
         );
         const botSocket = new BotSocket(botUser, (state) => botPlayerInstance.onGameStateReceived(state));
 

@@ -34,7 +34,9 @@ export class BotPlayer {
     }
 
     private resolveGame(): Game | null {
-        if (this.game) return this.game;
+        if (this.game) {
+            return this.game;
+        }
         if (this.gameGetter) {
             const game = this.gameGetter();
             if (game) {
@@ -93,19 +95,27 @@ export class BotPlayer {
 
     private processPrompt(): void {
         const game = this.resolveGame();
-        if (!game || this.processing) return;
+        if (!game || this.processing) {
+            return;
+        }
         this.processing = true;
 
         try {
             const player = game.getPlayerById(this.botPlayerId);
-            if (!player) return;
+            if (!player) {
+                return;
+            }
 
             const prompt = player.currentPrompt();
-            if (!prompt || !prompt.promptUuid) return;
+            if (!prompt || !prompt.promptUuid) {
+                return;
+            }
 
             // Skip if waiting prompt
             const menuTitle = (prompt.menuTitle || '').toLowerCase();
-            if (menuTitle.startsWith('waiting for opponent') || menuTitle === '') return;
+            if (menuTitle.startsWith('waiting for opponent') || menuTitle === '') {
+                return;
+            }
 
             // Detect new turn by checking if we're the active player in action window
             if (prompt.promptType === 'actionWindow' && prompt.promptUuid !== this.lastPromptUuid) {
@@ -128,7 +138,7 @@ export class BotPlayer {
                 logger.warn(`BotPlayer: stuck on prompt "${prompt.promptTitle}" (${this.samePromptCount}x), forcing button click`);
                 const fallbackBtn = prompt.buttons?.find((b: any) => !b.disabled);
                 if (fallbackBtn) {
-                    const arg = /^\d+$/.test(String(fallbackBtn.arg)) ? parseInt(fallbackBtn.arg, 10) : fallbackBtn.arg;
+                    const arg = (/^\d+$/).test(String(fallbackBtn.arg)) ? parseInt(fallbackBtn.arg, 10) : fallbackBtn.arg;
                     this.executeDecision(game, { type: 'menuButton', arg: arg as any, uuid: prompt.promptUuid, method: fallbackBtn.command });
                     return;
                 }
@@ -145,7 +155,9 @@ export class BotPlayer {
     }
 
     private executeDecision(game: Game, decision: ReturnType<BotDecisionEngine['decide']>): void {
-        if (decision.type === 'none') return;
+        if (decision.type === 'none') {
+            return;
+        }
 
         try {
             switch (decision.type) {

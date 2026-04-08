@@ -71,7 +71,9 @@ export class BotDeckProvider {
     }
 
     public static getDeckByName(name: string): IDecklistInternal {
-        if (name === 'Scar') return SCAR_DECK;
+        if (name === 'Scar') {
+            return SCAR_DECK;
+        }
         return URSULA_DECK;
     }
 }

@@ -7,22 +7,22 @@ import { CardActionType, ZoneName } from '../game/core/Constants';
 import { logger } from '../logger';
 
 export type BotDecision =
-    | { type: 'menuButton'; arg: string | number; uuid: string; method?: string }
-    | { type: 'cardClicked'; cardUuid: string }
-    | { type: 'directAction'; sourceCardUuid: string; actionType: string; targetCardUuids?: string[] }
-    | { type: 'statefulPromptResults'; results: any; uuid: string }
-    | { type: 'none' };
+  | { type: 'menuButton'; arg: string | number; uuid: string; method?: string }
+  | { type: 'cardClicked'; cardUuid: string }
+  | { type: 'directAction'; sourceCardUuid: string; actionType: string; targetCardUuids?: string[] }
+  | { type: 'statefulPromptResults'; results: any; uuid: string }
+  | { type: 'none' };
 
 interface PromptState {
     menuTitle: string;
     promptTitle: string;
     promptUuid: string;
     promptType: string;
-    buttons: Array<{ text: string; arg: string; command?: string; disabled?: boolean; method?: string }>;
+    buttons: { text: string; arg: string; command?: string; disabled?: boolean; method?: string }[];
     selectCardMode: string | null;
-    displayCards: Array<{ cardUuid: string; selectionState: string; internalName?: string }>;
+    displayCards: { cardUuid: string; selectionState: string; internalName?: string }[];
     dropdownListOptions: string[];
-    perCardButtons: Array<{ text: string; arg: string; command?: string; disabled?: boolean }>;
+    perCardButtons: { text: string; arg: string; command?: string; disabled?: boolean }[];
     distributeAmongTargets: any;
     selectOrder: boolean;
     gameObject?: any;
@@ -111,7 +111,9 @@ export class BotDecisionEngine {
     }
 
     private isWaitingPrompt(prompt: PromptState): boolean {
-        if (!prompt || !prompt.promptUuid) return true;
+        if (!prompt || !prompt.promptUuid) {
+            return true;
+        }
         const title = (prompt.menuTitle || '').toLowerCase();
         return title.startsWith('waiting for opponent') || title === '';
     }
@@ -517,8 +519,12 @@ export class BotDecisionEngine {
             return card.getActions().some((a) => a.getActionType() === CardActionType.Ink && a.meetsRequirements(a.createContext(player)) === '');
         });
 
-        if (inkableCards.length === 0) return null;
-        if (player.handZone.cards.length <= 2) return null;
+        if (inkableCards.length === 0) {
+            return null;
+        }
+        if (player.handZone.cards.length <= 2) {
+            return null;
+        }
 
         const scored = inkableCards.map((card) => {
             let score = 0;
@@ -526,15 +532,21 @@ export class BotDecisionEngine {
             const cost = playable?.printedCost ?? 0;
             const inkCount = player.readyInksCount + player.exertedInkCount;
 
-            if (cost > inkCount + 2) score += 3;
+            if (cost > inkCount + 2) {
+                score += 3;
+            }
 
             const questValue = this.asCharacter(card)?.getQuestValue() ?? 0;
             score += Math.max(0, 3 - questValue);
 
             const handDuplicates = player.handZone.cards.filter((c) => c.title === card.title).length;
-            if (handDuplicates > 1) score += 2;
+            if (handDuplicates > 1) {
+                score += 2;
+            }
 
-            if (inkCount < 3) score += Math.min(cost, 3);
+            if (inkCount < 3) {
+                score += Math.min(cost, 3);
+            }
 
             return { card, score };
         });
@@ -545,19 +557,25 @@ export class BotDecisionEngine {
 
     private tryPlayCard(game: Game, player: Player, selectableCards: Card[]): BotDecision | null {
         const handCards = selectableCards.filter((card) => card.zoneName === ZoneName.Hand && !this.failedCardUuids.has(card.uuid));
-        const playableCards: Array<{ card: Card; actionType: CardActionType; targetUuid?: string; score: number }> = [];
+        const playableCards: { card: Card; actionType: CardActionType; targetUuid?: string; score: number }[] = [];
 
         for (const card of handCards) {
             const actions = card.getActions();
             for (const action of actions) {
                 const actionType = action.getActionType();
-                if (action.meetsRequirements(action.createContext(player)) !== '') continue;
+                if (action.meetsRequirements(action.createContext(player)) !== '') {
+                    continue;
+                }
 
                 if (actionType === CardActionType.Play || actionType === CardActionType.PlayWithSing || actionType === CardActionType.PlayWithSingTogether) {
                     let score = 0;
                     const cost = this.asPlayable(card)?.printedCost ?? 0;
-                    if (actionType === CardActionType.PlayWithSing || actionType === CardActionType.PlayWithSingTogether) score += 8;
-                    if (card.isCharacter()) score += 3;
+                    if (actionType === CardActionType.PlayWithSing || actionType === CardActionType.PlayWithSingTogether) {
+                        score += 8;
+                    }
+                    if (card.isCharacter()) {
+                        score += 3;
+                    }
                     score += Math.max(0, 6 - cost);
                     score += this.asCharacter(card)?.getQuestValue() ?? 0;
                     playableCards.push({ card, actionType, score });
@@ -570,7 +588,9 @@ export class BotDecisionEngine {
             }
         }
 
-        if (playableCards.length === 0) return null;
+        if (playableCards.length === 0) {
+            return null;
+        }
 
         playableCards.sort((a, b) => b.score - a.score);
         const best = playableCards[0];
@@ -611,12 +631,16 @@ export class BotDecisionEngine {
 
         if (title.includes('choose starting player') || title.includes('first player') || title.includes('choose who begins')) {
             const selfBtn = this.clickButton(prompt, 'Yourself');
-            if (selfBtn) return selfBtn;
+            if (selfBtn) {
+                return selfBtn;
+            }
         }
 
         if (title.includes('mulligan')) {
             const keepBtn = this.clickButton(prompt, 'Keep Hand') ?? this.clickButton(prompt, 'Keep') ?? this.clickButton(prompt, 'Done');
-            if (keepBtn) return keepBtn;
+            if (keepBtn) {
+                return keepBtn;
+            }
         }
 
         if (title.includes('game over') || title.includes('winner')) {
@@ -770,7 +794,9 @@ export class BotDecisionEngine {
         let remaining = amount;
 
         for (const target of targets) {
-            if (remaining <= 0) break;
+            if (remaining <= 0) {
+                break;
+            }
             const give = Math.min(remaining, maxPerTarget);
             distribution.push({ uuid: target.uuid, amount: give });
             remaining -= give;
@@ -800,18 +826,22 @@ export class BotDecisionEngine {
         const button = prompt.buttons?.find(
             (b) => !b.disabled && b.text.toLowerCase() === text.toLowerCase()
         );
-        if (!button) return null;
+        if (!button) {
+            return null;
+        }
         return { type: 'menuButton', arg: this.parseArg(button.arg), uuid: prompt.promptUuid, method: button.command };
     }
 
     private clickFirstEnabledButton(prompt: PromptState): BotDecision | null {
         const button = prompt.buttons?.find((b) => !b.disabled);
-        if (!button) return null;
+        if (!button) {
+            return null;
+        }
         return { type: 'menuButton', arg: this.parseArg(button.arg), uuid: prompt.promptUuid, method: button.command };
     }
 
     private parseArg(arg: string): string | number {
-        if (/^\d+$/.test(String(arg))) {
+        if ((/^\d+$/).test(String(arg))) {
             return parseInt(arg, 10);
         }
         return arg;

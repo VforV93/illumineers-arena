@@ -4,7 +4,7 @@ import type { Card } from '../game/core/card/Card';
 import type { ICharacterCard } from '../game/core/card/propertyMixins/CharacterProperties';
 import type { IPlayableCard } from '../game/core/card/baseClasses/PlayableCard';
 import { CardActionType, ZoneName } from '../game/core/Constants';
-import { logger } from '../logger';
+import { botLog, botError } from './BotLogger';
 
 export type BotDecision =
   | { type: 'menuButton'; arg: string | number; uuid: string; method?: string }
@@ -83,7 +83,7 @@ export class BotDecisionEngine {
             return { type: 'none' };
         } catch (err) {
             const error = err instanceof Error ? err : new Error(String(err));
-            logger.error(`BotDecisionEngine: error making decision — ${error.message}\n${error.stack}`);
+            botError(`BotDecisionEngine: error making decision — ${error.message}\n${error.stack}`);
             // Fallback: try to click any enabled button
             return this.clickFirstEnabledButton(prompt) ?? { type: 'none' };
         }
@@ -131,15 +131,15 @@ export class BotDecisionEngine {
             const char = this.asCharacter(card);
             const inPlay = card.zoneName === ZoneName.Character || card.zoneName === ZoneName.Item || card.zoneName === ZoneName.Location;
             if (char && inPlay) {
-                logger.info(
+                botLog(
                     `[Bot] Card: "${card.title}" zone=${card.zoneName} str=${char.getStrength()} will=${char.getWillpower()} qv=${char.getQuestValue()} dmg=${char.damage} cost=${char.printedCost}`
                 );
             } else if (char) {
-                logger.info(
+                botLog(
                     `[Bot] Card: "${card.title}" zone=${card.zoneName} str=${char.getStrength()} will=${char.getWillpower()} qv=${char.getQuestValue()} cost=${char.printedCost}`
                 );
             } else {
-                logger.info(`[Bot] Card: "${card.title}" zone=${card.zoneName} cost=${playable?.printedCost ?? '?'}`);
+                botLog(`[Bot] Card: "${card.title}" zone=${card.zoneName} cost=${playable?.printedCost ?? '?'}`);
             }
         }
 
@@ -176,7 +176,7 @@ export class BotDecisionEngine {
         const bestChallenge = this.evaluateBestChallenge(game, player, selectableCards, myLore, opponentLore);
         const bestQuest = this.evaluateBestQuest(game, player, selectableCards, myLore, opponentLore);
 
-        logger.info(`[Bot] Action window: challenge=${bestChallenge?.score ?? 'N/A'} quest=${bestQuest?.score ?? 'N/A'}`);
+        botLog(`[Bot] Action window: challenge=${bestChallenge?.score ?? 'N/A'} quest=${bestQuest?.score ?? 'N/A'}`);
 
         // Always take lethal quest if available
         if (bestQuest && bestQuest.isLethal) {
@@ -234,17 +234,17 @@ export class BotDecisionEngine {
         const opponentExerted = opponentAllCharacters.filter((c) => c.isCharacter() && c.zoneName === ZoneName.Character && (c as ICharacterCard).exerted);
 
         if (myCharacters.length === 0) {
-            logger.info(`[Bot] Challenge → N/A: no ready characters in play (opponentChars=${opponentAllCharacters.length} opponentExerted=${opponentExerted.length})`);
+            botLog(`[Bot] Challenge → N/A: no ready characters in play (opponentChars=${opponentAllCharacters.length} opponentExerted=${opponentExerted.length})`);
             return null;
         }
 
-        logger.info(`[Bot] Challenge eval: myChars=${myCharacters.length} opponentChars=${opponentAllCharacters.length} opponentExerted=${opponentExerted.length}`);
+        botLog(`[Bot] Challenge eval: myChars=${myCharacters.length} opponentChars=${opponentAllCharacters.length} opponentExerted=${opponentExerted.length}`);
 
         // Log each exerted opponent so we know what's targetable
         for (const opp of opponentExerted) {
             if (opp.isCharacter()) {
                 const oc = opp as ICharacterCard;
-                logger.info(`[Bot] Opponent exerted: ${oc.title} str=${oc.getStrength()} will=${oc.getWillpower()} dmg=${oc.damage} qv=${oc.getQuestValue()} cost=${oc.printedCost}`);
+                botLog(`[Bot] Opponent exerted: ${oc.title} str=${oc.getStrength()} will=${oc.getWillpower()} dmg=${oc.damage} qv=${oc.getQuestValue()} cost=${oc.printedCost}`);
             }
         }
 
@@ -255,24 +255,24 @@ export class BotDecisionEngine {
 
             const rawChallengeAction = actions.find((a) => a.getActionType() === CardActionType.Challenge);
             if (!rawChallengeAction) {
-                logger.info(`[Bot] Challenge skip ${card.title} (str=${card.getStrength()} will=${card.getWillpower()}): no Challenge action`);
+                botLog(`[Bot] Challenge skip ${card.title} (str=${card.getStrength()} will=${card.getWillpower()}): no Challenge action`);
                 continue;
             }
             const reqResult = rawChallengeAction.meetsRequirements(rawChallengeAction.createContext(player));
             if (reqResult !== '') {
-                logger.info(`[Bot] Challenge skip ${card.title} (str=${card.getStrength()} will=${card.getWillpower()}): req="${reqResult}"`);
+                botLog(`[Bot] Challenge skip ${card.title} (str=${card.getStrength()} will=${card.getWillpower()}): req="${reqResult}"`);
                 continue;
             }
 
             const challengeTargets = player.getLegalChallengeTargetsForCard(card.uuid);
             if (!challengeTargets || challengeTargets.length === 0) {
-                logger.info(`[Bot] Challenge skip ${card.title} (str=${card.getStrength()} will=${card.getWillpower()}): no legal targets`);
+                botLog(`[Bot] Challenge skip ${card.title} (str=${card.getStrength()} will=${card.getWillpower()}): no legal targets`);
                 continue;
             }
 
             const myStr = card.getStrength();
             if (myStr === 0) {
-                logger.info(`[Bot] Challenge skip ${card.title}: str=0 → will quest instead`);
+                botLog(`[Bot] Challenge skip ${card.title}: str=0 → will quest instead`);
                 continue;
             }
             const myWill = card.getWillpower();
@@ -350,7 +350,7 @@ export class BotDecisionEngine {
                     score += 4;
                 }
 
-                logger.info(`[Bot] Challenge candidate: ${card.title} → ${tChar.title} | score=${score} iKill=${iKillTarget} survivesMe=${!targetKillsMe} futureLore=${futureLoreDenied.toFixed(1)} deniesCritical=${deniesCriticalLore}`);
+                botLog(`[Bot] Challenge candidate: ${card.title} → ${tChar.title} | score=${score} iKill=${iKillTarget} survivesMe=${!targetKillsMe} futureLore=${futureLoreDenied.toFixed(1)} deniesCritical=${deniesCriticalLore}`);
 
                 if (score > 0 && (!best || score > best.score)) {
                     best = { card, targetUuid, score, deniesCriticalLore };
@@ -359,11 +359,11 @@ export class BotDecisionEngine {
         }
 
         if (!best) {
-            logger.info('[Bot] Challenge result: N/A — no candidate scored > 0');
+            botLog('[Bot] Challenge result: N/A — no candidate scored > 0');
             return null;
         }
         const bestTarget = this.asCharacter(game.findAnyCardInAnyList(best.targetUuid));
-        logger.info(`[Bot] Challenge result: ${best.card.title} → ${bestTarget?.title ?? best.targetUuid} | score=${best.score}`);
+        botLog(`[Bot] Challenge result: ${best.card.title} → ${bestTarget?.title ?? best.targetUuid} | score=${best.score}`);
         return {
             decision: {
                 type: 'directAction',
@@ -465,7 +465,7 @@ export class BotDecisionEngine {
                 }
             }
 
-            logger.info(`[Bot] Quest candidate: ${card.title} | score=${score} qv=${qv} isLethal=${isLethal} cost=${cost}`);
+            botLog(`[Bot] Quest candidate: ${card.title} | score=${score} qv=${qv} isLethal=${isLethal} cost=${cost}`);
 
             if (!best || score > best.score) {
                 best = { card, score, isLethal };
@@ -475,7 +475,7 @@ export class BotDecisionEngine {
         if (!best || best.score <= 0) {
             return null;
         }
-        logger.info(`[Bot] Best quest: ${best.card.title} | score=${best.score}`);
+        botLog(`[Bot] Best quest: ${best.card.title} | score=${best.score}`);
         return {
             decision: { type: 'directAction', sourceCardUuid: best.card.uuid, actionType: CardActionType.Quest },
             score: best.score,
@@ -719,17 +719,17 @@ export class BotDecisionEngine {
                     const cost = c ? (this.asPlayable(c)?.printedCost ?? '?') : '?';
                     return `${name}(${cost})`;
                 }).join(', ');
-                logger.info(`[Bot] Opening hand: ${handSummary}`);
+                botLog(`[Bot] Opening hand: ${handSummary}`);
             }
             for (const dc of selectable) {
                 const card = game.findAnyCardInAnyList(dc.cardUuid);
                 const cost = card ? (this.asPlayable(card)?.printedCost ?? 0) : 0;
                 if (cost >= 4) {
-                    logger.info(`[Bot] Mulligan: selecting ${dc.internalName ?? dc.cardUuid} (cost ${cost})`);
+                    botLog(`[Bot] Mulligan: selecting ${dc.internalName ?? dc.cardUuid} (cost ${cost})`);
                     return { type: 'menuButton', arg: dc.cardUuid, uuid: prompt.promptUuid, method: 'menuButton' };
                 }
             }
-            logger.info('[Bot] Mulligan: clicking Done');
+            botLog('[Bot] Mulligan: clicking Done');
             return this.clickButton(prompt, 'Done') ?? this.clickFirstEnabledButton(prompt) ?? { type: 'none' };
         }
 

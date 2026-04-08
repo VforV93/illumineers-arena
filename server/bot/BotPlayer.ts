@@ -1,6 +1,6 @@
 import type Game from '../game/core/Game';
 import { BotDecisionEngine } from './BotDecisionEngine';
-import { logger } from '../logger';
+import { botLog, botWarn, botError } from './BotLogger';
 
 export class BotPlayer {
     private game: Game | null = null;
@@ -50,28 +50,28 @@ export class BotPlayer {
     public onGameStateReceived(_state: any): void {
         const game = this.resolveGame();
         if (!game) {
-            logger.warn('BotPlayer: game not yet resolved, skipping');
+            botWarn('BotPlayer: game not yet resolved, skipping');
             return;
         }
 
         const player = game.getPlayerById(this.botPlayerId);
         if (!player) {
-            logger.warn(`BotPlayer: player ${this.botPlayerId} not found in game`);
+            botWarn(`BotPlayer: player ${this.botPlayerId} not found in game`);
             return;
         }
 
         const prompt = player.currentPrompt();
         if (!prompt || !prompt.promptUuid) {
-            logger.info('BotPlayer: no prompt or no promptUuid');
+            botLog('BotPlayer: no prompt or no promptUuid');
             return;
         }
 
-        logger.info(`BotPlayer: received prompt — type="${prompt.promptType}" title="${prompt.promptTitle}" menu="${prompt.menuTitle}" uuid="${prompt.promptUuid}" buttons=${prompt.buttons?.length ?? 0}`);
+        botLog(`BotPlayer: received prompt — type="${prompt.promptType}" title="${prompt.promptTitle}" menu="${prompt.menuTitle}" uuid="${prompt.promptUuid}" buttons=${prompt.buttons?.length ?? 0}`);
 
         // Skip if waiting for opponent
         const menuTitle = (prompt.menuTitle || '').toLowerCase();
         if (menuTitle.startsWith('waiting for opponent') || menuTitle === '') {
-            logger.info(`BotPlayer: skipping waiting prompt — "${menuTitle}"`);
+            botLog(`BotPlayer: skipping waiting prompt — "${menuTitle}"`);
             return;
         }
 
@@ -135,7 +135,7 @@ export class BotPlayer {
             // If we've been stuck on the same prompt for 2+ attempts, force a button click
             // to break out of loops (e.g. cardClicked not resolving a triggered ability prompt)
             if (this.samePromptCount >= 2) {
-                logger.warn(`BotPlayer: stuck on prompt "${prompt.promptTitle}" (${this.samePromptCount}x), forcing button click`);
+                botWarn(`BotPlayer: stuck on prompt "${prompt.promptTitle}" (${this.samePromptCount}x), forcing button click`);
                 const fallbackBtn = prompt.buttons?.find((b: any) => !b.disabled);
                 if (fallbackBtn) {
                     const arg = (/^\d+$/).test(String(fallbackBtn.arg)) ? parseInt(fallbackBtn.arg, 10) : fallbackBtn.arg;
@@ -145,10 +145,10 @@ export class BotPlayer {
             }
 
             const decision = this.decisionEngine.decide(game, player, prompt);
-            logger.info(`BotPlayer: decision — type="${decision.type}" ${decision.type === 'menuButton' ? `arg="${decision.arg}"` : ''} ${decision.type === 'cardClicked' ? `card="${decision.cardUuid}"` : ''}`);
+            botLog(`BotPlayer: decision — type="${decision.type}" ${decision.type === 'menuButton' ? `arg="${decision.arg}"` : ''} ${decision.type === 'cardClicked' ? `card="${decision.cardUuid}"` : ''}`);
             this.executeDecision(game, decision);
         } catch (err) {
-            logger.error('BotPlayer: error processing prompt', { error: err?.message, stack: err?.stack });
+            botError('BotPlayer: error processing prompt', { error: err?.message, stack: err?.stack });
         } finally {
             this.processing = false;
         }
@@ -183,9 +183,9 @@ export class BotPlayer {
             game.continue();
             // Push updated game state to all players (including bot) so follow-up prompts are delivered
             this.onAfterAction?.();
-            logger.info('BotPlayer: decision executed and game continued');
+            botLog('BotPlayer: decision executed and game continued');
         } catch (err) {
-            logger.error('BotPlayer: error executing decision', {
+            botError('BotPlayer: error executing decision', {
                 error: err?.message,
                 stack: err?.stack,
                 decisionType: decision.type,

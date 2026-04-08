@@ -1145,8 +1145,8 @@ Please try again in a bit and, thanks a lot for your patience.`,
 
                     formatEntry.numberOfOngoingGames++;
 
-                    // don't show entries for private games
-                    if (lobby.matchmakingType !== MatchmakingType.Private) { // TODO: this is different compared to forceteki
+                    // don't show entries for private or bot games
+                    if (lobby.matchmakingType !== MatchmakingType.Private && lobby.matchmakingType !== MatchmakingType.Bot) {
                         formatEntry.ongoingGames.push(gameState);
                     }
                 }
@@ -1228,7 +1228,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
         // Create lobby
         const lobby = new Lobby(
             'Bot Game',
-            MatchmakingType.Private,
+            MatchmakingType.Bot,
             format,
             GamesToWinMode.BestOfOne,
             this.cardDataGetter,
@@ -1697,8 +1697,8 @@ Please try again in a bit and, thanks a lot for your patience.`,
                         logger.error('GameServer: Error in setTimeout for onSocketDisconnected (matchmaking):', err);
                     }
                 }, timeoutValue);
-            } else if (lobby?.matchmakingType === MatchmakingType.Private) {
-                // Private games do not use action timers. Keep the old timeout cleanup to avoid zombie lobbies/games.
+            } else if (lobby?.matchmakingType === MatchmakingType.Private || lobby?.matchmakingType === MatchmakingType.Bot) {
+                // Private and bot games do not use action timers. Keep the old timeout cleanup to avoid zombie lobbies/games.
                 const timeoutValue = timeoutSeconds * 1000;
 
                 setTimeout(() => {

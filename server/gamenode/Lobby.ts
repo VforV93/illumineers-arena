@@ -58,6 +58,7 @@ export enum MatchmakingType {
     Custom = 'Custom',
     Private = 'Private',
     Quick = 'Quick',
+    Bot = 'Bot',
 }
 
 export interface RematchRequest {
@@ -135,14 +136,14 @@ export class Lobby {
         testGameBuilder?: any
     ) {
         Contract.assertTrue(
-            [MatchmakingType.Custom, MatchmakingType.Private, MatchmakingType.Quick].includes(matchmakingType),
+            [MatchmakingType.Custom, MatchmakingType.Private, MatchmakingType.Quick, MatchmakingType.Bot].includes(matchmakingType),
             `Lobby game type ${matchmakingType} doesn't match any MatchmakingType values`
         );
         this._id = uuid();
         this._lobbyName = lobbyName || `Game #${this._id.substring(0, 6)}`;
         this.gameChat = new GameChat(() => this.sendLobbyState());
-        this.connectionLink = matchmakingType !== MatchmakingType.Quick ? this.createLobbyLink() : null;
-        this.isPrivate = matchmakingType === MatchmakingType.Private;
+        this.connectionLink = (matchmakingType !== MatchmakingType.Quick && matchmakingType !== MatchmakingType.Bot) ? this.createLobbyLink() : null;
+        this.isPrivate = matchmakingType === MatchmakingType.Private || matchmakingType === MatchmakingType.Bot;
         this.matchmakingType = matchmakingType;
         this.cardDataGetter = cardDataGetter;
         this.testGameBuilder = testGameBuilder;

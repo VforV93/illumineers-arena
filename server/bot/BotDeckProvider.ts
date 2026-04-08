@@ -61,19 +61,17 @@ const BOT_OPPONENTS: IBotOpponentConfig[] = [
     { name: 'Scar' },
 ];
 
-export class BotDeckProvider {
-    public static getDefaultDeck(): IDecklistInternal {
-        return URSULA_DECK;
-    }
+export function getDefaultDeck(): IDecklistInternal {
+    return URSULA_DECK;
+}
 
-    public static getBotOpponents(): IBotOpponentConfig[] {
-        return BOT_OPPONENTS;
-    }
+export function getBotOpponents(): IBotOpponentConfig[] {
+    return BOT_OPPONENTS;
+}
 
-    public static getDeckByName(name: string): IDecklistInternal {
-        if (name === 'Scar') {
-            return SCAR_DECK;
-        }
-        return URSULA_DECK;
+export function getDeckByName(name: string): IDecklistInternal {
+    if (name === 'Scar') {
+        return SCAR_DECK;
     }
+    return URSULA_DECK;
 }

@@ -24,7 +24,7 @@ import { GamesToWinMode, LorcanaGameFormat } from '../LorcanaGameFormat';
 import { BotUser } from '../bot/BotUser';
 import { BotSocket } from '../bot/BotSocket';
 import { BotPlayer } from '../bot/BotPlayer';
-import { BotDeckProvider } from '../bot/BotDeckProvider';
+import { getBotOpponents, getDeckByName } from '../bot/BotDeckProvider';
 import type { IDecklistInternal, IInternalCardEntry } from '../utils/deck/DeckInterfaces';
 import { authMiddleware, requireCardBackHandler, requireCardVariantHandler, requireModerator } from '../middleware/AuthMiddleWare';
 import { UserFactory } from '../utils/user/UserFactory';
@@ -930,7 +930,7 @@ export class GameServer {
 
         // Bot API routes
         app.get('/get-bot-opponents', authMiddleware(), (_req, res) => {
-            res.json(BotDeckProvider.getBotOpponents());
+            res.json(getBotOpponents());
         });
 
         app.post('/create-bot-game', authMiddleware(), async (req, res, next) => {
@@ -1248,7 +1248,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
         this.userLobbyMap.set(user.getId(), { lobbyId: lobby.id, role: UserRole.Player });
 
         // Add bot player with its deck and socket
-        const botDeck = BotDeckProvider.getDeckByName(botOpponentName ?? 'Ursula');
+        const botDeck = getDeckByName(botOpponentName ?? 'Ursula');
         lobby.createLobbyUser(botUser, botDeck);
         await lobby.addLobbyUserAsync(botUser, botSocket);
 

@@ -12,7 +12,8 @@ export class BotPlayer {
     private readonly delayMax: number;
     private pendingTimeout: NodeJS.Timeout | null = null;
     private lastPromptUuid: string | null = null;
-    private samePromptCount = 0;
+    private lastDecisionKey: string | null = null;
+    private sameDecisionCount = 0;
     private processing = false;
 
     public constructor(
@@ -124,33 +125,47 @@ export class BotPlayer {
                 }
             }
 
-            // Track same-prompt loops: if the prompt UUID hasn't changed, we might be stuck
-            if (prompt.promptUuid === this.lastPromptUuid) {
-                this.samePromptCount++;
+            const decision = this.decisionEngine.decide(game, player, prompt);
+            botLog(`BotPlayer: decision — type="${decision.type}" ${decision.type === 'menuButton' ? `arg="${decision.arg}"` : ''} ${decision.type === 'cardClicked' ? `card="${decision.cardUuid}"` : ''}`);
+
+            // Stuck detection: only treat it as stuck when the SAME decision fires on the SAME
+            // prompt UUID more than twice in a row. Selecting different cards on a multi-select
+            // prompt (mulligan, multi-target) produces different decision keys each time and must
+            // NOT trigger the fallback — doing so was the original bug.
+            const decisionKey = this.makeDecisionKey(decision);
+            if (prompt.promptUuid === this.lastPromptUuid && decisionKey === this.lastDecisionKey) {
+                this.sameDecisionCount++;
             } else {
-                this.samePromptCount = 0;
+                this.sameDecisionCount = 0;
             }
             this.lastPromptUuid = prompt.promptUuid;
+            this.lastDecisionKey = decisionKey;
 
-            // If we've been stuck on the same prompt for 2+ attempts, force a button click
-            // to break out of loops (e.g. cardClicked not resolving a triggered ability prompt)
-            if (this.samePromptCount >= 2) {
-                botWarn(`BotPlayer: stuck on prompt "${prompt.promptTitle}" (${this.samePromptCount}x), forcing button click`);
+            if (this.sameDecisionCount >= 2) {
+                botWarn(`BotPlayer: stuck on prompt "${prompt.promptTitle}" — decision "${decisionKey}" repeated ${this.sameDecisionCount}x, forcing button click`);
                 const fallbackBtn = prompt.buttons?.find((b: any) => !b.disabled);
                 if (fallbackBtn) {
                     const arg = (/^\d+$/).test(String(fallbackBtn.arg)) ? parseInt(fallbackBtn.arg, 10) : fallbackBtn.arg;
+                    this.sameDecisionCount = 0;
                     this.executeDecision(game, { type: 'menuButton', arg: arg as any, uuid: prompt.promptUuid, method: fallbackBtn.command });
                     return;
                 }
             }
-
-            const decision = this.decisionEngine.decide(game, player, prompt);
-            botLog(`BotPlayer: decision — type="${decision.type}" ${decision.type === 'menuButton' ? `arg="${decision.arg}"` : ''} ${decision.type === 'cardClicked' ? `card="${decision.cardUuid}"` : ''}`);
             this.executeDecision(game, decision);
         } catch (err) {
             botError('BotPlayer: error processing prompt', { error: err?.message, stack: err?.stack });
         } finally {
             this.processing = false;
+        }
+    }
+
+    private makeDecisionKey(decision: ReturnType<BotDecisionEngine['decide']>): string {
+        switch (decision.type) {
+            case 'menuButton': return `menuButton:${decision.uuid}:${decision.arg}`;
+            case 'cardClicked': return `cardClicked:${decision.cardUuid}`;
+            case 'directAction': return `directAction:${decision.sourceCardUuid}:${decision.actionType}`;
+            case 'statefulPromptResults': return `statefulPromptResults:${decision.uuid}`;
+            case 'none': return 'none';
         }
     }
 

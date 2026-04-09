@@ -28,6 +28,8 @@ import { getBotOpponents, getDeckByName } from '../bot/BotDeckProvider';
 import type { IDecklistInternal, IInternalCardEntry } from '../utils/deck/DeckInterfaces';
 import { authMiddleware, requireCardBackHandler, requireCardVariantHandler, requireModerator } from '../middleware/AuthMiddleWare';
 import { UserFactory } from '../utils/user/UserFactory';
+import { Role, RoleSource, mapKofiTierToRole } from '../utils/RoleUtils';
+import { getMongoDbServiceAsync } from '../services/MongoDBService';
 import type { IQueueFormatKey, QueuedPlayer } from './QueueHandler';
 import { QueueHandler } from './QueueHandler';
 import { usernameContainsProfanity } from '../utils/profanityFilter/ProfanityFilter';
@@ -254,6 +256,185 @@ export class GameServer {
             }
         });
 
+
+        // ── Ko-fi webhook (no auth — verified via KOFI_VERIFICATION_TOKEN) ──
+        app.post('/kofi/webhook', express.urlencoded({ extended: true }), async (req, res, next) => {
+            try {
+                logger.info('Ko-fi webhook received', { contentType: req.headers['content-type'], hasBody: !!req.body, hasData: !!req.body?.data });
+
+                if (!req.body?.data) {
+                    logger.warn('Ko-fi webhook: no data field in body', { body: JSON.stringify(req.body).substring(0, 500) });
+                    return res.status(400).json({ error: 'Missing data field' });
+                }
+
+                const data = JSON.parse(req.body.data);
+                logger.info('Ko-fi webhook parsed', { type: data.type, email: data.email, tierName: data.tier_name, amount: data.amount });
+
+                if (data.verification_token !== env.KOFI_VERIFICATION_TOKEN) {
+                    logger.warn('Ko-fi webhook: invalid verification token');
+                    return res.status(403).json({ error: 'Invalid verification token' });
+                }
+
+                const dbService = await getMongoDbServiceAsync();
+                const kofiEmail = data.email?.toLowerCase();
+
+                if (!kofiEmail) {
+                    logger.warn('Ko-fi webhook: no email in payload');
+                    return res.status(200).json({ status: 'no_email' });
+                }
+
+                // Handle subscription cancellation
+                if (data.type === 'Subscription' && !data.is_subscription_payment) {
+                    const user = await dbService.findUserByKofiEmailAsync(kofiEmail);
+                    if (user) {
+                        const lastPayment = user.kofiData?.lastPaymentAt || new Date().toISOString();
+                        const expiresAt = new Date(new Date(lastPayment).getTime() + 30 * 24 * 60 * 60 * 1000).toISOString();
+                        await dbService.updateUserProfileAsync(user.id, {
+                            kofiData: { ...user.kofiData, kofiEmail, isActive: false, expiresAt },
+                        });
+                        logger.info('Ko-fi subscription cancelled, grace period set', { userId: user.id, expiresAt });
+                    }
+                    return res.status(200).json({ status: 'cancellation_processed' });
+                }
+
+                // Handle payment (new subscription, renewal, or donation)
+                const role = mapKofiTierToRole(data.tier_name, data.amount);
+                const user = await dbService.findUserByKofiEmailAsync(kofiEmail);
+
+                if (!user) {
+                    await dbService.saveUnmatchedKofiWebhookAsync(data);
+                    logger.info('Ko-fi webhook: no user found, stored for later linking', { kofiEmail });
+                    return res.status(200).json({ status: 'stored_for_linking' });
+                }
+
+                await dbService.updateUserProfileAsync(user.id, {
+                    role,
+                    roleSource: RoleSource.Kofi,
+                    roleUpdatedAt: new Date().toISOString(),
+                    kofiData: {
+                        kofiEmail,
+                        tierName: data.tier_name || null,
+                        isActive: true,
+                        lastPaymentAt: new Date().toISOString(),
+                        expiresAt: undefined,
+                        kofiTransactionId: data.kofi_transaction_id,
+                    },
+                });
+
+                logger.info('Ko-fi webhook: user role updated', { userId: user.id, role, tier: data.tier_name });
+                return res.status(200).json({ status: 'ok' });
+            } catch (err) {
+                logger.error('Ko-fi webhook error:', { error: err instanceof Error ? err.message : String(err) });
+                next(err);
+            }
+        });
+
+        // ── Ko-fi email linking ──
+        app.post('/link-kofi-email', authMiddleware('link-kofi-email'), async (req, res, next) => {
+            try {
+                const { kofiEmail } = req.body;
+                if (!kofiEmail || typeof kofiEmail !== 'string') {
+                    return res.status(400).json({ success: false, message: 'kofiEmail is required' });
+                }
+
+                const dbService = await getMongoDbServiceAsync();
+                const normalizedEmail = kofiEmail.toLowerCase().trim();
+                const userId = (req as any).user.getId();
+
+                // Update user's kofiData with the linked email
+                const currentProfile = await dbService.getUserProfileAsync(userId);
+                const currentKofiData = currentProfile?.kofiData;
+                await dbService.updateUserProfileAsync(userId, {
+                    kofiData: {
+                        ...(currentKofiData || { isActive: false }),
+                        kofiEmail: normalizedEmail,
+                    },
+                });
+
+                // Check for unmatched webhooks and apply pending purchases
+                const pending = await dbService.popUnmatchedKofiWebhooksAsync(normalizedEmail);
+                if (pending.length > 0) {
+                    // Apply the most recent webhook
+                    const latest = pending[pending.length - 1];
+                    const role = mapKofiTierToRole(latest.tier_name as string, latest.amount as string);
+                    await dbService.updateUserProfileAsync(userId, {
+                        role,
+                        roleSource: RoleSource.Kofi,
+                        roleUpdatedAt: new Date().toISOString(),
+                        kofiData: {
+                            kofiEmail: normalizedEmail,
+                            tierName: (latest.tier_name as string) || null,
+                            isActive: true,
+                            lastPaymentAt: new Date().toISOString(),
+                            kofiTransactionId: latest.kofi_transaction_id as string,
+                        },
+                    });
+                    logger.info('Linked Ko-fi email and applied pending purchase', { userId, role });
+                    return res.status(200).json({ success: true, linked: true, pendingApplied: true, role });
+                }
+
+                logger.info('Linked Ko-fi email', { userId, kofiEmail: normalizedEmail });
+                return res.status(200).json({ success: true, linked: true, pendingApplied: false });
+            } catch (err) {
+                next(err);
+            }
+        });
+
+        app.get('/kofi-link-status', authMiddleware('kofi-link-status'), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                const userId = (req as any).user.getId();
+                const profile = await dbService.getUserProfileAsync(userId);
+                const kofiData = profile?.kofiData;
+
+                return res.status(200).json({
+                    linked: !!kofiData?.kofiEmail,
+                    kofiEmail: kofiData?.kofiEmail || null,
+                    tierName: kofiData?.tierName || null,
+                    isActive: kofiData?.isActive || false,
+                });
+            } catch (err) {
+                next(err);
+            }
+        });
+
+        // ── Admin: set user role ──
+        app.post('/admin/set-user-role', authMiddleware('admin-set-user-role'), requireModerator(), async (req, res, next) => {
+            try {
+                const { targetUserId, role, protect } = req.body;
+
+                if (!targetUserId || !role) {
+                    return res.status(400).json({ success: false, message: 'targetUserId and role are required' });
+                }
+                if (!Object.values(Role).includes(role)) {
+                    return res.status(400).json({ success: false, message: 'Invalid role' });
+                }
+
+                const dbService = await getMongoDbServiceAsync();
+                const targetUser = await dbService.getUserProfileAsync(targetUserId);
+                if (!targetUser) {
+                    return res.status(404).json({ success: false, message: 'User not found' });
+                }
+
+                await dbService.updateUserProfileAsync(targetUserId, {
+                    role,
+                    roleSource: RoleSource.Admin,
+                    roleProtected: protect !== false,
+                    roleUpdatedAt: new Date().toISOString(),
+                });
+
+                logger.info('Admin set user role', {
+                    adminId: (req as any).user.getId(),
+                    targetUserId,
+                    newRole: role,
+                    protected: protect !== false,
+                });
+
+                return res.status(200).json({ success: true, role, protected: protect !== false });
+            } catch (err) {
+                next(err);
+            }
+        });
 
         app.get('/get-unimplemented', authMiddleware('get-unimplemented'), (req, res, next) => {
             try {

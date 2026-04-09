@@ -107,6 +107,9 @@ class MongoDBService {
             // Create indexes for better performance
             await this.createIndexesAsync();
 
+            // Run one-time data migrations
+            await this.migrateRoleFieldsAsync();
+
             logger.info(`Connected to MongoDB database: ${this.databaseName}`);
         } catch (error) {
             logger.error('Error connecting to MongoDB:', { error: { message: error.message, stack: error.stack } });
@@ -141,6 +144,9 @@ class MongoDBService {
             const variantCardPreferences = this.db.collection('variantCardPreferences');
             await variantCardPreferences.createIndex({ userId: 1 }, { unique: true });
 
+            // Ko-fi email index for webhook matching
+            await userProfiles.createIndex({ 'kofiData.kofiEmail': 1 }, { sparse: true });
+
             // Email whitelist collection indexes
             const emailWhitelist = this.db.collection('emailWhitelist');
             await emailWhitelist.createIndex({ email: 1 }, { unique: true });
@@ -150,6 +156,80 @@ class MongoDBService {
             logger.error('Error creating MongoDB indexes:', { error: { message: error.message, stack: error.stack } });
             throw error;
         }
+    }
+
+    /**
+     * One-time migration to backfill roleSource, roleProtected, provider fields
+     * on existing user profiles. Idempotent — skips users that already have roleSource.
+     */
+    private async migrateRoleFieldsAsync(): Promise<void> {
+        try {
+            const collection = this.db.collection('userProfiles');
+            const now = new Date().toISOString();
+
+            // Users with a non-Common role: they got it from Discord sync
+            const result1 = await collection.updateMany(
+                { roleSource: { $exists: false }, role: { $exists: true, $ne: 'Common' } },
+                { $set: {
+                    roleSource: 'discord_sync',
+                    roleProtected: false,
+                    roleUpdatedAt: now,
+                    provider: 'discord',
+                } }
+            );
+
+            // Users with Common or no role
+            const result2 = await collection.updateMany(
+                { roleSource: { $exists: false } },
+                { $set: {
+                    role: 'Common',
+                    roleSource: 'default',
+                    roleProtected: false,
+                    roleUpdatedAt: now,
+                    provider: 'discord',
+                } }
+            );
+
+            const total = (result1.modifiedCount || 0) + (result2.modifiedCount || 0);
+            if (total > 0) {
+                logger.info(`Role fields migration completed: ${total} users updated`);
+            }
+        } catch (error) {
+            logger.error('Error during role fields migration:', { error: { message: error.message, stack: error.stack } });
+            // Non-fatal: don't throw, server can still start
+        }
+    }
+
+    /**
+     * Find a user by their linked Ko-fi email address
+     */
+    public async findUserByKofiEmailAsync(email: string): Promise<IUserProfileDataEntity | null> {
+        const collection = this.db.collection('userProfiles');
+        const result = await collection.findOne({ 'kofiData.kofiEmail': email.toLowerCase() });
+        return result as unknown as IUserProfileDataEntity | null;
+    }
+
+    /**
+     * Store an unmatched Ko-fi webhook for later linking
+     */
+    public async saveUnmatchedKofiWebhookAsync(data: Record<string, unknown>): Promise<void> {
+        const collection = this.db.collection('unmatchedKofiWebhooks');
+        await collection.insertOne({
+            ...data,
+            receivedAt: new Date().toISOString(),
+        });
+    }
+
+    /**
+     * Find and remove unmatched Ko-fi webhooks for a given email
+     */
+    public async popUnmatchedKofiWebhooksAsync(email: string): Promise<Record<string, unknown>[]> {
+        const collection = this.db.collection('unmatchedKofiWebhooks');
+        const results = await collection.find({ email: email.toLowerCase() }).toArray();
+        if (results.length > 0) {
+            await collection.deleteMany({ email: email.toLowerCase() });
+        }
+        return results as Record<string, unknown>[];
     }
 
     private async validateAndHandleAsync<T>(

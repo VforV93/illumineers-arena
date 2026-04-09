@@ -44,6 +44,15 @@ export const iDeckDataEntitySchema = z.object({
     lastTimeGameFormatUpdatedAt: z.string().optional(),
 }) as unknown as z.ZodType<IDeckDataEntity>;
 
+export const iKofiDataSchema = z.object({
+    kofiEmail: z.string(),
+    tierName: z.string().nullable().optional(),
+    isActive: z.boolean(),
+    lastPaymentAt: z.string().nullable().optional(),
+    expiresAt: z.string().nullable().optional(),
+    kofiTransactionId: z.string().nullable().optional(),
+});
+
 export const iUserProfileDataEntitySchema = z.object({
     id: z.string(),
     username: z.string(),
@@ -57,6 +66,12 @@ export const iUserProfileDataEntitySchema = z.object({
     showWelcomeMessage: z.boolean(),
     needsUsernameChange: z.boolean().optional(),
     role: z.string().optional(),
+    roleSource: z.enum(['default', 'discord_sync', 'admin', 'kofi']).optional(),
+    roleProtected: z.boolean().optional(),
+    roleUpdatedAt: z.string().optional(),
+    provider: z.string().optional(),
+    lastDiscordRoleSyncAt: z.string().optional(),
+    kofiData: iKofiDataSchema.optional(),
 }) as unknown as z.ZodType<IUserProfileDataEntity>;
 
 export const iVariantCardPreferencesEntitySchema = z.object({

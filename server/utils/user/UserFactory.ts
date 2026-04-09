@@ -9,7 +9,7 @@ import { getMongoDbServiceAsync } from '../../services/MongoDBService';
 import { ModerationType } from '../../services/MongoDBInterfaces';
 import { getGuildMemberWithRoleNames } from '../discord/discord';
 import { InMemoryCache } from '../cache/InMemoryCache';
-import type { Role } from '../RoleUtils';
+import { Role, RoleSource } from '../RoleUtils';
 import { selectHighestPriorityRole } from '../RoleUtils';
 import { GUILD_ID } from '../discord/variables';
 
@@ -104,28 +104,20 @@ export class UserFactory {
                 throw new Error(`User profile not found for authenticated user ${basicUser.id}`);
             }
 
-            // Fetch Discord guild member roles and update user role in database
-            const roleNames = (userData.id === 'dev_exe66' || userData.id === 'dev_th3w4y') ? [{ id: userData.id, name: userData.role }] : await this.getGuildMemberAsync(token);
+            // Check Ko-fi subscription expiry — downgrade if paid period has ended
+            userData = await this.checkKofiExpiryAsync(userData);
 
-            // Select the highest priority role from the available roles
-            const selectedRole = selectHighestPriorityRole(roleNames);
-
-            // Update role in database if it's different from current role
-            if (userData.role !== selectedRole) {
-                try {
-                    await dbService.updateUserProfileAsync(basicUser.id, { role: selectedRole });
-                    userData.role = selectedRole;
-                    logger.info('Updated user role in database', {
-                        userId: basicUser.id,
-                        role: selectedRole,
-                        hadRoles: roleNames?.length || 0
-                    });
-                } catch (error) {
-                    logger.error('Failed to update user role in database', {
-                        userId: basicUser.id,
-                        role: selectedRole,
-                        error: error instanceof Error ? error.message : String(error)
-                    });
+            // Discord role sync (fallback for Discord users without Ko-fi)
+            if (this.shouldSyncDiscordRole(userData)) {
+                const isFirstLogin = userData.roleSource === RoleSource.Default && (userData.provider === 'discord' || userData.id?.startsWith('discord_'));
+                const syncPromise = this.syncDiscordRoleAsync(token, userData);
+                if (isFirstLogin) {
+                    await syncPromise;
+                    userData = await dbService.getUserProfileAsync(basicUser.id);
+                } else {
+                    syncPromise.catch((err) =>
+                        logger.error('Background Discord role sync failed', { userId: userData.id, error: err instanceof Error ? err.message : String(err) })
+                    );
                 }
             }
 
@@ -480,13 +472,13 @@ export class UserFactory {
             }
             const username = decoded.name;
             const email = decoded.email;
-            const _provider = decoded.provider;
+            const provider = decoded.provider;
             const _providerId = decoded.providerId;
 
             logger.info('Authenticating user with token', {
                 username,
                 email: email ? 'present' : 'missing',
-                provider: _provider,
+                provider,
                 providerId: _providerId
             });
 
@@ -496,7 +488,7 @@ export class UserFactory {
                 logger.warn('Authentication denied: Email not in whitelist or missing where required', {
                     email: email ? 'present' : 'missing',
                     username,
-                    provider: _provider
+                    provider,
                 });
                 throw new Error('Access denied: Your email address is not authorized to access this application.');
             }
@@ -539,6 +531,10 @@ export class UserFactory {
                 preferences: getDefaultPreferences(),
                 needsUsernameChange: false,
                 moderation: null,
+                role: Role.Common,
+                roleSource: RoleSource.Default,
+                roleProtected: false,
+                provider: provider || 'discord',
             };
 
             // Save the user profile (may modify username if conflict exists)
@@ -675,7 +671,13 @@ export class UserFactory {
             const secret = process.env.NEXTAUTH_SECRET;
             Contract.assertTrue(!!secret, 'NEXTAUTH_SECRET environment variable must be set and not empty for authentication to work');
 
-            const decoded = jwt.verify(token, secret) as { id: string; accessToken: string };
+            const decoded = jwt.verify(token, secret) as { id: string; accessToken: string; provider?: string };
+
+            // Only Discord users can have guild membership
+            if (decoded.provider !== 'discord' && !decoded.id?.startsWith('discord_')) {
+                return null;
+            }
+
             userId = decoded.id;
 
             if (!userId) {
@@ -724,5 +726,83 @@ export class UserFactory {
             logger.error('Error getting guild member:', { error: { message: error.message, stack: error.stack } });
             return null;
         }
+    }
+
+    /**
+     * Determines if Discord role sync should run for this user.
+     * Only syncs for Discord users whose role is not Ko-fi-sourced or admin-protected,
+     * and only if enough time has passed since the last sync.
+     */
+    private shouldSyncDiscordRole(userData: IUserProfileDataEntity): boolean {
+        // Only Discord users
+        if (userData.provider !== 'discord' && !userData.id?.startsWith('discord_')) return false;
+
+        // Don't overwrite admin-protected roles
+        if (userData.roleProtected) return false;
+
+        // Don't overwrite Ko-fi-sourced roles
+        if (userData.roleSource === RoleSource.Kofi) return false;
+
+        // Throttle: only sync if last sync was more than 1 hour ago
+        if (userData.lastDiscordRoleSyncAt) {
+            const lastSync = new Date(userData.lastDiscordRoleSyncAt).getTime();
+            const ONE_HOUR = 60 * 60 * 1000;
+            if (Date.now() - lastSync < ONE_HOUR) return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Syncs Discord guild roles to MongoDB. Called in background (non-blocking)
+     * for existing users, or blocking for first-login Discord users.
+     */
+    private async syncDiscordRoleAsync(token: string, userData: IUserProfileDataEntity): Promise<void> {
+        const dbService = await this.dbServicePromise;
+        const roleNames = await this.getGuildMemberAsync(token);
+        const discordRole = selectHighestPriorityRole(roleNames);
+
+        const updates: Partial<IUserProfileDataEntity> = {
+            lastDiscordRoleSyncAt: new Date().toISOString(),
+        };
+
+        if (discordRole !== userData.role) {
+            updates.role = discordRole;
+            updates.roleSource = RoleSource.DiscordSync;
+            updates.roleUpdatedAt = new Date().toISOString();
+            logger.info('Discord sync updated user role', {
+                userId: userData.id,
+                oldRole: userData.role,
+                newRole: discordRole,
+            });
+        }
+
+        await dbService.updateUserProfileAsync(userData.id, updates);
+    }
+
+    /**
+     * Checks if a Ko-fi subscription has expired and downgrades the role to Common.
+     * Called on every login to enforce subscription expiry.
+     */
+    private async checkKofiExpiryAsync(userData: IUserProfileDataEntity): Promise<IUserProfileDataEntity> {
+        if (userData.roleSource !== RoleSource.Kofi) return userData;
+        if (!userData.kofiData?.expiresAt) return userData;
+        if (userData.kofiData.isActive) return userData;
+
+        const expiresAt = new Date(userData.kofiData.expiresAt).getTime();
+        if (Date.now() < expiresAt) return userData;
+
+        // Paid period has expired — downgrade to Common
+        const dbService = await this.dbServicePromise;
+        const updatedKofiData = { ...userData.kofiData, expiresAt: undefined };
+        await dbService.updateUserProfileAsync(userData.id, {
+            role: Role.Common,
+            roleSource: RoleSource.Default,
+            roleUpdatedAt: new Date().toISOString(),
+            kofiData: updatedKofiData,
+        });
+
+        logger.info('Ko-fi subscription expired, downgraded to Common', { userId: userData.id });
+        return { ...userData, role: Role.Common, roleSource: RoleSource.Default, kofiData: updatedKofiData };
     }
 }

@@ -6,6 +6,32 @@ export enum Role {
     SuperMod = 'SuperMod',
 }
 
+export enum RoleSource {
+    Default = 'default',
+    DiscordSync = 'discord_sync',
+    Admin = 'admin',
+    Kofi = 'kofi',
+}
+
+// Map Ko-fi tier names to app roles
+// These tier names must match exactly what's configured in Ko-fi
+const KOFI_TIER_MAP: Record<string, Role> = {
+    'Legendary': Role.Legendary,
+    'Enchanted': Role.Enchanted,
+    // TODO: Replace with actual tier names from Ko-fi dashboard
+};
+
+export const mapKofiTierToRole = (tierName: string | null, amount?: string): Role => {
+    if (tierName && KOFI_TIER_MAP[tierName]) {
+        return KOFI_TIER_MAP[tierName];
+    }
+    // Fallback: map by amount for one-time donations
+    const numAmount = parseFloat(amount || '0');
+    // if (numAmount >= 10) return Role.Enchanted;
+    // if (numAmount >= 3) return Role.Legendary;
+    return Role.Common;
+};
+
 const ROLE_PRIORITY: Record<keyof typeof Role, number> = {
     [Role.SuperMod]: 0,
     [Role.Iconic]: 1,

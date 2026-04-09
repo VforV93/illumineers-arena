@@ -518,6 +518,15 @@ export class UserFactory {
                 throw new Error('Username is required for user creation');
             }
 
+            // Auto-link Ko-fi email from login email if available and not already taken
+            let defaultKofiEmail: string | null = null;
+            if (email) {
+                const kofiEmailAvailable = await dbService.checkKofiEmailAvailabilityAsync(email.toLowerCase());
+                if (kofiEmailAvailable) {
+                    defaultKofiEmail = email.toLowerCase();
+                }
+            }
+
             // Create a new user profile (decoded.id is stable; email optional for providers like Discord)
             const newUserId = decoded.id;
             const newUser = {
@@ -535,6 +544,7 @@ export class UserFactory {
                 roleSource: RoleSource.Default,
                 roleProtected: false,
                 provider: provider || 'discord',
+                ...(defaultKofiEmail && { kofiData: { kofiEmail: defaultKofiEmail, isActive: false } }),
             };
 
             // Save the user profile (may modify username if conflict exists)

@@ -144,8 +144,10 @@ class MongoDBService {
             const variantCardPreferences = this.db.collection('variantCardPreferences');
             await variantCardPreferences.createIndex({ userId: 1 }, { unique: true });
 
-            // Ko-fi email index for webhook matching
-            await userProfiles.createIndex({ 'kofiData.kofiEmail': 1 }, { sparse: true });
+            // Ko-fi email index — unique so one Ko-fi account maps to exactly one app account
+            // Drop the old non-unique index if it exists before creating the unique one
+            try { await userProfiles.dropIndex('kofiData.kofiEmail_1'); } catch (_) { /* index may not exist */ }
+            await userProfiles.createIndex({ 'kofiData.kofiEmail': 1 }, { unique: true, sparse: true });
 
             // Email whitelist collection indexes
             const emailWhitelist = this.db.collection('emailWhitelist');
@@ -210,6 +212,23 @@ class MongoDBService {
     }
 
     /**
+     * Check if a Ko-fi email is available (not already linked to another account)
+     * @param email Ko-fi email to check
+     * @param excludeUserId If provided, excludes this user from the check (for updates)
+     */
+    public checkKofiEmailAvailabilityAsync(email: string, excludeUserId?: string): Promise<boolean> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('userProfiles');
+            const query: Record<string, any> = { 'kofiData.kofiEmail': email.toLowerCase() };
+            if (excludeUserId) {
+                query.id = { $ne: excludeUserId };
+            }
+            const existingUser = await collection.findOne(query);
+            return !existingUser;
+        }, 'Error checking Ko-fi email availability');
+    }
+
+    /**
      * Store an unmatched Ko-fi webhook for later linking
      */
     public async saveUnmatchedKofiWebhookAsync(data: Record<string, unknown>): Promise<void> {
@@ -266,7 +285,7 @@ class MongoDBService {
     /**
      * A utility method to wrap DB operations in a try-catch block
      */
-    private async executeDbOperationAsync<T>(operation: () => Promise<T>, errorMessage: string): Promise<T> {
+    private async executeDbOperationAsync<T>(operation: () => Promise<T>, _errorMessage: string): Promise<T> {
         try {
             return await operation();
         } catch (error) {

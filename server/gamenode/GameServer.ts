@@ -341,6 +341,12 @@ export class GameServer {
                 const normalizedEmail = kofiEmail.toLowerCase().trim();
                 const userId = (req as any).user.getId();
 
+                // Reject if email is already linked to a different account
+                const emailAvailable = await dbService.checkKofiEmailAvailabilityAsync(normalizedEmail, userId);
+                if (!emailAvailable) {
+                    return res.status(409).json({ success: false, message: 'This Ko-fi email is already linked to another account.' });
+                }
+
                 // Update user's kofiData with the linked email
                 const currentProfile = await dbService.getUserProfileAsync(userId);
                 const currentKofiData = currentProfile?.kofiData;

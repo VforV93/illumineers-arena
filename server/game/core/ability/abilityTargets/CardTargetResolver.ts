@@ -335,6 +335,12 @@ export class CardTargetResolver extends TargetResolver<ICardTargetsResolver<Abil
 
     public override checkTarget(context: AbilityContext): boolean {
         if (!context.targets[this.name]) {
+            // Distinguish "not yet prompted" from "prompted, chose nothing":
+            // setTargetResult always creates the key in context.targets (even if the value is undefined),
+            // so 'in' tells us whether the player has already been through the selection prompt.
+            if (this.name in context.targets && this.selector.optional) {
+                return true;
+            }
             return false;
         } else if (context.choosingPlayerOverride && this.getChoosingPlayer(context) === context.player) {
             return false;

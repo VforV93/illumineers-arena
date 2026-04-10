@@ -917,6 +917,25 @@ class MongoDBService {
         }, 'Error fetching deck stats by user');
     }
 
+    public getDeckStatsByIdsAsync(deckIds: string[], userId: string): Promise<IDeckStatsEntity[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('deckStats');
+            const docs = await collection.find({
+                deckId: { $in: deckIds },
+                userId
+            }).toArray();
+            return docs as unknown as IDeckStatsEntity[];
+        }, 'Error fetching deck stats by ids');
+    }
+
+    public getDeckStatIdsForUserAsync(userId: string): Promise<string[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('deckStats');
+            const docs = await collection.find({ userId }, { projection: { deckId: 1, _id: 0 } }).toArray();
+            return docs.map((doc) => doc.deckId as string);
+        }, 'Error fetching deck stat ids for user');
+    }
+
     public upsertDeckStatsAsync(stats: IDeckStatsEntity): Promise<void> {
         return this.executeDbOperationAsync(async () => {
             await this.validateAndHandleAsync(

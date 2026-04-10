@@ -781,6 +781,76 @@ export class GameServer {
             }
         });
 
+        app.get('/get-deck-stats/:deckId', authMiddleware(), async (req, res, next) => {
+            try {
+                const { deckId } = req.params;
+                const user = req.user;
+
+                const mongoService = await getMongoDbServiceAsync();
+                if (!mongoService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+
+                const stats = await mongoService.getDeckStatsAsync(deckId);
+
+                if (!stats) {
+                    return res.status(200).json({ success: true, stats: null });
+                }
+
+                if (stats.userId !== user.getId()) {
+                    logger.error(`GameServer (get-deck-stats/:deckId): User ${user.getId()} attempted to access stats for deck ${deckId} owned by another user`);
+                    return res.status(403).json({ success: false, message: 'Forbidden' });
+                }
+
+                return res.status(200).json({ success: true, stats });
+            } catch (err) {
+                logger.error('GameServer (get-deck-stats/:deckId) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/get-deck-stats-batch', authMiddleware(), async (req, res, next) => {
+            try {
+                const { deckIds } = req.body;
+                const user = req.user;
+
+                if (!Array.isArray(deckIds) || deckIds.length < 1 || deckIds.length > 10 || !deckIds.every((id: unknown) => typeof id === 'string')) {
+                    logger.error(`GameServer (get-deck-stats-batch): User ${user.getId()} provided invalid deckIds`);
+                    return res.status(400).json({ success: false, message: 'deckIds must be an array of 1–10 string IDs' });
+                }
+
+                const mongoService = await getMongoDbServiceAsync();
+                if (!mongoService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+
+                const stats = await mongoService.getDeckStatsByIdsAsync(deckIds, user.getId());
+
+                return res.status(200).json({ success: true, stats });
+            } catch (err) {
+                logger.error('GameServer (get-deck-stats-batch) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/get-deck-stat-ids', authMiddleware(), async (req, res, next) => {
+            try {
+                const user = req.user;
+
+                const mongoService = await getMongoDbServiceAsync();
+                if (!mongoService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+
+                const deckIds = await mongoService.getDeckStatIdsForUserAsync(user.getId());
+
+                return res.status(200).json({ success: true, deckIds });
+            } catch (err) {
+                logger.error('GameServer (get-deck-stat-ids) Server error: ', err);
+                next(err);
+            }
+        });
+
         app.post('/save-deck', authMiddleware(), async (req, res, next) => {
             try {
                 const { deck } = req.body;

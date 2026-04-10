@@ -518,16 +518,11 @@ export class UserFactory {
                 throw new Error('Username is required for user creation');
             }
 
-            // Auto-link Ko-fi email from login email if available and not already taken
-            let defaultKofiEmail: string | null = null;
-            if (email) {
-                const kofiEmailAvailable = await dbService.checkKofiEmailAvailabilityAsync(email.toLowerCase());
-                if (kofiEmailAvailable) {
-                    defaultKofiEmail = email.toLowerCase();
-                }
-            }
-
-            // Create a new user profile (decoded.id is stable; email optional for providers like Discord)
+            // Create a new user profile (decoded.id is stable; email optional for providers like Discord).
+            // Ko-fi email is NOT auto-linked here — users must link it explicitly from the Preferences > Ko-fi
+            // tab to avoid accidentally crediting a Ko-fi purchase to the wrong account when two people
+            // share the same email (or to prevent a duplicate-key crash on first login if another user
+            // linked the same email first).
             const newUserId = decoded.id;
             const newUser = {
                 id: newUserId,
@@ -544,7 +539,6 @@ export class UserFactory {
                 roleSource: RoleSource.Default,
                 roleProtected: false,
                 provider: provider || 'discord',
-                ...(defaultKofiEmail && { kofiData: { kofiEmail: defaultKofiEmail, isActive: false } }),
             };
 
             // Save the user profile (may modify username if conflict exists)
@@ -745,19 +739,27 @@ export class UserFactory {
      */
     private shouldSyncDiscordRole(userData: IUserProfileDataEntity): boolean {
         // Only Discord users
-        if (userData.provider !== 'discord' && !userData.id?.startsWith('discord_')) return false;
+        if (userData.provider !== 'discord' && !userData.id?.startsWith('discord_')) {
+            return false;
+        }
 
         // Don't overwrite admin-protected roles
-        if (userData.roleProtected) return false;
+        if (userData.roleProtected) {
+            return false;
+        }
 
         // Don't overwrite Ko-fi-sourced roles
-        if (userData.roleSource === RoleSource.Kofi) return false;
+        if (userData.roleSource === RoleSource.Kofi) {
+            return false;
+        }
 
         // Throttle: only sync if last sync was more than 1 hour ago
         if (userData.lastDiscordRoleSyncAt) {
             const lastSync = new Date(userData.lastDiscordRoleSyncAt).getTime();
             const ONE_HOUR = 60 * 60 * 1000;
-            if (Date.now() - lastSync < ONE_HOUR) return false;
+            if (Date.now() - lastSync < ONE_HOUR) {
+                return false;
+            }
         }
 
         return true;
@@ -795,12 +797,20 @@ export class UserFactory {
      * Called on every login to enforce subscription expiry.
      */
     private async checkKofiExpiryAsync(userData: IUserProfileDataEntity): Promise<IUserProfileDataEntity> {
-        if (userData.roleSource !== RoleSource.Kofi) return userData;
-        if (!userData.kofiData?.expiresAt) return userData;
-        if (userData.kofiData.isActive) return userData;
+        if (userData.roleSource !== RoleSource.Kofi) {
+            return userData;
+        }
+        if (!userData.kofiData?.expiresAt) {
+            return userData;
+        }
+        if (userData.kofiData.isActive) {
+            return userData;
+        }
 
         const expiresAt = new Date(userData.kofiData.expiresAt).getTime();
-        if (Date.now() < expiresAt) return userData;
+        if (Date.now() < expiresAt) {
+            return userData;
+        }
 
         // Paid period has expired — downgrade to Common
         const dbService = await this.dbServicePromise;

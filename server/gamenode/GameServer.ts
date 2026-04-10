@@ -258,7 +258,24 @@ export class GameServer {
 
 
         // ── Ko-fi webhook (no auth — verified via KOFI_VERIFICATION_TOKEN) ──
-        app.post('/kofi/webhook', express.urlencoded({ extended: true }), async (req, res, next) => {
+        //
+        // Contract with Ko-fi:
+        //   - Any non-200 response causes Ko-fi to retry the webhook. Unless the request is
+        //     malformed or the verification token is wrong, we ALWAYS respond with 200 and
+        //     acknowledge the event in the body. Failures are logged; retries are not used
+        //     as an error-recovery mechanism.
+        //   - Duplicate kofi_transaction_id deliveries are deduped via `processedKofiWebhooks`
+        //     (unique index on kofi_transaction_id). First-write-wins.
+        //
+        // Role/tier policy:
+        //   - Only `type === 'Subscription'` events affect role/tier/kofiData.
+        //   - Subscription payments (new + renewal) set role = tier role, isActive = true.
+        //   - Subscription cancellations leave role alone and set a 30-day grace period
+        //     via expiresAt; the login path downgrades to Common after expiry.
+        //   - Donations and shop orders are acknowledged and logged ONLY. They never
+        //     overwrite a user's role or kofiData, to prevent a small donation from
+        //     wiping out an active subscription.
+        app.post('/kofi/webhook', express.urlencoded({ extended: true }), async (req, res) => {
             try {
                 logger.info('Ko-fi webhook received', { contentType: req.headers['content-type'], hasBody: !!req.body, hasData: !!req.body?.data });
 
@@ -268,7 +285,13 @@ export class GameServer {
                 }
 
                 const data = JSON.parse(req.body.data);
-                logger.info('Ko-fi webhook parsed', { type: data.type, email: data.email, tierName: data.tier_name, amount: data.amount });
+                logger.info('Ko-fi webhook parsed', {
+                    type: data.type,
+                    kofiTransactionId: data.kofi_transaction_id,
+                    email: data.email,
+                    tierName: data.tier_name,
+                    isSubscriptionPayment: data.is_subscription_payment,
+                });
 
                 if (data.verification_token !== env.KOFI_VERIFICATION_TOKEN) {
                     logger.warn('Ko-fi webhook: invalid verification token');
@@ -276,15 +299,27 @@ export class GameServer {
                 }
 
                 const dbService = await getMongoDbServiceAsync();
-                const kofiEmail = data.email?.toLowerCase();
+                const kofiEmail: string | undefined = data.email?.toLowerCase();
+                const kofiTransactionId: string | undefined = data.kofi_transaction_id;
 
                 if (!kofiEmail) {
-                    logger.warn('Ko-fi webhook: no email in payload');
+                    logger.warn('Ko-fi webhook: no email in payload', { kofiTransactionId });
                     return res.status(200).json({ status: 'no_email' });
                 }
 
-                // Handle subscription cancellation
+                // ── Idempotency guard ──
+                // Short-circuit if we've already processed this kofi_transaction_id.
+                // Ko-fi retries on any 5xx and occasionally on network timeouts, so
+                // without this a single retry would re-apply the effect.
+                if (kofiTransactionId && await dbService.isKofiWebhookProcessedAsync(kofiTransactionId)) {
+                    logger.info('Ko-fi webhook: duplicate transaction ignored', { kofiTransactionId });
+                    return res.status(200).json({ status: 'duplicate_ignored' });
+                }
+
+                let responseStatus = 'ok';
+
                 if (data.type === 'Subscription' && !data.is_subscription_payment) {
+                    // ── Subscription cancellation ──
                     const user = await dbService.findUserByKofiEmailAsync(kofiEmail);
                     if (user) {
                         const lastPayment = user.kofiData?.lastPaymentAt || new Date().toISOString();
@@ -294,38 +329,63 @@ export class GameServer {
                         });
                         logger.info('Ko-fi subscription cancelled, grace period set', { userId: user.id, expiresAt });
                     }
-                    return res.status(200).json({ status: 'cancellation_processed' });
-                }
+                    responseStatus = 'cancellation_processed';
+                } else if (data.type === 'Subscription' && data.is_subscription_payment) {
+                    // ── Subscription payment (first or renewal) ──
+                    const role = mapKofiTierToRole(data.tier_name);
+                    const user = await dbService.findUserByKofiEmailAsync(kofiEmail);
 
-                // Handle payment (new subscription, renewal, or donation)
-                const role = mapKofiTierToRole(data.tier_name, data.amount);
-                const user = await dbService.findUserByKofiEmailAsync(kofiEmail);
-
-                if (!user) {
-                    await dbService.saveUnmatchedKofiWebhookAsync(data);
-                    logger.info('Ko-fi webhook: no user found, stored for later linking', { kofiEmail });
-                    return res.status(200).json({ status: 'stored_for_linking' });
-                }
-
-                await dbService.updateUserProfileAsync(user.id, {
-                    role,
-                    roleSource: RoleSource.Kofi,
-                    roleUpdatedAt: new Date().toISOString(),
-                    kofiData: {
+                    if (user) {
+                        await dbService.updateUserProfileAsync(user.id, {
+                            role,
+                            roleSource: RoleSource.Kofi,
+                            roleUpdatedAt: new Date().toISOString(),
+                            kofiData: {
+                                kofiEmail,
+                                tierName: data.tier_name || null,
+                                isActive: true,
+                                lastPaymentAt: new Date().toISOString(),
+                                kofiTransactionId: kofiTransactionId ?? null,
+                            },
+                        });
+                        logger.info('Ko-fi webhook: user role updated', { userId: user.id, role, tier: data.tier_name });
+                        responseStatus = 'ok';
+                    } else {
+                        await dbService.saveUnmatchedKofiWebhookAsync(data);
+                        logger.info('Ko-fi webhook: no user found, stored for later linking', { kofiEmail });
+                        responseStatus = 'stored_for_linking';
+                    }
+                } else {
+                    // ── Donation / Shop Order / anything else ──
+                    // Acknowledged and logged only. Never touches role or kofiData.
+                    logger.info('Ko-fi webhook: non-subscription event acknowledged (no role change)', {
+                        type: data.type,
                         kofiEmail,
-                        tierName: data.tier_name || null,
-                        isActive: true,
-                        lastPaymentAt: new Date().toISOString(),
-                        expiresAt: undefined,
-                        kofiTransactionId: data.kofi_transaction_id,
-                    },
-                });
+                        kofiTransactionId,
+                    });
+                    responseStatus = 'acknowledged_non_subscription';
+                }
 
-                logger.info('Ko-fi webhook: user role updated', { userId: user.id, role, tier: data.tier_name });
-                return res.status(200).json({ status: 'ok' });
+                // ── Record this transaction as processed ──
+                // Done AFTER the effect so a mid-processing crash lets Ko-fi safely retry.
+                // markKofiWebhookProcessedAsync catches E11000 from concurrent retries.
+                if (kofiTransactionId) {
+                    await dbService.markKofiWebhookProcessedAsync(kofiTransactionId, {
+                        type: data.type,
+                        email: kofiEmail,
+                        tierName: data.tier_name ?? null,
+                    });
+                }
+
+                return res.status(200).json({ status: responseStatus });
             } catch (err) {
-                logger.error('Ko-fi webhook error:', { error: err instanceof Error ? err.message : String(err) });
-                next(err);
+                // Per the contract at the top of this handler: never bubble to the global
+                // error middleware. Log loudly (we lose Ko-fi retries, so this is the only
+                // signal) and return 200 so Ko-fi doesn't pile up duplicates.
+                logger.error('Ko-fi webhook error (acknowledged to prevent Ko-fi retry storm):', {
+                    error: err instanceof Error ? { message: err.message, stack: err.stack } : String(err),
+                });
+                return res.status(200).json({ status: 'error_logged' });
             }
         });
 
@@ -357,12 +417,18 @@ export class GameServer {
                     },
                 });
 
-                // Check for unmatched webhooks and apply pending purchases
+                // Check for unmatched webhooks and apply pending purchases.
+                // Donations in the unmatched queue are skipped — only subscription payments
+                // grant a role (matches the Ko-fi webhook handler's policy).
                 const pending = await dbService.popUnmatchedKofiWebhooksAsync(normalizedEmail);
-                if (pending.length > 0) {
-                    // Apply the most recent webhook
-                    const latest = pending[pending.length - 1];
-                    const role = mapKofiTierToRole(latest.tier_name as string, latest.amount as string);
+                const pendingSubscriptionPayments = pending.filter(
+                    (w) => w.type === 'Subscription' && w.is_subscription_payment === true
+                );
+
+                if (pendingSubscriptionPayments.length > 0) {
+                    // Apply the most recent subscription payment
+                    const latest = pendingSubscriptionPayments[pendingSubscriptionPayments.length - 1];
+                    const role = mapKofiTierToRole(latest.tier_name as string | null | undefined);
                     await dbService.updateUserProfileAsync(userId, {
                         role,
                         roleSource: RoleSource.Kofi,
@@ -375,6 +441,20 @@ export class GameServer {
                             kofiTransactionId: latest.kofi_transaction_id as string,
                         },
                     });
+
+                    // Mark every popped webhook as processed so a late Ko-fi retry
+                    // (arriving after the unmatched record was consumed) can't re-apply it.
+                    for (const w of pending) {
+                        const txId = w.kofi_transaction_id;
+                        if (typeof txId === 'string' && txId.length > 0) {
+                            await dbService.markKofiWebhookProcessedAsync(txId, {
+                                type: w.type as string | undefined,
+                                email: normalizedEmail,
+                                tierName: (w.tier_name as string | null | undefined) ?? null,
+                            });
+                        }
+                    }
+
                     logger.info('Linked Ko-fi email and applied pending purchase', { userId, role });
                     return res.status(200).json({ success: true, linked: true, pendingApplied: true, role });
                 }

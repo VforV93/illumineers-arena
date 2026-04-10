@@ -146,8 +146,15 @@ class MongoDBService {
 
             // Ko-fi email index — unique so one Ko-fi account maps to exactly one app account
             // Drop the old non-unique index if it exists before creating the unique one
-            try { await userProfiles.dropIndex('kofiData.kofiEmail_1'); } catch (_) { /* index may not exist */ }
+            try {
+                await userProfiles.dropIndex('kofiData.kofiEmail_1');
+            } catch { /* index may not exist */ }
             await userProfiles.createIndex({ 'kofiData.kofiEmail': 1 }, { unique: true, sparse: true });
+
+            // Ko-fi webhook idempotency: one record per kofi_transaction_id ever processed.
+            // Prevents duplicate role updates when Ko-fi retries a webhook.
+            const processedKofiWebhooks = this.db.collection('processedKofiWebhooks');
+            await processedKofiWebhooks.createIndex({ kofi_transaction_id: 1 }, { unique: true });
 
             // Email whitelist collection indexes
             const emailWhitelist = this.db.collection('emailWhitelist');
@@ -249,6 +256,45 @@ class MongoDBService {
             await collection.deleteMany({ email: email.toLowerCase() });
         }
         return results as Record<string, unknown>[];
+    }
+
+    /**
+     * Check whether a Ko-fi webhook with this transaction id has already been processed.
+     * Used to dedupe webhook retries (Ko-fi retries on any 5xx response).
+     */
+    public async isKofiWebhookProcessedAsync(kofiTransactionId: string): Promise<boolean> {
+        const collection = this.db.collection('processedKofiWebhooks');
+        const existing = await collection.findOne({ kofi_transaction_id: kofiTransactionId });
+        return !!existing;
+    }
+
+    /**
+     * Mark a Ko-fi webhook transaction id as processed.
+     *
+     * Returns `true` if the id was newly recorded, `false` if it was already present
+     * (duplicate Ko-fi retry arriving concurrently — safe to ignore).
+     */
+    public async markKofiWebhookProcessedAsync(
+        kofiTransactionId: string,
+        metadata: { type?: string; email?: string; tierName?: string | null }
+    ): Promise<boolean> {
+        const collection = this.db.collection('processedKofiWebhooks');
+        try {
+            await collection.insertOne({
+                kofi_transaction_id: kofiTransactionId,
+                type: metadata.type ?? null,
+                email: metadata.email ?? null,
+                tierName: metadata.tierName ?? null,
+                processedAt: new Date().toISOString(),
+            });
+            return true;
+        } catch (error: any) {
+            // E11000 = duplicate key: another concurrent retry beat us to it.
+            if (error?.code === 11000) {
+                return false;
+            }
+            throw error;
+        }
     }
 
     private async validateAndHandleAsync<T>(

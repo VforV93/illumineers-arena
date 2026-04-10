@@ -1,3 +1,5 @@
+import { logger } from '../logger';
+
 export enum Role {
     Common = 'Common',
     Legendary = 'Legendary',
@@ -13,22 +15,30 @@ export enum RoleSource {
     Kofi = 'kofi',
 }
 
-// Map Ko-fi tier names to app roles
-// These tier names must match exactly what's configured in Ko-fi
+// Map Ko-fi tier names to app roles.
+// Must match exactly the tier names configured on the Ko-fi dashboard.
 const KOFI_TIER_MAP: Record<string, Role> = {
-    'Legendary': Role.Legendary,
-    'Enchanted': Role.Enchanted,
-    // TODO: Replace with actual tier names from Ko-fi dashboard
+    Legendary: Role.Legendary,
+    Enchanted: Role.Enchanted,
 };
 
-export const mapKofiTierToRole = (tierName: string | null, amount?: string): Role => {
+/**
+ * Maps a Ko-fi subscription tier name to an application Role.
+ *
+ * Only call this for subscription payments. Donations and shop orders must
+ * not be routed through this function — the webhook handler is responsible
+ * for gating them out of the role-update path.
+ *
+ * @param tierName Exact tier name from the Ko-fi webhook (`data.tier_name`)
+ * @returns The matching Role, or Role.Common if the tier is unrecognized.
+ */
+export const mapKofiTierToRole = (tierName: string | null | undefined): Role => {
     if (tierName && KOFI_TIER_MAP[tierName]) {
         return KOFI_TIER_MAP[tierName];
     }
-    // Fallback: map by amount for one-time donations
-    const numAmount = parseFloat(amount || '0');
-    // if (numAmount >= 10) return Role.Enchanted;
-    // if (numAmount >= 3) return Role.Legendary;
+    if (tierName) {
+        logger.warn('Ko-fi: unrecognized subscription tier, defaulting to Common', { tierName });
+    }
     return Role.Common;
 };
 

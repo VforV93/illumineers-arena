@@ -101,13 +101,15 @@ interface Bo3MatchAggResult {
 interface ArchetypeAggResult {
     _id: { matchmakingType: MatchmakingType; format: LorcanaGameFormat; mode: GamesToWinMode; setId: string; sideA: string; sideB: string };
     games: number;
-    sideAWins: number;
-    sideBWins: number;
-    draws: number;
-    sideAOtpWins: number;
-    sideAOtdWins: number;
-    sideBOtpWins: number;
-    sideBOtdWins: number;
+    totalSideAWins: number;
+    totalSideBWins: number;
+    totalDraws: number;
+    otpSideAWins: number;
+    otpSideBWins: number;
+    otpDraws: number;
+    otdSideAWins: number;
+    otdSideBWins: number;
+    otdDraws: number;
     avgDurationMs: number | null;
     avgTurnNumber: number | null;
     uniquePlayers: number;
@@ -117,9 +119,15 @@ interface ArchetypeAggResult {
 interface Bo3ArchetypeAggResult {
     _id: { matchmakingType: MatchmakingType; format: LorcanaGameFormat; mode: GamesToWinMode; setId: string; sideA: string; sideB: string };
     totalMatches: number;
-    matchSideAWins: number;
-    matchSideBWins: number;
-    matchDraws: number;
+    matchTotalSideAWins: number;
+    matchTotalSideBWins: number;
+    matchTotalDraws: number;
+    matchOtpSideAWins: number;
+    matchOtpSideBWins: number;
+    matchOtpDraws: number;
+    matchOtdSideAWins: number;
+    matchOtdSideBWins: number;
+    matchOtdDraws: number;
 }
 
 interface ColorPairOtpOtdAggResult {
@@ -738,6 +746,24 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
                 archetypeMatchups: [
                     { $match: { _sideA: { $ne: '' }, _sideB: { $ne: '' } } },
                     {
+                        $addFields: {
+                            _isDraw: { $eq: ['$winnerId', 'draw'] },
+                            _sideAWon: { $eq: ['$winnerId', '$_sideAPlayerId'] },
+                            _sideBWon: { $and: [
+                                { $ne: ['$winnerId', 'draw'] },
+                                { $ne: ['$winnerId', '$_sideAPlayerId'] },
+                            ] },
+                            _sideAFirst: { $and: [
+                                { $ne: [{ $ifNull: ['$firstPlayerId', null] }, null] },
+                                { $eq: ['$_sideAPlayerId', '$firstPlayerId'] },
+                            ] },
+                            _sideASecond: { $and: [
+                                { $ne: [{ $ifNull: ['$firstPlayerId', null] }, null] },
+                                { $ne: ['$_sideAPlayerId', '$firstPlayerId'] },
+                            ] },
+                        }
+                    },
+                    {
                         $group: {
                             _id: {
                                 matchmakingType: { $ifNull: ['$matchmakingType', 'Unknown'] },
@@ -748,71 +774,18 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
                                 sideB: '$_sideB'
                             },
                             games: { $sum: 1 },
-                            sideAWins: {
-                                $sum: { $cond: [{ $eq: ['$winnerId', '$_sideAPlayerId'] }, 1, 0] }
-                            },
-                            sideBWins: {
-                                $sum: {
-                                    $cond: [
-                                        { $and: [{ $ne: ['$winnerId', 'draw'] }, { $ne: ['$winnerId', '$_sideAPlayerId'] }] },
-                                        1, 0
-                                    ]
-                                }
-                            },
-                            draws: {
-                                $sum: { $cond: [{ $eq: ['$winnerId', 'draw'] }, 1, 0] }
-                            },
-                            // OTP/OTD per side: sideA went first = firstPlayerId === _sideAPlayerId
-                            sideAOtpWins: {
-                                $sum: {
-                                    $cond: [
-                                        { $and: [
-                                            { $eq: ['$_sideAPlayerId', '$firstPlayerId'] },
-                                            { $eq: ['$winnerId', '$_sideAPlayerId'] },
-                                        ] },
-                                        1, 0
-                                    ]
-                                }
-                            },
-                            sideAOtdWins: {
-                                $sum: {
-                                    $cond: [
-                                        { $and: [
-                                            { $ne: ['$_sideAPlayerId', '$firstPlayerId'] },
-                                            { $eq: ['$winnerId', '$_sideAPlayerId'] },
-                                        ] },
-                                        1, 0
-                                    ]
-                                }
-                            },
-                            sideBOtpWins: {
-                                $sum: {
-                                    $cond: [
-                                        { $and: [
-                                            // sideB went first = sideA player did NOT go first
-                                            { $ne: ['$_sideAPlayerId', '$firstPlayerId'] },
-                                            // sideB won = winner is not sideA and not a draw
-                                            { $ne: ['$winnerId', '$_sideAPlayerId'] },
-                                            { $ne: ['$winnerId', 'draw'] },
-                                        ] },
-                                        1, 0
-                                    ]
-                                }
-                            },
-                            sideBOtdWins: {
-                                $sum: {
-                                    $cond: [
-                                        { $and: [
-                                            // sideB went second = sideA player went first
-                                            { $eq: ['$_sideAPlayerId', '$firstPlayerId'] },
-                                            // sideB won = winner is not sideA and not a draw
-                                            { $ne: ['$winnerId', '$_sideAPlayerId'] },
-                                            { $ne: ['$winnerId', 'draw'] },
-                                        ] },
-                                        1, 0
-                                    ]
-                                }
-                            },
+                            // total (all games)
+                            totalSideAWins: { $sum: { $cond: ['$_sideAWon', 1, 0] } },
+                            totalSideBWins: { $sum: { $cond: ['$_sideBWon', 1, 0] } },
+                            totalDraws: { $sum: { $cond: ['$_isDraw', 1, 0] } },
+                            // otp (sideA went first)
+                            otpSideAWins: { $sum: { $cond: [{ $and: ['$_sideAFirst', '$_sideAWon'] }, 1, 0] } },
+                            otpSideBWins: { $sum: { $cond: [{ $and: ['$_sideAFirst', '$_sideBWon'] }, 1, 0] } },
+                            otpDraws: { $sum: { $cond: [{ $and: ['$_sideAFirst', '$_isDraw'] }, 1, 0] } },
+                            // otd (sideA went second)
+                            otdSideAWins: { $sum: { $cond: [{ $and: ['$_sideASecond', '$_sideAWon'] }, 1, 0] } },
+                            otdSideBWins: { $sum: { $cond: [{ $and: ['$_sideASecond', '$_sideBWon'] }, 1, 0] } },
+                            otdDraws: { $sum: { $cond: [{ $and: ['$_sideASecond', '$_isDraw'] }, 1, 0] } },
                             _avgDurationMs: { $avg: '$durationMs' },
                             _avgTurnNumber: { $avg: '$turnNumber' },
                             _p1Set: { $addToSet: '$player1Id' },
@@ -830,8 +803,10 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
                     },
                     {
                         $project: {
-                            games: 1, sideAWins: 1, sideBWins: 1, draws: 1,
-                            sideAOtpWins: 1, sideAOtdWins: 1, sideBOtpWins: 1, sideBOtdWins: 1,
+                            games: 1,
+                            totalSideAWins: 1, totalSideBWins: 1, totalDraws: 1,
+                            otpSideAWins: 1, otpSideBWins: 1, otpDraws: 1,
+                            otdSideAWins: 1, otdSideBWins: 1, otdDraws: 1,
                             avgDurationMs: 1, avgTurnNumber: 1, uniquePlayers: 1, totalMatches: 1,
                         }
                     }
@@ -840,6 +815,8 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
                 // --- Q2b: Bo3 match-level archetype matchups ---
                 bo3ArchetypeMatchups: [
                     { $match: { gamesToWinMode: 'bestOfThree', _sideA: { $ne: '' }, _sideB: { $ne: '' } } },
+                    // Sort so $first: '$firstPlayerId' reliably picks game 1's first player
+                    { $sort: { matchId: 1, sequenceNumber: 1 } },
                     {
                         $group: {
                             _id: '$matchId',
@@ -850,6 +827,7 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
                             sideA: { $first: '$_sideA' },
                             sideB: { $first: '$_sideB' },
                             sideAPlayerId: { $first: '$_sideAPlayerId' },
+                            _game1Fp: { $first: '$firstPlayerId' },
                             _gameData: { $push: { winner: '$winnerId' } },
                         }
                     },
@@ -887,6 +865,24 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
                         }
                     },
                     {
+                        $addFields: {
+                            _sideAWonMatch: { $eq: ['$_matchWinner', '$sideAPlayerId'] },
+                            _sideBWonMatch: { $and: [
+                                { $ne: ['$_matchWinner', 'draw'] },
+                                { $ne: ['$_matchWinner', '$sideAPlayerId'] },
+                            ] },
+                            _matchDraw: { $eq: ['$_matchWinner', 'draw'] },
+                            _matchSideAFirst: { $and: [
+                                { $ne: [{ $ifNull: ['$_game1Fp', null] }, null] },
+                                { $eq: ['$sideAPlayerId', '$_game1Fp'] },
+                            ] },
+                            _matchSideASecond: { $and: [
+                                { $ne: [{ $ifNull: ['$_game1Fp', null] }, null] },
+                                { $ne: ['$sideAPlayerId', '$_game1Fp'] },
+                            ] },
+                        }
+                    },
+                    {
                         $group: {
                             _id: {
                                 matchmakingType: '$matchmakingType',
@@ -897,16 +893,15 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
                                 sideB: '$sideB',
                             },
                             totalMatches: { $sum: 1 },
-                            matchSideAWins: { $sum: { $cond: [{ $eq: ['$_matchWinner', '$sideAPlayerId'] }, 1, 0] } },
-                            matchSideBWins: {
-                                $sum: {
-                                    $cond: [
-                                        { $and: [{ $ne: ['$_matchWinner', 'draw'] }, { $ne: ['$_matchWinner', '$sideAPlayerId'] }] },
-                                        1, 0
-                                    ]
-                                }
-                            },
-                            matchDraws: { $sum: { $cond: [{ $eq: ['$_matchWinner', 'draw'] }, 1, 0] } },
+                            matchTotalSideAWins: { $sum: { $cond: ['$_sideAWonMatch', 1, 0] } },
+                            matchTotalSideBWins: { $sum: { $cond: ['$_sideBWonMatch', 1, 0] } },
+                            matchTotalDraws: { $sum: { $cond: ['$_matchDraw', 1, 0] } },
+                            matchOtpSideAWins: { $sum: { $cond: [{ $and: ['$_matchSideAFirst', '$_sideAWonMatch'] }, 1, 0] } },
+                            matchOtpSideBWins: { $sum: { $cond: [{ $and: ['$_matchSideAFirst', '$_sideBWonMatch'] }, 1, 0] } },
+                            matchOtpDraws: { $sum: { $cond: [{ $and: ['$_matchSideAFirst', '$_matchDraw'] }, 1, 0] } },
+                            matchOtdSideAWins: { $sum: { $cond: [{ $and: ['$_matchSideASecond', '$_sideAWonMatch'] }, 1, 0] } },
+                            matchOtdSideBWins: { $sum: { $cond: [{ $and: ['$_matchSideASecond', '$_sideBWonMatch'] }, 1, 0] } },
+                            matchOtdDraws: { $sum: { $cond: [{ $and: ['$_matchSideASecond', '$_matchDraw'] }, 1, 0] } },
                         }
                     }
                 ],
@@ -1000,13 +995,6 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
             matchTotal: { wins: matchTotalWins, losses: matchTotalLosses, draws: matchTotalDraws },
             matchOtp: { wins: matchOtpWins, losses: matchOtpLosses, draws: matchOtpDraws },
             matchOtd: { wins: matchOtdWins, losses: matchOtdLosses, draws: matchOtdDraws },
-            // DEPRECATED flat fields for backward compat
-            otpWins: r.otpWins,
-            otdWins: r.otdWins,
-            draws: r.totalDraws,
-            matchOtpWins,
-            matchOtdWins,
-            matchDraws: bo3 ? bo3.matchTotalDraws : r.totalDraws,
         };
     });
 
@@ -1023,6 +1011,22 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
         const key = `${r._id.matchmakingType}|${r._id.format}|${r._id.mode}|${r._id.setId}|${r._id.sideA}|${r._id.sideB}`;
         const bo3 = bo3ArchetypeMap.get(key);
 
+        const total = { sideAWins: r.totalSideAWins, sideBWins: r.totalSideBWins, draws: r.totalDraws };
+        const otp = { sideAWins: r.otpSideAWins, sideBWins: r.otpSideBWins, draws: r.otpDraws };
+        const otd = { sideAWins: r.otdSideAWins, sideBWins: r.otdSideBWins, draws: r.otdDraws };
+
+        // Bo1: match === game (mirror game-level structured counts).
+        // Bo3: use match-level stats from bo3ArchetypeMap.
+        const matchTotal = bo3
+            ? { sideAWins: bo3.matchTotalSideAWins, sideBWins: bo3.matchTotalSideBWins, draws: bo3.matchTotalDraws }
+            : total;
+        const matchOtp = bo3
+            ? { sideAWins: bo3.matchOtpSideAWins, sideBWins: bo3.matchOtpSideBWins, draws: bo3.matchOtpDraws }
+            : otp;
+        const matchOtd = bo3
+            ? { sideAWins: bo3.matchOtdSideAWins, sideBWins: bo3.matchOtdSideBWins, draws: bo3.matchOtdDraws }
+            : otd;
+
         return {
             matchmakingType: r._id.matchmakingType,
             format: r._id.format,
@@ -1034,17 +1038,13 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
             avgDurationMs: r.avgDurationMs,
             avgTurnNumber: r.avgTurnNumber,
             games: r.games,
-            sideAWins: r.sideAWins,
-            sideBWins: r.sideBWins,
-            draws: r.draws,
-            sideAOtpWins: r.sideAOtpWins,
-            sideAOtdWins: r.sideAOtdWins,
-            sideBOtpWins: r.sideBOtpWins,
-            sideBOtdWins: r.sideBOtdWins,
+            total,
+            otp,
+            otd,
             totalMatches: r.totalMatches,
-            matchSideAWins: bo3 ? bo3.matchSideAWins : r.sideAWins,
-            matchSideBWins: bo3 ? bo3.matchSideBWins : r.sideBWins,
-            matchDraws: bo3 ? bo3.matchDraws : r.draws,
+            matchTotal,
+            matchOtp,
+            matchOtd,
         };
     });
 

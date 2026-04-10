@@ -294,27 +294,22 @@ const iOtpOtdColorPairStatsSchema = z.object({
     avgTurnNumber: z.number().nullable(),
     totalGames: z.number().int()
         .min(0),
-    // New structured W/L/D breakdown (optional for backward compat with old data)
-    total: wldSchema.optional(),
-    otp: wldSchema.optional(),
-    otd: wldSchema.optional(),
+    total: wldSchema,
+    otp: wldSchema,
+    otd: wldSchema,
     totalMatches: z.number().int()
         .min(0),
-    matchTotal: wldSchema.optional(),
-    matchOtp: wldSchema.optional(),
-    matchOtd: wldSchema.optional(),
-    // DEPRECATED flat fields — kept for backward compat
-    otpWins: z.number().int()
+    matchTotal: wldSchema,
+    matchOtp: wldSchema,
+    matchOtd: wldSchema,
+});
+
+const iArchetypeWinLossDrawsSchema = z.object({
+    sideAWins: z.number().int()
         .min(0),
-    otdWins: z.number().int()
+    sideBWins: z.number().int()
         .min(0),
     draws: z.number().int()
-        .min(0),
-    matchOtpWins: z.number().int()
-        .min(0),
-    matchOtdWins: z.number().int()
-        .min(0),
-    matchDraws: z.number().int()
         .min(0),
 });
 
@@ -331,32 +326,14 @@ const iArchetypeMatchupStatsSchema = z.object({
     avgTurnNumber: z.number().nullable(),
     games: z.number().int()
         .min(0),
-    sideAWins: z.number().int()
-        .min(0),
-    sideBWins: z.number().int()
-        .min(0),
-    draws: z.number().int()
-        .min(0),
-    sideAOtpWins: z.number().int()
-        .min(0)
-        .optional(),
-    sideAOtdWins: z.number().int()
-        .min(0)
-        .optional(),
-    sideBOtpWins: z.number().int()
-        .min(0)
-        .optional(),
-    sideBOtdWins: z.number().int()
-        .min(0)
-        .optional(),
+    total: iArchetypeWinLossDrawsSchema,
+    otp: iArchetypeWinLossDrawsSchema,
+    otd: iArchetypeWinLossDrawsSchema,
     totalMatches: z.number().int()
         .min(0),
-    matchSideAWins: z.number().int()
-        .min(0),
-    matchSideBWins: z.number().int()
-        .min(0),
-    matchDraws: z.number().int()
-        .min(0),
+    matchTotal: iArchetypeWinLossDrawsSchema,
+    matchOtp: iArchetypeWinLossDrawsSchema,
+    matchOtd: iArchetypeWinLossDrawsSchema,
 });
 
 const iRollupSummarySchema = z.object({

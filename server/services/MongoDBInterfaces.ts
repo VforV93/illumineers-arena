@@ -264,6 +264,12 @@ export interface IOtpOtdContextStats {
     matchDraws: number;
 }
 
+export interface IArchetypeWinLossDraws {
+    sideAWins: number;
+    sideBWins: number;
+    draws: number;
+}
+
 export interface IArchetypeMatchupStats {
     matchmakingType: MatchmakingType;
     format: LorcanaGameFormat;
@@ -276,23 +282,17 @@ export interface IArchetypeMatchupStats {
     avgDurationMs: number | null;
     avgTurnNumber: number | null;
 
-    // Game-level stats (each individual game)
-    games: number;
-    sideAWins: number;
-    sideBWins: number;
-    draws: number;
+    // ---- Game-level ----
+    games: number;                         // total games in this matchup
+    total: IArchetypeWinLossDraws;         // all games (sum adds up to `games`)
+    otp: IArchetypeWinLossDraws;           // subset where sideA went first
+    otd: IArchetypeWinLossDraws;           // subset where sideA went second
 
-    // OTP/OTD per-side wins (optional for backward compat with old data)
-    sideAOtpWins?: number;  // sideA went first and won
-    sideAOtdWins?: number;  // sideA went second and won
-    sideBOtpWins?: number;  // sideB went first and won
-    sideBOtdWins?: number;  // sideB went second and won
-
-    // Match-level stats (a match = a Bo3 set; for Bo1: match === game)
+    // ---- Match-level (Bo3 set; Bo1: match === game) ----
     totalMatches: number;
-    matchSideAWins: number;
-    matchSideBWins: number;
-    matchDraws: number;
+    matchTotal: IArchetypeWinLossDraws;
+    matchOtp: IArchetypeWinLossDraws;      // subset where sideA's player went first in game 1
+    matchOtd: IArchetypeWinLossDraws;
 }
 
 export interface IOtpOtdColorPairStats {
@@ -317,14 +317,6 @@ export interface IOtpOtdColorPairStats {
     matchTotal: { wins: number; losses: number; draws: number };
     matchOtp: { wins: number; losses: number; draws: number };
     matchOtd: { wins: number; losses: number; draws: number };
-
-    // DEPRECATED — kept for backward compat during transition, remove later
-    otpWins: number;          // this color pair went first and won
-    otdWins: number;          // this color pair went second and won
-    draws: number;
-    matchOtpWins: number;     // this color pair's player was game-1 first and won the match
-    matchOtdWins: number;     // this color pair's player was game-1 second and won the match
-    matchDraws: number;
 }
 
 export interface IDailyGameStatsEntity {

@@ -228,10 +228,22 @@ export interface IOtpOtdContextStats {
     format: string;
     mode: string;
     setId: string;
+
+    uniquePlayers: number;
+    avgDurationMs: number | null;
+    avgTurnNumber: number | null;
+
+    // Game-level stats (each individual game)
     totalGames: number;
-    otpWins: number;
-    otdWins: number;
+    otpWins: number;          // games won by the player who went first in that game
+    otdWins: number;          // games won by the player who went second in that game
     draws: number;
+
+    // Match-level stats (a match = a Bo3 set; for Bo1: match === game)
+    totalMatches: number;
+    matchOtpWins: number;     // matches won by game-1 first player
+    matchOtdWins: number;     // matches won by game-1 second player
+    matchDraws: number;
 }
 
 export interface IArchetypeMatchupStats {

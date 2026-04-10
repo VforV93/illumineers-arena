@@ -83,6 +83,18 @@ interface OtpOtdAggResult {
     otpWins: number;
     otdWins: number;
     draws: number;
+    avgDurationMs: number | null;
+    avgTurnNumber: number | null;
+    uniquePlayers: number;
+    totalMatches: number;
+}
+
+interface Bo3MatchAggResult {
+    _id: { matchmakingType: string; format: string; mode: string; setId: string };
+    totalMatches: number;
+    matchOtpWins: number;
+    matchOtdWins: number;
+    matchDraws: number;
 }
 
 interface ArchetypeAggResult {
@@ -268,7 +280,107 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
                             },
                             draws: {
                                 $sum: { $cond: [{ $eq: ['$winnerId', 'draw'] }, 1, 0] }
+                            },
+                            _avgDurationMs: { $avg: '$durationMs' },
+                            _avgTurnNumber: { $avg: '$turnNumber' },
+                            _p1Set: { $addToSet: '$player1Id' },
+                            _p2Set: { $addToSet: '$player2Id' },
+                            _matchIds: { $addToSet: '$matchId' },
+                        }
+                    },
+                    {
+                        $addFields: {
+                            avgDurationMs: { $round: [{ $ifNull: ['$_avgDurationMs', null] }, 2] },
+                            avgTurnNumber: { $round: [{ $ifNull: ['$_avgTurnNumber', null] }, 2] },
+                            uniquePlayers: { $size: { $setUnion: ['$_p1Set', '$_p2Set'] } },
+                            totalMatches: { $size: '$_matchIds' },
+                        }
+                    },
+                    {
+                        $project: {
+                            totalGames: 1, otpWins: 1, otdWins: 1, draws: 1,
+                            avgDurationMs: 1, avgTurnNumber: 1, uniquePlayers: 1, totalMatches: 1,
+                        }
+                    }
+                ],
+
+                // --- Q1b: Bo3 match-level OTP/OTD (who went first in game 1 of each set) ---
+                bo3MatchOtpOtd: [
+                    { $match: { gamesToWinMode: 'bestOfThree' } },
+                    {
+                        $group: {
+                            _id: '$matchId',
+                            matchmakingType: { $first: { $ifNull: ['$matchmakingType', 'Unknown'] } },
+                            format: { $first: '$gameFormat' },
+                            mode: { $first: '$gamesToWinMode' },
+                            setId: { $first: '$setId' },
+                            _gameData: { $push: { seq: '$sequenceNumber', fp: '$firstPlayerId', winner: '$winnerId' } },
+                        }
+                    },
+                    {
+                        $addFields: {
+                            _game1fp: {
+                                $let: {
+                                    vars: {
+                                        g1: { $arrayElemAt: [
+                                            { $filter: { input: '$_gameData', as: 'g', cond: { $eq: ['$$g.seq', 1] } } },
+                                            0
+                                        ] }
+                                    },
+                                    in: '$$g1.fp'
+                                }
+                            },
+                            _winners: { $map: { input: '$_gameData', as: 'g', in: '$$g.winner' } },
+                        }
+                    },
+                    {
+                        $addFields: {
+                            _matchWinner: {
+                                $let: {
+                                    vars: {
+                                        top: { $arrayElemAt: [
+                                            { $filter: {
+                                                input: {
+                                                    $map: {
+                                                        input: { $setUnion: ['$_winners', []] },
+                                                        as: 'pid',
+                                                        in: {
+                                                            pid: '$$pid',
+                                                            wins: { $size: { $filter: { input: '$_winners', as: 'w', cond: { $eq: ['$$w', '$$pid'] } } } }
+                                                        }
+                                                    }
+                                                },
+                                                as: 'wc',
+                                                cond: { $gte: ['$$wc.wins', 2] }
+                                            } },
+                                            0
+                                        ] }
+                                    },
+                                    in: { $ifNull: ['$$top.pid', 'draw'] }
+                                }
                             }
+                        }
+                    },
+                    { $match: { _game1fp: { $ne: null } } },
+                    {
+                        $group: {
+                            _id: {
+                                matchmakingType: '$matchmakingType',
+                                format: '$format',
+                                mode: '$mode',
+                                setId: '$setId',
+                            },
+                            totalMatches: { $sum: 1 },
+                            matchOtpWins: { $sum: { $cond: [{ $eq: ['$_matchWinner', '$_game1fp'] }, 1, 0] } },
+                            matchOtdWins: {
+                                $sum: {
+                                    $cond: [
+                                        { $and: [{ $ne: ['$_matchWinner', 'draw'] }, { $ne: ['$_matchWinner', '$_game1fp'] }] },
+                                        1, 0
+                                    ]
+                                }
+                            },
+                            matchDraws: { $sum: { $cond: [{ $eq: ['$_matchWinner', 'draw'] }, 1, 0] } },
                         }
                     }
                 ],
@@ -322,16 +434,35 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
     const round2 = (n: number | null): number | null =>
         (n != null ? Math.round(n * 100) / 100 : null);
 
-    const otpOtdByContext: IOtpOtdContextStats[] = (result.otpOtdByContext ?? []).map((r: OtpOtdAggResult) => ({
-        matchmakingType: r._id.matchmakingType,
-        format: r._id.format,
-        mode: r._id.mode,
-        setId: r._id.setId,
-        totalGames: r.totalGames,
-        otpWins: r.otpWins,
-        otdWins: r.otdWins,
-        draws: r.draws,
-    }));
+    // Build a lookup for Bo3 match-level OTP/OTD
+    const bo3MatchMap = new Map<string, Bo3MatchAggResult>();
+    for (const r of (result.bo3MatchOtpOtd ?? []) as Bo3MatchAggResult[]) {
+        bo3MatchMap.set(`${r._id.matchmakingType}|${r._id.format}|${r._id.mode}|${r._id.setId}`, r);
+    }
+
+    const otpOtdByContext: IOtpOtdContextStats[] = (result.otpOtdByContext ?? []).map((r: OtpOtdAggResult) => {
+        const key = `${r._id.matchmakingType}|${r._id.format}|${r._id.mode}|${r._id.setId}`;
+        const bo3 = bo3MatchMap.get(key);
+
+        return {
+            matchmakingType: r._id.matchmakingType,
+            format: r._id.format,
+            mode: r._id.mode,
+            setId: r._id.setId,
+            uniquePlayers: r.uniquePlayers,
+            avgDurationMs: r.avgDurationMs,
+            avgTurnNumber: r.avgTurnNumber,
+            totalGames: r.totalGames,
+            otpWins: r.otpWins,
+            otdWins: r.otdWins,
+            draws: r.draws,
+            totalMatches: r.totalMatches,
+            // Bo3: use match-level stats; Bo1: match === game
+            matchOtpWins: bo3 ? bo3.matchOtpWins : r.otpWins,
+            matchOtdWins: bo3 ? bo3.matchOtdWins : r.otdWins,
+            matchDraws: bo3 ? bo3.matchDraws : r.draws,
+        };
+    });
 
     const archetypeMatchups: IArchetypeMatchupStats[] = (result.archetypeMatchups ?? []).map((r: ArchetypeAggResult) => ({
         matchmakingType: r._id.matchmakingType,

@@ -231,6 +231,10 @@ const iOtpOtdContextStatsSchema = z.object({
     format: z.string(),
     mode: z.string(),
     setId: z.string(),
+    uniquePlayers: z.number().int()
+        .min(0),
+    avgDurationMs: z.number().nullable(),
+    avgTurnNumber: z.number().nullable(),
     totalGames: z.number().int()
         .min(0),
     otpWins: z.number().int()
@@ -238,6 +242,14 @@ const iOtpOtdContextStatsSchema = z.object({
     otdWins: z.number().int()
         .min(0),
     draws: z.number().int()
+        .min(0),
+    totalMatches: z.number().int()
+        .min(0),
+    matchOtpWins: z.number().int()
+        .min(0),
+    matchOtdWins: z.number().int()
+        .min(0),
+    matchDraws: z.number().int()
         .min(0),
 });
 

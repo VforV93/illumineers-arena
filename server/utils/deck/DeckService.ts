@@ -450,7 +450,8 @@ export class DeckService {
                     deckList: '', // Default empty string for deckList
                     deckID: deck.id,
                     source: deck.deck.source || 'Lorcana',
-                    setCode: deck.deck.setCode
+                    setCode: deck.deck.setCode,
+                    isDeleted: deck.isDeleted ?? false
                 };
             }
             return null;

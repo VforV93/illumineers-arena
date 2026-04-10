@@ -79,6 +79,7 @@ export interface ILocalStorageDeckData {
     setCode?: string; // Set code key (e.g. "TFC", "ROF") for built-in decks; set by developer in populate script
     gameFormats?: LorcanaGameFormat[];
     lastTimeGameFormatUpdatedAt?: string;
+    isDeleted?: boolean;
 }
 
 // Interface for deck data

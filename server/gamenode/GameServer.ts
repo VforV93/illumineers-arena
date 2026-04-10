@@ -822,7 +822,8 @@ export class GameServer {
                     // deck: cleanDeck
                     deck: {
                         id: deck.deckID,
-                        userId: '',
+                        userId: user.getId(),
+                        isDeleted: deck.isDeleted ?? false,
                         deck: {
                             name: deck.name,
                             favourite: deck.favourite || false,

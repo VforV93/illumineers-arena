@@ -58,9 +58,9 @@ function randPick<T>(arr: T[]): T {
 
 const SEED_USERS: IUserProfileDataEntity[] = [
     {
-        id: 'seed_tizio',
-        username: 'Tizio',
-        email: 'tizio@dev.local',
+        id: 'seed_qui',
+        username: 'Qui',
+        email: 'qui@dev.local',
         createdAt: '2025-01-15T10:00:00.000Z',
         lastLogin: '2026-03-20T18:00:00.000Z',
         usernameLastUpdatedAt: '2025-01-15T10:00:00.000Z',
@@ -69,9 +69,9 @@ const SEED_USERS: IUserProfileDataEntity[] = [
         needsUsernameChange: false,
     },
     {
-        id: 'seed_caio',
-        username: 'Caio',
-        email: 'caio@dev.local',
+        id: 'seed_quo',
+        username: 'Quo',
+        email: 'quo@dev.local',
         createdAt: '2025-03-01T14:00:00.000Z',
         lastLogin: '2026-03-22T20:00:00.000Z',
         usernameLastUpdatedAt: '2025-03-01T14:00:00.000Z',
@@ -80,9 +80,9 @@ const SEED_USERS: IUserProfileDataEntity[] = [
         needsUsernameChange: false,
     },
     {
-        id: 'seed_sempronio',
-        username: 'Sempronio',
-        email: 'sempronio@dev.local',
+        id: 'seed_qua',
+        username: 'Qua',
+        email: 'qua@dev.local',
         createdAt: '2025-06-10T09:00:00.000Z',
         lastLogin: '2026-03-23T15:00:00.000Z',
         usernameLastUpdatedAt: '2025-06-10T09:00:00.000Z',
@@ -95,9 +95,9 @@ const SEED_USERS: IUserProfileDataEntity[] = [
 const ALL_USER_IDS = [
     'dev_exe66',
     'dev_th3w4y',
-    'seed_tizio',
-    'seed_caio',
-    'seed_sempronio',
+    'seed_qui',
+    'seed_quo',
+    'seed_qua',
 ];
 
 interface DeckDefinition {
@@ -116,18 +116,18 @@ const DECK_DEFINITIONS: DeckDefinition[] = [
     { userId: 'dev_th3w4y', deckNum: 1, name: 'Ruby Steel Midrange', colors: ['ruby', 'steel'] },
     { userId: 'dev_th3w4y', deckNum: 2, name: 'Amber Amethyst Songs', colors: ['amber', 'amethyst'] },
     { userId: 'dev_th3w4y', deckNum: 3, name: 'Emerald Ruby Bounce', colors: ['emerald', 'ruby'] },
-    // seed_tizio
-    { userId: 'seed_tizio', deckNum: 1, name: 'Sapphire Steel Items', colors: ['sapphire', 'steel'] },
-    { userId: 'seed_tizio', deckNum: 2, name: 'Amber Emerald Flood', colors: ['amber', 'emerald'] },
-    { userId: 'seed_tizio', deckNum: 3, name: 'Amethyst Sapphire Control', colors: ['amethyst', 'sapphire'] },
-    // seed_caio
-    { userId: 'seed_caio', deckNum: 1, name: 'Amber Ruby Rush', colors: ['amber', 'ruby'] },
-    { userId: 'seed_caio', deckNum: 2, name: 'Emerald Steel Discard', colors: ['emerald', 'steel'] },
-    { userId: 'seed_caio', deckNum: 3, name: 'Amethyst Emerald Ramp', colors: ['amethyst', 'emerald'] },
-    // seed_sempronio
-    { userId: 'seed_sempronio', deckNum: 1, name: 'Ruby Sapphire Evasive', colors: ['ruby', 'sapphire'] },
-    { userId: 'seed_sempronio', deckNum: 2, name: 'Amber Sapphire Locations', colors: ['amber', 'sapphire'] },
-    { userId: 'seed_sempronio', deckNum: 3, name: 'Amethyst Steel Ward', colors: ['amethyst', 'steel'] },
+    // seed_qui
+    { userId: 'seed_qui', deckNum: 1, name: 'Sapphire Steel Items', colors: ['sapphire', 'steel'] },
+    { userId: 'seed_qui', deckNum: 2, name: 'Amber Emerald Flood', colors: ['amber', 'emerald'] },
+    { userId: 'seed_qui', deckNum: 3, name: 'Amethyst Sapphire Control', colors: ['amethyst', 'sapphire'] },
+    // seed_quo
+    { userId: 'seed_quo', deckNum: 1, name: 'Amber Ruby Rush', colors: ['amber', 'ruby'] },
+    { userId: 'seed_quo', deckNum: 2, name: 'Emerald Steel Discard', colors: ['emerald', 'steel'] },
+    { userId: 'seed_quo', deckNum: 3, name: 'Amethyst Emerald Ramp', colors: ['amethyst', 'emerald'] },
+    // seed_qua
+    { userId: 'seed_qua', deckNum: 1, name: 'Ruby Sapphire Evasive', colors: ['ruby', 'sapphire'] },
+    { userId: 'seed_qua', deckNum: 2, name: 'Amber Sapphire Locations', colors: ['amber', 'sapphire'] },
+    { userId: 'seed_qua', deckNum: 3, name: 'Amethyst Steel Ward', colors: ['amethyst', 'steel'] },
 ];
 
 const RECENT_SET_IDS = ['set9', 'set10', 'set11'];

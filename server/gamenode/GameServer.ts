@@ -361,6 +361,7 @@ export class GameServer {
             }
         });
 
+
         app.get('/kofi-link-status', authMiddleware('kofi-link-status'), async (req, res, next) => {
             try {
                 const dbService = await getMongoDbServiceAsync();
@@ -375,6 +376,35 @@ export class GameServer {
                     isActive: kofiData?.isActive || false,
                 });
             } catch (err) {
+                next(err);
+            }
+        });
+
+        // --- Global Stats ---
+        app.get('/global-stats/available-sets', authMiddleware(), async (_req, res, next) => {
+            try {
+                const mongoService = await getMongoDbServiceAsync();
+                if (!mongoService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const setIds = await mongoService.getAvailableSetStatsIdsAsync();
+                return res.status(200).json({ success: true, setIds });
+            } catch (err) {
+                logger.error('GameServer (global-stats/available-sets) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/global-stats/week-list', authMiddleware(), async (_req, res, next) => {
+            try {
+                const mongoService = await getMongoDbServiceAsync();
+                if (!mongoService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const weeks = await mongoService.getAllWeeklyGameStatsSummariesAsync();
+                return res.status(200).json({ success: true, weeks });
+            } catch (err) {
+                logger.error('GameServer (global-stats/week-list) Server error: ', err);
                 next(err);
             }
         });
@@ -418,6 +448,36 @@ export class GameServer {
                 next(err);
             }
         });
+        app.get('/global-stats/set/:setId', authMiddleware(), async (req, res, next) => {
+            try {
+                const { setId } = req.params;
+                const mongoService = await getMongoDbServiceAsync();
+                if (!mongoService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const stats = await mongoService.getSetGameStatsAsync(setId);
+                return res.status(200).json({ success: true, stats });
+            } catch (err) {
+                logger.error('GameServer (global-stats/set/:setId) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/global-stats/weekly/:weekId', authMiddleware(), async (req, res, next) => {
+            try {
+                const { weekId } = req.params;
+                const mongoService = await getMongoDbServiceAsync();
+                if (!mongoService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const stats = await mongoService.getWeeklyGameStatsAsync(weekId);
+                return res.status(200).json({ success: true, stats });
+            } catch (err) {
+                logger.error('GameServer (global-stats/weekly/:weekId) Server error: ', err);
+                next(err);
+            }
+        });
+
 
         app.get('/get-unimplemented', authMiddleware('get-unimplemented'), (req, res, next) => {
             try {

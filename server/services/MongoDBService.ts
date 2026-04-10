@@ -11,7 +11,9 @@ import type {
     IVariantCardPreferencesEntity,
     IServerSettingsEntity,
     IGameRecordEntity,
-    ILorcanaSetEntity
+    ILorcanaSetEntity,
+    ISetGameStatsEntity,
+    IWeeklyGameStatsEntity
 } from './MongoDBInterfaces';
 import type { z } from 'zod';
 import {
@@ -189,6 +191,14 @@ class MongoDBService {
             // Daily game stats collection indexes
             const dailyGameStats = this.db.collection('dailyGameStats');
             await dailyGameStats.createIndex({ date: 1 }, { unique: true });
+
+            // Set game stats collection indexes
+            const setGameStats = this.db.collection('setGameStats');
+            await setGameStats.createIndex({ setId: 1 }, { unique: true });
+
+            // Weekly game stats collection indexes
+            const weeklyGameStats = this.db.collection('weeklyGameStats');
+            await weeklyGameStats.createIndex({ weekId: 1 }, { unique: true });
 
             logger.info('MongoDB indexes created successfully');
 
@@ -990,6 +1000,45 @@ class MongoDBService {
                 { upsert: true }
             );
         }, 'Error upserting daily game stats');
+    }
+
+    // --- Set Game Stats Methods ---
+
+    public getSetGameStatsAsync(setId: string): Promise<ISetGameStatsEntity | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('setGameStats');
+            const doc = await collection.findOne({ setId });
+            return doc as unknown as ISetGameStatsEntity | null;
+        }, 'Error fetching set game stats');
+    }
+
+    public getAvailableSetStatsIdsAsync(): Promise<string[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('setGameStats');
+            const docs = await collection.find({}, { projection: { setId: 1, _id: 0 } }).sort({ setId: 1 })
+                .toArray();
+            return docs.map((doc) => doc.setId as string);
+        }, 'Error fetching available set stats ids');
+    }
+
+    // --- Weekly Game Stats Methods ---
+
+    public getWeeklyGameStatsAsync(weekId: string): Promise<IWeeklyGameStatsEntity | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('weeklyGameStats');
+            const doc = await collection.findOne({ weekId });
+            return doc as unknown as IWeeklyGameStatsEntity | null;
+        }, 'Error fetching weekly game stats');
+    }
+
+    public getAllWeeklyGameStatsSummariesAsync(): Promise<{ weekId: string; weekStart: string; weekEnd: string }[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('weeklyGameStats');
+            const docs = await collection.find({}, { projection: { weekId: 1, weekStart: 1, weekEnd: 1, _id: 0 } })
+                .sort({ weekId: -1 })
+                .toArray();
+            return docs as unknown as { weekId: string; weekStart: string; weekEnd: string }[];
+        }, 'Error fetching weekly game stats summaries');
     }
 
     // Clear all data (for testing purposes only)

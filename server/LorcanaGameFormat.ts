@@ -14,6 +14,7 @@ export enum MatchmakingType {
     Private = 'Private',
     Quick = 'Quick',
     Ranked = 'Ranked',
+    Bot = 'Bot',
 }
 
 export enum RematchMode {

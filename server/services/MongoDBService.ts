@@ -4,6 +4,7 @@ import * as Contract from '../game/core/utils/Contract';
 import type {
     IDeckDataEntity,
     IDeckStatsEntity,
+    IDailyGameStatsEntity,
     IEmailWhitelistEntry,
     IUserProfileDataEntity,
     UserPreferences,
@@ -16,6 +17,7 @@ import type { z } from 'zod';
 import {
     iDeckDataEntitySchema,
     iDeckStatsEntitySchema,
+    iDailyGameStatsEntitySchema,
     iEmailWhitelistEntrySchema,
     iUserProfileDataEntitySchema,
     iVariantCardPreferencesEntitySchema,
@@ -176,10 +178,17 @@ class MongoDBService {
             const lorcanaSets = this.db.collection('lorcanaSets');
             await lorcanaSets.createIndex({ id: 1 }, { unique: true });
 
+            // Game records: endedAt for daily aggregation range queries
+            await gameRecords.createIndex({ endedAt: 1 });
+
             // Deck stats collection indexes
             const deckStats = this.db.collection('deckStats');
             await deckStats.createIndex({ deckId: 1 }, { unique: true });
             await deckStats.createIndex({ userId: 1 });
+
+            // Daily game stats collection indexes
+            const dailyGameStats = this.db.collection('dailyGameStats');
+            await dailyGameStats.createIndex({ date: 1 }, { unique: true });
 
             logger.info('MongoDB indexes created successfully');
 
@@ -924,6 +933,44 @@ class MongoDBService {
                 { upsert: true }
             );
         }, 'Error upserting deck stats');
+    }
+
+    // --- Daily Game Stats Methods ---
+
+    public getDailyGameStatsAsync(date: string): Promise<IDailyGameStatsEntity | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('dailyGameStats');
+            const doc = await collection.findOne({ date });
+            return doc as unknown as IDailyGameStatsEntity | null;
+        }, 'Error fetching daily game stats');
+    }
+
+    public getDailyGameStatsRangeAsync(from: string, to: string): Promise<IDailyGameStatsEntity[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('dailyGameStats');
+            const docs = await collection.find({ date: { $gte: from, $lte: to } })
+                .sort({ date: 1 })
+                .toArray();
+            return docs as unknown as IDailyGameStatsEntity[];
+        }, 'Error fetching daily game stats range');
+    }
+
+    public upsertDailyGameStatsAsync(stats: IDailyGameStatsEntity): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            await this.validateAndHandleAsync(
+                iDailyGameStatsEntitySchema,
+                stats,
+                'Upsert daily game stats'
+            );
+
+            const collection = this.db.collection('dailyGameStats');
+            const { _id: _omit, ...setFields } = stats;
+            await collection.replaceOne(
+                { date: stats.date },
+                setFields,
+                { upsert: true }
+            );
+        }, 'Error upserting daily game stats');
     }
 
     // Clear all data (for testing purposes only)

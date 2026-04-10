@@ -4,6 +4,7 @@ import { z } from 'zod';
 import type {
     IDeckDataEntity,
     IDeckStatsEntity,
+    IDailyGameStatsEntity,
     IEmailWhitelistEntry,
     IUserProfileDataEntity,
     IVariantCardPreferencesEntity,
@@ -224,3 +225,52 @@ export const iGameRecordEntitySchema = z.object({
     currentSetId: z.string(),
     chatLog: z.array(iChatLogEntrySchema),
 }) as unknown as z.ZodType<IGameRecordEntity>;
+
+const iOtpOtdContextStatsSchema = z.object({
+    matchmakingType: z.string(),
+    format: z.string(),
+    mode: z.string(),
+    totalGames: z.number().int().min(0),
+    otpWins: z.number().int().min(0),
+    otdWins: z.number().int().min(0),
+    draws: z.number().int().min(0),
+});
+
+const iArchetypeMatchupStatsSchema = z.object({
+    matchmakingType: z.string(),
+    format: z.string(),
+    mode: z.string(),
+    sideA: z.string(),
+    sideB: z.string(),
+    games: z.number().int().min(0),
+    sideAWins: z.number().int().min(0),
+    sideBWins: z.number().int().min(0),
+    draws: z.number().int().min(0),
+});
+
+export const iDailyGameStatsEntitySchema = z.object({
+    _id: z.string().optional(),
+    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    totalGames: z.number().int().min(0),
+    uniquePlayers: z.number().int().min(0),
+    byMatchmakingType: z.record(z.number()),
+    byFormat: z.record(z.number()),
+    byMode: z.record(z.number()),
+    byEndReason: z.record(z.number()),
+    bySetId: z.record(z.number()),
+    byHour: z.record(z.number()),
+    avgDurationMs: z.number().nullable(),
+    minDurationMs: z.number().nullable(),
+    maxDurationMs: z.number().nullable(),
+    avgTurnNumber: z.number().nullable(),
+    firstPlayerWins: z.number().int().min(0),
+    firstPlayerGames: z.number().int().min(0),
+    totalDraws: z.number().int().min(0),
+    avgWinnerLore: z.number().nullable(),
+    avgLoserLore: z.number().nullable(),
+    avgLoreDifference: z.number().nullable(),
+    closeGames: z.number().int().min(0),
+    otpOtdByContext: z.array(iOtpOtdContextStatsSchema),
+    archetypeMatchups: z.array(iArchetypeMatchupStatsSchema),
+    computedAt: z.string(),
+}) as unknown as z.ZodType<IDailyGameStatsEntity>;

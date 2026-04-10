@@ -221,6 +221,66 @@ export interface IVariantCardPreferencesEntity {
     updatedAt?: string;
 }
 
+// --- Daily Game Stats (aggregated snapshots) ---
+
+export interface IOtpOtdContextStats {
+    matchmakingType: string;
+    format: string;
+    mode: string;
+    totalGames: number;
+    otpWins: number;
+    otdWins: number;
+    draws: number;
+}
+
+export interface IArchetypeMatchupStats {
+    matchmakingType: string;
+    format: string;
+    mode: string;
+    sideA: string;          // lower alphabetically, e.g. "amber/steel"
+    sideB: string;          // higher alphabetically, e.g. "amethyst/steel"
+    games: number;
+    sideAWins: number;
+    sideBWins: number;
+    draws: number;
+}
+
+export interface IDailyGameStatsEntity {
+    _id?: string;
+    date: string;               // "YYYY-MM-DD" (UTC) — unique key
+
+    totalGames: number;
+    uniquePlayers: number;
+
+    byMatchmakingType: Record<string, number>;
+    byFormat: Record<string, number>;
+    byMode: Record<string, number>;
+    byEndReason: Record<string, number>;
+    bySetId: Record<string, number>;
+    byHour: Record<string, number>;   // keys "0"–"23" (UTC hours)
+
+    avgDurationMs: number | null;
+    minDurationMs: number | null;
+    maxDurationMs: number | null;
+
+    avgTurnNumber: number | null;
+
+    firstPlayerWins: number;
+    firstPlayerGames: number;     // games where firstPlayerId was known
+
+    totalDraws: number;
+
+    avgWinnerLore: number | null;
+    avgLoserLore: number | null;
+    avgLoreDifference: number | null;
+    closeGames: number;           // non-draw games with lore diff <= 5
+
+    otpOtdByContext: IOtpOtdContextStats[];
+    archetypeMatchups: IArchetypeMatchupStats[];
+
+    computedAt: string;           // ISO datetime
+}
+
 export interface IEmailWhitelistEntry {
     _id?: string; // MongoDB ObjectId
     email: string;

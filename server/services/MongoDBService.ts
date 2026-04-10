@@ -15,6 +15,7 @@ import type {
     ISetGameStatsEntity,
     IWeeklyGameStatsEntity
 } from './MongoDBInterfaces';
+import type { ISerializedMessage } from '../game/Interfaces';
 import type { z } from 'zod';
 import {
     iDeckDataEntitySchema,
@@ -175,6 +176,9 @@ class MongoDBService {
             await gameRecords.createIndex({ matchId: 1, sequenceNumber: 1 });
             await gameRecords.createIndex({ player1Id: 1 });
             await gameRecords.createIndex({ player2Id: 1 });
+            // Compound indexes for efficient game-history pagination (cursor on endedAt + gameId)
+            await gameRecords.createIndex({ player1Id: 1, endedAt: -1, gameId: 1 });
+            await gameRecords.createIndex({ player2Id: 1, endedAt: -1, gameId: 1 });
 
             // Lorcana sets collection indexes
             const lorcanaSets = this.db.collection('lorcanaSets');
@@ -890,6 +894,111 @@ class MongoDBService {
         }, 'Error saving game record');
     }
 
+    /**
+     * Fetches game records for a user with cursor-based pagination.
+     * Returns games sorted by endedAt descending (newest first).
+     * Projects out chatLog to keep payloads small.
+     */
+    public getGameRecordsByUserAsync(
+        userId: string,
+        options: {
+            cursor?: string;          // Compound cursor: "endedAt|gameId"
+            limit?: number;           // default 20
+            gamesToWinMode?: string;  // 'bestOfOne' | 'bestOfThree'
+        } = {}
+    ): Promise<IGameRecordEntity[]> {
+        return this.executeDbOperationAsync(async () => {
+            const limit = options.limit ?? 20;
+            const collection = this.db.collection('gameRecords');
+
+            const filter: Record<string, unknown> = {
+                $or: [{ player1Id: userId }, { player2Id: userId }],
+            };
+
+            // Compound cursor on (endedAt, gameId) to avoid skipping/duplicating
+            // records when multiple games share the same endedAt timestamp.
+            if (options.cursor) {
+                const parts = options.cursor.split('|');
+                const cursorDate = parts[0];
+                const cursorGameId = parts[1];
+                if (cursorDate && cursorGameId) {
+                    filter.$and = [
+                        {
+                            $or: [
+                                { endedAt: { $lt: cursorDate } },
+                                { endedAt: cursorDate, gameId: { $lt: cursorGameId } },
+                            ],
+                        },
+                    ];
+                } else {
+                    // Fallback: treat as simple endedAt cursor
+                    filter.endedAt = { $lt: options.cursor };
+                }
+            }
+
+            if (options.gamesToWinMode) {
+                filter.gamesToWinMode = options.gamesToWinMode;
+            }
+
+            const docs = await collection
+                .find(filter)
+                .project({ chatLog: 0 })
+                .sort({ endedAt: -1, gameId: -1 })
+                .limit(limit + 1)
+                .toArray();
+
+            return docs as unknown as IGameRecordEntity[];
+        }, 'Error fetching game records by user');
+    }
+
+    /**
+     * Fetches all game records for a given matchId, sorted by sequenceNumber.
+     * Used to expand a Bo3 match and see individual games.
+     */
+    public getGameRecordsByMatchIdAsync(matchId: string): Promise<IGameRecordEntity[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('gameRecords');
+            const docs = await collection
+                .find({ matchId })
+                .project({ chatLog: 0 })
+                .sort({ sequenceNumber: 1 })
+                .toArray();
+            return docs as unknown as IGameRecordEntity[];
+        }, 'Error fetching game records by matchId');
+    }
+
+    /**
+     * Fetches the chatLog for a single game record.
+     * Used by the "Game Log" button in game history.
+     */
+    public getGameLogAsync(gameId: string): Promise<ISerializedMessage[] | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('gameRecords');
+            const doc = await collection.findOne(
+                { gameId },
+                { projection: { chatLog: 1 } }
+            );
+            return (doc?.chatLog as ISerializedMessage[] | undefined) ?? null;
+        }, 'Error fetching game log');
+    }
+
+    /**
+     * Fetches just the participant IDs for a game record.
+     * Used for authorization checks.
+     */
+    public getGameRecordParticipantsAsync(gameId: string): Promise<{ player1Id: string; player2Id: string } | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('gameRecords');
+            const doc = await collection.findOne(
+                { gameId },
+                { projection: { player1Id: 1, player2Id: 1 } }
+            );
+            if (!doc) {
+                return null;
+            }
+            return { player1Id: doc.player1Id as string, player2Id: doc.player2Id as string };
+        }, 'Error fetching game record participants');
+    }
 
     public getLorcanaSetsAsync(): Promise<ILorcanaSetEntity[]> {
         return this.executeDbOperationAsync(async () => {

@@ -759,6 +759,9 @@ function buildBo1Game(
         : endedReasonRoll < 0.13 ? 'deckOut'
             : 'gameRules';
 
+    const p1Colors = getDeckColors(p1DeckId);
+    const p2Colors = getDeckColors(p2DeckId);
+
     return {
         gameId,
         matchId,
@@ -770,6 +773,8 @@ function buildBo1Game(
         player2Id: p2,
         player1DeckId: p1DeckId,
         player2DeckId: p2DeckId,
+        ...(p1Colors.length > 0 ? { player1DeckColors: p1Colors } : {}),
+        ...(p2Colors.length > 0 ? { player2DeckColors: p2Colors } : {}),
         player1Snapshot: getPlayerSnapshot(p1),
         player2Snapshot: getPlayerSnapshot(p2),
         winnerId,
@@ -856,6 +861,9 @@ function buildBo3Games(
         const finalWinnerId =
             p1Wins >= 2 ? p1 : p2Wins >= 2 ? p2 : undefined;
 
+        const p1Colors = getDeckColors(p1DeckId);
+        const p2Colors = getDeckColors(p2DeckId);
+
         const record: IGameRecordEntity = {
             gameId,
             matchId,
@@ -867,6 +875,8 @@ function buildBo3Games(
             player2Id: p2,
             player1DeckId: p1DeckId,
             player2DeckId: p2DeckId,
+            ...(p1Colors.length > 0 ? { player1DeckColors: p1Colors } : {}),
+            ...(p2Colors.length > 0 ? { player2DeckColors: p2Colors } : {}),
             player1Snapshot: getPlayerSnapshot(p1),
             player2Snapshot: getPlayerSnapshot(p2),
             winnerId,

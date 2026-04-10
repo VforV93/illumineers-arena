@@ -207,6 +207,8 @@ export interface IGameRecordEntity {
     player2Id: string;
     player1DeckId: string;
     player2DeckId: string;
+    player1DeckColors?: string[];  // e.g. ["amber", "steel"]
+    player2DeckColors?: string[];
     winnerId: string | 'draw';
     firstPlayerId?: string;
     gameWinHistory: IGameWinHistory;

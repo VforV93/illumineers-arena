@@ -494,9 +494,15 @@ function pickTwoDistinctUsers(): [string, string] {
 function generateGameRecords(): IGameRecordEntity[] {
     const records: IGameRecordEntity[] = [];
 
-    // Spread start dates across Jan–Mar 2026 (90 days)
-    const EPOCH_START = new Date('2026-01-01T00:00:00.000Z').getTime();
-    const EPOCH_WINDOW_MS = 89 * 24 * 60 * 60 * 1000;
+    // Distribute games across today, yesterday, and 2 days ago
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const dayStarts = [
+        today.getTime() - 2 * DAY_MS, // 2 days ago
+        today.getTime() - 1 * DAY_MS, // yesterday
+        today.getTime(),               // today
+    ];
 
     let matchIndex = 0;
 
@@ -515,8 +521,9 @@ function generateGameRecords(): IGameRecordEntity[] {
         const mode: GamesToWinMode =
             rand() < 0.85 ? GamesToWinMode.BestOfOne : GamesToWinMode.BestOfThree;
         const setId = randPick(RECENT_SET_IDS);
+        const dayStart = dayStarts[matchIndex % 3];
         const startedAt = new Date(
-            EPOCH_START + Math.floor(rand() * EPOCH_WINDOW_MS)
+            dayStart + Math.floor(rand() * DAY_MS)
         );
         const matchId = `seed-match-${matchIndex}`;
 

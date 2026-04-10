@@ -282,6 +282,12 @@ export interface IArchetypeMatchupStats {
     sideBWins: number;
     draws: number;
 
+    // OTP/OTD per-side wins (optional for backward compat with old data)
+    sideAOtpWins?: number;  // sideA went first and won
+    sideAOtdWins?: number;  // sideA went second and won
+    sideBOtpWins?: number;  // sideB went first and won
+    sideBOtdWins?: number;  // sideB went second and won
+
     // Match-level stats (a match = a Bo3 set; for Bo1: match === game)
     totalMatches: number;
     matchSideAWins: number;
@@ -302,12 +308,20 @@ export interface IOtpOtdColorPairStats {
 
     // Game-level stats (each individual game, from this color pair's perspective)
     totalGames: number;
-    otpWins: number;          // this color pair went first and won
-    otdWins: number;          // this color pair went second and won
-    draws: number;
+    total: { wins: number; losses: number; draws: number };
+    otp: { wins: number; losses: number; draws: number };   // games where this color pair went first
+    otd: { wins: number; losses: number; draws: number };   // games where this color pair went second
 
     // Match-level stats (a match = a Bo3 set; for Bo1: match === game)
     totalMatches: number;
+    matchTotal: { wins: number; losses: number; draws: number };
+    matchOtp: { wins: number; losses: number; draws: number };
+    matchOtd: { wins: number; losses: number; draws: number };
+
+    // DEPRECATED — kept for backward compat during transition, remove later
+    otpWins: number;          // this color pair went first and won
+    otdWins: number;          // this color pair went second and won
+    draws: number;
     matchOtpWins: number;     // this color pair's player was game-1 first and won the match
     matchOtdWins: number;     // this color pair's player was game-1 second and won the match
     matchDraws: number;

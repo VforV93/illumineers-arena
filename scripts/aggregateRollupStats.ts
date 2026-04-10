@@ -170,6 +170,13 @@ function finalizeOtpOtd(map: Map<string, OtpOtdAcc>): IOtpOtdContextStats[] {
 function accFromColorPair(e: IOtpOtdColorPairStats): ColorPairAcc {
     return {
         ...e,
+        // Ensure structured sub-objects exist even for old data that lacks them
+        total: e.total ?? { wins: e.otpWins + e.otdWins, losses: 0, draws: e.draws },
+        otp: e.otp ?? { wins: e.otpWins, losses: 0, draws: 0 },
+        otd: e.otd ?? { wins: e.otdWins, losses: 0, draws: 0 },
+        matchTotal: e.matchTotal ?? { wins: e.matchOtpWins + e.matchOtdWins, losses: 0, draws: e.matchDraws },
+        matchOtp: e.matchOtp ?? { wins: e.matchOtpWins, losses: 0, draws: 0 },
+        matchOtd: e.matchOtd ?? { wins: e.matchOtdWins, losses: 0, draws: 0 },
         _sumDuration: e.avgDurationMs != null ? e.avgDurationMs * e.totalGames : 0,
         _cntDuration: e.avgDurationMs != null ? e.totalGames : 0,
         _sumTurn: e.avgTurnNumber != null ? e.avgTurnNumber * e.totalGames : 0,
@@ -183,10 +190,36 @@ function mergeIntoColorPair(acc: ColorPairAcc, e: IOtpOtdColorPairStats): void {
     acc._sumTurn += e.avgTurnNumber != null ? e.avgTurnNumber * e.totalGames : 0;
     acc._cntTurn += e.avgTurnNumber != null ? e.totalGames : 0;
     acc.totalGames += e.totalGames;
+    // Merge structured W/L/D breakdown
+    const src = e.total ?? { wins: e.otpWins + e.otdWins, losses: 0, draws: e.draws };
+    acc.total.wins += src.wins;
+    acc.total.losses += src.losses;
+    acc.total.draws += src.draws;
+    const srcOtp = e.otp ?? { wins: e.otpWins, losses: 0, draws: 0 };
+    acc.otp.wins += srcOtp.wins;
+    acc.otp.losses += srcOtp.losses;
+    acc.otp.draws += srcOtp.draws;
+    const srcOtd = e.otd ?? { wins: e.otdWins, losses: 0, draws: 0 };
+    acc.otd.wins += srcOtd.wins;
+    acc.otd.losses += srcOtd.losses;
+    acc.otd.draws += srcOtd.draws;
+    acc.totalMatches += e.totalMatches;
+    const srcMTotal = e.matchTotal ?? { wins: e.matchOtpWins + e.matchOtdWins, losses: 0, draws: e.matchDraws };
+    acc.matchTotal.wins += srcMTotal.wins;
+    acc.matchTotal.losses += srcMTotal.losses;
+    acc.matchTotal.draws += srcMTotal.draws;
+    const srcMOtp = e.matchOtp ?? { wins: e.matchOtpWins, losses: 0, draws: 0 };
+    acc.matchOtp.wins += srcMOtp.wins;
+    acc.matchOtp.losses += srcMOtp.losses;
+    acc.matchOtp.draws += srcMOtp.draws;
+    const srcMOtd = e.matchOtd ?? { wins: e.matchOtdWins, losses: 0, draws: 0 };
+    acc.matchOtd.wins += srcMOtd.wins;
+    acc.matchOtd.losses += srcMOtd.losses;
+    acc.matchOtd.draws += srcMOtd.draws;
+    // DEPRECATED flat fields — keep in sync
     acc.otpWins += e.otpWins;
     acc.otdWins += e.otdWins;
     acc.draws += e.draws;
-    acc.totalMatches += e.totalMatches;
     acc.matchOtpWins += e.matchOtpWins;
     acc.matchOtdWins += e.matchOtdWins;
     acc.matchDraws += e.matchDraws;
@@ -220,6 +253,10 @@ function mergeIntoArchetype(acc: ArchetypeAcc, e: IArchetypeMatchupStats): void 
     acc.sideAWins += e.sideAWins;
     acc.sideBWins += e.sideBWins;
     acc.draws += e.draws;
+    acc.sideAOtpWins = (acc.sideAOtpWins ?? 0) + (e.sideAOtpWins ?? 0);
+    acc.sideAOtdWins = (acc.sideAOtdWins ?? 0) + (e.sideAOtdWins ?? 0);
+    acc.sideBOtpWins = (acc.sideBOtpWins ?? 0) + (e.sideBOtpWins ?? 0);
+    acc.sideBOtdWins = (acc.sideBOtdWins ?? 0) + (e.sideBOtdWins ?? 0);
     acc.totalMatches += e.totalMatches;
     acc.matchSideAWins += e.matchSideAWins;
     acc.matchSideBWins += e.matchSideBWins;

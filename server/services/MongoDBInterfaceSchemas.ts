@@ -273,6 +273,15 @@ const iOtpOtdContextStatsSchema = z.object({
         .min(0),
 });
 
+const wldSchema = z.object({
+    wins: z.number().int()
+        .min(0),
+    losses: z.number().int()
+        .min(0),
+    draws: z.number().int()
+        .min(0),
+});
+
 const iOtpOtdColorPairStatsSchema = z.object({
     matchmakingType: z.string(),
     format: z.string(),
@@ -285,13 +294,21 @@ const iOtpOtdColorPairStatsSchema = z.object({
     avgTurnNumber: z.number().nullable(),
     totalGames: z.number().int()
         .min(0),
+    // New structured W/L/D breakdown (optional for backward compat with old data)
+    total: wldSchema.optional(),
+    otp: wldSchema.optional(),
+    otd: wldSchema.optional(),
+    totalMatches: z.number().int()
+        .min(0),
+    matchTotal: wldSchema.optional(),
+    matchOtp: wldSchema.optional(),
+    matchOtd: wldSchema.optional(),
+    // DEPRECATED flat fields — kept for backward compat
     otpWins: z.number().int()
         .min(0),
     otdWins: z.number().int()
         .min(0),
     draws: z.number().int()
-        .min(0),
-    totalMatches: z.number().int()
         .min(0),
     matchOtpWins: z.number().int()
         .min(0),
@@ -320,6 +337,18 @@ const iArchetypeMatchupStatsSchema = z.object({
         .min(0),
     draws: z.number().int()
         .min(0),
+    sideAOtpWins: z.number().int()
+        .min(0)
+        .optional(),
+    sideAOtdWins: z.number().int()
+        .min(0)
+        .optional(),
+    sideBOtpWins: z.number().int()
+        .min(0)
+        .optional(),
+    sideBOtdWins: z.number().int()
+        .min(0)
+        .optional(),
     totalMatches: z.number().int()
         .min(0),
     matchSideAWins: z.number().int()

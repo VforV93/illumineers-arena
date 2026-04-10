@@ -53,6 +53,11 @@ const SCAR_DECK: IDecklistInternal = {
     ],
 };
 
+export const BOT_DECK_COLORS: Record<string, string[]> = {
+    'bot-ursula-deck': ['amber', 'emerald'],
+    'bot-scar-deck': ['amber', 'ruby'],
+};
+
 export interface IBotOpponentConfig {
     name: string;
 }

@@ -137,6 +137,20 @@ const DECK_DEFINITIONS: DeckDefinition[] = [
 const RECENT_SET_IDS = ['set10', 'set11'];
 
 // ---------------------------------------------------------------------------
+// Bot seed data (mirrors BotUser avatars and defaults)
+// ---------------------------------------------------------------------------
+
+const BOT_DEFINITIONS = [
+    { id: 'bot_ursula', username: 'Ursula', avatar: 'legendary/profile-18', cardback: '1' },
+    { id: 'bot_scar', username: 'Scar', avatar: 'legendary/profile-3', cardback: '1' },
+] as const;
+
+const BOT_DECK_DEFINITIONS: DeckDefinition[] = [
+    { userId: 'bot_ursula', deckNum: 1, name: 'Ursula Bot Deck', colors: ['amethyst', 'emerald'] },
+    { userId: 'bot_scar', deckNum: 1, name: 'Scar Bot Deck', colors: ['ruby', 'amber'] },
+];
+
+// ---------------------------------------------------------------------------
 // Mock deckJSON per ink color combination (reusable, not randomly generated)
 // Each list sums to 60 cards across 15 entries.
 // ---------------------------------------------------------------------------
@@ -243,7 +257,7 @@ function makeMockDeckJSON(colors: string[]): DeckJsonEntry[] {
 }
 
 const DECK_JSON_BY_COLORS = new Map<string, DeckJsonEntry[]>();
-for (const def of DECK_DEFINITIONS) {
+for (const def of [...DECK_DEFINITIONS, ...BOT_DECK_DEFINITIONS]) {
     const key = [...def.colors].sort().join('/');
     if (!DECK_JSON_BY_COLORS.has(key)) {
         DECK_JSON_BY_COLORS.set(key, makeMockDeckJSON(def.colors));
@@ -420,13 +434,30 @@ function pruneRecentResults(results: IRecentGameResult[]): IRecentGameResult[] {
 // ---------------------------------------------------------------------------
 
 function getPlayerSnapshot(userId: string): IPlayerSnapshot {
-    const user = SEED_USERS.find((u) => u.id === userId);
+    const seedUser = SEED_USERS.find((u) => u.id === userId);
+    if (seedUser) {
+        return {
+            userId,
+            username: seedUser.username,
+            role: (seedUser.role as Role) ?? Role.Common,
+            avatar: seedUser.preferences?.avatar,
+            cardback: seedUser.preferences?.cardback,
+        };
+    }
+    const bot = BOT_DEFINITIONS.find((b) => b.id === userId);
+    if (bot) {
+        return {
+            userId,
+            username: bot.username,
+            role: Role.Common,
+            avatar: bot.avatar,
+            cardback: bot.cardback,
+        };
+    }
     return {
         userId,
-        username: user?.username ?? `Player-${userId}`,
-        role: (user?.role as Role) ?? Role.Common,
-        avatar: user?.preferences?.avatar,
-        cardback: user?.preferences?.cardback,
+        username: `Player-${userId}`,
+        role: Role.Common,
     };
 }
 
@@ -466,7 +497,7 @@ async function seedUsers(db: ReturnType<MongoClient['db']>): Promise<void> {
 function buildDecks(): IDeckDataEntity[] {
     const BASE_DATE = new Date('2025-06-01T00:00:00.000Z');
 
-    return DECK_DEFINITIONS.map((def) => {
+    return [...DECK_DEFINITIONS, ...BOT_DECK_DEFINITIONS].map((def) => {
         const createdAt = new Date(
             BASE_DATE.getTime() + randInt(0, 180) * 24 * 60 * 60 * 1000
         ).toISOString();
@@ -474,13 +505,14 @@ function buildDecks(): IDeckDataEntity[] {
             new Date(createdAt).getTime() + randInt(0, 30) * 24 * 60 * 60 * 1000
         ).toISOString();
 
+        const isBotDeck = BOT_DECK_DEFINITIONS.some((b) => b.userId === def.userId);
         return {
             id: `${def.userId}-deck${def.deckNum}`,
             userId: def.userId,
             deck: {
                 name: def.name,
                 favourite: def.deckNum === 1,
-                isBuiltInDeck: false,
+                isBuiltInDeck: isBotDeck,
                 deckJSON: DECK_JSON_BY_COLORS.get([...def.colors].sort().join('/')) ?? [],
                 ink_colors: def.colors,
                 gameFormats: [LorcanaGameFormat.Core, LorcanaGameFormat.Infinity],
@@ -516,7 +548,7 @@ function getDeckIdsForUser(userId: string): string[] {
 }
 
 function getDeckColors(deckId: string): string[] {
-    const def = DECK_DEFINITIONS.find(
+    const def = [...DECK_DEFINITIONS, ...BOT_DECK_DEFINITIONS].find(
         (d) => `${d.userId}-deck${d.deckNum}` === deckId
     );
     return def ? def.colors : [];
@@ -664,6 +696,38 @@ function generateGameRecords(): IGameRecordEntity[] {
             }
         }
 
+        matchIndex += 1;
+    }
+
+    // --- Bot games: ~2% of total records ---
+    // Each bot game is always Bo1 (bots only play Bo1 in production).
+    const BOT_GAME_COUNT = Math.round(records.length * 0.02);
+    for (let i = 0; i < BOT_GAME_COUNT; i++) {
+        const userId = randPick(ALL_USER_IDS);
+        const userDecks = getDeckIdsForUser(userId);
+        const deckId = randPick(userDecks);
+        const bot = BOT_DEFINITIONS[Math.floor(rand() * BOT_DEFINITIONS.length)];
+        const botDeckId = `${bot.id}-deck1`;
+
+        // Randomly assign which side is player1/player2
+        const [p1, p2, p1Deck, p2Deck] =
+            rand() < 0.5
+                ? [userId, bot.id, deckId, botDeckId]
+                : [bot.id, userId, botDeckId, deckId];
+
+        const dayStart = dayStarts[matchIndex % dayStarts.length];
+        const startedAt = new Date(dayStart + Math.floor(rand() * DAY_MS));
+        const matchId = `bot-match-${matchIndex}`;
+
+        records.push(buildBo1Game(
+            records.length,
+            matchId,
+            p1, p2, p1Deck, p2Deck,
+            LorcanaGameFormat.Core,
+            MatchmakingType.Bot,
+            randPick(RECENT_SET_IDS),
+            startedAt,
+        ));
         matchIndex += 1;
     }
 

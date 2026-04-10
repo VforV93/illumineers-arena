@@ -203,6 +203,8 @@ export interface IGameRecordEntity {
     durationMs?: number;
     turnNumber?: number;
     endedReason?: string; // Game end reason (e.g., concede/timeout/rules)
+    player1Lore: number; // Lore points at game end
+    player2Lore: number; // Lore points at game end
     currentSetId: string;
     chatLog: ISerializedMessage[];
 }

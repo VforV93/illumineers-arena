@@ -219,6 +219,8 @@ export const iGameRecordEntitySchema = z.object({
     durationMs: z.number().optional(),
     turnNumber: z.number().optional(),
     endedReason: z.string().optional(),
+    player1Lore: z.number(),
+    player2Lore: z.number(),
     currentSetId: z.string(),
     chatLog: z.array(iChatLogEntrySchema),
 }) as unknown as z.ZodType<IGameRecordEntity>;

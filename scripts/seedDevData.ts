@@ -247,6 +247,27 @@ for (const def of DECK_DEFINITIONS) {
 }
 
 // ---------------------------------------------------------------------------
+// Helper: generate realistic lore values based on game outcome
+// Winner by gameRules always has 20+. Loser/conceder has less.
+// ---------------------------------------------------------------------------
+
+function generateLore(winnerId: string | 'draw', playerId: string, endedReason: string): number {
+    if (winnerId === 'draw') {
+        return 20; // both reached 20 simultaneously
+    }
+    if (winnerId === playerId) {
+        // Winner: always 20 for gameRules/deckOut, possibly 20 for concede (opponent conceded)
+        return 20;
+    }
+    // Loser
+    if (endedReason === 'concede') {
+        return randInt(0, 18); // conceded at various points
+    }
+    // Lost by gameRules (opponent reached 20) or deckOut
+    return randInt(5, 19);
+}
+
+// ---------------------------------------------------------------------------
 // Helper: sort colors key for matchup records
 // ---------------------------------------------------------------------------
 
@@ -582,6 +603,8 @@ function buildBo1Game(
         durationMs,
         turnNumber,
         endedReason,
+        player1Lore: generateLore(winnerId, p1, endedReason),
+        player2Lore: generateLore(winnerId, p2, endedReason),
         currentSetId: setId,
         chatLog: [
             {
@@ -675,6 +698,8 @@ function buildBo3Games(
             durationMs,
             turnNumber,
             endedReason,
+            player1Lore: generateLore(winnerId, p1, endedReason),
+            player2Lore: generateLore(winnerId, p2, endedReason),
             currentSetId: setId,
             chatLog: [
                 {

@@ -2059,6 +2059,8 @@ export class Lobby {
             durationMs,
             turnNumber: game.roundNumber,
             endedReason,
+            player1Lore: players[0].lore ?? 0,
+            player2Lore: players[1].lore ?? 0,
             currentSetId: getRuntimeSettings().currentSetId ?? '',
             chatLog: game.getLogMessages(Number.MAX_SAFE_INTEGER)
         };

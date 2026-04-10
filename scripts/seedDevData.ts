@@ -130,7 +130,7 @@ const DECK_DEFINITIONS: DeckDefinition[] = [
     { userId: 'seed_qua', deckNum: 3, name: 'Amethyst Steel Ward', colors: ['amethyst', 'steel'] },
 ];
 
-const RECENT_SET_IDS = ['set9', 'set10', 'set11'];
+const RECENT_SET_IDS = ['set10', 'set11'];
 
 // ---------------------------------------------------------------------------
 // Mock deckJSON per ink color combination (reusable, not randomly generated)
@@ -494,23 +494,21 @@ function pickTwoDistinctUsers(): [string, string] {
 function generateGameRecords(): IGameRecordEntity[] {
     const records: IGameRecordEntity[] = [];
 
-    // Distribute games across today, yesterday, and 2 days ago
+    // Distribute games across 10 days: yesterday going backward (days 1–10 before today)
     const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    today.setUTCHours(0, 0, 0, 0);
     const DAY_MS = 24 * 60 * 60 * 1000;
-    const dayStarts = [
-        today.getTime() - 2 * DAY_MS, // 2 days ago
-        today.getTime() - 1 * DAY_MS, // yesterday
-        today.getTime(),               // today
-    ];
+    const dayStarts: number[] = [];
+    for (let i = 1; i <= 10; i++) {
+        dayStarts.push(today.getTime() - i * DAY_MS);
+    }
 
     let matchIndex = 0;
 
-    // We target ~200 total game records.
+    // We target ~1000 total game records.
     // Bo1 → 1 record per match; Bo3 → 2-3 records per match.
-    // Approximate: 180 Bo1 + ~7 Bo3 sets (each 2-3 games) ≈ 200 records.
-    // We loop until we have >= 200 records.
-    while (records.length < 200) {
+    // We loop until we have >= 1000 records.
+    while (records.length < 1000) {
         const [p1, p2] = pickTwoDistinctUsers();
         const p1Decks = getDeckIdsForUser(p1);
         const p2Decks = getDeckIdsForUser(p2);
@@ -521,7 +519,7 @@ function generateGameRecords(): IGameRecordEntity[] {
         const mode: GamesToWinMode =
             rand() < 0.85 ? GamesToWinMode.BestOfOne : GamesToWinMode.BestOfThree;
         const setId = randPick(RECENT_SET_IDS);
-        const dayStart = dayStarts[matchIndex % 3];
+        const dayStart = dayStarts[matchIndex % 10];
         const startedAt = new Date(
             dayStart + Math.floor(rand() * DAY_MS)
         );

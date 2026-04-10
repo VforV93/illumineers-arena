@@ -432,7 +432,7 @@ function buildDecks(): IDeckDataEntity[] {
                 isBuiltInDeck: false,
                 deckJSON: DECK_JSON_BY_COLORS.get([...def.colors].sort().join('/')) ?? [],
                 ink_colors: def.colors,
-                gameFormats: [LorcanaGameFormat.Constructed, LorcanaGameFormat.Infinity],
+                gameFormats: [LorcanaGameFormat.Core, LorcanaGameFormat.Infinity],
             },
             isDeleted: false,
             createdAt,
@@ -517,7 +517,7 @@ function generateGameRecords(): IGameRecordEntity[] {
         const p1DeckId = randPick(p1Decks);
         const p2DeckId = randPick(p2Decks);
         const format: LorcanaGameFormat =
-            rand() < 0.7 ? LorcanaGameFormat.Constructed : LorcanaGameFormat.Infinity;
+            rand() < 0.7 ? LorcanaGameFormat.Core : LorcanaGameFormat.Infinity;
         const mode: GamesToWinMode =
             rand() < 0.85 ? GamesToWinMode.BestOfOne : GamesToWinMode.BestOfThree;
         const setId = randPick(RECENT_SET_IDS);

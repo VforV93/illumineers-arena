@@ -125,6 +125,15 @@ export interface IServerSettingsEntity {
     maxOngoingGames?: number;
     maintenanceAt?: string | null;
     gameFormatLastUpdatedAt?: string | null; // ISO string format
+    currentSetId?: string;
+}
+
+export interface ILorcanaSetEntity {
+    _id?: string;
+    id: string;          // e.g. "set1"
+    setName: string;     // e.g. "The First Chapter"
+    abbreviation: string; // e.g. "TFC"
+    releaseDate: string; // ISO date string e.g. "2023-09-01"
 }
 
 // Interface for game record
@@ -155,6 +164,7 @@ export interface IGameRecordEntity {
     durationMs?: number;
     turnNumber?: number;
     endedReason?: string; // Game end reason (e.g., concede/timeout/rules)
+    currentSetId: string;
     chatLog: ISerializedMessage[];
 }
 

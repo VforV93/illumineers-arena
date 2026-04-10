@@ -32,6 +32,7 @@ import { SimpleActionTimer } from '../game/core/actionTimer/SimpleActionTimer';
 import { PlayerTimeRemainingStatus } from '../game/core/actionTimer/IActionTimer';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
 import type { IBo3SetEndResultEntity, IGameRecordEntity } from '../services/MongoDBInterfaces';
+import { getRuntimeSettings } from '../runtimeSettings';
 
 const MAX_CHAT_MESSAGE_LENGTH = 500;
 
@@ -1949,6 +1950,7 @@ export class Lobby {
             durationMs,
             turnNumber: game.roundNumber,
             endedReason,
+            currentSetId: getRuntimeSettings().currentSetId ?? '',
             chatLog: game.getLogMessages(Number.MAX_SAFE_INTEGER)
         };
 

@@ -8,7 +8,8 @@ import type {
     IVariantCardPreferencesEntity,
     IGameRecordEntity,
     IBo3SetEndResultEntity,
-    IServerSettingsEntity
+    IServerSettingsEntity,
+    ILorcanaSetEntity
 } from './MongoDBInterfaces';
 import { Bo3SetEndedReason, GamesToWinMode, LorcanaGameFormat } from '../LorcanaGameFormat';
 
@@ -114,7 +115,16 @@ export const iServerSettingsEntitySchema = z.object({
     gameFormatLastUpdatedAt: z.string().datetime()
         .nullable()
         .optional(),
+    currentSetId: z.string().optional(),
 }) as unknown as z.ZodType<IServerSettingsEntity>;
+
+export const iLorcanaSetEntitySchema = z.object({
+    _id: z.string().optional(),
+    id: z.string(),
+    setName: z.string(),
+    abbreviation: z.string(),
+    releaseDate: z.string(),
+}) as unknown as z.ZodType<ILorcanaSetEntity>;
 
 export const iBo3SetEndResultEntitySchema = z.object({
     endedReason: z.nativeEnum(Bo3SetEndedReason),
@@ -172,5 +182,6 @@ export const iGameRecordEntitySchema = z.object({
     durationMs: z.number().optional(),
     turnNumber: z.number().optional(),
     endedReason: z.string().optional(),
+    currentSetId: z.string(),
     chatLog: z.array(iChatLogEntrySchema),
 }) as unknown as z.ZodType<IGameRecordEntity>;

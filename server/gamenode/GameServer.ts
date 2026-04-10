@@ -331,6 +331,20 @@ export class GameServer {
             }
         });
 
+        // --- Lorcana sets (static metadata) ---
+        app.get('/lorcana-sets', authMiddleware('get-lorcana-sets'), async (_req, res, next) => {
+            try {
+                const mongoService = await getMongoDbServiceAsync();
+                if (!mongoService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const sets = await mongoService.getLorcanaSetsAsync();
+                return res.status(200).json(sets);
+            } catch (err) {
+                next(err);
+            }
+        });
+
         // ── Ko-fi email linking ──
         // Thin wrapper around `handleLinkKofiEmail` (see
         // `server/services/KofiWebhookService.ts`). All logic — availability

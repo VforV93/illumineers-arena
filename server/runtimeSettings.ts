@@ -31,6 +31,8 @@ const RuntimeSettingsSchema = z
             .datetime()
             .nullable()
             .optional(),
+        // ID of the currently active Lorcana set (e.g. "set11"). Auto-detected on startup if absent.
+        currentSetId: z.string().optional(),
     })
     .transform((data) => ({
         ...data,
@@ -93,6 +95,7 @@ export async function loadRuntimeSettingsFromDb(): Promise<void> {
             maxOngoingGames: serverSettings.maxOngoingGames ?? defaultMaxOngoingGames,
             maintenanceAt: serverSettings.maintenanceAt ?? null,
             gameFormatLastUpdatedAt: serverSettings.gameFormatLastUpdatedAt ?? null,
+            currentSetId: serverSettings.currentSetId,
         });
 
         if (!parsed.success) {
@@ -104,6 +107,25 @@ export async function loadRuntimeSettingsFromDb(): Promise<void> {
 
         runtimeSettings = parsed.data;
         logger.info('runtimeSettings: loaded settings from database', { runtimeSettings });
+
+        // Auto-detect current set if not configured
+        if (!runtimeSettings.currentSetId) {
+            try {
+                const sets = await dbService.getLorcanaSetsAsync();
+                const today = new Date();
+                const releasedSets = sets
+                    .filter((s) => new Date(s.releaseDate) <= today)
+                    .sort((a, b) => new Date(b.releaseDate).getTime() - new Date(a.releaseDate).getTime());
+                if (releasedSets.length > 0) {
+                    await updateRuntimeSettings({ currentSetId: releasedSets[0].id });
+                    logger.info(`runtimeSettings: auto-detected currentSetId as ${releasedSets[0].id} (${releasedSets[0].setName})`);
+                }
+            } catch (error) {
+                logger.warn('runtimeSettings: failed to auto-detect currentSetId', {
+                    error: { message: (error as Error).message, stack: (error as Error).stack },
+                });
+            }
+        }
     } catch (error) {
         logger.warn('runtimeSettings: failed to load from database; using defaults', {
             error: { message: (error as Error).message, stack: (error as Error).stack },
@@ -122,6 +144,9 @@ export async function updateRuntimeSettings(patch: Partial<RuntimeSettings>): Pr
     }
     if (patch.gameFormatLastUpdatedAt !== undefined) {
         cleanedPatch.gameFormatLastUpdatedAt = patch.gameFormatLastUpdatedAt;
+    }
+    if (patch.currentSetId !== undefined) {
+        cleanedPatch.currentSetId = patch.currentSetId;
     }
 
     const merged = { ...runtimeSettings, ...cleanedPatch };

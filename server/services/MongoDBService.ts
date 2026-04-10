@@ -9,7 +9,8 @@ import type {
     UserPreferences,
     IVariantCardPreferencesEntity,
     IServerSettingsEntity,
-    IGameRecordEntity
+    IGameRecordEntity,
+    ILorcanaSetEntity
 } from './MongoDBInterfaces';
 import { z } from 'zod';
 import {
@@ -24,6 +25,7 @@ import {
 import { type Rarity } from '../game/core/Constants';
 import type { Role } from '../utils/RoleUtils';
 import { checkVariantCardsPermitted } from '../utils/RoleUtils';
+import { LORCANA_SETS } from '../data/lorcanaSets';
 
 /** Database name used by the application. */
 export const MONGODB_DATABASE_NAME = 'illumineers-global';
@@ -170,7 +172,15 @@ class MongoDBService {
             await gameRecords.createIndex({ player1Id: 1 });
             await gameRecords.createIndex({ player2Id: 1 });
 
+            // Lorcana sets collection indexes
+            const lorcanaSets = this.db.collection('lorcanaSets');
+            await lorcanaSets.createIndex({ id: 1 }, { unique: true });
+
             logger.info('MongoDB indexes created successfully');
+
+            // Seed static Lorcana sets (idempotent upserts — safe on every startup)
+            await this.upsertLorcanaSetsAsync(LORCANA_SETS);
+            logger.info(`MongoDB: seeded ${LORCANA_SETS.length} Lorcana sets`);
         } catch (error) {
             logger.error('Error creating MongoDB indexes:', { error: { message: error.message, stack: error.stack } });
             throw error;
@@ -889,6 +899,24 @@ class MongoDBService {
         }, 'Error saving game record');
     }
 
+
+    public getLorcanaSetsAsync(): Promise<ILorcanaSetEntity[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('lorcanaSets');
+            const docs = await collection.find({}).sort({ releaseDate: 1 })
+                .toArray();
+            return docs as unknown as ILorcanaSetEntity[];
+        }, 'Error fetching lorcana sets');
+    }
+
+    public upsertLorcanaSetsAsync(sets: ILorcanaSetEntity[]): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('lorcanaSets');
+            for (const set of sets) {
+                await collection.replaceOne({ id: set.id }, set, { upsert: true });
+            }
+        }, 'Error upserting lorcana sets');
+    }
 
     // Clear all data (for testing purposes only)
     public clearAllDataAsync() {

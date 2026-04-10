@@ -30,7 +30,11 @@ import { authMiddleware, requireCardBackHandler, requireCardVariantHandler, requ
 import { UserFactory } from '../utils/user/UserFactory';
 import { Role, RoleSource } from '../utils/RoleUtils';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
-import { handleKofiWebhook, handleLinkKofiEmail } from '../services/KofiWebhookService';
+import {
+    handleKofiWebhook,
+    handleLinkKofiEmail,
+    validateKofiWebhookVerificationToken,
+} from '../services/KofiWebhookService';
 import type { IQueueFormatKey, QueuedPlayer } from './QueueHandler';
 import { QueueHandler } from './QueueHandler';
 import { usernameContainsProfanity } from '../utils/profanityFilter/ProfanityFilter';
@@ -295,9 +299,21 @@ export class GameServer {
                     isSubscriptionPayment: data.is_subscription_payment,
                 });
 
-                if (data.verification_token !== env.KOFI_VERIFICATION_TOKEN) {
-                    logger.warn('Ko-fi webhook: invalid verification token');
-                    return res.status(403).json({ error: 'Invalid verification token' });
+                const verificationResult = validateKofiWebhookVerificationToken(
+                    data.verification_token,
+                    env.KOFI_VERIFICATION_TOKEN
+                );
+                if (verificationResult.valid === false) {
+                    logger[verificationResult.logLevel]('Ko-fi webhook rejected during verification', {
+                        reason: verificationResult.error,
+                        hasConfiguredToken:
+                            typeof env.KOFI_VERIFICATION_TOKEN === 'string' &&
+                            env.KOFI_VERIFICATION_TOKEN.trim().length > 0,
+                        hasRequestToken:
+                            typeof data.verification_token === 'string' &&
+                            data.verification_token.trim().length > 0,
+                    });
+                    return res.status(verificationResult.statusCode).json({ error: verificationResult.error });
                 }
 
                 const dbService = await getMongoDbServiceAsync();

@@ -20,7 +20,9 @@ const parsedEnv = z
         DISCORD_BUG_REPORT_WEBHOOK_URL: z.string().optional(),
         DISCORD_ERROR_REPORT_WEBHOOK_URL: z.string().optional(),
         ADDITIONAL_CORS_ORIGINS: z.string().optional(),
-        KOFI_VERIFICATION_TOKEN: z.string().optional()
+        KOFI_VERIFICATION_TOKEN: z.string().trim()
+            .min(1)
+            .optional()
     })
     .safeParse(process.env);
 

@@ -18,6 +18,55 @@ export function isMongoDuplicateKeyError(error: unknown): boolean {
     );
 }
 
+export type KofiWebhookVerificationResult =
+  | { valid: true }
+  | {
+      valid: false;
+      statusCode: 403 | 503;
+      error: string;
+      logLevel: 'warn' | 'error';
+  };
+
+/**
+ * Validates the shared-secret check used by the public Ko-fi webhook route.
+ *
+ * This helper fails closed in two important cases:
+ *   - If the server-side token is unset/blank, the route must reject every
+ *     webhook instead of treating `undefined === undefined` as a match.
+ *   - If the request omits or blanks the token, the route must reject it even
+ *     when the server token is configured.
+ */
+export function validateKofiWebhookVerificationToken(
+    providedToken: unknown,
+    configuredToken: string | undefined
+): KofiWebhookVerificationResult {
+    const expectedToken = typeof configuredToken === 'string'
+        ? configuredToken.trim()
+        : '';
+    if (expectedToken.length === 0) {
+        return {
+            valid: false,
+            statusCode: 503,
+            error: 'Ko-fi webhook verification is not configured',
+            logLevel: 'error',
+        };
+    }
+
+    const receivedToken = typeof providedToken === 'string'
+        ? providedToken.trim()
+        : '';
+    if (receivedToken.length === 0 || receivedToken !== expectedToken) {
+        return {
+            valid: false,
+            statusCode: 403,
+            error: 'Invalid verification token',
+            logLevel: 'warn',
+        };
+    }
+
+    return { valid: true };
+}
+
 /**
  * Shape of a parsed Ko-fi webhook payload.
  *

@@ -4,7 +4,11 @@ import type {
     IKofiWebhookDbService,
     KofiWebhookPayload,
 } from '../../server/services/KofiWebhookService';
-import { handleKofiWebhook, handleLinkKofiEmail } from '../../server/services/KofiWebhookService';
+import {
+    handleKofiWebhook,
+    handleLinkKofiEmail,
+    validateKofiWebhookVerificationToken,
+} from '../../server/services/KofiWebhookService';
 import { logger } from '../../server/logger';
 import { Role, RoleSource } from '../../server/utils/RoleUtils';
 import type { IUserProfileDataEntity } from '../../server/services/MongoDBInterfaces';
@@ -156,6 +160,36 @@ function makePayload(overrides: Partial<KofiWebhookPayload> = {}): KofiWebhookPa
         ...overrides,
     };
 }
+
+describe('KofiWebhookService - validateKofiWebhookVerificationToken', function() {
+    it('rejects requests when the server token is unset, even if the payload omits verification_token', function() {
+        const result = validateKofiWebhookVerificationToken(undefined, undefined);
+
+        expect(result).toEqual({
+            valid: false,
+            statusCode: 503,
+            error: 'Ko-fi webhook verification is not configured',
+            logLevel: 'error',
+        });
+    });
+
+    it('rejects requests with a missing verification_token when the server token is configured', function() {
+        const result = validateKofiWebhookVerificationToken(undefined, 'expected-secret');
+
+        expect(result).toEqual({
+            valid: false,
+            statusCode: 403,
+            error: 'Invalid verification token',
+            logLevel: 'warn',
+        });
+    });
+
+    it('accepts a matching non-empty verification token', function() {
+        const result = validateKofiWebhookVerificationToken('expected-secret', 'expected-secret');
+
+        expect(result).toEqual({ valid: true });
+    });
+});
 
 describe('KofiWebhookService - handleKofiWebhook', function() {
     let db: FakeKofiDb;

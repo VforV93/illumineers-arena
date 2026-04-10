@@ -7,6 +7,7 @@ import type {
     IDeckDataEntity,
     IDeckStatsEntity,
     IGameRecordEntity,
+    IPlayerSnapshot,
     IRecentGameResult,
     IStatBlock,
     IStatBreakdown,
@@ -16,6 +17,7 @@ import type {
 } from '../server/services/MongoDBInterfaces';
 import { MONGODB_DATABASE_NAME } from '../server/services/MongoDBService';
 import { LorcanaGameFormat, GamesToWinMode, MatchmakingType } from '../server/LorcanaGameFormat';
+import { Role } from '../server/utils/RoleUtils';
 
 dotenv.config();
 
@@ -414,6 +416,21 @@ function pruneRecentResults(results: IRecentGameResult[]): IRecentGameResult[] {
 }
 
 // ---------------------------------------------------------------------------
+// Helper: build a player snapshot for seed records
+// ---------------------------------------------------------------------------
+
+function getPlayerSnapshot(userId: string): IPlayerSnapshot {
+    const user = SEED_USERS.find((u) => u.id === userId);
+    return {
+        userId,
+        username: user?.username ?? `Player-${userId}`,
+        role: (user?.role as Role) ?? Role.Common,
+        avatar: user?.preferences?.avatar,
+        cardback: user?.preferences?.cardback,
+    };
+}
+
+// ---------------------------------------------------------------------------
 // Helper: update win streak fields on a breakdown
 // ---------------------------------------------------------------------------
 
@@ -689,6 +706,8 @@ function buildBo1Game(
         player2Id: p2,
         player1DeckId: p1DeckId,
         player2DeckId: p2DeckId,
+        player1Snapshot: getPlayerSnapshot(p1),
+        player2Snapshot: getPlayerSnapshot(p2),
         winnerId,
         firstPlayerId,
         gameWinHistory: {
@@ -784,6 +803,8 @@ function buildBo3Games(
             player2Id: p2,
             player1DeckId: p1DeckId,
             player2DeckId: p2DeckId,
+            player1Snapshot: getPlayerSnapshot(p1),
+            player2Snapshot: getPlayerSnapshot(p2),
             winnerId,
             firstPlayerId,
             gameWinHistory: {

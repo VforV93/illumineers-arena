@@ -181,6 +181,14 @@ export interface IDeckStatsEntity {
 }
 
 // Interface for game record
+export interface IPlayerSnapshot {
+    userId: string;
+    username: string;
+    role: Role;            // Role enum value at time of game (e.g. "Common", "Legendary")
+    avatar?: string;       // from preferences
+    cardback?: string;     // from preferences
+}
+
 export interface IBo3SetEndResultEntity {
     endedReason: Bo3SetEndedReason;
     concedingPlayerId?: string;
@@ -212,6 +220,8 @@ export interface IGameRecordEntity {
     player2Lore: number; // Lore points at game end
     setId: string;        // Active Lorcana set at time of play (e.g. "set11")
     chatLog: ISerializedMessage[];
+    player1Snapshot: IPlayerSnapshot;
+    player2Snapshot: IPlayerSnapshot;
 }
 
 // Interface for variant card preferences

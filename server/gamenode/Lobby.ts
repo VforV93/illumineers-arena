@@ -31,7 +31,7 @@ import type { IQueueFormatKey } from './QueueHandler';
 import { SimpleActionTimer } from '../game/core/actionTimer/SimpleActionTimer';
 import { PlayerTimeRemainingStatus } from '../game/core/actionTimer/IActionTimer';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
-import type { IBo3SetEndResultEntity, IGameRecordEntity, IDeckStatsEntity, IRecentGameResult, IWinLossRecord, IStatBlock, GameResult } from '../services/MongoDBInterfaces';
+import type { IBo3SetEndResultEntity, IGameRecordEntity, IPlayerSnapshot, IDeckStatsEntity, IRecentGameResult, IWinLossRecord, IStatBlock, GameResult } from '../services/MongoDBInterfaces';
 import { getRuntimeSettings } from '../runtimeSettings';
 
 const MAX_CHAT_MESSAGE_LENGTH = 500;
@@ -2108,6 +2108,29 @@ export class Lobby {
             ? this.getBo3SetEndResultSnapshot()
             : undefined;
 
+        const buildPlayerSnapshot = (player: Player): IPlayerSnapshot => {
+            const user = player.lobbyUser;
+            if (user?.isAuthenticatedUser()) {
+                const prefs = user.getPreferences();
+                return {
+                    userId: user.getId(),
+                    username: user.getUsername(),
+                    role: user.getRole(),
+                    avatar: prefs.avatar,
+                    cardback: prefs.cardback,
+                };
+            }
+            // Fallback for unauthenticated/test users
+            return {
+                userId: player.id,
+                username: player.name,
+                role: 'Common' as Role,
+            };
+        };
+
+        const player1Snapshot = buildPlayerSnapshot(players[0]);
+        const player2Snapshot = buildPlayerSnapshot(players[1]);
+
         const record: IGameRecordEntity = {
             gameId: game.id,
             matchId: this._currentMatchId,
@@ -2131,7 +2154,9 @@ export class Lobby {
             player1Lore: players[0].lore ?? 0,
             player2Lore: players[1].lore ?? 0,
             setId: getRuntimeSettings().currentSetId ?? '',
-            chatLog: game.getLogMessages(Number.MAX_SAFE_INTEGER)
+            chatLog: game.getLogMessages(Number.MAX_SAFE_INTEGER),
+            player1Snapshot,
+            player2Snapshot,
         };
 
         try {

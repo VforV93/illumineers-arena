@@ -12,6 +12,7 @@ import type {
     IVariantCardPreferencesEntity,
     IGameRecordEntity,
     IBo3SetEndResultEntity,
+    IPlayerSnapshot,
     IServerSettingsEntity,
     ILorcanaSetEntity
 } from './MongoDBInterfaces';
@@ -207,6 +208,14 @@ export const iDeckStatsEntitySchema = z.object({
     updatedAt: z.string(),
 }) as unknown as z.ZodType<IDeckStatsEntity>;
 
+const iPlayerSnapshotSchema = z.object({
+    userId: z.string(),
+    username: z.string(),
+    role: z.string(),
+    avatar: z.string().optional(),
+    cardback: z.string().optional(),
+}) as unknown as z.ZodType<IPlayerSnapshot>;
+
 export const iGameRecordEntitySchema = z.object({
     gameId: z.string(),
     matchId: z.string(),
@@ -231,6 +240,8 @@ export const iGameRecordEntitySchema = z.object({
     player2Lore: z.number(),
     setId: z.string(),
     chatLog: z.array(iChatLogEntrySchema),
+    player1Snapshot: iPlayerSnapshotSchema,
+    player2Snapshot: iPlayerSnapshotSchema,
 }) as unknown as z.ZodType<IGameRecordEntity>;
 
 const iOtpOtdContextStatsSchema = z.object({

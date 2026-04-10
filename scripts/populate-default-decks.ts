@@ -861,12 +861,6 @@ async function populateDefaultDecks(): Promise<void> {
                 setCode: deck.setCode,
                 deckJSON: deck.deckJSON,
                 ink_colors: deck.ink_colors
-            },
-            stats: {
-                wins: 0,
-                losses: 0,
-                draws: 0,
-                statsByMatchup: []
             }
         }));
 

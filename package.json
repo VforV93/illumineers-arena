@@ -20,7 +20,8 @@
     "populate:decks": "ts-node -r dotenv/config scripts/populate-default-decks.ts",
     "populate:dev-users": "ts-node scripts/seedDevUsers.ts",
     "populate:server-settings": "ts-node scripts/seedServerSettings.ts",
-    "populate:lorcana-sets": "ts-node scripts/seedLorcanaSets.ts"
+    "populate:lorcana-sets": "ts-node scripts/seedLorcanaSets.ts",
+    "populate:dev-data": "ts-node scripts/seedDevData.ts"
   },
   "dependencies": {
     "@eslint/eslintrc": "^3.1.0",

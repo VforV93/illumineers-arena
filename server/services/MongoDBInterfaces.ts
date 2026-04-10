@@ -332,6 +332,65 @@ export interface IDailyGameStatsEntity {
     computedAt: string;           // ISO datetime
 }
 
+// Shared summary block reused by weekly and set rollup docs
+export interface IRollupSummary {
+    totalGames: number;
+    uniquePlayers: number;      // upper bound — same player counted once per source day
+
+    totalDraws: number;
+    firstPlayerWins: number;
+    firstPlayerGames: number;   // games where firstPlayerId was known
+    closeGames: number;         // non-draw games where lore diff ≤ 5
+
+    avgDurationMs: number | null;
+    minDurationMs: number | null;
+    maxDurationMs: number | null;
+    avgTurnNumber: number | null;
+
+    avgWinnerLore: number | null;
+    avgLoserLore: number | null;
+    avgLoreDifference: number | null;
+}
+
+// --- Weekly rollup (one document per ISO calendar week) ---
+
+export interface IWeeklyGameStatsEntity extends IRollupSummary {
+    _id?: string;
+    weekId: string;         // "YYYY-Www", e.g. "2026-W14"  (ISO 8601)
+    weekStart: string;      // "YYYY-MM-DD" Monday
+    weekEnd: string;        // "YYYY-MM-DD" Sunday
+
+    byMatchmakingType: Record<string, number>;
+    byFormat: Record<string, number>;
+    byMode: Record<string, number>;
+    bySetId: Record<string, number>;
+
+    otpOtdByContext: IOtpOtdContextStats[];
+    otpOtdByColorPair: IOtpOtdColorPairStats[];
+    archetypeMatchups: IArchetypeMatchupStats[];
+
+    computedAt: string;
+}
+
+// --- Set rollup (one document per Lorcana set — all-time stats) ---
+
+export interface ISetGameStatsEntity extends IRollupSummary {
+    _id?: string;
+    setId: string;
+
+    // byMatchmakingType / byFormat / byMode derived from otpOtdByContext entries for this set
+    byMatchmakingType: Record<string, number>;
+    byFormat: Record<string, number>;
+    byMode: Record<string, number>;
+
+    // Context arrays already scoped to this setId only
+    otpOtdByContext: IOtpOtdContextStats[];
+    otpOtdByColorPair: IOtpOtdColorPairStats[];
+    archetypeMatchups: IArchetypeMatchupStats[];
+
+    computedAt: string;
+}
+
 export interface IEmailWhitelistEntry {
     _id?: string; // MongoDB ObjectId
     email: string;

@@ -5,6 +5,8 @@ import type {
     IDeckDataEntity,
     IDeckStatsEntity,
     IDailyGameStatsEntity,
+    IWeeklyGameStatsEntity,
+    ISetGameStatsEntity,
     IEmailWhitelistEntry,
     IUserProfileDataEntity,
     IVariantCardPreferencesEntity,
@@ -309,6 +311,55 @@ const iArchetypeMatchupStatsSchema = z.object({
     matchDraws: z.number().int()
         .min(0),
 });
+
+const iRollupSummarySchema = z.object({
+    totalGames: z.number().int()
+        .min(0),
+    uniquePlayers: z.number().int()
+        .min(0),
+    totalDraws: z.number().int()
+        .min(0),
+    firstPlayerWins: z.number().int()
+        .min(0),
+    firstPlayerGames: z.number().int()
+        .min(0),
+    closeGames: z.number().int()
+        .min(0),
+    avgDurationMs: z.number().nullable(),
+    minDurationMs: z.number().nullable(),
+    maxDurationMs: z.number().nullable(),
+    avgTurnNumber: z.number().nullable(),
+    avgWinnerLore: z.number().nullable(),
+    avgLoserLore: z.number().nullable(),
+    avgLoreDifference: z.number().nullable(),
+});
+
+export const iWeeklyGameStatsEntitySchema = iRollupSummarySchema.extend({
+    _id: z.string().optional(),
+    weekId: z.string().regex(/^\d{4}-W\d{2}$/),
+    weekStart: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    weekEnd: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    byMatchmakingType: z.record(z.number()),
+    byFormat: z.record(z.number()),
+    byMode: z.record(z.number()),
+    bySetId: z.record(z.number()),
+    otpOtdByContext: z.array(iOtpOtdContextStatsSchema),
+    otpOtdByColorPair: z.array(iOtpOtdColorPairStatsSchema),
+    archetypeMatchups: z.array(iArchetypeMatchupStatsSchema),
+    computedAt: z.string(),
+}) as unknown as z.ZodType<IWeeklyGameStatsEntity>;
+
+export const iSetGameStatsEntitySchema = iRollupSummarySchema.extend({
+    _id: z.string().optional(),
+    setId: z.string(),
+    byMatchmakingType: z.record(z.number()),
+    byFormat: z.record(z.number()),
+    byMode: z.record(z.number()),
+    otpOtdByContext: z.array(iOtpOtdContextStatsSchema),
+    otpOtdByColorPair: z.array(iOtpOtdColorPairStatsSchema),
+    archetypeMatchups: z.array(iArchetypeMatchupStatsSchema),
+    computedAt: z.string(),
+}) as unknown as z.ZodType<ISetGameStatsEntity>;
 
 export const iDailyGameStatsEntitySchema = z.object({
     _id: z.string().optional(),

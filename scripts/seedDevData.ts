@@ -888,17 +888,29 @@ async function seedDeckStats(
     console.log(`  Done. Upserted ${statsEntities.length} deck stats entries.`);
 }
 
-async function ensureDailyGameStatsCollection(db: ReturnType<MongoClient['db']>): Promise<void> {
-    console.log('\n--- Step 5: Ensuring dailyGameStats collection & indexes ---');
-    const collections = await db.listCollections({ name: 'dailyGameStats' }).toArray();
-    if (collections.length === 0) {
-        await db.createCollection('dailyGameStats');
-        console.log('  Created dailyGameStats collection.');
-    } else {
-        console.log('  dailyGameStats collection already exists.');
+async function ensureStatsCollections(db: ReturnType<MongoClient['db']>): Promise<void> {
+    console.log('\n--- Step 5: Ensuring stats collections & indexes ---');
+
+    const specs: { name: string; index: Record<string, 1>; key: string }[] = [
+        { name: 'dailyGameStats', index: { date: 1 }, key: 'date' },
+        { name: 'weeklyGameStats', index: { weekId: 1 }, key: 'weekId' },
+        { name: 'setGameStats', index: { setId: 1 }, key: 'setId' },
+    ];
+
+    const existing = new Set(
+        (await db.listCollections().toArray()).map((c) => c.name)
+    );
+
+    for (const spec of specs) {
+        if (!existing.has(spec.name)) {
+            await db.createCollection(spec.name);
+            console.log(`  Created ${spec.name} collection.`);
+        } else {
+            console.log(`  ${spec.name} already exists.`);
+        }
+        await db.collection(spec.name).createIndex(spec.index, { unique: true });
+        console.log(`  Unique index on { ${spec.key}: 1 } ensured for ${spec.name}.`);
     }
-    await db.collection('dailyGameStats').createIndex({ date: 1 }, { unique: true });
-    console.log('  Unique index on { date: 1 } ensured.');
 }
 
 // ---------------------------------------------------------------------------
@@ -928,8 +940,8 @@ async function main() {
         const statsEntities = computeDeckStats(gameRecords, decks);
         await seedDeckStats(db, statsEntities);
 
-        // Step 5: Ensure dailyGameStats collection with its unique index
-        await ensureDailyGameStatsCollection(db);
+        // Step 5: Ensure stats collections (daily / weekly / set) with their unique indexes
+        await ensureStatsCollections(db);
 
         console.log('\nAll done. Dev data seed complete.');
     } finally {

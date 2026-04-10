@@ -380,6 +380,27 @@ function applyResult(
 }
 
 // ---------------------------------------------------------------------------
+// Helper: keep at most 10 recentResults per (setId × matchmakingType × mode × format)
+// The array is assumed to be ordered newest-first (we unshift before calling this).
+// ---------------------------------------------------------------------------
+
+const RECENT_RESULTS_PER_CONTEXT = 10;
+
+function pruneRecentResults(results: IRecentGameResult[]): IRecentGameResult[] {
+    const countByContext = new Map<string, number>();
+    const kept: IRecentGameResult[] = [];
+    for (const r of results) {
+        const key = `${r.setId}|${r.matchmakingType}|${r.mode}|${r.format}`;
+        const count = countByContext.get(key) ?? 0;
+        if (count < RECENT_RESULTS_PER_CONTEXT) {
+            kept.push(r);
+            countByContext.set(key, count + 1);
+        }
+    }
+    return kept;
+}
+
+// ---------------------------------------------------------------------------
 // Helper: update win streak fields on a breakdown
 // ---------------------------------------------------------------------------
 
@@ -820,7 +841,7 @@ function computeDeckStats(
             const mu = findOrCreateMatchup(bd, opponentColors);
             applyResult(mu, result, otp);
 
-            // Recent results (keep last 10)
+            // Recent results: keep newest 10 per (setId × matchmakingType × mode × format)
             const recentEntry: IRecentGameResult = {
                 gameId: record.gameId,
                 result,
@@ -833,9 +854,7 @@ function computeDeckStats(
                 playedAt: record.startedAt,
             };
             stats.recentResults.unshift(recentEntry);
-            if (stats.recentResults.length > 20) {
-                stats.recentResults.pop();
-            }
+            stats.recentResults = pruneRecentResults(stats.recentResults);
         }
     }
 

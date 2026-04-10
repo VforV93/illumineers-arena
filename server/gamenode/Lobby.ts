@@ -31,7 +31,7 @@ import type { IQueueFormatKey } from './QueueHandler';
 import { SimpleActionTimer } from '../game/core/actionTimer/SimpleActionTimer';
 import { PlayerTimeRemainingStatus } from '../game/core/actionTimer/IActionTimer';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
-import type { IBo3SetEndResultEntity, IGameRecordEntity, IDeckStatsEntity, IWinLossRecord, IStatBlock, GameResult } from '../services/MongoDBInterfaces';
+import type { IBo3SetEndResultEntity, IGameRecordEntity, IDeckStatsEntity, IRecentGameResult, IWinLossRecord, IStatBlock, GameResult } from '../services/MongoDBInterfaces';
 import { getRuntimeSettings } from '../runtimeSettings';
 
 const MAX_CHAT_MESSAGE_LENGTH = 500;
@@ -80,6 +80,22 @@ function incrementWinLoss(record: IWinLossRecord, result: GameResult): void {
 function updateStatBlock(block: IStatBlock, result: GameResult, wasOtp: boolean): void {
     incrementWinLoss(block.total, result);
     incrementWinLoss(wasOtp ? block.otp : block.otd, result);
+}
+
+const RECENT_RESULTS_PER_CONTEXT = 10;
+
+function pruneRecentResults(results: IRecentGameResult[]): IRecentGameResult[] {
+    const countByContext = new Map<string, number>();
+    const kept: IRecentGameResult[] = [];
+    for (const r of results) {
+        const key = `${r.setId}|${r.matchmakingType}|${r.mode}|${r.format}`;
+        const count = countByContext.get(key) ?? 0;
+        if (count < RECENT_RESULTS_PER_CONTEXT) {
+            kept.push(r);
+            countByContext.set(key, count + 1);
+        }
+    }
+    return kept;
 }
 
 // Re-export for backward compatibility (canonical definition is in LorcanaGameFormat.ts)
@@ -1837,7 +1853,7 @@ export class Lobby {
                 breakdown.currentWinStreak = 0;
             }
 
-            // 6. Update recent results (newest first, max 10)
+            // 6. Update recent results: newest first, max 10 per (setId × matchmakingType × mode × format)
             deckStats.recentResults.unshift({
                 gameId,
                 result,
@@ -1849,9 +1865,7 @@ export class Lobby {
                 otp: wasOtp,
                 playedAt,
             });
-            if (deckStats.recentResults.length > 10) {
-                deckStats.recentResults = deckStats.recentResults.slice(0, 10);
-            }
+            deckStats.recentResults = pruneRecentResults(deckStats.recentResults);
 
             // 7. Persist
             deckStats.updatedAt = playedAt;

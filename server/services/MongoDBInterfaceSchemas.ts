@@ -46,11 +46,15 @@ export const iDeckDataEntitySchema = z.object({
 
 export const iKofiDataSchema = z.object({
     kofiEmail: z.string(),
-    tierName: z.string().nullable().optional(),
+    tierName: z.string().nullable()
+        .optional(),
     isActive: z.boolean(),
-    lastPaymentAt: z.string().nullable().optional(),
-    expiresAt: z.string().nullable().optional(),
-    kofiTransactionId: z.string().nullable().optional(),
+    lastPaymentAt: z.string().nullable()
+        .optional(),
+    expiresAt: z.string().nullable()
+        .optional(),
+    kofiTransactionId: z.string().nullable()
+        .optional(),
 });
 
 export const iUserProfileDataEntitySchema = z.object({

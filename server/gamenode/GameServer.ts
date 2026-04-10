@@ -28,9 +28,9 @@ import { getBotOpponents, getDeckByName } from '../bot/BotDeckProvider';
 import type { IDecklistInternal, IInternalCardEntry } from '../utils/deck/DeckInterfaces';
 import { authMiddleware, requireCardBackHandler, requireCardVariantHandler, requireModerator } from '../middleware/AuthMiddleWare';
 import { UserFactory } from '../utils/user/UserFactory';
-import { Role, RoleSource, mapKofiTierToRole } from '../utils/RoleUtils';
+import { Role, RoleSource } from '../utils/RoleUtils';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
-import { handleKofiWebhook } from '../services/KofiWebhookService';
+import { handleKofiWebhook, handleLinkKofiEmail } from '../services/KofiWebhookService';
 import type { IQueueFormatKey, QueuedPlayer } from './QueueHandler';
 import { QueueHandler } from './QueueHandler';
 import { usernameContainsProfanity } from '../utils/profanityFilter/ProfanityFilter';
@@ -315,77 +315,16 @@ export class GameServer {
         });
 
         // ── Ko-fi email linking ──
+        // Thin wrapper around `handleLinkKofiEmail` (see
+        // `server/services/KofiWebhookService.ts`). All logic — availability
+        // check, BE-6 reset-on-re-link, BE-8 E11000-as-409, pending webhook
+        // apply — lives in the service so it can be unit-tested directly.
         app.post('/link-kofi-email', authMiddleware('link-kofi-email'), async (req, res, next) => {
             try {
-                const { kofiEmail } = req.body;
-                if (!kofiEmail || typeof kofiEmail !== 'string') {
-                    return res.status(400).json({ success: false, message: 'kofiEmail is required' });
-                }
-
                 const dbService = await getMongoDbServiceAsync();
-                const normalizedEmail = kofiEmail.toLowerCase().trim();
                 const userId = (req as any).user.getId();
-
-                // Reject if email is already linked to a different account
-                const emailAvailable = await dbService.checkKofiEmailAvailabilityAsync(normalizedEmail, userId);
-                if (!emailAvailable) {
-                    return res.status(409).json({ success: false, message: 'This Ko-fi email is already linked to another account.' });
-                }
-
-                // Update user's kofiData with the linked email
-                const currentProfile = await dbService.getUserProfileAsync(userId);
-                const currentKofiData = currentProfile?.kofiData;
-                await dbService.updateUserProfileAsync(userId, {
-                    kofiData: {
-                        ...(currentKofiData || { isActive: false }),
-                        kofiEmail: normalizedEmail,
-                    },
-                });
-
-                // Check for unmatched webhooks and apply pending purchases.
-                // Donations in the unmatched queue are skipped — only subscription payments
-                // grant a role (matches the Ko-fi webhook handler's policy).
-                const pending = await dbService.popUnmatchedKofiWebhooksAsync(normalizedEmail);
-                const pendingSubscriptionPayments = pending.filter(
-                    (w) => w.type === 'Subscription' && w.is_subscription_payment === true
-                );
-
-                if (pendingSubscriptionPayments.length > 0) {
-                    // Apply the most recent subscription payment
-                    const latest = pendingSubscriptionPayments[pendingSubscriptionPayments.length - 1];
-                    const role = mapKofiTierToRole(latest.tier_name as string | null | undefined);
-                    await dbService.updateUserProfileAsync(userId, {
-                        role,
-                        roleSource: RoleSource.Kofi,
-                        roleUpdatedAt: new Date().toISOString(),
-                        kofiData: {
-                            kofiEmail: normalizedEmail,
-                            tierName: (latest.tier_name as string) || null,
-                            isActive: true,
-                            lastPaymentAt: new Date().toISOString(),
-                            kofiTransactionId: latest.kofi_transaction_id as string,
-                        },
-                    });
-
-                    // Mark every popped webhook as processed so a late Ko-fi retry
-                    // (arriving after the unmatched record was consumed) can't re-apply it.
-                    for (const w of pending) {
-                        const txId = w.kofi_transaction_id;
-                        if (typeof txId === 'string' && txId.length > 0) {
-                            await dbService.markKofiWebhookProcessedAsync(txId, {
-                                type: w.type as string | undefined,
-                                email: normalizedEmail,
-                                tierName: (w.tier_name as string | null | undefined) ?? null,
-                            });
-                        }
-                    }
-
-                    logger.info('Linked Ko-fi email and applied pending purchase', { userId, role });
-                    return res.status(200).json({ success: true, linked: true, pendingApplied: true, role });
-                }
-
-                logger.info('Linked Ko-fi email', { userId, kofiEmail: normalizedEmail });
-                return res.status(200).json({ success: true, linked: true, pendingApplied: false });
+                const outcome = await handleLinkKofiEmail(req.body?.kofiEmail, userId, dbService);
+                return res.status(outcome.statusCode).json(outcome.body);
             } catch (err) {
                 next(err);
             }

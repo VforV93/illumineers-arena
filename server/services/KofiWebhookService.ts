@@ -1,6 +1,22 @@
 import { logger } from '../logger';
-import { mapKofiTierToRole, RoleSource } from '../utils/RoleUtils';
+import { mapKofiTierToRole, Role, RoleSource } from '../utils/RoleUtils';
 import type { IKofiData, IUserProfileDataEntity } from './MongoDBInterfaces';
+
+/**
+ * Runtime check for a Mongo duplicate-key error (E11000).
+ *
+ * The Node.js driver exposes the code as `err.code === 11000` but doesn't
+ * export a dedicated error class, so we sniff the shape instead. Used by the
+ * link handler to turn a race on the `kofiData.kofiEmail` unique index into a
+ * structured 409 response instead of a generic 500.
+ */
+export function isMongoDuplicateKeyError(error: unknown): boolean {
+    return (
+        typeof error === 'object' &&
+        error !== null &&
+        (error as { code?: number }).code === 11000
+    );
+}
 
 /**
  * Shape of a parsed Ko-fi webhook payload.
@@ -32,18 +48,22 @@ export interface KofiWebhookResult {
 }
 
 /**
- * The narrow subset of `MongoDBService` that the Ko-fi webhook handler needs.
+ * The narrow subset of `MongoDBService` that the Ko-fi webhook + link
+ * handlers need.
  *
  * Keeping this interface small lets unit tests inject a lightweight fake
  * without pulling in real Mongo or the full service.
  */
 export interface IKofiWebhookDbService {
     findUserByKofiEmailAsync(email: string): Promise<IUserProfileDataEntity | null>;
+    getUserProfileAsync(userId: string): Promise<IUserProfileDataEntity | undefined>;
+    checkKofiEmailAvailabilityAsync(email: string, excludeUserId?: string): Promise<boolean>;
     updateUserProfileAsync(
         userId: string,
         updates: Partial<IUserProfileDataEntity>
     ): Promise<unknown>;
     saveUnmatchedKofiWebhookAsync(data: Record<string, unknown>): Promise<void>;
+    popUnmatchedKofiWebhooksAsync(email: string): Promise<Record<string, unknown>[]>;
     isKofiWebhookProcessedAsync(kofiTransactionId: string): Promise<boolean>;
     markKofiWebhookProcessedAsync(
         kofiTransactionId: string,
@@ -177,4 +197,182 @@ export async function handleKofiWebhook(
     }
 
     return { status };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+//  Link handler
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type LinkKofiEmailOutcome =
+  | {
+      statusCode: 200;
+      body: {
+          success: true;
+          linked: true;
+          pendingApplied: boolean;
+          role?: Role;
+      };
+  }
+  | {
+      statusCode: 400;
+      body: { success: false; message: string };
+  }
+  | {
+      statusCode: 409;
+      body: { success: false; message: string };
+  };
+
+/**
+ * Links a Ko-fi email to a user, resetting any stale tier state if the email
+ * is different from the currently linked one, and applies any pending
+ * subscription webhooks that were received before the link was set up.
+ *
+ * Contract (enforced by the unit tests in `test/server/KofiWebhookService.spec.ts`):
+ *
+ *   - A blank/missing `kofiEmail` returns 400 without mutating state.
+ *   - If the email is already linked to a different user, returns 409. Both the
+ *     preflight `checkKofiEmailAvailabilityAsync` check AND a late
+ *     duplicate-key error from the unique index on `kofiData.kofiEmail` are
+ *     caught — the latter handles the TOCTOU race where another linker lands
+ *     between the check and the update (BE-8).
+ *   - Re-linking to a DIFFERENT email resets tier state: `kofiData` is reduced
+ *     to `{ kofiEmail: new, isActive: false }` and, if the user's role was
+ *     Kofi-sourced, role is downgraded to Common with `roleSource = Default`.
+ *     This prevents a user from carrying Legendary/Enchanted benefits across
+ *     an email change with no active subscription on the new email (BE-6).
+ *   - Re-linking to the SAME email is idempotent: no reset, but still pops
+ *     and applies any pending webhooks.
+ *   - After linking, any pending SUBSCRIPTION payments for the new email are
+ *     popped from the unmatched queue, the most recent one is applied, and
+ *     every popped transaction id is recorded via
+ *     `markKofiWebhookProcessedAsync` so a late Ko-fi retry can't re-apply it.
+ *     Pending donations are discarded (they are dropped, not kept).
+ */
+export async function handleLinkKofiEmail(
+    kofiEmailInput: unknown,
+    userId: string,
+    dbService: IKofiWebhookDbService,
+    clock: KofiClock = () => new Date()
+): Promise<LinkKofiEmailOutcome> {
+    if (typeof kofiEmailInput !== 'string' || kofiEmailInput.trim().length === 0) {
+        return { statusCode: 400, body: { success: false, message: 'kofiEmail is required' } };
+    }
+
+    const normalizedEmail = kofiEmailInput.toLowerCase().trim();
+
+    // Preflight availability check. Still useful as a fast-path even though
+    // the unique-index E11000 catch below is the real guard (BE-8).
+    const emailAvailable = await dbService.checkKofiEmailAvailabilityAsync(normalizedEmail, userId);
+    if (!emailAvailable) {
+        return {
+            statusCode: 409,
+            body: {
+                success: false,
+                message: 'This Ko-fi email is already linked to another account.',
+            },
+        };
+    }
+
+    const currentProfile = await dbService.getUserProfileAsync(userId);
+    const currentKofiData = currentProfile?.kofiData;
+    const isReLink =
+        currentKofiData?.kofiEmail !== undefined &&
+        currentKofiData.kofiEmail !== normalizedEmail;
+
+    // ── BE-6: reset on re-link ──
+    // When the linked email changes, drop the old tier state so the user
+    // can't keep Legendary/Enchanted benefits tied to an email they no longer
+    // own. If the current role was Kofi-sourced, downgrade to Common here
+    // — the pending webhook apply below can still upgrade them back if there's
+    // a matching paid subscription on the new email.
+    const linkUpdates: Partial<IUserProfileDataEntity> = {};
+    if (isReLink) {
+        linkUpdates.kofiData = { kofiEmail: normalizedEmail, isActive: false };
+        if (currentProfile?.roleSource === RoleSource.Kofi) {
+            linkUpdates.role = Role.Common;
+            linkUpdates.roleSource = RoleSource.Default;
+            linkUpdates.roleUpdatedAt = clock().toISOString();
+        }
+    } else {
+        // First-time link or re-link to the same email: preserve existing tier
+        // data, just ensure the email is set.
+        linkUpdates.kofiData = {
+            ...(currentKofiData ?? { isActive: false }),
+            kofiEmail: normalizedEmail,
+        };
+    }
+
+    try {
+        await dbService.updateUserProfileAsync(userId, linkUpdates);
+    } catch (err) {
+        // BE-8: duplicate-key race on the kofiData.kofiEmail unique index.
+        // Another user linked the same email between our preflight check
+        // and this update. Surface as 409 instead of leaking a 500.
+        if (isMongoDuplicateKeyError(err)) {
+            logger.warn('Ko-fi link: duplicate key on kofiData.kofiEmail during update', {
+                userId,
+                kofiEmail: normalizedEmail,
+            });
+            return {
+                statusCode: 409,
+                body: {
+                    success: false,
+                    message: 'This Ko-fi email is already linked to another account.',
+                },
+            };
+        }
+        throw err;
+    }
+
+    // ── Apply any pending subscription payments received before the link ──
+    const pending = await dbService.popUnmatchedKofiWebhooksAsync(normalizedEmail);
+    const pendingSubscriptionPayments = pending.filter(
+        (w) => w.type === 'Subscription' && w.is_subscription_payment === true
+    );
+
+    if (pendingSubscriptionPayments.length === 0) {
+        logger.info('Linked Ko-fi email', { userId, kofiEmail: normalizedEmail });
+        return {
+            statusCode: 200,
+            body: { success: true, linked: true, pendingApplied: false },
+        };
+    }
+
+    // Apply the most recent subscription payment as the current tier state.
+    const latest = pendingSubscriptionPayments[pendingSubscriptionPayments.length - 1];
+    const role = mapKofiTierToRole(latest.tier_name as string | null | undefined);
+    const latestTxId =
+        typeof latest.kofi_transaction_id === 'string' ? latest.kofi_transaction_id : undefined;
+
+    await dbService.updateUserProfileAsync(userId, {
+        role,
+        roleSource: RoleSource.Kofi,
+        roleUpdatedAt: clock().toISOString(),
+        kofiData: {
+            kofiEmail: normalizedEmail,
+            tierName: (latest.tier_name as string) || undefined,
+            isActive: true,
+            lastPaymentAt: clock().toISOString(),
+            kofiTransactionId: latestTxId,
+        },
+    });
+
+    // Mark every popped webhook as processed so a late Ko-fi retry arriving
+    // after the unmatched record was consumed can't re-apply it.
+    for (const w of pending) {
+        const txId = w.kofi_transaction_id;
+        if (typeof txId === 'string' && txId.length > 0) {
+            await dbService.markKofiWebhookProcessedAsync(txId, {
+                type: w.type as string | undefined,
+                email: normalizedEmail,
+                tierName: (w.tier_name as string | null | undefined) ?? null,
+            });
+        }
+    }
+
+    logger.info('Linked Ko-fi email and applied pending purchase', { userId, role });
+    return {
+        statusCode: 200,
+        body: { success: true, linked: true, pendingApplied: true, role },
+    };
 }

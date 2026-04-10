@@ -795,15 +795,22 @@ export class UserFactory {
     /**
      * Checks if a Ko-fi subscription has expired and downgrades the role to Common.
      * Called on every login to enforce subscription expiry.
+     *
+     * Policy:
+     *   - Only Kofi-sourced roles are affected (other sources manage themselves).
+     *   - Users with no `expiresAt` are left alone — that represents an actively
+     *     paying subscriber (a fresh payment clears `expiresAt`).
+     *   - Once `expiresAt` has passed we downgrade to Common regardless of
+     *     `isActive`. The `isActive` flag alone is not a valid reason to keep
+     *     the tier: a bug in the webhook path could leave `isActive: true` on
+     *     a user whose paid period has already lapsed, and the login path is
+     *     the last line of defense.
      */
     private async checkKofiExpiryAsync(userData: IUserProfileDataEntity): Promise<IUserProfileDataEntity> {
         if (userData.roleSource !== RoleSource.Kofi) {
             return userData;
         }
         if (!userData.kofiData?.expiresAt) {
-            return userData;
-        }
-        if (userData.kofiData.isActive) {
             return userData;
         }
 

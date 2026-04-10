@@ -247,15 +247,35 @@ class MongoDBService {
     }
 
     /**
-     * Find and remove unmatched Ko-fi webhooks for a given email
+     * Find and remove unmatched Ko-fi webhooks for a given email, atomically.
+     *
+     * Uses `findOneAndDelete` in a loop instead of `find` + `deleteMany` so two
+     * concurrent callers (e.g. a user firing two link requests in parallel)
+     * cannot each read the same set of rows before either delete lands and
+     * therefore apply the same pending webhooks twice.
+     *
+     * Each `findOneAndDelete` is atomic at the document level, so the loop
+     * partitions the matching rows across concurrent callers: every row ends
+     * up in exactly one caller's result set.
      */
     public async popUnmatchedKofiWebhooksAsync(email: string): Promise<Record<string, unknown>[]> {
         const collection = this.db.collection('unmatchedKofiWebhooks');
-        const results = await collection.find({ email: email.toLowerCase() }).toArray();
-        if (results.length > 0) {
-            await collection.deleteMany({ email: email.toLowerCase() });
+        const lowerEmail = email.toLowerCase();
+        const results: Record<string, unknown>[] = [];
+
+        // Bounded loop defensive against pathological cases (e.g. a webhook
+        // being concurrently re-inserted by a stuck producer). In normal
+        // operation the number of pending webhooks per email is ≤ a handful.
+        const MAX_ITERATIONS = 1000;
+        for (let i = 0; i < MAX_ITERATIONS; i++) {
+            const doc = await collection.findOneAndDelete({ email: lowerEmail });
+            if (!doc) {
+                return results;
+            }
+            results.push(doc as unknown as Record<string, unknown>);
         }
-        return results as Record<string, unknown>[];
+        logger.warn('popUnmatchedKofiWebhooksAsync: iteration cap reached, check for producer loop', { email: lowerEmail });
+        return results;
     }
 
     /**

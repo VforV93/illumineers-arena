@@ -4,25 +4,41 @@ import type {
     IKofiWebhookDbService,
     KofiWebhookPayload,
 } from '../../server/services/KofiWebhookService';
-import { handleKofiWebhook } from '../../server/services/KofiWebhookService';
+import { handleKofiWebhook, handleLinkKofiEmail } from '../../server/services/KofiWebhookService';
 import { logger } from '../../server/logger';
 import { Role, RoleSource } from '../../server/utils/RoleUtils';
 import type { IUserProfileDataEntity } from '../../server/services/MongoDBInterfaces';
 
 /**
  * Lightweight in-memory fake of the narrow MongoDB surface the Ko-fi webhook
- * handler depends on. Every call is recorded on a public `calls` field so
- * tests can assert on arguments without reaching for sinon stubs on every slot.
+ * + link handlers depend on. Every call is recorded on a public `calls` field
+ * so tests can assert on arguments without reaching for sinon stubs on every
+ * slot.
  */
 class FakeKofiDb implements IKofiWebhookDbService {
     public users: IUserProfileDataEntity[] = [];
     public processedTxIds = new Set<string>();
     public unmatchedWebhooks: Record<string, unknown>[] = [];
 
+    // When set, the next updateUserProfileAsync call throws a MongoDB
+    // duplicate-key error. Used by BE-8 tests to simulate the race between
+    // the preflight availability check and the update against the unique
+    // index on `kofiData.kofiEmail`.
+    public nextUpdateThrowsE11000 = false;
+
+    // Optional pre-seeded "blocked" emails: checkKofiEmailAvailabilityAsync
+    // returns false if `email` is in this set AND the caller is not excluded.
+    // Lets BE-8 tests assert the preflight short-circuit independently of
+    // any user state.
+    public blockedEmails = new Set<string>();
+
     public calls = {
         findUserByKofiEmail: [] as string[],
+        getUserProfile: [] as string[],
+        checkKofiEmailAvailability: [] as { email: string; excludeUserId?: string }[],
         updateUserProfile: [] as { userId: string; updates: Partial<IUserProfileDataEntity> }[],
         saveUnmatched: [] as Record<string, unknown>[],
+        popUnmatched: [] as string[],
         isProcessed: [] as string[],
         markProcessed: [] as { txId: string; metadata: { type?: string; email?: string; tierName?: string | null } }[],
     };
@@ -33,11 +49,39 @@ class FakeKofiDb implements IKofiWebhookDbService {
         return Promise.resolve(match);
     }
 
+    public getUserProfileAsync(userId: string): Promise<IUserProfileDataEntity | undefined> {
+        this.calls.getUserProfile.push(userId);
+        const match = this.users.find((u) => u.id === userId);
+        return Promise.resolve(match);
+    }
+
+    public checkKofiEmailAvailabilityAsync(
+        email: string,
+        excludeUserId?: string
+    ): Promise<boolean> {
+        this.calls.checkKofiEmailAvailability.push({ email, excludeUserId });
+        if (this.blockedEmails.has(email.toLowerCase())) {
+            return Promise.resolve(false);
+        }
+        const existing = this.users.find(
+            (u) => u.kofiData?.kofiEmail === email.toLowerCase() && u.id !== excludeUserId
+        );
+        return Promise.resolve(!existing);
+    }
+
     public updateUserProfileAsync(
         userId: string,
         updates: Partial<IUserProfileDataEntity>
     ): Promise<unknown> {
         this.calls.updateUserProfile.push({ userId, updates });
+        if (this.nextUpdateThrowsE11000) {
+            this.nextUpdateThrowsE11000 = false;
+            const err: Error & { code?: number } = new Error(
+                'E11000 duplicate key error collection: userProfiles index: kofiData.kofiEmail_1'
+            );
+            err.code = 11000;
+            return Promise.reject(err);
+        }
         const idx = this.users.findIndex((u) => u.id === userId);
         if (idx !== -1) {
             const merged: IUserProfileDataEntity = { ...this.users[idx], ...updates };
@@ -50,6 +94,14 @@ class FakeKofiDb implements IKofiWebhookDbService {
         this.calls.saveUnmatched.push(data);
         this.unmatchedWebhooks.push(data);
         return Promise.resolve();
+    }
+
+    public popUnmatchedKofiWebhooksAsync(email: string): Promise<Record<string, unknown>[]> {
+        this.calls.popUnmatched.push(email);
+        const lower = email.toLowerCase();
+        const matched = this.unmatchedWebhooks.filter((w) => w.email === lower);
+        this.unmatchedWebhooks = this.unmatchedWebhooks.filter((w) => w.email !== lower);
+        return Promise.resolve(matched);
     }
 
     public isKofiWebhookProcessedAsync(kofiTransactionId: string): Promise<boolean> {
@@ -468,6 +520,324 @@ describe('KofiWebhookService - handleKofiWebhook', function() {
 
             expect(result.status).toBe('ok');
             expect(db.calls.findUserByKofiEmail[0]).toBe('user@example.com');
+        });
+    });
+});
+
+describe('KofiWebhookService - handleLinkKofiEmail', function() {
+    let db: FakeKofiDb;
+    let loggerInfoStub: sinon.SinonStub;
+    let loggerWarnStub: sinon.SinonStub;
+    let loggerErrorStub: sinon.SinonStub;
+    let fixedNow: Date;
+
+    beforeEach(function() {
+        db = new FakeKofiDb();
+        loggerInfoStub = sinon.stub(logger, 'info');
+        loggerWarnStub = sinon.stub(logger, 'warn');
+        loggerErrorStub = sinon.stub(logger, 'error');
+        fixedNow = new Date('2026-04-10T12:00:00.000Z');
+    });
+
+    afterEach(function() {
+        loggerInfoStub.restore();
+        loggerWarnStub.restore();
+        loggerErrorStub.restore();
+    });
+
+    const clock = () => fixedNow;
+
+    // ─────────────────────────────────────────────
+    // Input validation
+    // ─────────────────────────────────────────────
+    describe('input validation', function() {
+        it('returns 400 when kofiEmail is undefined', async function() {
+            db.users.push(makeUser());
+
+            const outcome = await handleLinkKofiEmail(undefined, 'user-1', db, clock);
+
+            expect(outcome.statusCode).toBe(400);
+            if (outcome.statusCode === 400) {
+                expect(outcome.body.success).toBe(false);
+                expect(outcome.body.message).toContain('required');
+            }
+            expect(db.calls.updateUserProfile.length).toBe(0);
+        });
+
+        it('returns 400 when kofiEmail is an empty/whitespace string', async function() {
+            db.users.push(makeUser());
+
+            const outcome = await handleLinkKofiEmail('   ', 'user-1', db, clock);
+
+            expect(outcome.statusCode).toBe(400);
+            expect(db.calls.updateUserProfile.length).toBe(0);
+        });
+
+        it('returns 400 when kofiEmail is a non-string (e.g. object)', async function() {
+            db.users.push(makeUser());
+
+            const outcome = await handleLinkKofiEmail({ foo: 'bar' }, 'user-1', db, clock);
+
+            expect(outcome.statusCode).toBe(400);
+            expect(db.calls.updateUserProfile.length).toBe(0);
+        });
+    });
+
+    // ─────────────────────────────────────────────
+    // First-time link (no prior kofiData)
+    // ─────────────────────────────────────────────
+    describe('first-time link', function() {
+        it('sets kofiData with the normalized email and isActive=false', async function() {
+            db.users.push(makeUser());
+
+            const outcome = await handleLinkKofiEmail('User@Example.COM', 'user-1', db, clock);
+
+            expect(outcome.statusCode).toBe(200);
+            expect(db.calls.updateUserProfile.length).toBe(1);
+            const update = db.calls.updateUserProfile[0].updates;
+            expect(update.kofiData).toEqual({ kofiEmail: 'user@example.com', isActive: false });
+            // First-time link must not touch role.
+            expect(update.role).toBeUndefined();
+            expect(update.roleSource).toBeUndefined();
+            if (outcome.statusCode === 200) {
+                expect(outcome.body.pendingApplied).toBe(false);
+            }
+        });
+
+        it('applies the most recent pending subscription payment from the unmatched queue', async function() {
+            db.users.push(makeUser());
+            // Two pending webhooks for the same email — the latest wins.
+            db.unmatchedWebhooks.push({
+                type: 'Subscription',
+                is_subscription_payment: true,
+                email: 'user@example.com',
+                tier_name: 'Legendary',
+                kofi_transaction_id: 'tx-old',
+            });
+            db.unmatchedWebhooks.push({
+                type: 'Subscription',
+                is_subscription_payment: true,
+                email: 'user@example.com',
+                tier_name: 'Enchanted',
+                kofi_transaction_id: 'tx-new',
+            });
+
+            const outcome = await handleLinkKofiEmail('user@example.com', 'user-1', db, clock);
+
+            expect(outcome.statusCode).toBe(200);
+            if (outcome.statusCode === 200) {
+                expect(outcome.body.pendingApplied).toBe(true);
+                expect(outcome.body.role).toBe(Role.Enchanted);
+            }
+
+            // Two updates: the link-write and the pending-apply-write.
+            expect(db.calls.updateUserProfile.length).toBe(2);
+            const applyUpdate = db.calls.updateUserProfile[1].updates;
+            expect(applyUpdate.role).toBe(Role.Enchanted);
+            expect(applyUpdate.roleSource).toBe(RoleSource.Kofi);
+            expect(applyUpdate.kofiData?.tierName).toBe('Enchanted');
+            expect(applyUpdate.kofiData?.isActive).toBe(true);
+
+            // Both webhook transaction ids must be marked processed so a late
+            // Ko-fi retry cannot re-apply them.
+            expect(db.processedTxIds.has('tx-old')).toBe(true);
+            expect(db.processedTxIds.has('tx-new')).toBe(true);
+        });
+
+        it('discards pending donations and shop orders during link, does not queue them for later', async function() {
+            db.users.push(makeUser());
+            db.unmatchedWebhooks.push({
+                type: 'Donation',
+                is_subscription_payment: false,
+                email: 'user@example.com',
+                tier_name: null,
+                kofi_transaction_id: 'tx-donate',
+            });
+
+            const outcome = await handleLinkKofiEmail('user@example.com', 'user-1', db, clock);
+
+            expect(outcome.statusCode).toBe(200);
+            if (outcome.statusCode === 200) {
+                expect(outcome.body.pendingApplied).toBe(false);
+            }
+            // Only the link write happened — no role update from the donation.
+            expect(db.calls.updateUserProfile.length).toBe(1);
+            // Queue is now empty (pop drained everything for that email).
+            expect(db.unmatchedWebhooks.length).toBe(0);
+        });
+    });
+
+    // ─────────────────────────────────────────────
+    // BE-6 — Reset on re-link
+    // ─────────────────────────────────────────────
+    describe('BE-6: reset on email re-link', function() {
+        it('resets kofiData AND downgrades role when re-linking a Kofi-sourced Legendary user', async function() {
+            db.users.push(makeUser({
+                role: Role.Legendary,
+                roleSource: RoleSource.Kofi,
+                roleUpdatedAt: '2026-03-01T00:00:00.000Z',
+                kofiData: {
+                    kofiEmail: 'old@example.com',
+                    tierName: 'Legendary',
+                    isActive: true,
+                    lastPaymentAt: '2026-03-01T00:00:00.000Z',
+                    kofiTransactionId: 'tx-old-sub',
+                },
+            }));
+
+            const outcome = await handleLinkKofiEmail('new@example.com', 'user-1', db, clock);
+
+            expect(outcome.statusCode).toBe(200);
+            // The re-link update must wipe the old tier state entirely and
+            // downgrade the role so the user can't keep Legendary benefits
+            // tied to an email they no longer control.
+            const update = db.calls.updateUserProfile[0].updates;
+            expect(update.kofiData).toEqual({ kofiEmail: 'new@example.com', isActive: false });
+            expect(update.role).toBe(Role.Common);
+            expect(update.roleSource).toBe(RoleSource.Default);
+            expect(update.roleUpdatedAt).toBe(fixedNow.toISOString());
+
+            // Regression guard: the user in the fake db now has Common role.
+            expect(db.users[0].role).toBe(Role.Common);
+            expect(db.users[0].kofiData?.tierName).toBeUndefined();
+        });
+
+        it('preserves a non-Kofi role (e.g. admin-protected) when re-linking', async function() {
+            db.users.push(makeUser({
+                role: Role.Enchanted,
+                roleSource: RoleSource.Admin,
+                roleProtected: true,
+                kofiData: {
+                    kofiEmail: 'old@example.com',
+                    tierName: 'Legendary',
+                    isActive: true,
+                },
+            }));
+
+            const outcome = await handleLinkKofiEmail('new@example.com', 'user-1', db, clock);
+
+            expect(outcome.statusCode).toBe(200);
+            const update = db.calls.updateUserProfile[0].updates;
+            // kofiData still reset — the re-link is still a fresh start for
+            // Ko-fi purposes.
+            expect(update.kofiData).toEqual({ kofiEmail: 'new@example.com', isActive: false });
+            // But role is NOT downgraded — it was admin-sourced, not Kofi.
+            expect(update.role).toBeUndefined();
+            expect(update.roleSource).toBeUndefined();
+            expect(db.users[0].role).toBe(Role.Enchanted);
+        });
+
+        it('re-linking to the SAME email is idempotent — no reset, no downgrade', async function() {
+            db.users.push(makeUser({
+                role: Role.Legendary,
+                roleSource: RoleSource.Kofi,
+                kofiData: {
+                    kofiEmail: 'user@example.com',
+                    tierName: 'Legendary',
+                    isActive: true,
+                    lastPaymentAt: '2026-03-01T00:00:00.000Z',
+                },
+            }));
+
+            const outcome = await handleLinkKofiEmail('user@example.com', 'user-1', db, clock);
+
+            expect(outcome.statusCode).toBe(200);
+            const update = db.calls.updateUserProfile[0].updates;
+            // Existing tier data is preserved; only kofiEmail is set (no-op
+            // in this case since it already matches).
+            expect(update.kofiData?.kofiEmail).toBe('user@example.com');
+            expect(update.kofiData?.tierName).toBe('Legendary');
+            expect(update.kofiData?.isActive).toBe(true);
+            // Role must NOT be touched on a same-email re-link.
+            expect(update.role).toBeUndefined();
+            expect(update.roleSource).toBeUndefined();
+        });
+
+        it('applies pending subscription after reset, so a re-link with paid sub on new email still grants tier', async function() {
+            db.users.push(makeUser({
+                role: Role.Legendary,
+                roleSource: RoleSource.Kofi,
+                kofiData: { kofiEmail: 'old@example.com', tierName: 'Legendary', isActive: true },
+            }));
+            db.unmatchedWebhooks.push({
+                type: 'Subscription',
+                is_subscription_payment: true,
+                email: 'new@example.com',
+                tier_name: 'Enchanted',
+                kofi_transaction_id: 'tx-new-sub',
+            });
+
+            const outcome = await handleLinkKofiEmail('new@example.com', 'user-1', db, clock);
+
+            expect(outcome.statusCode).toBe(200);
+            if (outcome.statusCode === 200) {
+                expect(outcome.body.pendingApplied).toBe(true);
+                expect(outcome.body.role).toBe(Role.Enchanted);
+            }
+            // Two updates: reset + pending apply. Final state is Enchanted,
+            // not a stranded Common.
+            expect(db.calls.updateUserProfile.length).toBe(2);
+            const final = db.users[0];
+            expect(final.role).toBe(Role.Enchanted);
+            expect(final.roleSource).toBe(RoleSource.Kofi);
+            expect(final.kofiData?.tierName).toBe('Enchanted');
+        });
+    });
+
+    // ─────────────────────────────────────────────
+    // BE-8 — Email-availability races
+    // ─────────────────────────────────────────────
+    describe('BE-8: email already linked to another account', function() {
+        it('returns 409 on the preflight availability check', async function() {
+            db.users.push(makeUser());
+            db.blockedEmails.add('taken@example.com');
+
+            const outcome = await handleLinkKofiEmail('taken@example.com', 'user-1', db, clock);
+
+            expect(outcome.statusCode).toBe(409);
+            if (outcome.statusCode === 409) {
+                expect(outcome.body.success).toBe(false);
+                expect(outcome.body.message).toContain('already linked');
+            }
+            // Preflight short-circuits — no update attempt.
+            expect(db.calls.updateUserProfile.length).toBe(0);
+        });
+
+        it('returns 409 on a duplicate-key race (E11000) during the update', async function() {
+            db.users.push(makeUser());
+            // Preflight check passes — blockedEmails is empty — but the
+            // subsequent update throws E11000 as though another user had
+            // landed between the check and the write.
+            db.nextUpdateThrowsE11000 = true;
+
+            const outcome = await handleLinkKofiEmail('taken@example.com', 'user-1', db, clock);
+
+            expect(outcome.statusCode).toBe(409);
+            if (outcome.statusCode === 409) {
+                expect(outcome.body.message).toContain('already linked');
+            }
+            // One update was ATTEMPTED (and rejected), nothing else.
+            expect(db.calls.updateUserProfile.length).toBe(1);
+            // Log should include a warn about the race.
+            expect(loggerWarnStub.called).toBe(true);
+        });
+
+        it('lets non-E11000 errors bubble up', async function() {
+            db.users.push(makeUser());
+            // Stub an update rejection that is NOT a duplicate-key error.
+            const originalUpdate = db.updateUserProfileAsync.bind(db);
+            db.updateUserProfileAsync = () => Promise.reject(new Error('boom'));
+
+            let caught: Error | null = null;
+            try {
+                await handleLinkKofiEmail('user@example.com', 'user-1', db, clock);
+            } catch (err) {
+                caught = err as Error;
+            }
+            expect(caught).not.toBeNull();
+            expect(caught?.message).toBe('boom');
+
+            db.updateUserProfileAsync = originalUpdate;
         });
     });
 });

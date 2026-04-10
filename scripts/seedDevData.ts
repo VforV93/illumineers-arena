@@ -120,10 +120,12 @@ const DECK_DEFINITIONS: DeckDefinition[] = [
     { userId: 'seed_qui', deckNum: 1, name: 'Sapphire Steel Items', colors: ['sapphire', 'steel'] },
     { userId: 'seed_qui', deckNum: 2, name: 'Amber Emerald Flood', colors: ['amber', 'emerald'] },
     { userId: 'seed_qui', deckNum: 3, name: 'Amethyst Sapphire Control', colors: ['amethyst', 'sapphire'] },
+    { userId: 'seed_qui', deckNum: 4, name: 'Ruby Steel Mirror', colors: ['ruby', 'steel'] },       // mirrors dev_th3w4y deck1
     // seed_quo
     { userId: 'seed_quo', deckNum: 1, name: 'Amber Ruby Rush', colors: ['amber', 'ruby'] },
     { userId: 'seed_quo', deckNum: 2, name: 'Emerald Steel Discard', colors: ['emerald', 'steel'] },
     { userId: 'seed_quo', deckNum: 3, name: 'Amethyst Emerald Ramp', colors: ['amethyst', 'emerald'] },
+    { userId: 'seed_quo', deckNum: 4, name: 'Amber Steel Mirror', colors: ['amber', 'steel'] },     // mirrors dev_exe66 deck1
     // seed_qua
     { userId: 'seed_qua', deckNum: 1, name: 'Ruby Sapphire Evasive', colors: ['ruby', 'sapphire'] },
     { userId: 'seed_qua', deckNum: 2, name: 'Amber Sapphire Locations', colors: ['amber', 'sapphire'] },
@@ -523,6 +525,19 @@ function pickTwoDistinctUsers(): [string, string] {
     return [ALL_USER_IDS[idx1], ALL_USER_IDS[idx2]];
 }
 
+interface MirrorPair {
+    p1: string;
+    p1Deck: string;
+    p2: string;
+    p2Deck: string;
+}
+
+// Mirror match pairs: (playerA, deckA) vs (playerB, deckB) — same ink_colors on both sides.
+const MIRROR_PAIRS: MirrorPair[] = [
+    { p1: 'dev_exe66', p1Deck: 'dev_exe66-deck1', p2: 'seed_quo', p2Deck: 'seed_quo-deck4' }, // amber/steel
+    { p1: 'dev_th3w4y', p1Deck: 'dev_th3w4y-deck1', p2: 'seed_qui', p2Deck: 'seed_qui-deck4' }, // ruby/steel
+];
+
 function generateGameRecords(): IGameRecordEntity[] {
     const records: IGameRecordEntity[] = [];
 
@@ -537,10 +552,47 @@ function generateGameRecords(): IGameRecordEntity[] {
 
     let matchIndex = 0;
 
-    // We target ~1000 total game records.
+    // --- Deterministic mirror matches ---
+    // 30 mirror games (15 per pair) spread across sets, formats, modes and days
+    // so that archetype matchup stats always contain same-color entries.
+    const MIRRORS_PER_PAIR = 15;
+    const mirrorFormats: LorcanaGameFormat[] = [LorcanaGameFormat.Core, LorcanaGameFormat.Infinity];
+    const mirrorModes: GamesToWinMode[] = [GamesToWinMode.BestOfOne, GamesToWinMode.BestOfThree];
+    const mirrorMM: MatchmakingType[] = [MatchmakingType.Quick, MatchmakingType.Ranked, MatchmakingType.Private];
+
+    for (const pair of MIRROR_PAIRS) {
+        for (let i = 0; i < MIRRORS_PER_PAIR; i++) {
+            const format = mirrorFormats[i % mirrorFormats.length];
+            const mode = mirrorModes[i % mirrorModes.length];
+            const mm = mirrorMM[i % mirrorMM.length];
+            const setId = RECENT_SET_IDS[i % RECENT_SET_IDS.length];
+            const dayStart = dayStarts[i % dayStarts.length];
+            const startedAt = new Date(dayStart + Math.floor(rand() * DAY_MS));
+            const matchId = `mirror-match-${matchIndex}`;
+
+            if (mode === GamesToWinMode.BestOfOne) {
+                records.push(buildBo1Game(
+                    records.length, matchId,
+                    pair.p1, pair.p2, pair.p1Deck, pair.p2Deck,
+                    format, mm, setId, startedAt,
+                ));
+            } else {
+                for (const r of buildBo3Games(
+                    records.length, matchId,
+                    pair.p1, pair.p2, pair.p1Deck, pair.p2Deck,
+                    format, mm, setId, startedAt,
+                )) {
+                    records.push(r);
+                }
+            }
+            matchIndex += 1;
+        }
+    }
+
+    // We target ~2000 total game records.
     // Bo1 → 1 record per match; Bo3 → 2-3 records per match.
-    // We loop until we have >= 1000 records.
-    while (records.length < 1000) {
+    // We loop until we have >= 2000 records.
+    while (records.length < 2000) {
         const [p1, p2] = pickTwoDistinctUsers();
         const p1Decks = getDeckIdsForUser(p1);
         const p2Decks = getDeckIdsForUser(p2);

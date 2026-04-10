@@ -253,10 +253,46 @@ export interface IArchetypeMatchupStats {
     setId: string;
     sideA: string;          // lower alphabetically, e.g. "amber/steel"
     sideB: string;          // higher alphabetically, e.g. "amethyst/steel"
+
+    uniquePlayers: number;
+    avgDurationMs: number | null;
+    avgTurnNumber: number | null;
+
+    // Game-level stats (each individual game)
     games: number;
     sideAWins: number;
     sideBWins: number;
     draws: number;
+
+    // Match-level stats (a match = a Bo3 set; for Bo1: match === game)
+    totalMatches: number;
+    matchSideAWins: number;
+    matchSideBWins: number;
+    matchDraws: number;
+}
+
+export interface IOtpOtdColorPairStats {
+    matchmakingType: string;
+    format: string;
+    mode: string;
+    setId: string;
+    colorPair: string;        // sorted ink colors, e.g. "amber/steel"
+
+    uniquePlayers: number;
+    avgDurationMs: number | null;
+    avgTurnNumber: number | null;
+
+    // Game-level stats (each individual game, from this color pair's perspective)
+    totalGames: number;
+    otpWins: number;          // this color pair went first and won
+    otdWins: number;          // this color pair went second and won
+    draws: number;
+
+    // Match-level stats (a match = a Bo3 set; for Bo1: match === game)
+    totalMatches: number;
+    matchOtpWins: number;     // this color pair's player was game-1 first and won the match
+    matchOtdWins: number;     // this color pair's player was game-1 second and won the match
+    matchDraws: number;
 }
 
 export interface IDailyGameStatsEntity {
@@ -290,6 +326,7 @@ export interface IDailyGameStatsEntity {
     closeGames: number;           // non-draw games with lore diff <= 5
 
     otpOtdByContext: IOtpOtdContextStats[];
+    otpOtdByColorPair: IOtpOtdColorPairStats[];
     archetypeMatchups: IArchetypeMatchupStats[];
 
     computedAt: string;           // ISO datetime

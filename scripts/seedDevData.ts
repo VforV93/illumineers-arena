@@ -862,6 +862,19 @@ async function seedDeckStats(
     console.log(`  Done. Upserted ${statsEntities.length} deck stats entries.`);
 }
 
+async function ensureDailyGameStatsCollection(db: ReturnType<MongoClient['db']>): Promise<void> {
+    console.log('\n--- Step 5: Ensuring dailyGameStats collection & indexes ---');
+    const collections = await db.listCollections({ name: 'dailyGameStats' }).toArray();
+    if (collections.length === 0) {
+        await db.createCollection('dailyGameStats');
+        console.log('  Created dailyGameStats collection.');
+    } else {
+        console.log('  dailyGameStats collection already exists.');
+    }
+    await db.collection('dailyGameStats').createIndex({ date: 1 }, { unique: true });
+    console.log('  Unique index on { date: 1 } ensured.');
+}
+
 // ---------------------------------------------------------------------------
 // Main
 // ---------------------------------------------------------------------------
@@ -888,6 +901,9 @@ async function main() {
         // Step 4: Deck stats derived from game records
         const statsEntities = computeDeckStats(gameRecords, decks);
         await seedDeckStats(db, statsEntities);
+
+        // Step 5: Ensure dailyGameStats collection with its unique index
+        await ensureDailyGameStatsCollection(db);
 
         console.log('\nAll done. Dev data seed complete.');
     } finally {

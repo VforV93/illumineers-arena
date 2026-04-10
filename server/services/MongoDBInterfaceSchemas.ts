@@ -253,6 +253,34 @@ const iOtpOtdContextStatsSchema = z.object({
         .min(0),
 });
 
+const iOtpOtdColorPairStatsSchema = z.object({
+    matchmakingType: z.string(),
+    format: z.string(),
+    mode: z.string(),
+    setId: z.string(),
+    colorPair: z.string(),
+    uniquePlayers: z.number().int()
+        .min(0),
+    avgDurationMs: z.number().nullable(),
+    avgTurnNumber: z.number().nullable(),
+    totalGames: z.number().int()
+        .min(0),
+    otpWins: z.number().int()
+        .min(0),
+    otdWins: z.number().int()
+        .min(0),
+    draws: z.number().int()
+        .min(0),
+    totalMatches: z.number().int()
+        .min(0),
+    matchOtpWins: z.number().int()
+        .min(0),
+    matchOtdWins: z.number().int()
+        .min(0),
+    matchDraws: z.number().int()
+        .min(0),
+});
+
 const iArchetypeMatchupStatsSchema = z.object({
     matchmakingType: z.string(),
     format: z.string(),
@@ -260,6 +288,10 @@ const iArchetypeMatchupStatsSchema = z.object({
     setId: z.string(),
     sideA: z.string(),
     sideB: z.string(),
+    uniquePlayers: z.number().int()
+        .min(0),
+    avgDurationMs: z.number().nullable(),
+    avgTurnNumber: z.number().nullable(),
     games: z.number().int()
         .min(0),
     sideAWins: z.number().int()
@@ -267,6 +299,14 @@ const iArchetypeMatchupStatsSchema = z.object({
     sideBWins: z.number().int()
         .min(0),
     draws: z.number().int()
+        .min(0),
+    totalMatches: z.number().int()
+        .min(0),
+    matchSideAWins: z.number().int()
+        .min(0),
+    matchSideBWins: z.number().int()
+        .min(0),
+    matchDraws: z.number().int()
         .min(0),
 });
 
@@ -299,6 +339,7 @@ export const iDailyGameStatsEntitySchema = z.object({
     closeGames: z.number().int()
         .min(0),
     otpOtdByContext: z.array(iOtpOtdContextStatsSchema),
+    otpOtdByColorPair: z.array(iOtpOtdColorPairStatsSchema),
     archetypeMatchups: z.array(iArchetypeMatchupStatsSchema),
     computedAt: z.string(),
 }) as unknown as z.ZodType<IDailyGameStatsEntity>;

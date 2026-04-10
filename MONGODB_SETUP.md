@@ -140,6 +140,117 @@ Running the script will insert predefined user profiles into the `userProfiles` 
 
 ### Usage
 
-```
+```bash
 npm run populate:dev-users
 ```
+
+---
+
+## Dev Data Seed
+
+### What the Script Does
+
+`scripts/seedDevData.ts` populates the local database with a full set of realistic fake data useful for
+development and UI testing. It runs five steps in order:
+
+1. **Users** — upserts a fixed set of dev player accounts into `userProfiles`
+2. **Decks** — upserts a set of decks covering multiple ink colour combinations into `decks`
+3. **Game records** — generates a large batch of fake completed games (Bo1 and Bo3, various formats and matchmaking types) into `gameRecords`
+4. **Deck stats** — computes and upserts per-deck win/loss/draw stats derived from the generated games into `deckStats`
+5. **Daily game stats collection** — creates the `dailyGameStats` collection (if it does not exist) and ensures the required unique index on `date`
+
+The seed is **deterministic** — running it multiple times produces the same data. All game records use `endedAt` timestamps spread across recent days, so the aggregation script can process them immediately.
+
+### Usage
+
+```bash
+npm run populate:dev-data
+```
+
+Run this once after starting the MongoDB container for the first time, or whenever you want to reset to a clean known state.
+
+### Recommended Full Local Setup Sequence
+
+```bash
+# 1. Start MongoDB
+npm run mongo:start
+
+# 2. Seed Lorcana sets (required for setId references)
+npm run populate:lorcana-sets
+
+# 3. Seed server settings
+npm run populate:server-settings
+
+# 4. Seed dev data (users, decks, game records, deck stats, dailyGameStats collection)
+npm run populate:dev-data
+```
+
+---
+
+## Daily Game Stats Aggregation
+
+### What the Script Does
+
+`scripts/aggregateDailyGameStats.ts` reads from `gameRecords`, runs a multi-facet MongoDB aggregation,
+and writes one document per day into `dailyGameStats`. Each document contains:
+
+- Total games, unique players, draws
+- Breakdowns by matchmaking type, format, mode, end reason, set, and hour
+- Average / min / max duration and turn count
+- First-player win advantage (`firstPlayerWins` / `firstPlayerGames`)
+- Lore analysis (avg winner lore, avg loser lore, avg difference, close games ≤ 5 lore diff)
+- OTP / OTD win rates per context (`setId × matchmakingType × mode × format`) at game and match level
+- OTP / OTD win rates per color pair (same dimensions + `ink_colors`) at game and match level
+- Archetype matchup stats (`sideA` vs `sideB` ink color pairs) at game and match level
+
+> **Prerequisite:** the `dailyGameStats` collection must have a unique index on `date`.  
+> Running `npm run populate:dev-data` creates it automatically. For a fresh production database, run:
+> ```javascript
+> db.dailyGameStats.createIndex({ date: 1 }, { unique: true })
+> ```
+
+### Usage
+
+**Yesterday (default — intended for the production nightly cron):**
+```bash
+npm run stats:aggregate
+```
+
+**A single specific day:**
+```bash
+npm run stats:aggregate -- --date 2026-04-06
+```
+
+**A date range (inclusive):**
+```bash
+npm run stats:aggregate -- --from 2026-04-05 --to 2026-04-06
+```
+
+> Note the `--` separator between the npm script name and the script's own flags.
+
+### Typical Dev Workflow After Seeding
+
+```bash
+# Seed dev data first (generates game records spread across recent days)
+npm run populate:dev-data
+
+# Find the date range covered by the seeded records in Compass or mongosh:
+# db.gameRecords.aggregate([{ $group: { _id: null, min: { $min: "$endedAt" }, max: { $max: "$endedAt" } } }])
+
+# Aggregate the full range — adjust dates to match what the seed produced
+npm run stats:aggregate -- --from 2026-04-01 --to 2026-04-06
+```
+
+### Output
+
+A successful run prints one summary line per processed day:
+
+```
+Aggregating daily game stats for 2 day(s): 2026-04-05 → 2026-04-06
+  2026-04-05: 64 games, 5 players, draws 4, FP win% 43.8, avg turns 11.53, avg duration 985s, avg lore diff 7.93, 9 context(s), 53 matchup(s)
+  2026-04-06: 38 games, 5 players, draws 2, FP win% 50.0, avg turns 10.21, avg duration 901s, avg lore diff 6.45, 7 context(s), 31 matchup(s)
+
+Done. Saved 2 day(s), skipped 0 empty day(s).
+```
+
+Days with zero games are skipped and not written to the collection.

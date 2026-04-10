@@ -1753,7 +1753,7 @@ export class Lobby {
      * Updates a player's deck stats in the deckStats collection.
      * Only tracks stats for Quick and Ranked matches.
      */
-    private async updateLorcanaPlayerStatsAsync(updatingPlayer: Player, opponentPlayer: Player, score: ScoreType): Promise<IStatsMessageFormat> {
+    private async updateLorcanaPlayerStatsAsync(updatingPlayer: Player, opponentPlayer: Player, score: ScoreType, matchResult?: GameResult): Promise<IStatsMessageFormat> {
         try {
             // Skip stats for Custom/Private games
             if (this.matchmakingType !== MatchmakingType.Quick && this.matchmakingType !== MatchmakingType.Ranked) {
@@ -1853,6 +1853,49 @@ export class Lobby {
                 breakdown.currentWinStreak = 0;
             }
 
+            // 5b. Update match-level stats (only when a match result is provided)
+            if (matchResult !== undefined) {
+                // Update overall match stat block
+                if (!deckStats.overallMatch) {
+                    deckStats.overallMatch = emptyStatBlock();
+                }
+                updateStatBlock(deckStats.overallMatch, matchResult, wasOtp);
+
+                // Update breakdown match stat block
+                if (!breakdown.matchStats) {
+                    breakdown.matchStats = emptyStatBlock();
+                }
+                updateStatBlock(breakdown.matchStats, matchResult, wasOtp);
+
+                // Update breakdown match matchups
+                if (!breakdown.matchMatchups) {
+                    breakdown.matchMatchups = [];
+                }
+                let matchMatchup = breakdown.matchMatchups.find((m) => m.opponentColors === opponentColors);
+                if (!matchMatchup) {
+                    matchMatchup = { opponentColors, total: emptyWinLossRecord(), otp: emptyWinLossRecord(), otd: emptyWinLossRecord() };
+                    breakdown.matchMatchups.push(matchMatchup);
+                }
+                incrementWinLoss(matchMatchup.total, matchResult);
+                incrementWinLoss(wasOtp ? matchMatchup.otp : matchMatchup.otd, matchResult);
+
+                // Update match win streaks
+                if (breakdown.currentMatchWinStreak === undefined) {
+                    breakdown.currentMatchWinStreak = 0;
+                }
+                if (breakdown.longestMatchWinStreak === undefined) {
+                    breakdown.longestMatchWinStreak = 0;
+                }
+                if (matchResult === 'win') {
+                    breakdown.currentMatchWinStreak++;
+                    if (breakdown.currentMatchWinStreak > breakdown.longestMatchWinStreak) {
+                        breakdown.longestMatchWinStreak = breakdown.currentMatchWinStreak;
+                    }
+                } else {
+                    breakdown.currentMatchWinStreak = 0;
+                }
+            }
+
             // 6. Update recent results: newest first, max 10 per (setId × matchmakingType × mode × format)
             deckStats.recentResults.unshift({
                 gameId,
@@ -1939,8 +1982,25 @@ export class Lobby {
                 return;
             }
 
-            player1IllumineersArenaStatus = await this.updateLorcanaPlayerStatsAsync(player1, player2, player1Score);
-            player2IllumineersArenaStatus = await this.updateLorcanaPlayerStatsAsync(player2, player1, player2Score);
+            // Determine match results (Bo1: match = game; Bo3: track only when set is complete)
+            let player1MatchResult: GameResult | undefined;
+            let player2MatchResult: GameResult | undefined;
+
+            if (this.gamesToWinMode === GamesToWinMode.BestOfOne) {
+                // In Bo1 the match is always identical to the game result
+                player1MatchResult = player1Score === ScoreType.Win ? 'win' : player1Score === ScoreType.Lose ? 'loss' : 'draw';
+                player2MatchResult = player2Score === ScoreType.Win ? 'win' : player2Score === ScoreType.Lose ? 'loss' : 'draw';
+            } else if (this.gamesToWinMode === GamesToWinMode.BestOfThree && this.isBo3SetComplete()) {
+                // Bo3 set just finished — determine match winner from the full win history
+                const winsPerPlayer = this.countWinsPerPlayer((this.winHistory as IBestOfThreeHistory).winnerIdsInOrder);
+                const p1Wins = winsPerPlayer[player1.id] ?? 0;
+                const p2Wins = winsPerPlayer[player2.id] ?? 0;
+                player1MatchResult = p1Wins >= 2 ? 'win' : 'loss';
+                player2MatchResult = p2Wins >= 2 ? 'win' : 'loss';
+            }
+
+            player1IllumineersArenaStatus = await this.updateLorcanaPlayerStatsAsync(player1, player2, player1Score, player1MatchResult);
+            player2IllumineersArenaStatus = await this.updateLorcanaPlayerStatsAsync(player2, player1, player2Score, player2MatchResult);
 
             logger.info(`Lobby ${this.id}: Successfully updated deck stats for game ${game.id}`);
         } finally {

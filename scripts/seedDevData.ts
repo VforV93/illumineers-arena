@@ -337,14 +337,14 @@ function findOrCreateBreakdown(
 }
 
 // ---------------------------------------------------------------------------
-// Helper: find or create a color matchup record inside a breakdown
+// Helper: find or create a color matchup record in any IColorMatchupRecord[]
 // ---------------------------------------------------------------------------
 
-function findOrCreateMatchup(
-    bd: IStatBreakdown,
+function findOrCreateMatchupInArray(
+    arr: IColorMatchupRecord[],
     opponentColors: string
 ): IColorMatchupRecord {
-    let mu = bd.matchups.find((m) => m.opponentColors === opponentColors);
+    let mu = arr.find((m) => m.opponentColors === opponentColors);
     if (!mu) {
         mu = {
             opponentColors,
@@ -352,9 +352,20 @@ function findOrCreateMatchup(
             otp: { wins: 0, losses: 0, draws: 0 },
             otd: { wins: 0, losses: 0, draws: 0 },
         };
-        bd.matchups.push(mu);
+        arr.push(mu);
     }
     return mu;
+}
+
+// ---------------------------------------------------------------------------
+// Helper: find or create a color matchup record inside a breakdown (game-level)
+// ---------------------------------------------------------------------------
+
+function findOrCreateMatchup(
+    bd: IStatBreakdown,
+    opponentColors: string
+): IColorMatchupRecord {
+    return findOrCreateMatchupInArray(bd.matchups, opponentColors);
 }
 
 // ---------------------------------------------------------------------------
@@ -841,6 +852,41 @@ function computeDeckStats(
             const mu = findOrCreateMatchup(bd, opponentColors);
             applyResult(mu, result, otp);
 
+            // Match-level stats for Bo1 (match = game)
+            if (mode === GamesToWinMode.BestOfOne) {
+                if (!stats.overallMatch) {
+                    stats.overallMatch = emptyStatBlock();
+                }
+                applyResult(stats.overallMatch, result, otp);
+
+                if (!bd.matchStats) {
+                    bd.matchStats = emptyStatBlock();
+                }
+                if (!bd.matchMatchups) {
+                    bd.matchMatchups = [];
+                }
+                if (bd.currentMatchWinStreak == null) {
+                    bd.currentMatchWinStreak = 0;
+                }
+                if (bd.longestMatchWinStreak == null) {
+                    bd.longestMatchWinStreak = 0;
+                }
+
+                applyResult(bd.matchStats, result, otp);
+
+                const matchMu = findOrCreateMatchupInArray(bd.matchMatchups, opponentColors);
+                applyResult(matchMu, result, otp);
+
+                if (result === 'win') {
+                    bd.currentMatchWinStreak += 1;
+                    if (bd.currentMatchWinStreak > bd.longestMatchWinStreak) {
+                        bd.longestMatchWinStreak = bd.currentMatchWinStreak;
+                    }
+                } else {
+                    bd.currentMatchWinStreak = 0;
+                }
+            }
+
             // Recent results: keep newest 10 per (setId × matchmakingType × mode × format)
             const recentEntry: IRecentGameResult = {
                 gameId: record.gameId,
@@ -855,6 +901,103 @@ function computeDeckStats(
             };
             stats.recentResults.unshift(recentEntry);
             stats.recentResults = pruneRecentResults(stats.recentResults);
+        }
+    }
+
+    // --- Match-level stats for Bo3 ---
+    // Group Bo3 records by matchId, then compute match outcomes.
+    const bo3Matches = new Map<string, IGameRecordEntity[]>();
+    for (const record of records) {
+        if (record.gamesToWinMode === GamesToWinMode.BestOfThree) {
+            const group = bo3Matches.get(record.matchId) ?? [];
+            group.push(record);
+            bo3Matches.set(record.matchId, group);
+        }
+    }
+
+    for (const [, games] of bo3Matches) {
+        // Sort by sequence number so streaks are processed in chronological order
+        games.sort((a, b) => a.sequenceNumber - b.sequenceNumber);
+
+        // Count wins per player across all games in the match
+        const winsPerPlayer = new Map<string, number>();
+        for (const g of games) {
+            if (g.winnerId !== 'draw') {
+                winsPerPlayer.set(g.winnerId, (winsPerPlayer.get(g.winnerId) ?? 0) + 1);
+            }
+        }
+
+        // Determine match winner (first player with 2+ wins)
+        let matchWinnerId: string | null = null;
+        for (const [pid, wins] of winsPerPlayer) {
+            if (wins >= 2) {
+                matchWinnerId = pid;
+                break;
+            }
+        }
+
+        // If the set is incomplete (no player reached 2 wins), skip
+        if (!matchWinnerId) {
+            continue;
+        }
+
+        const game1 = games[0];
+        const { player1Id, player2Id, player1DeckId, player2DeckId } = game1;
+        const firstPlayerId = game1.firstPlayerId;
+        const format = game1.gameFormat;
+        const mode = game1.gamesToWinMode;
+        const setId = game1.setId;
+        const matchmakingType = game1.matchmakingType ?? MatchmakingType.Quick;
+
+        const sides = [
+            { deckId: player1DeckId, playerId: player1Id, opponentDeckId: player2DeckId },
+            { deckId: player2DeckId, playerId: player2Id, opponentDeckId: player1DeckId },
+        ];
+
+        for (const { deckId, playerId, opponentDeckId } of sides) {
+            const stats = statsMap.get(deckId);
+            if (!stats) {
+                continue;
+            }
+
+            const otp = firstPlayerId === playerId;
+            const matchResult: GameResult = matchWinnerId === playerId ? 'win' : 'loss';
+            const opponentColors = sortedColorsKey(getDeckColors(opponentDeckId));
+
+            // Overall match stats
+            if (!stats.overallMatch) {
+                stats.overallMatch = emptyStatBlock();
+            }
+            applyResult(stats.overallMatch, matchResult, otp);
+
+            // Breakdown-level match stats
+            const bd = findOrCreateBreakdown(stats, matchmakingType, format, mode, setId);
+            if (!bd.matchStats) {
+                bd.matchStats = emptyStatBlock();
+            }
+            if (!bd.matchMatchups) {
+                bd.matchMatchups = [];
+            }
+            if (bd.currentMatchWinStreak == null) {
+                bd.currentMatchWinStreak = 0;
+            }
+            if (bd.longestMatchWinStreak == null) {
+                bd.longestMatchWinStreak = 0;
+            }
+
+            applyResult(bd.matchStats, matchResult, otp);
+
+            const matchMu = findOrCreateMatchupInArray(bd.matchMatchups, opponentColors);
+            applyResult(matchMu, matchResult, otp);
+
+            if (matchResult === 'win') {
+                bd.currentMatchWinStreak += 1;
+                if (bd.currentMatchWinStreak > bd.longestMatchWinStreak) {
+                    bd.longestMatchWinStreak = bd.currentMatchWinStreak;
+                }
+            } else {
+                bd.currentMatchWinStreak = 0;
+            }
         }
     }
 

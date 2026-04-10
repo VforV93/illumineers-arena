@@ -151,6 +151,10 @@ export interface IStatBreakdown {
     matchups: IColorMatchupRecord[];
     currentWinStreak: number;
     longestWinStreak: number;
+    matchStats?: IStatBlock;               // Win/loss/draw at the MATCH level (Bo3 set)
+    matchMatchups?: IColorMatchupRecord[]; // Matchup stats at the MATCH level
+    currentMatchWinStreak?: number;
+    longestMatchWinStreak?: number;
 }
 
 export interface IRecentGameResult {
@@ -170,6 +174,7 @@ export interface IDeckStatsEntity {
     deckId: string;
     userId: string;
     overall: IStatBlock;
+    overallMatch?: IStatBlock;    // Overall match-level W/L/D
     breakdowns: IStatBreakdown[];
     recentResults: IRecentGameResult[];
     updatedAt: string;            // ISO string

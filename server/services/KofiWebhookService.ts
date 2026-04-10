@@ -22,8 +22,8 @@ export function isMongoDuplicateKeyError(error: unknown): boolean {
  * Shape of a parsed Ko-fi webhook payload.
  *
  * This is intentionally narrow — only the fields the handler reads are typed.
- * Ko-fi's payload has additional fields (timestamp, message_id, is_public, etc.)
- * that we ignore.
+ * Ko-fi's payload has additional fields (message_id, is_public, etc.) that
+ * we ignore.
  */
 export interface KofiWebhookPayload {
     type?: string;
@@ -32,7 +32,28 @@ export interface KofiWebhookPayload {
     email?: string;
     tier_name?: string | null;
     kofi_transaction_id?: string;
+
+    /** ISO-ish timestamp when Ko-fi processed the payment. Used for audit. */
+    timestamp?: string;
     [extra: string]: unknown;
+}
+
+/**
+ * Resolve the payment time to use for audit fields like `lastPaymentAt`.
+ *
+ * Prefers Ko-fi's own `data.timestamp` so the stored value reflects when the
+ * payment actually happened, not when our server happened to process the
+ * webhook (which can be minutes or hours later on a retry). Falls back to the
+ * injected clock if Ko-fi didn't send a timestamp or sent an unparseable value.
+ */
+function resolvePaymentTimestamp(data: KofiWebhookPayload, clock: KofiClock): string {
+    if (typeof data.timestamp === 'string' && data.timestamp.length > 0) {
+        const parsed = Date.parse(data.timestamp);
+        if (!Number.isNaN(parsed)) {
+            return new Date(parsed).toISOString();
+        }
+    }
+    return clock().toISOString();
 }
 
 export type KofiWebhookResponseStatus =
@@ -122,12 +143,17 @@ export async function handleKofiWebhook(
     if (data.type === 'Subscription' && data.is_subscription_payment === false) {
         // ── Subscription cancellation ──
         // Leave role as-is but mark kofiData inactive and schedule a 30-day
-        // grace period from the user's last payment. The login path
+        // grace period counted from the user's last payment. The login path
         // (UserFactory.checkKofiExpiryAsync) downgrades to Common after expiry.
+        //
+        // If the user has no prior `lastPaymentAt`, set `expiresAt` to now
+        // rather than `now + 30 days`. A user with no recorded payment has
+        // never been charged and should not receive a free grace period.
         const user = await dbService.findUserByKofiEmailAsync(kofiEmail);
         if (user) {
-            const lastPayment = user.kofiData?.lastPaymentAt || clock().toISOString();
-            const expiresAt = new Date(new Date(lastPayment).getTime() + THIRTY_DAYS_MS).toISOString();
+            const expiresAt = user.kofiData?.lastPaymentAt
+                ? new Date(new Date(user.kofiData.lastPaymentAt).getTime() + THIRTY_DAYS_MS).toISOString()
+                : clock().toISOString();
             const updatedKofi: IKofiData = {
                 ...user.kofiData,
                 kofiEmail,
@@ -138,6 +164,7 @@ export async function handleKofiWebhook(
             logger.info('Ko-fi subscription cancelled, grace period set', {
                 userId: user.id,
                 expiresAt,
+                hadPriorPayment: !!user.kofiData?.lastPaymentAt,
             });
         }
         status = 'cancellation_processed';
@@ -145,6 +172,7 @@ export async function handleKofiWebhook(
         // ── Subscription payment (first or renewal) ──
         const role = mapKofiTierToRole(data.tier_name);
         const user = await dbService.findUserByKofiEmailAsync(kofiEmail);
+        const paymentAt = resolvePaymentTimestamp(data, clock);
 
         if (user) {
             await dbService.updateUserProfileAsync(user.id, {
@@ -155,7 +183,7 @@ export async function handleKofiWebhook(
                     kofiEmail,
                     tierName: data.tier_name || undefined,
                     isActive: true,
-                    lastPaymentAt: clock().toISOString(),
+                    lastPaymentAt: paymentAt,
                     kofiTransactionId: kofiTransactionId ?? undefined,
                 },
             });
@@ -163,6 +191,7 @@ export async function handleKofiWebhook(
                 userId: user.id,
                 role,
                 tier: data.tier_name,
+                paymentAt,
             });
             status = 'ok';
         } else {
@@ -343,6 +372,10 @@ export async function handleLinkKofiEmail(
     const role = mapKofiTierToRole(latest.tier_name as string | null | undefined);
     const latestTxId =
         typeof latest.kofi_transaction_id === 'string' ? latest.kofi_transaction_id : undefined;
+    // Use the Ko-fi-provided timestamp of the original payment if present;
+    // falling back to now preserves behavior when older queued webhooks
+    // don't carry a timestamp.
+    const latestPaymentAt = resolvePaymentTimestamp(latest as KofiWebhookPayload, clock);
 
     await dbService.updateUserProfileAsync(userId, {
         role,
@@ -352,7 +385,7 @@ export async function handleLinkKofiEmail(
             kofiEmail: normalizedEmail,
             tierName: (latest.tier_name as string) || undefined,
             isActive: true,
-            lastPaymentAt: clock().toISOString(),
+            lastPaymentAt: latestPaymentAt,
             kofiTransactionId: latestTxId,
         },
     });

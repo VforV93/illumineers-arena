@@ -256,6 +256,64 @@ describe('KofiWebhookService - handleKofiWebhook', function() {
             expect(update.kofiData?.isActive).toBe(true);
         });
 
+        // ─────────────────────────────────────────────
+        // BE-12: use Ko-fi's own timestamp for lastPaymentAt
+        // ─────────────────────────────────────────────
+        it('BE-12: uses data.timestamp for lastPaymentAt when present', async function() {
+            db.users.push(makeUser({ kofiData: { kofiEmail: 'user@example.com', isActive: false } }));
+            const kofiTimestamp = '2026-04-05T09:30:00.000Z';
+
+            const result = await handleKofiWebhook(
+                makePayload({
+                    tier_name: 'Legendary',
+                    kofi_transaction_id: 'tx-ts',
+                    timestamp: kofiTimestamp,
+                }),
+                db,
+                clock
+            );
+
+            expect(result.status).toBe('ok');
+            const update = db.calls.updateUserProfile[0].updates;
+            // lastPaymentAt comes from the Ko-fi payload, NOT from clock().
+            expect(update.kofiData?.lastPaymentAt).toBe(kofiTimestamp);
+            // roleUpdatedAt still comes from clock() — that's OUR audit of when
+            // the role change was applied, not when the payment happened.
+            expect(update.roleUpdatedAt).toBe(fixedNow.toISOString());
+        });
+
+        it('BE-12: falls back to clock() when data.timestamp is missing', async function() {
+            db.users.push(makeUser({ kofiData: { kofiEmail: 'user@example.com', isActive: false } }));
+
+            const result = await handleKofiWebhook(
+                makePayload({ tier_name: 'Legendary', kofi_transaction_id: 'tx-no-ts', timestamp: undefined }),
+                db,
+                clock
+            );
+
+            expect(result.status).toBe('ok');
+            const update = db.calls.updateUserProfile[0].updates;
+            expect(update.kofiData?.lastPaymentAt).toBe(fixedNow.toISOString());
+        });
+
+        it('BE-12: falls back to clock() when data.timestamp is unparseable', async function() {
+            db.users.push(makeUser({ kofiData: { kofiEmail: 'user@example.com', isActive: false } }));
+
+            const result = await handleKofiWebhook(
+                makePayload({
+                    tier_name: 'Legendary',
+                    kofi_transaction_id: 'tx-bad-ts',
+                    timestamp: 'not-a-date',
+                }),
+                db,
+                clock
+            );
+
+            expect(result.status).toBe('ok');
+            const update = db.calls.updateUserProfile[0].updates;
+            expect(update.kofiData?.lastPaymentAt).toBe(fixedNow.toISOString());
+        });
+
         it('falls back to Role.Common with a warn log when the tier name is unknown', async function() {
             db.users.push(makeUser({ kofiData: { kofiEmail: 'user@example.com', isActive: false } }));
 
@@ -326,7 +384,11 @@ describe('KofiWebhookService - handleKofiWebhook', function() {
             expect(update.roleSource).toBeUndefined();
         });
 
-        it('uses now() as the grace-period anchor when the user has no prior lastPaymentAt', async function() {
+        it('BE-11: sets expiresAt=now (no free grace period) when the user has no prior lastPaymentAt', async function() {
+            // A user with no recorded lastPaymentAt has never been charged
+            // through the webhook, so cancelling should not extend a 30-day
+            // grace period — that would reward a user who never paid. The
+            // login path downgrades them on the next hit.
             db.users.push(makeUser({
                 kofiData: { kofiEmail: 'user@example.com', isActive: true },
             }));
@@ -339,8 +401,7 @@ describe('KofiWebhookService - handleKofiWebhook', function() {
 
             expect(result.status).toBe('cancellation_processed');
             const expires = db.calls.updateUserProfile[0].updates.kofiData?.expiresAt;
-            const expected = new Date(fixedNow.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString();
-            expect(expires).toBe(expected);
+            expect(expires).toBe(fixedNow.toISOString());
         });
 
         it('acknowledges a cancellation for an unknown email without mutating state', async function() {

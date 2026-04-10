@@ -138,6 +138,20 @@ const iBestOfThreeHistorySchema = z.object({
 
 const iGameWinHistorySchema = z.union([iBestOfOneHistorySchema, iBestOfThreeHistorySchema]);
 
+const iChatLogEntrySchema = z.object({
+    date: z.date(),
+    message: z.union([
+        z.string(),
+        z.array(z.unknown()),
+        z.object({
+            alert: z.object({
+                type: z.string(),
+                message: z.unknown(),
+            }),
+        }),
+    ]),
+});
+
 export const iGameRecordEntitySchema = z.object({
     gameId: z.string(),
     matchId: z.string(),
@@ -158,4 +172,5 @@ export const iGameRecordEntitySchema = z.object({
     durationMs: z.number().optional(),
     turnNumber: z.number().optional(),
     endedReason: z.string().optional(),
+    chatLog: z.array(iChatLogEntrySchema),
 }) as unknown as z.ZodType<IGameRecordEntity>;

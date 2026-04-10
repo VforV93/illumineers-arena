@@ -80,6 +80,7 @@ export class Lobby {
     private static readonly Bo3TransitionCountdownSeconds = 10;
 
     private readonly _id: string;
+    private _currentMatchId: string;
     private readonly _lobbyName: string;
     public readonly isPrivate: boolean;
     private readonly connectionLink?: string;
@@ -151,6 +152,7 @@ export class Lobby {
             `Lobby game type ${matchmakingType} doesn't match any MatchmakingType values`
         );
         this._id = uuid();
+        this._currentMatchId = uuid();
         this._lobbyName = lobbyName || `Game #${this._id.substring(0, 6)}`;
         this.gameChat = new GameChat(() => this.sendLobbyState());
         this.connectionLink = (matchmakingType !== MatchmakingType.Quick && matchmakingType !== MatchmakingType.Bot) ? this.createLobbyLink() : null;
@@ -801,6 +803,7 @@ export class Lobby {
     }
 
     private rematch() {
+        this._currentMatchId = uuid();
         const mode = this.rematchRequest?.mode;
 
         // Clear the rematch request and reset the game.
@@ -1928,7 +1931,7 @@ export class Lobby {
 
         const record: IGameRecordEntity = {
             gameId: game.id,
-            matchId: this.id,
+            matchId: this._currentMatchId,
             sequenceNumber: resolvedSequenceNumber,
             gameFormat: this.gameFormat,
             gamesToWinMode: this.gamesToWinMode,
@@ -1945,7 +1948,8 @@ export class Lobby {
             endedAt,
             durationMs,
             turnNumber: game.roundNumber,
-            endedReason
+            endedReason,
+            chatLog: game.getLogMessages(Number.MAX_SAFE_INTEGER)
         };
 
         try {

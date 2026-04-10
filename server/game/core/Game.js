@@ -331,7 +331,7 @@ class Game extends EventEmitter {
      * returns last N gameChat log messages excluding player chat messages.
      * @param {number} maxEntries - maximum number of entries to return (default 100)
      */
-    getLogMessages(maxEntries = 100) {
+    getLogMessages(maxEntries = 500) {
         let filteredMessages = this.gameChat.messages.filter((messageEntry) => {
             const message = messageEntry.message;
 

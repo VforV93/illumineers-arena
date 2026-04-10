@@ -1,6 +1,7 @@
 import type { Rarity } from '../game/core/Constants';
 import type { Role, RoleSource } from '../utils/RoleUtils';
 import type { GamesToWinMode, IGameWinHistory, LorcanaGameFormat, Bo3SetEndedReason } from '../LorcanaGameFormat';
+import type { ISerializedMessage } from '../game/Interfaces';
 
 export enum ModerationType {
     Mute = 'Mute',
@@ -154,6 +155,7 @@ export interface IGameRecordEntity {
     durationMs?: number;
     turnNumber?: number;
     endedReason?: string; // Game end reason (e.g., concede/timeout/rules)
+    chatLog: ISerializedMessage[];
 }
 
 // Interface for variant card preferences

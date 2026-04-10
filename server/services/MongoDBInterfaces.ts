@@ -1,6 +1,6 @@
 import type { Rarity } from '../game/core/Constants';
-import type { LorcanaGameFormat } from '../LorcanaGameFormat';
 import type { Role, RoleSource } from '../utils/RoleUtils';
+import type { GamesToWinMode, IGameWinHistory, LorcanaGameFormat, Bo3SetEndedReason } from '../LorcanaGameFormat';
 
 export enum ModerationType {
     Mute = 'Mute',
@@ -127,20 +127,33 @@ export interface IServerSettingsEntity {
 }
 
 // Interface for game record
+export interface IBo3SetEndResultEntity {
+    endedReason: Bo3SetEndedReason;
+    concedingPlayerId?: string;
+    timeoutPlayerId?: string;
+}
+
 export interface IGameRecordEntity {
     _id?: string; // MongoDB ObjectId
-    id: string; // Keep for compatibility
-    player1: string;
-    player2: string;
-    firstInitiativePlayer: string;
-    winner: string;
-    winnerBaseHealthRemaining: number;
-    player1LeaderId: string;
-    player1BaseId: string;
-    player2LeaderId: string;
-    player2BaseId: string;
-    timestampStart: Date;
-    timestampEnd: Date;
+    gameId: string; // Unique per finished game
+    matchId: string; // Lobby or shared match identifier (same across Bo3)
+    sequenceNumber: number; // 1 for Bo1, 1-3 for Bo3
+    gameFormat: LorcanaGameFormat;
+    gamesToWinMode: GamesToWinMode;
+    matchmakingType?: string;
+    player1Id: string;
+    player2Id: string;
+    player1DeckId: string;
+    player2DeckId: string;
+    winnerId: string | 'draw';
+    firstPlayerId?: string;
+    gameWinHistory: IGameWinHistory;
+    bo3SetEndResult?: IBo3SetEndResultEntity;
+    startedAt: string; // ISO string
+    endedAt: string; // ISO string
+    durationMs?: number;
+    turnNumber?: number;
+    endedReason?: string; // Game end reason (e.g., concede/timeout/rules)
 }
 
 // Interface for variant card preferences

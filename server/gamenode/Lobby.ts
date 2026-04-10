@@ -30,6 +30,8 @@ import type { DiscordDispatcher } from '../game/core/DiscordDispatcher';
 import type { IQueueFormatKey } from './QueueHandler';
 import { SimpleActionTimer } from '../game/core/actionTimer/SimpleActionTimer';
 import { PlayerTimeRemainingStatus } from '../game/core/actionTimer/IActionTimer';
+import { getMongoDbServiceAsync } from '../services/MongoDBService';
+import type { IBo3SetEndResultEntity, IGameRecordEntity } from '../services/MongoDBInterfaces';
 
 const MAX_CHAT_MESSAGE_LENGTH = 500;
 
@@ -131,6 +133,8 @@ export class Lobby {
     private claimVictoryTargetPlayerId: string | null = null;
     private claimVictoryAutoForfeitTimer: NodeJS.Timeout | null = null;
 
+    private persistedGameIds = new Set<string>();
+
     public constructor(
         lobbyName: string,
         matchmakingType: MatchmakingType,
@@ -229,7 +233,7 @@ export class Lobby {
         };
 
         this.bo3NextGameConfirmedBy = new Set<string>();
-        this.initializeBo3LobbyReadyTimer();
+        // this.initializeBo3LobbyReadyTimer(); // This is currently disabled as Bo3 doesn't have Lobby.
     }
 
     /**
@@ -245,6 +249,43 @@ export class Lobby {
             }
         }
         return winsPerPlayer;
+    }
+
+    private getLastGameWinnerId(): string | 'draw' | undefined {
+        if (this.winHistory.gamesToWinMode === GamesToWinMode.BestOfOne) {
+            return this.winHistory.lastWinnerId;
+        }
+
+        const bo3History = this.winHistory as IBestOfThreeHistory;
+        if (bo3History.winnerIdsInOrder.length === 0) {
+            return undefined;
+        }
+        return bo3History.winnerIdsInOrder[bo3History.winnerIdsInOrder.length - 1];
+    }
+
+    private getPlayerDeckId(player: Player): string | undefined {
+        return player.lobbyDeck?.id ?? player.lobbyDeck?.originalDeckList?.deckID;
+    }
+
+    private getBo3SetEndResultSnapshot(): IBo3SetEndResultEntity | undefined {
+        Contract.assertTrue(this.winHistory.gamesToWinMode === GamesToWinMode.BestOfThree);
+        const bo3History = this.winHistory as IBestOfThreeHistory;
+
+        if (bo3History.setEndResult) {
+            return {
+                endedReason: bo3History.setEndResult.endedReason,
+                concedingPlayerId: (bo3History.setEndResult as any).concedingPlayerId,
+                timeoutPlayerId: (bo3History.setEndResult as any).timeoutPlayerId
+            };
+        }
+
+        const winsPerPlayer = this.countWinsPerPlayer(bo3History.winnerIdsInOrder);
+        const hasWinner = Object.values(winsPerPlayer).some((wins) => wins >= 2);
+        if (hasWinner) {
+            return { endedReason: Bo3SetEndedReason.WonTwoGames };
+        }
+
+        return undefined;
     }
 
     /**
@@ -1770,9 +1811,9 @@ export class Lobby {
             if (game.roundNumber <= 1) {
                 player1IllumineersArenaStatus.message = 'stats not updated due to game ending before round 2';
                 player1IllumineersArenaStatus.type = StatsSaveStatus.Warning;
-                player2IllumineersArenaStatus.message = 'stats not updated due to game ending before round 2';
+                player2IllumineersArenaStatus.message = 'stats not updated due to game ending before turn 2';
                 player2IllumineersArenaStatus.type = StatsSaveStatus.Warning;
-                logger.info('stats not updated due to game ending before round 2', { lobbyId: this.id });
+                logger.info('stats not updated due to game ending before turn 2', { lobbyId: this.id });
                 return;
             }
 
@@ -1831,6 +1872,91 @@ export class Lobby {
         }
     }
 
+    private async persistGameRecordAsync(sequenceNumber?: number): Promise<void> {
+        if (!this.game) {
+            return;
+        }
+
+        const game = this.game;
+        if (this.persistedGameIds.has(game.id)) {
+            return;
+        }
+
+        const mongoService = await getMongoDbServiceAsync();
+        if (!mongoService) {
+            logger.info(`Lobby ${this.id}: MongoDB service unavailable, skipping game record save`, { lobbyId: this.id });
+            return;
+        }
+
+        const players = game.getPlayers();
+        if (players.length !== 2) {
+            logger.error(`Lobby ${this.id}: Cannot persist game record without exactly 2 players`, { lobbyId: this.id, playerCount: players.length });
+            return;
+        }
+
+        const winnerId = this.getLastGameWinnerId();
+        if (!winnerId) {
+            logger.warn(`Lobby ${this.id}: Skipping game record save because winner is not set`, { lobbyId: this.id, gameId: game.id });
+            return;
+        }
+
+        const player1DeckId = this.getPlayerDeckId(players[0]);
+        const player2DeckId = this.getPlayerDeckId(players[1]);
+        if (!player1DeckId || !player2DeckId) {
+            logger.warn(`Lobby ${this.id}: Skipping game record save due to missing deck id`, {
+                lobbyId: this.id,
+                player1DeckId,
+                player2DeckId
+            });
+            return;
+        }
+
+        const startedAt = game.startedAt ? game.startedAt.toISOString() : new Date().toISOString();
+        const endedAt = game.finishedAt ? game.finishedAt.toISOString() : new Date().toISOString();
+        const durationMs = game.startedAt && game.finishedAt ? game.finishedAt.getTime() - game.startedAt.getTime() : undefined;
+        const resolvedSequenceNumber = sequenceNumber ??
+          (this.gamesToWinMode === GamesToWinMode.BestOfThree ? (this.winHistory as IBestOfThreeHistory).currentGameNumber : 1);
+
+        const winHistorySnapshot: IGameWinHistory = JSON.parse(JSON.stringify(this.winHistory));
+        const endedReason = game.gameEndReason != null
+            ? (GameEndReason as any)[game.gameEndReason] ?? String(game.gameEndReason)
+            : undefined;
+
+        const bo3SetEndResult = this.gamesToWinMode === GamesToWinMode.BestOfThree
+            ? this.getBo3SetEndResultSnapshot()
+            : undefined;
+
+        const record: IGameRecordEntity = {
+            gameId: game.id,
+            matchId: this.id,
+            sequenceNumber: resolvedSequenceNumber,
+            gameFormat: this.gameFormat,
+            gamesToWinMode: this.gamesToWinMode,
+            matchmakingType: this.matchmakingType,
+            player1Id: players[0].id,
+            player2Id: players[1].id,
+            player1DeckId,
+            player2DeckId,
+            firstPlayerId: game.initialFirstPlayer?.id,
+            winnerId,
+            gameWinHistory: winHistorySnapshot,
+            ...(bo3SetEndResult ? { bo3SetEndResult } : {}),
+            startedAt,
+            endedAt,
+            durationMs,
+            turnNumber: game.roundNumber,
+            endedReason
+        };
+
+        try {
+            await mongoService.saveGameRecordAsync(record);
+            this.persistedGameIds.add(game.id);
+            logger.info(`Lobby ${this.id}: Saved game record ${game.id}`, { lobbyId: this.id, sequenceNumber: resolvedSequenceNumber });
+        } catch (error) {
+            logger.error(`Lobby ${this.id}: Failed to save game record`, { error: { message: error.message, stack: error.stack }, lobbyId: this.id, gameId: game.id });
+        }
+    }
+
     private sendGameStateToSpectator(socket: Socket, spectatorId: string): void {
         // if (this.game) {
         //     socket.send('gamestate', this.game.getState(spectatorId));
@@ -1860,6 +1986,13 @@ export class Lobby {
             default:
                 Contract.fail(`Unknown games to win mode: ${this.gamesToWinMode}`);
         }
+
+        const sequenceNumber = this.gamesToWinMode === GamesToWinMode.BestOfThree
+            ? (this.winHistory as IBestOfThreeHistory).currentGameNumber
+            : 1;
+        this.persistGameRecordAsync(sequenceNumber).catch((error) => {
+            logger.error(`Lobby ${this.id}: Failed to persist game record`, { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
+        });
 
         // Send updated lobby state so clients see the new score immediately
         this.sendLobbyState();

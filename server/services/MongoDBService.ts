@@ -8,7 +8,8 @@ import type {
     IUserProfileDataEntity,
     UserPreferences,
     IVariantCardPreferencesEntity,
-    IServerSettingsEntity
+    IServerSettingsEntity,
+    IGameRecordEntity
 } from './MongoDBInterfaces';
 import { z } from 'zod';
 import {
@@ -17,7 +18,8 @@ import {
     iEmailWhitelistEntrySchema,
     iUserProfileDataEntitySchema,
     iVariantCardPreferencesEntitySchema,
-    iServerSettingsEntitySchema
+    iServerSettingsEntitySchema,
+    iGameRecordEntitySchema
 } from './MongoDBInterfaceSchemas';
 import { type Rarity } from '../game/core/Constants';
 import type { Role } from '../utils/RoleUtils';
@@ -45,7 +47,11 @@ export async function getMongoDbServiceAsync() {
         return mongoDbServicePromise;
     }
 
-    if (process.env.ENVIRONMENT === 'development' && process.env.USE_LOCAL_MONGODB !== 'true') {
+    const useLocalMongo = process.env.USE_LOCAL_MONGODB?.toLowerCase() === 'true' || process.env.USE_LOCAL_MONGODB === '1';
+    if (process.env.ENVIRONMENT === 'development' && !useLocalMongo) {
+        logger.info('MongoDB: Skipping init in development (set USE_LOCAL_MONGODB=true to enable)', {
+            USE_LOCAL_MONGODB: process.env.USE_LOCAL_MONGODB ?? '(unset)'
+        });
         return null;
     }
 
@@ -156,6 +162,13 @@ class MongoDBService {
             // Email whitelist collection indexes
             const emailWhitelist = this.db.collection('emailWhitelist');
             await emailWhitelist.createIndex({ email: 1 }, { unique: true });
+
+            // Game records collection indexes
+            const gameRecords = this.db.collection('gameRecords');
+            await gameRecords.createIndex({ gameId: 1 }, { unique: true });
+            await gameRecords.createIndex({ matchId: 1, sequenceNumber: 1 });
+            await gameRecords.createIndex({ player1Id: 1 });
+            await gameRecords.createIndex({ player2Id: 1 });
 
             logger.info('MongoDB indexes created successfully');
         } catch (error) {
@@ -854,6 +867,26 @@ class MongoDBService {
 
             return { success: true };
         }, 'Error updating variant preferences');
+    }
+
+    // Game Record Methods
+    public saveGameRecordAsync(gameRecord: IGameRecordEntity) {
+        return this.executeDbOperationAsync(async () => {
+            await this.validateAndHandleAsync(
+                iGameRecordEntitySchema,
+                gameRecord,
+                'Save game record'
+            );
+
+            const collection = this.db.collection('gameRecords');
+            await collection.replaceOne(
+                { gameId: gameRecord.gameId },
+                gameRecord,
+                { upsert: true }
+            );
+
+            return { success: true };
+        }, 'Error saving game record');
     }
 
 

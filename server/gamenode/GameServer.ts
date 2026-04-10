@@ -11,7 +11,7 @@ import { logger } from '../logger';
 import * as Helpers from '../game/core/utils/Helpers';
 import * as EnumHelpers from '../game/core/utils/EnumHelpers';
 
-import { Lobby, MatchmakingType } from './Lobby';
+import { Lobby } from './Lobby';
 import Socket from '../socket';
 import type { User } from '../utils/user/User';
 import * as env from '../env';
@@ -20,7 +20,7 @@ import type { CardDataGetter } from '../utils/cardData/CardDataGetter';
 import * as Contract from '../game/core/utils/Contract';
 import { LocalFolderCardDataGetter } from '../utils/cardData/LocalFolderCardDataGetter';
 import { DeckValidator } from '../utils/deck/DeckValidator';
-import { GamesToWinMode, LorcanaGameFormat } from '../LorcanaGameFormat';
+import { GamesToWinMode, LorcanaGameFormat, MatchmakingType } from '../LorcanaGameFormat';
 import { BotUser } from '../bot/BotUser';
 import { BotSocket } from '../bot/BotSocket';
 import { BotPlayer } from '../bot/BotPlayer';

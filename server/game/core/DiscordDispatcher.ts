@@ -4,8 +4,7 @@ import { httpPostFormData } from '../../Util';
 import type { ISerializedGameState, ISerializedMessage, ISerializedReportState, ISerializedUndoFailureState } from '../Interfaces';
 import { logger } from '../../logger';
 import * as Helpers from './utils/Helpers';
-import type { LorcanaGameFormat } from '../../LorcanaGameFormat';
-import type { MatchmakingType } from '../../gamenode/Lobby';
+import type { LorcanaGameFormat, MatchmakingType } from '../../LorcanaGameFormat';
 
 interface IDiscordFormat {
     content: string;

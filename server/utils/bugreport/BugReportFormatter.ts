@@ -3,8 +3,7 @@ import type {
     ISerializedGameState,
     ISerializedReportState, MessageText
 } from '../../game/Interfaces';
-import type { MatchmakingType } from '../../gamenode/Lobby';
-import type { LorcanaGameFormat } from '../../LorcanaGameFormat';
+import type { LorcanaGameFormat, MatchmakingType } from '../../LorcanaGameFormat';
 
 // Helper function to sanitize strings for JSON
 function sanitizeForJson(str: string): string {

@@ -98,9 +98,6 @@ function pruneRecentResults(results: IRecentGameResult[]): IRecentGameResult[] {
     return kept;
 }
 
-// Re-export for backward compatibility (canonical definition is in LorcanaGameFormat.ts)
-export { MatchmakingType } from '../LorcanaGameFormat';
-
 export interface RematchRequest {
     initiator?: string;
     mode: RematchMode;

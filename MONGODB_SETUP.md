@@ -254,3 +254,51 @@ Done. Saved 2 day(s), skipped 0 empty day(s).
 ```
 
 Days with zero games are skipped and not written to the collection.
+
+---
+
+## Weekly & Set Rollup Aggregation
+
+Rolls up `dailyGameStats` into two additional collections:
+
+- **`weeklyGameStats`** — one document per ISO calendar week (`weekId: "2026-W14"`, with `weekStart` / `weekEnd`)
+- **`setGameStats`** — one document per Lorcana set, covering all time
+
+Both carry the same context arrays as daily docs (`otpOtdByContext`, `otpOtdByColorPair`, `archetypeMatchups`). Averages are exact (weighted by game count). `uniquePlayers` is an upper bound.
+
+### Usage
+
+```bash
+# Both weekly + set (default)
+npm run stats:rollup
+
+# Weekly only
+npm run stats:rollup:weekly
+
+# Set (all-time per set) only
+npm run stats:rollup:sets
+
+# Optional: restrict which daily docs are read
+npm run stats:rollup -- --from 2026-03-01 --to 2026-04-06
+```
+
+### Recommended daily workflow
+
+```bash
+npm run stats:aggregate   # yesterday → dailyGameStats
+npm run stats:rollup      # all daily docs → weeklyGameStats + setGameStats
+```
+
+### Compass inspection pipelines (read-only, no writes)
+
+These pipelines **do not populate `weeklyGameStats` or `setGameStats`** — use `npm run stats:rollup` for that.
+
+They exist purely for spot-checking the underlying `dailyGameStats` data in Compass without running any script. Run them on the `dailyGameStats` collection and save them in Compass (**Save** button) for one-click reuse.
+
+| Pipeline | What it shows |
+|---|---|
+| **Weekly scalar summary** | One row per week — totalGames, averages, FP win%, lore stats |
+| **Weekly OTP/OTD context** | One row per `(weekId × setId × matchmakingType × format × mode)` with OTP/OTD wins and `otpWinPct` |
+| **All-time set context** | Same breakdown grouped by `setId` only — no week dimension, covers all time |
+
+Pipelines 1 and 2 include `weekStart` / `weekEnd` date strings so you know which Monday–Sunday each `weekId` covers.

@@ -205,7 +205,7 @@ export interface IGameRecordEntity {
     endedReason?: string; // Game end reason (e.g., concede/timeout/rules)
     player1Lore: number; // Lore points at game end
     player2Lore: number; // Lore points at game end
-    currentSetId: string;
+    setId: string;        // Active Lorcana set at time of play (e.g. "set11")
     chatLog: ISerializedMessage[];
 }
 
@@ -227,6 +227,7 @@ export interface IOtpOtdContextStats {
     matchmakingType: string;
     format: string;
     mode: string;
+    setId: string;
     totalGames: number;
     otpWins: number;
     otdWins: number;
@@ -237,6 +238,7 @@ export interface IArchetypeMatchupStats {
     matchmakingType: string;
     format: string;
     mode: string;
+    setId: string;
     sideA: string;          // lower alphabetically, e.g. "amber/steel"
     sideB: string;          // higher alphabetically, e.g. "amethyst/steel"
     games: number;

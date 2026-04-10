@@ -222,7 +222,7 @@ export const iGameRecordEntitySchema = z.object({
     endedReason: z.string().optional(),
     player1Lore: z.number(),
     player2Lore: z.number(),
-    currentSetId: z.string(),
+    setId: z.string(),
     chatLog: z.array(iChatLogEntrySchema),
 }) as unknown as z.ZodType<IGameRecordEntity>;
 
@@ -230,29 +230,41 @@ const iOtpOtdContextStatsSchema = z.object({
     matchmakingType: z.string(),
     format: z.string(),
     mode: z.string(),
-    totalGames: z.number().int().min(0),
-    otpWins: z.number().int().min(0),
-    otdWins: z.number().int().min(0),
-    draws: z.number().int().min(0),
+    setId: z.string(),
+    totalGames: z.number().int()
+        .min(0),
+    otpWins: z.number().int()
+        .min(0),
+    otdWins: z.number().int()
+        .min(0),
+    draws: z.number().int()
+        .min(0),
 });
 
 const iArchetypeMatchupStatsSchema = z.object({
     matchmakingType: z.string(),
     format: z.string(),
     mode: z.string(),
+    setId: z.string(),
     sideA: z.string(),
     sideB: z.string(),
-    games: z.number().int().min(0),
-    sideAWins: z.number().int().min(0),
-    sideBWins: z.number().int().min(0),
-    draws: z.number().int().min(0),
+    games: z.number().int()
+        .min(0),
+    sideAWins: z.number().int()
+        .min(0),
+    sideBWins: z.number().int()
+        .min(0),
+    draws: z.number().int()
+        .min(0),
 });
 
 export const iDailyGameStatsEntitySchema = z.object({
     _id: z.string().optional(),
     date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-    totalGames: z.number().int().min(0),
-    uniquePlayers: z.number().int().min(0),
+    totalGames: z.number().int()
+        .min(0),
+    uniquePlayers: z.number().int()
+        .min(0),
     byMatchmakingType: z.record(z.number()),
     byFormat: z.record(z.number()),
     byMode: z.record(z.number()),
@@ -263,13 +275,17 @@ export const iDailyGameStatsEntitySchema = z.object({
     minDurationMs: z.number().nullable(),
     maxDurationMs: z.number().nullable(),
     avgTurnNumber: z.number().nullable(),
-    firstPlayerWins: z.number().int().min(0),
-    firstPlayerGames: z.number().int().min(0),
-    totalDraws: z.number().int().min(0),
+    firstPlayerWins: z.number().int()
+        .min(0),
+    firstPlayerGames: z.number().int()
+        .min(0),
+    totalDraws: z.number().int()
+        .min(0),
     avgWinnerLore: z.number().nullable(),
     avgLoserLore: z.number().nullable(),
     avgLoreDifference: z.number().nullable(),
-    closeGames: z.number().int().min(0),
+    closeGames: z.number().int()
+        .min(0),
     otpOtdByContext: z.array(iOtpOtdContextStatsSchema),
     archetypeMatchups: z.array(iArchetypeMatchupStatsSchema),
     computedAt: z.string(),

@@ -78,7 +78,7 @@ function facetResultToRecord(arr: { _id: string | number; count: number }[]): Re
 
 // Aggregation result shapes for typed mapping
 interface OtpOtdAggResult {
-    _id: { matchmakingType: string; format: string; mode: string };
+    _id: { matchmakingType: string; format: string; mode: string; setId: string };
     totalGames: number;
     otpWins: number;
     otdWins: number;
@@ -86,7 +86,7 @@ interface OtpOtdAggResult {
 }
 
 interface ArchetypeAggResult {
-    _id: { matchmakingType: string; format: string; mode: string; sideA: string; sideB: string };
+    _id: { matchmakingType: string; format: string; mode: string; setId: string; sideA: string; sideB: string };
     games: number;
     sideAWins: number;
     sideBWins: number;
@@ -215,7 +215,7 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
                     { $group: { _id: { $ifNull: ['$endedReason', 'unknown'] }, count: { $sum: 1 } } }
                 ],
                 bySetId: [
-                    { $group: { _id: '$currentSetId', count: { $sum: 1 } } }
+                    { $group: { _id: '$setId', count: { $sum: 1 } } }
                 ],
                 byHour: [
                     { $addFields: { _endedDate: { $dateFromString: { dateString: '$endedAt' } } } },
@@ -243,7 +243,7 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
                     }
                 ],
 
-                // --- Q1: OTP / OTD wins per (matchmakingType × format × mode) ---
+                // --- Q1: OTP / OTD wins per (matchmakingType × format × mode × setId) ---
                 otpOtdByContext: [
                     { $match: { firstPlayerId: { $exists: true, $ne: null } } },
                     {
@@ -251,7 +251,8 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
                             _id: {
                                 matchmakingType: { $ifNull: ['$matchmakingType', 'Unknown'] },
                                 format: '$gameFormat',
-                                mode: '$gamesToWinMode'
+                                mode: '$gamesToWinMode',
+                                setId: '$setId'
                             },
                             totalGames: { $sum: 1 },
                             otpWins: {
@@ -272,7 +273,7 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
                     }
                 ],
 
-                // --- Q2: Archetype matchups per (matchmakingType × format × mode) ---
+                // --- Q2: Archetype matchups per (matchmakingType × format × mode × setId) ---
                 archetypeMatchups: [
                     { $match: { _sideA: { $ne: '' }, _sideB: { $ne: '' } } },
                     {
@@ -281,6 +282,7 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
                                 matchmakingType: { $ifNull: ['$matchmakingType', 'Unknown'] },
                                 format: '$gameFormat',
                                 mode: '$gamesToWinMode',
+                                setId: '$setId',
                                 sideA: '$_sideA',
                                 sideB: '$_sideB'
                             },
@@ -324,6 +326,7 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
         matchmakingType: r._id.matchmakingType,
         format: r._id.format,
         mode: r._id.mode,
+        setId: r._id.setId,
         totalGames: r.totalGames,
         otpWins: r.otpWins,
         otdWins: r.otdWins,
@@ -334,6 +337,7 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
         matchmakingType: r._id.matchmakingType,
         format: r._id.format,
         mode: r._id.mode,
+        setId: r._id.setId,
         sideA: r._id.sideA,
         sideB: r._id.sideB,
         games: r.games,

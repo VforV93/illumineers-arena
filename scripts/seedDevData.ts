@@ -612,7 +612,7 @@ function buildBo1Game(
         endedReason,
         player1Lore: generateLore(winnerId, p1, endedReason),
         player2Lore: generateLore(winnerId, p2, endedReason),
-        currentSetId: setId,
+        setId,
         chatLog: [
             {
                 date: startedAt,
@@ -707,7 +707,7 @@ function buildBo3Games(
             endedReason,
             player1Lore: generateLore(winnerId, p1, endedReason),
             player2Lore: generateLore(winnerId, p2, endedReason),
-            currentSetId: setId,
+            setId,
             chatLog: [
                 {
                     date: startedAt,
@@ -771,7 +771,7 @@ function computeDeckStats(
         const { player1Id, player2Id, player1DeckId, player2DeckId, winnerId } = record;
         const format = record.gameFormat;
         const mode = record.gamesToWinMode;
-        const setId = record.currentSetId;
+        const setId = record.setId;
         const matchmakingType = record.matchmakingType ?? MatchmakingType.Quick;
         const firstPlayerId = record.firstPlayerId;
 

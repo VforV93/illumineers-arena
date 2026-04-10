@@ -290,6 +290,39 @@ describe('KofiWebhookService - handleKofiWebhook', function() {
             expect(update.kofiData?.isActive).toBe(true);
         });
 
+        it('does not overwrite a roleProtected user when processing a subscription payment', async function() {
+            db.users.push(makeUser({
+                role: Role.Iconic,
+                roleSource: RoleSource.Admin,
+                roleProtected: true,
+                kofiData: {
+                    kofiEmail: 'user@example.com',
+                    isActive: false,
+                },
+            }));
+
+            const result = await handleKofiWebhook(
+                makePayload({ tier_name: 'Legendary', kofi_transaction_id: 'tx-protected' }),
+                db,
+                clock
+            );
+
+            expect(result.status).toBe('ok');
+            const update = db.calls.updateUserProfile[0].updates;
+            expect(update.role).toBeUndefined();
+            expect(update.roleSource).toBeUndefined();
+            expect(update.roleUpdatedAt).toBeUndefined();
+            expect(update.kofiData).toEqual(jasmine.objectContaining({
+                kofiEmail: 'user@example.com',
+                tierName: 'Legendary',
+                isActive: true,
+                lastPaymentAt: fixedNow.toISOString(),
+                kofiTransactionId: 'tx-protected',
+            }));
+            expect(db.users[0].role).toBe(Role.Iconic);
+            expect(db.users[0].roleSource).toBe(RoleSource.Admin);
+        });
+
         // ─────────────────────────────────────────────
         // BE-12: use Ko-fi's own timestamp for lastPaymentAt
         // ─────────────────────────────────────────────
@@ -380,6 +413,28 @@ describe('KofiWebhookService - handleKofiWebhook', function() {
             expect(db.calls.updateUserProfile.length).toBe(0);
             // Still marked as processed so a Ko-fi retry does not re-store it.
             expect(db.processedTxIds.has('tx-orphan')).toBe(true);
+        });
+
+        it('normalizes unmatched webhook email so mixed-case Ko-fi emails can be linked later', async function() {
+            const result = await handleKofiWebhook(
+                makePayload({ email: 'Mixed.Case@Example.com', kofi_transaction_id: 'tx-mixed-case' }),
+                db,
+                clock
+            );
+
+            expect(result.status).toBe('stored_for_linking');
+            expect(db.unmatchedWebhooks[0]).toEqual(
+                jasmine.objectContaining({ email: 'mixed.case@example.com' })
+            );
+
+            db.users.push(makeUser());
+            const outcome = await handleLinkKofiEmail('mixed.case@example.com', 'user-1', db, clock);
+
+            expect(outcome.statusCode).toBe(200);
+            if (outcome.statusCode === 200) {
+                expect(outcome.body.pendingApplied).toBe(true);
+                expect(outcome.body.role).toBe(Role.Legendary);
+            }
         });
     });
 
@@ -737,6 +792,44 @@ describe('KofiWebhookService - handleLinkKofiEmail', function() {
             // Ko-fi retry cannot re-apply them.
             expect(db.processedTxIds.has('tx-old')).toBe(true);
             expect(db.processedTxIds.has('tx-new')).toBe(true);
+        });
+
+        it('does not overwrite a roleProtected user when applying pending subscription payments', async function() {
+            db.users.push(makeUser({
+                role: Role.Iconic,
+                roleSource: RoleSource.Admin,
+                roleProtected: true,
+            }));
+            db.unmatchedWebhooks.push({
+                type: 'Subscription',
+                is_subscription_payment: true,
+                email: 'user@example.com',
+                tier_name: 'Enchanted',
+                kofi_transaction_id: 'tx-protected-pending',
+            });
+
+            const outcome = await handleLinkKofiEmail('user@example.com', 'user-1', db, clock);
+
+            expect(outcome.statusCode).toBe(200);
+            if (outcome.statusCode === 200) {
+                expect(outcome.body.pendingApplied).toBe(true);
+                expect(outcome.body.role).toBe(Role.Enchanted);
+            }
+
+            expect(db.calls.updateUserProfile.length).toBe(2);
+            const applyUpdate = db.calls.updateUserProfile[1].updates;
+            expect(applyUpdate.role).toBeUndefined();
+            expect(applyUpdate.roleSource).toBeUndefined();
+            expect(applyUpdate.roleUpdatedAt).toBeUndefined();
+            expect(applyUpdate.kofiData).toEqual({
+                kofiEmail: 'user@example.com',
+                tierName: 'Enchanted',
+                isActive: true,
+                lastPaymentAt: fixedNow.toISOString(),
+                kofiTransactionId: 'tx-protected-pending',
+            });
+            expect(db.users[0].role).toBe(Role.Iconic);
+            expect(db.users[0].roleSource).toBe(RoleSource.Admin);
         });
 
         it('discards pending donations and shop orders during link, does not queue them for later', async function() {

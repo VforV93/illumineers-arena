@@ -195,8 +195,12 @@ class MongoDBService {
      */
     public async saveUnmatchedKofiWebhookAsync(data: Record<string, unknown>): Promise<void> {
         const collection = this.db.collection('unmatchedKofiWebhooks');
+        const normalizedEmail = typeof data.email === 'string'
+            ? data.email.trim().toLowerCase()
+            : data.email;
         await collection.insertOne({
             ...data,
+            email: normalizedEmail,
             receivedAt: new Date().toISOString(),
         });
     }

@@ -148,6 +148,31 @@ export type KofiClock = () => Date;
 
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
+function buildKofiRoleUpdates(
+    user: IUserProfileDataEntity,
+    role: Role,
+    updatedAt: string,
+    logContext: { source: 'webhook' | 'pending_link_apply'; tierName?: string | null }
+): Partial<IUserProfileDataEntity> {
+    if (user.roleProtected) {
+        logger.info('Ko-fi role update skipped for protected user', {
+            userId: user.id,
+            currentRole: user.role,
+            currentRoleSource: user.roleSource,
+            attemptedRole: role,
+            tierName: logContext.tierName,
+            source: logContext.source,
+        });
+        return {};
+    }
+
+    return {
+        role,
+        roleSource: RoleSource.Kofi,
+        roleUpdatedAt: updatedAt,
+    };
+}
+
 /**
  * Processes a parsed Ko-fi webhook payload and mutates the caller's MongoDB
  * state via the injected db service.
@@ -160,6 +185,8 @@ const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
  *   - Donations, Shop Orders, and any other type are acknowledged and logged
  *     only. They never touch role or kofiData, so a small donation can never
  *     wipe out an active subscription.
+ *   - If `user.roleProtected === true`, subscription payments still refresh
+ *     `kofiData` but MUST NOT overwrite the pinned role / roleSource.
  *   - Duplicate `kofi_transaction_id` deliveries are deduped via
  *     `isKofiWebhookProcessedAsync`. First-write-wins.
  *   - After a successful effect, the transaction id is recorded via
@@ -224,10 +251,12 @@ export async function handleKofiWebhook(
         const paymentAt = resolvePaymentTimestamp(data, clock);
 
         if (user) {
+            const roleUpdates = buildKofiRoleUpdates(user, role, clock().toISOString(), {
+                source: 'webhook',
+                tierName: data.tier_name,
+            });
             await dbService.updateUserProfileAsync(user.id, {
-                role,
-                roleSource: RoleSource.Kofi,
-                roleUpdatedAt: clock().toISOString(),
+                ...roleUpdates,
                 kofiData: {
                     kofiEmail,
                     tierName: data.tier_name || undefined,
@@ -245,7 +274,10 @@ export async function handleKofiWebhook(
             status = 'ok';
         } else {
             await dbService.saveUnmatchedKofiWebhookAsync(
-                data as unknown as Record<string, unknown>
+                {
+                    ...(data as unknown as Record<string, unknown>),
+                    email: kofiEmail,
+                }
             );
             logger.info('Ko-fi webhook: no user found, stored for later linking', { kofiEmail });
             status = 'stored_for_linking';
@@ -325,6 +357,8 @@ export type LinkKofiEmailOutcome =
  *     every popped transaction id is recorded via
  *     `markKofiWebhookProcessedAsync` so a late Ko-fi retry can't re-apply it.
  *     Pending donations are discarded (they are dropped, not kept).
+ *   - If the user has `roleProtected === true`, applying pending subscription
+ *     payments refreshes `kofiData` but does not overwrite the pinned role.
  */
 export async function handleLinkKofiEmail(
     kofiEmailInput: unknown,
@@ -425,11 +459,20 @@ export async function handleLinkKofiEmail(
     // falling back to now preserves behavior when older queued webhooks
     // don't carry a timestamp.
     const latestPaymentAt = resolvePaymentTimestamp(latest as KofiWebhookPayload, clock);
+    const refreshedProfile = await dbService.getUserProfileAsync(userId);
+    const roleUpdates = refreshedProfile
+        ? buildKofiRoleUpdates(refreshedProfile, role, clock().toISOString(), {
+            source: 'pending_link_apply',
+            tierName: latest.tier_name as string | null | undefined,
+        })
+        : {
+            role,
+            roleSource: RoleSource.Kofi,
+            roleUpdatedAt: clock().toISOString(),
+        };
 
     await dbService.updateUserProfileAsync(userId, {
-        role,
-        roleSource: RoleSource.Kofi,
-        roleUpdatedAt: clock().toISOString(),
+        ...roleUpdates,
         kofiData: {
             kofiEmail: normalizedEmail,
             tierName: (latest.tier_name as string) || undefined,

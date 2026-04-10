@@ -518,6 +518,11 @@ function generateGameRecords(): IGameRecordEntity[] {
             rand() < 0.7 ? LorcanaGameFormat.Core : LorcanaGameFormat.Infinity;
         const mode: GamesToWinMode =
             rand() < 0.85 ? GamesToWinMode.BestOfOne : GamesToWinMode.BestOfThree;
+        const mmRoll = rand();
+        const matchmakingType: MatchmakingType =
+            mmRoll < 0.50 ? MatchmakingType.Quick
+                : mmRoll < 0.85 ? MatchmakingType.Ranked
+                    : MatchmakingType.Private;
         const setId = randPick(RECENT_SET_IDS);
         const dayStart = dayStarts[matchIndex % 10];
         const startedAt = new Date(
@@ -534,6 +539,7 @@ function generateGameRecords(): IGameRecordEntity[] {
                 p1DeckId,
                 p2DeckId,
                 format,
+                matchmakingType,
                 setId,
                 startedAt
             );
@@ -548,6 +554,7 @@ function generateGameRecords(): IGameRecordEntity[] {
                 p1DeckId,
                 p2DeckId,
                 format,
+                matchmakingType,
                 setId,
                 startedAt
             );
@@ -570,6 +577,7 @@ function buildBo1Game(
     p1DeckId: string,
     p2DeckId: string,
     format: LorcanaGameFormat,
+    matchmakingType: MatchmakingType,
     setId: string,
     startedAt: Date
 ): IGameRecordEntity {
@@ -592,7 +600,7 @@ function buildBo1Game(
         sequenceNumber: 1,
         gameFormat: format,
         gamesToWinMode: GamesToWinMode.BestOfOne,
-        matchmakingType: MatchmakingType.Quick,
+        matchmakingType,
         player1Id: p1,
         player2Id: p2,
         player1DeckId: p1DeckId,
@@ -632,6 +640,7 @@ function buildBo3Games(
     p1DeckId: string,
     p2DeckId: string,
     format: LorcanaGameFormat,
+    matchmakingType: MatchmakingType,
     setId: string,
     matchStartedAt: Date
 ): IGameRecordEntity[] {
@@ -686,7 +695,7 @@ function buildBo3Games(
             sequenceNumber: gameNum,
             gameFormat: format,
             gamesToWinMode: GamesToWinMode.BestOfThree,
-            matchmakingType: MatchmakingType.Quick,
+            matchmakingType,
             player1Id: p1,
             player2Id: p2,
             player1DeckId: p1DeckId,
@@ -824,7 +833,7 @@ function computeDeckStats(
                 playedAt: record.startedAt,
             };
             stats.recentResults.unshift(recentEntry);
-            if (stats.recentResults.length > 10) {
+            if (stats.recentResults.length > 20) {
                 stats.recentResults.pop();
             }
         }

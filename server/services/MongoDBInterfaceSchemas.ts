@@ -3,6 +3,7 @@ import { z } from 'zod';
 
 import type {
     IDeckDataEntity,
+    IDeckStatsEntity,
     IEmailWhitelistEntry,
     IUserProfileDataEntity,
     IVariantCardPreferencesEntity,
@@ -19,21 +20,6 @@ export const iUserDataEntitySchema = z.object({
     preferences: z.record(z.any()).optional(),
 });
 
-export const iMatchupStatEntitySchema = z.object({
-    leaderId: z.string(),
-    baseId: z.string(),
-    wins: z.number(),
-    losses: z.number(),
-    draws: z.number(),
-});
-
-export const iDeckStatsEntitySchema = z.object({
-    wins: z.number(),
-    losses: z.number(),
-    draws: z.number(),
-    statsByMatchup: z.array(iMatchupStatEntitySchema).optional(),
-});
-
 export const iDeckDataEntitySchema = z.object({
     id: z.string(),
     userId: z.string(),
@@ -47,7 +33,6 @@ export const iDeckDataEntitySchema = z.object({
         ink_colors: z.array(z.string()),
         gameFormats: z.array(z.string()).optional(),
     }),
-    stats: iDeckStatsEntitySchema.optional(),
     isDeleted: z.boolean().optional(),
     createdAt: z.string().optional(),
     updatedAt: z.string().optional(),
@@ -161,6 +146,58 @@ const iChatLogEntrySchema = z.object({
         }),
     ]),
 });
+
+const iWinLossRecordSchema = z.object({
+    wins: z.number(),
+    losses: z.number(),
+    draws: z.number(),
+});
+
+const iStatBlockSchema = z.object({
+    total: iWinLossRecordSchema,
+    otp: iWinLossRecordSchema,
+    otd: iWinLossRecordSchema,
+});
+
+const iColorMatchupRecordSchema = z.object({
+    opponentColors: z.string(),
+    total: iWinLossRecordSchema,
+    otp: iWinLossRecordSchema,
+    otd: iWinLossRecordSchema,
+});
+
+const iStatBreakdownSchema = z.object({
+    matchmakingType: z.string(),
+    format: z.nativeEnum(LorcanaGameFormat),
+    mode: z.nativeEnum(GamesToWinMode),
+    setId: z.string(),
+    stats: iStatBlockSchema,
+    matchups: z.array(iColorMatchupRecordSchema),
+    currentWinStreak: z.number(),
+    longestWinStreak: z.number(),
+});
+
+const iRecentGameResultSchema = z.object({
+    gameId: z.string(),
+    result: z.enum(['win', 'loss', 'draw']),
+    opponentColors: z.string(),
+    matchmakingType: z.string(),
+    format: z.nativeEnum(LorcanaGameFormat),
+    mode: z.nativeEnum(GamesToWinMode),
+    setId: z.string(),
+    otp: z.boolean(),
+    playedAt: z.string(),
+});
+
+export const iDeckStatsEntitySchema = z.object({
+    _id: z.string().optional(),
+    deckId: z.string(),
+    userId: z.string(),
+    overall: iStatBlockSchema,
+    breakdowns: z.array(iStatBreakdownSchema),
+    recentResults: z.array(iRecentGameResultSchema),
+    updatedAt: z.string(),
+}) as unknown as z.ZodType<IDeckStatsEntity>;
 
 export const iGameRecordEntitySchema = z.object({
     gameId: z.string(),

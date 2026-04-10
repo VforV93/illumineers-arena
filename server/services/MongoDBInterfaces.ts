@@ -42,22 +42,6 @@ export interface IUserDataEntity {
 }
 
 
-// Interface for matchups a win here means the OP wins not opponents wins.
-export interface IMatchupStatEntity {
-    deckId: string;
-    wins: number;
-    losses: number;
-    draws: number;
-}
-
-// Updated stats interface
-export interface IDeckStatsEntity {
-    wins: number;
-    losses: number;
-    draws: number;
-    statsByMatchup?: IMatchupStatEntity[];
-}
-
 export interface UserPreferences {
     cardback: string;
     avatar: string;
@@ -112,7 +96,6 @@ export interface IDeckDataEntity {
         ink_colors: string[]; // Array of ink colors
         gameFormats?: LorcanaGameFormat[];
     };
-    stats?: IDeckStatsEntity;
     isDeleted?: boolean;
     createdAt?: string; // ISO string format
     updatedAt?: string; // ISO string format
@@ -134,6 +117,62 @@ export interface ILorcanaSetEntity {
     setName: string;     // e.g. "The First Chapter"
     abbreviation: string; // e.g. "TFC"
     releaseDate: string; // ISO date string e.g. "2023-09-01"
+}
+
+// --- Deck Stats ---
+
+export type GameResult = 'win' | 'loss' | 'draw';
+
+export interface IWinLossRecord {
+    wins: number;
+    losses: number;
+    draws: number;
+}
+
+export interface IStatBlock {
+    total: IWinLossRecord;
+    otp: IWinLossRecord;   // On The Play (went first)
+    otd: IWinLossRecord;   // On The Draw (went second)
+}
+
+export interface IColorMatchupRecord {
+    opponentColors: string;   // sorted alphabetically, e.g. "amber/steel"
+    total: IWinLossRecord;
+    otp: IWinLossRecord;
+    otd: IWinLossRecord;
+}
+
+export interface IStatBreakdown {
+    matchmakingType: string;      // "Quick", "Ranked", etc.
+    format: LorcanaGameFormat;
+    mode: GamesToWinMode;
+    setId: string;
+    stats: IStatBlock;
+    matchups: IColorMatchupRecord[];
+    currentWinStreak: number;
+    longestWinStreak: number;
+}
+
+export interface IRecentGameResult {
+    gameId: string;
+    result: GameResult;
+    opponentColors: string;
+    matchmakingType: string;
+    format: LorcanaGameFormat;
+    mode: GamesToWinMode;
+    setId: string;
+    otp: boolean;
+    playedAt: string;             // ISO string
+}
+
+export interface IDeckStatsEntity {
+    _id?: string;
+    deckId: string;
+    userId: string;
+    overall: IStatBlock;
+    breakdowns: IStatBreakdown[];
+    recentResults: IRecentGameResult[];
+    updatedAt: string;            // ISO string
 }
 
 // Interface for game record

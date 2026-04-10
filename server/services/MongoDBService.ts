@@ -12,7 +12,7 @@ import type {
     IGameRecordEntity,
     ILorcanaSetEntity
 } from './MongoDBInterfaces';
-import { z } from 'zod';
+import type { z } from 'zod';
 import {
     iDeckDataEntitySchema,
     iDeckStatsEntitySchema,
@@ -175,6 +175,11 @@ class MongoDBService {
             // Lorcana sets collection indexes
             const lorcanaSets = this.db.collection('lorcanaSets');
             await lorcanaSets.createIndex({ id: 1 }, { unique: true });
+
+            // Deck stats collection indexes
+            const deckStats = this.db.collection('deckStats');
+            await deckStats.createIndex({ deckId: 1 }, { unique: true });
+            await deckStats.createIndex({ userId: 1 });
 
             logger.info('MongoDB indexes created successfully');
 
@@ -566,14 +571,9 @@ class MongoDBService {
             );
 
             const collection = this.db.collection('decks');
-            const document = {
-                ...deckData,
-                stats: deckData.stats || { wins: 0, losses: 0, draws: 0 }
-            };
-
             await collection.replaceOne(
                 { id: deckData.id },
-                document,
+                deckData,
                 { upsert: true }
             );
 
@@ -738,34 +738,6 @@ class MongoDBService {
         }, 'Error recording new login');
     }
 
-    /**
-     * Update deck stats with specified values
-     * @param userId User ID
-     * @param deckId Deck ID
-     * @param stats Stats object with updated values
-     * @returns Updated deck record
-     */
-    public updateDeckStatsAsync(userId: string, deckId: string, stats: IDeckStatsEntity) {
-        return this.executeDbOperationAsync(async () => {
-            try {
-                iDeckStatsEntitySchema.parse(stats);
-                const collection = this.db.collection('decks');
-                const result = await collection.updateOne(
-                    { id: deckId, userId },
-                    { $set: { stats } }
-                );
-
-                return result;
-            } catch (error) {
-                if (error instanceof z.ZodError) {
-                    logger.error(`Invalid deck stats data for deck ${deckId}:`, error.format());
-                    throw new Error(`Cannot update deck stats with invalid data: ${error.message}`);
-                }
-                throw error;
-            }
-        }, `Error updating deck stats for deck ${deckId}, user ${userId}`);
-    }
-
     public saveUserSettingsAsync(userId: string, settings: Record<string, any>) {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection('userProfiles');
@@ -916,6 +888,42 @@ class MongoDBService {
                 await collection.replaceOne({ id: set.id }, set, { upsert: true });
             }
         }, 'Error upserting lorcana sets');
+    }
+
+    // --- Deck Stats Methods ---
+
+    public getDeckStatsAsync(deckId: string): Promise<IDeckStatsEntity | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('deckStats');
+            const doc = await collection.findOne({ deckId });
+            return doc as unknown as IDeckStatsEntity | null;
+        }, 'Error fetching deck stats');
+    }
+
+    public getDeckStatsByUserAsync(userId: string): Promise<IDeckStatsEntity[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('deckStats');
+            const docs = await collection.find({ userId }).toArray();
+            return docs as unknown as IDeckStatsEntity[];
+        }, 'Error fetching deck stats by user');
+    }
+
+    public upsertDeckStatsAsync(stats: IDeckStatsEntity): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            await this.validateAndHandleAsync(
+                iDeckStatsEntitySchema,
+                stats,
+                'Upsert deck stats'
+            );
+
+            const collection = this.db.collection('deckStats');
+            const { _id: _omit, ...setFields } = stats;
+            await collection.replaceOne(
+                { deckId: stats.deckId },
+                setFields,
+                { upsert: true }
+            );
+        }, 'Error upserting deck stats');
     }
 
     // Clear all data (for testing purposes only)

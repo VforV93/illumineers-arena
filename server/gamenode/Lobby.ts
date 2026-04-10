@@ -1,6 +1,6 @@
 import type Socket from '../socket';
 import type { LorcanaGameFormat, IGameWinHistory, IStatsMessageFormat, IBestOfThreeHistory } from '../LorcanaGameFormat';
-import { Bo3SetEndedReason, StatsSaveStatus, StatsSource } from '../LorcanaGameFormat';
+import { Bo3SetEndedReason, MatchmakingType, StatsSaveStatus, StatsSource } from '../LorcanaGameFormat';
 import { RematchMode } from '../LorcanaGameFormat';
 import { GamesToWinMode } from '../LorcanaGameFormat';
 import * as EnumHelpers from '../game/core/utils/EnumHelpers';
@@ -82,13 +82,8 @@ function updateStatBlock(block: IStatBlock, result: GameResult, wasOtp: boolean)
     incrementWinLoss(wasOtp ? block.otp : block.otd, result);
 }
 
-export enum MatchmakingType {
-    Custom = 'Custom',
-    Private = 'Private',
-    Quick = 'Quick',
-    Bot = 'Bot',
-    Ranked = 'Ranked',
-}
+// Re-export for backward compatibility (canonical definition is in LorcanaGameFormat.ts)
+export { MatchmakingType } from '../LorcanaGameFormat';
 
 export interface RematchRequest {
     initiator?: string;
@@ -1745,7 +1740,7 @@ export class Lobby {
     private async updateLorcanaPlayerStatsAsync(updatingPlayer: Player, opponentPlayer: Player, score: ScoreType): Promise<IStatsMessageFormat> {
         try {
             // Skip stats for Custom/Private games
-            if (this.matchmakingType !== MatchmakingType.Quick && this.matchmakingType !== 'Ranked') {
+            if (this.matchmakingType !== MatchmakingType.Quick && this.matchmakingType !== MatchmakingType.Ranked) {
                 return { type: StatsSaveStatus.Warning, source: StatsSource.IllumineersArena, message: 'stats only tracked for Quick and Ranked matches' };
             }
 

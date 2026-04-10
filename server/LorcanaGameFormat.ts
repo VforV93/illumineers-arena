@@ -9,6 +9,13 @@ export enum GamesToWinMode {
     BestOfThree = 'bestOfThree',
 }
 
+export enum MatchmakingType {
+    Custom = 'Custom',
+    Private = 'Private',
+    Quick = 'Quick',
+    Ranked = 'Ranked',
+}
+
 export enum RematchMode {
     Regular = 'regular',
     Reset = 'reset',

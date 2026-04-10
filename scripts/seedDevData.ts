@@ -15,7 +15,7 @@ import type {
     GameResult,
 } from '../server/services/MongoDBInterfaces';
 import { MONGODB_DATABASE_NAME } from '../server/services/MongoDBService';
-import { LorcanaGameFormat, GamesToWinMode } from '../server/LorcanaGameFormat';
+import { LorcanaGameFormat, GamesToWinMode, MatchmakingType } from '../server/LorcanaGameFormat';
 
 dotenv.config();
 
@@ -308,7 +308,7 @@ function emptyDeckStats(deckId: string, userId: string): IDeckStatsEntity {
 
 function findOrCreateBreakdown(
     stats: IDeckStatsEntity,
-    matchmakingType: string,
+    matchmakingType: MatchmakingType,
     format: LorcanaGameFormat,
     mode: GamesToWinMode,
     setId: string
@@ -587,7 +587,7 @@ function buildBo1Game(
         sequenceNumber: 1,
         gameFormat: format,
         gamesToWinMode: GamesToWinMode.BestOfOne,
-        matchmakingType: 'Quick',
+        matchmakingType: MatchmakingType.Quick,
         player1Id: p1,
         player2Id: p2,
         player1DeckId: p1DeckId,
@@ -681,7 +681,7 @@ function buildBo3Games(
             sequenceNumber: gameNum,
             gameFormat: format,
             gamesToWinMode: GamesToWinMode.BestOfThree,
-            matchmakingType: 'Quick',
+            matchmakingType: MatchmakingType.Quick,
             player1Id: p1,
             player2Id: p2,
             player1DeckId: p1DeckId,
@@ -765,7 +765,7 @@ function computeDeckStats(
         const format = record.gameFormat;
         const mode = record.gamesToWinMode;
         const setId = record.currentSetId;
-        const matchmakingType = record.matchmakingType ?? 'Quick';
+        const matchmakingType = record.matchmakingType ?? MatchmakingType.Quick;
         const firstPlayerId = record.firstPlayerId;
 
         // Process for each player perspective

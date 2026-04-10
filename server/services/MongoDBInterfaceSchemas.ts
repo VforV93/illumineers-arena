@@ -12,7 +12,7 @@ import type {
     IServerSettingsEntity,
     ILorcanaSetEntity
 } from './MongoDBInterfaces';
-import { Bo3SetEndedReason, GamesToWinMode, LorcanaGameFormat } from '../LorcanaGameFormat';
+import { Bo3SetEndedReason, GamesToWinMode, LorcanaGameFormat, MatchmakingType } from '../LorcanaGameFormat';
 
 export const iUserDataEntitySchema = z.object({
     id: z.string(),
@@ -167,7 +167,7 @@ const iColorMatchupRecordSchema = z.object({
 });
 
 const iStatBreakdownSchema = z.object({
-    matchmakingType: z.string(),
+    matchmakingType: z.nativeEnum(MatchmakingType),
     format: z.nativeEnum(LorcanaGameFormat),
     mode: z.nativeEnum(GamesToWinMode),
     setId: z.string(),
@@ -181,7 +181,7 @@ const iRecentGameResultSchema = z.object({
     gameId: z.string(),
     result: z.enum(['win', 'loss', 'draw']),
     opponentColors: z.string(),
-    matchmakingType: z.string(),
+    matchmakingType: z.nativeEnum(MatchmakingType),
     format: z.nativeEnum(LorcanaGameFormat),
     mode: z.nativeEnum(GamesToWinMode),
     setId: z.string(),
@@ -205,7 +205,7 @@ export const iGameRecordEntitySchema = z.object({
     sequenceNumber: z.number(),
     gameFormat: z.nativeEnum(LorcanaGameFormat),
     gamesToWinMode: z.nativeEnum(GamesToWinMode),
-    matchmakingType: z.string().optional(),
+    matchmakingType: z.nativeEnum(MatchmakingType).optional(),
     player1Id: z.string(),
     player2Id: z.string(),
     player1DeckId: z.string(),

@@ -1,6 +1,6 @@
 import type { Rarity } from '../game/core/Constants';
 import type { Role, RoleSource } from '../utils/RoleUtils';
-import type { GamesToWinMode, IGameWinHistory, LorcanaGameFormat, Bo3SetEndedReason } from '../LorcanaGameFormat';
+import type { GamesToWinMode, IGameWinHistory, LorcanaGameFormat, Bo3SetEndedReason, MatchmakingType } from '../LorcanaGameFormat';
 import type { ISerializedMessage } from '../game/Interfaces';
 
 export enum ModerationType {
@@ -143,7 +143,7 @@ export interface IColorMatchupRecord {
 }
 
 export interface IStatBreakdown {
-    matchmakingType: string;      // "Quick", "Ranked", etc.
+    matchmakingType: MatchmakingType;
     format: LorcanaGameFormat;
     mode: GamesToWinMode;
     setId: string;
@@ -157,7 +157,7 @@ export interface IRecentGameResult {
     gameId: string;
     result: GameResult;
     opponentColors: string;
-    matchmakingType: string;
+    matchmakingType: MatchmakingType;
     format: LorcanaGameFormat;
     mode: GamesToWinMode;
     setId: string;
@@ -189,7 +189,7 @@ export interface IGameRecordEntity {
     sequenceNumber: number; // 1 for Bo1, 1-3 for Bo3
     gameFormat: LorcanaGameFormat;
     gamesToWinMode: GamesToWinMode;
-    matchmakingType?: string;
+    matchmakingType?: MatchmakingType;
     player1Id: string;
     player2Id: string;
     player1DeckId: string;

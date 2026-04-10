@@ -3,6 +3,7 @@ import { MongoClient } from 'mongodb';
 import process from 'process';
 import type { IDailyGameStatsEntity, IOtpOtdContextStats, IOtpOtdColorPairStats, IArchetypeMatchupStats } from '../server/services/MongoDBInterfaces';
 import { MONGODB_DATABASE_NAME } from '../server/services/MongoDBService';
+import type { GamesToWinMode, LorcanaGameFormat, MatchmakingType } from '../server/LorcanaGameFormat';
 
 dotenv.config();
 
@@ -78,7 +79,7 @@ function facetResultToRecord(arr: { _id: string | number; count: number }[]): Re
 
 // Aggregation result shapes for typed mapping
 interface OtpOtdAggResult {
-    _id: { matchmakingType: string; format: string; mode: string; setId: string };
+    _id: { matchmakingType: MatchmakingType; format: LorcanaGameFormat; mode: GamesToWinMode; setId: string };
     totalGames: number;
     otpWins: number;
     otdWins: number;
@@ -90,7 +91,7 @@ interface OtpOtdAggResult {
 }
 
 interface Bo3MatchAggResult {
-    _id: { matchmakingType: string; format: string; mode: string; setId: string };
+    _id: { matchmakingType: MatchmakingType; format: LorcanaGameFormat; mode: GamesToWinMode; setId: string };
     totalMatches: number;
     matchOtpWins: number;
     matchOtdWins: number;
@@ -98,7 +99,7 @@ interface Bo3MatchAggResult {
 }
 
 interface ArchetypeAggResult {
-    _id: { matchmakingType: string; format: string; mode: string; setId: string; sideA: string; sideB: string };
+    _id: { matchmakingType: MatchmakingType; format: LorcanaGameFormat; mode: GamesToWinMode; setId: string; sideA: string; sideB: string };
     games: number;
     sideAWins: number;
     sideBWins: number;
@@ -110,7 +111,7 @@ interface ArchetypeAggResult {
 }
 
 interface Bo3ArchetypeAggResult {
-    _id: { matchmakingType: string; format: string; mode: string; setId: string; sideA: string; sideB: string };
+    _id: { matchmakingType: MatchmakingType; format: LorcanaGameFormat; mode: GamesToWinMode; setId: string; sideA: string; sideB: string };
     totalMatches: number;
     matchSideAWins: number;
     matchSideBWins: number;
@@ -118,7 +119,7 @@ interface Bo3ArchetypeAggResult {
 }
 
 interface ColorPairOtpOtdAggResult {
-    _id: { matchmakingType: string; format: string; mode: string; setId: string; colorPair: string };
+    _id: { matchmakingType: MatchmakingType; format: LorcanaGameFormat; mode: GamesToWinMode; setId: string; colorPair: string };
     totalGames: number;
     otpWins: number;
     otdWins: number;
@@ -130,7 +131,7 @@ interface ColorPairOtpOtdAggResult {
 }
 
 interface Bo3ColorPairOtpOtdAggResult {
-    _id: { matchmakingType: string; format: string; mode: string; setId: string; colorPair: string };
+    _id: { matchmakingType: MatchmakingType; format: LorcanaGameFormat; mode: GamesToWinMode; setId: string; colorPair: string };
     totalMatches: number;
     matchOtpWins: number;
     matchOtdWins: number;

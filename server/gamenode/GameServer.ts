@@ -74,6 +74,87 @@ interface NewGameStartBlockReason {
     maintenance?: ReturnType<typeof getMaintenanceLockInfo>;
 }
 
+type MongoService = NonNullable<Awaited<ReturnType<typeof getMongoDbServiceAsync>>>;
+
+interface IGameHistoryQuery {
+    cursor?: string;
+    limit: number;
+    mode?: GamesToWinMode;
+    setIds?: string[];
+    matchmakingTypes?: MatchmakingType[];
+    gameFormats?: LorcanaGameFormat[];
+    startDate?: string;
+    endDate?: string;
+}
+
+interface IGameStatsQuery {
+    setIds?: string[];
+    matchmakingTypes?: MatchmakingType[];
+    gameFormats?: LorcanaGameFormat[];
+    modes?: GamesToWinMode[];
+    startDate?: string;
+    endDate?: string;
+}
+
+function parseOptionalQueryString(value: unknown): string | undefined {
+    if (typeof value !== 'string') {
+        return undefined;
+    }
+
+    const trimmedValue = value.trim();
+    return trimmedValue.length > 0 ? trimmedValue : undefined;
+}
+
+function parseCsvQueryParam<T extends string>(value: unknown): T[] | undefined {
+    const rawValue = parseOptionalQueryString(value);
+    if (!rawValue) {
+        return undefined;
+    }
+
+    const entries = rawValue
+        .split(',')
+        .map((entry) => entry.trim())
+        .filter((entry): entry is T => entry.length > 0);
+
+    return entries.length > 0 ? entries : undefined;
+}
+
+function parseGameHistoryQuery(query: Record<string, unknown>): IGameHistoryQuery {
+    const rawLimit = Number.parseInt(parseOptionalQueryString(query.limit) ?? '', 10);
+
+    return {
+        cursor: parseOptionalQueryString(query.cursor),
+        limit: Number.isNaN(rawLimit) ? 20 : Math.min(Math.max(rawLimit, 1), 50),
+        mode: parseOptionalQueryString(query.mode) as GamesToWinMode | undefined,
+        setIds: parseCsvQueryParam(query.setIds),
+        matchmakingTypes: parseCsvQueryParam<MatchmakingType>(query.matchmakingTypes),
+        gameFormats: parseCsvQueryParam<LorcanaGameFormat>(query.gameFormats),
+        startDate: parseOptionalQueryString(query.startDate),
+        endDate: parseOptionalQueryString(query.endDate),
+    };
+}
+
+function parseGameStatsQuery(query: Record<string, unknown>): IGameStatsQuery {
+    return {
+        setIds: parseCsvQueryParam(query.setIds),
+        matchmakingTypes: parseCsvQueryParam<MatchmakingType>(query.matchmakingTypes),
+        gameFormats: parseCsvQueryParam<LorcanaGameFormat>(query.gameFormats),
+        modes: parseCsvQueryParam<GamesToWinMode>(query.modes),
+        startDate: parseOptionalQueryString(query.startDate),
+        endDate: parseOptionalQueryString(query.endDate),
+    };
+}
+
+async function requireMongoService(res: express.Response): Promise<MongoService | null> {
+    const mongoService = await getMongoDbServiceAsync();
+    if (mongoService) {
+        return mongoService;
+    }
+
+    res.status(503).json({ success: false, message: 'Database unavailable' });
+    return null;
+}
+
 export class GameServer {
     public static async createAsync(): Promise<GameServer> {
         let cardDataGetter: CardDataGetter;
@@ -334,9 +415,9 @@ export class GameServer {
         // --- Lorcana sets (static metadata) ---
         app.get('/lorcana-sets', authMiddleware('get-lorcana-sets'), async (_req, res, next) => {
             try {
-                const mongoService = await getMongoDbServiceAsync();
+                const mongoService = await requireMongoService(res);
                 if (!mongoService) {
-                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                    return;
                 }
                 const sets = await mongoService.getLorcanaSetsAsync();
                 return res.status(200).json(sets);
@@ -383,9 +464,9 @@ export class GameServer {
         // --- Global Stats ---
         app.get('/global-stats/available-sets', authMiddleware(), async (_req, res, next) => {
             try {
-                const mongoService = await getMongoDbServiceAsync();
+                const mongoService = await requireMongoService(res);
                 if (!mongoService) {
-                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                    return;
                 }
                 const setIds = await mongoService.getAvailableSetStatsIdsAsync();
                 return res.status(200).json({ success: true, setIds });
@@ -397,9 +478,9 @@ export class GameServer {
 
         app.get('/global-stats/week-list', authMiddleware(), async (_req, res, next) => {
             try {
-                const mongoService = await getMongoDbServiceAsync();
+                const mongoService = await requireMongoService(res);
                 if (!mongoService) {
-                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                    return;
                 }
                 const weeks = await mongoService.getAllWeeklyGameStatsSummariesAsync();
                 return res.status(200).json({ success: true, weeks });
@@ -451,9 +532,9 @@ export class GameServer {
         app.get('/global-stats/set/:setId', authMiddleware(), async (req, res, next) => {
             try {
                 const { setId } = req.params;
-                const mongoService = await getMongoDbServiceAsync();
+                const mongoService = await requireMongoService(res);
                 if (!mongoService) {
-                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                    return;
                 }
                 const stats = await mongoService.getSetGameStatsAsync(setId);
                 return res.status(200).json({ success: true, stats });
@@ -466,9 +547,9 @@ export class GameServer {
         app.get('/global-stats/weekly/:weekId', authMiddleware(), async (req, res, next) => {
             try {
                 const { weekId } = req.params;
-                const mongoService = await getMongoDbServiceAsync();
+                const mongoService = await requireMongoService(res);
                 if (!mongoService) {
-                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                    return;
                 }
                 const stats = await mongoService.getWeeklyGameStatsAsync(weekId);
                 return res.status(200).json({ success: true, stats });
@@ -847,9 +928,9 @@ export class GameServer {
                 const { deckId } = req.params;
                 const user = req.user;
 
-                const mongoService = await getMongoDbServiceAsync();
+                const mongoService = await requireMongoService(res);
                 if (!mongoService) {
-                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                    return;
                 }
 
                 const stats = await mongoService.getDeckStatsAsync(deckId);
@@ -880,9 +961,9 @@ export class GameServer {
                     return res.status(400).json({ success: false, message: 'deckIds must be an array of 1–10 string IDs' });
                 }
 
-                const mongoService = await getMongoDbServiceAsync();
+                const mongoService = await requireMongoService(res);
                 if (!mongoService) {
-                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                    return;
                 }
 
                 const stats = await mongoService.getDeckStatsByIdsAsync(deckIds, user.getId());
@@ -898,9 +979,9 @@ export class GameServer {
             try {
                 const user = req.user;
 
-                const mongoService = await getMongoDbServiceAsync();
+                const mongoService = await requireMongoService(res);
                 if (!mongoService) {
-                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                    return;
                 }
 
                 const deckIds = await mongoService.getDeckStatIdsForUserAsync(user.getId());
@@ -915,36 +996,26 @@ export class GameServer {
         app.get('/account/game-history', authMiddleware(), async (req, res, next) => {
             try {
                 const user = req.user;
-                const mongoService = await getMongoDbServiceAsync();
+                const mongoService = await requireMongoService(res);
                 if (!mongoService) {
-                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                    return;
                 }
 
-                const cursor = req.query.cursor as string | undefined;
-                const rawLimit = parseInt(req.query.limit as string, 10);
-                const limit = Math.min(Math.max(rawLimit || 20, 1), 50);
-                const mode = req.query.mode as string | undefined;
-
-                // Parse comma-separated filter arrays
-                const setIds = req.query.setIds ? (req.query.setIds as string).split(',').filter(Boolean) : undefined;
-                const matchmakingTypes = req.query.matchmakingTypes ? (req.query.matchmakingTypes as string).split(',').filter(Boolean) : undefined;
-                const gameFormats = req.query.gameFormats ? (req.query.gameFormats as string).split(',').filter(Boolean) : undefined;
-                const startDate = req.query.startDate as string | undefined;
-                const endDate = req.query.endDate as string | undefined;
+                const historyQuery = parseGameHistoryQuery(req.query as Record<string, unknown>);
 
                 const games = await mongoService.getGameRecordsByUserAsync(user.getId(), {
-                    cursor,
-                    limit,
-                    gamesToWinMode: mode,
-                    setIds,
-                    matchmakingTypes,
-                    gameFormats,
-                    startDate,
-                    endDate,
+                    cursor: historyQuery.cursor,
+                    limit: historyQuery.limit,
+                    gamesToWinMode: historyQuery.mode,
+                    setIds: historyQuery.setIds,
+                    matchmakingTypes: historyQuery.matchmakingTypes,
+                    gameFormats: historyQuery.gameFormats,
+                    startDate: historyQuery.startDate,
+                    endDate: historyQuery.endDate,
                 });
 
                 let nextCursor: string | null = null;
-                if (games.length > limit) {
+                if (games.length > historyQuery.limit) {
                     games.pop();
                     const last = games[games.length - 1];
                     // Compound cursor: endedAt|gameId to avoid skipping records with same endedAt
@@ -961,9 +1032,9 @@ export class GameServer {
         app.get('/account/match-games/:matchId', authMiddleware(), async (req, res, next) => {
             try {
                 const user = req.user;
-                const mongoService = await getMongoDbServiceAsync();
+                const mongoService = await requireMongoService(res);
                 if (!mongoService) {
-                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                    return;
                 }
 
                 const { matchId } = req.params;
@@ -991,9 +1062,9 @@ export class GameServer {
         app.get('/account/game-log/:gameId', authMiddleware(), async (req, res, next) => {
             try {
                 const user = req.user;
-                const mongoService = await getMongoDbServiceAsync();
+                const mongoService = await requireMongoService(res);
                 if (!mongoService) {
-                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                    return;
                 }
 
                 const { gameId } = req.params;
@@ -1018,25 +1089,20 @@ export class GameServer {
         app.get('/account/game-stats', authMiddleware(), async (req, res, next) => {
             try {
                 const user = req.user;
-                const mongoService = await getMongoDbServiceAsync();
+                const mongoService = await requireMongoService(res);
                 if (!mongoService) {
-                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                    return;
                 }
 
-                const setIds = req.query.setIds ? (req.query.setIds as string).split(',').filter(Boolean) : undefined;
-                const matchmakingTypes = req.query.matchmakingTypes ? (req.query.matchmakingTypes as string).split(',').filter(Boolean) : undefined;
-                const gameFormats = req.query.gameFormats ? (req.query.gameFormats as string).split(',').filter(Boolean) : undefined;
-                const modes = req.query.modes ? (req.query.modes as string).split(',').filter(Boolean) : undefined;
-                const startDate = req.query.startDate as string | undefined;
-                const endDate = req.query.endDate as string | undefined;
+                const statsQuery = parseGameStatsQuery(req.query as Record<string, unknown>);
 
                 const stats = await mongoService.getGameStatsForUserAsync(user.getId(), {
-                    gamesToWinModes: modes,
-                    setIds,
-                    matchmakingTypes,
-                    gameFormats,
-                    startDate,
-                    endDate,
+                    gamesToWinModes: statsQuery.modes,
+                    setIds: statsQuery.setIds,
+                    matchmakingTypes: statsQuery.matchmakingTypes,
+                    gameFormats: statsQuery.gameFormats,
+                    startDate: statsQuery.startDate,
+                    endDate: statsQuery.endDate,
                 });
 
                 return res.json({ success: true, stats });
@@ -1049,23 +1115,19 @@ export class GameServer {
         app.get('/account/match-stats', authMiddleware(), async (req, res, next) => {
             try {
                 const user = req.user;
-                const mongoService = await getMongoDbServiceAsync();
+                const mongoService = await requireMongoService(res);
                 if (!mongoService) {
-                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                    return;
                 }
 
-                const setIds = req.query.setIds ? (req.query.setIds as string).split(',').filter(Boolean) : undefined;
-                const matchmakingTypes = req.query.matchmakingTypes ? (req.query.matchmakingTypes as string).split(',').filter(Boolean) : undefined;
-                const gameFormats = req.query.gameFormats ? (req.query.gameFormats as string).split(',').filter(Boolean) : undefined;
-                const startDate = req.query.startDate as string | undefined;
-                const endDate = req.query.endDate as string | undefined;
+                const statsQuery = parseGameStatsQuery(req.query as Record<string, unknown>);
 
                 const stats = await mongoService.getMatchStatsForUserAsync(user.getId(), {
-                    setIds,
-                    matchmakingTypes,
-                    gameFormats,
-                    startDate,
-                    endDate,
+                    setIds: statsQuery.setIds,
+                    matchmakingTypes: statsQuery.matchmakingTypes,
+                    gameFormats: statsQuery.gameFormats,
+                    startDate: statsQuery.startDate,
+                    endDate: statsQuery.endDate,
                 });
 
                 return res.json({ success: true, stats });

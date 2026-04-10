@@ -9,15 +9,21 @@ import type {
     IGameRecordEntity,
     IPlayerSnapshot,
     IRecentGameResult,
-    IStatBlock,
-    IStatBreakdown,
-    IColorMatchupRecord,
     IUserProfileDataEntity,
     GameResult,
 } from '../server/services/MongoDBInterfaces';
 import { MONGODB_DATABASE_NAME } from '../server/services/MongoDBService';
 import { LorcanaGameFormat, GamesToWinMode, MatchmakingType } from '../server/LorcanaGameFormat';
 import { Role } from '../server/utils/RoleUtils';
+import {
+    createEmptyDeckStats,
+    createEmptyStatBlock,
+    findOrCreateBreakdown,
+    findOrCreateMatchup,
+    pruneRecentResults,
+    updateStatBlock,
+    updateWinStreak,
+} from '../server/utils/stats/deckStatsHelpers';
 
 dotenv.config();
 
@@ -294,142 +300,6 @@ function sortedColorsKey(colors: string[]): string {
 }
 
 // ---------------------------------------------------------------------------
-// Helper: build a blank stat block
-// ---------------------------------------------------------------------------
-
-function emptyStatBlock(): IStatBlock {
-    return {
-        total: { wins: 0, losses: 0, draws: 0 },
-        otp: { wins: 0, losses: 0, draws: 0 },
-        otd: { wins: 0, losses: 0, draws: 0 },
-    };
-}
-
-// ---------------------------------------------------------------------------
-// Helper: build a blank deck stats entity
-// ---------------------------------------------------------------------------
-
-function emptyDeckStats(deckId: string, userId: string): IDeckStatsEntity {
-    return {
-        deckId,
-        userId,
-        overall: emptyStatBlock(),
-        breakdowns: [],
-        recentResults: [],
-        updatedAt: new Date().toISOString(),
-    };
-}
-
-// ---------------------------------------------------------------------------
-// Helper: find or create a breakdown entry
-// ---------------------------------------------------------------------------
-
-function findOrCreateBreakdown(
-    stats: IDeckStatsEntity,
-    matchmakingType: MatchmakingType,
-    format: LorcanaGameFormat,
-    mode: GamesToWinMode,
-    setId: string
-): IStatBreakdown {
-    let bd = stats.breakdowns.find(
-        (b) =>
-            b.matchmakingType === matchmakingType &&
-            b.format === format &&
-            b.mode === mode &&
-            b.setId === setId
-    );
-    if (!bd) {
-        bd = {
-            matchmakingType,
-            format,
-            mode,
-            setId,
-            stats: emptyStatBlock(),
-            matchups: [],
-            currentWinStreak: 0,
-            longestWinStreak: 0,
-        };
-        stats.breakdowns.push(bd);
-    }
-    return bd;
-}
-
-// ---------------------------------------------------------------------------
-// Helper: find or create a color matchup record in any IColorMatchupRecord[]
-// ---------------------------------------------------------------------------
-
-function findOrCreateMatchupInArray(
-    arr: IColorMatchupRecord[],
-    opponentColors: string
-): IColorMatchupRecord {
-    let mu = arr.find((m) => m.opponentColors === opponentColors);
-    if (!mu) {
-        mu = {
-            opponentColors,
-            total: { wins: 0, losses: 0, draws: 0 },
-            otp: { wins: 0, losses: 0, draws: 0 },
-            otd: { wins: 0, losses: 0, draws: 0 },
-        };
-        arr.push(mu);
-    }
-    return mu;
-}
-
-// ---------------------------------------------------------------------------
-// Helper: find or create a color matchup record inside a breakdown (game-level)
-// ---------------------------------------------------------------------------
-
-function findOrCreateMatchup(
-    bd: IStatBreakdown,
-    opponentColors: string
-): IColorMatchupRecord {
-    return findOrCreateMatchupInArray(bd.matchups, opponentColors);
-}
-
-// ---------------------------------------------------------------------------
-// Helper: record a single game result into a stat block
-// ---------------------------------------------------------------------------
-
-function applyResult(
-    block: IStatBlock,
-    result: GameResult,
-    otp: boolean
-): void {
-    const sub = otp ? block.otp : block.otd;
-    if (result === 'win') {
-        block.total.wins += 1;
-        sub.wins += 1;
-    } else if (result === 'loss') {
-        block.total.losses += 1;
-        sub.losses += 1;
-    } else {
-        block.total.draws += 1;
-        sub.draws += 1;
-    }
-}
-
-// ---------------------------------------------------------------------------
-// Helper: keep at most 10 recentResults per (setId × matchmakingType × mode × format)
-// The array is assumed to be ordered newest-first (we unshift before calling this).
-// ---------------------------------------------------------------------------
-
-const RECENT_RESULTS_PER_CONTEXT = 10;
-
-function pruneRecentResults(results: IRecentGameResult[]): IRecentGameResult[] {
-    const countByContext = new Map<string, number>();
-    const kept: IRecentGameResult[] = [];
-    for (const r of results) {
-        const key = `${r.setId}|${r.matchmakingType}|${r.mode}|${r.format}`;
-        const count = countByContext.get(key) ?? 0;
-        if (count < RECENT_RESULTS_PER_CONTEXT) {
-            kept.push(r);
-            countByContext.set(key, count + 1);
-        }
-    }
-    return kept;
-}
-
-// ---------------------------------------------------------------------------
 // Helper: build a player snapshot for seed records
 // ---------------------------------------------------------------------------
 
@@ -459,21 +329,6 @@ function getPlayerSnapshot(userId: string): IPlayerSnapshot {
         username: `Player-${userId}`,
         role: Role.Common,
     };
-}
-
-// ---------------------------------------------------------------------------
-// Helper: update win streak fields on a breakdown
-// ---------------------------------------------------------------------------
-
-function updateWinStreak(bd: IStatBreakdown, result: GameResult): void {
-    if (result === 'win') {
-        bd.currentWinStreak += 1;
-        if (bd.currentWinStreak > bd.longestWinStreak) {
-            bd.longestWinStreak = bd.currentWinStreak;
-        }
-    } else {
-        bd.currentWinStreak = 0;
-    }
 }
 
 // ---------------------------------------------------------------------------
@@ -950,7 +805,7 @@ function computeDeckStats(
     // Build a map: deckId -> IDeckStatsEntity
     const statsMap = new Map<string, IDeckStatsEntity>();
     for (const deck of decks) {
-        statsMap.set(deck.id, emptyDeckStats(deck.id, deck.userId));
+        statsMap.set(deck.id, createEmptyDeckStats(deck.id, deck.userId, new Date().toISOString()));
     }
 
     for (const record of records) {
@@ -988,26 +843,26 @@ function computeDeckStats(
             const opponentColors = sortedColorsKey(getDeckColors(opponentDeckId));
 
             // Overall
-            applyResult(stats.overall, result, otp);
+            updateStatBlock(stats.overall, result, otp);
 
             // Breakdown
-            const bd = findOrCreateBreakdown(stats, matchmakingType, format, mode, setId);
-            applyResult(bd.stats, result, otp);
+            const bd = findOrCreateBreakdown(stats, { matchmakingType, format, mode, setId });
+            updateStatBlock(bd.stats, result, otp);
             updateWinStreak(bd, result);
 
             // Matchup within breakdown
-            const mu = findOrCreateMatchup(bd, opponentColors);
-            applyResult(mu, result, otp);
+            const mu = findOrCreateMatchup(bd.matchups, opponentColors);
+            updateStatBlock(mu, result, otp);
 
             // Match-level stats for Bo1 (match = game)
             if (mode === GamesToWinMode.BestOfOne) {
                 if (!stats.overallMatch) {
-                    stats.overallMatch = emptyStatBlock();
+                    stats.overallMatch = createEmptyStatBlock();
                 }
-                applyResult(stats.overallMatch, result, otp);
+                updateStatBlock(stats.overallMatch, result, otp);
 
                 if (!bd.matchStats) {
-                    bd.matchStats = emptyStatBlock();
+                    bd.matchStats = createEmptyStatBlock();
                 }
                 if (!bd.matchMatchups) {
                     bd.matchMatchups = [];
@@ -1019,10 +874,10 @@ function computeDeckStats(
                     bd.longestMatchWinStreak = 0;
                 }
 
-                applyResult(bd.matchStats, result, otp);
+                updateStatBlock(bd.matchStats, result, otp);
 
-                const matchMu = findOrCreateMatchupInArray(bd.matchMatchups, opponentColors);
-                applyResult(matchMu, result, otp);
+                const matchMu = findOrCreateMatchup(bd.matchMatchups, opponentColors);
+                updateStatBlock(matchMu, result, otp);
 
                 if (result === 'win') {
                     bd.currentMatchWinStreak += 1;
@@ -1113,14 +968,14 @@ function computeDeckStats(
 
             // Overall match stats
             if (!stats.overallMatch) {
-                stats.overallMatch = emptyStatBlock();
+                stats.overallMatch = createEmptyStatBlock();
             }
-            applyResult(stats.overallMatch, matchResult, otp);
+            updateStatBlock(stats.overallMatch, matchResult, otp);
 
             // Breakdown-level match stats
-            const bd = findOrCreateBreakdown(stats, matchmakingType, format, mode, setId);
+            const bd = findOrCreateBreakdown(stats, { matchmakingType, format, mode, setId });
             if (!bd.matchStats) {
-                bd.matchStats = emptyStatBlock();
+                bd.matchStats = createEmptyStatBlock();
             }
             if (!bd.matchMatchups) {
                 bd.matchMatchups = [];
@@ -1132,10 +987,10 @@ function computeDeckStats(
                 bd.longestMatchWinStreak = 0;
             }
 
-            applyResult(bd.matchStats, matchResult, otp);
+            updateStatBlock(bd.matchStats, matchResult, otp);
 
-            const matchMu = findOrCreateMatchupInArray(bd.matchMatchups, opponentColors);
-            applyResult(matchMu, matchResult, otp);
+            const matchMu = findOrCreateMatchup(bd.matchMatchups, opponentColors);
+            updateStatBlock(matchMu, matchResult, otp);
 
             if (matchResult === 'win') {
                 bd.currentMatchWinStreak += 1;

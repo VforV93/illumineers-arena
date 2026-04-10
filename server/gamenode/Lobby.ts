@@ -31,9 +31,18 @@ import type { IQueueFormatKey } from './QueueHandler';
 import { SimpleActionTimer } from '../game/core/actionTimer/SimpleActionTimer';
 import { PlayerTimeRemainingStatus } from '../game/core/actionTimer/IActionTimer';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
-import type { IBo3SetEndResultEntity, IGameRecordEntity, IPlayerSnapshot, IDeckStatsEntity, IRecentGameResult, IWinLossRecord, IStatBlock, GameResult } from '../services/MongoDBInterfaces';
+import type { IBo3SetEndResultEntity, IGameRecordEntity, IPlayerSnapshot, IDeckStatsEntity, GameResult } from '../services/MongoDBInterfaces';
 import { getRuntimeSettings } from '../runtimeSettings';
 import { BOT_DECK_COLORS } from '../bot/BotDeckProvider';
+import {
+    createEmptyDeckStats,
+    createEmptyStatBlock,
+    findOrCreateBreakdown,
+    findOrCreateMatchup,
+    pruneRecentResults,
+    updateStatBlock,
+    updateWinStreak,
+} from '../utils/stats/deckStatsHelpers';
 
 const MAX_CHAT_MESSAGE_LENGTH = 500;
 
@@ -55,48 +64,6 @@ interface LobbyUserWrapper extends LobbySpectatorWrapper {
     importDeckValidationErrors?: IDeckValidationFailures;
     reportedBugs: number;
     role: Role;
-}
-
-
-// --- Deck stats helpers ---
-
-function emptyWinLossRecord(): IWinLossRecord {
-    return { wins: 0, losses: 0, draws: 0 };
-}
-
-function emptyStatBlock(): IStatBlock {
-    return { total: emptyWinLossRecord(), otp: emptyWinLossRecord(), otd: emptyWinLossRecord() };
-}
-
-function incrementWinLoss(record: IWinLossRecord, result: GameResult): void {
-    if (result === 'win') {
-        record.wins++;
-    } else if (result === 'loss') {
-        record.losses++;
-    } else {
-        record.draws++;
-    }
-}
-
-function updateStatBlock(block: IStatBlock, result: GameResult, wasOtp: boolean): void {
-    incrementWinLoss(block.total, result);
-    incrementWinLoss(wasOtp ? block.otp : block.otd, result);
-}
-
-const RECENT_RESULTS_PER_CONTEXT = 10;
-
-function pruneRecentResults(results: IRecentGameResult[]): IRecentGameResult[] {
-    const countByContext = new Map<string, number>();
-    const kept: IRecentGameResult[] = [];
-    for (const r of results) {
-        const key = `${r.setId}|${r.matchmakingType}|${r.mode}|${r.format}`;
-        const count = countByContext.get(key) ?? 0;
-        if (count < RECENT_RESULTS_PER_CONTEXT) {
-            kept.push(r);
-            countByContext.set(key, count + 1);
-        }
-    }
-    return kept;
 }
 
 export interface RematchRequest {
@@ -1806,69 +1773,41 @@ export class Lobby {
             }
 
             // Load or create stats document
-            const deckStats: IDeckStatsEntity = await mongoService.getDeckStatsAsync(deckId) ?? {
-                deckId,
-                userId,
-                overall: emptyStatBlock(),
-                breakdowns: [],
-                recentResults: [],
-                updatedAt: playedAt,
-            };
+            const deckStats: IDeckStatsEntity = (await mongoService.getDeckStatsAsync(deckId)) ??
+              createEmptyDeckStats(deckId, userId, playedAt);
 
             // 1. Update overall
             updateStatBlock(deckStats.overall, result, wasOtp);
 
             // 2. Find or create the matching breakdown
-            let breakdown = deckStats.breakdowns.find(
-                (b) => b.matchmakingType === matchmakingType && b.format === format && b.mode === mode && b.setId === setId
-            );
-            if (!breakdown) {
-                breakdown = {
-                    matchmakingType,
-                    format,
-                    mode,
-                    setId,
-                    stats: emptyStatBlock(),
-                    matchups: [],
-                    currentWinStreak: 0,
-                    longestWinStreak: 0,
-                };
-                deckStats.breakdowns.push(breakdown);
-            }
+            const breakdown = findOrCreateBreakdown(deckStats, {
+                matchmakingType,
+                format,
+                mode,
+                setId,
+            });
 
             // 3. Update breakdown stats
             updateStatBlock(breakdown.stats, result, wasOtp);
 
             // 4. Update color matchup within the breakdown
-            let matchup = breakdown.matchups.find((m) => m.opponentColors === opponentColors);
-            if (!matchup) {
-                matchup = { opponentColors, total: emptyWinLossRecord(), otp: emptyWinLossRecord(), otd: emptyWinLossRecord() };
-                breakdown.matchups.push(matchup);
-            }
-            incrementWinLoss(matchup.total, result);
-            incrementWinLoss(wasOtp ? matchup.otp : matchup.otd, result);
+            const matchup = findOrCreateMatchup(breakdown.matchups, opponentColors);
+            updateStatBlock(matchup, result, wasOtp);
 
             // 5. Update win streaks (per breakdown)
-            if (result === 'win') {
-                breakdown.currentWinStreak++;
-                if (breakdown.currentWinStreak > breakdown.longestWinStreak) {
-                    breakdown.longestWinStreak = breakdown.currentWinStreak;
-                }
-            } else {
-                breakdown.currentWinStreak = 0;
-            }
+            updateWinStreak(breakdown, result);
 
             // 5b. Update match-level stats (only when a match result is provided)
             if (matchResult !== undefined) {
                 // Update overall match stat block
                 if (!deckStats.overallMatch) {
-                    deckStats.overallMatch = emptyStatBlock();
+                    deckStats.overallMatch = createEmptyStatBlock();
                 }
                 updateStatBlock(deckStats.overallMatch, matchResult, wasOtp);
 
                 // Update breakdown match stat block
                 if (!breakdown.matchStats) {
-                    breakdown.matchStats = emptyStatBlock();
+                    breakdown.matchStats = createEmptyStatBlock();
                 }
                 updateStatBlock(breakdown.matchStats, matchResult, wasOtp);
 
@@ -1876,13 +1815,8 @@ export class Lobby {
                 if (!breakdown.matchMatchups) {
                     breakdown.matchMatchups = [];
                 }
-                let matchMatchup = breakdown.matchMatchups.find((m) => m.opponentColors === opponentColors);
-                if (!matchMatchup) {
-                    matchMatchup = { opponentColors, total: emptyWinLossRecord(), otp: emptyWinLossRecord(), otd: emptyWinLossRecord() };
-                    breakdown.matchMatchups.push(matchMatchup);
-                }
-                incrementWinLoss(matchMatchup.total, matchResult);
-                incrementWinLoss(wasOtp ? matchMatchup.otp : matchMatchup.otd, matchResult);
+                const matchMatchup = findOrCreateMatchup(breakdown.matchMatchups, opponentColors);
+                updateStatBlock(matchMatchup, matchResult, wasOtp);
 
                 // Update match win streaks
                 if (breakdown.currentMatchWinStreak === undefined) {

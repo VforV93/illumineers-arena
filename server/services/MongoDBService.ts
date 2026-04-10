@@ -31,9 +31,20 @@ import { type Rarity } from '../game/core/Constants';
 import type { Role } from '../utils/RoleUtils';
 import { checkVariantCardsPermitted } from '../utils/RoleUtils';
 import { LORCANA_SETS } from '../data/lorcanaSets';
+import { GamesToWinMode, type LorcanaGameFormat, type MatchmakingType } from '../LorcanaGameFormat';
 
 /** Database name used by the application. */
 export const MONGODB_DATABASE_NAME = 'illumineers-global';
+
+interface IUserScopedGameRecordFilters {
+    setIds?: string[];
+    matchmakingTypes?: MatchmakingType[];
+    gameFormats?: LorcanaGameFormat[];
+    startDate?: string;
+    endDate?: string;
+}
+
+type IEndedAtRangeFilter = Partial<Record<'$gte' | '$lte', string>>;
 
 // Global variable
 let mongoDbService: MongoDBService;
@@ -894,6 +905,43 @@ class MongoDBService {
         }, 'Error saving game record');
     }
 
+    private buildUserScopedGameRecordFilter(
+        userId: string,
+        options: IUserScopedGameRecordFilters
+    ): Record<string, unknown> {
+        const filter: Record<string, unknown> = {
+            $or: [{ player1Id: userId }, { player2Id: userId }],
+        };
+
+        if (options.setIds && options.setIds.length > 0) {
+            filter.setId = { $in: options.setIds };
+        }
+
+        if (options.matchmakingTypes && options.matchmakingTypes.length > 0) {
+            filter.matchmakingType = { $in: options.matchmakingTypes };
+        }
+
+        if (options.gameFormats && options.gameFormats.length > 0) {
+            filter.gameFormat = { $in: options.gameFormats };
+        }
+
+        return filter;
+    }
+
+    private createEndedAtRangeFilter(startDate?: string, endDate?: string): IEndedAtRangeFilter | null {
+        const endedAtRange: IEndedAtRangeFilter = {};
+
+        if (startDate) {
+            endedAtRange.$gte = startDate;
+        }
+
+        if (endDate) {
+            endedAtRange.$lte = endDate;
+        }
+
+        return Object.keys(endedAtRange).length > 0 ? endedAtRange : null;
+    }
+
     /**
      * Fetches game records for a user with cursor-based pagination.
      * Returns games sorted by endedAt descending (newest first).
@@ -904,10 +952,10 @@ class MongoDBService {
         options: {
             cursor?: string;              // Compound cursor: "endedAt|gameId"
             limit?: number;               // default 20
-            gamesToWinMode?: string;      // 'bestOfOne' | 'bestOfThree'
+            gamesToWinMode?: GamesToWinMode;
             setIds?: string[];            // filter by setId (uses $in)
-            matchmakingTypes?: string[];  // filter by matchmakingType (uses $in)
-            gameFormats?: string[];       // filter by gameFormat (uses $in)
+            matchmakingTypes?: MatchmakingType[];  // filter by matchmakingType (uses $in)
+            gameFormats?: LorcanaGameFormat[];     // filter by gameFormat (uses $in)
             startDate?: string;           // ISO date — only games ended on or after this date
             endDate?: string;             // ISO date — only games ended before this date
         } = {}
@@ -915,10 +963,7 @@ class MongoDBService {
         return this.executeDbOperationAsync(async () => {
             const limit = options.limit ?? 20;
             const collection = this.db.collection('gameRecords');
-
-            const filter: Record<string, unknown> = {
-                $or: [{ player1Id: userId }, { player2Id: userId }],
-            };
+            const filter = this.buildUserScopedGameRecordFilter(userId, options);
 
             // Compound cursor on (endedAt, gameId) to avoid skipping/duplicating
             // records when multiple games share the same endedAt timestamp.
@@ -945,30 +990,13 @@ class MongoDBService {
                 filter.gamesToWinMode = options.gamesToWinMode;
             }
 
-            if (options.setIds && options.setIds.length > 0) {
-                filter.setId = { $in: options.setIds };
-            }
-
-            if (options.matchmakingTypes && options.matchmakingTypes.length > 0) {
-                filter.matchmakingType = { $in: options.matchmakingTypes };
-            }
-
-            if (options.gameFormats && options.gameFormats.length > 0) {
-                filter.gameFormat = { $in: options.gameFormats };
-            }
-
             // Date range filter — appended to $and so it composes with the cursor clause
-            if (options.startDate) {
+            const endedAtRange = this.createEndedAtRangeFilter(options.startDate, options.endDate);
+            if (endedAtRange) {
                 if (!filter.$and) {
                     filter.$and = [];
                 }
-                (filter.$and as unknown[]).push({ endedAt: { $gte: options.startDate } });
-            }
-            if (options.endDate) {
-                if (!filter.$and) {
-                    filter.$and = [];
-                }
-                (filter.$and as unknown[]).push({ endedAt: { $lte: options.endDate } });
+                (filter.$and as unknown[]).push({ endedAt: endedAtRange });
             }
 
             const docs = await collection
@@ -1038,10 +1066,10 @@ class MongoDBService {
     public getGameStatsForUserAsync(
         userId: string,
         options: {
-            gamesToWinModes?: string[];
+            gamesToWinModes?: GamesToWinMode[];
             setIds?: string[];
-            matchmakingTypes?: string[];
-            gameFormats?: string[];
+            matchmakingTypes?: MatchmakingType[];
+            gameFormats?: LorcanaGameFormat[];
             startDate?: string;
             endDate?: string;
         } = {}
@@ -1057,28 +1085,15 @@ class MongoDBService {
         }> {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection('gameRecords');
-
-            const match: Record<string, unknown> = {
-                $or: [{ player1Id: userId }, { player2Id: userId }],
-            };
+            const match = this.buildUserScopedGameRecordFilter(userId, options);
 
             if (options.gamesToWinModes && options.gamesToWinModes.length > 0) {
                 match.gamesToWinMode = { $in: options.gamesToWinModes };
             }
-            if (options.setIds && options.setIds.length > 0) {
-                match.setId = { $in: options.setIds };
-            }
-            if (options.matchmakingTypes && options.matchmakingTypes.length > 0) {
-                match.matchmakingType = { $in: options.matchmakingTypes };
-            }
-            if (options.gameFormats && options.gameFormats.length > 0) {
-                match.gameFormat = { $in: options.gameFormats };
-            }
-            if (options.startDate) {
-                match.endedAt = { ...(match.endedAt as Record<string, unknown> ?? {}), $gte: options.startDate };
-            }
-            if (options.endDate) {
-                match.endedAt = { ...(match.endedAt as Record<string, unknown> ?? {}), $lte: options.endDate };
+
+            const endedAtRange = this.createEndedAtRangeFilter(options.startDate, options.endDate);
+            if (endedAtRange) {
+                match.endedAt = endedAtRange;
             }
 
             const pipeline = [
@@ -1173,8 +1188,8 @@ class MongoDBService {
         userId: string,
         options: {
             setIds?: string[];
-            matchmakingTypes?: string[];
-            gameFormats?: string[];
+            matchmakingTypes?: MatchmakingType[];
+            gameFormats?: LorcanaGameFormat[];
             startDate?: string;
             endDate?: string;
         } = {}
@@ -1190,26 +1205,12 @@ class MongoDBService {
         }> {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection('gameRecords');
+            const match = this.buildUserScopedGameRecordFilter(userId, options);
+            match.gamesToWinMode = GamesToWinMode.BestOfThree;
 
-            const match: Record<string, unknown> = {
-                $or: [{ player1Id: userId }, { player2Id: userId }],
-                gamesToWinMode: 'bestOfThree',
-            };
-
-            if (options.setIds && options.setIds.length > 0) {
-                match.setId = { $in: options.setIds };
-            }
-            if (options.matchmakingTypes && options.matchmakingTypes.length > 0) {
-                match.matchmakingType = { $in: options.matchmakingTypes };
-            }
-            if (options.gameFormats && options.gameFormats.length > 0) {
-                match.gameFormat = { $in: options.gameFormats };
-            }
-            if (options.startDate) {
-                match.endedAt = { ...(match.endedAt as Record<string, unknown> ?? {}), $gte: options.startDate };
-            }
-            if (options.endDate) {
-                match.endedAt = { ...(match.endedAt as Record<string, unknown> ?? {}), $lte: options.endDate };
+            const endedAtRange = this.createEndedAtRangeFilter(options.startDate, options.endDate);
+            if (endedAtRange) {
+                match.endedAt = endedAtRange;
             }
 
             const pipeline = [

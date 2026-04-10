@@ -242,9 +242,9 @@ export interface IVariantCardPreferencesEntity {
 // --- Daily Game Stats (aggregated snapshots) ---
 
 export interface IOtpOtdContextStats {
-    matchmakingType: string;
-    format: string;
-    mode: string;
+    matchmakingType: MatchmakingType;
+    format: LorcanaGameFormat;
+    mode: GamesToWinMode;
     setId: string;
 
     uniquePlayers: number;
@@ -265,9 +265,9 @@ export interface IOtpOtdContextStats {
 }
 
 export interface IArchetypeMatchupStats {
-    matchmakingType: string;
-    format: string;
-    mode: string;
+    matchmakingType: MatchmakingType;
+    format: LorcanaGameFormat;
+    mode: GamesToWinMode;
     setId: string;
     sideA: string;          // lower alphabetically, e.g. "amber/steel"
     sideB: string;          // higher alphabetically, e.g. "amethyst/steel"
@@ -290,9 +290,9 @@ export interface IArchetypeMatchupStats {
 }
 
 export interface IOtpOtdColorPairStats {
-    matchmakingType: string;
-    format: string;
-    mode: string;
+    matchmakingType: MatchmakingType;
+    format: LorcanaGameFormat;
+    mode: GamesToWinMode;
     setId: string;
     colorPair: string;        // sorted ink colors, e.g. "amber/steel"
 

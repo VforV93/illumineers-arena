@@ -911,6 +911,169 @@ export class GameServer {
             }
         });
 
+        app.get('/account/game-history', authMiddleware(), async (req, res, next) => {
+            try {
+                const user = req.user;
+                const mongoService = await getMongoDbServiceAsync();
+                if (!mongoService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+
+                const cursor = req.query.cursor as string | undefined;
+                const rawLimit = parseInt(req.query.limit as string, 10);
+                const limit = Math.min(Math.max(rawLimit || 20, 1), 50);
+                const mode = req.query.mode as string | undefined;
+
+                // Parse comma-separated filter arrays
+                const setIds = req.query.setIds ? (req.query.setIds as string).split(',').filter(Boolean) : undefined;
+                const matchmakingTypes = req.query.matchmakingTypes ? (req.query.matchmakingTypes as string).split(',').filter(Boolean) : undefined;
+                const gameFormats = req.query.gameFormats ? (req.query.gameFormats as string).split(',').filter(Boolean) : undefined;
+                const startDate = req.query.startDate as string | undefined;
+                const endDate = req.query.endDate as string | undefined;
+
+                const games = await mongoService.getGameRecordsByUserAsync(user.getId(), {
+                    cursor,
+                    limit,
+                    gamesToWinMode: mode,
+                    setIds,
+                    matchmakingTypes,
+                    gameFormats,
+                    startDate,
+                    endDate,
+                });
+
+                let nextCursor: string | null = null;
+                if (games.length > limit) {
+                    games.pop();
+                    const last = games[games.length - 1];
+                    // Compound cursor: endedAt|gameId to avoid skipping records with same endedAt
+                    nextCursor = `${last.endedAt}|${last.gameId}`;
+                }
+
+                return res.json({ success: true, games, nextCursor });
+            } catch (err) {
+                logger.error('GameServer (account/game-history) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/account/match-games/:matchId', authMiddleware(), async (req, res, next) => {
+            try {
+                const user = req.user;
+                const mongoService = await getMongoDbServiceAsync();
+                if (!mongoService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+
+                const { matchId } = req.params;
+                const games = await mongoService.getGameRecordsByMatchIdAsync(matchId);
+
+                if (games.length === 0) {
+                    return res.status(404).json({ success: false, message: 'Match not found' });
+                }
+
+                // Verify the requesting user is a participant
+                const isParticipant = games.some(
+                    (g) => g.player1Id === user.getId() || g.player2Id === user.getId()
+                );
+                if (!isParticipant) {
+                    return res.status(403).json({ success: false, message: 'Not a participant in this match' });
+                }
+
+                return res.json({ success: true, games });
+            } catch (err) {
+                logger.error('GameServer (account/match-games/:matchId) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/account/game-log/:gameId', authMiddleware(), async (req, res, next) => {
+            try {
+                const user = req.user;
+                const mongoService = await getMongoDbServiceAsync();
+                if (!mongoService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+
+                const { gameId } = req.params;
+
+                // Verify the requesting user is a participant
+                const participants = await mongoService.getGameRecordParticipantsAsync(gameId);
+                if (!participants) {
+                    return res.status(404).json({ success: false, message: 'Game not found' });
+                }
+                if (participants.player1Id !== user.getId() && participants.player2Id !== user.getId()) {
+                    return res.status(403).json({ success: false, message: 'Not a participant in this game' });
+                }
+
+                const log = await mongoService.getGameLogAsync(gameId);
+                return res.json({ success: true, log: log ?? [] });
+            } catch (err) {
+                logger.error('GameServer (account/game-log/:gameId) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/account/game-stats', authMiddleware(), async (req, res, next) => {
+            try {
+                const user = req.user;
+                const mongoService = await getMongoDbServiceAsync();
+                if (!mongoService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+
+                const setIds = req.query.setIds ? (req.query.setIds as string).split(',').filter(Boolean) : undefined;
+                const matchmakingTypes = req.query.matchmakingTypes ? (req.query.matchmakingTypes as string).split(',').filter(Boolean) : undefined;
+                const gameFormats = req.query.gameFormats ? (req.query.gameFormats as string).split(',').filter(Boolean) : undefined;
+                const modes = req.query.modes ? (req.query.modes as string).split(',').filter(Boolean) : undefined;
+                const startDate = req.query.startDate as string | undefined;
+                const endDate = req.query.endDate as string | undefined;
+
+                const stats = await mongoService.getGameStatsForUserAsync(user.getId(), {
+                    gamesToWinModes: modes,
+                    setIds,
+                    matchmakingTypes,
+                    gameFormats,
+                    startDate,
+                    endDate,
+                });
+
+                return res.json({ success: true, stats });
+            } catch (err) {
+                logger.error('GameServer (account/game-stats) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/account/match-stats', authMiddleware(), async (req, res, next) => {
+            try {
+                const user = req.user;
+                const mongoService = await getMongoDbServiceAsync();
+                if (!mongoService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+
+                const setIds = req.query.setIds ? (req.query.setIds as string).split(',').filter(Boolean) : undefined;
+                const matchmakingTypes = req.query.matchmakingTypes ? (req.query.matchmakingTypes as string).split(',').filter(Boolean) : undefined;
+                const gameFormats = req.query.gameFormats ? (req.query.gameFormats as string).split(',').filter(Boolean) : undefined;
+                const startDate = req.query.startDate as string | undefined;
+                const endDate = req.query.endDate as string | undefined;
+
+                const stats = await mongoService.getMatchStatsForUserAsync(user.getId(), {
+                    setIds,
+                    matchmakingTypes,
+                    gameFormats,
+                    startDate,
+                    endDate,
+                });
+
+                return res.json({ success: true, stats });
+            } catch (err) {
+                logger.error('GameServer (account/match-stats) Server error: ', err);
+                next(err);
+            }
+        });
+
         app.post('/save-deck', authMiddleware(), async (req, res, next) => {
             try {
                 const { deck } = req.body;

@@ -902,9 +902,14 @@ class MongoDBService {
     public getGameRecordsByUserAsync(
         userId: string,
         options: {
-            cursor?: string;          // Compound cursor: "endedAt|gameId"
-            limit?: number;           // default 20
-            gamesToWinMode?: string;  // 'bestOfOne' | 'bestOfThree'
+            cursor?: string;              // Compound cursor: "endedAt|gameId"
+            limit?: number;               // default 20
+            gamesToWinMode?: string;      // 'bestOfOne' | 'bestOfThree'
+            setIds?: string[];            // filter by setId (uses $in)
+            matchmakingTypes?: string[];  // filter by matchmakingType (uses $in)
+            gameFormats?: string[];       // filter by gameFormat (uses $in)
+            startDate?: string;           // ISO date — only games ended on or after this date
+            endDate?: string;             // ISO date — only games ended before this date
         } = {}
     ): Promise<IGameRecordEntity[]> {
         return this.executeDbOperationAsync(async () => {
@@ -938,6 +943,32 @@ class MongoDBService {
 
             if (options.gamesToWinMode) {
                 filter.gamesToWinMode = options.gamesToWinMode;
+            }
+
+            if (options.setIds && options.setIds.length > 0) {
+                filter.setId = { $in: options.setIds };
+            }
+
+            if (options.matchmakingTypes && options.matchmakingTypes.length > 0) {
+                filter.matchmakingType = { $in: options.matchmakingTypes };
+            }
+
+            if (options.gameFormats && options.gameFormats.length > 0) {
+                filter.gameFormat = { $in: options.gameFormats };
+            }
+
+            // Date range filter — appended to $and so it composes with the cursor clause
+            if (options.startDate) {
+                if (!filter.$and) {
+                    filter.$and = [];
+                }
+                (filter.$and as unknown[]).push({ endedAt: { $gte: options.startDate } });
+            }
+            if (options.endDate) {
+                if (!filter.$and) {
+                    filter.$and = [];
+                }
+                (filter.$and as unknown[]).push({ endedAt: { $lte: options.endDate } });
             }
 
             const docs = await collection
@@ -1000,6 +1031,247 @@ class MongoDBService {
         }, 'Error fetching game record participants');
     }
 
+    /**
+     * Aggregates game stats for a user from game records, matching the given filters.
+     * Returns counts for total/wins/losses/draws and OTP/OTD breakdowns.
+     */
+    public getGameStatsForUserAsync(
+        userId: string,
+        options: {
+            gamesToWinModes?: string[];
+            setIds?: string[];
+            matchmakingTypes?: string[];
+            gameFormats?: string[];
+            startDate?: string;
+            endDate?: string;
+        } = {}
+    ): Promise<{
+            total: number;
+            wins: number;
+            losses: number;
+            draws: number;
+            otpGames: number;
+            otpWins: number;
+            otdGames: number;
+            otdWins: number;
+        }> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('gameRecords');
+
+            const match: Record<string, unknown> = {
+                $or: [{ player1Id: userId }, { player2Id: userId }],
+            };
+
+            if (options.gamesToWinModes && options.gamesToWinModes.length > 0) {
+                match.gamesToWinMode = { $in: options.gamesToWinModes };
+            }
+            if (options.setIds && options.setIds.length > 0) {
+                match.setId = { $in: options.setIds };
+            }
+            if (options.matchmakingTypes && options.matchmakingTypes.length > 0) {
+                match.matchmakingType = { $in: options.matchmakingTypes };
+            }
+            if (options.gameFormats && options.gameFormats.length > 0) {
+                match.gameFormat = { $in: options.gameFormats };
+            }
+            if (options.startDate) {
+                match.endedAt = { ...(match.endedAt as Record<string, unknown> ?? {}), $gte: options.startDate };
+            }
+            if (options.endDate) {
+                match.endedAt = { ...(match.endedAt as Record<string, unknown> ?? {}), $lte: options.endDate };
+            }
+
+            const pipeline = [
+                { $match: match },
+                {
+                    $project: {
+                        isPlayer1: { $eq: ['$player1Id', userId] },
+                        winnerId: 1,
+                        firstPlayerId: 1,
+                    }
+                },
+                {
+                    $group: {
+                        _id: null,
+                        total: { $sum: 1 },
+                        wins: {
+                            $sum: {
+                                $cond: [{ $eq: ['$winnerId', userId] }, 1, 0]
+                            }
+                        },
+                        draws: {
+                            $sum: {
+                                $cond: [{ $eq: ['$winnerId', 'draw'] }, 1, 0]
+                            }
+                        },
+                        otpGames: {
+                            $sum: {
+                                $cond: [{ $eq: ['$firstPlayerId', userId] }, 1, 0]
+                            }
+                        },
+                        otpWins: {
+                            $sum: {
+                                $cond: [
+                                    {
+                                        $and: [
+                                            { $eq: ['$firstPlayerId', userId] },
+                                            { $eq: ['$winnerId', userId] },
+                                        ]
+                                    },
+                                    1,
+                                    0
+                                ]
+                            }
+                        },
+                        otdGames: {
+                            $sum: {
+                                $cond: [{ $ne: ['$firstPlayerId', userId] }, 1, 0]
+                            }
+                        },
+                        otdWins: {
+                            $sum: {
+                                $cond: [
+                                    {
+                                        $and: [
+                                            { $ne: ['$firstPlayerId', userId] },
+                                            { $eq: ['$winnerId', userId] },
+                                        ]
+                                    },
+                                    1,
+                                    0
+                                ]
+                            }
+                        },
+                    }
+                }
+            ];
+
+            const results = await collection.aggregate(pipeline).toArray();
+            if (results.length === 0) {
+                return { total: 0, wins: 0, losses: 0, draws: 0, otpGames: 0, otpWins: 0, otdGames: 0, otdWins: 0 };
+            }
+
+            const r = results[0];
+            return {
+                total: r.total as number ?? 0,
+                wins: r.wins as number ?? 0,
+                losses: ((r.total as number) ?? 0) - ((r.wins as number) ?? 0) - ((r.draws as number) ?? 0),
+                draws: r.draws as number ?? 0,
+                otpGames: r.otpGames as number ?? 0,
+                otpWins: r.otpWins as number ?? 0,
+                otdGames: r.otdGames as number ?? 0,
+                otdWins: r.otdWins as number ?? 0,
+            };
+        }, 'Error aggregating game stats for user');
+    }
+
+    /**
+     * Aggregates match-level stats for a user from Bo3 game records.
+     * Groups by matchId, counts wins per player in each match, then determines match outcomes.
+     */
+    public getMatchStatsForUserAsync(
+        userId: string,
+        options: {
+            setIds?: string[];
+            matchmakingTypes?: string[];
+            gameFormats?: string[];
+            startDate?: string;
+            endDate?: string;
+        } = {}
+    ): Promise<{
+            totalMatches: number;
+            matchWins: number;
+            matchLosses: number;
+            matchDraws: number;
+            otpMatches: number;
+            otpMatchWins: number;
+            otdMatches: number;
+            otdMatchWins: number;
+        }> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('gameRecords');
+
+            const match: Record<string, unknown> = {
+                $or: [{ player1Id: userId }, { player2Id: userId }],
+                gamesToWinMode: 'bestOfThree',
+            };
+
+            if (options.setIds && options.setIds.length > 0) {
+                match.setId = { $in: options.setIds };
+            }
+            if (options.matchmakingTypes && options.matchmakingTypes.length > 0) {
+                match.matchmakingType = { $in: options.matchmakingTypes };
+            }
+            if (options.gameFormats && options.gameFormats.length > 0) {
+                match.gameFormat = { $in: options.gameFormats };
+            }
+            if (options.startDate) {
+                match.endedAt = { ...(match.endedAt as Record<string, unknown> ?? {}), $gte: options.startDate };
+            }
+            if (options.endDate) {
+                match.endedAt = { ...(match.endedAt as Record<string, unknown> ?? {}), $lte: options.endDate };
+            }
+
+            const pipeline = [
+                { $match: match },
+                // Sort by sequenceNumber so $first picks up game 1's firstPlayerId
+                { $sort: { sequenceNumber: 1 } },
+                // Group by matchId — count wins for this user in each match
+                {
+                    $group: {
+                        _id: '$matchId',
+                        myWins: {
+                            $sum: { $cond: [{ $eq: ['$winnerId', userId] }, 1, 0] }
+                        },
+                        totalGames: { $sum: 1 },
+                        // Track first game's firstPlayerId to know if user was OTP for the match
+                        firstGameFirstPlayer: { $first: '$firstPlayerId' },
+                    }
+                },
+                // Compute match result
+                {
+                    $project: {
+                        matchWon: { $gte: ['$myWins', 2] },
+                        matchLost: { $lt: ['$myWins', { $subtract: ['$totalGames', '$myWins'] }] },
+                        isDraw: { $eq: ['$myWins', { $subtract: ['$totalGames', '$myWins'] }] },
+                        wasOtp: { $eq: ['$firstGameFirstPlayer', userId] },
+                    }
+                },
+                // Aggregate all matches
+                {
+                    $group: {
+                        _id: null,
+                        totalMatches: { $sum: 1 },
+                        matchWins: { $sum: { $cond: ['$matchWon', 1, 0] } },
+                        matchLosses: { $sum: { $cond: ['$matchLost', 1, 0] } },
+                        matchDraws: { $sum: { $cond: ['$isDraw', 1, 0] } },
+                        otpMatches: { $sum: { $cond: ['$wasOtp', 1, 0] } },
+                        otpMatchWins: { $sum: { $cond: [{ $and: ['$wasOtp', '$matchWon'] }, 1, 0] } },
+                        otdMatches: { $sum: { $cond: [{ $not: '$wasOtp' }, 1, 0] } },
+                        otdMatchWins: { $sum: { $cond: [{ $and: [{ $not: '$wasOtp' }, '$matchWon'] }, 1, 0] } },
+                    }
+                }
+            ];
+
+            const results = await collection.aggregate(pipeline).toArray();
+            if (results.length === 0) {
+                return { totalMatches: 0, matchWins: 0, matchLosses: 0, matchDraws: 0, otpMatches: 0, otpMatchWins: 0, otdMatches: 0, otdMatchWins: 0 };
+            }
+
+            const r = results[0];
+            return {
+                totalMatches: r.totalMatches as number ?? 0,
+                matchWins: r.matchWins as number ?? 0,
+                matchLosses: r.matchLosses as number ?? 0,
+                matchDraws: r.matchDraws as number ?? 0,
+                otpMatches: r.otpMatches as number ?? 0,
+                otpMatchWins: r.otpMatchWins as number ?? 0,
+                otdMatches: r.otdMatches as number ?? 0,
+                otdMatchWins: r.otdMatchWins as number ?? 0,
+            };
+        }, 'Error aggregating match stats for user');
+    }
+
     public getLorcanaSetsAsync(): Promise<ILorcanaSetEntity[]> {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection('lorcanaSets');
@@ -1057,14 +1329,16 @@ class MongoDBService {
 
     public upsertDeckStatsAsync(stats: IDeckStatsEntity): Promise<void> {
         return this.executeDbOperationAsync(async () => {
+            // Strip MongoDB _id before validation (may be an ObjectId from a prior read)
+            const { _id: _omit, ...setFields } = stats;
+
             await this.validateAndHandleAsync(
                 iDeckStatsEntitySchema,
-                stats,
+                setFields,
                 'Upsert deck stats'
             );
 
             const collection = this.db.collection('deckStats');
-            const { _id: _omit, ...setFields } = stats;
             await collection.replaceOne(
                 { deckId: stats.deckId },
                 setFields,

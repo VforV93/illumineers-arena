@@ -33,6 +33,7 @@ import { PlayerTimeRemainingStatus } from '../game/core/actionTimer/IActionTimer
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
 import type { IBo3SetEndResultEntity, IGameRecordEntity, IPlayerSnapshot, IDeckStatsEntity, IRecentGameResult, IWinLossRecord, IStatBlock, GameResult } from '../services/MongoDBInterfaces';
 import { getRuntimeSettings } from '../runtimeSettings';
+import { BOT_DECK_COLORS } from '../bot/BotDeckProvider';
 
 const MAX_CHAT_MESSAGE_LENGTH = 500;
 
@@ -1753,8 +1754,8 @@ export class Lobby {
     private async updateLorcanaPlayerStatsAsync(updatingPlayer: Player, opponentPlayer: Player, score: ScoreType, matchResult?: GameResult): Promise<IStatsMessageFormat> {
         try {
             // Skip stats for Custom/Private games
-            if (this.matchmakingType !== MatchmakingType.Quick && this.matchmakingType !== MatchmakingType.Ranked) {
-                return { type: StatsSaveStatus.Warning, source: StatsSource.IllumineersArena, message: 'stats only tracked for Quick and Ranked matches' };
+            if (this.matchmakingType !== MatchmakingType.Quick && this.matchmakingType !== MatchmakingType.Ranked && this.matchmakingType !== MatchmakingType.Bot) {
+                return { type: StatsSaveStatus.Warning, source: StatsSource.IllumineersArena, message: 'stats only tracked for Quick, Ranked, and Bot matches' };
             }
 
             if (!updatingPlayer.lobbyUser.isAuthenticatedUser()) {
@@ -1794,6 +1795,13 @@ export class Lobby {
                 const opponentDeck = await mongoService.getDeckAsync(opponentPlayer.lobbyUser.getId(), opponentDeckId);
                 if (opponentDeck?.deck?.ink_colors) {
                     opponentColors = [...opponentDeck.deck.ink_colors].sort().join('/');
+                }
+            }
+            // Fallback for bot decks (not stored in DB)
+            if (opponentColors === 'unknown' && opponentDeckId) {
+                const botColors = BOT_DECK_COLORS[opponentDeckId];
+                if (botColors) {
+                    opponentColors = [...botColors].sort().join('/');
                 }
             }
 
@@ -2128,6 +2136,22 @@ export class Lobby {
         const player1Snapshot = buildPlayerSnapshot(players[0]);
         const player2Snapshot = buildPlayerSnapshot(players[1]);
 
+        const getDeckColors = async (playerId: string, deckId: string): Promise<string[] | undefined> => {
+            try {
+                const deck = await mongoService.getDeckAsync(playerId, deckId);
+                if (deck?.deck?.ink_colors) {
+                    return deck.deck.ink_colors;
+                }
+            } catch {
+                // DB lookup failed, continue to fallback
+            }
+            // Fallback for bot decks (not stored in DB)
+            return BOT_DECK_COLORS[deckId];
+        };
+
+        const player1DeckColors = await getDeckColors(players[0].id, player1DeckId);
+        const player2DeckColors = await getDeckColors(players[1].id, player2DeckId);
+
         const record: IGameRecordEntity = {
             gameId: game.id,
             matchId: this._currentMatchId,
@@ -2139,6 +2163,8 @@ export class Lobby {
             player2Id: players[1].id,
             player1DeckId,
             player2DeckId,
+            ...(player1DeckColors ? { player1DeckColors } : {}),
+            ...(player2DeckColors ? { player2DeckColors } : {}),
             firstPlayerId: game.initialFirstPlayer?.id,
             winnerId,
             gameWinHistory: winHistorySnapshot,

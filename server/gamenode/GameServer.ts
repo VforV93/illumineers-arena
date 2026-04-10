@@ -291,13 +291,6 @@ export class GameServer {
                 }
 
                 const data = JSON.parse(req.body.data);
-                logger.info('Ko-fi webhook parsed', {
-                    type: data.type,
-                    kofiTransactionId: data.kofi_transaction_id,
-                    email: data.email,
-                    tierName: data.tier_name,
-                    isSubscriptionPayment: data.is_subscription_payment,
-                });
 
                 const verificationResult = validateKofiWebhookVerificationToken(
                     data.verification_token,
@@ -315,6 +308,14 @@ export class GameServer {
                     });
                     return res.status(verificationResult.statusCode).json({ error: verificationResult.error });
                 }
+
+                logger.info('Ko-fi webhook parsed', {
+                    type: data.type,
+                    kofiTransactionId: data.kofi_transaction_id,
+                    email: data.email,
+                    tierName: data.tier_name,
+                    isSubscriptionPayment: data.is_subscription_payment,
+                });
 
                 const dbService = await getMongoDbServiceAsync();
                 const result = await handleKofiWebhook(data, dbService);
@@ -382,10 +383,12 @@ export class GameServer {
                     return res.status(404).json({ success: false, message: 'User not found' });
                 }
 
+                const isProtected = protect === true;
+
                 await dbService.updateUserProfileAsync(targetUserId, {
                     role,
                     roleSource: RoleSource.Admin,
-                    roleProtected: protect !== false,
+                    roleProtected: isProtected,
                     roleUpdatedAt: new Date().toISOString(),
                 });
 
@@ -393,10 +396,10 @@ export class GameServer {
                     adminId: (req as any).user.getId(),
                     targetUserId,
                     newRole: role,
-                    protected: protect !== false,
+                    protected: isProtected,
                 });
 
-                return res.status(200).json({ success: true, role, protected: protect !== false });
+                return res.status(200).json({ success: true, role, protected: isProtected });
             } catch (err) {
                 next(err);
             }

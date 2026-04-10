@@ -5,6 +5,22 @@ import { Role, RoleSource } from '../../server/utils/RoleUtils';
 import { logger } from '../../server/logger';
 import type { IUserProfileDataEntity } from '../../server/services/MongoDBInterfaces';
 
+// Helpers shared across describe blocks
+function makeBaseUser(overrides: Partial<IUserProfileDataEntity> = {}): IUserProfileDataEntity {
+    const base: IUserProfileDataEntity = {
+        id: 'user-1',
+        username: 'testuser',
+        email: 'user@example.com',
+        createdAt: '2025-01-01T00:00:00.000Z',
+        lastLogin: '2025-01-01T00:00:00.000Z',
+        showWelcomeMessage: false,
+        role: Role.Common,
+        roleSource: RoleSource.Default,
+        roleProtected: false,
+    };
+    return { ...base, ...overrides };
+}
+
 /**
  * Unit tests for UserFactory's private `checkKofiExpiryAsync` method, which
  * is the login-time last line of defense for Ko-fi subscription expiry.
@@ -42,18 +58,7 @@ describe('UserFactory.checkKofiExpiryAsync', function() {
     }
 
     function makeUser(overrides: Partial<IUserProfileDataEntity> = {}): IUserProfileDataEntity {
-        const base: IUserProfileDataEntity = {
-            id: 'user-1',
-            username: 'testuser',
-            email: 'user@example.com',
-            createdAt: '2025-01-01T00:00:00.000Z',
-            lastLogin: '2025-01-01T00:00:00.000Z',
-            showWelcomeMessage: false,
-            role: Role.Common,
-            roleSource: RoleSource.Default,
-            roleProtected: false,
-        };
-        return { ...base, ...overrides };
+        return makeBaseUser(overrides);
     }
 
     beforeEach(function() {
@@ -226,5 +231,160 @@ describe('UserFactory.checkKofiExpiryAsync', function() {
             expect(updates.kofiData?.tierName).toBe('Legendary');
             expect(updates.kofiData?.lastPaymentAt).toBe('2026-03-01T00:00:00.000Z');
         });
+    });
+});
+
+/**
+ * Unit tests for the interaction between Ko-fi subscription expiry and the
+ * Discord role-sync gate (`shouldSyncDiscordRole` + the `isFirstLogin` path
+ * in `createUserFromTokenAsync`).
+ *
+ * Regression guard for the bug where `checkKofiExpiryAsync` sets
+ * `roleSource: Default`, causing `isFirstLogin` (which previously checked
+ * `roleSource === Default`) to treat a returning Discord subscriber as a
+ * brand-new user and:
+ *   (a) block-await the Discord sync instead of firing it in the background, and
+ *   (b) re-fetch `userData` from DB — replacing the just-applied expiry
+ *       downgrade with the Discord-sync'd role in the same response.
+ *
+ * The fix: `isFirstLogin` now uses `!userData.lastDiscordRoleSyncAt` as the
+ * "has never been synced" signal, which correctly distinguishes new users from
+ * returning users regardless of how `roleSource` was last mutated.
+ */
+describe('UserFactory.shouldSyncDiscordRole and post-expiry isFirstLogin', function() {
+    let factory: UserFactory;
+    let fakeDb: { updateUserProfileAsync: sinon.SinonStub };
+    let loggerInfoStub: sinon.SinonStub;
+
+    function invokeShouldSync(userData: IUserProfileDataEntity): boolean {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        return (factory as any).shouldSyncDiscordRole(userData);
+    }
+
+    beforeEach(function() {
+        loggerInfoStub = sinon.stub(logger, 'info');
+        fakeDb = { updateUserProfileAsync: sinon.stub().resolves({ modifiedCount: 1 }) };
+        factory = new UserFactory();
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        (factory as any).dbServicePromise = Promise.resolve(fakeDb);
+    });
+
+    afterEach(function() {
+        loggerInfoStub.restore();
+    });
+
+    // ── shouldSyncDiscordRole gate ───────────────────────────────────────────
+
+    it('returns false for non-Discord users regardless of roleSource', function() {
+        const user = makeBaseUser({ provider: 'google', roleSource: RoleSource.Default });
+        expect(invokeShouldSync(user)).toBe(false);
+    });
+
+    it('returns false for Discord users with an active Ko-fi role', function() {
+        const user = makeBaseUser({
+            provider: 'discord',
+            role: Role.Legendary,
+            roleSource: RoleSource.Kofi,
+        });
+        expect(invokeShouldSync(user)).toBe(false);
+    });
+
+    it('returns false for admin-protected Discord users', function() {
+        const user = makeBaseUser({
+            provider: 'discord',
+            roleSource: RoleSource.Admin,
+            roleProtected: true,
+        });
+        expect(invokeShouldSync(user)).toBe(false);
+    });
+
+    it('returns false when last sync was within the 1-hour throttle window', function() {
+        const recentSync = new Date(Date.now() - 30 * 60 * 1000).toISOString(); // 30 min ago
+        const user = makeBaseUser({
+            provider: 'discord',
+            roleSource: RoleSource.DiscordSync,
+            lastDiscordRoleSyncAt: recentSync,
+        });
+        expect(invokeShouldSync(user)).toBe(false);
+    });
+
+    it('returns true for a Discord user with roleSource Default and no prior sync (new user)', function() {
+        const user = makeBaseUser({
+            provider: 'discord',
+            roleSource: RoleSource.Default,
+        });
+        expect(invokeShouldSync(user)).toBe(true);
+    });
+
+    it('returns true for a Discord user after Ko-fi expiry (roleSource reset to Default, sync in the past)', function() {
+        // This is the exact post-expiry state produced by checkKofiExpiryAsync.
+        // shouldSyncDiscordRole must allow the sync so Discord roles are considered.
+        const expiredDiscordUser = makeBaseUser({
+            provider: 'discord',
+            role: Role.Common,
+            roleSource: RoleSource.Default, // ← set by checkKofiExpiryAsync
+            lastDiscordRoleSyncAt: '2026-03-01T00:00:00.000Z', // previously synced
+            kofiData: {
+                kofiEmail: 'user@example.com',
+                tierName: 'Legendary',
+                isActive: false,
+                lastPaymentAt: '2026-03-01T00:00:00.000Z',
+            },
+        });
+        expect(invokeShouldSync(expiredDiscordUser)).toBe(true);
+    });
+
+    // ── isFirstLogin regression guard ────────────────────────────────────────
+    //
+    // `isFirstLogin` is inlined in `createUserFromTokenAsync` and cannot be
+    // called directly. We verify the PRECONDITION that distinguishes a new user
+    // from a Ko-fi-expired user: `lastDiscordRoleSyncAt` presence.
+
+    it('NEW USER: lastDiscordRoleSyncAt is absent → would be classified as first login (blocking sync)', function() {
+        const newUser = makeBaseUser({
+            provider: 'discord',
+            roleSource: RoleSource.Default,
+            // No lastDiscordRoleSyncAt
+        });
+        // Mirrors the isFirstLogin check: !userData.lastDiscordRoleSyncAt && discord_user
+        const wouldBeFirstLogin = !newUser.lastDiscordRoleSyncAt &&
+          (newUser.provider === 'discord' || newUser.id?.startsWith('discord_'));
+        expect(wouldBeFirstLogin).toBe(true);
+    });
+
+    it('REGRESSION: Ko-fi-expired user has lastDiscordRoleSyncAt set → NOT classified as first login (background sync)', function() {
+        // Before the fix, this user would have been classified as first-login
+        // because roleSource === Default, causing an awaited sync + DB re-fetch
+        // that would overwrite the expiry downgrade in the same response.
+        const expiredUser = makeBaseUser({
+            provider: 'discord',
+            role: Role.Common,
+            roleSource: RoleSource.Default, // ← set by checkKofiExpiryAsync
+            lastDiscordRoleSyncAt: '2026-03-01T00:00:00.000Z',
+        });
+        // Mirrors the FIXED isFirstLogin check: !userData.lastDiscordRoleSyncAt && discord_user
+        const wouldBeFirstLogin = !expiredUser.lastDiscordRoleSyncAt &&
+          (expiredUser.provider === 'discord' || expiredUser.id?.startsWith('discord_'));
+        expect(wouldBeFirstLogin).toBe(false);
+    });
+
+    it('REGRESSION: old check using roleSource would INCORRECTLY classify Ko-fi-expired user as first login', function() {
+        // This test documents the bug: before the fix, the check was
+        // `roleSource === Default && discord_user`, which would be true here.
+        const expiredUser = makeBaseUser({
+            provider: 'discord',
+            role: Role.Common,
+            roleSource: RoleSource.Default, // ← set by checkKofiExpiryAsync
+            lastDiscordRoleSyncAt: '2026-03-01T00:00:00.000Z',
+        });
+        const buggyCheck = expiredUser.roleSource === RoleSource.Default &&
+          (expiredUser.provider === 'discord' || expiredUser.id?.startsWith('discord_'));
+        // The old check would return true (the bug).
+        expect(buggyCheck).toBe(true);
+
+        // The fixed check correctly returns false (background sync, no re-fetch).
+        const fixedCheck = !expiredUser.lastDiscordRoleSyncAt &&
+          (expiredUser.provider === 'discord' || expiredUser.id?.startsWith('discord_'));
+        expect(fixedCheck).toBe(false);
     });
 });

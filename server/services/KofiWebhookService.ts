@@ -1,3 +1,4 @@
+import { timingSafeEqual } from 'crypto';
 import { logger } from '../logger';
 import { mapKofiTierToRole, Role, RoleSource } from '../utils/RoleUtils';
 import type { IKofiData, IUserProfileDataEntity } from './MongoDBInterfaces';
@@ -35,6 +36,13 @@ export type KofiWebhookVerificationResult =
  *     webhook instead of treating `undefined === undefined` as a match.
  *   - If the request omits or blanks the token, the route must reject it even
  *     when the server token is configured.
+ *
+ * The token comparison uses `crypto.timingSafeEqual` so that an attacker
+ * probing this public, unauthenticated endpoint cannot learn the secret by
+ * measuring response latency (timing side-channel). Both buffers are always
+ * the same byte-length: the received buffer is sliced/padded to match the
+ * expected buffer before the comparison, and the result is ANDed with a
+ * length-equality flag so a length mismatch still fails.
  */
 export function validateKofiWebhookVerificationToken(
     providedToken: unknown,
@@ -55,7 +63,29 @@ export function validateKofiWebhookVerificationToken(
     const receivedToken = typeof providedToken === 'string'
         ? providedToken.trim()
         : '';
-    if (receivedToken.length === 0 || receivedToken !== expectedToken) {
+
+    if (receivedToken.length === 0) {
+        return {
+            valid: false,
+            statusCode: 403,
+            error: 'Invalid verification token',
+            logLevel: 'warn',
+        };
+    }
+
+    // Use a constant-time comparison to prevent timing-based side-channel
+    // attacks. `timingSafeEqual` requires equal-length buffers, so we allocate
+    // a received buffer of exactly the expected length: shorter inputs are
+    // zero-padded (guaranteed mismatch) and longer inputs are truncated (also
+    // a mismatch, caught by the separate length check).
+    const expectedBuf = Buffer.from(expectedToken, 'utf8');
+    const receivedBuf = Buffer.alloc(expectedBuf.length);
+    Buffer.from(receivedToken, 'utf8').copy(receivedBuf);
+
+    const lengthsMatch = receivedToken.length === expectedToken.length;
+    const tokensMatch = timingSafeEqual(expectedBuf, receivedBuf);
+
+    if (!lengthsMatch || !tokensMatch) {
         return {
             valid: false,
             statusCode: 403,
@@ -231,8 +261,10 @@ export async function handleKofiWebhook(
                 ? new Date(new Date(user.kofiData.lastPaymentAt).getTime() + THIRTY_DAYS_MS).toISOString()
                 : clock().toISOString();
             const updatedKofi: IKofiData = {
-                ...user.kofiData,
                 kofiEmail,
+                tierName: user.kofiData?.tierName,
+                lastPaymentAt: user.kofiData?.lastPaymentAt,
+                kofiTransactionId: user.kofiData?.kofiTransactionId,
                 isActive: false,
                 expiresAt,
             };

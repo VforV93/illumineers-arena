@@ -109,7 +109,12 @@ export class UserFactory {
 
             // Discord role sync (fallback for Discord users without Ko-fi)
             if (this.shouldSyncDiscordRole(userData)) {
-                const isFirstLogin = userData.roleSource === RoleSource.Default && (userData.provider === 'discord' || userData.id?.startsWith('discord_'));
+                // Treat as "first login" only when the user has NEVER had a Discord sync, not
+                // merely when roleSource happens to be Default. Ko-fi expiry also resets roleSource
+                // to Default, so using roleSource here would incorrectly block-await the sync and
+                // re-fetch userData (hiding the just-applied expiry downgrade) for any returning
+                // Discord subscriber whose paid period just lapsed.
+                const isFirstLogin = !userData.lastDiscordRoleSyncAt && (userData.provider === 'discord' || userData.id?.startsWith('discord_'));
                 const syncPromise = this.syncDiscordRoleAsync(token, userData);
                 if (isFirstLogin) {
                     await syncPromise;

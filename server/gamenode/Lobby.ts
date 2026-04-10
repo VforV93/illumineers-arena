@@ -1764,6 +1764,12 @@ export class Lobby {
             }
 
             const userId = updatingPlayer.lobbyUser.getId();
+
+            // Skip stats for built-in decks — users should save as their own to track stats
+            const updatingDeckEntity = await mongoService.getDeckAsync(userId, deckId);
+            if (updatingDeckEntity?.deck?.isBuiltInDeck) {
+                return { type: StatsSaveStatus.Warning, source: StatsSource.IllumineersArena, message: 'stats not tracked for built-in decks' };
+            }
             const opponentDeckId = this.getPlayerDeckId(opponentPlayer);
             const result: GameResult = score === ScoreType.Win ? 'win' : score === ScoreType.Lose ? 'loss' : 'draw';
             const wasOtp = this.game.initialFirstPlayer?.id === updatingPlayer.id;

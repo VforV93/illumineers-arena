@@ -2,16 +2,11 @@ import type { User } from './User';
 import { AuthenticatedUser } from './User';
 import { logger } from '../../logger';
 import jwt from 'jsonwebtoken';
-import axios from 'axios';
 import * as Contract from '../../game/core/utils/Contract';
 import type { IUserDataEntity, IUserProfileDataEntity, UserPreferences } from '../../services/MongoDBInterfaces';
 import { getMongoDbServiceAsync } from '../../services/MongoDBService';
 import { ModerationType } from '../../services/MongoDBInterfaces';
-import { getGuildMemberWithRoleNames } from '../discord/discord';
-import { InMemoryCache } from '../cache/InMemoryCache';
 import { Role, RoleSource } from '../RoleUtils';
-import { selectHighestPriorityRole } from '../RoleUtils';
-import { GUILD_ID } from '../discord/variables';
 
 const getDefaultSoundPreferences = () => ({
     muteAllSound: false,
@@ -34,10 +29,6 @@ const getDefaultPreferences = (): UserPreferences => ({
 export class UserFactory {
     private dbServicePromise = getMongoDbServiceAsync();
     private readonly MS_PER_DAY = 24 * 60 * 60 * 1000;
-
-    // Cache for Discord guild member roles (5 minute TTL - roles don't change frequently)
-    // Caches both roles (array) and null (user not in guild) to avoid repeated API calls
-    private static readonly guildMemberCache = new InMemoryCache<{ id: string; name: Role }[] | null>(5 * 60 * 1000);
 
     private normalizeEmail(email?: string): string | null {
         if (!email) {
@@ -106,25 +97,6 @@ export class UserFactory {
 
             // Check Ko-fi subscription expiry — downgrade if paid period has ended
             userData = await this.checkKofiExpiryAsync(userData);
-
-            // Discord role sync (fallback for Discord users without Ko-fi)
-            if (this.shouldSyncDiscordRole(userData)) {
-                // Treat as "first login" only when the user has NEVER had a Discord sync, not
-                // merely when roleSource happens to be Default. Ko-fi expiry also resets roleSource
-                // to Default, so using roleSource here would incorrectly block-await the sync and
-                // re-fetch userData (hiding the just-applied expiry downgrade) for any returning
-                // Discord subscriber whose paid period just lapsed.
-                const isFirstLogin = !userData.lastDiscordRoleSyncAt && (userData.provider === 'discord' || userData.id?.startsWith('discord_'));
-                const syncPromise = this.syncDiscordRoleAsync(token, userData);
-                if (isFirstLogin) {
-                    await syncPromise;
-                    userData = await dbService.getUserProfileAsync(basicUser.id);
-                } else {
-                    syncPromise.catch((err) =>
-                        logger.error('Background Discord role sync failed', { userId: userData.id, error: err instanceof Error ? err.message : String(err) })
-                    );
-                }
-            }
 
             // Re-check email whitelist on every request to ensure access is still valid
             if (userData.email) {
@@ -672,130 +644,6 @@ export class UserFactory {
         return result.allowed;
     }
 
-
-    private async getGuildMemberAsync(token: string): Promise<{ id: string; name: Role }[] | null> {
-        let userId: string | undefined;
-        try {
-            // Decode JWT to extract Discord access token and userId
-            const secret = process.env.NEXTAUTH_SECRET;
-            Contract.assertTrue(!!secret, 'NEXTAUTH_SECRET environment variable must be set and not empty for authentication to work');
-
-            const decoded = jwt.verify(token, secret) as { id: string; accessToken: string; provider?: string };
-
-            // Only Discord users can have guild membership
-            if (decoded.provider !== 'discord' && !decoded.id?.startsWith('discord_')) {
-                return null;
-            }
-
-            userId = decoded.id;
-
-            if (!userId) {
-                logger.warn('No user ID found in JWT token');
-                return null;
-            }
-
-            // Check cache first
-            const cached = UserFactory.guildMemberCache.get(userId);
-            if (cached !== undefined) {
-                return cached;
-            }
-
-            const discordAccessToken = decoded.accessToken;
-
-            if (!discordAccessToken) {
-                logger.warn('No Discord access token found in JWT', { decoded });
-                return null;
-            }
-
-            const member = await getGuildMemberWithRoleNames(GUILD_ID, discordAccessToken);
-
-            const roleNames = member?.roleNames || null;
-
-            if (member) {
-                logger.info('Successfully retrieved Discord guild member', {
-                    userId: decoded.id,
-                    GUILD_ID,
-                    roles: member.roles?.length || 0
-                });
-            }
-
-            // Cache the result (including null for users not in guild) to avoid repeated API calls
-            UserFactory.guildMemberCache.set(userId, roleNames);
-
-            return roleNames;
-        } catch (error) {
-            // Discord 401 = access token expired or revoked; force re-login so user gets a fresh token
-            if (axios.isAxiosError(error) && error.response?.status === 401) {
-                if (userId) {
-                    UserFactory.guildMemberCache.delete(userId);
-                }
-                logger.warn('Discord access token expired or invalid; user must re-login', { userId });
-                throw error;
-            }
-            logger.error('Error getting guild member:', { error: { message: error.message, stack: error.stack } });
-            return null;
-        }
-    }
-
-    /**
-     * Determines if Discord role sync should run for this user.
-     * Only syncs for Discord users whose role is not Ko-fi-sourced or admin-protected,
-     * and only if enough time has passed since the last sync.
-     */
-    private shouldSyncDiscordRole(userData: IUserProfileDataEntity): boolean {
-        // Only Discord users
-        if (userData.provider !== 'discord' && !userData.id?.startsWith('discord_')) {
-            return false;
-        }
-
-        // Don't overwrite admin-protected roles
-        if (userData.roleProtected) {
-            return false;
-        }
-
-        // Don't overwrite Ko-fi-sourced roles
-        if (userData.roleSource === RoleSource.Kofi) {
-            return false;
-        }
-
-        // Throttle: only sync if last sync was more than 1 hour ago
-        if (userData.lastDiscordRoleSyncAt) {
-            const lastSync = new Date(userData.lastDiscordRoleSyncAt).getTime();
-            const ONE_HOUR = 60 * 60 * 1000;
-            if (Date.now() - lastSync < ONE_HOUR) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    /**
-     * Syncs Discord guild roles to MongoDB. Called in background (non-blocking)
-     * for existing users, or blocking for first-login Discord users.
-     */
-    private async syncDiscordRoleAsync(token: string, userData: IUserProfileDataEntity): Promise<void> {
-        const dbService = await this.dbServicePromise;
-        const roleNames = await this.getGuildMemberAsync(token);
-        const discordRole = selectHighestPriorityRole(roleNames);
-
-        const updates: Partial<IUserProfileDataEntity> = {
-            lastDiscordRoleSyncAt: new Date().toISOString(),
-        };
-
-        if (discordRole !== userData.role) {
-            updates.role = discordRole;
-            updates.roleSource = RoleSource.DiscordSync;
-            updates.roleUpdatedAt = new Date().toISOString();
-            logger.info('Discord sync updated user role', {
-                userId: userData.id,
-                oldRole: userData.role,
-                newRole: discordRole,
-            });
-        }
-
-        await dbService.updateUserProfileAsync(userData.id, updates);
-    }
 
     /**
      * Checks if a Ko-fi subscription has expired and downgrades the role to Common.

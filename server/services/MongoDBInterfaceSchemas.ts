@@ -74,7 +74,6 @@ export const iUserProfileDataEntitySchema = z.object({
     roleProtected: z.boolean().optional(),
     roleUpdatedAt: z.string().optional(),
     provider: z.string().optional(),
-    lastDiscordRoleSyncAt: z.string().optional(),
     kofiData: iKofiDataSchema.optional(),
 }) as unknown as z.ZodType<IUserProfileDataEntity>;
 

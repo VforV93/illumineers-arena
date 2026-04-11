@@ -79,7 +79,6 @@ export interface IUserProfileDataEntity extends IUserDataEntity {
     usernameLastUpdatedAt?: string;
     preferences?: UserPreferences;
     role?: Role;
-    lastDiscordRoleSyncAt?: string;
     kofiData?: IKofiData;
 }
 

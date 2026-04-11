@@ -21,7 +21,7 @@ The following demonstrates how to install dependencies and also some sample comm
 # install node dependencies
 npm install
 ```
-
+ 
 ### Linting
 
 We've configured a set of eslint rules to keep the repo looking consistent and help catch potential bugs. These rules are checked at PR time.

@@ -1,6 +1,6 @@
 import type { Rarity } from '../game/core/Constants';
 import type { LorcanaGameFormat } from '../LorcanaGameFormat';
-import type { Role } from '../utils/RoleUtils';
+import type { Role, RoleSource } from '../utils/RoleUtils';
 
 export enum ModerationType {
     Mute = 'Mute',
@@ -14,6 +14,15 @@ export interface IModerationAction {
     moderationType?: ModerationType;
 }
 
+export interface IKofiData {
+    kofiEmail: string;
+    tierName?: string;
+    isActive: boolean;
+    lastPaymentAt?: string;
+    expiresAt?: string;
+    kofiTransactionId?: string;
+}
+
 export interface IUserDataEntity {
     _id?: string; // MongoDB ObjectId
     id: string; // Keep for compatibility
@@ -24,6 +33,10 @@ export interface IUserDataEntity {
     needsUsernameChange?: boolean;
     moderation?: IModerationAction;
     role?: Role;
+    roleSource?: RoleSource;
+    roleProtected?: boolean;
+    roleUpdatedAt?: string;
+    provider?: string;
     createdAt: string;
 }
 
@@ -60,12 +73,13 @@ export interface UserPreferences {
 export interface IUserProfileDataEntity extends IUserDataEntity {
     id: string;
     username: string;
-    email?: string; // Email address for the user
+    email?: string;
     lastLogin: string;
     createdAt: string;
-    usernameLastUpdatedAt?: string; // When username was set/changed
+    usernameLastUpdatedAt?: string;
     preferences?: UserPreferences;
-    role?: Role; // Discord role name (first role from guild member)
+    role?: Role;
+    kofiData?: IKofiData;
 }
 
 export interface ILocalStorageDeckData {

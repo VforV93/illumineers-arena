@@ -141,6 +141,18 @@ class MongoDBService {
             const variantCardPreferences = this.db.collection('variantCardPreferences');
             await variantCardPreferences.createIndex({ userId: 1 }, { unique: true });
 
+            // Ko-fi email index — unique so one Ko-fi account maps to exactly one app account
+            // Drop the old non-unique index if it exists before creating the unique one
+            try {
+                await userProfiles.dropIndex('kofiData.kofiEmail_1');
+            } catch { /* index may not exist */ }
+            await userProfiles.createIndex({ 'kofiData.kofiEmail': 1 }, { unique: true, sparse: true });
+
+            // Ko-fi webhook idempotency: one record per kofi_transaction_id ever processed.
+            // Prevents duplicate role updates when Ko-fi retries a webhook.
+            const processedKofiWebhooks = this.db.collection('processedKofiWebhooks');
+            await processedKofiWebhooks.createIndex({ kofi_transaction_id: 1 }, { unique: true });
+
             // Email whitelist collection indexes
             const emailWhitelist = this.db.collection('emailWhitelist');
             await emailWhitelist.createIndex({ email: 1 }, { unique: true });
@@ -148,6 +160,118 @@ class MongoDBService {
             logger.info('MongoDB indexes created successfully');
         } catch (error) {
             logger.error('Error creating MongoDB indexes:', { error: { message: error.message, stack: error.stack } });
+            throw error;
+        }
+    }
+
+    /**
+     * Find a user by their linked Ko-fi email address
+     */
+    public async findUserByKofiEmailAsync(email: string): Promise<IUserProfileDataEntity | null> {
+        const collection = this.db.collection('userProfiles');
+        const result = await collection.findOne({ 'kofiData.kofiEmail': email.toLowerCase() });
+        return result as unknown as IUserProfileDataEntity | null;
+    }
+
+    /**
+     * Check if a Ko-fi email is available (not already linked to another account)
+     * @param email Ko-fi email to check
+     * @param excludeUserId If provided, excludes this user from the check (for updates)
+     */
+    public checkKofiEmailAvailabilityAsync(email: string, excludeUserId?: string): Promise<boolean> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('userProfiles');
+            const query: Record<string, any> = { 'kofiData.kofiEmail': email.toLowerCase() };
+            if (excludeUserId) {
+                query.id = { $ne: excludeUserId };
+            }
+            const existingUser = await collection.findOne(query);
+            return !existingUser;
+        }, 'Error checking Ko-fi email availability');
+    }
+
+    /**
+     * Store an unmatched Ko-fi webhook for later linking
+     */
+    public async saveUnmatchedKofiWebhookAsync(data: Record<string, unknown>): Promise<void> {
+        const collection = this.db.collection('unmatchedKofiWebhooks');
+        const normalizedEmail = typeof data.email === 'string'
+            ? data.email.trim().toLowerCase()
+            : data.email;
+        await collection.insertOne({
+            ...data,
+            email: normalizedEmail,
+            receivedAt: new Date().toISOString(),
+        });
+    }
+
+    /**
+     * Find and remove unmatched Ko-fi webhooks for a given email, atomically.
+     *
+     * Uses `findOneAndDelete` in a loop instead of `find` + `deleteMany` so two
+     * concurrent callers (e.g. a user firing two link requests in parallel)
+     * cannot each read the same set of rows before either delete lands and
+     * therefore apply the same pending webhooks twice.
+     *
+     * Each `findOneAndDelete` is atomic at the document level, so the loop
+     * partitions the matching rows across concurrent callers: every row ends
+     * up in exactly one caller's result set.
+     */
+    public async popUnmatchedKofiWebhooksAsync(email: string): Promise<Record<string, unknown>[]> {
+        const collection = this.db.collection('unmatchedKofiWebhooks');
+        const lowerEmail = email.toLowerCase();
+        const results: Record<string, unknown>[] = [];
+
+        // Bounded loop defensive against pathological cases (e.g. a webhook
+        // being concurrently re-inserted by a stuck producer). In normal
+        // operation the number of pending webhooks per email is ≤ a handful.
+        const MAX_ITERATIONS = 1000;
+        for (let i = 0; i < MAX_ITERATIONS; i++) {
+            const doc = await collection.findOneAndDelete({ email: lowerEmail });
+            if (!doc) {
+                return results;
+            }
+            results.push(doc as unknown as Record<string, unknown>);
+        }
+        logger.warn('popUnmatchedKofiWebhooksAsync: iteration cap reached, check for producer loop', { email: lowerEmail });
+        return results;
+    }
+
+    /**
+     * Check whether a Ko-fi webhook with this transaction id has already been processed.
+     * Used to dedupe webhook retries (Ko-fi retries on any 5xx response).
+     */
+    public async isKofiWebhookProcessedAsync(kofiTransactionId: string): Promise<boolean> {
+        const collection = this.db.collection('processedKofiWebhooks');
+        const existing = await collection.findOne({ kofi_transaction_id: kofiTransactionId });
+        return !!existing;
+    }
+
+    /**
+     * Mark a Ko-fi webhook transaction id as processed.
+     *
+     * Returns `true` if the id was newly recorded, `false` if it was already present
+     * (duplicate Ko-fi retry arriving concurrently — safe to ignore).
+     */
+    public async markKofiWebhookProcessedAsync(
+        kofiTransactionId: string,
+        metadata: { type?: string; email?: string; tierName?: string | null }
+    ): Promise<boolean> {
+        const collection = this.db.collection('processedKofiWebhooks');
+        try {
+            await collection.insertOne({
+                kofi_transaction_id: kofiTransactionId,
+                type: metadata.type ?? null,
+                email: metadata.email ?? null,
+                tierName: metadata.tierName ?? null,
+                processedAt: new Date().toISOString(),
+            });
+            return true;
+        } catch (error: any) {
+            // E11000 = duplicate key: another concurrent retry beat us to it.
+            if (error?.code === 11000) {
+                return false;
+            }
             throw error;
         }
     }
@@ -184,13 +308,20 @@ class MongoDBService {
     }
 
     /**
-     * A utility method to wrap DB operations in a try-catch block
+     * A utility method to wrap DB operations in a try-catch block.
+     *
+     * The `context` string is logged alongside any error so we can tell
+     * which high-level operation failed (every call site passes a
+     * human-readable description like "Error saving user profile").
      */
-    private async executeDbOperationAsync<T>(operation: () => Promise<T>, errorMessage: string): Promise<T> {
+    private async executeDbOperationAsync<T>(operation: () => Promise<T>, context: string): Promise<T> {
         try {
             return await operation();
         } catch (error) {
-            logger.error('An error occurred executing MongoDB operation', { error: { message: error.message, stack: error.stack } });
+            logger.error('An error occurred executing MongoDB operation', {
+                context,
+                error: { message: error.message, stack: error.stack },
+            });
             throw error;
         }
     }

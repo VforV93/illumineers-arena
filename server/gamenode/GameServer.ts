@@ -28,6 +28,13 @@ import { getBotOpponents, getDeckByName } from '../bot/BotDeckProvider';
 import type { IDecklistInternal, IInternalCardEntry } from '../utils/deck/DeckInterfaces';
 import { authMiddleware, requireCardBackHandler, requireCardVariantHandler, requireModerator } from '../middleware/AuthMiddleWare';
 import { UserFactory } from '../utils/user/UserFactory';
+import { Role, RoleSource } from '../utils/RoleUtils';
+import { getMongoDbServiceAsync } from '../services/MongoDBService';
+import {
+    handleKofiWebhook,
+    handleLinkKofiEmail,
+    validateKofiWebhookVerificationToken,
+} from '../services/KofiWebhookService';
 import type { IQueueFormatKey, QueuedPlayer } from './QueueHandler';
 import { QueueHandler } from './QueueHandler';
 import { usernameContainsProfanity } from '../utils/profanityFilter/ProfanityFilter';
@@ -254,6 +261,149 @@ export class GameServer {
             }
         });
 
+
+        // ── Ko-fi webhook (no auth — verified via KOFI_VERIFICATION_TOKEN) ──
+        //
+        // This route is a thin wrapper around `handleKofiWebhook` (see
+        // `server/services/KofiWebhookService.ts`). All branching — dedupe,
+        // donation gating, cancellation grace period, role updates — lives in
+        // the service so it can be unit-tested without Express or Mongo.
+        //
+        // Contract with Ko-fi:
+        //   - Any non-200 response causes Ko-fi to retry the webhook. Unless the
+        //     request is malformed (400) or the verification token is wrong (403),
+        //     we ALWAYS respond 200 and acknowledge the event in the body.
+        //     Failures are logged; retries are not used as an error-recovery
+        //     mechanism, so the handler never bubbles to the global error middleware.
+        app.post('/kofi/webhook', express.urlencoded({ extended: true }), async (req, res) => {
+            try {
+                logger.info('Ko-fi webhook received', {
+                    contentType: req.headers['content-type'],
+                    hasBody: !!req.body,
+                    hasData: !!req.body?.data,
+                });
+
+                if (!req.body?.data) {
+                    logger.warn('Ko-fi webhook: no data field in body', {
+                        body: JSON.stringify(req.body).substring(0, 500),
+                    });
+                    return res.status(400).json({ error: 'Missing data field' });
+                }
+
+                const data = JSON.parse(req.body.data);
+
+                const verificationResult = validateKofiWebhookVerificationToken(
+                    data.verification_token,
+                    env.KOFI_VERIFICATION_TOKEN
+                );
+                if (verificationResult.valid === false) {
+                    logger[verificationResult.logLevel]('Ko-fi webhook rejected during verification', {
+                        reason: verificationResult.error,
+                        hasConfiguredToken:
+                            typeof env.KOFI_VERIFICATION_TOKEN === 'string' &&
+                            env.KOFI_VERIFICATION_TOKEN.trim().length > 0,
+                        hasRequestToken:
+                            typeof data.verification_token === 'string' &&
+                            data.verification_token.trim().length > 0,
+                    });
+                    return res.status(verificationResult.statusCode).json({ error: verificationResult.error });
+                }
+
+                logger.info('Ko-fi webhook parsed', {
+                    type: data.type,
+                    kofiTransactionId: data.kofi_transaction_id,
+                    email: data.email,
+                    tierName: data.tier_name,
+                    isSubscriptionPayment: data.is_subscription_payment,
+                });
+
+                const dbService = await getMongoDbServiceAsync();
+                const result = await handleKofiWebhook(data, dbService);
+                return res.status(200).json(result);
+            } catch (err) {
+                // Per the contract above: never bubble to the global error middleware.
+                // Log loudly (we're swallowing Ko-fi retries, so this is the only signal)
+                // and return 200 so Ko-fi doesn't pile up duplicates.
+                logger.error('Ko-fi webhook error (acknowledged to prevent Ko-fi retry storm):', {
+                    error: err instanceof Error ? { message: err.message, stack: err.stack } : String(err),
+                });
+                return res.status(200).json({ status: 'error_logged' });
+            }
+        });
+
+        // ── Ko-fi email linking ──
+        // Thin wrapper around `handleLinkKofiEmail` (see
+        // `server/services/KofiWebhookService.ts`). All logic — availability
+        // check, BE-6 reset-on-re-link, BE-8 E11000-as-409, pending webhook
+        // apply — lives in the service so it can be unit-tested directly.
+        app.post('/link-kofi-email', authMiddleware('link-kofi-email'), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                const userId = (req as any).user.getId();
+                const outcome = await handleLinkKofiEmail(req.body?.kofiEmail, userId, dbService);
+                return res.status(outcome.statusCode).json(outcome.body);
+            } catch (err) {
+                next(err);
+            }
+        });
+
+        app.get('/kofi-link-status', authMiddleware('kofi-link-status'), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                const userId = (req as any).user.getId();
+                const profile = await dbService.getUserProfileAsync(userId);
+                const kofiData = profile?.kofiData;
+
+                return res.status(200).json({
+                    linked: !!kofiData?.kofiEmail,
+                    kofiEmail: kofiData?.kofiEmail || null,
+                    tierName: kofiData?.tierName || null,
+                    isActive: kofiData?.isActive || false,
+                });
+            } catch (err) {
+                next(err);
+            }
+        });
+
+        // ── Admin: set user role ──
+        app.post('/admin/set-user-role', authMiddleware('admin-set-user-role'), requireModerator(), async (req, res, next) => {
+            try {
+                const { targetUserId, role, protect } = req.body;
+
+                if (!targetUserId || !role) {
+                    return res.status(400).json({ success: false, message: 'targetUserId and role are required' });
+                }
+                if (!Object.values(Role).includes(role)) {
+                    return res.status(400).json({ success: false, message: 'Invalid role' });
+                }
+
+                const dbService = await getMongoDbServiceAsync();
+                const targetUser = await dbService.getUserProfileAsync(targetUserId);
+                if (!targetUser) {
+                    return res.status(404).json({ success: false, message: 'User not found' });
+                }
+
+                const isProtected = protect === true;
+
+                await dbService.updateUserProfileAsync(targetUserId, {
+                    role,
+                    roleSource: RoleSource.Admin,
+                    roleProtected: isProtected,
+                    roleUpdatedAt: new Date().toISOString(),
+                });
+
+                logger.info('Admin set user role', {
+                    adminId: (req as any).user.getId(),
+                    targetUserId,
+                    newRole: role,
+                    protected: isProtected,
+                });
+
+                return res.status(200).json({ success: true, role, protected: isProtected });
+            } catch (err) {
+                next(err);
+            }
+        });
 
         app.get('/get-unimplemented', authMiddleware('get-unimplemented'), (req, res, next) => {
             try {

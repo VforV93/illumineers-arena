@@ -1,3 +1,5 @@
+import { logger } from '../logger';
+
 export enum Role {
     Common = 'Common',
     Legendary = 'Legendary',
@@ -5,6 +7,40 @@ export enum Role {
     Iconic = 'Iconic',
     SuperMod = 'SuperMod',
 }
+
+export enum RoleSource {
+    Default = 'default',
+    DiscordSync = 'discord_sync',
+    Admin = 'admin',
+    Kofi = 'kofi',
+}
+
+// Map Ko-fi tier names to app roles.
+// Must match exactly the tier names configured on the Ko-fi dashboard.
+const KOFI_TIER_MAP: Record<string, Role> = {
+    Legendary: Role.Legendary,
+    Enchanted: Role.Enchanted,
+};
+
+/**
+ * Maps a Ko-fi subscription tier name to an application Role.
+ *
+ * Only call this for subscription payments. Donations and shop orders must
+ * not be routed through this function — the webhook handler is responsible
+ * for gating them out of the role-update path.
+ *
+ * @param tierName Exact tier name from the Ko-fi webhook (`data.tier_name`)
+ * @returns The matching Role, or Role.Common if the tier is unrecognized.
+ */
+export const mapKofiTierToRole = (tierName: string | null | undefined): Role => {
+    if (tierName && KOFI_TIER_MAP[tierName]) {
+        return KOFI_TIER_MAP[tierName];
+    }
+    if (tierName) {
+        logger.warn('Ko-fi: unrecognized subscription tier, defaulting to Common', { tierName });
+    }
+    return Role.Common;
+};
 
 const ROLE_PRIORITY: Record<keyof typeof Role, number> = {
     [Role.SuperMod]: 0,

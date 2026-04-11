@@ -2,16 +2,11 @@ import type { User } from './User';
 import { AuthenticatedUser } from './User';
 import { logger } from '../../logger';
 import jwt from 'jsonwebtoken';
-import axios from 'axios';
 import * as Contract from '../../game/core/utils/Contract';
 import type { IUserDataEntity, IUserProfileDataEntity, UserPreferences } from '../../services/MongoDBInterfaces';
 import { getMongoDbServiceAsync } from '../../services/MongoDBService';
 import { ModerationType } from '../../services/MongoDBInterfaces';
-import { getGuildMemberWithRoleNames } from '../discord/discord';
-import { InMemoryCache } from '../cache/InMemoryCache';
-import type { Role } from '../RoleUtils';
-import { selectHighestPriorityRole } from '../RoleUtils';
-import { GUILD_ID } from '../discord/variables';
+import { Role, RoleSource } from '../RoleUtils';
 
 const getDefaultSoundPreferences = () => ({
     muteAllSound: false,
@@ -34,10 +29,6 @@ const getDefaultPreferences = (): UserPreferences => ({
 export class UserFactory {
     private dbServicePromise = getMongoDbServiceAsync();
     private readonly MS_PER_DAY = 24 * 60 * 60 * 1000;
-
-    // Cache for Discord guild member roles (5 minute TTL - roles don't change frequently)
-    // Caches both roles (array) and null (user not in guild) to avoid repeated API calls
-    private static readonly guildMemberCache = new InMemoryCache<{ id: string; name: Role }[] | null>(5 * 60 * 1000);
 
     private normalizeEmail(email?: string): string | null {
         if (!email) {
@@ -104,30 +95,8 @@ export class UserFactory {
                 throw new Error(`User profile not found for authenticated user ${basicUser.id}`);
             }
 
-            // Fetch Discord guild member roles and update user role in database
-            const roleNames = (userData.id === 'dev_exe66' || userData.id === 'dev_th3w4y') ? [{ id: userData.id, name: userData.role }] : await this.getGuildMemberAsync(token);
-
-            // Select the highest priority role from the available roles
-            const selectedRole = selectHighestPriorityRole(roleNames);
-
-            // Update role in database if it's different from current role
-            if (userData.role !== selectedRole) {
-                try {
-                    await dbService.updateUserProfileAsync(basicUser.id, { role: selectedRole });
-                    userData.role = selectedRole;
-                    logger.info('Updated user role in database', {
-                        userId: basicUser.id,
-                        role: selectedRole,
-                        hadRoles: roleNames?.length || 0
-                    });
-                } catch (error) {
-                    logger.error('Failed to update user role in database', {
-                        userId: basicUser.id,
-                        role: selectedRole,
-                        error: error instanceof Error ? error.message : String(error)
-                    });
-                }
-            }
+            // Check Ko-fi subscription expiry — downgrade if paid period has ended
+            userData = await this.checkKofiExpiryAsync(userData);
 
             // Re-check email whitelist on every request to ensure access is still valid
             if (userData.email) {
@@ -480,13 +449,13 @@ export class UserFactory {
             }
             const username = decoded.name;
             const email = decoded.email;
-            const _provider = decoded.provider;
+            const provider = decoded.provider;
             const _providerId = decoded.providerId;
 
             logger.info('Authenticating user with token', {
                 username,
                 email: email ? 'present' : 'missing',
-                provider: _provider,
+                provider,
                 providerId: _providerId
             });
 
@@ -496,7 +465,7 @@ export class UserFactory {
                 logger.warn('Authentication denied: Email not in whitelist or missing where required', {
                     email: email ? 'present' : 'missing',
                     username,
-                    provider: _provider
+                    provider,
                 });
                 throw new Error('Access denied: Your email address is not authorized to access this application.');
             }
@@ -526,7 +495,11 @@ export class UserFactory {
                 throw new Error('Username is required for user creation');
             }
 
-            // Create a new user profile (decoded.id is stable; email optional for providers like Discord)
+            // Create a new user profile (decoded.id is stable; email optional for providers like Discord).
+            // Ko-fi email is NOT auto-linked here — users must link it explicitly from the Preferences > Ko-fi
+            // tab to avoid accidentally crediting a Ko-fi purchase to the wrong account when two people
+            // share the same email (or to prevent a duplicate-key crash on first login if another user
+            // linked the same email first).
             const newUserId = decoded.id;
             const newUser = {
                 id: newUserId,
@@ -539,6 +512,10 @@ export class UserFactory {
                 preferences: getDefaultPreferences(),
                 needsUsernameChange: false,
                 moderation: null,
+                role: Role.Common,
+                roleSource: RoleSource.Default,
+                roleProtected: false,
+                provider: provider || 'discord',
             };
 
             // Save the user profile (may modify username if conflict exists)
@@ -668,61 +645,44 @@ export class UserFactory {
     }
 
 
-    private async getGuildMemberAsync(token: string): Promise<{ id: string; name: Role }[] | null> {
-        let userId: string | undefined;
-        try {
-            // Decode JWT to extract Discord access token and userId
-            const secret = process.env.NEXTAUTH_SECRET;
-            Contract.assertTrue(!!secret, 'NEXTAUTH_SECRET environment variable must be set and not empty for authentication to work');
-
-            const decoded = jwt.verify(token, secret) as { id: string; accessToken: string };
-            userId = decoded.id;
-
-            if (!userId) {
-                logger.warn('No user ID found in JWT token');
-                return null;
-            }
-
-            // Check cache first
-            const cached = UserFactory.guildMemberCache.get(userId);
-            if (cached !== undefined) {
-                return cached;
-            }
-
-            const discordAccessToken = decoded.accessToken;
-
-            if (!discordAccessToken) {
-                logger.warn('No Discord access token found in JWT', { decoded });
-                return null;
-            }
-
-            const member = await getGuildMemberWithRoleNames(GUILD_ID, discordAccessToken);
-
-            const roleNames = member?.roleNames || null;
-
-            if (member) {
-                logger.info('Successfully retrieved Discord guild member', {
-                    userId: decoded.id,
-                    GUILD_ID,
-                    roles: member.roles?.length || 0
-                });
-            }
-
-            // Cache the result (including null for users not in guild) to avoid repeated API calls
-            UserFactory.guildMemberCache.set(userId, roleNames);
-
-            return roleNames;
-        } catch (error) {
-            // Discord 401 = access token expired or revoked; force re-login so user gets a fresh token
-            if (axios.isAxiosError(error) && error.response?.status === 401) {
-                if (userId) {
-                    UserFactory.guildMemberCache.delete(userId);
-                }
-                logger.warn('Discord access token expired or invalid; user must re-login', { userId });
-                throw error;
-            }
-            logger.error('Error getting guild member:', { error: { message: error.message, stack: error.stack } });
-            return null;
+    /**
+     * Checks if a Ko-fi subscription has expired and downgrades the role to Common.
+     * Called on every login to enforce subscription expiry.
+     *
+     * Policy:
+     *   - Only Kofi-sourced roles are affected (other sources manage themselves).
+     *   - Users with no `expiresAt` are left alone — that represents an actively
+     *     paying subscriber (a fresh payment clears `expiresAt`).
+     *   - Once `expiresAt` has passed we downgrade to Common regardless of
+     *     `isActive`. The `isActive` flag alone is not a valid reason to keep
+     *     the tier: a bug in the webhook path could leave `isActive: true` on
+     *     a user whose paid period has already lapsed, and the login path is
+     *     the last line of defense.
+     */
+    private async checkKofiExpiryAsync(userData: IUserProfileDataEntity): Promise<IUserProfileDataEntity> {
+        if (userData.roleSource !== RoleSource.Kofi) {
+            return userData;
         }
+        if (!userData.kofiData?.expiresAt) {
+            return userData;
+        }
+
+        const expiresAt = new Date(userData.kofiData.expiresAt).getTime();
+        if (Date.now() < expiresAt) {
+            return userData;
+        }
+
+        // Paid period has expired — downgrade to Common
+        const dbService = await this.dbServicePromise;
+        const updatedKofiData = { ...userData.kofiData, expiresAt: undefined };
+        await dbService.updateUserProfileAsync(userData.id, {
+            role: Role.Common,
+            roleSource: RoleSource.Default,
+            roleUpdatedAt: new Date().toISOString(),
+            kofiData: updatedKofiData,
+        });
+
+        logger.info('Ko-fi subscription expired, downgraded to Common', { userId: userData.id });
+        return { ...userData, role: Role.Common, roleSource: RoleSource.Default, kofiData: updatedKofiData };
     }
 }

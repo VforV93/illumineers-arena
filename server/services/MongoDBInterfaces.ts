@@ -337,6 +337,9 @@ export interface IDailyGameStatsEntity {
     minDurationMs: number | null;
     maxDurationMs: number | null;
 
+    minDurationMsBySetId: Record<string, number>;
+    maxDurationMsBySetId: Record<string, number>;
+
     avgTurnNumber: number | null;
 
     firstPlayerWins: number;

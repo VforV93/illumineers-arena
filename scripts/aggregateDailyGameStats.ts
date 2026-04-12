@@ -286,6 +286,9 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
                 bySetId: [
                     { $group: { _id: '$setId', count: { $sum: 1 } } }
                 ],
+                durationBySetId: [
+                    { $group: { _id: '$setId', minDurationMs: { $min: '$durationMs' }, maxDurationMs: { $max: '$durationMs' } } }
+                ],
                 byHour: [
                     { $addFields: { _endedDate: { $dateFromString: { dateString: '$endedAt' } } } },
                     { $group: { _id: { $hour: '$_endedDate' }, count: { $sum: 1 } } }
@@ -1063,6 +1066,16 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
         avgDurationMs: round2(summary.avgDurationMs),
         minDurationMs: summary.minDurationMs ?? null,
         maxDurationMs: summary.maxDurationMs ?? null,
+        minDurationMsBySetId: Object.fromEntries(
+            result.durationBySetId
+                .filter((r: { _id: string; minDurationMs: number | null }) => r.minDurationMs != null)
+                .map((r: { _id: string; minDurationMs: number }) => [r._id, r.minDurationMs])
+        ),
+        maxDurationMsBySetId: Object.fromEntries(
+            result.durationBySetId
+                .filter((r: { _id: string; maxDurationMs: number | null }) => r.maxDurationMs != null)
+                .map((r: { _id: string; maxDurationMs: number }) => [r._id, r.maxDurationMs])
+        ),
 
         avgTurnNumber: round2(summary.avgTurnNumber),
 

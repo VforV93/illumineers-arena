@@ -497,11 +497,13 @@ async function rollupSets(
 
         for (const day of dailyDocs) {
             totalGames += day.bySetId[setId] ?? 0;
-            if (day.minDurationMs != null) {
-                minDurationMs = minDurationMs == null ? day.minDurationMs : Math.min(minDurationMs, day.minDurationMs);
+            const dayMin = day.minDurationMsBySetId[setId];
+            const dayMax = day.maxDurationMsBySetId[setId];
+            if (dayMin != null) {
+                minDurationMs = minDurationMs == null ? dayMin : Math.min(minDurationMs, dayMin);
             }
-            if (day.maxDurationMs != null) {
-                maxDurationMs = maxDurationMs == null ? day.maxDurationMs : Math.max(maxDurationMs, day.maxDurationMs);
+            if (dayMax != null) {
+                maxDurationMs = maxDurationMs == null ? dayMax : Math.max(maxDurationMs, dayMax);
             }
         }
 

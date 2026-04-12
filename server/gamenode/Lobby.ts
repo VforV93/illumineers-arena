@@ -2070,9 +2070,13 @@ export class Lobby {
         const player1Snapshot = buildPlayerSnapshot(players[0]);
         const player2Snapshot = buildPlayerSnapshot(players[1]);
 
-        const getDeckColors = async (playerId: string, deckId: string): Promise<string[] | undefined> => {
+        const getDeckColors = async (player: Player, deckId: string): Promise<string[] | undefined> => {
+            // Prefer the auth user ID (same field getDeckAsync queries against in the decks collection).
+            // Fall back to player.id for bots / unauthenticated players — those decks are not in the DB
+            // anyway, so the BOT_DECK_COLORS fallback below handles them.
+            const userId = player.lobbyUser?.getId() ?? player.id;
             try {
-                const deck = await mongoService.getDeckAsync(playerId, deckId);
+                const deck = await mongoService.getDeckAsync(userId, deckId);
                 if (deck?.deck?.ink_colors) {
                     return deck.deck.ink_colors;
                 }
@@ -2083,8 +2087,8 @@ export class Lobby {
             return BOT_DECK_COLORS[deckId];
         };
 
-        const player1DeckColors = await getDeckColors(players[0].id, player1DeckId);
-        const player2DeckColors = await getDeckColors(players[1].id, player2DeckId);
+        const player1DeckColors = await getDeckColors(players[0], player1DeckId);
+        const player2DeckColors = await getDeckColors(players[1], player2DeckId);
 
         const record: IGameRecordEntity = {
             gameId: game.id,

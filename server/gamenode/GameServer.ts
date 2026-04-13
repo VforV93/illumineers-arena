@@ -1029,6 +1029,23 @@ export class GameServer {
             }
         });
 
+        app.get('/account/game-history-filters', authMiddleware(), async (req, res, next) => {
+            try {
+                const user = req.user;
+                const mongoService = await requireMongoService(res);
+                if (!mongoService) {
+                    return;
+                }
+
+                const filters = await mongoService.getGameHistoryAvailableFiltersForUserAsync(user.getId());
+
+                return res.json({ success: true, filters });
+            } catch (err) {
+                logger.error('GameServer (account/game-history-filters) Server error: ', err);
+                next(err);
+            }
+        });
+
         app.get('/account/match-games/:matchId', authMiddleware(), async (req, res, next) => {
             try {
                 const user = req.user;

@@ -1060,6 +1060,56 @@ class MongoDBService {
     }
 
     /**
+     * Distinct set / queue / format / mode values appearing in this user's finished games.
+     * Single aggregation — used by the client for history filters without loading deck stats.
+     */
+    public getGameHistoryAvailableFiltersForUserAsync(userId: string): Promise<{
+        setIds: string[];
+        matchmakingTypes: string[];
+        formats: string[];
+        modes: string[];
+    }> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('gameRecords');
+            const rows = await collection
+                .aggregate([
+                    { $match: { $or: [{ player1Id: userId }, { player2Id: userId }] } },
+                    {
+                        $group: {
+                            _id: null,
+                            setIds: { $addToSet: '$setId' },
+                            matchmakingTypes: { $addToSet: '$matchmakingType' },
+                            formats: { $addToSet: '$gameFormat' },
+                            modes: { $addToSet: '$gamesToWinMode' },
+                        },
+                    },
+                ])
+                .toArray();
+
+            if (rows.length === 0) {
+                return { setIds: [], matchmakingTypes: [], formats: [], modes: [] };
+            }
+
+            const row = rows[0] as {
+                setIds?: unknown[];
+                matchmakingTypes?: unknown[];
+                formats?: unknown[];
+                modes?: unknown[];
+            };
+
+            const isNonEmptyString = (v: unknown): v is string =>
+                typeof v === 'string' && v.length > 0;
+
+            return {
+                setIds: (row.setIds ?? []).filter(isNonEmptyString).sort(),
+                matchmakingTypes: (row.matchmakingTypes ?? []).filter(isNonEmptyString).sort(),
+                formats: (row.formats ?? []).filter(isNonEmptyString).sort(),
+                modes: (row.modes ?? []).filter(isNonEmptyString).sort(),
+            };
+        }, 'Error fetching game history available filters');
+    }
+
+    /**
      * Aggregates game stats for a user from game records, matching the given filters.
      * Returns counts for total/wins/losses/draws and OTP/OTD breakdowns.
      */

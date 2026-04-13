@@ -40,6 +40,7 @@ import {
     findOrCreateBreakdown,
     findOrCreateMatchup,
     pruneRecentResults,
+    updateByTurnRecord,
     updateStatBlock,
     updateWinStreak,
 } from '../utils/stats/deckStatsHelpers';
@@ -1718,7 +1719,7 @@ export class Lobby {
      * Updates a player's deck stats in the deckStats collection.
      * Only tracks stats for Quick and Ranked matches.
      */
-    private async updateLorcanaPlayerStatsAsync(updatingPlayer: Player, opponentPlayer: Player, score: ScoreType, matchResult?: GameResult): Promise<IStatsMessageFormat> {
+    private async updateLorcanaPlayerStatsAsync(updatingPlayer: Player, opponentPlayer: Player, score: ScoreType, turnNumber: number, matchResult?: GameResult): Promise<IStatsMessageFormat> {
         try {
             // Skip stats for Custom/Private games
             if (this.matchmakingType !== MatchmakingType.Quick && this.matchmakingType !== MatchmakingType.Ranked && this.matchmakingType !== MatchmakingType.Bot) {
@@ -1835,7 +1836,17 @@ export class Lobby {
                 }
             }
 
-            // 6. Update recent results: newest first, max 10 per (setId × matchmakingType × mode × format)
+            // 6. Update by-turn game-level records
+            updateByTurnRecord(deckStats.overallByTurn, turnNumber, result, wasOtp);
+            updateByTurnRecord(breakdown.byTurn, turnNumber, result, wasOtp);
+
+            // 6b. Update by-turn match-level records (only when a match result is provided)
+            if (matchResult !== undefined) {
+                updateByTurnRecord(deckStats.overallMatchByTurn, turnNumber, matchResult, wasOtp);
+                updateByTurnRecord(breakdown.byTurnMatch, turnNumber, matchResult, wasOtp);
+            }
+
+            // 7. Update recent results: newest first, max 10 per (setId × matchmakingType × mode × format)
             deckStats.recentResults.unshift({
                 gameId,
                 result,
@@ -1846,10 +1857,11 @@ export class Lobby {
                 setId,
                 otp: wasOtp,
                 playedAt,
+                turnNumber,
             });
             deckStats.recentResults = pruneRecentResults(deckStats.recentResults);
 
-            // 7. Persist
+            // 8. Persist
             deckStats.updatedAt = playedAt;
             await mongoService.upsertDeckStatsAsync(deckStats);
 
@@ -1912,15 +1924,6 @@ export class Lobby {
                     ${!game.finishedAt ? 'game finishedAt missing' : ''} `);
             }
 
-            if (game.roundNumber <= 1) {
-                player1IllumineersArenaStatus.message = 'stats not updated due to game ending before round 2';
-                player1IllumineersArenaStatus.type = StatsSaveStatus.Warning;
-                player2IllumineersArenaStatus.message = 'stats not updated due to game ending before turn 2';
-                player2IllumineersArenaStatus.type = StatsSaveStatus.Warning;
-                logger.info('stats not updated due to game ending before turn 2', { lobbyId: this.id });
-                return;
-            }
-
             // Determine match results (Bo1: match = game; Bo3: track only when set is complete)
             let player1MatchResult: GameResult | undefined;
             let player2MatchResult: GameResult | undefined;
@@ -1938,8 +1941,8 @@ export class Lobby {
                 player2MatchResult = p2Wins >= 2 ? 'win' : 'loss';
             }
 
-            player1IllumineersArenaStatus = await this.updateLorcanaPlayerStatsAsync(player1, player2, player1Score, player1MatchResult);
-            player2IllumineersArenaStatus = await this.updateLorcanaPlayerStatsAsync(player2, player1, player2Score, player2MatchResult);
+            player1IllumineersArenaStatus = await this.updateLorcanaPlayerStatsAsync(player1, player2, player1Score, game.roundNumber, player1MatchResult);
+            player2IllumineersArenaStatus = await this.updateLorcanaPlayerStatsAsync(player2, player1, player2Score, game.roundNumber, player2MatchResult);
 
             logger.info(`Lobby ${this.id}: Successfully updated deck stats for game ${game.id}`);
         } finally {

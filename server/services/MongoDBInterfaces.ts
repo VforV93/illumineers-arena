@@ -156,6 +156,8 @@ export interface IStatBreakdown {
     matchMatchups?: IColorMatchupRecord[]; // Matchup stats at the MATCH level
     currentMatchWinStreak?: number;
     longestMatchWinStreak?: number;
+    byTurn: Record<number, IStatBlock>;        // game-level W/L/D keyed by ending turn number
+    byTurnMatch: Record<number, IStatBlock>;   // match-level W/L/D keyed by ending turn number
 }
 
 export interface IRecentGameResult {
@@ -168,6 +170,7 @@ export interface IRecentGameResult {
     setId: string;
     otp: boolean;
     playedAt: string;             // ISO string
+    turnNumber: number;           // turn at which the game ended
 }
 
 export interface IDeckStatsEntity {
@@ -176,6 +179,8 @@ export interface IDeckStatsEntity {
     userId: string;
     overall: IStatBlock;
     overallMatch?: IStatBlock;    // Overall match-level W/L/D
+    overallByTurn: Record<number, IStatBlock>;       // game-level W/L/D keyed by ending turn number
+    overallMatchByTurn: Record<number, IStatBlock>;  // match-level W/L/D keyed by ending turn number
     breakdowns: IStatBreakdown[];
     recentResults: IRecentGameResult[];
     updatedAt: string;            // ISO string

@@ -22,6 +22,7 @@ import {
     findOrCreateMatchup,
     pruneRecentResults,
     updateStatBlock,
+    updateByTurnRecord,
     updateWinStreak,
 } from '../server/utils/stats/deckStatsHelpers';
 
@@ -815,6 +816,7 @@ function computeDeckStats(
         const setId = record.setId;
         const matchmakingType = record.matchmakingType ?? MatchmakingType.Quick;
         const firstPlayerId = record.firstPlayerId;
+        const turnNum = record.turnNumber ?? 1;
 
         // Process for each player perspective
         const sides: {
@@ -844,10 +846,12 @@ function computeDeckStats(
 
             // Overall
             updateStatBlock(stats.overall, result, otp);
+            updateByTurnRecord(stats.overallByTurn, turnNum, result, otp);
 
             // Breakdown
             const bd = findOrCreateBreakdown(stats, { matchmakingType, format, mode, setId });
             updateStatBlock(bd.stats, result, otp);
+            updateByTurnRecord(bd.byTurn, turnNum, result, otp);
             updateWinStreak(bd, result);
 
             // Matchup within breakdown
@@ -860,6 +864,7 @@ function computeDeckStats(
                     stats.overallMatch = createEmptyStatBlock();
                 }
                 updateStatBlock(stats.overallMatch, result, otp);
+                updateByTurnRecord(stats.overallMatchByTurn, turnNum, result, otp);
 
                 if (!bd.matchStats) {
                     bd.matchStats = createEmptyStatBlock();
@@ -875,6 +880,7 @@ function computeDeckStats(
                 }
 
                 updateStatBlock(bd.matchStats, result, otp);
+                updateByTurnRecord(bd.byTurnMatch, turnNum, result, otp);
 
                 const matchMu = findOrCreateMatchup(bd.matchMatchups, opponentColors);
                 updateStatBlock(matchMu, result, otp);
@@ -900,6 +906,7 @@ function computeDeckStats(
                 setId,
                 otp,
                 playedAt: record.startedAt,
+                turnNumber: turnNum,
             };
             stats.recentResults.unshift(recentEntry);
             stats.recentResults = pruneRecentResults(stats.recentResults);
@@ -951,6 +958,10 @@ function computeDeckStats(
         const setId = game1.setId;
         const matchmakingType = game1.matchmakingType ?? MatchmakingType.Quick;
 
+        // The decisive game is the last game in the sorted sequence
+        const decisiveGame = games[games.length - 1];
+        const matchTurnNumber = decisiveGame.turnNumber ?? 1;
+
         const sides = [
             { deckId: player1DeckId, playerId: player1Id, opponentDeckId: player2DeckId },
             { deckId: player2DeckId, playerId: player2Id, opponentDeckId: player1DeckId },
@@ -971,6 +982,7 @@ function computeDeckStats(
                 stats.overallMatch = createEmptyStatBlock();
             }
             updateStatBlock(stats.overallMatch, matchResult, otp);
+            updateByTurnRecord(stats.overallMatchByTurn, matchTurnNumber, matchResult, otp);
 
             // Breakdown-level match stats
             const bd = findOrCreateBreakdown(stats, { matchmakingType, format, mode, setId });
@@ -988,6 +1000,7 @@ function computeDeckStats(
             }
 
             updateStatBlock(bd.matchStats, matchResult, otp);
+            updateByTurnRecord(bd.byTurnMatch, matchTurnNumber, matchResult, otp);
 
             const matchMu = findOrCreateMatchup(bd.matchMatchups, opponentColors);
             updateStatBlock(matchMu, matchResult, otp);

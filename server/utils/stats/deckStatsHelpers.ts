@@ -51,11 +51,26 @@ export function updateStatBlock(block: IStatBlock, result: GameResult, wasOtp: b
     otpOrOtdRecord.draws += 1;
 }
 
+export function updateByTurnRecord(
+    byTurn: Record<number, IStatBlock>,
+    turnNumber: number,
+    result: GameResult,
+    wasOtp: boolean
+): void {
+    if (!byTurn[turnNumber]) {
+        byTurn[turnNumber] = createEmptyStatBlock();
+    }
+    updateStatBlock(byTurn[turnNumber], result, wasOtp);
+}
+
 export function createEmptyDeckStats(deckId: string, userId: string, updatedAt: string): IDeckStatsEntity {
     return {
         deckId,
         userId,
         overall: createEmptyStatBlock(),
+        overallMatch: createEmptyStatBlock(),
+        overallByTurn: {},
+        overallMatchByTurn: {},
         breakdowns: [],
         recentResults: [],
         updatedAt,
@@ -87,6 +102,8 @@ export function findOrCreateBreakdown(
         matchups: [],
         currentWinStreak: 0,
         longestWinStreak: 0,
+        byTurn: {},
+        byTurnMatch: {},
     };
 
     stats.breakdowns.push(breakdown);

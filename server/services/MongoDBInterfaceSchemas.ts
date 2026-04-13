@@ -183,6 +183,8 @@ const iStatBreakdownSchema = z.object({
     matchMatchups: z.array(iColorMatchupRecordSchema).optional(),
     currentMatchWinStreak: z.number().optional(),
     longestMatchWinStreak: z.number().optional(),
+    byTurn: z.record(z.coerce.number(), iStatBlockSchema),
+    byTurnMatch: z.record(z.coerce.number(), iStatBlockSchema),
 });
 
 const iRecentGameResultSchema = z.object({
@@ -195,6 +197,8 @@ const iRecentGameResultSchema = z.object({
     setId: z.string(),
     otp: z.boolean(),
     playedAt: z.string(),
+    turnNumber: z.number().int()
+        .min(1),
 });
 
 export const iDeckStatsEntitySchema = z.object({
@@ -203,6 +207,8 @@ export const iDeckStatsEntitySchema = z.object({
     userId: z.string(),
     overall: iStatBlockSchema,
     overallMatch: iStatBlockSchema.optional(),
+    overallByTurn: z.record(z.coerce.number(), iStatBlockSchema),
+    overallMatchByTurn: z.record(z.coerce.number(), iStatBlockSchema),
     breakdowns: z.array(iStatBreakdownSchema),
     recentResults: z.array(iRecentGameResultSchema),
     updatedAt: z.string(),

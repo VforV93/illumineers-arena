@@ -4,7 +4,7 @@ function card(id: string, internalName: string, count: number, cost: number, typ
     return { id, internalName, count, cost, type };
 }
 
-// Ursula — Amber/Emerald midrange, questing-focused (Pocahontas package)
+// Ursula — Amber/Amethyst midrange, questing-focused (Pocahontas package)
 const URSULA_DECK: IDecklistInternal = {
     deckID: 'bot_ursula-deck1',
     deck: [
@@ -54,7 +54,7 @@ const SCAR_DECK: IDecklistInternal = {
 };
 
 export const BOT_DECK_COLORS: Record<string, string[]> = {
-    'bot_ursula-deck1': ['amber', 'emerald'],
+    'bot_ursula-deck1': ['amber', 'amethyst'],
     'bot_scar-deck1': ['amber', 'ruby'],
 };
 

@@ -153,8 +153,8 @@ const BOT_DEFINITIONS = [
 ] as const;
 
 const BOT_DECK_DEFINITIONS: DeckDefinition[] = [
-    { userId: 'bot_ursula', deckNum: 1, name: 'Ursula Bot Deck', colors: ['amber', 'emerald'] },
-    { userId: 'bot_scar', deckNum: 1, name: 'Scar Bot Deck', colors: ['ruby', 'amber'] },
+    { userId: 'bot_ursula', deckNum: 1, name: 'Ursula Bot Deck', colors: ['amber', 'amethyst'] },
+    { userId: 'bot_scar', deckNum: 1, name: 'Scar Bot Deck', colors: ['amber', 'ruby'] },
 ];
 
 // ---------------------------------------------------------------------------

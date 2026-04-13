@@ -4,9 +4,9 @@ function card(id: string, internalName: string, count: number, cost: number, typ
     return { id, internalName, count, cost, type };
 }
 
-// Ursula — Amber/Emerald midrange, questing-focused (Pocahontas package)
+// Ursula — Amber/Amethyst midrange, questing-focused (Pocahontas package)
 const URSULA_DECK: IDecklistInternal = {
-    deckID: 'bot-ursula-deck',
+    deckID: 'bot_ursula-deck1',
     deck: [
         card('45_JAF', 'palace guard_spectral sentry', 4, 1, 'Character'),
         card('16_SSK', 'daisy duck_donald\'s date', 4, 1, 'Character'),
@@ -31,7 +31,7 @@ const URSULA_DECK: IDecklistInternal = {
 
 // Scar — Amber/Ruby control-midrange, removal and big threats
 const SCAR_DECK: IDecklistInternal = {
-    deckID: 'bot-scar-deck',
+    deckID: 'bot_scar-deck1',
     deck: [
         card('106_WHI', 'tinker bell_fancy footwork', 4, 1, 'Character'),
         card('131_ARI', 'toby_dogged companion', 2, 1, 'Character'),
@@ -51,6 +51,11 @@ const SCAR_DECK: IDecklistInternal = {
         card('113_TFC', 'maleficent_monstrous dragon', 4, 9, 'Character'),
         card('28_WSP', 'raging storm', 2, 8, 'Action'),
     ],
+};
+
+export const BOT_DECK_COLORS: Record<string, string[]> = {
+    'bot_ursula-deck1': ['amber', 'amethyst'],
+    'bot_scar-deck1': ['amber', 'ruby'],
 };
 
 export interface IBotOpponentConfig {

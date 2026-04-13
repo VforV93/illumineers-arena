@@ -10,10 +10,7 @@ export interface FormatMessage {
 type MessageText = string | (string | number)[];
 
 export class GameChat {
-    public messages: {
-        date: Date;
-        message: MessageText | { alert: { type: string; message: string | string[] } };
-    }[] = [];
+    public messages: { date: Date; message: MessageText | { alert: { type: string; message: string | string[] } } }[] = [];
 
     private readonly pushUpdate: () => void;
 

@@ -1,6 +1,6 @@
 import type Socket from '../socket';
 import type { LorcanaGameFormat, IGameWinHistory, IStatsMessageFormat, IBestOfThreeHistory } from '../LorcanaGameFormat';
-import { Bo3SetEndedReason, StatsSaveStatus, StatsSource } from '../LorcanaGameFormat';
+import { Bo3SetEndedReason, MatchmakingType, StatsSaveStatus, StatsSource } from '../LorcanaGameFormat';
 import { RematchMode } from '../LorcanaGameFormat';
 import { GamesToWinMode } from '../LorcanaGameFormat';
 import * as EnumHelpers from '../game/core/utils/EnumHelpers';
@@ -30,6 +30,20 @@ import type { DiscordDispatcher } from '../game/core/DiscordDispatcher';
 import type { IQueueFormatKey } from './QueueHandler';
 import { SimpleActionTimer } from '../game/core/actionTimer/SimpleActionTimer';
 import { PlayerTimeRemainingStatus } from '../game/core/actionTimer/IActionTimer';
+import { getMongoDbServiceAsync } from '../services/MongoDBService';
+import type { IBo3SetEndResultEntity, IGameRecordEntity, IPlayerSnapshot, IDeckStatsEntity, GameResult } from '../services/MongoDBInterfaces';
+import { getRuntimeSettings } from '../runtimeSettings';
+import { BOT_DECK_COLORS } from '../bot/BotDeckProvider';
+import {
+    createEmptyDeckStats,
+    createEmptyStatBlock,
+    findOrCreateBreakdown,
+    findOrCreateMatchup,
+    pruneRecentResults,
+    updateByTurnRecord,
+    updateStatBlock,
+    updateWinStreak,
+} from '../utils/stats/deckStatsHelpers';
 
 const MAX_CHAT_MESSAGE_LENGTH = 500;
 
@@ -53,14 +67,6 @@ interface LobbyUserWrapper extends LobbySpectatorWrapper {
     role: Role;
 }
 
-
-export enum MatchmakingType {
-    Custom = 'Custom',
-    Private = 'Private',
-    Quick = 'Quick',
-    Bot = 'Bot',
-}
-
 export interface RematchRequest {
     initiator?: string;
     mode: RematchMode;
@@ -78,6 +84,7 @@ export class Lobby {
     private static readonly Bo3TransitionCountdownSeconds = 10;
 
     private readonly _id: string;
+    private _currentMatchId: string;
     private readonly _lobbyName: string;
     public readonly isPrivate: boolean;
     private readonly connectionLink?: string;
@@ -131,6 +138,8 @@ export class Lobby {
     private claimVictoryTargetPlayerId: string | null = null;
     private claimVictoryAutoForfeitTimer: NodeJS.Timeout | null = null;
 
+    private persistedGameIds = new Set<string>();
+
     public constructor(
         lobbyName: string,
         matchmakingType: MatchmakingType,
@@ -147,6 +156,7 @@ export class Lobby {
             `Lobby game type ${matchmakingType} doesn't match any MatchmakingType values`
         );
         this._id = uuid();
+        this._currentMatchId = uuid();
         this._lobbyName = lobbyName || `Game #${this._id.substring(0, 6)}`;
         this.gameChat = new GameChat(() => this.sendLobbyState());
         this.connectionLink = (matchmakingType !== MatchmakingType.Quick && matchmakingType !== MatchmakingType.Bot) ? this.createLobbyLink() : null;
@@ -229,7 +239,7 @@ export class Lobby {
         };
 
         this.bo3NextGameConfirmedBy = new Set<string>();
-        this.initializeBo3LobbyReadyTimer();
+        // this.initializeBo3LobbyReadyTimer(); // This is currently disabled as Bo3 doesn't have Lobby.
     }
 
     /**
@@ -245,6 +255,43 @@ export class Lobby {
             }
         }
         return winsPerPlayer;
+    }
+
+    private getLastGameWinnerId(): string | 'draw' | undefined {
+        if (this.winHistory.gamesToWinMode === GamesToWinMode.BestOfOne) {
+            return this.winHistory.lastWinnerId;
+        }
+
+        const bo3History = this.winHistory as IBestOfThreeHistory;
+        if (bo3History.winnerIdsInOrder.length === 0) {
+            return undefined;
+        }
+        return bo3History.winnerIdsInOrder[bo3History.winnerIdsInOrder.length - 1];
+    }
+
+    private getPlayerDeckId(player: Player): string | undefined {
+        return player.lobbyDeck?.id ?? player.lobbyDeck?.originalDeckList?.deckID;
+    }
+
+    private getBo3SetEndResultSnapshot(): IBo3SetEndResultEntity | undefined {
+        Contract.assertTrue(this.winHistory.gamesToWinMode === GamesToWinMode.BestOfThree);
+        const bo3History = this.winHistory as IBestOfThreeHistory;
+
+        if (bo3History.setEndResult) {
+            return {
+                endedReason: bo3History.setEndResult.endedReason,
+                concedingPlayerId: (bo3History.setEndResult as any).concedingPlayerId,
+                timeoutPlayerId: (bo3History.setEndResult as any).timeoutPlayerId
+            };
+        }
+
+        const winsPerPlayer = this.countWinsPerPlayer(bo3History.winnerIdsInOrder);
+        const hasWinner = Object.values(winsPerPlayer).some((wins) => wins >= 2);
+        if (hasWinner) {
+            return { endedReason: Bo3SetEndedReason.WonTwoGames };
+        }
+
+        return undefined;
     }
 
     /**
@@ -760,6 +807,7 @@ export class Lobby {
     }
 
     private rematch() {
+        this._currentMatchId = uuid();
         const mode = this.rematchRequest?.mode;
 
         // Clear the rematch request and reset the game.
@@ -922,6 +970,11 @@ export class Lobby {
             }
             case GamesToWinMode.BestOfThree: {
                 Contract.assertTrue(this.winHistory.gamesToWinMode === GamesToWinMode.BestOfThree);
+                const bo3History = this.winHistory as IBestOfThreeHistory;
+                const firstPlayerId = this.game.initialFirstPlayer?.id;
+                if (firstPlayerId && bo3History.game1FirstPlayerId === undefined) {
+                    bo3History.game1FirstPlayerId = firstPlayerId;
+                }
                 if (winnerId) {
                     this.winHistory.winnerIdsInOrder.push(winnerId);
                     logger.info(`Lobby: Bo3 game ${this.winHistory.winnerIdsInOrder.length} ${winnerId === 'draw' ? 'ended in a draw' : `won by ${winnerId}`}`, { lobbyId: this.id });
@@ -1668,52 +1721,166 @@ export class Lobby {
 
 
     /**
-     * Private method to update a players stats on Illumineers Arena
+     * Updates a player's deck stats in the deckStats collection.
+     * Only tracks stats for Quick and Ranked matches.
      */
-    private updateLorcanaPlayerStatsAsync(_updatingPlayer: Player, _opponentPlayer: Player, _score: ScoreType): Promise<IStatsMessageFormat> {
-        // TODO: implement this once we are ready to store a bit of stats
-        // Placeholder until real implementation is enabled (commented block below).
-        return Promise.resolve({
-            type: StatsSaveStatus.Success,
-            source: StatsSource.IllumineersArena,
-            message: 'stats update not yet implemented (placeholder)',
-        });
+    private async updateLorcanaPlayerStatsAsync(updatingPlayer: Player, opponentPlayer: Player, score: ScoreType, turnNumber: number, matchResult?: GameResult): Promise<IStatsMessageFormat> {
+        try {
+            // Skip stats for Custom/Private games
+            if (this.matchmakingType !== MatchmakingType.Quick && this.matchmakingType !== MatchmakingType.Ranked && this.matchmakingType !== MatchmakingType.Bot) {
+                return { type: StatsSaveStatus.Warning, source: StatsSource.IllumineersArena, message: 'stats only tracked for Quick, Ranked, and Bot matches' };
+            }
 
-        // try {
-        //     Contract.assertNotNullLike(updatingPlayer.lobbyDeck, `Updating player ${updatingPlayer.id} has no deck assigned at stats update time`);
-        //     Contract.assertNotNullLike(opponentPlayer.lobbyDeck, `Opponent player ${opponentPlayer.id} has no deck assigned at stats update time`);
+            if (!updatingPlayer.lobbyUser.isAuthenticatedUser()) {
+                return { type: StatsSaveStatus.Warning, source: StatsSource.IllumineersArena, message: 'deck stats can only be saved for logged-in users' };
+            }
 
-        //     if (!updatingPlayer.lobbyUser.isAuthenticatedUser()) {
-        //         return { type: StatsSaveStatus.Warning,
-        //             source: StatsSource.Karabast,
-        //             message: 'deck stats can only be saved for logged-in users' };
-        //     }
-        //     if (!updatingPlayer.lobbyDeck.isPresentInDb) {
-        //         return { type: StatsSaveStatus.Warning,
-        //             source: StatsSource.Karabast,
-        //             message: 'stats can only be updated for saved decks' };
-        //     }
+            const mongoService = await getMongoDbServiceAsync();
+            if (!mongoService) {
+                return { type: StatsSaveStatus.Error, source: StatsSource.IllumineersArena, message: 'database unavailable' };
+            }
 
-        //     // Get the deck service
-        //     const opponentPlayerLeaderId = await this.cardDataGetter.getCardBySetCodeAsync(opponentPlayer.lobbyDeck.leader.id);
-        //     const opponentPlayerBaseId = await this.cardDataGetter.getCardBySetCodeAsync(opponentPlayer.lobbyDeck.base.id);
-        //     await this.server.deckService.updateDeckStatsAsync(
-        //         updatingPlayer.lobbyUser.getId(),
-        //         updatingPlayer.lobbyDeck.id,
-        //         score,
-        //         opponentPlayerLeaderId.internalName,
-        //         opponentPlayerBaseId.internalName,
-        //     );
-        //     logger.info(`Lobby ${this.id}: Successfully updated deck stats in Karabast for game ${this.id}`, { lobbyId: this.id, userId: updatingPlayer.lobbyUser.getId() });
-        //     return { type: StatsSaveStatus.Success,
-        //         source: StatsSource.Karabast,
-        //         message: 'deck stats successfully updated' };
-        // } catch (error) {
-        //     logger.error(`Lobby ${this.id}: Error updating deck Karabast stats for a player:`, { error: { message: error.message, stack: error.stack }, lobbyId: this.id, userId: updatingPlayer.lobbyUser.getId() });
-        //     return { type: StatsSaveStatus.Error,
-        //         source: StatsSource.Karabast,
-        //         message: 'an error occurred while updating stats' };
-        // }
+            const deckId = this.getPlayerDeckId(updatingPlayer);
+            if (!deckId) {
+                return { type: StatsSaveStatus.Warning, source: StatsSource.IllumineersArena, message: 'deck ID not available' };
+            }
+
+            const userId = updatingPlayer.lobbyUser.getId();
+
+            // Skip stats for built-in decks — users should save as their own to track stats
+            const updatingDeckEntity = await mongoService.getDeckAsync(userId, deckId);
+            if (updatingDeckEntity?.deck?.isBuiltInDeck) {
+                return { type: StatsSaveStatus.Warning, source: StatsSource.IllumineersArena, message: 'stats not tracked for built-in decks' };
+            }
+            const opponentDeckId = this.getPlayerDeckId(opponentPlayer);
+            const result: GameResult = score === ScoreType.Win ? 'win' : score === ScoreType.Lose ? 'loss' : 'draw';
+            const wasOtpGame = this.game.initialFirstPlayer?.id === updatingPlayer.id;
+            const bo3ForMatchOtp = this.winHistory.gamesToWinMode === GamesToWinMode.BestOfThree ? (this.winHistory as IBestOfThreeHistory) : undefined;
+            const wasOtpMatch =
+                bo3ForMatchOtp?.game1FirstPlayerId !== undefined
+                    ? bo3ForMatchOtp.game1FirstPlayerId === updatingPlayer.id
+                    : wasOtpGame;
+            const format = this.gameFormat;
+            const mode = this.gamesToWinMode;
+            const setId = getRuntimeSettings().currentSetId ?? '';
+            const matchmakingType = this.matchmakingType;
+            const gameId = this.game.id;
+            const playedAt = new Date().toISOString();
+
+            // Get opponent ink colors from their deck entity in the DB
+            let opponentColors = 'unknown';
+            if (opponentDeckId && opponentPlayer.lobbyUser) {
+                const opponentDeck = await mongoService.getDeckAsync(opponentPlayer.lobbyUser.getId(), opponentDeckId);
+                if (opponentDeck?.deck?.ink_colors) {
+                    opponentColors = [...opponentDeck.deck.ink_colors].sort().join('/');
+                }
+            }
+            // Fallback for bot decks (not stored in DB)
+            if (opponentColors === 'unknown' && opponentDeckId) {
+                const botColors = BOT_DECK_COLORS[opponentDeckId];
+                if (botColors) {
+                    opponentColors = [...botColors].sort().join('/');
+                }
+            }
+
+            // Load or create stats document
+            const deckStats: IDeckStatsEntity = (await mongoService.getDeckStatsAsync(deckId)) ??
+              createEmptyDeckStats(deckId, userId, playedAt);
+
+            // 1. Update overall
+            updateStatBlock(deckStats.overall, result, wasOtpGame);
+
+            // 2. Find or create the matching breakdown
+            const breakdown = findOrCreateBreakdown(deckStats, {
+                matchmakingType,
+                format,
+                mode,
+                setId,
+            });
+
+            // 3. Update breakdown stats
+            updateStatBlock(breakdown.stats, result, wasOtpGame);
+
+            // 4. Update color matchup within the breakdown
+            const matchup = findOrCreateMatchup(breakdown.matchups, opponentColors);
+            updateStatBlock(matchup, result, wasOtpGame);
+
+            // 5. Update win streaks (per breakdown)
+            updateWinStreak(breakdown, result);
+
+            // 5b. Update match-level stats (only when a match result is provided)
+            if (matchResult !== undefined) {
+                // Update overall match stat block
+                if (!deckStats.overallMatch) {
+                    deckStats.overallMatch = createEmptyStatBlock();
+                }
+                updateStatBlock(deckStats.overallMatch, matchResult, wasOtpMatch);
+
+                // Update breakdown match stat block
+                if (!breakdown.matchStats) {
+                    breakdown.matchStats = createEmptyStatBlock();
+                }
+                updateStatBlock(breakdown.matchStats, matchResult, wasOtpMatch);
+
+                // Update breakdown match matchups
+                if (!breakdown.matchMatchups) {
+                    breakdown.matchMatchups = [];
+                }
+                const matchMatchup = findOrCreateMatchup(breakdown.matchMatchups, opponentColors);
+                updateStatBlock(matchMatchup, matchResult, wasOtpMatch);
+
+                // Update match win streaks
+                if (breakdown.currentMatchWinStreak === undefined) {
+                    breakdown.currentMatchWinStreak = 0;
+                }
+                if (breakdown.longestMatchWinStreak === undefined) {
+                    breakdown.longestMatchWinStreak = 0;
+                }
+                if (matchResult === 'win') {
+                    breakdown.currentMatchWinStreak++;
+                    if (breakdown.currentMatchWinStreak > breakdown.longestMatchWinStreak) {
+                        breakdown.longestMatchWinStreak = breakdown.currentMatchWinStreak;
+                    }
+                } else {
+                    breakdown.currentMatchWinStreak = 0;
+                }
+            }
+
+            // 6. Update by-turn game-level records
+            updateByTurnRecord(deckStats.overallByTurn, turnNumber, result, wasOtpGame);
+            updateByTurnRecord(breakdown.byTurn, turnNumber, result, wasOtpGame);
+
+            // 6b. Update by-turn match-level records (only when a match result is provided)
+            if (matchResult !== undefined) {
+                updateByTurnRecord(deckStats.overallMatchByTurn, turnNumber, matchResult, wasOtpMatch);
+                updateByTurnRecord(breakdown.byTurnMatch, turnNumber, matchResult, wasOtpMatch);
+            }
+
+            // 7. Update recent results: newest first, max 10 per (setId × matchmakingType × mode × format)
+            deckStats.recentResults.unshift({
+                gameId,
+                result,
+                opponentColors,
+                matchmakingType,
+                format,
+                mode,
+                setId,
+                otp: wasOtpGame,
+                playedAt,
+                turnNumber,
+            });
+            deckStats.recentResults = pruneRecentResults(deckStats.recentResults);
+
+            // 8. Persist
+            deckStats.updatedAt = playedAt;
+            await mongoService.upsertDeckStatsAsync(deckStats);
+
+            logger.info(`Lobby ${this.id}: Updated deck stats for deck ${deckId}`, { lobbyId: this.id, userId, deckId, result });
+            return { type: StatsSaveStatus.Success, source: StatsSource.IllumineersArena, message: 'deck stats successfully updated' };
+        } catch (error) {
+            logger.error(`Lobby ${this.id}: Error updating deck stats:`, { error: { message: error.message, stack: error.stack }, lobbyId: this.id, userId: updatingPlayer.lobbyUser?.getId() });
+            return { type: StatsSaveStatus.Error, source: StatsSource.IllumineersArena, message: 'an error occurred while updating stats' };
+        }
     }
 
     /**
@@ -1767,17 +1934,25 @@ export class Lobby {
                     ${!game.finishedAt ? 'game finishedAt missing' : ''} `);
             }
 
-            if (game.roundNumber <= 1) {
-                player1IllumineersArenaStatus.message = 'stats not updated due to game ending before round 2';
-                player1IllumineersArenaStatus.type = StatsSaveStatus.Warning;
-                player2IllumineersArenaStatus.message = 'stats not updated due to game ending before round 2';
-                player2IllumineersArenaStatus.type = StatsSaveStatus.Warning;
-                logger.info('stats not updated due to game ending before round 2', { lobbyId: this.id });
-                return;
+            // Determine match results (Bo1: match = game; Bo3: track only when set is complete)
+            let player1MatchResult: GameResult | undefined;
+            let player2MatchResult: GameResult | undefined;
+
+            if (this.gamesToWinMode === GamesToWinMode.BestOfOne) {
+                // In Bo1 the match is always identical to the game result
+                player1MatchResult = player1Score === ScoreType.Win ? 'win' : player1Score === ScoreType.Lose ? 'loss' : 'draw';
+                player2MatchResult = player2Score === ScoreType.Win ? 'win' : player2Score === ScoreType.Lose ? 'loss' : 'draw';
+            } else if (this.gamesToWinMode === GamesToWinMode.BestOfThree && this.isBo3SetComplete()) {
+                // Bo3 set just finished — determine match winner from the full win history
+                const winsPerPlayer = this.countWinsPerPlayer((this.winHistory as IBestOfThreeHistory).winnerIdsInOrder);
+                const p1Wins = winsPerPlayer[player1.id] ?? 0;
+                const p2Wins = winsPerPlayer[player2.id] ?? 0;
+                player1MatchResult = p1Wins >= 2 ? 'win' : 'loss';
+                player2MatchResult = p2Wins >= 2 ? 'win' : 'loss';
             }
 
-            player1IllumineersArenaStatus = await this.updateLorcanaPlayerStatsAsync(player1, player2, player1Score);
-            player2IllumineersArenaStatus = await this.updateLorcanaPlayerStatsAsync(player2, player1, player2Score);
+            player1IllumineersArenaStatus = await this.updateLorcanaPlayerStatsAsync(player1, player2, player1Score, game.roundNumber, player1MatchResult);
+            player2IllumineersArenaStatus = await this.updateLorcanaPlayerStatsAsync(player2, player1, player2Score, game.roundNumber, player2MatchResult);
 
             logger.info(`Lobby ${this.id}: Successfully updated deck stats for game ${game.id}`);
         } finally {
@@ -1831,6 +2006,142 @@ export class Lobby {
         }
     }
 
+    private async persistGameRecordAsync(sequenceNumber?: number): Promise<void> {
+        if (!this.game) {
+            return;
+        }
+
+        const game = this.game;
+        if (this.persistedGameIds.has(game.id)) {
+            return;
+        }
+
+        const mongoService = await getMongoDbServiceAsync();
+        if (!mongoService) {
+            logger.info(`Lobby ${this.id}: MongoDB service unavailable, skipping game record save`, { lobbyId: this.id });
+            return;
+        }
+
+        const players = game.getPlayers();
+        if (players.length !== 2) {
+            logger.error(`Lobby ${this.id}: Cannot persist game record without exactly 2 players`, { lobbyId: this.id, playerCount: players.length });
+            return;
+        }
+
+        const winnerId = this.getLastGameWinnerId();
+        if (!winnerId) {
+            logger.warn(`Lobby ${this.id}: Skipping game record save because winner is not set`, { lobbyId: this.id, gameId: game.id });
+            return;
+        }
+
+        const player1DeckId = this.getPlayerDeckId(players[0]);
+        const player2DeckId = this.getPlayerDeckId(players[1]);
+        if (!player1DeckId || !player2DeckId) {
+            logger.warn(`Lobby ${this.id}: Skipping game record save due to missing deck id`, {
+                lobbyId: this.id,
+                player1DeckId,
+                player2DeckId
+            });
+            return;
+        }
+
+        const startedAt = game.startedAt ? game.startedAt.toISOString() : new Date().toISOString();
+        const endedAt = game.finishedAt ? game.finishedAt.toISOString() : new Date().toISOString();
+        const durationMs = game.startedAt && game.finishedAt ? game.finishedAt.getTime() - game.startedAt.getTime() : undefined;
+        const resolvedSequenceNumber = sequenceNumber ??
+          (this.gamesToWinMode === GamesToWinMode.BestOfThree ? (this.winHistory as IBestOfThreeHistory).currentGameNumber : 1);
+
+        const winHistorySnapshot: IGameWinHistory = JSON.parse(JSON.stringify(this.winHistory));
+        const endedReason = game.gameEndReason != null
+            ? (GameEndReason as any)[game.gameEndReason] ?? String(game.gameEndReason)
+            : undefined;
+
+        const bo3SetEndResult = this.gamesToWinMode === GamesToWinMode.BestOfThree
+            ? this.getBo3SetEndResultSnapshot()
+            : undefined;
+
+        const buildPlayerSnapshot = (player: Player): IPlayerSnapshot => {
+            const user = player.lobbyUser;
+            if (user?.isAuthenticatedUser()) {
+                const prefs = user.getPreferences();
+                return {
+                    userId: user.getId(),
+                    username: user.getUsername(),
+                    role: user.getRole(),
+                    avatar: prefs.avatar,
+                    cardback: prefs.cardback,
+                };
+            }
+            // Fallback for unauthenticated/test users
+            return {
+                userId: player.id,
+                username: player.name,
+                role: 'Common' as Role,
+            };
+        };
+
+        const player1Snapshot = buildPlayerSnapshot(players[0]);
+        const player2Snapshot = buildPlayerSnapshot(players[1]);
+
+        const getDeckColors = async (player: Player, deckId: string): Promise<string[] | undefined> => {
+            // Prefer the auth user ID (same field getDeckAsync queries against in the decks collection).
+            // Fall back to player.id for bots / unauthenticated players — those decks are not in the DB
+            // anyway, so the BOT_DECK_COLORS fallback below handles them.
+            const userId = player.lobbyUser?.getId() ?? player.id;
+            try {
+                const deck = await mongoService.getDeckAsync(userId, deckId);
+                if (deck?.deck?.ink_colors) {
+                    return deck.deck.ink_colors;
+                }
+            } catch {
+                // DB lookup failed, continue to fallback
+            }
+            // Fallback for bot decks (not stored in DB)
+            return BOT_DECK_COLORS[deckId];
+        };
+
+        const player1DeckColors = await getDeckColors(players[0], player1DeckId);
+        const player2DeckColors = await getDeckColors(players[1], player2DeckId);
+
+        const record: IGameRecordEntity = {
+            gameId: game.id,
+            matchId: this._currentMatchId,
+            sequenceNumber: resolvedSequenceNumber,
+            gameFormat: this.gameFormat,
+            gamesToWinMode: this.gamesToWinMode,
+            matchmakingType: this.matchmakingType,
+            player1Id: players[0].id,
+            player2Id: players[1].id,
+            player1DeckId,
+            player2DeckId,
+            ...(player1DeckColors ? { player1DeckColors } : {}),
+            ...(player2DeckColors ? { player2DeckColors } : {}),
+            firstPlayerId: game.initialFirstPlayer?.id,
+            winnerId,
+            gameWinHistory: winHistorySnapshot,
+            ...(bo3SetEndResult ? { bo3SetEndResult } : {}),
+            startedAt,
+            endedAt,
+            durationMs,
+            turnNumber: game.roundNumber,
+            endedReason,
+            player1Lore: players[0].lore ?? 0,
+            player2Lore: players[1].lore ?? 0,
+            setId: getRuntimeSettings().currentSetId ?? '',
+            chatLog: game.getLogMessages(Number.MAX_SAFE_INTEGER),
+            player1Snapshot,
+            player2Snapshot,
+        };
+
+        try {
+            await mongoService.saveGameRecordAsync(record);
+            this.persistedGameIds.add(game.id);
+            logger.info(`Lobby ${this.id}: Saved game record ${game.id}`, { lobbyId: this.id, sequenceNumber: resolvedSequenceNumber });
+        } catch (error) {
+            logger.error(`Lobby ${this.id}: Failed to save game record`, { error: { message: error.message, stack: error.stack }, lobbyId: this.id, gameId: game.id });
+        }
+    }
+
     private sendGameStateToSpectator(socket: Socket, spectatorId: string): void {
         // if (this.game) {
         //     socket.send('gamestate', this.game.getState(spectatorId));
@@ -1860,6 +2171,13 @@ export class Lobby {
             default:
                 Contract.fail(`Unknown games to win mode: ${this.gamesToWinMode}`);
         }
+
+        const sequenceNumber = this.gamesToWinMode === GamesToWinMode.BestOfThree
+            ? (this.winHistory as IBestOfThreeHistory).currentGameNumber
+            : 1;
+        this.persistGameRecordAsync(sequenceNumber).catch((error) => {
+            logger.error(`Lobby ${this.id}: Failed to persist game record`, { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
+        });
 
         // Send updated lobby state so clients see the new score immediately
         this.sendLobbyState();

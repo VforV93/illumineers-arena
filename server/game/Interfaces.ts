@@ -29,8 +29,8 @@ import type { ICharacterCard } from './core/card/propertyMixins/CharacterPropert
 import type { UnderZone } from './core/zone/Under';
 import type { DamageSourceType } from './IDamageOrDefeatSource';
 import type { IReplacementEffectSystemProperties } from './gameSystems/ReplacementEffectSystem';
-import type { LorcanaGameFormat } from '../LorcanaGameFormat';
-import type { Lobby, MatchmakingType } from '../gamenode/Lobby';
+import type { LorcanaGameFormat, MatchmakingType } from '../LorcanaGameFormat';
+import type { Lobby } from '../gamenode/Lobby';
 
 // ********************************************** EXPORTED TYPES **********************************************
 

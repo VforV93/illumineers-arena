@@ -19,7 +19,13 @@
     "mongo:clear": "node scripts/mongo-helper.js clear",
     "populate:decks": "ts-node -r dotenv/config scripts/populate-default-decks.ts",
     "populate:dev-users": "ts-node scripts/seedDevUsers.ts",
-    "populate:server-settings": "ts-node scripts/seedServerSettings.ts"
+    "populate:server-settings": "ts-node scripts/seedServerSettings.ts",
+    "populate:lorcana-sets": "ts-node scripts/seedLorcanaSets.ts",
+    "populate:dev-data": "ts-node scripts/seedDevData.ts",
+    "stats:aggregate": "ts-node scripts/aggregateDailyGameStats.ts",
+    "stats:rollup": "ts-node scripts/aggregateRollupStats.ts",
+    "stats:rollup:weekly": "ts-node scripts/aggregateRollupStats.ts --mode weekly",
+    "stats:rollup:sets": "ts-node scripts/aggregateRollupStats.ts --mode sets"
   },
   "dependencies": {
     "@eslint/eslintrc": "^3.1.0",

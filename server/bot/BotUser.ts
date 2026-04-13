@@ -43,7 +43,7 @@ export class BotUser extends User {
     public getPreferences(): UserPreferences {
         return {
             avatar: this._avatar,
-            cardback: null,
+            cardback: '1',
             sound: {
                 muteAllSound: true,
                 muteCardAndButtonClickSound: true,

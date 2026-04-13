@@ -11,7 +11,7 @@ import { logger } from '../logger';
 import * as Helpers from '../game/core/utils/Helpers';
 import * as EnumHelpers from '../game/core/utils/EnumHelpers';
 
-import { Lobby, MatchmakingType } from './Lobby';
+import { Lobby } from './Lobby';
 import Socket from '../socket';
 import type { User } from '../utils/user/User';
 import * as env from '../env';
@@ -20,7 +20,7 @@ import type { CardDataGetter } from '../utils/cardData/CardDataGetter';
 import * as Contract from '../game/core/utils/Contract';
 import { LocalFolderCardDataGetter } from '../utils/cardData/LocalFolderCardDataGetter';
 import { DeckValidator } from '../utils/deck/DeckValidator';
-import { GamesToWinMode, LorcanaGameFormat } from '../LorcanaGameFormat';
+import { GamesToWinMode, LorcanaGameFormat, MatchmakingType } from '../LorcanaGameFormat';
 import { BotUser } from '../bot/BotUser';
 import { BotSocket } from '../bot/BotSocket';
 import { BotPlayer } from '../bot/BotPlayer';
@@ -72,6 +72,87 @@ interface NewGameStartBlockReason {
     message: string;
     code: NewGameStartBlockReasonCode;
     maintenance?: ReturnType<typeof getMaintenanceLockInfo>;
+}
+
+type MongoService = NonNullable<Awaited<ReturnType<typeof getMongoDbServiceAsync>>>;
+
+interface IGameHistoryQuery {
+    cursor?: string;
+    limit: number;
+    mode?: GamesToWinMode;
+    setIds?: string[];
+    matchmakingTypes?: MatchmakingType[];
+    gameFormats?: LorcanaGameFormat[];
+    startDate?: string;
+    endDate?: string;
+}
+
+interface IGameStatsQuery {
+    setIds?: string[];
+    matchmakingTypes?: MatchmakingType[];
+    gameFormats?: LorcanaGameFormat[];
+    modes?: GamesToWinMode[];
+    startDate?: string;
+    endDate?: string;
+}
+
+function parseOptionalQueryString(value: unknown): string | undefined {
+    if (typeof value !== 'string') {
+        return undefined;
+    }
+
+    const trimmedValue = value.trim();
+    return trimmedValue.length > 0 ? trimmedValue : undefined;
+}
+
+function parseCsvQueryParam<T extends string>(value: unknown): T[] | undefined {
+    const rawValue = parseOptionalQueryString(value);
+    if (!rawValue) {
+        return undefined;
+    }
+
+    const entries = rawValue
+        .split(',')
+        .map((entry) => entry.trim())
+        .filter((entry): entry is T => entry.length > 0);
+
+    return entries.length > 0 ? entries : undefined;
+}
+
+function parseGameHistoryQuery(query: Record<string, unknown>): IGameHistoryQuery {
+    const rawLimit = Number.parseInt(parseOptionalQueryString(query.limit) ?? '', 10);
+
+    return {
+        cursor: parseOptionalQueryString(query.cursor),
+        limit: Number.isNaN(rawLimit) ? 20 : Math.min(Math.max(rawLimit, 1), 50),
+        mode: parseOptionalQueryString(query.mode) as GamesToWinMode | undefined,
+        setIds: parseCsvQueryParam(query.setIds),
+        matchmakingTypes: parseCsvQueryParam<MatchmakingType>(query.matchmakingTypes),
+        gameFormats: parseCsvQueryParam<LorcanaGameFormat>(query.gameFormats),
+        startDate: parseOptionalQueryString(query.startDate),
+        endDate: parseOptionalQueryString(query.endDate),
+    };
+}
+
+function parseGameStatsQuery(query: Record<string, unknown>): IGameStatsQuery {
+    return {
+        setIds: parseCsvQueryParam(query.setIds),
+        matchmakingTypes: parseCsvQueryParam<MatchmakingType>(query.matchmakingTypes),
+        gameFormats: parseCsvQueryParam<LorcanaGameFormat>(query.gameFormats),
+        modes: parseCsvQueryParam<GamesToWinMode>(query.modes),
+        startDate: parseOptionalQueryString(query.startDate),
+        endDate: parseOptionalQueryString(query.endDate),
+    };
+}
+
+async function requireMongoService(res: express.Response): Promise<MongoService | null> {
+    const mongoService = await getMongoDbServiceAsync();
+    if (mongoService) {
+        return mongoService;
+    }
+
+    res.status(503).json({ success: false, message: 'Database unavailable' });
+    return null;
 }
 
 export class GameServer {
@@ -331,6 +412,20 @@ export class GameServer {
             }
         });
 
+        // --- Lorcana sets (static metadata) ---
+        app.get('/lorcana-sets', authMiddleware('get-lorcana-sets'), async (_req, res, next) => {
+            try {
+                const mongoService = await requireMongoService(res);
+                if (!mongoService) {
+                    return;
+                }
+                const sets = await mongoService.getLorcanaSetsAsync();
+                return res.status(200).json(sets);
+            } catch (err) {
+                next(err);
+            }
+        });
+
         // ── Ko-fi email linking ──
         // Thin wrapper around `handleLinkKofiEmail` (see
         // `server/services/KofiWebhookService.ts`). All logic — availability
@@ -347,6 +442,7 @@ export class GameServer {
             }
         });
 
+
         app.get('/kofi-link-status', authMiddleware('kofi-link-status'), async (req, res, next) => {
             try {
                 const dbService = await getMongoDbServiceAsync();
@@ -361,6 +457,35 @@ export class GameServer {
                     isActive: kofiData?.isActive || false,
                 });
             } catch (err) {
+                next(err);
+            }
+        });
+
+        // --- Global Stats ---
+        app.get('/global-stats/available-sets', authMiddleware(), async (_req, res, next) => {
+            try {
+                const mongoService = await requireMongoService(res);
+                if (!mongoService) {
+                    return;
+                }
+                const setIds = await mongoService.getAvailableSetStatsIdsAsync();
+                return res.status(200).json({ success: true, setIds });
+            } catch (err) {
+                logger.error('GameServer (global-stats/available-sets) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/global-stats/week-list', authMiddleware(), async (_req, res, next) => {
+            try {
+                const mongoService = await requireMongoService(res);
+                if (!mongoService) {
+                    return;
+                }
+                const weeks = await mongoService.getAllWeeklyGameStatsSummariesAsync();
+                return res.status(200).json({ success: true, weeks });
+            } catch (err) {
+                logger.error('GameServer (global-stats/week-list) Server error: ', err);
                 next(err);
             }
         });
@@ -404,6 +529,36 @@ export class GameServer {
                 next(err);
             }
         });
+        app.get('/global-stats/set/:setId', authMiddleware(), async (req, res, next) => {
+            try {
+                const { setId } = req.params;
+                const mongoService = await requireMongoService(res);
+                if (!mongoService) {
+                    return;
+                }
+                const stats = await mongoService.getSetGameStatsAsync(setId);
+                return res.status(200).json({ success: true, stats });
+            } catch (err) {
+                logger.error('GameServer (global-stats/set/:setId) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/global-stats/weekly/:weekId', authMiddleware(), async (req, res, next) => {
+            try {
+                const { weekId } = req.params;
+                const mongoService = await requireMongoService(res);
+                if (!mongoService) {
+                    return;
+                }
+                const stats = await mongoService.getWeeklyGameStatsAsync(weekId);
+                return res.status(200).json({ success: true, stats });
+            } catch (err) {
+                logger.error('GameServer (global-stats/weekly/:weekId) Server error: ', err);
+                next(err);
+            }
+        });
+
 
         app.get('/get-unimplemented', authMiddleware('get-unimplemented'), (req, res, next) => {
             try {
@@ -748,7 +903,8 @@ export class GameServer {
                     // deck: cleanDeck
                     deck: {
                         id: deck.deckID,
-                        userId: '',
+                        userId: user.getId(),
+                        isDeleted: deck.isDeleted ?? false,
                         deck: {
                             name: deck.name,
                             favourite: deck.favourite || false,
@@ -763,6 +919,237 @@ export class GameServer {
                 });
             } catch (err) {
                 logger.error('GameServer (get-deck/:deckId) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/get-deck-stats/:deckId', authMiddleware(), async (req, res, next) => {
+            try {
+                const { deckId } = req.params;
+                const user = req.user;
+
+                const mongoService = await requireMongoService(res);
+                if (!mongoService) {
+                    return;
+                }
+
+                const stats = await mongoService.getDeckStatsAsync(deckId);
+
+                if (!stats) {
+                    return res.status(200).json({ success: true, stats: null });
+                }
+
+                if (stats.userId !== user.getId()) {
+                    logger.error(`GameServer (get-deck-stats/:deckId): User ${user.getId()} attempted to access stats for deck ${deckId} owned by another user`);
+                    return res.status(403).json({ success: false, message: 'Forbidden' });
+                }
+
+                return res.status(200).json({ success: true, stats });
+            } catch (err) {
+                logger.error('GameServer (get-deck-stats/:deckId) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/get-deck-stats-batch', authMiddleware(), async (req, res, next) => {
+            try {
+                const { deckIds } = req.body;
+                const user = req.user;
+
+                if (!Array.isArray(deckIds) || deckIds.length < 1 || deckIds.length > 10 || !deckIds.every((id: unknown) => typeof id === 'string')) {
+                    logger.error(`GameServer (get-deck-stats-batch): User ${user.getId()} provided invalid deckIds`);
+                    return res.status(400).json({ success: false, message: 'deckIds must be an array of 1–10 string IDs' });
+                }
+
+                const mongoService = await requireMongoService(res);
+                if (!mongoService) {
+                    return;
+                }
+
+                const stats = await mongoService.getDeckStatsByIdsAsync(deckIds, user.getId());
+
+                return res.status(200).json({ success: true, stats });
+            } catch (err) {
+                logger.error('GameServer (get-deck-stats-batch) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/get-deck-stat-ids', authMiddleware(), async (req, res, next) => {
+            try {
+                const user = req.user;
+
+                const mongoService = await requireMongoService(res);
+                if (!mongoService) {
+                    return;
+                }
+
+                const deckIds = await mongoService.getDeckStatIdsForUserAsync(user.getId());
+
+                return res.status(200).json({ success: true, deckIds });
+            } catch (err) {
+                logger.error('GameServer (get-deck-stat-ids) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/account/game-history', authMiddleware(), async (req, res, next) => {
+            try {
+                const user = req.user;
+                const mongoService = await requireMongoService(res);
+                if (!mongoService) {
+                    return;
+                }
+
+                const historyQuery = parseGameHistoryQuery(req.query as Record<string, unknown>);
+
+                const games = await mongoService.getGameRecordsByUserAsync(user.getId(), {
+                    cursor: historyQuery.cursor,
+                    limit: historyQuery.limit,
+                    gamesToWinMode: historyQuery.mode,
+                    setIds: historyQuery.setIds,
+                    matchmakingTypes: historyQuery.matchmakingTypes,
+                    gameFormats: historyQuery.gameFormats,
+                    startDate: historyQuery.startDate,
+                    endDate: historyQuery.endDate,
+                });
+
+                let nextCursor: string | null = null;
+                if (games.length > historyQuery.limit) {
+                    games.pop();
+                    const last = games[games.length - 1];
+                    // Compound cursor: endedAt|gameId to avoid skipping records with same endedAt
+                    nextCursor = `${last.endedAt}|${last.gameId}`;
+                }
+
+                return res.json({ success: true, games, nextCursor });
+            } catch (err) {
+                logger.error('GameServer (account/game-history) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/account/game-history-filters', authMiddleware(), async (req, res, next) => {
+            try {
+                const user = req.user;
+                const mongoService = await requireMongoService(res);
+                if (!mongoService) {
+                    return;
+                }
+
+                const filters = await mongoService.getGameHistoryAvailableFiltersForUserAsync(user.getId());
+
+                return res.json({ success: true, filters });
+            } catch (err) {
+                logger.error('GameServer (account/game-history-filters) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/account/match-games/:matchId', authMiddleware(), async (req, res, next) => {
+            try {
+                const user = req.user;
+                const mongoService = await requireMongoService(res);
+                if (!mongoService) {
+                    return;
+                }
+
+                const { matchId } = req.params;
+                const games = await mongoService.getGameRecordsByMatchIdAsync(matchId);
+
+                if (games.length === 0) {
+                    return res.status(404).json({ success: false, message: 'Match not found' });
+                }
+
+                // Verify the requesting user is a participant
+                const isParticipant = games.some(
+                    (g) => g.player1Id === user.getId() || g.player2Id === user.getId()
+                );
+                if (!isParticipant) {
+                    return res.status(403).json({ success: false, message: 'Not a participant in this match' });
+                }
+
+                return res.json({ success: true, games });
+            } catch (err) {
+                logger.error('GameServer (account/match-games/:matchId) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/account/game-log/:gameId', authMiddleware(), async (req, res, next) => {
+            try {
+                const user = req.user;
+                const mongoService = await requireMongoService(res);
+                if (!mongoService) {
+                    return;
+                }
+
+                const { gameId } = req.params;
+
+                // Verify the requesting user is a participant
+                const participants = await mongoService.getGameRecordParticipantsAsync(gameId);
+                if (!participants) {
+                    return res.status(404).json({ success: false, message: 'Game not found' });
+                }
+                if (participants.player1Id !== user.getId() && participants.player2Id !== user.getId()) {
+                    return res.status(403).json({ success: false, message: 'Not a participant in this game' });
+                }
+
+                const log = await mongoService.getGameLogAsync(gameId);
+                return res.json({ success: true, log: log ?? [] });
+            } catch (err) {
+                logger.error('GameServer (account/game-log/:gameId) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/account/game-stats', authMiddleware(), async (req, res, next) => {
+            try {
+                const user = req.user;
+                const mongoService = await requireMongoService(res);
+                if (!mongoService) {
+                    return;
+                }
+
+                const statsQuery = parseGameStatsQuery(req.query as Record<string, unknown>);
+
+                const stats = await mongoService.getGameStatsForUserAsync(user.getId(), {
+                    gamesToWinModes: statsQuery.modes,
+                    setIds: statsQuery.setIds,
+                    matchmakingTypes: statsQuery.matchmakingTypes,
+                    gameFormats: statsQuery.gameFormats,
+                    startDate: statsQuery.startDate,
+                    endDate: statsQuery.endDate,
+                });
+
+                return res.json({ success: true, stats });
+            } catch (err) {
+                logger.error('GameServer (account/game-stats) Server error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/account/match-stats', authMiddleware(), async (req, res, next) => {
+            try {
+                const user = req.user;
+                const mongoService = await requireMongoService(res);
+                if (!mongoService) {
+                    return;
+                }
+
+                const statsQuery = parseGameStatsQuery(req.query as Record<string, unknown>);
+
+                const stats = await mongoService.getMatchStatsForUserAsync(user.getId(), {
+                    setIds: statsQuery.setIds,
+                    matchmakingTypes: statsQuery.matchmakingTypes,
+                    gameFormats: statsQuery.gameFormats,
+                    startDate: statsQuery.startDate,
+                    endDate: statsQuery.endDate,
+                });
+
+                return res.json({ success: true, stats });
+            } catch (err) {
+                logger.error('GameServer (account/match-stats) Server error: ', err);
                 next(err);
             }
         });

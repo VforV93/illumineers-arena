@@ -555,7 +555,7 @@ async function rollupSets(
                 }
                 totalDraws += e.draws;
                 firstPlayerWins += e.otpWins;
-                firstPlayerGames += e.totalGames - e.draws;
+                firstPlayerGames += e.totalGames;
                 uniquePlayers += e.uniquePlayers; // upper bound per context
 
                 if (e.avgDurationMs != null) {

@@ -69,6 +69,12 @@ export interface IBestOfThreeHistory {
     /** Array of player IDs who won each game, or 'draw' for drawn games */
     winnerIdsInOrder: (string | 'draw')[];
 
+    /**
+     * Player who took the first turn in game 1 of this set (including Bo1→Bo3 convert: first physical game).
+     * Used for match-level OTP stats; per-game records still use each game's `initialFirstPlayer`.
+     */
+    game1FirstPlayerId?: string;
+
     /** How the set ended (concede, timeout, or won games). Undefined if set is ongoing. */
     setEndResult?: IBo3SetEndResult;
 

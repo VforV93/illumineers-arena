@@ -970,6 +970,11 @@ export class Lobby {
             }
             case GamesToWinMode.BestOfThree: {
                 Contract.assertTrue(this.winHistory.gamesToWinMode === GamesToWinMode.BestOfThree);
+                const bo3History = this.winHistory as IBestOfThreeHistory;
+                const firstPlayerId = this.game.initialFirstPlayer?.id;
+                if (firstPlayerId && bo3History.game1FirstPlayerId === undefined) {
+                    bo3History.game1FirstPlayerId = firstPlayerId;
+                }
                 if (winnerId) {
                     this.winHistory.winnerIdsInOrder.push(winnerId);
                     logger.info(`Lobby: Bo3 game ${this.winHistory.winnerIdsInOrder.length} ${winnerId === 'draw' ? 'ended in a draw' : `won by ${winnerId}`}`, { lobbyId: this.id });
@@ -1749,7 +1754,12 @@ export class Lobby {
             }
             const opponentDeckId = this.getPlayerDeckId(opponentPlayer);
             const result: GameResult = score === ScoreType.Win ? 'win' : score === ScoreType.Lose ? 'loss' : 'draw';
-            const wasOtp = this.game.initialFirstPlayer?.id === updatingPlayer.id;
+            const wasOtpGame = this.game.initialFirstPlayer?.id === updatingPlayer.id;
+            const bo3ForMatchOtp = this.winHistory.gamesToWinMode === GamesToWinMode.BestOfThree ? (this.winHistory as IBestOfThreeHistory) : undefined;
+            const wasOtpMatch =
+                bo3ForMatchOtp?.game1FirstPlayerId !== undefined
+                    ? bo3ForMatchOtp.game1FirstPlayerId === updatingPlayer.id
+                    : wasOtpGame;
             const format = this.gameFormat;
             const mode = this.gamesToWinMode;
             const setId = getRuntimeSettings().currentSetId ?? '';
@@ -1778,7 +1788,7 @@ export class Lobby {
               createEmptyDeckStats(deckId, userId, playedAt);
 
             // 1. Update overall
-            updateStatBlock(deckStats.overall, result, wasOtp);
+            updateStatBlock(deckStats.overall, result, wasOtpGame);
 
             // 2. Find or create the matching breakdown
             const breakdown = findOrCreateBreakdown(deckStats, {
@@ -1789,11 +1799,11 @@ export class Lobby {
             });
 
             // 3. Update breakdown stats
-            updateStatBlock(breakdown.stats, result, wasOtp);
+            updateStatBlock(breakdown.stats, result, wasOtpGame);
 
             // 4. Update color matchup within the breakdown
             const matchup = findOrCreateMatchup(breakdown.matchups, opponentColors);
-            updateStatBlock(matchup, result, wasOtp);
+            updateStatBlock(matchup, result, wasOtpGame);
 
             // 5. Update win streaks (per breakdown)
             updateWinStreak(breakdown, result);
@@ -1804,20 +1814,20 @@ export class Lobby {
                 if (!deckStats.overallMatch) {
                     deckStats.overallMatch = createEmptyStatBlock();
                 }
-                updateStatBlock(deckStats.overallMatch, matchResult, wasOtp);
+                updateStatBlock(deckStats.overallMatch, matchResult, wasOtpMatch);
 
                 // Update breakdown match stat block
                 if (!breakdown.matchStats) {
                     breakdown.matchStats = createEmptyStatBlock();
                 }
-                updateStatBlock(breakdown.matchStats, matchResult, wasOtp);
+                updateStatBlock(breakdown.matchStats, matchResult, wasOtpMatch);
 
                 // Update breakdown match matchups
                 if (!breakdown.matchMatchups) {
                     breakdown.matchMatchups = [];
                 }
                 const matchMatchup = findOrCreateMatchup(breakdown.matchMatchups, opponentColors);
-                updateStatBlock(matchMatchup, matchResult, wasOtp);
+                updateStatBlock(matchMatchup, matchResult, wasOtpMatch);
 
                 // Update match win streaks
                 if (breakdown.currentMatchWinStreak === undefined) {
@@ -1837,13 +1847,13 @@ export class Lobby {
             }
 
             // 6. Update by-turn game-level records
-            updateByTurnRecord(deckStats.overallByTurn, turnNumber, result, wasOtp);
-            updateByTurnRecord(breakdown.byTurn, turnNumber, result, wasOtp);
+            updateByTurnRecord(deckStats.overallByTurn, turnNumber, result, wasOtpGame);
+            updateByTurnRecord(breakdown.byTurn, turnNumber, result, wasOtpGame);
 
             // 6b. Update by-turn match-level records (only when a match result is provided)
             if (matchResult !== undefined) {
-                updateByTurnRecord(deckStats.overallMatchByTurn, turnNumber, matchResult, wasOtp);
-                updateByTurnRecord(breakdown.byTurnMatch, turnNumber, matchResult, wasOtp);
+                updateByTurnRecord(deckStats.overallMatchByTurn, turnNumber, matchResult, wasOtpMatch);
+                updateByTurnRecord(breakdown.byTurnMatch, turnNumber, matchResult, wasOtpMatch);
             }
 
             // 7. Update recent results: newest first, max 10 per (setId × matchmakingType × mode × format)
@@ -1855,7 +1865,7 @@ export class Lobby {
                 format,
                 mode,
                 setId,
-                otp: wasOtp,
+                otp: wasOtpGame,
                 playedAt,
                 turnNumber,
             });

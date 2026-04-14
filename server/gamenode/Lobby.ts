@@ -77,6 +77,10 @@ const DISALLOWED_LOBBY_COMMANDS = new Set([
     'clearBo3TransitionTimer',
     'cancelPendingFreeChatRequest',
     'resendPendingFreeChatRequestIfReconnectingUser',
+    // Quick-match internals: must only run from GameServer / socket events, not `lobby` command dispatch.
+    'markMatchmakingCanceled',
+    'handleMatchmakingDisconnect',
+    'handleMatchmakingAccept',
 ]);
 
 export class Lobby {

@@ -346,6 +346,33 @@ describe('Lobby freeChat tests', function () {
 
                 expect(clearSpy).not.toHaveBeenCalled();
             });
+
+            it('rejects markMatchmakingCanceled', async function () {
+                const cancelSpy = jasmine.createSpy('markMatchmakingCanceled');
+                (lobby as any).markMatchmakingCanceled = cancelSpy;
+
+                await (lobby as any).onLobbyMessage(socket1, 'markMatchmakingCanceled');
+
+                expect(cancelSpy).not.toHaveBeenCalled();
+            });
+
+            it('rejects handleMatchmakingDisconnect', async function () {
+                const disconnectSpy = jasmine.createSpy('handleMatchmakingDisconnect');
+                (lobby as any).handleMatchmakingDisconnect = disconnectSpy;
+
+                await (lobby as any).onLobbyMessage(socket1, 'handleMatchmakingDisconnect');
+
+                expect(disconnectSpy).not.toHaveBeenCalled();
+            });
+
+            it('rejects handleMatchmakingAccept', async function () {
+                const acceptSpy = jasmine.createSpy('handleMatchmakingAccept');
+                (lobby as any).handleMatchmakingAccept = acceptSpy;
+
+                await (lobby as any).onLobbyMessage(socket1, 'handleMatchmakingAccept');
+
+                expect(acceptSpy).not.toHaveBeenCalled();
+            });
         });
 
         // ─── getLobbyState ────────────────────────────────────────────────────────

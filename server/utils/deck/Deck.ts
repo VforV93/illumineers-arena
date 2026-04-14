@@ -5,7 +5,7 @@ import * as Contract from '../../game/core/utils/Contract';
 import type { Player } from '../../game/core/Player';
 import type { Card } from '../../game/core/card/Card';
 import { cards } from '../../game/cards/Index';
-import { type Rarity } from '../../game/core/Constants';
+import { type Rarity, type VariantCardEffect } from '../../game/core/Constants';
 import { checkVariantCardsPermitted } from '../RoleUtils';
 
 export class Deck {
@@ -62,7 +62,7 @@ export class Deck {
 
         const role = player.lobbyUser?.getRole();
 
-        const variantCardPreferences = new Map<string, { variantCardId: string; rarity: Rarity; effect?: string }>();
+        const variantCardPreferences = new Map<string, { variantCardId: string; rarity: Rarity; effect: VariantCardEffect }>();
 
 
         if (checkVariantCardsPermitted(role)) {
@@ -151,7 +151,7 @@ export class Deck {
         count: number,
         variantCardId?: string,
         rarity?: Rarity,
-        effect?: string
+        effect?: VariantCardEffect
     ) {
         if (count === 0) {
             return [];
@@ -162,6 +162,7 @@ export class Deck {
         const generatedCards: Card[] = [];
 
         if (variantCardId && variantCardId !== cardData.id) {
+            Contract.assertNotNullLike(effect, `Missing variant finish effect for variant ${variantCardId}`);
             cardData.variantCardId = variantCardId;
             cardData.rarity = rarity ?? undefined;
             cardData.variantEffect = effect;

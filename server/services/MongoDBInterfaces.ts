@@ -1,4 +1,4 @@
-import type { Rarity } from '../game/core/Constants';
+import type { Rarity, VariantCardEffect } from '../game/core/Constants';
 import type { Role, RoleSource } from '../utils/RoleUtils';
 import type { GamesToWinMode, IGameWinHistory, LorcanaGameFormat, Bo3SetEndedReason, MatchmakingType } from '../LorcanaGameFormat';
 import type { ISerializedMessage } from '../game/Interfaces';
@@ -240,7 +240,7 @@ export interface IVariantCardPreferencesEntity {
         cardId: string;
         variantCardId: string;
         rarity: Rarity;
-        effect?: string;
+        effect: VariantCardEffect;
     }[];
     updatedAt?: string;
 }

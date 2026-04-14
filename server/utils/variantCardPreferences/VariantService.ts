@@ -1,6 +1,6 @@
 import { logger } from '../../logger';
 import { getMongoDbServiceAsync } from '../../services/MongoDBService';
-import type { Rarity } from '../../game/core/Constants';
+import type { Rarity, VariantCardEffect } from '../../game/core/Constants';
 import type { IUserVariantPreferences } from './VariantInterfaces';
 
 /**
@@ -22,7 +22,7 @@ export class VariantService {
         cardId: string,
         variantCardId: string,
         rarity: Rarity,
-        effect?: string
+        effect: VariantCardEffect
     ): Promise<void> {
         try {
             const dbService = await this.dbServicePromise;

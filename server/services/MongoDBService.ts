@@ -27,7 +27,7 @@ import {
     iServerSettingsEntitySchema,
     iGameRecordEntitySchema
 } from './MongoDBInterfaceSchemas';
-import { type Rarity } from '../game/core/Constants';
+import { type Rarity, type VariantCardEffect } from '../game/core/Constants';
 import type { Role } from '../utils/RoleUtils';
 import { checkVariantCardsPermitted } from '../utils/RoleUtils';
 import { LORCANA_SETS } from '../data/lorcanaSets';
@@ -846,18 +846,16 @@ class MongoDBService {
         }, 'Error getting variant preferences');
     }
 
-    public updateVariantCardPreferencesAsync(userId: string, cardId: string, variantCardId: string, rarity: Rarity, effect?: string) {
+    public updateVariantCardPreferencesAsync(userId: string, cardId: string, variantCardId: string, rarity: Rarity, effect: VariantCardEffect) {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection('variantCardPreferences');
 
             const setFields: Record<string, any> = {
                 'list.$.variantCardId': variantCardId,
                 'list.$.rarity': rarity,
+                'list.$.effect': effect,
                 updatedAt: new Date().toISOString()
             };
-            if (effect !== undefined) {
-                setFields['list.$.effect'] = effect;
-            }
 
             // First, try to update existing card in the list
             const updateResult = await collection.updateOne(
@@ -867,10 +865,7 @@ class MongoDBService {
 
             // If no document was matched, the cardId doesn't exist in the list, so add it
             if (updateResult.matchedCount === 0) {
-                const newEntry: Record<string, any> = { cardId, variantCardId, rarity };
-                if (effect !== undefined) {
-                    newEntry.effect = effect;
-                }
+                const newEntry = { cardId, variantCardId, rarity, effect };
                 await collection.updateOne(
                     { userId },
                     {

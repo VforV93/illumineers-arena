@@ -119,6 +119,13 @@ export class DistributeAmongTargetsPrompt extends UiPrompt {
         return { menuTitle: this.properties.waitingPromptTitle, promptUuid: this.uuid };
     }
 
+    public override onCardClicked(player: Player, card: Card): boolean {
+        // The frontend can send cardClicked during a distribute prompt in edge cases
+        // (e.g. maxTargets reached, distributionPromptData not yet synced, subcard clicks).
+        // This prompt uses statefulPromptResults instead, so gracefully ignore card clicks.
+        return false;
+    }
+
     public override menuCommand(player: Player, arg: string, uuid: string): boolean {
         this.checkPlayerAndUuid(player, uuid);
 

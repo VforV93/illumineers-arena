@@ -1,5 +1,64 @@
 [
   {
+    "id": "3_TFC",
+    "variants": [
+      {
+        "id": "3_TFC",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "19_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "4_TFC",
+    "variants": [
+      {
+        "id": "4_TFC",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "12P1_TFC",
+        "rarity": "special"
+      }
+    ]
+  },
+  {
+    "id": "5_TFC",
+    "variants": [
+      {
+        "id": "5_TFC",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "205_TFC",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "7_TFC",
+    "variants": [
+      {
+        "id": "7_TFC",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "9P1_TFC",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
     "id": "12_TFC",
     "variants": [
       {
@@ -8,9 +67,44 @@
         "effect": "silver"
       },
       {
-        "id": "10P3_FAB",
-        "rarity": "special_cruise",
+        "id": "13_FAB",
+        "rarity": "uncommon",
         "effect": "silver"
+      },
+      {
+        "id": "10P3_FAB",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "14_TFC",
+    "variants": [
+      {
+        "id": "14_TFC",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "20_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "18_TFC",
+    "variants": [
+      {
+        "id": "18_TFC",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "4C1_TFC",
+        "rarity": "special_challenge",
+        "effect": "tempest"
       }
     ]
   },
@@ -26,6 +120,11 @@
         "id": "206_TFC",
         "rarity": "enchanted",
         "effect": "lava"
+      },
+      {
+        "id": "24_FAB",
+        "rarity": "legendary",
+        "effect": "silver"
       }
     ]
   },
@@ -41,6 +140,56 @@
         "id": "30P1_INK",
         "rarity": "enchanted",
         "effect": "lava"
+      },
+      {
+        "id": "3_FAB",
+        "rarity": "super_rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "25_TFC",
+    "variants": [
+      {
+        "id": "25_TFC",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "31_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "33_TFC",
+    "variants": [
+      {
+        "id": "33_TFC",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "32_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "34_TFC",
+    "variants": [
+      {
+        "id": "34_TFC",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "33_FAB",
+        "rarity": "rare",
+        "effect": "silver"
       }
     ]
   },
@@ -49,6 +198,11 @@
     "variants": [
       {
         "id": "41_TFC",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "53_FAB",
         "rarity": "uncommon",
         "effect": "silver"
       },
@@ -71,6 +225,241 @@
         "id": "207_TFC",
         "rarity": "enchanted",
         "effect": "lava"
+      },
+      {
+        "id": "43_FAB",
+        "rarity": "legendary",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "44_TFC",
+    "variants": [
+      {
+        "id": "44_TFC",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "38_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "51_TFC",
+    "variants": [
+      {
+        "id": "51_TFC",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "208_TFC",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "52_TFC",
+    "variants": [
+      {
+        "id": "52_TFC",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "55_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "55_TFC",
+    "variants": [
+      {
+        "id": "55_TFC",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "56_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "56_TFC",
+    "variants": [
+      {
+        "id": "56_TFC",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "35_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "60_TFC",
+    "variants": [
+      {
+        "id": "60_TFC",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "10P1_TFC",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "66_TFC",
+    "variants": [
+      {
+        "id": "66_TFC",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "65_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "68_TFC",
+    "variants": [
+      {
+        "id": "68_TFC",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "66_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "69_TFC",
+    "variants": [
+      {
+        "id": "69_TFC",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "92_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "75_TFC",
+    "variants": [
+      {
+        "id": "75_TFC",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "209_TFC",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "76_TFC",
+    "variants": [
+      {
+        "id": "76_TFC",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "20P1_TFC",
+        "rarity": "d100",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "82_TFC",
+    "variants": [
+      {
+        "id": "82_TFC",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "89_FAB",
+        "rarity": "legendary",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "84_TFC",
+    "variants": [
+      {
+        "id": "84_TFC",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "8C1_TFC",
+        "rarity": "special_challenge",
+        "effect": "tempest"
+      },
+      {
+        "id": "69_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "87_TFC",
+    "variants": [
+      {
+        "id": "87_TFC",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "79_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "88_TFC",
+    "variants": [
+      {
+        "id": "88_TFC",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "210_TFC",
+        "rarity": "enchanted",
+        "effect": "lava"
       }
     ]
   },
@@ -83,6 +472,11 @@
         "effect": "silver"
       },
       {
+        "id": "80_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
         "id": "231_FAB",
         "rarity": "enchanted",
         "effect": "magma"
@@ -90,17 +484,97 @@
     ]
   },
   {
-    "id": "115_TFC",
+    "id": "93_TFC",
     "variants": [
       {
-        "id": "115_TFC",
-        "rarity": "legendary",
+        "id": "93_TFC",
+        "rarity": "common",
         "effect": "silver"
       },
       {
-        "id": "1D23_TFC",
-        "rarity": "d23",
-        "effect": "freeform2"
+        "id": "88_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "95_TFC",
+    "variants": [
+      {
+        "id": "95_TFC",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "99_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "98_TFC",
+    "variants": [
+      {
+        "id": "98_TFC",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "95_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "104_TFC",
+    "variants": [
+      {
+        "id": "104_TFC",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "211_TFC",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "110_TFC",
+    "variants": [
+      {
+        "id": "110_TFC",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "24P1_TFC",
+        "rarity": "special",
+        "effect": "silver"
+      },
+      {
+        "id": "115_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "112_TFC",
+    "variants": [
+      {
+        "id": "112_TFC",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "103_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
       }
     ]
   },
@@ -109,6 +583,11 @@
     "variants": [
       {
         "id": "113_TFC",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "108_FAB",
         "rarity": "legendary",
         "effect": "silver"
       },
@@ -139,6 +618,51 @@
     ]
   },
   {
+    "id": "115_TFC",
+    "variants": [
+      {
+        "id": "115_TFC",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "1D23_TFC",
+        "rarity": "d23",
+        "effect": "freeform2"
+      }
+    ]
+  },
+  {
+    "id": "121_TFC",
+    "variants": [
+      {
+        "id": "121_TFC",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "124_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "124_TFC",
+    "variants": [
+      {
+        "id": "124_TFC",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "128_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
     "id": "125_TFC",
     "variants": [
       {
@@ -165,6 +689,11 @@
         "id": "1C1_TFC",
         "rarity": "special_challenge",
         "effect": "tempest"
+      },
+      {
+        "id": "133_WHI",
+        "rarity": "common",
+        "effect": "silver"
       }
     ]
   },
@@ -180,6 +709,71 @@
         "id": "213_TFC",
         "rarity": "enchanted",
         "effect": "lava"
+      },
+      {
+        "id": "153_FAB",
+        "rarity": "super_rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "140_TFC",
+    "variants": [
+      {
+        "id": "140_TFC",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "161_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "141_TFC",
+    "variants": [
+      {
+        "id": "141_TFC",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "156_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "142_TFC",
+    "variants": [
+      {
+        "id": "142_TFC",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "214_TFC",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "145_TFC",
+    "variants": [
+      {
+        "id": "145_TFC",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "147_FAB",
+        "rarity": "common",
+        "effect": "silver"
       }
     ]
   },
@@ -188,6 +782,11 @@
     "variants": [
       {
         "id": "147_TFC",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "151_FAB",
         "rarity": "legendary",
         "effect": "silver"
       },
@@ -222,7 +821,57 @@
         "effect": "silver"
       },
       {
+        "id": "8P1_TFC",
+        "rarity": "special",
+        "effect": "silver"
+      },
+      {
         "id": "160_WHI",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "155_TFC",
+    "variants": [
+      {
+        "id": "155_TFC",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "144_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "157_TFC",
+    "variants": [
+      {
+        "id": "157_TFC",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "162_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "161_TFC",
+    "variants": [
+      {
+        "id": "161_TFC",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "163_FAB",
         "rarity": "common",
         "effect": "silver"
       }
@@ -238,11 +887,56 @@
       },
       {
         "id": "2C1_TFC",
-        "rarity": "special_challenge_enchanted",
+        "rarity": "special_challenge",
         "effect": "tempest"
       },
       {
         "id": "163_WSP",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "164_TFC",
+    "variants": [
+      {
+        "id": "164_TFC",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "165_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "166_TFC",
+    "variants": [
+      {
+        "id": "166_TFC",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "169_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "173_TFC",
+    "variants": [
+      {
+        "id": "173_TFC",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "190_FAB",
         "rarity": "rare",
         "effect": "silver"
       }
@@ -264,6 +958,35 @@
     ]
   },
   {
+    "id": "177_TFC",
+    "variants": [
+      {
+        "id": "177_TFC",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "13P1_TFC",
+        "rarity": "special"
+      }
+    ]
+  },
+  {
+    "id": "181_TFC",
+    "variants": [
+      {
+        "id": "181_TFC",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "191_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
     "id": "185_TFC",
     "variants": [
       {
@@ -275,6 +998,50 @@
         "id": "23P1_TFC",
         "rarity": "d100",
         "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "186_TFC",
+    "variants": [
+      {
+        "id": "186_TFC",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "11P1_TFC",
+        "rarity": "special"
+      }
+    ]
+  },
+  {
+    "id": "187_TFC",
+    "variants": [
+      {
+        "id": "187_TFC",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "194_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "189_TFC",
+    "variants": [
+      {
+        "id": "189_TFC",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "215_TFC",
+        "rarity": "enchanted",
+        "effect": "lava"
       }
     ]
   },
@@ -292,9 +1059,89 @@
         "effect": "lava"
       },
       {
+        "id": "188_FAB",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
         "id": "11P3_FAB",
-        "rarity": "special_glitter",
+        "rarity": "special",
         "effect": "glitter"
+      }
+    ]
+  },
+  {
+    "id": "194_TFC",
+    "variants": [
+      {
+        "id": "194_TFC",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "189_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "195_TFC",
+    "variants": [
+      {
+        "id": "195_TFC",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "10C1_TFC",
+        "rarity": "special_challenge",
+        "effect": "tempest"
+      }
+    ]
+  },
+  {
+    "id": "197_TFC",
+    "variants": [
+      {
+        "id": "197_TFC",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "200_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "200_TFC",
+    "variants": [
+      {
+        "id": "200_TFC",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "198_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "201_TFC",
+    "variants": [
+      {
+        "id": "201_TFC",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "203_FAB",
+        "rarity": "common",
+        "effect": "silver"
       }
     ]
   },
@@ -314,6 +1161,126 @@
     ]
   },
   {
+    "id": "13_ROF",
+    "variants": [
+      {
+        "id": "13_ROF",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "18P1_ROF",
+        "rarity": "d100",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "15_ROF",
+    "variants": [
+      {
+        "id": "15_ROF",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "10_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "19_ROF",
+    "variants": [
+      {
+        "id": "19_ROF",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "31P1_ROF",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "20_ROF",
+    "variants": [
+      {
+        "id": "20_ROF",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "8_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "25_ROF",
+    "variants": [
+      {
+        "id": "25_ROF",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "206_ROF",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "27_ROF",
+    "variants": [
+      {
+        "id": "27_ROF",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "7_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "31_ROF",
+    "variants": [
+      {
+        "id": "31_ROF",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "30_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "35_ROF",
+    "variants": [
+      {
+        "id": "35_ROF",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "207_ROF",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
     "id": "39_ROF",
     "variants": [
       {
@@ -325,19 +1292,9 @@
         "id": "19P1_ROF",
         "rarity": "d100",
         "effect": "satin"
-      }
-    ]
-  },
-  {
-    "id": "43_ROF",
-    "variants": [
-      {
-        "id": "43_ROF",
-        "rarity": "uncommon",
-        "effect": "silver"
       },
       {
-        "id": "58_WSP",
+        "id": "48_FAB",
         "rarity": "common",
         "effect": "silver"
       }
@@ -352,9 +1309,59 @@
         "effect": "silver"
       },
       {
+        "id": "49_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
         "id": "209_FAB",
         "rarity": "epic",
         "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "47_ROF",
+    "variants": [
+      {
+        "id": "47_ROF",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "208_ROF",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "55_ROF",
+    "variants": [
+      {
+        "id": "55_ROF",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "42_FAB",
+        "rarity": "super_rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "58_ROF",
+    "variants": [
+      {
+        "id": "58_ROF",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "32P1_ROF",
+        "rarity": "special",
+        "effect": "silver"
       }
     ]
   },
@@ -367,9 +1374,304 @@
         "effect": "silver"
       },
       {
+        "id": "41_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
         "id": "227_FAB",
         "rarity": "enchanted",
         "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "63_ROF",
+    "variants": [
+      {
+        "id": "63_ROF",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "63_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "70_ROF",
+    "variants": [
+      {
+        "id": "70_ROF",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "210_ROF",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "73_ROF",
+    "variants": [
+      {
+        "id": "73_ROF",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "15P1_ROF",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "76_ROF",
+    "variants": [
+      {
+        "id": "76_ROF",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "93_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "77_ROF",
+    "variants": [
+      {
+        "id": "77_ROF",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "85_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "78_ROF",
+    "variants": [
+      {
+        "id": "78_ROF",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "83_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "80_ROF",
+    "variants": [
+      {
+        "id": "80_ROF",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "81_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "88_ROF",
+    "variants": [
+      {
+        "id": "88_ROF",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "209_ROF",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "95_ROF",
+    "variants": [
+      {
+        "id": "95_ROF",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "82_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "99_ROF",
+    "variants": [
+      {
+        "id": "99_ROF",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "96_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "105_ROF",
+    "variants": [
+      {
+        "id": "105_ROF",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "122_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "110_ROF",
+    "variants": [
+      {
+        "id": "110_ROF",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "211_ROF",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "114_ROF",
+    "variants": [
+      {
+        "id": "114_ROF",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "16P1_ROF",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "119_ROF",
+    "variants": [
+      {
+        "id": "119_ROF",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "123_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "120_ROF",
+    "variants": [
+      {
+        "id": "120_ROF",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "120_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "122_ROF",
+    "variants": [
+      {
+        "id": "122_ROF",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "127_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "126_ROF",
+    "variants": [
+      {
+        "id": "126_ROF",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "212_ROF",
+        "rarity": "enchanted",
+        "effect": "lava"
+      },
+      {
+        "id": "104_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "133_ROF",
+    "variants": [
+      {
+        "id": "133_ROF",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "131_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "134_ROF",
+    "variants": [
+      {
+        "id": "134_ROF",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "135_FAB",
+        "rarity": "rare",
+        "effect": "silver"
       }
     ]
   },
@@ -385,6 +1687,171 @@
         "id": "213_ROF",
         "rarity": "enchanted",
         "effect": "lava"
+      },
+      {
+        "id": "160_FAB",
+        "rarity": "super_rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "144_ROF",
+    "variants": [
+      {
+        "id": "144_ROF",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "145_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "148_ROF",
+    "variants": [
+      {
+        "id": "148_ROF",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "150_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "151_ROF",
+    "variants": [
+      {
+        "id": "151_ROF",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "155_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "152_ROF",
+    "variants": [
+      {
+        "id": "152_ROF",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "157_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "159_ROF",
+    "variants": [
+      {
+        "id": "159_ROF",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "214_ROF",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "161_ROF",
+    "variants": [
+      {
+        "id": "161_ROF",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "159_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "163_ROF",
+    "variants": [
+      {
+        "id": "163_ROF",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "33P1_ROF",
+        "rarity": "special",
+        "effect": "silver"
+      },
+      {
+        "id": "164_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "174_ROF",
+    "variants": [
+      {
+        "id": "174_ROF",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "180_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "176_ROF",
+    "variants": [
+      {
+        "id": "176_ROF",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "14P1_ROF",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "177_ROF",
+    "variants": [
+      {
+        "id": "177_ROF",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "2D23_ROF",
+        "rarity": "d23",
+        "effect": "freeform2"
+      },
+      {
+        "id": "3C1_ROF",
+        "rarity": "special_challenge",
+        "effect": "tempest"
       }
     ]
   },
@@ -404,6 +1871,106 @@
     ]
   },
   {
+    "id": "184_ROF",
+    "variants": [
+      {
+        "id": "184_ROF",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "181_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "186_ROF",
+    "variants": [
+      {
+        "id": "186_ROF",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "187_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "189_ROF",
+    "variants": [
+      {
+        "id": "189_ROF",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "216_ROF",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "191_ROF",
+    "variants": [
+      {
+        "id": "191_ROF",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "182_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "193_ROF",
+    "variants": [
+      {
+        "id": "193_ROF",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "17P1_ROF",
+        "rarity": "special",
+        "effect": "silver"
+      },
+      {
+        "id": "184_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "220_FAB",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "197_ROF",
+    "variants": [
+      {
+        "id": "197_ROF",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "179_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
     "id": "201_ROF",
     "variants": [
       {
@@ -412,9 +1979,359 @@
         "effect": "silver"
       },
       {
-        "id": "8P3_FAB",
-        "rarity": "special_stars",
+        "id": "201_FAB",
+        "rarity": "rare",
         "effect": "silver"
+      },
+      {
+        "id": "8P3_FAB",
+        "rarity": "special_challenge",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "3_INK",
+    "variants": [
+      {
+        "id": "3_INK",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "205_INK",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "4a_INK",
+    "variants": [
+      {
+        "id": "4a_INK",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "4b_INK",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "4c_INK",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "4d_INK",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "4e_INK",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "38_JAF",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "7_INK",
+    "variants": [
+      {
+        "id": "7_INK",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "206_INK",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "12_INK",
+    "variants": [
+      {
+        "id": "12_INK",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "17_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "16_INK",
+    "variants": [
+      {
+        "id": "16_INK",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "223_INK",
+        "rarity": "super_rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "17_INK",
+    "variants": [
+      {
+        "id": "17_INK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "14_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "18_INK",
+    "variants": [
+      {
+        "id": "18_INK",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "21_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "19_INK",
+    "variants": [
+      {
+        "id": "19_INK",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "2_FAB",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "223_FAB",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "20_INK",
+    "variants": [
+      {
+        "id": "20_INK",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "23_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "22_INK",
+    "variants": [
+      {
+        "id": "22_INK",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "12_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "26_INK",
+    "variants": [
+      {
+        "id": "26_INK",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "27_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "33_INK",
+    "variants": [
+      {
+        "id": "33_INK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "207_INK",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "38_INK",
+    "variants": [
+      {
+        "id": "38_INK",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "54_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "41_INK",
+    "variants": [
+      {
+        "id": "41_INK",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "59_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "42_INK",
+    "variants": [
+      {
+        "id": "42_INK",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "208_INK",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "51_INK",
+    "variants": [
+      {
+        "id": "51_INK",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "209_INK",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "52_INK",
+    "variants": [
+      {
+        "id": "52_INK",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "57_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "54_INK",
+    "variants": [
+      {
+        "id": "54_INK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "36_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "59_INK",
+    "variants": [
+      {
+        "id": "59_INK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "37_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "208_FAB",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "62_INK",
+    "variants": [
+      {
+        "id": "62_INK",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "62_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "65_INK",
+    "variants": [
+      {
+        "id": "65_INK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "210_INK",
+        "rarity": "enchanted",
+        "effect": "lava"
       }
     ]
   },
@@ -427,8 +2344,73 @@
         "effect": "silver"
       },
       {
+        "id": "71_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
         "id": "7P3_FAB",
         "rarity": "special_challenge",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "77_INK",
+    "variants": [
+      {
+        "id": "77_INK",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "26P1_INK",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "81_INK",
+    "variants": [
+      {
+        "id": "81_INK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "211_INK",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "84_INK",
+    "variants": [
+      {
+        "id": "84_INK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "70_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "85_INK",
+    "variants": [
+      {
+        "id": "85_INK",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "87_FAB",
+        "rarity": "super_rare",
         "effect": "silver"
       }
     ]
@@ -445,36 +2427,341 @@
         "id": "3D23_INK",
         "rarity": "d23",
         "effect": "freeform2"
+      },
+      {
+        "id": "90_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
       }
     ]
   },
   {
-    "id": "96_INK",
+    "id": "91_INK",
     "variants": [
       {
-        "id": "96_INK",
+        "id": "91_INK",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "212_INK",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "92_INK",
+    "variants": [
+      {
+        "id": "92_INK",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "91_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "102_INK",
+    "variants": [
+      {
+        "id": "102_INK",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "213_INK",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "103_INK",
+    "variants": [
+      {
+        "id": "103_INK",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "107_FAB",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "232_FAB",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "105_INK",
+    "variants": [
+      {
+        "id": "105_INK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "214_INK",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "114_INK",
+    "variants": [
+      {
+        "id": "114_INK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "106_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "117_INK",
+    "variants": [
+      {
+        "id": "117_INK",
         "rarity": "common",
         "effect": "silver"
       },
       {
-        "id": "94_WSP",
+        "id": "116_FAB",
         "rarity": "common",
         "effect": "silver"
       }
     ]
   },
   {
-    "id": "118_INK",
+    "id": "120_INK",
     "variants": [
       {
-        "id": "118_INK",
-        "rarity": "legendary",
+        "id": "120_INK",
+        "rarity": "rare",
         "effect": "silver"
       },
       {
         "id": "215_INK",
         "rarity": "enchanted",
         "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "123_INK",
+    "variants": [
+      {
+        "id": "123_INK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "105_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "134_INK",
+    "variants": [
+      {
+        "id": "134_INK",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "136_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "135_INK",
+    "variants": [
+      {
+        "id": "135_INK",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "27P1_INK",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "136_INK",
+    "variants": [
+      {
+        "id": "136_INK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "216_INK",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "139_INK",
+    "variants": [
+      {
+        "id": "139_INK",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "139_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "143_INK",
+    "variants": [
+      {
+        "id": "143_INK",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "217_INK",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "145_INK",
+    "variants": [
+      {
+        "id": "145_INK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "138_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "149_INK",
+    "variants": [
+      {
+        "id": "149_INK",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "140_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "150_INK",
+    "variants": [
+      {
+        "id": "150_INK",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "158_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "151_INK",
+    "variants": [
+      {
+        "id": "151_INK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "152_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "154_INK",
+    "variants": [
+      {
+        "id": "154_INK",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "218_INK",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "155_INK",
+    "variants": [
+      {
+        "id": "155_INK",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "39P1_INK",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "156_INK",
+    "variants": [
+      {
+        "id": "156_INK",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "149_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "219_FAB",
+        "rarity": "epic",
+        "effect": "satin"
+      },
+      {
+        "id": "12P3_FAB",
+        "rarity": "special",
+        "effect": "glitter"
       }
     ]
   },
@@ -494,17 +2781,287 @@
     ]
   },
   {
-    "id": "212_INK",
+    "id": "161_INK",
     "variants": [
       {
-        "id": "212_INK",
+        "id": "161_INK",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "28P1_INK",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "163_INK",
+    "variants": [
+      {
+        "id": "163_INK",
         "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "167_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "164_INK",
+    "variants": [
+      {
+        "id": "164_INK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "168_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "168_INK",
+    "variants": [
+      {
+        "id": "168_INK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "219_INK",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "170_INK",
+    "variants": [
+      {
+        "id": "170_INK",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "170_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "172_INK",
+    "variants": [
+      {
+        "id": "172_INK",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "183_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "176_INK",
+    "variants": [
+      {
+        "id": "176_INK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "29P1_INK",
+        "rarity": "special",
+        "effect": "silver"
+      },
+      {
+        "id": "192_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "182_INK",
+    "variants": [
+      {
+        "id": "182_INK",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "220_INK",
+        "rarity": "enchanted",
         "effect": "lava"
       },
       {
-        "id": "212_WSP",
+        "id": "172_FAB",
+        "rarity": "super_rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "190_INK",
+    "variants": [
+      {
+        "id": "190_INK",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "221_INK",
         "rarity": "enchanted",
-        "effect": "satin"
+        "effect": "lava"
+      },
+      {
+        "id": "177_FAB",
+        "rarity": "legendary",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "195_INK",
+    "variants": [
+      {
+        "id": "195_INK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "222_INK",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "202_INK",
+    "variants": [
+      {
+        "id": "202_INK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "204_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "3_URS",
+    "variants": [
+      {
+        "id": "3_URS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "15_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "4_URS",
+    "variants": [
+      {
+        "id": "4_URS",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "205_URS",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "7_URS",
+    "variants": [
+      {
+        "id": "7_URS",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "11_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "13_URS",
+    "variants": [
+      {
+        "id": "13_URS",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "18_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "15_URS",
+    "variants": [
+      {
+        "id": "15_URS",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "34P1_URS",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "17_URS",
+    "variants": [
+      {
+        "id": "17_URS",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "206_URS",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "20_URS",
+    "variants": [
+      {
+        "id": "20_URS",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "16_FAB",
+        "rarity": "common",
+        "effect": "silver"
       }
     ]
   },
@@ -517,9 +3074,94 @@
         "effect": "silver"
       },
       {
+        "id": "9_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
         "id": "207_FAB",
         "rarity": "epic",
         "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "25_URS",
+    "variants": [
+      {
+        "id": "25_URS",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "22_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "26_URS",
+    "variants": [
+      {
+        "id": "26_URS",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "29_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "28_URS",
+    "variants": [
+      {
+        "id": "28_URS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "207_URS",
+        "rarity": "enchanted",
+        "effect": "lava"
+      },
+      {
+        "id": "25_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "29_URS",
+    "variants": [
+      {
+        "id": "29_URS",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "28_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "33_URS",
+    "variants": [
+      {
+        "id": "33_URS",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "34_FAB",
+        "rarity": "common",
+        "effect": "silver"
       }
     ]
   },
@@ -532,14 +3174,184 @@
         "effect": "silver"
       },
       {
+        "id": "41P3_URS",
+        "rarity": "special",
+        "effect": "freeform2"
+      },
+      {
+        "id": "40_FAB",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
         "id": "226_FAB",
         "rarity": "enchanted",
         "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "37_URS",
+    "variants": [
+      {
+        "id": "37_URS",
+        "rarity": "common",
+        "effect": "silver"
       },
       {
-        "id": "41P3_URS",
-        "rarity": "special_location",
+        "id": "39_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "39_URS",
+    "variants": [
+      {
+        "id": "39_URS",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "4D23_URS",
+        "rarity": "d23",
         "effect": "freeform2"
+      },
+      {
+        "id": "0_FAB",
+        "rarity": "super_rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "40_URS",
+    "variants": [
+      {
+        "id": "40_URS",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "52_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "41_URS",
+    "variants": [
+      {
+        "id": "41_URS",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "51_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "44_URS",
+    "variants": [
+      {
+        "id": "44_URS",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "40P1_URS",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "47_URS",
+    "variants": [
+      {
+        "id": "47_URS",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "58_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "56_URS",
+    "variants": [
+      {
+        "id": "56_URS",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "50_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "58_URS",
+    "variants": [
+      {
+        "id": "58_URS",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "208_URS",
+        "rarity": "enchanted",
+        "effect": "lava"
+      },
+      {
+        "id": "38P1_URS",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "59_URS",
+    "variants": [
+      {
+        "id": "59_URS",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "209_URS",
+        "rarity": "enchanted",
+        "effect": "lava"
+      },
+      {
+        "id": "223_URS",
+        "rarity": "legendary",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "60_URS",
+    "variants": [
+      {
+        "id": "60_URS",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "61_FAB",
+        "rarity": "common",
+        "effect": "silver"
       }
     ]
   },
@@ -555,6 +3367,86 @@
         "id": "210_URS",
         "rarity": "enchanted",
         "effect": "lava"
+      },
+      {
+        "id": "60_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "65_URS",
+    "variants": [
+      {
+        "id": "65_URS",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "67_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "67_URS",
+    "variants": [
+      {
+        "id": "67_URS",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "68_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "68_URS",
+    "variants": [
+      {
+        "id": "68_URS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "35P1_URS",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "70_URS",
+    "variants": [
+      {
+        "id": "70_URS",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "211_URS",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "78_URS",
+    "variants": [
+      {
+        "id": "78_URS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "212_URS",
+        "rarity": "enchanted",
+        "effect": "lava"
       }
     ]
   },
@@ -567,18 +3459,173 @@
         "effect": "silver"
       },
       {
+        "id": "84_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
         "id": "212_FAB",
         "rarity": "epic",
         "effect": "satin"
       },
       {
         "id": "1C2_FAB",
-        "rarity": "special_challenge_book",
+        "rarity": "special_challenge",
         "effect": "tempest"
       },
       {
         "id": "5C2_FAB",
-        "rarity": "special_challenge_book"
+        "rarity": "special_challenge"
+      }
+    ]
+  },
+  {
+    "id": "87_URS",
+    "variants": [
+      {
+        "id": "87_URS",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "73_FAB",
+        "rarity": "super_rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "88_URS",
+    "variants": [
+      {
+        "id": "88_URS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "72_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "94_URS",
+    "variants": [
+      {
+        "id": "94_URS",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "98_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "95_URS",
+    "variants": [
+      {
+        "id": "95_URS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "97_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "97_URS",
+    "variants": [
+      {
+        "id": "97_URS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "213_URS",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "98_URS",
+    "variants": [
+      {
+        "id": "98_URS",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "36P1_URS",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "99_URS",
+    "variants": [
+      {
+        "id": "99_URS",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "101_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "101_URS",
+    "variants": [
+      {
+        "id": "101_URS",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "102_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "107_URS",
+    "variants": [
+      {
+        "id": "107_URS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "214_URS",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "113_URS",
+    "variants": [
+      {
+        "id": "113_URS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "121_FAB",
+        "rarity": "rare",
+        "effect": "silver"
       }
     ]
   },
@@ -592,7 +3639,42 @@
       },
       {
         "id": "224_URS",
-        "rarity": "special_tentacles",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "126_FAB",
+        "rarity": "super_rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "115_URS",
+    "variants": [
+      {
+        "id": "115_URS",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "37P1_URS",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "116_URS",
+    "variants": [
+      {
+        "id": "116_URS",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "125_FAB",
+        "rarity": "common",
         "effect": "silver"
       }
     ]
@@ -606,8 +3688,73 @@
         "effect": "silver"
       },
       {
+        "id": "119_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
         "id": "9P3_FAB",
-        "rarity": "special_stars",
+        "rarity": "special_challenge",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "124_URS",
+    "variants": [
+      {
+        "id": "124_URS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "118_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "125_URS",
+    "variants": [
+      {
+        "id": "125_URS",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "215_URS",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "127_URS",
+    "variants": [
+      {
+        "id": "127_URS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "129_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "128_URS",
+    "variants": [
+      {
+        "id": "128_URS",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "132_FAB",
+        "rarity": "uncommon",
         "effect": "silver"
       }
     ]
@@ -621,9 +3768,44 @@
         "effect": "silver"
       },
       {
+        "id": "133_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
         "id": "216_FAB",
         "rarity": "epic",
         "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "132_URS",
+    "variants": [
+      {
+        "id": "132_URS",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "134_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "135_URS",
+    "variants": [
+      {
+        "id": "135_URS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "216_URS",
+        "rarity": "enchanted",
+        "effect": "lava"
       }
     ]
   },
@@ -636,9 +3818,124 @@
         "effect": "silver"
       },
       {
+        "id": "146_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
         "id": "218_FAB",
         "rarity": "epic",
         "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "138_URS",
+    "variants": [
+      {
+        "id": "138_URS",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "217_URS",
+        "rarity": "enchanted",
+        "effect": "lava"
+      },
+      {
+        "id": "137_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "141_URS",
+    "variants": [
+      {
+        "id": "141_URS",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "154_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "146_URS",
+    "variants": [
+      {
+        "id": "146_URS",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "148_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "156_URS",
+    "variants": [
+      {
+        "id": "156_URS",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "218_URS",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "162_URS",
+    "variants": [
+      {
+        "id": "162_URS",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "166_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "169_URS",
+    "variants": [
+      {
+        "id": "169_URS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "219_URS",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "174_URS",
+    "variants": [
+      {
+        "id": "174_URS",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "196_FAB",
+        "rarity": "common",
+        "effect": "silver"
       }
     ]
   },
@@ -651,9 +3948,209 @@
         "effect": "silver"
       },
       {
-        "id": "220_FAB",
+        "id": "220_URS",
         "rarity": "enchanted",
+        "effect": "lava"
+      },
+      {
+        "id": "195_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "179_URS",
+    "variants": [
+      {
+        "id": "179_URS",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "15P3_URS",
+        "rarity": "special",
+        "effect": "calendarwave"
+      }
+    ]
+  },
+  {
+    "id": "180_URS",
+    "variants": [
+      {
+        "id": "180_URS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "186_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "182_URS",
+    "variants": [
+      {
+        "id": "182_URS",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "193_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "187_URS",
+    "variants": [
+      {
+        "id": "187_URS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "225_URS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "7D23_URS",
+        "rarity": "d23",
+        "effect": "freeform2"
+      }
+    ]
+  },
+  {
+    "id": "188_URS",
+    "variants": [
+      {
+        "id": "188_URS",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "185_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "221_FAB",
+        "rarity": "epic",
         "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "190_URS",
+    "variants": [
+      {
+        "id": "190_URS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "171_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "191_URS",
+    "variants": [
+      {
+        "id": "191_URS",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "221_URS",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "196_URS",
+    "variants": [
+      {
+        "id": "196_URS",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "199_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "197_URS",
+    "variants": [
+      {
+        "id": "197_URS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "197_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "222_FAB",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "198_URS",
+    "variants": [
+      {
+        "id": "198_URS",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "202_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "203_URS",
+    "variants": [
+      {
+        "id": "203_URS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "222_URS",
+        "rarity": "enchanted",
+        "effect": "lava"
+      }
+    ]
+  },
+  {
+    "id": "223_SSK",
+    "variants": [
+      {
+        "id": "223_SSK",
+        "rarity": "rare",
+        "effect": "glitter"
+      },
+      {
+        "id": "65_SSK",
+        "rarity": "rare",
+        "effect": "silver"
       }
     ]
   },
@@ -667,8 +4164,103 @@
       },
       {
         "id": "3P2_SSK",
-        "rarity": "special_stars",
+        "rarity": "special",
         "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "3_SSK",
+    "variants": [
+      {
+        "id": "3_SSK",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "205_SSK",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "13_SSK",
+    "variants": [
+      {
+        "id": "13_SSK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "2P2_SSK",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "14_SSK",
+    "variants": [
+      {
+        "id": "14_SSK",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "7P2_SSK",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "19_SSK",
+    "variants": [
+      {
+        "id": "19_SSK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "206_SSK",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      },
+      {
+        "id": "5D23_SSK",
+        "rarity": "d23",
+        "effect": "freeform2"
+      }
+    ]
+  },
+  {
+    "id": "27_SSK",
+    "variants": [
+      {
+        "id": "27_SSK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "207_SSK",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "29_SSK",
+    "variants": [
+      {
+        "id": "29_SSK",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "6C1_SSK",
+        "rarity": "special_challenge",
+        "effect": "tempest"
       }
     ]
   },
@@ -697,8 +4289,23 @@
       },
       {
         "id": "6P3_SSK",
-        "rarity": "special_glitter",
+        "rarity": "special",
         "effect": "glitter"
+      }
+    ]
+  },
+  {
+    "id": "50_SSK",
+    "variants": [
+      {
+        "id": "50_SSK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "209_SSK",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
       }
     ]
   },
@@ -714,6 +4321,26 @@
         "id": "210_SSK",
         "rarity": "enchanted",
         "effect": "verticalwave"
+      },
+      {
+        "id": "4P2_SSK",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "67_SSK",
+    "variants": [
+      {
+        "id": "67_SSK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "7C1_SSK",
+        "rarity": "special_challenge",
+        "effect": "tempest"
       }
     ]
   },
@@ -727,6 +4354,21 @@
       },
       {
         "id": "211_SSK",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "93_SSK",
+    "variants": [
+      {
+        "id": "93_SSK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "212_SSK",
         "rarity": "enchanted",
         "effect": "verticalwave"
       }
@@ -748,6 +4390,156 @@
     ]
   },
   {
+    "id": "107_SSK",
+    "variants": [
+      {
+        "id": "107_SSK",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "214_SSK",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "118_SSK",
+    "variants": [
+      {
+        "id": "118_SSK",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "215_SSK",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "136_SSK",
+    "variants": [
+      {
+        "id": "136_SSK",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "216_SSK",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "146_SSK",
+    "variants": [
+      {
+        "id": "146_SSK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "5P2_SSK",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "147_SSK",
+    "variants": [
+      {
+        "id": "147_SSK",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "1P2_SSK",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "150_SSK",
+    "variants": [
+      {
+        "id": "150_SSK",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "217_SSK",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "154_SSK",
+    "variants": [
+      {
+        "id": "154_SSK",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "218_SSK",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "161_SSK",
+    "variants": [
+      {
+        "id": "161_SSK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "219_SSK",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "171_SSK",
+    "variants": [
+      {
+        "id": "171_SSK",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "6P2_SSK",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "183_SSK",
+    "variants": [
+      {
+        "id": "183_SSK",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "220_SSK",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
     "id": "194_SSK",
     "variants": [
       {
@@ -763,6 +4555,21 @@
     ]
   },
   {
+    "id": "203_SSK",
+    "variants": [
+      {
+        "id": "203_SSK",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "222_SSK",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
     "id": "2_AZS",
     "variants": [
       {
@@ -772,8 +4579,23 @@
       },
       {
         "id": "25P2_AZS",
-        "rarity": "special_glitter",
+        "rarity": "special",
         "effect": "glitter"
+      }
+    ]
+  },
+  {
+    "id": "14_AZS",
+    "variants": [
+      {
+        "id": "14_AZS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "205_AZS",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
       }
     ]
   },
@@ -793,6 +4615,40 @@
     ]
   },
   {
+    "id": "20_AZS",
+    "variants": [
+      {
+        "id": "20_AZS",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "4C2_AZS",
+        "rarity": "special_challenge",
+        "effect": "tempest"
+      },
+      {
+        "id": "8C2_AZS",
+        "rarity": "special_challenge"
+      }
+    ]
+  },
+  {
+    "id": "29_AZS",
+    "variants": [
+      {
+        "id": "29_AZS",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "10P2_AZS",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
     "id": "35_AZS",
     "variants": [
       {
@@ -802,6 +4658,21 @@
       },
       {
         "id": "207_AZS",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "52_AZS",
+    "variants": [
+      {
+        "id": "52_AZS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "208_AZS",
         "rarity": "enchanted",
         "effect": "verticalwave"
       }
@@ -823,6 +4694,51 @@
     ]
   },
   {
+    "id": "65_AZS",
+    "variants": [
+      {
+        "id": "65_AZS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "210_AZS",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "72_AZS",
+    "variants": [
+      {
+        "id": "72_AZS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "8P2_AZS",
+        "rarity": "special",
+        "effect": "seawave"
+      }
+    ]
+  },
+  {
+    "id": "74_AZS",
+    "variants": [
+      {
+        "id": "74_AZS",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "11P2_AZS",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
     "id": "81_AZS",
     "variants": [
       {
@@ -837,7 +4753,7 @@
       },
       {
         "id": "16P3_AZS",
-        "rarity": "special_cruise",
+        "rarity": "special",
         "effect": "calendarwave"
       }
     ]
@@ -847,12 +4763,12 @@
     "variants": [
       {
         "id": "89_AZS",
-        "rarity": "RARE",
+        "rarity": "rare",
         "effect": "silver"
       },
       {
         "id": "14P3_AZS",
-        "rarity": "special_cruise",
+        "rarity": "special",
         "effect": "calendarwave"
       }
     ]
@@ -896,14 +4812,14 @@
         "effect": "silver"
       },
       {
-        "id": "13P3_AZS",
-        "rarity": "special_cruise",
-        "effect": "calendarwave"
+        "id": "18P2_AZS",
+        "rarity": "special",
+        "effect": "glitter"
       },
       {
-        "id": "18P2_AZS",
-        "rarity": "special_glitter",
-        "effect": "glitter"
+        "id": "13P3_AZS",
+        "rarity": "special",
+        "effect": "calendarwave"
       }
     ]
   },
@@ -923,6 +4839,21 @@
     ]
   },
   {
+    "id": "119_AZS",
+    "variants": [
+      {
+        "id": "119_AZS",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "9P2_AZS",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
     "id": "120_AZS",
     "variants": [
       {
@@ -937,8 +4868,53 @@
       },
       {
         "id": "17P3_AZS",
-        "rarity": "special_cruise",
+        "rarity": "special",
         "effect": "calendarwave"
+      }
+    ]
+  },
+  {
+    "id": "126_AZS",
+    "variants": [
+      {
+        "id": "126_AZS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "215_AZS",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "127_AZS",
+    "variants": [
+      {
+        "id": "127_AZS",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "14P2_AZS",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "140_AZS",
+    "variants": [
+      {
+        "id": "140_AZS",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "217_AZS",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
       }
     ]
   },
@@ -952,8 +4928,38 @@
       },
       {
         "id": "6D23_AZS",
-        "rarity": "special_d23",
+        "rarity": "d23",
         "effect": "freeform2"
+      }
+    ]
+  },
+  {
+    "id": "149_AZS",
+    "variants": [
+      {
+        "id": "149_AZS",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "13P2_AZS",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "156_AZS",
+    "variants": [
+      {
+        "id": "156_AZS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "218_AZS",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
       }
     ]
   },
@@ -967,23 +4973,8 @@
       },
       {
         "id": "9C1_AZS",
-        "rarity": "special_challenge_enchanted",
+        "rarity": "special_challenge",
         "effect": "tempest"
-      }
-    ]
-  },
-  {
-    "id": "150_AZS",
-    "variants": [
-      {
-        "id": "150_AZS",
-        "rarity": "legendary",
-        "effect": "silver"
-      },
-      {
-        "id": "217_AZS",
-        "rarity": "enchanted",
-        "effect": "verticalwave"
       }
     ]
   },
@@ -1003,6 +4994,21 @@
     ]
   },
   {
+    "id": "190_AZS",
+    "variants": [
+      {
+        "id": "190_AZS",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "220_AZS",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
     "id": "192_AZS",
     "variants": [
       {
@@ -1012,6 +5018,21 @@
       },
       {
         "id": "221_AZS",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "203_AZS",
+    "variants": [
+      {
+        "id": "203_AZS",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "222_AZS",
         "rarity": "enchanted",
         "effect": "verticalwave"
       }
@@ -1047,7 +5068,7 @@
       },
       {
         "id": "223_ARI",
-        "rarity": "special_sands",
+        "rarity": "super_rare",
         "effect": "seawave"
       }
     ]
@@ -1068,6 +5089,21 @@
     ]
   },
   {
+    "id": "33_ARI",
+    "variants": [
+      {
+        "id": "33_ARI",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "23P2_ARI",
+        "rarity": "special_challenge",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
     "id": "35_ARI",
     "variants": [
       {
@@ -1077,6 +5113,105 @@
       },
       {
         "id": "206_ARI",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "44_ARI",
+    "variants": [
+      {
+        "id": "44_ARI",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "208_ARI",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "51_ARI",
+    "variants": [
+      {
+        "id": "51_ARI",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "210_ARI",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "63_ARI",
+    "variants": [
+      {
+        "id": "63_ARI",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "20P2_ARI",
+        "rarity": "special_challenge",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "69_ARI",
+    "variants": [
+      {
+        "id": "69_ARI",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "224_ARI",
+        "rarity": "super_rare",
+        "effect": "seawave"
+      },
+      {
+        "id": "2C2_ARI",
+        "rarity": "special_challenge",
+        "effect": "tempest"
+      },
+      {
+        "id": "6C2_ARI",
+        "rarity": "special_challenge"
+      }
+    ]
+  },
+  {
+    "id": "72_ARI",
+    "variants": [
+      {
+        "id": "72_ARI",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "19P2_ARI",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "73_ARI",
+    "variants": [
+      {
+        "id": "73_ARI",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "209_ARI",
         "rarity": "enchanted",
         "effect": "verticalwave"
       }
@@ -1094,6 +5229,26 @@
         "id": "211_ARI",
         "rarity": "enchanted",
         "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "94_ARI",
+    "variants": [
+      {
+        "id": "94_ARI",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "213_ARI",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      },
+      {
+        "id": "16D23_ARI",
+        "rarity": "d23",
+        "effect": "satin"
       }
     ]
   },
@@ -1137,6 +5292,36 @@
     ]
   },
   {
+    "id": "118_ARI",
+    "variants": [
+      {
+        "id": "118_ARI",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "215_ARI",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "126_ARI",
+    "variants": [
+      {
+        "id": "126_ARI",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "217_ARI",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
     "id": "133_ARI",
     "variants": [
       {
@@ -1148,6 +5333,36 @@
         "id": "22P2_ARI",
         "rarity": "special_challenge",
         "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "143_ARI",
+    "variants": [
+      {
+        "id": "143_ARI",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "216_ARI",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "152_ARI",
+    "variants": [
+      {
+        "id": "152_ARI",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "218_ARI",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
       }
     ]
   },
@@ -1167,6 +5382,36 @@
     ]
   },
   {
+    "id": "159_ARI",
+    "variants": [
+      {
+        "id": "159_ARI",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "37P3_ARI",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "162_ARI",
+    "variants": [
+      {
+        "id": "162_ARI",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "219_ARI",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
     "id": "178_ARI",
     "variants": [
       {
@@ -1178,6 +5423,21 @@
         "id": "220_ARI",
         "rarity": "enchanted",
         "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "193_ARI",
+    "variants": [
+      {
+        "id": "193_ARI",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "38P3_ARI",
+        "rarity": "special",
+        "effect": "silver"
       }
     ]
   },
@@ -1221,7 +5481,7 @@
       },
       {
         "id": "223_JAF",
-        "rarity": "special_sands",
+        "rarity": "legendary",
         "effect": "seawave"
       }
     ]
@@ -1346,7 +5606,7 @@
       },
       {
         "id": "224_JAF",
-        "rarity": "special_sands",
+        "rarity": "legendary",
         "effect": "seawave"
       }
     ]
@@ -1461,21 +5721,6 @@
     ]
   },
   {
-    "id": "109_JAF",
-    "variants": [
-      {
-        "id": "109_JAF",
-        "rarity": "rare",
-        "effect": "silver"
-      },
-      {
-        "id": "215_JAF",
-        "rarity": "enchanted",
-        "effect": "verticalwave"
-      }
-    ]
-  },
-  {
     "id": "101_JAF",
     "variants": [
       {
@@ -1491,6 +5736,21 @@
     ]
   },
   {
+    "id": "109_JAF",
+    "variants": [
+      {
+        "id": "109_JAF",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "215_JAF",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
     "id": "113_JAF",
     "variants": [
       {
@@ -1500,7 +5760,7 @@
       },
       {
         "id": "34P2_JAF",
-        "rarity": "special_sands",
+        "rarity": "special",
         "effect": "seawave"
       }
     ]
@@ -1521,21 +5781,6 @@
     ]
   },
   {
-    "id": "118_JAF",
-    "variants": [
-      {
-        "id": "118_JAF",
-        "rarity": "legendary",
-        "effect": "silver"
-      },
-      {
-        "id": "215_JAF",
-        "rarity": "enchanted",
-        "effect": "verticalwave"
-      }
-    ]
-  },
-  {
     "id": "137_JAF",
     "variants": [
       {
@@ -1547,6 +5792,25 @@
         "id": "217_JAF",
         "rarity": "enchanted",
         "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "141_JAF",
+    "variants": [
+      {
+        "id": "141_JAF",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "3C2_JAF",
+        "rarity": "special_challenge",
+        "effect": "tempest"
+      },
+      {
+        "id": "7C2_JAF",
+        "rarity": "special_challenge"
       }
     ]
   },
@@ -1575,6 +5839,21 @@
       },
       {
         "id": "219_JAF",
+        "rarity": "enchanted",
+        "effect": "verticalwave"
+      }
+    ]
+  },
+  {
+    "id": "166_JAF",
+    "variants": [
+      {
+        "id": "166_JAF",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "220_JAF",
         "rarity": "enchanted",
         "effect": "verticalwave"
       }
@@ -1620,7 +5899,7 @@
       },
       {
         "id": "8D23_JAF",
-        "rarity": "special_sands",
+        "rarity": "d23",
         "effect": "seawave"
       }
     ]
@@ -1655,7 +5934,7 @@
       },
       {
         "id": "3P3_FAB",
-        "rarity": "special_stars",
+        "rarity": "special_challenge",
         "effect": "silver"
       }
     ]
@@ -1672,6 +5951,11 @@
         "id": "224_FAB",
         "rarity": "enchanted",
         "effect": "magma"
+      },
+      {
+        "id": "40P3_FAB",
+        "rarity": "special",
+        "effect": "freeform2"
       }
     ]
   },
@@ -1687,6 +5971,21 @@
         "id": "241_FAB",
         "rarity": "iconic",
         "effect": "lore"
+      }
+    ]
+  },
+  {
+    "id": "6_FAB",
+    "variants": [
+      {
+        "id": "6_FAB",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "206_FAB",
+        "rarity": "epic",
+        "effect": "satin"
       }
     ]
   },
@@ -1730,8 +6029,23 @@
       },
       {
         "id": "1P3_FAB",
-        "rarity": "special_stars",
+        "rarity": "special",
         "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "74_FAB",
+    "variants": [
+      {
+        "id": "74_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "211_FAB",
+        "rarity": "epic",
+        "effect": "satin"
       }
     ]
   },
@@ -1745,6 +6059,21 @@
       },
       {
         "id": "229_FAB",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "77_FAB",
+    "variants": [
+      {
+        "id": "77_FAB",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "230_FAB",
         "rarity": "enchanted",
         "effect": "magma"
       }
@@ -1771,7 +6100,7 @@
       {
         "id": "110_FAB",
         "rarity": "super_rare",
-        "effect": "rainbowpillars"
+        "effect": "silver"
       },
       {
         "id": "233_FAB",
@@ -1796,6 +6125,21 @@
     ]
   },
   {
+    "id": "112_FAB",
+    "variants": [
+      {
+        "id": "112_FAB",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "214_FAB",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
     "id": "117_FAB",
     "variants": [
       {
@@ -1807,6 +6151,21 @@
         "id": "215_FAB",
         "rarity": "epic",
         "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "130_FAB",
+    "variants": [
+      {
+        "id": "130_FAB",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "234_FAB",
+        "rarity": "enchanted",
+        "effect": "magma"
       }
     ]
   },
@@ -1825,7 +6184,7 @@
       },
       {
         "id": "2P3_FAB",
-        "rarity": "special_stars",
+        "rarity": "special",
         "effect": "silver"
       }
     ]
@@ -1836,7 +6195,7 @@
       {
         "id": "142_FAB",
         "rarity": "super_rare",
-        "effect": "rainbowpillars"
+        "effect": "silver"
       },
       {
         "id": "235_FAB",
@@ -1906,6 +6265,21 @@
     ]
   },
   {
+    "id": "2_WHI",
+    "variants": [
+      {
+        "id": "2_WHI",
+        "rarity": "uncommon",
+        "effect": "freeform1"
+      },
+      {
+        "id": "206_WHI",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
     "id": "17_WHI",
     "variants": [
       {
@@ -1936,6 +6310,36 @@
     ]
   },
   {
+    "id": "21_WHI",
+    "variants": [
+      {
+        "id": "21_WHI",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "205_WHI",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "24_WHI",
+    "variants": [
+      {
+        "id": "24_WHI",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "223_WHI",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
     "id": "29_WHI",
     "variants": [
       {
@@ -1950,8 +6354,38 @@
       },
       {
         "id": "20P3_WHI",
-        "rarity": "special_dark",
+        "rarity": "special_challenge",
         "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "32_WHI",
+    "variants": [
+      {
+        "id": "32_WHI",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "225_WHI",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "36_WHI",
+    "variants": [
+      {
+        "id": "36_WHI",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "226_WHI",
+        "rarity": "enchanted",
+        "effect": "magma"
       }
     ]
   },
@@ -1970,7 +6404,7 @@
       },
       {
         "id": "22P3_WHI",
-        "rarity": "special_dark",
+        "rarity": "special_challenge",
         "effect": "silver"
       }
     ]
@@ -2036,17 +6470,17 @@
     ]
   },
   {
-    "id": "62_WHI",
+    "id": "68_WHI",
     "variants": [
       {
-        "id": "62_WHI",
-        "rarity": "rare",
+        "id": "68_WHI",
+        "rarity": "uncommon",
         "effect": "silver"
       },
       {
-        "id": "228_WHI",
-        "rarity": "enchanted",
-        "effect": "magma"
+        "id": "19P3_WHI",
+        "rarity": "special_challenge",
+        "effect": "silver"
       }
     ]
   },
@@ -2111,6 +6545,51 @@
     ]
   },
   {
+    "id": "89_WHI",
+    "variants": [
+      {
+        "id": "89_WHI",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "36P3_WHI",
+        "rarity": "special",
+        "effect": "glitter"
+      }
+    ]
+  },
+  {
+    "id": "91_WHI",
+    "variants": [
+      {
+        "id": "91_WHI",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "25P3_WHI",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "93_WHI",
+    "variants": [
+      {
+        "id": "93_WHI",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "229_WHI",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
     "id": "97_WHI",
     "variants": [
       {
@@ -2130,7 +6609,7 @@
     "variants": [
       {
         "id": "106_WHI",
-        "rarity": "uncommon",
+        "rarity": "common",
         "effect": "silver"
       },
       {
@@ -2186,6 +6665,21 @@
     ]
   },
   {
+    "id": "126_WHI",
+    "variants": [
+      {
+        "id": "126_WHI",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "215_WHI",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
     "id": "129_WHI",
     "variants": [
       {
@@ -2216,6 +6710,21 @@
     ]
   },
   {
+    "id": "149_WHI",
+    "variants": [
+      {
+        "id": "149_WHI",
+        "rarity": "uncommon",
+        "effect": "freeform1"
+      },
+      {
+        "id": "26P3_WHI",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
     "id": "150_WHI",
     "variants": [
       {
@@ -2240,8 +6749,27 @@
       },
       {
         "id": "21P3_WHI",
-        "rarity": "special_dark",
+        "rarity": "special_challenge",
         "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "154_WHI",
+    "variants": [
+      {
+        "id": "154_WHI",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "23P3_WHI",
+        "rarity": "special_challenge"
+      },
+      {
+        "id": "24P3_WHI",
+        "rarity": "special_challenge_enchanted",
+        "effect": "magma"
       }
     ]
   },
@@ -2306,21 +6834,6 @@
     ]
   },
   {
-    "id": "173_WHI",
-    "variants": [
-      {
-        "id": "173_WHI",
-        "rarity": "legendary",
-        "effect": "silver"
-      },
-      {
-        "id": "238_WHI",
-        "rarity": "enchanted",
-        "effect": "magma"
-      }
-    ]
-  },
-  {
     "id": "171_WHI",
     "variants": [
       {
@@ -2332,6 +6845,21 @@
         "id": "221_WHI",
         "rarity": "epic",
         "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "173_WHI",
+    "variants": [
+      {
+        "id": "173_WHI",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "238_WHI",
+        "rarity": "enchanted",
+        "effect": "magma"
       }
     ]
   },
@@ -2375,8 +6903,23 @@
       },
       {
         "id": "18P3_WHI",
-        "rarity": "special_dark",
+        "rarity": "special_challenge",
         "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "196_WHI",
+    "variants": [
+      {
+        "id": "196_WHI",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "27P3_WHI",
+        "rarity": "special",
+        "effect": "glitter"
       }
     ]
   },
@@ -2426,21 +6969,6 @@
     ]
   },
   {
-    "id": "13_WSP",
-    "variants": [
-      {
-        "id": "13_WSP",
-        "rarity": "uncommon",
-        "effect": "silver"
-      },
-      {
-        "id": "206_WSP",
-        "rarity": "epic",
-        "effect": "satin"
-      }
-    ]
-  },
-  {
     "id": "7_WSP",
     "variants": [
       {
@@ -2456,6 +6984,21 @@
     ]
   },
   {
+    "id": "13_WSP",
+    "variants": [
+      {
+        "id": "13_WSP",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "206_WSP",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
     "id": "16_WSP",
     "variants": [
       {
@@ -2465,7 +7008,7 @@
       },
       {
         "id": "32P3_WSP",
-        "rarity": "special_border_book",
+        "rarity": "special_challenge",
         "effect": "silver"
       }
     ]
@@ -2570,7 +7113,12 @@
       },
       {
         "id": "33P3_WSP",
-        "rarity": "special_challenge_book"
+        "rarity": "special_challenge"
+      },
+      {
+        "id": "34P3_WSP",
+        "rarity": "special_challenge_enchanted",
+        "effect": "magma"
       }
     ]
   },
@@ -2704,7 +7252,7 @@
       },
       {
         "id": "29P3_WSP",
-        "rarity": "special_border_book",
+        "rarity": "special_challenge",
         "effect": "silver"
       }
     ]
@@ -2749,7 +7297,7 @@
       },
       {
         "id": "30P3_WSP",
-        "rarity": "special_border_book",
+        "rarity": "special_challenge",
         "effect": "silver"
       }
     ]
@@ -2785,6 +7333,36 @@
     ]
   },
   {
+    "id": "118_WSP",
+    "variants": [
+      {
+        "id": "118_WSP",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "31P3_WSP",
+        "rarity": "special",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "121_WSP",
+    "variants": [
+      {
+        "id": "121_WSP",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "216_WSP",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
     "id": "123_WSP",
     "variants": [
       {
@@ -2809,21 +7387,6 @@
       },
       {
         "id": "215_WSP",
-        "rarity": "epic",
-        "effect": "satin"
-      }
-    ]
-  },
-  {
-    "id": "121_WSP",
-    "variants": [
-      {
-        "id": "121_WSP",
-        "rarity": "rare",
-        "effect": "silver"
-      },
-      {
-        "id": "216_WSP",
         "rarity": "epic",
         "effect": "satin"
       }
@@ -2869,7 +7432,7 @@
       },
       {
         "id": "28P3_WSP",
-        "rarity": "special_border_book",
+        "rarity": "special_challenge",
         "effect": "silver"
       }
     ]
@@ -2991,6 +7554,21 @@
         "id": "220_WSP",
         "rarity": "epic",
         "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "185_WSP",
+    "variants": [
+      {
+        "id": "185_WSP",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "35P3_WSP",
+        "rarity": "special",
+        "effect": "silver"
       }
     ]
   },

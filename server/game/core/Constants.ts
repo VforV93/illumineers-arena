@@ -268,16 +268,7 @@ export enum Rarity {
     Epic = 'epic',
     Iconic = 'iconic',
     Special = 'special',
-    SpecialCruise = 'special_cruise',
-    SpecialDark = 'special_dark',
-    SpecialSands = 'special_sands',
-    SpecialStars = 'special_stars',
-    SpecialGlitter = 'special_glitter',
-    SpecialLocation = 'special_location',
     SpecialChallenge = 'special_challenge',
-    SpecialTentacles = 'special_tentacles',
-    SpecialBorderBook = 'special_border_book',
-    SpecialChallengeBook = 'special_challenge_book',
     SpecialChallengeEnchanted = 'special_challenge_enchanted',
 }
 

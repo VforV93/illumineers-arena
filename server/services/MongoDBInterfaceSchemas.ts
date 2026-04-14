@@ -84,7 +84,7 @@ export const iVariantCardPreferencesEntitySchema = z.object({
         cardId: z.string(),
         variantCardId: z.string(),
         rarity: z.string(),
-        effect: z.nativeEnum(VariantCardEffect),
+        effect: z.nativeEnum(VariantCardEffect).optional(),
     })),
     updatedAt: z.string().optional(),
 }) as unknown as z.ZodType<IVariantCardPreferencesEntity>;

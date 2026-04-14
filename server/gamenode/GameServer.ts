@@ -797,11 +797,11 @@ export class GameServer {
                     const user = req.user as User;
 
                     // Validate request body
-                    if (!cardId || !variantCardId || !rarity || effect == null || effect === '') {
+                    if (!cardId || !variantCardId || !rarity) {
                         logger.error(`GameServer (save-card-variants): User ${user.getId()} submitted invalid data - cardId: ${cardId}, variantCardId: ${variantCardId}, rarity: ${rarity}, effect: ${effect}`);
                         return res.status(400).json({
                             success: false,
-                            message: 'cardId, variantCardId, rarity, and effect are required'
+                            message: 'cardId, variantCardId, and rarity are required'
                         });
                     }
 
@@ -816,15 +816,17 @@ export class GameServer {
                     }
                     const rarityEnum = rarityLower as Rarity;
 
-                    let effectEnum: VariantCardEffect;
-                    try {
-                        effectEnum = EnumHelpers.checkConvertToEnum(effect, VariantCardEffect)[0];
-                    } catch {
-                        logger.error(`GameServer (save-card-variant): User ${user.getId()} submitted invalid effect ${effect}`);
-                        return res.status(400).json({
-                            success: false,
-                            message: 'Invalid effect'
-                        });
+                    let effectEnum: VariantCardEffect | undefined;
+                    if (effect != null && effect !== '') {
+                        try {
+                            effectEnum = EnumHelpers.checkConvertToEnum(effect, VariantCardEffect)[0];
+                        } catch {
+                            logger.error(`GameServer (save-card-variant): User ${user.getId()} submitted invalid effect ${effect}`);
+                            return res.status(400).json({
+                                success: false,
+                                message: 'Invalid effect'
+                            });
+                        }
                     }
 
                     // Save the card variant preference using VariantService

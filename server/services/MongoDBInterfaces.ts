@@ -240,7 +240,7 @@ export interface IVariantCardPreferencesEntity {
         cardId: string;
         variantCardId: string;
         rarity: Rarity;
-        effect: VariantCardEffect;
+        effect?: VariantCardEffect;
     }[];
     updatedAt?: string;
 }

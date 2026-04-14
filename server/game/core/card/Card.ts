@@ -59,7 +59,7 @@ export type CardConstructor<T extends ICardState = ICardState> = new (...args: a
 export interface ICardVariant {
     variantCardId: string;
     rarity: Rarity;
-    effect: VariantCardEffect;
+    effect?: VariantCardEffect;
 }
 
 export interface ICardState extends IOngoingEffectSourceState {
@@ -341,11 +341,9 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         this._alsoKnownAsForShift = cardData.also_known_as_for_shift ?? [];
         this._printedType = Card.buildTypeFromPrinted(cardData.type);
         if (cardData.variantCardId) {
-            Contract.assertNotNullLike(
-                cardData.variantEffect,
-                `Card ${cardData.id} has variantCardId but is missing variantEffect`
-            );
-            const effect = EnumHelpers.checkConvertToEnum(cardData.variantEffect, VariantCardEffect)[0];
+            const effect = cardData.variantEffect
+                ? EnumHelpers.checkConvertToEnum(cardData.variantEffect, VariantCardEffect)[0]
+                : undefined;
             this._variant = { variantCardId: cardData.variantCardId, rarity: cardData.rarity, effect };
         } else {
             this._variant = undefined;

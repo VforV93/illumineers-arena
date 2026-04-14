@@ -22,7 +22,7 @@ export class VariantService {
         cardId: string,
         variantCardId: string,
         rarity: Rarity,
-        effect: VariantCardEffect
+        effect: VariantCardEffect | undefined
     ): Promise<void> {
         try {
             const dbService = await this.dbServicePromise;

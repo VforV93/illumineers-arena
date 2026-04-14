@@ -162,10 +162,11 @@ export class Deck {
         const generatedCards: Card[] = [];
 
         if (variantCardId && variantCardId !== cardData.id) {
-            Contract.assertNotNullLike(effect, `Missing variant finish effect for variant ${variantCardId}`);
             cardData.variantCardId = variantCardId;
             cardData.rarity = rarity ?? undefined;
-            cardData.variantEffect = effect;
+            if (effect != null) {
+                cardData.variantEffect = effect;
+            }
         }
 
         for (let i = 0; i < count; i++) {

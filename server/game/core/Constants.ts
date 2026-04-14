@@ -281,6 +281,7 @@ export enum VariantCardEffect {
     Lava = 'lava',
     Lore = 'lore',
     Magma = 'magma',
+    Rainbowpillars = 'rainbowpillars',
     Satin = 'satin',
     Seawave = 'seawave',
     Silver = 'silver',

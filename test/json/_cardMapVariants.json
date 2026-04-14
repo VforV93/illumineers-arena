@@ -6303,6 +6303,11 @@
         "effect": "freeform1"
       },
       {
+        "id": "20_WHI",
+        "rarity": "super_rare",
+        "effect": "rainbowpillars"
+      },
+      {
         "id": "224_WHI",
         "rarity": "enchanted",
         "effect": "magma"
@@ -6536,6 +6541,11 @@
         "id": "86_WHI",
         "rarity": "rare",
         "effect": "freeform1"
+      },
+      {
+        "id": "86_WHI",
+        "rarity": "rare",
+        "effect": "rainbowpillars"
       },
       {
         "id": "213_WHI",
@@ -6840,6 +6850,11 @@
         "id": "171_WHI",
         "rarity": "rare",
         "effect": "freeform1"
+      },
+      {
+        "id": "171_WHI",
+        "rarity": "rare",
+        "effect": "rainbowpillars"
       },
       {
         "id": "221_WHI",

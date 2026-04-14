@@ -2225,17 +2225,15 @@ Please try again in a bit and, thanks a lot for your patience.`,
             lobby?.matchmakingType === MatchmakingType.Quick && !lobby?.isGameOngoing;
 
         if (isMatchmakingDecline) {
-            // Cancel the countdown first — prevents the game from starting
-            // while we're still removing the declining player from users.
-            lobby.cancelMatchmakingCountdown();
+            // Decline during match-found countdown: mark the lobby as canceled first
+            // (so any in-flight countdown tick aborts before calling startGameAsync),
+            // start the 15s cooldown for the decliner, then hand off to
+            // handleMatchmakingDisconnect which requeues the remaining player and
+            // cleans up the lobby (same flow used when a matched player drops unexpectedly).
+            lobby.markMatchmakingCanceled();
             this.playerDeclinedMatchmakingTime.set(id, new Date());
             lobby.removeUser(id);
-            lobby.notifyMatchDeclined();
-            this.lobbies.delete(lobby.id);
-            for (const user of lobby.users) {
-                this.userLobbyMap.delete(user.id);
-            }
-            lobby.cleanLobby();
+            lobby.handleMatchmakingDisconnect();
         } else {
             this.removeUserMaybeCleanupLobby(lobby, id);
         }

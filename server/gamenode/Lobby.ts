@@ -98,7 +98,10 @@ export class Lobby {
     private readonly discordDispatcher: DiscordDispatcher;
 
     private game?: Game;
-    public get isGameOngoing(): boolean { return !!this.game; }
+    public get isGameOngoing(): boolean {
+        return !!this.game;
+    }
+
     public users: LobbyUserWrapper[] = [];
     // public spectators: LobbySpectatorWrapper[] = [];
     private lobbyOwnerId: string;
@@ -108,6 +111,8 @@ export class Lobby {
     private userLastActivity = new Map<string, Date>();
     private matchingCountdownText?: string;
     private matchingCountdownTimeoutHandle?: NodeJS.Timeout;
+    private matchmakingCanceled = false;
+    private matchmakingAcceptedUserIds = new Set<string>();
     private usersLeftCount = 0;
     private gameMessageErrorCount = 0;
     private statsUpdateStatus = new Map<string, Map<StatsSource, IStatsMessageFormat>>();
@@ -526,6 +531,10 @@ export class Lobby {
                 );
             }
 
+            if (!socket.eventContainsListener('matchmakingAccept')) {
+                socket.registerEvent('matchmakingAccept', () => this.handleMatchmakingAccept(user.getId()));
+            }
+
             if (this.matchingCountdownTimeoutHandle == null) {
                 await this.quickLobbyCountdownAsync();
             }
@@ -548,6 +557,11 @@ export class Lobby {
     }
 
     private quickLobbyCountdownAsync(remainingSeconds = 10) {
+        // Stop immediately if a player declined / the lobby was canceled between ticks.
+        if (this.matchmakingCanceled || this.game) {
+            return Promise.resolve();
+        }
+
         if (remainingSeconds > -1) {
             this.matchingCountdownText = `Starts in ${remainingSeconds}`;
         } else if (remainingSeconds > -4) {
@@ -555,7 +569,22 @@ export class Lobby {
 
 
             if (this.users.length === 2 && this.users.every((u) => u.state === 'connected')) {
-                return this.startGameAsync();
+                // Yield to the event loop (Check phase) before committing to game start.
+                // This lets a pending decline / disconnect event queued in the Poll phase
+                // of the same iteration run first, closing the narrow race where a decline
+                // arrives in the exact tick that would otherwise start the game.
+                setImmediate(() => {
+                    if (
+                        this.matchmakingCanceled ||
+                        this.game ||
+                        this.users.length < 2 ||
+                        !this.users.every((u) => u.state === 'connected')
+                    ) {
+                        return;
+                    }
+                    void this.startGameAsync();
+                });
+                return Promise.resolve();
             }
 
             this.sendLobbyState(true);
@@ -570,6 +599,41 @@ export class Lobby {
 
         this.sendLobbyState(true);
         return Promise.resolve();
+    }
+
+    public markMatchmakingCanceled(): void {
+        this.matchmakingCanceled = true;
+        if (this.matchingCountdownTimeoutHandle) {
+            clearTimeout(this.matchingCountdownTimeoutHandle);
+            this.matchingCountdownTimeoutHandle = undefined;
+        }
+    }
+
+    public handleMatchmakingAccept(userId: string): void {
+        if (this.matchmakingType !== MatchmakingType.Quick || this.matchmakingCanceled || this.game) {
+            return;
+        }
+        if (!this.users.some((u) => u.id === userId)) {
+            return;
+        }
+
+        this.matchmakingAcceptedUserIds.add(userId);
+
+        const everyoneAccepted = this.users.length === 2 &&
+          this.users.every((u) => this.matchmakingAcceptedUserIds.has(u.id));
+        const everyoneConnected = this.users.every((u) => u.state === 'connected');
+
+        if (!everyoneAccepted || !everyoneConnected) {
+            return;
+        }
+
+        // Both players accepted and are connected — start now instead of waiting for the
+        // countdown to reach zero. Clear the countdown timer so no stale tick can run.
+        if (this.matchingCountdownTimeoutHandle) {
+            clearTimeout(this.matchingCountdownTimeoutHandle);
+            this.matchingCountdownTimeoutHandle = undefined;
+        }
+        void this.startGameAsync();
     }
 
     private async setReadyStatus(socket: Socket, ...args): Promise<void> {
@@ -1572,19 +1636,6 @@ export class Lobby {
         } catch (error) {
             logger.error('Game: error processing game message', { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
             return Promise.resolve();
-        }
-    }
-
-    public cancelMatchmakingCountdown(): void {
-        if (this.matchingCountdownTimeoutHandle) {
-            clearTimeout(this.matchingCountdownTimeoutHandle);
-            this.matchingCountdownTimeoutHandle = undefined;
-        }
-    }
-
-    public notifyMatchDeclined(): void {
-        for (const user of this.users) {
-            user.socket.send('matchDeclined', 'Your opponent declined the match');
         }
     }
 

@@ -196,7 +196,13 @@ export class GameServer {
         return new gameStateBuilderClass();
     }
 
+    private static readonly MATCHMAKING_DISCONNECT_COOLDOWN_SECONDS = 20;
+    private static readonly MATCHMAKING_DECLINE_COOLDOWN_SECONDS = 15;
+
     private readonly lobbies = new Map<string, Lobby>();
+    // Seconds-based cooldowns that block a user from re-entering the queue too
+    // quickly after either an unintentional matchmaking-phase drop or an
+    // explicit decline. See `canUserJoinNewLobby` / `getDeclineCooldownRemainingSeconds`.
     private readonly playerMatchmakingDisconnectedTime = new Map<string, Date>();
     private readonly playerDeclinedMatchmakingTime = new Map<string, Date>();
     private readonly userLobbyMap = new Map<string, ILobbyMapping>();
@@ -1437,20 +1443,15 @@ export class GameServer {
                     return;
                 }
 
-                const declineTime = this.playerDeclinedMatchmakingTime.get(user.getId());
-                if (declineTime) {
-                    const elapsed = Math.floor((Date.now() - declineTime.getTime()) / 1000);
-                    if (elapsed < 15) {
-                        const remaining = 15 - elapsed;
-                        return res.status(403).json({
-                            success: false,
-                            title: 'Cooldown active',
-                            message: `You declined a match. Wait ${remaining}s before re-queuing.`,
-                            code: 'DECLINE_COOLDOWN',
-                            cooldownRemaining: remaining,
-                        });
-                    }
-                    this.playerDeclinedMatchmakingTime.delete(user.getId());
+                const declineCooldown = this.getDeclineCooldownRemainingSeconds(user.getId());
+                if (declineCooldown !== null) {
+                    return res.status(403).json({
+                        success: false,
+                        title: 'Cooldown active',
+                        message: `You declined a match. Wait ${declineCooldown}s before re-queuing.`,
+                        code: 'DECLINE_COOLDOWN',
+                        cooldownRemaining: declineCooldown,
+                    });
                 }
 
                 // check if user is already in a lobby
@@ -1595,12 +1596,32 @@ Please try again in a bit and, thanks a lot for your patience.`,
         return true;
     }
 
+    /**
+     * Returns the remaining decline-cooldown in seconds if the user recently
+     * declined a matched game, or null if no cooldown is active. Stale entries
+     * are cleaned up on read. Callers decide how to surface the cooldown
+     * (e.g. the /enter-queue handler returns a 403 with `cooldownRemaining`).
+     */
+    public getDeclineCooldownRemainingSeconds(userId: string): number | null {
+        const declineTime = this.playerDeclinedMatchmakingTime.get(userId);
+        if (!declineTime) {
+            return null;
+        }
+        const elapsed = Math.floor((Date.now() - declineTime.getTime()) / 1000);
+        const remaining = GameServer.MATCHMAKING_DECLINE_COOLDOWN_SECONDS - elapsed;
+        if (remaining <= 0) {
+            this.playerDeclinedMatchmakingTime.delete(userId);
+            return null;
+        }
+        return remaining;
+    }
+
     private canUserJoinNewLobby(userId: string) {
-        // player ditched out of a matchmaking game, make them wait 20s
+        // Player ditched out of a matchmaking game during countdown — make them wait.
         const playerLeftMatchmakingTime = this.playerMatchmakingDisconnectedTime.get(userId);
         if (playerLeftMatchmakingTime) {
             const elapsedSeconds = Math.floor((Date.now() - playerLeftMatchmakingTime.getTime()) / 1000);
-            if (elapsedSeconds < 20) {
+            if (elapsedSeconds < GameServer.MATCHMAKING_DISCONNECT_COOLDOWN_SECONDS) {
                 logger.info(`GameServer: user ${userId} blocked from joining due to leaving a matchmaking game during coundown`);
                 return false;
             }

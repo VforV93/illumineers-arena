@@ -559,6 +559,11 @@ export class Lobby {
         return Promise.resolve();
     }
 
+    // ── Quick-match countdown & accept/decline/disconnect ────────────────
+    // All of the methods in this section coordinate the match-found phase of
+    // a Quick lobby: the 10s visible countdown, the accept-early shortcut, the
+    // decline / opponent-disconnect cancel path, and the requeue handoff.
+
     private quickLobbyCountdownAsync(remainingSeconds = 10) {
         // Stop immediately if a player declined / the lobby was canceled between ticks.
         if (this.matchmakingCanceled || this.game) {
@@ -638,6 +643,49 @@ export class Lobby {
         }
         void this.startGameAsync();
     }
+
+    /**
+     * Handle the remaining player(s) in a Quick lobby after a matched opponent
+     * has dropped (unintentional disconnect OR decline). Announces the reason,
+     * requeues anyone still holding a deck after a short grace delay, then
+     * removes the lobby. Called by `GameServer.handleIntentionalDisconnect` for
+     * declines and by the matchmaking disconnect timeout path for drops.
+     */
+    public handleMatchmakingDisconnect() {
+        if (this.matchmakingType !== MatchmakingType.Quick) {
+            logger.error('Lobby: attempting to use quick lobby disconnect on non-quick lobby', { lobbyId: this.id });
+            return;
+        }
+
+        if (this.game) {
+            return;
+        }
+
+        if (this.matchingCountdownTimeoutHandle) {
+            clearTimeout(this.matchingCountdownTimeoutHandle);
+        }
+
+        this.matchingCountdownText = 'Opponent has disconnected, re-entering queue';
+        this.sendLobbyState();
+
+        this.buildSafeTimeout(() => {
+            for (const user of this.users) {
+                logger.error(`Lobby: requeueing user ${user.id} after matched user disconnected`);
+                if (!user.deck || !user.deck.originalDeckList) {
+                    logger.error(`Lobby: Cannot requeue user ${user.id} - no deck found`, { lobbyId: this.id, userId: user.id });
+                    user.socket.send('connection_error', 'Unable to requeue: deck not found');
+                    continue;
+                }
+                this.server.requeueUser(user.socket, this.queueFormatKey, user.socket.user, user.deck.originalDeckList);
+                user.socket.send('matchmakingFailed', 'Player disconnected');
+            }
+
+            this.server.removeLobby(this);
+        },
+        2000, 'Lobby: error requeueing user after disconnect');
+    }
+
+    // ── End quick-match countdown section ────────────────────────────────
 
     private async setReadyStatus(socket: Socket, ...args): Promise<void> {
         Contract.assertTrue(args.length === 1 && typeof args[0] === 'boolean', 'Ready status arguments aren\'t boolean or present');
@@ -1660,40 +1708,6 @@ export class Lobby {
             logger.error('Game: error processing game message', { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
             return Promise.resolve();
         }
-    }
-
-    public handleMatchmakingDisconnect() {
-        if (this.matchmakingType !== MatchmakingType.Quick) {
-            logger.error('Lobby: attempting to use quick lobby disconnect on non-quick lobby', { lobbyId: this.id });
-            return;
-        }
-
-        if (this.game) {
-            return;
-        }
-
-        if (this.matchingCountdownTimeoutHandle) {
-            clearTimeout(this.matchingCountdownTimeoutHandle);
-        }
-
-        this.matchingCountdownText = 'Opponent has disconnected, re-entering queue';
-        this.sendLobbyState();
-
-        this.buildSafeTimeout(() => {
-            for (const user of this.users) {
-                logger.error(`Lobby: requeueing user ${user.id} after matched user disconnected`);
-                if (!user.deck || !user.deck.originalDeckList) {
-                    logger.error(`Lobby: Cannot requeue user ${user.id} - no deck found`, { lobbyId: this.id, userId: user.id });
-                    user.socket.send('connection_error', 'Unable to requeue: deck not found');
-                    continue;
-                }
-                this.server.requeueUser(user.socket, this.queueFormatKey, user.socket.user, user.deck.originalDeckList);
-                user.socket.send('matchmakingFailed', 'Player disconnected');
-            }
-
-            this.server.removeLobby(this);
-        },
-        2000, 'Lobby: error requeueing user after disconnect');
     }
 
     private buildSafeTimeout(callback: () => void, delayMs: number, errorMessage: string): NodeJS.Timeout {

@@ -160,7 +160,7 @@ export class QuestAction extends PlayerAction {
         ) {
             return 'cannotTrigger';
         }
-        if (context.source.isCharacter() && context.source.hasFreshInk() && context.source.isFreshInk) {
+        if (context.source.isCharacter() && context.source.hasFreshInk() && context.source.isFreshInk && !context.source.hasOngoingEffect(EffectName.CanQuestWhileFresh)) {
             return 'freshInk';
         }
         return super.meetsRequirements(context, ignoredRequirements);

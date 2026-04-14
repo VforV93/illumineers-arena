@@ -151,6 +151,7 @@ export enum EffectName {
     ModifyStrength = 'modifyStrength',
     SetStrength = 'setStrength',
 
+    CanQuestWhileFresh = 'canQuestWhileFresh',
     CannotQuest = 'cannotQuest',
     CannotSing = 'cannotSing',
     AdditionalQuestCost = 'additionalQuestCost',

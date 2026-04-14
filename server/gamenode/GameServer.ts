@@ -1350,7 +1350,7 @@ export class GameServer {
                     return res.status(403).json({
                         success: false,
                         title: 'Creation not allowed',
-                        message: 'You left the previous game/lobby abruptly or are still in one. You can reconnect or wait 20s before starting a new game/lobby. Please use the game/lobby exit buttons in the UI and avoid using the back button or closing the browser to leave games.',
+                        message: 'You left the previous Game/Lobby abruptly or are still in one. You can reconnect or wait up to 60s before starting a new Game/Lobby. Please use the Exit or Concede buttons in the UI and avoid using the back button or closing the browser to leave games.',
                         code: 'USER_ALREADY_IN_LOBBY'
                     });
                 }
@@ -1378,7 +1378,7 @@ export class GameServer {
                     return res.status(403).json({
                         success: false,
                         title: 'Join not allowed',
-                        message: 'You left the previous game/lobby abruptly or are still in one. You can reconnect or wait 20s before joining/starting a new game/lobby. Please use the game/lobby exit buttons in the UI and avoid using the back button or closing the browser to leave games.',
+                        message: 'You left the previous Game/Lobby abruptly or are still in one. You can reconnect or wait up to 60s before starting a new Game/Lobby. Please use the Exit or Concede buttons in the UI and avoid using the back button or closing the browser to leave games.',
                         code: 'USER_ALREADY_IN_LOBBY'
                     });
                 }
@@ -1467,7 +1467,7 @@ export class GameServer {
                     return res.status(403).json({
                         success: false,
                         title: 'Matchmaking not allowed',
-                        message: 'You left the previous game/lobby abruptly or are still in one. You can reconnect or wait 20s before starting a new game/lobby. Please use the game/lobby exit buttons in the UI and avoid using the back button or closing the browser to leave games.',
+                        message: 'You left the previous Game/Lobby abruptly or are still in one. You can reconnect or wait up to 60s before starting a new Game/Lobby. Please use the Exit or Concede buttons in the UI and avoid using the back button or closing the browser to leave games.',
                         code: 'USER_ALREADY_IN_LOBBY'
                     });
                 }
@@ -1512,7 +1512,7 @@ export class GameServer {
                     return res.status(403).json({
                         success: false,
                         title: 'Creation not allowed',
-                        message: 'You left the previous game/lobby abruptly or are still in one. You can reconnect or wait 20s before starting a new game/lobby.',
+                        message: 'You left the previous Game/Lobby abruptly or are still in one. You can reconnect or wait up to 60s before starting a new Game/Lobby. Please use the Exit or Concede buttons in the UI and avoid using the back button or closing the browser to leave games.',
                         code: 'USER_ALREADY_IN_LOBBY'
                     });
                 }
@@ -2326,14 +2326,23 @@ Please try again in a bit and, thanks a lot for your patience.`,
                         logger.error('GameServer: Error in setTimeout for onSocketDisconnected (matchmaking):', err);
                     }
                 }, timeoutValue);
-            } else if (lobby?.matchmakingType === MatchmakingType.Private || lobby?.matchmakingType === MatchmakingType.Bot) {
-                // Private and bot games do not use action timers. Keep the old timeout cleanup to avoid zombie lobbies/games.
-                const timeoutValue = timeoutSeconds * 1000;
+            } else if (
+                lobby?.matchmakingType === MatchmakingType.Private ||
+                lobby?.matchmakingType === MatchmakingType.Bot ||
+                lobby?.matchmakingType === MatchmakingType.Custom
+            ) {
+                // Private / Bot / Custom: if the socket is still disconnected after 60s, remove the
+                // player from the lobby. Lobby.removeUser ends an in-progress game for the opponent,
+                // so these modes do not rely on long inactivity waits to clear abandoned matches.
+                const timeoutValue = 60_000;
 
                 setTimeout(() => {
                     try {
                         if (lobby?.isDisconnected(id, socket.id)) {
-                            logger.info(`GameServer: User ${id} on socket id ${socket.id} is disconnected from private lobby ${lobby.id} for more than ${timeoutSeconds}s, removing from lobby`, { userId: id, lobbyId: lobby.id });
+                            logger.info(
+                                `GameServer: User ${id} on socket id ${socket.id} is disconnected from lobby ${lobby.id} for more than 60s, removing from lobby`,
+                                { userId: id, lobbyId: lobby.id }
+                            );
                             this.userLobbyMap.delete(id);
                             this.removeUserMaybeCleanupLobby(lobby, id);
                         }
@@ -2342,7 +2351,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
                     }
                 }, timeoutValue);
             } else {
-                // Timed games (Quick/Custom) can rely on action timer + claim victory flow.
+                // Quick matchmaking: in-match disconnect is handled via Lobby action timers + claim victory.
                 logger.info(`GameServer: User ${id} disconnected from lobby ${lobby?.id ?? 'unknown'}, marked as disconnected for reconnection`, { userId: id });
             }
         } catch (err) {

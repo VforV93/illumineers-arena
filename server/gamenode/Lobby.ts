@@ -568,6 +568,25 @@ export class Lobby {
     // a Quick lobby: the 10s visible countdown, the accept-early shortcut, the
     // decline / opponent-disconnect cancel path, and the requeue handoff.
 
+    /**
+     * Defer quick-match `startGameAsync` so I/O callbacks (decline / disconnect)
+     * queued ahead of this tick can run first — same ordering fix as the countdown
+     * expiry path and the accept-early shortcut.
+     */
+    private scheduleDeferredQuickMatchGameStart(): void {
+        setImmediate(() => {
+            if (
+                this.matchmakingCanceled ||
+                this.game ||
+                this.users.length < 2 ||
+                !this.users.every((u) => u.state === 'connected')
+            ) {
+                return;
+            }
+            void this.startGameAsync();
+        });
+    }
+
     private quickLobbyCountdownAsync(remainingSeconds = 10) {
         // Stop immediately if a player declined / the lobby was canceled between ticks.
         if (this.matchmakingCanceled || this.game) {
@@ -581,21 +600,7 @@ export class Lobby {
 
 
             if (this.users.length === 2 && this.users.every((u) => u.state === 'connected')) {
-                // Yield to the event loop (Check phase) before committing to game start.
-                // This lets a pending decline / disconnect event queued in the Poll phase
-                // of the same iteration run first, closing the narrow race where a decline
-                // arrives in the exact tick that would otherwise start the game.
-                setImmediate(() => {
-                    if (
-                        this.matchmakingCanceled ||
-                        this.game ||
-                        this.users.length < 2 ||
-                        !this.users.every((u) => u.state === 'connected')
-                    ) {
-                        return;
-                    }
-                    void this.startGameAsync();
-                });
+                this.scheduleDeferredQuickMatchGameStart();
                 return Promise.resolve();
             }
 
@@ -645,7 +650,7 @@ export class Lobby {
             clearTimeout(this.matchingCountdownTimeoutHandle);
             this.matchingCountdownTimeoutHandle = undefined;
         }
-        void this.startGameAsync();
+        this.scheduleDeferredQuickMatchGameStart();
     }
 
     /**

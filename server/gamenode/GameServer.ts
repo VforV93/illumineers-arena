@@ -196,8 +196,15 @@ export class GameServer {
         return new gameStateBuilderClass();
     }
 
+    private static readonly MATCHMAKING_DISCONNECT_COOLDOWN_SECONDS = 20;
+    private static readonly MATCHMAKING_DECLINE_COOLDOWN_SECONDS = 15;
+
     private readonly lobbies = new Map<string, Lobby>();
+    // Seconds-based cooldowns that block a user from re-entering the queue too
+    // quickly after either an unintentional matchmaking-phase drop or an
+    // explicit decline. See `canUserJoinNewLobby` / `getDeclineCooldownRemainingSeconds`.
     private readonly playerMatchmakingDisconnectedTime = new Map<string, Date>();
+    private readonly playerDeclinedMatchmakingTime = new Map<string, Date>();
     private readonly userLobbyMap = new Map<string, ILobbyMapping>();
     private readonly botPlayers = new Map<string, BotPlayer>();
     private readonly io: IOServer;
@@ -459,6 +466,13 @@ export class GameServer {
             } catch (err) {
                 next(err);
             }
+        });
+
+        // --- Active game status ---
+        app.get('/active-game', authMiddleware('active-game'), (req, res) => {
+            const userId = (req as any).user.getId();
+            const hasActiveGame = this.userLobbyMap.has(userId);
+            return res.status(200).json({ hasActiveGame });
         });
 
         // --- Global Stats ---
@@ -1304,10 +1318,14 @@ export class GameServer {
 
         app.get('/ongoing-games', (_, res, next) => {
             try {
-                const ongoingGames = this.getOngoingGamesData();
+                const data = this.getOngoingGamesData();
                 const queueLengths = this.queue.getQueueLengthFormats();
                 return res.json({
-                    ongoingGames,
+                    ongoingGames: {
+                        numberOfOngoingGames: data.numberOfOngoingGames,
+                        numberOfOngoingBotGames: data.numberOfOngoingBotGames,
+                        ongoingGames: data.ongoingGames,
+                    },
                     queueLengths
                 });
             } catch (err) {
@@ -1336,7 +1354,7 @@ export class GameServer {
                     return res.status(403).json({
                         success: false,
                         title: 'Creation not allowed',
-                        message: 'You left the previous game/lobby abruptly or are still in one. You can reconnect or wait 20s before starting a new game/lobby. Please use the game/lobby exit buttons in the UI and avoid using the back button or closing the browser to leave games.',
+                        message: 'You left the previous Game/Lobby abruptly or are still in one. You can reconnect or wait up to 60s before starting a new Game/Lobby. Please use the Exit or Concede buttons in the UI and avoid using the back button or closing the browser to leave games.',
                         code: 'USER_ALREADY_IN_LOBBY'
                     });
                 }
@@ -1364,7 +1382,7 @@ export class GameServer {
                     return res.status(403).json({
                         success: false,
                         title: 'Join not allowed',
-                        message: 'You left the previous game/lobby abruptly or are still in one. You can reconnect or wait 20s before joining/starting a new game/lobby. Please use the game/lobby exit buttons in the UI and avoid using the back button or closing the browser to leave games.',
+                        message: 'You left the previous Game/Lobby abruptly or are still in one. You can reconnect or wait up to 60s before starting a new Game/Lobby. Please use the Exit or Concede buttons in the UI and avoid using the back button or closing the browser to leave games.',
                         code: 'USER_ALREADY_IN_LOBBY'
                     });
                 }
@@ -1435,13 +1453,25 @@ export class GameServer {
                 if (this.rejectIfOngoingGamesLimitReached(res, 'Matchmaking not allowed')) {
                     return;
                 }
+
+                const declineCooldown = this.getDeclineCooldownRemainingSeconds(user.getId());
+                if (declineCooldown !== null) {
+                    return res.status(403).json({
+                        success: false,
+                        title: 'Cooldown active',
+                        message: `You declined a match. Wait ${declineCooldown}s before re-queuing.`,
+                        code: 'DECLINE_COOLDOWN',
+                        cooldownRemaining: declineCooldown,
+                    });
+                }
+
                 // check if user is already in a lobby
                 if (!this.canUserJoinNewLobby(user.getId())) {
                     logger.error(`GameServer (enter-queue): Error in enter-queue User ${user.getId()} attempted to join queue while being in a lobby`);
                     return res.status(403).json({
                         success: false,
                         title: 'Matchmaking not allowed',
-                        message: 'You left the previous game/lobby abruptly or are still in one. You can reconnect or wait 20s before starting a new game/lobby. Please use the game/lobby exit buttons in the UI and avoid using the back button or closing the browser to leave games.',
+                        message: 'You left the previous Game/Lobby abruptly or are still in one. You can reconnect or wait up to 60s before starting a new Game/Lobby. Please use the Exit or Concede buttons in the UI and avoid using the back button or closing the browser to leave games.',
                         code: 'USER_ALREADY_IN_LOBBY'
                     });
                 }
@@ -1486,7 +1516,7 @@ export class GameServer {
                     return res.status(403).json({
                         success: false,
                         title: 'Creation not allowed',
-                        message: 'You left the previous game/lobby abruptly or are still in one. You can reconnect or wait 20s before starting a new game/lobby.',
+                        message: 'You left the previous Game/Lobby abruptly or are still in one. You can reconnect or wait up to 60s before starting a new Game/Lobby. Please use the Exit or Concede buttons in the UI and avoid using the back button or closing the browser to leave games.',
                         code: 'USER_ALREADY_IN_LOBBY'
                     });
                 }
@@ -1540,8 +1570,8 @@ export class GameServer {
             return null;
         }
 
-        const ongoingGames = this.getOngoingGamesData();
-        if (ongoingGames.numberOfOngoingGames < maxOngoingGames) {
+        const { numberOfOngoingGamesForCapacityLimit } = this.getOngoingGamesData();
+        if (numberOfOngoingGamesForCapacityLimit < maxOngoingGames) {
             return null;
         }
 
@@ -1577,12 +1607,32 @@ Please try again in a bit and, thanks a lot for your patience.`,
         return true;
     }
 
+    /**
+     * Returns the remaining decline-cooldown in seconds if the user recently
+     * declined a matched game, or null if no cooldown is active. Stale entries
+     * are cleaned up on read. Callers decide how to surface the cooldown
+     * (e.g. the /enter-queue handler returns a 403 with `cooldownRemaining`).
+     */
+    public getDeclineCooldownRemainingSeconds(userId: string): number | null {
+        const declineTime = this.playerDeclinedMatchmakingTime.get(userId);
+        if (!declineTime) {
+            return null;
+        }
+        const elapsed = Math.floor((Date.now() - declineTime.getTime()) / 1000);
+        const remaining = GameServer.MATCHMAKING_DECLINE_COOLDOWN_SECONDS - elapsed;
+        if (remaining <= 0) {
+            this.playerDeclinedMatchmakingTime.delete(userId);
+            return null;
+        }
+        return remaining;
+    }
+
     private canUserJoinNewLobby(userId: string) {
-        // player ditched out of a matchmaking game, make them wait 20s
+        // Player ditched out of a matchmaking game during countdown — make them wait.
         const playerLeftMatchmakingTime = this.playerMatchmakingDisconnectedTime.get(userId);
         if (playerLeftMatchmakingTime) {
             const elapsedSeconds = Math.floor((Date.now() - playerLeftMatchmakingTime.getTime()) / 1000);
-            if (elapsedSeconds < 20) {
+            if (elapsedSeconds < GameServer.MATCHMAKING_DISCONNECT_COOLDOWN_SECONDS) {
                 logger.info(`GameServer: user ${userId} blocked from joining due to leaving a matchmaking game during coundown`);
                 return false;
             }
@@ -1660,11 +1710,25 @@ Please try again in a bit and, thanks a lot for your patience.`,
         );
         let numberOfOngoingGames = 0;
         let numberOfOngoingBotGames = 0;
+        // Non-bot lobbies that still hold a `game` instance (including finished
+        // games in the post-game cleanup window) count toward maxOngoingGames.
+        // The public `numberOfOngoingGames` below excludes finished games.
+        let numberOfOngoingGamesForCapacityLimit = 0;
 
         // Loop through all lobbies and check if they have an ongoing game
         // reverse the order of lobbies so newest games are first
         for (const lobby of Array.from(this.lobbies.values()).reverse()) {
-            if (lobby.hasOngoingGame()) {
+            if (
+                lobby.hasOngoingGame() &&
+                lobby.matchmakingType !== MatchmakingType.Bot &&
+                (lobby.matchmakingType === MatchmakingType.Private || lobby.getGamePreview())
+            ) {
+                numberOfOngoingGamesForCapacityLimit++;
+            }
+
+            // Finished games (winner declared, waiting on end-game popup) must
+            // not inflate the public games-in-progress counter.
+            if (lobby.isGameInProgress()) {
                 if (lobby.matchmakingType === MatchmakingType.Bot) {
                     numberOfOngoingBotGames++;
                     continue;
@@ -1702,6 +1766,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
         return {
             numberOfOngoingGames,
             numberOfOngoingBotGames,
+            numberOfOngoingGamesForCapacityLimit,
             ongoingGames
         };
     }
@@ -1980,11 +2045,12 @@ Please try again in a bit and, thanks a lot for your patience.`,
             return this.matchmakeAllQueuesAsync();
         }
 
-        // A user should not get here
-        ioSocket.emit('connection_error', 'Connection error, please try again');
+        // A user should not get here — this happens when a socket reconnects (e.g. due to
+        // auth token refresh) while the user is between states (not in queue/lobby). Silently
+        // disconnect rather than emitting connection_error, which would show a disruptive alert
+        // on the client even though the player's session is fine (e.g. after opponent declined).
         ioSocket.disconnect();
-        // this can happen when someone tries to reconnect to the game but are out of the mapping TODO make a notification for the player
-        logger.error(`GameServer: Error state when connecting to lobby/game, ${user.getId()} disconnecting`);
+        logger.warn(`GameServer: Socket connected with no valid state for user ${user.getId()}, disconnecting silently`);
 
         return Promise.resolve();
     }
@@ -2192,13 +2258,32 @@ Please try again in a bit and, thanks a lot for your patience.`,
 
 
     public onQueueSocketDisconnected(socket: Socket, player: QueuedPlayer) {
+        if (!socket?.socket || !player?.user) {
+            return;
+        }
         this.onSocketDisconnected(socket.socket, player.user.getId(), 3, true);
     }
 
     public handleIntentionalDisconnect(id: string, wasManualDisconnect: boolean, lobby?: Lobby) {
         this.queue.removePlayer(id, wasManualDisconnect ? 'Player disconnect' : 'Force disconnect');
         this.userLobbyMap.delete(id);
-        this.removeUserMaybeCleanupLobby(lobby, id);
+
+        const isMatchmakingDecline =
+            lobby?.matchmakingType === MatchmakingType.Quick && !lobby?.isGameOngoing;
+
+        if (isMatchmakingDecline) {
+            // Decline during match-found countdown: mark the lobby as canceled first
+            // (so any in-flight countdown tick aborts before calling startGameAsync),
+            // start the 15s cooldown for the decliner, then hand off to
+            // handleMatchmakingDisconnect which requeues the remaining player and
+            // cleans up the lobby (same flow used when a matched player drops unexpectedly).
+            lobby.markMatchmakingCanceled();
+            this.playerDeclinedMatchmakingTime.set(id, new Date());
+            lobby.removeUser(id);
+            lobby.handleMatchmakingDisconnect('declined');
+        } else {
+            this.removeUserMaybeCleanupLobby(lobby, id);
+        }
     }
 
     public onSocketDisconnected(
@@ -2251,21 +2336,31 @@ Please try again in a bit and, thanks a lot for your patience.`,
                             );
                             this.playerMatchmakingDisconnectedTime.set(id, new Date());
 
+                            lobby.markMatchmakingCanceled();
                             lobby.removeUser(id);
-                            lobby.handleMatchmakingDisconnect();
+                            lobby.handleMatchmakingDisconnect('disconnected');
                         }
                     } catch (err) {
                         logger.error('GameServer: Error in setTimeout for onSocketDisconnected (matchmaking):', err);
                     }
                 }, timeoutValue);
-            } else if (lobby?.matchmakingType === MatchmakingType.Private || lobby?.matchmakingType === MatchmakingType.Bot) {
-                // Private and bot games do not use action timers. Keep the old timeout cleanup to avoid zombie lobbies/games.
-                const timeoutValue = timeoutSeconds * 1000;
+            } else if (
+                lobby?.matchmakingType === MatchmakingType.Private ||
+                lobby?.matchmakingType === MatchmakingType.Bot ||
+                lobby?.matchmakingType === MatchmakingType.Custom
+            ) {
+                // Private / Bot / Custom: if the socket is still disconnected after 60s, remove the
+                // player from the lobby. Lobby.removeUser ends an in-progress game for the opponent,
+                // so these modes do not rely on long inactivity waits to clear abandoned matches.
+                const timeoutValue = 60_000;
 
                 setTimeout(() => {
                     try {
                         if (lobby?.isDisconnected(id, socket.id)) {
-                            logger.info(`GameServer: User ${id} on socket id ${socket.id} is disconnected from private lobby ${lobby.id} for more than ${timeoutSeconds}s, removing from lobby`, { userId: id, lobbyId: lobby.id });
+                            logger.info(
+                                `GameServer: User ${id} on socket id ${socket.id} is disconnected from lobby ${lobby.id} for more than 60s, removing from lobby`,
+                                { userId: id, lobbyId: lobby.id }
+                            );
                             this.userLobbyMap.delete(id);
                             this.removeUserMaybeCleanupLobby(lobby, id);
                         }
@@ -2274,7 +2369,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
                     }
                 }, timeoutValue);
             } else {
-                // Timed games (Quick/Custom) can rely on action timer + claim victory flow.
+                // Quick matchmaking: in-match disconnect is handled via Lobby action timers + claim victory.
                 logger.info(`GameServer: User ${id} disconnected from lobby ${lobby?.id ?? 'unknown'}, marked as disconnected for reconnection`, { userId: id });
             }
         } catch (err) {

@@ -77,6 +77,10 @@ const DISALLOWED_LOBBY_COMMANDS = new Set([
     'clearBo3TransitionTimer',
     'cancelPendingFreeChatRequest',
     'resendPendingFreeChatRequestIfReconnectingUser',
+    // Quick-match internals: must only run from GameServer / socket events, not `lobby` command dispatch.
+    'markMatchmakingCanceled',
+    'handleMatchmakingDisconnect',
+    'handleMatchmakingAccept',
 ]);
 
 export class Lobby {
@@ -97,7 +101,11 @@ export class Lobby {
     private readonly previousAuthenticatedStatusByUser = new Map<string, boolean>();
     private readonly discordDispatcher: DiscordDispatcher;
 
-    private game?: Game;
+    private game?: Game | null;
+    public get isGameOngoing(): boolean {
+        return this.hasOngoingGame();
+    }
+
     public users: LobbyUserWrapper[] = [];
     // public spectators: LobbySpectatorWrapper[] = [];
     private lobbyOwnerId: string;
@@ -107,6 +115,9 @@ export class Lobby {
     private userLastActivity = new Map<string, Date>();
     private matchingCountdownText?: string;
     private matchingCountdownTimeoutHandle?: NodeJS.Timeout;
+    private matchmakingCanceled = false;
+    private gameStarting = false;
+    private matchmakingAcceptedUserIds = new Set<string>();
     private usersLeftCount = 0;
     private gameMessageErrorCount = 0;
     private statsUpdateStatus = new Map<string, Map<StatsSource, IStatsMessageFormat>>();
@@ -131,6 +142,9 @@ export class Lobby {
 
     /** Inactivity watchdog for bot games: ends the game if no action occurs within the TTL */
     private static readonly BOT_GAME_INACTIVITY_TIMEOUT_MS = 10 * 60 * 1000; // 10 minutes
+    private static readonly POST_GAME_CLEANUP_TIMEOUT_MS = 5 * 60 * 1000; // 5 minutes
+
+    private postGameCleanupTimer: NodeJS.Timeout | null = null;
     private botGameInactivityTimer: NodeJS.Timeout | null = null;
 
     /** Claim victory state: set when an action timer expires */
@@ -470,9 +484,17 @@ export class Lobby {
 
         Contract.assertFalse(!existingUser && this.isFilled(), `Attempting to add user ${user.getId()} to lobby ${this.id}, but the lobby already has ${this.users.length} users`);
 
-        // we check if listeners for the events already exist
-        if (socket.eventContainsListener('game') || socket.eventContainsListener('lobby')) {
-            socket.removeEventsListeners(['game', 'lobby']);
+        // Drop any prior lobby-bound handlers before re-attaching to this lobby.
+        // `matchmakingAccept` / `requeue` are not cleared by the old `game`+`lobby`
+        // branch alone; after a Quick requeue they would still fire the defunct
+        // lobby instance and block re-registration here (`eventContainsListener`).
+        if (
+            socket.eventContainsListener('game') ||
+            socket.eventContainsListener('lobby') ||
+            socket.eventContainsListener('matchmakingAccept') ||
+            socket.eventContainsListener('requeue')
+        ) {
+            socket.removeEventsListeners(['game', 'lobby', 'matchmakingAccept', 'requeue']);
         }
 
         socket.registerEvent('game', (socket, command, ...args) => this.onGameMessage(socket, command, ...args));
@@ -525,6 +547,10 @@ export class Lobby {
                 );
             }
 
+            if (!socket.eventContainsListener('matchmakingAccept')) {
+                socket.registerEvent('matchmakingAccept', () => this.handleMatchmakingAccept(user.getId()));
+            }
+
             if (this.matchingCountdownTimeoutHandle == null) {
                 await this.quickLobbyCountdownAsync();
             }
@@ -546,7 +572,37 @@ export class Lobby {
         return Promise.resolve();
     }
 
-    private quickLobbyCountdownAsync(remainingSeconds = 5) {
+    // ── Quick-match countdown & accept/decline/disconnect ────────────────
+    // All of the methods in this section coordinate the match-found phase of
+    // a Quick lobby: the 10s visible countdown, the accept-early shortcut, the
+    // decline / opponent-disconnect cancel path, and the requeue handoff.
+
+    /**
+     * Defer quick-match `startGameAsync` so I/O callbacks (decline / disconnect)
+     * queued ahead of this tick can run first — same ordering fix as the countdown
+     * expiry path and the accept-early shortcut.
+     */
+    private scheduleDeferredQuickMatchGameStart(): void {
+        setImmediate(() => {
+            if (
+                this.matchmakingCanceled ||
+                this.game ||
+                this.gameStarting ||
+                this.users.length < 2 ||
+                !this.users.every((u) => u.state === 'connected')
+            ) {
+                return;
+            }
+            void this.startGameAsync();
+        });
+    }
+
+    private quickLobbyCountdownAsync(remainingSeconds = 10) {
+        // Stop immediately if a player declined / the lobby was canceled between ticks.
+        if (this.matchmakingCanceled || this.game) {
+            return Promise.resolve();
+        }
+
         if (remainingSeconds > -1) {
             this.matchingCountdownText = `Starts in ${remainingSeconds}`;
         } else if (remainingSeconds > -4) {
@@ -554,7 +610,8 @@ export class Lobby {
 
 
             if (this.users.length === 2 && this.users.every((u) => u.state === 'connected')) {
-                return this.startGameAsync();
+                this.scheduleDeferredQuickMatchGameStart();
+                return Promise.resolve();
             }
 
             this.sendLobbyState(true);
@@ -570,6 +627,90 @@ export class Lobby {
         this.sendLobbyState(true);
         return Promise.resolve();
     }
+
+    public markMatchmakingCanceled(): void {
+        this.matchmakingCanceled = true;
+        if (this.matchingCountdownTimeoutHandle) {
+            clearTimeout(this.matchingCountdownTimeoutHandle);
+            this.matchingCountdownTimeoutHandle = undefined;
+        }
+    }
+
+    public handleMatchmakingAccept(userId: string): void {
+        if (this.matchmakingType !== MatchmakingType.Quick || this.matchmakingCanceled || this.game) {
+            return;
+        }
+        if (!this.users.some((u) => u.id === userId)) {
+            return;
+        }
+
+        this.matchmakingAcceptedUserIds.add(userId);
+
+        const everyoneAccepted = this.users.length === 2 &&
+          this.users.every((u) => this.matchmakingAcceptedUserIds.has(u.id));
+        const everyoneConnected = this.users.every((u) => u.state === 'connected');
+
+        if (!everyoneAccepted || !everyoneConnected) {
+            return;
+        }
+
+        // Both players accepted and are connected — start now instead of waiting for the
+        // countdown to reach zero. Clear the countdown timer so no stale tick can run.
+        if (this.matchingCountdownTimeoutHandle) {
+            clearTimeout(this.matchingCountdownTimeoutHandle);
+            this.matchingCountdownTimeoutHandle = undefined;
+        }
+        this.scheduleDeferredQuickMatchGameStart();
+    }
+
+    /**
+     * Handle the remaining player(s) in a Quick lobby after a matched opponent
+     * has dropped (unintentional disconnect OR decline). Announces the reason,
+     * requeues anyone still holding a deck after a short grace delay, then
+     * removes the lobby. Called by `GameServer.handleIntentionalDisconnect` for
+     * declines and by the matchmaking disconnect timeout path for drops.
+     */
+    public handleMatchmakingDisconnect(reason: 'declined' | 'disconnected' = 'disconnected') {
+        if (this.matchmakingType !== MatchmakingType.Quick) {
+            logger.error('Lobby: attempting to use quick lobby disconnect on non-quick lobby', { lobbyId: this.id });
+            return;
+        }
+
+        if (this.game) {
+            return;
+        }
+
+        if (this.matchingCountdownTimeoutHandle) {
+            clearTimeout(this.matchingCountdownTimeoutHandle);
+        }
+
+        this.matchingCountdownText = reason === 'declined'
+            ? 'Opponent declined, re-entering queue'
+            : 'Opponent has disconnected, re-entering queue';
+        this.sendLobbyState();
+
+        this.buildSafeTimeout(() => {
+            for (const user of this.users) {
+                if (reason === 'declined') {
+                    logger.info(`Lobby: requeueing user ${user.id} after opponent declined match`);
+                } else {
+                    logger.info(`Lobby: requeueing user ${user.id} after matched user disconnected`);
+                }
+                if (!user.deck || !user.deck.originalDeckList) {
+                    logger.error(`Lobby: Cannot requeue user ${user.id} - no deck found`, { lobbyId: this.id, userId: user.id });
+                    user.socket.send('connection_error', 'Unable to requeue: deck not found');
+                    continue;
+                }
+                this.server.requeueUser(user.socket, this.queueFormatKey, user.socket.user, user.deck.originalDeckList);
+                user.socket.send('matchmakingFailed', reason === 'declined' ? 'Opponent declined' : 'Player disconnected');
+            }
+
+            this.server.removeLobby(this);
+        },
+        2000, 'Lobby: error requeueing user after disconnect');
+    }
+
+    // ── End quick-match countdown section ────────────────────────────────
 
     private async setReadyStatus(socket: Socket, ...args): Promise<void> {
         Contract.assertTrue(args.length === 1 && typeof args[0] === 'boolean', 'Ready status arguments aren\'t boolean or present');
@@ -812,6 +953,7 @@ export class Lobby {
 
         // Clear the rematch request and reset the game.
         this.rematchRequest = null;
+        this.clearPostGameCleanupTimer();
         this.game = null;
         if (this.matchmakingType === MatchmakingType.Quick) {
             this.matchmakingType = MatchmakingType.Custom;
@@ -1049,7 +1191,17 @@ export class Lobby {
     }
 
     public hasOngoingGame(): boolean {
-        return this.game !== undefined;
+        return this.game != null;
+    }
+
+    /**
+     * A game is "in progress" only while it's actively being played. Once the
+     * game has a winner, it's finished — the lobby may still be around for the
+     * end-game popup / rematch flow, but it should not be counted as an
+     * in-progress game (e.g. for the public games-in-progress counter).
+     */
+    public isGameInProgress(): boolean {
+        return !!this.game && !(this.game.winnerNames?.length > 0);
     }
 
     public setLobbyOwner(id: string): void {
@@ -1185,6 +1337,7 @@ export class Lobby {
         this.clearBo3TransitionTimer();
         this.bo3LobbyReadyTimer?.stop();
         this.clearBotGameInactivityTimer();
+        this.clearPostGameCleanupTimer();
         this.game = null;
         this.freeChatEnabled = false;
         this.freeChatRequestInitiatorId = null;
@@ -1225,6 +1378,7 @@ export class Lobby {
 
     private async startGameAsync() {
         try {
+            this.gameStarting = true;
             const blockReason = this.server.getNewGameStartBlockReason('Start not allowed');
             if (blockReason) {
                 // Inform users in lobby chat and abort game start.
@@ -1235,6 +1389,7 @@ export class Lobby {
                     this.matchmakingFailed(new Error(blockReason.message));
                 }
                 this.bo3Transitioning = false;
+                this.gameStarting = false;
                 return;
             }
 
@@ -1283,6 +1438,7 @@ export class Lobby {
             this.sendGameState(game);
         } catch (error) {
             this.bo3Transitioning = false;
+            this.gameStarting = false;
 
             if (this.matchmakingType === MatchmakingType.Quick) {
                 logger.error(
@@ -1542,6 +1698,14 @@ export class Lobby {
                 return Promise.resolve();
             }
 
+            // Once the game has a winner, reject any game commands. Players can
+            // still close the end-game popup and look at the board, but they must
+            // not be able to keep playing — and chat is frozen along with the
+            // rest of the game so both players see the same closed state.
+            if (this.game.winnerNames?.length > 0) {
+                return Promise.resolve();
+            }
+
             this.updateUserLastActivity(socket.user.getId());
 
             // if (command === 'leavegame') {
@@ -1572,40 +1736,6 @@ export class Lobby {
             logger.error('Game: error processing game message', { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
             return Promise.resolve();
         }
-    }
-
-    public handleMatchmakingDisconnect() {
-        if (this.matchmakingType !== MatchmakingType.Quick) {
-            logger.error('Lobby: attempting to use quick lobby disconnect on non-quick lobby', { lobbyId: this.id });
-            return;
-        }
-
-        if (this.game) {
-            return;
-        }
-
-        if (this.matchingCountdownTimeoutHandle) {
-            clearTimeout(this.matchingCountdownTimeoutHandle);
-        }
-
-        this.matchingCountdownText = 'Opponent has disconnected, re-entering queue';
-        this.sendLobbyState();
-
-        this.buildSafeTimeout(() => {
-            for (const user of this.users) {
-                logger.error(`Lobby: requeueing user ${user.id} after matched user disconnected`);
-                if (!user.deck || !user.deck.originalDeckList) {
-                    logger.error(`Lobby: Cannot requeue user ${user.id} - no deck found`, { lobbyId: this.id, userId: user.id });
-                    user.socket.send('connection_error', 'Unable to requeue: deck not found');
-                    continue;
-                }
-                this.server.requeueUser(user.socket, this.queueFormatKey, user.socket.user, user.deck.originalDeckList);
-                user.socket.send('matchmakingFailed', 'Player disconnected');
-            }
-
-            this.server.removeLobby(this);
-        },
-        2000, 'Lobby: error requeueing user after disconnect');
     }
 
     private buildSafeTimeout(callback: () => void, delayMs: number, errorMessage: string): NodeJS.Timeout {
@@ -2153,17 +2283,26 @@ export class Lobby {
         // Record winner based on game mode
         this.recordGameResult(this.gamesToWinMode);
 
+        // Whether this was the final game of the match (Bo1 always; Bo3 only
+        // when the set is complete). Intermediate Bo3 games transition to the
+        // next game via the Bo3 transition timer and must NOT be force-cleaned.
+        let isTerminalGame = false;
+
         // Handle stats and other end-game logic based on game mode
         switch (this.gamesToWinMode) {
             case GamesToWinMode.BestOfOne:
                 this.updateEndGameStatsIfNeeded();
+                isTerminalGame = true;
                 break;
             case GamesToWinMode.BestOfThree: {
                 const bo3History = this.winHistory as IBestOfThreeHistory;
                 this.updateEndGameStatsIfNeeded(bo3History.currentGameNumber);
 
+                const setComplete = this.isBo3SetComplete();
+                isTerminalGame = setComplete;
+
                 // Start 10s countdown to auto-transition if the set is not complete (always, so clients always see the same countdown)
-                if (this.useActionTimers && !this.isBo3SetComplete()) {
+                if (this.useActionTimers && !setComplete) {
                     this.startBo3TransitionTimer();
                 }
                 break;
@@ -2181,6 +2320,42 @@ export class Lobby {
 
         // Send updated lobby state so clients see the new score immediately
         this.sendLobbyState();
+
+        if (isTerminalGame) {
+            this.schedulePostGameCleanup();
+        }
+    }
+
+    /**
+     * Schedule a safety-net cleanup for the lobby after a game has ended. If no
+     * one clicks Rematch / Requeue / Return Home within the grace period, the
+     * lobby is force-removed so it cannot become a shadow game stuck in the
+     * in-memory map. Must be cleared on rematch, Bo3 transition, or explicit
+     * cleanup to avoid tearing down a fresh game.
+     */
+    private schedulePostGameCleanup(): void {
+        this.clearPostGameCleanupTimer();
+        this.postGameCleanupTimer = this.buildSafeTimeout(
+            () => {
+                this.postGameCleanupTimer = null;
+                // Only clean up if the game is actually still in a finished state.
+                // A rematch / Bo3 transition should have cleared this timer before
+                // now, but guard against a race anyway.
+                if (!this.game || this.game.winnerNames?.length > 0) {
+                    logger.info(`Lobby: post-game cleanup grace period elapsed, removing lobby ${this.id}`, { lobbyId: this.id });
+                    this.server.removeLobby(this, 'Post-game session expired');
+                }
+            },
+            Lobby.POST_GAME_CLEANUP_TIMEOUT_MS,
+            'Lobby: error in post-game cleanup timer'
+        );
+    }
+
+    private clearPostGameCleanupTimer(): void {
+        if (this.postGameCleanupTimer) {
+            clearTimeout(this.postGameCleanupTimer);
+            this.postGameCleanupTimer = null;
+        }
     }
 
     /**
@@ -2243,6 +2418,7 @@ export class Lobby {
      */
     private async transitionToNextBo3Game(alertPrefix: string): Promise<void> {
         this.clearBo3TransitionTimer();
+        this.clearPostGameCleanupTimer();
 
         Contract.assertTrue(this.winHistory.gamesToWinMode === GamesToWinMode.BestOfThree);
         this.winHistory.currentGameNumber++;

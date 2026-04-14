@@ -116,6 +116,7 @@ export class Lobby {
     private matchingCountdownText?: string;
     private matchingCountdownTimeoutHandle?: NodeJS.Timeout;
     private matchmakingCanceled = false;
+    private gameStarting = false;
     private matchmakingAcceptedUserIds = new Set<string>();
     private usersLeftCount = 0;
     private gameMessageErrorCount = 0;
@@ -586,6 +587,7 @@ export class Lobby {
             if (
                 this.matchmakingCanceled ||
                 this.game ||
+                this.gameStarting ||
                 this.users.length < 2 ||
                 !this.users.every((u) => u.state === 'connected')
             ) {
@@ -1376,6 +1378,7 @@ export class Lobby {
 
     private async startGameAsync() {
         try {
+            this.gameStarting = true;
             const blockReason = this.server.getNewGameStartBlockReason('Start not allowed');
             if (blockReason) {
                 // Inform users in lobby chat and abort game start.
@@ -1386,6 +1389,7 @@ export class Lobby {
                     this.matchmakingFailed(new Error(blockReason.message));
                 }
                 this.bo3Transitioning = false;
+                this.gameStarting = false;
                 return;
             }
 
@@ -1434,6 +1438,7 @@ export class Lobby {
             this.sendGameState(game);
         } catch (error) {
             this.bo3Transitioning = false;
+            this.gameStarting = false;
 
             if (this.matchmakingType === MatchmakingType.Quick) {
                 logger.error(

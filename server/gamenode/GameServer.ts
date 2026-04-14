@@ -2336,6 +2336,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
                             );
                             this.playerMatchmakingDisconnectedTime.set(id, new Date());
 
+                            lobby.markMatchmakingCanceled();
                             lobby.removeUser(id);
                             lobby.handleMatchmakingDisconnect('disconnected');
                         }

@@ -2280,7 +2280,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
             lobby.markMatchmakingCanceled();
             this.playerDeclinedMatchmakingTime.set(id, new Date());
             lobby.removeUser(id);
-            lobby.handleMatchmakingDisconnect();
+            lobby.handleMatchmakingDisconnect('declined');
         } else {
             this.removeUserMaybeCleanupLobby(lobby, id);
         }
@@ -2337,7 +2337,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
                             this.playerMatchmakingDisconnectedTime.set(id, new Date());
 
                             lobby.removeUser(id);
-                            lobby.handleMatchmakingDisconnect();
+                            lobby.handleMatchmakingDisconnect('disconnected');
                         }
                     } catch (err) {
                         logger.error('GameServer: Error in setTimeout for onSocketDisconnected (matchmaking):', err);

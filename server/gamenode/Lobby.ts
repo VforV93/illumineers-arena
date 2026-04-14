@@ -668,7 +668,7 @@ export class Lobby {
      * removes the lobby. Called by `GameServer.handleIntentionalDisconnect` for
      * declines and by the matchmaking disconnect timeout path for drops.
      */
-    public handleMatchmakingDisconnect() {
+    public handleMatchmakingDisconnect(reason: 'declined' | 'disconnected' = 'disconnected') {
         if (this.matchmakingType !== MatchmakingType.Quick) {
             logger.error('Lobby: attempting to use quick lobby disconnect on non-quick lobby', { lobbyId: this.id });
             return;
@@ -682,19 +682,25 @@ export class Lobby {
             clearTimeout(this.matchingCountdownTimeoutHandle);
         }
 
-        this.matchingCountdownText = 'Opponent has disconnected, re-entering queue';
+        this.matchingCountdownText = reason === 'declined'
+            ? 'Opponent declined, re-entering queue'
+            : 'Opponent has disconnected, re-entering queue';
         this.sendLobbyState();
 
         this.buildSafeTimeout(() => {
             for (const user of this.users) {
-                logger.error(`Lobby: requeueing user ${user.id} after matched user disconnected`);
+                if (reason === 'declined') {
+                    logger.info(`Lobby: requeueing user ${user.id} after opponent declined match`);
+                } else {
+                    logger.info(`Lobby: requeueing user ${user.id} after matched user disconnected`);
+                }
                 if (!user.deck || !user.deck.originalDeckList) {
                     logger.error(`Lobby: Cannot requeue user ${user.id} - no deck found`, { lobbyId: this.id, userId: user.id });
                     user.socket.send('connection_error', 'Unable to requeue: deck not found');
                     continue;
                 }
                 this.server.requeueUser(user.socket, this.queueFormatKey, user.socket.user, user.deck.originalDeckList);
-                user.socket.send('matchmakingFailed', 'Player disconnected');
+                user.socket.send('matchmakingFailed', reason === 'declined' ? 'Opponent declined' : 'Player disconnected');
             }
 
             this.server.removeLobby(this);

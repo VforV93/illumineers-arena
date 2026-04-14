@@ -101,9 +101,9 @@ export class Lobby {
     private readonly previousAuthenticatedStatusByUser = new Map<string, boolean>();
     private readonly discordDispatcher: DiscordDispatcher;
 
-    private game?: Game;
+    private game?: Game | null;
     public get isGameOngoing(): boolean {
-        return !!this.game;
+        return this.hasOngoingGame();
     }
 
     public users: LobbyUserWrapper[] = [];
@@ -1170,7 +1170,7 @@ export class Lobby {
     }
 
     public hasOngoingGame(): boolean {
-        return this.game !== undefined;
+        return this.game != null;
     }
 
     /**

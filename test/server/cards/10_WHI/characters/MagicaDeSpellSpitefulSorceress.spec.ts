@@ -30,7 +30,7 @@ describe('Magica De Spell - Spiteful Sorceress', function() {
 
                 // Select a character with damage to move from
                 expect(context.player1).toBeAbleToSelect(context.zeusMissingHisSpark);
-                context.player1.setDistributeHealingPromptState(new Map([
+                context.player1.setMoveDamagePromptState(new Map([
                     [context.zeusMissingHisSpark, 1]
                 ]));
 
@@ -53,7 +53,7 @@ describe('Magica De Spell - Spiteful Sorceress', function() {
                 context.player1.clickCard(context.zeusMissingHisSpark);
                 context.player1.clickPrompt('[Boost] 2<INK_COST>');
 
-                context.player1.setDistributeHealingPromptState(new Map());
+                context.player1.setMoveDamagePromptState(new Map());
 
                 // Damage should be unchanged
                 expect(context.zeusMissingHisSpark.damage).toBe(initialZeusDamage);

@@ -96,7 +96,7 @@ describe('Cheshire Cat Inexplicable', function() {
 
                 // Ability triggers automatically and prompts to heal the damaged character
                 expect(context.player1).toBeAbleToSelectExactly([context.stitchRockStar]);
-                context.player1.setDistributeHealingPromptState(new Map([
+                context.player1.setMoveDamagePromptState(new Map([
                     [context.stitchRockStar, 2]
                 ]));
 
@@ -121,7 +121,7 @@ describe('Cheshire Cat Inexplicable', function() {
 
                 // Ability triggers automatically and prompts to heal
                 // Heal only 1 damage
-                context.player1.setDistributeHealingPromptState(new Map([
+                context.player1.setMoveDamagePromptState(new Map([
                     [context.stitchRockStar, 1]
                 ]));
 
@@ -173,7 +173,7 @@ describe('Cheshire Cat Inexplicable', function() {
                 ]);
 
                 // Choose to heal Mickey Mouse
-                context.player1.setDistributeHealingPromptState(new Map([
+                context.player1.setMoveDamagePromptState(new Map([
                     [context.mickeyMouseBraveLittlePrince, 1]
                 ]));
 
@@ -199,7 +199,7 @@ describe('Cheshire Cat Inexplicable', function() {
 
                 // Ability triggers automatically and prompts to heal
                 // Heal Elsa
-                context.player1.setDistributeHealingPromptState(new Map([
+                context.player1.setMoveDamagePromptState(new Map([
                     [context.elsaSnowQueen, 2]
                 ]));
 
@@ -324,7 +324,7 @@ describe('Cheshire Cat Inexplicable', function() {
                 ]);
 
                 // Choose to heal Cheshire Cat itself
-                context.player1.setDistributeHealingPromptState(new Map([
+                context.player1.setMoveDamagePromptState(new Map([
                     [context.cheshireCatInexplicable, 2]
                 ]));
 
@@ -368,7 +368,7 @@ describe('Cheshire Cat Inexplicable', function() {
 
                 // Ability triggers automatically and prompts to heal
                 // Heal 3 damage
-                context.player1.setDistributeHealingPromptState(new Map([
+                context.player1.setMoveDamagePromptState(new Map([
                     [context.plutoGuardDog, 2]
                 ]));
 
@@ -411,7 +411,7 @@ describe('Cheshire Cat Inexplicable', function() {
                 context.player1.clickPrompt('[Boost] 2<INK_COST>');
 
                 // Ability triggers automatically, decline by choosing 0 healing
-                context.player1.setDistributeHealingPromptState(new Map());
+                context.player1.setMoveDamagePromptState(new Map());
 
                 // Verify no damage was moved
                 expect(context.elsaSnowQueen.damage).toBe(2);  // unchanged
@@ -450,7 +450,7 @@ describe('Cheshire Cat Inexplicable', function() {
 
                 // Ability triggers automatically and prompts to heal
                 // Heal 2 damage
-                context.player1.setDistributeHealingPromptState(new Map([
+                context.player1.setMoveDamagePromptState(new Map([
                     [context.mulanImperialSoldier, 2]
                 ]));
                 context.player1.clickCard(context.arielAdventurousCollector);
@@ -468,13 +468,85 @@ describe('Cheshire Cat Inexplicable', function() {
 
                 // Ability triggers automatically again and prompts to heal
                 // Heal 3 more damage
-                context.player1.setDistributeHealingPromptState(new Map([
+                context.player1.setMoveDamagePromptState(new Map([
                     [context.mulanImperialSoldier, 2]
                 ]));
                 context.player1.clickCard(context.arielAdventurousCollector);
 
                 expect(context.mulanImperialSoldier.damage).toBe(0);  // 1 - 1
                 expect(context.arielAdventurousCollector).toBeInZone('discard');  // 2 + 1
+            });
+        });
+
+        describe('Cheshire Cat Inexplicable same-character exclusion', function() {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        character: ['cheshire cat_inexplicable'],
+                        deck: ['basil_practiced detective'],
+                        inkwell: 5
+                    },
+                    player2: {
+                        character: [{ card: 'doc_bold knight', damage: 2 }]
+                    }
+                });
+            });
+
+            it('should not trigger when the only damaged character is also the only valid destination', function () {
+                const { context } = contextRef;
+
+                expect(context.docBoldKnight.damage).toBe(2);
+
+                // Use Boost ability
+                context.player1.clickCard(context.cheshireCatInexplicable);
+                context.player1.clickPrompt('[Boost] 2<INK_COST>');
+
+                // Ability should NOT trigger because the only damaged character (opponent's)
+                // is also the only valid destination — can't move damage to the same card
+                expect(context.cheshireCatInexplicable.hasCardUnder()).toBeTrue();
+                expect(context.docBoldKnight.damage).toBe(2); // unchanged
+            });
+        });
+
+        describe('Cheshire Cat Inexplicable destination excludes healed source', function() {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        character: ['cheshire cat_inexplicable'],
+                        deck: ['basil_practiced detective'],
+                        inkwell: 5
+                    },
+                    player2: {
+                        character: [
+                            { card: 'doc_bold knight', damage: 2 },
+                            'ariel_adventurous collector'
+                        ]
+                    }
+                });
+            });
+
+            it('should exclude the healed source from destination options', function () {
+                const { context } = contextRef;
+
+                expect(context.docBoldKnight.damage).toBe(2);
+
+                // Use Boost ability
+                context.player1.clickCard(context.cheshireCatInexplicable);
+                context.player1.clickPrompt('[Boost] 2<INK_COST>');
+
+                // Select opponent's damaged character as source to heal
+                context.player1.setMoveDamagePromptState(new Map([
+                    [context.docBoldKnight, 1]
+                ]));
+
+                // Should only be able to select Ariel (not Doc, the source we just healed)
+                expect(context.player1).toBeAbleToSelectExactly([context.arielAdventurousCollector]);
+                context.player1.clickCard(context.arielAdventurousCollector);
+
+                expect(context.docBoldKnight.damage).toBe(1); // 2 - 1
+                expect(context.arielAdventurousCollector.damage).toBe(1); // 0 + 1
             });
         });
     });

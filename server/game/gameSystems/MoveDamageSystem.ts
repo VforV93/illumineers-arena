@@ -1,0 +1,200 @@
+import type { AbilityContext } from '../core/ability/AbilityContext';
+import type { Card } from '../core/card/Card';
+import { CardType, DamageCounterType, KeywordName, RelativePlayer, TargetMode, ZoneName, type CardTypeFilter, type RelativePlayerFilter, type ZoneFilter } from '../core/Constants';
+import { StatefulPromptType, SelectCardMode, type DistributePromptType } from '../core/gameSteps/PromptInterfaces';
+import type { IDistributeAmongTargetsSystemProperties } from './DistributeAmongTargetsSystem';
+import { DistributeAmongTargetsSystem } from './DistributeAmongTargetsSystem';
+import { HealSystem } from './HealSystem';
+import { DamageCounterSystem } from './DamageCounterSystem';
+import * as CardSelectorFactory from '../core/cardSelector/CardSelectorFactory';
+import * as EnumHelpers from '../core/utils/EnumHelpers';
+import type { GameEvent } from '../core/event/GameEvent';
+import { MetaEventName } from '../core/Constants';
+
+export interface IMoveDamageSystemProperties<TContext extends AbilityContext = AbilityContext> extends IDistributeAmongTargetsSystemProperties<TContext> {
+
+    /** Controller filter for the destination card. Defaults to RelativePlayer.Opponent */
+    destinationController?: RelativePlayerFilter;
+
+    /** Card type filter for the destination card. Defaults to CardType.Character */
+    destinationCardTypeFilter?: CardTypeFilter | CardTypeFilter[];
+
+    /** Zone filter for the destination card. Defaults to ZoneName.Character */
+    destinationZoneFilter?: ZoneFilter | ZoneFilter[];
+
+    /** Additional condition for the destination card */
+    destinationCardCondition?: (card: Card, context: TContext) => boolean;
+}
+
+/**
+ * System for moving damage counters from source character(s) to a destination character.
+ * Handles the full two-step flow:
+ * 1. Select source character(s) and amount of damage to remove (distribute healing prompt)
+ * 2. Select destination character to place damage on (card target prompt)
+ *
+ * Enforces that the destination must be a DIFFERENT card from the source (same-character exclusion).
+ * Gates step 2 on totalDistributed > 0 (no destination prompt if no damage was removed).
+ */
+export class MoveDamageSystem<TContext extends AbilityContext = AbilityContext> extends DistributeAmongTargetsSystem<TContext, IMoveDamageSystemProperties<TContext>> {
+    public override readonly eventName = MetaEventName.DistributeHealing;
+    public override readonly name = 'moveDamage';
+
+    public override promptType: DistributePromptType = StatefulPromptType.MoveDamage;
+
+    protected override generateEffectSystem(target: Card = null, amount = 1, properties?): HealSystem {
+        return new HealSystem({ target, amount, isRemoving: properties?.isRemoving || false });
+    }
+
+    protected override canDistributeLessDefault(): boolean {
+        return true;
+    }
+
+    protected override getDistributedAmountFromEvent(event: any): number {
+        return event.damageHealed;
+    }
+
+    protected override getDistributionType(): string {
+        return 'damage';
+    }
+
+    public override hasLegalTarget(context: TContext, additionalProperties: Partial<IMoveDamageSystemProperties<TContext>> = {}): boolean {
+        const properties = this.generatePropertiesFromContext(context, additionalProperties);
+
+        // Get source targets (damaged characters matching source filters)
+        const sources = properties.selector.getAllLegalTargets(context);
+        if (sources.length === 0) {
+            return false;
+        }
+
+        // Get destination targets
+        const destinations = this.getAllLegalDestinationTargets(context, properties);
+        if (destinations.length === 0) {
+            return false;
+        }
+
+        // Check for at least one valid pair where source ≠ destination
+        for (const source of sources) {
+            for (const dest of destinations) {
+                if (source !== dest) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    public override queueGenerateEventGameSteps(events: GameEvent[], context: TContext, additionalProperties: Partial<IMoveDamageSystemProperties<TContext>> = {}): void {
+        const properties = this.generatePropertiesFromContext(context, additionalProperties);
+
+        // Pre-check: verify destination targets exist before showing the source prompt
+        const destinations = this.getAllLegalDestinationTargets(context, properties);
+        if (destinations.length === 0) {
+            return;
+        }
+
+        // Track events length before super adds the distribute event
+        const eventsLengthBefore = events.length;
+
+        // Queue the source healing prompt (from DistributeAmongTargetsSystem)
+        super.queueGenerateEventGameSteps(events, context, additionalProperties);
+
+        // Queue destination step: runs AFTER the distribute prompt resolves
+        context.game.queueSimpleStep(() => {
+            const distributeEvent = events[eventsLengthBefore] as any;
+            if (!distributeEvent?.individualEvents) {
+                return;
+            }
+
+            // Compute total healed from individual heal events
+            const totalDistributed = distributeEvent.individualEvents
+                .reduce((total: number, event: any) => total + (event.healAmount ?? 0), 0);
+
+            if (totalDistributed <= 0) {
+                return;
+            }
+
+            // Collect source cards to exclude from destination selection
+            const sourceCards = new Set<Card>(
+                distributeEvent.individualEvents.map((e: any) => e.card).filter(Boolean)
+            );
+
+            const player = properties.player === RelativePlayer.Opponent ? context.player.opponent : context.player;
+
+            // Build destination selector with source exclusion and Ward check
+            const destinationSelector = this.createDestinationSelector(context, properties, sourceCards);
+
+            // Check if there are valid destinations after source exclusion
+            if (!destinationSelector.hasEnoughTargets(context)) {
+                return;
+            }
+
+            const legalDestinations = destinationSelector.getAllLegalTargets(context);
+
+            // Auto-select if single destination and ability is not optional
+            if (legalDestinations.length === 1 && !context.ability?.optional) {
+                const damageEvent = new DamageCounterSystem({
+                    target: legalDestinations[0],
+                    type: DamageCounterType.Move,
+                    amount: totalDistributed,
+                }).generateEvent(context);
+                events.push(damageEvent);
+                return;
+            }
+
+            // Prompt for destination selection
+            context.game.promptForSelect(player, {
+                activePromptTitle: `Move ${totalDistributed} damage counter${totalDistributed > 1 ? 's' : ''} to a character`,
+                source: context.source,
+                isOpponentEffect: false,
+                selector: destinationSelector,
+                selectCardMode: SelectCardMode.Single,
+                onSelect: (card: Card | Card[]) => {
+                    const target = Array.isArray(card) ? card[0] : card;
+                    const damageEvent = new DamageCounterSystem({
+                        target,
+                        type: DamageCounterType.Move,
+                        amount: totalDistributed,
+                    }).generateEvent(context);
+                    events.push(damageEvent);
+                    return true;
+                },
+            });
+        }, 'MoveDamageSystem: select destination for moved damage');
+    }
+
+    private createDestinationSelector(context: TContext, properties: IMoveDamageSystemProperties<TContext>, sourceCards: Set<Card>) {
+        const choosingPlayer = properties.player === RelativePlayer.Opponent ? context.player.opponent : context.player;
+        return CardSelectorFactory.create({
+            mode: TargetMode.Single,
+            cardTypeFilter: properties.destinationCardTypeFilter ?? CardType.Character,
+            controller: properties.destinationController ?? RelativePlayer.Opponent,
+            zoneFilter: properties.destinationZoneFilter ?? ZoneName.Character,
+            cardCondition: (card: Card, ctx: TContext) => {
+                // Exclude source cards (same-character exclusion)
+                if (sourceCards.has(card)) {
+                    return false;
+                }
+                // Ward check
+                if (
+                    card.hasSomeKeyword(KeywordName.Ward) &&
+                    EnumHelpers.isPlay(card.zoneName) &&
+                    choosingPlayer === card.controller.opponent &&
+                    !context.ability?.isAttackAction()
+                ) {
+                    return false;
+                }
+                // Custom destination condition
+                if (properties.destinationCardCondition && !properties.destinationCardCondition(card, ctx)) {
+                    return false;
+                }
+                return true;
+            },
+        });
+    }
+
+    private getAllLegalDestinationTargets(context: TContext, properties: IMoveDamageSystemProperties<TContext>): Card[] {
+        const selector = this.createDestinationSelector(context, properties, new Set());
+        return selector.getAllLegalTargets(context);
+    }
+}

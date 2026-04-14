@@ -30,7 +30,7 @@ describe('Mother Gothel - Vain Sorceress', function() {
 
                 // Ability triggers and prompts to heal a damaged character (Pluto)
                 expect(context.player1).toBeAbleToSelectExactly([context.plutoGuardDog]);
-                context.player1.setDistributeHealingPromptState(new Map([
+                context.player1.setMoveDamagePromptState(new Map([
                     [context.plutoGuardDog, 1]
                 ]));
 
@@ -82,7 +82,7 @@ describe('Mother Gothel - Vain Sorceress', function() {
                 ]);
 
                 // Choose to heal Stitch
-                context.player1.setDistributeHealingPromptState(new Map([
+                context.player1.setMoveDamagePromptState(new Map([
                     [context.stitchRockStar, 1]
                 ]));
 
@@ -126,7 +126,7 @@ describe('Mother Gothel - Vain Sorceress', function() {
                 context.player1.clickCard(context.elsaSnowQueen);
 
                 // Ability triggers and prompts to heal
-                context.player1.setDistributeHealingPromptState(new Map([
+                context.player1.setMoveDamagePromptState(new Map([
                     [context.plutoGuardDog, 1]
                 ]));
 
@@ -275,7 +275,7 @@ describe('Mother Gothel - Vain Sorceress', function() {
 
                 // Ability triggers
                 expect(context.player1).toBeAbleToSelectExactly([context.plutoGuardDog]);
-                context.player1.setDistributeHealingPromptState(new Map([
+                context.player1.setMoveDamagePromptState(new Map([
                     [context.plutoGuardDog, 1]
                 ]));
 
@@ -356,7 +356,7 @@ describe('Mother Gothel - Vain Sorceress', function() {
                 context.player1.clickCard(context.elsaSnowQueen);
 
                 // Ability triggers, decline by choosing 0 healing
-                context.player1.setDistributeHealingPromptState(new Map());
+                context.player1.setMoveDamagePromptState(new Map());
 
                 // Should not prompt for target since we chose 0 healing
                 // Verify no damage was moved from ability

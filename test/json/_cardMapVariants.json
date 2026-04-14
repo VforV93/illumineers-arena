@@ -24,8 +24,7 @@
       },
       {
         "id": "12P1_TFC",
-        "rarity": "special",
-        "effect": "silver"
+        "rarity": "special"
       }
     ]
   },
@@ -594,8 +593,7 @@
       },
       {
         "id": "4P3_FAB",
-        "rarity": "special_challenge",
-        "effect": "silver"
+        "rarity": "special_challenge"
       },
       {
         "id": "5P3_FAB",
@@ -969,8 +967,7 @@
       },
       {
         "id": "13P1_TFC",
-        "rarity": "special",
-        "effect": "silver"
+        "rarity": "special"
       }
     ]
   },
@@ -1014,8 +1011,7 @@
       },
       {
         "id": "11P1_TFC",
-        "rarity": "special",
-        "effect": "silver"
+        "rarity": "special"
       }
     ]
   },
@@ -3479,8 +3475,7 @@
       },
       {
         "id": "5C2_FAB",
-        "rarity": "special_challenge",
-        "effect": "tempest"
+        "rarity": "special_challenge"
       }
     ]
   },
@@ -4634,8 +4629,7 @@
       },
       {
         "id": "8C2_AZS",
-        "rarity": "special_challenge",
-        "effect": "tempest"
+        "rarity": "special_challenge"
       }
     ]
   },
@@ -5189,8 +5183,7 @@
       },
       {
         "id": "6C2_ARI",
-        "rarity": "special_challenge",
-        "effect": "tempest"
+        "rarity": "special_challenge"
       }
     ]
   },
@@ -5274,8 +5267,7 @@
       },
       {
         "id": "24AP2_ARI",
-        "rarity": "special_challenge",
-        "effect": "silver"
+        "rarity": "special_challenge"
       },
       {
         "id": "24BP2_ARI",
@@ -5674,8 +5666,7 @@
       },
       {
         "id": "32P2_JAF",
-        "rarity": "special_challenge",
-        "effect": "silver"
+        "rarity": "special_challenge"
       },
       {
         "id": "33P2_JAF",
@@ -5819,8 +5810,7 @@
       },
       {
         "id": "7C2_JAF",
-        "rarity": "special_challenge",
-        "effect": "tempest"
+        "rarity": "special_challenge"
       }
     ]
   },
@@ -6774,8 +6764,7 @@
       },
       {
         "id": "23P3_WHI",
-        "rarity": "special_challenge",
-        "effect": "silver"
+        "rarity": "special_challenge"
       },
       {
         "id": "24P3_WHI",
@@ -7124,8 +7113,7 @@
       },
       {
         "id": "33P3_WSP",
-        "rarity": "special_challenge",
-        "effect": "silver"
+        "rarity": "special_challenge"
       },
       {
         "id": "34P3_WSP",

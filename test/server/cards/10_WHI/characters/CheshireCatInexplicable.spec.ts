@@ -433,7 +433,8 @@ describe('Cheshire Cat Inexplicable', function() {
                         inkwell: 10
                     },
                     player2: {
-                        character: ['ariel_adventurous collector']
+                        // Willpower 6 so excess moved damage shows as extra counters (would be 4 vs 3)
+                        character: ['baymax_armored companion']
                     }
                 });
             });
@@ -442,7 +443,7 @@ describe('Cheshire Cat Inexplicable', function() {
                 const { context } = contextRef;
 
                 expect(context.mulanImperialSoldier.damage).toBe(3);
-                expect(context.arielAdventurousCollector.damage).toBe(0);
+                expect(context.baymaxArmoredCompanion.damage).toBe(0);
 
                 // Use Boost ability first time
                 context.player1.clickCard(context.cheshireCatInexplicable);
@@ -453,10 +454,10 @@ describe('Cheshire Cat Inexplicable', function() {
                 context.player1.setMoveDamagePromptState(new Map([
                     [context.mulanImperialSoldier, 2]
                 ]));
-                context.player1.clickCard(context.arielAdventurousCollector);
+                context.player1.clickCard(context.baymaxArmoredCompanion);
 
                 expect(context.mulanImperialSoldier.damage).toBe(1);  // 3 - 2
-                expect(context.arielAdventurousCollector.damage).toBe(2);  // 0 + 2
+                expect(context.baymaxArmoredCompanion.damage).toBe(2);  // 0 + 2
 
                 // Pass action and use Boost again
                 context.player1.passAction();
@@ -467,14 +468,15 @@ describe('Cheshire Cat Inexplicable', function() {
                 context.player1.clickPrompt('[Boost] 2<INK_COST>');
 
                 // Ability triggers automatically again and prompts to heal
-                // Heal 3 more damage
+                // Request 2 healing but Mulan only has 1 damage — only 1 counter may move to Baymax
                 context.player1.setMoveDamagePromptState(new Map([
                     [context.mulanImperialSoldier, 2]
                 ]));
-                context.player1.clickCard(context.arielAdventurousCollector);
+                context.player1.clickCard(context.baymaxArmoredCompanion);
 
                 expect(context.mulanImperialSoldier.damage).toBe(0);  // 1 - 1
-                expect(context.arielAdventurousCollector).toBeInZone('discard');  // 2 + 1
+                expect(context.baymaxArmoredCompanion.damage).toBe(3);  // 2 + 1 (not 2 + 2)
+                expect(context.baymaxArmoredCompanion).toBeInZone('character');
             });
         });
 

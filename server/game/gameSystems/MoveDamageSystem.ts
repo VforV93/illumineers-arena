@@ -119,9 +119,13 @@ export class MoveDamageSystem<TContext extends AbilityContext = AbilityContext> 
                 return;
             }
 
-            // Compute total healed from individual heal events
-            const totalDistributed = distributeEvent.individualEvents
-                .reduce((total: number, event: any) => total + (event.healAmount ?? 0), 0);
+            // Use actual damage removed, not requested heal amount (healAmount can exceed current damage).
+            // This step runs before the heal window resolves, so prefer min(requested, damage on card);
+            // if heals already resolved, damageHealed is authoritative.
+            const totalDistributed = distributeEvent.individualEvents.reduce(
+                (total: number, healEvent: any) => total + MoveDamageSystem.getActualHealAmountForMoveDamage(healEvent),
+                0
+            );
 
             if (totalDistributed <= 0) {
                 return;
@@ -196,5 +200,21 @@ export class MoveDamageSystem<TContext extends AbilityContext = AbilityContext> 
     private getAllLegalDestinationTargets(context: TContext, properties: IMoveDamageSystemProperties<TContext>): Card[] {
         const selector = this.createDestinationSelector(context, properties, new Set());
         return selector.getAllLegalTargets(context);
+    }
+
+    /** Amount of damage that will move / did move for one heal sub-event (matches {@link HealSystem} after resolution). */
+    private static getActualHealAmountForMoveDamage(healEvent: any): number {
+        const requested = healEvent.healAmount ?? 0;
+        if (requested <= 0) {
+            return 0;
+        }
+        if (healEvent.isResolved) {
+            return healEvent.damageHealed ?? 0;
+        }
+        const card = healEvent.card as Card | undefined;
+        if (!card || !card.isCharacter()) {
+            return 0;
+        }
+        return Math.min(requested, Math.max(0, card.damage));
     }
 }

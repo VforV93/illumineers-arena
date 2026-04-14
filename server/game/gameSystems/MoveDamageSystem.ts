@@ -136,7 +136,7 @@ export class MoveDamageSystem<TContext extends AbilityContext = AbilityContext> 
                 distributeEvent.individualEvents.map((e: any) => e.card).filter(Boolean)
             );
 
-            const player = properties.player === RelativePlayer.Opponent ? context.player.opponent : context.player;
+            const choosingPlayer = this.getChoosingPlayerForMoveDamage(context, properties);
 
             // Build destination selector with source exclusion and Ward check
             const destinationSelector = this.createDestinationSelector(context, properties, sourceCards);
@@ -147,10 +147,10 @@ export class MoveDamageSystem<TContext extends AbilityContext = AbilityContext> 
             }
 
             // Prompt for destination selection (single-target auto-selection is handled by the prompt system)
-            context.game.promptForSelect(player, {
+            context.game.promptForSelect(choosingPlayer, {
                 activePromptTitle: `Move ${totalDistributed} damage counter${totalDistributed > 1 ? 's' : ''} to a character`,
                 source: context.source,
-                isOpponentEffect: false,
+                isOpponentEffect: choosingPlayer === context.player.opponent,
                 selector: destinationSelector,
                 selectCardMode: SelectCardMode.Single,
                 onSelect: (card: Card | Card[]) => {
@@ -167,8 +167,13 @@ export class MoveDamageSystem<TContext extends AbilityContext = AbilityContext> 
         }, 'MoveDamageSystem: select destination for moved damage');
     }
 
+    private getChoosingPlayerForMoveDamage(context: TContext, properties: IMoveDamageSystemProperties<TContext>) {
+        return context.choosingPlayerOverride ||
+          (properties.player === RelativePlayer.Opponent ? context.player.opponent : context.player);
+    }
+
     private createDestinationSelector(context: TContext, properties: IMoveDamageSystemProperties<TContext>, sourceCards: Set<Card>) {
-        const choosingPlayer = properties.player === RelativePlayer.Opponent ? context.player.opponent : context.player;
+        const choosingPlayer = this.getChoosingPlayerForMoveDamage(context, properties);
         return CardSelectorFactory.create({
             mode: TargetMode.Single,
             cardTypeFilter: properties.destinationCardTypeFilter ?? CardType.Character,

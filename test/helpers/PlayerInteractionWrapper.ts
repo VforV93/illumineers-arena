@@ -141,6 +141,10 @@ export class PlayerInteractionWrapper {
         this.setDistributeAmongTargetsPromptState(cardDistributionMap, 'distributeHealing');
     }
 
+    public setMoveDamagePromptState(cardDistributionMap: Map<Card, number>) {
+        this.setDistributeAmongTargetsPromptState(cardDistributionMap, 'moveDamage');
+    }
+
     public setDistributeInkPromptState(cardDistributionMap: Map<Card, number>) {
         this.setDistributeAmongTargetsPromptState(cardDistributionMap, 'distributeInk');
     }

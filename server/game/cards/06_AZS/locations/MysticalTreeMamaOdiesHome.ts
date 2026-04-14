@@ -1,7 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { LocationCard } from '../../../core/card/LocationCard';
-import { CardType, DamageCounterType, GainLoreType, RelativePlayer, WildcardRelativePlayer, ZoneName } from '../../../core/Constants';
-import { CardTargetResolver } from '../../../core/ability/abilityTargets/CardTargetResolver';
+import { CardType, GainLoreType, WildcardRelativePlayer } from '../../../core/Constants';
 
 import type { IInPlayCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
 
@@ -20,38 +19,14 @@ export default class MysticalTreeMamaOdiesHome extends LocationCard {
             when: {
                 onSetPhase: (_event, context) => context.game.actionPhaseActivePlayer === context.source.owner,
             },
-            immediateEffect: AbilityHelper.immediateEffects.conditional({
-                condition: (context) => {
-                    const targetResolver = new CardTargetResolver('damageTarget', {
-                        cardTypeFilter: CardType.Character,
-                        controller: RelativePlayer.Opponent,
-                        zoneFilter: ZoneName.Character,
-                    });
-                    return targetResolver.hasLegalTarget(context);
-                },
-                onTrue: AbilityHelper.immediateEffects.distributeHealingAmong((context) => ({
-                    amountToDistribute: 1,
-                    canChooseNoTargets: true,
-                    cardTypeFilter: CardType.Character,
-                    controller: WildcardRelativePlayer.Any,
-                    maxTargets: 1,
-                    cardCondition: (card) => card.isCharacter() && context.source.charactersIn.includes(card),
-                })),
-                onFalse: AbilityHelper.immediateEffects.noAction(),
-            }),
-            ifYouDo: (ifYouDoContext) => ({
-                title: 'Move the damage counter to chosen opposing character.',
-                thenCondition: () => (ifYouDoContext.events[0]?.totalDistributed ?? 0) > 0,
-                targetResolver: {
-                    cardTypeFilter: CardType.Character,
-                    controller: RelativePlayer.Opponent,
-                    zoneFilter: ZoneName.Character,
-                    immediateEffect: AbilityHelper.immediateEffects.damageCounter({
-                        type: DamageCounterType.Move,
-                        amount: ifYouDoContext.events[0]?.totalDistributed ?? 0,
-                    }),
-                },
-            }),
+            immediateEffect: AbilityHelper.immediateEffects.moveDamage((context) => ({
+                amountToDistribute: 1,
+                controller: WildcardRelativePlayer.Any,
+                cardTypeFilter: CardType.Character,
+                canChooseNoTargets: true,
+                maxTargets: 1,
+                cardCondition: (card) => card.isCharacter() && card.damage > 0 && context.source.charactersIn.includes(card),
+            })),
         });
 
         registrar.addTriggeredAbility({

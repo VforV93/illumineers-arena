@@ -47,6 +47,8 @@ import { ExertInkSystem, type IExertInkProperties } from './ExertInkSystem';
 import { DamageCounterSystem, type IDamageCounterProperties } from './DamageCounterSystem';
 import type { IDistributeHealingSystemProperties } from './DistributeHealingSystem';
 import { DistributeHealingSystem } from './DistributeHealingSystem';
+import type { IMoveDamageSystemProperties } from './MoveDamageSystem';
+import { MoveDamageSystem } from './MoveDamageSystem';
 import type { IDistributeInkSystemProperties } from './DistributeInkSystem';
 import { DistributeInkSystem } from './DistributeInkSystem';
 import type { ICardAttackLastingEffectProperties } from './CardAttackLastingEffectSystem';
@@ -406,6 +408,10 @@ export function heal<TContext extends AbilityContext = AbilityContext>(propertyF
 
 export function distributeHealingAmong<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDistributeHealingSystemProperties, TContext>) {
     return new DistributeHealingSystem<TContext>(propertyFactory);
+}
+
+export function moveDamage<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IMoveDamageSystemProperties, TContext>) {
+    return new MoveDamageSystem<TContext>(propertyFactory);
 }
 
 export function distributeInkAmong<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IDistributeInkSystemProperties, TContext>) {

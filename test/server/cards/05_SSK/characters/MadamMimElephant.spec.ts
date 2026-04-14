@@ -123,7 +123,7 @@ describe('Madam Mim - Elephant', function() {
 
                 // At start of player1's turn: distribute healing (move up to 2 damage from Madam Mim)
                 expect(context.player1).toBeAbleToSelectExactly([context.madamMimElephant]);
-                context.player1.setDistributeHealingPromptState(new Map([
+                context.player1.setMoveDamagePromptState(new Map([
                     [context.madamMimElephant, 2]
                 ]));
 

@@ -1,7 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { CardType, DamageCounterType, RelativePlayer, WildcardRelativePlayer, ZoneName } from '../../../core/Constants';
-import { CardTargetResolver } from '../../../core/ability/abilityTargets/CardTargetResolver';
+import { CardType, RelativePlayer, WildcardRelativePlayer, ZoneName } from '../../../core/Constants';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
@@ -35,36 +34,14 @@ export default class MadamMimElephant extends CharacterCard {
             when: {
                 onSetPhase: (event, context) => context.game.actionPhaseActivePlayer === context.source.owner
             },
-            immediateEffect: AbilityHelper.immediateEffects.conditional({
-                condition: (context) => {
-                    // Check if there are valid opposing character targets (considers Ward and other restrictions)
-                    const targetResolver = new CardTargetResolver('damageTarget', {
-                        cardTypeFilter: CardType.Character,
-                        controller: RelativePlayer.Opponent,
-                        zoneFilter: ZoneName.Character
-                    });
-                    return targetResolver.hasLegalTarget(context);
-                },
-                onTrue: AbilityHelper.immediateEffects.distributeHealingAmong({
-                    cardCondition: (card, context) => card.isCharacter() && card.damage > 0 && card.uuid === context.source.uuid,
-                    amountToDistribute: 2,
-                    controller: WildcardRelativePlayer.Any,
-                    canChooseNoTargets: true,
-                    cardTypeFilter: CardType.Character,
-                    maxTargets: 1,
-                }),
-                onFalse: AbilityHelper.immediateEffects.noAction()
+            immediateEffect: AbilityHelper.immediateEffects.moveDamage({
+                amountToDistribute: 2,
+                controller: WildcardRelativePlayer.Any,
+                cardTypeFilter: CardType.Character,
+                canChooseNoTargets: true,
+                maxTargets: 1,
+                cardCondition: (card, context) => card.isCharacter() && card.damage > 0 && card.uuid === context.source.uuid,
             }),
-            ifYouDo: (ifYouDoContext) => ({
-                title: 'Move the damage counters to chosen opposing character.',
-                thenCondition: () => ifYouDoContext.events[0].totalDistributed > 0,
-                targetResolver: {
-                    cardTypeFilter: CardType.Character,
-                    controller: RelativePlayer.Opponent,
-                    zoneFilter: ZoneName.Character,
-                    immediateEffect: AbilityHelper.immediateEffects.damageCounter({ type: DamageCounterType.Move, amount: ifYouDoContext.events[0].totalDistributed })
-                }
-            })
         });
     }
 }

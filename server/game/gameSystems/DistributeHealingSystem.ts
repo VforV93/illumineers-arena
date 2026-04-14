@@ -9,7 +9,6 @@ import { HealSystem } from './HealSystem';
 
 export type IDistributeHealingSystemProperties<TContext extends AbilityContext = AbilityContext> = IDistributeAmongTargetsSystemProperties<TContext>;
 
-// TODO: this should be renamed to MoveDamageSystem
 /**
  * System for distributing healing among target cards.
  * Will prompt the user to select where to put the healing (unless auto-selecting a single target is possible).

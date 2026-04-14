@@ -25,7 +25,7 @@ export default class MysticalTreeMamaOdiesHome extends LocationCard {
                 cardTypeFilter: CardType.Character,
                 canChooseNoTargets: true,
                 maxTargets: 1,
-                cardCondition: (card) => card.isCharacter() && context.source.charactersIn.includes(card),
+                cardCondition: (card) => card.isCharacter() && card.damage > 0 && context.source.charactersIn.includes(card),
             })),
         });
 

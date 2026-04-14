@@ -41,6 +41,19 @@ export class MoveDamageSystem<TContext extends AbilityContext = AbilityContext> 
 
     public override promptType: DistributePromptType = StatefulPromptType.MoveDamage;
 
+    // Source must have damage > 0 — you can only move damage FROM a damaged character
+    protected override defaultProperties: IMoveDamageSystemProperties<TContext> = {
+        amountToDistribute: null,
+        cardCondition: (card: Card) => card.canBeDamaged() && card.damage > 0,
+        canChooseNoTargets: null,
+        canDistributeLess: this.canDistributeLessDefault(),
+        maxTargets: null,
+        maxPerTarget: null,
+        destinationController: RelativePlayer.Opponent,
+        destinationCardTypeFilter: CardType.Character,
+        destinationZoneFilter: ZoneName.Character,
+    };
+
     protected override generateEffectSystem(target: Card = null, amount = 1, properties?): HealSystem {
         return new HealSystem({ target, amount, isRemoving: properties?.isRemoving || false });
     }
@@ -129,20 +142,7 @@ export class MoveDamageSystem<TContext extends AbilityContext = AbilityContext> 
                 return;
             }
 
-            const legalDestinations = destinationSelector.getAllLegalTargets(context);
-
-            // Auto-select if single destination and ability is not optional
-            if (legalDestinations.length === 1 && !context.ability?.optional) {
-                const damageEvent = new DamageCounterSystem({
-                    target: legalDestinations[0],
-                    type: DamageCounterType.Move,
-                    amount: totalDistributed,
-                }).generateEvent(context);
-                events.push(damageEvent);
-                return;
-            }
-
-            // Prompt for destination selection
+            // Prompt for destination selection (single-target auto-selection is handled by the prompt system)
             context.game.promptForSelect(player, {
                 activePromptTitle: `Move ${totalDistributed} damage counter${totalDistributed > 1 ? 's' : ''} to a character`,
                 source: context.source,

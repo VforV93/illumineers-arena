@@ -40,7 +40,7 @@ export default class MadamMimElephant extends CharacterCard {
                 cardTypeFilter: CardType.Character,
                 canChooseNoTargets: true,
                 maxTargets: 1,
-                cardCondition: (card, context) => card.uuid === context.source.uuid,
+                cardCondition: (card, context) => card.isCharacter() && card.damage > 0 && card.uuid === context.source.uuid,
             }),
         });
     }

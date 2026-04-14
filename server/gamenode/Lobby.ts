@@ -137,6 +137,9 @@ export class Lobby {
 
     /** Inactivity watchdog for bot games: ends the game if no action occurs within the TTL */
     private static readonly BOT_GAME_INACTIVITY_TIMEOUT_MS = 10 * 60 * 1000; // 10 minutes
+    private static readonly POST_GAME_CLEANUP_TIMEOUT_MS = 5 * 60 * 1000; // 5 minutes
+
+    private postGameCleanupTimer: NodeJS.Timeout | null = null;
     private botGameInactivityTimer: NodeJS.Timeout | null = null;
 
     /** Claim victory state: set when an action timer expires */
@@ -877,6 +880,7 @@ export class Lobby {
 
         // Clear the rematch request and reset the game.
         this.rematchRequest = null;
+        this.clearPostGameCleanupTimer();
         this.game = null;
         if (this.matchmakingType === MatchmakingType.Quick) {
             this.matchmakingType = MatchmakingType.Custom;
@@ -1117,6 +1121,16 @@ export class Lobby {
         return this.game !== undefined;
     }
 
+    /**
+     * A game is "in progress" only while it's actively being played. Once the
+     * game has a winner, it's finished — the lobby may still be around for the
+     * end-game popup / rematch flow, but it should not be counted as an
+     * in-progress game (e.g. for the public games-in-progress counter).
+     */
+    public isGameInProgress(): boolean {
+        return !!this.game && !(this.game.winnerNames?.length > 0);
+    }
+
     public setLobbyOwner(id: string): void {
         this.lobbyOwnerId = id;
     }
@@ -1250,6 +1264,7 @@ export class Lobby {
         this.clearBo3TransitionTimer();
         this.bo3LobbyReadyTimer?.stop();
         this.clearBotGameInactivityTimer();
+        this.clearPostGameCleanupTimer();
         this.game = null;
         this.freeChatEnabled = false;
         this.freeChatRequestInitiatorId = null;
@@ -1604,6 +1619,14 @@ export class Lobby {
             this.gameMessageErrorCount = 0;
 
             if (!this.game) {
+                return Promise.resolve();
+            }
+
+            // Once the game has a winner, reject any game commands. Players can
+            // still close the end-game popup and look at the board, but they must
+            // not be able to keep playing — and chat is frozen along with the
+            // rest of the game so both players see the same closed state.
+            if (this.game.winnerNames?.length > 0) {
                 return Promise.resolve();
             }
 
@@ -2218,17 +2241,26 @@ export class Lobby {
         // Record winner based on game mode
         this.recordGameResult(this.gamesToWinMode);
 
+        // Whether this was the final game of the match (Bo1 always; Bo3 only
+        // when the set is complete). Intermediate Bo3 games transition to the
+        // next game via the Bo3 transition timer and must NOT be force-cleaned.
+        let isTerminalGame = false;
+
         // Handle stats and other end-game logic based on game mode
         switch (this.gamesToWinMode) {
             case GamesToWinMode.BestOfOne:
                 this.updateEndGameStatsIfNeeded();
+                isTerminalGame = true;
                 break;
             case GamesToWinMode.BestOfThree: {
                 const bo3History = this.winHistory as IBestOfThreeHistory;
                 this.updateEndGameStatsIfNeeded(bo3History.currentGameNumber);
 
+                const setComplete = this.isBo3SetComplete();
+                isTerminalGame = setComplete;
+
                 // Start 10s countdown to auto-transition if the set is not complete (always, so clients always see the same countdown)
-                if (this.useActionTimers && !this.isBo3SetComplete()) {
+                if (this.useActionTimers && !setComplete) {
                     this.startBo3TransitionTimer();
                 }
                 break;
@@ -2246,6 +2278,42 @@ export class Lobby {
 
         // Send updated lobby state so clients see the new score immediately
         this.sendLobbyState();
+
+        if (isTerminalGame) {
+            this.schedulePostGameCleanup();
+        }
+    }
+
+    /**
+     * Schedule a safety-net cleanup for the lobby after a game has ended. If no
+     * one clicks Rematch / Requeue / Return Home within the grace period, the
+     * lobby is force-removed so it cannot become a shadow game stuck in the
+     * in-memory map. Must be cleared on rematch, Bo3 transition, or explicit
+     * cleanup to avoid tearing down a fresh game.
+     */
+    private schedulePostGameCleanup(): void {
+        this.clearPostGameCleanupTimer();
+        this.postGameCleanupTimer = this.buildSafeTimeout(
+            () => {
+                this.postGameCleanupTimer = null;
+                // Only clean up if the game is actually still in a finished state.
+                // A rematch / Bo3 transition should have cleared this timer before
+                // now, but guard against a race anyway.
+                if (!this.game || this.game.winnerNames?.length > 0) {
+                    logger.info(`Lobby: post-game cleanup grace period elapsed, removing lobby ${this.id}`, { lobbyId: this.id });
+                    this.server.removeLobby(this, 'Post-game session expired');
+                }
+            },
+            Lobby.POST_GAME_CLEANUP_TIMEOUT_MS,
+            'Lobby: error in post-game cleanup timer'
+        );
+    }
+
+    private clearPostGameCleanupTimer(): void {
+        if (this.postGameCleanupTimer) {
+            clearTimeout(this.postGameCleanupTimer);
+            this.postGameCleanupTimer = null;
+        }
     }
 
     /**
@@ -2308,6 +2376,7 @@ export class Lobby {
      */
     private async transitionToNextBo3Game(alertPrefix: string): Promise<void> {
         this.clearBo3TransitionTimer();
+        this.clearPostGameCleanupTimer();
 
         Contract.assertTrue(this.winHistory.gamesToWinMode === GamesToWinMode.BestOfThree);
         this.winHistory.currentGameNumber++;

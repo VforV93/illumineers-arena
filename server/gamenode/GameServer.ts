@@ -1682,7 +1682,9 @@ Please try again in a bit and, thanks a lot for your patience.`,
         // Loop through all lobbies and check if they have an ongoing game
         // reverse the order of lobbies so newest games are first
         for (const lobby of Array.from(this.lobbies.values()).reverse()) {
-            if (lobby.hasOngoingGame()) {
+            // Finished games (winner declared, waiting on end-game popup) must
+            // not inflate the public games-in-progress counter.
+            if (lobby.isGameInProgress()) {
                 if (lobby.matchmakingType === MatchmakingType.Bot) {
                     numberOfOngoingBotGames++;
                     continue;

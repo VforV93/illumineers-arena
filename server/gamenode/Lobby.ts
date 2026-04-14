@@ -483,9 +483,17 @@ export class Lobby {
 
         Contract.assertFalse(!existingUser && this.isFilled(), `Attempting to add user ${user.getId()} to lobby ${this.id}, but the lobby already has ${this.users.length} users`);
 
-        // we check if listeners for the events already exist
-        if (socket.eventContainsListener('game') || socket.eventContainsListener('lobby')) {
-            socket.removeEventsListeners(['game', 'lobby']);
+        // Drop any prior lobby-bound handlers before re-attaching to this lobby.
+        // `matchmakingAccept` / `requeue` are not cleared by the old `game`+`lobby`
+        // branch alone; after a Quick requeue they would still fire the defunct
+        // lobby instance and block re-registration here (`eventContainsListener`).
+        if (
+            socket.eventContainsListener('game') ||
+            socket.eventContainsListener('lobby') ||
+            socket.eventContainsListener('matchmakingAccept') ||
+            socket.eventContainsListener('requeue')
+        ) {
+            socket.removeEventsListeners(['game', 'lobby', 'matchmakingAccept', 'requeue']);
         }
 
         socket.registerEvent('game', (socket, command, ...args) => this.onGameMessage(socket, command, ...args));

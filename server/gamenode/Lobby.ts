@@ -98,6 +98,7 @@ export class Lobby {
     private readonly discordDispatcher: DiscordDispatcher;
 
     private game?: Game;
+    public get isGameOngoing(): boolean { return !!this.game; }
     public users: LobbyUserWrapper[] = [];
     // public spectators: LobbySpectatorWrapper[] = [];
     private lobbyOwnerId: string;
@@ -546,7 +547,7 @@ export class Lobby {
         return Promise.resolve();
     }
 
-    private quickLobbyCountdownAsync(remainingSeconds = 5) {
+    private quickLobbyCountdownAsync(remainingSeconds = 10) {
         if (remainingSeconds > -1) {
             this.matchingCountdownText = `Starts in ${remainingSeconds}`;
         } else if (remainingSeconds > -4) {
@@ -1571,6 +1572,19 @@ export class Lobby {
         } catch (error) {
             logger.error('Game: error processing game message', { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
             return Promise.resolve();
+        }
+    }
+
+    public cancelMatchmakingCountdown(): void {
+        if (this.matchingCountdownTimeoutHandle) {
+            clearTimeout(this.matchingCountdownTimeoutHandle);
+            this.matchingCountdownTimeoutHandle = undefined;
+        }
+    }
+
+    public notifyMatchDeclined(): void {
+        for (const user of this.users) {
+            user.socket.send('matchDeclined', 'Your opponent declined the match');
         }
     }
 

@@ -198,6 +198,7 @@ export class GameServer {
 
     private readonly lobbies = new Map<string, Lobby>();
     private readonly playerMatchmakingDisconnectedTime = new Map<string, Date>();
+    private readonly playerDeclinedMatchmakingTime = new Map<string, Date>();
     private readonly userLobbyMap = new Map<string, ILobbyMapping>();
     private readonly botPlayers = new Map<string, BotPlayer>();
     private readonly io: IOServer;
@@ -1435,6 +1436,23 @@ export class GameServer {
                 if (this.rejectIfOngoingGamesLimitReached(res, 'Matchmaking not allowed')) {
                     return;
                 }
+
+                const declineTime = this.playerDeclinedMatchmakingTime.get(user.getId());
+                if (declineTime) {
+                    const elapsed = Math.floor((Date.now() - declineTime.getTime()) / 1000);
+                    if (elapsed < 15) {
+                        const remaining = 15 - elapsed;
+                        return res.status(403).json({
+                            success: false,
+                            title: 'Cooldown active',
+                            message: `You declined a match. Wait ${remaining}s before re-queuing.`,
+                            code: 'DECLINE_COOLDOWN',
+                            cooldownRemaining: remaining,
+                        });
+                    }
+                    this.playerDeclinedMatchmakingTime.delete(user.getId());
+                }
+
                 // check if user is already in a lobby
                 if (!this.canUserJoinNewLobby(user.getId())) {
                     logger.error(`GameServer (enter-queue): Error in enter-queue User ${user.getId()} attempted to join queue while being in a lobby`);
@@ -1980,11 +1998,12 @@ Please try again in a bit and, thanks a lot for your patience.`,
             return this.matchmakeAllQueuesAsync();
         }
 
-        // A user should not get here
-        ioSocket.emit('connection_error', 'Connection error, please try again');
+        // A user should not get here — this happens when a socket reconnects (e.g. due to
+        // auth token refresh) while the user is between states (not in queue/lobby). Silently
+        // disconnect rather than emitting connection_error, which would show a disruptive alert
+        // on the client even though the player's session is fine (e.g. after opponent declined).
         ioSocket.disconnect();
-        // this can happen when someone tries to reconnect to the game but are out of the mapping TODO make a notification for the player
-        logger.error(`GameServer: Error state when connecting to lobby/game, ${user.getId()} disconnecting`);
+        logger.warn(`GameServer: Socket connected with no valid state for user ${user.getId()}, disconnecting silently`);
 
         return Promise.resolve();
     }
@@ -2192,13 +2211,34 @@ Please try again in a bit and, thanks a lot for your patience.`,
 
 
     public onQueueSocketDisconnected(socket: Socket, player: QueuedPlayer) {
+        if (!socket?.socket || !player?.user) {
+            return;
+        }
         this.onSocketDisconnected(socket.socket, player.user.getId(), 3, true);
     }
 
     public handleIntentionalDisconnect(id: string, wasManualDisconnect: boolean, lobby?: Lobby) {
         this.queue.removePlayer(id, wasManualDisconnect ? 'Player disconnect' : 'Force disconnect');
         this.userLobbyMap.delete(id);
-        this.removeUserMaybeCleanupLobby(lobby, id);
+
+        const isMatchmakingDecline =
+            lobby?.matchmakingType === MatchmakingType.Quick && !lobby?.isGameOngoing;
+
+        if (isMatchmakingDecline) {
+            // Cancel the countdown first — prevents the game from starting
+            // while we're still removing the declining player from users.
+            lobby.cancelMatchmakingCountdown();
+            this.playerDeclinedMatchmakingTime.set(id, new Date());
+            lobby.removeUser(id);
+            lobby.notifyMatchDeclined();
+            this.lobbies.delete(lobby.id);
+            for (const user of lobby.users) {
+                this.userLobbyMap.delete(user.id);
+            }
+            lobby.cleanLobby();
+        } else {
+            this.removeUserMaybeCleanupLobby(lobby, id);
+        }
     }
 
     public onSocketDisconnected(

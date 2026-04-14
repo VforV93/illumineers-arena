@@ -1,0 +1,24 @@
+{
+  "name": "Pizza Planet",
+  "subtitle": "Spaceport",
+  "type": "location",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "willpower": 7,
+  "quest_value": 1,
+  "move_cost": 2,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\You Are Clear to Enter\\ Your Toy characters can move here for free.\n\n\\Heavily Guarded\\ Whenever a character is challenged while here, each opponent loses 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "102"
+  },
+  "rarity": "rare",
+  "id": "102_WIL",
+  "internal_name": "pizza planet_spaceport"
+}

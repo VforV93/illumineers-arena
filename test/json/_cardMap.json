@@ -24946,5 +24946,317 @@
     ],
     "ink_cost": 4,
     "type": "location"
+  },
+  {
+    "id": "15_WIL",
+    "internal_name": "woody_jungle guide",
+    "name": "Woody",
+    "subtitle": "Jungle Guide",
+    "set": "WIL",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "18_WIL",
+    "internal_name": "ariel_curious traveler",
+    "name": "Ariel",
+    "subtitle": "Curious Traveler",
+    "set": "WIL",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "20_WIL",
+    "internal_name": "jessie_lively cowgirl",
+    "name": "Jessie",
+    "subtitle": "Lively Cowgirl",
+    "set": "WIL",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "21_WIL",
+    "internal_name": "woody_leader of the toys",
+    "name": "Woody",
+    "subtitle": "Leader of the Toys",
+    "set": "WIL",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "47_WIL",
+    "internal_name": "will o' the wisp_forest spirit",
+    "name": "Will o' the Wisp",
+    "subtitle": "Forest Spirit",
+    "set": "WIL",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 1,
+    "type": "character"
+  },
+  {
+    "id": "48_WIL",
+    "internal_name": "violet parr_learning new powers",
+    "name": "Violet Parr",
+    "subtitle": "Learning New Powers",
+    "set": "WIL",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "55_WIL",
+    "internal_name": "maleficent_imperious traveler",
+    "name": "Maleficent",
+    "subtitle": "Imperious Traveler",
+    "set": "WIL",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "60_WIL",
+    "internal_name": "luisa madrigal_confident climber",
+    "name": "Luisa Madrigal",
+    "subtitle": "Confident Climber",
+    "set": "WIL",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "61_WIL",
+    "internal_name": "dash parr_lava runner",
+    "name": "Dash Parr",
+    "subtitle": "Lava Runner",
+    "set": "WIL",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "79_WIL",
+    "internal_name": "lenny_toy binoculars",
+    "name": "Lenny",
+    "subtitle": "Toy Binoculars",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "89_WIL",
+    "internal_name": "merida_gifted archer",
+    "name": "Merida",
+    "subtitle": "Gifted Archer",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "92_WIL",
+    "internal_name": "cruella de vil_judgmental traveler",
+    "name": "Cruella De Vil",
+    "subtitle": "Judgmental Traveler",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 6,
+    "type": "character"
+  },
+  {
+    "id": "102_WIL",
+    "internal_name": "pizza planet_spaceport",
+    "name": "Pizza Planet",
+    "subtitle": "Spaceport",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2,
+    "type": "location"
+  },
+  {
+    "id": "122_WIL",
+    "internal_name": "queen of hearts_impatient traveler",
+    "name": "Queen of Hearts",
+    "subtitle": "Impatient Traveler",
+    "set": "WIL",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "126_WIL",
+    "internal_name": "sid phillips_toy surgeon",
+    "name": "Sid Phillips",
+    "subtitle": "Toy Surgeon",
+    "set": "WIL",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 6,
+    "type": "character"
+  },
+  {
+    "id": "135_WIL",
+    "internal_name": "remote inklands_desert ruins",
+    "name": "Remote Inklands",
+    "subtitle": "Desert Ruins",
+    "set": "WIL",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 2,
+    "type": "location"
+  },
+  {
+    "id": "145_WIL",
+    "internal_name": "gadget hackwrench_resourceful mechanic",
+    "name": "Gadget Hackwrench",
+    "subtitle": "Resourceful Mechanic",
+    "set": "WIL",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "148_WIL",
+    "internal_name": "zipper_tiny helper",
+    "name": "Zipper",
+    "subtitle": "Tiny Helper",
+    "set": "WIL",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 1,
+    "type": "character"
+  },
+  {
+    "id": "155_WIL",
+    "internal_name": "cinderella_resourceful traveler",
+    "name": "Cinderella",
+    "subtitle": "Resourceful Traveler",
+    "set": "WIL",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "171_WIL",
+    "internal_name": "pocahontas_steadfast traveler",
+    "name": "Pocahontas",
+    "subtitle": "Steadfast Traveler",
+    "set": "WIL",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "185_WIL",
+    "internal_name": "mr. incredible_taking out the trash",
+    "name": "Mr. Incredible",
+    "subtitle": "Taking Out the Trash",
+    "set": "WIL",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "191_WIL",
+    "internal_name": "merida_formidable archer",
+    "name": "Merida",
+    "subtitle": "Formidable Archer",
+    "set": "WIL",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "197_WIL",
+    "internal_name": "three arrows",
+    "name": "Three Arrows",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3,
+    "type": "action"
+  },
+  {
+    "id": "222_WIL",
+    "internal_name": "three arrows",
+    "name": "Three Arrows",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3,
+    "type": "action"
+  },
+  {
+    "id": "241_WIL",
+    "internal_name": "buzz lightyear_jungle ranger",
+    "name": "Buzz Lightyear",
+    "subtitle": "Jungle Ranger",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 7,
+    "type": "character"
+  },
+  {
+    "id": "242_WIL",
+    "internal_name": "merida_formidable archer",
+    "name": "Merida",
+    "subtitle": "Formidable Archer",
+    "set": "WIL",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 5,
+    "type": "character"
   }
 ]

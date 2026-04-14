@@ -468,6 +468,13 @@ export class GameServer {
             }
         });
 
+        // --- Active game status ---
+        app.get('/active-game', authMiddleware('active-game'), (req, res) => {
+            const userId = (req as any).user.getId();
+            const hasActiveGame = this.userLobbyMap.has(userId);
+            return res.status(200).json({ hasActiveGame });
+        });
+
         // --- Global Stats ---
         app.get('/global-stats/available-sets', authMiddleware(), async (_req, res, next) => {
             try {

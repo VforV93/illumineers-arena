@@ -28,6 +28,7 @@ export type IConstructedLegalityCardMap = Map<string, IConstructedLegalityCardMa
 
 export interface ICardDataJson {
     variantCardId?: string;
+    variantEffect?: string;
     name: string;
     subtitle?: string;
     type: CardType;
@@ -57,6 +58,7 @@ export interface ICardDataJson {
 interface IVariantCard {
     id: string;
     rarity: string;
+    effect?: string;
 }
 
 interface ICardVariantsMapEntry {

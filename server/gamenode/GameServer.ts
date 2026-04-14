@@ -793,7 +793,7 @@ export class GameServer {
             requireCardVariantHandler(),
             async (req, res, next) => {
                 try {
-                    const { cardId, variantCardId, rarity } = req.body;
+                    const { cardId, variantCardId, rarity, effect } = req.body;
                     const user = req.user as User;
 
                     // Validate request body
@@ -817,7 +817,7 @@ export class GameServer {
                     const rarityEnum = rarityLower as Rarity;
 
                     // Save the card variant preference using VariantService
-                    await this.variantService.saveVariantPreferenceAsync(user.getId(), cardId, variantCardId, rarityEnum);
+                    await this.variantService.saveVariantPreferenceAsync(user.getId(), cardId, variantCardId, rarityEnum, effect);
 
                     return res.status(200).json({
                         success: true,

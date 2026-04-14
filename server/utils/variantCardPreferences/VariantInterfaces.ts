@@ -7,6 +7,7 @@ export interface IVariantCardPreference {
     cardId: string;
     variantCardId: string;
     rarity: Rarity;
+    effect?: string;
 }
 
 /**

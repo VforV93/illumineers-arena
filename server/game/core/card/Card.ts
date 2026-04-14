@@ -42,6 +42,7 @@ export type CardConstructor<T extends ICardState = ICardState> = new (...args: a
 export interface ICardVariant {
     variantCardId: string;
     rarity: Rarity;
+    effect?: string;
 }
 
 export interface ICardState extends IOngoingEffectSourceState {
@@ -322,7 +323,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         this._alsoKnownAs = cardData.also_known_as ?? [];
         this._alsoKnownAsForShift = cardData.also_known_as_for_shift ?? [];
         this._printedType = Card.buildTypeFromPrinted(cardData.type);
-        this._variant = cardData.variantCardId ? { variantCardId: cardData.variantCardId, rarity: cardData.rarity } : undefined;
+        this._variant = cardData.variantCardId ? { variantCardId: cardData.variantCardId, rarity: cardData.rarity, effect: cardData.variantEffect } : undefined;
         this.controller = owner;
         this.id = cardData.id;
         this._inkable = cardData.ink_convertible;

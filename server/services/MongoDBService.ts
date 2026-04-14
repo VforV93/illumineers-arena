@@ -846,24 +846,31 @@ class MongoDBService {
         }, 'Error getting variant preferences');
     }
 
-    public updateVariantCardPreferencesAsync(userId: string, cardId: string, variantCardId: string, rarity: Rarity) {
+    public updateVariantCardPreferencesAsync(userId: string, cardId: string, variantCardId: string, rarity: Rarity, effect?: string) {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection('variantCardPreferences');
+
+            const setFields: Record<string, any> = {
+                'list.$.variantCardId': variantCardId,
+                'list.$.rarity': rarity,
+                updatedAt: new Date().toISOString()
+            };
+            if (effect !== undefined) {
+                setFields['list.$.effect'] = effect;
+            }
 
             // First, try to update existing card in the list
             const updateResult = await collection.updateOne(
                 { userId, 'list.cardId': cardId },
-                {
-                    $set: {
-                        'list.$.variantCardId': variantCardId,
-                        'list.$.rarity': rarity,
-                        updatedAt: new Date().toISOString()
-                    }
-                }
+                { $set: setFields }
             );
 
             // If no document was matched, the cardId doesn't exist in the list, so add it
             if (updateResult.matchedCount === 0) {
+                const newEntry: Record<string, any> = { cardId, variantCardId, rarity };
+                if (effect !== undefined) {
+                    newEntry.effect = effect;
+                }
                 await collection.updateOne(
                     { userId },
                     {
@@ -871,7 +878,7 @@ class MongoDBService {
                             userId: userId
                         },
                         $push: {
-                            list: { cardId, variantCardId, rarity } as any
+                            list: newEntry as any
                         } as any,
                         $set: {
                             updatedAt: new Date().toISOString()

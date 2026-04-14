@@ -1318,10 +1318,14 @@ export class GameServer {
 
         app.get('/ongoing-games', (_, res, next) => {
             try {
-                const ongoingGames = this.getOngoingGamesData();
+                const data = this.getOngoingGamesData();
                 const queueLengths = this.queue.getQueueLengthFormats();
                 return res.json({
-                    ongoingGames,
+                    ongoingGames: {
+                        numberOfOngoingGames: data.numberOfOngoingGames,
+                        numberOfOngoingBotGames: data.numberOfOngoingBotGames,
+                        ongoingGames: data.ongoingGames,
+                    },
                     queueLengths
                 });
             } catch (err) {
@@ -1566,8 +1570,8 @@ export class GameServer {
             return null;
         }
 
-        const ongoingGames = this.getOngoingGamesData();
-        if (ongoingGames.numberOfOngoingGames < maxOngoingGames) {
+        const { numberOfOngoingGamesForCapacityLimit } = this.getOngoingGamesData();
+        if (numberOfOngoingGamesForCapacityLimit < maxOngoingGames) {
             return null;
         }
 
@@ -1706,10 +1710,22 @@ Please try again in a bit and, thanks a lot for your patience.`,
         );
         let numberOfOngoingGames = 0;
         let numberOfOngoingBotGames = 0;
+        // Non-bot lobbies that still hold a `game` instance (including finished
+        // games in the post-game cleanup window) count toward maxOngoingGames.
+        // The public `numberOfOngoingGames` below excludes finished games.
+        let numberOfOngoingGamesForCapacityLimit = 0;
 
         // Loop through all lobbies and check if they have an ongoing game
         // reverse the order of lobbies so newest games are first
         for (const lobby of Array.from(this.lobbies.values()).reverse()) {
+            if (
+                lobby.hasOngoingGame() &&
+                lobby.matchmakingType !== MatchmakingType.Bot &&
+                (lobby.matchmakingType === MatchmakingType.Private || lobby.getGamePreview())
+            ) {
+                numberOfOngoingGamesForCapacityLimit++;
+            }
+
             // Finished games (winner declared, waiting on end-game popup) must
             // not inflate the public games-in-progress counter.
             if (lobby.isGameInProgress()) {
@@ -1750,6 +1766,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
         return {
             numberOfOngoingGames,
             numberOfOngoingBotGames,
+            numberOfOngoingGamesForCapacityLimit,
             ongoingGames
         };
     }

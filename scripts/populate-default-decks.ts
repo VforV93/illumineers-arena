@@ -880,8 +880,8 @@ async function populateDefaultDecks(): Promise<void> {
         // Populate bot decks (stored per bot user so variant preferences can be resolved)
         console.log('\nPopulating bot decks...');
         const botConfigs = [
-            { userId: 'bot_ursula', name: 'Ursula Bot Deck', botName: 'Ursula' },
-            { userId: 'bot_scar', name: 'Scar Bot Deck', botName: 'Scar' },
+            { userId: 'bot_ursula', name: 'Ursula - Bot Deck', botName: 'Ursula' },
+            { userId: 'bot_scar', name: 'Scar - Bot Deck', botName: 'Scar' },
         ];
 
         for (const { userId, name, botName } of botConfigs) {

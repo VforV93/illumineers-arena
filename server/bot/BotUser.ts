@@ -1,7 +1,6 @@
 import { User } from '../utils/user/User';
 import type { UserPreferences, IModerationAction } from '../services/MongoDBInterfaces';
 import { Role } from '../utils/RoleUtils';
-import { v4 as uuid } from 'uuid';
 
 const BOT_AVATARS: Record<string, string> = {
     Ursula: 'legendary/profile-18',
@@ -15,7 +14,7 @@ export class BotUser extends User {
 
     public constructor(username = 'Bot') {
         super();
-        this.id = `bot_${uuid().substring(0, 8)}`;
+        this.id = `bot_${username.toLowerCase()}`;
         this.username = username;
         this._avatar = BOT_AVATARS[username] ?? 'common/profile-1';
     }

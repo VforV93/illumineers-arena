@@ -6,7 +6,7 @@ import type { Player } from '../../game/core/Player';
 import type { Card } from '../../game/core/card/Card';
 import { cards } from '../../game/cards/Index';
 import { type Rarity, type VariantCardEffect } from '../../game/core/Constants';
-import { checkVariantCardsPermitted, Role } from '../RoleUtils';
+import { checkVariantCardsPermitted } from '../RoleUtils';
 
 export class Deck {
     private static buildDecklistEntry(cardId: string, count: number, cardDataGetter: CardDataGetter, variantCardId?: string): IInternalCardEntry {
@@ -72,7 +72,7 @@ export class Deck {
 
             if (mongoService && player.user) {
                 try {
-                    const preferences = await mongoService.getVariantCardPreferencesAsync(role === Role.Bot ? `bot_${player.user.username.toLowerCase()}` : player.user.id);
+                    const preferences = await mongoService.getVariantCardPreferencesAsync(player.user.id);
                     // Create a map of cardId -> variantCardId for quick lookups
                     for (const pref of preferences) {
                         variantCardPreferences.set(pref.cardId, { variantCardId: pref.variantCardId, rarity: pref.rarity, effect: pref.effect });

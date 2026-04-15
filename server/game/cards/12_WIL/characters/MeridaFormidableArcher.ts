@@ -5,7 +5,7 @@ import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixin
 
 export default class MeridaFormidableArcher extends CharacterCard {
     protected override getImplementationId () {
-        return { id: '86_WIL', internalName: 'merida_formidable archer' };
+        return { id: '191_WIL', internalName: 'merida_formidable archer' };
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {

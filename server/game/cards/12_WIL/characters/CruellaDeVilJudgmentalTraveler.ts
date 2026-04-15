@@ -8,7 +8,7 @@ import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixin
 export default class CruellaDeVilJudgmentalTraveler extends CharacterCard {
     private cardsPlayedThisPhaseWatcher: CardsPlayedThisPhaseWatcher;
     protected override getImplementationId () {
-        return { id: '20_WIL', internalName: 'cruella de vil_judgmental traveler' };
+        return { id: '92_WIL', internalName: 'cruella de vil_judgmental traveler' };
     }
 
     protected override setupStateWatchers(registrar: StateWatcherRegistrar): void {

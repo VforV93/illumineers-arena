@@ -5,7 +5,7 @@ import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixin
 
 export default class WoodyLeaderOfTheToys extends CharacterCard {
     protected override getImplementationId () {
-        return { id: '14_WIL', internalName: 'woody_leader of the toys' };
+        return { id: '21_WIL', internalName: 'woody_leader of the toys' };
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {

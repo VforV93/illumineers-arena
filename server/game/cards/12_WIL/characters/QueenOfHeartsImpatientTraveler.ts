@@ -8,7 +8,7 @@ import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixin
 export default class QueenOfHeartsImpatientTraveler extends CharacterCard {
     private cardsPlayedThisPhaseWatcher: CardsPlayedThisPhaseWatcher;
     protected override getImplementationId () {
-        return { id: '23_WIL', internalName: 'queen of hearts_impatient traveler' };
+        return { id: '122_WIL', internalName: 'queen of hearts_impatient traveler' };
     }
 
     protected override setupStateWatchers(registrar: StateWatcherRegistrar): void {

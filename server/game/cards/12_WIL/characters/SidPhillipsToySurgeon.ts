@@ -5,7 +5,7 @@ import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixin
 
 export default class SidPhillipsToySurgeon extends CharacterCard {
     protected override getImplementationId () {
-        return { id: '99_WIL', internalName: 'sid phillips_toy surgeon' };
+        return { id: '126_WIL', internalName: 'sid phillips_toy surgeon' };
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {

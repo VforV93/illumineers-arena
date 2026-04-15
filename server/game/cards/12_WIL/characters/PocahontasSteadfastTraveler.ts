@@ -8,7 +8,7 @@ import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixin
 export default class PocahontasSteadfastTraveler extends CharacterCard {
     private cardsPlayedThisPhaseWatcher: CardsPlayedThisPhaseWatcher;
     protected override getImplementationId () {
-        return { id: '22_WIL', internalName: 'pocahontas_steadfast traveler' };
+        return { id: '171_WIL', internalName: 'pocahontas_steadfast traveler' };
     }
 
     protected override setupStateWatchers(registrar: StateWatcherRegistrar): void {

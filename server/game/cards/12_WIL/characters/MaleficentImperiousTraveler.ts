@@ -8,7 +8,7 @@ import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixin
 export default class MaleficentImperiousTraveler extends CharacterCard {
     private cardsPlayedThisPhaseWatcher: CardsPlayedThisPhaseWatcher;
     protected override getImplementationId () {
-        return { id: '21_WIL', internalName: 'maleficent_imperious traveler' };
+        return { id: '55_WIL', internalName: 'maleficent_imperious traveler' };
     }
 
     protected override setupStateWatchers(registrar: StateWatcherRegistrar): void {

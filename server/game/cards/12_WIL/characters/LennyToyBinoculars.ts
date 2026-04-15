@@ -4,7 +4,7 @@ import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixin
 
 export default class LennyToyBinoculars extends CharacterCard {
     protected override getImplementationId () {
-        return { id: '95_WIL', internalName: 'lenny_toy binoculars' };
+        return { id: '79_WIL', internalName: 'lenny_toy binoculars' };
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {

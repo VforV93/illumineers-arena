@@ -6,7 +6,7 @@ import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixin
 
 export default class GadgetHackwrenchResourcefulMechanic extends CharacterCard {
     protected override getImplementationId () {
-        return { id: '142_WIL', internalName: 'gadget hackwrench_resourceful mechanic' };
+        return { id: '145_WIL', internalName: 'gadget hackwrench_resourceful mechanic' };
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {

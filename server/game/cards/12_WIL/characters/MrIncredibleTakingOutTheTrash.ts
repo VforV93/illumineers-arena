@@ -5,7 +5,7 @@ import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixin
 
 export default class MrIncredibleTakingOutTheTrash extends CharacterCard {
     protected override getImplementationId () {
-        return { id: '62_WIL', internalName: 'mr. incredible_taking out the trash' };
+        return { id: '185_WIL', internalName: 'mr. incredible_taking out the trash' };
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {

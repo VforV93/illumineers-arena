@@ -7,7 +7,7 @@ import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixin
 // TODO: After dealing damage to opposing character, remove all damage from self
 export default class LuisaMadrigalConfidentClimber extends CharacterCard {
     protected override getImplementationId () {
-        return { id: '8_WIL', internalName: 'luisa madrigal_confident climber' };
+        return { id: '60_WIL', internalName: 'luisa madrigal_confident climber' };
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {

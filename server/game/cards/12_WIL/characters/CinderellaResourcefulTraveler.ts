@@ -7,7 +7,7 @@ import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixin
 export default class CinderellaResourcefulTraveler extends CharacterCard {
     private cardsPlayedThisPhaseWatcher: CardsPlayedThisPhaseWatcher;
     protected override getImplementationId () {
-        return { id: '19_WIL', internalName: 'cinderella_resourceful traveler' };
+        return { id: '155_WIL', internalName: 'cinderella_resourceful traveler' };
     }
 
     protected override setupStateWatchers(registrar: StateWatcherRegistrar): void {

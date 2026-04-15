@@ -5,7 +5,7 @@ import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixin
 
 export default class VioletParrLearningNewPowers extends CharacterCard {
     protected override getImplementationId () {
-        return { id: '63_WIL', internalName: 'violet parr_learning new powers' };
+        return { id: '48_WIL', internalName: 'violet parr_learning new powers' };
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {

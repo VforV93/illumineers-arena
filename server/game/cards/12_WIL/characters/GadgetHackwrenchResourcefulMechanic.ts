@@ -19,7 +19,7 @@ export default class GadgetHackwrenchResourcefulMechanic extends CharacterCard {
             },
         });
         registrar.addConstantAbility({
-            title: '[Well Supplied] Your characters with Support get +1 lore.',
+            title: '[Well Supplied] Your characters with Support get +1 <LORE>.',
             matchTarget: (card, context) => card.isCharacter() && card.controller === context.source.controller && card.hasSomeKeyword(KeywordName.Support),
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats({ strength: 0, willpower: 0, lore: 1, moveCost: 0, singerValue: 0 }),
         });

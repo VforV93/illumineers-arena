@@ -12,7 +12,7 @@ export default class LuisaMadrigalConfidentClimber extends CharacterCard {
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addActionAbility({
-            title: '[I Can Take It] 1 ink — Move up to 1 damage from chosen character of yours to this character. Then, if this character has 3 or more damage, move all damage from this character to chosen opposing character.',
+            title: '[I Can Take It] 1 <INK_COST> — Move up to 1 damage from chosen character of yours to this character. Then, if this character has 3 or more damage, move all damage from this character to chosen opposing character.',
             cost: AbilityHelper.costs.abilityActivationResourceCost(1),
             immediateEffect: AbilityHelper.immediateEffects.sequential([
                 AbilityHelper.immediateEffects.distributeHealingAmong((context) => ({

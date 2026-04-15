@@ -18,7 +18,7 @@ export default class BuzzLightyearJungleRanger extends CharacterCard {
             },
         });
         registrar.addTriggeredAbility({
-            title: '[Advanced Training] Whenever you play an action, chosen character gets +1 lore this turn.',
+            title: '[Advanced Training] Whenever you play an action, chosen character gets +1 <LORE> this turn.',
             when: { onCardPlayed: (event, context) => event.card.isAction() && event.player === context.source.owner },
             targetResolver: {
                 cardTypeFilter: CardType.Character, controller: WildcardRelativePlayer.Any, zoneFilter: ZoneName.Character,

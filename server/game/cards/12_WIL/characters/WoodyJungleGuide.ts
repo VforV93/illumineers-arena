@@ -26,7 +26,7 @@ export default class WoodyJungleGuide extends CharacterCard {
             ]),
         });
         registrar.addConstantAbility({
-            title: '[Everyone Gather \'Round] Your other Toy characters get +1 willpower.',
+            title: '[Everyone Gather \'Round] Your other Toy characters get +1 <WILLPOWER>.',
             matchTarget: (card, context) => card.isCharacter() && card !== context.source && card.controller === context.source.controller && card.hasSomeSubtype(Subtype.Toy),
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats({ strength: 0, willpower: 1, lore: 0, moveCost: 0, singerValue: 0 }),
         });

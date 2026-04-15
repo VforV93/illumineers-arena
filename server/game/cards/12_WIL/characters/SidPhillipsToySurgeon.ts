@@ -27,7 +27,7 @@ export default class SidPhillipsToySurgeon extends CharacterCard {
             },
         });
         registrar.addTriggeredAbility({
-            title: '[Double Prizes!] During your turn, whenever a Toy character is banished, gain 2 lore.',
+            title: '[Double Prizes!] During your turn, whenever a Toy character is banished, gain 2 <LORE>.',
             when: { onCardBanished: (event, context) => context.source.owner === context.game.actionPhaseActivePlayer && event.card.isCharacter() && event.card.hasSomeSubtype(Subtype.Toy) },
             immediateEffect: AbilityHelper.immediateEffects.gainLore({ loreAmount: 2, type: GainLoreType.Other }),
         });

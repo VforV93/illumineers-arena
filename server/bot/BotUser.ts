@@ -72,7 +72,7 @@ export class BotUser extends User {
     }
 
     public getRole(): Role {
-        return Role.Common;
+        return Role.Bot;
     }
 
     public getCreatedAt(): string {

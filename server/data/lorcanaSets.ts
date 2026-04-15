@@ -12,6 +12,6 @@ export const LORCANA_SETS: ILorcanaSetEntity[] = [
     { id: 'set9', setName: 'Fabled', abbreviation: 'FAB', releaseDate: '2025-09-05' },
     { id: 'set10', setName: 'Whispers in the Well', abbreviation: 'WHI', releaseDate: '2025-11-14' },
     { id: 'set11', setName: 'Winterspell', abbreviation: 'WSP', releaseDate: '2026-02-20' },
-    { id: 'set12', setName: 'Wilds Unknown', abbreviation: 'WUK', releaseDate: '2026-05-15' },
+    { id: 'set12', setName: 'Wilds Unknown', abbreviation: 'WIL', releaseDate: '2026-05-15' },
 ];
 

@@ -1,0 +1,28 @@
+{
+  "name": "Gadget Hackwrench",
+  "subtitle": "Resourceful Mechanic",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Inventor"
+  ],
+  "rules_text": "\\Time to Tinker\\ When you play this character, you may play an item with cost 3 or less for free.\n\n\\Well Supplied\\ Your characters with <Support> get +1 {L}.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "145"
+  },
+  "rarity": "super",
+  "id": "145_WIL",
+  "internal_name": "gadget hackwrench_resourceful mechanic"
+}

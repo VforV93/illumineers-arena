@@ -1,0 +1,27 @@
+{
+  "name": "Sid Phillips",
+  "subtitle": "Toy Surgeon",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "\\Playtime's Over\\ When you play this character, you may banish another chosen character of yours. If you do, each opponent chooses and banishes one of their characters.\n\n\\Double Prizes!\\ During your turn, whenever a Toy character is banished, gain 2 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "126"
+  },
+  "rarity": "legendary",
+  "id": "126_WIL",
+  "internal_name": "sid phillips_toy surgeon"
+}

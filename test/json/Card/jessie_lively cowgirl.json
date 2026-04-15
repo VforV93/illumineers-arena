@@ -1,0 +1,28 @@
+{
+  "name": "Jessie",
+  "subtitle": "Lively Cowgirl",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Toy"
+  ],
+  "rules_text": "\\Part of a Family\\ Whenever this character quests, if you have 2 or more other Toy characters in play, you may draw a card.\n\n\\Yodel-ay-hee-hoo!\\ Whenever you pay 2 {I} or less to play a card, chosen opposing character gets -1 {S} until the start of your next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "20"
+  },
+  "rarity": "super",
+  "id": "20_WIL",
+  "internal_name": "jessie_lively cowgirl"
+}

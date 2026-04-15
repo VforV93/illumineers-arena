@@ -22,6 +22,7 @@ enum LorcanaSet {
     FAB = 'fab',
     WHI = 'whi',
     WSP = 'wsp',
+    WIL = 'wil',
 }
 
 enum LorcanaRotationBlock {
@@ -33,7 +34,7 @@ enum LorcanaRotationBlock {
 const rotationBlocks = new Map<LorcanaRotationBlock, Set<LorcanaSet>>([
     [LorcanaRotationBlock.Block0, new Set([LorcanaSet.TFC, LorcanaSet.ROF, LorcanaSet.INK, LorcanaSet.URS])],
     [LorcanaRotationBlock.BlockA, new Set([LorcanaSet.SSK, LorcanaSet.AZS, LorcanaSet.ARI, LorcanaSet.JAF, LorcanaSet.FAB, LorcanaSet.WHI, LorcanaSet.WSP])],
-    [LorcanaRotationBlock.BlockB, new Set([])],
+    [LorcanaRotationBlock.BlockB, new Set([LorcanaSet.WIL])],
 ]);
 
 // // Infinity: LorcanaSet.TFC, LorcanaSet.ROF, LorcanaSet.INK, LorcanaSet.URS,
@@ -42,14 +43,15 @@ const rotationBlocks = new Map<LorcanaRotationBlock, Set<LorcanaSet>>([
 const legalBlocksForFormat = new Map<LorcanaGameFormat, Set<LorcanaRotationBlock>>([
     [LorcanaGameFormat.Core, new Set([LorcanaRotationBlock.BlockA])],
     [LorcanaGameFormat.Infinity, new Set([LorcanaRotationBlock.Block0, LorcanaRotationBlock.BlockA])],
-    // [LorcanaGameFormat.NextSetPreview, new Set([LorcanaRotationBlock.BlockA, LorcanaRotationBlock.BlockB])],
+    [LorcanaGameFormat.NextSetPreview, new Set([LorcanaRotationBlock.BlockA, LorcanaRotationBlock.BlockB])],
 ]);
 
-const bannedCoreCards = new Map<string, string>([]);
+const bannedCoreCards = new Set([]);
+const bannedInfinityCards = new Set(['149_ROF']);
 
-const bannedCardsPerFormat = new Map<LorcanaGameFormat, Map<string, string>>([
+const bannedCardsPerFormat = new Map<LorcanaGameFormat, Set<string>>([
     [LorcanaGameFormat.Core, bannedCoreCards],
-    [LorcanaGameFormat.Infinity, new Map<string, string>()],
+    [LorcanaGameFormat.Infinity, bannedInfinityCards],
     [LorcanaGameFormat.NextSetPreview, bannedCoreCards]
 ]);
 

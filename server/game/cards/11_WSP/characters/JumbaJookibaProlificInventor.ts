@@ -24,7 +24,7 @@ export default class JumbaJookibaProlificInventor extends CharacterCard {
                 canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,
-                immediateEffect: AbilityHelper.immediateEffects.heal((context) => ({ amount: context.target.damage }))
+                immediateEffect: AbilityHelper.immediateEffects.heal((context) => ({ amount: context.target.damage, isRemoving: true }))
             }
         });
     }

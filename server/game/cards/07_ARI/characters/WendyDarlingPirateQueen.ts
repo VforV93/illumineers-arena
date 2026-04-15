@@ -30,7 +30,8 @@ export default class WendyDarlingPirateQueen extends CharacterCard {
                 cardCondition: (card) => card.isCharacter() && (card.damage ?? 0) > 0,
                 immediateEffect: AbilityHelper.immediateEffects.heal((context) => ({
                     target: context.target,
-                    amount: context.target.damage ?? 0
+                    amount: context.target.damage ?? 0,
+                    isRemoving: true
                 }))
             }
         });

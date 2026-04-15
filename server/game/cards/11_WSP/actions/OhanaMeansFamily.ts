@@ -19,7 +19,7 @@ export default class OhanaMeansFamily extends ActionCard {
                 cardTypeFilter: CardType.Character,
                 controller: RelativePlayer.Self,
                 zoneFilter: ZoneName.Character,
-                immediateEffect: AbilityHelper.immediateEffects.heal((context) => ({ amount: context.target.damage }))
+                immediateEffect: AbilityHelper.immediateEffects.heal((context) => ({ amount: context.target.damage, isRemoving: true }))
             },
             ifYouDo: (ifYouDoContext) => {
                 const damageHealedEvent = ifYouDoContext.events.find((e) => e.name === EventName.OnDamageHealed);

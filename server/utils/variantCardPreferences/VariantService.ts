@@ -1,6 +1,6 @@
 import { logger } from '../../logger';
 import { getMongoDbServiceAsync } from '../../services/MongoDBService';
-import type { Rarity } from '../../game/core/Constants';
+import type { Rarity, VariantCardEffect } from '../../game/core/Constants';
 import type { IUserVariantPreferences } from './VariantInterfaces';
 
 /**
@@ -21,7 +21,8 @@ export class VariantService {
         userId: string,
         cardId: string,
         variantCardId: string,
-        rarity: Rarity
+        rarity: Rarity,
+        effect: VariantCardEffect | undefined
     ): Promise<void> {
         try {
             const dbService = await this.dbServicePromise;
@@ -30,7 +31,7 @@ export class VariantService {
                 throw new Error('MongoDB service not available');
             }
 
-            await dbService.updateVariantCardPreferencesAsync(userId, cardId, variantCardId, rarity);
+            await dbService.updateVariantCardPreferencesAsync(userId, cardId, variantCardId, rarity, effect);
 
             logger.info(`VariantService: User ${userId} saved variant preference for card ${cardId} -> ${variantCardId} (${rarity})`);
         } catch (error) {

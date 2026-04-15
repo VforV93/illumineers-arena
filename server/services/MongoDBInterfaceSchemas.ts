@@ -17,6 +17,7 @@ import type {
     ILorcanaSetEntity
 } from './MongoDBInterfaces';
 import { Bo3SetEndedReason, GamesToWinMode, LorcanaGameFormat, MatchmakingType } from '../LorcanaGameFormat';
+import { VariantCardEffect } from '../game/core/Constants';
 
 export const iUserDataEntitySchema = z.object({
     id: z.string(),
@@ -83,6 +84,7 @@ export const iVariantCardPreferencesEntitySchema = z.object({
         cardId: z.string(),
         variantCardId: z.string(),
         rarity: z.string(),
+        effect: z.nativeEnum(VariantCardEffect).optional(),
     })),
     updatedAt: z.string().optional(),
 }) as unknown as z.ZodType<IVariantCardPreferencesEntity>;

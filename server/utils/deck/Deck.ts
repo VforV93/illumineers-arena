@@ -5,7 +5,7 @@ import * as Contract from '../../game/core/utils/Contract';
 import type { Player } from '../../game/core/Player';
 import type { Card } from '../../game/core/card/Card';
 import { cards } from '../../game/cards/Index';
-import { type Rarity } from '../../game/core/Constants';
+import { type Rarity, type VariantCardEffect } from '../../game/core/Constants';
 import { checkVariantCardsPermitted } from '../RoleUtils';
 
 export class Deck {
@@ -62,7 +62,7 @@ export class Deck {
 
         const role = player.lobbyUser?.getRole();
 
-        const variantCardPreferences = new Map<string, { variantCardId: string; rarity: Rarity }>();
+        const variantCardPreferences = new Map<string, { variantCardId: string; rarity: Rarity; effect?: VariantCardEffect }>();
 
 
         if (checkVariantCardsPermitted(role)) {
@@ -75,7 +75,7 @@ export class Deck {
                     const preferences = await mongoService.getVariantCardPreferencesAsync(player.user.id);
                     // Create a map of cardId -> variantCardId for quick lookups
                     for (const pref of preferences) {
-                        variantCardPreferences.set(pref.cardId, { variantCardId: pref.variantCardId, rarity: pref.rarity });
+                        variantCardPreferences.set(pref.cardId, { variantCardId: pref.variantCardId, rarity: pref.rarity, effect: pref.effect });
                     }
                 } catch (error) {
                     console.error('Failed to load variant preferences:', error);
@@ -99,7 +99,8 @@ export class Deck {
                 cardDataGetter,
                 count,
                 finalVariantCardId?.variantCardId,
-                finalVariantCardId?.rarity
+                finalVariantCardId?.rarity,
+                finalVariantCardId?.effect
             );
 
             for (const cardCopy of cardCopies) {
@@ -149,7 +150,8 @@ export class Deck {
         cardDataGetter: CardDataGetter,
         count: number,
         variantCardId?: string,
-        rarity?: Rarity
+        rarity?: Rarity,
+        effect?: VariantCardEffect
     ) {
         if (count === 0) {
             return [];
@@ -162,6 +164,9 @@ export class Deck {
         if (variantCardId && variantCardId !== cardData.id) {
             cardData.variantCardId = variantCardId;
             cardData.rarity = rarity ?? undefined;
+            if (effect != null) {
+                cardData.variantEffect = effect;
+            }
         }
 
         for (let i = 0; i < count; i++) {

@@ -1,9 +1,24 @@
 import type { IOngoingEffectSourceState } from '../ongoingEffect/OngoingEffectSource';
 import type { ICardDataJson } from '../../../utils/cardData/CardDataInterfaces';
-import { AbilityRestriction, CardActionType, CardType, ChatObjectType, DeckZoneDestination, Duration, EffectName, EventName, RelativePlayer, WildcardRelativePlayer, WildcardZoneName } from '../Constants';
+import {
+    AbilityRestriction,
+    CardActionType,
+    CardType,
+    ChatObjectType,
+    DeckZoneDestination,
+    Duration,
+    EffectName,
+    EventName,
+    RelativePlayer,
+    Subtype,
+    InkColor,
+    VariantCardEffect,
+    WildcardRelativePlayer,
+    WildcardZoneName,
+    ZoneName
+} from '../Constants';
 import type { KeywordInstance, KeywordWithCostValues, KeywordWithNumericValue } from '../ability/KeywordInstance';
 import type { KeywordName, MoveZoneDestination, Rarity } from '../Constants';
-import { Subtype, InkColor, ZoneName } from '../Constants';
 import * as Contract from '../utils/Contract';
 import type { IConstantAbility } from '../ongoingEffect/IConstantAbility';
 import { OngoingEffectSource } from '../ongoingEffect/OngoingEffectSource';
@@ -36,12 +51,15 @@ import type { IItemCard } from './propertyMixins/ItemProperties';
 import type { ICardWithPrintedSingerProperty } from './propertyMixins/PrintedSingerValue';
 import type { ICardWithUnderZoneProperty } from './propertyMixins/UnderZone';
 
+export { VariantCardEffect };
+
 // required for mixins to be based on this class
 export type CardConstructor<T extends ICardState = ICardState> = new (...args: any[]) => Card<T>;
 
 export interface ICardVariant {
     variantCardId: string;
     rarity: Rarity;
+    effect?: VariantCardEffect;
 }
 
 export interface ICardState extends IOngoingEffectSourceState {
@@ -322,7 +340,14 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         this._alsoKnownAs = cardData.also_known_as ?? [];
         this._alsoKnownAsForShift = cardData.also_known_as_for_shift ?? [];
         this._printedType = Card.buildTypeFromPrinted(cardData.type);
-        this._variant = cardData.variantCardId ? { variantCardId: cardData.variantCardId, rarity: cardData.rarity } : undefined;
+        if (cardData.variantCardId) {
+            const effect = cardData.variantEffect
+                ? EnumHelpers.checkConvertToEnum(cardData.variantEffect, VariantCardEffect)[0]
+                : undefined;
+            this._variant = { variantCardId: cardData.variantCardId, rarity: cardData.rarity, effect };
+        } else {
+            this._variant = undefined;
+        }
         this.controller = owner;
         this.id = cardData.id;
         this._inkable = cardData.ink_convertible;

@@ -1,4 +1,4 @@
-import type { CardType, InkColor, Rarity } from '../../game/core/Constants';
+import type { CardType, InkColor, Rarity, VariantCardEffect } from '../../game/core/Constants';
 
 export interface ICardMapEntry {
     id: string;
@@ -28,6 +28,7 @@ export type IConstructedLegalityCardMap = Map<string, IConstructedLegalityCardMa
 
 export interface ICardDataJson {
     variantCardId?: string;
+    variantEffect?: VariantCardEffect;
     name: string;
     subtitle?: string;
     type: CardType;
@@ -57,6 +58,7 @@ export interface ICardDataJson {
 interface IVariantCard {
     id: string;
     rarity: string;
+    effect: VariantCardEffect;
 }
 
 interface ICardVariantsMapEntry {

@@ -429,7 +429,7 @@ export class BotDecisionEngine {
             let score = 0;
 
             if (isLethal) {
-                score += 1000;
+                score += 1000 * qv;
             } else {
                 score += qv * 4;
 

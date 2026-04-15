@@ -19,7 +19,7 @@ export default class RogerRadcliffeDogLover extends CharacterCard {
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.heal((context) => {
                 const puppyCharactersWithDamage = context.source.owner.getPlayCharacters({ condition: (card) => card.isCharacter() && card.hasSomeSubtype(Subtype.Puppy) && card.damage > 0 });
-                return { target: puppyCharactersWithDamage, amount: 1 };
+                return { target: puppyCharactersWithDamage, amount: 1, isRemoving: true };
             })
         });
     }

@@ -1,0 +1,30 @@
+{
+  "name": "Merida",
+  "subtitle": "Gifted Archer",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "<Shift> 3 {I} (You may pay 3 {I} to play this on top of one of your characters named Merida.)\n\n\\Fierce Protection\\ While this character is exerted, whenever an opposing character challenges, you may deal 1 damage to the challenging character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "89"
+  },
+  "rarity": "rare",
+  "id": "89_WIL",
+  "internal_name": "merida_gifted archer"
+}

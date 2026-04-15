@@ -219,17 +219,17 @@ function getRegexForKeyword(keyword: KeywordName, shiftType?: KeywordShiftType) 
 
     switch (keyword) {
         case KeywordName.Bodyguard:
-            return /(?:^|\s)Bodyguard(?=\s*\()/g;
+            return /(?:^|\s|<)Bodyguard(?=>?\s*\()/g;
         case KeywordName.Challenger:
-            return /(?:^|\s)Challenger\s*\+\s*(\d+) (?=\s*\()/g;
+            return /(?:^|\s|<)Challenger>?\s*\+\s*(\d+) (?=\s*\()/g;
         case KeywordName.Evasive:
-            return /(?:^|\s)Evasive(?=\s*\()/g;
+            return /(?:^|\s|<)Evasive(?=>?\s*\()/g;
         case KeywordName.Reckless:
-            return /(?:^|\s)Reckless(?=\s*\()/g;
+            return /(?:^|\s|<)Reckless(?=>?\s*\()/g;
         case KeywordName.Resist:
-            return /(?:^|\s)Resist\s*\+\s*(\d+) (?=\s*\()/g;
+            return /(?:^|\s|<)Resist>?\s*\+\s*(\d+) (?=\s*\()/g;
         case KeywordName.Rush:
-            return /(?:^|\s)Rush(?=\s*\()/g;
+            return /(?:^|\s|<)Rush(?=>?\s*\()/g;
         case KeywordName.Shift:
             switch (shiftType) {
                 case KeywordShiftType.Puppy:
@@ -239,22 +239,22 @@ function getRegexForKeyword(keyword: KeywordName, shiftType?: KeywordShiftType) 
                 case KeywordShiftType.Discard:
                     return /\bShift:\s*Discard\s+(?:an|a)\s+(action|item|character|song|location)\s+card$/g;
                 default:
-                    return /\bShift\s*(\d+)/g;
+                    return /(?:<Shift>|Shift)\s*(\d+)/g;
             }
         case KeywordName.Singer:
-            return /(?:^|\s)Singer\s+(\d+) (?=\s*\()/g;
+            return /(?:^|\s|<)Singer>?\s+(\d+) (?=\s*\()/g;
         case KeywordName.Boost:
-            return /(?:^|\s)Boost\s+(\d+) (?=\s*\()/g;
+            return /(?:^|\s|<)Boost>?\s+(\d+) (?=\s*\()/g;
         case KeywordName.Support:
-            return /(?:^|\s)Support(?=\s*\()/g;
+            return /(?:^|\s|<)Support(?=>?\s*\()/g;
         case KeywordName.Vanish:
-            return /(?:^|\s)Vanish(?=\s*\()/g;
+            return /(?:^|\s|<)Vanish(?=>?\s*\()/g;
         case KeywordName.Ward:
-            return /(?:^|\s)Ward(?=\s*\()/g;
+            return /(?:^|\s|<)Ward(?=>?\s*\()/g;
         case KeywordName.Alert:
-            return /(?:^|\s)Alert(?=\s*\()/g;
+            return /(?:^|\s|<)Alert(?=>?\s*\()/g;
         case KeywordName.SingTogether:
-            return /(?:^|\s)Sing Together\s+(\d+) (?=\s*\()/g;
+            return /(?:^|\s|<)Sing Together>?\s+(\d+) (?=\s*\()/g;
         default:
             throw new Error(`Keyword '${keyword}' is not implemented yet`);
     }

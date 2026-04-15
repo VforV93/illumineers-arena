@@ -19,7 +19,7 @@ export default class AmberChromicon extends ItemCard {
             cost: AbilityHelper.costs.exhaustSelf(),
             immediateEffect: AbilityHelper.immediateEffects.heal((context) => {
                 const charactersWithDamage = context.source.owner.getPlayCharacters({ condition: (card) => card.isCharacter() && card.damage > 0 });
-                return { target: charactersWithDamage, amount: 1 };
+                return { target: charactersWithDamage, amount: 1, isRemoving: true };
             })
         });
     }

@@ -151,6 +151,7 @@ export enum EffectName {
     ModifyStrength = 'modifyStrength',
     SetStrength = 'setStrength',
 
+    CanQuestWhileFresh = 'canQuestWhileFresh',
     CannotQuest = 'cannotQuest',
     CannotSing = 'cannotSing',
     AdditionalQuestCost = 'additionalQuestCost',
@@ -359,6 +360,7 @@ export enum Subtype {
     Super = 'super',
     Giant = 'giant',
     Dinosaur = 'dinosaur',
+    Toy = 'toy',
 
     Song = 'song'  // Song cards are type `Action`, subtype `Song`
 }

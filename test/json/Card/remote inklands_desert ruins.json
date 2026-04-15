@@ -1,0 +1,24 @@
+{
+  "name": "Remote Inklands",
+  "subtitle": "Desert Ruins",
+  "type": "location",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "willpower": 6,
+  "quest_value": 1,
+  "move_cost": 2,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Eroding Winds\\ At the start of your turn, put the top card of your deck into your discard.\n\n\\Successful Expedition\\ Characters get +2 {S} while here.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "135"
+  },
+  "rarity": "rare",
+  "id": "135_WIL",
+  "internal_name": "remote inklands_desert ruins"
+}

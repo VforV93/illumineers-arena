@@ -1,0 +1,31 @@
+{
+  "name": "Buzz Lightyear",
+  "subtitle": "Jungle Ranger",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 7,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Toy",
+    "Captain"
+  ],
+  "rules_text": "<Shift> 5 {I}\n\n\\Take Charge\\ When you play this character, you may return an action card with cost 7 or less from your discard to your hand.\n\n\\Advanced Training\\ Whenever you play an action, chosen character gets +1 {L} this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "241"
+  },
+  "rarity": "iconic",
+  "id": "241_WIL",
+  "internal_name": "buzz lightyear_jungle ranger"
+}

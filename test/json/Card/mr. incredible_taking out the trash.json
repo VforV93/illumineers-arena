@@ -1,0 +1,28 @@
+{
+  "name": "Mr. Incredible",
+  "subtitle": "Taking Out the Trash",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Hero"
+  ],
+  "rules_text": "\\Ka-Pow!\\ When you play this character, you may deal 2 damage to chosen opposing Robot or Villain character.",
+  "flavor_text": "“Heavyweight problems need heavyweight solutions.”\n—Mr. Incredible",
+  "set_id": {
+    "set": "WIL",
+    "number": "185"
+  },
+  "rarity": "uncommon",
+  "id": "185_WIL",
+  "internal_name": "mr. incredible_taking out the trash"
+}

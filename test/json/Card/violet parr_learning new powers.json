@@ -1,0 +1,30 @@
+{
+  "name": "Violet Parr",
+  "subtitle": "Learning New Powers",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Hero"
+  ],
+  "rules_text": "<Evasive> (Only characters with Evasive can challenge this character.)\n\n\\Deflect\\ When you play this character, you may move 1 damage from chosen character to chosen opposing character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "48"
+  },
+  "rarity": "uncommon",
+  "id": "48_WIL",
+  "internal_name": "violet parr_learning new powers"
+}

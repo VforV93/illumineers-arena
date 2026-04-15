@@ -1,0 +1,28 @@
+{
+  "name": "Queen of Hearts",
+  "subtitle": "Impatient Traveler",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Queen"
+  ],
+  "rules_text": "\\Royal Command\\ Whenever this character quests, if you played another character this turn, chosen character gains <Rush> this turn. (They can challenge the turn they're played.)",
+  "flavor_text": "Hours of walking in the heat had not improved her rosy disposition.",
+  "set_id": {
+    "set": "WIL",
+    "number": "122"
+  },
+  "rarity": "rare",
+  "id": "122_WIL",
+  "internal_name": "queen of hearts_impatient traveler"
+}

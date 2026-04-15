@@ -1,0 +1,21 @@
+{
+  "name": "Three Arrows",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Deal 2 damage to chosen character. Then, you may deal 1 damage to another chosen character.",
+  "flavor_text": "“I am Merida. Firstborn descendant of Clan DunBroch. And I'll be shooting for my own hand.\"\n—Merida",
+  "set_id": {
+    "set": "WIL",
+    "number": "197"
+  },
+  "rarity": "uncommon",
+  "id": "197_WIL",
+  "internal_name": "three arrows"
+}

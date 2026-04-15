@@ -62,7 +62,7 @@ export class Deck {
 
         const role = player.lobbyUser?.getRole();
 
-        const variantCardPreferences = new Map<string, { variantCardId: string; rarity: Rarity; effect: VariantCardEffect }>();
+        const variantCardPreferences = new Map<string, { variantCardId: string; rarity: Rarity; effect?: VariantCardEffect }>();
 
 
         if (checkVariantCardsPermitted(role)) {

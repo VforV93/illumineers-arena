@@ -413,6 +413,9 @@ export class BotDecisionEngine {
         const opponentCloseToWinning = opponentLore >= 14;
         let best: { card: ICharacterCard; score: number; isLethal: boolean } | null = null;
 
+        const totalQuestValue = questableCards.reduce((sum, c) => sum + c.getQuestValue(), 0);
+        const allQuestIsLethal = myLore + totalQuestValue >= 20;
+
         for (const card of questableCards) {
             const qv = card.getQuestValue();
             const will = card.getWillpower();
@@ -421,12 +424,12 @@ export class BotDecisionEngine {
             const str = card.getStrength();
             const remainingHealth = will - dmg;
 
-            const isLethal = myLore + qv >= 20;
+            const isLethal = allQuestIsLethal || myLore + qv >= 20;
 
             let score = 0;
 
             if (isLethal) {
-                score += 1000;
+                score += 1000 * qv;
             } else {
                 score += qv * 4;
 

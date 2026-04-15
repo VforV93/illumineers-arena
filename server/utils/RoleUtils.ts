@@ -6,6 +6,7 @@ export enum Role {
     Enchanted = 'Enchanted',
     Iconic = 'Iconic',
     SuperMod = 'SuperMod',
+    Bot = 'Bot',
 }
 
 export enum RoleSource {
@@ -48,6 +49,7 @@ const ROLE_PRIORITY: Record<keyof typeof Role, number> = {
     [Role.Enchanted]: 2,
     [Role.Legendary]: 3,
     [Role.Common]: 4,
+    [Role.Bot]: 5,
 };
 const _allowedRoles: Role[] = [Role.SuperMod, Role.Iconic, Role.Enchanted, Role.Legendary, Role.Common];
 const _defaultRole: Role = Role.Common;
@@ -85,7 +87,7 @@ export const selectHighestPriorityRole = (roleNames: { id: string; name: Role }[
  * @returns True if the role is permitted to handle card variants, false otherwise
  */
 export const checkVariantCardsPermitted = (role: Role): boolean => {
-    return role === Role.SuperMod || role === Role.Iconic || role === Role.Enchanted;
+    return role === Role.SuperMod || role === Role.Iconic || role === Role.Enchanted || role === Role.Bot;
 };
 
 /**

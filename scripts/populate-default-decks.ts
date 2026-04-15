@@ -8,6 +8,7 @@ declare const module: any;
 /* eslint-enable @typescript-eslint/no-explicit-any */
 import { v4 as uuid } from 'uuid';
 import type { IDeckDataEntity } from '../server/services/MongoDBInterfaces';
+import { getDeckByName, BOT_DECK_COLORS } from '../server/bot/BotDeckProvider';
 
 // Mock deck data from mock.ts. setCode is the SetCodeMap key (e.g. TFC, SSK) for built-in deck section grouping.
 const MOCK_STORED_DECKS = [
@@ -875,6 +876,45 @@ async function populateDefaultDecks(): Promise<void> {
         typedDecks.forEach((deck) => {
             console.log(`- ${deck.deck.name} (${deck.deck.ink_colors.join(', ')})`);
         });
+
+        // Populate bot decks (stored per bot user so variant preferences can be resolved)
+        console.log('\nPopulating bot decks...');
+        const botConfigs = [
+            { userId: 'bot_ursula', name: 'Ursula - Bot Deck', botName: 'Ursula' },
+            { userId: 'bot_scar', name: 'Scar - Bot Deck', botName: 'Scar' },
+        ];
+
+        for (const { userId, name, botName } of botConfigs) {
+            await decksCollection.deleteMany({ userId });
+
+            const internalDeck = getDeckByName(botName);
+            const inkColors = BOT_DECK_COLORS[internalDeck.deckID ?? ''] ?? [];
+
+            const deckJSON = internalDeck.deck.map((entry) => ({
+                id: entry.id,
+                internal_name: entry.internalName,
+                count: entry.count,
+                ink_colors: [],
+                type: entry.type.toLowerCase(),
+            }));
+
+            const botDeck: IDeckDataEntity = {
+                _id: uuid(),
+                id: internalDeck.deckID ?? `${userId}-deck1`,
+                userId,
+                deck: {
+                    name,
+                    favourite: false,
+                    isBuiltInDeck: true,
+                    source: 'Lorcana',
+                    deckJSON,
+                    ink_colors: inkColors,
+                },
+            };
+
+            await decksCollection.insertOne(botDeck as any);
+            console.log(`Inserted bot deck for ${userId} (${inkColors.join(', ')})`);
+        }
     } catch (error) {
         console.error('Error populating default decks:', error);
         throw error;

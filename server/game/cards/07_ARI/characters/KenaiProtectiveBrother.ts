@@ -34,8 +34,7 @@ export default class KenaiProtectiveBrother extends CharacterCard {
                     }),
                     AbilityHelper.immediateEffects.heal((innerContext) => ({
                         target: innerContext.target,
-                        amount: innerContext.target?.damage ?? 0,
-                        isRemoving: true
+                        amount: innerContext.target?.damage ?? 0
                     }))
                 ])
             }

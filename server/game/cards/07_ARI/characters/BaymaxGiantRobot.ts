@@ -21,8 +21,7 @@ export default class BaymaxGiantRobot extends CharacterCard {
             },
             immediateEffect: AbilityHelper.immediateEffects.heal((context) => ({
                 target: context.source,
-                amount: context.source.damage ?? 0,
-                isRemoving: true
+                amount: context.source.damage ?? 0
             }))
         });
     }

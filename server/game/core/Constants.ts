@@ -606,6 +606,7 @@ export enum StateWatcherName {  // TODO: remap Phase to Turn
     CharactersBanishedThisPhase = 'charactersBanishedThisPhase',
     CharactersHealedThisPhase = 'charactersHealedThisPhase',
     CardsInkedThisTurn = 'cardsInkedThisTurn',
+    CardsPutIntoDiscardThisTurn = 'cardsPutIntoDiscardThisTurn',
 
     // TODO STATE WATCHERS: watcher types needed
     // - unit defeated: Iden, Emperor's Legion, Brutal Traditions, Spark of Hope, Bravado

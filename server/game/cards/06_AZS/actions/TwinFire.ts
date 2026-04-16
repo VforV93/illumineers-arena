@@ -21,17 +21,19 @@ export default class TwinFire extends ActionCard {
                 controller: WildcardRelativePlayer.Any,
                 immediateEffect: AbilityHelper.immediateEffects.damage({ amount: 2 }),
             },
-            then: {
+            then: (context) => ({
                 title: 'You may choose and discard a card to deal 2 damage to another chosen character.',
                 optional: true,
+                cannotTargetFirst: true,
                 cost: AbilityHelper.costs.discardCardFromOwnHand(),
                 targetResolver: {
                     cardTypeFilter: CardType.Character,
                     zoneFilter: ZoneName.Character,
                     controller: WildcardRelativePlayer.Any,
+                    cardCondition: (card) => card.uuid !== context.target?.uuid,
                     immediateEffect: AbilityHelper.immediateEffects.damage({ amount: 2 }),
                 },
-            },
+            }),
         });
     }
 }

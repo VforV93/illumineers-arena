@@ -103,7 +103,7 @@ export abstract class PlayerOrCardAbility<T extends IPlayerOrCardAbilityState = 
         this.game = game;
         this.card = card;
         this.properties = properties;
-        this.cannotTargetFirst = false;
+        this.cannotTargetFirst = properties.cannotTargetFirst ?? false;
 
         // TODO: Ensure that nested abilities(triggers resolving during a trigger resolution) are resolving as expected.
 

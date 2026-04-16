@@ -85,7 +85,7 @@ export class UserFactory {
                 throw new Error('Token authentication failed, User not found from token');
             }
 
-            logger.info('Basic user authenticated, fetching profile', { userId: basicUser.id, username: basicUser.username });
+            // logger.info('Basic user authenticated, fetching profile', { userId: basicUser.id, username: basicUser.username });
 
             // Fetch from database
             let userData = await dbService.getUserProfileAsync(basicUser.id);
@@ -111,11 +111,11 @@ export class UserFactory {
                 }
             }
 
-            logger.info('User profile found, processing moderation', { userId: userData.id, username: userData.username });
+            // logger.info('User profile found, processing moderation', { userId: userData.id, username: userData.username });
 
             userData = await this.processModerationAsync(userData);
 
-            logger.info('Successfully created authenticated user', { userId: userData.id, username: userData.username });
+            // logger.info('Successfully created authenticated user', { userId: userData.id, username: userData.username });
             return new AuthenticatedUser(userData);
         } catch (error) {
             logger.error('Error creating user from token:', {

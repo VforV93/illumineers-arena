@@ -1,0 +1,28 @@
+{
+  "name": "Gadget Hackwrench",
+  "subtitle": "Finder of Lost Parts",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 0,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Inventor"
+  ],
+  "rules_text": "\\Useful Bits\\ When this character leaves play, you may return an item card from your discard to your hand.",
+  "flavor_text": "\"Golly, I can't believe I almost left the safety pin behind. It's the key to everything!\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "147"
+  },
+  "rarity": "common",
+  "id": "147_WIL",
+  "internal_name": "gadget hackwrench_finder of lost parts"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Babyhead",
+  "subtitle": "Leader of Sid's Toys",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Toy"
+  ],
+  "rules_text": "\\Tighten the Bolts\\ Whenever you pay 2 {I} or less to play a card, chosen character gets +2 {S} this turn.\n\n\\Replacement Parts\\ During your turn, whenever one of your other characters is banished, draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "119"
+  },
+  "rarity": "rare",
+  "id": "119_WIL",
+  "internal_name": "babyhead_leader of sid's toys"
+}

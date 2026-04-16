@@ -1,0 +1,21 @@
+{
+  "name": "Syndrome's Remote",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Zero-Point Energy\\ {E}, 2 {I} — Chosen character can't challenge during their next turn.\n\n\\Learn From Their Losses\\ Whenever a Robot character is banished, you may banish this item to discard your hand and draw 2 cards.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "201"
+  },
+  "rarity": "rare",
+  "id": "201_WIL",
+  "internal_name": "syndrome's remote"
+}

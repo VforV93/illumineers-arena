@@ -1,0 +1,24 @@
+{
+  "name": "Andy's Room",
+  "subtitle": "Home Base",
+  "type": "location",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "willpower": 8,
+  "quest_value": 1,
+  "move_cost": 2,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Andy's Favorite\\ While you have only 1 character here, they get +2 {W} and +1 {L}.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "34"
+  },
+  "rarity": "rare",
+  "id": "34_WIL",
+  "internal_name": "andy's room_home base"
+}

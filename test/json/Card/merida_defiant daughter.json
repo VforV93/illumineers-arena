@@ -1,0 +1,30 @@
+{
+  "name": "Merida",
+  "subtitle": "Defiant Daughter",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "<Ward> (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "\"'Stay in camp, Merida.' 'Be an example, Merida.' What could it hurt to go out and explore? I'll stay on the vine and they'll never even know.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "69"
+  },
+  "rarity": "common",
+  "id": "69_WIL",
+  "internal_name": "merida_defiant daughter"
+}

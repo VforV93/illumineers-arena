@@ -1,0 +1,30 @@
+{
+  "name": "Mor'du",
+  "subtitle": "Wicked with Pride",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Prince"
+  ],
+  "rules_text": "<Rush> (This character can challenge the turn they're played.)",
+  "flavor_text": "\"Believing that he alone should be the sole heir, a seed of selfishness grew in him like a poison.\"\n—The Witch",
+  "set_id": {
+    "set": "WIL",
+    "number": "35"
+  },
+  "rarity": "common",
+  "id": "35_WIL",
+  "internal_name": "mor'du_wicked with pride"
+}

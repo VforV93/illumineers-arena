@@ -1,0 +1,21 @@
+{
+  "name": "Right Behind You",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Draw a card. If you have a Seven Dwarfs character and a Princess character in play, you may play a Seven Dwarfs character for free.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "64"
+  },
+  "rarity": "uncommon",
+  "id": "64_WIL",
+  "internal_name": "right behind you"
+}

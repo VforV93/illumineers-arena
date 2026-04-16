@@ -1,0 +1,21 @@
+{
+  "name": "DunBroch Family Tapestry",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Torn Apart\\ This item enters play exerted.\n\n\\Mend the Bond\\ {E}, Banish this item — Each player shuffles all character cards from their discard into their deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "67"
+  },
+  "rarity": "rare",
+  "id": "67_WIL",
+  "internal_name": "dunbroch family tapestry"
+}

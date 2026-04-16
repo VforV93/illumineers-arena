@@ -1,0 +1,27 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Expedition Leader",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "\\Long Journey\\ This character may enter play exerted.\n\n\\Secret Path\\ While this character is exerted, whenever one of your other characters quests, chosen opposing character gets -2 {S} until the start of your next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "26"
+  },
+  "rarity": "super",
+  "id": "26_WIL",
+  "internal_name": "mickey mouse_expedition leader"
+}

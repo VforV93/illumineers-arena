@@ -1,0 +1,21 @@
+{
+  "name": "Firefly Swarm",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Choose one:\n• Banish chosen character with 2 {S} or less.\n• If 2 or more other cards were put into your discard this turn, banish chosen character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "130"
+  },
+  "rarity": "uncommon",
+  "id": "130_WIL",
+  "internal_name": "firefly swarm"
+}

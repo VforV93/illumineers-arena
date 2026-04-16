@@ -1,0 +1,28 @@
+{
+  "name": "Bo Peep",
+  "subtitle": "Caring Shepherd",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Toy"
+  ],
+  "rules_text": "\\Somebody Do Something!\\ Your characters named Woody gain <Bodyguard>. (An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "13"
+  },
+  "rarity": "uncommon",
+  "id": "13_WIL",
+  "internal_name": "bo peep_caring shepherd"
+}

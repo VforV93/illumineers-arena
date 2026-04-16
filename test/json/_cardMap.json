@@ -24948,6 +24948,30 @@
     "type": "location"
   },
   {
+    "id": "2_WIL",
+    "internal_name": "monterey jack_watchful ranger",
+    "name": "Monterey Jack",
+    "subtitle": "Watchful Ranger",
+    "set": "WIL",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "13_WIL",
+    "internal_name": "bo peep_caring shepherd",
+    "name": "Bo Peep",
+    "subtitle": "Caring Shepherd",
+    "set": "WIL",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
     "id": "15_WIL",
     "internal_name": "woody_jungle guide",
     "name": "Woody",
@@ -24957,6 +24981,18 @@
       "amber"
     ],
     "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "17_WIL",
+    "internal_name": "bullseye_loyal horse",
+    "name": "Bullseye",
+    "subtitle": "Loyal Horse",
+    "set": "WIL",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3,
     "type": "character"
   },
   {
@@ -24996,6 +25032,54 @@
     "type": "character"
   },
   {
+    "id": "26_WIL",
+    "internal_name": "mickey mouse_expedition leader",
+    "name": "Mickey Mouse",
+    "subtitle": "Expedition Leader",
+    "set": "WIL",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "31_WIL",
+    "internal_name": "metamorphosis",
+    "name": "Metamorphosis",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3,
+    "type": "action"
+  },
+  {
+    "id": "34_WIL",
+    "internal_name": "andy's room_home base",
+    "name": "Andy's Room",
+    "subtitle": "Home Base",
+    "set": "WIL",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3,
+    "type": "location"
+  },
+  {
+    "id": "35_WIL",
+    "internal_name": "mor'du_wicked with pride",
+    "name": "Mor'du",
+    "subtitle": "Wicked with Pride",
+    "set": "WIL",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
     "id": "47_WIL",
     "internal_name": "will o' the wisp_forest spirit",
     "name": "Will o' the Wisp",
@@ -25020,6 +25104,18 @@
     "type": "character"
   },
   {
+    "id": "53_WIL",
+    "internal_name": "mirage_super recruiter",
+    "name": "Mirage",
+    "subtitle": "Super Recruiter",
+    "set": "WIL",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
     "id": "55_WIL",
     "internal_name": "maleficent_imperious traveler",
     "name": "Maleficent",
@@ -25029,6 +25125,18 @@
       "amethyst"
     ],
     "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "59_WIL",
+    "internal_name": "frozone_super cool",
+    "name": "Frozone",
+    "subtitle": "Super Cool",
+    "set": "WIL",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 6,
     "type": "character"
   },
   {
@@ -25056,6 +25164,66 @@
     "type": "character"
   },
   {
+    "id": "64_WIL",
+    "internal_name": "right behind you",
+    "name": "Right Behind You",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3,
+    "type": "action"
+  },
+  {
+    "id": "67_WIL",
+    "internal_name": "dunbroch family tapestry",
+    "name": "DunBroch Family Tapestry",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 2,
+    "type": "item"
+  },
+  {
+    "id": "69_WIL",
+    "internal_name": "merida_defiant daughter",
+    "name": "Merida",
+    "subtitle": "Defiant Daughter",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "70_WIL",
+    "internal_name": "hamish, hubert & harris_troublemaking triplets",
+    "name": "Hamish, Hubert & Harris",
+    "subtitle": "Troublemaking Triplets",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "74_WIL",
+    "internal_name": "the witch_wily woodcarver",
+    "name": "The Witch",
+    "subtitle": "Wily Woodcarver",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
     "id": "79_WIL",
     "internal_name": "lenny_toy binoculars",
     "name": "Lenny",
@@ -25065,6 +25233,30 @@
       "emerald"
     ],
     "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "80_WIL",
+    "internal_name": "gaetan moliere_clever burrower",
+    "name": "Gaetan Moliere",
+    "subtitle": "Clever Burrower",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "84_WIL",
+    "internal_name": "donald duck_distracted traveler",
+    "name": "Donald Duck",
+    "subtitle": "Distracted Traveler",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 5,
     "type": "character"
   },
   {
@@ -25092,6 +25284,18 @@
     "type": "character"
   },
   {
+    "id": "101_WIL",
+    "internal_name": "merida's bow",
+    "name": "Merida's Bow",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2,
+    "type": "item"
+  },
+  {
     "id": "102_WIL",
     "internal_name": "pizza planet_spaceport",
     "name": "Pizza Planet",
@@ -25102,6 +25306,66 @@
     ],
     "ink_cost": 2,
     "type": "location"
+  },
+  {
+    "id": "107_WIL",
+    "internal_name": "audrey ramirez_gutsy mechanic",
+    "name": "Audrey Ramirez",
+    "subtitle": "Gutsy Mechanic",
+    "set": "WIL",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 1,
+    "type": "character"
+  },
+  {
+    "id": "114_WIL",
+    "internal_name": "hand-in-the-box_sid's toy",
+    "name": "Hand-in-the-Box",
+    "subtitle": "Sid's Toy",
+    "set": "WIL",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "115_WIL",
+    "internal_name": "daisy duck_trendy traveler",
+    "name": "Daisy Duck",
+    "subtitle": "Trendy Traveler",
+    "set": "WIL",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "119_WIL",
+    "internal_name": "babyhead_leader of sid's toys",
+    "name": "Babyhead",
+    "subtitle": "Leader of Sid's Toys",
+    "set": "WIL",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "120_WIL",
+    "internal_name": "bouncing ducky_sid's toy",
+    "name": "Bouncing Ducky",
+    "subtitle": "Sid's Toy",
+    "set": "WIL",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 6,
+    "type": "character"
   },
   {
     "id": "122_WIL",
@@ -25128,6 +25392,42 @@
     "type": "character"
   },
   {
+    "id": "127_WIL",
+    "internal_name": "mr. incredible_super strong",
+    "name": "Mr. Incredible",
+    "subtitle": "Super Strong",
+    "set": "WIL",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "128_WIL",
+    "internal_name": "pterodactyl janie doll_sid's toy",
+    "name": "Pterodactyl Janie Doll",
+    "subtitle": "Sid's Toy",
+    "set": "WIL",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 1,
+    "type": "character"
+  },
+  {
+    "id": "130_WIL",
+    "internal_name": "firefly swarm",
+    "name": "Firefly Swarm",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 3,
+    "type": "action"
+  },
+  {
     "id": "135_WIL",
     "internal_name": "remote inklands_desert ruins",
     "name": "Remote Inklands",
@@ -25149,6 +25449,18 @@
       "sapphire"
     ],
     "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "147_WIL",
+    "internal_name": "gadget hackwrench_finder of lost parts",
+    "name": "Gadget Hackwrench",
+    "subtitle": "Finder of Lost Parts",
+    "set": "WIL",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2,
     "type": "character"
   },
   {
@@ -25188,6 +25500,18 @@
     "type": "character"
   },
   {
+    "id": "177_WIL",
+    "internal_name": "incrediboy_buddy pine",
+    "name": "Incrediboy",
+    "subtitle": "Buddy Pine",
+    "set": "WIL",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
     "id": "185_WIL",
     "internal_name": "mr. incredible_taking out the trash",
     "name": "Mr. Incredible",
@@ -25212,6 +25536,18 @@
     "type": "character"
   },
   {
+    "id": "195_WIL",
+    "internal_name": "mrs. incredible_determined rescuer",
+    "name": "Mrs. Incredible",
+    "subtitle": "Determined Rescuer",
+    "set": "WIL",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 7,
+    "type": "character"
+  },
+  {
     "id": "197_WIL",
     "internal_name": "three arrows",
     "name": "Three Arrows",
@@ -25224,6 +25560,42 @@
     "type": "action"
   },
   {
+    "id": "199_WIL",
+    "internal_name": "touch the sky",
+    "name": "Touch the Sky",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2,
+    "type": "song"
+  },
+  {
+    "id": "201_WIL",
+    "internal_name": "syndrome's remote",
+    "name": "Syndrome's Remote",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2,
+    "type": "item"
+  },
+  {
+    "id": "216_WIL",
+    "internal_name": "daisy duck_trendy traveler",
+    "name": "Daisy Duck",
+    "subtitle": "Trendy Traveler",
+    "set": "WIL",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
     "id": "222_WIL",
     "internal_name": "three arrows",
     "name": "Three Arrows",
@@ -25234,6 +25606,18 @@
     ],
     "ink_cost": 3,
     "type": "action"
+  },
+  {
+    "id": "237_WIL",
+    "internal_name": "what else can i do?",
+    "name": "What Else Can I Do?",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 5,
+    "type": "song"
   },
   {
     "id": "241_WIL",

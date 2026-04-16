@@ -1,0 +1,27 @@
+{
+  "name": "Donald Duck",
+  "subtitle": "Distracted Traveler",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "\\Burning Curiosity\\ Whenever this character quests, if you played another character this turn, each opponent chooses and discards a card.",
+  "flavor_text": "In the wilderness of Lorcana, a little luck goes a long way.",
+  "set_id": {
+    "set": "WIL",
+    "number": "84"
+  },
+  "rarity": "uncommon",
+  "id": "84_WIL",
+  "internal_name": "donald duck_distracted traveler"
+}

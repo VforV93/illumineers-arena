@@ -175,7 +175,7 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
     const dayStart = `${date}T00:00:00.000Z`;
     const dayEnd = `${date}T23:59:59.999Z`;
 
-    const collection = db.collection('gameRecords');
+    const collection = db.collection(COLLECTION_NAMES.GAME_RECORDS);
 
     const [result] = await collection.aggregate([
         // ---- Stage 1: filter to target day ----
@@ -188,7 +188,7 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
         // ---- Stage 2–3: lookup both players' decks for ink colors ----
         {
             $lookup: {
-                from: 'decks',
+                from: COLLECTION_NAMES.DECKS,
                 localField: 'player1DeckId',
                 foreignField: 'id',
                 pipeline: [{ $project: { _id: 0, 'deck.ink_colors': 1 } }],
@@ -197,7 +197,7 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
         },
         {
             $lookup: {
-                from: 'decks',
+                from: COLLECTION_NAMES.DECKS,
                 localField: 'player2DeckId',
                 foreignField: 'id',
                 pipeline: [{ $project: { _id: 0, 'deck.ink_colors': 1 } }],

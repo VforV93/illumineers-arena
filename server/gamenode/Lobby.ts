@@ -2003,18 +2003,15 @@ export class Lobby {
                 });
 
                 if (this.gamesToWinMode === GamesToWinMode.BestOfOne) {
-                    // Bo1: game = match
-                    const p1MatchResult: GameResult = p1Result;
-                    const p2MatchResult: GameResult = p2Result;
-
+                    // Bo1: per-game stats only — match-level stats are reserved for Bo3
                     if (p1Ctx) {
-                        await this.deckStatsService.recordGameAsync(p1Ctx, toEntry(p1Result, p1WasOtp), { result: p1MatchResult, wasOtpMatch: p1WasOtp });
+                        await this.deckStatsService.recordGameAsync(p1Ctx, toEntry(p1Result, p1WasOtp));
                         player1IllumineersArenaStatus = { type: StatsSaveStatus.Success, source: StatsSource.IllumineersArena, message: 'stats saved' };
                     } else {
                         player1IllumineersArenaStatus = { type: StatsSaveStatus.Warning, source: StatsSource.IllumineersArena, message: 'stats skipped' };
                     }
                     if (p2Ctx) {
-                        await this.deckStatsService.recordGameAsync(p2Ctx, toEntry(p2Result, !p1WasOtp), { result: p2MatchResult, wasOtpMatch: !p1WasOtp });
+                        await this.deckStatsService.recordGameAsync(p2Ctx, toEntry(p2Result, !p1WasOtp));
                         player2IllumineersArenaStatus = { type: StatsSaveStatus.Success, source: StatsSource.IllumineersArena, message: 'stats saved' };
                     } else {
                         player2IllumineersArenaStatus = { type: StatsSaveStatus.Warning, source: StatsSource.IllumineersArena, message: 'stats skipped' };

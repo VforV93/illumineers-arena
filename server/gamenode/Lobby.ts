@@ -1076,14 +1076,19 @@ export class Lobby {
                     lobbyId: this.id,
                 });
             });
-            // Update deck-level match stats (game stats were already recorded when each game ended;
-            // here we only need to add the match win/loss that was missing).
-            this.updateBo3ConcessionMatchStatsAsync(userId).catch((error) => {
-                logger.error(`Lobby ${this.id}: Failed to update Bo3 concession match stats`, {
-                    error: { message: error.message, stack: error.stack },
-                    lobbyId: this.id,
+            // When the conceded game completed the match (opponent reached 2 wins),
+            // handleGameEnd already fired endGameUpdateStatsAsync which will flush
+            // all pending games + the final game + match result via recordBo3CompletionAsync.
+            // Calling updateBo3ConcessionMatchStatsAsync here as well would double-count.
+            // Only call the concession path when the match ended mid-set (opponent still < 2 wins).
+            if (!this.isBo3SetComplete()) {
+                this.updateBo3ConcessionMatchStatsAsync(userId).catch((error) => {
+                    logger.error(`Lobby ${this.id}: Failed to update Bo3 concession match stats`, {
+                        error: { message: error.message, stack: error.stack },
+                        lobbyId: this.id,
+                    });
                 });
-            });
+            }
         }
 
         // Cancel the auto-transition timer — the set is over, no next game should start
@@ -2054,6 +2059,8 @@ export class Lobby {
                     } else {
                         player2IllumineersArenaStatus = { type: StatsSaveStatus.Warning, source: StatsSource.IllumineersArena, message: 'stats skipped' };
                     }
+                    // Clear the buffer so a concurrent concession flush cannot re-process the same games
+                    this.bo3PendingGameStats = [];
                 }
             }
 
@@ -2171,6 +2178,8 @@ export class Lobby {
                 logger.error(`Lobby ${this.id}: Error updating Bo3 concession stats for P2:`, { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
             }
         }
+        // Clear the buffer — prevents any future flush from re-processing the same games
+        this.bo3PendingGameStats = [];
     }
 
     /**

@@ -1111,7 +1111,7 @@ async function main(): Promise<void> {
     const db = client.db(MONGODB_DATABASE_NAME);
 
     // Ensure index exists (idempotent)
-    await db.collection('dailyGameStats').createIndex({ date: 1 }, { unique: true });
+    await db.collection('STATS_dailyGame').createIndex({ date: 1 }, { unique: true });
 
     let saved = 0;
     let skipped = 0;
@@ -1125,7 +1125,7 @@ async function main(): Promise<void> {
             continue;
         }
 
-        await db.collection('dailyGameStats').replaceOne(
+        await db.collection('STATS_dailyGame').replaceOne(
             { date },
             stats,
             { upsert: true }

@@ -1031,7 +1031,7 @@ async function seedDeckStats(
     statsEntities: IDeckStatsEntity[]
 ): Promise<void> {
     console.log('\n--- Step 4: Seeding deck stats ---');
-    const collection = db.collection<IDeckStatsEntity>('deckStats');
+    const collection = db.collection<IDeckStatsEntity>('STATS_deck');
     for (const stats of statsEntities) {
         await collection.replaceOne(
             { deckId: stats.deckId },
@@ -1050,9 +1050,9 @@ async function ensureStatsCollections(db: ReturnType<MongoClient['db']>): Promis
     console.log('\n--- Step 5: Ensuring stats collections & indexes ---');
 
     const specs: { name: string; index: Record<string, 1>; key: string }[] = [
-        { name: 'dailyGameStats', index: { date: 1 }, key: 'date' },
-        { name: 'weeklyGameStats', index: { weekId: 1 }, key: 'weekId' },
-        { name: 'setGameStats', index: { setId: 1 }, key: 'setId' },
+        { name: 'STATS_dailyGame', index: { date: 1 }, key: 'date' },
+        { name: 'STATS_weeklyGame', index: { weekId: 1 }, key: 'weekId' },
+        { name: 'STATS_setGame', index: { setId: 1 }, key: 'setId' },
     ];
 
     const existing = new Set(

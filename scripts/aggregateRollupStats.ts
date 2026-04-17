@@ -379,7 +379,7 @@ async function rollupWeekly(
         }
     }
 
-    const collection = db.collection<IWeeklyGameStatsEntity>('weeklyGameStats');
+    const collection = db.collection<IWeeklyGameStatsEntity>('STATS_weeklyGame');
     await collection.createIndex({ weekId: 1 }, { unique: true });
 
     const computedAt = new Date().toISOString();
@@ -483,7 +483,7 @@ async function rollupSets(
         }
     }
 
-    const collection = db.collection<ISetGameStatsEntity>('setGameStats');
+    const collection = db.collection<ISetGameStatsEntity>('STATS_setGame');
     await collection.createIndex({ setId: 1 }, { unique: true });
 
     const computedAt = new Date().toISOString();
@@ -671,7 +671,7 @@ async function main(): Promise<void> {
         `Reading dailyGameStats${from || to ? ` (${from ?? '*'} → ${to ?? '*'})` : ' (all)'} …`
     );
     const dailyDocs = await db
-        .collection<IDailyGameStatsEntity>('dailyGameStats')
+        .collection<IDailyGameStatsEntity>('STATS_dailyGame')
         .find(filter)
         .sort({ date: 1 })
         .toArray();

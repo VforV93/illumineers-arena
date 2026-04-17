@@ -48,8 +48,7 @@ export class DeckStatsService {
     ): Promise<void> {
         const mongoService = await getMongoDbServiceAsync();
         if (!mongoService) {
-            logger.warn('DeckStatsService.recordGameAsync: MongoDB unavailable, skipping stats update', { deckId: ctx.deckId });
-            return;
+            throw new Error(`DeckStatsService.recordGameAsync: MongoDB unavailable, cannot save stats for deck ${ctx.deckId}`);
         }
 
         const deckStats = await this.loadOrCreateDeckStats(mongoService, ctx.deckId, ctx.userId, game.playedAt);
@@ -74,8 +73,7 @@ export class DeckStatsService {
     ): Promise<void> {
         const mongoService = await getMongoDbServiceAsync();
         if (!mongoService) {
-            logger.warn('DeckStatsService.recordBo3CompletionAsync: MongoDB unavailable, skipping stats update', { deckId: ctx.deckId });
-            return;
+            throw new Error(`DeckStatsService.recordBo3CompletionAsync: MongoDB unavailable, cannot save stats for deck ${ctx.deckId}`);
         }
 
         const playedAt = finalGame.playedAt;
@@ -104,8 +102,7 @@ export class DeckStatsService {
     ): Promise<void> {
         const mongoService = await getMongoDbServiceAsync();
         if (!mongoService) {
-            logger.warn('DeckStatsService.recordBo3ConcessionAsync: MongoDB unavailable, skipping stats update', { deckId: ctx.deckId });
-            return;
+            throw new Error(`DeckStatsService.recordBo3ConcessionAsync: MongoDB unavailable, cannot save stats for deck ${ctx.deckId}`);
         }
 
         const playedAt = new Date().toISOString();

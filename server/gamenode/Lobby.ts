@@ -1916,6 +1916,43 @@ export class Lobby {
     }
 
     /**
+     * Builds the stats context from a LobbyUserWrapper, for use when this.game is null
+     * (e.g. between-game concession/timeout during the lobby ready phase).
+     * Mirrors buildPlayerStatsContextAsync but reads from LobbyUserWrapper.user / .deck instead
+     * of Player.lobbyUser / .lobbyDeck.
+     */
+    private buildLobbyUserStatsContextAsync(
+        mongoService: NonNullable<Awaited<ReturnType<typeof getMongoDbServiceAsync>>>,
+        user: LobbyUserWrapper,
+        opponentUser: LobbyUserWrapper,
+    ): Promise<IGameStatsContext | null> {
+        if (this.matchmakingType !== MatchmakingType.Quick && this.matchmakingType !== MatchmakingType.Ranked && this.matchmakingType !== MatchmakingType.Bot) {
+            return Promise.resolve(null);
+        }
+        if (!user.user?.isAuthenticatedUser()) {
+            return Promise.resolve(null);
+        }
+        const deckId = user.deck?.id ?? user.deck?.originalDeckList?.deckID;
+        if (!deckId) {
+            return Promise.resolve(null);
+        }
+        const userId = user.user.getId();
+        const opponentDeckId = opponentUser.deck?.id ?? opponentUser.deck?.originalDeckList?.deckID;
+
+        return buildStatsContextAsync(
+            mongoService,
+            deckId,
+            userId,
+            opponentUser.user?.getId(),
+            opponentDeckId,
+            this.gameFormat,
+            this.gamesToWinMode,
+            getRuntimeSettings().currentSetId ?? '',
+            this.matchmakingType,
+        );
+    }
+
+    /**
      * Updates deck statistics when a game ends
      * @param game The game that has ended
      * @param sequenceNumber - For Bo3 games, indicates which game in the set (1, 2, or 3). Omitted for Bo1.
@@ -2100,23 +2137,20 @@ export class Lobby {
      * Updates match-level deck stats when a Bo3 set ends between games via concession or timeout.
      * The forfeiting player loses the match; the other player wins.
      * Flushes all buffered per-game stats plus the match result in a single DB op per player.
+     * Uses this.users directly so it works regardless of whether this.game is null
+     * (e.g. when the timeout fires during the lobby ready phase after transitionToNextBo3Game).
      */
     private async updateBo3ConcessionMatchStatsAsync(forfeitingUserId: string): Promise<void> {
         Contract.assertTrue(this.winHistory.gamesToWinMode === GamesToWinMode.BestOfThree);
-        if (!this.game) {
-            logger.warn(`Lobby ${this.id}: updateBo3ConcessionMatchStatsAsync: no game reference available`, { lobbyId: this.id });
-            return;
-        }
-        const players = this.game.getPlayers();
-        if (players.length !== 2) {
-            return;
-        }
-        const [player1, player2] = players;
-        if (!player1.lobbyUser || !player2.lobbyUser || !player1.lobbyDeck || !player2.lobbyDeck) {
-            return;
-        }
 
-        // Skip stats for Custom/Private games
+        if (this.users.length !== 2) {
+            logger.warn(`Lobby ${this.id}: updateBo3ConcessionMatchStatsAsync: expected 2 users, got ${this.users.length}`, { lobbyId: this.id });
+            return;
+        }
+        const [user1, user2] = this.users;
+
+        // Skip stats for Custom/Private games (guard here mirrors buildLobbyUserStatsContextAsync,
+        // but checked early to avoid the unnecessary DB connection).
         if (this.matchmakingType !== MatchmakingType.Quick && this.matchmakingType !== MatchmakingType.Ranked && this.matchmakingType !== MatchmakingType.Bot) {
             return;
         }
@@ -2128,12 +2162,12 @@ export class Lobby {
         }
 
         const bo3History = this.winHistory as IBestOfThreeHistory;
-        const p1Forfeits = player1.id === forfeitingUserId;
+        const p1Forfeits = user1.id === forfeitingUserId;
 
-        // Build contexts
+        // Build contexts using LobbyUserWrapper so this works when this.game is null
         const [p1Ctx, p2Ctx] = await Promise.all([
-            this.buildPlayerStatsContextAsync(mongoService, player1, player2),
-            this.buildPlayerStatsContextAsync(mongoService, player2, player1),
+            this.buildLobbyUserStatsContextAsync(mongoService, user1, user2),
+            this.buildLobbyUserStatsContextAsync(mongoService, user2, user1),
         ]);
 
         // Convert pending buffer to per-player entries
@@ -2152,7 +2186,7 @@ export class Lobby {
             playedAt: p.playedAt,
         }));
 
-        const wasOtpMatch = bo3History.game1FirstPlayerId === player1.id;
+        const wasOtpMatch = bo3History.game1FirstPlayerId === user1.id;
 
         if (p1Ctx) {
             try {

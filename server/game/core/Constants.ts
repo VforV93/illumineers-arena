@@ -58,6 +58,7 @@ export enum PlayType {
     PlayFromHandSing = 'playFromHandSing',
     PlayFromHandSingTogether = 'playFromHandSingTogether', // TODO: Should add a PlayFromDiscard?
     PlayFromOutOfPlay = 'playFromOutOfPlay',
+    PlayFromOutOfPlayShift = 'playFromOutOfPlayShift',
 }
 
 export enum StatType {

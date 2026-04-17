@@ -11,6 +11,7 @@ import type { IPlayCardActionProperties } from '../ability/PlayCardAction';
 import { PlayCharacterAction } from '../../actions/PlayCharacterAction';
 import type { ICardWithPrintedQuestValueProperty } from './propertyMixins/PrintedQuestValue';
 import { PlayShiftCharacterAction } from '../../actions/PlayShiftCharacterAction';
+import { PlayShiftCharacterFromOutOfPlayAction } from '../../actions/PlayShiftCharacterFromOutOfPlayAction';
 import type { Card } from './Card';
 import type { AbilityContext } from '../ability/AbilityContext';
 import { subtypeMatches } from '../utils/EnumHelpers';
@@ -38,6 +39,14 @@ export class CharacterCardInternal extends CharacterCardParent implements IChara
                     : [context.source.title, ...context.source.alsoKnownAs].some((name) => attachTarget.hasNameForShift(name))
             );
             return new PlayShiftCharacterAction(this.game, this, { ...properties, attachTargetCondition: _attachTargetCondition });
+        }
+        if (properties.playType === PlayType.PlayFromOutOfPlayShift) {
+            const _attachTargetCondition = (attachTarget: Card, context: AbilityContext) => (
+                properties.cardSubtype
+                    ? subtypeMatches(attachTarget.subtypes, properties.cardSubtype)
+                    : [context.source.title, ...context.source.alsoKnownAs].some((name) => attachTarget.hasNameForShift(name))
+            );
+            return new PlayShiftCharacterFromOutOfPlayAction(this.game, this, { ...properties, attachTargetCondition: _attachTargetCondition });
         }
         return new PlayCharacterAction(this.game, this, properties);
     }

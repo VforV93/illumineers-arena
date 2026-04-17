@@ -29,7 +29,7 @@ import type {
     IOtpOtdColorPairStats,
     IArchetypeMatchupStats,
 } from '../server/services/MongoDBInterfaces';
-import { MONGODB_DATABASE_NAME } from '../server/services/MongoDBService';
+import { MONGODB_DATABASE_NAME, COLLECTION_NAMES } from '../server/services/MongoDBService';
 
 dotenv.config();
 
@@ -379,7 +379,7 @@ async function rollupWeekly(
         }
     }
 
-    const collection = db.collection<IWeeklyGameStatsEntity>('STATS_weeklyGame');
+    const collection = db.collection<IWeeklyGameStatsEntity>(COLLECTION_NAMES.STATS_WEEKLY_GAME_STATS);
     await collection.createIndex({ weekId: 1 }, { unique: true });
 
     const computedAt = new Date().toISOString();
@@ -483,7 +483,7 @@ async function rollupSets(
         }
     }
 
-    const collection = db.collection<ISetGameStatsEntity>('STATS_setGame');
+    const collection = db.collection<ISetGameStatsEntity>(COLLECTION_NAMES.STATS_SET_GAME_STATS);
     await collection.createIndex({ setId: 1 }, { unique: true });
 
     const computedAt = new Date().toISOString();
@@ -671,7 +671,7 @@ async function main(): Promise<void> {
         `Reading dailyGameStats${from || to ? ` (${from ?? '*'} → ${to ?? '*'})` : ' (all)'} …`
     );
     const dailyDocs = await db
-        .collection<IDailyGameStatsEntity>('STATS_dailyGame')
+        .collection<IDailyGameStatsEntity>(COLLECTION_NAMES.STATS_DAILY_GAME_STATS)
         .find(filter)
         .sort({ date: 1 })
         .toArray();

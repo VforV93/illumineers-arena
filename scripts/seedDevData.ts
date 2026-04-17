@@ -12,7 +12,7 @@ import type {
     IUserProfileDataEntity,
     GameResult,
 } from '../server/services/MongoDBInterfaces';
-import { MONGODB_DATABASE_NAME } from '../server/services/MongoDBService';
+import { MONGODB_DATABASE_NAME, COLLECTION_NAMES } from '../server/services/MongoDBService';
 import { LorcanaGameFormat, GamesToWinMode, MatchmakingType } from '../server/LorcanaGameFormat';
 import { Role } from '../server/utils/RoleUtils';
 import {
@@ -1031,7 +1031,7 @@ async function seedDeckStats(
     statsEntities: IDeckStatsEntity[]
 ): Promise<void> {
     console.log('\n--- Step 4: Seeding deck stats ---');
-    const collection = db.collection<IDeckStatsEntity>('deckStats');
+    const collection = db.collection<IDeckStatsEntity>(COLLECTION_NAMES.STATS_DECK_STATS);
     for (const stats of statsEntities) {
         await collection.replaceOne(
             { deckId: stats.deckId },
@@ -1050,9 +1050,9 @@ async function ensureStatsCollections(db: ReturnType<MongoClient['db']>): Promis
     console.log('\n--- Step 5: Ensuring stats collections & indexes ---');
 
     const specs: { name: string; index: Record<string, 1>; key: string }[] = [
-        { name: 'dailyGameStats', index: { date: 1 }, key: 'date' },
-        { name: 'weeklyGameStats', index: { weekId: 1 }, key: 'weekId' },
-        { name: 'setGameStats', index: { setId: 1 }, key: 'setId' },
+        { name: COLLECTION_NAMES.STATS_DAILY_GAME_STATS, index: { date: 1 }, key: 'date' },
+        { name: COLLECTION_NAMES.STATS_WEEKLY_GAME_STATS, index: { weekId: 1 }, key: 'weekId' },
+        { name: COLLECTION_NAMES.STATS_SET_GAME_STATS, index: { setId: 1 }, key: 'setId' },
     ];
 
     const existing = new Set(

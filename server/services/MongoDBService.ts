@@ -36,6 +36,24 @@ import { GamesToWinMode, type LorcanaGameFormat, type MatchmakingType } from '..
 /** Database name used by the application. */
 export const MONGODB_DATABASE_NAME = 'illumineers-global';
 
+export const COLLECTION_NAMES = {
+    // Core app collections
+    USER_PROFILES: 'userProfiles',
+    DECKS: 'decks',
+    VARIANT_CARD_PREFERENCES: 'variantCardPreferences',
+    EMAIL_WHITELIST: 'emailWhitelist',
+    GAME_RECORDS: 'gameRecords',
+    LORCANA_SETS: 'lorcanaSets',
+    SERVER_SETTINGS: 'serverSettings',
+    PROCESSED_KOFI_WEBHOOKS: 'KOFI_processedWebhooks',
+    UNMATCHED_KOFI_WEBHOOKS: 'KOFI_unmatchedWebhooks',
+    // Stats collections (PR#287)
+    STATS_DECK_STATS: 'STATS_deck',
+    STATS_DAILY_GAME_STATS: 'STATS_dailyGame',
+    STATS_WEEKLY_GAME_STATS: 'STATS_weeklyGame',
+    STATS_SET_GAME_STATS: 'STATS_setGame',
+} as const;
+
 interface IUserScopedGameRecordFilters {
     setIds?: string[];
     matchmakingTypes?: MatchmakingType[];
@@ -151,18 +169,18 @@ class MongoDBService {
     private async createIndexesAsync(): Promise<void> {
         try {
             // User profiles collection indexes
-            const userProfiles = this.db.collection('userProfiles');
+            const userProfiles = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
             await userProfiles.createIndex({ id: 1 }, { unique: true });
             await userProfiles.createIndex({ username: 1 }, { unique: true });
             await userProfiles.createIndex({ email: 1 }, { unique: true, sparse: true });
 
             // Decks collection indexes
-            const decks = this.db.collection('decks');
+            const decks = this.db.collection(COLLECTION_NAMES.DECKS);
             await decks.createIndex({ id: 1 }, { unique: true });
             await decks.createIndex({ userId: 1 });
 
             // Variant preferences collection indexes
-            const variantCardPreferences = this.db.collection('variantCardPreferences');
+            const variantCardPreferences = this.db.collection(COLLECTION_NAMES.VARIANT_CARD_PREFERENCES);
             await variantCardPreferences.createIndex({ userId: 1 }, { unique: true });
 
             // Ko-fi email index — unique so one Ko-fi account maps to exactly one app account
@@ -174,15 +192,15 @@ class MongoDBService {
 
             // Ko-fi webhook idempotency: one record per kofi_transaction_id ever processed.
             // Prevents duplicate role updates when Ko-fi retries a webhook.
-            const processedKofiWebhooks = this.db.collection('processedKofiWebhooks');
+            const processedKofiWebhooks = this.db.collection(COLLECTION_NAMES.PROCESSED_KOFI_WEBHOOKS);
             await processedKofiWebhooks.createIndex({ kofi_transaction_id: 1 }, { unique: true });
 
             // Email whitelist collection indexes
-            const emailWhitelist = this.db.collection('emailWhitelist');
+            const emailWhitelist = this.db.collection(COLLECTION_NAMES.EMAIL_WHITELIST);
             await emailWhitelist.createIndex({ email: 1 }, { unique: true });
 
             // Game records collection indexes
-            const gameRecords = this.db.collection('gameRecords');
+            const gameRecords = this.db.collection(COLLECTION_NAMES.GAME_RECORDS);
             await gameRecords.createIndex({ gameId: 1 }, { unique: true });
             await gameRecords.createIndex({ matchId: 1, sequenceNumber: 1 });
             await gameRecords.createIndex({ player1Id: 1 });
@@ -192,27 +210,27 @@ class MongoDBService {
             await gameRecords.createIndex({ player2Id: 1, endedAt: -1, gameId: 1 });
 
             // Lorcana sets collection indexes
-            const lorcanaSets = this.db.collection('lorcanaSets');
+            const lorcanaSets = this.db.collection(COLLECTION_NAMES.LORCANA_SETS);
             await lorcanaSets.createIndex({ id: 1 }, { unique: true });
 
             // Game records: endedAt for daily aggregation range queries
             await gameRecords.createIndex({ endedAt: 1 });
 
             // Deck stats collection indexes
-            const deckStats = this.db.collection('deckStats');
+            const deckStats = this.db.collection(COLLECTION_NAMES.STATS_DECK_STATS);
             await deckStats.createIndex({ deckId: 1 }, { unique: true });
             await deckStats.createIndex({ userId: 1 });
 
             // Daily game stats collection indexes
-            const dailyGameStats = this.db.collection('dailyGameStats');
+            const dailyGameStats = this.db.collection(COLLECTION_NAMES.STATS_DAILY_GAME_STATS);
             await dailyGameStats.createIndex({ date: 1 }, { unique: true });
 
             // Set game stats collection indexes
-            const setGameStats = this.db.collection('setGameStats');
+            const setGameStats = this.db.collection(COLLECTION_NAMES.STATS_SET_GAME_STATS);
             await setGameStats.createIndex({ setId: 1 }, { unique: true });
 
             // Weekly game stats collection indexes
-            const weeklyGameStats = this.db.collection('weeklyGameStats');
+            const weeklyGameStats = this.db.collection(COLLECTION_NAMES.STATS_WEEKLY_GAME_STATS);
             await weeklyGameStats.createIndex({ weekId: 1 }, { unique: true });
 
             logger.info('MongoDB indexes created successfully');
@@ -230,7 +248,7 @@ class MongoDBService {
      * Find a user by their linked Ko-fi email address
      */
     public async findUserByKofiEmailAsync(email: string): Promise<IUserProfileDataEntity | null> {
-        const collection = this.db.collection('userProfiles');
+        const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
         const result = await collection.findOne({ 'kofiData.kofiEmail': email.toLowerCase() });
         return result as unknown as IUserProfileDataEntity | null;
     }
@@ -242,7 +260,7 @@ class MongoDBService {
      */
     public checkKofiEmailAvailabilityAsync(email: string, excludeUserId?: string): Promise<boolean> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('userProfiles');
+            const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
             const query: Record<string, any> = { 'kofiData.kofiEmail': email.toLowerCase() };
             if (excludeUserId) {
                 query.id = { $ne: excludeUserId };
@@ -256,7 +274,7 @@ class MongoDBService {
      * Store an unmatched Ko-fi webhook for later linking
      */
     public async saveUnmatchedKofiWebhookAsync(data: Record<string, unknown>): Promise<void> {
-        const collection = this.db.collection('unmatchedKofiWebhooks');
+        const collection = this.db.collection(COLLECTION_NAMES.UNMATCHED_KOFI_WEBHOOKS);
         const normalizedEmail = typeof data.email === 'string'
             ? data.email.trim().toLowerCase()
             : data.email;
@@ -280,7 +298,7 @@ class MongoDBService {
      * up in exactly one caller's result set.
      */
     public async popUnmatchedKofiWebhooksAsync(email: string): Promise<Record<string, unknown>[]> {
-        const collection = this.db.collection('unmatchedKofiWebhooks');
+        const collection = this.db.collection(COLLECTION_NAMES.UNMATCHED_KOFI_WEBHOOKS);
         const lowerEmail = email.toLowerCase();
         const results: Record<string, unknown>[] = [];
 
@@ -304,7 +322,7 @@ class MongoDBService {
      * Used to dedupe webhook retries (Ko-fi retries on any 5xx response).
      */
     public async isKofiWebhookProcessedAsync(kofiTransactionId: string): Promise<boolean> {
-        const collection = this.db.collection('processedKofiWebhooks');
+        const collection = this.db.collection(COLLECTION_NAMES.PROCESSED_KOFI_WEBHOOKS);
         const existing = await collection.findOne({ kofi_transaction_id: kofiTransactionId });
         return !!existing;
     }
@@ -319,7 +337,7 @@ class MongoDBService {
         kofiTransactionId: string,
         metadata: { type?: string; email?: string; tierName?: string | null }
     ): Promise<boolean> {
-        const collection = this.db.collection('processedKofiWebhooks');
+        const collection = this.db.collection(COLLECTION_NAMES.PROCESSED_KOFI_WEBHOOKS);
         try {
             await collection.insertOne({
                 kofi_transaction_id: kofiTransactionId,
@@ -392,7 +410,7 @@ class MongoDBService {
 
     public saveUserProfileAsync(userData: IUserProfileDataEntity) {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('userProfiles');
+            const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
             const document = {
                 ...userData,
                 preferences: userData.preferences || { cardback: null },
@@ -431,7 +449,7 @@ class MongoDBService {
 
     public getUserProfileAsync(userId: string) {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('userProfiles');
+            const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
             const result = await collection.findOne({ id: userId });
 
             if (!result) {
@@ -449,7 +467,7 @@ class MongoDBService {
 
     public getUserProfileByUsernameAsync(username: string) {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('userProfiles');
+            const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
             const result = await collection.findOne({ username });
 
             if (!result) {
@@ -467,7 +485,7 @@ class MongoDBService {
 
     public checkUsernameAvailabilityAsync(username: string, excludeUserId?: string): Promise<boolean> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('userProfiles');
+            const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
             const query: Record<string, any> = { username };
             if (excludeUserId) {
                 query.id = { $ne: excludeUserId };
@@ -479,7 +497,7 @@ class MongoDBService {
 
     public resolveUsernameConflictsAsync(): Promise<{ resolved: number; conflicts: { id: string; username: string; newUsername: string }[] }> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('userProfiles');
+            const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
             const conflicts: { id: string; username: string; newUsername: string }[] = [];
 
             // Find all users with duplicate usernames
@@ -526,7 +544,7 @@ class MongoDBService {
 
     public updateUserProfileAsync(userId: string, updates: Partial<IUserProfileDataEntity>) {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('userProfiles');
+            const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
             const result = await collection.updateOne(
                 { id: userId },
                 { $set: updates }
@@ -538,7 +556,7 @@ class MongoDBService {
 
     public getUserProfileByEmailAsync(email: string) {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('userProfiles');
+            const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
             const result = await collection.findOne({ email: email.toLowerCase() });
 
             if (!result) {
@@ -556,7 +574,7 @@ class MongoDBService {
 
     public checkEmailAvailabilityAsync(email: string, excludeUserId?: string): Promise<boolean> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('userProfiles');
+            const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
             const query: Record<string, any> = { email: email.toLowerCase() };
             if (excludeUserId) {
                 query.id = { $ne: excludeUserId };
@@ -569,7 +587,7 @@ class MongoDBService {
     // Email Whitelist Methods
     public getEmailWhitelistAsync(): Promise<IEmailWhitelistEntry[]> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('emailWhitelist');
+            const collection = this.db.collection(COLLECTION_NAMES.EMAIL_WHITELIST);
             const results = await collection.find({}).toArray();
 
             if (!results || results.length === 0) {
@@ -604,7 +622,7 @@ class MongoDBService {
                 'Save deck'
             );
 
-            const collection = this.db.collection('decks');
+            const collection = this.db.collection(COLLECTION_NAMES.DECKS);
             await collection.replaceOne(
                 { id: deckData.id },
                 deckData,
@@ -617,7 +635,7 @@ class MongoDBService {
 
     public getDeckAsync(userId: string, deckId: string) {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('decks');
+            const collection = this.db.collection(COLLECTION_NAMES.DECKS);
             let result = await collection.findOne({ id: deckId, userId });
 
             if (!result) {
@@ -639,7 +657,7 @@ class MongoDBService {
 
     public getUserDecksAsync(userId: string, role: Role) {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('decks');
+            const collection = this.db.collection(COLLECTION_NAMES.DECKS);
             const results = await collection.find({
                 $or: [
                     { userId: userId, isDeleted: { $ne: true } },
@@ -691,7 +709,7 @@ class MongoDBService {
 
     public getServerSettingsAsync(): Promise<IServerSettingsEntity | undefined> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection<IServerSettingsEntity>('serverSettings');
+            const collection = this.db.collection<IServerSettingsEntity>(COLLECTION_NAMES.SERVER_SETTINGS);
             const result = await collection.findOne({ _id: 'global' });
 
             if (!result) {
@@ -709,7 +727,7 @@ class MongoDBService {
 
     public upsertServerSettingsAsync(settings: Partial<IServerSettingsEntity>): Promise<IServerSettingsEntity> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection<IServerSettingsEntity>('serverSettings');
+            const collection = this.db.collection<IServerSettingsEntity>(COLLECTION_NAMES.SERVER_SETTINGS);
 
             const existing = await collection.findOne({ _id: 'global' }) ?? {};
             const merged: IServerSettingsEntity = {
@@ -733,7 +751,7 @@ class MongoDBService {
 
     public updateDeckGameFormatsAsync(userId: string | undefined, deckId: string, gameFormats: string[], lastCheckedAt: string) {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('decks');
+            const collection = this.db.collection(COLLECTION_NAMES.DECKS);
             const filter: Record<string, unknown> = { id: deckId };
             if (userId !== undefined && userId !== '') {
                 filter.userId = userId;
@@ -755,14 +773,14 @@ class MongoDBService {
 
     public deleteDeckAsync(userId: string, deckId: string) {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('decks');
+            const collection = this.db.collection(COLLECTION_NAMES.DECKS);
             await collection.deleteOne({ id: deckId, userId, 'deck.isBuiltInDeck': false });
         }, 'Error deleting deck');
     }
 
     public recordNewLoginAsync(userId: string) {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('userProfiles');
+            const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
             const result = await collection.updateOne(
                 { id: userId },
                 { $set: { lastLogin: new Date().toISOString() } }
@@ -774,7 +792,7 @@ class MongoDBService {
 
     public saveUserSettingsAsync(userId: string, settings: Record<string, any>) {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('userProfiles');
+            const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
             const result = await collection.updateOne(
                 { id: userId },
                 { $set: { preferences: settings } }
@@ -791,7 +809,7 @@ class MongoDBService {
      */
     public updateUserPreferencesAsync(userId: string, preferences: Partial<UserPreferences>): Promise<void> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('userProfiles');
+            const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
 
             // Build update object for nested preferences
             const updateObject: Record<string, any> = {};
@@ -828,7 +846,7 @@ class MongoDBService {
 
     public getVariantCardPreferencesAsync(userId: string) {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('variantCardPreferences');
+            const collection = this.db.collection(COLLECTION_NAMES.VARIANT_CARD_PREFERENCES);
             const result = await collection.findOne({ userId });
 
             if (!result) {
@@ -848,7 +866,7 @@ class MongoDBService {
 
     public updateVariantCardPreferencesAsync(userId: string, cardId: string, variantCardId: string, rarity: Rarity, effect: VariantCardEffect | undefined) {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('variantCardPreferences');
+            const collection = this.db.collection(COLLECTION_NAMES.VARIANT_CARD_PREFERENCES);
 
             const setFields: Record<string, any> = {
                 'list.$.variantCardId': variantCardId,
@@ -910,7 +928,7 @@ class MongoDBService {
                 'Save game record'
             );
 
-            const collection = this.db.collection('gameRecords');
+            const collection = this.db.collection(COLLECTION_NAMES.GAME_RECORDS);
             await collection.replaceOne(
                 { gameId: gameRecord.gameId },
                 gameRecord,
@@ -978,7 +996,7 @@ class MongoDBService {
     ): Promise<IGameRecordEntity[]> {
         return this.executeDbOperationAsync(async () => {
             const limit = options.limit ?? 20;
-            const collection = this.db.collection('gameRecords');
+            const collection = this.db.collection(COLLECTION_NAMES.GAME_RECORDS);
             const filter = this.buildUserScopedGameRecordFilter(userId, options);
 
             // Compound cursor on (endedAt, gameId) to avoid skipping/duplicating
@@ -1032,7 +1050,7 @@ class MongoDBService {
      */
     public getGameRecordsByMatchIdAsync(matchId: string): Promise<IGameRecordEntity[]> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('gameRecords');
+            const collection = this.db.collection(COLLECTION_NAMES.GAME_RECORDS);
             const docs = await collection
                 .find({ matchId })
                 .project({ chatLog: 0 })
@@ -1048,7 +1066,7 @@ class MongoDBService {
      */
     public getGameLogAsync(gameId: string): Promise<ISerializedMessage[] | null> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('gameRecords');
+            const collection = this.db.collection(COLLECTION_NAMES.GAME_RECORDS);
             const doc = await collection.findOne(
                 { gameId },
                 { projection: { chatLog: 1 } }
@@ -1063,7 +1081,7 @@ class MongoDBService {
      */
     public getGameRecordParticipantsAsync(gameId: string): Promise<{ player1Id: string; player2Id: string } | null> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('gameRecords');
+            const collection = this.db.collection(COLLECTION_NAMES.GAME_RECORDS);
             const doc = await collection.findOne(
                 { gameId },
                 { projection: { player1Id: 1, player2Id: 1 } }
@@ -1086,7 +1104,7 @@ class MongoDBService {
         modes: string[];
     }> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('gameRecords');
+            const collection = this.db.collection(COLLECTION_NAMES.GAME_RECORDS);
             const rows = await collection
                 .aggregate([
                     { $match: { $or: [{ player1Id: userId }, { player2Id: userId }] } },
@@ -1150,7 +1168,7 @@ class MongoDBService {
             otdWins: number;
         }> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('gameRecords');
+            const collection = this.db.collection(COLLECTION_NAMES.GAME_RECORDS);
             const match = this.buildUserScopedGameRecordFilter(userId, options);
 
             if (options.gamesToWinModes && options.gamesToWinModes.length > 0) {
@@ -1270,7 +1288,7 @@ class MongoDBService {
             otdMatchWins: number;
         }> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('gameRecords');
+            const collection = this.db.collection(COLLECTION_NAMES.GAME_RECORDS);
             const match = this.buildUserScopedGameRecordFilter(userId, options);
             match.gamesToWinMode = GamesToWinMode.BestOfThree;
 
@@ -1341,7 +1359,7 @@ class MongoDBService {
 
     public getLorcanaSetsAsync(): Promise<ILorcanaSetEntity[]> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('lorcanaSets');
+            const collection = this.db.collection(COLLECTION_NAMES.LORCANA_SETS);
             const docs = await collection.find({}).sort({ releaseDate: 1 })
                 .toArray();
             return docs as unknown as ILorcanaSetEntity[];
@@ -1350,7 +1368,7 @@ class MongoDBService {
 
     public upsertLorcanaSetsAsync(sets: ILorcanaSetEntity[]): Promise<void> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('lorcanaSets');
+            const collection = this.db.collection(COLLECTION_NAMES.LORCANA_SETS);
             for (const set of sets) {
                 await collection.replaceOne({ id: set.id }, set, { upsert: true });
             }
@@ -1361,7 +1379,7 @@ class MongoDBService {
 
     public getDeckStatsAsync(deckId: string): Promise<IDeckStatsEntity | null> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('deckStats');
+            const collection = this.db.collection(COLLECTION_NAMES.STATS_DECK_STATS);
             const doc = await collection.findOne({ deckId });
             return doc as unknown as IDeckStatsEntity | null;
         }, 'Error fetching deck stats');
@@ -1369,7 +1387,7 @@ class MongoDBService {
 
     public getDeckStatsByUserAsync(userId: string): Promise<IDeckStatsEntity[]> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('deckStats');
+            const collection = this.db.collection(COLLECTION_NAMES.STATS_DECK_STATS);
             const docs = await collection.find({ userId }).toArray();
             return docs as unknown as IDeckStatsEntity[];
         }, 'Error fetching deck stats by user');
@@ -1377,7 +1395,7 @@ class MongoDBService {
 
     public getDeckStatsByIdsAsync(deckIds: string[], userId: string): Promise<IDeckStatsEntity[]> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('deckStats');
+            const collection = this.db.collection(COLLECTION_NAMES.STATS_DECK_STATS);
             const docs = await collection.find({
                 deckId: { $in: deckIds },
                 userId
@@ -1388,7 +1406,7 @@ class MongoDBService {
 
     public getDeckStatIdsForUserAsync(userId: string): Promise<string[]> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('deckStats');
+            const collection = this.db.collection(COLLECTION_NAMES.STATS_DECK_STATS);
             const docs = await collection.find({ userId }, { projection: { deckId: 1, _id: 0 } }).toArray();
             return docs.map((doc) => doc.deckId as string);
         }, 'Error fetching deck stat ids for user');
@@ -1405,7 +1423,7 @@ class MongoDBService {
                 'Upsert deck stats'
             );
 
-            const collection = this.db.collection('deckStats');
+            const collection = this.db.collection(COLLECTION_NAMES.STATS_DECK_STATS);
             await collection.replaceOne(
                 { deckId: stats.deckId },
                 setFields,
@@ -1418,7 +1436,7 @@ class MongoDBService {
 
     public getDailyGameStatsAsync(date: string): Promise<IDailyGameStatsEntity | null> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('dailyGameStats');
+            const collection = this.db.collection(COLLECTION_NAMES.STATS_DAILY_GAME_STATS);
             const doc = await collection.findOne({ date });
             return doc as unknown as IDailyGameStatsEntity | null;
         }, 'Error fetching daily game stats');
@@ -1426,7 +1444,7 @@ class MongoDBService {
 
     public getDailyGameStatsRangeAsync(from: string, to: string): Promise<IDailyGameStatsEntity[]> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('dailyGameStats');
+            const collection = this.db.collection(COLLECTION_NAMES.STATS_DAILY_GAME_STATS);
             const docs = await collection.find({ date: { $gte: from, $lte: to } })
                 .sort({ date: 1 })
                 .toArray();
@@ -1442,7 +1460,7 @@ class MongoDBService {
                 'Upsert daily game stats'
             );
 
-            const collection = this.db.collection('dailyGameStats');
+            const collection = this.db.collection(COLLECTION_NAMES.STATS_DAILY_GAME_STATS);
             const { _id: _omit, ...setFields } = stats;
             await collection.replaceOne(
                 { date: stats.date },
@@ -1456,7 +1474,7 @@ class MongoDBService {
 
     public getSetGameStatsAsync(setId: string): Promise<ISetGameStatsEntity | null> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('setGameStats');
+            const collection = this.db.collection(COLLECTION_NAMES.STATS_SET_GAME_STATS);
             const doc = await collection.findOne({ setId });
             return doc as unknown as ISetGameStatsEntity | null;
         }, 'Error fetching set game stats');
@@ -1464,7 +1482,7 @@ class MongoDBService {
 
     public getAvailableSetStatsIdsAsync(): Promise<string[]> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('setGameStats');
+            const collection = this.db.collection(COLLECTION_NAMES.STATS_SET_GAME_STATS);
             const docs = await collection.find({}, { projection: { setId: 1, _id: 0 } }).sort({ setId: 1 })
                 .toArray();
             return docs.map((doc) => doc.setId as string);
@@ -1475,7 +1493,7 @@ class MongoDBService {
 
     public getWeeklyGameStatsAsync(weekId: string): Promise<IWeeklyGameStatsEntity | null> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('weeklyGameStats');
+            const collection = this.db.collection(COLLECTION_NAMES.STATS_WEEKLY_GAME_STATS);
             const doc = await collection.findOne({ weekId });
             return doc as unknown as IWeeklyGameStatsEntity | null;
         }, 'Error fetching weekly game stats');
@@ -1483,7 +1501,7 @@ class MongoDBService {
 
     public getAllWeeklyGameStatsSummariesAsync(): Promise<{ weekId: string; weekStart: string; weekEnd: string }[]> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('weeklyGameStats');
+            const collection = this.db.collection(COLLECTION_NAMES.STATS_WEEKLY_GAME_STATS);
             const docs = await collection.find({}, { projection: { weekId: 1, weekStart: 1, weekEnd: 1, _id: 0 } })
                 .sort({ weekId: -1 })
                 .toArray();
@@ -1498,7 +1516,12 @@ class MongoDBService {
         }
 
         return this.executeDbOperationAsync(async () => {
-            const collections = ['userProfiles', 'decks', 'variantCardPreferences', 'emailWhitelist'];
+            const collections = [
+                COLLECTION_NAMES.USER_PROFILES,
+                COLLECTION_NAMES.DECKS,
+                COLLECTION_NAMES.VARIANT_CARD_PREFERENCES,
+                COLLECTION_NAMES.EMAIL_WHITELIST,
+            ];
 
             for (const collectionName of collections) {
                 const collection = this.db.collection(collectionName);

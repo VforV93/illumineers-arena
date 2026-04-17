@@ -2,7 +2,7 @@ import * as dotenv from 'dotenv';
 import { MongoClient } from 'mongodb';
 import process from 'process';
 import type { IDailyGameStatsEntity, IOtpOtdContextStats, IOtpOtdColorPairStats, IArchetypeMatchupStats } from '../server/services/MongoDBInterfaces';
-import { MONGODB_DATABASE_NAME } from '../server/services/MongoDBService';
+import { MONGODB_DATABASE_NAME, COLLECTION_NAMES } from '../server/services/MongoDBService';
 import type { GamesToWinMode, LorcanaGameFormat, MatchmakingType } from '../server/LorcanaGameFormat';
 
 dotenv.config();
@@ -1111,7 +1111,7 @@ async function main(): Promise<void> {
     const db = client.db(MONGODB_DATABASE_NAME);
 
     // Ensure index exists (idempotent)
-    await db.collection('dailyGameStats').createIndex({ date: 1 }, { unique: true });
+    await db.collection(COLLECTION_NAMES.STATS_DAILY_GAME_STATS).createIndex({ date: 1 }, { unique: true });
 
     let saved = 0;
     let skipped = 0;
@@ -1125,7 +1125,7 @@ async function main(): Promise<void> {
             continue;
         }
 
-        await db.collection('dailyGameStats').replaceOne(
+        await db.collection(COLLECTION_NAMES.STATS_DAILY_GAME_STATS).replaceOne(
             { date },
             stats,
             { upsert: true }

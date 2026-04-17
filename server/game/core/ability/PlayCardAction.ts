@@ -53,12 +53,18 @@ export interface IShiftPlayActionProperties extends IAlternatePlayActionProperti
     discardCardTypeFilter?: CardTypeFilter;
 }
 
+export interface IShiftFromOutOfPlayActionProperties extends IAlternatePlayActionProperties {
+    playType: PlayType.PlayFromOutOfPlayShift;
+    cardSubtype: SubtypeFilter;
+    targetMode: TargetMode.Single;
+}
+
 export interface ISingPlayActionProperties extends IAlternatePlayActionProperties {
     playType: PlayType.PlayFromHandSing | PlayType.PlayFromHandSingTogether;
     singValue: number;
 }
 
-export type IPlayCardActionProperties = IStandardPlayActionProperties | IShiftPlayActionProperties | ISingPlayActionProperties;
+export type IPlayCardActionProperties = IStandardPlayActionProperties | IShiftPlayActionProperties | IShiftFromOutOfPlayActionProperties | ISingPlayActionProperties;
 
 export type PlayCardContext = AbilityContext & { onPlayCardSource: any };
 
@@ -95,6 +101,9 @@ export abstract class PlayCardAction extends PlayerAction {
             } else {
                 playCost = new PlayCardInkCost(propertiesWithDefaults.playType, properties.alternatePlayActionInkCost);
             }
+            appendToTitle = properties.appendAlternatePlayActionKeywordToTitle;
+        } else if (properties.playType === PlayType.PlayFromOutOfPlayShift) {
+            playCost = new PlayCardInkCost(propertiesWithDefaults.playType, properties.alternatePlayActionInkCost);
             appendToTitle = properties.appendAlternatePlayActionKeywordToTitle;
         } else if (properties.playType === PlayType.PlayFromHandSing) {
             const songCardCost = card.cost;
@@ -146,6 +155,7 @@ export abstract class PlayCardAction extends PlayerAction {
             case PlayType.PlayFromOutOfPlay:
                 break;
             case PlayType.PlayFromHandShift:
+            case PlayType.PlayFromOutOfPlayShift:
                 updatedTitle = `${title} with Shift`;
                 break;
             case PlayType.PlayFromHandSing:
@@ -164,6 +174,7 @@ export abstract class PlayCardAction extends PlayerAction {
     public override getActionType(): CardActionType {
         switch (this.playType) {
             case PlayType.PlayFromHandShift:
+            case PlayType.PlayFromOutOfPlayShift:
                 return CardActionType.PlayWithShift;
             case PlayType.PlayFromHandSing:
                 return CardActionType.PlayWithSing;
@@ -195,7 +206,10 @@ export abstract class PlayCardAction extends PlayerAction {
         ) {
             return 'cannotTrigger';
         }
-        if (PlayType.PlayFromHandShift === this.playType && !context.source.hasSomeKeyword(KeywordName.Shift)) {
+        if (
+            (PlayType.PlayFromHandShift === this.playType || PlayType.PlayFromOutOfPlayShift === this.playType) &&
+            !context.source.hasSomeKeyword(KeywordName.Shift)
+        ) {
             return 'shiftKeyword';
         }
         // if (PlayType.Piloting === this.playType && !context.source.hasSomeKeyword(KeywordName.Piloting)) {  TODO: here something for sure about Song
@@ -297,5 +311,9 @@ export abstract class PlayCardAction extends PlayerAction {
 
     public isShiftPlayAction(properties: IPlayCardActionProperties): properties is IShiftPlayActionProperties {
         return properties.playType === PlayType.PlayFromHandShift;
+    }
+
+    public isShiftFromOutOfPlayAction(properties: IPlayCardActionProperties): properties is IShiftFromOutOfPlayActionProperties {
+        return properties.playType === PlayType.PlayFromOutOfPlayShift;
     }
 }

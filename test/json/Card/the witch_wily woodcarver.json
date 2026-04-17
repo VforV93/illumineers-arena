@@ -1,0 +1,27 @@
+{
+  "name": "The Witch",
+  "subtitle": "Wily Woodcarver",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Sorcerer"
+  ],
+  "rules_text": "\\Unsatisfied Customers\\ Whenever this character is challenged, each opponent loses 1 lore.",
+  "flavor_text": "\"This is the perfect place to set up shop! That vine adds just the right rustic feel.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "74"
+  },
+  "rarity": "common",
+  "id": "74_WIL",
+  "internal_name": "the witch_wily woodcarver"
+}

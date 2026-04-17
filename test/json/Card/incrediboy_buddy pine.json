@@ -1,0 +1,30 @@
+{
+  "name": "Incrediboy",
+  "subtitle": "Buddy Pine",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Inventor"
+  ],
+  "rules_text": "\\Nerding Out\\ When you play this character, if a Hero character is in play, gain 1 lore.\n\n\\Spoiler Alert\\ This character also counts as being named Syndrome for <Shift>.",
+  "flavor_text": "\"Not every superhero has powers, you know.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "177"
+  },
+  "rarity": "common",
+  "id": "177_WIL",
+  "internal_name": "incrediboy_buddy pine",
+  "also_known_as_for_shift": [
+    "Syndrome"
+  ]
+}

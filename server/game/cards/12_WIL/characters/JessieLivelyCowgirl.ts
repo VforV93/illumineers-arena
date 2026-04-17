@@ -21,7 +21,7 @@ export default class JessieLivelyCowgirl extends CharacterCard {
             })),
         });
         registrar.addTriggeredAbility({
-            title: '[Yodel-ay-hee-hoo!] Whenever you pay 2 ink or less to play a card, chosen opposing character gets -1 <STRENGTH> until the start of your next turn.',
+            title: '[Yodel-ay-hee-hoo!] Whenever you pay 2 <INK_COST> or less to play a card, chosen opposing character gets -1 <STRENGTH> until the start of your next turn.',
             when: { onCardPlayed: (event, context) => event.card.controller === context.source.controller && (event.costs?.resources ?? 0) <= 2 },
             targetResolver: {
                 cardTypeFilter: CardType.Character, controller: RelativePlayer.Opponent, zoneFilter: ZoneName.Character,

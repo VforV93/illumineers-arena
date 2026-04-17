@@ -237,7 +237,7 @@ function getRegexForKeyword(keyword: KeywordName, shiftType?: KeywordShiftType) 
                 case KeywordShiftType.Universal:
                     return /\bUniversal\s+Shift\s*(\d+)/g;
                 case KeywordShiftType.Discard:
-                    return /\bShift:\s*Discard\s+(?:an|a)\s+(action|item|character|song|location)\s+card$/g;
+                    return /\bShift:\s*Discard\s+(?:an|a)\s+(action|item|character|song|location)\s+card/g;
                 default:
                     return /(?:<Shift>|Shift)\s*(\d+)/g;
             }

@@ -13,6 +13,7 @@ import { moveToLocation } from '../gameSystems/GameSystemLibrary';
 import type { CharacterCard } from '../core/card/CharacterCard';
 import type { ILocationCard } from '../core/card/propertyMixins/LocationProperties';
 import {
+    type IFreeMoveCostLocation,
     type IMoveCostDiscount,
     type IMoveCostDiscountProvider,
     MoveCostDiscountChoiceCost,
@@ -108,6 +109,10 @@ export class MoveToLocationAction extends PlayerAction {
     }
 
     private buildMoveCosts(context: AbilityContext, target: ILocationCard): ICost[] {
+        if ((target as IFreeMoveCostLocation).isMoveFreeForCharacter?.(context, context.source)) {
+            return [];
+        }
+
         const costs: ICost[] = [];
         const getDiscount = (context: AbilityContext) => this.getMoveCostDiscount(context, target);
 

@@ -1,0 +1,27 @@
+{
+  "name": "Monterey Jack",
+  "subtitle": "Watchful Ranger",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Bird's-Eye View\\ When you play this character, you may reveal the top card of your deck. If it's a character card, you may put it into your hand. Otherwise, put it on the bottom of your deck.",
+  "flavor_text": "“They're not lost. I just haven't found 'em yet!”",
+  "set_id": {
+    "set": "WIL",
+    "number": "2"
+  },
+  "rarity": "common",
+  "id": "2_WIL",
+  "internal_name": "monterey jack_watchful ranger"
+}

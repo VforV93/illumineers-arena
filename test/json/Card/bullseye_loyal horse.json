@@ -1,0 +1,28 @@
+{
+  "name": "Bullseye",
+  "subtitle": "Loyal Horse",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Toy"
+  ],
+  "rules_text": "\\Let's Ride\\ If you have a character named Woody or Jessie in play, you pay 1 {I} less to play this character.",
+  "flavor_text": "\"Whoo-whee, Bullseye! You're muddier than a pig at suppertime! Now come on outta there.\"\n—Jessie",
+  "set_id": {
+    "set": "WIL",
+    "number": "17"
+  },
+  "rarity": "common",
+  "id": "17_WIL",
+  "internal_name": "bullseye_loyal horse"
+}

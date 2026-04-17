@@ -1,0 +1,30 @@
+{
+  "name": "Mr. Incredible",
+  "subtitle": "Super Strong",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 6,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Hero"
+  ],
+  "rules_text": "<Shift> 3 {I} (You may pay 3 {I} to play this on top of one of your characters named Mr. Incredible.)\n\n\\Always United\\ This character gets +2 {S} for each other character you have in play.\n\n\\Let's Do This!\\ Whenever one of your Super characters challenges another character, draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "127"
+  },
+  "rarity": "legendary",
+  "id": "127_WIL",
+  "internal_name": "mr. incredible_super strong"
+}

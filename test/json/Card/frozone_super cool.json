@@ -1,0 +1,30 @@
+{
+  "name": "Frozone",
+  "subtitle": "Super Cool",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 6,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Hero"
+  ],
+  "rules_text": "<Rush> (This character can challenge the turn they're played.)\n\n\\Just Chill\\ When you play this character, if you have another Super character in play, you may exert chosen opposing character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "59"
+  },
+  "rarity": "rare",
+  "id": "59_WIL",
+  "internal_name": "frozone_super cool"
+}

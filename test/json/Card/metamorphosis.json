@@ -1,0 +1,21 @@
+{
+  "name": "Metamorphosis",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Shift a character from your discard for free.",
+  "flavor_text": "\"The vine is full of flood ink. You won't believe what it can do with a little encouragement!\"\n—Isabela Madrigal",
+  "set_id": {
+    "set": "WIL",
+    "number": "31"
+  },
+  "rarity": "rare",
+  "id": "31_WIL",
+  "internal_name": "metamorphosis"
+}

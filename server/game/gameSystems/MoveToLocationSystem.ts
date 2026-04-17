@@ -2,7 +2,7 @@ import type { AbilityContext } from '../core/ability/AbilityContext';
 import type { Card } from '../core/card/Card';
 import type { CharacterCard } from '../core/card/CharacterCard';
 import { AbilityRestriction, CardType, EventName, type CardTypeFilter } from '../core/Constants';
-import type { IMoveCostDiscount, IMoveCostDiscountProvider } from '../core/cost/MoveToLocationCosts';
+import type { IFreeMoveCostLocation, IMoveCostDiscount, IMoveCostDiscountProvider } from '../core/cost/MoveToLocationCosts';
 import { CardTargetSystem, type ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
 import * as Contract from '../core/utils/Contract';
 import * as Helpers from '../core/utils/Helpers';
@@ -93,14 +93,17 @@ export class MoveToLocationSystem<TContext extends AbilityContext = AbilityConte
             return false;
         }
         if (!props.ignoreMoveCost) {
-            let minInkRequired = card.getMoveCost();
-            const discountSource = context.source as IMoveCostDiscountProvider;
-            const discount = discountSource.getMoveCostDiscount?.(context, card);
-            if (discount) {
-                minInkRequired = Math.max(minInkRequired - discount.amount, 0);
-            }
-            if ((props.originalReadyInksCount ?? 0) < minInkRequired) {
-                return false;
+            const isFreeMove = (card as IFreeMoveCostLocation).isMoveFreeForCharacter?.(context, context.source) ?? false;
+            if (!isFreeMove) {
+                let minInkRequired = card.getMoveCost();
+                const discountSource = context.source as IMoveCostDiscountProvider;
+                const discount = discountSource.getMoveCostDiscount?.(context, card);
+                if (discount) {
+                    minInkRequired = Math.max(minInkRequired - discount.amount, 0);
+                }
+                if ((props.originalReadyInksCount ?? 0) < minInkRequired) {
+                    return false;
+                }
             }
         }
         if (!super.canAffectInternal(card, context)) {

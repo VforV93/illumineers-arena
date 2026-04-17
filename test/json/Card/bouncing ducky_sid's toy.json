@@ -1,0 +1,28 @@
+{
+  "name": "Bouncing Ducky",
+  "subtitle": "Sid's Toy",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Toy"
+  ],
+  "rules_text": "\\Rejected Toys\\ For each Toy character card in your discard, you pay 1 {I} less to play this character.\n\n\\Repurposed\\ When you play this character, put all Toy character cards from your discard on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "120"
+  },
+  "rarity": "rare",
+  "id": "120_WIL",
+  "internal_name": "bouncing ducky_sid's toy"
+}

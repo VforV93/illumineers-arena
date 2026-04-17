@@ -11,10 +11,13 @@ export default class RemoteInklandsDesertRuins extends LocationCard {
         registrar.addTriggeredAbility({
             title: '[Eroding Winds] At the start of your turn, put the top card of your deck into your discard.',
             when: { onSetPhase: (_event, context) => context.game.actionPhaseActivePlayer === context.source.owner },
-            immediateEffect: AbilityHelper.immediateEffects.discardFromDeck({ amount: 1 }),
+            immediateEffect: AbilityHelper.immediateEffects.discardFromDeck((context) => ({
+                target: context.player,
+                amount: 1,
+            })),
         });
         registrar.addConstantAbility({
-            title: '[Successful Expedition] Characters get +2 strength while here.',
+            title: '[Successful Expedition] Characters get +2 <STRENGTH> while here.',
             matchTarget: (card, context) => card.isCharacter() && card.isInLocation(context.source),
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats({ strength: 2, willpower: 0, lore: 0, moveCost: 0, singerValue: 0 }),
         });

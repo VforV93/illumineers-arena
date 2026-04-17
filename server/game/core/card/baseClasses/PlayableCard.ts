@@ -50,6 +50,7 @@ export interface ICardWithExertProperty extends Card {
 export interface IPlayableCard extends ICardWithExertProperty, ICardWithCostProperty {
     getPlayCardActions(propertyOverrides?: IPlayCardActionOverrides): PlayCardAction[];
     getPlayCardFromOutOfPlayActions(propertyOverrides?: IPlayCardActionOverrides);
+    getPlayCardFromOutOfPlayShiftActions(propertyOverrides?: IPlayCardActionOverrides): PlayCardAction[];
     buildPlayCardAction(properties: IPlayCardActionProperties): PlayCardAction;
 }
 
@@ -154,6 +155,10 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
         return playCardActions;
     }
 
+    public getPlayCardFromOutOfPlayShiftActions(propertyOverrides: IPlayCardActionOverrides = null) {
+        return this.buildPlayCardActions(PlayType.PlayFromOutOfPlayShift, propertyOverrides);
+    }
+
     protected buildPlayCardActions(playType: PlayType = PlayType.PlayFromHand, propertyOverrides: IPlayCardActionOverrides = null): PlayCardAction[] {
         let defaultPlayAction: PlayCardAction = null;
         // if (playType === PlayType.Piloting) {  Add here the sing a song function?
@@ -169,6 +174,13 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
                 const shiftKeyword = this.getKeywordsWithCostValues(KeywordName.Shift)[0];  // TODO: only one Shift keyword
                 defaultPlayAction = this.buildPlayCardAction({ ...propertyOverrides, playType, cardSubtype: shiftKeyword.targetCardSubtype, alternatePlayActionInkCost: shiftKeyword.inkcost,
                     targetMode: TargetMode.Single, // attachTargetCondition: (attachTarget: Card, context: AbilityContext) => attachTarget.type === CardType.Character,
+                    targetResolver: { mode: TargetMode.Single, cardTypeFilter: CardType.Character, controller: RelativePlayer.Self } });
+            }
+        } else if (playType === PlayType.PlayFromOutOfPlayShift) {
+            if (this.hasSomeKeyword(KeywordName.Shift)) {
+                const shiftKeyword = this.getKeywordsWithCostValues(KeywordName.Shift)[0];  // TODO: only one Shift keyword
+                defaultPlayAction = this.buildPlayCardAction({ ...propertyOverrides, playType, cardSubtype: shiftKeyword.targetCardSubtype, alternatePlayActionInkCost: 0,
+                    targetMode: TargetMode.Single,
                     targetResolver: { mode: TargetMode.Single, cardTypeFilter: CardType.Character, controller: RelativePlayer.Self } });
             }
         } else if (playType === PlayType.PlayFromHandSing) {

@@ -1,0 +1,23 @@
+{
+  "name": "What Else Can I Do?",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "Look at the top 2 cards of your deck. Put one into your hand and the other into your inkwell facedown and exerted. If a character sang this song, your characters gain <Ward> until the start of your next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "237"
+  },
+  "rarity": "enchanted",
+  "id": "237_WIL",
+  "internal_name": "what else can i do?"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Hand-in-the-Box",
+  "subtitle": "Sid's Toy",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Toy"
+  ],
+  "rules_text": "\\Spring-Loaded\\ You may put a Toy character card from your discard on the bottom of your deck to play this character for free.",
+  "flavor_text": "“Ah! How does that still startle me every time?”\n—Woody",
+  "set_id": {
+    "set": "WIL",
+    "number": "114"
+  },
+  "rarity": "uncommon",
+  "id": "114_WIL",
+  "internal_name": "hand-in-the-box_sid's toy"
+}

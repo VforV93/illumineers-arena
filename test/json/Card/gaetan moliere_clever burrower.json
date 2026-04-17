@@ -1,0 +1,29 @@
+{
+  "name": "Gaetan Moliere",
+  "subtitle": "Clever Burrower",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "<Evasive> (Only characters with Evasive can challenge this character.)\n\n\\Unearth\\ Whenever this character quests, you may draw 2 cards, then choose and discard 2 cards.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "80"
+  },
+  "rarity": "uncommon",
+  "id": "80_WIL",
+  "internal_name": "gaetan moliere_clever burrower"
+}

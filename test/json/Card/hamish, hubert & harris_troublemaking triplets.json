@@ -1,0 +1,30 @@
+{
+  "name": "Hamish, Hubert & Harris",
+  "subtitle": "Troublemaking Triplets",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Prince"
+  ],
+  "rules_text": "<Evasive> (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "\"Oh, aye, they're slippery little devils. Ye should see what they did to the garden.\"\n—Merida",
+  "set_id": {
+    "set": "WIL",
+    "number": "70"
+  },
+  "rarity": "common",
+  "id": "70_WIL",
+  "internal_name": "hamish, hubert & harris_troublemaking triplets"
+}

@@ -525,6 +525,15 @@ export function playCardFromOutOfPlay<TContext extends AbilityContext = AbilityC
     );
 }
 
+export function playCardWithShiftFromOutOfPlay<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<Omit<IPlayCardProperties, 'playType' | 'optional'>, TContext>) {
+    return new PlayCardSystem<TContext>(
+        GameSystem.appendToPropertiesOrPropertyFactory<IPlayCardProperties, 'playType'>(
+            propertyFactory,
+            { playType: PlayType.PlayFromOutOfPlayShift }
+        )
+    );
+}
+
 export function payInkCost<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IExertInkProperties, TContext>) {
     return new ExertInkSystem<TContext>(
         GameSystem.appendToPropertiesOrPropertyFactory<IExertInkProperties, 'isCost'>(

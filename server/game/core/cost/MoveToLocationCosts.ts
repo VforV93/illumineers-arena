@@ -95,3 +95,12 @@ export class MoveToLocationInkCost extends AbilityInkCost {
 export type IMoveCostDiscountProvider = Card & {
     getMoveCostDiscount?: (context: AbilityContext, target: Card) => IMoveCostDiscount | null;
 };
+
+/**
+ * Implemented by location cards that grant free movement to specific characters.
+ * When {@link isMoveFreeForCharacter} returns true, no ink cost is charged and no
+ * discount-choice prompt is shown.
+ */
+export type IFreeMoveCostLocation = Card & {
+    isMoveFreeForCharacter?: (context: AbilityContext, character: Card) => boolean;
+};

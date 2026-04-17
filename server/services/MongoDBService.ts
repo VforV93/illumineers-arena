@@ -45,8 +45,8 @@ export const COLLECTION_NAMES = {
     GAME_RECORDS: 'gameRecords',
     LORCANA_SETS: 'lorcanaSets',
     SERVER_SETTINGS: 'serverSettings',
-    PROCESSED_KOFI_WEBHOOKS: 'processedKofiWebhooks',
-    UNMATCHED_KOFI_WEBHOOKS: 'unmatchedKofiWebhooks',
+    PROCESSED_KOFI_WEBHOOKS: 'KOFI_processedWebhooks',
+    UNMATCHED_KOFI_WEBHOOKS: 'KOFI_unmatchedWebhooks',
     // Stats collections (PR#287)
     STATS_DECK_STATS: 'STATS_deck',
     STATS_DAILY_GAME_STATS: 'STATS_dailyGame',

@@ -16,7 +16,7 @@ export default class MickeyMouseExpeditionLeader extends CharacterCard {
     }
 
     public override buildPlayCardAction(properties: IPlayCardActionProperties) {
-        return new PlayCharacterAction(this.game, this, { ...properties, entersExerted: false });
+        return new PlayCharacterAction(this.game, this, { ...properties, mayEnterExerted: true });
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {

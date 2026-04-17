@@ -1,5 +1,48 @@
 describe('Mickey Mouse Expedition Leader', function () {
     integration(function (contextRef) {
+        describe('[Long Journey] - may enter play exerted', function () {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ['mickey mouse_expedition leader'],
+                        inkwell: 4
+                    }
+                });
+            });
+
+            it('should prompt the player to choose exerted or ready when played', function () {
+                const { context } = contextRef;
+
+                context.player1.clickCard(context.mickeyMouseExpeditionLeader);
+                context.player1.clickPrompt('Play Mickey Mouse');
+
+                expect(context.player1).toHaveEnabledPromptButtons(['Play Exerted', 'Play Ready']);
+            });
+
+            it('should enter play exerted when the player chooses Play Exerted', function () {
+                const { context } = contextRef;
+
+                context.player1.clickCard(context.mickeyMouseExpeditionLeader);
+                context.player1.clickPrompt('Play Mickey Mouse');
+                context.player1.clickPrompt('Play Exerted');
+
+                expect(context.mickeyMouseExpeditionLeader).toBeInZone('character');
+                expect(context.mickeyMouseExpeditionLeader.exerted).toBe(true);
+            });
+
+            it('should enter play ready when the player chooses Play Ready', function () {
+                const { context } = contextRef;
+
+                context.player1.clickCard(context.mickeyMouseExpeditionLeader);
+                context.player1.clickPrompt('Play Mickey Mouse');
+                context.player1.clickPrompt('Play Ready');
+
+                expect(context.mickeyMouseExpeditionLeader).toBeInZone('character');
+                expect(context.mickeyMouseExpeditionLeader.exerted).toBe(false);
+            });
+        });
+
         describe('[Secret Path] - debuffs opposing character when exerted and another ally quests', function () {
             beforeEach(function () {
                 return contextRef.setupTestAsync({

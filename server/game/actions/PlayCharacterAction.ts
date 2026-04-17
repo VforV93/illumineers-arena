@@ -13,18 +13,21 @@ import { PromptType } from '../core/gameSteps/PromptInterfaces.js';
 
 export type IPlayCharacterActionProperties = IPlayCardActionProperties & {
     entersExerted?: boolean | ((context: PlayCardContext) => boolean);
+    mayEnterExerted?: boolean;
     entersDamageAmount?: number;
 };
 
 
 export class PlayCharacterAction extends PlayCardAction {
     private readonly entersExerted: boolean | ((context: PlayCardContext) => boolean);
+    private readonly mayEnterExerted: boolean;
     private readonly entersDamageAmount: number;
 
     public constructor(game: Game, card: Card, properties: IPlayCharacterActionProperties) {
         super(game, card, properties);
 
         this.entersExerted = properties.entersExerted ?? false;
+        this.mayEnterExerted = properties.mayEnterExerted ?? false;
         this.entersDamageAmount = properties.entersDamageAmount || 0;
     }
 
@@ -37,26 +40,29 @@ export class PlayCharacterAction extends PlayCardAction {
 
         const resolvedExerted = this.getResolvedEntersExerted(context);
 
-        // If the card has Bodyguard keyword and entersExerted hasn't been set yet, prompt the player
-        if (context.source.hasSomeKeyword(KeywordName.Bodyguard) && resolvedExerted === false) {
+        const hasBodyguard = context.source.hasSomeKeyword(KeywordName.Bodyguard);
+        // If the card has Bodyguard keyword or mayEnterExerted and entersExerted hasn't been set yet, prompt the player
+        if ((hasBodyguard || this.mayEnterExerted) && resolvedExerted === false) {
+            const promptTitle = hasBodyguard
+                ? `Do you want to play ${context.source.titleAndSubtitle} as Bodyguard?`
+                : `Do you want to play ${context.source.titleAndSubtitle} exerted?`;
             context.game.queueSimpleStep(() => {
                 context.game.promptWithHandlerMenu(context.player, {
-                    activePromptTitle: `Do you want to play ${context.source.titleAndSubtitle} as Bodyguard?`,
-                    // waitingPromptTitle: `Waiting for opponent to choose how to play ${context.source.titleAndSubtitle}`,
+                    activePromptTitle: promptTitle,
                     source: context.source,
                     gameObject: this.card.uuid,
                     promptType: PromptType.ChooseModal,
                     choices: ['Play Exerted', 'Play Ready'],
                     handlers: [
                         () => {
-                            context.game.queueSimpleStep(() => this.executePlayCharacter(context, true), 'execute play character exerted(Bodyguard)');
+                            context.game.queueSimpleStep(() => this.executePlayCharacter(context, true), 'execute play character exerted');
                         },
                         () => {
-                            context.game.queueSimpleStep(() => this.executePlayCharacter(context, false), 'execute play character ready(Bodyguard)');
+                            context.game.queueSimpleStep(() => this.executePlayCharacter(context, false), 'execute play character ready');
                         }
                     ]
                 });
-            }, 'prompt for bodyguard choice');
+            }, 'prompt for exerted choice');
         } else {
             this.executePlayCharacter(context, resolvedExerted);
         }

@@ -375,6 +375,24 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
                             mode: { $first: '$gamesToWinMode' },
                             setId: { $first: '$setId' },
                             _gameData: { $push: { seq: '$sequenceNumber', fp: '$firstPlayerId', winner: '$winnerId' } },
+                            _concedingPlayerId: { $max: '$bo3SetEndResult.concedingPlayerId' },
+                            _timeoutPlayerId: { $max: '$bo3SetEndResult.timeoutPlayerId' },
+                            _player1Id: { $first: '$player1Id' },
+                            _player2Id: { $first: '$player2Id' },
+                        }
+                    },
+                    {
+                        $addFields: {
+                            _forfeitingPlayerId: {
+                                $cond: {
+                                    if: { $or: [
+                                        { $ne: [{ $ifNull: ['$_concedingPlayerId', null] }, null] },
+                                        { $ne: [{ $ifNull: ['$_timeoutPlayerId', null] }, null] },
+                                    ] },
+                                    then: { $ifNull: ['$_concedingPlayerId', '$_timeoutPlayerId'] },
+                                    else: null
+                                }
+                            }
                         }
                     },
                     {
@@ -421,7 +439,28 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
                             }
                         }
                     },
+                    {
+                        // Override _matchWinner when a forfeiting player is known.
+                        // Uses player1Id/player2Id so this works even when the forfeiting
+                        // player won all stored games (e.g. P1 wins G1 then concedes match).
+                        $addFields: {
+                            _matchWinner: {
+                                $cond: {
+                                    if: { $ne: [{ $ifNull: ['$_forfeitingPlayerId', null] }, null] },
+                                    then: {
+                                        $cond: {
+                                            if: { $eq: ['$_forfeitingPlayerId', '$_player1Id'] },
+                                            then: '$_player2Id',
+                                            else: '$_player1Id',
+                                        }
+                                    },
+                                    else: '$_matchWinner'
+                                }
+                            }
+                        }
+                    },
                     { $match: { _game1fp: { $ne: null } } },
+                    { $match: { _matchWinner: { $ne: 'draw' } } },
                     {
                         $group: {
                             _id: {
@@ -832,6 +871,24 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
                             sideAPlayerId: { $first: '$_sideAPlayerId' },
                             _game1Fp: { $first: '$firstPlayerId' },
                             _gameData: { $push: { winner: '$winnerId' } },
+                            _concedingPlayerId: { $max: '$bo3SetEndResult.concedingPlayerId' },
+                            _timeoutPlayerId: { $max: '$bo3SetEndResult.timeoutPlayerId' },
+                            _player1Id: { $first: '$player1Id' },
+                            _player2Id: { $first: '$player2Id' },
+                        }
+                    },
+                    {
+                        $addFields: {
+                            _forfeitingPlayerId: {
+                                $cond: {
+                                    if: { $or: [
+                                        { $ne: [{ $ifNull: ['$_concedingPlayerId', null] }, null] },
+                                        { $ne: [{ $ifNull: ['$_timeoutPlayerId', null] }, null] },
+                                    ] },
+                                    then: { $ifNull: ['$_concedingPlayerId', '$_timeoutPlayerId'] },
+                                    else: null
+                                }
+                            }
                         }
                     },
                     {
@@ -867,6 +924,27 @@ async function aggregateDay(db: ReturnType<MongoClient['db']>, date: string): Pr
                             }
                         }
                     },
+                    {
+                        // Override _matchWinner when a forfeiting player is known.
+                        // Uses player1Id/player2Id so this works even when the forfeiting
+                        // player won all stored games (e.g. P1 wins G1 then concedes match).
+                        $addFields: {
+                            _matchWinner: {
+                                $cond: {
+                                    if: { $ne: [{ $ifNull: ['$_forfeitingPlayerId', null] }, null] },
+                                    then: {
+                                        $cond: {
+                                            if: { $eq: ['$_forfeitingPlayerId', '$_player1Id'] },
+                                            then: '$_player2Id',
+                                            else: '$_player1Id',
+                                        }
+                                    },
+                                    else: '$_matchWinner'
+                                }
+                            }
+                        }
+                    },
+                    { $match: { _matchWinner: { $ne: 'draw' } } },
                     {
                         $addFields: {
                             _sideAWonMatch: { $eq: ['$_matchWinner', '$sideAPlayerId'] },

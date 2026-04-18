@@ -2007,7 +2007,8 @@ export class Lobby {
             // For Bo3: per-game stats are deferred until the match is definitively over.
             if (this.gamesToWinMode === GamesToWinMode.BestOfThree && !this.isBo3SetComplete()) {
                 // Non-final Bo3 game — buffer the result; do NOT write stats yet.
-                const p1WasOtp = this.game.initialFirstPlayer?.id === player1.id;
+                // Use `game` (argument), not `this.game`: stats run async and cleanLobby may null `this.game` first.
+                const p1WasOtp = game.initialFirstPlayer?.id === player1.id;
                 this.bo3PendingGameStats.push({
                     p1Score: player1Score,
                     p2Score: player2Score,
@@ -2033,7 +2034,7 @@ export class Lobby {
 
                 const p1Result: GameResult = player1Score === ScoreType.Win ? 'win' : player1Score === ScoreType.Lose ? 'loss' : 'draw';
                 const p2Result: GameResult = player2Score === ScoreType.Win ? 'win' : player2Score === ScoreType.Lose ? 'loss' : 'draw';
-                const p1WasOtp = this.game.initialFirstPlayer?.id === player1.id;
+                const p1WasOtp = game.initialFirstPlayer?.id === player1.id;
                 const gamePlayedAt = new Date().toISOString();
 
                 const toEntry = (result: GameResult, wasOtp: boolean): IGameStatsEntry => ({

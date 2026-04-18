@@ -200,7 +200,7 @@ const iRecentGameResultSchema = z.object({
     otp: z.boolean(),
     playedAt: z.string(),
     turnNumber: z.number().int()
-        .min(1),
+        .min(0),
 });
 
 export const iDeckStatsEntitySchema = z.object({

@@ -170,7 +170,7 @@ export interface IRecentGameResult {
     setId: string;
     otp: boolean;
     playedAt: string;             // ISO string
-    turnNumber: number;           // turn at which the game ended
+    turnNumber: number;           // engine round when the game ended; 0 = ended before the first round
 }
 
 export interface IDeckStatsEntity {

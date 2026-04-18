@@ -8,6 +8,10 @@ import type {
     IStatBreakdown,
     IWinLossRecord,
 } from '../../services/MongoDBInterfaces';
+import { BOT_DECK_COLORS } from '../../bot/BotDeckProvider';
+import type { getMongoDbServiceAsync } from '../../services/MongoDBService';
+
+type MongoService = NonNullable<Awaited<ReturnType<typeof getMongoDbServiceAsync>>>;
 
 export interface IDeckStatsBreakdownContext {
     matchmakingType: MatchmakingType;
@@ -143,6 +147,47 @@ export function updateWinStreak(
     }
 
     breakdown.currentWinStreak = 0;
+}
+
+export function updateMatchWinStreak(breakdown: IStatBreakdown, matchResult: GameResult): void {
+    if (breakdown.currentMatchWinStreak === undefined) {
+        breakdown.currentMatchWinStreak = 0;
+    }
+    if (breakdown.longestMatchWinStreak === undefined) {
+        breakdown.longestMatchWinStreak = 0;
+    }
+    if (matchResult === 'win') {
+        breakdown.currentMatchWinStreak++;
+        if (breakdown.currentMatchWinStreak > breakdown.longestMatchWinStreak) {
+            breakdown.longestMatchWinStreak = breakdown.currentMatchWinStreak;
+        }
+    } else {
+        breakdown.currentMatchWinStreak = 0;
+    }
+}
+
+/**
+ * Resolves opponent ink colors as a sorted slash-joined string (e.g. "Amber/Steel").
+ * Tries the DB deck entity first, falls back to BOT_DECK_COLORS for bot decks.
+ */
+export async function resolveOpponentColorsAsync(
+    mongoService: MongoService,
+    opponentUserId: string | undefined,
+    opponentDeckId: string | undefined,
+): Promise<string> {
+    if (opponentDeckId) {
+        if (opponentUserId) {
+            const opponentDeck = await mongoService.getDeckAsync(opponentUserId, opponentDeckId);
+            if (opponentDeck?.deck?.ink_colors) {
+                return [...opponentDeck.deck.ink_colors].sort().join('/');
+            }
+        }
+        const botColors = BOT_DECK_COLORS[opponentDeckId];
+        if (botColors) {
+            return [...botColors].sort().join('/');
+        }
+    }
+    return 'unknown';
 }
 
 export function createRecentResultsContextKey(result: IRecentResultsContext): string {

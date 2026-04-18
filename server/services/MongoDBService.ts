@@ -11,10 +11,12 @@ import type {
     IVariantCardPreferencesEntity,
     IServerSettingsEntity,
     IGameRecordEntity,
+    IBo3SetEndResultEntity,
     ILorcanaSetEntity,
     ISetGameStatsEntity,
     IWeeklyGameStatsEntity
 } from './MongoDBInterfaces';
+
 import type { ISerializedMessage } from '../game/Interfaces';
 import type { z } from 'zod';
 import {
@@ -939,6 +941,21 @@ class MongoDBService {
         }, 'Error saving game record');
     }
 
+    /**
+     * Stamps a Bo3 match concession/timeout result onto all game records
+     * already saved for that match. Called when the match ends between games
+     * (no active game object) so there is no new game record to save.
+     */
+    public updateBo3MatchEndResultAsync(matchId: string, endResult: IBo3SetEndResultEntity): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.GAME_RECORDS);
+            await collection.updateMany(
+                { matchId, gamesToWinMode: GamesToWinMode.BestOfThree as const },
+                { $set: { bo3SetEndResult: endResult } }
+            );
+        }, 'Error updating Bo3 match end result');
+    }
+
     private buildUserScopedGameRecordFilter(
         userId: string,
         options: IUserScopedGameRecordFilters
@@ -1301,24 +1318,80 @@ class MongoDBService {
                 { $match: match },
                 // Sort by sequenceNumber so $first picks up game 1's firstPlayerId
                 { $sort: { sequenceNumber: 1 } },
-                // Group by matchId — count wins for this user in each match
+                // Group by matchId — count wins for this user and opponent in each match,
+                // and collect bo3SetEndResult data
                 {
                     $group: {
                         _id: '$matchId',
                         myWins: {
                             $sum: { $cond: [{ $eq: ['$winnerId', userId] }, 1, 0] }
                         },
+                        opponentWins: {
+                            $sum: {
+                                $cond: [
+                                    { $and: [{ $ne: ['$winnerId', userId] }, { $ne: ['$winnerId', 'draw'] }] },
+                                    1, 0
+                                ]
+                            }
+                        },
                         totalGames: { $sum: 1 },
                         // Track first game's firstPlayerId to know if user was OTP for the match
                         firstGameFirstPlayer: { $first: '$firstPlayerId' },
+                        // Collect bo3SetEndResult forfeiting player (present only when match ended by concede/timeout)
+                        _concedingPlayerId: { $max: '$bo3SetEndResult.concedingPlayerId' },
+                        _timeoutPlayerId: { $max: '$bo3SetEndResult.timeoutPlayerId' },
                     }
                 },
-                // Compute match result
+                // Derive the forfeiting player id (null if match ended naturally or by crash)
+                {
+                    $addFields: {
+                        _forfeitingPlayerId: {
+                            $cond: {
+                                if: { $or: [
+                                    { $ne: [{ $ifNull: ['$_concedingPlayerId', null] }, null] },
+                                    { $ne: [{ $ifNull: ['$_timeoutPlayerId', null] }, null] },
+                                ] },
+                                then: { $ifNull: ['$_concedingPlayerId', '$_timeoutPlayerId'] },
+                                else: null
+                            }
+                        }
+                    }
+                },
+                // Exclude incomplete matches: a match is complete only if a player reached 2 wins
+                // OR there is a known forfeiting player (concede/timeout). Server crashes produce
+                // neither condition and must be excluded entirely.
+                {
+                    $match: {
+                        $or: [
+                            { myWins: { $gte: 2 } },
+                            { opponentWins: { $gte: 2 } },
+                            { _forfeitingPlayerId: { $ne: null } },
+                        ]
+                    }
+                },
+                // Compute match result, using _forfeitingPlayerId when present to override win/loss
                 {
                     $project: {
-                        matchWon: { $gte: ['$myWins', 2] },
-                        matchLost: { $lt: ['$myWins', { $subtract: ['$totalGames', '$myWins'] }] },
-                        isDraw: { $eq: ['$myWins', { $subtract: ['$totalGames', '$myWins'] }] },
+                        matchWon: {
+                            $cond: [
+                                { $ne: ['$_forfeitingPlayerId', null] },
+                                // Forfeiting player known: I won if the forfeiting player is NOT me
+                                { $ne: ['$_forfeitingPlayerId', userId] },
+                                // Natural completion: I won if I reached 2 wins
+                                { $gte: ['$myWins', 2] }
+                            ]
+                        },
+                        matchLost: {
+                            $cond: [
+                                { $ne: ['$_forfeitingPlayerId', null] },
+                                // Forfeiting player known: I lost if the forfeiting player IS me
+                                { $eq: ['$_forfeitingPlayerId', userId] },
+                                // Natural completion: I lost if opponent reached 2 wins
+                                { $gte: ['$opponentWins', 2] }
+                            ]
+                        },
+                        // In well-defined Bo3 matches there are no draws; this is always false after filtering
+                        isDraw: { $literal: false },
                         wasOtp: { $eq: ['$firstGameFirstPlayer', userId] },
                     }
                 },

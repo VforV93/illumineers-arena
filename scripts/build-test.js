@@ -1,8 +1,11 @@
 const { execSync } = require('child_process');
 const fs = require('fs');
+const path = require('path');
 const rimraf = require('rimraf');
 
-const defaultNodeOptions = process.env.NODE_OPTIONS || '--max-old-space-size=6144';
+// Explicit node invocation (same idea as build-server.js) so heap size does not
+// depend on merging NODE_OPTIONS. Test tsconfig pulls in the full server graph.
+const TSC = 'node --max-old-space-size=8192 ' + path.join('node_modules', 'typescript', 'bin', 'tsc');
 
 function runCommand(command, env = {}) {
     console.log('----------------------');
@@ -16,8 +19,8 @@ function runCommand(command, env = {}) {
     });
 }
 
-function runTypeScriptCommand(command) {
-    runCommand(command, { NODE_OPTIONS: defaultNodeOptions });
+function runTypeScriptCommand(args) {
+    runCommand(`${TSC} ${args}`);
 }
 
 const isFast = process.argv.length > 2 && process.argv[2] === '--fast-build';
@@ -38,12 +41,12 @@ if (!buildAll && !fs.existsSync('./build/test/json')) {
 }
 
 if (!buildAll) {
-    runTypeScriptCommand('tsc -p ./test/tsconfig.json');
+    runTypeScriptCommand('-p ./test/tsconfig.json');
 } else {
     // Running both compilers in parallel can overwhelm CI runners because the
     // test config also includes the server sources. Build them sequentially
     // instead to keep memory usage predictable.
-    runTypeScriptCommand('tsc && tsc -p ./test/tsconfig.json && cpy ./test/json/ ./build/');
+    runCommand(`${TSC} && ${TSC} -p ./test/tsconfig.json && cpy ./test/json/ ./build/`);
 }
 
 runCommand('cpy ./card-data-version.txt ./build/server/');

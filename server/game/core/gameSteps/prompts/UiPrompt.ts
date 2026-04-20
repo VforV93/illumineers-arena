@@ -16,7 +16,7 @@ export abstract class UiPrompt extends BaseStep {
 
     // indicates that the player just became active for this prompt
     // this is passed to the FE for the sake of being able to inform the player by e.g. making a sound
-    protected playerIsNewlyActive = new Map<Player, boolean>();
+    private playerIsNewlyActive = new Map<Player, boolean>();
 
     public constructor(game: Game) {
         super(game);

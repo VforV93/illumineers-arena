@@ -24960,6 +24960,30 @@
     "type": "character"
   },
   {
+    "id": "6_WIL",
+    "internal_name": "agustin madrigal_exceptionally kind",
+    "name": "Agustin Madrigal",
+    "subtitle": "Exceptionally Kind",
+    "set": "WIL",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "12_WIL",
+    "internal_name": "monterey jack_hypnotized by cheese",
+    "name": "Monterey Jack",
+    "subtitle": "Hypnotized by Cheese",
+    "set": "WIL",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
     "id": "13_WIL",
     "internal_name": "bo peep_caring shepherd",
     "name": "Bo Peep",
@@ -25054,6 +25078,18 @@
     ],
     "ink_cost": 3,
     "type": "action"
+  },
+  {
+    "id": "33_WIL",
+    "internal_name": "safety rope",
+    "name": "Safety Rope",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2,
+    "type": "item"
   },
   {
     "id": "34_WIL",
@@ -25176,6 +25212,18 @@
     "type": "action"
   },
   {
+    "id": "66_WIL",
+    "internal_name": "super suit",
+    "name": "Super Suit",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 2,
+    "type": "item"
+  },
+  {
     "id": "67_WIL",
     "internal_name": "dunbroch family tapestry",
     "name": "DunBroch Family Tapestry",
@@ -25186,6 +25234,18 @@
     ],
     "ink_cost": 2,
     "type": "item"
+  },
+  {
+    "id": "68_WIL",
+    "internal_name": "ring of stones_place of legends",
+    "name": "Ring of Stones",
+    "subtitle": "Place of Legends",
+    "set": "WIL",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 4,
+    "type": "location"
   },
   {
     "id": "69_WIL",
@@ -25209,6 +25269,18 @@
       "emerald"
     ],
     "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "72_WIL",
+    "internal_name": "tod_nimble fox",
+    "name": "Tod",
+    "subtitle": "Nimble Fox",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 5,
     "type": "character"
   },
   {
@@ -25260,6 +25332,18 @@
     "type": "character"
   },
   {
+    "id": "88_WIL",
+    "internal_name": "joshua sweet_field surgeon",
+    "name": "Joshua Sweet",
+    "subtitle": "Field Surgeon",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
     "id": "89_WIL",
     "internal_name": "merida_gifted archer",
     "name": "Merida",
@@ -25282,6 +25366,30 @@
     ],
     "ink_cost": 6,
     "type": "character"
+  },
+  {
+    "id": "95_WIL",
+    "internal_name": "strange things",
+    "name": "Strange Things",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 4,
+    "type": "song"
+  },
+  {
+    "id": "100_WIL",
+    "internal_name": "gyro-evac",
+    "name": "Gyro-Evac",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3,
+    "type": "item"
   },
   {
     "id": "101_WIL",
@@ -25320,6 +25428,30 @@
     "type": "character"
   },
   {
+    "id": "111_WIL",
+    "internal_name": "jingle joe_sid's toy",
+    "name": "Jingle Joe",
+    "subtitle": "Sid's Toy",
+    "set": "WIL",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "113_WIL",
+    "internal_name": "roller bob_sid's toy",
+    "name": "Roller Bob",
+    "subtitle": "Sid's Toy",
+    "set": "WIL",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
     "id": "114_WIL",
     "internal_name": "hand-in-the-box_sid's toy",
     "name": "Hand-in-the-Box",
@@ -25341,6 +25473,18 @@
       "ruby"
     ],
     "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "118_WIL",
+    "internal_name": "dash parr_super speedy",
+    "name": "Dash Parr",
+    "subtitle": "Super Speedy",
+    "set": "WIL",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 5,
     "type": "character"
   },
   {
@@ -25428,6 +25572,18 @@
     "type": "action"
   },
   {
+    "id": "131_WIL",
+    "internal_name": "like a bird in the sky",
+    "name": "Like A Bird In the Sky",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 2,
+    "type": "song"
+  },
+  {
     "id": "135_WIL",
     "internal_name": "remote inklands_desert ruins",
     "name": "Remote Inklands",
@@ -25488,6 +25644,30 @@
     "type": "character"
   },
   {
+    "id": "169_WIL",
+    "internal_name": "shepherd's journal",
+    "name": "Shepherd's Journal",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2,
+    "type": "item"
+  },
+  {
+    "id": "170_WIL",
+    "internal_name": "casa madrigal_courtyard",
+    "name": "Casa Madrigal",
+    "subtitle": "Courtyard",
+    "set": "WIL",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 4,
+    "type": "location"
+  },
+  {
     "id": "171_WIL",
     "internal_name": "pocahontas_steadfast traveler",
     "name": "Pocahontas",
@@ -25536,6 +25716,18 @@
     "type": "character"
   },
   {
+    "id": "192_WIL",
+    "internal_name": "john smith_skillful explorer",
+    "name": "John Smith",
+    "subtitle": "Skillful Explorer",
+    "set": "WIL",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 1,
+    "type": "character"
+  },
+  {
     "id": "195_WIL",
     "internal_name": "mrs. incredible_determined rescuer",
     "name": "Mrs. Incredible",
@@ -25572,6 +25764,18 @@
     "type": "song"
   },
   {
+    "id": "200_WIL",
+    "internal_name": "plunger crossbow",
+    "name": "Plunger Crossbow",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 1,
+    "type": "item"
+  },
+  {
     "id": "201_WIL",
     "internal_name": "syndrome's remote",
     "name": "Syndrome's Remote",
@@ -25581,6 +25785,18 @@
       "steel"
     ],
     "ink_cost": 2,
+    "type": "item"
+  },
+  {
+    "id": "202_WIL",
+    "internal_name": "club door",
+    "name": "Club Door",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 3,
     "type": "item"
   },
   {

@@ -1,0 +1,30 @@
+{
+  "name": "Agustin Madrigal",
+  "subtitle": "Exceptionally Kind",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Mentor",
+    "Madrigal"
+  ],
+  "rules_text": "<Support> (Whenever this character quests, you may add their {S} to another chosen character's {S} this turn.)",
+  "flavor_text": "\"I'm happy to bring these arepas to the oasis, mi vida. Just think how much more I could help if I had a gift.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "6"
+  },
+  "rarity": "common",
+  "id": "6_WIL",
+  "internal_name": "agustin madrigal_exceptionally kind"
+}

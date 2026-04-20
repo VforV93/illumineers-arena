@@ -1,0 +1,21 @@
+{
+  "name": "Super Suit",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Simple, Elegant\\ When you play this item, if you have a Hero character in play, gain 1 lore.\n\n\\Suit Up\\ {E}, 2 {I} — If you played a Hero character this turn, draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "66"
+  },
+  "rarity": "uncommon",
+  "id": "66_WIL",
+  "internal_name": "super suit"
+}

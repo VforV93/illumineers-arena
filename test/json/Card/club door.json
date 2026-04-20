@@ -1,0 +1,21 @@
+{
+  "name": "Club Door",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Welcome Back, Sir\\ If you have a character named Fat Cat in play, you may play this card for free.\n\n\\Cool Cats Only\\ Your locations can't be challenged by characters with cost 2 or less.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "202"
+  },
+  "rarity": "uncommon",
+  "id": "202_WIL",
+  "internal_name": "club door"
+}

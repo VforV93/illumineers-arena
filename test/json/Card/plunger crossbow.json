@@ -1,0 +1,21 @@
+{
+  "name": "Plunger Crossbow",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Suction Technology\\ {E}, 2 {I} — Draw a card, then choose and discard a card.",
+  "flavor_text": "“All right, just let me adjust the trajectory.”\n—Gadget Hackwrench",
+  "set_id": {
+    "set": "WIL",
+    "number": "200"
+  },
+  "rarity": "common",
+  "id": "200_WIL",
+  "internal_name": "plunger crossbow"
+}

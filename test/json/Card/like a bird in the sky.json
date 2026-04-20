@@ -1,0 +1,23 @@
+{
+  "name": "Like A Bird In the Sky",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 2 or more can {E} to sing this song for free.) \n\nChosen character gets +1 {L} and gains <Evasive> until the start of your next turn. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "131"
+  },
+  "rarity": "common",
+  "id": "131_WIL",
+  "internal_name": "like a bird in the sky"
+}

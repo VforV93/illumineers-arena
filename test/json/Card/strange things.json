@@ -1,0 +1,23 @@
+{
+  "name": "Strange Things",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 4 or more can {E} to sing this song for free.) \n\nUp to 2 chosen characters can't quest until the start of your next turn. Draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "95"
+  },
+  "rarity": "uncommon",
+  "id": "95_WIL",
+  "internal_name": "strange things"
+}

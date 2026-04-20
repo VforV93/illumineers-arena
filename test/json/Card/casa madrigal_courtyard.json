@@ -1,0 +1,24 @@
+{
+  "name": "Casa Madrigal",
+  "subtitle": "Courtyard",
+  "type": "location",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "willpower": 7,
+  "quest_value": 2,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Healing Home\\ Whenever a character quests while here, you may remove up to 2 damage from them. Then, you may remove up to 2 damage from this location.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "170"
+  },
+  "rarity": "common",
+  "id": "170_WIL",
+  "internal_name": "casa madrigal_courtyard"
+}

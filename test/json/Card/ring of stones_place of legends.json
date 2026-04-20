@@ -1,0 +1,24 @@
+{
+  "name": "Ring of Stones",
+  "subtitle": "Place of Legends",
+  "type": "location",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "willpower": 7,
+  "quest_value": 1,
+  "move_cost": 3,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Follow Your Fate\\ Your exerted characters can move here for free.\n\n\\Part the Veil\\ Once during your turn, whenever a character moves here, gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "68"
+  },
+  "rarity": "rare",
+  "id": "68_WIL",
+  "internal_name": "ring of stones_place of legends"
+}

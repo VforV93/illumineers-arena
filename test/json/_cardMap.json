@@ -24960,6 +24960,18 @@
     "type": "character"
   },
   {
+    "id": "5_WIL",
+    "internal_name": "pedro madrigal_family patriarch",
+    "name": "Pedro Madrigal",
+    "subtitle": "Family Patriarch",
+    "set": "WIL",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
     "id": "6_WIL",
     "internal_name": "agustin madrigal_exceptionally kind",
     "name": "Agustin Madrigal",
@@ -24969,6 +24981,42 @@
       "amber"
     ],
     "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "7_WIL",
+    "internal_name": "alan-a-dale_loyal bard",
+    "name": "Alan-a-Dale",
+    "subtitle": "Loyal Bard",
+    "set": "WIL",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "8_WIL",
+    "internal_name": "prince eric_noble swordsman",
+    "name": "Prince Eric",
+    "subtitle": "Noble Swordsman",
+    "set": "WIL",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "9_WIL",
+    "internal_name": "dolores madrigal_hears everything",
+    "name": "Dolores Madrigal",
+    "subtitle": "Hears Everything",
+    "set": "WIL",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 5,
     "type": "character"
   },
   {
@@ -24993,6 +25041,18 @@
       "amber"
     ],
     "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "14_WIL",
+    "internal_name": "chip_retrieval expert",
+    "name": "Chip",
+    "subtitle": "Retrieval Expert",
+    "set": "WIL",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 4,
     "type": "character"
   },
   {
@@ -25068,6 +25128,18 @@
     "type": "character"
   },
   {
+    "id": "27_WIL",
+    "internal_name": "chip_team player",
+    "name": "Chip",
+    "subtitle": "Team Player",
+    "set": "WIL",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 6,
+    "type": "character"
+  },
+  {
     "id": "31_WIL",
     "internal_name": "metamorphosis",
     "name": "Metamorphosis",
@@ -25116,6 +25188,42 @@
     "type": "character"
   },
   {
+    "id": "36_WIL",
+    "internal_name": "alma madrigal_leading the way",
+    "name": "Alma Madrigal",
+    "subtitle": "Leading the Way",
+    "set": "WIL",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 2,
+    "type": "character"
+  },
+  {
+    "id": "41_WIL",
+    "internal_name": "grumpy_soreheaded miner",
+    "name": "Grumpy",
+    "subtitle": "Soreheaded Miner",
+    "set": "WIL",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 7,
+    "type": "character"
+  },
+  {
+    "id": "45_WIL",
+    "internal_name": "alma madrigal_heart of the family",
+    "name": "Alma Madrigal",
+    "subtitle": "Heart of the Family",
+    "set": "WIL",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
     "id": "47_WIL",
     "internal_name": "will o' the wisp_forest spirit",
     "name": "Will o' the Wisp",
@@ -25152,10 +25260,46 @@
     "type": "character"
   },
   {
+    "id": "54_WIL",
+    "internal_name": "edna mode_fashion designer",
+    "name": "Edna Mode",
+    "subtitle": "Fashion Designer",
+    "set": "WIL",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
     "id": "55_WIL",
     "internal_name": "maleficent_imperious traveler",
     "name": "Maleficent",
     "subtitle": "Imperious Traveler",
+    "set": "WIL",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "57_WIL",
+    "internal_name": "mor'du_savage cursed prince",
+    "name": "Mor'du",
+    "subtitle": "Savage Cursed Prince",
+    "set": "WIL",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "58_WIL",
+    "internal_name": "alma madrigal_keeper of the flame",
+    "name": "Alma Madrigal",
+    "subtitle": "Keeper of the Flame",
     "set": "WIL",
     "ink_colors": [
       "amethyst"
@@ -25197,6 +25341,18 @@
       "amethyst"
     ],
     "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "62_WIL",
+    "internal_name": "luisa madrigal_pushing through",
+    "name": "Luisa Madrigal",
+    "subtitle": "Pushing Through",
+    "set": "WIL",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 1,
     "type": "character"
   },
   {
@@ -25284,10 +25440,46 @@
     "type": "character"
   },
   {
+    "id": "73_WIL",
+    "internal_name": "helga sinclair_no backup needed",
+    "name": "Helga Sinclair",
+    "subtitle": "No Backup Needed",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
     "id": "74_WIL",
     "internal_name": "the witch_wily woodcarver",
     "name": "The Witch",
     "subtitle": "Wily Woodcarver",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "77_WIL",
+    "internal_name": "rc_remote-controlled car",
+    "name": "RC",
+    "subtitle": "Remote-Controlled Car",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 1,
+    "type": "character"
+  },
+  {
+    "id": "78_WIL",
+    "internal_name": "lord macguffin_clever swordsman",
+    "name": "Lord MacGuffin",
+    "subtitle": "Clever Swordsman",
     "set": "WIL",
     "ink_colors": [
       "emerald"
@@ -25320,6 +25512,18 @@
     "type": "character"
   },
   {
+    "id": "81_WIL",
+    "internal_name": "peter pan_searching far and wide",
+    "name": "Peter Pan",
+    "subtitle": "Searching Far and Wide",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
     "id": "84_WIL",
     "internal_name": "donald duck_distracted traveler",
     "name": "Donald Duck",
@@ -25329,6 +25533,30 @@
       "emerald"
     ],
     "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "86_WIL",
+    "internal_name": "elinor_renowned diplomat",
+    "name": "Elinor",
+    "subtitle": "Renowned Diplomat",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "87_WIL",
+    "internal_name": "lyle tiberius rourke_adventurer for hire",
+    "name": "Lyle Tiberius Rourke",
+    "subtitle": "Adventurer for Hire",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 2,
     "type": "character"
   },
   {
@@ -25356,6 +25584,18 @@
     "type": "character"
   },
   {
+    "id": "91_WIL",
+    "internal_name": "buzz lightyear_jungle ranger",
+    "name": "Buzz Lightyear",
+    "subtitle": "Jungle Ranger",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 7,
+    "type": "character"
+  },
+  {
     "id": "92_WIL",
     "internal_name": "cruella de vil_judgmental traveler",
     "name": "Cruella De Vil",
@@ -25365,6 +25605,18 @@
       "emerald"
     ],
     "ink_cost": 6,
+    "type": "character"
+  },
+  {
+    "id": "94_WIL",
+    "internal_name": "the huntsman_on the queen's orders",
+    "name": "The Huntsman",
+    "subtitle": "On the Queen's Orders",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 3,
     "type": "character"
   },
   {
@@ -25378,6 +25630,18 @@
     ],
     "ink_cost": 4,
     "type": "song"
+  },
+  {
+    "id": "97_WIL",
+    "internal_name": "the family scattered",
+    "name": "The Family Scattered",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "emerald"
+    ],
+    "ink_cost": 8,
+    "type": "action"
   },
   {
     "id": "100_WIL",
@@ -25416,6 +25680,30 @@
     "type": "location"
   },
   {
+    "id": "105_WIL",
+    "internal_name": "lyle tiberius rourke_looking for his moment",
+    "name": "Lyle Tiberius Rourke",
+    "subtitle": "Looking for His Moment",
+    "set": "WIL",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "106_WIL",
+    "internal_name": "pegasus_searching high and low",
+    "name": "Pegasus",
+    "subtitle": "Searching High and Low",
+    "set": "WIL",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 6,
+    "type": "character"
+  },
+  {
     "id": "107_WIL",
     "internal_name": "audrey ramirez_gutsy mechanic",
     "name": "Audrey Ramirez",
@@ -25425,6 +25713,18 @@
       "ruby"
     ],
     "ink_cost": 1,
+    "type": "character"
+  },
+  {
+    "id": "109_WIL",
+    "internal_name": "zeus_defiant god",
+    "name": "Zeus",
+    "subtitle": "Defiant God",
+    "set": "WIL",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 5,
     "type": "character"
   },
   {
@@ -25473,6 +25773,18 @@
       "ruby"
     ],
     "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "116_WIL",
+    "internal_name": "copper_big dog",
+    "name": "Copper",
+    "subtitle": "Big Dog",
+    "set": "WIL",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 6,
     "type": "character"
   },
   {
@@ -25584,6 +25896,42 @@
     "type": "song"
   },
   {
+    "id": "132_WIL",
+    "internal_name": "hero work",
+    "name": "Hero Work",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 2,
+    "type": "action"
+  },
+  {
+    "id": "133_WIL",
+    "internal_name": "dangerous plan",
+    "name": "Dangerous Plan",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 1,
+    "type": "action"
+  },
+  {
+    "id": "134_WIL",
+    "internal_name": "amazu's inkcaster",
+    "name": "Amazu's Inkcaster",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "ruby"
+    ],
+    "ink_cost": 2,
+    "type": "item"
+  },
+  {
     "id": "135_WIL",
     "internal_name": "remote inklands_desert ruins",
     "name": "Remote Inklands",
@@ -25596,6 +25944,42 @@
     "type": "location"
   },
   {
+    "id": "137_WIL",
+    "internal_name": "robin hood_desert wanderer",
+    "name": "Robin Hood",
+    "subtitle": "Desert Wanderer",
+    "set": "WIL",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 1,
+    "type": "character"
+  },
+  {
+    "id": "140_WIL",
+    "internal_name": "fauna_good-natured fairy",
+    "name": "Fauna",
+    "subtitle": "Good-Natured Fairy",
+    "set": "WIL",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 1,
+    "type": "character"
+  },
+  {
+    "id": "141_WIL",
+    "internal_name": "flora_strong-willed fairy",
+    "name": "Flora",
+    "subtitle": "Strong-Willed Fairy",
+    "set": "WIL",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
     "id": "145_WIL",
     "internal_name": "gadget hackwrench_resourceful mechanic",
     "name": "Gadget Hackwrench",
@@ -25605,6 +25989,18 @@
       "sapphire"
     ],
     "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "146_WIL",
+    "internal_name": "norton nimnul_misanthropic genius",
+    "name": "Norton Nimnul",
+    "subtitle": "Misanthropic Genius",
+    "set": "WIL",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 3,
     "type": "character"
   },
   {
@@ -25632,6 +26028,18 @@
     "type": "character"
   },
   {
+    "id": "152_WIL",
+    "internal_name": "dr. sara bellum_head of research",
+    "name": "Dr. Sara Bellum",
+    "subtitle": "Head of Research",
+    "set": "WIL",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
     "id": "155_WIL",
     "internal_name": "cinderella_resourceful traveler",
     "name": "Cinderella",
@@ -25642,6 +26050,66 @@
     ],
     "ink_cost": 4,
     "type": "character"
+  },
+  {
+    "id": "157_WIL",
+    "internal_name": "kida_discovering the unknown",
+    "name": "Kida",
+    "subtitle": "Discovering the Unknown",
+    "set": "WIL",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 3,
+    "type": "character"
+  },
+  {
+    "id": "158_WIL",
+    "internal_name": "kashekim_wise king",
+    "name": "Kashekim",
+    "subtitle": "Wise King",
+    "set": "WIL",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 5,
+    "type": "character"
+  },
+  {
+    "id": "164_WIL",
+    "internal_name": "escape plan",
+    "name": "Escape Plan",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 5,
+    "type": "action"
+  },
+  {
+    "id": "166_WIL",
+    "internal_name": "julieta's arepas",
+    "name": "Julieta's Arepas",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 1,
+    "type": "item"
+  },
+  {
+    "id": "168_WIL",
+    "internal_name": "gadget's goggles",
+    "name": "Gadget's Goggles",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "sapphire"
+    ],
+    "ink_cost": 2,
+    "type": "item"
   },
   {
     "id": "169_WIL",
@@ -25692,6 +26160,42 @@
     "type": "character"
   },
   {
+    "id": "181_WIL",
+    "internal_name": "lord macintosh_wiry and high-strung",
+    "name": "Lord Macintosh",
+    "subtitle": "Wiry and High-Strung",
+    "set": "WIL",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "182_WIL",
+    "internal_name": "fat cat_felonious feline",
+    "name": "Fat Cat",
+    "subtitle": "Felonious Feline",
+    "set": "WIL",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 6,
+    "type": "character"
+  },
+  {
+    "id": "184_WIL",
+    "internal_name": "omnidroid_v.9",
+    "name": "Omnidroid",
+    "subtitle": "V.9",
+    "set": "WIL",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 4,
+    "type": "character"
+  },
+  {
     "id": "185_WIL",
     "internal_name": "mr. incredible_taking out the trash",
     "name": "Mr. Incredible",
@@ -25701,6 +26205,18 @@
       "steel"
     ],
     "ink_cost": 4,
+    "type": "character"
+  },
+  {
+    "id": "186_WIL",
+    "internal_name": "lord dingwall_bullheaded",
+    "name": "Lord Dingwall",
+    "subtitle": "Bullheaded",
+    "set": "WIL",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 5,
     "type": "character"
   },
   {
@@ -25737,6 +26253,18 @@
       "steel"
     ],
     "ink_cost": 7,
+    "type": "character"
+  },
+  {
+    "id": "196_WIL",
+    "internal_name": "diablo_stone servant",
+    "name": "Diablo",
+    "subtitle": "Stone Servant",
+    "set": "WIL",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2,
     "type": "character"
   },
   {
@@ -25824,6 +26352,30 @@
     "type": "action"
   },
   {
+    "id": "225_WIL",
+    "internal_name": "you've got a friend in me",
+    "name": "You've Got a Friend in Me",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "amber"
+    ],
+    "ink_cost": 3,
+    "type": "song"
+  },
+  {
+    "id": "226_WIL",
+    "internal_name": "frozone_super cool",
+    "name": "Frozone",
+    "subtitle": "Super Cool",
+    "set": "WIL",
+    "ink_colors": [
+      "amethyst"
+    ],
+    "ink_cost": 6,
+    "type": "character"
+  },
+  {
     "id": "237_WIL",
     "internal_name": "what else can i do?",
     "name": "What Else Can I Do?",
@@ -25833,6 +26385,18 @@
       "sapphire"
     ],
     "ink_cost": 5,
+    "type": "song"
+  },
+  {
+    "id": "240_WIL",
+    "internal_name": "touch the sky",
+    "name": "Touch the Sky",
+    "subtitle": "",
+    "set": "WIL",
+    "ink_colors": [
+      "steel"
+    ],
+    "ink_cost": 2,
     "type": "song"
   },
   {

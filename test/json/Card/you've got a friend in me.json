@@ -1,0 +1,23 @@
+{
+  "name": "You've Got a Friend in Me",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "Look at the top 4 cards of your deck. You may reveal up to 2 Toy character cards and put them into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "225"
+  },
+  "rarity": "enchanted",
+  "id": "225_WIL",
+  "internal_name": "you've got a friend in me"
+}

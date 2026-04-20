@@ -1,0 +1,30 @@
+{
+  "name": "Luisa Madrigal",
+  "subtitle": "Pushing Through",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 0,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "<Challenger> +2 (While challenging, this character gets +2 {S}.)",
+  "flavor_text": "\"One way . . . or another . . . I'm getting . . . all of you . . . up . . . this mountain!\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "62"
+  },
+  "rarity": "common",
+  "id": "62_WIL",
+  "internal_name": "luisa madrigal_pushing through"
+}

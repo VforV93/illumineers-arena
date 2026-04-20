@@ -1,0 +1,29 @@
+{
+  "name": "The Huntsman",
+  "subtitle": "On the Queen's Orders",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "<Ward> (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "“Even you wouldn't be fool enough to disobey my orders a second time.”\n—The Queen",
+  "set_id": {
+    "set": "WIL",
+    "number": "94"
+  },
+  "rarity": "uncommon",
+  "id": "94_WIL",
+  "internal_name": "the huntsman_on the queen's orders"
+}

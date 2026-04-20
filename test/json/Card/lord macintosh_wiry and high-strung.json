@@ -1,0 +1,27 @@
+{
+  "name": "Lord Macintosh",
+  "subtitle": "Wiry and High-Strung",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Tough It Out\\ This character may enter play exerted to give chosen character <Resist> +2 until the start of your next turn. (Damage dealt to them is reduced by 2.)",
+  "flavor_text": "\"Clan Macintosh fears no flower, vine, or tree. We dinnae mess with shrubs, though.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "181"
+  },
+  "rarity": "uncommon",
+  "id": "181_WIL",
+  "internal_name": "lord macintosh_wiry and high-strung"
+}

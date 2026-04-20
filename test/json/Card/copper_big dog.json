@@ -1,0 +1,27 @@
+{
+  "name": "Copper",
+  "subtitle": "Big Dog",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 7,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"I'll clear this ol' vine out, if I have to do it one root at a time.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "116"
+  },
+  "rarity": "uncommon",
+  "id": "116_WIL",
+  "internal_name": "copper_big dog"
+}

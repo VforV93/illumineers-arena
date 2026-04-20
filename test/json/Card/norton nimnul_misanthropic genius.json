@@ -1,0 +1,28 @@
+{
+  "name": "Norton Nimnul",
+  "subtitle": "Misanthropic Genius",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Inventor"
+  ],
+  "rules_text": "\\Devitalizer Ray\\ Once during your turn, whenever you play an item, chosen opposing character gets -2 {S} this turn.",
+  "flavor_text": "\"Another successful test! This brilliant devitalizer ray technology will be my finest invention yet!\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "146"
+  },
+  "rarity": "uncommon",
+  "id": "146_WIL",
+  "internal_name": "norton nimnul_misanthropic genius"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Dangerous Plan",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Draw 2 cards. Then, discard a card at random.",
+  "flavor_text": "Audrey: \"<This> was your plan?!\"\nMilo: \"I didn't anticipate the flowers, but it can still work!\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "133"
+  },
+  "rarity": "common",
+  "id": "133_WIL",
+  "internal_name": "dangerous plan"
+}

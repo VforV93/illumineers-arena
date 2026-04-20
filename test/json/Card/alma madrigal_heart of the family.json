@@ -1,0 +1,28 @@
+{
+  "name": "Alma Madrigal",
+  "subtitle": "Heart of the Family",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Madrigal"
+  ],
+  "rules_text": "\\Find a Way\\ Whenever this character quests, move up to 1 damage from chosen character of yours to chosen opposing character.",
+  "flavor_text": "“Everybody makes mistakes. What's important is that we recognize them.”",
+  "set_id": {
+    "set": "WIL",
+    "number": "45"
+  },
+  "rarity": "common",
+  "id": "45_WIL",
+  "internal_name": "alma madrigal_heart of the family"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "RC",
+  "subtitle": "Remote-Controlled Car",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Toy",
+    "Racer"
+  ],
+  "rules_text": "\\Low Batteries\\ This character can't quest or challenge unless you pay 1 {I}. (You pay this cost each time.)",
+  "flavor_text": "Racing around Andy's room is fun, but he <really> loves going off road.",
+  "set_id": {
+    "set": "WIL",
+    "number": "77"
+  },
+  "rarity": "common",
+  "id": "77_WIL",
+  "internal_name": "rc_remote-controlled car"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Grumpy",
+  "subtitle": "Soreheaded Miner",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 7,
+  "willpower": 7,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Seven_Dwarfs"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"Watch what yer doin'. Ya nearly put me through a wall with that sneeze! Ya wanna bring the whole mine down?!\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "41"
+  },
+  "rarity": "common",
+  "id": "41_WIL",
+  "internal_name": "grumpy_soreheaded miner"
+}

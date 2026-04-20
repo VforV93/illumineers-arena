@@ -1,0 +1,21 @@
+{
+  "name": "Amazu's Inkcaster",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\On the Horizon\\ {E}, 1 {I} — Look at the top 4 cards of your deck. You may reveal a location card and put it into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "\"It always points the way to new adventures.\"\n—Amazu, an Illumineer",
+  "set_id": {
+    "set": "WIL",
+    "number": "134"
+  },
+  "rarity": "uncommon",
+  "id": "134_WIL",
+  "internal_name": "amazu's inkcaster"
+}

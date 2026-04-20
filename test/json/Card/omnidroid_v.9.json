@@ -1,0 +1,29 @@
+{
+  "name": "Omnidroid",
+  "subtitle": "V.9",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Robot"
+  ],
+  "rules_text": "<Shift> 2 {I} (You may pay 2 {I} to play this on top of one of your characters named Omnidroid.)\n\n\\Enemy Detected\\ When you play this character, if you used <Shift> to play it, you may deal 2 damage to chosen character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "184"
+  },
+  "rarity": "uncommon",
+  "id": "184_WIL",
+  "internal_name": "omnidroid_v.9"
+}

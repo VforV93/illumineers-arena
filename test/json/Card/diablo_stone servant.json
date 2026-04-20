@@ -1,0 +1,27 @@
+{
+  "name": "Diablo",
+  "subtitle": "Stone Servant",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "\\Cruel Intent\\ While you have a Villain character in play, this character gets +2 {S} and +1 {L}.\n\n\\Villainous Bond\\ While this character is exerted, your Villain characters can't be challenged.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "196"
+  },
+  "rarity": "super",
+  "id": "196_WIL",
+  "internal_name": "diablo_stone servant"
+}

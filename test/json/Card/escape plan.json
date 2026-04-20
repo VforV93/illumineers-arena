@@ -1,0 +1,21 @@
+{
+  "name": "Escape Plan",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "You can't play this action unless 2 or more cards were put into your discard this turn.\n\nEach player chooses 2 of their characters and puts them into their inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "164"
+  },
+  "rarity": "rare",
+  "id": "164_WIL",
+  "internal_name": "escape plan"
+}

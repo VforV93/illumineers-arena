@@ -1,0 +1,29 @@
+{
+  "name": "Alan-a-Dale",
+  "subtitle": "Loyal Bard",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "<Singer> 4 (This character counts as cost 4 to sing songs.)",
+  "flavor_text": "\"When the vine was loomin' large\nAnd had us all feelin' down\nOl' Martin stood up, took charge\nAnd now we're Illuminary bound\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "7"
+  },
+  "rarity": "common",
+  "id": "7_WIL",
+  "internal_name": "alan-a-dale_loyal bard"
+}

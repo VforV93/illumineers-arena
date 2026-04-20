@@ -1,0 +1,27 @@
+{
+  "name": "Lyle Tiberius Rourke",
+  "subtitle": "Adventurer for Hire",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "\\Eye for Value\\ When you play this character, you may draw a card, then choose and discard a card.\n\n\\Dirty Tricks\\ At the end of your turn, if 2 or more cards were put into your discard this turn, each opponent loses 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "87"
+  },
+  "rarity": "uncommon",
+  "id": "87_WIL",
+  "internal_name": "lyle tiberius rourke_adventurer for hire"
+}

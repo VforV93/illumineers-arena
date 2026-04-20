@@ -48,10 +48,12 @@ export class SetupPhase extends Phase {
             handlers: [
                 () => {
                     this.game.initialFirstPlayer = firstPlayer;
+                    this.game.resolvedFirstPlayerChooserId = firstPlayer.id;
                     this.game.firstPlayerChooser = null;
                 },
                 () => {
                     this.game.initialFirstPlayer = firstPlayer.opponent;
+                    this.game.resolvedFirstPlayerChooserId = firstPlayer.id;
                     this.game.firstPlayerChooser = null;
                 }
             ]

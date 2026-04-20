@@ -8,6 +8,8 @@
  * - Later turn rotation still refreshes to 150 seconds
  */
 
+import { skipDiceRoll } from '../../helpers/DiceRollTestHelper';
+
 /**
  * Find the player who currently has interactive buttons in their prompt.
  * Used to find who is being prompted (as opposed to the waiting player).
@@ -41,6 +43,9 @@ function clickPromptButton(game, player, buttonText) {
  * Returns the initialFirstPlayer selected.
  */
 function advancePastFirstPlayerChoice(game) {
+    // Drive through the dice roll phase that precedes the ChooseModal
+    skipDiceRoll(game);
+
     // The prompted player (die winner) clicks 'Yourself' to be first
     const dieWinner = getPlayerWithButtons(game);
     if (!dieWinner) {
@@ -72,7 +77,8 @@ describe('Mulligan Timer Reset', function() {
             it('should give the die winner 30 seconds to choose who starts', async function() {
                 const { game } = await setupTimerTestGame();
 
-                // At this point we're at the "choose first player" prompt
+                // Drive through the dice roll phase first, then we're at the ChooseModal
+                skipDiceRoll(game);
                 const dieWinner = getPlayerWithButtons(game);
                 expect(dieWinner).toBeDefined();
 

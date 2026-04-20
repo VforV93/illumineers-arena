@@ -1,5 +1,5 @@
 import type { Card } from './card/Card';
-import type { IButton, IControls, IDisplayCard, IDistributeAmongTargetsPromptData, PromptType, SelectCardMode } from './gameSteps/PromptInterfaces';
+import type { IButton, IControls, IDiceRollState, IDisplayCard, IDistributeAmongTargetsPromptData, PromptType, SelectCardMode } from './gameSteps/PromptInterfaces';
 import type { Player } from './Player';
 
 export interface IPlayerPromptStateProperties {
@@ -20,6 +20,7 @@ export interface IPlayerPromptStateProperties {
     displayCards?: IDisplayCard[];
     perCardButtons?: IButton[];
     isOpponentEffect?: boolean;
+    diceRollState?: IDiceRollState;
 
     // not included in the state passed to the FE
     attackTargetingHighlightAttacker?: Card;
@@ -49,6 +50,7 @@ export class PlayerPromptState {
     public perCardButtons: IButton[] = [];
     public isOpponentEffect = null;
     public playerIsNewlyActive = false;
+    public diceRollState?: IDiceRollState = null;
 
     // not included in the state passed to the FE
     public attackTargetingHighlightAttacker?: Card = null;
@@ -99,6 +101,7 @@ export class PlayerPromptState {
         this.perCardButtons = prompt.perCardButtons ?? [];
         this.isOpponentEffect = prompt.isOpponentEffect;
         this.playerIsNewlyActive = prompt.playerIsNewlyActive;
+        this.diceRollState = prompt.diceRollState;
 
         // not included in the state passed to the FE
         this.attackTargetingHighlightAttacker = prompt.attackTargetingHighlightAttacker;
@@ -155,6 +158,7 @@ export class PlayerPromptState {
             perCardButtons: this.perCardButtons,
             isOpponentEffect: this.isOpponentEffect,
             playerIsNewlyActive: this.playerIsNewlyActive,
+            diceRollState: this.diceRollState,
             // attackTargetingHighlightAttacker is explicitly not included, it's not for passing to the FE
         };
     }

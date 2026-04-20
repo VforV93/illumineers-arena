@@ -20,6 +20,7 @@ const { GameEvent } = require('./event/GameEvent.js');
 const { StateWatcherRegistrar } = require('./stateWatcher/StateWatcherRegistrar.js');
 const { SimpleStep } = require('./gameSteps/SimpleStep.js');
 const { SetupPhase } = require('./gameSteps/phases/SetupPhase.js');
+const { ChooseFirstPlayerPhase } = require('./gameSteps/phases/ChooseFirstPlayerPhase.js');
 const { PhaseName } = require('./Constants.js');
 const { AbilityResolver } = require('./gameSteps/AbilityResolver');
 
@@ -914,7 +915,7 @@ class Game extends EventEmitter {
         }
 
         this.resolveGameState(true);
-        this.pipeline.initialise([new SetupPhase(this), new SimpleStep(this, () => this.beginRound(), 'beginRound')]);
+        this.pipeline.initialise([new ChooseFirstPlayerPhase(this), new SetupPhase(this), new SimpleStep(this, () => this.beginRound(), 'beginRound')]);
 
         this.playStarted = true;
         this.startedAt = new Date();

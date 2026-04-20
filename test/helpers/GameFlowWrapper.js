@@ -6,6 +6,7 @@ const Game = require(path.join(buildServerRoot, 'game/core/Game.js'));
 const Settings = require(path.join(buildServerRoot, 'Settings.js'));
 const { GameMode } = require(path.join(buildServerRoot, 'GameMode.js'));
 const { PlayerInteractionWrapper } = require(path.join(buildTestHelpersRoot, 'PlayerInteractionWrapper.js'));
+const { isDiceRollActive: diceRollActiveHelper, skipDiceRoll: skipDiceRollHelper } = require(path.join(buildTestHelpersRoot, 'DiceRollTestHelper.js'));
 const Util = require('./Util.js');
 const TestSetupError = require('./TestSetupError.js');
 
@@ -35,6 +36,7 @@ class GameFlowWrapper {
             buildSafeTimeout: () => undefined,
             userTimeoutDisconnect: () => undefined,
             useActionTimer: options.useActionTimer ?? false,
+            preselectedFirstPlayerId: options.preselectedFirstPlayerId ?? null,
         };
 
         this.game = new Game(details, { router });
@@ -108,16 +110,52 @@ class GameFlowWrapper {
     }
 
     /**
+     * Returns true if the RollDicePrompt is currently active for any player.
+     */
+    isDiceRollActive() {
+        return diceRollActiveHelper(this.game);
+    }
+
+    /**
+     * Drives the RollDicePrompt state machine to completion so that
+     * firstPlayerChooser is set and the ChooseModal can be resolved.
+     */
+    skipDiceRollPhase() {
+        skipDiceRollHelper(this.game);
+    }
+
+    /**
      * Skips setup phase with defaults
      */
     skipSetupPhase() {
+        // Handle the dice roll prompt that runs inside ChooseFirstPlayerPhase
+        // before the ChooseModal for selecting the first player.
+        if (this.isDiceRollActive()) {
+            this.skipDiceRollPhase();
+        }
+
         const startingPlayer = (!!this.game.initialFirstPlayer ? this.allPlayers.find((playerWrapper) => playerWrapper.player.id === this.game.initialFirstPlayer.id) : this.player1) || this.player1;
         this.selectInitiativePlayer(startingPlayer);
         this.keepStartingHand();
     }
 
     selectInitiativePlayer(player) {
-        var promptedPlayer = this.getPromptedPlayer('You won the die. Choose the player to start:');
+        const DICE_ROLL_TITLE = 'You won the dice roll. Choose the player to start:';
+        const PRESELECTED_TITLE = 'You lost the previous game. Choose the player to start:';
+
+        var promptedPlayer = this.allPlayers.find(
+            (p) => p.hasPrompt(DICE_ROLL_TITLE) || p.hasPrompt(PRESELECTED_TITLE)
+        );
+
+        if (!promptedPlayer) {
+            var promptString = this.allPlayers
+                .map((p) => p.name + ': ' + Util.formatPrompt(p.currentPrompt(), p.currentActionTargets))
+                .join('\n\n');
+            throw new TestSetupError(
+                `No players are being prompted with the choose-first-player prompt. Current prompts are:\n\n${promptString}`
+            );
+        }
+
         if (player === promptedPlayer) {
             promptedPlayer.clickPrompt('Yourself');
         } else {

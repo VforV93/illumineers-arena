@@ -24,6 +24,14 @@ export enum PromptType {  // TODO: clean this up
     DistributeAmongTargets = 'distributeAmongTargets',
     TriggerWindow = 'triggerWindow',
     OrderCards = 'orderCards',
+    RollDice = 'rollDice',
+}
+
+export interface IDiceRollState {
+    myRoll: number | null;
+    opponentRoll: number | null;
+    isTie: boolean;
+    hasRolled: boolean;
 }
 
 export interface IButton {

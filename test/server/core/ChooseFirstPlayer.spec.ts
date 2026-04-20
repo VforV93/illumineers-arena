@@ -5,56 +5,7 @@
  *   and instead the preselected player (previous game's loser) gets the ChooseModal directly
  */
 
-/** Check if the game is currently at the dice roll prompt. */
-function cfpIsDiceRollActive(game: any): boolean {
-    return game.getPlayers().some((p: any) => {
-        const prompt = p.currentPrompt();
-        return prompt && prompt.promptTitle === 'Roll for First Player';
-    });
-}
-
-/**
- * Drive the RollDicePrompt state machine to completion.
- * Mirrors the helper in MulliganTimerReset.spec.ts.
- */
-function cfpSkipDiceRoll(game: any): void {
-    const MAX_ITERATIONS = 20;
-    let iterations = 0;
-
-    while (cfpIsDiceRollActive(game)) {
-        if (++iterations > MAX_ITERATIONS) {
-            throw new Error(`Dice roll did not resolve after ${MAX_ITERATIONS} attempts`);
-        }
-
-        // Step 1: have each player who hasn't rolled yet roll
-        for (const player of game.getPlayers()) {
-            const prompt = player.currentPrompt();
-            if (!prompt || prompt.menuTitle !== 'Rolling...') {
-                continue;
-            }
-            const rollButton = prompt.buttons && prompt.buttons.find((b: any) => b.arg === 'roll');
-            if (rollButton && !rollButton.disabled) {
-                game.menuButton(player.id, rollButton.arg, rollButton.uuid, rollButton.command || 'menuButton');
-                game.continue();
-            }
-        }
-
-        // Step 2: ack for players in tieLocked or resultsLocked
-        for (const player of game.getPlayers()) {
-            if (!cfpIsDiceRollActive(game)) {
-                break;
-            }
-            const prompt = player.currentPrompt();
-            if (!prompt) {
-                continue;
-            }
-            if (prompt.menuTitle === 'It\'s a tie!' || prompt.menuTitle === 'Dice rolled!') {
-                game.menuButton(player.id, 'ack', prompt.promptUuid, 'menuButton');
-                game.continue();
-            }
-        }
-    }
-}
+import { isDiceRollActive, skipDiceRoll } from '../../helpers/DiceRollTestHelper';
 
 // ─── Block A: no preselectedFirstPlayerId ────────────────────────────────────
 describe('ChooseFirstPlayer — without preselectedFirstPlayerId (game 1 of any match type)', function () {
@@ -76,7 +27,7 @@ describe('ChooseFirstPlayer — without preselectedFirstPlayerId (game 1 of any 
             it('should show the dice roll prompt to both players immediately on game start', async function () {
                 const { game } = await startGame();
 
-                expect(cfpIsDiceRollActive(game)).toBe(true, 'Expected dice roll prompt to be active after startGameAsync()');
+                expect(isDiceRollActive(game)).toBe(true, 'Expected dice roll prompt to be active after startGameAsync()');
 
                 const players = game.getPlayers();
                 for (const player of players) {
@@ -91,9 +42,9 @@ describe('ChooseFirstPlayer — without preselectedFirstPlayerId (game 1 of any 
             it('should show "You won the dice roll" ChooseModal after dice resolution', async function () {
                 const { game } = await startGame();
 
-                cfpSkipDiceRoll(game);
+                skipDiceRoll(game);
 
-                expect(cfpIsDiceRollActive(game)).toBe(false, 'Dice roll should be done');
+                expect(isDiceRollActive(game)).toBe(false, 'Dice roll should be done');
 
                 // Exactly one player should have the ChooseModal with the dice-win title
                 const chooserPlayers = game.getPlayers().filter((p: any) => {
@@ -127,7 +78,7 @@ describe('ChooseFirstPlayer — with preselectedFirstPlayerId set (Bo3 game 2/3 
             it('should NOT show the dice roll prompt when preselectedFirstPlayerId is set', async function () {
                 const { game } = await startGame();
 
-                expect(cfpIsDiceRollActive(game)).toBe(false, 'Dice roll should be skipped when preselectedFirstPlayerId is set');
+                expect(isDiceRollActive(game)).toBe(false, 'Dice roll should be skipped when preselectedFirstPlayerId is set');
             });
 
             it('should show "You lost the previous game" ChooseModal to the preselected player (player1)', async function () {

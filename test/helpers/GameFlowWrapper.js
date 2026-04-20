@@ -6,6 +6,7 @@ const Game = require(path.join(buildServerRoot, 'game/core/Game.js'));
 const Settings = require(path.join(buildServerRoot, 'Settings.js'));
 const { GameMode } = require(path.join(buildServerRoot, 'GameMode.js'));
 const { PlayerInteractionWrapper } = require(path.join(buildTestHelpersRoot, 'PlayerInteractionWrapper.js'));
+const { isDiceRollActive: diceRollActiveHelper, skipDiceRoll: skipDiceRollHelper } = require(path.join(buildTestHelpersRoot, 'DiceRollTestHelper.js'));
 const Util = require('./Util.js');
 const TestSetupError = require('./TestSetupError.js');
 
@@ -112,7 +113,7 @@ class GameFlowWrapper {
      * Returns true if the RollDicePrompt is currently active for any player.
      */
     isDiceRollActive() {
-        return this.allPlayers.some((p) => p.hasPrompt('Roll for First Player'));
+        return diceRollActiveHelper(this.game);
     }
 
     /**
@@ -120,52 +121,7 @@ class GameFlowWrapper {
      * firstPlayerChooser is set and the ChooseModal can be resolved.
      */
     skipDiceRollPhase() {
-        const MAX_ITERATIONS = 20;
-        let iterations = 0;
-
-        while (this.isDiceRollActive()) {
-            if (++iterations > MAX_ITERATIONS) {
-                throw new TestSetupError(`Dice roll did not resolve after ${MAX_ITERATIONS} attempts`);
-            }
-
-            // Step 1: have each player who still needs to roll, roll.
-            for (const playerWrapper of this.allPlayers) {
-                if (!playerWrapper.hasPrompt('Rolling...')) {
-                    continue;
-                }
-                const prompt = playerWrapper.currentPrompt();
-                const rollButton = prompt.buttons && prompt.buttons.find((b) => b.arg === 'roll');
-                if (rollButton && !rollButton.disabled) {
-                    this.game.menuButton(
-                        playerWrapper.player.id,
-                        rollButton.arg,
-                        rollButton.uuid,
-                        rollButton.command || 'menuButton'
-                    );
-                    this.game.continue();
-                }
-            }
-
-            // Step 2: send acks for players in tieLocked or resultsLocked.
-            for (const playerWrapper of this.allPlayers) {
-                if (!this.isDiceRollActive()) {
-                    break;
-                }
-                if (
-                    playerWrapper.hasPrompt('It\'s a tie!') ||
-                    playerWrapper.hasPrompt('Dice rolled!')
-                ) {
-                    const prompt = playerWrapper.currentPrompt();
-                    this.game.menuButton(
-                        playerWrapper.player.id,
-                        'ack',
-                        prompt.promptUuid,
-                        'menuButton'
-                    );
-                    this.game.continue();
-                }
-            }
-        }
+        skipDiceRollHelper(this.game);
     }
 
     /**

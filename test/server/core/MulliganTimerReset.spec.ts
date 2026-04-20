@@ -8,6 +8,8 @@
  * - Later turn rotation still refreshes to 150 seconds
  */
 
+import { skipDiceRoll } from '../../helpers/DiceRollTestHelper';
+
 /**
  * Find the player who currently has interactive buttons in their prompt.
  * Used to find who is being prompted (as opposed to the waiting player).
@@ -34,54 +36,6 @@ function clickPromptButton(game, player, buttonText) {
     }
     game.menuButton(player.id, button.arg, button.uuid, button.method);
     game.continue();
-}
-
-/**
- * Drive the RollDicePrompt to completion so that firstPlayerChooser is set.
- * Called when the game is stuck at "Rolling..." before the ChooseModal.
- */
-function skipDiceRoll(game) {
-    const MAX_ITERATIONS = 20;
-    let iterations = 0;
-
-    const isDiceRollActive = () => game.getPlayers().some((p) => {
-        const prompt = p.currentPrompt();
-        return prompt && prompt.promptTitle === 'Roll for First Player';
-    });
-
-    while (isDiceRollActive()) {
-        if (++iterations > MAX_ITERATIONS) {
-            throw new Error('Dice roll did not resolve after 20 attempts');
-        }
-
-        // Step 1: have each player who hasn't rolled yet, roll
-        for (const player of game.getPlayers()) {
-            const prompt = player.currentPrompt();
-            if (!prompt || prompt.menuTitle !== 'Rolling...') {
-                continue;
-            }
-            const rollButton = prompt.buttons && prompt.buttons.find((b) => b.arg === 'roll');
-            if (rollButton && !rollButton.disabled) {
-                game.menuButton(player.id, rollButton.arg, rollButton.uuid, rollButton.command || 'menuButton');
-                game.continue();
-            }
-        }
-
-        // Step 2: send acks for players in tieLocked or resultsLocked
-        for (const player of game.getPlayers()) {
-            if (!isDiceRollActive()) {
-                break;
-            }
-            const prompt = player.currentPrompt();
-            if (!prompt) {
-                continue;
-            }
-            if (prompt.menuTitle === 'It\'s a tie!' || prompt.menuTitle === 'Dice rolled!') {
-                game.menuButton(player.id, 'ack', prompt.promptUuid, 'menuButton');
-                game.continue();
-            }
-        }
-    }
 }
 
 /**

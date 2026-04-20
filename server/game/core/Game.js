@@ -72,6 +72,14 @@ class Game extends EventEmitter {
         this.state.roundNumber = value;
     }
 
+    get resolvedFirstPlayerChooserId() {
+        return this.state.resolvedFirstPlayerChooserId;
+    }
+
+    set resolvedFirstPlayerChooserId(value) {
+        this.state.resolvedFirstPlayerChooserId = value;
+    }
+
     get allCards() {
         return this.state.allCards.map((x) => this.getCard(x));
     }
@@ -238,6 +246,7 @@ class Game extends EventEmitter {
         this.state = {
             initialFirstPlayer: null,  // TODO: rename this to decide first player
             firstPlayerChooser: null,
+            resolvedFirstPlayerChooserId: null,
             currentMulliganPlayer: null,
             actionPhaseActivePlayer: null,
             roundNumber: 0,

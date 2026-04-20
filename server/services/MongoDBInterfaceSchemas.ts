@@ -238,6 +238,7 @@ export const iGameRecordEntitySchema = z.object({
     player1DeckColors: z.array(z.string()).optional(),
     player2DeckColors: z.array(z.string()).optional(),
     firstPlayerId: z.string().optional(),
+    firstPlayerChooserId: z.string().optional(),
     winnerId: z.union([z.string(), z.literal('draw')]),
     gameWinHistory: iGameWinHistorySchema,
     bo3SetEndResult: iBo3SetEndResultEntitySchema.optional(),

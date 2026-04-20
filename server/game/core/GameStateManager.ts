@@ -17,6 +17,7 @@ export interface IGameSnapshot {
 
 export interface IGameState {
     roundNumber: number;
+    resolvedFirstPlayerChooserId: string | null;
     initialFirstPlayer: GameObjectRef<Player> | null;
     firstPlayerChooser: GameObjectRef<Player> | null;
     currentMulliganPlayer: GameObjectRef<Player> | null;

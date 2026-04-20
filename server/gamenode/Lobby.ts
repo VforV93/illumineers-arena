@@ -2373,6 +2373,7 @@ export class Lobby {
             ...(player1DeckColors ? { player1DeckColors } : {}),
             ...(player2DeckColors ? { player2DeckColors } : {}),
             firstPlayerId: game.initialFirstPlayer?.id,
+            ...(game.resolvedFirstPlayerChooserId ? { firstPlayerChooserId: game.resolvedFirstPlayerChooserId } : {}),
             winnerId,
             gameWinHistory: winHistorySnapshot,
             ...(bo3SetEndResult ? { bo3SetEndResult } : {}),

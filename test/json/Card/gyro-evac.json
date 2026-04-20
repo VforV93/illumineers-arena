@@ -1,0 +1,21 @@
+{
+  "name": "Gyro-Evac",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Take Her Up\\ {E}, 1 {I} — Chosen character of yours gains <Evasive> until the start of your next turn. (Only characters with Evasive can challenge them.)\n\n\\Crash Landing\\ {E}, Banish this item — Each player loses 2 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "100"
+  },
+  "rarity": "uncommon",
+  "id": "100_WIL",
+  "internal_name": "gyro-evac"
+}

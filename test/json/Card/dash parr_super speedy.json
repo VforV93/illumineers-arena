@@ -1,0 +1,30 @@
+{
+  "name": "Dash Parr",
+  "subtitle": "Super Speedy",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 6,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Hero"
+  ],
+  "rules_text": "<Rush> (This character can challenge the turn they're played.)",
+  "flavor_text": "\"You can't outrun your chores, young man!”\n—Helen Parr",
+  "set_id": {
+    "set": "WIL",
+    "number": "118"
+  },
+  "rarity": "uncommon",
+  "id": "118_WIL",
+  "internal_name": "dash parr_super speedy"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Tod",
+  "subtitle": "Nimble Fox",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 5,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "<Evasive> (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "\"Look, I counted to ten before I started climbing. You all should have found better hiding spots than the top of a tree.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "72"
+  },
+  "rarity": "common",
+  "id": "72_WIL",
+  "internal_name": "tod_nimble fox"
+}

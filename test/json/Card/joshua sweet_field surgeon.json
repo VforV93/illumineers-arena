@@ -1,0 +1,27 @@
+{
+  "name": "Joshua Sweet",
+  "subtitle": "Field Surgeon",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\No Patience\\ Whenever this character is challenged, chosen opponent chooses and discards a card.",
+  "flavor_text": "\"It's barely a scratch! Get some rest and you'll be fine. No arguing—doctor's orders.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "88"
+  },
+  "rarity": "common",
+  "id": "88_WIL",
+  "internal_name": "joshua sweet_field surgeon"
+}

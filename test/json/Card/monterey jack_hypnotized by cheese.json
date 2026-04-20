@@ -1,0 +1,27 @@
+{
+  "name": "Monterey Jack",
+  "subtitle": "Hypnotized by Cheese",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 0,
+  "willpower": 3,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Break the Trance\\ This character can't quest unless you have a character with 4 {W} or more in play.",
+  "flavor_text": "\"When there's a hint of cheddar in the air, somethin' inside me snaps.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "12"
+  },
+  "rarity": "rare",
+  "id": "12_WIL",
+  "internal_name": "monterey jack_hypnotized by cheese"
+}

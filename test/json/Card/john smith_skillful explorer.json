@@ -1,0 +1,27 @@
+{
+  "name": "John Smith",
+  "subtitle": "Skillful Explorer",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"Look alive, men. There's plenty of fish in this river!\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "192"
+  },
+  "rarity": "rare",
+  "id": "192_WIL",
+  "internal_name": "john smith_skillful explorer"
+}

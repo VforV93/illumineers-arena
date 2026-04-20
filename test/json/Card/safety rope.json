@@ -1,0 +1,21 @@
+{
+  "name": "Safety Rope",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Grab Hold!\\ When you play this item, you may put a character card from your discard on the top of your deck.\n\n\\Pack It Up\\ At the end of your turn, you may banish this item to draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "33"
+  },
+  "rarity": "uncommon",
+  "id": "33_WIL",
+  "internal_name": "safety rope"
+}

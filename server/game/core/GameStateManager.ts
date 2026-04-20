@@ -20,7 +20,6 @@ export interface IGameState {
     resolvedFirstPlayerChooserId: string | null;
     initialFirstPlayer: GameObjectRef<Player> | null;
     firstPlayerChooser: GameObjectRef<Player> | null;
-    resolvedFirstPlayerChooserId: string | null;
     currentMulliganPlayer: GameObjectRef<Player> | null;
     actionPhaseActivePlayer: GameObjectRef<Player> | null;
     allCards: GameObjectRef<Card>[];

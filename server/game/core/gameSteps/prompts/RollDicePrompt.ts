@@ -1,4 +1,3 @@
-import * as Contract from '../../utils/Contract';
 import type Game from '../../Game';
 import type { Player } from '../../Player';
 import type { IPlayerPromptStateProperties } from '../../PlayerPromptState';
@@ -43,7 +42,7 @@ export class RollDicePrompt extends UiPrompt {
         let menuTitle: string;
         switch (this.phase) {
             case 'tieLocked':
-                menuTitle = "It's a tie!";
+                menuTitle = 'It\'s a tie!';
                 break;
             case 'resultsLocked':
                 menuTitle = 'Dice rolled!';
@@ -158,38 +157,13 @@ export class RollDicePrompt extends UiPrompt {
             return;
         }
 
-        // resultsLocked: both players saw the winner animation — queue ChooseModal.
+        // resultsLocked: both players saw the winner animation — set chooser and complete.
         const [a, b] = players;
         const rollA = this.rolls.get(a) ?? 0;
         const rollB = this.rolls.get(b) ?? 0;
         const winner = rollA > rollB ? a : b;
         this.game.addMessage('{0} won the dice roll', winner);
-        this.queueChooseFirstPlayerPrompt(winner);
-        this.complete();
-    }
-
-    private queueChooseFirstPlayerPrompt(winner: Player) {
-        Contract.assertNotNullLike(winner);
-
         this.game.firstPlayerChooser = winner;
-
-        this.game.promptWithHandlerMenu(winner, {
-            promptType: PromptType.ChooseModal,
-            activePromptTitle: 'You won the dice roll. Choose the player to start:',
-            waitingPromptTitle: 'Waiting for opponent to choose the player to start',
-            source: 'Choose First Player',
-            timerDurationSeconds: 30,
-            choices: ['Yourself', 'Opponent'],
-            handlers: [
-                () => {
-                    this.game.initialFirstPlayer = winner;
-                    this.game.firstPlayerChooser = null;
-                },
-                () => {
-                    this.game.initialFirstPlayer = winner.opponent;
-                    this.game.firstPlayerChooser = null;
-                },
-            ],
-        });
+        this.complete();
     }
 }

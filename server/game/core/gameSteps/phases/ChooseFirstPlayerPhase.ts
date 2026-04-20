@@ -27,6 +27,9 @@ export class ChooseFirstPlayerPhase extends BaseStepWithPipeline {
         const chooser = this.game.firstPlayerChooser;
         Contract.assertNotNullLike(chooser);
 
+        // Persist who the chooser is so callers can read it after firstPlayerChooser is cleared.
+        this.game.state.resolvedFirstPlayerChooserId = chooser.id;
+
         const activeTitle = this.game.preselectedFirstPlayerId
             ? 'You lost the previous game. Choose the player to start:'
             : 'You won the dice roll. Choose the player to start:';

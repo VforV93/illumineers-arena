@@ -42,6 +42,7 @@ interface LorcanaTestContextRef {
     player2: PlayerInteractionWrapper;
     gameFlowWrapperOptions: {
         useActionTimer?: boolean;
+        preselectedFirstPlayerId?: string | null;
     };
     snapshotId?: number;
     setupTestAsync: (options?: LorcanaSetupTestOptions) => Promise;

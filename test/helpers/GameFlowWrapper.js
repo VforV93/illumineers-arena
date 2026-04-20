@@ -35,6 +35,7 @@ class GameFlowWrapper {
             buildSafeTimeout: () => undefined,
             userTimeoutDisconnect: () => undefined,
             useActionTimer: options.useActionTimer ?? false,
+            preselectedFirstPlayerId: options.preselectedFirstPlayerId ?? null,
         };
 
         this.game = new Game(details, { router });
@@ -183,7 +184,22 @@ class GameFlowWrapper {
     }
 
     selectInitiativePlayer(player) {
-        var promptedPlayer = this.getPromptedPlayer('You won the dice roll. Choose the player to start:');
+        const DICE_ROLL_TITLE = 'You won the dice roll. Choose the player to start:';
+        const PRESELECTED_TITLE = 'You lost the previous game. Choose the player to start:';
+
+        var promptedPlayer = this.allPlayers.find(
+            (p) => p.hasPrompt(DICE_ROLL_TITLE) || p.hasPrompt(PRESELECTED_TITLE)
+        );
+
+        if (!promptedPlayer) {
+            var promptString = this.allPlayers
+                .map((p) => p.name + ': ' + Util.formatPrompt(p.currentPrompt(), p.currentActionTargets))
+                .join('\n\n');
+            throw new TestSetupError(
+                `No players are being prompted with the choose-first-player prompt. Current prompts are:\n\n${promptString}`
+            );
+        }
+
         if (player === promptedPlayer) {
             promptedPlayer.clickPrompt('Yourself');
         } else {

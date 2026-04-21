@@ -25,11 +25,8 @@ describe('Alma Madrigal Leading The Way', function () {
 
                 expect(context.almaMadrigalLeadingTheWay).toBeInZone('character');
 
-                // [Protecting the Family] optional prompt fires because another Madrigal is in play
-                expect(context.player1).toHaveEnabledPromptButtons(['Trigger', 'Pass']);
-                context.player1.clickPrompt('Trigger');
-
-                // Select Elsa to exert
+                // [Protecting the Family] — select opposing character or Choose nothing to skip
+                expect(context.player1).toHaveEnabledPromptButton('Choose nothing');
                 expect(context.player1).toBeAbleToSelect(context.elsaSnowQueen);
                 context.player1.clickCard(context.elsaSnowQueen);
 
@@ -88,7 +85,7 @@ describe('Alma Madrigal Leading The Way', function () {
                 context.player1.clickCard(context.almaMadrigalLeadingTheWay);
                 context.player1.clickPrompt('Play Alma Madrigal');
 
-                context.player1.clickPrompt('Pass');
+                context.player1.clickPrompt('Choose nothing');
 
                 expect(context.elsaSnowQueen.exerted).toBeFalse();
             });

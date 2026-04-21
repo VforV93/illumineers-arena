@@ -1,4 +1,4 @@
-describe("Julieta's Arepas", function () {
+describe('Julieta\'s Arepas', function () {
     integration(function (contextRef) {
         // =====================================================================
         // [Flavorful Cure] — start of turn: remove up to 2 damage if Madrigal in play
@@ -8,7 +8,7 @@ describe("Julieta's Arepas", function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        item: ["julieta's arepas"],
+                        item: ['julieta\'s arepas'],
                         character: ['agustin madrigal_exceptionally kind', { card: 'doc_bold knight', damage: 2 }],
                         inkwell: 5
                     },
@@ -52,7 +52,7 @@ describe("Julieta's Arepas", function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        item: ["julieta's arepas"],
+                        item: ['julieta\'s arepas'],
                         character: [{ card: 'doc_bold knight', damage: 2 }],
                         inkwell: 5
                     },
@@ -74,12 +74,12 @@ describe("Julieta's Arepas", function () {
         // =====================================================================
         // [That Did the Trick] — exert for 1 lore if healed a character this turn
         // =====================================================================
-        describe("[That Did the Trick] - gains 1 lore after healing a character this turn", function () {
+        describe('[That Did the Trick] - gains 1 lore after healing a character this turn', function () {
             beforeEach(function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        item: ["julieta's arepas"],
+                        item: ['julieta\'s arepas'],
                         character: ['agustin madrigal_exceptionally kind', { card: 'doc_bold knight', damage: 2 }],
                         inkwell: 5,
                         lore: 0

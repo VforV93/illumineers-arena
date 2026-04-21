@@ -8,7 +8,7 @@ describe('Amazu\'s Inkcaster', function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        item: ["amazu's inkcaster"],
+                        item: ['amazu\'s inkcaster'],
                         deck: ['casa madrigal_courtyard', 'elsa_snow queen', 'doc_bold knight', 'pete_games referee'],
                         inkwell: 3,
                     },
@@ -52,7 +52,7 @@ describe('Amazu\'s Inkcaster', function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        item: ["amazu's inkcaster"],
+                        item: ['amazu\'s inkcaster'],
                         deck: ['casa madrigal_courtyard', 'elsa_snow queen', 'doc_bold knight', 'pete_games referee'],
                         inkwell: 3,
                     },
@@ -88,7 +88,7 @@ describe('Amazu\'s Inkcaster', function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        item: ["amazu's inkcaster"],
+                        item: ['amazu\'s inkcaster'],
                         deck: ['elsa_snow queen', 'doc_bold knight', 'pete_games referee', 'stitch_carefree surfer'],
                         inkwell: 3,
                     },

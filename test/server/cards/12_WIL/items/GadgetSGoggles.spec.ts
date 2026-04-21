@@ -1,11 +1,11 @@
-describe("Gadget's Goggles", function () {
+describe('Gadget\'s Goggles', function () {
     integration(function (contextRef) {
         describe('[Enhanced Vision] - selected card stays on top, other goes to bottom', function () {
             beforeEach(function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        item: ["gadget's goggles"],
+                        item: ['gadget\'s goggles'],
                         deck: ['elsa_snow queen', 'doc_bold knight', 'pete_games referee'],
                         inkwell: 3
                     },
@@ -39,7 +39,7 @@ describe("Gadget's Goggles", function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        item: ["gadget's goggles"],
+                        item: ['gadget\'s goggles'],
                         deck: ['elsa_snow queen', 'doc_bold knight', 'pete_games referee'],
                         inkwell: 3
                     },

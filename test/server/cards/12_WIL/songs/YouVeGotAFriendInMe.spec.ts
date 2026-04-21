@@ -1,11 +1,11 @@
-describe("You've Got a Friend in Me", function () {
+describe('You\'ve Got a Friend in Me', function () {
     integration(function (contextRef) {
         describe('puts up to 2 Toy characters from top 4 into hand', function () {
             beforeEach(function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        hand: ["you've got a friend in me"],
+                        hand: ['you\'ve got a friend in me'],
                         deck: ['woody_leader of the toys', 'rc_remote-controlled car', 'elsa_snow queen', 'doc_bold knight'],
                         inkwell: 3
                     },
@@ -20,7 +20,7 @@ describe("You've Got a Friend in Me", function () {
                 const initialDeckSize = context.player1.deck.length;
 
                 context.player1.clickCard(context.youveGotAFriendInMe);
-                context.player1.clickPrompt("Play You've Got a Friend in Me");
+                context.player1.clickPrompt('Play You\'ve Got a Friend in Me');
 
                 // Display shows top 4 cards — select both Toy characters
                 expect(context.player1).toHaveExactDisplayPromptCards({
@@ -49,7 +49,7 @@ describe("You've Got a Friend in Me", function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        hand: ["you've got a friend in me"],
+                        hand: ['you\'ve got a friend in me'],
                         deck: ['woody_leader of the toys', 'elsa_snow queen', 'doc_bold knight', 'pete_games referee'],
                         inkwell: 3
                     },
@@ -63,7 +63,7 @@ describe("You've Got a Friend in Me", function () {
                 const initialDeckSize = context.player1.deck.length;
 
                 context.player1.clickCard(context.youveGotAFriendInMe);
-                context.player1.clickPrompt("Play You've Got a Friend in Me");
+                context.player1.clickPrompt('Play You\'ve Got a Friend in Me');
 
                 context.player1.clickPrompt('Take nothing');
 
@@ -78,7 +78,7 @@ describe("You've Got a Friend in Me", function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        hand: ["you've got a friend in me"],
+                        hand: ['you\'ve got a friend in me'],
                         deck: ['elsa_snow queen', 'doc_bold knight', 'pete_games referee', 'basil_practiced detective'],
                         inkwell: 3
                     },
@@ -90,7 +90,7 @@ describe("You've Got a Friend in Me", function () {
                 const { context } = contextRef;
 
                 context.player1.clickCard(context.youveGotAFriendInMe);
-                context.player1.clickPrompt("Play You've Got a Friend in Me");
+                context.player1.clickPrompt('Play You\'ve Got a Friend in Me');
 
                 expect(context.player1).toHaveExactDisplayPromptCards({
                     selectable: [],

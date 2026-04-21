@@ -55,7 +55,7 @@ export class MoveDamageSystem<TContext extends AbilityContext = AbilityContext> 
     };
 
     protected override generateEffectSystem(target: Card = null, amount = 1, properties?): HealSystem {
-        return new HealSystem({ target, amount, isRemoving: properties?.isRemoving || true });
+        return new HealSystem({ target, amount, isRemoving: properties?.isRemoving ?? true });
     }
 
     protected override canDistributeLessDefault(): boolean {

@@ -21,7 +21,6 @@ export default class GadgetSGoggles extends ItemCard {
                 activePromptTitle: 'Choose a card to put on the top of your deck.',
                 searchCount: 2,
                 selectCount: 1,
-                revealSelected: true,
                 selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveToTopOfDeck({}),
                 remainingCardsImmediateEffect: AbilityHelper.immediateEffects.moveToBottomOfDeck(),
             }),

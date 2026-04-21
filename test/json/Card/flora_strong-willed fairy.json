@@ -1,0 +1,28 @@
+{
+  "name": "Flora",
+  "subtitle": "Strong-Willed Fairy",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Fairy"
+  ],
+  "rules_text": "\\Luminous Shelter\\ When you play this character, your other characters gain <Resist> +1 until the start of your next turn. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "\"While you two finish up, I'll add protective charms. Pink, of course.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "141"
+  },
+  "rarity": "rare",
+  "id": "141_WIL",
+  "internal_name": "flora_strong-willed fairy"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Fat Cat",
+  "subtitle": "Felonious Feline",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Resist"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "<Resist> +1 (Damage dealt to this character is reduced by 1.)",
+  "flavor_text": "\"I'm afraid your information is out of date, my dear rodent. I know what the glyphs are for, and more importantly . . . how to use them.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "182"
+  },
+  "rarity": "common",
+  "id": "182_WIL",
+  "internal_name": "fat cat_felonious feline"
+}

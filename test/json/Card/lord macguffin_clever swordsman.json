@@ -1,0 +1,27 @@
+{
+  "name": "Lord MacGuffin",
+  "subtitle": "Clever Swordsman",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 6,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Wait for It . . .\\ This character may enter play exerted to deal 3 damage to chosen damaged character.",
+  "flavor_text": "\"We'll find our way back to the Illuminary if we have to fight through every plant in Lorcana.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "78"
+  },
+  "rarity": "uncommon",
+  "id": "78_WIL",
+  "internal_name": "lord macguffin_clever swordsman"
+}

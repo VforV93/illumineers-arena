@@ -1,0 +1,21 @@
+{
+  "name": "Gadget's Goggles",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Enhanced Vision\\ {E}, 1 {I} — Look at the top 2 cards of your deck. Put one on the top of your deck and the other on the bottom.",
+  "flavor_text": "Dale: \"Do you see anything, Gadget?\"\nGadget: \"Yeah, but I wish I didn't.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "168"
+  },
+  "rarity": "uncommon",
+  "id": "168_WIL",
+  "internal_name": "gadget's goggles"
+}

@@ -1,6 +1,6 @@
 import type { ICardDataJson } from '../../../utils/cardData/CardDataInterfaces';
 import type { MoveZoneDestination } from '../Constants';
-import { CardType, EffectName, ZoneName } from '../Constants';
+import { AbilityRestriction, CardType, EffectName, WildcardZoneName, ZoneName } from '../Constants';
 import type { Player } from '../Player';
 import type { IActionCard } from './ActionCard';
 import type { IDecreaseCostAbilityProps, IPlayableCard } from './baseClasses/PlayableCard';
@@ -12,10 +12,11 @@ import * as Contract from '../utils/Contract';
 import type { IPlayCardActionProperties } from '../ability/PlayCardAction';
 import { ActionAbility } from '../ability/ActionAbility';
 import { NoActionSystem } from '../../gameSystems/NoActionSystem';
-import type { IActionAbilityProps } from '../../Interfaces';
+import type { IActionAbilityProps, IPlayRestrictionAbilityProps } from '../../Interfaces';
 import { PlaySongAction } from '../../actions/PlaySongAction';
 import type { InitializeCardStateOption } from './Card';
 import type { IBasicAbilityRegistrar, ISongCardAbilityRegistrar } from './AbilityRegistrationInterfaces';
+import AbilityHelper from '../../AbilityHelper';
 
 const SongCardParent = WithStandardAbilitySetup(WithAllAbilityTypes(WithCost(PlayableCard)));
 
@@ -112,11 +113,21 @@ export class SongCard extends SongCardParent {
         this.constantAbilities.push(this.createConstantAbility(this.generateDecreaseCostAbilityProps(properties)));
     }
 
+    /** Add a constant ability that prevents this song from being played unless the condition is met */
+    protected addPlayRestrictionAbility(properties: IPlayRestrictionAbilityProps): void {
+        this.addConstantAbility({
+            title: properties.title,
+            sourceZoneFilter: WildcardZoneName.Any,
+            ongoingEffect: AbilityHelper.ongoingEffects.cardCannot({ cannot: AbilityRestriction.Play, restrictedActionCondition: properties.restrictedActionCondition })
+        });
+    }
+
     protected override getAbilityRegistrar(): ISongCardAbilityRegistrar {
         return {
             ...super.getAbilityRegistrar() as IBasicAbilityRegistrar<this>,
             setActionAbility: (properties: IActionAbilityProps<this>) => this.setActionAbility(properties),
-            addDecreaseCostAbility: (properties: IDecreaseCostAbilityProps<this>) => this.addDecreaseCostAbility(properties)
+            addDecreaseCostAbility: (properties: IDecreaseCostAbilityProps<this>) => this.addDecreaseCostAbility(properties),
+            addPlayRestrictionAbility: (properties: IPlayRestrictionAbilityProps) => this.addPlayRestrictionAbility(properties),
         };
     }
 

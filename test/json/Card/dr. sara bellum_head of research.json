@@ -1,0 +1,28 @@
+{
+  "name": "Dr. Sara Bellum",
+  "subtitle": "Head of Research",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Inventor"
+  ],
+  "rules_text": "\\Scientific Scrutiny\\ When you play this character, look at the top card of your deck. Put it on either the top or the bottom of your deck.",
+  "flavor_text": "\"Fascinating. What unusual markings! I can't wait to bring my findings back to S.H.U.S.H.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "152"
+  },
+  "rarity": "common",
+  "id": "152_WIL",
+  "internal_name": "dr. sara bellum_head of research"
+}

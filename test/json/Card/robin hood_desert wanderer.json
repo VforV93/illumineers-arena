@@ -1,0 +1,27 @@
+{
+  "name": "Robin Hood",
+  "subtitle": "Desert Wanderer",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"I say, those glowing symbols look interesting. I think it's time to go in for a closer look!\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "137"
+  },
+  "rarity": "common",
+  "id": "137_WIL",
+  "internal_name": "robin hood_desert wanderer"
+}

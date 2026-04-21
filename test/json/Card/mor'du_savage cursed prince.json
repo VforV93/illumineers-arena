@@ -1,0 +1,28 @@
+{
+  "name": "Mor'du",
+  "subtitle": "Savage Cursed Prince",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 8,
+  "willpower": 8,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Prince"
+  ],
+  "rules_text": "\\Ferocious Roar\\ When you play this character, exert all your characters not named Mor'du.\n\n\\Rooted by Fear\\ Your characters not named Mor'du can't ready at the start of your turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "57"
+  },
+  "rarity": "super",
+  "id": "57_WIL",
+  "internal_name": "mor'du_savage cursed prince"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Kashekim",
+  "subtitle": "Wise King",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "King"
+  ],
+  "rules_text": "\\Strength in Memory\\ At the end of your turn, if 2 or more cards were put into your discard this turn, you may put the top card of your deck into your inkwell facedown.",
+  "flavor_text": "\"The power here is buried deep in the sands.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "158"
+  },
+  "rarity": "uncommon",
+  "id": "158_WIL",
+  "internal_name": "kashekim_wise king"
+}

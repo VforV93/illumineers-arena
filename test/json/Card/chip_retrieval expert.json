@@ -1,0 +1,27 @@
+{
+  "name": "Chip",
+  "subtitle": "Retrieval Expert",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "\\There You Are!\\ When you play this character, you may return a character card with 4 {W} or more from your discard to your hand.\n\n\\Friendly Assist\\ Your characters named Dale get +1 {W}.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "14"
+  },
+  "rarity": "uncommon",
+  "id": "14_WIL",
+  "internal_name": "chip_retrieval expert"
+}

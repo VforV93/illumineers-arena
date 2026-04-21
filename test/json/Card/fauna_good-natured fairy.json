@@ -1,0 +1,30 @@
+{
+  "name": "Fauna",
+  "subtitle": "Good-Natured Fairy",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Fairy"
+  ],
+  "rules_text": "<Support> (Whenever this character quests, you may add their {S} to another chosen character's {S} this turn.)",
+  "flavor_text": "\"Oh dear, let me help you with that.”",
+  "set_id": {
+    "set": "WIL",
+    "number": "140"
+  },
+  "rarity": "common",
+  "id": "140_WIL",
+  "internal_name": "fauna_good-natured fairy"
+}

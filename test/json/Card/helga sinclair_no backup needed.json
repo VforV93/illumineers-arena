@@ -1,0 +1,27 @@
+{
+  "name": "Helga Sinclair",
+  "subtitle": "No Backup Needed",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 5,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "\\Crisis Management\\ If 2 or more cards were put into your discard this turn, you pay 2 {I} less to play this character.",
+  "flavor_text": "\"Once again, I find myself cleaning up someone else's mess.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "73"
+  },
+  "rarity": "common",
+  "id": "73_WIL",
+  "internal_name": "helga sinclair_no backup needed"
+}

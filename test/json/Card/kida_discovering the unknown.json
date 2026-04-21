@@ -1,0 +1,28 @@
+{
+  "name": "Kida",
+  "subtitle": "Discovering the Unknown",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "\\Read the Runes\\ Whenever this character quests, if 2 or more cards were put into your discard this turn, you may put the top card of your deck into your inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "157"
+  },
+  "rarity": "rare",
+  "id": "157_WIL",
+  "internal_name": "kida_discovering the unknown"
+}

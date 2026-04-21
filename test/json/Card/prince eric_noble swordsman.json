@@ -1,0 +1,28 @@
+{
+  "name": "Prince Eric",
+  "subtitle": "Noble Swordsman",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 6,
+  "willpower": 7,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "",
+  "flavor_text": "Of all the items in Ariel's trove, something about this particular sword called to him. He knew it was meant to be his.",
+  "set_id": {
+    "set": "WIL",
+    "number": "8"
+  },
+  "rarity": "common",
+  "id": "8_WIL",
+  "internal_name": "prince eric_noble swordsman"
+}

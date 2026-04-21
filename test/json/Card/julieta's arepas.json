@@ -1,0 +1,21 @@
+{
+  "name": "Julieta's Arepas",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Flavorful Cure\\ At the start of your turn, if you have a Madrigal character in play, remove up to 2 damage from chosen character.\n\n\\That Did the Trick\\ {E} — If you removed damage from a character this turn, gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "166"
+  },
+  "rarity": "common",
+  "id": "166_WIL",
+  "internal_name": "julieta's arepas"
+}

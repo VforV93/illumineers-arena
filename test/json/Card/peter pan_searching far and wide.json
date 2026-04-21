@@ -1,0 +1,27 @@
+{
+  "name": "Peter Pan",
+  "subtitle": "Searching Far and Wide",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"I've already checked the whole jungle. He's got to be around here somewhere!\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "81"
+  },
+  "rarity": "uncommon",
+  "id": "81_WIL",
+  "internal_name": "peter pan_searching far and wide"
+}

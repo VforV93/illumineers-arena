@@ -1,0 +1,21 @@
+{
+  "name": "Hero Work",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Your characters get +1 {S} this turn. Your Hero characters gain \"Whenever this character challenges another character, each opponent loses 1 lore and you gain 1 lore\" this turn.",
+  "flavor_text": "\"It's a whole family of Supers!\" \n—Syndrome",
+  "set_id": {
+    "set": "WIL",
+    "number": "132"
+  },
+  "rarity": "rare",
+  "id": "132_WIL",
+  "internal_name": "hero work"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Chip",
+  "subtitle": "Team Player",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 7,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "\\Ranger Resourcefulness\\ When you play this character, if you have another character with 4 {W} or more in play, you may draw a card.",
+  "flavor_text": "\"Come on, Dale. You look fine! I've got a plan that you'll be perfect for!\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "27"
+  },
+  "rarity": "common",
+  "id": "27_WIL",
+  "internal_name": "chip_team player"
+}

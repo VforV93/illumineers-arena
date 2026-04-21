@@ -1,0 +1,28 @@
+{
+  "name": "Dolores Madrigal",
+  "subtitle": "Hears Everything",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "\\No Secrets\\ When you play this character, look at chosen opponent's hand.",
+  "flavor_text": "\"Amazu says he'll be back this way in a few weeks. He's stuck in the desert right now.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "9"
+  },
+  "rarity": "common",
+  "id": "9_WIL",
+  "internal_name": "dolores madrigal_hears everything"
+}

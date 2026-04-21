@@ -1,0 +1,28 @@
+{
+  "name": "Elinor",
+  "subtitle": "Renowned Diplomat",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Queen"
+  ],
+  "rules_text": "\\Coordinated Efforts\\ At the end of your turn, if you have 3 or more exerted characters in play, deal 1 damage to chosen opposing character, gain 1 lore, and draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "86"
+  },
+  "rarity": "super",
+  "id": "86_WIL",
+  "internal_name": "elinor_renowned diplomat"
+}

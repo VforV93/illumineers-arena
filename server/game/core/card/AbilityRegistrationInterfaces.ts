@@ -1,4 +1,5 @@
 import type { IActionAbilityProps, IPlayRestrictionAbilityProps, ITriggeredAbilityBaseProps } from '../../Interfaces';
+
 import type { Card } from './Card';
 import type { IDecreaseCostAbilityProps } from './baseClasses/PlayableCard';
 import type { IConstantAbilityRegistrar } from './propertyMixins/ConstantAbilityRegistration';
@@ -23,6 +24,7 @@ export type IInPlayCardAbilityRegistrar<T extends Card> = IBasicAbilityRegistrar
 export type IActionCardAbilityRegistrar<T extends Card> = IBasicAbilityRegistrar<T> & {
     setActionAbility(properties: IActionAbilityProps<T>): void;
     addDecreaseCostAbility(properties: IDecreaseCostAbilityProps<T>): void;
+    addPlayRestrictionAbility(properties: IPlayRestrictionAbilityProps): void;
 };
 
 export type ISongCardAbilityRegistrar = IActionCardAbilityRegistrar<SongCard>;

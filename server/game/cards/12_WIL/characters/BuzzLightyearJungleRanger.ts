@@ -5,7 +5,7 @@ import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixin
 
 export default class BuzzLightyearJungleRanger extends CharacterCard {
     protected override getImplementationId () {
-        return { id: '241_WIL', internalName: 'buzz lightyear_jungle ranger' };
+        return { id: '91_WIL', internalName: 'buzz lightyear_jungle ranger' };
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {

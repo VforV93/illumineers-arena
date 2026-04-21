@@ -10,9 +10,11 @@ import { GameSystemCost } from '../core/cost/GameSystemCost.js';
 import { ExertSystem } from '../gameSystems/ExertSystem';
 import type Game from '../core/Game.js';
 import type { ICharacterCard } from '../core/card/propertyMixins/CharacterProperties.js';
+import type { ICost } from '../core/cost/ICost.js';
 
 interface IInitiateAttackProperties extends IAttackProperties {
     allowExertedAttacker?: boolean;
+    additionalCosts?: ICost[];
 }
 
 /**
@@ -28,7 +30,9 @@ export class InitiateAttackAction extends PlayerAction {
             ? new GameSystemCost(new ExertSystem({ isCost: true }), true)
             : exhaustSelf();
 
-        super(game, card, 'Challenge', [exhaustCost], {
+        const allCosts = [exhaustCost, ...(attackProperties?.additionalCosts ?? [])];
+
+        super(game, card, 'Challenge', allCosts, {
             mode: TargetMode.BetweenVariable,
             minNumCardsFunc: () => 1,
             maxNumCardsFunc: (context: AbilityContext) => (context.source as ICharacterCard).getMaxCharacterAttackLimit(),

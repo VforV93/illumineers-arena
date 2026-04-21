@@ -74,6 +74,7 @@ import type { IViewCardWithPerCardButtonsProperties } from './ViewCardSystem';
 import { ViewCardInteractMode, type IViewAndSelectCardsProperties } from './ViewCardSystem';
 import type { IRevealProperties } from './RevealSystem';
 import { RevealSystem } from './RevealSystem';
+import type { ILookAtProperties } from './LookAtSystem';
 import { LookAtSystem } from './LookAtSystem';
 import type { IDiscardSpecificCardProperties } from './DiscardSpecificCardSystem';
 import { DiscardSpecificCardSystem } from './DiscardSpecificCardSystem';
@@ -577,6 +578,10 @@ export function lookAtAndSelectCard<TContext extends AbilityContext = AbilityCon
             { interactMode: ViewCardInteractMode.SelectCards }
         )
     );
+}
+
+export function lookAt<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<ILookAtProperties, TContext>) {
+    return new LookAtSystem<TContext>(propertyFactory);
 }
 
 export function shuffleDeck<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IShuffleDeckProperties, TContext> = {}) {

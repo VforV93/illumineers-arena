@@ -1,0 +1,23 @@
+{
+  "name": "Someone Will Lose His Head",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can {E} to sing this song for free.) \n\nEach opposing character gets -2 {S} this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "162"
+  },
+  "rarity": "common",
+  "id": "162_WIL",
+  "internal_name": "someone will lose his head"
+}

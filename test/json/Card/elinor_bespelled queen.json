@@ -1,0 +1,29 @@
+{
+  "name": "Elinor",
+  "subtitle": "Bespelled Queen",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Queen"
+  ],
+  "rules_text": "<Challenger> +2 (While challenging, this character gets +2 {S}.)",
+  "flavor_text": "She had a lot to learn about being a bear, but protecting her family came naturally.",
+  "set_id": {
+    "set": "WIL",
+    "number": "51"
+  },
+  "rarity": "uncommon",
+  "id": "51_WIL",
+  "internal_name": "elinor_bespelled queen"
+}

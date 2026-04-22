@@ -1,0 +1,27 @@
+{
+  "name": "Helga Sinclair",
+  "subtitle": "Prepared for Anything",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain"
+  ],
+  "rules_text": "\\Combat Training\\ Whenever this character quests, deal 1 damage to chosen opposing character. If 2 or more cards were put into your discard this turn, deal 2 damage instead.",
+  "flavor_text": "She'll take on anything for the right price.",
+  "set_id": {
+    "set": "WIL",
+    "number": "93"
+  },
+  "rarity": "rare",
+  "id": "93_WIL",
+  "internal_name": "helga sinclair_prepared for anything"
+}

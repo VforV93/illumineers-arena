@@ -1,0 +1,28 @@
+{
+  "name": "Snow White",
+  "subtitle": "Merry as the Morning",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "\\Clarion Call\\ Whenever this character quests, you may return chosen Seven Dwarfs character of yours to your hand to draw a card.\n\n\\Never Forgotten\\ During an opponent's turn, when this character is banished in a challenge, return this card to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "37"
+  },
+  "rarity": "legendary",
+  "id": "37_WIL",
+  "internal_name": "snow white_merry as the morning"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Fat Cat's Club",
+  "subtitle": "Seedy Headquarters",
+  "type": "location",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "willpower": 6,
+  "quest_value": 2,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "",
+  "flavor_text": "The hottest club for only the coolest cats in town.",
+  "set_id": {
+    "set": "WIL",
+    "number": "203"
+  },
+  "rarity": "common",
+  "id": "203_WIL",
+  "internal_name": "fat cat's club_seedy headquarters"
+}

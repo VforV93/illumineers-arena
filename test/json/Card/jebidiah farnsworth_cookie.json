@@ -1,0 +1,30 @@
+{
+  "name": "Jebidiah Farnsworth",
+  "subtitle": "Cookie",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 0,
+  "keywords": [
+    "Evasive",
+    "Reckless"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "<Evasive> (Only characters with Evasive can challenge this character.)\n\n<Reckless> (This character can't quest and must challenge each turn if able.)",
+  "flavor_text": "\"<Anything's> edible if ya fry it!\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "117"
+  },
+  "rarity": "uncommon",
+  "id": "117_WIL",
+  "internal_name": "jebidiah farnsworth_cookie"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Gizmoduck",
+  "subtitle": "Duckburg Defender",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Resist"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Super",
+    "Hero",
+    "Inventor"
+  ],
+  "rules_text": "<Resist> +1 (Damage dealt to this character is reduced by 1.)\n\n\\Fail-Safe\\ While you have no cards in your hand, opponents can't play actions with cost 4 or more.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "193"
+  },
+  "rarity": "rare",
+  "id": "193_WIL",
+  "internal_name": "gizmoduck_duckburg defender"
+}

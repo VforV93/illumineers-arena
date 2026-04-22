@@ -1,0 +1,31 @@
+{
+  "name": "Syndrome",
+  "subtitle": "Evil Inventor",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Alert"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Villain",
+    "Inventor"
+  ],
+  "rules_text": "<Alert> (This character can challenge as if they had Evasive.)",
+  "flavor_text": "The fifth Rule of Villainy: The best way to get revenge on your enemies? Lots of practice.",
+  "set_id": {
+    "set": "WIL",
+    "number": "143"
+  },
+  "rarity": "common",
+  "id": "143_WIL",
+  "internal_name": "syndrome_evil inventor"
+}

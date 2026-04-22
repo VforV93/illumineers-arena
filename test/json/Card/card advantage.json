@@ -1,0 +1,21 @@
+{
+  "name": "Card Advantage",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "If an opposing character was banished in a challenge this turn, draw 2 cards.",
+  "flavor_text": "\"I didn't plant the vine! It was the Nine, the Nine!\"\n—Three of Spades",
+  "set_id": {
+    "set": "WIL",
+    "number": "198"
+  },
+  "rarity": "uncommon",
+  "id": "198_WIL",
+  "internal_name": "card advantage"
+}

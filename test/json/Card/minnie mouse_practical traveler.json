@@ -1,0 +1,27 @@
+{
+  "name": "Minnie Mouse",
+  "subtitle": "Practical Traveler",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "\\Discerning Eye\\ Whenever this character quests, if you played another character this turn, gain 1 lore.",
+  "flavor_text": "\"I found a shortcut just over the ridge. We'll be at the oasis in no time!\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "159"
+  },
+  "rarity": "uncommon",
+  "id": "159_WIL",
+  "internal_name": "minnie mouse_practical traveler"
+}

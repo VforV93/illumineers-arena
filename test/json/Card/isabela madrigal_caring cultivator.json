@@ -1,0 +1,30 @@
+{
+  "name": "Isabela Madrigal",
+  "subtitle": "Caring Cultivator",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "<Shift> 4 {I}\n\n\\Do No Wrong\\ Whenever you remove damage from one of your characters, gain 1 lore for each 1 damage removed.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "224"
+  },
+  "rarity": "enchanted",
+  "id": "224_WIL",
+  "internal_name": "isabela madrigal_caring cultivator"
+}

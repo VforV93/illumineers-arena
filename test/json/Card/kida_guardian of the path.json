@@ -1,0 +1,28 @@
+{
+  "name": "Kida",
+  "subtitle": "Guardian of the Path",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "\\Natural Defense\\ When you play this character, chosen opposing character gets -2 {S} this turn.",
+  "flavor_text": "\"I may be far from home, but I still know how to snare an intruder.\"\n—Kida",
+  "set_id": {
+    "set": "WIL",
+    "number": "144"
+  },
+  "rarity": "common",
+  "id": "144_WIL",
+  "internal_name": "kida_guardian of the path"
+}

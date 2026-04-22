@@ -1,0 +1,24 @@
+{
+  "name": "Leviathan's Lair",
+  "subtitle": "Dangerous Ground",
+  "type": "location",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "willpower": 4,
+  "quest_value": 2,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Lost to the Dunes\\ When this location is banished, each opponent chooses and banishes one of their characters.",
+  "flavor_text": "Enter the lair of the leviathan.",
+  "set_id": {
+    "set": "WIL",
+    "number": "136"
+  },
+  "rarity": "rare",
+  "id": "136_WIL",
+  "internal_name": "leviathan's lair_dangerous ground"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Sleepy",
+  "subtitle": "Deep Sleeper",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Seven_Dwarfs"
+  ],
+  "rules_text": "\\Pleasant Dreams\\ When this character is banished, if you have a Seven Dwarfs or Princess character in play, you may draw a card.",
+  "flavor_text": "A warm breeze, fragrant smells, and a gently swinging vine . . . Who <wouldn't> fall asleep?",
+  "set_id": {
+    "set": "WIL",
+    "number": "44"
+  },
+  "rarity": "common",
+  "id": "44_WIL",
+  "internal_name": "sleepy_deep sleeper"
+}

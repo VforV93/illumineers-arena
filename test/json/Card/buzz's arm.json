@@ -1,0 +1,21 @@
+{
+  "name": "Buzz's Arm",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Missing Piece\\ If a character named Buzz Lightyear was banished this turn, you may play this item for free.\n\n\\Some Assembly Required\\ {E} — You pay 1 {I} less for the next action or item you play this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "98"
+  },
+  "rarity": "uncommon",
+  "id": "98_WIL",
+  "internal_name": "buzz's arm"
+}

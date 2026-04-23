@@ -385,9 +385,7 @@ export class Player extends GameObject<IPlayerState> {
      * @returns { boolean } true if this player controls a card with the given title and type in play
      */
     public hasCardInPlayWithTitle(title: string, type: CardType): boolean {
-        const normalizedTitle = title.toLowerCase();
-
-        return this.getPlayCards({ type: type, condition: (card) => card.title.toLowerCase() === normalizedTitle }).length > 0;
+        return this.getPlayCards({ type: type, condition: (card) => card.hasName(title) }).length > 0;
     }
 
     /**

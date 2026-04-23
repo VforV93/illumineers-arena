@@ -1,0 +1,30 @@
+{
+  "name": "Isabela Madrigal",
+  "subtitle": "Such a Lovely Voice",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "<Singer> 5 (This character counts as cost 5 to sing songs.)\n\n\\New Motif\\ When you play this character, if you removed 1 or more damage from one of your characters this turn, gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "207"
+  },
+  "rarity": "epic",
+  "id": "207_WIL",
+  "internal_name": "isabela madrigal_such a lovely voice"
+}

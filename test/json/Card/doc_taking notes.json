@@ -1,0 +1,28 @@
+{
+  "name": "Doc",
+  "subtitle": "Taking Notes",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Seven_Dwarfs"
+  ],
+  "rules_text": "\\Share Knowledge\\ When you play this character, if you have another Seven Dwarfs character or a Princess character in play, draw a card.",
+  "flavor_text": "\"Oh boy! Now this is a change grant . . . uh, a ranged pant . . . a strange plant!\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "40"
+  },
+  "rarity": "uncommon",
+  "id": "40_WIL",
+  "internal_name": "doc_taking notes"
+}

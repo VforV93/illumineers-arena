@@ -1,0 +1,28 @@
+{
+  "name": "Sneezy",
+  "subtitle": "Startlingly Loud",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Seven_Dwarfs"
+  ],
+  "rules_text": "\\Gesundheit\\ When you play this character, chosen character gets +1 {L} this turn.",
+  "flavor_text": "\"Why did the vine have to have such big flo—ah-AH-CHOO!\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "42"
+  },
+  "rarity": "common",
+  "id": "42_WIL",
+  "internal_name": "sneezy_startlingly loud"
+}

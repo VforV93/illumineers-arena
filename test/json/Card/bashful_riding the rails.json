@@ -1,0 +1,30 @@
+{
+  "name": "Bashful",
+  "subtitle": "Riding the Rails",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Seven_Dwarfs"
+  ],
+  "rules_text": "<Evasive> (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "\"Oh, gosh!\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "39"
+  },
+  "rarity": "common",
+  "id": "39_WIL",
+  "internal_name": "bashful_riding the rails"
+}

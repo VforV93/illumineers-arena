@@ -1,0 +1,28 @@
+{
+  "name": "The Prince",
+  "subtitle": "Searching for His Love",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 0,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "",
+  "flavor_text": "“Forest deep and highest mountain are nothing to a true heart. I hear my love's voice in every bird's song and see her beauty in the golden light.”",
+  "set_id": {
+    "set": "WIL",
+    "number": "23"
+  },
+  "rarity": "rare",
+  "id": "23_WIL",
+  "internal_name": "the prince_searching for his love"
+}

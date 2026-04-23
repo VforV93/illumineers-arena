@@ -1,0 +1,27 @@
+{
+  "name": "Dale",
+  "subtitle": "Excited Friend",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "\\Look What I Found\\ While you have a character named Chip in play, this character gets +1 {L}.",
+  "flavor_text": "\"Hey, Chip! Look what I found! Maybe we can use 'em for something.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "4"
+  },
+  "rarity": "common",
+  "id": "4_WIL",
+  "internal_name": "dale_excited friend"
+}

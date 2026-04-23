@@ -1,0 +1,27 @@
+{
+  "name": "Young Macintosh",
+  "subtitle": "Proud Son",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"We've got the strength and we've got the swords. What vine could stand against all of that, right Da?\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "180"
+  },
+  "rarity": "common",
+  "id": "180_WIL",
+  "internal_name": "young macintosh_proud son"
+}

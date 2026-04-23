@@ -1,0 +1,28 @@
+{
+  "name": "Dopey",
+  "subtitle": "Drawn to Music",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 8,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Seven_Dwarfs"
+  ],
+  "rules_text": "\\Tongue-Tied\\ This character can't {E} to sing songs.\n\n\\Distant Melody\\ Once during your turn, whenever you play a song, this character gets +1 {L} this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "38"
+  },
+  "rarity": "uncommon",
+  "id": "38_WIL",
+  "internal_name": "dopey_drawn to music"
+}

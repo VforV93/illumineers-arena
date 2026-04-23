@@ -1,0 +1,30 @@
+{
+  "name": "Violet Parr",
+  "subtitle": "At Wits' End",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [
+    "Alert"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Hero"
+  ],
+  "rules_text": "<Alert> (This character can challenge as if they had Evasive.)",
+  "flavor_text": "\"Keep laughing, Dash. It's time to play 'Bowling for Brothers.'\"\n—Violet",
+  "set_id": {
+    "set": "WIL",
+    "number": "178"
+  },
+  "rarity": "common",
+  "id": "178_WIL",
+  "internal_name": "violet parr_at wits' end"
+}

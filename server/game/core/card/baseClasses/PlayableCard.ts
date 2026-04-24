@@ -262,7 +262,7 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
                 : printedCost;
         }
 
-        return { ...baseSummary, exerted: this.state.exerted, printedCost, cost };
+        return { ...baseSummary, exerted: this.state.exerted, printedCost, cost, inkable: this.inkable };
     }
 
     public override getCardState(): any {

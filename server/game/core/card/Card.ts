@@ -1123,7 +1123,13 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         }
 
         const legalActions = activePlayer.getLegalActionsForCard(this.uuid);
-        let legalActionDetails: { challenge?: { legalTargetUuids: string[] }; playWithSing?: { legalSingerUuids: string[] }; moveToLocation?: { legalTargetUuids: string[] }; playWithShift?: { legalTargetUuids: string[] } } | undefined;
+        let legalActionDetails: {
+            challenge?: { legalTargetUuids: string[] };
+            playWithSing?: { legalSingerUuids: string[] };
+            moveToLocation?: { legalTargetUuids: string[] };
+            playWithShift?: { legalTargetUuids: string[] };
+            activatedAbilities?: { abilityUuid: string; title: string }[];
+        } | undefined;
         if (legalActions?.length) {
             legalActionDetails = {};
             if (legalActions.includes(CardActionType.Challenge)) {
@@ -1138,10 +1144,33 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
             if (legalActions.includes(CardActionType.PlayWithShift)) {
                 legalActionDetails.playWithShift = { legalTargetUuids: activePlayer.getLegalShiftTargetsForCard(this.uuid) ?? [] };
             }
+            if (legalActions.includes(CardActionType.ActivatedAbility)) {
+                const activatedDetails = activePlayer.getLegalActivatedAbilitiesForCard(this.uuid);
+                if (activatedDetails && activatedDetails.length > 0) {
+                    legalActionDetails.activatedAbilities = activatedDetails;
+                }
+            }
             if (Object.keys(legalActionDetails).length === 0) {
                 legalActionDetails = undefined;
             }
         }
+
+        const cardAbilities = [
+            ...this.triggeredAbilities
+                .filter((a) => a.printedAbility)
+                .map((a) => ({ abilityType: a.type as string, title: a.title, gained: false })),
+            ...this.triggeredAbilities
+                .filter((a) => !a.printedAbility)
+                .map((a) => ({ abilityType: a.type as string, title: a.title, gained: true })),
+            ...this.effectAbilities
+                .filter((a) => a.printedAbility)
+                .map((a) => ({ abilityType: 'effect', title: a.title, gained: false })),
+            ...this.effectAbilities
+                .filter((a) => !a.printedAbility)
+                .map((a) => ({ abilityType: 'effect', title: a.title, gained: true })),
+            ...this.constantAbilities
+                .map((a) => ({ abilityType: 'constant', title: a.title, gained: false })),
+        ];
 
         const state = {
             id: this.cardData.id,
@@ -1152,6 +1181,8 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
             inkColors: this.inkColors,
             zone: this.zoneName,
             name: this.cardData.name,
+            subtitle: this.subtitle || undefined,
+            subtypes: Array.from(this.subtypes),
             strength: this.cardData.strength,
             willpower: this.cardData.willpower,
             questValue: this.cardData.quest_value,
@@ -1161,6 +1192,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
             printedType: this.printedType,
             legalActions: legalActions ?? undefined,
             legalActionDetails,
+            cardAbilities: cardAbilities.length > 0 ? cardAbilities : undefined,
             ...selectionState
         };
 

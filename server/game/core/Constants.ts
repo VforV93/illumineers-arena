@@ -679,6 +679,7 @@ export enum CardActionType {
     PlayWithSingTogether = 'playWithSingTogether',
     Ink = 'ink',
     Other = 'other',
+    ActivatedAbility = 'activatedAbility',
 }
 
 export enum AlertType {

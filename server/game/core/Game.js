@@ -561,7 +561,7 @@ class Game extends EventEmitter {
             return;
         }
 
-        const { sourceCardUuid, actionType, targetCardUuids = [] } = payload;
+        const { sourceCardUuid, actionType, targetCardUuids = [], abilityUuid } = payload;
         const sourceCard = this.findAnyCardInAnyList(sourceCardUuid);
         if (!sourceCard) {
             return;
@@ -569,7 +569,8 @@ class Game extends EventEmitter {
 
         const legalActions = sourceCard.getActions().filter(
             (action) => action.meetsRequirements(action.createContext(player)) === '' &&
-              action.getActionType() === actionType
+              action.getActionType() === actionType &&
+              (actionType !== 'activatedAbility' || !abilityUuid || action.uuid === abilityUuid)
         );
 
         if (legalActions.length === 0) {

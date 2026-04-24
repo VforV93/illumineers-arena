@@ -319,11 +319,13 @@ export class ActionWindow extends UiPrompt {
         this.activePlayer.clearCardLegalSingerTargetsMap();
         this.activePlayer.clearCardLegalMoveToLocationTargetsMap();
         this.activePlayer.clearCardLegalShiftTargetsMap();
+        this.activePlayer.clearCardLegalActivatedAbilitiesMap();
         this.activePlayer.opponent.clearCardLegalActionsMap();
         this.activePlayer.opponent.clearCardLegalChallengeTargetsMap();
         this.activePlayer.opponent.clearCardLegalSingerTargetsMap();
         this.activePlayer.opponent.clearCardLegalMoveToLocationTargetsMap();
         this.activePlayer.opponent.clearCardLegalShiftTargetsMap();
+        this.activePlayer.opponent.clearCardLegalActivatedAbilitiesMap();
 
         this.game.emitEvent(EventName.OnActionTaken, null, { player: this.activePlayer });
 
@@ -342,6 +344,7 @@ export class ActionWindow extends UiPrompt {
         const singerTargetsMap = new Map<string, string[]>();
         const moveToLocationTargetsMap = new Map<string, string[]>();
         const shiftTargetsMap = new Map<string, string[]>();
+        const activatedAbilitiesMap = new Map<string, { abilityUuid: string; title: string }[]>();
 
         for (const [card, legalActions] of legalActionsPerCard) {
             const actionTypes = legalActions.map((action) => action.getActionType());
@@ -386,6 +389,11 @@ export class ActionWindow extends UiPrompt {
                 const legalTargets = (resolver as CardTargetResolver).getAllLegalTargets(context);
                 shiftTargetsMap.set(card.uuid, legalTargets.map((c) => c.uuid));
             }
+
+            const activatedActions = legalActions.filter((action) => action.getActionType() === CardActionType.ActivatedAbility);
+            if (activatedActions.length > 0) {
+                activatedAbilitiesMap.set(card.uuid, activatedActions.map((a) => ({ abilityUuid: a.uuid, title: a.title })));
+            }
         }
 
         this.activePlayer.setCardLegalActionsMap(actionsMap);
@@ -393,11 +401,13 @@ export class ActionWindow extends UiPrompt {
         this.activePlayer.setCardLegalSingerTargetsMap(singerTargetsMap);
         this.activePlayer.setCardLegalMoveToLocationTargetsMap(moveToLocationTargetsMap);
         this.activePlayer.setCardLegalShiftTargetsMap(shiftTargetsMap);
+        this.activePlayer.setCardLegalActivatedAbilitiesMap(activatedAbilitiesMap);
         this.activePlayer.opponent.clearCardLegalActionsMap();
         this.activePlayer.opponent.clearCardLegalChallengeTargetsMap();
         this.activePlayer.opponent.clearCardLegalSingerTargetsMap();
         this.activePlayer.opponent.clearCardLegalMoveToLocationTargetsMap();
         this.activePlayer.opponent.clearCardLegalShiftTargetsMap();
+        this.activePlayer.opponent.clearCardLegalActivatedAbilitiesMap();
     }
 
     protected override highlightSelectableCards() {

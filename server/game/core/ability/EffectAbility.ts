@@ -1,6 +1,6 @@
 import type { AbilityContext } from './AbilityContext.js';
 import { CardAbility } from './CardAbility.js';
-import { PhaseName, SubStepCheck } from '../Constants.js';
+import { CardActionType, PhaseName, SubStepCheck } from '../Constants.js';
 import type { IEffectAbilityProps } from '../../Interfaces.js';
 import type { Card } from '../card/Card.js';
 import type Game from '../Game.js';
@@ -104,6 +104,10 @@ export class EffectAbility extends CardAbility {
         }, 'check if action ability has any effect');
 
         return this.earlyTargetResults;
+    }
+
+    public override getActionType(): CardActionType {
+        return CardActionType.ActivatedAbility;
     }
 
     public override isActionAbility(): this is EffectAbility {

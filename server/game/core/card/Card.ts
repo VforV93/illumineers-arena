@@ -1164,10 +1164,10 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
                 .map((a) => ({ abilityType: a.type as string, title: a.title, gained: true })),
             ...this.effectAbilities
                 .filter((a) => a.printedAbility)
-                .map((a) => ({ abilityType: 'effect', title: a.title, gained: false })),
+                .map((a) => ({ abilityType: 'effect', title: a.title, gained: false, abilityUuid: a.uuid })),
             ...this.effectAbilities
                 .filter((a) => !a.printedAbility)
-                .map((a) => ({ abilityType: 'effect', title: a.title, gained: true })),
+                .map((a) => ({ abilityType: 'effect', title: a.title, gained: true, abilityUuid: a.uuid })),
             ...this.constantAbilities
                 .map((a) => ({ abilityType: 'constant', title: a.title, gained: false })),
         ];

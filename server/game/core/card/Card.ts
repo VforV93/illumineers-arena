@@ -375,14 +375,17 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         const deduplicatedActionAbilities: EffectAbility[] = [];
 
         // Add any gained action abilities, deduplicating by any identical gained action abilities from
-        // the same source card (e.g., two Heroic Resolve actions)
-        const seenCardNameSources = new Set<string>();
+        // the same source card instance (e.g., a single card that somehow grants the same ability twice).
+        // We use the source card's uuid rather than internalName so that two separate instances of the
+        // same card (e.g. two copies of Dumbo in play) are correctly treated as distinct sources and
+        // both surface their granted abilities as legal actions.
+        const seenCardUuidSources = new Set<string>();
         for (const action of this.effectAbilities) {
             if (action.printedAbility) {
                 deduplicatedActionAbilities.push(action);
-            } else if (!seenCardNameSources.has(action.gainAbilitySource.internalName)) {
+            } else if (!seenCardUuidSources.has(action.gainAbilitySource.uuid)) {
                 deduplicatedActionAbilities.push(action);
-                seenCardNameSources.add(action.gainAbilitySource.internalName);
+                seenCardUuidSources.add(action.gainAbilitySource.uuid);
             }
         }
 

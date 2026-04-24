@@ -16,7 +16,7 @@ export default class AnnaDiplomaticQueen extends CharacterCard {
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
-            title: '[ROYAL RESOLUTION] When you play this character, you may pay 2 to choose one: • Each opponent chooses and discards a card. • Chosen character gets +2 <STRENGTH> this turn. • Banish chosen damaged character.',
+            title: '[ROYAL RESOLUTION] When you play this character, you may pay 2 to choose one:<ul><li>Each opponent chooses and discards a card.</li><li>Chosen character gets +2 <STRENGTH> this turn.</li><li>Banish chosen damaged character.</li></ul>',
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.payInkCost((context) => ({
                 target: context.player,

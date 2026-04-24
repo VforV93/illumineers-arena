@@ -14,7 +14,7 @@ export default class CamiloMadrigalPrankster extends CharacterCard {
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
-            title: '[MANY FORMS] At the start of your turn, you may choose one: • This character gets +1 <LORE> this turn. • This character gains Challenger +2 this turn.',
+            title: '[MANY FORMS] At the start of your turn, you may choose one:<ul><li>This character gets +1 <LORE> this turn.</li><li>This character gains Challenger +2 this turn.</li></ul>',
             optional: true,
             when: {
                 onSetPhase: (_event, context) => context.game.actionPhaseActivePlayer === context.source.owner

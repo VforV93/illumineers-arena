@@ -15,7 +15,7 @@ export default class MauiStubbornTrickster extends CharacterCard {
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenDefeatedAbility({
-            title: '[I\'M NOT FINISHED YET] When this character is banished, choose one: • Put 2 damage counters on all opposing characters. • Banish all opposing items. • Banish all opposing locations.',
+            title: '[I\'M NOT FINISHED YET] When this character is banished, choose one:<ul><li>Put 2 damage counters on all opposing characters.</li><li>Banish all opposing items.</li><li>Banish all opposing locations.</li></ul>',
             immediateEffect: AbilityHelper.immediateEffects.chooseModalEffects({
                 amountOfChoices: 1,
                 choices: () => ({

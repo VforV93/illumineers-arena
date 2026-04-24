@@ -14,7 +14,7 @@ export default class TodPlayfulKit extends CharacterCard {
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenQuestTriggeredAbility({
-            title: '[LOOK AT THIS!] Whenever this character quests, choose one:',
+            title: '[LOOK AT THIS!] Whenever this character quests, choose one:<ul><li>Gain 1 lore.</li><li>Chosen character of yours gains Evasive until the start of your next turn.</li></ul>',
             immediateEffect: AbilityHelper.immediateEffects.chooseModalEffects((context) => ({
                 amountOfChoices: 1,
                 choices: () => ({

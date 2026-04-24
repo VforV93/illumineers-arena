@@ -53,6 +53,9 @@ import type { ICardWithUnderZoneProperty } from './propertyMixins/UnderZone';
 
 export { VariantCardEffect };
 
+/** Discriminant values for `abilityType` in getSummary card-ability entries. */
+export type AbilityTypeSummary = 'triggered' | 'effect' | 'constant' | 'event' | 'alternatePlay';
+
 // required for mixins to be based on this class
 export type CardConstructor<T extends ICardState = ICardState> = new (...args: any[]) => Card<T>;
 
@@ -98,7 +101,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
         // all the keywards require explicit implementation TODO: maybe some not!!!
         const keywords = cardData.keywords ?? null;
-        if (keywords !== null || keywords ? keywords.length : [].length !== 0) {
+        if (keywords !== null && keywords.length !== 0) {
             return true;
         }
 
@@ -1105,6 +1108,13 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return total;
     }
 
+    protected buildKeywordsSummary(): { name: string; number?: number }[] {
+        return this.keywords.map((keyword) => ({
+            name: keyword.name,
+            ...(keyword.hasNumericValue() && { number: keyword.value }),
+        }));
+    }
+
     // TODO: Clean this up and review rules for visibility. We can probably reduce this down to arity 1
     /*
     * This is the infomation for each card that is sent to the client.
@@ -1160,19 +1170,19 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
         const cardAbilities = [
             ...this.triggeredAbilities
-                .filter((a) => a.printedAbility && !('keyword' in a))
-                .map((a) => ({ abilityType: a.type as string, title: a.title, gained: false })),
+                .filter((a) => a.printedAbility && !a.isKeywordAbility())
+                .map((a) => ({ abilityType: a.type as AbilityTypeSummary, title: a.title, gained: false })),
             ...this.triggeredAbilities
-                .filter((a) => !a.printedAbility && !('keyword' in a))
-                .map((a) => ({ abilityType: a.type as string, title: a.title, gained: true })),
+                .filter((a) => !a.printedAbility && !a.isKeywordAbility())
+                .map((a) => ({ abilityType: a.type as AbilityTypeSummary, title: a.title, gained: true })),
             ...this.effectAbilities
                 .filter((a) => a.printedAbility)
-                .map((a) => ({ abilityType: 'effect', title: a.title, gained: false, abilityUuid: a.uuid })),
+                .map((a) => ({ abilityType: 'effect' as AbilityTypeSummary, title: a.title, gained: false, abilityUuid: a.uuid })),
             ...this.effectAbilities
                 .filter((a) => !a.printedAbility)
-                .map((a) => ({ abilityType: 'effect', title: a.title, gained: true, abilityUuid: a.uuid })),
+                .map((a) => ({ abilityType: 'effect' as AbilityTypeSummary, title: a.title, gained: true, abilityUuid: a.uuid })),
             ...this.constantAbilities
-                .map((a) => ({ abilityType: 'constant', title: a.title, gained: false })),
+                .map((a) => ({ abilityType: 'constant' as AbilityTypeSummary, title: a.title, gained: false })),
         ];
 
         const state = {
@@ -1186,10 +1196,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
             name: this.cardData.name,
             subtitle: this.subtitle || undefined,
             subtypes: Array.from(this.subtypes),
-            keywords: this.keywords.map((keyword) => ({
-                name: keyword.name,
-                ...(keyword.hasNumericValue() && { number: keyword.value }),
-            })),
+            keywords: this.buildKeywordsSummary(),
             strength: this.cardData.strength,
             willpower: this.cardData.willpower,
             questValue: this.cardData.quest_value,

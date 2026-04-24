@@ -13,6 +13,10 @@ export class VanishAbility extends TriggeredAbility {
     public readonly keyword: KeywordName = KeywordName.Vanish;
     private readonly vanishProperties: IResolvedVanishProperties;
 
+    public override isKeywordAbility(): boolean {
+        return true;
+    }
+
 
     public constructor(game: Game, card: Card, properties: Omit<ITriggeredAbilityBaseProps, 'canBeTriggeredBy'>) {
         Contract.assertTrue(card.isCharacter());

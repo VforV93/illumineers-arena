@@ -11,6 +11,10 @@ import { ExertSystem } from '../../gameSystems/ExertSystem';
 export class BodyguardAbility extends TriggeredAbility {
     public readonly keyword: KeywordName = KeywordName.Bodyguard;
 
+    public override isKeywordAbility(): boolean {
+        return true;
+    }
+
     public static buildAmbushAbilityProperties<TSource extends Card = Card>(): ITriggeredAbilityProps<TSource> {
         return {
             title: 'Bodyguard',

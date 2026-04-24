@@ -31,6 +31,11 @@ export function appendActionAbilityToSummary(
     if (!actionAbility?.printedAbility) {
         return baseSummary;
     }
+    // If the base returned a facedown/minimal summary (no `id` field), do not append the ability
+    // title — doing so would leak card identity to the opponent observing a hidden hand card.
+    if (!('id' in baseSummary)) {
+        return baseSummary;
+    }
     const cardAbilities = [
         ...(baseSummary.cardAbilities ?? []),
         { abilityType: 'event' as AbilityTypeSummary, title: actionAbility.title, gained: false },

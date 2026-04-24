@@ -1168,6 +1168,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
             }
         }
 
+        const dedupedEffectAbilities = this.getEffectAbilities();
         const cardAbilities = [
             ...this.triggeredAbilities
                 .filter((a) => a.printedAbility && !a.isKeywordAbility())
@@ -1175,10 +1176,10 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
             ...this.triggeredAbilities
                 .filter((a) => !a.printedAbility && !a.isKeywordAbility())
                 .map((a) => ({ abilityType: a.type as AbilityTypeSummary, title: a.title, gained: true })),
-            ...this.effectAbilities
+            ...dedupedEffectAbilities
                 .filter((a) => a.printedAbility)
                 .map((a) => ({ abilityType: 'effect' as AbilityTypeSummary, title: a.title, gained: false, abilityUuid: a.uuid })),
-            ...this.effectAbilities
+            ...dedupedEffectAbilities
                 .filter((a) => !a.printedAbility)
                 .map((a) => ({ abilityType: 'effect' as AbilityTypeSummary, title: a.title, gained: true, abilityUuid: a.uuid })),
             ...this.constantAbilities

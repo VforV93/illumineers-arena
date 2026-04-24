@@ -1,5 +1,4 @@
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 import type { IPlayCardActionOverrides } from '../../../core/card/baseClasses/PlayableCard';
 import type { IPlayCardActionProperties, PlayCardAction } from '../../../core/ability/PlayCardAction';
 import AbilityHelper from '../../../AbilityHelper';
@@ -7,7 +6,6 @@ import { CardType, RelativePlayer, PlayType, ZoneName } from '../../../core/Cons
 import { CostAdjustType } from '../../../core/cost/CostAdjuster';
 import * as CostAdjusterFactory from '../../../core/cost/CostAdjusterFactory';
 
-// rules_text: I'VE HAD IT! <EXERT>, 2 <INK_COST>, Banish 2 of your items — Deal 5 damage to chosen character.
 export default class BelleApprenticeInventor extends CharacterCard {
     protected override getImplementationId() {
         return {
@@ -43,9 +41,5 @@ export default class BelleApprenticeInventor extends CharacterCard {
             );
         }
         return actions;
-    }
-
-    public override setupCardAbilities(_registrar: ICharacterAbilityRegistar<this>) {
-        // I'VE HAD IT! ability is not yet implemented
     }
 }

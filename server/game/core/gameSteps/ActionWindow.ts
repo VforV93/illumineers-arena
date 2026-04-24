@@ -344,7 +344,7 @@ export class ActionWindow extends UiPrompt {
         const singerTargetsMap = new Map<string, string[]>();
         const moveToLocationTargetsMap = new Map<string, string[]>();
         const shiftTargetsMap = new Map<string, string[]>();
-        const activatedAbilitiesMap = new Map<string, { abilityUuid: string; title: string }[]>();
+        const activatedAbilitiesMap = new Map<string, { abilityUuid: string; title: string; isAlternatePlay?: boolean }[]>();
 
         for (const [card, legalActions] of legalActionsPerCard) {
             // Deduplicate action types: cards with multiple PlayFromHand actions (e.g. alternate play

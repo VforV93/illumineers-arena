@@ -248,8 +248,21 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
     }
 
     public override getSummary(activePlayer: Player, overrideHidden: boolean = false) {
-        return { ...super.getSummary(activePlayer, overrideHidden),
-            exerted: this.state.exerted };
+        const baseSummary = super.getSummary(activePlayer, overrideHidden);
+
+        let printedCost: number | undefined;
+        let cost: number | undefined;
+        if (this.hasCost()) {
+            printedCost = this.printedCost;
+            // For cards in hand, compute the effective cost with any active cost reducers.
+            // For cards in other zones (in play, discard, etc.) fall back to the printed cost.
+            const playFromHandAction = this.getPlayCardActions().find((a) => a.playType === PlayType.PlayFromHand);
+            cost = playFromHandAction
+                ? playFromHandAction.getAdjustedCost(playFromHandAction.createContext())
+                : printedCost;
+        }
+
+        return { ...baseSummary, exerted: this.state.exerted, printedCost, cost };
     }
 
     public override getCardState(): any {

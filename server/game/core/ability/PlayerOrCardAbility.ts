@@ -47,6 +47,15 @@ export type IPlayerOrCardAbilityProps<TContext extends AbilityContext> = IAbilit
  * ability is generated from.
  */
 export abstract class PlayerOrCardAbility<T extends IPlayerOrCardAbilityState = IPlayerOrCardAbilityState> {
+    /**
+     * Human-readable label for this ability, shown in the game log and card panel.
+     *
+     * May include icon tokens interpreted by the client:
+     *  - `<EXERT>`    — exert/exhaust symbol
+     *  - `<INK_COST>` — ink cost symbol
+     *
+     * Ability name badges use bracket notation: `[ABILITY NAME]`.
+     */
     public title: string;
     public limit?: IAbilityLimit;
     public canResolveWithoutLegalTargets: boolean;

@@ -23,7 +23,7 @@ export default class DumboNinthWonderOfTheUniverse extends CharacterCard {
         });
 
         registrar.addConstantAbility({
-            title: '[MAKING HISTORY] Your other characters with Evasive gain "<EXERT>, <COST> 1 — Draw a card and gain 1 lore."',
+            title: '[MAKING HISTORY] Your other characters with Evasive gain "<EXERT>, <INK_COST> 1 — Draw a card and gain 1 lore."',
             matchTarget: (card, context) => card.owner === context.source.owner && card !== context.source && card.isCharacter() && card.hasSomeKeyword(KeywordName.Evasive),
             ongoingEffect: AbilityHelper.ongoingEffects.gainAbility({
                 type: AbilityType.Effect,

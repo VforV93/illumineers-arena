@@ -1186,6 +1186,10 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
             name: this.cardData.name,
             subtitle: this.subtitle || undefined,
             subtypes: Array.from(this.subtypes),
+            keywords: this.keywords.map((keyword) => ({
+                name: keyword.name,
+                ...(keyword.hasNumericValue() && { number: keyword.value }),
+            })),
             strength: this.cardData.strength,
             willpower: this.cardData.willpower,
             questValue: this.cardData.quest_value,

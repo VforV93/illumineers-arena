@@ -280,7 +280,12 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
                     questValue: this.getQuestValue(),
                     keywords: this.keywords.map((keyword) => ({
                         name: keyword.name,
-                        ...(keyword.hasNumericValue() && { number: keyword.value })
+                        ...(keyword.hasNumericValue() && { number: keyword.value }),
+                        // Boost is activated from the keyword badge; attach its UUID so the
+                        // client can wire it up without a separate cardAbilities entry.
+                        ...(keyword.name === KeywordName.Boost && this.boostActionAbility
+                            ? { abilityUuid: this.boostActionAbility.uuid }
+                            : {}),
                     })),
                     charactersInIds: this.charactersIn?.map((card) => card.uuid) || undefined,
                     isDefender: this.isInPlay() && this.isDefending(),

@@ -1355,8 +1355,26 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                 // const hasSentinel = this.hasSomeKeyword(KeywordName.Sentinel);
                 // const isHidden = !hasSentinel && this.hasSomeKeyword(KeywordName.Hidden) && this.wasPlayedThisPhase();
 
+                const baseSummary = super.getSummary(activePlayer, overrideHidden);
+
+                // Boost is stored outside effectAbilities; append it to cardAbilities so it
+                // appears in the action panel and can be activated from there.
+                let cardAbilities = baseSummary.cardAbilities ?? [];
+                if (this.boostActionAbility) {
+                    cardAbilities = [
+                        ...cardAbilities,
+                        {
+                            abilityType: 'effect',
+                            title: this.boostActionAbility.title,
+                            gained: false,
+                            abilityUuid: this.boostActionAbility.uuid,
+                        },
+                    ];
+                }
+
                 return {
-                    ...super.getSummary(activePlayer, overrideHidden),
+                    ...baseSummary,
+                    ...(cardAbilities.length > 0 ? { cardAbilities } : {}),
                     strength: this.getOriginalStatValue(StatType.Strength),  // this.getStrength(),
                     willpower: this.getOriginalStatValue(StatType.Willpower),  // this.getWillpower(),
                     additionalStrength: this.getAdditionalStatValue(StatType.Strength, true, ['challenger']),

@@ -2,7 +2,7 @@ import type { ICardDataJson } from '../../../../utils/cardData/CardDataInterface
 import type { PlayerOrCardAbility } from '../../ability/PlayerOrCardAbility';
 import PreEnterPlayAbility from '../../ability/PreEnterPlayAbility';
 import type { Player } from '../../Player';
-import type { ICardState } from '../Card';
+import type { ICardState, AbilityTypeSummary } from '../Card';
 import { Card } from '../Card';
 import * as Contract from '../../utils/Contract';
 import type { IPlayCardActionProperties, IPlayCardActionPropertiesBase, PlayCardAction } from '../../ability/PlayCardAction';
@@ -66,15 +66,6 @@ export interface IPlayableCardState extends ICardState {
 export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> extends Card<T> implements ICardWithExertProperty {
     protected preEnterPlayAbilities: PreEnterPlayAbility[] = [];
 
-    /**
-     * Cached result of `getPlayCardActions()` for the current zone.
-     * `getPlayCardActions()` is a factory that builds new action instances on every call.
-     * Caching here ensures that all callers within the same zone (ActionWindow and directAction)
-     * share the same instances and therefore the same UUIDs, enabling correct UUID-based routing.
-     * Invalidated in `initializeForCurrentZone` whenever the card changes zone.
-     */
-    private _playCardActionsCache: PlayCardAction[] | null = null;
-
     public get exerted(): boolean {
         this.assertPropertyEnabledForZone(this.state.exerted, 'exerted');
         return this.state.exerted;
@@ -92,27 +83,8 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
 
     public override getActions(): PlayerOrCardAbility[] {
         return super.getActions()
-            .concat(this._getStablePlayCardActions())
+            .concat(this.getPlayCardActions())
             .concat(new InkAction(this.game, this, {}));
-    }
-
-    /**
-     * Returns the cached play card actions for the current zone, building them on first access.
-     * Uses a cache so that every call to `getActions()` within the same zone returns the same
-     * instances (same UUIDs). Only `getPlayCardActions(propertyOverrides)` with explicit overrides
-     * (e.g. Shift/Sing targeting) bypasses the cache and builds fresh instances.
-     */
-    private _getStablePlayCardActions(): PlayCardAction[] {
-        if (!this._playCardActionsCache) {
-            this._playCardActionsCache = this.getPlayCardActions();
-        }
-        return this._playCardActionsCache;
-    }
-
-    protected override initializeForCurrentZone(prevZone?: ZoneName): void {
-        // Zone changed — the set of available play card actions may be different.
-        this._playCardActionsCache = null;
-        super.initializeForCurrentZone(prevZone);
     }
 
     /**
@@ -232,28 +204,6 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
         return actions;
     }
 
-    /** This will calculate the cheapest possible play action for alternate play costs such as Smuggle or Piloting */
-    protected buildCheapestAlternatePlayAction(propertyOverrides: IPlayCardActionOverrides = null, keyword: KeywordName, playType: PlayType) {
-        Contract.assertTrue(this.hasSomeKeyword(keyword));
-
-        // TODO: is this needed?
-        // // find all keywords, filtering out any with additional ability costs as those will be implemented manually (e.g. First Light)
-        // const keywords = this.getKeywordsWithCostValues(keyword)
-        //     .filter((keyword) => !keyword.additionalCosts);
-
-        // const alternatePlayActions = keywords.map((keywordWithCostValue) => {
-        //     const alternateActionProps: IAlternatePlayActionProperties = {  // TODO: rename this to inkColors?
-        //         ...propertyOverrides,
-        //         playType: playType,
-        //         alternatePlayActionInkCost: keywordWithCostValue.inkcost
-        //     };
-
-        //     return this.buildPlayCardAction(alternateActionProps);
-        // });
-
-        // return KeywordHelpers.getCheapestPlayAction(playType, alternatePlayActions);
-    }
-
     // can't do abstract due to mixins
     public buildPlayCardAction(properties: IPlayCardActionProperties): PlayCardAction {
         // Contract.fail('This method should be overridden by the subclass');
@@ -278,14 +228,20 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
     public override getSummary(activePlayer: Player, overrideHidden: boolean = false) {
         const baseSummary = super.getSummary(activePlayer, overrideHidden);
 
+        // The base class returns a minimal facedown object (no `id` field) for cards hidden from
+        // the requesting player (e.g. cards in the opponent's hand or deck).  In that case we must
+        // not append cost or inkable — doing so would leak card identity information to the opponent.
+        // Exerted is always null for hidden-zone cards and is safe to include for consistency.
+        if (!('id' in baseSummary)) {
+            return { ...baseSummary, exerted: this.state.exerted };
+        }
+
         let printedCost: number | undefined;
         let cost: number | undefined;
         if (this.hasCost()) {
             printedCost = this.printedCost;
             // For cards in hand, compute the effective cost with any active cost reducers.
             // For cards in other zones (in play, discard, etc.) fall back to the printed cost.
-            // NOTE: getPlayCardActions() creates fresh action instances (new UUIDs) on every call, so we
-            // only call it here for the cost computation; we never use the returned UUIDs for matching.
             const firstPlayAction = this.getPlayCardActions().find((a) => a.playType === PlayType.PlayFromHand);
             cost = firstPlayAction
                 ? firstPlayAction.getAdjustedCost(firstPlayAction.createContext())
@@ -294,17 +250,20 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
             // Alternate play abilities (e.g. Belle's "WHAT A MESS") are tagged isAlternatePlay:true in
             // the legal activated-abilities map by ActionWindow. Reading UUIDs from there guarantees we
             // use the same instances that directAction will look up — no UUID mismatch.
-            const legalAlternatePlays = activePlayer
-                .getLegalActivatedAbilitiesForCard(this.uuid)
-                ?.filter((a) => a.isAlternatePlay);
-            if (legalAlternatePlays && legalAlternatePlays.length > 0) {
-                const alternatePlays = legalAlternatePlays.map((a) => ({
-                    abilityType: 'alternatePlay' as const,
-                    title: a.title,
-                    gained: false,
-                    abilityUuid: a.abilityUuid,
-                }));
-                baseSummary.cardAbilities = [...(baseSummary.cardAbilities ?? []), ...alternatePlays];
+            if (this.zoneName === ZoneName.Hand) {
+                const legalAlternatePlays = activePlayer
+                    .getLegalActivatedAbilitiesForCard(this.uuid)
+                    ?.filter((a) => a.isAlternatePlay);
+                if (legalAlternatePlays && legalAlternatePlays.length > 0) {
+                    const alternatePlays = legalAlternatePlays.map((a) => ({
+                        abilityType: 'alternatePlay' as AbilityTypeSummary,
+                        title: a.title,
+                        gained: false,
+                        abilityUuid: a.abilityUuid,
+                    }));
+                    const cardAbilities = [...(baseSummary.cardAbilities ?? []), ...alternatePlays];
+                    return { ...baseSummary, cardAbilities, exerted: this.state.exerted, printedCost, cost, inkable: this.inkable };
+                }
             }
         }
 

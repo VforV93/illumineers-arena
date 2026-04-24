@@ -2,7 +2,7 @@ import type { ICardDataJson } from '../../../utils/cardData/CardDataInterfaces';
 import type { MoveZoneDestination } from '../Constants';
 import { AbilityRestriction, CardType, EffectName, WildcardZoneName, ZoneName } from '../Constants';
 import type { Player } from '../Player';
-import type { IActionCard } from './ActionCard';
+import { appendActionAbilityToSummary, type IActionCard } from './ActionCard';
 import type { IDecreaseCostAbilityProps, IPlayableCard } from './baseClasses/PlayableCard';
 import { PlayableCard } from './baseClasses/PlayableCard';
 import { WithCost } from './propertyMixins/Cost';
@@ -132,16 +132,7 @@ export class SongCard extends SongCardParent {
     }
 
     public override getSummary(activePlayer: Player, overrideHidden: boolean = false) {
-        const baseSummary = super.getSummary(activePlayer, overrideHidden);
-        const actionAbility = this.getActionAbility();
-        if (!actionAbility?.printedAbility) {
-            return baseSummary;
-        }
-        const cardAbilities = [
-            ...(baseSummary.cardAbilities ?? []),
-            { abilityType: 'event', title: actionAbility.title, gained: false },
-        ];
-        return { ...baseSummary, cardAbilities };
+        return appendActionAbilityToSummary(super.getSummary(activePlayer, overrideHidden), this.getActionAbility());
     }
 
     protected override callSetupWithRegistrar() {

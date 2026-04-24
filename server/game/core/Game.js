@@ -567,15 +567,17 @@ class Game extends EventEmitter {
             return;
         }
 
-        // When an abilityUuid is provided, translate it to the ability's title via the legal-
-        // activated-abilities map that ActionWindow stored on the player. getPlayCardActions() creates
-        // fresh instances on every call (no UUID cache), so we cannot match action.uuid directly.
-        // Titles are fixed strings set at construction time and are stable across calls.
-        let abilityTitle = null;
+        // When an abilityUuid is provided, translate it to a stable fingerprint (title + playType)
+        // via the legal-activated-abilities map that ActionWindow stored on the player.
+        // getPlayCardActions() creates fresh instances on every call (no UUID cache), so we cannot
+        // match action.uuid directly. Titles are fixed strings set at construction time and are
+        // stable across calls. playType is stored alongside title to guard against title collisions
+        // between two alternate-play actions that happen to share the same display string.
+        let abilityEntry = null;
         if (abilityUuid) {
             const legalAbilities = player.getLegalActivatedAbilitiesForCard(sourceCardUuid);
-            abilityTitle = legalAbilities?.find((a) => a.abilityUuid === abilityUuid)?.title ?? null;
-            if (!abilityTitle) {
+            abilityEntry = legalAbilities?.find((a) => a.abilityUuid === abilityUuid) ?? null;
+            if (!abilityEntry) {
                 return;
             }
         }
@@ -584,8 +586,10 @@ class Game extends EventEmitter {
             if (action.meetsRequirements(action.createContext(player)) !== '') {
                 return false;
             }
-            if (abilityTitle) {
-                return action.title === abilityTitle;
+            if (abilityEntry) {
+                const titleMatches = action.title === abilityEntry.title;
+                const playTypeMatches = abilityEntry.playType == null || /** @type {any} */ (action).playType === abilityEntry.playType;
+                return titleMatches && playTypeMatches;
             }
             return action.getActionType() === actionType;
         });

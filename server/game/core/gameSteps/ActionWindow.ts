@@ -1,4 +1,5 @@
 import { UiPrompt } from './prompts/UiPrompt.js';
+import type { PlayType } from '../Constants.js';
 import { CardActionType, EffectName, EventName, KeywordName } from '../Constants.js';
 import * as EnumHelpers from '../utils/EnumHelpers.js';
 import * as Contract from '../utils/Contract.js';
@@ -10,6 +11,7 @@ import type { AbilityContext } from '../ability/AbilityContext.js';
 import type { CardTargetResolver } from '../ability/abilityTargets/CardTargetResolver.js';
 import type { SelectCardSystem } from '../../gameSystems/SelectCardSystem.js';
 import type { PlayerOrCardAbility } from '../ability/PlayerOrCardAbility.js';
+import type { PlayCardAction } from '../ability/PlayCardAction.js';
 import { PromptType, type IButton } from './PromptInterfaces.js';
 // import type { SnapshotManager } from '../snapshot/SnapshotManager.js';
 
@@ -344,7 +346,7 @@ export class ActionWindow extends UiPrompt {
         const singerTargetsMap = new Map<string, string[]>();
         const moveToLocationTargetsMap = new Map<string, string[]>();
         const shiftTargetsMap = new Map<string, string[]>();
-        const activatedAbilitiesMap = new Map<string, { abilityUuid: string; title: string; isAlternatePlay?: boolean }[]>();
+        const activatedAbilitiesMap = new Map<string, { abilityUuid: string; title: string; playType?: PlayType | null; isAlternatePlay?: boolean }[]>();
 
         for (const [card, legalActions] of legalActionsPerCard) {
             // Deduplicate action types: cards with multiple PlayFromHand actions (e.g. alternate play
@@ -403,7 +405,7 @@ export class ActionWindow extends UiPrompt {
             if (activatedAndAlternate.length > 0) {
                 activatedAbilitiesMap.set(card.uuid, [
                     ...activatedActions.map((a) => ({ abilityUuid: a.uuid, title: a.title })),
-                    ...alternatePlays.map((a) => ({ abilityUuid: a.uuid, title: a.title, isAlternatePlay: true as const })),
+                    ...alternatePlays.map((a) => ({ abilityUuid: a.uuid, title: a.title, playType: (a as PlayCardAction).playType ?? null, isAlternatePlay: true as const })),
                 ]);
                 // Ensure ActivatedAbility is in actionsMap so Card.getSummary() fetches activatedAbilitiesMap.
                 // Alternate play actions are stored in activatedAbilitiesMap but their getActionType()

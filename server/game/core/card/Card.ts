@@ -1157,10 +1157,10 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
         const cardAbilities = [
             ...this.triggeredAbilities
-                .filter((a) => a.printedAbility)
+                .filter((a) => a.printedAbility && !('keyword' in a))
                 .map((a) => ({ abilityType: a.type as string, title: a.title, gained: false })),
             ...this.triggeredAbilities
-                .filter((a) => !a.printedAbility)
+                .filter((a) => !a.printedAbility && !('keyword' in a))
                 .map((a) => ({ abilityType: a.type as string, title: a.title, gained: true })),
             ...this.effectAbilities
                 .filter((a) => a.printedAbility)

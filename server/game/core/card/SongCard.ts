@@ -131,6 +131,19 @@ export class SongCard extends SongCardParent {
         };
     }
 
+    public override getSummary(activePlayer: Player, overrideHidden: boolean = false) {
+        const baseSummary = super.getSummary(activePlayer, overrideHidden);
+        const actionAbility = this.getActionAbility();
+        if (!actionAbility?.printedAbility) {
+            return baseSummary;
+        }
+        const cardAbilities = [
+            ...(baseSummary.cardAbilities ?? []),
+            { abilityType: 'event', title: actionAbility.title, gained: false },
+        ];
+        return { ...baseSummary, cardAbilities };
+    }
+
     protected override callSetupWithRegistrar() {
         this.setupCardAbilities(this.getAbilityRegistrar());
     }

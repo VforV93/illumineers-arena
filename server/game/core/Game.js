@@ -567,11 +567,19 @@ class Game extends EventEmitter {
             return;
         }
 
-        const legalActions = sourceCard.getActions().filter(
-            (action) => action.meetsRequirements(action.createContext(player)) === '' &&
-              action.getActionType() === actionType &&
-              (actionType !== 'activatedAbility' || !abilityUuid || action.uuid === abilityUuid)
-        );
+        const legalActions = sourceCard.getActions().filter((action) => {
+            if (action.meetsRequirements(action.createContext(player)) !== '') {
+                return false;
+            }
+            // When a UUID is provided it uniquely identifies the action (e.g. alternate play abilities
+            // or activated abilities dispatched from the effect panel). Match by UUID only.
+            // PlayCardAction instances are stable per zone thanks to PlayableCard._playCardActionsCache,
+            // so the UUID stored in activatedAbilitiesMap matches the instance returned here.
+            if (abilityUuid) {
+                return action.uuid === abilityUuid;
+            }
+            return action.getActionType() === actionType;
+        });
 
         if (legalActions.length === 0) {
             return;

@@ -347,7 +347,15 @@ export class ActionWindow extends UiPrompt {
         const activatedAbilitiesMap = new Map<string, { abilityUuid: string; title: string }[]>();
 
         for (const [card, legalActions] of legalActionsPerCard) {
-            const actionTypes = legalActions.map((action) => action.getActionType());
+            // Deduplicate action types: cards with multiple PlayFromHand actions (e.g. alternate play
+            // abilities like Belle's "WHAT A MESS") would produce duplicate 'play' entries. Keep only the
+            // first Play in the standard list; extra Play actions are folded into activatedAbilitiesMap
+            // so the panel can render them as clickable effect entries.
+            const firstPlayAction = legalActions.find((a) => a.getActionType() === CardActionType.Play);
+            const alternatePlays = firstPlayAction
+                ? legalActions.filter((a) => a.getActionType() === CardActionType.Play && a !== firstPlayAction)
+                : [];
+            const actionTypes = [...new Set(legalActions.map((action) => action.getActionType()))];
             actionsMap.set(card.uuid, actionTypes);
 
             const challengeAction = legalActions.find((action) => action.getActionType() === CardActionType.Challenge && action.targetResolvers?.length);
@@ -391,8 +399,19 @@ export class ActionWindow extends UiPrompt {
             }
 
             const activatedActions = legalActions.filter((action) => action.getActionType() === CardActionType.ActivatedAbility);
-            if (activatedActions.length > 0) {
-                activatedAbilitiesMap.set(card.uuid, activatedActions.map((a) => ({ abilityUuid: a.uuid, title: a.title })));
+            const activatedAndAlternate = [...activatedActions, ...alternatePlays];
+            if (activatedAndAlternate.length > 0) {
+                activatedAbilitiesMap.set(card.uuid, [
+                    ...activatedActions.map((a) => ({ abilityUuid: a.uuid, title: a.title })),
+                    ...alternatePlays.map((a) => ({ abilityUuid: a.uuid, title: a.title, isAlternatePlay: true as const })),
+                ]);
+                // Ensure ActivatedAbility is in actionsMap so Card.getSummary() fetches activatedAbilitiesMap.
+                // Alternate play actions are stored in activatedAbilitiesMap but their getActionType()
+                // returns Play, so ActivatedAbility might not be in the deduplicated set yet.
+                if (!actionTypes.includes(CardActionType.ActivatedAbility)) {
+                    actionTypes.push(CardActionType.ActivatedAbility);
+                    actionsMap.set(card.uuid, actionTypes);
+                }
             }
         }
 

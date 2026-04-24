@@ -66,6 +66,15 @@ export interface IPlayableCardState extends ICardState {
 export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> extends Card<T> implements ICardWithExertProperty {
     protected preEnterPlayAbilities: PreEnterPlayAbility[] = [];
 
+    /**
+     * Cached result of `getPlayCardActions()` for the current zone.
+     * `getPlayCardActions()` is a factory that builds new action instances on every call.
+     * Caching here ensures that all callers within the same zone (ActionWindow and directAction)
+     * share the same instances and therefore the same UUIDs, enabling correct UUID-based routing.
+     * Invalidated in `initializeForCurrentZone` whenever the card changes zone.
+     */
+    private _playCardActionsCache: PlayCardAction[] | null = null;
+
     public get exerted(): boolean {
         this.assertPropertyEnabledForZone(this.state.exerted, 'exerted');
         return this.state.exerted;
@@ -83,8 +92,27 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
 
     public override getActions(): PlayerOrCardAbility[] {
         return super.getActions()
-            .concat(this.getPlayCardActions())
+            .concat(this._getStablePlayCardActions())
             .concat(new InkAction(this.game, this, {}));
+    }
+
+    /**
+     * Returns the cached play card actions for the current zone, building them on first access.
+     * Uses a cache so that every call to `getActions()` within the same zone returns the same
+     * instances (same UUIDs). Only `getPlayCardActions(propertyOverrides)` with explicit overrides
+     * (e.g. Shift/Sing targeting) bypasses the cache and builds fresh instances.
+     */
+    private _getStablePlayCardActions(): PlayCardAction[] {
+        if (!this._playCardActionsCache) {
+            this._playCardActionsCache = this.getPlayCardActions();
+        }
+        return this._playCardActionsCache;
+    }
+
+    protected override initializeForCurrentZone(prevZone?: ZoneName): void {
+        // Zone changed — the set of available play card actions may be different.
+        this._playCardActionsCache = null;
+        super.initializeForCurrentZone(prevZone);
     }
 
     /**
@@ -256,10 +284,28 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
             printedCost = this.printedCost;
             // For cards in hand, compute the effective cost with any active cost reducers.
             // For cards in other zones (in play, discard, etc.) fall back to the printed cost.
-            const playFromHandAction = this.getPlayCardActions().find((a) => a.playType === PlayType.PlayFromHand);
-            cost = playFromHandAction
-                ? playFromHandAction.getAdjustedCost(playFromHandAction.createContext())
+            // NOTE: getPlayCardActions() creates fresh action instances (new UUIDs) on every call, so we
+            // only call it here for the cost computation; we never use the returned UUIDs for matching.
+            const firstPlayAction = this.getPlayCardActions().find((a) => a.playType === PlayType.PlayFromHand);
+            cost = firstPlayAction
+                ? firstPlayAction.getAdjustedCost(firstPlayAction.createContext())
                 : printedCost;
+
+            // Alternate play abilities (e.g. Belle's "WHAT A MESS") are tagged isAlternatePlay:true in
+            // the legal activated-abilities map by ActionWindow. Reading UUIDs from there guarantees we
+            // use the same instances that directAction will look up — no UUID mismatch.
+            const legalAlternatePlays = activePlayer
+                .getLegalActivatedAbilitiesForCard(this.uuid)
+                ?.filter((a) => a.isAlternatePlay);
+            if (legalAlternatePlays && legalAlternatePlays.length > 0) {
+                const alternatePlays = legalAlternatePlays.map((a) => ({
+                    abilityType: 'alternatePlay' as const,
+                    title: a.title,
+                    gained: false,
+                    abilityUuid: a.abilityUuid,
+                }));
+                baseSummary.cardAbilities = [...(baseSummary.cardAbilities ?? []), ...alternatePlays];
+            }
         }
 
         return { ...baseSummary, exerted: this.state.exerted, printedCost, cost, inkable: this.inkable };

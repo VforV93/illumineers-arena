@@ -567,16 +567,25 @@ class Game extends EventEmitter {
             return;
         }
 
+        // When an abilityUuid is provided, translate it to the ability's title via the legal-
+        // activated-abilities map that ActionWindow stored on the player. getPlayCardActions() creates
+        // fresh instances on every call (no UUID cache), so we cannot match action.uuid directly.
+        // Titles are fixed strings set at construction time and are stable across calls.
+        let abilityTitle = null;
+        if (abilityUuid) {
+            const legalAbilities = player.getLegalActivatedAbilitiesForCard(sourceCardUuid);
+            abilityTitle = legalAbilities?.find((a) => a.abilityUuid === abilityUuid)?.title ?? null;
+            if (!abilityTitle) {
+                return;
+            }
+        }
+
         const legalActions = sourceCard.getActions().filter((action) => {
             if (action.meetsRequirements(action.createContext(player)) !== '') {
                 return false;
             }
-            // When a UUID is provided it uniquely identifies the action (e.g. alternate play abilities
-            // or activated abilities dispatched from the effect panel). Match by UUID only.
-            // PlayCardAction instances are stable per zone thanks to PlayableCard._playCardActionsCache,
-            // so the UUID stored in activatedAbilitiesMap matches the instance returned here.
-            if (abilityUuid) {
-                return action.uuid === abilityUuid;
+            if (abilityTitle) {
+                return action.title === abilityTitle;
             }
             return action.getActionType() === actionType;
         });

@@ -89,10 +89,19 @@ function injectPreSelectedTargets(action, context, targetCardUuids, actionType, 
             break;
         }
         default: {
-            // play, playShift, or any other action type with a direct target
+            // play, playShift, or any other action type with a direct target.
+            // Use the first target resolver's name as the key — TargetResolver.resolve() reads
+            // context.targets[this.name], and for single-targetResolver actions the name is
+            // always 'target' (set by PlayerOrCardAbility.buildTargetResolvers).
+            // Pass the full array: CardTargetResolver.setTargetResult normalises it to a single
+            // card for TargetMode.Single, so the injected value must always be an array.
+            const resolverName = action.targetResolvers?.[0]?.name;
+            if (!resolverName) {
+                break;
+            }
             const targetCards = targetCardUuids.map((uuid) => game.findAnyCardInAnyList(uuid)).filter(Boolean);
             if (targetCards.length > 0) {
-                context.targets['playTarget'] = targetCards[0];
+                context.targets[resolverName] = targetCards;
                 context.preInjectedTargets = true;
             }
             break;

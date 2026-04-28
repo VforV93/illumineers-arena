@@ -1,5 +1,5 @@
 import { UiPrompt } from './prompts/UiPrompt.js';
-import type { PlayType } from '../Constants.js';
+import type { LegalActivatedAbilityEntry } from './legalActionTypes.js';
 import { CardActionType, EffectName, EventName, KeywordName } from '../Constants.js';
 import * as EnumHelpers from '../utils/EnumHelpers.js';
 import * as Contract from '../utils/Contract.js';
@@ -346,7 +346,7 @@ export class ActionWindow extends UiPrompt {
         const singerTargetsMap = new Map<string, string[]>();
         const moveToLocationTargetsMap = new Map<string, string[]>();
         const shiftTargetsMap = new Map<string, string[]>();
-        const activatedAbilitiesMap = new Map<string, { abilityUuid: string; title: string; playType?: PlayType | null; isAlternatePlay?: boolean }[]>();
+        const activatedAbilitiesMap = new Map<string, LegalActivatedAbilityEntry[]>();
 
         for (const [card, legalActions] of legalActionsPerCard) {
             // Deduplicate action types: cards with multiple PlayFromHand actions (e.g. alternate play

@@ -3,8 +3,6 @@ import { ItemCard } from '../../../core/card/ItemCard';
 import { CardType, GainLoreType, RelativePlayer, ZoneName } from '../../../core/Constants';
 
 import type { IInPlayCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
-import type { IPlayCardActionProperties } from '../../../core/ability/PlayCardAction';
-import { PlayItemAction } from '../../../actions/PlayItemAction';
 
 export default class FamilyFishingPole extends ItemCard {
     protected override getImplementationId () {
@@ -14,15 +12,8 @@ export default class FamilyFishingPole extends ItemCard {
         };
     }
 
-    public override buildPlayCardAction(properties: IPlayCardActionProperties) {
-        return new PlayItemAction(this.game, this, {
-            ...properties,
-            entersExerted: true
-        });
-    }
-
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
-        this.addPrintedTextAbility({ name: '[WATCH CLOSELY]', text: 'This item enters play exerted.' });
+        this.configureEntersExerted('[WATCH CLOSELY]');
         registrar.addActionAbility({
             title: '[THE PERFECT CAST] <EXERT>, 1 <INK_COST>, Banish this item — Return chosen exerted character of yours to your hand to gain 2 lore.',
             cost: [

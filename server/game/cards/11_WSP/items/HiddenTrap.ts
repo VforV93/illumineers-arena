@@ -1,6 +1,4 @@
 import AbilityHelper from '../../../AbilityHelper';
-import { PlayItemAction } from '../../../actions/PlayItemAction';
-import type { IPlayCardActionProperties } from '../../../core/ability/PlayCardAction';
 import { ItemCard } from '../../../core/card/ItemCard';
 import { CardType, RelativePlayer, ZoneName, WildcardZoneName } from '../../../core/Constants';
 
@@ -14,15 +12,8 @@ export default class HiddenTrap extends ItemCard {
         };
     }
 
-    public override buildPlayCardAction(properties: IPlayCardActionProperties) {
-        return new PlayItemAction(this.game, this, {
-            ...properties,
-            entersExerted: true
-        });
-    }
-
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
-        this.addPrintedTextAbility({ name: '[ALMOST READY]', text: 'This item enters play exerted.' });
+        this.configureEntersExerted('[ALMOST READY]');
         registrar.addActionAbility({
             title: '[SNAP!] Banish this item — Choose one:',
             cost: [AbilityHelper.costs.defeatSelf()],

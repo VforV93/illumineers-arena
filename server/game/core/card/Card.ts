@@ -50,6 +50,7 @@ import type { ILocationCard } from './propertyMixins/LocationProperties';
 import type { IItemCard } from './propertyMixins/ItemProperties';
 import type { ICardWithPrintedSingerProperty } from './propertyMixins/PrintedSingerValue';
 import type { ICardWithUnderZoneProperty } from './propertyMixins/UnderZone';
+import type { IPrintedTextAbility } from '../gameSteps/legalActionTypes';
 
 export { VariantCardEffect };
 
@@ -129,7 +130,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
     protected effectAbilities: EffectAbility[] = [];
     protected constantAbilities: IConstantAbility[] = [];
-    protected printedTextAbilities: { name?: string; text: string }[] = [];
+    protected printedTextAbilities: IPrintedTextAbility[] = [];
     protected disableWhenDefeatedCheck = false;
     protected disableOnAttackCheck = false;
     protected disableWhenPlayedCheck = false;
@@ -1116,7 +1117,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         }));
     }
 
-    public addPrintedTextAbility(props: { name?: string; text: string }): void {
+    public addPrintedTextAbility(props: IPrintedTextAbility): void {
         this.printedTextAbilities.push(props);
     }
 
@@ -1137,7 +1138,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
                 zone: this.zoneName,
                 uuid: isActivePlayer ? this.uuid : undefined
             };
-            return { ...state, ...selectionState };
+            return { ...state, ...selectionState, hidden: true as const };
         }
 
         const legalActions = activePlayer.getLegalActionsForCard(this.uuid);
@@ -1175,6 +1176,14 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
         const dedupedEffectAbilities = this.getEffectAbilities();
         const cardAbilities = [
+            // printedText entries are shown first so they appear in the same order
+            // they were registered in setupCardAbilities (always before other abilities).
+            ...this.printedTextAbilities
+                .map((a) => ({
+                    abilityType: 'printedText' as AbilityTypeSummary,
+                    title: a.name ? `${a.name} ${a.text}` : a.text,
+                    gained: false,
+                })),
             ...this.triggeredAbilities
                 .filter((a) => a.printedAbility && !a.isKeywordAbility())
                 .map((a) => ({ abilityType: a.type as AbilityTypeSummary, title: a.title, gained: false })),
@@ -1189,12 +1198,6 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
                 .map((a) => ({ abilityType: 'effect' as AbilityTypeSummary, title: a.title, gained: true, abilityUuid: a.uuid })),
             ...this.constantAbilities
                 .map((a) => ({ abilityType: 'constant' as AbilityTypeSummary, title: a.title, gained: false })),
-            ...this.printedTextAbilities
-                .map((a) => ({
-                    abilityType: 'printedText' as AbilityTypeSummary,
-                    title: a.name ? `${a.name} ${a.text}` : a.text,
-                    gained: false,
-                })),
         ];
 
         const state = {

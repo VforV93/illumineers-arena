@@ -1,6 +1,4 @@
 import AbilityHelper from '../../../AbilityHelper';
-import { PlayCharacterAction } from '../../../actions/PlayCharacterAction';
-import type { IPlayCardActionProperties } from '../../../core/ability/PlayCardAction';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, RelativePlayer, Subtype } from '../../../core/Constants';
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
@@ -15,12 +13,8 @@ export default class PedroMadrigalFamilyPatriarch extends CharacterCard {
         };
     }
 
-    public override buildPlayCardAction(properties: IPlayCardActionProperties) {
-        return new PlayCharacterAction(this.game, this, { ...properties, entersDamageAmount: 1 });
-    }
-
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
-        this.addPrintedTextAbility({ name: '[Difficult Journey]', text: 'This character enters play with 1 damage.' });
+        this.configureEntersWithDamage('[Difficult Journey]', 1);
         registrar.addWhenPlayedAbility({
             title: '[Devoted Family] When you play this character, if you have another Madrigal character in play, you may remove up to 1 damage from him.',
             immediateEffect: AbilityHelper.immediateEffects.conditional((context) => ({

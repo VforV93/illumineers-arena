@@ -109,17 +109,9 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
             }
         }
 
-        // TODO remove this later!!!
-        // if (this.zoneName === ZoneName.Inkwel && this.hasSomeKeyword(KeywordName.Smuggle)) {
-        //     playCardActions = this.buildPlayCardActions(PlayType.Smuggle, propertyOverrides);
-        // }
-
         if (this.zoneName === ZoneName.Discard) {
             if (this.hasOngoingEffect(EffectName.CanPlayFromDiscard)) {
                 playCardActions = this.buildPlayCardActions(PlayType.PlayFromOutOfPlay, propertyOverrides);
-                // if (this.hasSomeKeyword(KeywordName.Piloting)) {  TODO remove this later!!!
-                //     playCardActions = playCardActions.concat(this.buildPlayCardActions(PlayType.Piloting, propertyOverrides));
-                // }
             }
         }
 
@@ -140,17 +132,7 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
      * If `propertyOverrides` is provided, will generate the actions using the included overrides.
      */
     public getPlayCardFromOutOfPlayActions(propertyOverrides: IPlayCardActionOverrides = null) {
-        // Contract.assertFalse( TODO fix this
-        //     [ZoneName.Hand, ZoneName.SpaceArena, ZoneName.GroundArena].includes(this.zoneName),
-        //     `Attempting to get "play from out of play" actions for card ${this.internalName} in invalid zone: ${this.zoneName}`
-        // );
-
         const playCardActions = this.buildPlayCardActions(PlayType.PlayFromOutOfPlay, propertyOverrides);
-
-        // TODO remove this later!!!
-        // if (this.hasSomeKeyword(KeywordName.Piloting)) {
-        //     playCardActions = playCardActions.concat(this.buildPlayCardActions(PlayType.Piloting, propertyOverrides));
-        // }
 
         return playCardActions;
     }
@@ -161,14 +143,6 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
 
     protected buildPlayCardActions(playType: PlayType = PlayType.PlayFromHand, propertyOverrides: IPlayCardActionOverrides = null): PlayCardAction[] {
         let defaultPlayAction: PlayCardAction = null;
-        // if (playType === PlayType.Piloting) {  Add here the sing a song function?
-        //     if (this.hasSomeKeyword(KeywordName.Piloting)) {
-        //         defaultPlayAction = this.buildCheapestAlternatePlayAction(propertyOverridesWithExploit, KeywordName.Piloting, playType);
-        //     }
-        // } else if (playType === PlayType.Smuggle) {
-        //     if (this.hasSomeKeyword(KeywordName.Smuggle)) {
-        //         defaultPlayAction = this.buildCheapestAlternatePlayAction(propertyOverridesWithExploit, KeywordName.Smuggle, playType);
-        //     }
         if (playType === PlayType.PlayFromHandShift) {
             if (this.hasSomeKeyword(KeywordName.Shift)) {
                 const shiftKeyword = this.getKeywordsWithCostValues(KeywordName.Shift)[0];  // TODO: only one Shift keyword
@@ -232,7 +206,7 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
         // the requesting player (e.g. cards in the opponent's hand or deck).  In that case we must
         // not append cost or inkable — doing so would leak card identity information to the opponent.
         // Exerted is always null for hidden-zone cards and is safe to include for consistency.
-        if (!('id' in baseSummary)) {
+        if (baseSummary.hidden === true) {
             return { ...baseSummary, exerted: this.state.exerted };
         }
 
@@ -320,35 +294,14 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
 
 
     /** Create constant ability props on the card that decreases its cost under the given condition */
-    protected generateIgnoreAllAspectPenaltiesAbilityProps(properties: any): IConstantAbilityProps {  //  : IIgnoreAllAspectPenaltiesProps<this>  maybe to remove!
-        const { title, condition, ...otherProps } = properties;
-
+    protected generateIgnoreAllAspectPenaltiesAbilityProps(properties: any): IConstantAbilityProps {
         throw new Error('PlayableCard.generateIgnoreAllAspectPenaltiesAbilityProps Not implemented');
-        const costAdjusterProps: any = { // ICostAdjusterProperties  TODO
-            ...this.buildCostAdjusterGenericProperties(),
-            costAdjustType: 'ignoreAllAspects', // CostAdjustType.IgnoreAllAspects,
-            ...otherProps
-        };
-
-        const effect = null; // OngoingEffectLibrary.ignoreAllAspectPenalties(costAdjusterProps);
-        return this.buildCostAdjusterAbilityProps(condition, title, effect);
     }
 
 
     /** Create constant ability props on the card that decreases its cost under the given condition */
-    protected generateIgnoreSpecificAspectPenaltiesAbilityProps(properties: any): IConstantAbilityProps {  //  : IIgnoreSpecificAspectPenaltyProps<this>  maybe to remove!
-        const { title, ignoredAspect, condition, ...otherProps } = properties;
-
+    protected generateIgnoreSpecificAspectPenaltiesAbilityProps(properties: any): IConstantAbilityProps {
         throw new Error('PlayableCard.generateIgnoreSpecificAspectPenaltiesAbilityProps Not implemented');
-        const costAdjusterProps: any = { // ICostAdjusterProperties
-            ...this.buildCostAdjusterGenericProperties(),
-            costAdjustType: 'ignoreSpecificAspects', // CostAdjustType.IgnoreSpecificAspects,
-            ignoredAspect: ignoredAspect,
-            ...otherProps
-        };
-
-        const effect = null; // OngoingEffectLibrary.ignoreSpecificAspectPenalties(costAdjusterProps);
-        return this.buildCostAdjusterAbilityProps(condition, title, effect);
     }
 
     protected createPreEnterPlayAbility<TSource extends Card = this>(properties: IAbilityPropsWithSystems<AbilityContext<TSource>>): PreEnterPlayAbility {

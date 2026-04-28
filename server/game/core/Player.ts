@@ -1,5 +1,6 @@
 import type { IGameObjectState } from './GameObject';
 import { GameObject } from './GameObject';
+import type { LegalActivatedAbilityEntry } from './gameSteps/legalActionTypes';
 import type Game from './Game';
 import type { IUser } from '../../Settings';
 import { GameActionTimer } from './actionTimer/GameActionTimer';
@@ -592,7 +593,7 @@ export class Player extends GameObject<IPlayerState> {
     private _cardLegalSingerTargetsMap = new Map<string, string[]>();
     private _cardLegalMoveToLocationTargetsMap = new Map<string, string[]>();
     private _cardLegalShiftTargetsMap = new Map<string, string[]>();
-    private _cardLegalActivatedAbilitiesMap = new Map<string, { abilityUuid: string; title: string; playType?: PlayType | null; isAlternatePlay?: boolean }[]>();
+    private _cardLegalActivatedAbilitiesMap = new Map<string, LegalActivatedAbilityEntry[]>();
 
     public setCardLegalActionsMap(map: Map<string, CardActionType[]>): void {
         this._cardLegalActionsMap = map;
@@ -654,7 +655,7 @@ export class Player extends GameObject<IPlayerState> {
         return this._cardLegalShiftTargetsMap.get(cardUuid);
     }
 
-    public setCardLegalActivatedAbilitiesMap(map: Map<string, { abilityUuid: string; title: string; playType?: PlayType | null; isAlternatePlay?: boolean }[]>): void {
+    public setCardLegalActivatedAbilitiesMap(map: Map<string, LegalActivatedAbilityEntry[]>): void {
         this._cardLegalActivatedAbilitiesMap = map;
     }
 
@@ -662,7 +663,7 @@ export class Player extends GameObject<IPlayerState> {
         this._cardLegalActivatedAbilitiesMap = new Map();
     }
 
-    public getLegalActivatedAbilitiesForCard(cardUuid: string): { abilityUuid: string; title: string; playType?: PlayType | null; isAlternatePlay?: boolean }[] | undefined {
+    public getLegalActivatedAbilitiesForCard(cardUuid: string): LegalActivatedAbilityEntry[] | undefined {
         return this._cardLegalActivatedAbilitiesMap.get(cardUuid);
     }
 

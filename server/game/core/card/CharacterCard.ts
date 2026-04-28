@@ -9,6 +9,7 @@ import { WithCharacterProperties } from './propertyMixins/CharacterProperties';
 import * as Contract from '../utils/Contract';
 import type { IPlayCardActionProperties } from '../ability/PlayCardAction';
 import { PlayCharacterAction } from '../../actions/PlayCharacterAction';
+import type { IPlayCharacterActionProperties } from '../../actions/PlayCharacterAction';
 import type { ICardWithPrintedQuestValueProperty } from './propertyMixins/PrintedQuestValue';
 import { PlayShiftCharacterAction } from '../../actions/PlayShiftCharacterAction';
 import { PlayShiftCharacterFromOutOfPlayAction } from '../../actions/PlayShiftCharacterFromOutOfPlayAction';
@@ -43,7 +44,12 @@ export class CharacterCardInternal extends CharacterCardParent implements IChara
             }
             return new PlayShiftCharacterFromOutOfPlayAction(this.game, this, { ...properties, attachTargetCondition });
         }
-        return new PlayCharacterAction(this.game, this, properties);
+        const mergedProps: IPlayCharacterActionProperties = {
+            ...properties,
+            ...(this._entersExertedFromPlayAction ? { entersExerted: true } : {}),
+            ...(this._entersDamageAmountFromPlayAction != null ? { entersDamageAmount: this._entersDamageAmountFromPlayAction } : {}),
+        };
+        return new PlayCharacterAction(this.game, this, mergedProps);
     }
 
     public override isPlayable(): this is IPlayableCard {
@@ -61,6 +67,9 @@ export class CharacterCardInternal extends CharacterCardParent implements IChara
     public override hasQuestValue(): this is ICardWithPrintedQuestValueProperty {
         return true;
     }
+
+    protected _entersExertedFromPlayAction?: boolean;
+    protected _entersDamageAmountFromPlayAction?: number;
 
     protected override callSetupWithRegistrar() {
         const registrar = (this as unknown as { getAbilityRegistrar: () => unknown }).getAbilityRegistrar();
@@ -115,6 +124,27 @@ export class CharacterCardInternal extends CharacterCardParent implements IChara
 
     private setExertEnabledInternal(enabledStatus: boolean) {
         (this as unknown as { setExertEnabled: (enabledStatus: boolean) => void }).setExertEnabled(enabledStatus);
+    }
+
+    /**
+     * Call from setupCardAbilities to declare that this character always enters play exerted.
+     * Sets the flag on the play action and registers the printed-text ability in one call.
+     * @param abilityName - The bracketed ability name shown in the card panel, e.g. '[SHHHHH]'
+     */
+    protected configureEntersExerted(abilityName: string): void {
+        this._entersExertedFromPlayAction = true;
+        this.addPrintedTextAbility({ name: abilityName, text: 'This character enters play exerted.' });
+    }
+
+    /**
+     * Call from setupCardAbilities to declare that this character enters play with N damage.
+     * Sets the flag on the play action and registers the printed-text ability in one call.
+     * @param abilityName - The bracketed ability name shown in the card panel, e.g. '[BATTLE WOUND]'
+     * @param amount - Number of damage counters placed on entry
+     */
+    protected configureEntersWithDamage(abilityName: string, amount: number): void {
+        this._entersDamageAmountFromPlayAction = amount;
+        this.addPrintedTextAbility({ name: abilityName, text: `This character enters play with ${amount} damage.` });
     }
 }
 

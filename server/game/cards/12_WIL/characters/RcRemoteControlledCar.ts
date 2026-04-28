@@ -35,6 +35,9 @@ export default class RcRemoteControlledCar extends CharacterCard {
     }
 
     public override setupCardAbilities(_registrar: ICharacterAbilityRegistar<this>) {
-        // Low Batteries is implemented as quest/challenge action overrides in getActions() above
+        this.addPrintedTextAbility({
+            name: '[LOW BATTERIES]',
+            text: 'This character can\'t quest or challenge unless you pay 1 <INK_COST>. (You pay this cost each time.)',
+        });
     }
 }

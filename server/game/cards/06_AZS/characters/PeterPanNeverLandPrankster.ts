@@ -25,6 +25,7 @@ export default class PeterPanNeverLandPrankster extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({ name: '[LOOK INNOCENT]', text: 'This character enters play exerted.' });
         registrar.addConstantAbility({
             title: '[CAN\'T TAKE A JOKE?] While this character is exerted, each opposing player can\'t gain lore unless one of their characters has challenged this turn.',
             condition: (context) => context.source.exerted,

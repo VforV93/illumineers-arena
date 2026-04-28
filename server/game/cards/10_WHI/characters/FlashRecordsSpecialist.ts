@@ -22,6 +22,7 @@ export default class FlashRecordsSpecialist extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({ name: '[HOLD... YOUR HORSES]', text: 'This character enters play exerted.' });
         registrar.addWhenQuestTriggeredAbility({
             title: '[DEEP RESEARCH] Whenever this character quests, you may give chosen Detective character +2 <STRENGTH> this turn.',
             targetResolver: {

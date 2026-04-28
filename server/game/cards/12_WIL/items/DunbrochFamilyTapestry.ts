@@ -23,6 +23,7 @@ export default class DunbrochFamilyTapestry extends ItemCard {
 
     // TODO: check the moveToBottom and shuffle work and why message are super ugly!
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
+        this.addPrintedTextAbility({ name: '[Torn Apart]', text: 'This item enters play exerted.' });
         registrar.addActionAbility({
             title: '[Mend the Bond] <EXERT>, Banish this item — Each player shuffles all character cards from their discard into their deck.',
             cost: [AbilityHelper.costs.exhaustSelf(), AbilityHelper.costs.defeatSelf()],

@@ -22,6 +22,7 @@ export default class FamilyFishingPole extends ItemCard {
     }
 
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
+        this.addPrintedTextAbility({ name: '[WATCH CLOSELY]', text: 'This item enters play exerted.' });
         registrar.addActionAbility({
             title: '[THE PERFECT CAST] <EXERT>, 1 <INK_COST>, Banish this item — Return chosen exerted character of yours to your hand to gain 2 lore.',
             cost: [

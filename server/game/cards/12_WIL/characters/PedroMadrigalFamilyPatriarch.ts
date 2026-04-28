@@ -20,6 +20,7 @@ export default class PedroMadrigalFamilyPatriarch extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({ name: '[Difficult Journey]', text: 'This character enters play with 1 damage.' });
         registrar.addWhenPlayedAbility({
             title: '[Devoted Family] When you play this character, if you have another Madrigal character in play, you may remove up to 1 damage from him.',
             immediateEffect: AbilityHelper.immediateEffects.conditional((context) => ({

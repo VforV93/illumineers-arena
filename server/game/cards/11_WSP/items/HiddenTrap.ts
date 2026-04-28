@@ -22,6 +22,7 @@ export default class HiddenTrap extends ItemCard {
     }
 
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
+        this.addPrintedTextAbility({ name: '[ALMOST READY]', text: 'This item enters play exerted.' });
         registrar.addActionAbility({
             title: '[SNAP!] Banish this item — Choose one:',
             cost: [AbilityHelper.costs.defeatSelf()],

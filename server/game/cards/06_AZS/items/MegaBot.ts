@@ -23,6 +23,7 @@ export default class MegaBot extends ItemCard {
     }
 
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
+        this.addPrintedTextAbility({ name: '[HAPPY FACE]', text: 'This item enters play exerted.' });
         registrar.addActionAbility({
             title: '[DESTROY!] <EXERT>, Banish this item — Choose one: • Banish chosen item. • Banish chosen damaged character.',
             cost: [AbilityHelper.costs.exhaustSelf(), AbilityHelper.costs.defeatSelf()],

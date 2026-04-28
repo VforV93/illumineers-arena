@@ -24,6 +24,7 @@ export default class SapphireChromicon extends ItemCard {
     }
 
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
+        this.addPrintedTextAbility({ name: '[POWERING UP]', text: 'This item enters play exerted.' });
         registrar.addActionAbility({
             title: '[SAPPHIRE LIGHT] <EXERT>, 2 <INK_COST>, Banish one of your items — Gain 2 lore.',
             cost: [

@@ -22,6 +22,7 @@ export default class LouisEndearingAlligator extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({ name: '[SENSITIVE SOUL]', text: 'This character enters play exerted.' });
         registrar.addWhenPlayedAbility({
             title: '[FRIENDLIER THAN HE LOOKS] When you play this character, chosen opposing character gains Reckless during their next turn.',
             targetResolver: {

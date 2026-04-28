@@ -54,7 +54,7 @@ import type { ICardWithUnderZoneProperty } from './propertyMixins/UnderZone';
 export { VariantCardEffect };
 
 /** Discriminant values for `abilityType` in getSummary card-ability entries. */
-export type AbilityTypeSummary = 'triggered' | 'effect' | 'constant' | 'event' | 'alternatePlay';
+export type AbilityTypeSummary = 'triggered' | 'effect' | 'constant' | 'event' | 'alternatePlay' | 'printedText';
 
 // required for mixins to be based on this class
 export type CardConstructor<T extends ICardState = ICardState> = new (...args: any[]) => Card<T>;
@@ -129,6 +129,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
     protected effectAbilities: EffectAbility[] = [];
     protected constantAbilities: IConstantAbility[] = [];
+    protected printedTextAbilities: { name?: string; text: string }[] = [];
     protected disableWhenDefeatedCheck = false;
     protected disableOnAttackCheck = false;
     protected disableWhenPlayedCheck = false;
@@ -1115,6 +1116,10 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         }));
     }
 
+    public addPrintedTextAbility(props: { name?: string; text: string }): void {
+        this.printedTextAbilities.push(props);
+    }
+
     // TODO: Clean this up and review rules for visibility. We can probably reduce this down to arity 1
     /*
     * This is the infomation for each card that is sent to the client.
@@ -1184,6 +1189,12 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
                 .map((a) => ({ abilityType: 'effect' as AbilityTypeSummary, title: a.title, gained: true, abilityUuid: a.uuid })),
             ...this.constantAbilities
                 .map((a) => ({ abilityType: 'constant' as AbilityTypeSummary, title: a.title, gained: false })),
+            ...this.printedTextAbilities
+                .map((a) => ({
+                    abilityType: 'printedText' as AbilityTypeSummary,
+                    title: a.name ? `${a.name} ${a.text}` : a.text,
+                    gained: false,
+                })),
         ];
 
         const state = {

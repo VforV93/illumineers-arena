@@ -21,7 +21,7 @@ export default class BelleHiddenArcher extends CharacterCard {
                     event.attack.targets.some((t) => t === context.source),
             },
             immediateEffect: AbilityHelper.immediateEffects.discardEntireHand((context) => ({
-                target: context.player.opponent,
+                target: context.event.attack.attacker.controller,
             })),
         });
     }

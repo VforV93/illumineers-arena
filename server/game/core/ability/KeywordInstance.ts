@@ -1,4 +1,4 @@
-import type { IAbilityPropsWithType, ITriggeredAbilityBaseProps } from '../../Interfaces';
+import type { IAbilityPropsWithType, IKeywordProperties, ITriggeredAbilityBaseProps } from '../../Interfaces';
 import type { Card } from '../card/Card';
 import { WildcardSubtype } from '../Constants';
 import type { SubtypeFilter, CardTypeFilter } from '../Constants';
@@ -22,8 +22,11 @@ export class KeywordInstance {
             return true;
         }
 
-        const blankedKeywords: string[] = this.card.getOngoingEffectValues(EffectName.LoseKeyword);
-        return blankedKeywords.includes(this.name);
+        const blankedKeywords = this.card.getOngoingEffectValues<IKeywordProperties | IKeywordProperties[]>(EffectName.LoseKeyword);
+        return blankedKeywords.some((blanked) => {
+            const props = Array.isArray(blanked) ? blanked : [blanked];
+            return props.some((p) => p.keyword === this.name);
+        });
     }
 
     /*

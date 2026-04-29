@@ -42,6 +42,7 @@ export default class AuroraLoreGuardian extends CharacterCard {
                 selectCount: 1,
                 searchCount: 1,
                 selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveToTopOfDeck({}),
+                remainingCardsImmediateEffect: AbilityHelper.immediateEffects.moveToBottomOfDeck({}),
             }),
         });
     }

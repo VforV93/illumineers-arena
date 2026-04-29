@@ -35,7 +35,7 @@ export default class WinterCampMedicalTent extends LocationCard {
                         maxTargets: 1,
                         canChooseNoTargets: false,
                         isRemoving: true,
-                        cardCondition: (c) => c === ctx.events[0]?.card,
+                        cardCondition: (c) => c === questingChar,
                     })),
                     onFalse: AbilityHelper.immediateEffects.noAction(),
                 };

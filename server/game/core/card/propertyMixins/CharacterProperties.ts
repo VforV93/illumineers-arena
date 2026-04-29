@@ -1350,6 +1350,17 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             return attackLimit;
         }
 
+        protected override buildKeywordsSummary() {
+            return super.buildKeywordsSummary().map((k) => ({
+                ...k,
+                // Boost is activated from the keyword badge; attach its UUID so the
+                // client can wire it up without a separate cardAbilities entry.
+                ...(k.name === KeywordName.Boost && this.boostActionAbility
+                    ? { abilityUuid: this.boostActionAbility.uuid }
+                    : {}),
+            }));
+        }
+
         public override getSummary(activePlayer: Player, overrideHidden: boolean = false) {
             if (this.isInPlay()) {
                 // const hasSentinel = this.hasSomeKeyword(KeywordName.Sentinel);
@@ -1365,10 +1376,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                     additionalSingerValue: this.getAdditionalStatValue(StatType.SingerValue),
                     questValue: this.getQuestValue(),
                     freshInk: this.state.freshInk,
-                    keywords: this.keywords.map((keyword) => ({
-                        name: keyword.name,
-                        ...(keyword.hasNumericValue() && { number: keyword.value })
-                    })),
+                    keywords: this.buildKeywordsSummary(),
                     // sentinel: hasSentinel,
                     // hidden: isHidden,
                     shiftedCharacterIds: this.shiftedCharacterCards?.map((card) => card.uuid) || undefined,

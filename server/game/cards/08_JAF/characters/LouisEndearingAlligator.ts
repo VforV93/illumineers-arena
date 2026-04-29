@@ -1,6 +1,4 @@
 import AbilityHelper from '../../../AbilityHelper';
-import { PlayCharacterAction } from '../../../actions/PlayCharacterAction';
-import type { IPlayCardActionProperties } from '../../../core/ability/PlayCardAction';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, KeywordName, RelativePlayer, ZoneName } from '../../../core/Constants';
 
@@ -14,14 +12,8 @@ export default class LouisEndearingAlligator extends CharacterCard {
         };
     }
 
-    public override buildPlayCardAction(properties: IPlayCardActionProperties) {
-        return new PlayCharacterAction(this.game, this, {
-            ...properties,
-            entersExerted: true
-        });
-    }
-
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.configureEntersExerted('[SENSITIVE SOUL]');
         registrar.addWhenPlayedAbility({
             title: '[FRIENDLIER THAN HE LOOKS] When you play this character, chosen opposing character gains Reckless during their next turn.',
             targetResolver: {

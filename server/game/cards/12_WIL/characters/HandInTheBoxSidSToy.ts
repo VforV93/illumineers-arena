@@ -47,6 +47,6 @@ export default class HandInTheBoxSidSToy extends CharacterCard {
     }
 
     public override setupCardAbilities(_registrar: ICharacterAbilityRegistar<this>) {
-        // Spring-Loaded is implemented as an alternate play action above
+        this.addPrintedTextAbility({ name: '[Spring-Loaded]', text: 'You may put a Toy character card from your discard on the bottom of your deck to play this character for free.' });
     }
 }

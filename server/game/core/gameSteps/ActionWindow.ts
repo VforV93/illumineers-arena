@@ -1,4 +1,5 @@
 import { UiPrompt } from './prompts/UiPrompt.js';
+import type { LegalActivatedAbilityEntry } from './legalActionTypes.js';
 import { CardActionType, EffectName, EventName, KeywordName } from '../Constants.js';
 import * as EnumHelpers from '../utils/EnumHelpers.js';
 import * as Contract from '../utils/Contract.js';
@@ -10,6 +11,7 @@ import type { AbilityContext } from '../ability/AbilityContext.js';
 import type { CardTargetResolver } from '../ability/abilityTargets/CardTargetResolver.js';
 import type { SelectCardSystem } from '../../gameSystems/SelectCardSystem.js';
 import type { PlayerOrCardAbility } from '../ability/PlayerOrCardAbility.js';
+import type { PlayCardAction } from '../ability/PlayCardAction.js';
 import { PromptType, type IButton } from './PromptInterfaces.js';
 // import type { SnapshotManager } from '../snapshot/SnapshotManager.js';
 
@@ -319,11 +321,13 @@ export class ActionWindow extends UiPrompt {
         this.activePlayer.clearCardLegalSingerTargetsMap();
         this.activePlayer.clearCardLegalMoveToLocationTargetsMap();
         this.activePlayer.clearCardLegalShiftTargetsMap();
+        this.activePlayer.clearCardLegalActivatedAbilitiesMap();
         this.activePlayer.opponent.clearCardLegalActionsMap();
         this.activePlayer.opponent.clearCardLegalChallengeTargetsMap();
         this.activePlayer.opponent.clearCardLegalSingerTargetsMap();
         this.activePlayer.opponent.clearCardLegalMoveToLocationTargetsMap();
         this.activePlayer.opponent.clearCardLegalShiftTargetsMap();
+        this.activePlayer.opponent.clearCardLegalActivatedAbilitiesMap();
 
         this.game.emitEvent(EventName.OnActionTaken, null, { player: this.activePlayer });
 
@@ -342,9 +346,18 @@ export class ActionWindow extends UiPrompt {
         const singerTargetsMap = new Map<string, string[]>();
         const moveToLocationTargetsMap = new Map<string, string[]>();
         const shiftTargetsMap = new Map<string, string[]>();
+        const activatedAbilitiesMap = new Map<string, LegalActivatedAbilityEntry[]>();
 
         for (const [card, legalActions] of legalActionsPerCard) {
-            const actionTypes = legalActions.map((action) => action.getActionType());
+            // Deduplicate action types: cards with multiple PlayFromHand actions (e.g. alternate play
+            // abilities like Belle's "WHAT A MESS") would produce duplicate 'play' entries. Keep only the
+            // first Play in the standard list; extra Play actions are folded into activatedAbilitiesMap
+            // so the panel can render them as clickable effect entries.
+            const firstPlayAction = legalActions.find((a) => a.getActionType() === CardActionType.Play);
+            const alternatePlays = firstPlayAction
+                ? legalActions.filter((a) => a.getActionType() === CardActionType.Play && a !== firstPlayAction)
+                : [];
+            const actionTypes = [...new Set(legalActions.map((action) => action.getActionType()))];
             actionsMap.set(card.uuid, actionTypes);
 
             const challengeAction = legalActions.find((action) => action.getActionType() === CardActionType.Challenge && action.targetResolvers?.length);
@@ -386,6 +399,22 @@ export class ActionWindow extends UiPrompt {
                 const legalTargets = (resolver as CardTargetResolver).getAllLegalTargets(context);
                 shiftTargetsMap.set(card.uuid, legalTargets.map((c) => c.uuid));
             }
+
+            const activatedActions = legalActions.filter((action) => action.getActionType() === CardActionType.ActivatedAbility);
+            const activatedAndAlternate = [...activatedActions, ...alternatePlays];
+            if (activatedAndAlternate.length > 0) {
+                activatedAbilitiesMap.set(card.uuid, [
+                    ...activatedActions.map((a) => ({ abilityUuid: a.uuid, title: a.title })),
+                    ...alternatePlays.map((a) => ({ abilityUuid: a.uuid, title: a.title, playType: (a as PlayCardAction).playType ?? null, isAlternatePlay: true as const })),
+                ]);
+                // Ensure ActivatedAbility is in actionsMap so Card.getSummary() fetches activatedAbilitiesMap.
+                // Alternate play actions are stored in activatedAbilitiesMap but their getActionType()
+                // returns Play, so ActivatedAbility might not be in the deduplicated set yet.
+                if (!actionTypes.includes(CardActionType.ActivatedAbility)) {
+                    actionTypes.push(CardActionType.ActivatedAbility);
+                    actionsMap.set(card.uuid, actionTypes);
+                }
+            }
         }
 
         this.activePlayer.setCardLegalActionsMap(actionsMap);
@@ -393,11 +422,13 @@ export class ActionWindow extends UiPrompt {
         this.activePlayer.setCardLegalSingerTargetsMap(singerTargetsMap);
         this.activePlayer.setCardLegalMoveToLocationTargetsMap(moveToLocationTargetsMap);
         this.activePlayer.setCardLegalShiftTargetsMap(shiftTargetsMap);
+        this.activePlayer.setCardLegalActivatedAbilitiesMap(activatedAbilitiesMap);
         this.activePlayer.opponent.clearCardLegalActionsMap();
         this.activePlayer.opponent.clearCardLegalChallengeTargetsMap();
         this.activePlayer.opponent.clearCardLegalSingerTargetsMap();
         this.activePlayer.opponent.clearCardLegalMoveToLocationTargetsMap();
         this.activePlayer.opponent.clearCardLegalShiftTargetsMap();
+        this.activePlayer.opponent.clearCardLegalActivatedAbilitiesMap();
     }
 
     protected override highlightSelectableCards() {

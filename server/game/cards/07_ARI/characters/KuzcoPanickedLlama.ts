@@ -15,7 +15,7 @@ export default class KuzcoPanickedLlama extends CharacterCard {
 
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
-            title: '[WE CAN FIGURE THIS OUT] At the start of your turn, choose one: • Each player draws a card. • Each player chooses and discards a card.',
+            title: '[WE CAN FIGURE THIS OUT] At the start of your turn, choose one:<ul><li>Each player draws a card.</li><li>Each player chooses and discards a card.</li></ul>',
             when: {
                 onSetPhase: (_event, context) => context.game.actionPhaseActivePlayer === context.source.owner
             },

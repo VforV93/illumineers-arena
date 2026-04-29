@@ -50,8 +50,12 @@ import type { ILocationCard } from './propertyMixins/LocationProperties';
 import type { IItemCard } from './propertyMixins/ItemProperties';
 import type { ICardWithPrintedSingerProperty } from './propertyMixins/PrintedSingerValue';
 import type { ICardWithUnderZoneProperty } from './propertyMixins/UnderZone';
+import type { IPrintedTextAbility } from '../gameSteps/legalActionTypes';
 
 export { VariantCardEffect };
+
+/** Discriminant values for `abilityType` in getSummary card-ability entries. */
+export type AbilityTypeSummary = 'triggered' | 'effect' | 'constant' | 'event' | 'alternatePlay' | 'printedText';
 
 // required for mixins to be based on this class
 export type CardConstructor<T extends ICardState = ICardState> = new (...args: any[]) => Card<T>;
@@ -98,7 +102,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
         // all the keywards require explicit implementation TODO: maybe some not!!!
         const keywords = cardData.keywords ?? null;
-        if (keywords !== null || keywords ? keywords.length : [].length !== 0) {
+        if (keywords !== null && keywords.length !== 0) {
             return true;
         }
 
@@ -126,6 +130,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
     protected effectAbilities: EffectAbility[] = [];
     protected constantAbilities: IConstantAbility[] = [];
+    protected printedTextAbilities: IPrintedTextAbility[] = [];
     protected disableWhenDefeatedCheck = false;
     protected disableOnAttackCheck = false;
     protected disableWhenPlayedCheck = false;
@@ -375,14 +380,17 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         const deduplicatedActionAbilities: EffectAbility[] = [];
 
         // Add any gained action abilities, deduplicating by any identical gained action abilities from
-        // the same source card (e.g., two Heroic Resolve actions)
-        const seenCardNameSources = new Set<string>();
+        // the same source card instance (e.g., a single card that somehow grants the same ability twice).
+        // We use the source card's uuid rather than internalName so that two separate instances of the
+        // same card (e.g. two copies of Dumbo in play) are correctly treated as distinct sources and
+        // both surface their granted abilities as legal actions.
+        const seenCardUuidSources = new Set<string>();
         for (const action of this.effectAbilities) {
             if (action.printedAbility) {
                 deduplicatedActionAbilities.push(action);
-            } else if (!seenCardNameSources.has(action.gainAbilitySource.internalName)) {
+            } else if (!seenCardUuidSources.has(action.gainAbilitySource.uuid)) {
                 deduplicatedActionAbilities.push(action);
-                seenCardNameSources.add(action.gainAbilitySource.internalName);
+                seenCardUuidSources.add(action.gainAbilitySource.uuid);
             }
         }
 
@@ -1102,6 +1110,17 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return total;
     }
 
+    protected buildKeywordsSummary(): { name: string; number?: number }[] {
+        return this.keywords.map((keyword) => ({
+            name: keyword.name,
+            ...(keyword.hasNumericValue() && { number: keyword.value }),
+        }));
+    }
+
+    public addPrintedTextAbility(props: IPrintedTextAbility): void {
+        this.printedTextAbilities.push(props);
+    }
+
     // TODO: Clean this up and review rules for visibility. We can probably reduce this down to arity 1
     /*
     * This is the infomation for each card that is sent to the client.
@@ -1119,11 +1138,17 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
                 zone: this.zoneName,
                 uuid: isActivePlayer ? this.uuid : undefined
             };
-            return { ...state, ...selectionState };
+            return { ...state, ...selectionState, hidden: true as const };
         }
 
         const legalActions = activePlayer.getLegalActionsForCard(this.uuid);
-        let legalActionDetails: { challenge?: { legalTargetUuids: string[] }; playWithSing?: { legalSingerUuids: string[] }; moveToLocation?: { legalTargetUuids: string[] }; playWithShift?: { legalTargetUuids: string[] } } | undefined;
+        let legalActionDetails: {
+            challenge?: { legalTargetUuids: string[] };
+            playWithSing?: { legalSingerUuids: string[] };
+            moveToLocation?: { legalTargetUuids: string[] };
+            playWithShift?: { legalTargetUuids: string[] };
+            activatedAbilities?: { abilityUuid: string; title: string }[];
+        } | undefined;
         if (legalActions?.length) {
             legalActionDetails = {};
             if (legalActions.includes(CardActionType.Challenge)) {
@@ -1138,10 +1163,42 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
             if (legalActions.includes(CardActionType.PlayWithShift)) {
                 legalActionDetails.playWithShift = { legalTargetUuids: activePlayer.getLegalShiftTargetsForCard(this.uuid) ?? [] };
             }
+            if (legalActions.includes(CardActionType.ActivatedAbility)) {
+                const activatedDetails = activePlayer.getLegalActivatedAbilitiesForCard(this.uuid);
+                if (activatedDetails && activatedDetails.length > 0) {
+                    legalActionDetails.activatedAbilities = activatedDetails;
+                }
+            }
             if (Object.keys(legalActionDetails).length === 0) {
                 legalActionDetails = undefined;
             }
         }
+
+        const dedupedEffectAbilities = this.getEffectAbilities();
+        const cardAbilities = [
+            // printedText entries are shown first so they appear in the same order
+            // they were registered in setupCardAbilities (always before other abilities).
+            ...this.printedTextAbilities
+                .map((a) => ({
+                    abilityType: 'printedText' as AbilityTypeSummary,
+                    title: a.name ? `${a.name} ${a.text}` : a.text,
+                    gained: false,
+                })),
+            ...this.triggeredAbilities
+                .filter((a) => a.printedAbility && !a.isKeywordAbility())
+                .map((a) => ({ abilityType: a.type as AbilityTypeSummary, title: a.title, gained: false })),
+            ...this.triggeredAbilities
+                .filter((a) => !a.printedAbility && !a.isKeywordAbility())
+                .map((a) => ({ abilityType: a.type as AbilityTypeSummary, title: a.title, gained: true })),
+            ...dedupedEffectAbilities
+                .filter((a) => a.printedAbility)
+                .map((a) => ({ abilityType: 'effect' as AbilityTypeSummary, title: a.title, gained: false, abilityUuid: a.uuid })),
+            ...dedupedEffectAbilities
+                .filter((a) => !a.printedAbility)
+                .map((a) => ({ abilityType: 'effect' as AbilityTypeSummary, title: a.title, gained: true, abilityUuid: a.uuid })),
+            ...this.constantAbilities
+                .map((a) => ({ abilityType: 'constant' as AbilityTypeSummary, title: a.title, gained: false })),
+        ];
 
         const state = {
             id: this.cardData.id,
@@ -1152,6 +1209,9 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
             inkColors: this.inkColors,
             zone: this.zoneName,
             name: this.cardData.name,
+            subtitle: this.subtitle || undefined,
+            subtypes: Array.from(this.subtypes),
+            keywords: this.buildKeywordsSummary(),
             strength: this.cardData.strength,
             willpower: this.cardData.willpower,
             questValue: this.cardData.quest_value,
@@ -1161,6 +1221,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
             printedType: this.printedType,
             legalActions: legalActions ?? undefined,
             legalActionDetails,
+            cardAbilities: cardAbilities.length > 0 ? cardAbilities : undefined,
             ...selectionState
         };
 

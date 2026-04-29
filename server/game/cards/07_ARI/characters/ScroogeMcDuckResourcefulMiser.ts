@@ -47,6 +47,7 @@ export default class ScroogeMcDuckResourcefulMiser extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({ name: '[PUT IT TO GOOD USE]', text: 'You may exert 4 items of yours to play this character for free.' });
         // FORTUNE HUNTER — When you play this character, look at the top 4 cards of your deck.
         // You may reveal an item card and put it into your hand. Put the rest on the bottom of your deck in any order.
         registrar.addWhenPlayedAbility({

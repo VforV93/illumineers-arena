@@ -20,6 +20,7 @@ export default class MickeyMouseExpeditionLeader extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({ name: '[Long Journey]', text: 'This character may enter play exerted.' });
         registrar.addTriggeredAbility({
             title: '[Secret Path] While this character is exerted, whenever one of your other characters quests, chosen opposing character gets -2 <STRENGTH> until the start of your next turn.',
             when: {

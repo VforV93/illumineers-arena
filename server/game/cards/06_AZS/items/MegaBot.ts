@@ -1,6 +1,4 @@
 import AbilityHelper from '../../../AbilityHelper';
-import type { IPlayCardActionProperties } from '../../../core/ability/PlayCardAction';
-import { PlayItemAction } from '../../../actions/PlayItemAction';
 import { ItemCard } from '../../../core/card/ItemCard';
 import { CardType, WildcardRelativePlayer, ZoneName } from '../../../core/Constants';
 
@@ -15,14 +13,8 @@ export default class MegaBot extends ItemCard {
         };
     }
 
-    public override buildPlayCardAction(properties: IPlayCardActionProperties) {
-        return new PlayItemAction(this.game, this, {
-            ...properties,
-            entersExerted: true,
-        });
-    }
-
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
+        this.configureEntersExerted('[HAPPY FACE]');
         registrar.addActionAbility({
             title: '[DESTROY!] <EXERT>, Banish this item — Choose one: • Banish chosen item. • Banish chosen damaged character.',
             cost: [AbilityHelper.costs.exhaustSelf(), AbilityHelper.costs.defeatSelf()],

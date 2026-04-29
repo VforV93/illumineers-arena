@@ -1,6 +1,4 @@
 import AbilityHelper from '../../../AbilityHelper';
-import type { IPlayCardActionProperties } from '../../../core/ability/PlayCardAction';
-import { PlayItemAction } from '../../../actions/PlayItemAction';
 import { ItemCard } from '../../../core/card/ItemCard';
 import type { IInPlayCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
 
@@ -14,15 +12,9 @@ export default class DunbrochFamilyTapestry extends ItemCard {
         };
     }
 
-    public override buildPlayCardAction(properties: IPlayCardActionProperties) {
-        return new PlayItemAction(this.game, this, {
-            ...properties,
-            entersExerted: true,
-        });
-    }
-
     // TODO: check the moveToBottom and shuffle work and why message are super ugly!
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
+        this.configureEntersExerted('[Torn Apart]');
         registrar.addActionAbility({
             title: '[Mend the Bond] <EXERT>, Banish this item — Each player shuffles all character cards from their discard into their deck.',
             cost: [AbilityHelper.costs.exhaustSelf(), AbilityHelper.costs.defeatSelf()],

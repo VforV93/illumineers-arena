@@ -16,7 +16,7 @@ export default class JasmineRoyalSeafarer extends CharacterCard {
 
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
-            title: '[BY ORDER OF THE PRINCESS] When you play this character, choose one: • Exert chosen damaged character. • Chosen opposing character gains Reckless during their next turn.',
+            title: '[BY ORDER OF THE PRINCESS] When you play this character, choose one:<ul><li>Exert chosen damaged character.</li><li>Chosen opposing character gains Reckless during their next turn.</li></ul>',
             immediateEffect: AbilityHelper.immediateEffects.chooseModalEffects({
                 amountOfChoices: 1,
                 choices: () => ({

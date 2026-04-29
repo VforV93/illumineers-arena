@@ -1,8 +1,6 @@
 // rules_text: POWERING UP This item enters play exerted. SAPPHIRE LIGHT <EXERT>, 2 , Banish one of your items — Gain 2 lore.
 
 import AbilityHelper from '../../../AbilityHelper';
-import type { IPlayCardActionProperties } from '../../../core/ability/PlayCardAction';
-import { PlayItemAction } from '../../../actions/PlayItemAction';
 import { ItemCard } from '../../../core/card/ItemCard';
 import { GainLoreType, RelativePlayer, ZoneName } from '../../../core/Constants';
 
@@ -16,14 +14,8 @@ export default class SapphireChromicon extends ItemCard {
         };
     }
 
-    public override buildPlayCardAction(properties: IPlayCardActionProperties) {
-        return new PlayItemAction(this.game, this, {
-            ...properties,
-            entersExerted: true,
-        });
-    }
-
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
+        this.configureEntersExerted('[POWERING UP]');
         registrar.addActionAbility({
             title: '[SAPPHIRE LIGHT] <EXERT>, 2 <INK_COST>, Banish one of your items — Gain 2 lore.',
             cost: [

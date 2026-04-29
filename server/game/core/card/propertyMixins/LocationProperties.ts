@@ -268,6 +268,15 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
         }
 
 
+        protected override buildKeywordsSummary() {
+            return super.buildKeywordsSummary().map((k) => ({
+                ...k,
+                ...(k.name === KeywordName.Boost && this.boostActionAbility
+                    ? { abilityUuid: this.boostActionAbility.uuid }
+                    : {}),
+            }));
+        }
+
         // ***************************************** ----- ----- ----- *****************************************
         public override getSummary(activePlayer: Player, overrideHidden: boolean = false) {
             if (this.isInPlay()) {
@@ -278,10 +287,7 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
                     additionalMoveCost: this.getAdditionalStatValue(StatType.MoveCost),
                     additionalWillpower: this.getAdditionalStatValue(StatType.Willpower),
                     questValue: this.getQuestValue(),
-                    keywords: this.keywords.map((keyword) => ({
-                        name: keyword.name,
-                        ...(keyword.hasNumericValue() && { number: keyword.value })
-                    })),
+                    keywords: this.buildKeywordsSummary(),
                     charactersInIds: this.charactersIn?.map((card) => card.uuid) || undefined,
                     isDefender: this.isInPlay() && this.isDefending(),
                 };

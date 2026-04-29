@@ -15,7 +15,7 @@ export default class BalooCarefreeBear extends CharacterCard {
 
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
-            title: '[ROLL WITH IT] When you play this character, choose one: • Each player draws a card. • Each player chooses and discards a card.',
+            title: '[ROLL WITH IT] When you play this character, choose one:<ul><li>Each player draws a card.</li><li>Each player chooses and discards a card.</li></ul>',
             immediateEffect: AbilityHelper.immediateEffects.chooseModalEffects({
                 amountOfChoices: 1,
                 choices: () => ({

@@ -2,7 +2,7 @@ import type { ICardDataJson } from '../../../../utils/cardData/CardDataInterface
 import type { PlayerOrCardAbility } from '../../ability/PlayerOrCardAbility';
 import PreEnterPlayAbility from '../../ability/PreEnterPlayAbility';
 import type { Player } from '../../Player';
-import type { ICardState } from '../Card';
+import type { ICardState, AbilityTypeSummary } from '../Card';
 import { Card } from '../Card';
 import * as Contract from '../../utils/Contract';
 import type { IPlayCardActionProperties, IPlayCardActionPropertiesBase, PlayCardAction } from '../../ability/PlayCardAction';
@@ -109,17 +109,9 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
             }
         }
 
-        // TODO remove this later!!!
-        // if (this.zoneName === ZoneName.Inkwel && this.hasSomeKeyword(KeywordName.Smuggle)) {
-        //     playCardActions = this.buildPlayCardActions(PlayType.Smuggle, propertyOverrides);
-        // }
-
         if (this.zoneName === ZoneName.Discard) {
             if (this.hasOngoingEffect(EffectName.CanPlayFromDiscard)) {
                 playCardActions = this.buildPlayCardActions(PlayType.PlayFromOutOfPlay, propertyOverrides);
-                // if (this.hasSomeKeyword(KeywordName.Piloting)) {  TODO remove this later!!!
-                //     playCardActions = playCardActions.concat(this.buildPlayCardActions(PlayType.Piloting, propertyOverrides));
-                // }
             }
         }
 
@@ -140,17 +132,7 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
      * If `propertyOverrides` is provided, will generate the actions using the included overrides.
      */
     public getPlayCardFromOutOfPlayActions(propertyOverrides: IPlayCardActionOverrides = null) {
-        // Contract.assertFalse( TODO fix this
-        //     [ZoneName.Hand, ZoneName.SpaceArena, ZoneName.GroundArena].includes(this.zoneName),
-        //     `Attempting to get "play from out of play" actions for card ${this.internalName} in invalid zone: ${this.zoneName}`
-        // );
-
         const playCardActions = this.buildPlayCardActions(PlayType.PlayFromOutOfPlay, propertyOverrides);
-
-        // TODO remove this later!!!
-        // if (this.hasSomeKeyword(KeywordName.Piloting)) {
-        //     playCardActions = playCardActions.concat(this.buildPlayCardActions(PlayType.Piloting, propertyOverrides));
-        // }
 
         return playCardActions;
     }
@@ -161,14 +143,6 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
 
     protected buildPlayCardActions(playType: PlayType = PlayType.PlayFromHand, propertyOverrides: IPlayCardActionOverrides = null): PlayCardAction[] {
         let defaultPlayAction: PlayCardAction = null;
-        // if (playType === PlayType.Piloting) {  Add here the sing a song function?
-        //     if (this.hasSomeKeyword(KeywordName.Piloting)) {
-        //         defaultPlayAction = this.buildCheapestAlternatePlayAction(propertyOverridesWithExploit, KeywordName.Piloting, playType);
-        //     }
-        // } else if (playType === PlayType.Smuggle) {
-        //     if (this.hasSomeKeyword(KeywordName.Smuggle)) {
-        //         defaultPlayAction = this.buildCheapestAlternatePlayAction(propertyOverridesWithExploit, KeywordName.Smuggle, playType);
-        //     }
         if (playType === PlayType.PlayFromHandShift) {
             if (this.hasSomeKeyword(KeywordName.Shift)) {
                 const shiftKeyword = this.getKeywordsWithCostValues(KeywordName.Shift)[0];  // TODO: only one Shift keyword
@@ -204,28 +178,6 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
         return actions;
     }
 
-    /** This will calculate the cheapest possible play action for alternate play costs such as Smuggle or Piloting */
-    protected buildCheapestAlternatePlayAction(propertyOverrides: IPlayCardActionOverrides = null, keyword: KeywordName, playType: PlayType) {
-        Contract.assertTrue(this.hasSomeKeyword(keyword));
-
-        // TODO: is this needed?
-        // // find all keywords, filtering out any with additional ability costs as those will be implemented manually (e.g. First Light)
-        // const keywords = this.getKeywordsWithCostValues(keyword)
-        //     .filter((keyword) => !keyword.additionalCosts);
-
-        // const alternatePlayActions = keywords.map((keywordWithCostValue) => {
-        //     const alternateActionProps: IAlternatePlayActionProperties = {  // TODO: rename this to inkColors?
-        //         ...propertyOverrides,
-        //         playType: playType,
-        //         alternatePlayActionInkCost: keywordWithCostValue.inkcost
-        //     };
-
-        //     return this.buildPlayCardAction(alternateActionProps);
-        // });
-
-        // return KeywordHelpers.getCheapestPlayAction(playType, alternatePlayActions);
-    }
-
     // can't do abstract due to mixins
     public buildPlayCardAction(properties: IPlayCardActionProperties): PlayCardAction {
         // Contract.fail('This method should be overridden by the subclass');
@@ -248,8 +200,48 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
     }
 
     public override getSummary(activePlayer: Player, overrideHidden: boolean = false) {
-        return { ...super.getSummary(activePlayer, overrideHidden),
-            exerted: this.state.exerted };
+        const baseSummary = super.getSummary(activePlayer, overrideHidden);
+
+        // The base class returns a minimal facedown object (no `id` field) for cards hidden from
+        // the requesting player (e.g. cards in the opponent's hand or deck).  In that case we must
+        // not append cost or inkable — doing so would leak card identity information to the opponent.
+        // Exerted is always null for hidden-zone cards and is safe to include for consistency.
+        if (baseSummary.hidden === true) {
+            return { ...baseSummary, exerted: this.state.exerted };
+        }
+
+        let printedCost: number | undefined;
+        let cost: number | undefined;
+        if (this.hasCost()) {
+            printedCost = this.printedCost;
+            // For cards in hand, compute the effective cost with any active cost reducers.
+            // For cards in other zones (in play, discard, etc.) fall back to the printed cost.
+            const firstPlayAction = this.getPlayCardActions().find((a) => a.playType === PlayType.PlayFromHand);
+            cost = firstPlayAction
+                ? firstPlayAction.getAdjustedCost(firstPlayAction.createContext())
+                : printedCost;
+
+            // Alternate play abilities (e.g. Belle's "WHAT A MESS") are tagged isAlternatePlay:true in
+            // the legal activated-abilities map by ActionWindow. Reading UUIDs from there guarantees we
+            // use the same instances that directAction will look up — no UUID mismatch.
+            if (this.zoneName === ZoneName.Hand) {
+                const legalAlternatePlays = activePlayer
+                    .getLegalActivatedAbilitiesForCard(this.uuid)
+                    ?.filter((a) => a.isAlternatePlay);
+                if (legalAlternatePlays && legalAlternatePlays.length > 0) {
+                    const alternatePlays = legalAlternatePlays.map((a) => ({
+                        abilityType: 'alternatePlay' as AbilityTypeSummary,
+                        title: a.title,
+                        gained: false,
+                        abilityUuid: a.abilityUuid,
+                    }));
+                    const cardAbilities = [...(baseSummary.cardAbilities ?? []), ...alternatePlays];
+                    return { ...baseSummary, cardAbilities, exerted: this.state.exerted, printedCost, cost, inkable: this.inkable };
+                }
+            }
+        }
+
+        return { ...baseSummary, exerted: this.state.exerted, printedCost, cost, inkable: this.inkable };
     }
 
     public override getCardState(): any {
@@ -302,35 +294,14 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
 
 
     /** Create constant ability props on the card that decreases its cost under the given condition */
-    protected generateIgnoreAllAspectPenaltiesAbilityProps(properties: any): IConstantAbilityProps {  //  : IIgnoreAllAspectPenaltiesProps<this>  maybe to remove!
-        const { title, condition, ...otherProps } = properties;
-
+    protected generateIgnoreAllAspectPenaltiesAbilityProps(properties: any): IConstantAbilityProps {
         throw new Error('PlayableCard.generateIgnoreAllAspectPenaltiesAbilityProps Not implemented');
-        const costAdjusterProps: any = { // ICostAdjusterProperties  TODO
-            ...this.buildCostAdjusterGenericProperties(),
-            costAdjustType: 'ignoreAllAspects', // CostAdjustType.IgnoreAllAspects,
-            ...otherProps
-        };
-
-        const effect = null; // OngoingEffectLibrary.ignoreAllAspectPenalties(costAdjusterProps);
-        return this.buildCostAdjusterAbilityProps(condition, title, effect);
     }
 
 
     /** Create constant ability props on the card that decreases its cost under the given condition */
-    protected generateIgnoreSpecificAspectPenaltiesAbilityProps(properties: any): IConstantAbilityProps {  //  : IIgnoreSpecificAspectPenaltyProps<this>  maybe to remove!
-        const { title, ignoredAspect, condition, ...otherProps } = properties;
-
+    protected generateIgnoreSpecificAspectPenaltiesAbilityProps(properties: any): IConstantAbilityProps {
         throw new Error('PlayableCard.generateIgnoreSpecificAspectPenaltiesAbilityProps Not implemented');
-        const costAdjusterProps: any = { // ICostAdjusterProperties
-            ...this.buildCostAdjusterGenericProperties(),
-            costAdjustType: 'ignoreSpecificAspects', // CostAdjustType.IgnoreSpecificAspects,
-            ignoredAspect: ignoredAspect,
-            ...otherProps
-        };
-
-        const effect = null; // OngoingEffectLibrary.ignoreSpecificAspectPenalties(costAdjusterProps);
-        return this.buildCostAdjusterAbilityProps(condition, title, effect);
     }
 
     protected createPreEnterPlayAbility<TSource extends Card = this>(properties: IAbilityPropsWithSystems<AbilityContext<TSource>>): PreEnterPlayAbility {

@@ -14,11 +14,16 @@ import { WithStandardAbilitySetup } from './propertyMixins/StandardAbilitySetup'
 const ItemCardParent = WithItemProperties(WithStandardAbilitySetup(InPlayCard));
 
 export class ItemCardInternal extends ItemCardParent implements IItemCard {
+    protected _entersExertedFromPlayAction?: boolean;
+
     public constructor(owner: Player, cardData: ICardDataJson) {
         super(owner, cardData);
     }
 
     public override buildPlayCardAction(properties: IPlayCardActionProperties) {
+        if (this._entersExertedFromPlayAction) {
+            return new PlayItemAction(this.game, this, { ...properties, entersExerted: true });
+        }
         return new PlayItemAction(this.game, this, properties);
     }
 
@@ -51,6 +56,16 @@ export class ItemCardInternal extends ItemCardParent implements IItemCard {
 
     public override canBeExerted(): this is IPlayableCard {
         return true;
+    }
+
+    /**
+     * Call from setupCardAbilities to declare that this item always enters play exerted.
+     * Sets the flag on the play action and registers the printed-text ability in one call.
+     * @param abilityName - The bracketed ability name shown in the card panel, e.g. '[WATCH CLOSELY]'
+     */
+    protected configureEntersExerted(abilityName: string): void {
+        this._entersExertedFromPlayAction = true;
+        this.addPrintedTextAbility({ name: abilityName, text: 'This item enters play exerted.' });
     }
 }
 

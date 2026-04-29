@@ -47,6 +47,67 @@ const { Lobby } = require('../../gamenode/Lobby.js');
 const { DisplayCardsWithButtonsPrompt } = require('./gameSteps/prompts/DisplayCardsWithButtonsPrompt.js');
 const { DisplayCardsForOrderingPrompt } = require('./gameSteps/prompts/DisplayCardsForOrderingPrompt.js');
 
+/**
+ * Returns the first action whose uuid matches abilityUuid, or null.
+ * @param {Array} actions
+ * @param {string} abilityUuid
+ */
+function findActionByAbilityFingerprint(actions, abilityUuid) {
+    return actions?.find((action) => action.abilityUuid === abilityUuid) ?? null;
+}
+
+/**
+ * Pre-injects pre-selected target cards into the ability context so that
+ * target resolvers skip interactive prompts when the client has already
+ * provided target UUIDs.
+ *
+ * @param {object} action
+ * @param {object} context
+ * @param {string[]} targetCardUuids
+ * @param {string} actionType
+ * @param {object} game - game instance used to resolve card UUIDs
+ */
+function injectPreSelectedTargets(action, context, targetCardUuids, actionType, game) {
+    if (!targetCardUuids?.length) {
+        return;
+    }
+    switch (actionType) {
+        case 'playWithSing': {
+            const singerCards = targetCardUuids.map((uuid) => game.findAnyCardInAnyList(uuid)).filter(Boolean);
+            if (singerCards.length > 0) {
+                context.targets['cost'] = singerCards[0];
+                context.preInjectedTargets = true;
+            }
+            break;
+        }
+        case 'playWithSingTogether': {
+            const singerCards = targetCardUuids.map((uuid) => game.findAnyCardInAnyList(uuid)).filter(Boolean);
+            if (singerCards.length > 0) {
+                context.targets['cost'] = singerCards;
+                context.preInjectedTargets = true;
+            }
+            break;
+        }
+        default: {
+            // play, playShift, or any other action type with a direct target.
+            // Use the first target resolver's name as the key — TargetResolver.resolve() reads
+            // context.targets[this.name], and for single-targetResolver actions the name is
+            // always 'target' (set by PlayerOrCardAbility.buildTargetResolvers).
+            // Pass the full array: CardTargetResolver.setTargetResult normalises it to a single
+            // card for TargetMode.Single, so the injected value must always be an array.
+            const resolverName = action.targetResolvers?.[0]?.name;
+            if (!resolverName) {
+                break;
+            }
+            const targetCards = targetCardUuids.map((uuid) => game.findAnyCardInAnyList(uuid)).filter(Boolean);
+            if (targetCards.length > 0) {
+                context.targets[resolverName] = targetCards;
+                context.preInjectedTargets = true;
+            }
+            break;
+        }
+    }
+}
 
 class Game extends EventEmitter {
     #debug;
@@ -561,16 +622,38 @@ class Game extends EventEmitter {
             return;
         }
 
-        const { sourceCardUuid, actionType, targetCardUuids = [] } = payload;
+        const { sourceCardUuid, actionType, targetCardUuids = [], abilityUuid } = payload;
         const sourceCard = this.findAnyCardInAnyList(sourceCardUuid);
         if (!sourceCard) {
             return;
         }
 
-        const legalActions = sourceCard.getActions().filter(
-            (action) => action.meetsRequirements(action.createContext(player)) === '' &&
-              action.getActionType() === actionType
-        );
+        // When an abilityUuid is provided, translate it to a stable fingerprint (title + playType)
+        // via the legal-activated-abilities map that ActionWindow stored on the player.
+        // getPlayCardActions() creates fresh instances on every call (no UUID cache), so we cannot
+        // match action.uuid directly. Titles are fixed strings set at construction time and are
+        // stable across calls. playType is stored alongside title to guard against title collisions
+        // between two alternate-play actions that happen to share the same display string.
+        let abilityEntry = null;
+        if (abilityUuid) {
+            const legalAbilities = player.getLegalActivatedAbilitiesForCard(sourceCardUuid);
+            abilityEntry = findActionByAbilityFingerprint(legalAbilities, abilityUuid);
+            if (!abilityEntry) {
+                return;
+            }
+        }
+
+        const legalActions = sourceCard.getActions().filter((action) => {
+            if (action.meetsRequirements(action.createContext(player)) !== '') {
+                return false;
+            }
+            if (abilityEntry) {
+                const titleMatches = action.title === abilityEntry.title;
+                const playTypeMatches = abilityEntry.playType == null || /** @type {any} */ (action).playType === abilityEntry.playType;
+                return titleMatches && playTypeMatches;
+            }
+            return action.getActionType() === actionType;
+        });
 
         if (legalActions.length === 0) {
             return;
@@ -579,47 +662,7 @@ class Game extends EventEmitter {
         const action = legalActions[0];
         const context = action.createContext(player);
 
-        // Pre-inject targets so TargetResolver skips its selection prompt.
-        // Sing actions pass singer UUIDs as costs, not effect targets, so skip target-resolver injection for them.
-        if (targetCardUuids.length > 0 && action.targetResolvers && action.targetResolvers.length > 0 &&
-          actionType !== 'playWithSing' && actionType !== 'playWithSingTogether') {
-            const targetCards = targetCardUuids
-                .map((uuid) => this.findAnyCardInAnyList(uuid))
-                .filter(Boolean);
-
-            if (targetCards.length > 0) {
-                const resolverName = action.targetResolvers[0].name;
-                context.targets[resolverName] = targetCards;
-                context.target = targetCards;
-                context.preInjectedTargets = true;
-            }
-        }
-
-        // Pre-inject cost target for Sing actions so ExertCardCost skips its selection prompt.
-        // The singer character is a cost (ExertCardCost), not a target resolver, so we inject
-        // into context.targets['cost'] which is the name used by SelectCardSystem for costs.
-        if (targetCardUuids.length > 0 && actionType === 'playWithSing') {
-            const targetCards = targetCardUuids
-                .map((uuid) => this.findAnyCardInAnyList(uuid))
-                .filter(Boolean);
-
-            if (targetCards.length > 0) {
-                context.targets['cost'] = targetCards[0];
-                context.preInjectedTargets = true;
-            }
-        }
-
-        // Pre-inject cost targets for SingTogether (multi-select: multiple characters to exert)
-        if (targetCardUuids.length > 0 && actionType === 'playWithSingTogether') {
-            const targetCards = targetCardUuids
-                .map((uuid) => this.findAnyCardInAnyList(uuid))
-                .filter(Boolean);
-
-            if (targetCards.length > 0) {
-                context.targets['cost'] = targetCards;
-                context.preInjectedTargets = true;
-            }
-        }
+        injectPreSelectedTargets(action, context, targetCardUuids, actionType, this);
 
         // Route through the ActionWindow's resolveAbility wrapper so the post-resolution step
         // that calls complete() is queued. Calling Game.resolveAbility directly would skip that

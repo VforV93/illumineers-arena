@@ -10,7 +10,7 @@ import type { MoveZoneDestination } from '../Constants';
 import { AbilityRestriction, CardType, EffectName, WildcardZoneName, ZoneName } from '../Constants';
 import * as Contract from '../utils/Contract';
 import type { IPlayCardActionProperties } from '../ability/PlayCardAction';
-import type { InitializeCardStateOption } from './Card';
+import type { AbilityTypeSummary, InitializeCardStateOption } from './Card';
 import type { IActionAbilityProps, IPlayRestrictionAbilityProps } from '../../Interfaces';
 import { NoActionSystem } from '../../gameSystems/NoActionSystem';
 import { PlayActionAction } from '../../actions/PlayActionAction';
@@ -18,6 +18,30 @@ import type { IActionCardAbilityRegistrar, IBasicAbilityRegistrar } from './Abil
 import AbilityHelper from '../../AbilityHelper';
 
 const ActionCardParent = WithCost(WithStandardAbilitySetup(PlayableCard));
+
+/**
+ * Shared by ActionCard and SongCard: appends the card's printed action ability
+ * (if any) to `baseSummary.cardAbilities`.
+ * @internal
+ */
+export function appendActionAbilityToSummary(
+    baseSummary: ReturnType<InstanceType<typeof ActionCardParent>['getSummary']>,
+    actionAbility: { printedAbility: boolean; title: string } | null
+): typeof baseSummary {
+    if (!actionAbility?.printedAbility) {
+        return baseSummary;
+    }
+    // If the base returned a facedown/minimal summary (no `id` field), do not append the ability
+    // title — doing so would leak card identity to the opponent observing a hidden hand card.
+    if (!('id' in baseSummary)) {
+        return baseSummary;
+    }
+    const cardAbilities = [
+        ...(baseSummary.cardAbilities ?? []),
+        { abilityType: 'event' as AbilityTypeSummary, title: actionAbility.title, gained: false },
+    ];
+    return { ...baseSummary, cardAbilities };
+}
 
 export interface IActionCard extends IPlayableCard, ICardWithCostProperty {
     getActionAbility(): ActionAbility;
@@ -126,6 +150,10 @@ export class ActionCard extends ActionCardParent {
             addDecreaseCostAbility: (properties: IDecreaseCostAbilityProps<this>) => this.addDecreaseCostAbility(properties),
             addPlayRestrictionAbility: (properties: IPlayRestrictionAbilityProps) => this.addPlayRestrictionAbility(properties),
         };
+    }
+
+    public override getSummary(activePlayer: Player, overrideHidden: boolean = false) {
+        return appendActionAbilityToSummary(super.getSummary(activePlayer, overrideHidden), this.getActionAbility());
     }
 
     protected override callSetupWithRegistrar() {

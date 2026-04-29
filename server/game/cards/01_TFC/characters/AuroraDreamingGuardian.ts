@@ -16,7 +16,7 @@ export default class AuroraDreamingGuardian extends CharacterCard {
         registrar.addConstantAbility({
             title: '[PROTECTIVE EMBRACE] Your other characters gain Ward.',
             matchTarget: (card, context) =>
-                card.isCharacter() && card.owner === context.source.owner && card !== context.source,
+                card.isCharacter() && card.controller === context.source.controller && card !== context.source,
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Ward }),
         });
     }

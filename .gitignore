@@ -8,6 +8,7 @@ server/events.txt
 config/local*
 server/logs/*.gz
 build/
+.tsbuildinfo-server
 .idea/
 test/gameSetups/*.json
 .env

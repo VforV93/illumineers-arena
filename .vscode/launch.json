@@ -43,20 +43,15 @@
             "name": "Debug Open Jasmine Test",
             "type": "node",
             "request": "launch",
-            "program": "${workspaceFolder}/node_modules/jasmine/bin/jasmine.js",
+            "program": "${workspaceFolder}/scripts/run-jasmine-test.js",
             "preLaunchTask": "npm: build-test",
             "runtimeExecutable": "/Users/filippo/.nvm/versions/node/v20.16.0/bin/node",
-            "env": {
-                "NODE_OPTIONS": "--enable-source-maps"
-            },
             "args": [
-                "--config=./jasmine.json",
-                "--random=false",
                 "${file}"
             ],
             "console": "integratedTerminal",
             "internalConsoleOptions": "neverOpen",
-            // "outFiles": ["${workspaceFolder}/build/**/*.js"]
+            "cwd": "${workspaceFolder}"
         }
     ]
 }

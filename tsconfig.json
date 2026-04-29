@@ -5,6 +5,8 @@
         "target": "ES2020",
         "sourceMap": true,
         "outDir": "build/server",
+        "incremental": true,
+        "tsBuildInfoFile": ".tsbuildinfo-server",
         "allowJs": true,
         "checkJs": true,
         "lib": [

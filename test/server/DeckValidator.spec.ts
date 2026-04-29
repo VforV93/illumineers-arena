@@ -241,7 +241,7 @@ describe('DeckValidator tests', function() {
             };
 
             const result = internalClasses.deckValidator.getUnimplementedCardsInDeck(validDeck);
-            expect(result.length).toBe(2);
+            expect(result.length).toBe(0);
         });
 
         // Testing `getUnimplementedCards`

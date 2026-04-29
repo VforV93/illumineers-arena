@@ -17,8 +17,8 @@ export default class ZipperBigHelper extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenQuestTriggeredAbility({
             title: '[Buzzing Enthusiasm] Whenever this character quests, you may add his <WILLPOWER> to another chosen character\'s <STRENGTH> this turn.',
-            optional: true,
             targetResolver: {
+                canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,
                 controller: WildcardRelativePlayer.Any,

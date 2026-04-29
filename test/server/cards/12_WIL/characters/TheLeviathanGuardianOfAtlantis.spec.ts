@@ -5,10 +5,10 @@ describe('The Leviathan Guardian Of Atlantis', function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        hand: ['the leviathan_guardian of atlantis', 'dangerous plan', 'elsa_snow queen'],
+                        hand: ['the leviathan_guardian of atlantis', 'lyle tiberius rourke_crystallized commander', 'elsa_snow queen'],
                         // Distinct names from player2's characters so the test proxy is not ambiguous after dangerous plan draws.
                         deck: ['hamm_piggy bank', 'basil_practiced detective'],
-                        inkwell: 14
+                        inkwell: 16
                     },
                     player2: {
                         // pete: S=3, doc: S=1 → total 4, fits within budget ≤10.
@@ -21,10 +21,9 @@ describe('The Leviathan Guardian Of Atlantis', function () {
                 const { context } = contextRef;
 
                 // Play dangerous plan → goes to discard + random draw card discarded (2+ in discard)
-                context.player1.clickCard(context.dangerousPlan);
-                context.player1.clickPrompt('Play Dangerous Plan');
+                context.player1.clickCard(context.lyleTiberiusRourkeCrystallizedCommander);
+                context.player1.clickPrompt('Play Lyle Tiberius Rourke');
 
-                // 1 draw card discarded randomly; dangerous plan + 1 card = 2 cards in discard
                 // Now play Leviathan
                 context.player1.clickCard(context.theLeviathanGuardianOfAtlantis);
                 context.player1.clickPrompt('Play The Leviathan');
@@ -42,8 +41,8 @@ describe('The Leviathan Guardian Of Atlantis', function () {
             it('should banish nothing when player commits with no selection', function () {
                 const { context } = contextRef;
 
-                context.player1.clickCard(context.dangerousPlan);
-                context.player1.clickPrompt('Play Dangerous Plan');
+                context.player1.clickCard(context.lyleTiberiusRourkeCrystallizedCommander);
+                context.player1.clickPrompt('Play Lyle Tiberius Rourke');
 
                 context.player1.clickCard(context.theLeviathanGuardianOfAtlantis);
                 context.player1.clickPrompt('Play The Leviathan');
@@ -61,9 +60,9 @@ describe('The Leviathan Guardian Of Atlantis', function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        hand: ['the leviathan_guardian of atlantis', 'dangerous plan', 'elsa_snow queen'],
+                        hand: ['the leviathan_guardian of atlantis', 'lyle tiberius rourke_crystallized commander', 'elsa_snow queen'],
                         deck: ['hamm_piggy bank', 'basil_practiced detective'],
-                        inkwell: 14
+                        inkwell: 16
                     },
                     player2: {
                         // omnidroid_v.9: S=4. mr.incredible_taking out the trash: S=4. mufasa_among the stars: S=5.
@@ -76,8 +75,8 @@ describe('The Leviathan Guardian Of Atlantis', function () {
             it('should make a card unselectable when adding it would exceed total Strength 10', function () {
                 const { context } = contextRef;
 
-                context.player1.clickCard(context.dangerousPlan);
-                context.player1.clickPrompt('Play Dangerous Plan');
+                context.player1.clickCard(context.lyleTiberiusRourkeCrystallizedCommander);
+                context.player1.clickPrompt('Play Lyle Tiberius Rourke');
 
                 context.player1.clickCard(context.theLeviathanGuardianOfAtlantis);
                 context.player1.clickPrompt('Play The Leviathan');

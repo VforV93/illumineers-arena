@@ -65,7 +65,7 @@ describe('Zipper Big Helper', function () {
                 context.player1.clickCard(context.zipperBigHelper);
                 context.player1.clickPrompt('Quest');
 
-                context.player1.clickPrompt('Pass');
+                context.player1.clickPrompt('Choose nothing');
 
                 expect(context.docBoldKnight.getStrength()).toBe(docBaseStrength);
             });

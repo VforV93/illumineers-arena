@@ -37,7 +37,7 @@ describe('Fergus Outpost Builder', function () {
                 context.player1.clickCard(context.fergusOutpostBuilder);
                 context.player1.clickPrompt('Quest');
 
-                context.player1.clickPrompt('Pass');
+                context.player1.clickPrompt('Choose nothing');
 
                 expect(context.pizzaPlanetSpaceport).toBeInZone('hand');
             });

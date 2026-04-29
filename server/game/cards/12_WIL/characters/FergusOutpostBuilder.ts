@@ -19,7 +19,6 @@ export default class FergusOutpostBuilder extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[Just the Spot] During your turn, whenever this character becomes exerted, you may play a location from your hand or discard with cost 4 or less for free.',
-            optional: true,
             when: {
                 [EventName.OnCardExerted]: (event, context) =>
                     event.card === context.source &&

@@ -29,6 +29,7 @@ export default class UrsulaSeaWitchQueen extends CharacterCard {
             title: '[YOU\'LL LISTEN TO ME!] Other characters can\'t exert to sing songs.',
             matchTarget: (card, context) =>
                 card.isCharacter() && card !== context.source,
+            targetController: WildcardRelativePlayer.Any,
             ongoingEffect: AbilityHelper.ongoingEffects.cardCannot({ cannot: AbilityRestriction.Sing }),
         });
     }

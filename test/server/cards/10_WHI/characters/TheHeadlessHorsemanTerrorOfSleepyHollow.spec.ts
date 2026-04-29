@@ -373,7 +373,7 @@ describe('The Headless Horseman - Terror Of Sleepy Hollow', function() {
                         character: [
                             'the headless horseman_terror of sleepy hollow',
                             'gantu_captain crankyhead',
-                            'mulan_imperial soldier'
+                            'pete_games referee'
                         ]
                     },
                     player2: {
@@ -390,7 +390,7 @@ describe('The Headless Horseman - Terror Of Sleepy Hollow', function() {
 
                 const horsemanInitialStrength = context.theHeadlessHorsemanTerrorOfSleepyHollow.getStrength();
                 const gantuInitialStrength = context.gantuCaptainCrankyhead.getStrength();
-                const mulanInitialStrength = context.mulanImperialSoldier.getStrength();
+                const peteInitialStrength = context.peteGamesReferee.getStrength();
 
                 // Challenge Aurora with Anna
                 context.player1.clickCard(context.gantuCaptainCrankyhead);
@@ -402,10 +402,10 @@ describe('The Headless Horseman - Terror Of Sleepy Hollow', function() {
                 // Should have +1 strength
                 expect(context.theHeadlessHorsemanTerrorOfSleepyHollow.getStrength()).toBe(horsemanInitialStrength + 1);
                 expect(context.gantuCaptainCrankyhead.getStrength()).toBe(gantuInitialStrength + 1);
-                expect(context.mulanImperialSoldier.getStrength()).toBe(mulanInitialStrength + 1);
+                expect(context.peteGamesReferee.getStrength()).toBe(peteInitialStrength + 1);
 
-                // Challenge Happy with Mulan
-                context.player1.clickCard(context.mulanImperialSoldier);
+                // Challenge Happy with Pete
+                context.player1.clickCard(context.peteGamesReferee);
                 context.player1.clickPrompt('Challenge');
                 context.player1.clickCard(context.happyLivelyKnight);
 
@@ -414,7 +414,7 @@ describe('The Headless Horseman - Terror Of Sleepy Hollow', function() {
                 // Should have +2 strength total (stacked)
                 expect(context.theHeadlessHorsemanTerrorOfSleepyHollow.getStrength()).toBe(horsemanInitialStrength + 2);
                 expect(context.gantuCaptainCrankyhead.getStrength()).toBe(gantuInitialStrength + 2);
-                expect(context.mulanImperialSoldier.getStrength()).toBe(mulanInitialStrength + 2);
+                expect(context.peteGamesReferee.getStrength()).toBe(peteInitialStrength + 2);
             });
         });
 

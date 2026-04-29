@@ -17,20 +17,23 @@ export default class WhenWillMyLifeBegin extends SongCard {
     public override setupCardAbilities(registrar: ISongCardAbilityRegistrar) {
         registrar.setActionAbility({
             title: 'Chosen character can\'t challenge during their next turn. Draw a card.',
-            targetResolver: {
-                cardTypeFilter: CardType.Character,
-                controller: WildcardRelativePlayer.Any,
-                zoneFilter: WildcardZoneName.AnyPlay,
-                immediateEffect: AbilityHelper.immediateEffects.cardLastingEffectUntilStartOfNextTurn((context) => ({
-                    target: context.target,
-                    effect: AbilityHelper.ongoingEffects.cardCannot({ cannot: AbilityRestriction.Attack }),
-                    targetPlayer: context.target.owner
-                }))
-            },
-            then: {
-                title: 'Draw a card.',
-                immediateEffect: AbilityHelper.immediateEffects.draw()
-            }
+            immediateEffect: AbilityHelper.immediateEffects.chooseModalEffects({
+                amountOfChoices: 2,
+                choices: () => ({
+                    ['Draw a card']: AbilityHelper.immediateEffects.draw(),
+                    ['Chosen character can\'t challenge']: AbilityHelper.immediateEffects.selectCard({
+                        activePromptTitle: 'Chosen character can\'t challenge during their next turn.',
+                        cardTypeFilter: CardType.Character,
+                        controller: WildcardRelativePlayer.Any,
+                        zoneFilter: WildcardZoneName.AnyPlay,
+                        immediateEffect: AbilityHelper.immediateEffects.cardLastingEffectUntilStartOfNextTurn((context) => ({
+                            target: context.target,
+                            effect: AbilityHelper.ongoingEffects.cardCannot({ cannot: AbilityRestriction.Attack }),
+                            targetPlayer: context.target.owner
+                        }))
+                    }),
+                }),
+            }),
         });
     }
 }

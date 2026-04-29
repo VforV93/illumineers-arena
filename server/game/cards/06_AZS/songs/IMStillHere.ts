@@ -17,18 +17,21 @@ export default class IMStillHere extends SongCard {
     public override setupCardAbilities (registrar: ISongCardAbilityRegistrar) {
         registrar.setActionAbility({
             title: 'Chosen character gains Resist +2 until the start of your next turn. Draw a card.',
-            immediateEffect: AbilityHelper.immediateEffects.draw(),
-            then: {
-                title: 'Chosen character gains Resist +2 until the start of your next turn.',
-                immediateEffect: AbilityHelper.immediateEffects.selectCard({
-                    cardTypeFilter: CardType.Character,
-                    zoneFilter: ZoneName.Character,
-                    immediateEffect: AbilityHelper.immediateEffects.cardLastingEffectUntilStartOfNextTurn((context) => ({
-                        targetPlayer: context.player,
-                        effect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Resist, amount: 2 })
-                    }))
-                })
-            }
+            immediateEffect: AbilityHelper.immediateEffects.chooseModalEffects({
+                amountOfChoices: 2,
+                choices: () => ({
+                    ['Draw a card']: AbilityHelper.immediateEffects.draw(),
+                    ['Chosen character gains Resist +2']: AbilityHelper.immediateEffects.selectCard({
+                        activePromptTitle: 'Chosen character gains Resist +2 until the start of your next turn.',
+                        cardTypeFilter: CardType.Character,
+                        zoneFilter: ZoneName.Character,
+                        immediateEffect: AbilityHelper.immediateEffects.cardLastingEffectUntilStartOfNextTurn((context) => ({
+                            targetPlayer: context.player,
+                            effect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Resist, amount: 2 })
+                        }))
+                    }),
+                }),
+            }),
         });
     }
 }

@@ -29,11 +29,25 @@ describe('Fragile As A Flower', function() {
                 context.player1.clickCard(context.fragileAsAFlower);
                 context.player1.clickPrompt('Play Fragile As A Flower');
 
-                // Should draw a card first
+                // Should show modal choices
+                expect(context.player1).toHaveExactPromptButtons([
+                    'Draw a card',
+                    'Exert chosen character with cost 2 or less'
+                ]);
+
+                // Click draw first
+                context.player1.clickPrompt('Draw a card');
+
+                // Should have drawn a card
                 expect(context.player1.hand.length).toBe(initialHandSize - 1 + 1); // -1 played, +1 drawn
                 expect(context.player1.deck.length).toBe(initialDeckSize - 1);
 
-                // Then should prompt to select a character with cost 2 or less
+                // Remaining choice
+                expect(context.player1).toHaveExactPromptButtons([
+                    'Exert chosen character with cost 2 or less'
+                ]);
+                context.player1.clickPrompt('Exert chosen character with cost 2 or less');
+
                 // Only doc (cost 2) should be selectable, not Stitch (cost 7)
                 expect(context.player1).toBeAbleToSelect(context.docBoldKnight);
                 expect(context.player1).toBeAbleToSelectNoneOf([context.stitchCarefreeSurfer]);

@@ -3,7 +3,7 @@
 import AbilityHelper from '../../../AbilityHelper';
 import type { IActionCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
 import { ActionCard } from '../../../core/card/ActionCard';
-import { CardType, WildcardRelativePlayer, WildcardZoneName } from '../../../core/Constants';
+import { CardType, WildcardRelativePlayer } from '../../../core/Constants';
 
 export default class HealingTouch extends ActionCard {
     protected override getImplementationId() {
@@ -16,23 +16,20 @@ export default class HealingTouch extends ActionCard {
     public override setupCardAbilities(registrar: IActionCardAbilityRegistrar<this>) {
         registrar.setActionAbility({
             title: 'Remove up to 4 damage from chosen character. Draw a card.',
-            targetResolver: {
-                controller: WildcardRelativePlayer.Any,
-                cardTypeFilter: CardType.Character,
-                zoneFilter: WildcardZoneName.AnyPlay,
-                immediateEffect: AbilityHelper.immediateEffects.distributeHealingAmong({
-                    amountToDistribute: 4,
-                    maxTargets: 1,
-                    cardTypeFilter: CardType.Character,
-                    controller: WildcardRelativePlayer.Any,
-                    canChooseNoTargets: true,
-                    isRemoving: true,
-                })
-            },
-            then: {
-                title: 'Draw a card.',
-                immediateEffect: AbilityHelper.immediateEffects.draw()
-            }
+            immediateEffect: AbilityHelper.immediateEffects.chooseModalEffects({
+                amountOfChoices: 2,
+                choices: () => ({
+                    ['Draw a card']: AbilityHelper.immediateEffects.draw(),
+                    ['Remove up to 4 damage from chosen character']: AbilityHelper.immediateEffects.distributeHealingAmong({
+                        amountToDistribute: 4,
+                        maxTargets: 1,
+                        cardTypeFilter: CardType.Character,
+                        controller: WildcardRelativePlayer.Any,
+                        canChooseNoTargets: true,
+                        isRemoving: true,
+                    }),
+                }),
+            }),
         });
     }
 }

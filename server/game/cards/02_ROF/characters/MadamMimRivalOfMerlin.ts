@@ -36,7 +36,7 @@ export default class MadamMimRivalOfMerlin extends CharacterCard {
                         title: 'At the end of the turn, banish them.',
                         when: {
                             onRoundEnded: (_event, effectContext) =>
-                                effectContext.game.actionPhaseActivePlayer === effectContext.source.owner,
+                                effectContext.game.actionPhaseActivePlayer === effectContext.source.controller,
                         },
                         immediateEffect: AbilityHelper.immediateEffects.defeat((ctx) => ({
                             target: ctx.ongoingEffect?.target,

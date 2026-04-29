@@ -59,6 +59,8 @@ export enum PlayType {
     PlayFromHandSingTogether = 'playFromHandSingTogether', // TODO: Should add a PlayFromDiscard?
     PlayFromOutOfPlay = 'playFromOutOfPlay',
     PlayFromOutOfPlayShift = 'playFromOutOfPlayShift',
+    /** Matches both normal play from hand and shift (from hand or out-of-play). Used for free play-or-shift effects. */
+    PlayFromHandOrShift = 'playFromHandOrShift',
 }
 
 export enum StatType {
@@ -158,6 +160,8 @@ export enum EffectName {
     AdditionalQuestCost = 'additionalQuestCost',
 
     StrengthFloor = 'strengthFloor',
+
+    UseWillpowerForChallengeDamage = 'useWillpowerForChallengeDamage',
 
     /** Maximum number of characters this player can ready during the Regroup phase. The player chooses which characters ready. */
     MaxCharactersToReadyDuringRegroup = 'maxCharactersToReadyDuringRegroup',
@@ -342,6 +346,7 @@ export enum Subtype {
     Location = 'location',
     Madrigal = 'madrigal',
     Mentor = 'mentor',
+    Monster = 'monster',
     Musketeer = 'musketeer',
     Pirate = 'pirate',
     Prince = 'prince',

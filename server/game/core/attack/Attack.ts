@@ -49,7 +49,7 @@ export class Attack {
     public getAttackerCombatDamage(context: AbilityContext): number | null {
         const attackDamage = this.attackerCombatDamageOverride
             ? this.attackerCombatDamageOverride(this, context)
-            : this.getCharacterStrength(this.attacker);
+            : this.getChallengeDamageForCharacter(this.attacker);
 
         Contract.assertNonNegative(attackDamage, `Attacker combat damage cannot be negative: ${attackDamage}`);
 
@@ -102,7 +102,7 @@ export class Attack {
     public getTargetCombatDamage(_context: AbilityContext): number | null {
         // If we ever need to override the combat damage for the defender, we can follow the same pattern as attackerCombatDamageOverride
         return this.targets.reduce(
-            (total, target) => total + (target.isCharacter() ? this.getCharacterStrength(target) : 0), 0
+            (total, target) => total + (target.isCharacter() ? this.getChallengeDamageForCharacter(target) : 0), 0
         );
     }
 
@@ -133,9 +133,14 @@ export class Attack {
         );
     }
 
-    private getCharacterStrength(involvedCharacter: ICharacterCard): number {
-        Contract.assertTrue(involvedCharacter.isInPlay(), `Character ${involvedCharacter.title} zone is ${involvedCharacter.zoneName}, cannot participate in combat`);
-
+    private getChallengeDamageForCharacter(involvedCharacter: ICharacterCard): number {
+        Contract.assertTrue(
+            involvedCharacter.isInPlay(),
+            `Character ${involvedCharacter.title} zone is ${involvedCharacter.zoneName}, cannot participate in combat`
+        );
+        if (involvedCharacter.hasOngoingEffect(EffectName.UseWillpowerForChallengeDamage)) {
+            return involvedCharacter.getWillpower();
+        }
         return involvedCharacter.getStrength();
     }
 }

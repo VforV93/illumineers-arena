@@ -1,6 +1,7 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { CardType, EventName, KeywordName } from '../../../core/Constants';
+import { KeywordName } from '../../../core/Constants';
+import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
 // rules_text: SUPERIOR SWIMMER During your turn, this character gains Evasive. (They can challenge characters with Evasive.) KEEPER OF ATLANTICA Whenever one of your locations is banished, you may put that card into your inkwell facedown and exerted.
 
@@ -12,25 +13,24 @@ export default class TritonYoungPrince extends CharacterCard {
         };
     }
 
-    public override setupCardAbilities(registrar) {
-        // SUPERIOR SWIMMER - gains Evasive during your turn
+    public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addConstantAbility({
-            title: 'SUPERIOR SWIMMER',
+            title: '[SUPERIOR SWIMMER] During your turn, this character gains Evasive.',
             condition: (context) => context.game.actionPhaseActivePlayer === context.source.controller,
-            ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Evasive }),
+            matchTarget: (card, context) => card === context.source,
+            ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword(KeywordName.Evasive),
         });
 
-        // KEEPER OF ATLANTICA - when own location banished, may ink it
         registrar.addTriggeredAbility({
-            title: 'KEEPER OF ATLANTICA',
+            title: '[KEEPER OF ATLANTICA] Whenever one of your locations is banished, you may put that card into your inkwell facedown and exerted.',
             optional: true,
             when: {
-                [EventName.OnCardBanished]: (event, context) =>
-                    event.card.type === CardType.Location &&
+                onCardBanished: (event, context) =>
+                    event.card.isLocation() &&
                     event.card.controller === context.source.controller,
             },
             immediateEffect: AbilityHelper.immediateEffects.inkCard((context) => ({
-                target: context.events[0]?.card,
+                target: context.event.card,
             })),
         });
     }

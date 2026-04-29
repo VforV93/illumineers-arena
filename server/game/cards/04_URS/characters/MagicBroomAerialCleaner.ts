@@ -19,6 +19,7 @@ export default class MagicBroomAerialCleaner extends CharacterCard {
         registrar.addConstantAbility({
             title: '[WINGED FOR A DAY] During your turn, this character gains Evasive.',
             condition: (context) => context.source.owner === context.game.actionPhaseActivePlayer,
+            matchTarget: (card, context) => card === context.source,
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword(KeywordName.Evasive),
         });
     }

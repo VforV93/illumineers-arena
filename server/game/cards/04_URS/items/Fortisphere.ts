@@ -30,6 +30,7 @@ export default class Fortisphere extends ItemCard {
                 zoneFilter: ZoneName.Character,
                 immediateEffect: AbilityHelper.immediateEffects.cardLastingEffectUntilStartOfNextTurn((context) => ({
                     target: context.target,
+                    targetPlayer: context.player,
                     effect: AbilityHelper.ongoingEffects.gainKeyword(KeywordName.Bodyguard),
                 })),
             },

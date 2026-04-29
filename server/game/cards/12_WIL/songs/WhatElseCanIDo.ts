@@ -12,7 +12,7 @@ export default class WhatElseCanIDo extends SongCard {
 
     protected override getImplementationId () {
         return {
-            id: '237_WIL',
+            id: '163_WIL',
             internalName: 'what else can i do?',
         };
     }

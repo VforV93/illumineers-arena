@@ -1,0 +1,30 @@
+{
+  "name": "Fergus",
+  "subtitle": "King of DunBroch",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "King"
+  ],
+  "rules_text": "<Bodyguard> (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "\"Come on then! I'll take ye all on at once!\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "175"
+  },
+  "rarity": "common",
+  "id": "175_WIL",
+  "internal_name": "fergus_king of dunbroch"
+}

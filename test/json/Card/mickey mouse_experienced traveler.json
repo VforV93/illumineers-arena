@@ -1,0 +1,28 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Experienced Traveler",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Sorcerer"
+  ],
+  "rules_text": "\\Lighting the Way\\ Whenever this character quests, if you played another character this turn, you may draw a card.",
+  "flavor_text": "You're never lost when you have a friend by your side.",
+  "set_id": {
+    "set": "WIL",
+    "number": "52"
+  },
+  "rarity": "uncommon",
+  "id": "52_WIL",
+  "internal_name": "mickey mouse_experienced traveler"
+}

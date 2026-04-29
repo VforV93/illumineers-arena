@@ -1,0 +1,30 @@
+{
+  "name": "Merryweather",
+  "subtitle": "Feisty Fairy",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Fairy"
+  ],
+  "rules_text": "<Ward> (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "\"We'll need a fire! A nice <blue> fire, of course.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "139"
+  },
+  "rarity": "uncommon",
+  "id": "139_WIL",
+  "internal_name": "merryweather_feisty fairy"
+}

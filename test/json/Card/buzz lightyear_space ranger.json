@@ -1,0 +1,29 @@
+{
+  "name": "Buzz Lightyear",
+  "subtitle": "Space Ranger",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Toy",
+    "Captain"
+  ],
+  "rules_text": "",
+  "flavor_text": "“Environment appears habitable, but the flora seems to have undergone some strange mutations. Could be Zurg's influence.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "76"
+  },
+  "rarity": "common",
+  "id": "76_WIL",
+  "internal_name": "buzz lightyear_space ranger"
+}

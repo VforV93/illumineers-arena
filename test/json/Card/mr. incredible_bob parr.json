@@ -1,0 +1,28 @@
+{
+  "name": "Mr. Incredible",
+  "subtitle": "Bob Parr",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "Dropping weight and getting in shape!",
+  "set_id": {
+    "set": "WIL",
+    "number": "104"
+  },
+  "rarity": "common",
+  "id": "104_WIL",
+  "internal_name": "mr. incredible_bob parr"
+}

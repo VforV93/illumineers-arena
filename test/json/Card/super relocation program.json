@@ -1,0 +1,21 @@
+{
+  "name": "Super Relocation Program",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Return chosen character of yours to your hand. If you returned a Hero character this way, draw 2 cards.",
+  "flavor_text": "“We appreciate what you did in the old days, but those days are over.”\n—Rick Dicker",
+  "set_id": {
+    "set": "WIL",
+    "number": "63"
+  },
+  "rarity": "common",
+  "id": "63_WIL",
+  "internal_name": "super relocation program"
+}

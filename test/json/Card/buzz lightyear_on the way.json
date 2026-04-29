@@ -1,0 +1,29 @@
+{
+  "name": "Buzz Lightyear",
+  "subtitle": "On the Way",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Toy",
+    "Captain"
+  ],
+  "rules_text": "\\Secret Mission\\ Whenever you pay 2 {I} or less to play a non-character, draw a card, then choose and discard a card.\n\n\\World's Greatest Toy\\ Whenever you pay 2 {I} or less to play a character, deal 1 damage to chosen opposing damaged character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "85"
+  },
+  "rarity": "rare",
+  "id": "85_WIL",
+  "internal_name": "buzz lightyear_on the way"
+}

@@ -8,7 +8,7 @@ import type { ISongCardAbilityRegistrar } from '../../../core/card/AbilityRegist
 export default class YouVeGotAFriendInMe extends SongCard {
     protected override getImplementationId () {
         return {
-            id: '225_WIL',
+            id: '30_WIL',
             internalName: 'you\'ve got a friend in me',
         };
     }

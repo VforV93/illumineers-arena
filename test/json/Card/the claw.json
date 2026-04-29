@@ -1,0 +1,21 @@
+{
+  "name": "The Claw",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\The Claw Chooses\\ {E}, 2 {I}, Banish one of your characters — Return chosen opposing character to their player's hand.",
+  "flavor_text": "“Trust in the Claw. It shall lift us from this terrible place!” \n—Alien",
+  "set_id": {
+    "set": "WIL",
+    "number": "99"
+  },
+  "rarity": "rare",
+  "id": "99_WIL",
+  "internal_name": "the claw"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Edna Mode",
+  "subtitle": "Super Suit Designer",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Inventor"
+  ],
+  "rules_text": "\\Key Accessory\\ {E} — Ready chosen item.\n\n\\All the Basics\\ While you have an item named Super Suit in play, this character gains <Ward>. (Opponents can't choose them except to challenge.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "149"
+  },
+  "rarity": "rare",
+  "id": "149_WIL",
+  "internal_name": "edna mode_super suit designer"
+}

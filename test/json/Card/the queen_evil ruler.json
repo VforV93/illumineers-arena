@@ -1,0 +1,29 @@
+{
+  "name": "The Queen",
+  "subtitle": "Evil Ruler",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "\\Unequaled Cruelty\\ While an opposing damaged character is in play, this character gets +2 {S}.",
+  "flavor_text": "“With such a gift to further the Council's goals, soon all will tremble before my power.”",
+  "set_id": {
+    "set": "WIL",
+    "number": "75"
+  },
+  "rarity": "common",
+  "id": "75_WIL",
+  "internal_name": "the queen_evil ruler"
+}

@@ -27130,5 +27130,53 @@
         ],
         "ink_cost": 3,
         "type": "location"
+    },
+    {
+        "id": "207_WIL",
+        "internal_name": "isabela madrigal_such a lovely voice",
+        "name": "Isabela Madrigal",
+        "subtitle": "Such a Lovely Voice",
+        "set": "WIL",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "224_WIL",
+        "internal_name": "isabela madrigal_caring cultivator",
+        "name": "Isabela Madrigal",
+        "subtitle": "Caring Cultivator",
+        "set": "WIL",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "225_WIL",
+        "internal_name": "you've got a friend in me",
+        "name": "You've Got a Friend in Me",
+        "subtitle": "",
+        "set": "WIL",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 3,
+        "type": "song"
+    },
+    {
+        "id": "237_WIL",
+        "internal_name": "what else can i do?",
+        "name": "What Else Can I Do?",
+        "subtitle": "",
+        "set": "WIL",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 5,
+        "type": "song"
     }
 ]

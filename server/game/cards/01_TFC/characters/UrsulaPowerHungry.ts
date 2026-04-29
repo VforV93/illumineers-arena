@@ -1,6 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { GainLoreType } from '../../../core/Constants';
+import { EventName, GainLoreType } from '../../../core/Constants';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
@@ -24,14 +24,18 @@ export default class UrsulaPowerHungry extends CharacterCard {
                 type: GainLoreType.Other,
                 target: context.player.opponent,
             })),
-            ifYouDo: () => ({
-                title: 'Draw a card for each 1 lore lost.',
-                optional: true,
-                immediateEffect: AbilityHelper.immediateEffects.draw((context) => ({
-                    target: context.player,
-                    amount: 1,
-                })),
-            }),
+            ifYouDo: (ifYouDoContext) => {
+                const gainLoreEvent = ifYouDoContext.events.find((e) => e.name === EventName.OnGainLore);
+                const loreActuallyLost = gainLoreEvent?.actualLoreChange != null && gainLoreEvent.actualLoreChange < 0
+                    ? Math.abs(gainLoreEvent.actualLoreChange)
+                    : 0;
+                return {
+                    title: 'Draw a card for each 1 lore lost.',
+                    optional: true,
+                    ifYouDoCondition: () => loreActuallyLost > 0,
+                    immediateEffect: AbilityHelper.immediateEffects.draw({ amount: loreActuallyLost }),
+                };
+            },
         });
     }
 }

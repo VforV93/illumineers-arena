@@ -15,8 +15,10 @@ export default class JasmineQueenOfAgrabah extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
-        const healingEffect = () =>
-            AbilityHelper.immediateEffects.distributeHealingAmong((context) => {
+        registrar.addWhenPlayedAbility({
+            title: '[CARETAKER] When you play this character, you may remove up to 2 damage from each of your characters.',
+            optional: true,
+            immediateEffect: AbilityHelper.immediateEffects.distributeHealingAmong((context) => {
                 const myCharacters = context.player.getPlayCharacters();
                 return {
                     amountToDistribute: myCharacters.length * 2,
@@ -28,18 +30,25 @@ export default class JasmineQueenOfAgrabah extends CharacterCard {
                     isRemoving: true,
                     maxTargets: myCharacters.length,
                 };
-            });
-
-        registrar.addWhenPlayedAbility({
-            title: '[CARETAKER] When you play this character, you may remove up to 2 damage from each of your characters.',
-            optional: true,
-            immediateEffect: healingEffect() as any,
+            }),
         });
 
         registrar.addWhenQuestTriggeredAbility({
             title: '[CARETAKER] Whenever she quests, you may remove up to 2 damage from each of your characters.',
             optional: true,
-            immediateEffect: healingEffect() as any,
+            immediateEffect: AbilityHelper.immediateEffects.distributeHealingAmong((context) => {
+                const myCharacters = context.player.getPlayCharacters();
+                return {
+                    amountToDistribute: myCharacters.length * 2,
+                    maxPerTarget: 2,
+                    canChooseNoTargets: true,
+                    canDistributeLess: true,
+                    controller: RelativePlayer.Self,
+                    cardTypeFilter: CardType.Character,
+                    isRemoving: true,
+                    maxTargets: myCharacters.length,
+                };
+            }),
         });
     }
 }

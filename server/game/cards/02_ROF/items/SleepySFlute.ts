@@ -24,7 +24,8 @@ export default class SleepySFlute extends ItemCard {
 
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
         registrar.addActionAbility({
-            title: '[A SILLY SONG] — If you played a song this turn, gain 1 lore.',
+            title: '[A SILLY SONG] <EXERT> — If you played a song this turn, gain 1 lore.',
+            cost: AbilityHelper.costs.exhaustSelf(),
             condition: (context) =>
                 this.cardsPlayedThisPhaseWatcher
                     .getCardsPlayed((entry) => entry.playedBy === context.source.controller && entry.card.isSong())

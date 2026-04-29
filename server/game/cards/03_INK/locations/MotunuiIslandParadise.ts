@@ -21,14 +21,14 @@ export default class MotunuiIslandParadise extends LocationCard {
                     const eventCard = event.card;
                     const wasInThisLocation = event.lastKnownInformation?.parentLocation === context.source;
                     return eventCard?.isCharacter() &&
-                      context.source.owner === context.player &&
+                      context.source.controller === context.player &&
                       wasInThisLocation;
                 },
             },
             immediateEffect: AbilityHelper.immediateEffects.optional((context) => ({
                 title: 'Put the banished card into your inkwell?',
                 playerChoosingOptional: RelativePlayer.Self,
-                target: context.source.owner,
+                target: context.source.controller,
                 innerSystem: AbilityHelper.immediateEffects.inkCard(() => ({
                     target: context.event.card,
                 })),

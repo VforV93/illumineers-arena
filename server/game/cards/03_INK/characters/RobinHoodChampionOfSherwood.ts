@@ -22,7 +22,7 @@ export default class RobinHoodChampionOfSherwood extends CharacterCard {
             title: '[SKILLED COMBATANT] During your turn, whenever this character banishes another character in a challenge, gain 2 lore.',
             when: {
                 onCardBanished: (event, context) =>
-                    context.source.owner === context.game.actionPhaseActivePlayer &&
+                    context.source.controller === context.game.actionPhaseActivePlayer &&
                     event.isDefeatedByAttacker &&
                     DefeatCardSystem.defeatSourceCard(event) === context.source &&
                     event.defeatSource.attack.targets[0]?.isCharacter(),

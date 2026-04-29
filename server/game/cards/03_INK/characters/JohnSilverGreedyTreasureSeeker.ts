@@ -20,7 +20,7 @@ export default class JohnSilverGreedyTreasureSeeker extends CharacterCard {
                 return {
                     strength: 0,
                     willpower: 0,
-                    lore: context.source.owner.getPlayLocations().length,
+                    lore: context.source.controller.getPlayLocations().length,
                     moveCost: 0,
                     singerValue: 0,
                 };
@@ -31,7 +31,7 @@ export default class JohnSilverGreedyTreasureSeeker extends CharacterCard {
             title: '[CHART YOUR OWN COURSE] For each location you have in play, this character gains Resist +1 and gets +1 <LORE>.',
             matchTarget: (card, context) => card === context.source,
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword((_target, context) => {
-                return { keyword: KeywordName.Resist, amount: context.source.owner.getPlayLocations().length };
+                return { keyword: KeywordName.Resist, amount: context.source.controller.getPlayLocations().length };
             }),
         });
     }

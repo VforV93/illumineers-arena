@@ -380,12 +380,12 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
             return context.game.addMessage('{0} selects {1}', choosingPlayer, Array.from(selectedCards));
         }
 
-        // context.game.addMessage(
-        //     '{0} takes {1} {2}',
-        //     choosingPlayer,
-        //     selectedCards.size,
-        //     selectedCards.size > 1 ? 'cards' : 'card'
-        // );
+        context.game.addMessage(
+            '{0} selects {1} {2}',
+            choosingPlayer,
+            selectedCards.size,
+            selectedCards.size > 1 ? 'cards' : 'card'
+        );
     }
 
     private chooseNothingHandler(properties: ISearchDeckProperties, context: TContext, event: any) {

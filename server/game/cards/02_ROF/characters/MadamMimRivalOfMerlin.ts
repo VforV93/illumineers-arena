@@ -28,9 +28,10 @@ export default class MadamMimRivalOfMerlin extends CharacterCard {
                         playAsType: CardType.Character,
                         adjustCost: { costAdjustType: CostAdjustType.Free },
                     }),
-                    AbilityHelper.immediateEffects.forThisTurnCardEffect({
+                    AbilityHelper.immediateEffects.forThisTurnCardEffect((context) => ({
+                        target: context.target,
                         effect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Rush }),
-                    }),
+                    })),
                     AbilityHelper.immediateEffects.delayedCardEffect({
                         title: 'At the end of the turn, banish them.',
                         when: {

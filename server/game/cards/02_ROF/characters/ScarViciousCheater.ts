@@ -21,7 +21,7 @@ export default class ScarViciousCheater extends CharacterCard {
             optional: true,
             when: {
                 onCardBanished: (event, context) =>
-                    context.source.owner === context.game.actionPhaseActivePlayer &&
+                    context.source.controller === context.game.actionPhaseActivePlayer &&
                     event.isDefeatedByAttacker &&
                     event.defeatSource?.type === DefeatSourceType.Attack &&
                     DefeatCardSystem.defeatSourceCard(event) === context.source,

@@ -15,7 +15,7 @@ export default class DonaldDuckNotAgain extends CharacterCard {
 
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
         registrar.addConstantAbility({
-            title: '[PHOOEY!] This character gets +1 <STRENGTH> for each 1 damage on him.',
+            title: '[PHOOEY!] This character gets +1 <LORE> for each 1 damage on him.',
             matchTarget: (card, context) => card === context.source,
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats((card) => ({
                 strength: 0,

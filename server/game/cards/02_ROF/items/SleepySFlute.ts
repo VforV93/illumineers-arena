@@ -27,7 +27,7 @@ export default class SleepySFlute extends ItemCard {
             title: '[A SILLY SONG] — If you played a song this turn, gain 1 lore.',
             condition: (context) =>
                 this.cardsPlayedThisPhaseWatcher
-                    .getCardsPlayed((entry) => entry.playedBy === context.source.owner && entry.card.isSong())
+                    .getCardsPlayed((entry) => entry.playedBy === context.source.controller && entry.card.isSong())
                     .length > 0,
             immediateEffect: AbilityHelper.immediateEffects.gainLore({
                 loreAmount: 1,

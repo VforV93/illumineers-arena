@@ -52,7 +52,7 @@ describe('Milo Thatch Getting His Hands Dirty', function () {
                     player1: {
                         character: ['milo thatch_getting his hands dirty'],
                         // 2 action cards to play and discard
-                        hand: ['bounce', 'card advantage'],
+                        hand: ['hero work', 'card advantage'],
                         deck: ['elsa_snow queen', 'doc_bold knight'],
                         inkwell: 10
                     },
@@ -64,12 +64,8 @@ describe('Milo Thatch Getting His Hands Dirty', function () {
                 const { context } = contextRef;
 
                 // Play 2 action cards — each goes to discard
-                context.player1.clickCard(context.bounce);
-                context.player1.clickPrompt('Play Bounce');
-
-                // Bounce targets a character — choose nothing if optional, or target self
-                // Actually Bounce bounces a character back to hand — let's skip it if no target
-                // Let me just use 2 simple actions that don't require targets
+                context.player1.clickCard(context.heroWork);
+                context.player1.clickPrompt('Play Hero Work');
 
                 context.player1.clickCard(context.cardAdvantage);
                 context.player1.clickPrompt('Play Card Advantage');

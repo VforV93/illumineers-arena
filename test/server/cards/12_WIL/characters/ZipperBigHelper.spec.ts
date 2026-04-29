@@ -24,9 +24,7 @@ describe('Zipper Big Helper', function () {
                 context.player1.clickCard(context.zipperBigHelper);
                 context.player1.clickPrompt('Quest');
 
-                // Optional ability fires — choose to trigger
-                context.player1.clickPrompt('Trigger');
-
+                // Optional ability fires — goes directly to target selection
                 // Choose Doc to receive Zipper's W as S bonus
                 context.player1.clickCard(context.docBoldKnight);
 
@@ -40,9 +38,7 @@ describe('Zipper Big Helper', function () {
                 context.player1.clickCard(context.zipperBigHelper);
                 context.player1.clickPrompt('Quest');
 
-                context.player1.clickPrompt('Trigger');
-
-                // Zipper should not be an available target for itself
+                // Ability goes directly to target selection; Zipper should not be selectable
                 expect(context.player1).not.toBeAbleToSelectAllOf([context.zipperBigHelper]);
             });
         });

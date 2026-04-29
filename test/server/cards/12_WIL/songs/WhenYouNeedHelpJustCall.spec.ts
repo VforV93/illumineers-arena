@@ -21,9 +21,7 @@ describe('When You Need Help, Just Call', function () {
                 context.player1.clickCard(context.whenYouNeedHelpJustCall);
                 context.player1.clickPrompt('Play When You Need Help, Just Call');
 
-                // Condition met (player2 has 1 char, player1 has 0) → optional prompt
-                context.player1.clickPrompt('Trigger');
-
+                // Condition met → goes directly to card selection
                 // Select Doc (cost=2 ≤ 4) from hand — plays automatically
                 context.player1.clickCard(context.docBoldKnight);
                 // Doc's [Drastic Measures] triggered ability fires — skip it
@@ -40,7 +38,7 @@ describe('When You Need Help, Just Call', function () {
                 context.player1.clickCard(context.whenYouNeedHelpJustCall);
                 context.player1.clickPrompt('Play When You Need Help, Just Call');
 
-                context.player1.clickPrompt('Pass');
+                context.player1.clickPrompt('Choose nothing');
 
                 expect(context.docBoldKnight).toBeInZone('hand');
             });
@@ -100,9 +98,7 @@ describe('When You Need Help, Just Call', function () {
                 // Pete (cost=3) sings the song
                 context.player1.clickCard(context.peteGamesReferee);
 
-                // Condition met (player2 has 2, player1 has 1) → optional prompt
-                context.player1.clickPrompt('Trigger');
-
+                // Condition met → goes directly to card selection
                 // Select Elsa (cost=3 ≤ 4) from hand — plays automatically
                 context.player1.clickCard(context.elsaSnowQueen);
 

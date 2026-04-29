@@ -23,12 +23,8 @@ describe('Fergus Outpost Builder', function () {
                 context.player1.clickCard(context.fergusOutpostBuilder);
                 context.player1.clickPrompt('Quest');
 
-                // Optional: trigger to play a location for free
-                context.player1.clickPrompt('Trigger');
-
-                // Select pizza planet from hand
+                // Select pizza planet from hand (prompt goes directly to card selection)
                 context.player1.clickCard(context.pizzaPlanetSpaceport);
-                context.player1.clickPrompt('Play Pizza Planet');
 
                 expect(context.pizzaPlanetSpaceport).toBeInZone('location');
                 // No ink was spent for the location (free)
@@ -57,7 +53,7 @@ describe('Fergus Outpost Builder', function () {
                         location: [{ card: 'pizza planet_spaceport', damage: 6, charactersIn: ['fergus_outpost builder'] }]
                     },
                     player2: {
-                        character: ['doc_bold knight', 'pete_games referee']
+                        character: ['doc_bold knight', 'nakoma_waiting out the storm']
                     }
                 });
             });
@@ -73,13 +69,11 @@ describe('Fergus Outpost Builder', function () {
                 context.player2.clickCard(context.pizzaPlanetSpaceport);
 
                 // Pizza Planet banished via challenge — Hold Fast triggers (Fergus was at that location)
-                // Optional trigger
-                context.player1.clickPrompt('Trigger');
+                // Prompt goes directly to target selection
+                // Choose Elsa (W=5) to take 4 damage without being banished
+                context.player1.clickCard(context.nakomaWaitingOutTheStorm);
 
-                // Choose Pete to take 4 damage
-                context.player1.clickCard(context.peteGamesReferee);
-
-                expect(context.peteGamesReferee.damage).toBe(4);
+                expect(context.nakomaWaitingOutTheStorm.damage).toBe(4);
             });
         });
     });

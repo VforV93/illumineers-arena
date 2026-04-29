@@ -24,9 +24,7 @@ describe('Gosalyn Mallard The Quiverwing Quack', function () {
                 context.player1.clickCard(context.gosalynMallardTheQuiverwingQuack);
                 context.player1.clickPrompt('Play Gosalyn Mallard');
 
-                // Trigger optional ability
-                context.player1.clickPrompt('Trigger');
-
+                // Prompt goes directly to card selection
                 // Select Hamm to ready
                 context.player1.clickCard(context.hammPiggyBank);
 
@@ -39,7 +37,6 @@ describe('Gosalyn Mallard The Quiverwing Quack', function () {
                 context.player1.clickCard(context.gosalynMallardTheQuiverwingQuack);
                 context.player1.clickPrompt('Play Gosalyn Mallard');
 
-                context.player1.clickPrompt('Trigger');
                 context.player1.clickCard(context.hammPiggyBank);
 
                 // Hamm is ready but can't quest this turn
@@ -53,7 +50,6 @@ describe('Gosalyn Mallard The Quiverwing Quack', function () {
                 context.player1.clickCard(context.gosalynMallardTheQuiverwingQuack);
                 context.player1.clickPrompt('Play Gosalyn Mallard');
 
-                context.player1.clickPrompt('Trigger');
                 context.player1.clickCard(context.hammPiggyBank);
 
                 // Hamm is ready but can't challenge this turn

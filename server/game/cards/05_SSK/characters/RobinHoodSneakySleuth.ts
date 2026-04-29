@@ -13,7 +13,7 @@ export default class RobinHoodSneakySleuth extends CharacterCard {
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addConstantAbility({
-            title: '[CLEVER PLAN] This character gets +1<LORE> for each opposing damaged character in play.',
+            title: '[CLEVER PLAN] This character gets +1 <LORE> for each opposing damaged character in play.',
             matchTarget: (card, context) => card === context.source,
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats((_card, context) => {
                 const damagedCount = context.player.opponent

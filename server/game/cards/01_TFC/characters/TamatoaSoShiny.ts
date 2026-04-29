@@ -3,7 +3,7 @@ import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, RelativePlayer, ZoneName } from '../../../core/Constants';
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
-// rules_text: WHAT HAVE WE HERE? When you play this character and whenever he quests, you may return an item card from your discard to your hand. GLAM This character gets +1 for each item you have in play.
+// rules_text: WHAT HAVE WE HERE? When you play this character and whenever he quests, you may return an item card from your discard to your hand. GLAM This character gets +1 {L} for each item you have in play.
 // flavor_text: Watch me dazzle like a diamond in the rough!
 
 export default class TamatoaSoShiny extends CharacterCard {
@@ -38,12 +38,12 @@ export default class TamatoaSoShiny extends CharacterCard {
         });
 
         registrar.addConstantAbility({
-            title: '[GLAM] This character gets +1 <STRENGTH> for each item you have in play.',
+            title: '[GLAM] This character gets +1 <LORE> for each item you have in play.',
             matchTarget: (card, context) => card === context.source,
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats((_card, context) => ({
-                strength: context.source.controller.getPlayItems().length,
+                strength: 0,
                 willpower: 0,
-                lore: 0,
+                lore: context.source.controller.getPlayItems().length,
                 moveCost: 0,
                 singerValue: 0,
             })),

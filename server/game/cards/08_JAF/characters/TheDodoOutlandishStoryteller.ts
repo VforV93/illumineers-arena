@@ -3,7 +3,7 @@ import { CharacterCard } from '../../../core/card/CharacterCard';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
-// rules_text: EXTRAORDINARY SITUATION This character gets +1 for each 1 damage on him.
+// rules_text: EXTRAORDINARY SITUATION This character gets +1 {S} for each 1 damage on him.
 export default class TheDodoOutlandishStoryteller extends CharacterCard {
     protected override getImplementationId() {
         return {
@@ -14,7 +14,7 @@ export default class TheDodoOutlandishStoryteller extends CharacterCard {
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addConstantAbility({
-            title: '[EXTRAORDINARY SITUATION] This character gets +1 for each 1 <STRENGTH> damage on him.',
+            title: '[EXTRAORDINARY SITUATION] This character gets +1 <STRENGTH> for each 1 damage on him.',
             matchTarget: (card, context) => card === context.source,
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats((card) => {
                 const d = card.damage ?? 0;

@@ -13,7 +13,7 @@ export default class ScroogesCountingHouseEbenezersOffice extends LocationCard {
 
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
         registrar.addConstantAbility({
-            title: '[GOOD BUSINESS] This location gets +1<WILLPOWER> and +1<LORE> for each card under it.',
+            title: '[GOOD BUSINESS] This location gets +1 <WILLPOWER> and +1 <LORE> for each card under it.',
             matchTarget: (card, context) => card === context.source && card.isLocation() && card.hasCardUnder(),
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats((card) => {
                 const cardsUnderCount = card.numberOfCardsUnder();

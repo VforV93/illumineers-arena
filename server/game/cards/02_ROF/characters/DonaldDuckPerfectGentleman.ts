@@ -16,7 +16,7 @@ export default class DonaldDuckPerfectGentleman extends CharacterCard {
         registrar.addTriggeredAbility({
             title: '[ALLOW ME] At the start of your turn, each player may draw a card.',
             when: {
-                onSetPhase: (event, context) => context.game.actionPhaseActivePlayer === context.source.owner
+                onSetPhase: (event, context) => context.game.actionPhaseActivePlayer === context.source.controller
             },
             immediateEffect: AbilityHelper.immediateEffects.sequential([
                 AbilityHelper.immediateEffects.optional({

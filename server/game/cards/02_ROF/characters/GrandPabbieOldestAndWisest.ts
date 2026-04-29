@@ -19,9 +19,9 @@ export default class GrandPabbieOldestAndWisest extends CharacterCard {
             when: {
                 [EventName.OnDamageHealed]: (event, context) =>
                     event.isRemoving &&
-                    event.player === context.source.owner &&
+                    event.player === context.source.controller &&
                     event.card?.isCharacter() &&
-                    event.card.owner === context.source.owner &&
+                    event.card.controller === context.source.controller &&
                     event.damageHealed >= 1,
             },
             immediateEffect: AbilityHelper.immediateEffects.gainLore({ loreAmount: 2, type: GainLoreType.Other }),

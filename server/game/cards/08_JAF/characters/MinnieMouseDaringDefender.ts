@@ -13,7 +13,7 @@ export default class MinnieMouseDaringDefender extends CharacterCard {
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addConstantAbility({
-            title: '[TRUE VALOR] This character gets +1<STRENGTH> for each 1 damage on her.',
+            title: '[TRUE VALOR] This character gets +1 <STRENGTH> for each 1 damage on her.',
             matchTarget: (card, context) => card === context.source,
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats((card) => ({
                 strength: card.damage,

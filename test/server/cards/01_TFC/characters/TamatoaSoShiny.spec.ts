@@ -111,11 +111,11 @@ describe('Tamatoa So Shiny!', function () {
                     });
                 });
 
-                it('should have +1 strength per item in play', function () {
+                it('should have +1 lore per item in play', function () {
                     const { context } = contextRef;
 
-                    // Tamatoa base S:5, +1 for the 1 item in play = 6
-                    expect(context.tamatoaSoShiny.getStrength()).toBe(6);
+                    // Tamatoa base L:1, +1 for the 1 item in play = 2
+                    expect(context.tamatoaSoShiny.getQuestValue()).toBe(2);
                 });
             });
 

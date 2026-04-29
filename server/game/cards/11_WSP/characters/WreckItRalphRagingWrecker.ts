@@ -13,7 +13,7 @@ export default class WreckItRalphRagingWrecker extends CharacterCard {
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addConstantAbility({
-            title: '[POWERED UP] This character gets +1<STRENGTH> for each card under him.',
+            title: '[POWERED UP] This character gets +1 <STRENGTH> for each card under him.',
             matchTarget: (card, context) => card === context.source && card.isCharacter() && card.hasCardUnder(),
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats((card) => {
                 const cardsUnderCount = card.numberOfCardsUnder();

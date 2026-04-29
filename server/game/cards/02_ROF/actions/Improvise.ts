@@ -22,7 +22,8 @@ export default class Improvise extends ActionCard {
                     ['Give +1 <STRENGTH>']: AbilityHelper.immediateEffects.selectCard({
                         activePromptTitle: 'Chosen character gets +1 <STRENGTH> this turn.',
                         cardTypeFilter: CardType.Character,
-                        immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect({
+                        immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect((context) => ({
+                            target: context.target,
                             effect: AbilityHelper.ongoingEffects.modifyStats({
                                 strength: 1,
                                 willpower: 0,
@@ -30,7 +31,7 @@ export default class Improvise extends ActionCard {
                                 moveCost: 0,
                                 singerValue: 0
                             })
-                        })
+                        }))
                     }),
                 })
             })

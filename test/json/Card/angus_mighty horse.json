@@ -1,0 +1,27 @@
+{
+  "name": "Angus",
+  "subtitle": "Mighty Horse",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Dauntless\\ When you play this character, chosen character gains <Alert> this turn. (They can challenge as if they had Evasive.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "174"
+  },
+  "rarity": "common",
+  "id": "174_WIL",
+  "internal_name": "angus_mighty horse"
+}

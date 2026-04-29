@@ -1,0 +1,28 @@
+{
+  "name": "Woody",
+  "subtitle": "Waiting for a Friend",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Toy"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"Starin' over the jungle from this huge vine\nI think back to when I was laughin' and feelin' fine\nMy friends were all around to welcome me back home\nBut now I'm lost in Lorcana and oh so alone\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "3"
+  },
+  "rarity": "common",
+  "id": "3_WIL",
+  "internal_name": "woody_waiting for a friend"
+}

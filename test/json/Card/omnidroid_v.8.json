@@ -1,0 +1,27 @@
+{
+  "name": "Omnidroid",
+  "subtitle": "V.8",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Robot"
+  ],
+  "rules_text": "",
+  "flavor_text": "“It's bigger! It's badder! Ladies and gentlemen, it's too much for Mr. Incredible!”\n—Syndrome",
+  "set_id": {
+    "set": "WIL",
+    "number": "173"
+  },
+  "rarity": "common",
+  "id": "173_WIL",
+  "internal_name": "omnidroid_v.8"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Maudie",
+  "subtitle": "Exasperated Nursemaid",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Resist"
+  ],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "<Resist> +1 (Damage dealt to this character is reduced by 1.)",
+  "flavor_text": "\"I'm here to look after three <bairns>, not three <bears>!\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "188"
+  },
+  "rarity": "uncommon",
+  "id": "188_WIL",
+  "internal_name": "maudie_exasperated nursemaid"
+}

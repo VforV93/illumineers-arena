@@ -1,0 +1,29 @@
+{
+  "name": "The Queen",
+  "subtitle": "Devious Disguise",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 5,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Queen",
+    "Sorcerer"
+  ],
+  "rules_text": "\\Evil Scheme\\ When you play this character, you may draw a card. If you do, each opponent gains 2 lore.\n\n\\Jealous Heart\\ While an opponent has more lore than you, this character gets +2 {L}.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "90"
+  },
+  "rarity": "legendary",
+  "id": "90_WIL",
+  "internal_name": "the queen_devious disguise"
+}

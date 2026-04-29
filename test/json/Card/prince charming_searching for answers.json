@@ -1,0 +1,28 @@
+{
+  "name": "Prince Charming",
+  "subtitle": "Searching for Answers",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "",
+  "flavor_text": "From a distance this had looked like any other cave. But up close . . .",
+  "set_id": {
+    "set": "WIL",
+    "number": "138"
+  },
+  "rarity": "common",
+  "id": "138_WIL",
+  "internal_name": "prince charming_searching for answers"
+}

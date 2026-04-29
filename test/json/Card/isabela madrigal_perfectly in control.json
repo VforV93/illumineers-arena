@@ -1,0 +1,28 @@
+{
+  "name": "Isabela Madrigal",
+  "subtitle": "Perfectly in Control",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "\\Feel Better\\ When you play this character and whenever she quests, you may move all damage from chosen character of yours to this character.\n\n\\Self-Care\\ At the end of your turn, you may remove all damage from this character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "153"
+  },
+  "rarity": "super",
+  "id": "153_WIL",
+  "internal_name": "isabela madrigal_perfectly in control"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Hamm",
+  "subtitle": "Piggy Bank",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Toy"
+  ],
+  "rules_text": "\\Loose Change\\ {E} — You pay 1 {I} less for the next character you play this turn.",
+  "flavor_text": "“Can you hurry up, Woody? I think these flowers are aiming to break the bank, if you know what I mean!”",
+  "set_id": {
+    "set": "WIL",
+    "number": "11"
+  },
+  "rarity": "uncommon",
+  "id": "11_WIL",
+  "internal_name": "hamm_piggy bank"
+}

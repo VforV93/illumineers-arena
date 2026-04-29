@@ -1,0 +1,23 @@
+{
+  "name": "When You Need Help, Just Call",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can {E} to sing this song for free.) \n\nIf an opponent has more characters in play than you, you may play a character with cost 4 or less for free.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "32"
+  },
+  "rarity": "rare",
+  "id": "32_WIL",
+  "internal_name": "when you need help, just call"
+}

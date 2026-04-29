@@ -1,0 +1,28 @@
+{
+  "name": "Hercules",
+  "subtitle": "Young Rescuer",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "\\Heroic Sacrifice\\ When you play this character, you may discard your hand. If you do, return a card from your discard to your hand.",
+  "flavor_text": "“I don't care what the Fates say. I make my own destiny.”",
+  "set_id": {
+    "set": "WIL",
+    "number": "123"
+  },
+  "rarity": "super",
+  "id": "123_WIL",
+  "internal_name": "hercules_young rescuer"
+}

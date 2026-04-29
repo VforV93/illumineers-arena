@@ -1,0 +1,21 @@
+{
+  "name": "Ranger Team-Up",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen character gets +{S} equal to their {W} this turn.",
+  "flavor_text": "“Great teamwork, pal! Now, make sure that helmet is fastened nice and tight . . .”\n—Chip",
+  "set_id": {
+    "set": "WIL",
+    "number": "28"
+  },
+  "rarity": "uncommon",
+  "id": "28_WIL",
+  "internal_name": "ranger team-up"
+}

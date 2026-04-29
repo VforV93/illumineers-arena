@@ -1,0 +1,27 @@
+{
+  "name": "Young MacGuffin",
+  "subtitle": "Soft-Spoken Son",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"There's something <wrong> with these flowers, Da. They make me feel funny, like I dinnae want to fight them.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "71"
+  },
+  "rarity": "common",
+  "id": "71_WIL",
+  "internal_name": "young macguffin_soft-spoken son"
+}

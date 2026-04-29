@@ -1,0 +1,27 @@
+{
+  "name": "Rat Capone",
+  "subtitle": "Rodent Gangster",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "\\SHADAAP!\\ While this character has no damage, he gets +3 {S}.",
+  "flavor_text": "\"Listen here, you no good, dirty cat. We had a deal! Yeah, a deal, see? And you gotta honor it!\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "183"
+  },
+  "rarity": "common",
+  "id": "183_WIL",
+  "internal_name": "rat capone_rodent gangster"
+}

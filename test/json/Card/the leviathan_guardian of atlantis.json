@@ -1,0 +1,28 @@
+{
+  "name": "The Leviathan",
+  "subtitle": "Guardian of Atlantis",
+  "type": "character",
+  "ink_cost": 10,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 10,
+  "willpower": 10,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Monster",
+    "Robot"
+  ],
+  "rules_text": "\\It's A Machine!\\ When you play this character, if 2 or more cards were put into your discard this turn, you may banish any number of chosen opposing characters with total {S} 10 or less.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "125"
+  },
+  "rarity": "super",
+  "id": "125_WIL",
+  "internal_name": "the leviathan_guardian of atlantis"
+}

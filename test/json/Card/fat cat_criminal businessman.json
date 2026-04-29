@@ -1,0 +1,27 @@
+{
+  "name": "Fat Cat",
+  "subtitle": "Criminal Businessman",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain"
+  ],
+  "rules_text": "\\Worthy Investment\\ Your locations gain <Resist> +1. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "“You don't become the most wanted cat in the realm by playing nice.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "187"
+  },
+  "rarity": "rare",
+  "id": "187_WIL",
+  "internal_name": "fat cat_criminal businessman"
+}

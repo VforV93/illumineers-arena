@@ -1,0 +1,30 @@
+{
+  "name": "Kida",
+  "subtitle": "Crystal Scion",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 7,
+  "willpower": 7,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "<Shift> 6 {I}\n\n\\Flood of Power\\ When you play this character, each player may put up to 5 cards from their discard into their inkwell facedown and exerted.\n\n\\The Path Revealed\\ 7 {I} — Look at the top 2 cards of your deck. Put one into your hand and the other on the bottom of your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "160"
+  },
+  "rarity": "legendary",
+  "id": "160_WIL",
+  "internal_name": "kida_crystal scion"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Luisa Madrigal",
+  "subtitle": "No Pressure",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 5,
+  "willpower": 7,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "\\Shoulder the Burden\\ Whenever this character quests, you may move up to 3 damage from chosen character to this character.",
+  "flavor_text": "\"Who needs a break? I'm fine! I got this!\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "151"
+  },
+  "rarity": "uncommon",
+  "id": "151_WIL",
+  "internal_name": "luisa madrigal_no pressure"
+}

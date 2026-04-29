@@ -1,0 +1,29 @@
+{
+  "name": "Lyle Tiberius Rourke",
+  "subtitle": "Crystallized Commander",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 6,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Villain"
+  ],
+  "rules_text": "<Shift> 4 {I} (You may pay 4 {I} to play this on top of one of your characters named Lyle Tiberius Rourke.)\n\n\\Plan's Changed\\ When you play this character, put the top 2 cards of your deck into your discard. Then, you may return an action card with cost 4 or less from your discard to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "103"
+  },
+  "rarity": "rare",
+  "id": "103_WIL",
+  "internal_name": "lyle tiberius rourke_crystallized commander"
+}

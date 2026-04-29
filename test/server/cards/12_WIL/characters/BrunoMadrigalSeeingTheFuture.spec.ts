@@ -26,8 +26,8 @@ describe('Bruno Madrigal Seeing the Future', function () {
                 context.player1.clickPrompt('Trigger');
 
                 // Modal: Your deck or Opponent's deck
-                expect(context.player1).toHaveEnabledPromptButtons(["Your deck", "Opponent's deck"]);
-                context.player1.clickPrompt("Your deck");
+                expect(context.player1).toHaveEnabledPromptButtons(['Your deck', 'Opponent\'s deck']);
+                context.player1.clickPrompt('Your deck');
 
                 // Elsa is on top of player1's deck
                 context.player1.clickPerCardButton('Put on bottom', context.elsaSnowQueen);
@@ -42,7 +42,7 @@ describe('Bruno Madrigal Seeing the Future', function () {
                 context.player1.clickPrompt('Play Bruno Madrigal');
 
                 context.player1.clickPrompt('Trigger');
-                context.player1.clickPrompt("Your deck");
+                context.player1.clickPrompt('Your deck');
 
                 // Choose to keep on top
                 context.player1.clickPerCardButton('Put on top', context.elsaSnowQueen);
@@ -59,7 +59,7 @@ describe('Bruno Madrigal Seeing the Future', function () {
                 context.player1.clickPrompt('Play Bruno Madrigal');
 
                 context.player1.clickPrompt('Trigger');
-                context.player1.clickPrompt("Opponent's deck");
+                context.player1.clickPrompt('Opponent\'s deck');
 
                 // Doc is on top of player2's deck
                 context.player1.clickPerCardButton('Put on bottom', context.docBoldKnight);

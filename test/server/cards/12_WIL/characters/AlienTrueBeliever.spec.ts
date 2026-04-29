@@ -115,7 +115,6 @@ describe('Alien True Believer', function () {
 
                 expect(alienInDiscard).toBeInZone('hand');
             });
-
         });
 
         describe('[He Has Been Chosen] - does NOT trigger during opponent\'s turn', function () {

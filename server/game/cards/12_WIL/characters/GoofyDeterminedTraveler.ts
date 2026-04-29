@@ -1,6 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { CardType, WildcardZoneName } from '../../../core/Constants';
+import { CardType, WildcardRelativePlayer, WildcardZoneName } from '../../../core/Constants';
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 import type { StateWatcherRegistrar } from '../../../core/stateWatcher/StateWatcherRegistrar';
 import type { CardsPlayedThisPhaseWatcher } from '../../../stateWatchers/CardsPlayedThisPhaseWatcher';
@@ -32,10 +32,12 @@ export default class GoofyDeterminedTraveler extends CharacterCard {
                 onTrue: AbilityHelper.immediateEffects.selectCard({
                     activePromptTitle: 'Deal 1 damage to chosen character or location',
                     canChooseNoCards: true,
+                    controller: WildcardRelativePlayer.Any,
                     cardTypeFilter: [CardType.Character, CardType.Location],
                     zoneFilter: WildcardZoneName.AnyPlay,
                     immediateEffect: AbilityHelper.immediateEffects.damage({ amount: 1 }),
                 }),
+                onFalse: AbilityHelper.immediateEffects.noAction(),
             })),
         });
     }

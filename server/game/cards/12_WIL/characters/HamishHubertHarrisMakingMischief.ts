@@ -29,7 +29,6 @@ export default class HamishHubertHarrisMakingMischief extends CharacterCard {
                     context.source.exerted,
             },
             targetResolver: {
-                canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,
                 controller: RelativePlayer.Opponent,
                 zoneFilter: ZoneName.Character,

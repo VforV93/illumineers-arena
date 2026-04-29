@@ -27,7 +27,7 @@ export default class MickeyMouseExperiencedTraveler extends CharacterCard {
             immediateEffect: AbilityHelper.immediateEffects.conditional((context) => ({
                 condition: () =>
                     this.cardsPlayedThisPhaseWatcher.getCardsPlayed(
-                        (e) => e.playedBy === context.source.owner && e.card.isCharacter()
+                        (e) => e.playedBy === context.source.owner && e.card.isCharacter() && e.card !== context.source
                     ).length >= 1,
                 onTrue: AbilityHelper.immediateEffects.optional({
                     title: 'Draw a card?',

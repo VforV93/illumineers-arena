@@ -1,6 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { WildcardRelativePlayer } from '../../../core/Constants';
+import { CardType, WildcardRelativePlayer } from '../../../core/Constants';
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
 // rules_text: \Restoring Recipe\ When you play this character and whenever she quests, you may remove up to 1 damage from chosen character or location.
@@ -23,6 +23,7 @@ export default class JulietaMadrigalCaringBaker extends CharacterCard {
                 isRemoving: true,
                 canChooseNoTargets: true,
                 controller: WildcardRelativePlayer.Any,
+                cardTypeFilter: [CardType.Character, CardType.Location],
             }),
         });
 
@@ -35,6 +36,7 @@ export default class JulietaMadrigalCaringBaker extends CharacterCard {
                 isRemoving: true,
                 canChooseNoTargets: true,
                 controller: WildcardRelativePlayer.Any,
+                cardTypeFilter: [CardType.Character, CardType.Location],
             }),
         });
     }

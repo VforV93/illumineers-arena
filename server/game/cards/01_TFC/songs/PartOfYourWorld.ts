@@ -1,6 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { SongCard } from '../../../core/card/SongCard';
-import { CardType, ZoneName } from '../../../core/Constants';
+import { CardType, RelativePlayer, ZoneName } from '../../../core/Constants';
 
 import type { ISongCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
 
@@ -20,6 +20,7 @@ export default class PartOfYourWorld extends SongCard {
             title: 'Return a character card from your discard to your hand.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,
+                controller: RelativePlayer.Self,
                 zoneFilter: ZoneName.Discard,
                 immediateEffect: AbilityHelper.immediateEffects.returnToHand(),
             },

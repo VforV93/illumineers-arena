@@ -16,13 +16,13 @@ export default class MickeyMouseMusketeer extends CharacterCard {
 
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
         registrar.addConstantAbility({
-            title: '[ALL FOR ONE] Your other Musketeer characters get +1.',
+            title: '[ALL FOR ONE] Your other Musketeer characters get +1 <STRENGTH>.',
             matchTarget: (card, context) =>
                 card.isCharacter() &&
                 card !== context.source &&
                 card.controller === context.source.controller &&
                 card.hasSomeSubtype(Subtype.Musketeer),
-            ongoingEffect: AbilityHelper.ongoingEffects.modifyStats({ strength: 1, willpower: 1, lore: 0, moveCost: 0, singerValue: 0 }),
+            ongoingEffect: AbilityHelper.ongoingEffects.modifyStats({ strength: 1, willpower: 0, lore: 0, moveCost: 0, singerValue: 0 }),
         });
     }
 }

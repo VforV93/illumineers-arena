@@ -18,7 +18,7 @@ export default class MadamMimPurpleDragon extends CharacterCard {
         registrar.addWhenPlayedAbility({
             title: '[I WIN, I WIN!] When you play this character, banish her or return another 2 chosen characters of yours to your hand.',
             immediateEffect: AbilityHelper.immediateEffects.selectCard({
-                mode: TargetMode.UpTo,
+                mode: TargetMode.Exactly,
                 numCards: 2,
                 controller: RelativePlayer.Self,
                 cardTypeFilter: CardType.Character,

@@ -213,6 +213,11 @@ export class MoveDamageSystem<TContext extends AbilityContext = AbilityContext> 
         return dest ?? null;
     }
 
+    protected override getDestinationNameForPrompt(context: TContext, properties: IMoveDamageSystemProperties<TContext>): string | undefined {
+        const fixed = this.resolveFixedDestination(context, properties);
+        return fixed?.title;
+    }
+
     private createDestinationSelector(context: TContext, properties: IMoveDamageSystemProperties<TContext>, sourceCards: Set<Card>) {
         const choosingPlayer = this.getChoosingPlayerForMoveDamage(context, properties);
         return CardSelectorFactory.create({

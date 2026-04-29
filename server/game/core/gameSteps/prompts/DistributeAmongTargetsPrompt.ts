@@ -74,7 +74,11 @@ export class DistributeAmongTargetsPrompt extends UiPrompt {
 
         let menuTitle = null;
 
-        menuTitle = `${actionText} ${upToSourceText}${perTargetAmount} ${unitText} ${prepositionText} ${targetRangeText} ${targetText}`;
+        if (this.properties.destinationName) {
+            menuTitle = `${actionText} ${upToSourceText}${perTargetAmount} ${unitText} ${prepositionText} ${this.properties.destinationName}`;
+        } else {
+            menuTitle = `${actionText} ${upToSourceText}${perTargetAmount} ${unitText} ${prepositionText} ${targetRangeText} ${targetText}`;
+        }
 
         const promptData: IDistributeAmongTargetsPromptData = {
             type: this.properties.type,

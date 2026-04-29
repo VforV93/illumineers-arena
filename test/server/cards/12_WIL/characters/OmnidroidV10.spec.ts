@@ -19,12 +19,12 @@ describe('Omnidroid V.10', function () {
 
                 // Shift onto V.9 for 4 ink
                 context.player1.clickCard(context.omnidroidV10);
-                context.player1.clickPrompt('[Shift] You may pay 4 {I} to play this on top of one of your characters named Omnidroid.');
+                context.player1.clickPrompt('Play Omnidroid with Shift');
                 context.player1.clickCard(context.omnidroidV9);
 
                 // V.10 shifted — card under exists → Electro-Armor active
                 expect(context.omnidroidV10.hasCardUnder()).toBeTrue();
-                expect(context.omnidroidV10.hasKeyword('resist')).toBeTrue();
+                expect(context.omnidroidV10.hasSomeKeyword('resist')).toBeTrue();
             });
         });
 
@@ -44,7 +44,7 @@ describe('Omnidroid V.10', function () {
                 const { context } = contextRef;
 
                 expect(context.omnidroidV10.hasCardUnder()).toBeFalse();
-                expect(context.omnidroidV10.hasKeyword('resist')).toBeFalse();
+                expect(context.omnidroidV10.hasSomeKeyword('resist')).toBeFalse();
             });
         });
     });

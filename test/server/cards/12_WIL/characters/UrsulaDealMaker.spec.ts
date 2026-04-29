@@ -73,7 +73,6 @@ describe('Ursula Deal Maker', function () {
                 const { context } = contextRef;
 
                 context.player1.passAction();
-                context.player2.passAction();
 
                 // End of player1's turn — By the Way triggers (Ursula is exerted)
                 context.player1.clickCard(context.elsaSnowQueen);

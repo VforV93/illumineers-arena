@@ -1,6 +1,5 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { SongCard } from '../../../core/card/SongCard';
-import { CardType, WildcardRelativePlayer, ZoneName } from '../../../core/Constants';
 
 import type { ISongCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
 

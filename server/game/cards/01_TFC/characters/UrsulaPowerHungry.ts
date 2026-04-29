@@ -18,7 +18,7 @@ export default class UrsulaPowerHungry extends CharacterCard {
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
-            title: "[IT'S TOO EASY!] When you play this character, each opponent loses 1 lore. You may draw a card for each 1 lore lost this way.",
+            title: '[IT\'S TOO EASY!] When you play this character, each opponent loses 1 lore. You may draw a card for each 1 lore lost this way.',
             immediateEffect: AbilityHelper.immediateEffects.gainLore((context) => ({
                 loreAmount: -1,
                 type: GainLoreType.Other,

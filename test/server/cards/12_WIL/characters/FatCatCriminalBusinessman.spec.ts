@@ -21,7 +21,7 @@ describe('Fat Cat Criminal Businessman', function () {
 
                 // Pizza Planet has Resist +1 granted by Fat Cat
                 // Pete has S=3, but Resist +1 reduces damage to 2
-                expect(context.pizzaPlanetSpaceport.hasKeyword('resist')).toBeTrue();
+                expect(context.pizzaPlanetSpaceport.hasSomeKeyword('resist')).toBeTrue();
             });
         });
 
@@ -43,7 +43,7 @@ describe('Fat Cat Criminal Businessman', function () {
                 const { context } = contextRef;
 
                 // Opponent's Pizza Planet should not have Resist
-                expect(context.pizzaPlanetSpaceport.hasKeyword('resist')).toBeFalse();
+                expect(context.pizzaPlanetSpaceport.hasSomeKeyword('resist')).toBeFalse();
             });
         });
 
@@ -62,7 +62,7 @@ describe('Fat Cat Criminal Businessman', function () {
             it('should not grant Resist when Fat Cat is not in play', function () {
                 const { context } = contextRef;
 
-                expect(context.pizzaPlanetSpaceport.hasKeyword('resist')).toBeFalse();
+                expect(context.pizzaPlanetSpaceport.hasSomeKeyword('resist')).toBeFalse();
             });
         });
     });

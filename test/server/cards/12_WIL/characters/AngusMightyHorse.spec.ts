@@ -25,7 +25,7 @@ describe('Angus Mighty Horse', function () {
                 // Choose Doc to gain Alert
                 context.player1.clickCard(context.docBoldKnight);
 
-                expect(context.docBoldKnight.hasKeyword('alert')).toBeTrue();
+                expect(context.docBoldKnight.hasSomeKeyword('alert')).toBeTrue();
             });
 
             it('should allow the targeted character to challenge Evasive opponents', function () {
@@ -66,7 +66,7 @@ describe('Angus Mighty Horse', function () {
                 const { context } = contextRef;
 
                 // Doc was not targeted by Angus's trigger (Angus was placed directly in character zone)
-                expect(context.docBoldKnight.hasKeyword('alert')).toBeFalse();
+                expect(context.docBoldKnight.hasSomeKeyword('alert')).toBeFalse();
             });
         });
     });

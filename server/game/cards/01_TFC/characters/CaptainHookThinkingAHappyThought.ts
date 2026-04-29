@@ -1,6 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { AbilityRestriction, RelativePlayer } from '../../../core/Constants';
+import { AbilityRestriction } from '../../../core/Constants';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
@@ -17,9 +17,14 @@ export default class CaptainHookThinkingAHappyThought extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addConstantAbility({
             title: '[STOLEN DUST] Characters with cost 3 or less can\'t challenge this character.',
-            targetController: RelativePlayer.Opponent,
-            matchTarget: (card) => card.isCharacter() && card.hasCost() && card.cost <= 3,
-            ongoingEffect: AbilityHelper.ongoingEffects.cardCannot({ cannot: AbilityRestriction.Attack }),
+            matchTarget: (card, context) => card === context.source,
+            ongoingEffect: AbilityHelper.ongoingEffects.cardCannot({
+                cannot: AbilityRestriction.BeAttacked,
+                restrictedActionCondition: (context, _source) =>
+                    context.source.isCharacter() &&
+                    context.source.hasCost() &&
+                    context.source.cost <= 3,
+            }),
         });
     }
 }

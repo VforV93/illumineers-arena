@@ -41,7 +41,7 @@ export default class TamatoaSoShiny extends CharacterCard {
             title: '[GLAM] This character gets +1 <STRENGTH> for each item you have in play.',
             matchTarget: (card, context) => card === context.source,
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats((_card, context) => ({
-                strength: context.source.owner.getPlayItems().length,
+                strength: context.source.controller.getPlayItems().length,
                 willpower: 0,
                 lore: 0,
                 moveCost: 0,

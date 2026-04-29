@@ -19,7 +19,7 @@ export default class BeastWolfsbane extends CharacterCard {
             title: '[ROAR] When you play this character, exert all opposing damaged characters.',
             immediateEffect: AbilityHelper.immediateEffects.exert((context) => ({
                 target: context.player.opponent.getPlayCharacters({
-                    condition: (card) => card.canBeDamaged() && card.damage > 0,
+                    condition: (card) => card.isCharacter() && card.damage > 0,
                 }),
             })),
         });

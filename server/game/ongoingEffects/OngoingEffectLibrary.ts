@@ -42,6 +42,8 @@ export = {
                 return OngoingEffectBuilder.card.static(EffectName.GainKeyword, new GainKeyword(keywordOrKeywordProperties));
         }
     },
+    loseKeyword: (keywordOrKeywordProperties: KeywordNameOrProperties) =>
+        OngoingEffectBuilder.card.static(EffectName.LoseKeyword, new GainKeyword(keywordOrKeywordProperties)),
     modifyStats: (modifier: StatsModifier | CalculateOngoingEffect<StatsModifier>) => {
         switch (typeof modifier) {
             case 'function':

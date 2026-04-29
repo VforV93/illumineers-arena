@@ -15,6 +15,8 @@ export default class Microbots extends ItemCard {
     }
 
     public override setupCardAbilities (registrar: IInPlayCardAbilityRegistrar<this>) {
+        this.addPrintedTextAbility({ name: '[LIMITLESS APPLICATIONS]', text: 'You may have any number of cards named Microbots in your deck.' });
+
         registrar.addWhenPlayedAbility({
             title: '[INSPIRED TECH] When you play this item, chosen character gets -1 <STRENGTH> this turn for each item named Microbots you have in play.',
             targetResolver: {

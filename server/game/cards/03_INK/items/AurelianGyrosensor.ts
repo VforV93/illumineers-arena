@@ -19,7 +19,7 @@ export default class AurelianGyrosensor extends ItemCard {
             when: {
                 onQuest: (event, context) =>
                     event.card?.isCharacter() &&
-                    event.card.controller === context.source.owner,
+                    event.card.controller === context.source.controller,
             },
             immediateEffect: AbilityHelper.immediateEffects.lookAtAndChooseOption((context) => {
                 const topCard = context.player.getTopCardOfDeck();

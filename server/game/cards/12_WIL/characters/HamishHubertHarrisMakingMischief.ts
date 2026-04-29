@@ -25,7 +25,7 @@ export default class HamishHubertHarrisMakingMischief extends CharacterCard {
             title: '[Clever Trap] At the end of your turn, if this character is exerted, chosen opposing character can\'t ready at the start of their next turn.',
             when: {
                 onRoundEnded: (_event, context) =>
-                    context.game.actionPhaseActivePlayer === context.source.owner &&
+                    context.game.actionPhaseActivePlayer === context.source.controller &&
                     context.source.exerted,
             },
             targetResolver: {

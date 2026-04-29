@@ -4,7 +4,7 @@ import { CardType, RelativePlayer, ZoneName } from '../../../core/Constants';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
-// rules_text: NOW TRY TO KEEP UP — Put an item card from your discard on the top of your deck.
+// rules_text: NOW TRY TO KEEP UP <EXERT> — Put an item card from your discard on the top of your deck.
 // flavor_text: Maybe the bulb tech will be less evil this time...
 
 export default class GyroGearlooseGadgetWhiz extends CharacterCard {
@@ -17,7 +17,8 @@ export default class GyroGearlooseGadgetWhiz extends CharacterCard {
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addActionAbility({
-            title: '[NOW TRY TO KEEP UP] — Put an item card from your discard on the top of your deck.',
+            title: '[NOW TRY TO KEEP UP] <EXERT> — Put an item card from your discard on the top of your deck.',
+            cost: AbilityHelper.costs.exhaustSelf(),
             targetResolver: {
                 cardTypeFilter: CardType.Item,
                 zoneFilter: ZoneName.Discard,

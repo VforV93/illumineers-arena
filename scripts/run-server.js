@@ -46,9 +46,9 @@ async function runCommand() {
     const cardDataBuildPath = './build/test/json';
     if (!await fileExists(cardDataBuildPath)) {
         console.log('Copying card data (first run only)...');
-        childProcess.execSync('cpy ./test/json/ ./build/', { stdio: 'inherit' });
-        childProcess.execSync('cpy ./test/helpers/ ./build/', { stdio: 'inherit' });
-        childProcess.execSync('cpy ./card-data-version.txt ./build/server/', { stdio: 'inherit' });
+        childProcess.execSync('node_modules/.bin/cpy ./test/json/ ./build/', { stdio: 'inherit' });
+        childProcess.execSync('node_modules/.bin/cpy ./test/helpers/ ./build/', { stdio: 'inherit' });
+        childProcess.execSync('node_modules/.bin/cpy ./card-data-version.txt ./build/server/', { stdio: 'inherit' });
     }
 
     // Compile test helpers once — GameServer requires them at runtime and they are
@@ -56,7 +56,7 @@ async function runCommand() {
     console.log('Compiling test helpers...');
     childProcess.execSync('npx tsc --incremental -p ./test/tsconfig.json', {
         stdio: 'inherit',
-        env: { ...process.env, NODE_OPTIONS: '--max-old-space-size=8192' }
+        env: { ...process.env, NODE_OPTIONS: '--max-old-space-size=12288' }
     });
 
     // Watch mode: tsc-watch recompiles only changed files on each save,

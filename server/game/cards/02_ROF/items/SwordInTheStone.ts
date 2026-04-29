@@ -28,8 +28,8 @@ export default class SwordInTheStone extends ItemCard {
                 zoneFilter: ZoneName.Character,
                 immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect((context) => ({
                     target: context.target,
-                    effect: AbilityHelper.ongoingEffects.modifyStats((_card, _ctx) => ({
-                        strength: context.target?.damage ?? 0,
+                    effect: AbilityHelper.ongoingEffects.modifyStats((card) => ({
+                        strength: card.isCharacter() ? (card.damage ?? 0) : 0,
                         willpower: 0,
                         lore: 0,
                         moveCost: 0,

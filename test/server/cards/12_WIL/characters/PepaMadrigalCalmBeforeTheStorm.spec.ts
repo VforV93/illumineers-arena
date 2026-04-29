@@ -1,3 +1,4 @@
+
 describe('Pepa Madrigal Calm Before The Storm', function () {
     integration(function (contextRef) {
         describe('[Stormy Weather] - deals 1 damage to each other friendly character on play', function () {
@@ -92,10 +93,9 @@ describe('Pepa Madrigal Calm Before The Storm', function () {
                 context.player1.clickCard(context.plutoRescueDog);
                 context.player1.clickPrompt('Play Pluto');
 
-                // Remove damage from both Doc and Elsa in one distribution
+                // Remove 1 damage from Doc (maxTargets=1 per Pluto)
                 context.player1.setDistributeHealingPromptState(new Map([
-                    [context.docBoldKnight, 1],
-                    [context.elsaSnowQueen, 1]
+                    [context.docBoldKnight, 1]
                 ]));
 
                 // Silver Lining fires once per round — only 1 draw total

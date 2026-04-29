@@ -24,10 +24,7 @@ describe('Daisy Duck Trendy Traveler', function () {
                 context.player1.clickCard(context.daisyDuckTrendyTraveler);
                 context.player1.clickPrompt('Quest');
 
-                // Break Is Over fires — optional Trigger/Pass
-                expect(context.player1).toHaveEnabledPromptButtons(['Trigger', 'Pass']);
-                context.player1.clickPrompt('Trigger');
-
+                // Break Is Over fires — goes directly to card selection
                 // Select Elsa (exerted) to ready
                 expect(context.player1).toBeAbleToSelectAllOf([context.elsaSnowQueen]);
                 context.player1.clickCard(context.elsaSnowQueen);
@@ -59,7 +56,6 @@ describe('Daisy Duck Trendy Traveler', function () {
                 context.player1.clickCard(context.daisyDuckTrendyTraveler);
                 context.player1.clickPrompt('Quest');
 
-                context.player1.clickPrompt('Trigger');
                 context.player1.clickCard(context.elsaSnowQueen);
 
                 // Elsa is ready but cannot quest this turn
@@ -90,7 +86,7 @@ describe('Daisy Duck Trendy Traveler', function () {
                 context.player1.clickCard(context.daisyDuckTrendyTraveler);
                 context.player1.clickPrompt('Quest');
 
-                context.player1.clickPrompt('Pass');
+                context.player1.clickPrompt('Choose nothing');
 
                 // Elsa remains exerted
                 expect(context.elsaSnowQueen.exerted).toBeTrue();

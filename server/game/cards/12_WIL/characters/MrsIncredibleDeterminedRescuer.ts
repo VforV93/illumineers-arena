@@ -23,7 +23,6 @@ export default class MrsIncredibleDeterminedRescuer extends CharacterCard {
 
         registrar.addTriggeredAbility({
             title: '[Regroup] During your turn, whenever another character is banished in a challenge, you may ready chosen Super character. If you do, they can\'t quest for the rest of this turn.',
-            optional: true,
             when: {
                 [EventName.OnCardBanished]: (event, context) =>
                     context.source.owner === context.game.actionPhaseActivePlayer &&
@@ -32,6 +31,7 @@ export default class MrsIncredibleDeterminedRescuer extends CharacterCard {
                     event.defeatSource?.type === DefeatSourceType.Attack,
             },
             immediateEffect: AbilityHelper.immediateEffects.selectCard({
+                canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,
                 controller: RelativePlayer.Self,

@@ -18,7 +18,6 @@ export default class MiloThatchUndauntedScholar extends CharacterCard {
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[I\'M YOUR GUY] Whenever you play an action, you may give chosen character +2 <STRENGTH> this turn.',
-            optional: true,
             when: {
                 [EventName.OnCardPlayed]: (event, context) =>
                     event.card.controller === context.player &&

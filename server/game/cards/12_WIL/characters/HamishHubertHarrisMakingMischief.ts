@@ -23,13 +23,13 @@ export default class HamishHubertHarrisMakingMischief extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[Clever Trap] At the end of your turn, if this character is exerted, chosen opposing character can\'t ready at the start of their next turn.',
-            optional: true,
             when: {
                 onRoundEnded: (_event, context) =>
                     context.game.actionPhaseActivePlayer === context.source.owner &&
                     context.source.exerted,
             },
             targetResolver: {
+                canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,
                 controller: RelativePlayer.Opponent,
                 zoneFilter: ZoneName.Character,

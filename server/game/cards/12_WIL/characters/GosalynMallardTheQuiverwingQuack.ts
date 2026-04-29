@@ -18,8 +18,8 @@ export default class GosalynMallardTheQuiverwingQuack extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[Heroic Intervention] When you play this character, you may ready chosen character with cost 2 or less. If you do, they can\'t quest or challenge for the rest of this turn.',
-            optional: true,
             targetResolver: {
+                canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,
                 controller: WildcardRelativePlayer.Any,

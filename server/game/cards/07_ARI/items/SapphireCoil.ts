@@ -15,12 +15,12 @@ export default class SapphireCoil extends ItemCard {
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
         registrar.addTriggeredAbility({
             title: '[BRILLIANT SHINE] During your turn, whenever a card is put into your inkwell, you may give chosen character -2 <STRENGTH> this turn.',
-            optional: true,
             when: {
                 onCardInked: (event, context) =>
                     event.player === context.player && context.source.owner === context.game.actionPhaseActivePlayer
             },
             targetResolver: {
+                canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,
                 immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect({

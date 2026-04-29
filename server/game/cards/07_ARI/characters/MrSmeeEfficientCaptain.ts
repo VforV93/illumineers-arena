@@ -16,7 +16,6 @@ export default class MrSmeeEfficientCaptain extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[PIPE UP THE CREW] Whenever you play an action that isn\'t a song, you may ready chosen Pirate character.',
-            optional: true,
             when: {
                 [EventName.OnCardPlayed]: (event, context) =>
                     event.player === context.source.owner &&

@@ -17,7 +17,6 @@ export default class PongoDearOldDad extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[FOUND YOU, YOU LITTLE RASCAL] At the start of your turn, look at the cards in your inkwell. You may play a Puppy character from there for free.',
-            optional: true,
             when: {
                 onSetPhase: (_event, context) => context.game.actionPhaseActivePlayer === context.source.owner
             },

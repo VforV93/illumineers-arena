@@ -73,7 +73,7 @@ describe('Alma Madrigal Keeper Of The Flame', function () {
                 ]));
 
                 // Pass the optional trigger
-                context.player1.clickPrompt('Pass');
+                context.player1.clickPrompt('Choose nothing');
 
                 expect(context.elsaSnowQueen.exerted).toBeFalse();
             });

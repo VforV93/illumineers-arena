@@ -19,7 +19,6 @@ export default class AmberCoil extends ItemCard {
     public override setupCardAbilities (registrar: IInPlayCardAbilityRegistrar<this>) {
         registrar.addTriggeredAbility({
             title: '[HEALING AURA] During your turn, whenever a card is put into your inkwell, you may remove up to 2 damage from chosen character.',
-            optional: true,
             when: {
                 [EventName.OnCardInked]: (event, context) =>
                     event.player === context.source.owner &&

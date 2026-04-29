@@ -63,10 +63,7 @@ describe('Mrs. Incredible Determined Rescuer', function () {
 
                 expect(context.peteGamesReferee).toBeInZone('discard');
 
-                // [Regroup] fires — optional Trigger/Pass
-                expect(context.player1).toHaveEnabledPromptButtons(['Trigger', 'Pass']);
-                context.player1.clickPrompt('Trigger');
-
+                // [Regroup] fires — goes directly to card selection
                 // Select Mr. Incredible (Super, exerted) to ready
                 expect(context.player1).toBeAbleToSelectAllOf([context.mrIncredibleTakingOutTheTrash]);
                 context.player1.clickCard(context.mrIncredibleTakingOutTheTrash);
@@ -105,8 +102,6 @@ describe('Mrs. Incredible Determined Rescuer', function () {
                 context.player1.clickPrompt('Challenge');
                 context.player1.clickCard(context.peteGamesReferee);
 
-                // [Regroup] fires
-                context.player1.clickPrompt('Trigger');
                 context.player1.clickCard(context.mrIncredibleTakingOutTheTrash);
 
                 // Mr. Incredible is ready but cannot quest this turn (Regroup restriction)

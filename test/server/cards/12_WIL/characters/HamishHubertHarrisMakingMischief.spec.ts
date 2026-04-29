@@ -64,8 +64,8 @@ describe('Hamish, Hubert & Harris Making Mischief', function () {
 
                 context.player1.passAction();
 
-                // [Clever Trap] triggers — target prompt shows directly with Pass option
-                context.player1.clickPrompt('Pass');
+                // [Clever Trap] triggers — target prompt shows directly with Choose nothing option
+                context.player1.clickPrompt('Choose nothing');
 
                 // Pete can ready normally — no trap applied
                 expect(context.peteGamesReferee.exerted).toBeFalse();

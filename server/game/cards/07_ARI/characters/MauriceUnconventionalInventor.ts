@@ -18,7 +18,6 @@ export default class MauriceUnconventionalInventor extends CharacterCard {
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[HOW ON EARTH DID THAT HAPPEN?] When you play this character, you may banish chosen item of yours to draw a card. If the banished item is named Maurice\'s Machine, you may also banish chosen character with cost 2 or less.',
-            optional: true,
             targetResolver: {
                 canChooseNoCards: true,
                 mode: TargetMode.Exactly,

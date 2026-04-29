@@ -31,7 +31,6 @@ export default class JohnSilverVengefulPirate extends CharacterCard {
 
         registrar.addTriggeredAbility({
             title: '[I AIN\'T GONE SOFT!] Whenever you play an action that isn\'t a song, you may deal 1 damage to chosen character.',
-            optional: true,
             when: {
                 [EventName.OnCardPlayed]: (event, context) =>
                     event.card.controller === context.player &&

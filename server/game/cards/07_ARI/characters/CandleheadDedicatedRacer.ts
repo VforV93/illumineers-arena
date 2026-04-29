@@ -16,7 +16,6 @@ export default class CandleheadDedicatedRacer extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[WINNING ISN\'T EVERYTHING] When this character is banished, you may remove up to 2 damage from chosen character.',
-            optional: true,
             when: {
                 onCardBanished: (event, context) => event.card === context.source
             },

@@ -16,10 +16,10 @@ export default class TheTwinsLostBoys extends CharacterCard {
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[TWO FOR ONE] When you play this character, if you have a location in play, you may deal 2 damage to chosen character.',
-            optional: true,
             immediateEffect: AbilityHelper.immediateEffects.conditional({
                 condition: (context) => context.player.getPlayLocations().length > 0,
                 onTrue: AbilityHelper.immediateEffects.selectCard({
+                    canChooseNoCards: true,
                     cardTypeFilter: CardType.Character,
                     zoneFilter: ZoneName.Character,
                     controller: WildcardRelativePlayer.Any,

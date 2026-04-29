@@ -16,7 +16,6 @@ export default class FixItFelixJrPintSizedHero extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[LET\'S GET TO WORK] Whenever you return a Racer character card from your discard to your hand, you may ready chosen Racer character. They can\'t quest for the rest of this turn.',
-            optional: true,
             when: {
                 onCardMoved: (event, context) =>
                     event.player === context.source.owner &&
@@ -26,6 +25,7 @@ export default class FixItFelixJrPintSizedHero extends CharacterCard {
                     event.originalZone === ZoneName.Discard
             },
             targetResolver: {
+                canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,
                 controller: RelativePlayer.Self,
                 zoneFilter: ZoneName.Character,

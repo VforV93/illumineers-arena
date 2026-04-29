@@ -21,9 +21,10 @@ export default class SeldomAllTheySeem extends SongCard {
                 cardTypeFilter: CardType.Character,
                 controller: WildcardRelativePlayer.Any,
                 zoneFilter: ZoneName.Character,
-                immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect({
+                immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect((context) => ({
+                    target: context.target,
                     effect: AbilityHelper.ongoingEffects.modifyStats({ strength: -3, willpower: 0, lore: 0, moveCost: 0, singerValue: 0 }),
-                }),
+                })),
             },
         });
     }

@@ -21,7 +21,8 @@ export default class BrunoMadrigalOutOfTheShadows extends CharacterCard {
                 cardTypeFilter: CardType.Character,
                 controller: WildcardRelativePlayer.Any,
                 zoneFilter: ZoneName.Character,
-                immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect({
+                immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect((context) => ({
+                    target: context.target,
                     effect: AbilityHelper.ongoingEffects.gainAbility({
                         title: 'When this character is banished in a challenge, you may return this card to your hand.',
                         type: AbilityType.Triggered,
@@ -33,7 +34,7 @@ export default class BrunoMadrigalOutOfTheShadows extends CharacterCard {
                         },
                         immediateEffect: AbilityHelper.immediateEffects.returnToHand(),
                     }),
-                }),
+                })),
             },
         });
     }

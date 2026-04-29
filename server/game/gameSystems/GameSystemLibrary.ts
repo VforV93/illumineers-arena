@@ -535,6 +535,20 @@ export function playCardWithShiftFromOutOfPlay<TContext extends AbilityContext =
     );
 }
 
+/**
+ * Play a card from hand normally OR shift it (from hand or discard).
+ * The engine presents all legal options for the target card and lets the player choose.
+ * Equivalent to clicking the card in hand and seeing both "Play X" and "Shift X" buttons.
+ */
+export function playCardFromHandOrShift<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<Omit<IPlayCardProperties, 'playType' | 'optional'>, TContext>) {
+    return new PlayCardSystem<TContext>(
+        GameSystem.appendToPropertiesOrPropertyFactory<IPlayCardProperties, 'playType'>(
+            propertyFactory,
+            { playType: PlayType.PlayFromHandOrShift }
+        )
+    );
+}
+
 export function payInkCost<TContext extends AbilityContext = AbilityContext>(propertyFactory: PropsFactory<IExertInkProperties, TContext>) {
     return new ExertInkSystem<TContext>(
         GameSystem.appendToPropertiesOrPropertyFactory<IExertInkProperties, 'isCost'>(

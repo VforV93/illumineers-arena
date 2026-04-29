@@ -141,7 +141,7 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
         return this.buildPlayCardActions(PlayType.PlayFromOutOfPlayShift, propertyOverrides);
     }
 
-    protected buildPlayCardActions(playType: PlayType = PlayType.PlayFromHand, propertyOverrides: IPlayCardActionOverrides = null): PlayCardAction[] {
+    protected buildPlayCardActions(playType: Exclude<PlayType, PlayType.PlayFromHandOrShift> = PlayType.PlayFromHand, propertyOverrides: IPlayCardActionOverrides = null): PlayCardAction[] {
         let defaultPlayAction: PlayCardAction = null;
         if (playType === PlayType.PlayFromHandShift) {
             if (this.hasSomeKeyword(KeywordName.Shift)) {

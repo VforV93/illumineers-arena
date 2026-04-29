@@ -17,22 +17,42 @@ export default class FriarTuckPriestOfNottingham extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[YOU THIEVING SCOUNDREL] When you play this character, the player or players with the most cards in their hand chooses and discards a card.',
-            immediateEffect: AbilityHelper.immediateEffects.conditional((context) => ({
-                // Target whichever player(s) have more hand cards than the other; default to opponent if tied or opponent has more
-                condition: () => context.player.opponent.hand.length >= context.player.hand.length,
-                onTrue: AbilityHelper.immediateEffects.selectCard({
-                    controller: RelativePlayer.Opponent,
-                    choosingPlayer: RelativePlayer.Opponent,
-                    zoneFilter: ZoneName.Hand,
-                    immediateEffect: AbilityHelper.immediateEffects.discardSpecificCard(),
-                }),
-                onFalse: AbilityHelper.immediateEffects.selectCard((context) => ({
-                    controller: RelativePlayer.Self,
-                    choosingPlayer: RelativePlayer.Self,
-                    zoneFilter: ZoneName.Hand,
-                    immediateEffect: AbilityHelper.immediateEffects.discardSpecificCard(),
-                })),
-            })),
+            immediateEffect: AbilityHelper.immediateEffects.conditional((context) => {
+                const opponentCount = context.player.opponent.hand.length;
+                const selfCount = context.player.hand.length;
+                return {
+                    condition: () => opponentCount === selfCount,
+                    onTrue: AbilityHelper.immediateEffects.sequential([
+                        AbilityHelper.immediateEffects.selectCard({
+                            controller: RelativePlayer.Opponent,
+                            choosingPlayer: RelativePlayer.Opponent,
+                            zoneFilter: ZoneName.Hand,
+                            immediateEffect: AbilityHelper.immediateEffects.discardSpecificCard(),
+                        }),
+                        AbilityHelper.immediateEffects.selectCard({
+                            controller: RelativePlayer.Self,
+                            choosingPlayer: RelativePlayer.Self,
+                            zoneFilter: ZoneName.Hand,
+                            immediateEffect: AbilityHelper.immediateEffects.discardSpecificCard(),
+                        }),
+                    ]),
+                    onFalse: AbilityHelper.immediateEffects.conditional({
+                        condition: () => opponentCount > selfCount,
+                        onTrue: AbilityHelper.immediateEffects.selectCard({
+                            controller: RelativePlayer.Opponent,
+                            choosingPlayer: RelativePlayer.Opponent,
+                            zoneFilter: ZoneName.Hand,
+                            immediateEffect: AbilityHelper.immediateEffects.discardSpecificCard(),
+                        }),
+                        onFalse: AbilityHelper.immediateEffects.selectCard({
+                            controller: RelativePlayer.Self,
+                            choosingPlayer: RelativePlayer.Self,
+                            zoneFilter: ZoneName.Hand,
+                            immediateEffect: AbilityHelper.immediateEffects.discardSpecificCard(),
+                        }),
+                    }),
+                };
+            }),
         });
     }
 }

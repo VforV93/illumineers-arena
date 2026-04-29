@@ -21,7 +21,6 @@ export default class SumerianTalisman extends ItemCard {
             when: {
                 onCardBanished: (event, context) =>
                     context.source.controller === context.game.actionPhaseActivePlayer &&
-                    event.isDefeatedByAttacker &&
                     event.defeatSource?.type === DefeatSourceType.Attack &&
                     event.card.isCharacter() &&
                     event.card.controller === context.source.controller,

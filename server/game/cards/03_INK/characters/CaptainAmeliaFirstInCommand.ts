@@ -19,6 +19,7 @@ export default class CaptainAmeliaFirstInCommand extends CharacterCard {
         registrar.addConstantAbility({
             title: '[DISCIPLINE] During your turn, this character gains Evasive.',
             condition: (context) => context.source.controller === context.game.actionPhaseActivePlayer,
+            matchTarget: (card, context) => card === context.source,
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword(KeywordName.Evasive),
         });
     }

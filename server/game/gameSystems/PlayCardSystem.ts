@@ -12,6 +12,7 @@ import type { PlayCardAction } from '../core/ability/PlayCardAction';
 import { TriggerHandlingMode } from '../core/event/EventWindow';
 import type { ICostAdjusterProperties } from '../core/cost/CostAdjuster';
 import * as CostAdjusterFactory from '../core/cost/CostAdjusterFactory';
+import { PromptType } from '../core/gameSteps/PromptInterfaces';
 
 export interface IPlayCardProperties extends ICardTargetSystemProperties {
     ignoredRequirements?: string[];
@@ -62,6 +63,7 @@ export class PlayCardSystem<TContext extends AbilityContext = AbilityContext> ex
         } else if (availablePlayCardAbilities.length > 1) {
             event.context.game.promptWithHandlerMenu(event.context.player, {
                 activePromptTitle: `Choose an option for playing ${event.card.titleAndSubtitle}`,
+                promptType: PromptType.ChooseModal,
                 source: event.card,
                 choices: availablePlayCardAbilities.map((action) => action.title),
                 handlers: availablePlayCardAbilities.map((action) => (() => this.resolvePlayCardAbility(action, event)))
@@ -69,6 +71,19 @@ export class PlayCardSystem<TContext extends AbilityContext = AbilityContext> ex
         } else {
             Contract.fail(`No legal play card abilities found for card ${event.card.internalName}`);
         }
+    }
+
+    public override getEffectMessage(context: TContext, additionalProperties: Partial<IPlayCardProperties> = {}): [string, any[]] {
+        const properties = this.generatePropertiesFromContext(context, additionalProperties);
+        // No target means the wrapping selector resolved with "Choose nothing" — skip the chat line.
+        const targets = Helpers.asArray(properties.target).filter(Boolean);
+        if (targets.length === 0) {
+            return ['', []];
+        }
+        if (properties.playType === PlayType.PlayFromHandOrShift) {
+            return ['play or shift {0}', [this.getTargetMessage(properties.target, context)]];
+        }
+        return super.getEffectMessage(context, additionalProperties);
     }
 
     private resolvePlayCardAbility(ability: PlayCardAction, event: any) {
@@ -125,11 +140,21 @@ export class PlayCardSystem<TContext extends AbilityContext = AbilityContext> ex
         const overrideProperties = this.buildPlayActionProperties(card, properties, context);
         const actingPlayer = properties.playerOverride === RelativePlayer.Opponent ? context.player.opponent : context.player;
 
-        const availableCardPlayActions = properties.playType === PlayType.PlayFromOutOfPlay
-            ? card.getPlayCardFromOutOfPlayActions(overrideProperties)
-            : properties.playType === PlayType.PlayFromOutOfPlayShift
-                ? card.getPlayCardFromOutOfPlayShiftActions(overrideProperties)
-                : card.getPlayCardActions(overrideProperties);
+        let availableCardPlayActions: PlayCardAction[];
+        if (properties.playType === PlayType.PlayFromOutOfPlay) {
+            availableCardPlayActions = card.getPlayCardFromOutOfPlayActions(overrideProperties);
+        } else if (properties.playType === PlayType.PlayFromOutOfPlayShift) {
+            availableCardPlayActions = card.getPlayCardFromOutOfPlayShiftActions(overrideProperties);
+        } else if (properties.playType === PlayType.PlayFromHandOrShift) {
+            // Collect both normal hand play actions (incl. shift from hand) and shift from out-of-play.
+            // canAffect / meetsRequirements will naturally exclude illegal zone combinations.
+            availableCardPlayActions = [
+                ...card.getPlayCardActions(overrideProperties),
+                ...card.getPlayCardFromOutOfPlayShiftActions(overrideProperties),
+            ];
+        } else {
+            availableCardPlayActions = card.getPlayCardActions(overrideProperties);
+        }
 
         // filter out actions that don't match the expected playType or aren't legal in the current play context (e.g. can't be paid for)
         return availableCardPlayActions.filter((action) => {
@@ -142,6 +167,11 @@ export class PlayCardSystem<TContext extends AbilityContext = AbilityContext> ex
     private checkActionPlayType(playType: PlayType, actionPlayType: PlayType): boolean {
         if (playType === actionPlayType) {
             return true;
+        }
+        if (playType === PlayType.PlayFromHandOrShift) {
+            return actionPlayType === PlayType.PlayFromHand ||
+              actionPlayType === PlayType.PlayFromHandShift ||
+              actionPlayType === PlayType.PlayFromOutOfPlayShift;
         }
         return false;
     }

@@ -1,0 +1,28 @@
+{
+  "name": "Bruno Madrigal",
+  "subtitle": "Oasis Oracle",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "\\Find That Vision\\ Once during your turn, whenever you remove damage from one of your characters, you may look at the top 2 cards of your deck. Put one into your hand and the other on the bottom of your deck.\n\n\\You'll Be Okay\\ Whenever this character quests, you may remove all damage from chosen character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "154"
+  },
+  "rarity": "rare",
+  "id": "154_WIL",
+  "internal_name": "bruno madrigal_oasis oracle"
+}

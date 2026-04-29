@@ -55,6 +55,8 @@ export = {
     },
 
     strengthFloorAtPrinted: () => OngoingEffectBuilder.card.static(EffectName.StrengthFloor, {}),
+    useWillpowerForChallengeDamage: () =>
+        OngoingEffectBuilder.card.static(EffectName.UseWillpowerForChallengeDamage, {}),
     canPlayFromDiscard: (properties: PlayFromDiscardProperties = {}) => OngoingEffectBuilder.card.static(EffectName.CanPlayFromDiscard, properties),
     canPlayCharactersFromUnder: () => OngoingEffectBuilder.card.static(EffectName.CanPlayCharactersFromUnder, {}),
     mustQuest: () => OngoingEffectBuilder.card.static(EffectName.MustQuest, {}),

@@ -24948,6 +24948,18 @@
         "type": "location"
     },
     {
+        "id": "1_WIL",
+        "internal_name": "gosalyn mallard_the quiverwing quack",
+        "name": "Gosalyn Mallard",
+        "subtitle": "The Quiverwing Quack",
+        "set": "WIL",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
         "id": "2_WIL",
         "internal_name": "monterey jack_watchful ranger",
         "name": "Monterey Jack",
@@ -24957,6 +24969,18 @@
             "amber"
         ],
         "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "3_WIL",
+        "internal_name": "woody_waiting for a friend",
+        "name": "Woody",
+        "subtitle": "Waiting for a Friend",
+        "set": "WIL",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 1,
         "type": "character"
     },
     {
@@ -25032,6 +25056,30 @@
         "type": "character"
     },
     {
+        "id": "10_WIL",
+        "internal_name": "rex_protective dinosaur",
+        "name": "Rex",
+        "subtitle": "Protective Dinosaur",
+        "set": "WIL",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "11_WIL",
+        "internal_name": "hamm_piggy bank",
+        "name": "Hamm",
+        "subtitle": "Piggy Bank",
+        "set": "WIL",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
         "id": "12_WIL",
         "internal_name": "monterey jack_hypnotized by cheese",
         "name": "Monterey Jack",
@@ -25080,6 +25128,18 @@
         "type": "character"
     },
     {
+        "id": "16_WIL",
+        "internal_name": "isabela madrigal_such a lovely voice",
+        "name": "Isabela Madrigal",
+        "subtitle": "Such a Lovely Voice",
+        "set": "WIL",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
         "id": "17_WIL",
         "internal_name": "bullseye_loyal horse",
         "name": "Bullseye",
@@ -25101,6 +25161,18 @@
             "amber"
         ],
         "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "19_WIL",
+        "internal_name": "isabela madrigal_caring cultivator",
+        "name": "Isabela Madrigal",
+        "subtitle": "Caring Cultivator",
+        "set": "WIL",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 6,
         "type": "character"
     },
     {
@@ -25128,6 +25200,18 @@
         "type": "character"
     },
     {
+        "id": "22_WIL",
+        "internal_name": "dale_ready for his shot",
+        "name": "Dale",
+        "subtitle": "Ready for His Shot",
+        "set": "WIL",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
         "id": "23_WIL",
         "internal_name": "the prince_searching for his love",
         "name": "The Prince",
@@ -25137,6 +25221,18 @@
             "amber"
         ],
         "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "25_WIL",
+        "internal_name": "pluto_vigilant traveler",
+        "name": "Pluto",
+        "subtitle": "Vigilant Traveler",
+        "set": "WIL",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 2,
         "type": "character"
     },
     {
@@ -25164,6 +25260,30 @@
         "type": "character"
     },
     {
+        "id": "28_WIL",
+        "internal_name": "ranger team-up",
+        "name": "Ranger Team-Up",
+        "subtitle": "",
+        "set": "WIL",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 2,
+        "type": "action"
+    },
+    {
+        "id": "29_WIL",
+        "internal_name": "this growing pressure",
+        "name": "This Growing Pressure",
+        "subtitle": "",
+        "set": "WIL",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 3,
+        "type": "song"
+    },
+    {
         "id": "31_WIL",
         "internal_name": "metamorphosis",
         "name": "Metamorphosis",
@@ -25174,6 +25294,18 @@
         ],
         "ink_cost": 3,
         "type": "action"
+    },
+    {
+        "id": "32_WIL",
+        "internal_name": "when you need help, just call",
+        "name": "When You Need Help, Just Call",
+        "subtitle": "",
+        "set": "WIL",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 3,
+        "type": "song"
     },
     {
         "id": "33_WIL",
@@ -25416,6 +25548,18 @@
         "type": "character"
     },
     {
+        "id": "56_WIL",
+        "internal_name": "pepa madrigal_calm before the storm",
+        "name": "Pepa Madrigal",
+        "subtitle": "Calm Before the Storm",
+        "set": "WIL",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
         "id": "57_WIL",
         "internal_name": "mor'du_savage cursed prince",
         "name": "Mor'du",
@@ -25500,6 +25644,18 @@
         "type": "action"
     },
     {
+        "id": "65_WIL",
+        "internal_name": "don't be nervous",
+        "name": "Don't Be Nervous",
+        "subtitle": "",
+        "set": "WIL",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 5,
+        "type": "action"
+    },
+    {
         "id": "66_WIL",
         "internal_name": "super suit",
         "name": "Super Suit",
@@ -25557,6 +25713,18 @@
             "emerald"
         ],
         "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "71_WIL",
+        "internal_name": "young macguffin_soft-spoken son",
+        "name": "Young MacGuffin",
+        "subtitle": "Soft-Spoken Son",
+        "set": "WIL",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 1,
         "type": "character"
     },
     {
@@ -25656,6 +25824,18 @@
         "type": "character"
     },
     {
+        "id": "82_WIL",
+        "internal_name": "milo thatch_getting his hands dirty",
+        "name": "Milo Thatch",
+        "subtitle": "Getting His Hands Dirty",
+        "set": "WIL",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 7,
+        "type": "character"
+    },
+    {
         "id": "84_WIL",
         "internal_name": "donald duck_distracted traveler",
         "name": "Donald Duck",
@@ -25713,6 +25893,18 @@
             "emerald"
         ],
         "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "90_WIL",
+        "internal_name": "the queen_devious disguise",
+        "name": "The Queen",
+        "subtitle": "Devious Disguise",
+        "set": "WIL",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 4,
         "type": "character"
     },
     {
@@ -25776,6 +25968,18 @@
         "type": "song"
     },
     {
+        "id": "96_WIL",
+        "internal_name": "sabotage",
+        "name": "Sabotage",
+        "subtitle": "",
+        "set": "WIL",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 3,
+        "type": "action"
+    },
+    {
         "id": "97_WIL",
         "internal_name": "the family scattered",
         "name": "The Family Scattered",
@@ -25836,6 +26040,18 @@
         "type": "location"
     },
     {
+        "id": "103_WIL",
+        "internal_name": "lyle tiberius rourke_crystallized commander",
+        "name": "Lyle Tiberius Rourke",
+        "subtitle": "Crystallized Commander",
+        "set": "WIL",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
         "id": "105_WIL",
         "internal_name": "lyle tiberius rourke_looking for his moment",
         "name": "Lyle Tiberius Rourke",
@@ -25884,9 +26100,33 @@
         "type": "character"
     },
     {
+        "id": "110_WIL",
+        "internal_name": "preston whitmore_expedition financier",
+        "name": "Preston Whitmore",
+        "subtitle": "Expedition Financier",
+        "set": "WIL",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
         "id": "111_WIL",
         "internal_name": "jingle joe_sid's toy",
         "name": "Jingle Joe",
+        "subtitle": "Sid's Toy",
+        "set": "WIL",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "112_WIL",
+        "internal_name": "wind-up frog_sid's toy",
+        "name": "Wind-Up Frog",
         "subtitle": "Sid's Toy",
         "set": "WIL",
         "ink_colors": [
@@ -26004,6 +26244,18 @@
         "type": "character"
     },
     {
+        "id": "123_WIL",
+        "internal_name": "hercules_young rescuer",
+        "name": "Hercules",
+        "subtitle": "Young Rescuer",
+        "set": "WIL",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
         "id": "124_WIL",
         "internal_name": "vincenzo santorini_on the run",
         "name": "Vincenzo Santorini",
@@ -26013,6 +26265,18 @@
             "ruby"
         ],
         "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "125_WIL",
+        "internal_name": "the leviathan_guardian of atlantis",
+        "name": "The Leviathan",
+        "subtitle": "Guardian of Atlantis",
+        "set": "WIL",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 10,
         "type": "character"
     },
     {
@@ -26148,6 +26412,18 @@
         "type": "character"
     },
     {
+        "id": "138_WIL",
+        "internal_name": "prince charming_searching for answers",
+        "name": "Prince Charming",
+        "subtitle": "Searching for Answers",
+        "set": "WIL",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
         "id": "140_WIL",
         "internal_name": "fauna_good-natured fairy",
         "name": "Fauna",
@@ -26244,6 +26520,30 @@
         "type": "character"
     },
     {
+        "id": "150_WIL",
+        "internal_name": "zipper_big helper",
+        "name": "Zipper",
+        "subtitle": "Big Helper",
+        "set": "WIL",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "151_WIL",
+        "internal_name": "luisa madrigal_no pressure",
+        "name": "Luisa Madrigal",
+        "subtitle": "No Pressure",
+        "set": "WIL",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 7,
+        "type": "character"
+    },
+    {
         "id": "152_WIL",
         "internal_name": "dr. sara bellum_head of research",
         "name": "Dr. Sara Bellum",
@@ -26253,6 +26553,30 @@
             "sapphire"
         ],
         "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "153_WIL",
+        "internal_name": "isabela madrigal_perfectly in control",
+        "name": "Isabela Madrigal",
+        "subtitle": "Perfectly in Control",
+        "set": "WIL",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "154_WIL",
+        "internal_name": "bruno madrigal_oasis oracle",
+        "name": "Bruno Madrigal",
+        "subtitle": "Oasis Oracle",
+        "set": "WIL",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 5,
         "type": "character"
     },
     {
@@ -26304,6 +26628,30 @@
         "type": "character"
     },
     {
+        "id": "160_WIL",
+        "internal_name": "kida_crystal scion",
+        "name": "Kida",
+        "subtitle": "Crystal Scion",
+        "set": "WIL",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 8,
+        "type": "character"
+    },
+    {
+        "id": "161_WIL",
+        "internal_name": "ursula_deal maker",
+        "name": "Ursula",
+        "subtitle": "Deal Maker",
+        "set": "WIL",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
         "id": "162_WIL",
         "internal_name": "someone will lose his head",
         "name": "Someone Will Lose His Head",
@@ -26313,6 +26661,18 @@
             "sapphire"
         ],
         "ink_cost": 3,
+        "type": "song"
+    },
+    {
+        "id": "163_WIL",
+        "internal_name": "what else can i do?",
+        "name": "What Else Can I Do?",
+        "subtitle": "",
+        "set": "WIL",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 5,
         "type": "song"
     },
     {
@@ -26349,6 +26709,18 @@
             "sapphire"
         ],
         "ink_cost": 1,
+        "type": "item"
+    },
+    {
+        "id": "167_WIL",
+        "internal_name": "ranger plane",
+        "name": "Ranger Plane",
+        "subtitle": "",
+        "set": "WIL",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 3,
         "type": "item"
     },
     {
@@ -26397,6 +26769,42 @@
             "steel"
         ],
         "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "172_WIL",
+        "internal_name": "syndrome_out for revenge",
+        "name": "Syndrome",
+        "subtitle": "Out for Revenge",
+        "set": "WIL",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "173_WIL",
+        "internal_name": "omnidroid_v.8",
+        "name": "Omnidroid",
+        "subtitle": "V.8",
+        "set": "WIL",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "174_WIL",
+        "internal_name": "angus_mighty horse",
+        "name": "Angus",
+        "subtitle": "Mighty Horse",
+        "set": "WIL",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 3,
         "type": "character"
     },
     {
@@ -26472,6 +26880,18 @@
         "type": "character"
     },
     {
+        "id": "183_WIL",
+        "internal_name": "rat capone_rodent gangster",
+        "name": "Rat Capone",
+        "subtitle": "Rodent Gangster",
+        "set": "WIL",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
         "id": "184_WIL",
         "internal_name": "omnidroid_v.9",
         "name": "Omnidroid",
@@ -26508,6 +26928,42 @@
         "type": "character"
     },
     {
+        "id": "187_WIL",
+        "internal_name": "fat cat_criminal businessman",
+        "name": "Fat Cat",
+        "subtitle": "Criminal Businessman",
+        "set": "WIL",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "188_WIL",
+        "internal_name": "maudie_exasperated nursemaid",
+        "name": "Maudie",
+        "subtitle": "Exasperated Nursemaid",
+        "set": "WIL",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "190_WIL",
+        "internal_name": "omnidroid_v.10",
+        "name": "Omnidroid",
+        "subtitle": "V.10",
+        "set": "WIL",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
         "id": "191_WIL",
         "internal_name": "merida_formidable archer",
         "name": "Merida",
@@ -26541,6 +26997,18 @@
             "steel"
         ],
         "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "194_WIL",
+        "internal_name": "fergus_outpost builder",
+        "name": "Fergus",
+        "subtitle": "Outpost Builder",
+        "set": "WIL",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 6,
         "type": "character"
     },
     {
@@ -26676,16 +27144,16 @@
         "type": "character"
     },
     {
-        "id": "237_WIL",
-        "internal_name": "what else can i do?",
-        "name": "What Else Can I Do?",
-        "subtitle": "",
+        "id": "224_WIL",
+        "internal_name": "isabela madrigal_caring cultivator",
+        "name": "Isabela Madrigal",
+        "subtitle": "Caring Cultivator",
         "set": "WIL",
         "ink_colors": [
-            "sapphire"
+            "amber"
         ],
-        "ink_cost": 5,
-        "type": "song"
+        "ink_cost": 6,
+        "type": "character"
     },
     {
         "id": "225_WIL",
@@ -26697,6 +27165,18 @@
             "amber"
         ],
         "ink_cost": 3,
+        "type": "song"
+    },
+    {
+        "id": "237_WIL",
+        "internal_name": "what else can i do?",
+        "name": "What Else Can I Do?",
+        "subtitle": "",
+        "set": "WIL",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 5,
         "type": "song"
     }
 ]

@@ -87,6 +87,9 @@ export interface IDistributeAmongTargetsPromptProperties extends IPromptProperti
     maxTargets?: number;
     maxPerTarget?: number;
     legalTargets: Card[];
+
+    /** Optional named destination — replaces the generic "N target(s)" suffix in the prompt title. */
+    destinationName?: string;
     resultsHandler: (results: IDistributeAmongTargetsPromptMapResults) => void;
 }
 

@@ -1,0 +1,21 @@
+{
+  "name": "Don't Be Nervous",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Search your deck for a Princess character card, reveal that card to all players, and put it into your hand. Then, shuffle your deck. If you have 2 or more Seven Dwarfs characters in play, draw 2 cards and gain 2 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "65"
+  },
+  "rarity": "rare",
+  "id": "65_WIL",
+  "internal_name": "don't be nervous"
+}

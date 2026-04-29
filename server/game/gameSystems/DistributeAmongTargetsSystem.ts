@@ -198,6 +198,7 @@ export abstract class DistributeAmongTargetsSystem<
             maxPerTarget: properties.maxPerTarget,
             source: context.source,
             amount: amountToDistribute,
+            destinationName: this.getDestinationNameForPrompt(context, properties),
             resultsHandler: (results: IDistributeAmongTargetsPromptMapResults) =>
                 results.valueDistribution.forEach((amount, card) => {
                     if (amount <= 0) {
@@ -211,6 +212,11 @@ export abstract class DistributeAmongTargetsSystem<
         };
 
         context.game.promptDistributeAmongTargets(player, promptProperties);
+    }
+
+    /** Hook for subclasses to provide a fixed destination name shown in the prompt title. */
+    protected getDestinationNameForPrompt(context: TContext, properties: TProperties): string | undefined {
+        return undefined;
     }
 
     public override generatePropertiesFromContext(context: TContext, additionalProperties: Partial<TProperties> = {}) {

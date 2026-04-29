@@ -1,0 +1,29 @@
+{
+  "name": "Milo Thatch",
+  "subtitle": "Getting His Hands Dirty",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 3,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "<Ward>\n\n\\Scholar's Gambit\\ When you play this character, you may choose and discard a card to return chosen character to their player's hand.\n\n\\Practical Knowledge\\ At the end of your turn, if 2 or more cards were put into your discard this turn, draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "82"
+  },
+  "rarity": "super",
+  "id": "82_WIL",
+  "internal_name": "milo thatch_getting his hands dirty"
+}

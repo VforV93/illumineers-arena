@@ -16,10 +16,13 @@ import { UnlimitedCardSelector } from './UnlimitedCardSelector';
 import type { IConditionalUnlimetedCardSelectorProperties } from './ConditionalUnlimitedCardSelector';
 import { ConditionalUnlimitedCardSelector } from './ConditionalUnlimitedCardSelector';
 import { UpToXCardSelector } from './UpToXCardSelector';
+import type { IMaxStatCardSelectorProperties } from './MaxStatCardSelector';
+import { MaxStatCardSelector } from './MaxStatCardSelector';
 
 export function create<TContext extends AbilityContext>(
     properties: IBetweenVariableXYCardSelectorProperties<TContext> |
       IExactlyXCardSelectorProperties<TContext> |
+      IMaxStatCardSelectorProperties<TContext> |
       ISingleCardSelectorProperties<TContext> |
       IUpToVariableXCardSelectorProperties<TContext> |
       IConditionalUnlimetedCardSelectorProperties<TContext> |
@@ -36,6 +39,8 @@ export function create<TContext extends AbilityContext>(
             return new BetweenVariableXYCardSelector(properties);
         case TargetMode.Exactly:
             return new ExactlyXCardSelector({ ...properties, mode: TargetMode.Exactly });
+        case TargetMode.MaxStat:
+            return new MaxStatCardSelector({ ...properties, mode: TargetMode.MaxStat });
         case TargetMode.Single:
             return new SingleCardSelector({ ...properties, mode: TargetMode.Single });
         case TargetMode.Unlimited:

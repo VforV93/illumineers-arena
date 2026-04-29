@@ -1,0 +1,28 @@
+{
+  "name": "Fergus",
+  "subtitle": "Outpost Builder",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Mentor",
+    "King"
+  ],
+  "rules_text": "\\Just the Spot\\ During your turn, whenever this character becomes exerted, you may play a location from your hand or discard with cost 4 or less for free.\n\n\\Hold Fast\\ While this character is at a location, whenever a location is challenged and banished, you may deal 4 damage to chosen character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "194"
+  },
+  "rarity": "super",
+  "id": "194_WIL",
+  "internal_name": "fergus_outpost builder"
+}

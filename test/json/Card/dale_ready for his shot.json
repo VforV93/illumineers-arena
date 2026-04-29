@@ -1,0 +1,27 @@
+{
+  "name": "Dale",
+  "subtitle": "Ready for His Shot",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 0,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "\\Spike Suit\\ During challenges, your characters deal damage with their {W} instead of their {S}.",
+  "flavor_text": "“He's bonkus in the conkus, you know.”\n—Monterey Jack",
+  "set_id": {
+    "set": "WIL",
+    "number": "22"
+  },
+  "rarity": "legendary",
+  "id": "22_WIL",
+  "internal_name": "dale_ready for his shot"
+}

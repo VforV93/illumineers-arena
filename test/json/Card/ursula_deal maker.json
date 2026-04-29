@@ -1,0 +1,28 @@
+{
+  "name": "Ursula",
+  "subtitle": "Deal Maker",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "\\Quite the Bargain\\ When you play this character and whenever she quests, another chosen character gets +1 {L} this turn.\n\n\\By the Way\\ At the end of your turn, if this character is exerted, put chosen character of yours into your inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "161"
+  },
+  "rarity": "legendary",
+  "id": "161_WIL",
+  "internal_name": "ursula_deal maker"
+}

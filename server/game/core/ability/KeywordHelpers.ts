@@ -218,18 +218,34 @@ function getRegexForKeyword(keyword: KeywordName, shiftType?: KeywordShiftType) 
     // Does not capture any ability text for Bounty or Coordinate since that must provided explicitly in the card implementation.
 
     switch (keyword) {
+        // Non-numeric keywords: match old format `Keyword (desc)` and new format `<Keyword>`
         case KeywordName.Bodyguard:
-            return /(?:^|\s|<)Bodyguard(?=>?\s*\()/g;
-        case KeywordName.Challenger:
-            return /(?:^|\s|<)Challenger>?\s*\+\s*(\d+) (?=\s*\()/g;
+            return /(?:^|\s|<)Bodyguard(?=>(?:\s|$)|>?\s*\()/g;
         case KeywordName.Evasive:
-            return /(?:^|\s|<)Evasive(?=>?\s*\()/g;
+            return /(?:^|\s|<)Evasive(?=>(?:\s|$)|>?\s*\()/g;
         case KeywordName.Reckless:
-            return /(?:^|\s|<)Reckless(?=>?\s*\()/g;
-        case KeywordName.Resist:
-            return /(?:^|\s|<)Resist>?\s*\+\s*(\d+) (?=\s*\()/g;
+            return /(?:^|\s|<)Reckless(?=>(?:\s|$)|>?\s*\()/g;
         case KeywordName.Rush:
-            return /(?:^|\s|<)Rush(?=>?\s*\()/g;
+            return /(?:^|\s|<)Rush(?=>(?:\s|$)|>?\s*\()/g;
+        case KeywordName.Support:
+            return /(?:^|\s|<)Support(?=>(?:\s|$)|>?\s*\()/g;
+        case KeywordName.Vanish:
+            return /(?:^|\s|<)Vanish(?=>(?:\s|$)|>?\s*\()/g;
+        case KeywordName.Ward:
+            return /(?:^|\s|<)Ward(?=>(?:\s|$)|>?\s*\()/g;
+        case KeywordName.Alert:
+            return /(?:^|\s|<)Alert(?=>(?:\s|$)|>?\s*\()/g;
+        // Numeric keywords: match old format `Keyword N (desc)` and new format `<Keyword N>`
+        case KeywordName.Challenger:
+            return /(?:^|\s|<)Challenger>?\s*\+\s*(\d+)(?=\s*(?:\(|>))/g;
+        case KeywordName.Resist:
+            return /(?:^|\s|<)Resist>?\s*\+\s*(\d+)(?=\s*(?:\(|>))/g;
+        case KeywordName.Singer:
+            return /(?:^|\s|<)Singer>?\s+(\d+)(?=\s*(?:\(|>))/g;
+        case KeywordName.Boost:
+            return /(?:^|\s|<)Boost>?\s+(\d+)(?=\s*(?:\(|>))/g;
+        case KeywordName.SingTogether:
+            return /(?:^|\s|<)Sing Together>?\s+(\d+)(?=\s*(?:\(|>))/g;
         case KeywordName.Shift:
             switch (shiftType) {
                 case KeywordShiftType.Puppy:
@@ -241,20 +257,6 @@ function getRegexForKeyword(keyword: KeywordName, shiftType?: KeywordShiftType) 
                 default:
                     return /(?:<Shift>|Shift)\s*(\d+)/g;
             }
-        case KeywordName.Singer:
-            return /(?:^|\s|<)Singer>?\s+(\d+) (?=\s*\()/g;
-        case KeywordName.Boost:
-            return /(?:^|\s|<)Boost>?\s+(\d+) (?=\s*\()/g;
-        case KeywordName.Support:
-            return /(?:^|\s|<)Support(?=>?\s*\()/g;
-        case KeywordName.Vanish:
-            return /(?:^|\s|<)Vanish(?=>?\s*\()/g;
-        case KeywordName.Ward:
-            return /(?:^|\s|<)Ward(?=>?\s*\()/g;
-        case KeywordName.Alert:
-            return /(?:^|\s|<)Alert(?=>?\s*\()/g;
-        case KeywordName.SingTogether:
-            return /(?:^|\s|<)Sing Together>?\s+(\d+) (?=\s*\()/g;
         default:
             throw new Error(`Keyword '${keyword}' is not implemented yet`);
     }

@@ -1,0 +1,27 @@
+{
+  "name": "Pluto",
+  "subtitle": "Vigilant Traveler",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "\\Beware of Dog\\ Whenever this character quests, if you played another character this turn, chosen opposing character gets -1 {S} until the start of your next turn.",
+  "flavor_text": "“What'd you hear, boy?”\n—Mickey",
+  "set_id": {
+    "set": "WIL",
+    "number": "25"
+  },
+  "rarity": "uncommon",
+  "id": "25_WIL",
+  "internal_name": "pluto_vigilant traveler"
+}

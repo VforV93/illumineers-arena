@@ -1,0 +1,21 @@
+{
+  "name": "Sabotage",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Banish chosen item or location and all other items or locations with the same name.",
+  "flavor_text": "\"Ha! That worked even better than last time.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "96"
+  },
+  "rarity": "common",
+  "id": "96_WIL",
+  "internal_name": "sabotage"
+}

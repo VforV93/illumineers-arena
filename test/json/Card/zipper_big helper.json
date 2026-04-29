@@ -1,0 +1,29 @@
+{
+  "name": "Zipper",
+  "subtitle": "Big Helper",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 0,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Ally"
+  ],
+  "rules_text": "<Shift> 2 {I} (You may pay 2 {I} to play this on top of one of your characters named Zipper.)\n\n\\Buzzing Enthusiasm\\ Whenever this character quests, you may add his {W} to another chosen character's {S} this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "150"
+  },
+  "rarity": "super",
+  "id": "150_WIL",
+  "internal_name": "zipper_big helper"
+}

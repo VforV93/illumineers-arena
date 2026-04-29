@@ -1,0 +1,28 @@
+{
+  "name": "Pepa Madrigal",
+  "subtitle": "Calm Before the Storm",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "\\Stormy Weather\\ When you play this character, deal 1 damage to each of your other characters.\n\n\\Silver Lining\\ Once during your turn, whenever you remove 1 or more damage from one of your characters, draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "56"
+  },
+  "rarity": "super",
+  "id": "56_WIL",
+  "internal_name": "pepa madrigal_calm before the storm"
+}

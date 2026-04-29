@@ -1,0 +1,21 @@
+{
+  "name": "Ranger Plane",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Air Support\\ Your characters gain <Support>. (Whenever they quest, you may add their {S} to another chosen character's {S} this turn.)\n\n\\Big Lift\\ {E} — Chosen character with 10 {S} or more gets +3 {L} this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "167"
+  },
+  "rarity": "rare",
+  "id": "167_WIL",
+  "internal_name": "ranger plane"
+}

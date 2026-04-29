@@ -1,0 +1,23 @@
+{
+  "name": "This Growing Pressure",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can {E} to sing this song for free.) \n\nChosen opposing character can't challenge and must quest during their next turn if able. Draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "29"
+  },
+  "rarity": "common",
+  "id": "29_WIL",
+  "internal_name": "this growing pressure"
+}

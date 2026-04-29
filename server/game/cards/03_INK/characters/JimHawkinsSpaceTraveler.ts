@@ -33,6 +33,7 @@ export default class JimHawkinsSpaceTraveler extends CharacterCard {
 
         registrar.addTriggeredAbility({
             title: '[TAKE THE HELM] Whenever you play a location, this character may move there for free.',
+            optional: true,
             when: {
                 [EventName.OnLocationEntersPlay]: (event, context) =>
                     event.card.controller === context.source.controller,

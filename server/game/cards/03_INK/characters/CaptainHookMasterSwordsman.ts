@@ -1,7 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-import { AbilityRestriction, EffectName, WildcardRelativePlayer } from '../../../core/Constants';
-import { OngoingEffectBuilder } from '../../../core/ongoingEffect/OngoingEffectBuilder';
+import { AbilityRestriction, KeywordName, WildcardRelativePlayer } from '../../../core/Constants';
 import { DefeatCardSystem } from '../../../gameSystems/DefeatCardSystem';
 import { DefeatSourceType } from '../../../IDamageOrDefeatSource';
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
@@ -35,18 +34,13 @@ export default class CaptainHookMasterSwordsman extends CharacterCard {
             ]),
         });
 
-        // MAN-TO-MAN: Characters named Peter Pan lose Evasive and can't gain Evasive.
-        // LoseKeyword effect removes the keyword; GainKeyword restriction blocks re-gaining it.
         registrar.addConstantAbility({
-            title: '[MAN-TO-MAN] Characters named Peter Pan lose Evasive.',
+            title: '[MAN-TO-MAN] Characters named Peter Pan lose Evasive and can\'t gain Evasive.',
             matchTarget: (card) =>
                 card.isCharacter() &&
                 card.hasName('Peter Pan'),
             targetController: WildcardRelativePlayer.Any,
-            ongoingEffect: OngoingEffectBuilder.card.static(EffectName.LoseKeyword, 'evasive'),
+            ongoingEffect: AbilityHelper.ongoingEffects.loseKeyword(KeywordName.Evasive),
         });
-
-        // "can't gain Evasive" is enforced by the LoseKeyword effect above keeping it blanked continuously.
-        // No separate ability needed since LoseKeyword suppresses Evasive while the source is in play.
     }
 }

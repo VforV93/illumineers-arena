@@ -17,7 +17,7 @@ export default class TheLamp extends ItemCard {
         registrar.addActionAbility({
             title: '[GOOD OR EVIL] Banish this item — If you have a character named Jafar in play, draw 2 cards. If you have a character named Genie in play, return chosen character with cost 4 or less to their player\'s hand.',
             cost: AbilityHelper.costs.defeatSelf(),
-            immediateEffect: AbilityHelper.immediateEffects.sequential((context) => [
+            immediateEffect: AbilityHelper.immediateEffects.sequential(() => [
                 AbilityHelper.immediateEffects.conditional((ctx) => ({
                     condition: () => ctx.player.getPlayCharacters({ condition: (card) => card.hasName('Jafar') }).length > 0,
                     onTrue: AbilityHelper.immediateEffects.draw({ amount: 2 }),

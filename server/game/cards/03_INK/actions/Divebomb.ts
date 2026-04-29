@@ -5,7 +5,7 @@ import * as Helpers from '../../../core/utils/Helpers';
 
 import type { IActionCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
 
-// rules_text: Banish one of your characters with Reckless to banish chosen character with less than that character.
+// rules_text: Banish one of your characters with Reckless to banish chosen character with less {S} than that character.
 
 export default class Divebomb extends ActionCard {
     protected override getImplementationId () {
@@ -17,7 +17,7 @@ export default class Divebomb extends ActionCard {
 
     public override setupCardAbilities(registrar: IActionCardAbilityRegistrar<this>) {
         registrar.setActionAbility({
-            title: 'Banish one of your characters with Reckless to banish chosen character with less {S} than that character.',
+            title: 'Banish one of your characters with Reckless to banish chosen character with less <STRENGTH> than that character.',
             cost: [
                 AbilityHelper.costs.defeat({
                     cardTypeFilter: CardType.Character,
@@ -34,7 +34,7 @@ export default class Divebomb extends ActionCard {
                     if (!sacrificed) {
                         return true;
                     }
-                    return (card as any).getStrength() < (sacrificed as any).getStrength();
+                    return card.isCharacter() && sacrificed.isCharacter() && card.getStrength() < sacrificed.getStrength();
                 },
                 immediateEffect: AbilityHelper.immediateEffects.defeat()
             }

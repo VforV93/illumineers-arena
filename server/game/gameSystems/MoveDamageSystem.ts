@@ -24,6 +24,13 @@ export interface IMoveDamageSystemProperties<TContext extends AbilityContext = A
 
     /** Additional condition for the destination card */
     destinationCardCondition?: (card: Card, context: TContext) => boolean;
+
+    /**
+     * Fixed destination card. When set, the destination prompt is skipped and the
+     * moved damage is placed on this card directly. Use for "move damage to this
+     * character" abilities (e.g. Isabela Madrigal — Perfectly In Control).
+     */
+    destinationTarget?: Card | ((context: TContext) => Card);
 }
 
 /**
@@ -79,6 +86,12 @@ export class MoveDamageSystem<TContext extends AbilityContext = AbilityContext> 
             return false;
         }
 
+        // Fixed destination short-circuit: at least one source must differ from the fixed destination
+        const fixedDestination = this.resolveFixedDestination(context, properties);
+        if (fixedDestination) {
+            return sources.some((source) => source !== fixedDestination);
+        }
+
         // Get destination targets
         const destinations = this.getAllLegalDestinationTargets(context, properties);
         if (destinations.length === 0) {
@@ -101,9 +114,12 @@ export class MoveDamageSystem<TContext extends AbilityContext = AbilityContext> 
         const properties = this.generatePropertiesFromContext(context, additionalProperties);
 
         // Pre-check: verify destination targets exist before showing the source prompt
-        const destinations = this.getAllLegalDestinationTargets(context, properties);
-        if (destinations.length === 0) {
-            return;
+        const fixedDestination = this.resolveFixedDestination(context, properties);
+        if (!fixedDestination) {
+            const destinations = this.getAllLegalDestinationTargets(context, properties);
+            if (destinations.length === 0) {
+                return;
+            }
         }
 
         // Track events length before super adds the distribute event
@@ -135,6 +151,21 @@ export class MoveDamageSystem<TContext extends AbilityContext = AbilityContext> 
             const sourceCards = new Set<Card>(
                 distributeEvent.individualEvents.map((e: any) => e.card).filter(Boolean)
             );
+
+            // If a fixed destination is provided, place the damage directly without prompting.
+            const fixed = this.resolveFixedDestination(context, properties);
+            if (fixed) {
+                if (sourceCards.has(fixed)) {
+                    return;
+                }
+                const damageEvent = new DamageCounterSystem({
+                    target: fixed,
+                    type: DamageCounterType.Move,
+                    amount: totalDistributed,
+                }).generateEvent(context);
+                events.push(damageEvent);
+                return;
+            }
 
             const choosingPlayer = this.getChoosingPlayerForMoveDamage(context, properties);
 
@@ -170,6 +201,16 @@ export class MoveDamageSystem<TContext extends AbilityContext = AbilityContext> 
     private getChoosingPlayerForMoveDamage(context: TContext, properties: IMoveDamageSystemProperties<TContext>) {
         return context.choosingPlayerOverride ||
           (properties.player === RelativePlayer.Opponent ? context.player.opponent : context.player);
+    }
+
+    private resolveFixedDestination(context: TContext, properties: IMoveDamageSystemProperties<TContext>): Card | null {
+        if (!properties.destinationTarget) {
+            return null;
+        }
+        const dest = typeof properties.destinationTarget === 'function'
+            ? properties.destinationTarget(context)
+            : properties.destinationTarget;
+        return dest ?? null;
     }
 
     private createDestinationSelector(context: TContext, properties: IMoveDamageSystemProperties<TContext>, sourceCards: Set<Card>) {

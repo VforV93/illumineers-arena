@@ -79,13 +79,6 @@ describe('Ursula Deal Maker', function () {
 
                 expect(context.elsaSnowQueen).toBeInZone('inkwell');
             });
-
-            it('should not trigger when Ursula is ready at end of turn', function () {
-                const { context } = contextRef;
-
-                // Reset: Ursula ready
-                context.isabelaMadrigalPerfectlyInControl; // just trigger setup re-reference
-            });
         });
 
         describe('[By the Way] - does not trigger when Ursula is ready', function () {

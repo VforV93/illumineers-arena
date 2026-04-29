@@ -5,7 +5,7 @@ describe('Don\'t Be Nervous', function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        hand: ["don't be nervous"],
+                        hand: ['don\'t be nervous'],
                         // rapunzel: Princess character in deck
                         deck: ['rapunzel_letting down her hair', 'elsa_snow queen', 'doc_bold knight'],
                         inkwell: 8
@@ -21,7 +21,7 @@ describe('Don\'t Be Nervous', function () {
                 const initialDeckSize = context.player1.deck.length;
 
                 context.player1.clickCard(context.dontBeNervous);
-                context.player1.clickPrompt("Play Don't Be Nervous");
+                context.player1.clickPrompt('Play Don\'t Be Nervous');
 
                 // Deck search — select Rapunzel (Princess)
                 context.player1.clickCardInDisplayCardPrompt(context.rapunzelLettingDownHerHair);
@@ -40,7 +40,7 @@ describe('Don\'t Be Nervous', function () {
                 const initialLore = context.player1Object.lore;
 
                 context.player1.clickCard(context.dontBeNervous);
-                context.player1.clickPrompt("Play Don't Be Nervous");
+                context.player1.clickPrompt('Play Don\'t Be Nervous');
 
                 context.player1.clickCardInDisplayCardPrompt(context.rapunzelLettingDownHerHair);
 
@@ -55,7 +55,7 @@ describe('Don\'t Be Nervous', function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        hand: ["don't be nervous"],
+                        hand: ['don\'t be nervous'],
                         deck: ['rapunzel_letting down her hair', 'elsa_snow queen', 'pete_games referee'],
                         // sneezy + doc_taking notes: both are Seven_Dwarfs
                         character: ['sneezy_startlingly loud', 'doc_taking notes'],
@@ -73,7 +73,7 @@ describe('Don\'t Be Nervous', function () {
                 const initialDeckSize = context.player1.deck.length;
 
                 context.player1.clickCard(context.dontBeNervous);
-                context.player1.clickPrompt("Play Don't Be Nervous");
+                context.player1.clickPrompt('Play Don\'t Be Nervous');
 
                 // Select Rapunzel (Princess) from deck search
                 context.player1.clickCardInDisplayCardPrompt(context.rapunzelLettingDownHerHair);
@@ -92,7 +92,7 @@ describe('Don\'t Be Nervous', function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        hand: ["don't be nervous"],
+                        hand: ['don\'t be nervous'],
                         deck: ['elsa_snow queen', 'doc_bold knight'],  // no Princess
                         inkwell: 8
                     },
@@ -106,7 +106,7 @@ describe('Don\'t Be Nervous', function () {
                 const initialHandSize = context.player1.hand.length;
 
                 context.player1.clickCard(context.dontBeNervous);
-                context.player1.clickPrompt("Play Don't Be Nervous");
+                context.player1.clickPrompt('Play Don\'t Be Nervous');
 
                 // No Princess card available — can skip or auto-resolves
                 context.player1.clickPrompt('Take nothing');

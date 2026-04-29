@@ -31,7 +31,6 @@ export default class TamatoaHappyAsAClam extends CharacterCard {
 
         registrar.addWhenQuestTriggeredAbility({
             title: '[I\'M BEAUTIFUL, BABY!] Whenever this character quests, you may play an item for free.',
-            optional: true,
             immediateEffect: AbilityHelper.immediateEffects.selectCard({
                 canChooseNoCards: true,
                 cardTypeFilter: CardType.Item,

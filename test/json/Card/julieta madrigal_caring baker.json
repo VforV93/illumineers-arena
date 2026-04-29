@@ -1,0 +1,28 @@
+{
+  "name": "Julieta Madrigal",
+  "subtitle": "Caring Baker",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Mentor",
+    "Madrigal"
+  ],
+  "rules_text": "\\Restoring Recipe\\ When you play this character and whenever she quests, you may remove up to 1 damage from chosen character or location.",
+  "flavor_text": "\"Mi amor, your kind heart is the best gift I've ever received.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "24"
+  },
+  "rarity": "common",
+  "id": "24_WIL",
+  "internal_name": "julieta madrigal_caring baker"
+}

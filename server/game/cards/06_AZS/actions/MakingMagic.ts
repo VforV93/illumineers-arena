@@ -15,17 +15,19 @@ export default class MakingMagic extends ActionCard {
     public override setupCardAbilities(registrar: IActionCardAbilityRegistrar<this>) {
         registrar.setActionAbility({
             title: 'Move 1 damage counter from chosen character to chosen opposing character. Draw a card.',
-            immediateEffect: AbilityHelper.immediateEffects.moveDamage({
-                amountToDistribute: 1,
-                controller: WildcardRelativePlayer.Any,
-                cardTypeFilter: CardType.Character,
-                canChooseNoTargets: true,
-                maxTargets: 1,
+            immediateEffect: AbilityHelper.immediateEffects.chooseModalEffects({
+                amountOfChoices: 2,
+                choices: () => ({
+                    ['Draw a card']: AbilityHelper.immediateEffects.draw(),
+                    ['Move 1 damage counter']: AbilityHelper.immediateEffects.moveDamage({
+                        amountToDistribute: 1,
+                        controller: WildcardRelativePlayer.Any,
+                        cardTypeFilter: CardType.Character,
+                        canChooseNoTargets: true,
+                        maxTargets: 1,
+                    }),
+                }),
             }),
-            then: {
-                title: 'Draw a card.',
-                immediateEffect: AbilityHelper.immediateEffects.draw(),
-            },
         });
     }
 }

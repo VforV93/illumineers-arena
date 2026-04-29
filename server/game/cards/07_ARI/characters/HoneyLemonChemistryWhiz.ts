@@ -16,7 +16,6 @@ export default class HoneyLemonChemistryWhiz extends CharacterCard {
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[PRETTY GREAT, HUH?] Whenever you play a Floodborn character, if you used Shift to play them, you may remove up to 2 damage from chosen character.',
-            optional: true,
             when: {
                 onShiftDeclared: (event, context) =>
                     event.context.player === context.source.owner &&

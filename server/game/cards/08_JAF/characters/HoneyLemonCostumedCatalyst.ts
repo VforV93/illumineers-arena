@@ -17,13 +17,13 @@ export default class HoneyLemonCostumedCatalyst extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[LET\'S DO THIS!] Whenever you play a Floodborn character, if you used Shift to play them, you may return chosen character to their player\'s hand.',
-            optional: true,
             when: {
                 onShiftDeclared: (event, context) =>
                     event.context.player === context.source.owner &&
                     event.shiftingCharacter.hasSomeSubtype(Subtype.Floodborn),
             },
             targetResolver: {
+                canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,
                 immediateEffect: AbilityHelper.immediateEffects.returnToHand(),

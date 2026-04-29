@@ -117,7 +117,7 @@ describe('The Island of Nomanisan Syndrome\'s Headquarters', function () {
                 expect(context.peteGamesReferee).toBeInZone('discard');
 
                 // Pass the Cheap Shot targeting prompt
-                context.player1.clickPrompt('Pass');
+                context.player1.clickPrompt('Choose nothing');
 
                 expect(context.elsaSnowQueen.damage).toBe(0);
             });
@@ -150,7 +150,7 @@ describe('The Island of Nomanisan Syndrome\'s Headquarters', function () {
                 context.player1.clickCard(context.peteGamesReferee);
 
                 // Pass the Cheap Shot targeting prompt
-                context.player1.clickPrompt('Pass');
+                context.player1.clickPrompt('Choose nothing');
 
                 // Second challenge — move Mr. Incredible into the location first
                 context.player1.clickCard(context.mrIncredibleTakingOutTheTrash);

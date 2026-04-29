@@ -1,0 +1,27 @@
+{
+  "name": "Milo Thatch",
+  "subtitle": "Courageous Explorer",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "\\Fascinating Discovery\\ During your turn, if 2 or more cards were put into your discard this turn, this character gets +1 {L}.",
+  "flavor_text": "“Just think, Amazu—without the vine, we might never have discovered these ruins!\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "108"
+  },
+  "rarity": "common",
+  "id": "108_WIL",
+  "internal_name": "milo thatch_courageous explorer"
+}

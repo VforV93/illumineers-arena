@@ -1,0 +1,28 @@
+{
+  "name": "Mirabel Madrigal",
+  "subtitle": "Resourceful Daughter",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Madrigal"
+  ],
+  "rules_text": "\\This Will Help\\ When you play this character, remove up to 2 damage from chosen character.",
+  "flavor_text": "“We'll get you something to eat when we get to camp. For now, you should drink this.”",
+  "set_id": {
+    "set": "WIL",
+    "number": "142"
+  },
+  "rarity": "common",
+  "id": "142_WIL",
+  "internal_name": "mirabel madrigal_resourceful daughter"
+}

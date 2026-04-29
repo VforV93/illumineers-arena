@@ -40,7 +40,6 @@ export default class FergusOutpostBuilder extends CharacterCard {
 
         registrar.addTriggeredAbility({
             title: '[Hold Fast] While this character is at a location, whenever a location is challenged and banished, you may deal 4 damage to chosen character.',
-            optional: true,
             when: {
                 onCardBanished: (event, context) =>
                     context.source.isInAnyLocation() &&
@@ -48,6 +47,7 @@ export default class FergusOutpostBuilder extends CharacterCard {
                     event.defeatSource?.type === DefeatSourceType.Attack,
             },
             targetResolver: {
+                canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,
                 controller: WildcardRelativePlayer.Any,

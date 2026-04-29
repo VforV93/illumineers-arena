@@ -1,0 +1,28 @@
+{
+  "name": "Jack-Jack Parr",
+  "subtitle": "Incredible Potential",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Hero"
+  ],
+  "rules_text": "\\Weird Things Are Happening\\ At the start of your turn, you may put the top card of your deck into your discard. If its card type is:\n• character, this character gets +2 {S} this turn.\n• action or item, this character gets +2 {L} this turn.\n• location, banish chosen character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "121"
+  },
+  "rarity": "super",
+  "id": "121_WIL",
+  "internal_name": "jack-jack parr_incredible potential"
+}

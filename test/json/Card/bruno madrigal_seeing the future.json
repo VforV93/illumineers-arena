@@ -1,0 +1,28 @@
+{
+  "name": "Bruno Madrigal",
+  "subtitle": "Seeing the Future",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 5,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "\\Change the Outcome\\ When you play this character, you may look at the top card of chosen player's deck. Put it on either the top or the bottom of their deck.",
+  "flavor_text": "\"It's so hard to make out . . . I think it's something buried deep underground.\"",
+  "set_id": {
+    "set": "WIL",
+    "number": "156"
+  },
+  "rarity": "common",
+  "id": "156_WIL",
+  "internal_name": "bruno madrigal_seeing the future"
+}

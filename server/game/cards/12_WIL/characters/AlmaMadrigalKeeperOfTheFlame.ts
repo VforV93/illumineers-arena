@@ -16,7 +16,6 @@ export default class AlmaMadrigalKeeperOfTheFlame extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[That\'s Enough] Whenever you remove 1 or more damage from one of your characters, you may exert chosen opposing character.',
-            optional: true,
             when: {
                 [EventName.OnDamageHealed]: (event, context) =>
                     event.isRemoving &&
@@ -26,6 +25,7 @@ export default class AlmaMadrigalKeeperOfTheFlame extends CharacterCard {
                     event.damageHealed >= 1,
             },
             targetResolver: {
+                canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,
                 controller: RelativePlayer.Opponent,
                 zoneFilter: ZoneName.Character,

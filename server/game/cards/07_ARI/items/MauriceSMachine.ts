@@ -19,7 +19,6 @@ export default class MauriceSMachine extends ItemCard {
     public override setupCardAbilities (registrar: IInPlayCardAbilityRegistrar<this>) {
         registrar.addTriggeredAbility({
             title: '[BREAK DOWN] When this item is banished, you may return an item card with cost 2 or less from your discard to your hand.',
-            optional: true,
             when: {
                 onCardBanished: (event, context) => event.card === context.source
             },

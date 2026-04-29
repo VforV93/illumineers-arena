@@ -1,0 +1,21 @@
+{
+  "name": "Inner Strength",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen character gets +1 {S} this turn. Draw a card.",
+  "flavor_text": "Just when you think you've given it all you've got, sometimes you can give a little more.",
+  "set_id": {
+    "set": "WIL",
+    "number": "129"
+  },
+  "rarity": "common",
+  "id": "129_WIL",
+  "internal_name": "inner strength"
+}

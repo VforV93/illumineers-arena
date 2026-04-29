@@ -1,0 +1,29 @@
+{
+  "name": "Alien",
+  "subtitle": "True Believer",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Alien",
+    "Toy"
+  ],
+  "rules_text": "\\We Are One\\ This character gets +1 {S} for each other Toy character you have in play.\n\n\\He Has Been Chosen\\ During your turn, when this character is banished, return another character card named Alien from your discard to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "WIL",
+    "number": "83"
+  },
+  "rarity": "rare",
+  "id": "83_WIL",
+  "internal_name": "alien_true believer"
+}

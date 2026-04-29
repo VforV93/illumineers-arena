@@ -16,7 +16,6 @@ export default class ChacaJuniorChipmunk extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenPlayedAbility({
             title: '[IN CAHOOTS] When you play this character, if you have a character named Tipo in play, chosen opposing character gains Reckless during their next turn.',
-            optional: true,
             immediateEffect: AbilityHelper.immediateEffects.conditional((context) => ({
                 condition: () => context.player.hasCardInPlayWithTitle('Tipo', CardType.Character),
                 onTrue: AbilityHelper.immediateEffects.selectCard({

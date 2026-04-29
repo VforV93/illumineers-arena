@@ -12,7 +12,7 @@ export default class IsabelaMadrigalSuchALovelyVoice extends CharacterCard {
 
     protected override getImplementationId () {
         return {
-            id: '207_WIL',
+            id: '16_WIL',
             internalName: 'isabela madrigal_such a lovely voice',
         };
     }

@@ -16,7 +16,6 @@ export default class GoofySetForAdventure extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[FAMILY VACATION] Once during your turn, whenever this character moves to a location, you may move one of your other characters to that location for free. If you do, draw a card.',
-            optional: true,
             limit: AbilityHelper.limit.perRound(1),
             when: {
                 [EventName.OnCharacterMovesToLocation]: (event, context) =>
@@ -32,6 +31,7 @@ export default class GoofySetForAdventure extends CharacterCard {
             },
             ifYouDo: (ifYouDoContext) => ({
                 title: 'Move the chosen character to that location for free, then draw a card.',
+                ifYouDoCondition: () => !!ifYouDoContext.target,
                 immediateEffect: AbilityHelper.immediateEffects.sequential([
                     AbilityHelper.immediateEffects.moveToLocation({
                         ignoreMoveCost: true,

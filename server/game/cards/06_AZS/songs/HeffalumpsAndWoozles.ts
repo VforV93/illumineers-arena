@@ -18,18 +18,21 @@ export default class HeffalumpsAndWoozles extends SongCard {
     public override setupCardAbilities (registrar: ISongCardAbilityRegistrar) {
         registrar.setActionAbility({
             title: 'Chosen opposing character can\'t quest during their next turn. Draw a card.',
-            immediateEffect: AbilityHelper.immediateEffects.draw(),
-            then: {
-                title: 'Chosen opposing character can\'t quest during their next turn.',
-                immediateEffect: AbilityHelper.immediateEffects.selectCard({
-                    cardTypeFilter: CardType.Character,
-                    controller: RelativePlayer.Opponent,
-                    zoneFilter: ZoneName.Character,
-                    immediateEffect: AbilityHelper.immediateEffects.cardLastingEffectUntilEndOfTargetNextTurn({
-                        effect: AbilityHelper.ongoingEffects.cardCannot({ cannot: AbilityRestriction.Quest })
-                    })
-                })
-            }
+            immediateEffect: AbilityHelper.immediateEffects.chooseModalEffects({
+                amountOfChoices: 2,
+                choices: () => ({
+                    ['Draw a card']: AbilityHelper.immediateEffects.draw(),
+                    ['Chosen opposing character can\'t quest']: AbilityHelper.immediateEffects.selectCard({
+                        activePromptTitle: 'Chosen opposing character can\'t quest during their next turn.',
+                        cardTypeFilter: CardType.Character,
+                        controller: RelativePlayer.Opponent,
+                        zoneFilter: ZoneName.Character,
+                        immediateEffect: AbilityHelper.immediateEffects.cardLastingEffectUntilEndOfTargetNextTurn({
+                            effect: AbilityHelper.ongoingEffects.cardCannot({ cannot: AbilityRestriction.Quest })
+                        })
+                    }),
+                }),
+            }),
         });
     }
 }

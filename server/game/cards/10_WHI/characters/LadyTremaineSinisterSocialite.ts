@@ -25,13 +25,13 @@ export default class LadyTremaineSinisterSocialite extends CharacterCard {
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
         registrar.addWhenQuestTriggeredAbility({
             title: '[EXPEDIENT SCHEMES] Whenever this character quests, if you\'ve put a card under her this turn, you may play an action with cost 5 or less from your discard for free, then put that action card on the bottom of your deck instead of into your discard.',
-            optional: true,
             immediateEffect: AbilityHelper.immediateEffects.conditional({
                 condition: (context) => {
                     const putUnderEntries = this.cardsPutUnderWatcher.getCurrentValue();
                     return putUnderEntries.some((e) => e.hostCard === context.source);
                 },
                 onTrue: AbilityHelper.immediateEffects.selectCard({
+                    canChooseNoCards: true,
                     cardTypeFilter: CardType.Action,
                     zoneFilter: ZoneName.Discard,
                     controller: RelativePlayer.Self,

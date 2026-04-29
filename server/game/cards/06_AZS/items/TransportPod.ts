@@ -15,11 +15,11 @@ export default class TransportPod extends ItemCard {
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
         registrar.addTriggeredAbility({
             title: '[GIVE \'EM A SHOW] At the start of your turn, you may move a character of yours to a location for free.',
-            optional: true,
             when: {
                 onSetPhase: (_event, context) => context.game.actionPhaseActivePlayer === context.source.owner,
             },
             targetResolver: {
+                canChooseNoCards: true,
                 hideCancel: true,
                 cardTypeFilter: CardType.Character,
                 controller: RelativePlayer.Self,
@@ -38,6 +38,7 @@ export default class TransportPod extends ItemCard {
             },
             ifYouDo: (ifYouDoContext) => ({
                 title: 'Choose a location to move the character to.',
+                ifYouDoCondition: () => !!ifYouDoContext.target,
                 targetResolver: {
                     cardTypeFilter: CardType.Location,
                     controller: RelativePlayer.Self,

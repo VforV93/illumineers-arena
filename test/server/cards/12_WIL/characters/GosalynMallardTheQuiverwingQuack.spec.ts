@@ -79,7 +79,7 @@ describe('Gosalyn Mallard The Quiverwing Quack', function () {
                 context.player1.clickCard(context.gosalynMallardTheQuiverwingQuack);
                 context.player1.clickPrompt('Play Gosalyn Mallard');
 
-                context.player1.clickPrompt('Pass');
+                context.player1.clickPrompt('Choose nothing');
 
                 expect(context.hammPiggyBank.exerted).toBeTrue();
             });

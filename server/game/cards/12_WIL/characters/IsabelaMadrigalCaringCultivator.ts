@@ -9,7 +9,7 @@ import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixin
 export default class IsabelaMadrigalCaringCultivator extends CharacterCard {
     protected override getImplementationId () {
         return {
-            id: '224_WIL',
+            id: '19_WIL',
             internalName: 'isabela madrigal_caring cultivator',
         };
     }

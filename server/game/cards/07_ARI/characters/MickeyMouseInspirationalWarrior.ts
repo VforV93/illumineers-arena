@@ -18,7 +18,6 @@ export default class MickeyMouseInspirationalWarrior extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[STIRRING SPIRIT] During your turn, whenever this character banishes another character in a challenge, you may play a character for free.',
-            optional: true,
             when: {
                 onCardBanished: (event, context) =>
                     context.source.owner === context.game.actionPhaseActivePlayer && event.isDefeatedByAttacker && DefeatCardSystem.defeatSourceCard(event) === context.source && event.defeatSource.attack.targets[0]?.isCharacter()

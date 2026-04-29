@@ -25224,6 +25224,18 @@
         "type": "character"
     },
     {
+        "id": "24_WIL",
+        "internal_name": "julieta madrigal_caring baker",
+        "name": "Julieta Madrigal",
+        "subtitle": "Caring Baker",
+        "set": "WIL",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
         "id": "25_WIL",
         "internal_name": "pluto_vigilant traveler",
         "name": "Pluto",
@@ -25275,6 +25287,18 @@
         "id": "29_WIL",
         "internal_name": "this growing pressure",
         "name": "This Growing Pressure",
+        "subtitle": "",
+        "set": "WIL",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 3,
+        "type": "song"
+    },
+    {
+        "id": "30_WIL",
+        "internal_name": "you've got a friend in me",
+        "name": "You've Got a Friend in Me",
         "subtitle": "",
         "set": "WIL",
         "ink_colors": [
@@ -25500,6 +25524,30 @@
         "type": "character"
     },
     {
+        "id": "49_WIL",
+        "internal_name": "mrs. incredible_super stretchy",
+        "name": "Mrs. Incredible",
+        "subtitle": "Super Stretchy",
+        "set": "WIL",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "50_WIL",
+        "internal_name": "hamish, hubert & harris_making mischief",
+        "name": "Hamish, Hubert & Harris",
+        "subtitle": "Making Mischief",
+        "set": "WIL",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
         "id": "51_WIL",
         "internal_name": "elinor_bespelled queen",
         "name": "Elinor",
@@ -25509,6 +25557,18 @@
             "amethyst"
         ],
         "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "52_WIL",
+        "internal_name": "mickey mouse_experienced traveler",
+        "name": "Mickey Mouse",
+        "subtitle": "Experienced Traveler",
+        "set": "WIL",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 3,
         "type": "character"
     },
     {
@@ -25630,6 +25690,18 @@
         ],
         "ink_cost": 1,
         "type": "character"
+    },
+    {
+        "id": "63_WIL",
+        "internal_name": "super relocation program",
+        "name": "Super Relocation Program",
+        "subtitle": "",
+        "set": "WIL",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 4,
+        "type": "action"
     },
     {
         "id": "64_WIL",
@@ -25764,6 +25836,30 @@
         "type": "character"
     },
     {
+        "id": "75_WIL",
+        "internal_name": "the queen_evil ruler",
+        "name": "The Queen",
+        "subtitle": "Evil Ruler",
+        "set": "WIL",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "76_WIL",
+        "internal_name": "buzz lightyear_space ranger",
+        "name": "Buzz Lightyear",
+        "subtitle": "Space Ranger",
+        "set": "WIL",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
         "id": "77_WIL",
         "internal_name": "rc_remote-controlled car",
         "name": "RC",
@@ -25836,6 +25932,18 @@
         "type": "character"
     },
     {
+        "id": "83_WIL",
+        "internal_name": "alien_true believer",
+        "name": "Alien",
+        "subtitle": "True Believer",
+        "set": "WIL",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
         "id": "84_WIL",
         "internal_name": "donald duck_distracted traveler",
         "name": "Donald Duck",
@@ -25845,6 +25953,18 @@
             "emerald"
         ],
         "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "85_WIL",
+        "internal_name": "buzz lightyear_on the way",
+        "name": "Buzz Lightyear",
+        "subtitle": "On the Way",
+        "set": "WIL",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 3,
         "type": "character"
     },
     {
@@ -26004,6 +26124,18 @@
         "type": "item"
     },
     {
+        "id": "99_WIL",
+        "internal_name": "the claw",
+        "name": "The Claw",
+        "subtitle": "",
+        "set": "WIL",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 4,
+        "type": "item"
+    },
+    {
         "id": "100_WIL",
         "internal_name": "gyro-evac",
         "name": "Gyro-Evac",
@@ -26052,6 +26184,18 @@
         "type": "character"
     },
     {
+        "id": "104_WIL",
+        "internal_name": "mr. incredible_bob parr",
+        "name": "Mr. Incredible",
+        "subtitle": "Bob Parr",
+        "set": "WIL",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
         "id": "105_WIL",
         "internal_name": "lyle tiberius rourke_looking for his moment",
         "name": "Lyle Tiberius Rourke",
@@ -26085,6 +26229,18 @@
             "ruby"
         ],
         "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "108_WIL",
+        "internal_name": "milo thatch_courageous explorer",
+        "name": "Milo Thatch",
+        "subtitle": "Courageous Explorer",
+        "set": "WIL",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 3,
         "type": "character"
     },
     {
@@ -26232,6 +26388,18 @@
         "type": "character"
     },
     {
+        "id": "121_WIL",
+        "internal_name": "jack-jack parr_incredible potential",
+        "name": "Jack-Jack Parr",
+        "subtitle": "Incredible Potential",
+        "set": "WIL",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
         "id": "122_WIL",
         "internal_name": "queen of hearts_impatient traveler",
         "name": "Queen of Hearts",
@@ -26314,6 +26482,18 @@
         ],
         "ink_cost": 1,
         "type": "character"
+    },
+    {
+        "id": "129_WIL",
+        "internal_name": "inner strength",
+        "name": "Inner Strength",
+        "subtitle": "",
+        "set": "WIL",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 1,
+        "type": "action"
     },
     {
         "id": "130_WIL",
@@ -26424,6 +26604,18 @@
         "type": "character"
     },
     {
+        "id": "139_WIL",
+        "internal_name": "merryweather_feisty fairy",
+        "name": "Merryweather",
+        "subtitle": "Feisty Fairy",
+        "set": "WIL",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
         "id": "140_WIL",
         "internal_name": "fauna_good-natured fairy",
         "name": "Fauna",
@@ -26445,6 +26637,18 @@
             "sapphire"
         ],
         "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "142_WIL",
+        "internal_name": "mirabel madrigal_resourceful daughter",
+        "name": "Mirabel Madrigal",
+        "subtitle": "Resourceful Daughter",
+        "set": "WIL",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 4,
         "type": "character"
     },
     {
@@ -26520,6 +26724,18 @@
         "type": "character"
     },
     {
+        "id": "149_WIL",
+        "internal_name": "edna mode_super suit designer",
+        "name": "Edna Mode",
+        "subtitle": "Super Suit Designer",
+        "set": "WIL",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
         "id": "150_WIL",
         "internal_name": "zipper_big helper",
         "name": "Zipper",
@@ -26589,6 +26805,18 @@
             "sapphire"
         ],
         "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "156_WIL",
+        "internal_name": "bruno madrigal_seeing the future",
+        "name": "Bruno Madrigal",
+        "subtitle": "Seeing the Future",
+        "set": "WIL",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 6,
         "type": "character"
     },
     {
@@ -26808,6 +27036,18 @@
         "type": "character"
     },
     {
+        "id": "175_WIL",
+        "internal_name": "fergus_king of dunbroch",
+        "name": "Fergus",
+        "subtitle": "King of DunBroch",
+        "set": "WIL",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
         "id": "176_WIL",
         "internal_name": "wee dingwall_scrappy lad",
         "name": "Wee Dingwall",
@@ -26841,6 +27081,18 @@
             "steel"
         ],
         "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "179_WIL",
+        "internal_name": "mrs. incredible_helen parr",
+        "name": "Mrs. Incredible",
+        "subtitle": "Helen Parr",
+        "set": "WIL",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 2,
         "type": "character"
     },
     {
@@ -26949,6 +27201,18 @@
             "steel"
         ],
         "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "189_WIL",
+        "internal_name": "goofy_determined traveler",
+        "name": "Goofy",
+        "subtitle": "Determined Traveler",
+        "set": "WIL",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 2,
         "type": "character"
     },
     {
@@ -27130,53 +27394,5 @@
         ],
         "ink_cost": 3,
         "type": "location"
-    },
-    {
-        "id": "207_WIL",
-        "internal_name": "isabela madrigal_such a lovely voice",
-        "name": "Isabela Madrigal",
-        "subtitle": "Such a Lovely Voice",
-        "set": "WIL",
-        "ink_colors": [
-            "amber"
-        ],
-        "ink_cost": 3,
-        "type": "character"
-    },
-    {
-        "id": "224_WIL",
-        "internal_name": "isabela madrigal_caring cultivator",
-        "name": "Isabela Madrigal",
-        "subtitle": "Caring Cultivator",
-        "set": "WIL",
-        "ink_colors": [
-            "amber"
-        ],
-        "ink_cost": 6,
-        "type": "character"
-    },
-    {
-        "id": "225_WIL",
-        "internal_name": "you've got a friend in me",
-        "name": "You've Got a Friend in Me",
-        "subtitle": "",
-        "set": "WIL",
-        "ink_colors": [
-            "amber"
-        ],
-        "ink_cost": 3,
-        "type": "song"
-    },
-    {
-        "id": "237_WIL",
-        "internal_name": "what else can i do?",
-        "name": "What Else Can I Do?",
-        "subtitle": "",
-        "set": "WIL",
-        "ink_colors": [
-            "sapphire"
-        ],
-        "ink_cost": 5,
-        "type": "song"
     }
 ]

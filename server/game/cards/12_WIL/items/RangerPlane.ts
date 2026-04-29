@@ -17,7 +17,7 @@ export default class RangerPlane extends ItemCard {
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
         registrar.addConstantAbility({
             title: '[Air Support] Your characters gain Support.',
-            matchTarget: (card, context) => card.isCharacter() && card.controller === context.source.controller,
+            matchTarget: (card, context) => card.isCharacter() && card.owner === context.source.owner,
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Support }),
         });
 

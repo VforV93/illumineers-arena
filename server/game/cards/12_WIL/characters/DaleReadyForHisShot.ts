@@ -17,7 +17,7 @@ export default class DaleReadyForHisShot extends CharacterCard {
         registrar.addConstantAbility({
             title: '[Spike Suit] During challenges, your characters deal damage with their {W} instead of their {S}.',
             matchTarget: (card, ctx) =>
-                card.isCharacter() && card.controller === ctx.source.controller,
+                card.isCharacter() && card.owner === ctx.source.owner,
             ongoingEffect: AbilityHelper.ongoingEffects.useWillpowerForChallengeDamage(),
         });
     }

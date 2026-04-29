@@ -30,6 +30,7 @@ export default class LordMacintoshWiryAndHighStrung extends CharacterCard {
                     zoneFilter: ZoneName.Character,
                     controller: WildcardRelativePlayer.Any,
                     immediateEffect: AbilityHelper.immediateEffects.cardLastingEffectUntilStartOfNextTurn((context) => ({
+                        target: context.target,
                         targetPlayer: context.player,
                         effect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Resist, amount: 2 }),
                     })),

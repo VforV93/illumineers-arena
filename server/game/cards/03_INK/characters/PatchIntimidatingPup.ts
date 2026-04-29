@@ -22,9 +22,11 @@ export default class PatchIntimidatingPup extends CharacterCard {
                 cardTypeFilter: CardType.Character,
                 controller: WildcardRelativePlayer.Any,
                 zoneFilter: ZoneName.Character,
-                immediateEffect: AbilityHelper.immediateEffects.cardLastingEffectUntilStartOfNextTurn({
+                immediateEffect: AbilityHelper.immediateEffects.cardLastingEffectUntilStartOfNextTurn((context) => ({
+                    target: context.target,
+                    targetPlayer: context.player,
                     effect: AbilityHelper.ongoingEffects.modifyStats({ strength: -2, willpower: 0, lore: 0, moveCost: 0, singerValue: 0 }),
-                }),
+                })),
             },
         });
     }

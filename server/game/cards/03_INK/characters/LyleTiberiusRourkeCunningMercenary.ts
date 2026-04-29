@@ -24,7 +24,7 @@ export default class LyleTiberiusRourkeCunningMercenary extends CharacterCard {
                     title: 'Gains Reckless during their next turn.',
                     when: {
                         onBeginRound: (_event, effectContext) =>
-                            effectContext.game.actionPhaseActivePlayer === effectContext.ongoingEffect.target[0].owner,
+                            effectContext.game.actionPhaseActivePlayer === effectContext.ongoingEffect.target[0].controller,
                     },
                     immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect({
                         effect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Reckless }),

@@ -20,13 +20,13 @@ export default class OlafCarrotEnthusiast extends CharacterCard {
                 target: context.source.controller.getPlayCharacters({
                     condition: (c) => c !== context.source,
                 }),
-                effect: AbilityHelper.ongoingEffects.modifyStats({
+                effect: AbilityHelper.ongoingEffects.modifyStats(() => ({
                     strength: context.source.getStrength(),
                     willpower: 0,
                     lore: 0,
                     moveCost: 0,
                     singerValue: 0,
-                }),
+                })),
             })),
         });
     }

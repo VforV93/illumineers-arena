@@ -2,7 +2,7 @@ import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
-// rules_text: HIVE MIND This character gets +1 for each other character you have in play.
+// rules_text: HIVE MIND This character gets +1 {S} for each other character you have in play.
 // flavor_text: Cy-Bugs are like a virus. They don't know they're in a game. —Calhoun
 
 export default class CyBugInvasiveEnemy extends CharacterCard {

@@ -13,7 +13,7 @@ export default class ScroogeMcDuckGhostlyEbenezer extends CharacterCard {
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addConstantAbility({
-            title: '[COUNTING COINS] This character gets +1<STRENGTH> and +1<WILLPOWER> for each card under him.',
+            title: '[COUNTING COINS] This character gets +1 <STRENGTH> and +1 <WILLPOWER> for each card under him.',
             matchTarget: (card, context) => card === context.source && card.isCharacter() && card.hasCardUnder(),
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats((card, context) => {
                 const cardsUnderCount = card.numberOfCardsUnder();

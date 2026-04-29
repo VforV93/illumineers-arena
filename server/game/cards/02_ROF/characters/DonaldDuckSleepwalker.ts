@@ -17,7 +17,7 @@ export default class DonaldDuckSleepwalker extends CharacterCard {
             title: '[STARTLED AWAKE] Whenever you play an action, this character gets +2 <STRENGTH> this turn.',
             when: {
                 onCardPlayed: (event, context) =>
-                    event.card.isAction() && event.player === context.source.owner,
+                    event.card.isAction() && event.player === context.source.controller,
             },
             immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect((context) => ({
                 target: context.source,

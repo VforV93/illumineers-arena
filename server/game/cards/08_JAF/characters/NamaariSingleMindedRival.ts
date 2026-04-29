@@ -46,7 +46,7 @@ export default class NamaariSingleMindedRival extends CharacterCard {
         });
 
         registrar.addConstantAbility({
-            title: '[EXTREME FOCUS] This character gets +1 for each card in your discard.',
+            title: '[EXTREME FOCUS] This character gets +1 <STRENGTH> for each card in your discard.',
             matchTarget: (card, context) => card === context.source,
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats((card, context) => ({
                 strength: context.player.discard.length,

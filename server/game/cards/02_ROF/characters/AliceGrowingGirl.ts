@@ -16,7 +16,7 @@ export default class AliceGrowingGirl extends CharacterCard {
         registrar.addConstantAbility({
             title: '[GOOD ADVICE] Your other characters gain Support.',
             matchTarget: (card, context) =>
-                card.owner === context.source.owner && card.uuid !== context.source.uuid && card.isCharacter(),
+                card.controller === context.source.controller && card.uuid !== context.source.uuid && card.isCharacter(),
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Support })
         });
 

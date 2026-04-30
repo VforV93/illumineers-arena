@@ -2,7 +2,7 @@
 
 import AbilityHelper from '../../../AbilityHelper';
 import { SongCard } from '../../../core/card/SongCard';
-import { AbilityRestriction, CardType, WildcardRelativePlayer, WildcardZoneName } from '../../../core/Constants';
+import { AbilityRestriction, CardType, WildcardRelativePlayer, ZoneName } from '../../../core/Constants';
 
 import type { ISongCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
 
@@ -25,12 +25,17 @@ export default class WhenWillMyLifeBegin extends SongCard {
                         activePromptTitle: 'Chosen character can\'t challenge during their next turn.',
                         cardTypeFilter: CardType.Character,
                         controller: WildcardRelativePlayer.Any,
-                        zoneFilter: WildcardZoneName.AnyPlay,
-                        immediateEffect: AbilityHelper.immediateEffects.cardLastingEffectUntilStartOfNextTurn((context) => ({
-                            target: context.target,
-                            effect: AbilityHelper.ongoingEffects.cardCannot({ cannot: AbilityRestriction.Attack }),
-                            targetPlayer: context.target.owner
-                        }))
+                        zoneFilter: ZoneName.Character,
+                        immediateEffect: AbilityHelper.immediateEffects.delayedCardEffect({
+                            title: 'Can\'t challenge during their next turn.',
+                            when: {
+                                onBeginRound: (_event, effectContext) =>
+                                    effectContext.game.actionPhaseActivePlayer === effectContext.ongoingEffect.target[0].owner,
+                            },
+                            immediateEffect: AbilityHelper.immediateEffects.forThisTurnCardEffect({
+                                effect: AbilityHelper.ongoingEffects.cardCannot({ cannot: AbilityRestriction.Attack }),
+                            }),
+                        }),
                     }),
                 }),
             }),

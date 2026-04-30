@@ -26,7 +26,7 @@ export default class CamiloMadrigalFamilyCopycat extends CharacterCard {
                 immediateEffect: AbilityHelper.immediateEffects.sequential((context) => [
                     AbilityHelper.immediateEffects.gainLore({
                         target: context.player,
-                        loreAmount: context.target.getQuestValue(),
+                        loreAmount: context.target?.getQuestValue() ?? 0,
                         type: GainLoreType.Other,
                     }),
                     AbilityHelper.immediateEffects.returnToHand({ target: context.target }),

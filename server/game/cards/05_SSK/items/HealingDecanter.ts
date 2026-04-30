@@ -20,17 +20,15 @@ export default class HealingDecanter extends ItemCard {
             cost: AbilityHelper.costs.exhaustSelf(),
             targetResolver: {
                 cardTypeFilter: CardType.Character,
-                controller: WildcardRelativePlayer.Any,
                 zoneFilter: ZoneName.Character,
-                cardCondition: (card) => card.isCharacter(),
+                controller: WildcardRelativePlayer.Any,
                 immediateEffect: AbilityHelper.immediateEffects.distributeHealingAmong({
                     amountToDistribute: 2,
                     canChooseNoTargets: true,
                     isRemoving: true,
                     cardTypeFilter: CardType.Character,
                     controller: WildcardRelativePlayer.Any,
-                    zoneFilter: ZoneName.Character,
-                    cardCondition: (card) => card.isCharacter() && card.damage > 0
+                    zoneFilter: ZoneName.Character
                 })
             }
         });

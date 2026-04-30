@@ -17,15 +17,16 @@ export default class DontLetTheFrostbiteBite extends SongCard {
     public override setupCardAbilities(registrar: ISongCardAbilityRegistrar) {
         registrar.setActionAbility({
             title: 'Ready all your characters. They can\'t quest for the rest of this turn.',
-            immediateEffect: AbilityHelper.immediateEffects.sequential((context) => [
-                AbilityHelper.immediateEffects.ready({
-                    target: context.player.getPlayCharacters()
-                }),
-                AbilityHelper.immediateEffects.forThisTurnCardEffect({
-                    target: context.player.getPlayCharacters(),
-                    effect: AbilityHelper.ongoingEffects.cardCannot({ cannot: AbilityRestriction.Quest })
-                })
-            ])
+            immediateEffect: AbilityHelper.immediateEffects.sequential((context) => {
+                const characters = context.player.getPlayCharacters();
+                return [
+                    AbilityHelper.immediateEffects.ready(() => ({ target: characters })),
+                    AbilityHelper.immediateEffects.forThisTurnCardEffect(() => ({
+                        target: characters,
+                        effect: AbilityHelper.ongoingEffects.cardCannot({ cannot: AbilityRestriction.Quest })
+                    }))
+                ];
+            })
         });
     }
 }

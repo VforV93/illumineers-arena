@@ -10,7 +10,7 @@ export default class TheGreatIlluminary extends LocationCard {
     protected override getImplementationId() {
         return {
             id: '169_SSK',
-            internalName: 'the great illuminary',
+            internalName: 'the great illuminary_radiant ballroom',
         };
     }
 

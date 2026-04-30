@@ -2,7 +2,7 @@
 
 import AbilityHelper from '../../../AbilityHelper';
 import { LocationCard } from '../../../core/card/LocationCard';
-import { KeywordName } from '../../../core/Constants';
+import { KeywordName, RelativePlayer } from '../../../core/Constants';
 
 import type { IInPlayCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
 
@@ -10,16 +10,16 @@ export default class TropicalRainforest extends LocationCard {
     protected override getImplementationId() {
         return {
             id: '102_SSK',
-            internalName: 'tropical rainforest',
+            internalName: 'tropical rainforest_jaguar lair',
         };
     }
 
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
         registrar.addConstantAbility({
             title: '[SNACK TIME] Opposing damaged characters gain Reckless.',
-            matchTarget: (card, context) =>
+            targetController: RelativePlayer.Opponent,
+            matchTarget: (card) =>
                 card.isCharacter() &&
-                card.controller !== context.source.controller &&
                 card.damage > 0,
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Reckless })
         });

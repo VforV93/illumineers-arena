@@ -28,7 +28,6 @@ describe('Amber Chromicon', function () {
                     expect(context.amberChromicon.exerted).toBe(true);
                 });
             });
-
         });
     });
 });

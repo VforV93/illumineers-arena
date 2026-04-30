@@ -1,12 +1,12 @@
-describe("Seven Dwarfs' Mine - Secure Fortress", function () {
+describe('Seven Dwarfs\' Mine - Secure Fortress', function () {
     integration(function (contextRef) {
-        describe("[MOUNTAIN DEFENSE] During your turn, the first time you move a character here, you may deal 1 damage to chosen character. If the moved character is a Knight, deal 2 damage instead.", function () {
+        describe('[MOUNTAIN DEFENSE] During your turn, the first time you move a character here, you may deal 1 damage to chosen character. If the moved character is a Knight, deal 2 damage instead.', function () {
             describe('when moving a non-Knight character here', function () {
                 beforeEach(function () {
                     return contextRef.setupTestAsync({
                         phase: 'action',
                         player1: {
-                            location: ["seven dwarfs' mine_secure fortress"],
+                            location: ['seven dwarfs\' mine_secure fortress'],
                             character: ['elsa_snow queen', 'flounder_voice of reason'],
                             inkwell: 10
                         },
@@ -66,7 +66,7 @@ describe("Seven Dwarfs' Mine - Secure Fortress", function () {
                     return contextRef.setupTestAsync({
                         phase: 'action',
                         player1: {
-                            location: ["seven dwarfs' mine_secure fortress"],
+                            location: ['seven dwarfs\' mine_secure fortress'],
                             character: ['doc_bold knight', 'elsa_snow queen'],
                             inkwell: 10
                         },

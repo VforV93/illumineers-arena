@@ -1,13 +1,13 @@
-describe("Ratigan's Party - Seedy Back Room", function () {
+describe('Ratigan\'s Party - Seedy Back Room', function () {
     integration(function (contextRef) {
-        describe("[MISFITS' REVELRY] While you have a damaged character here, this location gets +2 <LORE>.", function () {
+        describe('[MISFITS\' REVELRY] While you have a damaged character here, this location gets +2 <LORE>.', function () {
             describe('when a damaged character is at this location', function () {
                 beforeEach(function () {
                     return contextRef.setupTestAsync({
                         phase: 'action',
                         player1: {
                             location: [{
-                                card: "ratigan's party_seedy back room",
+                                card: 'ratigan\'s party_seedy back room',
                                 charactersIn: ['elsa_snow queen']
                             }],
                             character: [{ card: 'elsa_snow queen', damage: 1 }]
@@ -16,7 +16,7 @@ describe("Ratigan's Party - Seedy Back Room", function () {
                     });
                 });
 
-                it("should grant +2 lore to this location while a damaged character is here", function () {
+                it('should grant +2 lore to this location while a damaged character is here', function () {
                     const { context } = contextRef;
 
                     expect(context.ratigansPartySeedyBackRoom.getQuestValue()).toBe(2);
@@ -29,7 +29,7 @@ describe("Ratigan's Party - Seedy Back Room", function () {
                         phase: 'action',
                         player1: {
                             location: [{
-                                card: "ratigan's party_seedy back room",
+                                card: 'ratigan\'s party_seedy back room',
                                 charactersIn: ['elsa_snow queen']
                             }],
                             character: ['elsa_snow queen']

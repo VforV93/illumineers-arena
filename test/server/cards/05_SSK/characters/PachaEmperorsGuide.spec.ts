@@ -1,11 +1,11 @@
-describe("Pacha Emperor's Guide", function () {
+describe('Pacha Emperor\'s Guide', function () {
     integration(function (contextRef) {
         describe('[HELPFUL SUPPLIES] At the start of your turn, if you have an item in play, gain 1 lore.', function () {
             beforeEach(function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        character: ["pacha_emperor's guide"],
+                        character: ['pacha_emperor\'s guide'],
                         item: ['plate armor'],
                         lore: 0
                     },
@@ -28,8 +28,8 @@ describe("Pacha Emperor's Guide", function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        character: ["pacha_emperor's guide"],
-                        location: ["merlin's cottage_the wizard's home"],
+                        character: ['pacha_emperor\'s guide'],
+                        location: ['merlin\'s cottage_the wizard\'s home'],
                         lore: 0
                     },
                     player2: {}
@@ -51,9 +51,9 @@ describe("Pacha Emperor's Guide", function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        character: ["pacha_emperor's guide"],
+                        character: ['pacha_emperor\'s guide'],
                         item: ['plate armor'],
-                        location: ["merlin's cottage_the wizard's home"],
+                        location: ['merlin\'s cottage_the wizard\'s home'],
                         lore: 0
                     },
                     player2: {}

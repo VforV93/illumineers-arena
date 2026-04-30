@@ -10,7 +10,7 @@ describe('Sugar Rush Speedway - Starting Line', function () {
                                 card: 'sugar rush speedway_starting line',
                                 charactersIn: ['elsa_snow queen']
                             },
-                            "rapunzel's tower_secluded prison"
+                            'rapunzel\'s tower_secluded prison'
                         ],
                         character: ['elsa_snow queen'],
                         inkwell: 10

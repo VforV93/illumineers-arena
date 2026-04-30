@@ -1,12 +1,12 @@
-describe("Prince John's Mirror", function () {
+describe('Prince John\'s Mirror', function () {
     integration(function (contextRef) {
-        describe("[YOU LOOK REGAL] If you have Prince John in play, you pay 1 less to play this item.", function () {
+        describe('[YOU LOOK REGAL] If you have Prince John in play, you pay 1 less to play this item.', function () {
             describe('when Prince John is in play', function () {
                 beforeEach(function () {
                     return contextRef.setupTestAsync({
                         phase: 'action',
                         player1: {
-                            hand: ["prince john's mirror"],
+                            hand: ['prince john\'s mirror'],
                             character: ['prince john_greediest of all'],
                             inkwell: 10
                         },
@@ -20,7 +20,7 @@ describe("Prince John's Mirror", function () {
                     const inkBefore = context.player1.exertedInkCount;
 
                     context.player1.clickCard(context.princeJohnsMirror);
-                    context.player1.clickPrompt("Play Prince John's Mirror");
+                    context.player1.clickPrompt('Play Prince John\'s Mirror');
 
                     // Mirror costs 3, with Prince John discount = 2
                     expect(context.princeJohnsMirror).toBeInZone('item');
@@ -33,7 +33,7 @@ describe("Prince John's Mirror", function () {
                     return contextRef.setupTestAsync({
                         phase: 'action',
                         player1: {
-                            hand: ["prince john's mirror"],
+                            hand: ['prince john\'s mirror'],
                             inkwell: 10
                         },
                         player2: {}
@@ -46,7 +46,7 @@ describe("Prince John's Mirror", function () {
                     const inkBefore = context.player1.exertedInkCount;
 
                     context.player1.clickCard(context.princeJohnsMirror);
-                    context.player1.clickPrompt("Play Prince John's Mirror");
+                    context.player1.clickPrompt('Play Prince John\'s Mirror');
 
                     expect(context.princeJohnsMirror).toBeInZone('item');
                     expect(context.player1.exertedInkCount).toBe(inkBefore + 3);
@@ -54,13 +54,13 @@ describe("Prince John's Mirror", function () {
             });
         });
 
-        describe("[A FEELING OF POWER] At the end of each opponent's turn, if they have more than 3 cards in hand, they discard until they have 3.", function () {
+        describe('[A FEELING OF POWER] At the end of each opponent\'s turn, if they have more than 3 cards in hand, they discard until they have 3.', function () {
             describe('when opponent has more than 3 cards', function () {
                 beforeEach(function () {
                     return contextRef.setupTestAsync({
                         phase: 'action',
                         player1: {
-                            item: ["prince john's mirror"]
+                            item: ['prince john\'s mirror']
                         },
                         player2: {
                             hand: ['elsa_snow queen', 'flounder_voice of reason', 'basil_practiced detective'],
@@ -89,7 +89,7 @@ describe("Prince John's Mirror", function () {
                     return contextRef.setupTestAsync({
                         phase: 'action',
                         player1: {
-                            item: ["prince john's mirror"]
+                            item: ['prince john\'s mirror']
                         },
                         player2: {
                             hand: ['elsa_snow queen', 'flounder_voice of reason'],

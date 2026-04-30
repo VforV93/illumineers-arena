@@ -1,6 +1,6 @@
 describe('Bad-Anon - Villain Support Center', function () {
     integration(function (contextRef) {
-        describe("[THERE'S NO ONE I'D RATHER BE THAN ME] Villain characters gain \"<EXERT>, 3 <INK_COST> — Play a character with the same name as this character for free\" while here.", function () {
+        describe('[THERE\'S NO ONE I\'D RATHER BE THAN ME] Villain characters gain "<EXERT>, 3 <INK_COST> — Play a character with the same name as this character for free" while here.', function () {
             describe('when a Villain character is at this location', function () {
                 beforeEach(function () {
                     return contextRef.setupTestAsync({

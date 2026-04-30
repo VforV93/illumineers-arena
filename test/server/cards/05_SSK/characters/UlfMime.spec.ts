@@ -19,7 +19,7 @@ describe('Ulf Mime', function () {
                     // Ulf (cost=4) >= song cost (3), so normally Ulf could sing
                     // But the restriction prevents it
                     context.player1.clickCard(context.weKnowTheWay);
-                    expect(context.player1).not.toHaveEnabledPromptButton("Play We Know the Way (Sing)");
+                    expect(context.player1).not.toHaveEnabledPromptButton('Play We Know the Way (Sing)');
                     context.player1.clickPrompt('Cancel');
                 });
             });
@@ -40,7 +40,7 @@ describe('Ulf Mime', function () {
                     const { context } = contextRef;
 
                     context.player1.clickCard(context.weKnowTheWay);
-                    context.player1.clickPrompt("Play We Know the Way");
+                    context.player1.clickPrompt('Play We Know the Way');
 
                     expect(context.weKnowTheWay).toBeInZone('discard');
                 });

@@ -1,11 +1,11 @@
-describe("Merlin's Carpetbag", function () {
+describe('Merlin\'s Carpetbag', function () {
     integration(function (contextRef) {
-        describe("[HOCKETY POCKETY] <EXERT>, 1 — Return an item card from your discard to your hand.", function () {
+        describe('[HOCKETY POCKETY] <EXERT>, 1 — Return an item card from your discard to your hand.', function () {
             beforeEach(function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        item: ["merlin's carpetbag"],
+                        item: ['merlin\'s carpetbag'],
                         discard: ['ruby chromicon'],
                         inkwell: 5
                     },
@@ -19,7 +19,7 @@ describe("Merlin's Carpetbag", function () {
                 expect(context.rubyChromicon).toBeInZone('discard');
 
                 context.player1.clickCard(context.merlinsCarpetbag);
-                context.player1.clickPrompt("[HOCKETY POCKETY] <EXERT>, 1 <INK_COST> — Return an item card from your discard to your hand.");
+                context.player1.clickPrompt('[HOCKETY POCKETY] <EXERT>, 1 <INK_COST> — Return an item card from your discard to your hand.');
                 context.player1.clickCard(context.rubyChromicon);
 
                 expect(context.rubyChromicon).toBeInZone('hand');

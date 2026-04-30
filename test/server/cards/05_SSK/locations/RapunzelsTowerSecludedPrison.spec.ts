@@ -1,11 +1,11 @@
-describe("Rapunzel's Tower - Secluded Prison", function () {
+describe('Rapunzel\'s Tower - Secluded Prison', function () {
     integration(function (contextRef) {
-        describe("[SAFE AND SOUND] Characters get +3 <WILLPOWER> while here.", function () {
+        describe('[SAFE AND SOUND] Characters get +3 <WILLPOWER> while here.', function () {
             beforeEach(function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        location: ["rapunzel's tower_secluded prison"],
+                        location: ['rapunzel\'s tower_secluded prison'],
                         character: ['elsa_snow queen', 'flounder_voice of reason'],
                         inkwell: 5
                     },

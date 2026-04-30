@@ -1,12 +1,12 @@
-describe("Elsa's Ice Palace - Place of Solitude", function () {
+describe('Elsa\'s Ice Palace - Place of Solitude', function () {
     integration(function (contextRef) {
-        describe("[ETERNAL WINTER] When you play this location, choose an exerted character. While this location is in play, that character can't ready at the start of their turn.", function () {
+        describe('[ETERNAL WINTER] When you play this location, choose an exerted character. While this location is in play, that character can\'t ready at the start of their turn.', function () {
             describe('when targeting an opposing exerted character', function () {
                 beforeEach(function () {
                     return contextRef.setupTestAsync({
                         phase: 'action',
                         player1: {
-                            hand: ["elsa's ice palace_place of solitude"],
+                            hand: ['elsa\'s ice palace_place of solitude'],
                             inkwell: 10
                         },
                         player2: {
@@ -15,12 +15,12 @@ describe("Elsa's Ice Palace - Place of Solitude", function () {
                     });
                 });
 
-                it("should prevent the chosen character from readying at the start of their turn", function () {
+                it('should prevent the chosen character from readying at the start of their turn', function () {
                     const { context } = contextRef;
 
                     // Play Elsa's Ice Palace
                     context.player1.clickCard(context.elsasIcePalacePlaceOfSolitude);
-                    context.player1.clickPrompt("Play Elsa's Ice Palace");
+                    context.player1.clickPrompt('Play Elsa\'s Ice Palace');
 
                     // Target Flounder (exerted)
                     context.player1.clickCard(context.flounderVoiceOfReason);

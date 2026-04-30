@@ -1,4 +1,4 @@
-describe("Queen's Sensor Core", function () {
+describe('Queen\'s Sensor Core', function () {
     integration(function (contextRef) {
         describe('[SYMBOL OF NOBILITY] At the start of your turn, if you have a Princess or Queen character in play, gain 1 lore.', function () {
             describe('when a Queen character is in play', function () {
@@ -6,7 +6,7 @@ describe("Queen's Sensor Core", function () {
                     return contextRef.setupTestAsync({
                         phase: 'action',
                         player1: {
-                            item: ["queen's sensor core"],
+                            item: ['queen\'s sensor core'],
                             character: ['elsa_snow queen'],
                             lore: 0
                         },
@@ -29,7 +29,7 @@ describe("Queen's Sensor Core", function () {
                     return contextRef.setupTestAsync({
                         phase: 'action',
                         player1: {
-                            item: ["queen's sensor core"],
+                            item: ['queen\'s sensor core'],
                             character: ['flounder_voice of reason'],
                             lore: 0
                         },
@@ -48,13 +48,13 @@ describe("Queen's Sensor Core", function () {
             });
         });
 
-        describe("[ROYAL SEARCH] <EXERT>, 2 — Reveal top card of deck; if Princess or Queen, optionally put it into hand.", function () {
+        describe('[ROYAL SEARCH] <EXERT>, 2 — Reveal top card of deck; if Princess or Queen, optionally put it into hand.', function () {
             describe('when a Princess or Queen is on top of the deck', function () {
                 beforeEach(function () {
                     return contextRef.setupTestAsync({
                         phase: 'action',
                         player1: {
-                            item: ["queen's sensor core"],
+                            item: ['queen\'s sensor core'],
                             deck: ['elsa_snow queen', 'flounder_voice of reason'],
                             inkwell: 10
                         },
@@ -66,7 +66,7 @@ describe("Queen's Sensor Core", function () {
                     const { context } = contextRef;
 
                     context.player1.clickCard(context.queensSensorCore);
-                    context.player1.clickPrompt("[ROYAL SEARCH] <EXERT>, 2 <INK_COST> — Reveal the top card of your deck. If it's a Princess or Queen character card, you may put it into your hand. Otherwise, put it on the top of your deck.");
+                    context.player1.clickPrompt('[ROYAL SEARCH] <EXERT>, 2 <INK_COST> — Reveal the top card of your deck. If it\'s a Princess or Queen character card, you may put it into your hand. Otherwise, put it on the top of your deck.');
 
                     context.player1.clickPrompt('Trigger');
 
@@ -79,7 +79,7 @@ describe("Queen's Sensor Core", function () {
                     const { context } = contextRef;
 
                     context.player1.clickCard(context.queensSensorCore);
-                    context.player1.clickPrompt("[ROYAL SEARCH] <EXERT>, 2 <INK_COST> — Reveal the top card of your deck. If it's a Princess or Queen character card, you may put it into your hand. Otherwise, put it on the top of your deck.");
+                    context.player1.clickPrompt('[ROYAL SEARCH] <EXERT>, 2 <INK_COST> — Reveal the top card of your deck. If it\'s a Princess or Queen character card, you may put it into your hand. Otherwise, put it on the top of your deck.');
 
                     context.player1.clickPrompt('Pass');
 
@@ -92,7 +92,7 @@ describe("Queen's Sensor Core", function () {
                     return contextRef.setupTestAsync({
                         phase: 'action',
                         player1: {
-                            item: ["queen's sensor core"],
+                            item: ['queen\'s sensor core'],
                             deck: ['flounder_voice of reason', 'elsa_snow queen'],
                             inkwell: 10
                         },
@@ -106,7 +106,7 @@ describe("Queen's Sensor Core", function () {
                     const deckSizeBefore = context.player1.deck.length;
 
                     context.player1.clickCard(context.queensSensorCore);
-                    context.player1.clickPrompt("[ROYAL SEARCH] <EXERT>, 2 <INK_COST> — Reveal the top card of your deck. If it's a Princess or Queen character card, you may put it into your hand. Otherwise, put it on the top of your deck.");
+                    context.player1.clickPrompt('[ROYAL SEARCH] <EXERT>, 2 <INK_COST> — Reveal the top card of your deck. If it\'s a Princess or Queen character card, you may put it into your hand. Otherwise, put it on the top of your deck.');
 
                     expect(context.flounderVoiceOfReason).toBeInZone('deck');
                     expect(context.player1.deck.length).toBe(deckSizeBefore);

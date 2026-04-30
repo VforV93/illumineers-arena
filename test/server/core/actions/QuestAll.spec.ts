@@ -249,7 +249,39 @@ describe('QuestAll action', function () {
         });
 
         // -----------------------------------------------------------------------
-        // Suite 8: Non-active player cannot questAll
+        // Suite 8: Quest All stops when lore threshold is reached mid-chain
+        // -----------------------------------------------------------------------
+        describe('when player is one lore away from winning and has multiple questable characters', function () {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        lore: 19,
+                        character: ['elsa_snow queen', 'doc_bold knight']
+                    },
+                    player2: {
+                        character: []
+                    }
+                });
+            });
+
+            it('should stop questing after the first character wins the game and not continue the chain', function () {
+                const { context } = contextRef;
+
+                context.player1.questAll();
+
+                // Player 1 should have exactly 20 lore — only the first quest resolved
+                expect(context.player1.lore).toBe(20);
+                // One character quested (exerted), the other was never reached
+                const exertedCount = [context.elsaSnowQueen, context.docBoldKnight].filter((c) => c.exerted).length;
+                expect(exertedCount).toBe(1);
+                // The game should be over with player1 as the winner
+                expect(context.game.winnerNames).toContain('player1');
+            });
+        });
+
+        // -----------------------------------------------------------------------
+        // Suite 9: Non-active player cannot questAll
         // -----------------------------------------------------------------------
         describe('when the non-active player calls questAll', function () {
             beforeEach(function () {

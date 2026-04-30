@@ -126,6 +126,13 @@ export class ActionWindow extends UiPrompt {
      * Calls complete() when the queue is empty.
      */
     private tryQuestNextCard(): void {
+        // Stop the chain if the game has already ended (e.g. a quest crossed the lore threshold).
+        if (this.game.winnerNames.length > 0) {
+            this.autoQuestCards = [];
+            this.complete();
+            return;
+        }
+
         while (this.autoQuestCards.length > 0) {
             const card = this.autoQuestCards.shift();
             if (card === undefined) {

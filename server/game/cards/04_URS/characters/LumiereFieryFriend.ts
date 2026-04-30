@@ -14,7 +14,7 @@ export default class LumiereFieryFriend extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addConstantAbility({
             title: '[FERVENT ADDRESS] Your other characters get +1<STRENGTH>.',
-            matchTarget: (card, context) => card.owner === context.source.owner && card !== context.source && card.isCharacter(),
+            matchTarget: (card, context) => card.controller === context.source.controller && card !== context.source && card.isCharacter(),
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats({
                 strength: 1,
                 willpower: 0,

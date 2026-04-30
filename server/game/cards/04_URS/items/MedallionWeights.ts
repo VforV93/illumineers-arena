@@ -20,7 +20,8 @@ export default class MedallionWeights extends ItemCard {
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,
                 immediateEffect: AbilityHelper.immediateEffects.simultaneous([
-                    AbilityHelper.immediateEffects.forThisTurnCardEffect({
+                    AbilityHelper.immediateEffects.forThisTurnCardEffect((context) => ({
+                        target: context.target,
                         effect: AbilityHelper.ongoingEffects.modifyStats({
                             strength: 2,
                             willpower: 0,
@@ -28,8 +29,9 @@ export default class MedallionWeights extends ItemCard {
                             moveCost: 0,
                             singerValue: 0
                         })
-                    }),
-                    AbilityHelper.immediateEffects.forThisTurnCardEffect({
+                    })),
+                    AbilityHelper.immediateEffects.forThisTurnCardEffect((context) => ({
+                        target: context.target,
                         effect: AbilityHelper.ongoingEffects.gainAbility({
                             title: 'Whenever this character challenges another character this turn, you may draw a card.',
                             type: AbilityType.Triggered,
@@ -41,7 +43,7 @@ export default class MedallionWeights extends ItemCard {
                             optional: true,
                             immediateEffect: AbilityHelper.immediateEffects.draw()
                         })
-                    })
+                    }))
                 ])
             }
         });

@@ -4,6 +4,8 @@ import { TargetMode } from '../../../core/Constants';
 
 import type { ISongCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
 
+// rules_text: Sing Together 8 (Any number of your or your teammates' characters with total cost 8 or more may to sing this song for free.) Look at the top 7 cards of your deck. Put 2 into your hand and the rest on the bottom of your deck in any order.
+
 export default class DigALittleDeeper extends SongCard {
     protected override getImplementationId () {
         return {

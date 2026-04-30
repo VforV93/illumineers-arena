@@ -1,10 +1,12 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
-
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
-export default class DaisyDuckMusketeeerSpy extends CharacterCard {
-    protected override getImplementationId() {
+// rules_text: INFILTRATION When you play this character, each opponent chooses and discards a card.
+// flavor_text: She has a talent for thwarting hidden schemes.
+
+export default class DaisyDuckMusketeerSpy extends CharacterCard {
+    protected override getImplementationId () {
         return {
             id: '7_URS',
             internalName: 'daisy duck_musketeer spy',

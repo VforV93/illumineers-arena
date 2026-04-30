@@ -18,25 +18,21 @@ export default class PachaEmperorsGuide extends CharacterCard {
         registrar.addTriggeredAbility({
             title: '[HELPFUL SUPPLIES] At the start of your turn, if you have an item in play, gain 1 lore.',
             when: {
-                onSetPhase: (_event, context) => context.game.actionPhaseActivePlayer === context.source.owner
+                onSetPhase: (_event, context) =>
+                    context.game.actionPhaseActivePlayer === context.source.owner &&
+                    context.source.owner.getPlayItems().length > 0
             },
-            immediateEffect: AbilityHelper.immediateEffects.conditional((context) => ({
-                condition: () => context.player.getPlayItems().length > 0,
-                onTrue: AbilityHelper.immediateEffects.gainLore({ type: GainLoreType.Other, loreAmount: 1 }),
-                onFalse: AbilityHelper.immediateEffects.noAction()
-            }))
+            immediateEffect: AbilityHelper.immediateEffects.gainLore({ type: GainLoreType.Other, loreAmount: 1 })
         });
 
         registrar.addTriggeredAbility({
             title: '[PERFECT DIRECTIONS] At the start of your turn, if you have a location in play, gain 1 lore.',
             when: {
-                onSetPhase: (_event, context) => context.game.actionPhaseActivePlayer === context.source.owner
+                onSetPhase: (_event, context) =>
+                    context.game.actionPhaseActivePlayer === context.source.owner &&
+                    context.source.owner.getPlayLocations().length > 0
             },
-            immediateEffect: AbilityHelper.immediateEffects.conditional((context) => ({
-                condition: () => context.player.getPlayLocations().length > 0,
-                onTrue: AbilityHelper.immediateEffects.gainLore({ type: GainLoreType.Other, loreAmount: 1 }),
-                onFalse: AbilityHelper.immediateEffects.noAction()
-            }))
+            immediateEffect: AbilityHelper.immediateEffects.gainLore({ type: GainLoreType.Other, loreAmount: 1 })
         });
     }
 }

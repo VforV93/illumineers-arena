@@ -40,6 +40,8 @@ describe('Cogsworth Majordomo', function () {
                     // After player1 passes, player2's turn begins — debuff expires (Pete is player2's card)
                     context.player1.passAction();
 
+                    expect(context.peteGamesReferee.getStrength()).toBe(strengthBefore - 2);
+                    context.player2.passAction();
                     expect(context.peteGamesReferee.getStrength()).toBe(strengthBefore);
                 });
             });

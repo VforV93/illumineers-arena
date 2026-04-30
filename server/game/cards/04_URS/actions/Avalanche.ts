@@ -1,6 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { ActionCard } from '../../../core/card/ActionCard';
-import { CardType, DamageCounterType, WildcardRelativePlayer, ZoneName } from '../../../core/Constants';
+import { CardType, WildcardRelativePlayer, ZoneName } from '../../../core/Constants';
 
 import type { IActionCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
 
@@ -19,14 +19,13 @@ export default class Avalanche extends ActionCard {
         registrar.setActionAbility({
             title: 'Deal 1 damage to each opposing character. You may banish chosen location.',
             immediateEffect: AbilityHelper.immediateEffects.sequential((context) => [
-                AbilityHelper.immediateEffects.damageCounter(() => ({
-                    type: DamageCounterType.Add,
+                AbilityHelper.immediateEffects.damage({
                     amount: 1,
                     target: context.player.opponent.getPlayCharacters(),
-                })),
+                }),
                 AbilityHelper.immediateEffects.selectCard({
                     activePromptTitle: 'You may banish a location.',
-                    optional: true,
+                    canChooseNoCards: true,
                     cardTypeFilter: CardType.Location,
                     controller: WildcardRelativePlayer.Any,
                     zoneFilter: ZoneName.Location,

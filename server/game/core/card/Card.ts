@@ -1111,10 +1111,15 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     }
 
     protected buildKeywordsSummary(): { name: string; number?: number }[] {
-        return this.keywords.map((keyword) => ({
-            name: keyword.name,
-            ...(keyword.hasNumericValue() && { number: keyword.value }),
-        }));
+        return this.keywords.map((keyword) => {
+            if (keyword.hasCostValue()) {
+                return keyword.getShiftSummaryInfo();
+            }
+            return {
+                name: keyword.name,
+                ...(keyword.hasNumericValue() && { number: keyword.value }),
+            };
+        });
     }
 
     public addPrintedTextAbility(props: IPrintedTextAbility): void {

@@ -128,6 +128,19 @@ export class KeywordWithCostValues extends KeywordInstance {
 
         return new KeywordWithCostValues(keywordName, card, inkcost, additionalCosts, discardCardTypeFilter, targetCardName, targetCardSubtype);
     }
+
+    public getShiftSummaryInfo(): { name: string; number?: number } {
+        if (this.discardCardTypeFilter != null) {
+            return { name: 'discard shift' };
+        }
+        if (this.targetCardSubtype === Subtype.Puppy) {
+            return { name: 'puppy shift', number: this.inkcost };
+        }
+        if (this.targetCardSubtype === WildcardSubtype.Any) {
+            return { name: 'universal shift', number: this.inkcost };
+        }
+        return { name: 'shift', number: this.inkcost };
+    }
 }
 
 export class KeywordWithAbilityDefinition<TSource extends Card = Card, TAbilityProps = IAbilityPropsWithType<TSource>> extends KeywordInstance {

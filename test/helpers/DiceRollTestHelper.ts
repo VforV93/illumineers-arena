@@ -20,7 +20,7 @@ export function isDiceRollActive(game: any): boolean {
 
 /**
  * Drives the RollDicePrompt state machine to completion.
- * Handles ties (re-rolls) automatically. After this returns,
+ * The server breaks ties in one round (distinct re-roll). After this returns,
  * game.firstPlayerChooser is set and the ChooseModal is active.
  */
 export function skipDiceRoll(game: any): void {
@@ -45,7 +45,7 @@ export function skipDiceRoll(game: any): void {
             }
         }
 
-        // Step 2: ack for players in tieLocked or resultsLocked.
+        // Step 2: ack for players in resultsLocked (ties are resolved server-side).
         for (const player of game.getPlayers()) {
             if (!isDiceRollActive(game)) {
                 break;
@@ -54,7 +54,7 @@ export function skipDiceRoll(game: any): void {
             if (!prompt) {
                 continue;
             }
-            if (prompt.menuTitle === 'It\'s a tie!' || prompt.menuTitle === 'Dice rolled!') {
+            if (prompt.menuTitle === 'Dice rolled!') {
                 game.menuButton(player.id, 'ack', prompt.promptUuid, 'menuButton');
                 game.continue();
             }

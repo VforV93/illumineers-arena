@@ -8,21 +8,31 @@ const ROLL_ARG = 'roll';
 const ACK_ARG = 'ack';
 
 /**
- * Phase progression:
- *  rolling      – accepting rolls; roll button shown to players who haven't rolled yet
- *  tieLocked    – both players rolled with the same value; rolls are kept so both
- *                 clients can animate, then ack; after acks rolls are cleared and
- *                 the prompt returns to "rolling" for a re-roll
- *  resultsLocked – both players rolled with a different value; rolls are kept so
- *                 both clients can animate, then ack; after acks the ChooseModal
- *                 is queued and the prompt completes
+ * Uniform random ordered pair (a, b) with a, b in 1..6 and a != b (30 equally likely outcomes).
  */
-type Phase = 'rolling' | 'tieLocked' | 'resultsLocked';
+function rollDistinctOrderedPair(rng: () => number): [number, number] {
+    const idx = Math.floor(rng() * 30);
+    const first = Math.floor(idx / 5) + 1;
+    let second = (idx % 5) + 1;
+    if (second >= first) {
+        second++;
+    }
+    return [first, second];
+}
+
+/**
+ * Phase progression:
+ *  rolling       – accepting rolls; roll button shown to players who haven't rolled yet
+ *  resultsLocked – both players rolled; if they tied, rolls are replaced with a fresh
+ *                  distinct pair before leaving this handler so there is always a winner.
+ *                  Rolls are kept so clients can animate, then ack; after acks the
+ *                  ChooseModal is queued and the prompt completes
+ */
+type Phase = 'rolling' | 'resultsLocked';
 
 export class RollDicePrompt extends UiPrompt {
     private rolls = new Map<Player, number>();
     private acks = new Set<Player>();
-    private lastTie = false;
     private phase: Phase = 'rolling';
 
     public constructor(game: Game) {
@@ -41,9 +51,6 @@ export class RollDicePrompt extends UiPrompt {
 
         let menuTitle: string;
         switch (this.phase) {
-            case 'tieLocked':
-                menuTitle = 'It\'s a tie!';
-                break;
             case 'resultsLocked':
                 menuTitle = 'Dice rolled!';
                 break;
@@ -65,7 +72,7 @@ export class RollDicePrompt extends UiPrompt {
             diceRollState: {
                 myRoll,
                 opponentRoll,
-                isTie: this.lastTie,
+                isTie: false,
                 hasRolled,
             },
         };
@@ -98,24 +105,21 @@ export class RollDicePrompt extends UiPrompt {
 
         if (allRolled) {
             const [a, b] = players;
-            const rollA = this.rolls.get(a) ?? 0;
-            const rollB = this.rolls.get(b) ?? 0;
+            let rollA = this.rolls.get(a) ?? 0;
+            let rollB = this.rolls.get(b) ?? 0;
 
             if (rollA === rollB) {
-                // Tie: enter tieLocked so both clients can animate the tied values
-                // before the rolls are cleared. Rolls are NOT cleared yet.
-                this.lastTie = true;
-                this.phase = 'tieLocked';
-                this.autoAckBots();
-            } else {
-                // Winner decided: enter resultsLocked so both clients can animate
-                // before the ChooseModal is queued.
-                this.lastTie = false;
-                this.phase = 'resultsLocked';
-                this.autoAckBots();
+                const tied = rollA;
+                const [newA, newB] = rollDistinctOrderedPair(() => this.game.randomGenerator());
+                this.rolls.set(a, newA);
+                this.rolls.set(b, newB);
+                rollA = newA;
+                rollB = newB;
+                this.game.addMessage('Tie at {0}! New rolls: {1} ({2}) vs {3} ({4})', tied, a, newA, b, newB);
             }
-        } else {
-            this.lastTie = false;
+
+            this.phase = 'resultsLocked';
+            this.autoAckBots();
         }
 
         return true;
@@ -146,14 +150,6 @@ export class RollDicePrompt extends UiPrompt {
     private tryFinishAfterAcks(): void {
         const players = this.game.getPlayers();
         if (!players.every((p) => this.acks.has(p))) {
-            return;
-        }
-
-        if (this.phase === 'tieLocked') {
-            // Both players saw the tied animation — clear rolls and re-prompt.
-            this.rolls.clear();
-            this.acks.clear();
-            this.phase = 'rolling';
             return;
         }
 

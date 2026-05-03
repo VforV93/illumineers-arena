@@ -1302,8 +1302,6 @@ class Game extends EventEmitter {
                     this.clearClaimVictory();
                 }
 
-                // Hide inked cards for the player who just passed their turn
-                this.actionPhaseActivePlayer.inkwellZone.hideInkedThisTurnCards();
                 // Rotate active player
                 this.actionPhaseActivePlayer = this.actionPhaseActivePlayer.opponent;
 

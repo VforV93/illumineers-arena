@@ -49,7 +49,8 @@ export class PlayShiftCharacterAction extends PlayCharacterAction {
                 context.game.promptWithHandlerMenu(context.player, {
                     activePromptTitle: `Do you want to play ${context.source.titleAndSubtitle} as Bodyguard?`,
                     source: context.source,
-                    promptType: PromptType.Bag,
+                    gameObject: this.card.uuid,
+                    promptType: PromptType.ChooseModal,
                     choices: ['Play Exerted', 'Play Ready'],
                     handlers: [
                         () => {

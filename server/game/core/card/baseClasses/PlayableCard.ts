@@ -146,7 +146,7 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
         if (playType === PlayType.PlayFromHandShift) {
             if (this.hasSomeKeyword(KeywordName.Shift)) {
                 const shiftKeyword = this.getKeywordsWithCostValues(KeywordName.Shift)[0];  // TODO: only one Shift keyword
-                defaultPlayAction = this.buildPlayCardAction({ ...propertyOverrides, playType, cardSubtype: shiftKeyword.targetCardSubtype, alternatePlayActionInkCost: shiftKeyword.inkcost,
+                defaultPlayAction = this.buildPlayCardAction({ ...propertyOverrides, playType, cardSubtype: shiftKeyword.targetCardSubtype, alternatePlayActionInkCost: shiftKeyword.inkcost, discardCardTypeFilter: shiftKeyword.discardCardTypeFilter,
                     targetMode: TargetMode.Single, // attachTargetCondition: (attachTarget: Card, context: AbilityContext) => attachTarget.type === CardType.Character,
                     targetResolver: { mode: TargetMode.Single, cardTypeFilter: CardType.Character, controller: RelativePlayer.Self } });
             }

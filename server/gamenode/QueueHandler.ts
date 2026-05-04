@@ -6,6 +6,13 @@ import * as Contract from '../game/core/utils/Contract';
 import type { IMatchmakingPlayerEntry, IMatchmakingRule } from './MatchmakingRules';
 import { MatchmakingRule } from './MatchmakingRules';
 import type { IDecklistInternal } from '../utils/deck/DeckInterfaces';
+import type { RankTier } from '../ranking/RankingTypes';
+
+export interface IRankedLobbyUserSnapshot {
+    tier: RankTier;
+    subTier: number | null;
+    masterRank: number | null;
+}
 
 export interface QueuedPlayerToAdd {
     deck: IDecklistInternal;
@@ -13,6 +20,7 @@ export interface QueuedPlayerToAdd {
     user: User;
     mmr?: number;
     queueJoinedAt?: number;
+    rankedLobbySnapshot?: IRankedLobbyUserSnapshot;
 }
 
 export enum QueuedPlayerState {
@@ -169,7 +177,7 @@ export class QueueHandler {
         const queueEntry = this.findPlayerInQueue(userId);
         if (queueEntry && queueEntry.player?.socket?.id === socketId) {
             this.removePlayer(userId, `Temporarily disconnected on socket id ${socketId}`);
-            this.addPlayer(queueEntry.format, { user: queueEntry.player.user, deck: queueEntry.player.deck, mmr: queueEntry.player.mmr, queueJoinedAt: queueEntry.player.queueJoinedAt });
+            this.addPlayer(queueEntry.format, { user: queueEntry.player.user, deck: queueEntry.player.deck, mmr: queueEntry.player.mmr, queueJoinedAt: queueEntry.player.queueJoinedAt, rankedLobbySnapshot: queueEntry.player.rankedLobbySnapshot });
         }
     }
 

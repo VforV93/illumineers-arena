@@ -36,7 +36,7 @@ import {
     handleLinkKofiEmail,
     validateKofiWebhookVerificationToken,
 } from '../services/KofiWebhookService';
-import type { IQueueFormatKey, QueuedPlayer } from './QueueHandler';
+import type { IQueueFormatKey, IRankedLobbyUserSnapshot, QueuedPlayer } from './QueueHandler';
 import { QueueHandler } from './QueueHandler';
 import { usernameContainsProfanity } from '../utils/profanityFilter/ProfanityFilter';
 import { DeckService } from '../utils/deck/DeckService';
@@ -2216,17 +2216,40 @@ Please try again in a bit and, thanks a lot for your patience.`,
             gamesToWinMode
         };
 
-        // Load the player's MMR for this queue so the MmrRangeRule can compare ratings
+        // Load the player's MMR (and ranked snapshot when applicable) for this queue
         let mmr: number | undefined;
+        let rankedLobbySnapshot: IRankedLobbyUserSnapshot | undefined;
         try {
-            const { getRankingKey, DEFAULT_RATING } = await import('../ranking/RankingTypes');
+            const { getRankingKey, DEFAULT_RATING, RankTier } = await import('../ranking/RankingTypes');
             const mongoService = await getMongoDbServiceAsync();
+            const rankingKey = getRankingKey(matchmakingType, format, gamesToWinMode);
+
             if (mongoService) {
-                const rankingKey = getRankingKey(matchmakingType, format, gamesToWinMode);
                 const rankingEntity = await mongoService.getPlayerRankingAsync(user.getId());
-                mmr = rankingEntity?.rankings?.[rankingKey]?.mmr?.rating ?? DEFAULT_RATING.rating;
+                const entry = rankingEntity?.rankings?.[rankingKey];
+                mmr = entry?.mmr?.rating ?? DEFAULT_RATING.rating;
+
+                if (matchmakingType === MatchmakingType.Ranked) {
+                    const tier = entry?.tier ?? RankTier.InkInitiate;
+                    const subTier = entry?.subTier ?? 1;
+                    let masterRank: number | null = null;
+                    if (entry?.isMasterIllumineer && entry?.mmr?.rating != null) {
+                        try {
+                            const result = await mongoService.getMasterIllumineerRankAsync(rankingKey, entry.mmr.rating);
+                            masterRank = result?.rank ?? null;
+                        } catch (miError) {
+                            logger.warn(`GameServer: Failed to load MI rank for user ${user.getId()}`, {
+                                error: miError instanceof Error ? miError.message : String(miError),
+                            });
+                        }
+                    }
+                    rankedLobbySnapshot = { tier, subTier: tier === RankTier.MasterIllumineer ? null : subTier, masterRank };
+                }
             } else {
-                mmr = (await import('../ranking/RankingTypes')).DEFAULT_RATING.rating;
+                mmr = DEFAULT_RATING.rating;
+                if (matchmakingType === MatchmakingType.Ranked) {
+                    rankedLobbySnapshot = { tier: RankTier.InkInitiate, subTier: 1, masterRank: null };
+                }
             }
         } catch (error) {
             logger.error(`GameServer: Failed to load MMR for user ${user.getId()}, using default`, {
@@ -2242,6 +2265,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
                 deck,
                 socket: null,
                 mmr,
+                rankedLobbySnapshot,
             }
         );
 
@@ -2327,6 +2351,20 @@ Please try again in a bit and, thanks a lot for your patience.`,
         // Create the 2 lobby users
         lobby.createLobbyUser(p1.user, p1.deck);
         lobby.createLobbyUser(p2.user, p2.deck);
+
+        // Attach ranked tier snapshot (only present for ranked queues)
+        if (p1.rankedLobbySnapshot != null) {
+            const u1 = lobby.users.find((u) => u.id === p1.user.getId());
+            if (u1) {
+                u1.rankedLobbySnapshot = p1.rankedLobbySnapshot;
+            }
+        }
+        if (p2.rankedLobbySnapshot != null) {
+            const u2 = lobby.users.find((u) => u.id === p2.user.getId());
+            if (u2) {
+                u2.rankedLobbySnapshot = p2.rankedLobbySnapshot;
+            }
+        }
 
         // Save user => lobby mapping
         this.userLobbyMap.set(p1.user.getId(), { lobbyId: lobby.id, role: UserRole.Player });

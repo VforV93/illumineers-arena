@@ -64,6 +64,7 @@ interface LobbyUserWrapper extends LobbySpectatorWrapper {
     importDeckValidationErrors?: IDeckValidationFailures;
     reportedBugs: number;
     role: Role;
+    rankedLobbySnapshot?: import('./QueueHandler').IRankedLobbyUserSnapshot;
 }
 
 export interface RematchRequest {
@@ -436,6 +437,7 @@ export class Lobby {
             role: user.role,
             authenticated: authenticatedStatus,
             chatDisabled: false, // user.socket?.user.getModeration()?.moderationType === ModerationType.Mute || user.id === this.userWhoMutedChat,
+            ...(user.rankedLobbySnapshot != null ? { rankedLobbySnapshot: user.rankedLobbySnapshot } : {}),
         };
 
         const extendedData = fullData ? {

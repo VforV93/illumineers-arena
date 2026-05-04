@@ -27,7 +27,7 @@ import type { Role } from '../utils/RoleUtils';
 import type { Player } from '../game/core/Player';
 import { formatBugReport } from '../utils/bugreport/BugReportFormatter';
 import type { DiscordDispatcher } from '../game/core/DiscordDispatcher';
-import type { IQueueFormatKey } from './QueueHandler';
+import type { IQueueFormatKey, IRankedLobbyUserSnapshot } from './QueueHandler';
 import { SimpleActionTimer } from '../game/core/actionTimer/SimpleActionTimer';
 import { PlayerTimeRemainingStatus } from '../game/core/actionTimer/IActionTimer';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
@@ -64,7 +64,7 @@ interface LobbyUserWrapper extends LobbySpectatorWrapper {
     importDeckValidationErrors?: IDeckValidationFailures;
     reportedBugs: number;
     role: Role;
-    rankedLobbySnapshot?: import('./QueueHandler').IRankedLobbyUserSnapshot;
+    rankedLobbySnapshot?: IRankedLobbyUserSnapshot;
 }
 
 export interface RematchRequest {
@@ -741,7 +741,7 @@ export class Lobby {
                     user.socket.send('connection_error', 'Unable to requeue: deck not found');
                     continue;
                 }
-                this.server.requeueUser(user.socket, this.queueFormatKey, user.socket.user, user.deck.originalDeckList);
+                this.server.requeueUser(user.socket, this.queueFormatKey, user.socket.user, user.deck.originalDeckList, user.rankedLobbySnapshot);
                 user.socket.send('matchmakingFailed', reason === 'declined' ? 'Opponent declined' : 'Player disconnected');
             }
 

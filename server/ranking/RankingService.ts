@@ -14,6 +14,7 @@ import type { IPlayerRankingEntity } from '../services/MongoDBInterfaces';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
 import { logger } from '../logger';
 import { MatchmakingType, type LorcanaGameFormat, type GamesToWinMode } from '../LorcanaGameFormat';
+import type { IRankedLobbyUserSnapshot } from '../gamenode/QueueHandler';
 
 // ---------------------------------------------------------------------------
 // Result interfaces
@@ -166,6 +167,65 @@ export async function getOrCreateRankingAsync(
     }
 
     return { entity, entry: entity.rankings[key] };
+}
+
+/**
+ * Loads the MMR and (for ranked queues) the lobby snapshot for a player joining the matchmaking queue.
+ * Falls back to sensible defaults when the DB is unavailable or the player has no ranking entry yet.
+ */
+export async function loadQueueEntryDataAsync(
+    userId: string,
+    matchmakingType: MatchmakingType,
+    format: LorcanaGameFormat,
+    gamesToWinMode: GamesToWinMode,
+): Promise<{ mmr: number; rankedLobbySnapshot: IRankedLobbyUserSnapshot | undefined }> {
+    const rankingKey = getRankingKey(matchmakingType, format, gamesToWinMode);
+
+    try {
+        const mongoService = await getMongoDbServiceAsync();
+
+        if (!mongoService) {
+            return {
+                mmr: DEFAULT_RATING.rating,
+                rankedLobbySnapshot: matchmakingType === MatchmakingType.Ranked
+                    ? { tier: RankTier.InkInitiate, subTier: 1, masterRank: null }
+                    : undefined,
+            };
+        }
+
+        const rankingEntity = await mongoService.getPlayerRankingAsync(userId);
+        const entry = rankingEntity?.rankings?.[rankingKey];
+        const mmr = entry?.mmr?.rating ?? DEFAULT_RATING.rating;
+
+        if (matchmakingType !== MatchmakingType.Ranked) {
+            return { mmr, rankedLobbySnapshot: undefined };
+        }
+
+        const tier = entry?.tier ?? RankTier.InkInitiate;
+        const subTier = entry?.subTier ?? 1;
+        let masterRank: number | null = null;
+
+        if (entry?.isMasterIllumineer && entry?.mmr?.rating != null) {
+            try {
+                const result = await mongoService.getMasterIllumineerRankAsync(rankingKey, entry.mmr.rating);
+                masterRank = result?.rank ?? null;
+            } catch (miError) {
+                logger.warn(`RankingService: Failed to load Master Illumineer rank for user ${userId}`, {
+                    error: miError instanceof Error ? miError.message : String(miError),
+                });
+            }
+        }
+
+        return {
+            mmr,
+            rankedLobbySnapshot: { tier, subTier: tier === RankTier.MasterIllumineer ? null : subTier, masterRank },
+        };
+    } catch (error) {
+        logger.error(`RankingService: Failed to load queue entry data for user ${userId}, using defaults`, {
+            error: error instanceof Error ? error.message : String(error),
+        });
+        return { mmr: DEFAULT_RATING.rating, rankedLobbySnapshot: undefined };
+    }
 }
 
 // ---------------------------------------------------------------------------

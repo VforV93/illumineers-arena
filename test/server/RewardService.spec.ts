@@ -369,6 +369,48 @@ describe('applySoftReset', () => {
         expect(result.mmr).toBe(mmr);
     });
 
+    it('clears peak fields on soft reset', () => {
+        const mmr = { rating: 1200, rd: 200, vol: 0.06 };
+        const entry: IRankingEntry = {
+            mmr,
+            points: 1300,
+            tier: RankTier.IlluminaryAdept,
+            subTier: 4,
+            winStreak: 3,
+            isMasterIllumineer: false,
+            peakPoints: 1350,
+            peakTier: RankTier.IlluminaryAdept,
+            peakSubTier: 4,
+            peakMmrRating: 1250,
+        };
+
+        const result = applySoftReset(entry, TOY_TIER_PROGRESSION);
+
+        expect(result.peakPoints).toBeUndefined();
+        expect(result.peakTier).toBeUndefined();
+        expect(result.peakSubTier).toBeUndefined();
+        expect(result.peakMmrRating).toBeUndefined();
+    });
+
+    it('clears peak fields even when entry has no prior peak', () => {
+        const entry: IRankingEntry = {
+            mmr: { rating: 1000, rd: 350, vol: 0.06 },
+            points: 200,
+            tier: RankTier.GlimmerCaller,
+            subTier: 2,
+            winStreak: 0,
+            isMasterIllumineer: false,
+            // No peak fields
+        };
+
+        const result = applySoftReset(entry, TOY_TIER_PROGRESSION);
+
+        expect(result.peakPoints).toBeUndefined();
+        expect(result.peakTier).toBeUndefined();
+        expect(result.peakSubTier).toBeUndefined();
+        expect(result.peakMmrRating).toBeUndefined();
+    });
+
     it('does not mutate the original entry', () => {
         const entry: IRankingEntry = {
             mmr: defaultMmr,

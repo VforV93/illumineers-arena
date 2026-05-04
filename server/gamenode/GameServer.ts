@@ -730,7 +730,7 @@ export class GameServer {
                 // Strip hidden MMR field from every entry before returning to client
                 const safeRankings: Record<string, object> = {};
                 for (const [key, entry] of Object.entries(rankings)) {
-                    const { mmr: _mmr, ...safeEntry } = entry;
+                    const { mmr: _mmr, peakMmrRating: _peakMmr, ...safeEntry } = entry;
                     safeRankings[key] = safeEntry;
                 }
 

@@ -185,5 +185,10 @@ export function applySoftReset(entry: IRankingEntry, tierProgression: ITierDefin
         subTier: 1,
         winStreak: 0,
         isMasterIllumineer: false,
+        // Season peak resets — old peak already captured in RANK_seasonHistory snapshot
+        peakPoints: undefined,
+        peakTier: undefined,
+        peakSubTier: undefined,
+        peakMmrRating: undefined,
     };
 }

@@ -217,6 +217,14 @@ export async function updateRatingsAsync(params: {
     entry1.mmr = mmrResult.player1;
     entry2.mmr = mmrResult.player2;
 
+    // Peak MMR rating (all keys — stored internally, not exposed to client)
+    if (mmrResult.player1.rating > (entry1.peakMmrRating ?? 0)) {
+        entry1.peakMmrRating = mmrResult.player1.rating;
+    }
+    if (mmrResult.player2.rating > (entry2.peakMmrRating ?? 0)) {
+        entry2.peakMmrRating = mmrResult.player2.rating;
+    }
+
     // Compute points update (Ranked only)
     const isRanked = matchmakingType === MatchmakingType.Ranked;
     if (isRanked) {
@@ -264,6 +272,17 @@ export async function updateRatingsAsync(params: {
         if (entry2.tier === RankTier.MasterIllumineer) {
             entry2.isMasterIllumineer = true;
         }
+
+        // Peak points / tier (Ranked only)
+        const updateRankedPeak = (entry: IRankingEntry) => {
+            if (entry.peakPoints === undefined || (entry.points ?? 0) > entry.peakPoints) {
+                entry.peakPoints = entry.points;
+                entry.peakTier = entry.tier;
+                entry.peakSubTier = entry.subTier;
+            }
+        };
+        updateRankedPeak(entry1);
+        updateRankedPeak(entry2);
     }
 
     // Save to DB

@@ -23,6 +23,11 @@ export interface IRankingEntry {
     subTier?: number | null;
     winStreak?: number;
     isMasterIllumineer?: boolean;
+    // Season peak — updated every game, cleared on season reset
+    peakPoints?: number;           // Ranked keys — highest points reached
+    peakTier?: RankTier;           // Ranked keys — tier at peak points
+    peakSubTier?: number | null;   // Ranked keys — sub-tier at peak points
+    peakMmrRating?: number;        // All keys — stored internally, never sent to client
 }
 
 export const DEFAULT_RATING: IGlicko2Rating = { rating: 1000, rd: 350, vol: 0.06 };

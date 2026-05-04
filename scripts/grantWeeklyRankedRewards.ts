@@ -274,16 +274,25 @@ async function main(): Promise<void> {
                 tixAmount = computeWeeklyTix(tier, subTier, gamesPlayed, weeklyConfig);
             }
 
-            const modeMultiplier = lookupModeMultiplier(rankingKey, weeklyConfig);
-            if (tixAmount > 0 && modeMultiplier !== 1.0) {
-                tixAmount = Math.floor(tixAmount * modeMultiplier);
-            }
-
-            const multiplier = computeMultiplier(gamesPlayed, weeklyConfig.gamesThresholds);
+            // Bail out early before any further computation if no tix earned
+            // (games threshold not met). computeWeeklyTix / computeMiWeeklyTix already
+            // return 0 in that case, so this is the canonical skip point.
             if (tixAmount === 0) {
                 skippedCount++;
                 continue;
             }
+
+            const modeMultiplier = lookupModeMultiplier(rankingKey, weeklyConfig);
+            if (modeMultiplier !== 1.0) {
+                // Floor to at least 1 so a rounding-down multiplier (< 1.0) never
+                // silently drops a player's earned reward to zero.
+                tixAmount = Math.max(1, Math.floor(tixAmount * modeMultiplier));
+            }
+
+            // Computed here (after the skip guard) solely for the ledger snapshot;
+            // the same call inside computeWeeklyTix used identical arguments, so
+            // this value is guaranteed to match what determined tixAmount.
+            const multiplier = computeMultiplier(gamesPlayed, weeklyConfig.gamesThresholds);
 
             const dedupKey = `weeklyRankReward:${weekId}:${userId}:${rankingKey}`;
 

@@ -1,0 +1,126 @@
+import { RankTier } from './rankingEnums';
+import type { IWeeklyRewardConfig, ISeasonEndRewardConfig } from '../services/MongoDBInterfaces';
+import type { IRankingEntry } from './RankingTypes';
+import type { ITierDefinition } from './rankingEnums';
+
+/**
+ * Returns the multiplier for gamesPlayed from the threshold curve.
+ * Picks the bracket with the highest minGames still <= gamesPlayed.
+ * Returns 0 if no bracket qualifies.
+ */
+export function computeMultiplier(
+    gamesPlayed: number,
+    thresholds: IWeeklyRewardConfig['gamesThresholds']
+): number {
+    let multiplier = 0;
+    let found = false;
+    for (const bracket of thresholds) {
+        if (gamesPlayed >= bracket.minGames) {
+            multiplier = bracket.multiplier;
+            found = true;
+        }
+    }
+    return found ? multiplier : 0;
+}
+
+/**
+ * Computes weekly tix. baseTix * multiplier, floored. Returns 0 if multiplier=0 or tier/subTier missing.
+ */
+export function computeWeeklyTix(
+    tier: RankTier,
+    subTier: number | null,
+    gamesPlayed: number,
+    config: IWeeklyRewardConfig
+): number {
+    // Map RankTier enum value to the numeric index used in tixByTierAndSubTier
+    const tierIndexMap: Record<RankTier, number> = {
+        [RankTier.InkInitiate]: 0,
+        [RankTier.GlimmerCaller]: 1,
+        [RankTier.LoreSeeker]: 2,
+        [RankTier.IlluminaryAdept]: 3,
+        [RankTier.MasterIllumineer]: 4,
+    };
+
+    const tierIndex = tierIndexMap[tier];
+    if (tierIndex === undefined) {
+        return 0;
+    }
+
+    const entry = config.tixByTierAndSubTier.find(
+        (e) => e.tier === tierIndex && e.subTier === subTier
+    );
+    if (!entry) {
+        return 0;
+    }
+
+    const multiplier = computeMultiplier(gamesPlayed, config.gamesThresholds);
+    if (multiplier === 0) {
+        return 0;
+    }
+
+    return Math.floor(entry.tix * multiplier);
+}
+
+/**
+ * Computes season-end tix for the player's final tier. Returns 0 if tier missing from config.
+ */
+export function computeSeasonEndTix(tier: RankTier, config: ISeasonEndRewardConfig): number {
+    const tierValues: Record<RankTier, number> = {
+        [RankTier.InkInitiate]: 0,
+        [RankTier.GlimmerCaller]: 1,
+        [RankTier.LoreSeeker]: 2,
+        [RankTier.IlluminaryAdept]: 3,
+        [RankTier.MasterIllumineer]: 4,
+    };
+
+    const tierIndex = tierValues[tier];
+    if (tierIndex === undefined) {
+        return 0;
+    }
+
+    return config.tixByTier[tierIndex] ?? 0;
+}
+
+/**
+ * Applies soft reset to one IRankingEntry. Returns a NEW object (no mutation).
+ * Rules:
+ *   previousTier = max(currentTier - 1, RankTier.InkInitiate)
+ *   points = minimum pointsThreshold for previousTier in tierProgression
+ *   tier = previousTier
+ *   subTier = 1
+ *   winStreak = 0
+ *   isMasterIllumineer = false
+ *   mmr = unchanged (same reference is fine)
+ */
+export function applySoftReset(entry: IRankingEntry, tierProgression: ITierDefinition[]): IRankingEntry {
+    const tierOrder: RankTier[] = [
+        RankTier.InkInitiate,
+        RankTier.GlimmerCaller,
+        RankTier.LoreSeeker,
+        RankTier.IlluminaryAdept,
+        RankTier.MasterIllumineer,
+    ];
+
+    const currentTier = entry.tier ?? RankTier.InkInitiate;
+    const currentIndex = tierOrder.indexOf(currentTier);
+    const previousIndex = Math.max(currentIndex - 1, 0);
+    const previousTier = tierOrder[previousIndex];
+
+    // Find the minimum pointsThreshold for the previousTier
+    const thresholdsForTier = tierProgression
+        .filter((def) => def.tier === previousTier)
+        .map((def) => def.pointsThreshold);
+
+    const minPoints = thresholdsForTier.length > 0
+        ? Math.min(...thresholdsForTier)
+        : 0;
+
+    return {
+        mmr: entry.mmr,
+        points: minPoints,
+        tier: previousTier,
+        subTier: 1,
+        winStreak: 0,
+        isMasterIllumineer: false,
+    };
+}

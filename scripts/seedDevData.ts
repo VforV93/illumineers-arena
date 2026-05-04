@@ -1347,9 +1347,43 @@ async function seedRankingConfig(db: ReturnType<MongoClient['db']>): Promise<voi
         setId: 'set12',
         RANK_tierProgression: tierProgression,
         RANK_streakBonuses: streakBonuses,
+        weeklyRewardConfig: {
+            enabled: true,
+            tixByTierAndSubTier: [
+                { tier: 0, subTier: 1, tix: 3 },
+                { tier: 0, subTier: 2, tix: 5 },
+                { tier: 0, subTier: 3, tix: 7 },
+                { tier: 0, subTier: 4, tix: 9 },
+                { tier: 1, subTier: 1, tix: 10 },
+                { tier: 1, subTier: 2, tix: 13 },
+                { tier: 1, subTier: 3, tix: 16 },
+                { tier: 1, subTier: 4, tix: 20 },
+                { tier: 2, subTier: 1, tix: 20 },
+                { tier: 2, subTier: 2, tix: 25 },
+                { tier: 2, subTier: 3, tix: 30 },
+                { tier: 2, subTier: 4, tix: 37 },
+                { tier: 3, subTier: 1, tix: 35 },
+                { tier: 3, subTier: 2, tix: 42 },
+                { tier: 3, subTier: 3, tix: 50 },
+                { tier: 3, subTier: 4, tix: 60 },
+                { tier: 4, subTier: null, tix: 80 },
+            ],
+            gamesThresholds: [
+                { minGames: 0, multiplier: 0 },
+                { minGames: 50, multiplier: 1.0 },
+                { minGames: 150, multiplier: 1.2 },
+            ],
+            eligibleMatchmakingTypes: ['Ranked'],
+        },
+        seasonConfig: {
+            endReward: {
+                enabled: true,
+                tixByTier: { 0: 25, 1: 50, 2: 100, 3: 175, 4: 250 },
+            },
+        },
     });
 
-    console.log('  Seeded RANK_rankingConfig (version 1)');
+    console.log('  Seeded RANK_rankingConfig (version 1) with weeklyRewardConfig and seasonConfig');
 }
 
 async function seedPlayerRankings(db: ReturnType<MongoClient['db']>): Promise<void> {

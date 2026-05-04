@@ -468,6 +468,43 @@ export interface IPlayerRankingEntity {
 
 // --- Ranking Config ---
 
+// --- Wallet & Tix ---
+
+export interface IWeeklyRewardThreshold {
+    minGames: number;    // inclusive lower bound of bracket
+    multiplier: number;  // 0 = no reward, 1.0 = 100%, 1.2 = 120%
+}
+
+export interface ITierSubTierReward {
+    tier: number;           // RankTier enum value (0–4)
+    subTier: number | null; // null for Master Illumineer (has no sub-tiers)
+    tix: number;
+}
+
+export interface IWeeklyRewardConfig {
+    enabled: boolean;
+    tixByTierAndSubTier: ITierSubTierReward[];
+    gamesThresholds: IWeeklyRewardThreshold[];  // sorted ascending by minGames
+    eligibleMatchmakingTypes: string[];         // e.g. ['Ranked']
+}
+
+export interface ISeasonEndRewardConfig {
+    enabled: boolean;
+    tixByTier: Record<number, number>;  // RankTier enum value (0–4) → tix for finishing at that tier
+}
+
+export interface ISeasonConfig {
+    // Soft reset rule is fixed by design: drop one tier, sub-tier 1, streak 0, MMR untouched.
+    endReward: ISeasonEndRewardConfig;
+}
+
+export interface ISeasonHistoryEntry {
+    userId: string;
+    seasonId: string;       // e.g. "set12:v1"
+    snapshotAt: string;     // ISO timestamp
+    finalRankings: Record<string, unknown>;  // copy of IRankingEntry map at time of reset
+}
+
 /**
  * Versioned ranking configuration document.
  * Only one document has isActive: true at any time.
@@ -483,6 +520,8 @@ export interface IRankingConfigEntity {
     setId: string;  // references lorcanaSets collection
     RANK_tierProgression: ITierDefinition[];
     RANK_streakBonuses: IStreakBonus[];
+    weeklyRewardConfig?: IWeeklyRewardConfig;
+    seasonConfig?: ISeasonConfig;
 }
 
 // Re-export so callers don't need to import from two places

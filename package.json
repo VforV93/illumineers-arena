@@ -25,7 +25,11 @@
     "stats:aggregate": "ts-node scripts/aggregateDailyGameStats.ts",
     "stats:rollup": "ts-node scripts/aggregateRollupStats.ts",
     "stats:rollup:weekly": "ts-node scripts/aggregateRollupStats.ts --mode weekly",
-    "stats:rollup:sets": "ts-node scripts/aggregateRollupStats.ts --mode sets"
+    "stats:rollup:sets": "ts-node scripts/aggregateRollupStats.ts --mode sets",
+    "rewards:weekly": "ts-node scripts/grantWeeklyRankedRewards.ts",
+    "rewards:weekly:dry": "ts-node scripts/grantWeeklyRankedRewards.ts --dry-run",
+    "rewards:season-end": "ts-node scripts/runSeasonEnd.ts",
+    "rewards:season-end:dry": "ts-node scripts/runSeasonEnd.ts --dry-run"
   },
   "dependencies": {
     "@eslint/eslintrc": "^3.1.0",

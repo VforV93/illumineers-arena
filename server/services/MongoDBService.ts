@@ -16,8 +16,10 @@ import type {
     ISetGameStatsEntity,
     IWeeklyGameStatsEntity,
     IPlayerRankingEntity,
-    IRankingConfigEntity
+    IRankingConfigEntity,
+    ISeasonHistoryEntry,
 } from './MongoDBInterfaces';
+import type { ITixLedgerEntry, IUserWalletEntity } from '../wallet/WalletTypes';
 
 import type { ISerializedMessage } from '../game/Interfaces';
 import type { z } from 'zod';
@@ -61,6 +63,10 @@ export const COLLECTION_NAMES = {
     // Ranking config
     RANKING_CONFIG: 'RANK_rankingConfig',
     PLAYER_RANKINGS: 'RANK_playerRankings',
+    // Wallet & Tix
+    TIX_WALLETS: 'TIX_wallets',
+    TIX_LEDGER: 'TIX_ledger',
+    RANK_SEASON_HISTORY: 'RANK_seasonHistory',
 } as const;
 
 interface IUserScopedGameRecordFilters {
@@ -262,6 +268,20 @@ class MongoDBService {
                     { sparse: true }
                 );
             }
+
+            // TIX wallet indexes
+            const tixWallets = this.db.collection(COLLECTION_NAMES.TIX_WALLETS);
+            await tixWallets.createIndex({ userId: 1 }, { unique: true });
+
+            // TIX ledger indexes
+            const tixLedger = this.db.collection(COLLECTION_NAMES.TIX_LEDGER);
+            await tixLedger.createIndex({ dedupKey: 1 }, { unique: true });
+            await tixLedger.createIndex({ userId: 1, createdAt: -1 });
+
+            // Season history indexes
+            const rankSeasonHistory = this.db.collection(COLLECTION_NAMES.RANK_SEASON_HISTORY);
+            await rankSeasonHistory.createIndex({ userId: 1, seasonId: 1 }, { unique: true });
+            await rankSeasonHistory.createIndex({ seasonId: 1 });
 
             logger.info('MongoDB indexes created successfully');
 
@@ -1753,6 +1773,158 @@ class MongoDBService {
             const collection = this.db.collection(COLLECTION_NAMES.RANKING_CONFIG);
             await collection.updateMany({}, { $set: { isActive: false } });
         }, 'Error deactivating ranking configs');
+    }
+
+    // --- Wallet Methods ---
+
+    /**
+     * Returns the wallet document for a user, or null if not found.
+     */
+    public getWalletAsync(userId: string): Promise<IUserWalletEntity | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.TIX_WALLETS);
+            const doc = await collection.findOne({ userId });
+            if (!doc) {
+                return null;
+            }
+            const { _id, ...rest } = doc;
+            void _id;
+            return rest as unknown as IUserWalletEntity;
+        }, 'Error fetching wallet');
+    }
+
+    /**
+     * Increments the wallet balance atomically using $inc and upsert.
+     * Returns the updated wallet document.
+     */
+    public incrementWalletBalanceAsync(userId: string, amount: number): Promise<IUserWalletEntity> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.TIX_WALLETS);
+            const now = new Date().toISOString();
+            const result = await collection.findOneAndUpdate(
+                { userId },
+                {
+                    $inc: { tixBalance: amount },
+                    $set: { updatedAt: now },
+                    $setOnInsert: { userId },
+                },
+                { upsert: true, returnDocument: 'after' }
+            );
+            if (!result) {
+                throw new Error(`incrementWalletBalanceAsync: no document returned for userId=${userId}`);
+            }
+            const { _id, ...rest } = result;
+            void _id;
+            return rest as unknown as IUserWalletEntity;
+        }, 'Error incrementing wallet balance');
+    }
+
+    // --- Ledger Methods ---
+
+    /**
+     * Inserts a ledger entry.
+     * Returns true if inserted, false if dedupKey already exists (safe to ignore).
+     */
+    public insertLedgerEntryAsync(entry: Omit<ITixLedgerEntry, '_id'>): Promise<boolean> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.TIX_LEDGER);
+            try {
+                await collection.insertOne(entry as unknown as Document);
+                return true;
+            } catch (error: unknown) {
+                if (typeof error === 'object' && error !== null && 'code' in error && (error as Record<string, unknown>).code === 11000) {
+                    return false;
+                }
+                throw error;
+            }
+        }, 'Error inserting ledger entry');
+    }
+
+    /**
+     * Returns ledger entries for a user, sorted by createdAt descending.
+     */
+    public getLedgerEntriesAsync(userId: string, limit = 20): Promise<ITixLedgerEntry[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.TIX_LEDGER);
+            const docs = await collection
+                .find({ userId })
+                .sort({ createdAt: -1 })
+                .limit(limit)
+                .toArray();
+            return docs as unknown as ITixLedgerEntry[];
+        }, 'Error fetching ledger entries');
+    }
+
+    // --- Season History Methods ---
+
+    /**
+     * Inserts a season history snapshot for a player.
+     */
+    public insertSeasonHistoryAsync(entry: ISeasonHistoryEntry): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.RANK_SEASON_HISTORY);
+            await collection.insertOne(entry as unknown as Document);
+        }, 'Error inserting season history');
+    }
+
+    /**
+     * Returns all season history entries for a given seasonId.
+     */
+    public getSeasonHistoryAsync(seasonId: string): Promise<ISeasonHistoryEntry[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.RANK_SEASON_HISTORY);
+            const docs = await collection.find({ seasonId }).toArray();
+            return docs as unknown as ISeasonHistoryEntry[];
+        }, 'Error fetching season history');
+    }
+
+    /**
+     * Returns true if any season history entry exists for the given seasonId.
+     */
+    public hasSeasonHistoryAsync(seasonId: string): Promise<boolean> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.RANK_SEASON_HISTORY);
+            const count = await collection.countDocuments({ seasonId }, { limit: 1 });
+            return count > 0;
+        }, 'Error checking season history existence');
+    }
+
+    // --- Batch / Script Methods ---
+
+    /**
+     * Returns all player ranking documents (used by batch scripts).
+     */
+    public getAllPlayerRankingsAsync(): Promise<IPlayerRankingEntity[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.PLAYER_RANKINGS);
+            const docs = await collection.find({}).toArray();
+            return docs as unknown as IPlayerRankingEntity[];
+        }, 'Error fetching all player rankings');
+    }
+
+    /**
+     * Counts ranked games played by a user within a date window.
+     * Counts game records where (player1Id === userId OR player2Id === userId)
+     * AND matchmakingType is in the provided list AND endedAt falls in [startDate, endDate].
+     */
+    public countRankedGamesByUserInWindowAsync(
+        userId: string,
+        startDate: Date,
+        endDate: Date,
+        matchmakingTypes: string[] = ['Ranked']
+    ): Promise<number> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.GAME_RECORDS);
+            const count = await collection.countDocuments({
+                $or: [{ player1Id: userId }, { player2Id: userId }],
+                matchmakingType: { $in: matchmakingTypes },
+                endedAt: {
+                    $gte: startDate.toISOString(),
+                    $lte: endDate.toISOString(),
+                },
+            });
+            return count;
+        }, 'Error counting ranked games by user in window');
     }
 
     // Clear all data (for testing purposes only)

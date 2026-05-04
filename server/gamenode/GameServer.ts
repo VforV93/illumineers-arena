@@ -45,6 +45,7 @@ import { Rarity, VariantCardEffect } from '../game/core/Constants';
 import { DiscordDispatcher } from '../game/core/DiscordDispatcher';
 import { areNewGamesBlocked, getMaintenanceLockInfo, getRuntimeSettings, loadRuntimeSettingsFromDb, updateRuntimeSettings } from '../runtimeSettings';
 import { loadRankingConfigFromDb, reloadRankingConfigFromDb, getRankingConfig } from '../ranking/rankingConfig';
+import { getWalletAsync, getTixLedgerAsync } from '../wallet/WalletService';
 
 /**
  * Represents additional Socket types we can leverage these later.
@@ -736,6 +737,25 @@ export class GameServer {
                 return res.json({ success: true, ranking: safeRankings, masterRanks, tierConfig: getRankingConfig() });
             } catch (err) {
                 logger.error('GameServer: Error in get-ranking:', err);
+                next(err);
+            }
+        });
+
+        app.get('/get-wallet', authMiddleware('get-wallet'), async (req, res, next) => {
+            try {
+                const user = req.user as User;
+                const mongoService = await getMongoDbServiceAsync();
+
+                if (!mongoService) {
+                    return res.json({ success: true, tixBalance: 0, recentTransactions: [] });
+                }
+
+                const wallet = await getWalletAsync(user.getId(), mongoService);
+                const recentTransactions = await getTixLedgerAsync(user.getId(), mongoService, 20);
+
+                return res.json({ success: true, tixBalance: wallet.tixBalance, recentTransactions });
+            } catch (err) {
+                logger.error('GameServer: Error in get-wallet:', err);
                 next(err);
             }
         });

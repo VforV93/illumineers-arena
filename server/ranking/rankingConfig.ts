@@ -2,6 +2,7 @@ import { logger } from '../logger';
 import type { getMongoDbServiceAsync } from '../services/MongoDBService';
 import { RankTier } from './rankingEnums';
 import type { ITierDefinition, IStreakBonus } from './rankingEnums';
+import type { IWeeklyRewardConfig, ISeasonConfig } from '../services/MongoDBInterfaces';
 
 type MongoService = NonNullable<Awaited<ReturnType<typeof getMongoDbServiceAsync>>>;
 
@@ -52,6 +53,8 @@ const DEFAULT_RANKING_SET_ID = 'set12';
 
 let _tierProgression: ITierDefinition[] = [...DEFAULT_TIER_PROGRESSION];
 let _streakBonuses: IStreakBonus[] = [...DEFAULT_STREAK_BONUSES];
+let _weeklyRewardConfig: IWeeklyRewardConfig | undefined = undefined;
+let _seasonConfig: ISeasonConfig | undefined = undefined;
 let _version = 1;
 let _isActive = true;
 let _validFrom: Date = createDefaultRankingValidFrom();
@@ -66,6 +69,8 @@ let _loaded = false;
 export function getRankingConfig(): {
     tierProgression: ITierDefinition[];
     streakBonuses: IStreakBonus[];
+    weeklyRewardConfig: IWeeklyRewardConfig | undefined;
+    seasonConfig: ISeasonConfig | undefined;
     version: number;
     isActive: boolean;
     validFrom: Date;
@@ -76,6 +81,8 @@ export function getRankingConfig(): {
     return {
         tierProgression: _tierProgression,
         streakBonuses: _streakBonuses,
+        weeklyRewardConfig: _weeklyRewardConfig,
+        seasonConfig: _seasonConfig,
         version: _version,
         isActive: _isActive,
         validFrom: _validFrom,
@@ -102,6 +109,8 @@ export async function loadRankingConfigFromDb(mongoService: MongoService): Promi
                 // A config exists but isActive=false — load it as-is, do NOT seed a new one
                 _tierProgression = anyDoc.RANK_tierProgression;
                 _streakBonuses = anyDoc.RANK_streakBonuses;
+                _weeklyRewardConfig = anyDoc.weeklyRewardConfig;
+                _seasonConfig = anyDoc.seasonConfig;
                 _version = anyDoc.version;
                 _isActive = anyDoc.isActive;
                 _validFrom = anyDoc.validFrom;
@@ -129,6 +138,8 @@ export async function loadRankingConfigFromDb(mongoService: MongoService): Promi
         if (doc) {
             _tierProgression = doc.RANK_tierProgression;
             _streakBonuses = doc.RANK_streakBonuses;
+            _weeklyRewardConfig = doc.weeklyRewardConfig;
+            _seasonConfig = doc.seasonConfig;
             _version = doc.version;
             _isActive = doc.isActive;
             _validFrom = doc.validFrom;
@@ -138,6 +149,8 @@ export async function loadRankingConfigFromDb(mongoService: MongoService): Promi
             // Fallback to module defaults if something went wrong
             _tierProgression = [...DEFAULT_TIER_PROGRESSION];
             _streakBonuses = [...DEFAULT_STREAK_BONUSES];
+            _weeklyRewardConfig = undefined;
+            _seasonConfig = undefined;
             _version = 1;
             _isActive = false;
             _validFrom = createDefaultRankingValidFrom();
@@ -174,6 +187,8 @@ export async function reloadRankingConfigFromDb(mongoService: MongoService): Pro
 
         _tierProgression = doc.RANK_tierProgression;
         _streakBonuses = doc.RANK_streakBonuses;
+        _weeklyRewardConfig = doc.weeklyRewardConfig;
+        _seasonConfig = doc.seasonConfig;
         _version = doc.version;
         _isActive = doc.isActive;
         _validFrom = doc.validFrom;
@@ -195,6 +210,8 @@ export async function reloadRankingConfigFromDb(mongoService: MongoService): Pro
 export function setRankingConfigForTesting(config: {
     tierProgression: ITierDefinition[];
     streakBonuses: IStreakBonus[];
+    weeklyRewardConfig?: IWeeklyRewardConfig;
+    seasonConfig?: ISeasonConfig;
     version?: number;
     isActive?: boolean;
     validFrom?: Date;
@@ -203,6 +220,8 @@ export function setRankingConfigForTesting(config: {
 }): void {
     _tierProgression = config.tierProgression;
     _streakBonuses = config.streakBonuses;
+    _weeklyRewardConfig = config.weeklyRewardConfig;
+    _seasonConfig = config.seasonConfig;
     _version = config.version ?? 1;
     _isActive = config.isActive ?? true;
     _validFrom = config.validFrom ?? createDefaultRankingValidFrom();

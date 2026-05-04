@@ -1,0 +1,269 @@
+import { RankTier } from '../../server/ranking/rankingEnums';
+import type { ITierDefinition } from '../../server/ranking/rankingEnums';
+import type { IWeeklyRewardConfig, ISeasonEndRewardConfig } from '../../server/services/MongoDBInterfaces';
+import type { IRankingEntry } from '../../server/ranking/RankingTypes';
+import {
+    computeMultiplier,
+    computeWeeklyTix,
+    computeSeasonEndTix,
+    applySoftReset,
+} from '../../server/ranking/RewardService';
+
+// ---------------------------------------------------------------------------
+// Toy tier progression for tests
+// Tiers: InkInitiate (0): floor=0, GlimmerCaller (1): floor=160,
+//        LoreSeeker (2): floor=385, IlluminaryAdept (3): floor=770,
+//        MasterIllumineer (4): floor=1550
+// ---------------------------------------------------------------------------
+
+const TOY_TIER_PROGRESSION: ITierDefinition[] = [
+    { tier: RankTier.InkInitiate, subTier: 1, pointsThreshold: 0, winPoints: 10, lossPoints: 0, canDeRank: false, hasStreakBonus: true },
+    { tier: RankTier.InkInitiate, subTier: 2, pointsThreshold: 30, winPoints: 10, lossPoints: 0, canDeRank: true, hasStreakBonus: true },
+    { tier: RankTier.GlimmerCaller, subTier: 1, pointsThreshold: 160, winPoints: 10, lossPoints: -5, canDeRank: false, hasStreakBonus: true },
+    { tier: RankTier.LoreSeeker, subTier: 1, pointsThreshold: 385, winPoints: 10, lossPoints: -7, canDeRank: true, hasStreakBonus: true },
+    { tier: RankTier.IlluminaryAdept, subTier: 1, pointsThreshold: 770, winPoints: 10, lossPoints: -10, canDeRank: true, hasStreakBonus: false },
+    { tier: RankTier.MasterIllumineer, subTier: null, pointsThreshold: 1550, winPoints: 0, lossPoints: 0, canDeRank: false, hasStreakBonus: false },
+];
+
+const TEST_WEEKLY_CONFIG: IWeeklyRewardConfig = {
+    enabled: true,
+    tixByTierAndSubTier: [
+        { tier: 0, subTier: 1, tix: 3 },
+        { tier: 0, subTier: 2, tix: 5 },
+        { tier: 0, subTier: 3, tix: 7 },
+        { tier: 0, subTier: 4, tix: 9 },
+        { tier: 1, subTier: 1, tix: 10 },
+        { tier: 1, subTier: 2, tix: 13 },
+        { tier: 1, subTier: 3, tix: 16 },
+        { tier: 1, subTier: 4, tix: 20 },
+        { tier: 2, subTier: 1, tix: 20 },
+        { tier: 2, subTier: 2, tix: 25 },
+        { tier: 2, subTier: 3, tix: 30 },
+        { tier: 2, subTier: 4, tix: 37 },
+        { tier: 3, subTier: 1, tix: 35 },
+        { tier: 3, subTier: 2, tix: 42 },
+        { tier: 3, subTier: 3, tix: 50 },
+        { tier: 3, subTier: 4, tix: 60 },
+        { tier: 4, subTier: null, tix: 80 },
+    ],
+    gamesThresholds: [
+        { minGames: 0, multiplier: 0 },
+        { minGames: 50, multiplier: 1.0 },
+        { minGames: 150, multiplier: 1.2 },
+    ],
+    eligibleMatchmakingTypes: ['Ranked'],
+};
+
+const TEST_SEASON_END_CONFIG: ISeasonEndRewardConfig = {
+    enabled: true,
+    tixByTier: { 0: 25, 1: 50, 2: 100, 3: 175, 4: 250 },
+};
+
+// ---------------------------------------------------------------------------
+// computeMultiplier
+// ---------------------------------------------------------------------------
+
+describe('computeMultiplier', () => {
+    const thresholds = TEST_WEEKLY_CONFIG.gamesThresholds;
+
+    it('returns 0 for 0 games (bracket minGames=0 has multiplier 0)', () => {
+        expect(computeMultiplier(0, thresholds)).toBe(0);
+    });
+
+    it('returns 0 for 49 games (below 50 bracket)', () => {
+        expect(computeMultiplier(49, thresholds)).toBe(0);
+    });
+
+    it('returns 1.0 for exactly 50 games', () => {
+        expect(computeMultiplier(50, thresholds)).toBe(1.0);
+    });
+
+    it('returns 1.0 for 149 games (below 150 bracket)', () => {
+        expect(computeMultiplier(149, thresholds)).toBe(1.0);
+    });
+
+    it('returns 1.2 for exactly 150 games', () => {
+        expect(computeMultiplier(150, thresholds)).toBe(1.2);
+    });
+
+    it('returns 1.2 for 999 games (well above 150 bracket)', () => {
+        expect(computeMultiplier(999, thresholds)).toBe(1.2);
+    });
+});
+
+// ---------------------------------------------------------------------------
+// computeWeeklyTix
+// ---------------------------------------------------------------------------
+
+describe('computeWeeklyTix', () => {
+    it('returns 3 for InkInitiate-1 with 50 games (tix=3, mult=1.0)', () => {
+        expect(computeWeeklyTix(RankTier.InkInitiate, 1, 50, TEST_WEEKLY_CONFIG)).toBe(3);
+    });
+
+    it('returns 9 for InkInitiate-4 with 50 games (tix=9, mult=1.0)', () => {
+        expect(computeWeeklyTix(RankTier.InkInitiate, 4, 50, TEST_WEEKLY_CONFIG)).toBe(9);
+    });
+
+    it('returns 96 for MasterIllumineer (subTier=null) with 150 games (tix=80, mult=1.2 => floor(96))', () => {
+        expect(computeWeeklyTix(RankTier.MasterIllumineer, null, 150, TEST_WEEKLY_CONFIG)).toBe(96);
+    });
+
+    it('returns 0 for LoreSeeker-1 with 30 games (below 50 bracket, mult=0)', () => {
+        expect(computeWeeklyTix(RankTier.LoreSeeker, 1, 30, TEST_WEEKLY_CONFIG)).toBe(0);
+    });
+
+    it('returns 0 for 0 games regardless of tier and subTier', () => {
+        expect(computeWeeklyTix(RankTier.IlluminaryAdept, 2, 0, TEST_WEEKLY_CONFIG)).toBe(0);
+    });
+
+    it('returns 13 for GlimmerCaller-2 with 50 games (tix=13, mult=1.0)', () => {
+        expect(computeWeeklyTix(RankTier.GlimmerCaller, 2, 50, TEST_WEEKLY_CONFIG)).toBe(13);
+    });
+
+    it('returns 0 for a (tier, subTier) combination missing from config', () => {
+        expect(computeWeeklyTix(RankTier.InkInitiate, 99, 50, TEST_WEEKLY_CONFIG)).toBe(0);
+    });
+
+    it('floors fractional results (IlluminaryAdept-4: tix=60, mult=1.2 => floor(72))', () => {
+        expect(computeWeeklyTix(RankTier.IlluminaryAdept, 4, 150, TEST_WEEKLY_CONFIG)).toBe(72);
+    });
+
+    it('sub-tiers within the same tier return different amounts', () => {
+        const t1 = computeWeeklyTix(RankTier.GlimmerCaller, 1, 50, TEST_WEEKLY_CONFIG); // 10
+        const t4 = computeWeeklyTix(RankTier.GlimmerCaller, 4, 50, TEST_WEEKLY_CONFIG); // 20
+        expect(t1).toBe(10);
+        expect(t4).toBe(20);
+        expect(t4).toBeGreaterThan(t1);
+    });
+});
+
+// ---------------------------------------------------------------------------
+// computeSeasonEndTix
+// ---------------------------------------------------------------------------
+
+describe('computeSeasonEndTix', () => {
+    it('returns 25 for InkInitiate', () => {
+        expect(computeSeasonEndTix(RankTier.InkInitiate, TEST_SEASON_END_CONFIG)).toBe(25);
+    });
+
+    it('returns 50 for GlimmerCaller', () => {
+        expect(computeSeasonEndTix(RankTier.GlimmerCaller, TEST_SEASON_END_CONFIG)).toBe(50);
+    });
+
+    it('returns 100 for LoreSeeker', () => {
+        expect(computeSeasonEndTix(RankTier.LoreSeeker, TEST_SEASON_END_CONFIG)).toBe(100);
+    });
+
+    it('returns 175 for IlluminaryAdept', () => {
+        expect(computeSeasonEndTix(RankTier.IlluminaryAdept, TEST_SEASON_END_CONFIG)).toBe(175);
+    });
+
+    it('returns 250 for MasterIllumineer', () => {
+        expect(computeSeasonEndTix(RankTier.MasterIllumineer, TEST_SEASON_END_CONFIG)).toBe(250);
+    });
+
+    it('returns 0 for a tier missing from config', () => {
+        const sparseConfig: ISeasonEndRewardConfig = { enabled: true, tixByTier: { 4: 250 } };
+        expect(computeSeasonEndTix(RankTier.InkInitiate, sparseConfig)).toBe(0);
+    });
+});
+
+// ---------------------------------------------------------------------------
+// applySoftReset
+// ---------------------------------------------------------------------------
+
+describe('applySoftReset', () => {
+    const defaultMmr = { rating: 1000, rd: 350, vol: 0.06 };
+
+    it('drops MasterIllumineer (tier4, pts=1800) to IlluminaryAdept, pts=770, subTier=1, streak=0, isMI=false', () => {
+        const entry: IRankingEntry = {
+            mmr: defaultMmr,
+            points: 1800,
+            tier: RankTier.MasterIllumineer,
+            subTier: null,
+            winStreak: 5,
+            isMasterIllumineer: true,
+        };
+
+        const result = applySoftReset(entry, TOY_TIER_PROGRESSION);
+
+        expect(result.tier).toBe(RankTier.IlluminaryAdept);
+        expect(result.points).toBe(770);
+        expect(result.subTier).toBe(1);
+        expect(result.winStreak).toBe(0);
+        expect(result.isMasterIllumineer).toBe(false);
+        expect(result.mmr).toBe(defaultMmr);
+    });
+
+    it('drops GlimmerCaller (tier1) to InkInitiate, pts=0', () => {
+        const entry: IRankingEntry = {
+            mmr: defaultMmr,
+            points: 200,
+            tier: RankTier.GlimmerCaller,
+            subTier: 2,
+            winStreak: 3,
+            isMasterIllumineer: false,
+        };
+
+        const result = applySoftReset(entry, TOY_TIER_PROGRESSION);
+
+        expect(result.tier).toBe(RankTier.InkInitiate);
+        expect(result.points).toBe(0);
+        expect(result.subTier).toBe(1);
+        expect(result.winStreak).toBe(0);
+        expect(result.isMasterIllumineer).toBe(false);
+    });
+
+    it('InkInitiate stays at InkInitiate, pts=0 (cannot go below floor)', () => {
+        const entry: IRankingEntry = {
+            mmr: defaultMmr,
+            points: 50,
+            tier: RankTier.InkInitiate,
+            subTier: 2,
+            winStreak: 1,
+            isMasterIllumineer: false,
+        };
+
+        const result = applySoftReset(entry, TOY_TIER_PROGRESSION);
+
+        expect(result.tier).toBe(RankTier.InkInitiate);
+        expect(result.points).toBe(0);
+        expect(result.subTier).toBe(1);
+        expect(result.winStreak).toBe(0);
+    });
+
+    it('mmr object is the same reference as the input mmr', () => {
+        const mmr = { rating: 1500, rd: 200, vol: 0.05 };
+        const entry: IRankingEntry = {
+            mmr,
+            points: 1800,
+            tier: RankTier.MasterIllumineer,
+            subTier: null,
+            winStreak: 0,
+            isMasterIllumineer: true,
+        };
+
+        const result = applySoftReset(entry, TOY_TIER_PROGRESSION);
+
+        expect(result.mmr).toBe(mmr);
+    });
+
+    it('does not mutate the original entry', () => {
+        const entry: IRankingEntry = {
+            mmr: defaultMmr,
+            points: 1800,
+            tier: RankTier.MasterIllumineer,
+            subTier: null,
+            winStreak: 5,
+            isMasterIllumineer: true,
+        };
+
+        const entryCopy = { ...entry };
+        applySoftReset(entry, TOY_TIER_PROGRESSION);
+
+        expect(entry.points).toBe(entryCopy.points);
+        expect(entry.tier).toBe(entryCopy.tier);
+        expect(entry.winStreak).toBe(entryCopy.winStreak);
+        expect(entry.isMasterIllumineer).toBe(entryCopy.isMasterIllumineer);
+    });
+});

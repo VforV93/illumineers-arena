@@ -18,6 +18,7 @@ import type {
     IPlayerRankingEntity,
     IRankingConfigEntity,
     ISeasonHistoryEntry,
+    IPlayerRankSnapshot,
 } from './MongoDBInterfaces';
 import type { ITixLedgerEntry, IUserWalletEntity } from '../wallet/WalletTypes';
 
@@ -1005,6 +1006,34 @@ class MongoDBService {
                 { $set: { bo3SetEndResult: endResult } }
             );
         }, 'Error updating Bo3 match end result');
+    }
+
+    /**
+     * Patches ranking snapshots onto an already-persisted game record.
+     * Used when a Bo3 set ends between games (concede/timeout at score 1-1)
+     * so the last game record gets the ranking data populated post-hoc.
+     */
+    public patchGameRankingSnapshotsAsync(
+        matchId: string,
+        sequenceNumber: number,
+        player1RankSnapshot: IPlayerRankSnapshot,
+        player2RankSnapshot: IPlayerRankSnapshot,
+        rankingConfigId?: string
+    ): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.GAME_RECORDS);
+            const patch: Record<string, unknown> = {
+                player1RankSnapshot,
+                player2RankSnapshot,
+            };
+            if (rankingConfigId !== undefined) {
+                patch.rankingConfigId = rankingConfigId;
+            }
+            await collection.updateOne(
+                { matchId, sequenceNumber },
+                { $set: patch }
+            );
+        }, 'Error patching game ranking snapshots');
     }
 
     private buildUserScopedGameRecordFilter(

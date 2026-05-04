@@ -1101,6 +1101,16 @@ export class Lobby {
         // If there is no active game the concession only lives in memory — persist it to DB
         // so the aggregation can correctly attribute the match winner.
         if (!this.game || this.game.finishedAt != null) {
+            // Trigger ranking update for terminal set (concede between games)
+            if (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Ranked) {
+                this.rankingUpdatePromise = this.updateRankingsAsync();
+                this.patchLastGameRankingSnapshotsAsync().catch((error) => {
+                    logger.error(`Lobby ${this.id}: Failed to patch ranking snapshots after Bo3 concede`, {
+                        error: { message: error.message, stack: error.stack },
+                        lobbyId: this.id,
+                    });
+                });
+            }
             this.persistBo3MatchEndResultAsync().catch((error) => {
                 logger.error(`Lobby ${this.id}: Failed to persist Bo3 match end result`, {
                     error: { message: error.message, stack: error.stack },
@@ -2166,6 +2176,77 @@ export class Lobby {
     }
 
     /**
+     * After a Bo3 set ends between games (concede/timeout), patches the ranking
+     * snapshots onto the already-persisted last game record.
+     * Must be called only after this.rankingUpdatePromise is set.
+     */
+    private async patchLastGameRankingSnapshotsAsync(): Promise<void> {
+        if (!this.rankingUpdatePromise) {
+            return;
+        }
+        try {
+            await this.rankingUpdatePromise;
+        } catch {
+            // Already logged inside updateRankingsAsync
+            return;
+        }
+
+        if (!this.rankingUpdateResult) {
+            return;
+        }
+
+        const mongoService = await getMongoDbServiceAsync();
+        if (!mongoService) {
+            logger.warn(`Lobby ${this.id}: MongoDB unavailable, skipping ranking snapshot patch`, { lobbyId: this.id });
+            return;
+        }
+
+        const bo3History = this.winHistory as IBestOfThreeHistory;
+        const lastSequenceNumber = bo3History.currentGameNumber;
+        const ru = this.rankingUpdateResult;
+
+        const p1Snapshot: IPlayerRankSnapshot = this.buildRankSnapshotForPlayer(ru.player1);
+        const p2Snapshot: IPlayerRankSnapshot = this.buildRankSnapshotForPlayer(ru.player2);
+
+        // Copy MI rank positions
+        if (ru.player1.masterRankBefore != null) {
+            p1Snapshot.masterRankBefore = ru.player1.masterRankBefore;
+        }
+        if (ru.player1.masterRankAfter != null) {
+            p1Snapshot.masterRankAfter = ru.player1.masterRankAfter;
+        }
+        if (ru.player2.masterRankBefore != null) {
+            p2Snapshot.masterRankBefore = ru.player2.masterRankBefore;
+        }
+        if (ru.player2.masterRankAfter != null) {
+            p2Snapshot.masterRankAfter = ru.player2.masterRankAfter;
+        }
+
+        const rankingConfigId = ru.player1.pointsBefore !== undefined
+            ? getRankingConfig().rankingConfigId
+            : undefined;
+
+        try {
+            await mongoService.patchGameRankingSnapshotsAsync(
+                this._currentMatchId,
+                lastSequenceNumber,
+                p1Snapshot,
+                p2Snapshot,
+                rankingConfigId
+            );
+            logger.info(`Lobby ${this.id}: Patched ranking snapshots onto game record`, {
+                lobbyId: this.id,
+                sequenceNumber: lastSequenceNumber,
+            });
+        } catch (error) {
+            logger.error(`Lobby ${this.id}: Failed to patch ranking snapshots onto game record`, {
+                error: { message: (error as Error).message, stack: (error as Error).stack },
+                lobbyId: this.id,
+            });
+        }
+    }
+
+    /**
      * Updates match-level deck stats when a Bo3 set ends between games via concession or timeout.
      * The forfeiting player loses the match; the other player wins.
      * Flushes all buffered per-game stats plus the match result in a single DB op per player.
@@ -2557,7 +2638,21 @@ export class Lobby {
             const bo3History = this.winHistory as IBestOfThreeHistory;
             const winsPerPlayer = this.countWinsPerPlayer(bo3History.winnerIdsInOrder);
             const setWinnerEntry = Object.entries(winsPerPlayer).find(([, wins]) => wins >= 2);
-            winnerId = setWinnerEntry ? setWinnerEntry[0] : 'draw';
+            if (setWinnerEntry) {
+                winnerId = setWinnerEntry[0];
+            } else {
+                // Set ended between games (concede or timeout) — resolve winner from setEndResult
+                const sr = bo3History.setEndResult as any;
+                if (sr?.concedingPlayerId) {
+                    const winner = players.find((p) => p.id !== sr.concedingPlayerId);
+                    winnerId = winner?.id ?? 'draw';
+                } else if (sr?.timeoutPlayerId) {
+                    const winner = players.find((p) => p.id !== sr.timeoutPlayerId);
+                    winnerId = winner?.id ?? 'draw';
+                } else {
+                    winnerId = 'draw';
+                }
+            }
         } else {
             // For Bo1, use the game winner
             const winnerNames = game.winnerNames;
@@ -2851,6 +2946,15 @@ export class Lobby {
 
             this.gameChat.addAlert(AlertType.Danger, `${timeoutPlayer.username} did not ready in time. The set has ended.`);
             this.sendLobbyState();
+            if (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Ranked) {
+                this.rankingUpdatePromise = this.updateRankingsAsync();
+                this.patchLastGameRankingSnapshotsAsync().catch((error) => {
+                    logger.error(`Lobby ${this.id}: Failed to patch ranking snapshots after Bo3 one-player timeout`, {
+                        error: { message: (error as Error).message, stack: (error as Error).stack },
+                        lobbyId: this.id,
+                    });
+                });
+            }
             this.persistBo3MatchEndResultAsync().catch((error) => {
                 logger.error(`Lobby ${this.id}: Failed to persist Bo3 match end result (one-player timeout)`, {
                     error: { message: error.message, stack: error.stack },
@@ -2873,6 +2977,15 @@ export class Lobby {
 
             this.gameChat.addAlert(AlertType.Danger, 'Neither player readied in time. The set has ended.');
             this.sendLobbyState();
+            if (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Ranked) {
+                this.rankingUpdatePromise = this.updateRankingsAsync();
+                this.patchLastGameRankingSnapshotsAsync().catch((error) => {
+                    logger.error(`Lobby ${this.id}: Failed to patch ranking snapshots after Bo3 both-players timeout`, {
+                        error: { message: (error as Error).message, stack: (error as Error).stack },
+                        lobbyId: this.id,
+                    });
+                });
+            }
             this.persistBo3MatchEndResultAsync().catch((error) => {
                 logger.error(`Lobby ${this.id}: Failed to persist Bo3 match end result (both-players timeout)`, {
                     error: { message: error.message, stack: error.stack },

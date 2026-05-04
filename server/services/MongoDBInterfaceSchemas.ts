@@ -14,7 +14,8 @@ import type {
     IBo3SetEndResultEntity,
     IPlayerSnapshot,
     IServerSettingsEntity,
-    ILorcanaSetEntity
+    ILorcanaSetEntity,
+    IPlayerRankingEntity
 } from './MongoDBInterfaces';
 import { Bo3SetEndedReason, GamesToWinMode, LorcanaGameFormat, MatchmakingType } from '../LorcanaGameFormat';
 import { VariantCardEffect } from '../game/core/Constants';
@@ -224,6 +225,32 @@ const iPlayerSnapshotSchema = z.object({
     cardback: z.string().optional(),
 }) as unknown as z.ZodType<IPlayerSnapshot>;
 
+// Glicko-2 rating schema
+const iGlicko2RatingSchema = z.object({
+    rating: z.number(),
+    rd: z.number(),
+    vol: z.number(),
+});
+
+// --- Ranking ---
+
+const iRankingEntrySchema = z.object({
+    mmr: iGlicko2RatingSchema,
+    points: z.number().optional(),
+    tier: z.string().optional(),
+    subTier: z.number().nullable()
+        .optional(),
+    winStreak: z.number().optional(),
+    isMasterIllumineer: z.boolean().optional(),
+});
+
+export const iPlayerRankingEntitySchema = z.object({
+    _id: z.string().optional(),
+    userId: z.string(),
+    rankings: z.record(iRankingEntrySchema),
+    updatedAt: z.string(),
+}) as unknown as z.ZodType<IPlayerRankingEntity>;
+
 export const iGameRecordEntitySchema = z.object({
     gameId: z.string(),
     matchId: z.string(),
@@ -253,6 +280,18 @@ export const iGameRecordEntitySchema = z.object({
     chatLog: z.array(iChatLogEntrySchema),
     player1Snapshot: iPlayerSnapshotSchema,
     player2Snapshot: iPlayerSnapshotSchema,
+    player1MmrBefore: iGlicko2RatingSchema.optional(),
+    player1MmrAfter: iGlicko2RatingSchema.optional(),
+    player2MmrBefore: iGlicko2RatingSchema.optional(),
+    player2MmrAfter: iGlicko2RatingSchema.optional(),
+    player1PointsBefore: z.number().optional(),
+    player1PointsAfter: z.number().optional(),
+    player2PointsBefore: z.number().optional(),
+    player2PointsAfter: z.number().optional(),
+    player1TierBefore: z.string().optional(),
+    player1TierAfter: z.string().optional(),
+    player2TierBefore: z.string().optional(),
+    player2TierAfter: z.string().optional(),
 }) as unknown as z.ZodType<IGameRecordEntity>;
 
 const iOtpOtdContextStatsSchema = z.object({

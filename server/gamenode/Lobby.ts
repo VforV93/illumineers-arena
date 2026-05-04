@@ -37,6 +37,9 @@ import { BOT_DECK_COLORS } from '../bot/BotDeckProvider';
 import { DeckStatsService, buildStatsContextAsync } from '../services/DeckStatsService';
 import type { IGameStatsContext, IGameStatsEntry } from '../services/DeckStatsService';
 
+
+import type { IRankingUpdateResult } from '../ranking/RankingService';
+
 const MAX_CHAT_MESSAGE_LENGTH = 500;
 
 interface LobbySpectatorWrapper {
@@ -161,6 +164,12 @@ export class Lobby {
 
     private readonly deckStatsService = new DeckStatsService();
 
+    /** Ranking update result, stored for inclusion in the game record */
+    private rankingUpdateResult?: IRankingUpdateResult;
+
+    /** Promise that resolves when the ranking update for the current terminal game is complete */
+    private rankingUpdatePromise?: Promise<void>;
+
     public constructor(
         lobbyName: string,
         matchmakingType: MatchmakingType,
@@ -173,14 +182,14 @@ export class Lobby {
         testGameBuilder?: any
     ) {
         Contract.assertTrue(
-            [MatchmakingType.Custom, MatchmakingType.Private, MatchmakingType.Quick, MatchmakingType.Bot].includes(matchmakingType),
+            [MatchmakingType.Custom, MatchmakingType.Private, MatchmakingType.Quick, MatchmakingType.Ranked, MatchmakingType.Bot].includes(matchmakingType),
             `Lobby game type ${matchmakingType} doesn't match any MatchmakingType values`
         );
         this._id = uuid();
         this._currentMatchId = uuid();
         this._lobbyName = lobbyName || `Game #${this._id.substring(0, 6)}`;
         this.gameChat = new GameChat(() => this.sendLobbyState());
-        this.connectionLink = (matchmakingType !== MatchmakingType.Quick && matchmakingType !== MatchmakingType.Bot) ? this.createLobbyLink() : null;
+        this.connectionLink = (matchmakingType !== MatchmakingType.Quick && matchmakingType !== MatchmakingType.Ranked && matchmakingType !== MatchmakingType.Bot) ? this.createLobbyLink() : null;
         this.isPrivate = matchmakingType === MatchmakingType.Private || matchmakingType === MatchmakingType.Bot;
         this.matchmakingType = matchmakingType;
         this.cardDataGetter = cardDataGetter;
@@ -219,7 +228,7 @@ export class Lobby {
     }
 
     public get queueFormatKey(): IQueueFormatKey {
-        return { LorcanaFormat: this.format, gamesToWinMode: this.gamesToWinMode };
+        return { matchmakingType: this.matchmakingType, LorcanaFormat: this.format, gamesToWinMode: this.gamesToWinMode };
     }
 
     private get useActionTimers(): boolean {
@@ -539,7 +548,7 @@ export class Lobby {
             return Promise.resolve();
         }
 
-        if (this.matchmakingType === MatchmakingType.Quick) {
+        if (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Ranked) {
             if (!socket.eventContainsListener('requeue')) {
                 socket.registerEvent(
                     'requeue',
@@ -644,7 +653,7 @@ export class Lobby {
     }
 
     public handleMatchmakingAccept(userId: string): void {
-        if (this.matchmakingType !== MatchmakingType.Quick || this.matchmakingCanceled || this.game) {
+        if ((this.matchmakingType !== MatchmakingType.Quick && this.matchmakingType !== MatchmakingType.Ranked) || this.matchmakingCanceled || this.game) {
             return;
         }
         if (!this.users.some((u) => u.id === userId)) {
@@ -962,7 +971,7 @@ export class Lobby {
         this.rematchRequest = null;
         this.clearPostGameCleanupTimer();
         this.game = null;
-        if (this.matchmakingType === MatchmakingType.Quick) {
+        if (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Ranked) {
             this.matchmakingType = MatchmakingType.Custom;
         }
 
@@ -1352,7 +1361,7 @@ export class Lobby {
      * Uses the current time as the entry timestamp.
      */
     private tryRecordExpiringMatchmakingEntry(leavingPlayerId: string): void {
-        if (this.matchmakingType !== MatchmakingType.Quick) {
+        if (this.matchmakingType !== MatchmakingType.Quick && this.matchmakingType !== MatchmakingType.Ranked) {
             return;
         }
 
@@ -2272,6 +2281,16 @@ export class Lobby {
             return;
         }
 
+        // Wait for the ranking update (if any) so its result is available to embed
+        // in the game record. Errors are already caught inside updateRankingsAsync.
+        if (this.rankingUpdatePromise) {
+            try {
+                await this.rankingUpdatePromise;
+            } catch {
+                // Already logged inside updateRankingsAsync
+            }
+        }
+
         const mongoService = await getMongoDbServiceAsync();
         if (!mongoService) {
             logger.info(`Lobby ${this.id}: MongoDB service unavailable, skipping game record save`, { lobbyId: this.id });
@@ -2390,6 +2409,35 @@ export class Lobby {
             player2Snapshot,
         };
 
+        // Attach ranking snapshots if available (set by updateRankingsAsync for terminal games)
+        if (this.rankingUpdateResult) {
+            const ru = this.rankingUpdateResult;
+            record.player1MmrBefore = ru.player1.mmrBefore;
+            record.player1MmrAfter = ru.player1.mmrAfter;
+            record.player2MmrBefore = ru.player2.mmrBefore;
+            record.player2MmrAfter = ru.player2.mmrAfter;
+            if (ru.player1.pointsBefore !== undefined) {
+                record.player1PointsBefore = ru.player1.pointsBefore;
+                record.player1PointsAfter = ru.player1.pointsAfter;
+                record.player1TierBefore = ru.player1.tierBefore
+                    ? `${ru.player1.tierBefore.tier}${ru.player1.tierBefore.subTier !== null ? ' - ' + ru.player1.tierBefore.subTier : ''}`
+                    : undefined;
+                record.player1TierAfter = ru.player1.tierAfter
+                    ? `${ru.player1.tierAfter.tier}${ru.player1.tierAfter.subTier !== null ? ' - ' + ru.player1.tierAfter.subTier : ''}`
+                    : undefined;
+            }
+            if (ru.player2.pointsBefore !== undefined) {
+                record.player2PointsBefore = ru.player2.pointsBefore;
+                record.player2PointsAfter = ru.player2.pointsAfter;
+                record.player2TierBefore = ru.player2.tierBefore
+                    ? `${ru.player2.tierBefore.tier}${ru.player2.tierBefore.subTier !== null ? ' - ' + ru.player2.tierBefore.subTier : ''}`
+                    : undefined;
+                record.player2TierAfter = ru.player2.tierAfter
+                    ? `${ru.player2.tierAfter.tier}${ru.player2.tierAfter.subTier !== null ? ' - ' + ru.player2.tierAfter.subTier : ''}`
+                    : undefined;
+            }
+        }
+
         try {
             await mongoService.saveGameRecordAsync(record);
             this.persistedGameIds.add(game.id);
@@ -2404,6 +2452,82 @@ export class Lobby {
         //     socket.send('gamestate', this.game.getState(spectatorId));
         // }
         throw new Error('sendGameStateToSpectator not implemented');
+    }
+
+    /**
+     * Computes and persists MMR + rank-points updates for both players.
+     * Called for terminal games only (Bo1 always, Bo3 when the set ends).
+     * Stores the result in {@link rankingUpdateResult} so it can be
+     * embedded in the game record by {@link persistGameRecordAsync}.
+     */
+    private async updateRankingsAsync(): Promise<void> {
+        const game = this.game;
+        if (!game) {
+            return;
+        }
+
+        const players = game.getPlayers();
+        if (players.length !== 2) {
+            return;
+        }
+
+        // Determine the match winner
+        let winnerId: string | 'draw';
+
+        if (this.gamesToWinMode === GamesToWinMode.BestOfThree) {
+            // For Bo3, determine the set winner from winHistory
+            const bo3History = this.winHistory as IBestOfThreeHistory;
+            const winsPerPlayer = this.countWinsPerPlayer(bo3History.winnerIdsInOrder);
+            const setWinnerEntry = Object.entries(winsPerPlayer).find(([, wins]) => wins >= 2);
+            winnerId = setWinnerEntry ? setWinnerEntry[0] : 'draw';
+        } else {
+            // For Bo1, use the game winner
+            const winnerNames = game.winnerNames;
+            if (winnerNames.length > 1) {
+                winnerId = 'draw';
+            } else if (winnerNames.length === 1) {
+                const winner = players.find((p) => p.name === winnerNames[0]);
+                winnerId = winner?.id ?? 'draw';
+            } else {
+                winnerId = 'draw';
+            }
+        }
+
+        try {
+            const { updateRatingsAsync } = await import('../ranking/RankingService');
+
+            const result = await updateRatingsAsync({
+                player1Id: players[0].id,
+                player2Id: players[1].id,
+                winnerId,
+                matchmakingType: this.matchmakingType,
+                format: this.gameFormat,
+                mode: this.gamesToWinMode,
+            });
+
+            this.rankingUpdateResult = result;
+
+            logger.info(`Lobby ${this.id}: Rankings updated`, {
+                lobbyId: this.id,
+                matchmakingType: this.matchmakingType,
+                winnerId,
+                p1MmrDelta: Math.round((result.player1.mmrAfter.rating - result.player1.mmrBefore.rating) * 100) / 100,
+                p2MmrDelta: Math.round((result.player2.mmrAfter.rating - result.player2.mmrBefore.rating) * 100) / 100,
+            });
+
+            // Emit ranking update to players so the post-game UI can show changes
+            for (const user of this.users) {
+                if (user.socket) {
+                    const playerResult = user.id === players[0].id ? result.player1 : result.player2;
+                    user.socket.send('rankingUpdate', playerResult);
+                }
+            }
+        } catch (error) {
+            logger.error(`Lobby ${this.id}: Failed to update rankings`, {
+                error: error instanceof Error ? { message: error.message, stack: error.stack } : String(error),
+                lobbyId: this.id,
+            });
+        }
     }
 
     public handleGameEnd(): void {
@@ -2436,6 +2560,12 @@ export class Lobby {
             }
             default:
                 Contract.fail(`Unknown games to win mode: ${this.gamesToWinMode}`);
+        }
+
+        // Start ranking update for terminal games (Quick or Ranked). The promise
+        // is stored so persistGameRecordAsync can await it before building the record.
+        if (isTerminalGame && (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Ranked)) {
+            this.rankingUpdatePromise = this.updateRankingsAsync();
         }
 
         const sequenceNumber = this.gamesToWinMode === GamesToWinMode.BestOfThree

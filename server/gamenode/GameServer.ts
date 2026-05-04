@@ -595,7 +595,7 @@ export class GameServer {
 
         // *** Start of User Object calls ***
 
-        app.post('/get-user', authMiddleware('get-user'), (req, res, next) => {
+        app.post('/get-user', authMiddleware('get-user'), async (req, res, next) => {
             try {
                 // const { decks, preferences } = req.body;
                 const user = req.user as User;
@@ -616,6 +616,29 @@ export class GameServer {
                 //         logger.error(`GameServer (get-user): Error with syncing Preferences for User ${user.getId()}`, err);
                 //     }
                 // }
+
+                let rankingSummary: Record<string, { rating: number; tier: string | undefined; subTier: number | null | undefined; points: number | undefined; isMasterIllumineer: boolean | undefined }> | null = null;
+                try {
+                    const mongoService = await getMongoDbServiceAsync();
+                    if (mongoService) {
+                        const rankingData = await mongoService.getPlayerRankingAsync(user.getId());
+                        if (rankingData?.rankings) {
+                            rankingSummary = {};
+                            for (const [key, entry] of Object.entries(rankingData.rankings)) {
+                                rankingSummary[key] = {
+                                    rating: Math.round(entry.mmr.rating),
+                                    tier: entry.tier,
+                                    subTier: entry.subTier,
+                                    points: entry.points,
+                                    isMasterIllumineer: entry.isMasterIllumineer,
+                                };
+                            }
+                        }
+                    }
+                } catch (err) {
+                    logger.error('GameServer (get-user): Error fetching ranking for user:', err);
+                }
+
                 return res.status(200).json({
                     success: true, user: {
                         id: user.getId(),
@@ -626,10 +649,28 @@ export class GameServer {
                         needsUsernameChange: user.needsUsernameChange(),
                         moderation: user.getModeration(),
                         role: user.getRole(),
-                    }
+                    },
+                    ranking: rankingSummary,
                 });
             } catch (err) {
                 logger.error('GameServer (get-user) Server error:', err);
+                next(err);
+            }
+        });
+
+        app.get('/get-ranking', authMiddleware(), async (req, res, next) => {
+            try {
+                const user = req.user as User;
+                const mongoService = await getMongoDbServiceAsync();
+
+                if (!mongoService) {
+                    return res.json({ success: true, ranking: null });
+                }
+
+                const ranking = await mongoService.getPlayerRankingAsync(user.getId());
+                return res.json({ success: true, ranking: ranking?.rankings ?? {} });
+            } catch (err) {
+                logger.error('GameServer: Error in get-ranking:', err);
                 next(err);
             }
         });
@@ -1454,11 +1495,12 @@ export class GameServer {
 
         app.post('/enter-queue', authMiddleware(), async (req, res, next) => {
             try {
-                const { format, deck, gamesToWinMode: reqGamesToWinMode } = req.body;
+                const { format, deck, gamesToWinMode: reqGamesToWinMode, matchmakingType: reqMatchmakingType } = req.body;
                 const user = req.user;
                 const gamesToWinMode = EnumHelpers.isEnumValue(reqGamesToWinMode, GamesToWinMode)
                     ? reqGamesToWinMode
                     : GamesToWinMode.BestOfOne;
+                const matchmakingType = reqMatchmakingType === MatchmakingType.Ranked ? MatchmakingType.Ranked : MatchmakingType.Quick;
 
                 if (this.rejectIfNewGamesBlocked(res)) {
                     return;
@@ -1495,7 +1537,7 @@ export class GameServer {
                 }
 
                 await this.processDeckValidation(deck, format, res, () => {
-                    const success = this.enterQueue(format, gamesToWinMode, user, deck);
+                    const success = this.enterQueue(format, gamesToWinMode, matchmakingType, user, deck);
                     if (!success) {
                         logger.error(`GameServer (enter-queue): Error in enter-queue User ${user.getId()} failed to enter queue`);
                         return res.status(500).json({ success: false, message: 'Failed to enter queue' });
@@ -1717,7 +1759,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
         }));
         const ongoingGamesByFormat = new Map(
             ongoingGames.map((entry) => [
-                `${entry.format.LorcanaFormat}:${entry.format.gamesToWinMode}`,
+                `${entry.format.matchmakingType}:${entry.format.LorcanaFormat}:${entry.format.gamesToWinMode}`,
                 entry,
             ])
         );
@@ -1757,7 +1799,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
                 const gameState = lobby.getGamePreview();
                 if (gameState) {
                     numberOfOngoingGames++;
-                    const formatKey = `${lobby.format}:${lobby.gamesToWinMode}`;
+                    const formatKey = `${lobby.matchmakingType}:${lobby.format}:${lobby.gamesToWinMode}`;
                     let formatEntry = ongoingGamesByFormat.get(formatKey);
 
                     if (!formatEntry) {
@@ -1994,7 +2036,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
 
             // If a user refreshes while they are matched with another player in the queue they lose the requeue listener
             // this is why we reinitialize the requeue listener
-            if (lobby.matchmakingType === MatchmakingType.Quick) {
+            if (lobby.matchmakingType === MatchmakingType.Quick || lobby.matchmakingType === MatchmakingType.Ranked) {
                 if (!socket.eventContainsListener('requeue')) {
                     const lobbyUser = lobby.users.find((u) => u.id === user.getId());
                     socket.registerEvent('requeue', () => this.requeueUser(socket, lobby.queueFormatKey, user, lobbyUser?.deck?.originalDeckList));
@@ -2071,8 +2113,9 @@ Please try again in a bit and, thanks a lot for your patience.`,
     /**
      * Put a user into the queue array. They always start with a null socket.
      */
-    private enterQueue(format: LorcanaGameFormat, gamesToWinMode: GamesToWinMode, user: User, deck: IDecklistInternal): boolean {
+    private enterQueue(format: LorcanaGameFormat, gamesToWinMode: GamesToWinMode, matchmakingType: MatchmakingType, user: User, deck: IDecklistInternal): boolean {
         const formatKey: IQueueFormatKey = {
+            matchmakingType,
             LorcanaFormat: format,
             gamesToWinMode
         };
@@ -2151,9 +2194,10 @@ Please try again in a bit and, thanks a lot for your patience.`,
         Contract.assertFalse(p1.user.getId() === p2.user.getId(), 'Cannot matchmake the same user');
 
         // Create a new Lobby
+        const lobbyName = format.matchmakingType === MatchmakingType.Ranked ? 'Ranked Game' : 'Quick Game';
         const lobby = new Lobby(
-            'Quick Game',
-            MatchmakingType.Quick,
+            lobbyName,
+            format.matchmakingType,
             format.LorcanaFormat,
             format.gamesToWinMode,
             this.cardDataGetter,
@@ -2282,7 +2326,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
         this.userLobbyMap.delete(id);
 
         const isMatchmakingDecline =
-            lobby?.matchmakingType === MatchmakingType.Quick && !lobby?.isGameOngoing;
+            (lobby?.matchmakingType === MatchmakingType.Quick || lobby?.matchmakingType === MatchmakingType.Ranked) && !lobby?.isGameOngoing;
 
         if (isMatchmakingDecline) {
             // Decline during match-found countdown: mark the lobby as canceled first

@@ -2,6 +2,7 @@ import type { Rarity, VariantCardEffect } from '../game/core/Constants';
 import type { Role, RoleSource } from '../utils/RoleUtils';
 import type { GamesToWinMode, IGameWinHistory, LorcanaGameFormat, Bo3SetEndedReason, MatchmakingType } from '../LorcanaGameFormat';
 import type { ISerializedMessage } from '../game/Interfaces';
+import type { IGlicko2Rating, IRankingEntry, RankTier } from '../ranking/RankingTypes';
 
 export enum ModerationType {
     Mute = 'Mute',
@@ -231,6 +232,19 @@ export interface IGameRecordEntity {
     chatLog: ISerializedMessage[];
     player1Snapshot: IPlayerSnapshot;
     player2Snapshot: IPlayerSnapshot;
+    // Optional ranking snapshots (populated for Ranked matchmaking)
+    player1MmrBefore?: IGlicko2Rating;
+    player1MmrAfter?: IGlicko2Rating;
+    player2MmrBefore?: IGlicko2Rating;
+    player2MmrAfter?: IGlicko2Rating;
+    player1PointsBefore?: number;
+    player1PointsAfter?: number;
+    player2PointsBefore?: number;
+    player2PointsAfter?: number;
+    player1TierBefore?: string;
+    player1TierAfter?: string;
+    player2TierBefore?: string;
+    player2TierAfter?: string;
 }
 
 // Interface for variant card preferences
@@ -430,3 +444,21 @@ export interface IEmailWhitelistEntry {
     email: string;
     createdAt?: string;
 }
+
+// --- Player Ranking ---
+
+/**
+ * Persisted document for a single player's ranking data.
+ * Rankings are stored per-player. Each ranking key (matchmakingType:format:mode)
+ * maps to an IRankingEntry.
+ */
+export interface IPlayerRankingEntity {
+    _id?: string; // MongoDB ObjectId
+    userId: string; // Unique per player
+    /** Map from ranking key (e.g. "Ranked:core:bestOfOne") to that player's entry */
+    rankings: Record<string, IRankingEntry>;
+    updatedAt: string; // ISO string
+}
+
+// Re-export so callers don't need to import from two places
+export type { IGlicko2Rating, IRankingEntry, RankTier };

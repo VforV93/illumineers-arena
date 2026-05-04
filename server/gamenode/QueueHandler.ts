@@ -1,4 +1,4 @@
-import { GamesToWinMode, LorcanaGameFormat } from '../LorcanaGameFormat';
+import { GamesToWinMode, LorcanaGameFormat, MatchmakingType } from '../LorcanaGameFormat';
 import type Socket from '../socket';
 import { logger } from '../logger';
 import type { User } from '../utils/user/User';
@@ -11,6 +11,8 @@ export interface QueuedPlayerToAdd {
     deck: IDecklistInternal;
     socket?: Socket;
     user: User;
+    mmr?: number;
+    queueJoinedAt?: number;
 }
 
 export enum QueuedPlayerState {
@@ -33,6 +35,7 @@ interface QueuedPlayerEntry {
 }
 
 export interface IQueueFormatKey {
+    matchmakingType: MatchmakingType;
     LorcanaFormat: LorcanaGameFormat;
     gamesToWinMode: GamesToWinMode;
 }
@@ -42,7 +45,7 @@ export interface IQueueFormatKey {
  * Inverse of {@link parseQueueKey}.
  */
 export function getQueueKey(key: IQueueFormatKey): string {
-    return `${key.LorcanaFormat}:${key.gamesToWinMode}`;
+    return `${key.matchmakingType}:${key.LorcanaFormat}:${key.gamesToWinMode}`;
 }
 
 /**
@@ -50,9 +53,13 @@ export function getQueueKey(key: IQueueFormatKey): string {
  */
 export function parseQueueKey(str: string): IQueueFormatKey {
     const parts = str.split(':');
-    Contract.assertTrue(parts.length === 2, `Invalid queue key string (expected "LorcanaFormat:gamesToWinMode"): ${str}`);
+    Contract.assertTrue(parts.length === 3, `Invalid queue key string (expected "matchmakingType:LorcanaFormat:gamesToWinMode"): ${str}`);
 
-    const [lorcanaFormatRaw, gamesToWinModeRaw] = parts;
+    const [matchmakingTypeRaw, lorcanaFormatRaw, gamesToWinModeRaw] = parts;
+    Contract.assertTrue(
+        (Object.values(MatchmakingType) as string[]).includes(matchmakingTypeRaw),
+        `Invalid matchmaking type in queue key: ${matchmakingTypeRaw}`
+    );
     Contract.assertTrue(
         (Object.values(LorcanaGameFormat) as string[]).includes(lorcanaFormatRaw),
         `Invalid Lorcana format in queue key: ${lorcanaFormatRaw}`
@@ -63,6 +70,7 @@ export function parseQueueKey(str: string): IQueueFormatKey {
     );
 
     return {
+        matchmakingType: matchmakingTypeRaw as MatchmakingType,
         LorcanaFormat: lorcanaFormatRaw as LorcanaGameFormat,
         gamesToWinMode: gamesToWinModeRaw as GamesToWinMode,
     };
@@ -74,7 +82,7 @@ export interface PreviousMatchEntry {
 }
 
 export class QueueHandler {
-    private readonly queues: Map<LorcanaGameFormat, Map<GamesToWinMode, QueuedPlayer[]>>;
+    private readonly queues: Map<string, QueuedPlayer[]>;
     private playersWaitingToConnect: QueuedPlayerEntry[] = [];
     private playerPreviousMatch: Map<string, PreviousMatchEntry>;
 
@@ -82,16 +90,18 @@ export class QueueHandler {
     public static readonly COOLDOWN_INTERVAL_SECONDS = 15;
 
     public constructor() {
-        this.queues = new Map<LorcanaGameFormat, Map<GamesToWinMode, QueuedPlayer[]>>();
+        this.queues = new Map<string, QueuedPlayer[]>();
         this.playerPreviousMatch = new Map<string, PreviousMatchEntry>();
 
-        for (const format of Object.values(LorcanaGameFormat)) {
-            const formatMap = new Map<GamesToWinMode, QueuedPlayer[]>();
-
-            formatMap.set(GamesToWinMode.BestOfOne, []);
-            formatMap.set(GamesToWinMode.BestOfThree, []);
-
-            this.queues.set(format, formatMap);
+        // Create queues for Quick and Ranked × all formats × all modes
+        const matchmakingTypes = [MatchmakingType.Quick, MatchmakingType.Ranked];
+        for (const mt of matchmakingTypes) {
+            for (const format of Object.values(LorcanaGameFormat)) {
+                for (const mode of Object.values(GamesToWinMode)) {
+                    const key = getQueueKey({ matchmakingType: mt, LorcanaFormat: format, gamesToWinMode: mode });
+                    this.queues.set(key, []);
+                }
+            }
         }
 
         // Cleanup previous match entries periodically (shared map; one interval for all formats)
@@ -99,28 +109,27 @@ export class QueueHandler {
     }
 
     /** Adds an entry for a player, but they can't match until they actually connect */
-    public addPlayer(format: IQueueFormatKey | LorcanaGameFormat, player: QueuedPlayerToAdd) {
+    public addPlayer(format: IQueueFormatKey, player: QueuedPlayerToAdd) {
         Contract.assertNotNullLike(player);
         Contract.assertNotNullLike(format);
-        const formatKey = this.normalizeFormatKey(format);
 
         const queueEntry = this.findPlayerInQueue(player.user.getId());
         if (queueEntry) {
-            logger.info(`QueueHandler: User ${player.user.getId()} is already in queue for ${this.queueKeyToString(queueEntry.format)}, rejoining into queue for format ${this.queueKeyToString(formatKey)}`);
+            logger.info(`QueueHandler: User ${player.user.getId()} is already in queue for ${this.queueKeyToString(queueEntry.format)}, rejoining into queue for format ${this.queueKeyToString(format)}`);
             this.removePlayer(player.user.getId(), 'Rejoining into queue');
         }
 
         const notConnectedPlayerEntry = this.findNotConnectedPlayer(player.user.getId());
         if (notConnectedPlayerEntry) {
-            logger.info(`QueueHandler:  ${player.user.getId()} is already in waiting-to-queue list for ${this.queueKeyToString(notConnectedPlayerEntry.format)}, rejoining into queue for format ${this.queueKeyToString(formatKey)}`);
+            logger.info(`QueueHandler:  ${player.user.getId()} is already in waiting-to-queue list for ${this.queueKeyToString(notConnectedPlayerEntry.format)}, rejoining into queue for format ${this.queueKeyToString(format)}`);
             this.removePlayer(player.user.getId(), 'Rejoining into queue');
         }
 
         this.playersWaitingToConnect.push({
-            format: formatKey,
-            player: { ...player, state: QueuedPlayerState.WaitingForConnection },
+            format: format,
+            player: { ...player, state: QueuedPlayerState.WaitingForConnection, queueJoinedAt: player.queueJoinedAt ?? Date.now() },
         });
-        logger.info(`QueueHandler: Added user ${player.user.getId()} to waiting list for format ${this.queueKeyToString(formatKey)} until they connect`);
+        logger.info(`QueueHandler: Added user ${player.user.getId()} to waiting list for format ${this.queueKeyToString(format)} until they connect`);
 
         // if the player has an active socket, immediately connect them
         if (player.socket) {
@@ -160,7 +169,7 @@ export class QueueHandler {
         const queueEntry = this.findPlayerInQueue(userId);
         if (queueEntry && queueEntry.player?.socket?.id === socketId) {
             this.removePlayer(userId, `Temporarily disconnected on socket id ${socketId}`);
-            this.addPlayer(queueEntry.format, { user: queueEntry.player.user, deck: queueEntry.player.deck });
+            this.addPlayer(queueEntry.format, { user: queueEntry.player.user, deck: queueEntry.player.deck, mmr: queueEntry.player.mmr, queueJoinedAt: queueEntry.player.queueJoinedAt });
         }
     }
 
@@ -252,13 +261,22 @@ export class QueueHandler {
     }
 
     // Get the next two players from a format queue
-    public getNextMatchPair(format: IQueueFormatKey | LorcanaGameFormat): [QueuedPlayer, QueuedPlayer] | null {
-        const queue = this.getQueueByFormat(this.normalizeFormatKey(format));
+    public getNextMatchPair(format: IQueueFormatKey): [QueuedPlayer, QueuedPlayer] | null {
+        const queue = this.getQueueByFormat(format);
         if (!queue || queue.length < 2) {
             return null;
         }
 
-        return this.findMatchInQueue(queue, [MatchmakingRule.rematchCooldown(QueueHandler.COOLDOWN_INTERVAL_SECONDS)]);
+        const rules: IMatchmakingRule[] = [
+            MatchmakingRule.rematchCooldown(QueueHandler.COOLDOWN_INTERVAL_SECONDS),
+        ];
+
+        // Add MMR-based matching for Quick and Ranked queues
+        if (format.matchmakingType === MatchmakingType.Quick || format.matchmakingType === MatchmakingType.Ranked) {
+            rules.push(MatchmakingRule.mmrRange(150, 250, 10000, 20000));
+        }
+
+        return this.findMatchInQueue(queue, rules);
     }
 
     /**
@@ -305,33 +323,18 @@ export class QueueHandler {
 
 
     private *iterateQueues(): IterableIterator<[IQueueFormatKey, QueuedPlayer[]]> {
-        for (const [LorcanaFormat, queueMap] of this.queues.entries()) {
-            for (const [gamesToWinMode, queue] of queueMap.entries()) {
-                yield [{ LorcanaFormat, gamesToWinMode }, queue];
-            }
+        for (const [keyStr, queue] of this.queues.entries()) {
+            yield [parseQueueKey(keyStr), queue];
         }
     }
 
     private queueKeyToString(key: IQueueFormatKey): string {
-        return `(${key.LorcanaFormat} / ${key.gamesToWinMode})`;
-    }
-
-    private normalizeFormatKey(format: IQueueFormatKey | LorcanaGameFormat): IQueueFormatKey {
-        if (typeof format === 'string') {
-            return {
-                LorcanaFormat: format,
-                gamesToWinMode: GamesToWinMode.BestOfOne,
-            };
-        }
-
-        return format;
+        return `(${key.matchmakingType} / ${key.LorcanaFormat} / ${key.gamesToWinMode})`;
     }
 
     private getQueueByFormat(key: IQueueFormatKey): QueuedPlayer[] | null {
-        const formatMap = this.queues.get(key.LorcanaFormat);
-        Contract.assertNotNullLike(formatMap, `No queue found for format ${key.LorcanaFormat}`);
-
-        const queue = formatMap.get(key.gamesToWinMode);
+        const keyStr = getQueueKey(key);
+        const queue = this.queues.get(keyStr);
         Contract.assertNotNullLike(queue, `No queue found for ${this.queueKeyToString(key)}`);
 
         return queue;

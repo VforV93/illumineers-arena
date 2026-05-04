@@ -14,7 +14,8 @@ import type {
     IBo3SetEndResultEntity,
     ILorcanaSetEntity,
     ISetGameStatsEntity,
-    IWeeklyGameStatsEntity
+    IWeeklyGameStatsEntity,
+    IPlayerRankingEntity
 } from './MongoDBInterfaces';
 
 import type { ISerializedMessage } from '../game/Interfaces';
@@ -27,7 +28,8 @@ import {
     iUserProfileDataEntitySchema,
     iVariantCardPreferencesEntitySchema,
     iServerSettingsEntitySchema,
-    iGameRecordEntitySchema
+    iGameRecordEntitySchema,
+    iPlayerRankingEntitySchema
 } from './MongoDBInterfaceSchemas';
 import { type Rarity, type VariantCardEffect } from '../game/core/Constants';
 import type { Role } from '../utils/RoleUtils';
@@ -234,6 +236,10 @@ class MongoDBService {
             // Weekly game stats collection indexes
             const weeklyGameStats = this.db.collection(COLLECTION_NAMES.STATS_WEEKLY_GAME_STATS);
             await weeklyGameStats.createIndex({ weekId: 1 }, { unique: true });
+
+            // Player rankings collection indexes
+            const playerRankings = this.db.collection('playerRankings');
+            await playerRankings.createIndex({ userId: 1 }, { unique: true });
 
             logger.info('MongoDB indexes created successfully');
 
@@ -1580,6 +1586,31 @@ class MongoDBService {
                 .toArray();
             return docs as unknown as { weekId: string; weekStart: string; weekEnd: string }[];
         }, 'Error fetching weekly game stats summaries');
+    }
+
+    // Player Ranking Methods
+    public getPlayerRankingAsync(userId: string): Promise<IPlayerRankingEntity | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('playerRankings');
+            const doc = await collection.findOne({ userId });
+            return doc as unknown as IPlayerRankingEntity | null;
+        }, 'Error fetching player ranking');
+    }
+
+    public upsertPlayerRankingAsync(ranking: IPlayerRankingEntity): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            await this.validateAndHandleAsync(
+                iPlayerRankingEntitySchema,
+                ranking,
+                'Upsert player ranking'
+            );
+            const collection = this.db.collection('playerRankings');
+            await collection.replaceOne(
+                { userId: ranking.userId },
+                ranking,
+                { upsert: true }
+            );
+        }, 'Error upserting player ranking');
     }
 
     // Clear all data (for testing purposes only)

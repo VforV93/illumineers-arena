@@ -1371,9 +1371,24 @@ async function seedRankingConfig(db: ReturnType<MongoClient['db']>): Promise<voi
             gamesThresholds: [
                 { minGames: 0, multiplier: 0 },
                 { minGames: 50, multiplier: 1.0 },
+                { minGames: 60, multiplier: 1.02 },
+                { minGames: 70, multiplier: 1.04 },
+                { minGames: 80, multiplier: 1.06 },
+                { minGames: 90, multiplier: 1.08 },
+                { minGames: 100, multiplier: 1.1 },
+                { minGames: 110, multiplier: 1.12 },
+                { minGames: 120, multiplier: 1.14 },
+                { minGames: 130, multiplier: 1.16 },
+                { minGames: 140, multiplier: 1.18 },
                 { minGames: 150, multiplier: 1.2 },
             ],
             eligibleMatchmakingTypes: ['Ranked'],
+            miTopRewards: [
+                { topPercent: 5, tix: 800 },
+                { topPercent: 10, tix: 600 },
+                { topPercent: 25, tix: 450 },
+                { topPercent: 50, tix: 350 },
+            ],
         },
         seasonConfig: {
             endReward: {

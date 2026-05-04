@@ -19,10 +19,10 @@ import * as dotenv from 'dotenv';
 import { MongoClient } from 'mongodb';
 import process from 'process';
 import { MONGODB_DATABASE_NAME, COLLECTION_NAMES } from '../server/services/MongoDBService';
-import type { IPlayerRankingEntity, IRankingConfigEntity } from '../server/services/MongoDBInterfaces';
+import type { IPlayerRankingEntity, IRankingConfigEntity, IWeeklyMiTopReward } from '../server/services/MongoDBInterfaces';
 import { TixRewardReason } from '../server/wallet/WalletTypes';
-import { computeWeeklyTix } from '../server/ranking/RewardService';
-import type { RankTier } from '../server/ranking/rankingEnums';
+import { computeWeeklyTix, computeMultiplier, computeMiWeeklyTix } from '../server/ranking/RewardService';
+import { RankTier } from '../server/ranking/rankingEnums';
 
 dotenv.config();
 
@@ -154,6 +154,56 @@ async function main(): Promise<void> {
         .find({})
         .toArray() as unknown as IPlayerRankingEntity[];
 
+    // ---------------------------------------------------------------------------
+    // Pre-build MI rank map: for each rankingKey, compute rank and total for all
+    // Master Illumineer players based on MMR. Avoids N+1 queries.
+    // Map structure: rankingKey → Map<userId, { rank, total }>
+    // ---------------------------------------------------------------------------
+    const miRankMap = new Map<string, Map<string, { rank: number; total: number }>>();
+
+    if (weeklyConfig.miTopRewards && weeklyConfig.miTopRewards.length > 0) {
+        // Collect all ranking keys that appear in any player's rankings
+        const allRankingKeys = new Set<string>();
+        for (const doc of rankingDocs) {
+            for (const key of Object.keys(doc.rankings ?? {})) {
+                allRankingKeys.add(key);
+            }
+        }
+
+        for (const rankingKey of allRankingKeys) {
+            const isMasterField = `rankings.${rankingKey}.isMasterIllumineer`;
+            const ratingField = `rankings.${rankingKey}.mmr.rating`;
+
+            const miPlayers = await db
+                .collection(COLLECTION_NAMES.PLAYER_RANKINGS)
+                .find({ [isMasterField]: true })
+                .project({ userId: 1, [ratingField]: 1 })
+                .toArray() as unknown as { userId: string; rankings: Record<string, { mmr?: { rating: number } }> }[];
+
+            if (miPlayers.length === 0) {
+                continue;
+            }
+
+            const total = miPlayers.length;
+
+            // Sort descending by rating; players with same rating get the same rank (competition ranking)
+            const sorted = miPlayers
+                .map((p) => ({ userId: p.userId, rating: p.rankings?.[rankingKey]?.mmr?.rating ?? 0 }))
+                .sort((a, b) => b.rating - a.rating);
+
+            const keyMap = new Map<string, { rank: number; total: number }>();
+            let currentRank = 1;
+            for (let i = 0; i < sorted.length; i++) {
+                if (i > 0 && sorted[i].rating < sorted[i - 1].rating) {
+                    currentRank = i + 1;
+                }
+                keyMap.set(sorted[i].userId, { rank: currentRank, total });
+            }
+
+            miRankMap.set(rankingKey, keyMap);
+        }
+    }
+
     console.log(`Processing ${rankingDocs.length} player ranking documents...`);
 
     let granted = 0;
@@ -162,7 +212,12 @@ async function main(): Promise<void> {
 
     for (const playerRanking of rankingDocs) {
         const userId = playerRanking.userId;
-        const rankingsMap = playerRanking.rankings as Record<string, { tier?: RankTier; subTier?: number | null } | undefined>;
+        const rankingsMap = playerRanking.rankings as Record<string, {
+            tier?: RankTier;
+            subTier?: number | null;
+            isMasterIllumineer?: boolean;
+            mmr?: { rating: number };
+        } | undefined>;
 
         for (const rankingKey of Object.keys(rankingsMap)) {
             const entry = rankingsMap[rankingKey];
@@ -182,7 +237,31 @@ async function main(): Promise<void> {
                     endedAt: { $gte: weekStart, $lte: weekEnd },
                 });
 
-            const tixAmount = computeWeeklyTix(tier, subTier, gamesPlayed, weeklyConfig);
+            let tixAmount: number;
+            let miTopPercent: number | undefined;
+            let miRankInfo: { rank: number; total: number } | undefined;
+
+            if (tier === RankTier.MasterIllumineer && weeklyConfig.miTopRewards && weeklyConfig.miTopRewards.length > 0) {
+                miRankInfo = miRankMap.get(rankingKey)?.get(userId);
+                if (miRankInfo) {
+                    // Determine which bucket matched (for snapshot)
+                    const percentile = (miRankInfo.rank / miRankInfo.total) * 100;
+                    const matchedBucket = [...weeklyConfig.miTopRewards]
+                        .sort((a: IWeeklyMiTopReward, b: IWeeklyMiTopReward) => a.topPercent - b.topPercent)
+                        .find((b: IWeeklyMiTopReward) => percentile <= b.topPercent);
+                    if (matchedBucket) {
+                        miTopPercent = matchedBucket.topPercent;
+                    }
+                    tixAmount = computeMiWeeklyTix(miRankInfo.rank, miRankInfo.total, gamesPlayed, weeklyConfig);
+                } else {
+                    // MI player not found in rank map — fallback to base MI
+                    tixAmount = computeWeeklyTix(tier, subTier, gamesPlayed, weeklyConfig);
+                }
+            } else {
+                tixAmount = computeWeeklyTix(tier, subTier, gamesPlayed, weeklyConfig);
+            }
+
+            const multiplier = computeMultiplier(gamesPlayed, weeklyConfig.gamesThresholds);
             if (tixAmount === 0) {
                 skipped++;
                 continue;
@@ -215,6 +294,14 @@ async function main(): Promise<void> {
                     dedupKey,
                     seasonId,
                     weekId,
+                    snapshot: {
+                        tier,
+                        subTier,
+                        gamesPlayed,
+                        multiplier,
+                        ...(miTopPercent !== undefined ? { miTopPercent } : {}),
+                        ...(miRankInfo !== undefined ? { miRank: miRankInfo.rank, miTotal: miRankInfo.total } : {}),
+                    },
                     createdAt: new Date().toISOString(),
                 });
 
@@ -231,7 +318,8 @@ async function main(): Promise<void> {
                 );
 
                 granted++;
-                console.log(`  Granted ${tixAmount} Tix to ${userId} [${rankingKey}] (tier=${tier}, subTier=${subTier}, games=${gamesPlayed})`);
+                const miInfo = miTopPercent !== undefined ? ` top${miTopPercent}%` : '';
+                console.log(`  Granted ${tixAmount} Tix to ${userId} [${rankingKey}] (tier=${tier}, subTier=${subTier}, games=${gamesPlayed}${miInfo})`);
             } catch (err: unknown) {
                 // Duplicate key on ledger insert = already granted concurrently, skip
                 if (

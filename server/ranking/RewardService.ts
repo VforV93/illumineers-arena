@@ -1,5 +1,5 @@
 import { RankTier } from './rankingEnums';
-import type { IWeeklyRewardConfig, ISeasonEndRewardConfig } from '../services/MongoDBInterfaces';
+import type { IWeeklyRewardConfig, ISeasonEndRewardConfig, IWeeklyMiTopReward } from '../services/MongoDBInterfaces';
 import type { IRankingEntry } from './RankingTypes';
 import type { ITierDefinition } from './rankingEnums';
 
@@ -59,6 +59,54 @@ export function computeWeeklyTix(
     }
 
     return Math.floor(entry.tix * multiplier);
+}
+
+/**
+ * Computes weekly tix for a Master Illumineer player, using their rank position
+ * among all MI players to determine the top-% bucket.
+ *
+ * percentile = (rank / total) * 100
+ * Scans miTopRewards ascending by topPercent; picks first bucket where percentile <= topPercent.
+ * Falls back to computeWeeklyTix(MasterIllumineer, null, gamesPlayed, config) if no bucket matches
+ * or if miTopRewards is absent/empty.
+ *
+ * @param rank     1-based rank position (rank 1 = highest MMR)
+ * @param total    total number of MI players for this ranking key
+ * @param gamesPlayed  games played in the week window
+ * @param config   weekly reward config
+ * @returns        tix amount (0 if games threshold not met)
+ */
+export function computeMiWeeklyTix(
+    rank: number,
+    total: number,
+    gamesPlayed: number,
+    config: IWeeklyRewardConfig
+): number {
+    const miTopRewards = config.miTopRewards;
+
+    if (!miTopRewards || miTopRewards.length === 0) {
+        return computeWeeklyTix(RankTier.MasterIllumineer, null, gamesPlayed, config);
+    }
+
+    const percentile = (rank / total) * 100;
+
+    // miTopRewards is sorted ascending by topPercent — first match wins (most exclusive)
+    const bucket = miTopRewards
+        .slice()
+        .sort((a: IWeeklyMiTopReward, b: IWeeklyMiTopReward) => a.topPercent - b.topPercent)
+        .find((b: IWeeklyMiTopReward) => percentile <= b.topPercent);
+
+    if (!bucket) {
+        // Outside all buckets — fallback to base MI tix
+        return computeWeeklyTix(RankTier.MasterIllumineer, null, gamesPlayed, config);
+    }
+
+    const multiplier = computeMultiplier(gamesPlayed, config.gamesThresholds);
+    if (multiplier === 0) {
+        return 0;
+    }
+
+    return Math.floor(bucket.tix * multiplier);
 }
 
 /**

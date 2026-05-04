@@ -17,6 +17,15 @@ export interface ITixLedgerEntry {
     weekId?: string;          // e.g. "2026-W18"
     gameId?: string;          // reserved for future per-game grants
     objectiveId?: string;     // reserved for future objective grants
+    snapshot?: {
+        tier: number;
+        subTier: number | null;
+        gamesPlayed: number;
+        multiplier: number;
+        miTopPercent?: number;   // matched bucket (5 | 10 | 25 | 50); absent for non-MI or fallback MI
+        miRank?: number;         // rank position among MI players (1 = highest MMR)
+        miTotal?: number;        // total MI player count for this ranking key
+    };
     metadata?: Record<string, unknown>;
     createdAt: string;        // ISO timestamp
 }

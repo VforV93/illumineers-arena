@@ -481,11 +481,17 @@ export interface ITierSubTierReward {
     tix: number;
 }
 
+export interface IWeeklyMiTopReward {
+    topPercent: number;  // e.g. 5 | 10 | 25 | 50 — "in the top X% of MI players"
+    tix: number;         // base tix for this bracket (before games multiplier)
+}
+
 export interface IWeeklyRewardConfig {
     enabled: boolean;
     tixByTierAndSubTier: ITierSubTierReward[];
     gamesThresholds: IWeeklyRewardThreshold[];  // sorted ascending by minGames
     eligibleMatchmakingTypes: string[];         // e.g. ['Ranked']
+    miTopRewards?: IWeeklyMiTopReward[];  // sorted ascending by topPercent; most exclusive checked first
 }
 
 export interface ISeasonEndRewardConfig {

@@ -5,6 +5,7 @@ import type { IRankingEntry } from '../../server/ranking/RankingTypes';
 import {
     computeMultiplier,
     computeWeeklyTix,
+    computeMiWeeklyTix,
     computeSeasonEndTix,
     applySoftReset,
 } from '../../server/ranking/RewardService';
@@ -57,6 +58,16 @@ const TEST_WEEKLY_CONFIG: IWeeklyRewardConfig = {
 const TEST_SEASON_END_CONFIG: ISeasonEndRewardConfig = {
     enabled: true,
     tixByTier: { 0: 25, 1: 50, 2: 100, 3: 175, 4: 250 },
+};
+
+const TEST_WEEKLY_CONFIG_WITH_MI_TOPS: IWeeklyRewardConfig = {
+    ...TEST_WEEKLY_CONFIG,
+    miTopRewards: [
+        { topPercent: 5, tix: 200 },
+        { topPercent: 10, tix: 150 },
+        { topPercent: 25, tix: 100 },
+        { topPercent: 50, tix: 60 },
+    ],
 };
 
 // ---------------------------------------------------------------------------
@@ -134,6 +145,79 @@ describe('computeWeeklyTix', () => {
         expect(t1).toBe(10);
         expect(t4).toBe(20);
         expect(t4).toBeGreaterThan(t1);
+    });
+});
+
+// ---------------------------------------------------------------------------
+// computeMiWeeklyTix
+// ---------------------------------------------------------------------------
+
+describe('computeMiWeeklyTix', () => {
+    // --- bucket selection ---
+
+    it('returns top-5 tix for rank 1 of 20 players (percentile=5, <=5)', () => {
+        // rank=1/20=5% exactly → top5 bucket (tix=200, mult=1.0)
+        expect(computeMiWeeklyTix(1, 20, 50, TEST_WEEKLY_CONFIG_WITH_MI_TOPS)).toBe(200);
+    });
+
+    it('returns top-10 tix for rank 2 of 20 players (percentile=10, <=10 but >5)', () => {
+        // rank=2/20=10% → top10 bucket (tix=150, mult=1.0)
+        expect(computeMiWeeklyTix(2, 20, 50, TEST_WEEKLY_CONFIG_WITH_MI_TOPS)).toBe(150);
+    });
+
+    it('returns top-25 tix for rank 5 of 20 players (percentile=25)', () => {
+        // rank=5/20=25% → top25 bucket (tix=100, mult=1.0)
+        expect(computeMiWeeklyTix(5, 20, 50, TEST_WEEKLY_CONFIG_WITH_MI_TOPS)).toBe(100);
+    });
+
+    it('returns top-50 tix for rank 10 of 20 players (percentile=50)', () => {
+        // rank=10/20=50% → top50 bucket (tix=60, mult=1.0)
+        expect(computeMiWeeklyTix(10, 20, 50, TEST_WEEKLY_CONFIG_WITH_MI_TOPS)).toBe(60);
+    });
+
+    it('returns fallback MI tix for rank 11 of 20 players (percentile=55, outside all buckets)', () => {
+        // rank=11/20=55% → no bucket → fallback computeWeeklyTix(MI, null) = 80, mult=1.0
+        expect(computeMiWeeklyTix(11, 20, 50, TEST_WEEKLY_CONFIG_WITH_MI_TOPS)).toBe(80);
+    });
+
+    // --- games multiplier ---
+
+    it('applies 1.2 multiplier for top-5 with 150 games (floor(200*1.2)=240)', () => {
+        expect(computeMiWeeklyTix(1, 20, 150, TEST_WEEKLY_CONFIG_WITH_MI_TOPS)).toBe(240);
+    });
+
+    it('returns 0 for top-5 with 0 games (multiplier=0)', () => {
+        expect(computeMiWeeklyTix(1, 20, 0, TEST_WEEKLY_CONFIG_WITH_MI_TOPS)).toBe(0);
+    });
+
+    it('returns 0 for top-5 with 49 games (below 50 games threshold)', () => {
+        expect(computeMiWeeklyTix(1, 20, 49, TEST_WEEKLY_CONFIG_WITH_MI_TOPS)).toBe(0);
+    });
+
+    // --- fallback when no miTopRewards configured ---
+
+    it('falls back to base MI tix when miTopRewards is absent', () => {
+        // TEST_WEEKLY_CONFIG has no miTopRewards; MI base tix=80, mult=1.0
+        expect(computeMiWeeklyTix(1, 20, 50, TEST_WEEKLY_CONFIG)).toBe(80);
+    });
+
+    it('falls back to base MI tix when miTopRewards is empty array', () => {
+        const cfg: IWeeklyRewardConfig = { ...TEST_WEEKLY_CONFIG, miTopRewards: [] };
+        expect(computeMiWeeklyTix(1, 20, 50, cfg)).toBe(80);
+    });
+
+    // --- edge case: single MI player ---
+
+    it('single MI player (rank=1, total=1, percentile=100) falls back to base MI tix', () => {
+        // 100% > 50 → no bucket matches → fallback tix=80, mult=1.0
+        expect(computeMiWeeklyTix(1, 1, 50, TEST_WEEKLY_CONFIG_WITH_MI_TOPS)).toBe(80);
+    });
+
+    // --- ordering: most exclusive bucket wins ---
+
+    it('picks top-5 not top-10 when percentile is exactly 5', () => {
+        const result = computeMiWeeklyTix(1, 20, 50, TEST_WEEKLY_CONFIG_WITH_MI_TOPS);
+        expect(result).toBe(200); // top-5 tix, not top-10
     });
 });
 

@@ -14,6 +14,12 @@ export async function creditTixAsync(
         weekId?: string;
         gameId?: string;
         objectiveId?: string;
+        snapshot?: {
+            tier: number;
+            subTier: number | null;
+            gamesPlayed: number;
+            multiplier: number;
+        };
         metadata?: Record<string, unknown>;
     },
     mongoService: MongoService
@@ -32,6 +38,7 @@ export async function creditTixAsync(
         weekId: extra.weekId,
         gameId: extra.gameId,
         objectiveId: extra.objectiveId,
+        snapshot: extra.snapshot,
         metadata: extra.metadata,
         createdAt: new Date().toISOString(),
     };

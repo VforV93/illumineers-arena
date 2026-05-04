@@ -8,11 +8,9 @@ import {
     TIER_PROGRESSION,
     STREAK_BONUSES,
 } from '../../server/ranking/RankingTypes';
-import { computeMmrUpdate, computePointsUpdate, updateRatingsAsync } from '../../server/ranking/RankingService';
+import { computeMmrUpdate, computePointsUpdate } from '../../server/ranking/RankingService';
 import { MatchmakingType, LorcanaGameFormat, GamesToWinMode } from '../../server/LorcanaGameFormat';
 import { setRankingConfigForTesting } from '../../server/ranking/rankingConfig';
-import * as MongoDBService from '../../server/services/MongoDBService';
-import type { IPlayerRankingEntity } from '../../server/services/MongoDBInterfaces';
 
 beforeEach(function () {
     setRankingConfigForTesting({ tierProgression: [...TIER_PROGRESSION], streakBonuses: [...STREAK_BONUSES] });

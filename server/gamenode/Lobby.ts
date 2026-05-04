@@ -1101,8 +1101,11 @@ export class Lobby {
         // If there is no active game the concession only lives in memory — persist it to DB
         // so the aggregation can correctly attribute the match winner.
         if (!this.game || this.game.finishedAt != null) {
-            // Trigger ranking update for terminal set (concede between games)
-            if (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Ranked) {
+            // Trigger ranking update only when the set ended via concession between games.
+            // When the concession just finished an active game that completed the set,
+            // handleGameEnd already called updateRankingsAsync (isBo3SetComplete() is true in
+            // that path), so calling it again here would double-apply MMR/points changes.
+            if (!this.isBo3SetComplete() && (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Ranked)) {
                 this.rankingUpdatePromise = this.updateRankingsAsync();
                 // Snapshot patching writes tier/points snapshots onto the game record — only meaningful for Ranked
                 if (this.matchmakingType === MatchmakingType.Ranked) {

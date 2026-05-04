@@ -1623,7 +1623,7 @@ export class GameServer {
 
                 if (matchmakingType === MatchmakingType.Ranked && !RANKED_ELIGIBLE_FORMATS.includes(format)) {
                     logger.error(`GameServer (enter-queue): Format '${format}' is not eligible for ranked play`);
-                    return res.status(400).json({ success: false, message: `Format '${format}' is not eligible for ranked play. Only Core is currently a ranked format.` });
+                    return res.status(400).json({ success: false, message: `Format '${format}' is not eligible for ranked play. Only Core and Infinity are currently a ranked format.` });
                 }
 
                 if (matchmakingType === MatchmakingType.Ranked && !getRankingConfig().isActive) {

@@ -2483,23 +2483,25 @@ export class Lobby {
 
         // Attach ranking snapshots for Ranked games only — Quick games update MMR but snapshots
         // (tier/points/streak context) are only meaningful for the ranked ladder.
-        if (this.rankingUpdateResult && this.matchmakingType === MatchmakingType.Ranked) {
+        if (this.rankingUpdateResult) {
             const ru = this.rankingUpdateResult;
             const p1Snapshot: IPlayerRankSnapshot = this.buildRankSnapshotForPlayer(ru.player1);
             const p2Snapshot: IPlayerRankSnapshot = this.buildRankSnapshotForPlayer(ru.player2);
 
-            // MI rank positions were already resolved in updateRankingsAsync — read directly
-            if (ru.player1.masterRankBefore != null) {
-                p1Snapshot.masterRankBefore = ru.player1.masterRankBefore;
-            }
-            if (ru.player1.masterRankAfter != null) {
-                p1Snapshot.masterRankAfter = ru.player1.masterRankAfter;
-            }
-            if (ru.player2.masterRankBefore != null) {
-                p2Snapshot.masterRankBefore = ru.player2.masterRankBefore;
-            }
-            if (ru.player2.masterRankAfter != null) {
-                p2Snapshot.masterRankAfter = ru.player2.masterRankAfter;
+            if (this.matchmakingType === MatchmakingType.Ranked) {
+                // MI rank positions were already resolved in updateRankingsAsync — read directly
+                if (ru.player1.masterRankBefore != null) {
+                    p1Snapshot.masterRankBefore = ru.player1.masterRankBefore;
+                }
+                if (ru.player1.masterRankAfter != null) {
+                    p1Snapshot.masterRankAfter = ru.player1.masterRankAfter;
+                }
+                if (ru.player2.masterRankBefore != null) {
+                    p2Snapshot.masterRankBefore = ru.player2.masterRankBefore;
+                }
+                if (ru.player2.masterRankAfter != null) {
+                    p2Snapshot.masterRankAfter = ru.player2.masterRankAfter;
+                }
             }
 
             record.player1RankSnapshot = p1Snapshot;
@@ -2656,6 +2658,10 @@ export class Lobby {
                 } else if (sr?.timeoutPlayerId) {
                     const winner = players.find((p) => p.id !== sr.timeoutPlayerId);
                     winnerId = winner?.id ?? 'draw';
+                } else if (sr?.endedReason === Bo3SetEndedReason.BothPlayersLobbyTimeout) {
+                    // Neither player showed up — no competitive outcome, skip ranking update entirely.
+                    logger.info(`Lobby ${this.id}: Both players timed out in Bo3 lobby-ready phase — skipping ranking update`, { lobbyId: this.id });
+                    return;
                 } else {
                     winnerId = 'draw';
                 }
@@ -2987,18 +2993,7 @@ export class Lobby {
 
             this.gameChat.addAlert(AlertType.Danger, 'Neither player readied in time. The set has ended.');
             this.sendLobbyState();
-            if (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Ranked) {
-                this.rankingUpdatePromise = this.updateRankingsAsync();
-                // Snapshot patching writes tier/points snapshots onto the game record — only meaningful for Ranked
-                if (this.matchmakingType === MatchmakingType.Ranked) {
-                    this.patchLastGameRankingSnapshotsAsync().catch((error) => {
-                        logger.error(`Lobby ${this.id}: Failed to patch ranking snapshots after Bo3 both-players timeout`, {
-                            error: { message: (error as Error).message, stack: (error as Error).stack },
-                            lobbyId: this.id,
-                        });
-                    });
-                }
-            }
+            // No ranking update: neither player showed up, so no competitive outcome occurred.
             this.persistBo3MatchEndResultAsync().catch((error) => {
                 logger.error(`Lobby ${this.id}: Failed to persist Bo3 match end result (both-players timeout)`, {
                     error: { message: error.message, stack: error.stack },

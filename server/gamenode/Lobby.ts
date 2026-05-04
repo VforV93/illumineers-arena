@@ -171,6 +171,13 @@ export class Lobby {
     /** Ranking update result, stored for inclusion in the game record */
     private rankingUpdateResult?: IRankingUpdateResult;
 
+    /**
+     * Player IDs corresponding to player1/player2 in {@link rankingUpdateResult}.
+     * Stored at the same time as rankingUpdateResult so getLobbyState can
+     * resolve the per-user snapshot without re-querying the game object.
+     */
+    private rankingUpdatePlayerIds?: [string, string];
+
     /** Promise that resolves when the ranking update for the current terminal game is complete */
     private rankingUpdatePromise?: Promise<void>;
 
@@ -369,6 +376,16 @@ export class Lobby {
     }
 
     public getLobbyState(user: LobbyUserWrapper): any {
+        let rankingUpdate: IPlayerRankingSnapshot | undefined;
+        if (this.rankingUpdateResult && this.rankingUpdatePlayerIds) {
+            const [p1Id, p2Id] = this.rankingUpdatePlayerIds;
+            if (user.id === p1Id) {
+                rankingUpdate = this.rankingUpdateResult.player1;
+            } else if (user.id === p2Id) {
+                rankingUpdate = this.rankingUpdateResult.player2;
+            }
+        }
+
         return {
             id: this._id,
             lobbyName: this._lobbyName,
@@ -392,6 +409,7 @@ export class Lobby {
             proceedToNextGameCountdownEndsAt: this.bo3TransitionCountdownEndsAt,
             sideboardTimeoutStatus: this.bo3LobbyReadyTimer?.timeRemainingStatus,
             freeChatEnabled: this.freeChatEnabled,
+            rankingUpdate,
         };
     }
 
@@ -2566,6 +2584,7 @@ export class Lobby {
             });
 
             this.rankingUpdateResult = result;
+            this.rankingUpdatePlayerIds = [players[0].id, players[1].id];
 
             logger.info(`Lobby ${this.id}: Rankings updated`, {
                 lobbyId: this.id,

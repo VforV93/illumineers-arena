@@ -190,5 +190,9 @@ export function applySoftReset(entry: IRankingEntry, tierProgression: ITierDefin
         peakTier: undefined,
         peakSubTier: undefined,
         peakMmrRating: undefined,
+        // W/L/D counters reset on season end
+        wins: undefined,
+        losses: undefined,
+        draws: undefined,
     };
 }

@@ -225,6 +225,19 @@ export async function updateRatingsAsync(params: {
         entry2.peakMmrRating = mmrResult.player2.rating;
     }
 
+    // W/L/D match-level counters (all matchmaking types)
+    if (winnerId === player1Id) {
+        entry1.wins = (entry1.wins ?? 0) + 1;
+        entry2.losses = (entry2.losses ?? 0) + 1;
+    } else if (winnerId === player2Id) {
+        entry2.wins = (entry2.wins ?? 0) + 1;
+        entry1.losses = (entry1.losses ?? 0) + 1;
+    } else {
+        // draw
+        entry1.draws = (entry1.draws ?? 0) + 1;
+        entry2.draws = (entry2.draws ?? 0) + 1;
+    }
+
     // Compute points update (Ranked only)
     const isRanked = matchmakingType === MatchmakingType.Ranked;
     if (isRanked) {

@@ -1264,6 +1264,29 @@ const RANKING_SEEDS: { userId: string; baseRating: number; points: number; tier:
     { userId: 'seed_moana', baseRating: 900, points: 60, tier: RankTier.InkInitiate, subTier: 3, isMaster: false },
 ];
 
+// Returns the { tier, subTier } pair that corresponds to a given points total,
+// using the inline TIER_THRESHOLDS table.  The enum string values match the
+// `name` strings in that table so a direct cast is safe.
+function tierObjectFromPoints(points: number): { tier: RankTier; subTier: number | null } {
+    let result = TIER_THRESHOLDS[0];
+    for (const threshold of TIER_THRESHOLDS) {
+        if (points >= threshold.points) {
+            result = threshold;
+        }
+    }
+    return { tier: result.name as RankTier, subTier: result.subTier };
+}
+
+// Base total-games ranges and win-rate by tier (approximate)
+const TIER_GAME_RANGE: Record<string, { min: number; max: number; winRate: number }> = {
+    [RankTier.MasterIllumineer]: { min: 100, max: 150, winRate: 0.65 },
+    [RankTier.IlluminaryAdept]: { min: 70, max: 100, winRate: 0.60 },
+    [RankTier.LoreSeeker]: { min: 50, max: 80, winRate: 0.55 },
+    [RankTier.GlimmerCaller]: { min: 30, max: 60, winRate: 0.50 },
+    [RankTier.InkInitiate]: { min: 15, max: 35, winRate: 0.45 },
+};
+const MI_POINTS_THRESHOLD = 1550;
+
 function buildPlayerRankings(): IPlayerRankingEntity[] {
     return RANKING_SEEDS.map((seed) => {
         const rankings: Record<string, IRankingEntry> = {};
@@ -1292,6 +1315,52 @@ function buildPlayerRankings(): IPlayerRankingEntity[] {
                 entry.winStreak = randInt(0, 3);
                 entry.isMasterIllumineer = seed.isMaster;
             }
+
+            // W/L/D counters
+            if (isRanked) {
+                const range = TIER_GAME_RANGE[seed.tier] ?? { min: 20, max: 80, winRate: 0.50 };
+                const baseTotal = randInt(range.min, range.max);
+                // ±10% variance on total
+                const totalVariance = Math.round(baseTotal * 0.1);
+                const total = Math.max(1, baseTotal + randInt(-totalVariance, totalVariance));
+                // draws: 0–3% of total
+                const drawFrac = rand() * 0.03;
+                const draws = Math.round(total * drawFrac);
+                const remaining = total - draws;
+                // ±10% variance on win rate
+                const winRateVariance = 0.10 * range.winRate;
+                const effectiveWinRate = Math.min(0.95, Math.max(0.05,
+                    range.winRate + (rand() * 2 - 1) * winRateVariance
+                ));
+                const wins = Math.round(remaining * effectiveWinRate);
+                const losses = remaining - wins;
+                entry.wins = wins;
+                entry.losses = losses;
+                entry.draws = draws;
+
+                // Peak ranked fields
+                const rawPeak = seed.points + randInt(0, 60);
+                const peakPoints = seed.isMaster ? Math.max(rawPeak, MI_POINTS_THRESHOLD) : rawPeak;
+                entry.peakPoints = peakPoints;
+                const peakTierObj = seed.isMaster
+                    ? { tier: RankTier.MasterIllumineer, subTier: null }
+                    : tierObjectFromPoints(peakPoints);
+                entry.peakTier = peakTierObj.tier;
+                entry.peakSubTier = peakTierObj.subTier;
+            } else {
+                // Quick keys — use a generic 20–80 range, no tier bias
+                const total = randInt(20, 80);
+                const draws = Math.round(total * rand() * 0.03);
+                const remaining = total - draws;
+                const wins = Math.round(remaining * (0.40 + rand() * 0.20));
+                const losses = remaining - wins;
+                entry.wins = wins;
+                entry.losses = losses;
+                entry.draws = draws;
+            }
+
+            // Peak MMR — always >= current, for all keys
+            entry.peakMmrRating = entry.mmr.rating + randInt(0, 80);
 
             rankings[key] = entry;
         }
@@ -1417,7 +1486,10 @@ async function seedPlayerRankings(db: ReturnType<MongoClient['db']>): Promise<vo
         console.log(
             `  Upserted ranking for ${ranking.userId}: ` +
             `MMR=${Math.round(rankedEntry.mmr.rating)} | ` +
-            (rankedEntry.tier ? `${rankedEntry.tier}${rankedEntry.subTier ? '-' + rankedEntry.subTier : ''} (${rankedEntry.points}pts)` : 'Quick only')
+            (rankedEntry.tier
+                ? `${rankedEntry.tier}${rankedEntry.subTier ? '-' + rankedEntry.subTier : ''} (${rankedEntry.points}pts)`
+                : 'Quick only') +
+                ` | ${rankedEntry.wins ?? 0}W/${rankedEntry.losses ?? 0}L/${rankedEntry.draws ?? 0}D`
         );
     }
     console.log(`  Done. Upserted ${rankings.length} player ranking entries.`);

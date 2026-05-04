@@ -257,6 +257,22 @@ const iRankingEntrySchema = z.object({
         .optional(),
     winStreak: z.number().optional(),
     isMasterIllumineer: z.boolean().optional(),
+    // Peak fields (added in previous session — closing the schema gap)
+    peakPoints: z.number().optional(),
+    peakTier: z.string().optional(),
+    peakSubTier: z.number().nullable()
+        .optional(),
+    peakMmrRating: z.number().optional(),
+    // W/L/D match-level counters
+    wins: z.number().int()
+        .nonnegative()
+        .optional(),
+    losses: z.number().int()
+        .nonnegative()
+        .optional(),
+    draws: z.number().int()
+        .nonnegative()
+        .optional(),
 });
 
 export const iPlayerRankingEntitySchema = z.object({

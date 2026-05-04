@@ -23,7 +23,13 @@ export interface IRankingEntry {
     subTier?: number | null;
     winStreak?: number;
     isMasterIllumineer?: boolean;
-    // Season peak — updated every game, cleared on season reset
+
+    /** Match-level W/L/D counters — incremented once per terminal match, reset on season end */
+    wins?: number;
+    losses?: number;
+    draws?: number;
+
+    /** Season peak — updated every game, cleared on season reset */
     peakPoints?: number;           // Ranked keys — highest points reached
     peakTier?: RankTier;           // Ranked keys — tier at peak points
     peakSubTier?: number | null;   // Ranked keys — sub-tier at peak points

@@ -1182,9 +1182,54 @@ function buildPlayerRankings(): IPlayerRankingEntity[] {
     });
 }
 
+async function seedRankingConfig(db: ReturnType<MongoClient['db']>): Promise<void> {
+    console.log('\n--- Step 5: Seed RANK_rankingConfig ---');
+    const collection = db.collection('RANK_rankingConfig');
+
+    // Drop existing docs so re-seeding is idempotent
+    await collection.deleteMany({});
+
+    const tierProgression = [
+        { tier: 'Ink Initiate', subTier: 1, pointsThreshold: 0, winPoints: 10, lossPoints: 0, canDeRank: false, hasStreakBonus: true },
+        { tier: 'Ink Initiate', subTier: 2, pointsThreshold: 30, winPoints: 10, lossPoints: 0, canDeRank: true, hasStreakBonus: true },
+        { tier: 'Ink Initiate', subTier: 3, pointsThreshold: 60, winPoints: 10, lossPoints: 0, canDeRank: true, hasStreakBonus: true },
+        { tier: 'Ink Initiate', subTier: 4, pointsThreshold: 110, winPoints: 10, lossPoints: 0, canDeRank: true, hasStreakBonus: true },
+        { tier: 'Glimmer Caller', subTier: 1, pointsThreshold: 160, winPoints: 10, lossPoints: -5, canDeRank: false, hasStreakBonus: true },
+        { tier: 'Glimmer Caller', subTier: 2, pointsThreshold: 210, winPoints: 10, lossPoints: -5, canDeRank: true, hasStreakBonus: true },
+        { tier: 'Glimmer Caller', subTier: 3, pointsThreshold: 260, winPoints: 10, lossPoints: -5, canDeRank: true, hasStreakBonus: true },
+        { tier: 'Glimmer Caller', subTier: 4, pointsThreshold: 320, winPoints: 10, lossPoints: -5, canDeRank: true, hasStreakBonus: true },
+        { tier: 'Lore Seeker', subTier: 1, pointsThreshold: 385, winPoints: 10, lossPoints: -7, canDeRank: true, hasStreakBonus: true },
+        { tier: 'Lore Seeker', subTier: 2, pointsThreshold: 455, winPoints: 10, lossPoints: -7, canDeRank: true, hasStreakBonus: true },
+        { tier: 'Lore Seeker', subTier: 3, pointsThreshold: 530, winPoints: 10, lossPoints: -7, canDeRank: true, hasStreakBonus: true },
+        { tier: 'Lore Seeker', subTier: 4, pointsThreshold: 650, winPoints: 10, lossPoints: -7, canDeRank: true, hasStreakBonus: true },
+        { tier: 'Illuminary Adept', subTier: 1, pointsThreshold: 770, winPoints: 10, lossPoints: -10, canDeRank: true, hasStreakBonus: false },
+        { tier: 'Illuminary Adept', subTier: 2, pointsThreshold: 920, winPoints: 10, lossPoints: -10, canDeRank: true, hasStreakBonus: false },
+        { tier: 'Illuminary Adept', subTier: 3, pointsThreshold: 1070, winPoints: 10, lossPoints: -10, canDeRank: true, hasStreakBonus: false },
+        { tier: 'Illuminary Adept', subTier: 4, pointsThreshold: 1300, winPoints: 10, lossPoints: -10, canDeRank: true, hasStreakBonus: false },
+        { tier: 'Master Illumineer', subTier: null, pointsThreshold: 1550, winPoints: 0, lossPoints: 0, canDeRank: false, hasStreakBonus: false },
+    ];
+
+    const streakBonuses = [
+        { consecutiveWins: 2, bonusPoints: 3 },
+        { consecutiveWins: 3, bonusPoints: 6 },
+        { consecutiveWins: 4, bonusPoints: 9 },
+        { consecutiveWins: 5, bonusPoints: 12 },
+    ];
+
+    await collection.insertOne({
+        version: 1,
+        createdAt: new Date(),
+        isActive: true,
+        RANK_tierProgression: tierProgression,
+        RANK_streakBonuses: streakBonuses,
+    });
+
+    console.log('  Seeded RANK_rankingConfig (version 1)');
+}
+
 async function seedPlayerRankings(db: ReturnType<MongoClient['db']>): Promise<void> {
-    console.log('\n--- Step 5: Seeding player rankings ---');
-    const collection = db.collection('playerRankings');
+    console.log('\n--- Step 6: Seeding player rankings ---');
+    const collection = db.collection('RANK_playerRankings');
     const rankings = buildPlayerRankings();
 
     for (const ranking of rankings) {
@@ -1204,7 +1249,7 @@ async function seedPlayerRankings(db: ReturnType<MongoClient['db']>): Promise<vo
 }
 
 async function ensureStatsCollections(db: ReturnType<MongoClient['db']>): Promise<void> {
-    console.log('\n--- Step 6: Ensuring stats collections & indexes ---');
+    console.log('\n--- Step 7: Ensuring stats collections & indexes ---');
 
     const specs: { name: string; index: Record<string, 1>; key: string }[] = [
         { name: COLLECTION_NAMES.STATS_DAILY_GAME_STATS, index: { date: 1 }, key: 'date' },
@@ -1255,10 +1300,13 @@ async function main() {
         const statsEntities = computeDeckStats(gameRecords, decks);
         await seedDeckStats(db, statsEntities);
 
-        // Step 5: Player rankings
+        // Step 5: Ranking config
+        await seedRankingConfig(db);
+
+        // Step 6: Player rankings
         await seedPlayerRankings(db);
 
-        // Step 6: Ensure stats collections (daily / weekly / set) with their unique indexes
+        // Step 7: Ensure stats collections (daily / weekly / set) with their unique indexes
         await ensureStatsCollections(db);
 
         console.log('\nAll done. Dev data seed complete.');

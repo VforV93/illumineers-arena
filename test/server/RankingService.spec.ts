@@ -5,9 +5,16 @@ import {
     getStreakBonus,
     getTierDefinitionForPoints,
     getRankingKey,
+    TIER_PROGRESSION,
+    STREAK_BONUSES,
 } from '../../server/ranking/RankingTypes';
 import { computeMmrUpdate, computePointsUpdate } from '../../server/ranking/RankingService';
 import { MatchmakingType, LorcanaGameFormat, GamesToWinMode } from '../../server/LorcanaGameFormat';
+import { setRankingConfigForTesting } from '../../server/ranking/rankingConfig';
+
+beforeEach(function () {
+    setRankingConfigForTesting({ tierProgression: [...TIER_PROGRESSION], streakBonuses: [...STREAK_BONUSES] });
+});
 
 describe('RankingTypes - getTierForPoints', function () {
     it('returns Ink Initiate sub-tier 1 for 0 points', function () {

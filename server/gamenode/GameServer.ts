@@ -43,6 +43,7 @@ import { VariantService } from '../utils/variantCardPreferences/VariantService';
 import { Rarity, VariantCardEffect } from '../game/core/Constants';
 import { DiscordDispatcher } from '../game/core/DiscordDispatcher';
 import { areNewGamesBlocked, getMaintenanceLockInfo, getRuntimeSettings, loadRuntimeSettingsFromDb, updateRuntimeSettings } from '../runtimeSettings';
+import { loadRankingConfigFromDb, reloadRankingConfigFromDb, getRankingConfig } from '../ranking/rankingConfig';
 
 /**
  * Represents additional Socket types we can leverage these later.
@@ -176,6 +177,13 @@ export class GameServer {
         console.log('SETUP: Card data downloaded.');
 
         await loadRuntimeSettingsFromDb();
+
+        const mongoServiceForConfig = await getMongoDbServiceAsync();
+        if (mongoServiceForConfig) {
+            await loadRankingConfigFromDb(mongoServiceForConfig);
+        } else {
+            logger.warn('GameServer: MongoDB not available during startup; ranking config will use defaults');
+        }
 
         return new GameServer(
             cardDataGetter,
@@ -345,6 +353,21 @@ export class GameServer {
                     settings: updated,
                 });
             } catch (err) {
+                next(err);
+            }
+        });
+
+        app.post('/admin/ranking-config/reload', authMiddleware('admin-ranking-config-reload'), requireModerator(), async (req, res, next) => {
+            try {
+                const mongoService = await getMongoDbServiceAsync();
+                if (!mongoService) {
+                    return res.status(503).json({ success: false, message: 'Database not available' });
+                }
+                await reloadRankingConfigFromDb(mongoService);
+                const config = getRankingConfig();
+                return res.json({ success: true, tierConfig: config });
+            } catch (err) {
+                logger.error('GameServer: Error reloading ranking config:', err);
                 next(err);
             }
         });
@@ -617,7 +640,7 @@ export class GameServer {
                 //     }
                 // }
 
-                let rankingSummary: Record<string, { rating: number; tier: string | undefined; subTier: number | null | undefined; points: number | undefined; isMasterIllumineer: boolean | undefined; masterRank?: number; masterTotal?: number }> | null = null;
+                let rankingSummary: Record<string, { tier: string | undefined; subTier: number | null | undefined; points: number | undefined; isMasterIllumineer: boolean | undefined; masterRank?: number; masterTotal?: number }> | null = null;
                 try {
                     const mongoService = await getMongoDbServiceAsync();
                     if (mongoService) {
@@ -626,7 +649,6 @@ export class GameServer {
                             rankingSummary = {};
                             for (const [key, entry] of Object.entries(rankingData.rankings)) {
                                 rankingSummary[key] = {
-                                    rating: Math.round(entry.mmr.rating),
                                     tier: entry.tier,
                                     subTier: entry.subTier,
                                     points: entry.points,
@@ -703,7 +725,14 @@ export class GameServer {
                     }
                 }
 
-                return res.json({ success: true, ranking: rankings, masterRanks });
+                // Strip hidden MMR field from every entry before returning to client
+                const safeRankings: Record<string, object> = {};
+                for (const [key, entry] of Object.entries(rankings)) {
+                    const { mmr: _mmr, ...safeEntry } = entry;
+                    safeRankings[key] = safeEntry;
+                }
+
+                return res.json({ success: true, ranking: safeRankings, masterRanks, tierConfig: getRankingConfig() });
             } catch (err) {
                 logger.error('GameServer: Error in get-ranking:', err);
                 next(err);

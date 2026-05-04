@@ -15,7 +15,8 @@ import type {
     IPlayerSnapshot,
     IServerSettingsEntity,
     ILorcanaSetEntity,
-    IPlayerRankingEntity
+    IPlayerRankingEntity,
+    IRankingConfigEntity
 } from './MongoDBInterfaces';
 import { Bo3SetEndedReason, GamesToWinMode, LorcanaGameFormat, MatchmakingType } from '../LorcanaGameFormat';
 import { VariantCardEffect } from '../game/core/Constants';
@@ -432,6 +433,36 @@ export const iSetGameStatsEntitySchema = iRollupSummarySchema.extend({
     archetypeMatchups: z.array(iArchetypeMatchupStatsSchema),
     computedAt: z.string(),
 }) as unknown as z.ZodType<ISetGameStatsEntity>;
+
+// --- Ranking Config ---
+
+const iTierDefinitionSchema = z.object({
+    tier: z.string(),
+    subTier: z.number().int()
+        .nullable(),
+    pointsThreshold: z.number().int()
+        .min(0),
+    winPoints: z.number().int(),
+    lossPoints: z.number().int(),
+    canDeRank: z.boolean(),
+    hasStreakBonus: z.boolean(),
+});
+
+const iStreakBonusSchema = z.object({
+    consecutiveWins: z.number().int()
+        .min(1),
+    bonusPoints: z.number().int()
+        .min(0),
+});
+
+export const iRankingConfigEntitySchema = z.object({
+    version: z.number().int()
+        .min(1),
+    createdAt: z.date(),
+    isActive: z.boolean(),
+    RANK_tierProgression: z.array(iTierDefinitionSchema),
+    RANK_streakBonuses: z.array(iStreakBonusSchema),
+}) as unknown as z.ZodType<IRankingConfigEntity>;
 
 export const iDailyGameStatsEntitySchema = z.object({
     _id: z.string().optional(),

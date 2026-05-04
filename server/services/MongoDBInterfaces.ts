@@ -1,8 +1,9 @@
+import type { ObjectId } from 'mongodb';
 import type { Rarity, VariantCardEffect } from '../game/core/Constants';
 import type { Role, RoleSource } from '../utils/RoleUtils';
 import type { GamesToWinMode, IGameWinHistory, LorcanaGameFormat, Bo3SetEndedReason, MatchmakingType } from '../LorcanaGameFormat';
 import type { ISerializedMessage } from '../game/Interfaces';
-import type { IGlicko2Rating, IRankingEntry, RankTier } from '../ranking/RankingTypes';
+import type { IGlicko2Rating, IRankingEntry, RankTier, ITierDefinition, IStreakBonus } from '../ranking/RankingTypes';
 
 export enum ModerationType {
     Mute = 'Mute',
@@ -460,5 +461,21 @@ export interface IPlayerRankingEntity {
     updatedAt: string; // ISO string
 }
 
+// --- Ranking Config ---
+
+/**
+ * Versioned ranking configuration document.
+ * Only one document has isActive: true at any time.
+ * On reload a new document is inserted with version = maxVersion + 1.
+ */
+export interface IRankingConfigEntity {
+    _id?: ObjectId;
+    version: number;
+    createdAt: Date;
+    isActive: boolean;
+    RANK_tierProgression: ITierDefinition[];
+    RANK_streakBonuses: IStreakBonus[];
+}
+
 // Re-export so callers don't need to import from two places
-export type { IGlicko2Rating, IRankingEntry, RankTier };
+export type { IGlicko2Rating, IRankingEntry, RankTier, ITierDefinition, IStreakBonus };

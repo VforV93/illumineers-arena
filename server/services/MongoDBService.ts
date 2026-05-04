@@ -15,7 +15,8 @@ import type {
     ILorcanaSetEntity,
     ISetGameStatsEntity,
     IWeeklyGameStatsEntity,
-    IPlayerRankingEntity
+    IPlayerRankingEntity,
+    IRankingConfigEntity
 } from './MongoDBInterfaces';
 
 import type { ISerializedMessage } from '../game/Interfaces';
@@ -29,7 +30,8 @@ import {
     iVariantCardPreferencesEntitySchema,
     iServerSettingsEntitySchema,
     iGameRecordEntitySchema,
-    iPlayerRankingEntitySchema
+    iPlayerRankingEntitySchema,
+    iRankingConfigEntitySchema
 } from './MongoDBInterfaceSchemas';
 import { type Rarity, type VariantCardEffect } from '../game/core/Constants';
 import type { Role } from '../utils/RoleUtils';
@@ -56,6 +58,9 @@ export const COLLECTION_NAMES = {
     STATS_DAILY_GAME_STATS: 'STATS_dailyGame',
     STATS_WEEKLY_GAME_STATS: 'STATS_weeklyGame',
     STATS_SET_GAME_STATS: 'STATS_setGame',
+    // Ranking config
+    RANKING_CONFIG: 'RANK_rankingConfig',
+    PLAYER_RANKINGS: 'RANK_playerRankings',
 } as const;
 
 interface IUserScopedGameRecordFilters {
@@ -238,7 +243,7 @@ class MongoDBService {
             await weeklyGameStats.createIndex({ weekId: 1 }, { unique: true });
 
             // Player rankings collection indexes
-            const playerRankings = this.db.collection('playerRankings');
+            const playerRankings = this.db.collection(COLLECTION_NAMES.PLAYER_RANKINGS);
             await playerRankings.createIndex({ userId: 1 }, { unique: true });
 
             // Indexes for Master Illumineer leaderboard rank queries
@@ -1600,7 +1605,7 @@ class MongoDBService {
     // Player Ranking Methods
     public getPlayerRankingAsync(userId: string): Promise<IPlayerRankingEntity | null> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('playerRankings');
+            const collection = this.db.collection(COLLECTION_NAMES.PLAYER_RANKINGS);
             const doc = await collection.findOne({ userId });
             if (!doc) {
                 return null;
@@ -1621,7 +1626,7 @@ class MongoDBService {
         playerRating: number
     ): Promise<{ rank: number; total: number } | null> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection('playerRankings');
+            const collection = this.db.collection(COLLECTION_NAMES.PLAYER_RANKINGS);
 
             const isMasterField = `rankings.${rankingKey}.isMasterIllumineer`;
             const ratingField = `rankings.${rankingKey}.mmr.rating`;
@@ -1655,13 +1660,61 @@ class MongoDBService {
                 ranking,
                 'Upsert player ranking'
             );
-            const collection = this.db.collection('playerRankings');
+            const collection = this.db.collection(COLLECTION_NAMES.PLAYER_RANKINGS);
             await collection.replaceOne(
                 { userId: ranking.userId },
                 ranking,
                 { upsert: true }
             );
         }, 'Error upserting player ranking');
+    }
+
+    // --- Ranking Config Methods ---
+
+    /**
+     * Returns the currently active ranking config document, or null if none exists.
+     */
+    public getRankingConfigAsync(): Promise<IRankingConfigEntity | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.RANKING_CONFIG);
+            const doc = await collection
+                .find({ isActive: true })
+                .sort({ version: -1 })
+                .limit(1)
+                .toArray();
+            if (doc.length === 0) {
+                return null;
+            }
+            const { _id, ...rest } = doc[0];
+            void _id;
+            // Validate shape
+            const parsed = iRankingConfigEntitySchema.safeParse(rest);
+            if (!parsed.success) {
+                logger.error('rankingConfig: validation failed on read', parsed.error.format());
+                return null;
+            }
+            return parsed.data;
+        }, 'Error fetching ranking config');
+    }
+
+    /**
+     * Inserts a new ranking config document.
+     */
+    public insertRankingConfigAsync(doc: Omit<IRankingConfigEntity, '_id'>): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.RANKING_CONFIG);
+            await collection.insertOne(doc as IRankingConfigEntity);
+        }, 'Error inserting ranking config');
+    }
+
+    /**
+     * Sets all existing ranking config documents to isActive: false.
+     */
+    public deactivateAllRankingConfigsAsync(): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.RANKING_CONFIG);
+            await collection.updateMany({}, { $set: { isActive: false } });
+        }, 'Error deactivating ranking configs');
     }
 
     // Clear all data (for testing purposes only)

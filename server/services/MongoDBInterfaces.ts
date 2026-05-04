@@ -246,6 +246,14 @@ export interface IGameRecordEntity {
     player1TierAfter?: string;
     player2TierBefore?: string;
     player2TierAfter?: string;
+    // Ranking season and enriched ranked-only snapshots
+    rankingConfigId?: string;   // composite "setId:vVersion" e.g. "WIL:v1" — references RANK_rankingConfig
+    player1StreakBefore?: number;
+    player1StreakAfter?: number;
+    player2StreakBefore?: number;
+    player2StreakAfter?: number;
+    player1IsMasterIllumineer?: boolean;
+    player2IsMasterIllumineer?: boolean;
 }
 
 // Interface for variant card preferences

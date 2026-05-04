@@ -28,6 +28,7 @@ export interface IPlayerRankingSnapshot {
     tierAfter?: { tier: RankTier; subTier: number | null };
     streakBefore?: number;
     streakAfter?: number;
+    isMasterIllumineer?: boolean;
 }
 
 export interface IRankingUpdateResult {
@@ -289,6 +290,7 @@ export async function updateRatingsAsync(params: {
                     tierAfter: getTierForPoints(entry1.points ?? 0),
                     streakBefore: p1StreakBefore,
                     streakAfter: entry1.winStreak ?? 0,
+                    isMasterIllumineer: entry1.isMasterIllumineer ?? false,
                 }
                 : {}),
         },
@@ -303,6 +305,7 @@ export async function updateRatingsAsync(params: {
                     tierAfter: getTierForPoints(entry2.points ?? 0),
                     streakBefore: p2StreakBefore,
                     streakAfter: entry2.winStreak ?? 0,
+                    isMasterIllumineer: entry2.isMasterIllumineer ?? false,
                 }
                 : {}),
         },

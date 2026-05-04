@@ -293,6 +293,13 @@ export const iGameRecordEntitySchema = z.object({
     player1TierAfter: z.string().optional(),
     player2TierBefore: z.string().optional(),
     player2TierAfter: z.string().optional(),
+    rankingConfigId: z.string().optional(),
+    player1StreakBefore: z.number().optional(),
+    player1StreakAfter: z.number().optional(),
+    player2StreakBefore: z.number().optional(),
+    player2StreakAfter: z.number().optional(),
+    player1IsMasterIllumineer: z.boolean().optional(),
+    player2IsMasterIllumineer: z.boolean().optional(),
 }) as unknown as z.ZodType<IGameRecordEntity>;
 
 const iOtpOtdContextStatsSchema = z.object({

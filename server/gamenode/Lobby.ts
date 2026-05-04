@@ -39,6 +39,7 @@ import type { IGameStatsContext, IGameStatsEntry } from '../services/DeckStatsSe
 
 
 import type { IRankingUpdateResult } from '../ranking/RankingService';
+import { getRankingConfig } from '../ranking/rankingConfig';
 
 const MAX_CHAT_MESSAGE_LENGTH = 500;
 
@@ -2417,6 +2418,7 @@ export class Lobby {
             record.player2MmrBefore = ru.player2.mmrBefore;
             record.player2MmrAfter = ru.player2.mmrAfter;
             if (ru.player1.pointsBefore !== undefined) {
+                record.rankingConfigId = getRankingConfig().rankingConfigId;
                 record.player1PointsBefore = ru.player1.pointsBefore;
                 record.player1PointsAfter = ru.player1.pointsAfter;
                 record.player1TierBefore = ru.player1.tierBefore
@@ -2425,6 +2427,9 @@ export class Lobby {
                 record.player1TierAfter = ru.player1.tierAfter
                     ? `${ru.player1.tierAfter.tier}${ru.player1.tierAfter.subTier !== null ? ' - ' + ru.player1.tierAfter.subTier : ''}`
                     : undefined;
+                record.player1StreakBefore = ru.player1.streakBefore;
+                record.player1StreakAfter = ru.player1.streakAfter;
+                record.player1IsMasterIllumineer = ru.player1.isMasterIllumineer;
             }
             if (ru.player2.pointsBefore !== undefined) {
                 record.player2PointsBefore = ru.player2.pointsBefore;
@@ -2435,6 +2440,9 @@ export class Lobby {
                 record.player2TierAfter = ru.player2.tierAfter
                     ? `${ru.player2.tierAfter.tier}${ru.player2.tierAfter.subTier !== null ? ' - ' + ru.player2.tierAfter.subTier : ''}`
                     : undefined;
+                record.player2StreakBefore = ru.player2.streakBefore;
+                record.player2StreakAfter = ru.player2.streakAfter;
+                record.player2IsMasterIllumineer = ru.player2.isMasterIllumineer;
             }
         }
 

@@ -71,6 +71,7 @@ export function getRankingConfig(): {
     validFrom: Date;
     validTo: Date;
     setId: string;
+    rankingConfigId: string;
 } {
     return {
         tierProgression: _tierProgression,
@@ -80,6 +81,7 @@ export function getRankingConfig(): {
         validFrom: _validFrom,
         validTo: _validTo,
         setId: _setId,
+        rankingConfigId: `${_setId}:v${_version}`,
     };
 }
 

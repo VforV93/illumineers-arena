@@ -681,15 +681,15 @@ export class Lobby {
     }
 
     /**
-     * Handle the remaining player(s) in a Quick lobby after a matched opponent
+     * Handle the remaining player(s) in a Quick or Ranked lobby after a matched opponent
      * has dropped (unintentional disconnect OR decline). Announces the reason,
      * requeues anyone still holding a deck after a short grace delay, then
      * removes the lobby. Called by `GameServer.handleIntentionalDisconnect` for
      * declines and by the matchmaking disconnect timeout path for drops.
      */
     public handleMatchmakingDisconnect(reason: 'declined' | 'disconnected' = 'disconnected') {
-        if (this.matchmakingType !== MatchmakingType.Quick) {
-            logger.error('Lobby: attempting to use quick lobby disconnect on non-quick lobby', { lobbyId: this.id });
+        if (this.matchmakingType !== MatchmakingType.Quick && this.matchmakingType !== MatchmakingType.Ranked) {
+            logger.error('Lobby: attempting to use matchmaking disconnect on non-matchmaking lobby', { lobbyId: this.id });
             return;
         }
 

@@ -1,7 +1,31 @@
+# NOTE: MongoDB is started in single-node replica set mode (--replSet rs0) to support
+# multi-document transactions.
+#
+# Startup sequence:
+#   1. mongodb-keyfile-init  — generates the keyfile required by auth+replSet
+#   2. mongodb-local         — starts MongoDB; init scripts create users/collections
+#   3. mongodb-rs-init       — waits for healthy, then calls rs.initiate()
+#
+# To recreate from scratch:
+#   docker compose down -v && docker compose up -d
+# Then wait ~20s and verify:
+#   docker exec -it illumineers-mongodb-local mongosh -u admin -p password --eval "rs.status()" --quiet
+
 services:
+  mongodb-keyfile-init:
+    image: mongo:7.0
+    volumes:
+      - mongo-keyfile:/keyfile
+    command: >
+      bash -c "openssl rand -base64 756 > /keyfile/keyfile && chown 999:999 /keyfile/keyfile && chmod 400 /keyfile/keyfile"
+
   mongodb-local:
     image: mongo:7.0
     container_name: illumineers-mongodb-local
+    command: ["--replSet", "rs0", "--bind_ip_all", "--keyFile", "/keyfile/keyfile"]
+    depends_on:
+      mongodb-keyfile-init:
+        condition: service_completed_successfully
     ports:
       - "27017:27017"
     environment:
@@ -11,17 +35,34 @@ services:
     volumes:
       - mongodb_data:/data/db
       - ./scripts/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+      - mongo-keyfile:/keyfile:ro
     networks:
       - illumineers-network
     healthcheck:
-      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      test: ["CMD", "mongosh", "-u", "admin", "-p", "password", "--authenticationDatabase", "admin", "--eval", "db.adminCommand('ping')"]
       interval: 10s
       timeout: 5s
-      retries: 3
+      retries: 10
       start_period: 30s
+
+  # Runs once after mongodb-local is healthy and initiates the replica set.
+  # Uses 127.0.0.1:27017 as the member host so the node advertises itself
+  # on the address that the host machine reaches via the port mapping.
+  mongodb-rs-init:
+    image: mongo:7.0
+    depends_on:
+      mongodb-local:
+        condition: service_healthy
+    networks:
+      - illumineers-network
+    restart: "no"
+    command: >
+      mongosh mongodb-local:27017 -u admin -p password --authenticationDatabase admin
+      --eval "try { rs.initiate({_id:'rs0',members:[{_id:0,host:'127.0.0.1:27017'}]}); print('RS initiated.'); } catch(e) { print('RS init: ' + e.message); }"
 
 volumes:
   mongodb_data:
+  mongo-keyfile:
 
 networks:
   illumineers-network:

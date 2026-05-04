@@ -32,6 +32,7 @@ import type {
     ISeasonHistoryEntry,
 } from '../server/services/MongoDBInterfaces';
 import { TixRewardReason } from '../server/wallet/WalletTypes';
+import { creditTixWithClientAsync } from '../server/wallet/WalletUtils';
 import { computeSeasonEndTix, applySoftReset } from '../server/ranking/RewardService';
 import { RankTier } from '../server/ranking/rankingEnums';
 import type { IRankingEntry } from '../server/ranking/RankingTypes';
@@ -69,6 +70,11 @@ async function main(): Promise<void> {
     const client = new MongoClient(MONGODB_URI);
     await client.connect();
     const db = client.db(MONGODB_DATABASE_NAME);
+
+    // Ensure dedupKey unique index exists. MongoDBService creates this on server
+    // startup, but scripts run independently and must not rely on the server
+    // having started first. createIndex is idempotent — no-op if already present.
+    await db.collection(COLLECTION_NAMES.TIX_LEDGER).createIndex({ dedupKey: 1 }, { unique: true });
 
     // ------------------------------------------------------------------
     // Step 1: Load active ranking config
@@ -164,60 +170,29 @@ async function main(): Promise<void> {
                 const dedupKey = `seasonEndReward:${seasonId}:${userId}`;
 
                 if (tixAmount > 0) {
-                    const tixLedger = db.collection(COLLECTION_NAMES.TIX_LEDGER);
-                    const existing = await tixLedger.findOne({ dedupKey });
-                    if (existing) {
-                        tixSkipped++;
-                    } else {
-                        if (!dryRun) {
-                            try {
-                                // Read current balance
-                                const walletDoc = await db
-                                    .collection(COLLECTION_NAMES.TIX_WALLETS)
-                                    .findOne({ userId });
-                                const currentBalance = (walletDoc as { tixBalance?: number } | null)?.tixBalance ?? 0;
-                                const balanceAfter = currentBalance + tixAmount;
-
-                                await tixLedger.insertOne({
-                                    userId,
-                                    amount: tixAmount,
-                                    balanceAfter,
-                                    reason: TixRewardReason.SeasonEndReward,
-                                    dedupKey,
-                                    seasonId,
-                                    createdAt: snapshotAt,
-                                });
-
-                                const now = new Date().toISOString();
-                                await db.collection(COLLECTION_NAMES.TIX_WALLETS).findOneAndUpdate(
-                                    { userId },
-                                    {
-                                        $inc: { tixBalance: tixAmount },
-                                        $set: { updatedAt: now },
-                                        $setOnInsert: { userId },
-                                    },
-                                    { upsert: true, returnDocument: 'after' }
-                                );
-
+                    if (!dryRun) {
+                        try {
+                            const granted = await creditTixWithClientAsync(client, db, {
+                                userId,
+                                amount: tixAmount,
+                                reason: TixRewardReason.SeasonEndReward,
+                                dedupKey,
+                                seasonId,
+                                createdAt: new Date().toISOString(),
+                            });
+                            if (granted) {
                                 tixGranted++;
                                 console.log(`  Tix: granted ${tixAmount} to ${userId} (tier=${highestTier})`);
-                            } catch (err: unknown) {
-                                if (
-                                    typeof err === 'object' &&
-                                    err !== null &&
-                                    'code' in err &&
-                                    (err as Record<string, unknown>).code === 11000
-                                ) {
-                                    tixSkipped++;
-                                } else {
-                                    errors++;
-                                    console.error(`  Tix error for ${userId}:`, err);
-                                }
+                            } else {
+                                tixSkipped++;
                             }
-                        } else {
-                            tixGranted++;
-                            console.log(`  [DRY RUN] Would grant ${tixAmount} Tix to ${userId} (tier=${highestTier})`);
+                        } catch (err) {
+                            errors++;
+                            console.error(`  Tix error for ${userId}:`, err);
                         }
+                    } else {
+                        tixGranted++;
+                        console.log(`  [DRY RUN] Would grant ${tixAmount} Tix to ${userId} (tier=${highestTier})`);
                     }
                 } else {
                     tixSkipped++;

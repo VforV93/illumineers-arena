@@ -4,7 +4,7 @@ import { type ITixLedgerEntry, type IUserWalletEntity } from './WalletTypes';
 
 type MongoService = NonNullable<Awaited<ReturnType<typeof getMongoDbServiceAsync>>>;
 
-export async function creditTixAsync(
+export function creditTixAsync(
     userId: string,
     amount: number,
     reason: TixRewardReason,
@@ -14,24 +14,14 @@ export async function creditTixAsync(
         weekId?: string;
         gameId?: string;
         objectiveId?: string;
-        snapshot?: {
-            tier: number;
-            subTier: number | null;
-            gamesPlayed: number;
-            multiplier: number;
-        };
+        snapshot?: ITixLedgerEntry['snapshot'];
         metadata?: Record<string, unknown>;
     },
     mongoService: MongoService
 ): Promise<IUserWalletEntity | null> {
-    const wallet = await mongoService.getWalletAsync(userId);
-    const currentBalance = wallet?.tixBalance ?? 0;
-    const balanceAfter = currentBalance + amount;
-
-    const entry: Omit<ITixLedgerEntry, '_id'> = {
+    return mongoService.creditTixInTransactionAsync({
         userId,
         amount,
-        balanceAfter,
         reason,
         dedupKey,
         seasonId: extra.seasonId,
@@ -41,15 +31,7 @@ export async function creditTixAsync(
         snapshot: extra.snapshot,
         metadata: extra.metadata,
         createdAt: new Date().toISOString(),
-    };
-
-    const inserted = await mongoService.insertLedgerEntryAsync(entry);
-    if (!inserted) {
-        // dedupKey already exists — already granted
-        return null;
-    }
-
-    return mongoService.incrementWalletBalanceAsync(userId, amount);
+    });
 }
 
 export async function getWalletAsync(

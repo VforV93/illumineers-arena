@@ -21,6 +21,8 @@ import process from 'process';
 import { MONGODB_DATABASE_NAME, COLLECTION_NAMES } from '../server/services/MongoDBService';
 import type { IPlayerRankingEntity, IRankingConfigEntity, IWeeklyMiTopReward } from '../server/services/MongoDBInterfaces';
 import { TixRewardReason } from '../server/wallet/WalletTypes';
+import type { ITixLedgerEntry } from '../server/wallet/WalletTypes';
+import { creditTixWithClientAsync } from '../server/wallet/WalletUtils';
 import { computeWeeklyTix, computeMultiplier, computeMiWeeklyTix, lookupModeMultiplier } from '../server/ranking/RewardService';
 import { RankTier } from '../server/ranking/rankingEnums';
 
@@ -123,6 +125,11 @@ async function main(): Promise<void> {
     await client.connect();
     const db = client.db(MONGODB_DATABASE_NAME);
 
+    // Ensure dedupKey unique index exists. MongoDBService creates this on server
+    // startup, but scripts run independently and must not rely on the server
+    // having started first. createIndex is idempotent — no-op if already present.
+    await db.collection(COLLECTION_NAMES.TIX_LEDGER).createIndex({ dedupKey: 1 }, { unique: true });
+
     // Load active ranking config
     const configDocs = await db
         .collection(COLLECTION_NAMES.RANKING_CONFIG)
@@ -206,9 +213,9 @@ async function main(): Promise<void> {
 
     console.log(`Processing ${rankingDocs.length} player ranking documents...`);
 
-    let granted = 0;
-    let skipped = 0;
-    let errors = 0;
+    let grantedCount = 0;
+    let skippedCount = 0;
+    let errorCount = 0;
 
     for (const playerRanking of rankingDocs) {
         const userId = playerRanking.userId;
@@ -268,82 +275,47 @@ async function main(): Promise<void> {
 
             const multiplier = computeMultiplier(gamesPlayed, weeklyConfig.gamesThresholds);
             if (tixAmount === 0) {
-                skipped++;
+                skippedCount++;
                 continue;
             }
 
             const dedupKey = `weeklyRankReward:${weekId}:${userId}:${rankingKey}`;
 
-            // Check dedup before wallet increment
-            const tixLedger = db.collection(COLLECTION_NAMES.TIX_LEDGER);
-            const existing = await tixLedger.findOne({ dedupKey });
-            if (existing) {
-                skipped++;
-                continue;
-            }
-
             try {
-                // Read current balance
-                const walletDoc = await db
-                    .collection(COLLECTION_NAMES.TIX_WALLETS)
-                    .findOne({ userId });
-                const currentBalance = (walletDoc as { tixBalance?: number } | null)?.tixBalance ?? 0;
-                const balanceAfter = currentBalance + tixAmount;
-
-                // Insert ledger entry (unique index on dedupKey enforces idempotency)
-                await tixLedger.insertOne({
+                const snapshot: ITixLedgerEntry['snapshot'] = {
+                    tier,
+                    subTier,
+                    gamesPlayed,
+                    multiplier,
+                    ...(miTopPercent !== undefined ? { miTopPercent } : {}),
+                    ...(miRankInfo !== undefined ? { miRank: miRankInfo.rank, miTotal: miRankInfo.total } : {}),
+                    ...(modeMultiplier !== 1.0 ? { modeMultiplier } : {}),
+                };
+                const walletDoc = await creditTixWithClientAsync(client, db, {
                     userId,
                     amount: tixAmount,
-                    balanceAfter,
                     reason: TixRewardReason.WeeklyRankReward,
                     dedupKey,
                     seasonId,
                     weekId,
-                    snapshot: {
-                        tier,
-                        subTier,
-                        gamesPlayed,
-                        multiplier,
-                        ...(miTopPercent !== undefined ? { miTopPercent } : {}),
-                        ...(miRankInfo !== undefined ? { miRank: miRankInfo.rank, miTotal: miRankInfo.total } : {}),
-                        ...(modeMultiplier !== 1.0 ? { modeMultiplier } : {}),
-                    },
                     createdAt: new Date().toISOString(),
+                    snapshot,
                 });
-
-                // Increment wallet balance
-                const now = new Date().toISOString();
-                await db.collection(COLLECTION_NAMES.TIX_WALLETS).findOneAndUpdate(
-                    { userId },
-                    {
-                        $inc: { tixBalance: tixAmount },
-                        $set: { updatedAt: now },
-                        $setOnInsert: { userId },
-                    },
-                    { upsert: true, returnDocument: 'after' }
-                );
-
-                granted++;
-                const miInfo = miTopPercent !== undefined ? ` top${miTopPercent}%` : '';
-                console.log(`  Granted ${tixAmount} Tix to ${userId} [${rankingKey}] (tier=${tier}, subTier=${subTier}, games=${gamesPlayed}${miInfo})`);
-            } catch (err: unknown) {
-                // Duplicate key on ledger insert = already granted concurrently, skip
-                if (
-                    typeof err === 'object' &&
-                    err !== null &&
-                    'code' in err &&
-                    (err as Record<string, unknown>).code === 11000
-                ) {
-                    skipped++;
+                if (walletDoc) {
+                    grantedCount++;
+                    const miInfo = miTopPercent !== undefined ? ` top${miTopPercent}%` : '';
+                    console.log(`  Granted ${tixAmount} Tix to ${userId} [${rankingKey}] (tier=${tier}, subTier=${subTier}, games=${gamesPlayed}${miInfo})`);
                 } else {
-                    errors++;
-                    console.error(`  Error granting to ${userId} [${rankingKey}]:`, err);
+                    skippedCount++;
                 }
+            } catch (err) {
+                errorCount++;
+                console.error(`  Error granting to ${userId} [${rankingKey}]:`, err);
             }
         }
     }
 
-    console.log(`\nDone. granted=${granted}, skipped=${skipped}, errors=${errors}`);
+    console.log(`\nDone. granted=${grantedCount}, skipped=${skippedCount}, errors=${errorCount}`);
     await client.close();
 }
 

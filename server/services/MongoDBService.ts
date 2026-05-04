@@ -1,4 +1,5 @@
 import { MongoClient, type Db, type Filter, type Document, type UpdateFilter } from 'mongodb';
+import { creditTixWithClientAsync } from '../wallet/WalletUtils';
 import { logger } from '../logger';
 import * as Contract from '../game/core/utils/Contract';
 import type {
@@ -1848,6 +1849,16 @@ class MongoDBService {
         }, 'Error incrementing wallet balance');
     }
 
+    /**
+     * Credits Tix to a user wallet within a single MongoDB transaction.
+     * Returns the updated wallet document, or null if the dedupKey already exists.
+     */
+    public creditTixInTransactionAsync(
+        entry: Omit<ITixLedgerEntry, '_id' | 'balanceAfter'>
+    ): Promise<IUserWalletEntity | null> {
+        return creditTixWithClientAsync(this.client, this.db, entry);
+    }
+
     // --- Ledger Methods ---
 
     /**
@@ -1867,6 +1878,17 @@ class MongoDBService {
                 throw error;
             }
         }, 'Error inserting ledger entry');
+    }
+
+    /**
+     * Fetches a single ledger entry by its dedupKey, or null if not found.
+     */
+    public getLedgerEntryByDedupKeyAsync(dedupKey: string): Promise<ITixLedgerEntry | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.TIX_LEDGER);
+            const doc = await collection.findOne({ dedupKey });
+            return doc as unknown as ITixLedgerEntry | null;
+        }, 'Error fetching ledger entry by dedupKey');
     }
 
     /**

@@ -18,7 +18,7 @@ export interface ITixLedgerEntry {
     gameId?: string;          // reserved for future per-game grants
     objectiveId?: string;     // reserved for future objective grants
     snapshot?: {
-        tier: number;
+        tier: string;
         subTier: number | null;
         gamesPlayed: number;
         multiplier: number;

@@ -491,6 +491,7 @@ export interface IWeeklyRewardConfig {
     tixByTierAndSubTier: ITierSubTierReward[];
     gamesThresholds: IWeeklyRewardThreshold[];  // sorted ascending by minGames
     eligibleMatchmakingTypes: string[];         // e.g. ['Ranked']
+    modeMultipliers?: Record<string, number>;  // GamesToWinMode string → multiplier, e.g. { "bestOfThree": 1.1 }. Absent keys default to 1.0.
     miTopRewards?: IWeeklyMiTopReward[];  // sorted ascending by topPercent; most exclusive checked first
 }
 

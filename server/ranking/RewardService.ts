@@ -130,6 +130,21 @@ export function computeSeasonEndTix(tier: RankTier, config: ISeasonEndRewardConf
 }
 
 /**
+ * Looks up the mode multiplier for a given ranking key.
+ * The mode is the last colon-separated segment of the ranking key
+ * (e.g. "Ranked:core:bestOfThree" → "bestOfThree").
+ * Returns 1.0 if no multiplier is configured for that mode, or if
+ * modeMultipliers is absent from config.
+ */
+export function lookupModeMultiplier(rankingKey: string, config: IWeeklyRewardConfig): number {
+    if (!config.modeMultipliers) {
+        return 1.0;
+    }
+    const mode = rankingKey.split(':').at(-1) ?? '';
+    return config.modeMultipliers[mode] ?? 1.0;
+}
+
+/**
  * Applies soft reset to one IRankingEntry. Returns a NEW object (no mutation).
  * Rules:
  *   previousTier = max(currentTier - 1, RankTier.InkInitiate)

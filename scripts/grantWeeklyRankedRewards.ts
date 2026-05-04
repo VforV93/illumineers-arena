@@ -21,7 +21,7 @@ import process from 'process';
 import { MONGODB_DATABASE_NAME, COLLECTION_NAMES } from '../server/services/MongoDBService';
 import type { IPlayerRankingEntity, IRankingConfigEntity, IWeeklyMiTopReward } from '../server/services/MongoDBInterfaces';
 import { TixRewardReason } from '../server/wallet/WalletTypes';
-import { computeWeeklyTix, computeMultiplier, computeMiWeeklyTix } from '../server/ranking/RewardService';
+import { computeWeeklyTix, computeMultiplier, computeMiWeeklyTix, lookupModeMultiplier } from '../server/ranking/RewardService';
 import { RankTier } from '../server/ranking/rankingEnums';
 
 dotenv.config();
@@ -261,6 +261,11 @@ async function main(): Promise<void> {
                 tixAmount = computeWeeklyTix(tier, subTier, gamesPlayed, weeklyConfig);
             }
 
+            const modeMultiplier = lookupModeMultiplier(rankingKey, weeklyConfig);
+            if (tixAmount > 0 && modeMultiplier !== 1.0) {
+                tixAmount = Math.floor(tixAmount * modeMultiplier);
+            }
+
             const multiplier = computeMultiplier(gamesPlayed, weeklyConfig.gamesThresholds);
             if (tixAmount === 0) {
                 skipped++;
@@ -301,6 +306,7 @@ async function main(): Promise<void> {
                         multiplier,
                         ...(miTopPercent !== undefined ? { miTopPercent } : {}),
                         ...(miRankInfo !== undefined ? { miRank: miRankInfo.rank, miTotal: miRankInfo.total } : {}),
+                        ...(modeMultiplier !== 1.0 ? { modeMultiplier } : {}),
                     },
                     createdAt: new Date().toISOString(),
                 });

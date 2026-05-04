@@ -6,6 +6,7 @@ import {
     computeMultiplier,
     computeWeeklyTix,
     computeMiWeeklyTix,
+    lookupModeMultiplier,
     computeSeasonEndTix,
     applySoftReset,
 } from '../../server/ranking/RewardService';
@@ -68,6 +69,11 @@ const TEST_WEEKLY_CONFIG_WITH_MI_TOPS: IWeeklyRewardConfig = {
         { topPercent: 25, tix: 100 },
         { topPercent: 50, tix: 60 },
     ],
+};
+
+const TEST_WEEKLY_CONFIG_WITH_MODE_MULTIPLIERS: IWeeklyRewardConfig = {
+    ...TEST_WEEKLY_CONFIG,
+    modeMultipliers: { bestOfThree: 1.1 },
 };
 
 // ---------------------------------------------------------------------------
@@ -218,6 +224,37 @@ describe('computeMiWeeklyTix', () => {
     it('picks top-5 not top-10 when percentile is exactly 5', () => {
         const result = computeMiWeeklyTix(1, 20, 50, TEST_WEEKLY_CONFIG_WITH_MI_TOPS);
         expect(result).toBe(200); // top-5 tix, not top-10
+    });
+});
+
+// ---------------------------------------------------------------------------
+// lookupModeMultiplier
+// ---------------------------------------------------------------------------
+
+describe('lookupModeMultiplier', () => {
+    it('returns 1.1 for a bestOfThree ranking key', () => {
+        expect(lookupModeMultiplier('Ranked:core:bestOfThree', TEST_WEEKLY_CONFIG_WITH_MODE_MULTIPLIERS)).toBe(1.1);
+    });
+
+    it('returns 1.0 for a bestOfOne ranking key (not in config)', () => {
+        expect(lookupModeMultiplier('Ranked:core:bestOfOne', TEST_WEEKLY_CONFIG_WITH_MODE_MULTIPLIERS)).toBe(1.0);
+    });
+
+    it('returns 1.0 when modeMultipliers is absent from config', () => {
+        expect(lookupModeMultiplier('Ranked:core:bestOfThree', TEST_WEEKLY_CONFIG)).toBe(1.0);
+    });
+
+    it('extracts mode from last segment regardless of format or matchmaking type', () => {
+        expect(lookupModeMultiplier('Ranked:infinity:bestOfThree', TEST_WEEKLY_CONFIG_WITH_MODE_MULTIPLIERS)).toBe(1.1);
+        expect(lookupModeMultiplier('Ranked:nextSetPreview:bestOfThree', TEST_WEEKLY_CONFIG_WITH_MODE_MULTIPLIERS)).toBe(1.1);
+    });
+
+    it('returns 1.0 for an unknown mode not present in modeMultipliers', () => {
+        expect(lookupModeMultiplier('Ranked:core:bestOfFive', TEST_WEEKLY_CONFIG_WITH_MODE_MULTIPLIERS)).toBe(1.0);
+    });
+
+    it('returns 1.0 for an empty ranking key', () => {
+        expect(lookupModeMultiplier('', TEST_WEEKLY_CONFIG_WITH_MODE_MULTIPLIERS)).toBe(1.0);
     });
 });
 

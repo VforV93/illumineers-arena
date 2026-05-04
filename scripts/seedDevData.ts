@@ -1383,6 +1383,7 @@ async function seedRankingConfig(db: ReturnType<MongoClient['db']>): Promise<voi
                 { minGames: 150, multiplier: 1.2 },
             ],
             eligibleMatchmakingTypes: ['Ranked'],
+            modeMultipliers: { bestOfThree: 1.1 },
             miTopRewards: [
                 { topPercent: 5, tix: 800 },
                 { topPercent: 10, tix: 600 },

@@ -25,6 +25,7 @@ export interface ITixLedgerEntry {
         miTopPercent?: number;   // matched bucket (5 | 10 | 25 | 50); absent for non-MI or fallback MI
         miRank?: number;         // rank position among MI players (1 = highest MMR)
         miTotal?: number;        // total MI player count for this ranking key
+        modeMultiplier?: number;   // present only when != 1.0 (i.e. only for Bo3 grants)
     };
     metadata?: Record<string, unknown>;
     createdAt: string;        // ISO timestamp

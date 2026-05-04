@@ -4,6 +4,8 @@ type InkColor = import('../../server/utils/cardData/CardDataInterfaces').InkColo
 type Rarity = import('../../server/utils/cardData/CardDataInterfaces').Rarity;
 type QueuedPlayerState = import('../../server/gamenode/QueueHandler').QueuedPlayerState;
 type LorcanaGameFormat = import('../../server/utils/cardData/CardDataInterfaces').LorcanaGameFormat;
+type MatchmakingType = import('../../server/LorcanaGameFormat').MatchmakingType;
+type GamesToWinMode = import('../../server/LorcanaGameFormat').GamesToWinMode;
 type DeckValidator = import('../../server/utils/deck/DeckValidator').DeckValidator;
 type CardDataGetter = import('../../server/utils/cardData/CardDataGetter').CardDataGetter;
 type Helpers = import('../../server/game/core/utils/Helpers');
@@ -77,6 +79,8 @@ interface ClassesTestContext {
     QueuedPlayerState: typeof QueuedPlayerState;
 
     LorcanaGameFormat: typeof LorcanaGameFormat;
+    GamesToWinMode: typeof GamesToWinMode;
+    MatchmakingType: typeof MatchmakingType;
     DeckValidator: typeof DeckValidator;
     Card: typeof Card;
 

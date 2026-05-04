@@ -5,7 +5,8 @@ describe('QueueHandler tests', function() {
         describe('addPlayer', function() {
             it('should add a player to waiting list when no socket provided', function() {
                 const { internalClasses } = contextRef;
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1
                 });
@@ -19,8 +20,9 @@ describe('QueueHandler tests', function() {
 
             it('should immediately connect player when socket is provided', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1,
                     socket: internalClasses.socket1
@@ -34,16 +36,18 @@ describe('QueueHandler tests', function() {
 
             it('should remove existing player when adding same user to different format', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
+                const nextSetPreviewFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.NextSetPreview, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
                 // Add player to Core format
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1,
                     socket: internalClasses.socket1
                 });
 
                 // Add same player to NextSetPreview format
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.NextSetPreview, {
+                internalClasses.queueHandler.addPlayer(nextSetPreviewFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1,
                     socket: internalClasses.socket1
@@ -57,9 +61,10 @@ describe('QueueHandler tests', function() {
 
             it('should throw error when player is null', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
                 expect(() => {
-                    internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, null);
+                    internalClasses.queueHandler.addPlayer(coreFormat, null);
                 }).toThrow();
 
                 expect(() => {
@@ -75,9 +80,10 @@ describe('QueueHandler tests', function() {
         describe('connectPlayer', function() {
             it('should connect a waiting player', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
                 // Add player without socket
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1
                 });
@@ -100,9 +106,10 @@ describe('QueueHandler tests', function() {
 
             it('should reconnect player with new socket', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
                 // Add and connect player
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1,
                     socket: internalClasses.socket1
@@ -120,9 +127,10 @@ describe('QueueHandler tests', function() {
         describe('disconnectPlayer', function() {
             it('should move connected player to waiting state', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
                 // Add and connect player
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1,
                     socket: internalClasses.socket1
@@ -138,9 +146,10 @@ describe('QueueHandler tests', function() {
 
             it('should not disconnect player with different socket id', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
                 // Add and connect player
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1,
                     socket: internalClasses.socket1
@@ -166,8 +175,9 @@ describe('QueueHandler tests', function() {
         describe('isConnected', function() {
             it('should return true for connected player with matching socket', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1,
                     socket: internalClasses.socket1
@@ -178,8 +188,9 @@ describe('QueueHandler tests', function() {
 
             it('should return false for connected player with different socket', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1,
                     socket: internalClasses.socket1
@@ -190,8 +201,9 @@ describe('QueueHandler tests', function() {
 
             it('should return false for waiting player', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1
                 });
@@ -210,8 +222,9 @@ describe('QueueHandler tests', function() {
         describe('removePlayer', function() {
             it('should remove connected player from queue', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1,
                     socket: internalClasses.socket1
@@ -224,8 +237,9 @@ describe('QueueHandler tests', function() {
 
             it('should remove waiting player from waiting list', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1
                 });
@@ -247,8 +261,9 @@ describe('QueueHandler tests', function() {
         describe('findPlayer', function() {
             it('should find connected player', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1,
                     socket: internalClasses.socket1
@@ -263,8 +278,9 @@ describe('QueueHandler tests', function() {
 
             it('should find waiting player', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1
                 });
@@ -286,44 +302,47 @@ describe('QueueHandler tests', function() {
         describe('getNextMatchPair', function() {
             it('should return null when queue has less than 2 players', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1,
                     socket: internalClasses.socket1
                 });
 
-                const pair = internalClasses.queueHandler.getNextMatchPair(internalClasses.LorcanaGameFormat.Core);
+                const pair = internalClasses.queueHandler.getNextMatchPair(coreFormat);
                 expect(pair).toBeNull();
             });
 
             it('should return null when queue is empty', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
-                const pair = internalClasses.queueHandler.getNextMatchPair(internalClasses.LorcanaGameFormat.Core);
+                const pair = internalClasses.queueHandler.getNextMatchPair(coreFormat);
                 expect(pair).toBeNull();
             });
 
             it('should return first two players from queue', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1,
                     socket: internalClasses.socket1
                 });
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user2,
                     deck: internalClasses.mockDeck2,
                     socket: internalClasses.socket2
                 });
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user3,
                     deck: internalClasses.mockDeck3,
                     socket: internalClasses.socket3
                 });
 
-                const pair = internalClasses.queueHandler.getNextMatchPair(internalClasses.LorcanaGameFormat.Core);
+                const pair = internalClasses.queueHandler.getNextMatchPair(coreFormat);
                 expect(pair).toBeDefined();
                 expect(pair.length).toBe(2);
                 expect(pair?.[0].user.getId()).toBe(internalClasses.user1.getId());
@@ -332,19 +351,20 @@ describe('QueueHandler tests', function() {
 
             it('should remove matched players from queue', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1,
                     socket: internalClasses.socket1
                 });
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user2,
                     deck: internalClasses.mockDeck2,
                     socket: internalClasses.socket2
                 });
 
-                internalClasses.queueHandler.getNextMatchPair(internalClasses.LorcanaGameFormat.Core);
+                internalClasses.queueHandler.getNextMatchPair(coreFormat);
 
                 // Players should be removed from queue
                 expect(internalClasses.queueHandler.findPlayer(internalClasses.user1.getId())).toBeNull();
@@ -356,8 +376,9 @@ describe('QueueHandler tests', function() {
         describe('findReadyFormats', function() {
             it('should return empty array when no formats have enough players', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1,
                     socket: internalClasses.socket1
@@ -369,21 +390,23 @@ describe('QueueHandler tests', function() {
 
             it('should return formats with 2 or more players', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
+                const nextSetPreviewFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.NextSetPreview, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
                 // Add 2 players to Core
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1,
                     socket: internalClasses.socket1
                 });
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user2,
                     deck: internalClasses.mockDeck2,
                     socket: internalClasses.socket2
                 });
 
                 // Add 1 player to NextSetPreview
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.NextSetPreview, {
+                internalClasses.queueHandler.addPlayer(nextSetPreviewFormat, {
                     user: internalClasses.user3,
                     deck: internalClasses.mockDeck3,
                     socket: internalClasses.socket3
@@ -396,26 +419,28 @@ describe('QueueHandler tests', function() {
 
             it('should return multiple formats when multiple have enough players', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
+                const nextSetPreviewFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.NextSetPreview, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
                 // Add 2 players to Core
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1,
                     socket: internalClasses.socket1
                 });
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user2,
                     deck: internalClasses.mockDeck2,
                     socket: internalClasses.socket2
                 });
 
                 // Add 2 players to NextSetPreview (different users)
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.NextSetPreview, {
+                internalClasses.queueHandler.addPlayer(nextSetPreviewFormat, {
                     user: internalClasses.user3,
                     deck: internalClasses.mockDeck3,
                     socket: internalClasses.socket3
                 });
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.NextSetPreview, {
+                internalClasses.queueHandler.addPlayer(nextSetPreviewFormat, {
                     user: internalClasses.user4,
                     deck: internalClasses.mockDeck4,
                     socket: internalClasses.socket4
@@ -432,17 +457,18 @@ describe('QueueHandler tests', function() {
         describe('sendHeartbeat', function() {
             it('should send heartbeat to all connected players', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
                 // Create sockets with spy on send method
                 const socket1Spy = spyOn(internalClasses.socket1, 'send');
                 const socket2Spy = spyOn(internalClasses.socket2, 'send');
 
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1,
                     socket: internalClasses.socket1
                 });
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user2,
                     deck: internalClasses.mockDeck2,
                     socket: internalClasses.socket2
@@ -456,10 +482,11 @@ describe('QueueHandler tests', function() {
 
             it('should not send heartbeat to waiting players', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
                 const socket1Spy = spyOn(internalClasses.socket1, 'send');
 
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1
                 });
@@ -472,16 +499,18 @@ describe('QueueHandler tests', function() {
 
             it('should handle multiple formats', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
+                const nextSetPreviewFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.NextSetPreview, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
                 const socket1Spy = spyOn(internalClasses.socket1, 'send');
                 const socket2Spy = spyOn(internalClasses.socket2, 'send');
 
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1,
                     socket: internalClasses.socket1
                 });
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.NextSetPreview, {
+                internalClasses.queueHandler.addPlayer(nextSetPreviewFormat, {
                     user: internalClasses.user2,
                     deck: internalClasses.mockDeck2,
                     socket: internalClasses.socket2
@@ -498,9 +527,10 @@ describe('QueueHandler tests', function() {
         describe('Integration scenarios', function() {
             it('should handle player reconnection flow', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
                 // Add player
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1,
                     socket: internalClasses.socket1
@@ -519,16 +549,18 @@ describe('QueueHandler tests', function() {
 
             it('should handle format switching', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
+                const nextSetPreviewFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.NextSetPreview, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
                 // Add player to Core
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1,
                     socket: internalClasses.socket1
                 });
 
                 // Switch to NextSetPreview
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.NextSetPreview, {
+                internalClasses.queueHandler.addPlayer(nextSetPreviewFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1,
                     socket: internalClasses.socket1
@@ -546,22 +578,23 @@ describe('QueueHandler tests', function() {
 
             it('should handle multiple players in different states', function() {
                 const { internalClasses } = contextRef;
+                const coreFormat = { matchmakingType: internalClasses.MatchmakingType.Quick, LorcanaFormat: internalClasses.LorcanaGameFormat.Core, gamesToWinMode: internalClasses.GamesToWinMode.BestOfOne };
 
                 // Connected player
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user1,
                     deck: internalClasses.mockDeck1,
                     socket: internalClasses.socket1
                 });
 
                 // Waiting player
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user2,
                     deck: internalClasses.mockDeck2
                 });
 
                 // Another connected player
-                internalClasses.queueHandler.addPlayer(internalClasses.LorcanaGameFormat.Core, {
+                internalClasses.queueHandler.addPlayer(coreFormat, {
                     user: internalClasses.user3,
                     deck: internalClasses.mockDeck3,
                     socket: internalClasses.socket3
@@ -572,7 +605,7 @@ describe('QueueHandler tests', function() {
                 expect(readyFormats.map((format) => format.LorcanaFormat)).toContain(internalClasses.LorcanaGameFormat.Core);
 
                 // Should be able to get a match pair
-                const pair = internalClasses.queueHandler.getNextMatchPair(internalClasses.LorcanaGameFormat.Core);
+                const pair = internalClasses.queueHandler.getNextMatchPair(coreFormat);
                 expect(pair).toBeDefined();
                 expect(pair?.length).toBe(2);
 

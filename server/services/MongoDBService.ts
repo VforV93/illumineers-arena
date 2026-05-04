@@ -1593,7 +1593,12 @@ class MongoDBService {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection('playerRankings');
             const doc = await collection.findOne({ userId });
-            return doc as unknown as IPlayerRankingEntity | null;
+            if (!doc) {
+                return null;
+            }
+            // Strip MongoDB ObjectId so downstream Zod validation sees a plain object
+            const { _id, ...rest } = doc;
+            return rest as unknown as IPlayerRankingEntity;
         }, 'Error fetching player ranking');
     }
 

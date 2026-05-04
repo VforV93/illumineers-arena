@@ -77,20 +77,20 @@ describe('RankingTypes - getFloorPoints', function () {
         expect(getFloorPoints(0)).toBe(0);
     });
 
-    it('returns 30 at 50 points (highest non-de-rankable threshold <= 50 is Ink Initiate sub-tier 2 at 30)', function () {
-        expect(getFloorPoints(50)).toBe(30);
+    it('returns 0 at 50 points (InkInitiate II-IV have canDeRank=true, so floor stays at InkInitiate I)', function () {
+        expect(getFloorPoints(50)).toBe(0);
     });
 
     it('returns 160 at 200 points (Glimmer Caller sub-tier 1 is non-de-rankable)', function () {
         expect(getFloorPoints(200)).toBe(160);
     });
 
-    it('returns 385 at 400 points (Lore Seeker sub-tier 1 is non-de-rankable)', function () {
-        expect(getFloorPoints(400)).toBe(385);
+    it('returns 160 at 400 points (LoreSeeker I has canDeRank=true, so floor stays at GlimmerCaller I)', function () {
+        expect(getFloorPoints(400)).toBe(160);
     });
 
-    it('returns 385 at 800 points (Illuminary Adept sub-tier 1 has canDeRank=true, so floor stays at Lore Seeker-1)', function () {
-        expect(getFloorPoints(800)).toBe(385);
+    it('returns 160 at 800 points (LoreSeeker I and IlluminaryAdept I both have canDeRank=true, floor stays at GlimmerCaller I)', function () {
+        expect(getFloorPoints(800)).toBe(160);
     });
 
     it('returns 1550 at 1600 points (Master Illumineer is non-de-rankable)', function () {

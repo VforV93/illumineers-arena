@@ -44,14 +44,15 @@ const DEFAULT_STREAK_BONUSES: IStreakBonus[] = [
 let _tierProgression: ITierDefinition[] = [...DEFAULT_TIER_PROGRESSION];
 let _streakBonuses: IStreakBonus[] = [...DEFAULT_STREAK_BONUSES];
 let _version: number = 1;
+let _isActive = true;
 let _loaded = false;
 
 // ---------------------------------------------------------------------------
 // Public accessors
 // ---------------------------------------------------------------------------
 
-export function getRankingConfig(): { tierProgression: ITierDefinition[]; streakBonuses: IStreakBonus[]; version: number } {
-    return { tierProgression: _tierProgression, streakBonuses: _streakBonuses, version: _version };
+export function getRankingConfig(): { tierProgression: ITierDefinition[]; streakBonuses: IStreakBonus[]; version: number; isActive: boolean } {
+    return { tierProgression: _tierProgression, streakBonuses: _streakBonuses, version: _version, isActive: _isActive };
 }
 
 /**
@@ -64,7 +65,21 @@ export async function loadRankingConfigFromDb(mongoService: MongoService): Promi
         let doc = await mongoService.getRankingConfigAsync();
 
         if (!doc) {
-            // Seed defaults on first run
+            // No active config — check whether any config exists at all
+            const anyDoc = await mongoService.getLatestRankingConfigAsync();
+
+            if (anyDoc) {
+                // A config exists but isActive=false — load it as-is, do NOT seed a new one
+                _tierProgression = anyDoc.RANK_tierProgression;
+                _streakBonuses = anyDoc.RANK_streakBonuses;
+                _version = anyDoc.version;
+                _isActive = anyDoc.isActive;
+                _loaded = true;
+                logger.info('rankingConfig: loaded inactive config from database', { version: anyDoc.version, isActive: false });
+                return;
+            }
+
+            // Truly no config at all — seed defaults on first run
             await mongoService.insertRankingConfigAsync({
                 version: 1,
                 createdAt: new Date(),
@@ -79,11 +94,13 @@ export async function loadRankingConfigFromDb(mongoService: MongoService): Promi
             _tierProgression = doc.RANK_tierProgression;
             _streakBonuses = doc.RANK_streakBonuses;
             _version = doc.version;
+            _isActive = doc.isActive;
         } else {
             // Fallback to module defaults if something went wrong
             _tierProgression = [...DEFAULT_TIER_PROGRESSION];
             _streakBonuses = [...DEFAULT_STREAK_BONUSES];
             _version = 1;
+            _isActive = true;
         }
 
         _loaded = true;
@@ -98,21 +115,27 @@ export async function loadRankingConfigFromDb(mongoService: MongoService): Promi
 /**
  * Re-queries the current active ranking config document and refreshes the
  * in-memory cache. Does not insert a new versioned document.
+ * Falls back to the latest config regardless of isActive if no active config exists.
  */
 export async function reloadRankingConfigFromDb(mongoService: MongoService): Promise<void> {
     try {
-        const doc = await mongoService.getRankingConfigAsync();
+        let doc = await mongoService.getRankingConfigAsync();
 
         if (!doc) {
-            logger.warn('rankingConfig: no active config found on reload; cache unchanged');
-            return;
+            // No active config — check whether any config exists (e.g. isActive was set to false)
+            doc = await mongoService.getLatestRankingConfigAsync();
+            if (!doc) {
+                logger.warn('rankingConfig: no config found on reload; cache unchanged');
+                return;
+            }
         }
 
         _tierProgression = doc.RANK_tierProgression;
         _streakBonuses = doc.RANK_streakBonuses;
         _version = doc.version;
+        _isActive = doc.isActive;
         _loaded = true;
-        logger.info('rankingConfig: reloaded from database', { version: doc.version });
+        logger.info('rankingConfig: reloaded from database', { version: doc.version, isActive: doc.isActive });
     } catch (error) {
         logger.warn('rankingConfig: failed to reload from database', {
             error: { message: (error as Error).message, stack: (error as Error).stack },
@@ -124,10 +147,11 @@ export async function reloadRankingConfigFromDb(mongoService: MongoService): Pro
 /**
  * For test harness only — bypasses DB and sets the in-memory cache directly.
  */
-export function setRankingConfigForTesting(config: { tierProgression: ITierDefinition[]; streakBonuses: IStreakBonus[]; version?: number }): void {
+export function setRankingConfigForTesting(config: { tierProgression: ITierDefinition[]; streakBonuses: IStreakBonus[]; version?: number; isActive?: boolean }): void {
     _tierProgression = config.tierProgression;
     _streakBonuses = config.streakBonuses;
     _version = config.version ?? 1;
+    _isActive = config.isActive ?? true;
     _loaded = true;
 }
 

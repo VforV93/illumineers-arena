@@ -1698,6 +1698,25 @@ class MongoDBService {
     }
 
     /**
+     * Returns the most recent ranking config document regardless of isActive status.
+     * Use this to check whether any config has ever been seeded.
+     */
+    public getLatestRankingConfigAsync(): Promise<IRankingConfigEntity | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.RANKING_CONFIG);
+            const doc = await collection
+                .find({})
+                .sort({ version: -1 })
+                .limit(1)
+                .toArray();
+            if (doc.length === 0) {
+                return null;
+            }
+            return doc[0] as unknown as IRankingConfigEntity;
+        }, 'Error getting latest ranking config');
+    }
+
+    /**
      * Inserts a new ranking config document.
      */
     public insertRankingConfigAsync(doc: Omit<IRankingConfigEntity, '_id'>): Promise<void> {

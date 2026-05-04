@@ -21,6 +21,7 @@ import * as Contract from '../game/core/utils/Contract';
 import { LocalFolderCardDataGetter } from '../utils/cardData/LocalFolderCardDataGetter';
 import { DeckValidator } from '../utils/deck/DeckValidator';
 import { GamesToWinMode, LorcanaGameFormat, MatchmakingType } from '../LorcanaGameFormat';
+import { RANKED_ELIGIBLE_FORMATS } from '../Settings';
 import { BotUser } from '../bot/BotUser';
 import { BotSocket } from '../bot/BotSocket';
 import { BotPlayer } from '../bot/BotPlayer';
@@ -1598,6 +1599,16 @@ export class GameServer {
                 if (!EnumHelpers.isEnumValue(format, LorcanaGameFormat)) {
                     logger.error(`GameServer (enter-queue): Invalid game format parameter ${format}`);
                     return res.status(400).json({ success: false, message: `Invalid game format '${format}'` });
+                }
+
+                if (matchmakingType === MatchmakingType.Ranked && !RANKED_ELIGIBLE_FORMATS.includes(format)) {
+                    logger.error(`GameServer (enter-queue): Format '${format}' is not eligible for ranked play`);
+                    return res.status(400).json({ success: false, message: `Format '${format}' is not eligible for ranked play. Only Core is currently a ranked format.` });
+                }
+
+                if (matchmakingType === MatchmakingType.Ranked && !getRankingConfig().isActive) {
+                    logger.error('GameServer (enter-queue): Ranked play is currently disabled');
+                    return res.status(403).json({ success: false, title: 'Ranked unavailable', message: 'Ranked play is currently disabled.' });
                 }
 
                 await this.processDeckValidation(deck, format, res, async () => {

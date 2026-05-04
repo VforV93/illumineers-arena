@@ -1,5 +1,8 @@
 import type { PhaseName } from './game/core/Constants';
 import type { Role } from './utils/RoleUtils';
+import { LorcanaGameFormat } from './LorcanaGameFormat';
+
+export const RANKED_ELIGIBLE_FORMATS = [LorcanaGameFormat.Core, LorcanaGameFormat.Infinity];
 
 const defaultWindows = {
     setup: true,

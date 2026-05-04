@@ -664,34 +664,36 @@ function generateGameRecords(): IGameRecordEntity[] {
 // ---------------------------------------------------------------------------
 
 // Tier thresholds — inlined to avoid importing from RankingTypes
-const TIER_THRESHOLDS: { points: number; name: string }[] = [
-    { points: 0, name: 'Ink Initiate' },
-    { points: 30, name: 'Ink Initiate' },
-    { points: 60, name: 'Ink Initiate' },
-    { points: 110, name: 'Ink Initiate' },
-    { points: 160, name: 'Glimmer Caller' },
-    { points: 210, name: 'Glimmer Caller' },
-    { points: 260, name: 'Glimmer Caller' },
-    { points: 320, name: 'Glimmer Caller' },
-    { points: 385, name: 'Lore Seeker' },
-    { points: 455, name: 'Lore Seeker' },
-    { points: 530, name: 'Lore Seeker' },
-    { points: 650, name: 'Lore Seeker' },
-    { points: 770, name: 'Illuminary Adept' },
-    { points: 920, name: 'Illuminary Adept' },
-    { points: 1070, name: 'Illuminary Adept' },
-    { points: 1300, name: 'Illuminary Adept' },
-    { points: 1550, name: 'Master Illumineer' },
+const TIER_THRESHOLDS: { points: number; name: string; subTier: number | null }[] = [
+    { points: 0, name: 'Ink Initiate', subTier: 1 },
+    { points: 30, name: 'Ink Initiate', subTier: 2 },
+    { points: 60, name: 'Ink Initiate', subTier: 3 },
+    { points: 110, name: 'Ink Initiate', subTier: 4 },
+    { points: 160, name: 'Glimmer Caller', subTier: 1 },
+    { points: 210, name: 'Glimmer Caller', subTier: 2 },
+    { points: 260, name: 'Glimmer Caller', subTier: 3 },
+    { points: 320, name: 'Glimmer Caller', subTier: 4 },
+    { points: 385, name: 'Lore Seeker', subTier: 1 },
+    { points: 455, name: 'Lore Seeker', subTier: 2 },
+    { points: 530, name: 'Lore Seeker', subTier: 3 },
+    { points: 650, name: 'Lore Seeker', subTier: 4 },
+    { points: 770, name: 'Illuminary Adept', subTier: 1 },
+    { points: 920, name: 'Illuminary Adept', subTier: 2 },
+    { points: 1070, name: 'Illuminary Adept', subTier: 3 },
+    { points: 1300, name: 'Illuminary Adept', subTier: 4 },
+    { points: 1550, name: 'Master Illumineer', subTier: null },
 ];
 
 function tierFromPoints(points: number): string {
-    let name = 'InkInitiate';
+    let name = 'Ink Initiate';
+    let subTier: number | null = 1;
     for (const threshold of TIER_THRESHOLDS) {
         if (points >= threshold.points) {
             name = threshold.name;
+            subTier = threshold.subTier;
         }
     }
-    return name;
+    return subTier != null ? `${name} - ${subTier}` : name;
 }
 
 function buildMmr(points: number): IGlicko2Rating {
@@ -1249,7 +1251,7 @@ async function seedDeckStats(
 
 const RANKING_SEEDS: { userId: string; baseRating: number; points: number; tier: RankTier; subTier: number | null; isMaster: boolean }[] = [
     // 5 Master Illumineers — ranked by MMR leaderboard
-    { userId: 'dev_exe66', baseRating: 1400, points: 500, tier: RankTier.LoreSeeker, subTier: 2, isMaster: false },
+    { userId: 'dev_exe66', baseRating: 1350, points: 1560, tier: RankTier.MasterIllumineer, subTier: null, isMaster: true },
     { userId: 'seed_elsa', baseRating: 1350, points: 1560, tier: RankTier.MasterIllumineer, subTier: null, isMaster: true },
     { userId: 'dev_th3w4y', baseRating: 1300, points: 600, tier: RankTier.LoreSeeker, subTier: 3, isMaster: false },
     { userId: 'seed_simba', baseRating: 1250, points: 1560, tier: RankTier.MasterIllumineer, subTier: null, isMaster: true },

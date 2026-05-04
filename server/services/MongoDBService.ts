@@ -241,6 +241,15 @@ class MongoDBService {
             const playerRankings = this.db.collection('playerRankings');
             await playerRankings.createIndex({ userId: 1 }, { unique: true });
 
+            // Indexes for Master Illumineer leaderboard rank queries
+            const rankedKeys = ['Ranked:core:bestOfOne', 'Ranked:core:bestOfThree', 'Ranked:infinity:bestOfOne', 'Ranked:infinity:bestOfThree'];
+            for (const key of rankedKeys) {
+                await playerRankings.createIndex(
+                    { [`rankings.${key}.isMasterIllumineer`]: 1, [`rankings.${key}.mmr.rating`]: -1 },
+                    { sparse: true }
+                );
+            }
+
             logger.info('MongoDB indexes created successfully');
 
             // Seed static Lorcana sets (idempotent upserts — safe on every startup)
@@ -1600,6 +1609,43 @@ class MongoDBService {
             const { _id, ...rest } = doc;
             return rest as unknown as IPlayerRankingEntity;
         }, 'Error fetching player ranking');
+    }
+
+    /**
+     * Returns the rank position and total count of Master Illumineer players
+     * for a given ranking key, based on MMR rating.
+     * Rank 1 = highest MMR. Returns null if the player is not Master Illumineer.
+     */
+    public getMasterIllumineerRankAsync(
+        rankingKey: string,
+        playerRating: number
+    ): Promise<{ rank: number; total: number } | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection('playerRankings');
+
+            const isMasterField = `rankings.${rankingKey}.isMasterIllumineer`;
+            const ratingField = `rankings.${rankingKey}.mmr.rating`;
+
+            // Count total Master Illumineer players for this key
+            const total = await collection.countDocuments({
+                [isMasterField]: true,
+            });
+
+            if (total === 0) {
+                return null;
+            }
+
+            // Count how many MI players have a HIGHER rating than this player
+            const playersAbove = await collection.countDocuments({
+                [isMasterField]: true,
+                [ratingField]: { $gt: playerRating },
+            });
+
+            return {
+                rank: playersAbove + 1,
+                total,
+            };
+        }, 'Error computing Master Illumineer rank');
     }
 
     public upsertPlayerRankingAsync(ranking: IPlayerRankingEntity): Promise<void> {

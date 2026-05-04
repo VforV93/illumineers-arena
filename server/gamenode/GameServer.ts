@@ -617,7 +617,7 @@ export class GameServer {
                 //     }
                 // }
 
-                let rankingSummary: Record<string, { rating: number; tier: string | undefined; subTier: number | null | undefined; points: number | undefined; isMasterIllumineer: boolean | undefined }> | null = null;
+                let rankingSummary: Record<string, { rating: number; tier: string | undefined; subTier: number | null | undefined; points: number | undefined; isMasterIllumineer: boolean | undefined; masterRank?: number; masterTotal?: number }> | null = null;
                 try {
                     const mongoService = await getMongoDbServiceAsync();
                     if (mongoService) {
@@ -632,6 +632,24 @@ export class GameServer {
                                     points: entry.points,
                                     isMasterIllumineer: entry.isMasterIllumineer,
                                 };
+                            }
+
+                            // Add Master Illumineer rank data
+                            for (const [key, summary] of Object.entries(rankingSummary)) {
+                                if (summary.isMasterIllumineer && rankingData.rankings[key]?.mmr?.rating != null) {
+                                    try {
+                                        const result = await mongoService.getMasterIllumineerRankAsync(
+                                            key,
+                                            rankingData.rankings[key].mmr.rating
+                                        );
+                                        if (result) {
+                                            summary.masterRank = result.rank;
+                                            summary.masterTotal = result.total;
+                                        }
+                                    } catch {
+                                        // Non-critical
+                                    }
+                                }
                             }
                         }
                     }
@@ -668,7 +686,24 @@ export class GameServer {
                 }
 
                 const ranking = await mongoService.getPlayerRankingAsync(user.getId());
-                return res.json({ success: true, ranking: ranking?.rankings ?? {} });
+                const rankings = ranking?.rankings ?? {};
+
+                // For Master Illumineer entries, compute leaderboard rank
+                const masterRanks: Record<string, { rank: number; total: number }> = {};
+                for (const [key, entry] of Object.entries(rankings)) {
+                    if (entry.isMasterIllumineer && entry.mmr?.rating != null) {
+                        try {
+                            const result = await mongoService.getMasterIllumineerRankAsync(key, entry.mmr.rating);
+                            if (result) {
+                                masterRanks[key] = result;
+                            }
+                        } catch {
+                            // Non-critical, skip
+                        }
+                    }
+                }
+
+                return res.json({ success: true, ranking: rankings, masterRanks });
             } catch (err) {
                 logger.error('GameServer: Error in get-ranking:', err);
                 next(err);

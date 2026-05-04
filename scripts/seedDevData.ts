@@ -7,11 +7,13 @@ import type {
     IDeckDataEntity,
     IDeckStatsEntity,
     IGameRecordEntity,
+    IPlayerRankingEntity,
     IPlayerSnapshot,
     IRecentGameResult,
     IUserProfileDataEntity,
     GameResult,
 } from '../server/services/MongoDBInterfaces';
+import { RankTier } from '../server/ranking/RankingTypes';
 import { MONGODB_DATABASE_NAME, COLLECTION_NAMES } from '../server/services/MongoDBService';
 import { LorcanaGameFormat, GamesToWinMode, MatchmakingType } from '../server/LorcanaGameFormat';
 import { Role } from '../server/utils/RoleUtils';
@@ -99,6 +101,61 @@ const SEED_USERS: IUserProfileDataEntity[] = [
         showWelcomeMessage: false,
         needsUsernameChange: false,
     },
+    {
+        id: 'seed_simba',
+        username: 'Simba',
+        email: 'simba@dev.local',
+        createdAt: '2025-02-10T12:00:00.000Z',
+        lastLogin: '2026-03-24T10:00:00.000Z',
+        usernameLastUpdatedAt: '2025-02-10T12:00:00.000Z',
+        preferences: { cardback: '1', avatar: 'common/profile-6' },
+        showWelcomeMessage: false,
+        needsUsernameChange: false,
+    },
+    {
+        id: 'seed_elsa',
+        username: 'Elsa',
+        email: 'elsa@dev.local',
+        createdAt: '2025-04-05T08:00:00.000Z',
+        lastLogin: '2026-03-25T16:00:00.000Z',
+        usernameLastUpdatedAt: '2025-04-05T08:00:00.000Z',
+        preferences: { cardback: '1', avatar: 'common/profile-7' },
+        showWelcomeMessage: false,
+        needsUsernameChange: false,
+    },
+    {
+        id: 'seed_stitch',
+        username: 'Stitch',
+        email: 'stitch@dev.local',
+        createdAt: '2025-05-20T11:00:00.000Z',
+        lastLogin: '2026-03-26T14:00:00.000Z',
+        usernameLastUpdatedAt: '2025-05-20T11:00:00.000Z',
+        preferences: { cardback: '1', avatar: 'common/profile-8' },
+        showWelcomeMessage: false,
+        needsUsernameChange: false,
+    },
+    {
+        id: 'seed_mulan',
+        username: 'Mulan',
+        email: 'mulan@dev.local',
+        createdAt: '2025-07-15T09:00:00.000Z',
+        lastLogin: '2026-03-27T12:00:00.000Z',
+        usernameLastUpdatedAt: '2025-07-15T09:00:00.000Z',
+        preferences: { cardback: '1', avatar: 'common/profile-9' },
+        showWelcomeMessage: false,
+        needsUsernameChange: false,
+    },
+    {
+        id: 'seed_moana',
+        username: 'Moana',
+        email: 'moana@dev.local',
+        createdAt: '2025-08-01T10:00:00.000Z',
+        lastLogin: '2026-03-28T18:00:00.000Z',
+        usernameLastUpdatedAt: '2025-08-01T10:00:00.000Z',
+        preferences: { cardback: '1', avatar: 'common/profile-10' },
+        showWelcomeMessage: false,
+        needsUsernameChange: false,
+    },
 ];
 
 const ALL_USER_IDS = [
@@ -107,6 +164,11 @@ const ALL_USER_IDS = [
     'seed_qui',
     'seed_quo',
     'seed_qua',
+    'seed_simba',
+    'seed_elsa',
+    'seed_stitch',
+    'seed_mulan',
+    'seed_moana',
 ];
 
 interface DeckDefinition {
@@ -139,6 +201,21 @@ const DECK_DEFINITIONS: DeckDefinition[] = [
     { userId: 'seed_qua', deckNum: 1, name: 'Ruby Sapphire Evasive', colors: ['ruby', 'sapphire'] },
     { userId: 'seed_qua', deckNum: 2, name: 'Amber Sapphire Locations', colors: ['amber', 'sapphire'] },
     { userId: 'seed_qua', deckNum: 3, name: 'Amethyst Steel Ward', colors: ['amethyst', 'steel'] },
+    // seed_simba
+    { userId: 'seed_simba', deckNum: 1, name: 'Amber Ruby Lions', colors: ['amber', 'ruby'] },
+    { userId: 'seed_simba', deckNum: 2, name: 'Emerald Steel Pridelands', colors: ['emerald', 'steel'] },
+    // seed_elsa
+    { userId: 'seed_elsa', deckNum: 1, name: 'Sapphire Amethyst Frozen', colors: ['sapphire', 'amethyst'] },
+    { userId: 'seed_elsa', deckNum: 2, name: 'Amber Sapphire Ice', colors: ['amber', 'sapphire'] },
+    // seed_stitch
+    { userId: 'seed_stitch', deckNum: 1, name: 'Ruby Emerald Experiment', colors: ['ruby', 'emerald'] },
+    { userId: 'seed_stitch', deckNum: 2, name: 'Amethyst Steel Chaos', colors: ['amethyst', 'steel'] },
+    // seed_mulan
+    { userId: 'seed_mulan', deckNum: 1, name: 'Amber Steel Honor', colors: ['amber', 'steel'] },
+    { userId: 'seed_mulan', deckNum: 2, name: 'Ruby Sapphire Warriors', colors: ['ruby', 'sapphire'] },
+    // seed_moana
+    { userId: 'seed_moana', deckNum: 1, name: 'Emerald Sapphire Ocean', colors: ['emerald', 'sapphire'] },
+    { userId: 'seed_moana', deckNum: 2, name: 'Amber Amethyst Wayfinder', colors: ['amber', 'amethyst'] },
 ];
 
 const RECENT_SET_IDS = ['set10', 'set11'];
@@ -494,10 +571,10 @@ function generateGameRecords(): IGameRecordEntity[] {
         }
     }
 
-    // We target ~2000 total game records.
+    // We target ~3000 total game records.
     // Bo1 → 1 record per match; Bo3 → 2-3 records per match.
-    // We loop until we have >= 2000 records.
-    while (records.length < 2000) {
+    // We loop until we have >= 3000 records.
+    while (records.length < 3000) {
         const [p1, p2] = pickTwoDistinctUsers();
         const p1Decks = getDeckIdsForUser(p1);
         const p2Decks = getDeckIdsForUser(p2);
@@ -1046,8 +1123,88 @@ async function seedDeckStats(
     console.log(`  Done. Upserted ${statsEntities.length} deck stats entries.`);
 }
 
+// ---------------------------------------------------------------------------
+// Step 5: Seed player rankings
+// ---------------------------------------------------------------------------
+
+const RANKING_SEEDS: { userId: string; baseRating: number; points: number; tier: string; subTier: number | null; isMaster: boolean }[] = [
+    // 5 Master Illumineers — ranked by MMR leaderboard
+    { userId: 'dev_exe66', baseRating: 1400, points: 1555, tier: RankTier.MasterIllumineer, subTier: null, isMaster: true },
+    { userId: 'seed_elsa', baseRating: 1350, points: 1560, tier: RankTier.MasterIllumineer, subTier: null, isMaster: true },
+    { userId: 'dev_th3w4y', baseRating: 1300, points: 1555, tier: RankTier.MasterIllumineer, subTier: null, isMaster: true },
+    { userId: 'seed_simba', baseRating: 1250, points: 1560, tier: RankTier.MasterIllumineer, subTier: null, isMaster: true },
+    { userId: 'seed_mulan', baseRating: 1200, points: 1555, tier: RankTier.MasterIllumineer, subTier: null, isMaster: true },
+    // Remaining 5 — spread across lower tiers
+    { userId: 'seed_qui', baseRating: 1100, points: 1300, tier: RankTier.IlluminaryAdept, subTier: 4, isMaster: false },
+    { userId: 'seed_quo', baseRating: 1050, points: 920, tier: RankTier.IlluminaryAdept, subTier: 2, isMaster: false },
+    { userId: 'seed_stitch', baseRating: 1000, points: 530, tier: RankTier.LoreSeeker, subTier: 3, isMaster: false },
+    { userId: 'seed_qua', baseRating: 950, points: 260, tier: RankTier.GlimmerCaller, subTier: 3, isMaster: false },
+    { userId: 'seed_moana', baseRating: 900, points: 60, tier: RankTier.InkInitiate, subTier: 3, isMaster: false },
+];
+
+function buildPlayerRankings(): IPlayerRankingEntity[] {
+    return RANKING_SEEDS.map((seed) => {
+        const rankings: Record<string, any> = {};
+        const keys = [
+            'Ranked:core:bestOfOne',
+            'Ranked:core:bestOfThree',
+            'Quick:core:bestOfOne',
+            'Quick:core:bestOfThree',
+        ];
+
+        for (const key of keys) {
+            const isRanked = key.startsWith('Ranked:');
+            const ratingVariation = randInt(-50, 50);
+            const entry: any = {
+                mmr: {
+                    rating: seed.baseRating + ratingVariation,
+                    rd: randInt(100, 250),
+                    vol: 0.06,
+                },
+            };
+
+            if (isRanked) {
+                entry.points = seed.points;
+                entry.tier = seed.tier;
+                entry.subTier = seed.subTier;
+                entry.winStreak = randInt(0, 3);
+                entry.isMasterIllumineer = seed.isMaster;
+            }
+
+            rankings[key] = entry;
+        }
+
+        return {
+            userId: seed.userId,
+            rankings,
+            updatedAt: new Date().toISOString(),
+        };
+    });
+}
+
+async function seedPlayerRankings(db: ReturnType<MongoClient['db']>): Promise<void> {
+    console.log('\n--- Step 5: Seeding player rankings ---');
+    const collection = db.collection('playerRankings');
+    const rankings = buildPlayerRankings();
+
+    for (const ranking of rankings) {
+        await collection.replaceOne(
+            { userId: ranking.userId },
+            ranking,
+            { upsert: true }
+        );
+        const rankedEntry = ranking.rankings['Ranked:core:bestOfOne'];
+        console.log(
+            `  Upserted ranking for ${ranking.userId}: ` +
+            `MMR=${Math.round(rankedEntry.mmr.rating)} | ` +
+            (rankedEntry.tier ? `${rankedEntry.tier}${rankedEntry.subTier ? '-' + rankedEntry.subTier : ''} (${rankedEntry.points}pts)` : 'Quick only')
+        );
+    }
+    console.log(`  Done. Upserted ${rankings.length} player ranking entries.`);
+}
+
 async function ensureStatsCollections(db: ReturnType<MongoClient['db']>): Promise<void> {
-    console.log('\n--- Step 5: Ensuring stats collections & indexes ---');
+    console.log('\n--- Step 6: Ensuring stats collections & indexes ---');
 
     const specs: { name: string; index: Record<string, 1>; key: string }[] = [
         { name: COLLECTION_NAMES.STATS_DAILY_GAME_STATS, index: { date: 1 }, key: 'date' },
@@ -1098,7 +1255,10 @@ async function main() {
         const statsEntities = computeDeckStats(gameRecords, decks);
         await seedDeckStats(db, statsEntities);
 
-        // Step 5: Ensure stats collections (daily / weekly / set) with their unique indexes
+        // Step 5: Player rankings
+        await seedPlayerRankings(db);
+
+        // Step 6: Ensure stats collections (daily / weekly / set) with their unique indexes
         await ensureStatsCollections(db);
 
         console.log('\nAll done. Dev data seed complete.');

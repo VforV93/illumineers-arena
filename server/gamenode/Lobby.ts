@@ -2447,6 +2447,33 @@ export class Lobby {
                     isMasterIllumineer: ru.player2.isMasterIllumineer,
                 } : {}),
             };
+            // Augment MI players with leaderboard rank (before/after)
+            const { getRankingKey } = await import('../ranking/RankingTypes');
+            const rankingKey = getRankingKey(this.matchmakingType, this.gameFormat, this.gamesToWinMode);
+            if (ru.player1.isMasterIllumineer && rankingKey) {
+                const [rankBefore, rankAfter] = await Promise.all([
+                    mongoService.getMasterIllumineerRankAsync(rankingKey, ru.player1.mmrBefore.rating),
+                    mongoService.getMasterIllumineerRankAsync(rankingKey, ru.player1.mmrAfter.rating),
+                ]);
+                if (rankBefore) {
+                    p1Snapshot.masterRankBefore = rankBefore.rank;
+                }
+                if (rankAfter) {
+                    p1Snapshot.masterRankAfter = rankAfter.rank;
+                }
+            }
+            if (ru.player2.isMasterIllumineer && rankingKey) {
+                const [rankBefore, rankAfter] = await Promise.all([
+                    mongoService.getMasterIllumineerRankAsync(rankingKey, ru.player2.mmrBefore.rating),
+                    mongoService.getMasterIllumineerRankAsync(rankingKey, ru.player2.mmrAfter.rating),
+                ]);
+                if (rankBefore) {
+                    p2Snapshot.masterRankBefore = rankBefore.rank;
+                }
+                if (rankAfter) {
+                    p2Snapshot.masterRankAfter = rankAfter.rank;
+                }
+            }
             record.player1RankSnapshot = p1Snapshot;
             record.player2RankSnapshot = p2Snapshot;
             // rankingConfigId stays at the record level — only stamp for ranked games with points

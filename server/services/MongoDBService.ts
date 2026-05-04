@@ -1072,7 +1072,13 @@ class MongoDBService {
 
             const docs = await collection
                 .find(filter)
-                .project({ chatLog: 0 })
+                .project({
+                    chatLog: 0,
+                    'player1RankSnapshot.mmrBefore': 0,
+                    'player1RankSnapshot.mmrAfter': 0,
+                    'player2RankSnapshot.mmrBefore': 0,
+                    'player2RankSnapshot.mmrAfter': 0,
+                })
                 .sort({ endedAt: -1, gameId: -1 })
                 .limit(limit + 1)
                 .toArray();
@@ -1090,7 +1096,13 @@ class MongoDBService {
             const collection = this.db.collection(COLLECTION_NAMES.GAME_RECORDS);
             const docs = await collection
                 .find({ matchId })
-                .project({ chatLog: 0 })
+                .project({
+                    chatLog: 0,
+                    'player1RankSnapshot.mmrBefore': 0,
+                    'player1RankSnapshot.mmrAfter': 0,
+                    'player2RankSnapshot.mmrBefore': 0,
+                    'player2RankSnapshot.mmrAfter': 0,
+                })
                 .sort({ sequenceNumber: 1 })
                 .toArray();
             return docs as unknown as IGameRecordEntity[];

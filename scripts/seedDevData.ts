@@ -674,22 +674,22 @@ function generateGameRecords(): IGameRecordEntity[] {
 
 // Tier thresholds — inlined to avoid importing from RankingTypes
 const TIER_THRESHOLDS: { points: number; name: string }[] = [
-    { points: 0, name: 'InkInitiate' },
-    { points: 30, name: 'InkInitiate' },
-    { points: 60, name: 'InkInitiate' },
-    { points: 110, name: 'InkInitiate' },
-    { points: 160, name: 'GlimmerCaller' },
-    { points: 210, name: 'GlimmerCaller' },
-    { points: 260, name: 'GlimmerCaller' },
-    { points: 320, name: 'GlimmerCaller' },
-    { points: 385, name: 'LoreSeeker' },
-    { points: 455, name: 'LoreSeeker' },
-    { points: 530, name: 'LoreSeeker' },
-    { points: 650, name: 'LoreSeeker' },
-    { points: 770, name: 'IlluminaryAdept' },
-    { points: 920, name: 'IlluminaryAdept' },
-    { points: 1070, name: 'IlluminaryAdept' },
-    { points: 1300, name: 'IlluminaryAdept' },
+    { points: 0, name: 'Ink Initiate' },
+    { points: 30, name: 'Ink Initiate' },
+    { points: 60, name: 'Ink Initiate' },
+    { points: 110, name: 'Ink Initiate' },
+    { points: 160, name: 'Glimmer Caller' },
+    { points: 210, name: 'Glimmer Caller' },
+    { points: 260, name: 'Glimmer Caller' },
+    { points: 320, name: 'Glimmer Caller' },
+    { points: 385, name: 'Lore Seeker' },
+    { points: 455, name: 'Lore Seeker' },
+    { points: 530, name: 'Lore Seeker' },
+    { points: 650, name: 'Lore Seeker' },
+    { points: 770, name: 'Illuminary Adept' },
+    { points: 920, name: 'Illuminary Adept' },
+    { points: 1070, name: 'Illuminary Adept' },
+    { points: 1300, name: 'Illuminary Adept' },
     { points: 1550, name: 'Master Illumineer' },
 ];
 
@@ -772,6 +772,10 @@ function buildRankedSnapshot(
             streakBefore: p1StreakBefore,
             streakAfter: p1StreakAfter,
             isMasterIllumineer: p1PointsAfter >= 1550,
+            ...(p1PointsAfter >= 1550 ? {
+                masterRankBefore: randInt(1, 20),
+                masterRankAfter: randInt(1, 20),
+            } : {}),
         },
         player2RankSnapshot: {
             mmrBefore: p2MmrBefore,
@@ -783,6 +787,10 @@ function buildRankedSnapshot(
             streakBefore: p2StreakBefore,
             streakAfter: p2StreakAfter,
             isMasterIllumineer: p2PointsAfter >= 1550,
+            ...(p2PointsAfter >= 1550 ? {
+                masterRankBefore: randInt(1, 20),
+                masterRankAfter: randInt(1, 20),
+            } : {}),
         },
     };
 }

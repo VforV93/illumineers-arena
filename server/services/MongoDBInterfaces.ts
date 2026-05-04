@@ -198,6 +198,8 @@ export interface IPlayerRankSnapshot {
     streakBefore?: number;
     streakAfter?: number;
     isMasterIllumineer?: boolean;
+    masterRankBefore?: number;  // leaderboard rank among Master Illumineers before game
+    masterRankAfter?: number;   // leaderboard rank among Master Illumineers after game
 }
 
 // Interface for game record

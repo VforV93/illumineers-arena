@@ -243,6 +243,8 @@ const iPlayerRankSnapshotSchema = z.object({
     streakBefore: z.number().optional(),
     streakAfter: z.number().optional(),
     isMasterIllumineer: z.boolean().optional(),
+    masterRankBefore: z.number().optional(),
+    masterRankAfter: z.number().optional(),
 });
 
 // --- Ranking ---

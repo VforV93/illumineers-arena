@@ -237,9 +237,8 @@ async function main(): Promise<void> {
 
         if (!dryRun) {
             try {
-                await db.collection(COLLECTION_NAMES.RANK_SEASON_HISTORY).insertOne(
-                    historyEntry as unknown as Document
-                );
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                await db.collection(COLLECTION_NAMES.RANK_SEASON_HISTORY).insertOne(historyEntry as any);
                 snapshotsSaved++;
             } catch (err: unknown) {
                 if (

@@ -39,10 +39,10 @@ const DEFAULT_STREAK_BONUSES: IStreakBonus[] = [
 
 /** Fresh dates — used for module defaults, DB seed when RANK_rankingConfig is absent, and test harness fallbacks. */
 function createDefaultRankingValidFrom(): Date {
-    return new Date(2026, 4, 11); // 2026-05-11 00:00 local
+    return new Date(2026, 5, 11, 2); // 2026-05-11 02:00 local
 }
 function createDefaultRankingValidTo(): Date {
-    return new Date(2026, 6, 13); // 2026-07-13 00:00 local
+    return new Date(2026, 7, 13, 2); // 2026-07-13 02:00 local
 }
 const DEFAULT_RANKING_SET_ID = 'set12';
 
@@ -116,7 +116,7 @@ export async function loadRankingConfigFromDb(mongoService: MongoService): Promi
             await mongoService.insertRankingConfigAsync({
                 version: 1,
                 createdAt: new Date(),
-                isActive: true,
+                isActive: false,
                 validFrom: createDefaultRankingValidFrom(),
                 validTo: createDefaultRankingValidTo(),
                 setId: DEFAULT_RANKING_SET_ID,
@@ -139,7 +139,7 @@ export async function loadRankingConfigFromDb(mongoService: MongoService): Promi
             _tierProgression = [...DEFAULT_TIER_PROGRESSION];
             _streakBonuses = [...DEFAULT_STREAK_BONUSES];
             _version = 1;
-            _isActive = true;
+            _isActive = false;
             _validFrom = createDefaultRankingValidFrom();
             _validTo = createDefaultRankingValidTo();
             _setId = DEFAULT_RANKING_SET_ID;

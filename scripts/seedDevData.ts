@@ -1353,9 +1353,9 @@ async function seedRankingConfig(db: ReturnType<MongoClient['db']>): Promise<voi
     await collection.insertOne({
         version: 1,
         createdAt: new Date(),
-        isActive: true,
-        validFrom: new Date('2026-05-10T00:00:00.000Z'),
-        validTo: new Date('2026-07-13T00:00:00.000Z'),
+        isActive: false,
+        validFrom: new Date('2026-05-11T02:00:00.000Z'),
+        validTo: new Date('2026-07-13T02:00:00.000Z'),
         setId: 'set12',
         RANK_tierProgression: tierProgression,
         RANK_streakBonuses: streakBonuses,

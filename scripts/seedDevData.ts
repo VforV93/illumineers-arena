@@ -1129,9 +1129,9 @@ async function seedDeckStats(
 
 const RANKING_SEEDS: { userId: string; baseRating: number; points: number; tier: string; subTier: number | null; isMaster: boolean }[] = [
     // 5 Master Illumineers — ranked by MMR leaderboard
-    { userId: 'dev_exe66', baseRating: 1400, points: 1555, tier: RankTier.MasterIllumineer, subTier: null, isMaster: true },
+    { userId: 'dev_exe66', baseRating: 1400, points: 500, tier: RankTier.LoreSeeker, subTier: 2, isMaster: false },
     { userId: 'seed_elsa', baseRating: 1350, points: 1560, tier: RankTier.MasterIllumineer, subTier: null, isMaster: true },
-    { userId: 'dev_th3w4y', baseRating: 1300, points: 1555, tier: RankTier.MasterIllumineer, subTier: null, isMaster: true },
+    { userId: 'dev_th3w4y', baseRating: 1300, points: 600, tier: RankTier.LoreSeeker, subTier: 3, isMaster: false },
     { userId: 'seed_simba', baseRating: 1250, points: 1560, tier: RankTier.MasterIllumineer, subTier: null, isMaster: true },
     { userId: 'seed_mulan', baseRating: 1200, points: 1555, tier: RankTier.MasterIllumineer, subTier: null, isMaster: true },
     // Remaining 5 — spread across lower tiers
@@ -1220,6 +1220,9 @@ async function seedRankingConfig(db: ReturnType<MongoClient['db']>): Promise<voi
         version: 1,
         createdAt: new Date(),
         isActive: true,
+        validFrom: new Date('2026-05-10T00:00:00.000Z'),
+        validTo: new Date('2026-07-13T00:00:00.000Z'),
+        setId: 'set12',
         RANK_tierProgression: tierProgression,
         RANK_streakBonuses: streakBonuses,
     });

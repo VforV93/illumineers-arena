@@ -1634,7 +1634,8 @@ class MongoDBService {
      */
     public getMasterIllumineerRankAsync(
         rankingKey: string,
-        playerRating: number
+        playerRating: number,
+        excludeUserId?: string
     ): Promise<{ rank: number; total: number } | null> {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection(COLLECTION_NAMES.PLAYER_RANKINGS);
@@ -1651,11 +1652,18 @@ class MongoDBService {
                 return null;
             }
 
-            // Count how many MI players have a HIGHER rating than this player
-            const playersAbove = await collection.countDocuments({
+            // Count how many MI players have a HIGHER rating than this player.
+            // When excludeUserId is provided (used for "before" rank queries after ratings
+            // have already been saved), exclude that player's own document so their updated
+            // row does not inflate the count.
+            const playersAboveFilter: Record<string, unknown> = {
                 [isMasterField]: true,
                 [ratingField]: { $gt: playerRating },
-            });
+            };
+            if (excludeUserId) {
+                playersAboveFilter['userId'] = { $ne: excludeUserId };
+            }
+            const playersAbove = await collection.countDocuments(playersAboveFilter);
 
             return {
                 rank: playersAbove + 1,

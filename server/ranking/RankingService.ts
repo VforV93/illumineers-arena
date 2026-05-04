@@ -29,6 +29,8 @@ export interface IPlayerRankingSnapshot {
     streakBefore?: number;
     streakAfter?: number;
     isMasterIllumineer?: boolean;
+    masterRankBefore?: number;
+    masterRankAfter?: number;
 }
 
 export interface IRankingUpdateResult {

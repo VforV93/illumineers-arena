@@ -2386,7 +2386,7 @@ export class Lobby {
             const rankingKey = getRankingKey(this.matchmakingType, this.gameFormat, this.gamesToWinMode);
             if (ru.player1.isMasterIllumineer && rankingKey) {
                 const [rankBefore, rankAfter] = await Promise.all([
-                    mongoService.getMasterIllumineerRankAsync(rankingKey, ru.player1.mmrBefore.rating),
+                    mongoService.getMasterIllumineerRankAsync(rankingKey, ru.player1.mmrBefore.rating, players[0].id),
                     mongoService.getMasterIllumineerRankAsync(rankingKey, ru.player1.mmrAfter.rating),
                 ]);
                 if (rankBefore) {
@@ -2398,7 +2398,7 @@ export class Lobby {
             }
             if (ru.player2.isMasterIllumineer && rankingKey) {
                 const [rankBefore, rankAfter] = await Promise.all([
-                    mongoService.getMasterIllumineerRankAsync(rankingKey, ru.player2.mmrBefore.rating),
+                    mongoService.getMasterIllumineerRankAsync(rankingKey, ru.player2.mmrBefore.rating, players[1].id),
                     mongoService.getMasterIllumineerRankAsync(rankingKey, ru.player2.mmrAfter.rating),
                 ]);
                 if (rankBefore) {
@@ -2548,6 +2548,39 @@ export class Lobby {
                 p1MmrDelta: Math.round((result.player1.mmrAfter.rating - result.player1.mmrBefore.rating) * 100) / 100,
                 p2MmrDelta: Math.round((result.player2.mmrAfter.rating - result.player2.mmrBefore.rating) * 100) / 100,
             });
+
+            // Augment MI players with leaderboard rank before/after so the post-game UI can display them
+            const mongoService = await getMongoDbServiceAsync();
+            if (mongoService) {
+                const { getRankingKey } = await import('../ranking/RankingTypes');
+                const rankingKey = getRankingKey(this.matchmakingType, this.gameFormat, this.gamesToWinMode);
+                if (rankingKey) {
+                    if (result.player1.isMasterIllumineer) {
+                        const [rankBefore, rankAfter] = await Promise.all([
+                            mongoService.getMasterIllumineerRankAsync(rankingKey, result.player1.mmrBefore.rating, players[0].id),
+                            mongoService.getMasterIllumineerRankAsync(rankingKey, result.player1.mmrAfter.rating),
+                        ]);
+                        if (rankBefore) {
+                            result.player1.masterRankBefore = rankBefore.rank;
+                        }
+                        if (rankAfter) {
+                            result.player1.masterRankAfter = rankAfter.rank;
+                        }
+                    }
+                    if (result.player2.isMasterIllumineer) {
+                        const [rankBefore, rankAfter] = await Promise.all([
+                            mongoService.getMasterIllumineerRankAsync(rankingKey, result.player2.mmrBefore.rating, players[1].id),
+                            mongoService.getMasterIllumineerRankAsync(rankingKey, result.player2.mmrAfter.rating),
+                        ]);
+                        if (rankBefore) {
+                            result.player2.masterRankBefore = rankBefore.rank;
+                        }
+                        if (rankAfter) {
+                            result.player2.masterRankAfter = rankAfter.rank;
+                        }
+                    }
+                }
+            }
 
             // Emit ranking update to players so the post-game UI can show changes
             for (const user of this.users) {

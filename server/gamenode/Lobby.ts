@@ -582,7 +582,7 @@ export class Lobby {
                             socket.send('connection_error', 'Unable to requeue: deck not found');
                             return;
                         }
-                        this.server.requeueUser(socket, this.queueFormatKey, user, existingUser.deck.originalDeckList);
+                        this.server.requeueUser(socket, this.queueFormatKey, user, existingUser.deck.originalDeckList, existingUser.rankedLobbySnapshot);
                     }
                 );
             }

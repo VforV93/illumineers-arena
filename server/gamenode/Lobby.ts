@@ -38,7 +38,7 @@ import { DeckStatsService, buildStatsContextAsync } from '../services/DeckStatsS
 import type { IGameStatsContext, IGameStatsEntry } from '../services/DeckStatsService';
 
 
-import type { IRankingUpdateResult } from '../ranking/RankingService';
+import type { IRankingUpdateResult, IPlayerRankingSnapshot } from '../ranking/RankingService';
 import { getRankingConfig } from '../ranking/rankingConfig';
 
 const MAX_CHAT_MESSAGE_LENGTH = 500;
@@ -2413,40 +2413,8 @@ export class Lobby {
         // Attach ranking snapshots if available (set by updateRankingsAsync for terminal games)
         if (this.rankingUpdateResult) {
             const ru = this.rankingUpdateResult;
-            const p1Snapshot: IPlayerRankSnapshot = {
-                mmrBefore: ru.player1.mmrBefore,
-                mmrAfter: ru.player1.mmrAfter,
-                ...(ru.player1.pointsBefore !== undefined ? {
-                    pointsBefore: ru.player1.pointsBefore,
-                    pointsAfter: ru.player1.pointsAfter,
-                    tierBefore: ru.player1.tierBefore
-                        ? `${ru.player1.tierBefore.tier}${ru.player1.tierBefore.subTier !== null ? ' - ' + ru.player1.tierBefore.subTier : ''}`
-                        : undefined,
-                    tierAfter: ru.player1.tierAfter
-                        ? `${ru.player1.tierAfter.tier}${ru.player1.tierAfter.subTier !== null ? ' - ' + ru.player1.tierAfter.subTier : ''}`
-                        : undefined,
-                    streakBefore: ru.player1.streakBefore,
-                    streakAfter: ru.player1.streakAfter,
-                    isMasterIllumineer: ru.player1.isMasterIllumineer,
-                } : {}),
-            };
-            const p2Snapshot: IPlayerRankSnapshot = {
-                mmrBefore: ru.player2.mmrBefore,
-                mmrAfter: ru.player2.mmrAfter,
-                ...(ru.player2.pointsBefore !== undefined ? {
-                    pointsBefore: ru.player2.pointsBefore,
-                    pointsAfter: ru.player2.pointsAfter,
-                    tierBefore: ru.player2.tierBefore
-                        ? `${ru.player2.tierBefore.tier}${ru.player2.tierBefore.subTier !== null ? ' - ' + ru.player2.tierBefore.subTier : ''}`
-                        : undefined,
-                    tierAfter: ru.player2.tierAfter
-                        ? `${ru.player2.tierAfter.tier}${ru.player2.tierAfter.subTier !== null ? ' - ' + ru.player2.tierAfter.subTier : ''}`
-                        : undefined,
-                    streakBefore: ru.player2.streakBefore,
-                    streakAfter: ru.player2.streakAfter,
-                    isMasterIllumineer: ru.player2.isMasterIllumineer,
-                } : {}),
-            };
+            const p1Snapshot: IPlayerRankSnapshot = this.buildRankSnapshotForPlayer(ru.player1);
+            const p2Snapshot: IPlayerRankSnapshot = this.buildRankSnapshotForPlayer(ru.player2);
             // Augment MI players with leaderboard rank (before/after)
             const { getRankingKey } = await import('../ranking/RankingTypes');
             const rankingKey = getRankingKey(this.matchmakingType, this.gameFormat, this.gamesToWinMode);
@@ -2491,11 +2459,29 @@ export class Lobby {
         }
     }
 
-    private sendGameStateToSpectator(_socket: Socket, _spectatorId: string): void {
-        // if (this.game) {
-        //     socket.send('gamestate', this.game.getState(spectatorId));
-        // }
-        throw new Error('sendGameStateToSpectator not implemented');
+    /**
+     * Builds the base {@link IPlayerRankSnapshot} for one player from a ranking-service snapshot.
+     * Tier strings are formatted as "TierName - subTier" (or just "TierName" for Master Illumineer).
+     * The async MI leaderboard rank lookup is NOT included here — callers add it after this returns.
+     */
+    private buildRankSnapshotForPlayer(player: IPlayerRankingSnapshot): IPlayerRankSnapshot {
+        return {
+            mmrBefore: player.mmrBefore,
+            mmrAfter: player.mmrAfter,
+            ...(player.pointsBefore !== undefined ? {
+                pointsBefore: player.pointsBefore,
+                pointsAfter: player.pointsAfter,
+                tierBefore: player.tierBefore
+                    ? `${player.tierBefore.tier}${player.tierBefore.subTier !== null ? ' - ' + player.tierBefore.subTier : ''}`
+                    : undefined,
+                tierAfter: player.tierAfter
+                    ? `${player.tierAfter.tier}${player.tierAfter.subTier !== null ? ' - ' + player.tierAfter.subTier : ''}`
+                    : undefined,
+                streakBefore: player.streakBefore,
+                streakAfter: player.streakAfter,
+                isMasterIllumineer: player.isMasterIllumineer,
+            } : {}),
+        };
     }
 
     /**

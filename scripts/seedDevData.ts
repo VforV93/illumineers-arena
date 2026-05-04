@@ -11,12 +11,14 @@ import type {
     IPlayerRankingEntity,
     IPlayerSnapshot,
     IRecentGameResult,
+    IRankingEntry,
+    IStatBreakdown,
     IUserProfileDataEntity,
     GameResult,
 } from '../server/services/MongoDBInterfaces';
 import { RankTier } from '../server/ranking/RankingTypes';
 import { MONGODB_DATABASE_NAME, COLLECTION_NAMES } from '../server/services/MongoDBService';
-import { LorcanaGameFormat, GamesToWinMode, MatchmakingType } from '../server/LorcanaGameFormat';
+import { LorcanaGameFormat, GamesToWinMode, MatchmakingType, Bo3SetEndedReason } from '../server/LorcanaGameFormat';
 import { Role } from '../server/utils/RoleUtils';
 import {
     createEmptyDeckStats,
@@ -488,17 +490,6 @@ function getDeckColors(deckId: string): string[] {
     return def ? def.colors : [];
 }
 
-interface _GameMatchSpec {
-    player1Id: string;
-    player2Id: string;
-    player1DeckId: string;
-    player2DeckId: string;
-    format: LorcanaGameFormat;
-    mode: GamesToWinMode;
-    setId: string;
-    startedAt: Date;
-}
-
 function pickTwoDistinctUsers(): [string, string] {
     const idx1 = Math.floor(rand() * ALL_USER_IDS.length);
     let idx2 = Math.floor(rand() * (ALL_USER_IDS.length - 1));
@@ -715,7 +706,7 @@ function buildRankedSnapshot(
     winnerId: string | 'draw',
     p1: string,
     p2: string,
-    index: number
+    _index: number
 ): Partial<IGameRecordEntity> {
     // Use index to introduce per-game variation without disturbing the global PRNG
     // sequence — just call rand() a deterministic number of extra times based on index.
@@ -979,7 +970,7 @@ function buildBo3Games(
                 gamesToWinMode: GamesToWinMode.BestOfThree,
                 currentGameNumber: gameNum,
                 winnerIdsInOrder: [...winnerIdsInOrder],
-                setEndResult: { endedReason: 'wonTwoGames' as any },
+                setEndResult: { endedReason: Bo3SetEndedReason.WonTwoGames },
             };
         }
 
@@ -1009,6 +1000,23 @@ async function seedGameRecords(
 // ---------------------------------------------------------------------------
 // Step 4: Compute and seed deck stats
 // ---------------------------------------------------------------------------
+
+function ensureMatchStatsInitialized(
+    bd: IStatBreakdown
+): asserts bd is IStatBreakdown & Required<Pick<IStatBreakdown, 'matchStats' | 'matchMatchups' | 'currentMatchWinStreak' | 'longestMatchWinStreak'>> {
+    if (!bd.matchStats) {
+        bd.matchStats = createEmptyStatBlock();
+    }
+    if (!bd.matchMatchups) {
+        bd.matchMatchups = [];
+    }
+    if (bd.currentMatchWinStreak == null) {
+        bd.currentMatchWinStreak = 0;
+    }
+    if (bd.longestMatchWinStreak == null) {
+        bd.longestMatchWinStreak = 0;
+    }
+}
 
 function computeDeckStats(
     records: IGameRecordEntity[],
@@ -1077,18 +1085,7 @@ function computeDeckStats(
                 updateStatBlock(stats.overallMatch, result, otp);
                 updateByTurnRecord(stats.overallMatchByTurn, turnNum, result, otp);
 
-                if (!bd.matchStats) {
-                    bd.matchStats = createEmptyStatBlock();
-                }
-                if (!bd.matchMatchups) {
-                    bd.matchMatchups = [];
-                }
-                if (bd.currentMatchWinStreak == null) {
-                    bd.currentMatchWinStreak = 0;
-                }
-                if (bd.longestMatchWinStreak == null) {
-                    bd.longestMatchWinStreak = 0;
-                }
+                ensureMatchStatsInitialized(bd);
 
                 updateStatBlock(bd.matchStats, result, otp);
                 updateByTurnRecord(bd.byTurnMatch, turnNum, result, otp);
@@ -1197,18 +1194,7 @@ function computeDeckStats(
 
             // Breakdown-level match stats
             const bd = findOrCreateBreakdown(stats, { matchmakingType, format, mode, setId });
-            if (!bd.matchStats) {
-                bd.matchStats = createEmptyStatBlock();
-            }
-            if (!bd.matchMatchups) {
-                bd.matchMatchups = [];
-            }
-            if (bd.currentMatchWinStreak == null) {
-                bd.currentMatchWinStreak = 0;
-            }
-            if (bd.longestMatchWinStreak == null) {
-                bd.longestMatchWinStreak = 0;
-            }
+            ensureMatchStatsInitialized(bd);
 
             updateStatBlock(bd.matchStats, matchResult, otp);
             updateByTurnRecord(bd.byTurnMatch, matchTurnNumber, matchResult, otp);
@@ -1261,7 +1247,7 @@ async function seedDeckStats(
 // Step 5: Seed player rankings
 // ---------------------------------------------------------------------------
 
-const RANKING_SEEDS: { userId: string; baseRating: number; points: number; tier: string; subTier: number | null; isMaster: boolean }[] = [
+const RANKING_SEEDS: { userId: string; baseRating: number; points: number; tier: RankTier; subTier: number | null; isMaster: boolean }[] = [
     // 5 Master Illumineers — ranked by MMR leaderboard
     { userId: 'dev_exe66', baseRating: 1400, points: 500, tier: RankTier.LoreSeeker, subTier: 2, isMaster: false },
     { userId: 'seed_elsa', baseRating: 1350, points: 1560, tier: RankTier.MasterIllumineer, subTier: null, isMaster: true },
@@ -1278,7 +1264,7 @@ const RANKING_SEEDS: { userId: string; baseRating: number; points: number; tier:
 
 function buildPlayerRankings(): IPlayerRankingEntity[] {
     return RANKING_SEEDS.map((seed) => {
-        const rankings: Record<string, any> = {};
+        const rankings: Record<string, IRankingEntry> = {};
         const keys = [
             'Ranked:core:bestOfOne',
             'Ranked:core:bestOfThree',
@@ -1289,7 +1275,7 @@ function buildPlayerRankings(): IPlayerRankingEntity[] {
         for (const key of keys) {
             const isRanked = key.startsWith('Ranked:');
             const ratingVariation = randInt(-50, 50);
-            const entry: any = {
+            const entry: IRankingEntry = {
                 mmr: {
                     rating: seed.baseRating + ratingVariation,
                     rd: randInt(100, 250),

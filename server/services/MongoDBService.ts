@@ -114,7 +114,7 @@ export async function getMongoDbServiceAsync() {
 
             return service;
         } catch (err) {
-            logger.error(`Failed to connect to MongoDB: ${err}`);
+            logger.error('Failed to connect to MongoDB', { error: err instanceof Error ? { message: err.message, stack: err.stack } : String(err) });
             return null;
         } finally {
             // Clear the promise so future calls can retry if this failed
@@ -126,6 +126,14 @@ export async function getMongoDbServiceAsync() {
 }
 
 class MongoDBService {
+    private static readonly GAME_RECORD_LIST_PROJECTION = {
+        chatLog: 0,
+        'player1RankSnapshot.mmrBefore': 0,
+        'player1RankSnapshot.mmrAfter': 0,
+        'player2RankSnapshot.mmrBefore': 0,
+        'player2RankSnapshot.mmrAfter': 0,
+    } as const;
+
     private client: MongoClient;
     private db: Db;
     private isLocalMode: boolean;
@@ -160,7 +168,7 @@ class MongoDBService {
 
             logger.info(`Connected to MongoDB database: ${this.databaseName}`);
         } catch (error) {
-            logger.error('Error connecting to MongoDB:', { error: { message: error.message, stack: error.stack } });
+            logger.error('Error connecting to MongoDB:', { error: error instanceof Error ? { message: error.message, stack: error.stack } : String(error) });
             throw error;
         }
     }
@@ -170,7 +178,7 @@ class MongoDBService {
             await this.client.close();
             logger.info('Disconnected from MongoDB');
         } catch (error) {
-            logger.error('Error disconnecting from MongoDB:', { error: { message: error.message, stack: error.stack } });
+            logger.error('Error disconnecting from MongoDB:', { error: error instanceof Error ? { message: error.message, stack: error.stack } : String(error) });
             throw error;
         }
     }
@@ -261,7 +269,7 @@ class MongoDBService {
             await this.upsertLorcanaSetsAsync(LORCANA_SETS);
             logger.info(`MongoDB: seeded ${LORCANA_SETS.length} Lorcana sets`);
         } catch (error) {
-            logger.error('Error creating MongoDB indexes:', { error: { message: error.message, stack: error.stack } });
+            logger.error('Error creating MongoDB indexes:', { error: error instanceof Error ? { message: error.message, stack: error.stack } : String(error) });
             throw error;
         }
     }
@@ -369,9 +377,9 @@ class MongoDBService {
                 processedAt: new Date().toISOString(),
             });
             return true;
-        } catch (error: any) {
+        } catch (error: unknown) {
             // E11000 = duplicate key: another concurrent retry beat us to it.
-            if (error?.code === 11000) {
+            if (typeof error === 'object' && error !== null && 'code' in error && (error as Record<string, unknown>).code === 11000) {
                 return false;
             }
             throw error;
@@ -402,7 +410,7 @@ class MongoDBService {
                 await deleteCorruptedData();
                 logger.info(`Successfully deleted corrupted data in ${context}`);
             } catch (deleteError) {
-                logger.error(`Failed to delete corrupted data in ${context}:`, deleteError);
+                logger.error(`Failed to delete corrupted data in ${context}:`, { error: deleteError instanceof Error ? { message: deleteError.message, stack: deleteError.stack } : String(deleteError) });
             }
         }
 
@@ -422,7 +430,7 @@ class MongoDBService {
         } catch (error) {
             logger.error('An error occurred executing MongoDB operation', {
                 context,
-                error: { message: error.message, stack: error.stack },
+                error: error instanceof Error ? { message: error.message, stack: error.stack } : String(error),
             });
             throw error;
         }
@@ -705,7 +713,7 @@ class MongoDBService {
                     );
                     validDecks.push(validDeck);
                 } catch (error) {
-                    logger.error('MongoDBService: Error in getUserDecks ', error);
+                    logger.error('MongoDBService: Error in getUserDecks', { error: error instanceof Error ? { message: error.message, stack: error.stack } : String(error) });
                     continue; // Continue the operation if it fails
                 }
             }
@@ -1072,13 +1080,7 @@ class MongoDBService {
 
             const docs = await collection
                 .find(filter)
-                .project({
-                    chatLog: 0,
-                    'player1RankSnapshot.mmrBefore': 0,
-                    'player1RankSnapshot.mmrAfter': 0,
-                    'player2RankSnapshot.mmrBefore': 0,
-                    'player2RankSnapshot.mmrAfter': 0,
-                })
+                .project(MongoDBService.GAME_RECORD_LIST_PROJECTION)
                 .sort({ endedAt: -1, gameId: -1 })
                 .limit(limit + 1)
                 .toArray();
@@ -1096,13 +1098,7 @@ class MongoDBService {
             const collection = this.db.collection(COLLECTION_NAMES.GAME_RECORDS);
             const docs = await collection
                 .find({ matchId })
-                .project({
-                    chatLog: 0,
-                    'player1RankSnapshot.mmrBefore': 0,
-                    'player1RankSnapshot.mmrAfter': 0,
-                    'player2RankSnapshot.mmrBefore': 0,
-                    'player2RankSnapshot.mmrAfter': 0,
-                })
+                .project(MongoDBService.GAME_RECORD_LIST_PROJECTION)
                 .sort({ sequenceNumber: 1 })
                 .toArray();
             return docs as unknown as IGameRecordEntity[];

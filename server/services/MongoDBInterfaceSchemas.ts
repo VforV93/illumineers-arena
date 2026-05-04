@@ -460,6 +460,44 @@ const iStreakBonusSchema = z.object({
         .min(0),
 });
 
+const iWeeklyRewardThresholdSchema = z.object({
+    minGames: z.number().int()
+        .min(0),
+    multiplier: z.number(),
+});
+
+const iTierSubTierRewardSchema = z.object({
+    tier: z.number().int(),
+    subTier: z.number().int()
+        .nullable(),
+    tix: z.number(),
+});
+
+const iWeeklyMiTopRewardSchema = z.object({
+    topPercent: z.number(),
+    tix: z.number(),
+});
+
+const iWeeklyRewardConfigSchema = z.object({
+    enabled: z.boolean(),
+    tixByTierAndSubTier: z.array(iTierSubTierRewardSchema),
+    gamesThresholds: z.array(iWeeklyRewardThresholdSchema),
+    eligibleMatchmakingTypes: z.array(z.string()),
+    modeMultipliers: z.record(z.number())
+        .optional(),
+    miTopRewards: z.array(iWeeklyMiTopRewardSchema)
+        .optional(),
+});
+
+const iSeasonEndRewardConfigSchema = z.object({
+    enabled: z.boolean(),
+    tixByTier: z.record(z.number()),
+});
+
+const iSeasonConfigSchema = z.object({
+    endReward: iSeasonEndRewardConfigSchema,
+});
+
 export const iRankingConfigEntitySchema = z.object({
     version: z.number().int()
         .min(1),
@@ -470,6 +508,8 @@ export const iRankingConfigEntitySchema = z.object({
     setId: z.string(),
     RANK_tierProgression: z.array(iTierDefinitionSchema),
     RANK_streakBonuses: z.array(iStreakBonusSchema),
+    weeklyRewardConfig: iWeeklyRewardConfigSchema.optional(),
+    seasonConfig: iSeasonConfigSchema.optional(),
 }) as unknown as z.ZodType<IRankingConfigEntity>;
 
 export const iDailyGameStatsEntitySchema = z.object({

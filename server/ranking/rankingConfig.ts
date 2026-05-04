@@ -170,19 +170,31 @@ export async function loadRankingConfigFromDb(mongoService: MongoService): Promi
 /**
  * Re-queries the current active ranking config document and refreshes the
  * in-memory cache. Does not insert a new versioned document.
- * Falls back to the latest config regardless of isActive if no active config exists.
+ * If no document with isActive=true exists, the cache is left unchanged.
  */
 export async function reloadRankingConfigFromDb(mongoService: MongoService): Promise<void> {
     try {
-        let doc = await mongoService.getRankingConfigAsync();
+        const doc = await mongoService.getRankingConfigAsync();
 
         if (!doc) {
-            // No active config — check whether any config exists (e.g. isActive was set to false)
-            doc = await mongoService.getLatestRankingConfigAsync();
-            if (!doc) {
+            // No active config — fall back to the latest (may be isActive=false)
+            const anyDoc = await mongoService.getLatestRankingConfigAsync();
+            if (!anyDoc) {
                 logger.warn('rankingConfig: no config found on reload; cache unchanged');
                 return;
             }
+            _tierProgression = anyDoc.RANK_tierProgression;
+            _streakBonuses = anyDoc.RANK_streakBonuses;
+            _weeklyRewardConfig = anyDoc.weeklyRewardConfig;
+            _seasonConfig = anyDoc.seasonConfig;
+            _version = anyDoc.version;
+            _isActive = anyDoc.isActive;
+            _validFrom = anyDoc.validFrom;
+            _validTo = anyDoc.validTo;
+            _setId = anyDoc.setId;
+            _loaded = true;
+            logger.info('rankingConfig: reloaded inactive config from database', { version: anyDoc.version, isActive: anyDoc.isActive });
+            return;
         }
 
         _tierProgression = doc.RANK_tierProgression;

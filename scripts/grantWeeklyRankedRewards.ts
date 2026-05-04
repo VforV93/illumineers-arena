@@ -254,6 +254,11 @@ async function main(): Promise<void> {
             let miTopPercent: number | undefined;
             let miRankInfo: { rank: number; total: number } | undefined;
 
+            // Resolve the mode multiplier up front so it can be forwarded into the
+            // compute functions, where it is applied in a single Math.floor together
+            // with the games multiplier (avoiding double-rounding).
+            const modeMultiplier = lookupModeMultiplier(rankingKey, weeklyConfig);
+
             if (tier === RankTier.MasterIllumineer && weeklyConfig.miTopRewards && weeklyConfig.miTopRewards.length > 0) {
                 miRankInfo = miRankMap.get(rankingKey)?.get(userId);
                 if (miRankInfo) {
@@ -265,13 +270,13 @@ async function main(): Promise<void> {
                     if (matchedBucket) {
                         miTopPercent = matchedBucket.topPercent;
                     }
-                    tixAmount = computeMiWeeklyTix(miRankInfo.rank, miRankInfo.total, gamesPlayed, weeklyConfig);
+                    tixAmount = computeMiWeeklyTix(miRankInfo.rank, miRankInfo.total, gamesPlayed, weeklyConfig, modeMultiplier);
                 } else {
                     // MI player not found in rank map — fallback to base MI
-                    tixAmount = computeWeeklyTix(tier, subTier, gamesPlayed, weeklyConfig);
+                    tixAmount = computeWeeklyTix(tier, subTier, gamesPlayed, weeklyConfig, modeMultiplier);
                 }
             } else {
-                tixAmount = computeWeeklyTix(tier, subTier, gamesPlayed, weeklyConfig);
+                tixAmount = computeWeeklyTix(tier, subTier, gamesPlayed, weeklyConfig, modeMultiplier);
             }
 
             // Bail out early before any further computation if no tix earned
@@ -280,13 +285,6 @@ async function main(): Promise<void> {
             if (tixAmount === 0) {
                 skippedCount++;
                 continue;
-            }
-
-            const modeMultiplier = lookupModeMultiplier(rankingKey, weeklyConfig);
-            if (modeMultiplier !== 1.0) {
-                // Floor to at least 1 so a rounding-down multiplier (< 1.0) never
-                // silently drops a player's earned reward to zero.
-                tixAmount = Math.max(1, Math.floor(tixAmount * modeMultiplier));
             }
 
             // Computed here (after the skip guard) solely for the ledger snapshot;

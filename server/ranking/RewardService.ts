@@ -24,13 +24,18 @@ export function computeMultiplier(
 }
 
 /**
- * Computes weekly tix. baseTix * multiplier, floored. Returns 0 if multiplier=0 or tier/subTier missing.
+ * Computes weekly tix. floor(baseTix * gamesMultiplier * modeMultiplier).
+ * Returns 0 if the games threshold is not met or tier/subTier is missing from config.
+ *
+ * Pass modeMultiplier (default 1.0) so both multipliers are applied in a single
+ * Math.floor, avoiding double-rounding when the caller also has a mode multiplier.
  */
 export function computeWeeklyTix(
     tier: RankTier,
     subTier: number | null,
     gamesPlayed: number,
-    config: IWeeklyRewardConfig
+    config: IWeeklyRewardConfig,
+    modeMultiplier: number = 1.0
 ): number {
     // Map RankTier enum value to the numeric index used in tixByTierAndSubTier
     const tierIndexMap: Record<RankTier, number> = {
@@ -58,7 +63,7 @@ export function computeWeeklyTix(
         return 0;
     }
 
-    return Math.floor(entry.tix * multiplier);
+    return Math.floor(entry.tix * multiplier * modeMultiplier);
 }
 
 /**
@@ -70,22 +75,25 @@ export function computeWeeklyTix(
  * Falls back to computeWeeklyTix(MasterIllumineer, null, gamesPlayed, config) if no bucket matches
  * or if miTopRewards is absent/empty.
  *
- * @param rank     1-based rank position (rank 1 = highest MMR)
- * @param total    total number of MI players for this ranking key
- * @param gamesPlayed  games played in the week window
- * @param config   weekly reward config
- * @returns        tix amount (0 if games threshold not met)
+ * @param rank          1-based rank position (rank 1 = highest MMR)
+ * @param total         total number of MI players for this ranking key
+ * @param gamesPlayed   games played in the week window
+ * @param config        weekly reward config
+ * @param modeMultiplier  mode multiplier (default 1.0); applied in the same single Math.floor
+ *                        as the games multiplier to avoid double-rounding
+ * @returns             tix amount (0 if games threshold not met)
  */
 export function computeMiWeeklyTix(
     rank: number,
     total: number,
     gamesPlayed: number,
-    config: IWeeklyRewardConfig
+    config: IWeeklyRewardConfig,
+    modeMultiplier: number = 1.0
 ): number {
     const miTopRewards = config.miTopRewards;
 
     if (!miTopRewards || miTopRewards.length === 0) {
-        return computeWeeklyTix(RankTier.MasterIllumineer, null, gamesPlayed, config);
+        return computeWeeklyTix(RankTier.MasterIllumineer, null, gamesPlayed, config, modeMultiplier);
     }
 
     const percentile = (rank / total) * 100;
@@ -98,7 +106,7 @@ export function computeMiWeeklyTix(
 
     if (!bucket) {
         // Outside all buckets — fallback to base MI tix
-        return computeWeeklyTix(RankTier.MasterIllumineer, null, gamesPlayed, config);
+        return computeWeeklyTix(RankTier.MasterIllumineer, null, gamesPlayed, config, modeMultiplier);
     }
 
     const multiplier = computeMultiplier(gamesPlayed, config.gamesThresholds);
@@ -106,7 +114,7 @@ export function computeMiWeeklyTix(
         return 0;
     }
 
-    return Math.floor(bucket.tix * multiplier);
+    return Math.floor(bucket.tix * multiplier * modeMultiplier);
 }
 
 /**

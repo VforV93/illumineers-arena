@@ -236,7 +236,7 @@ export class Lobby {
             return false;
         }
         return (
-            (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Custom) &&
+            (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Ranked || this.matchmakingType === MatchmakingType.Custom) &&
             (process.env.ENVIRONMENT !== 'development' || process.env.USE_LOCAL_ACTION_TIMER === 'true')
         );
     }

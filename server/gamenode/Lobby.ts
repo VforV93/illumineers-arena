@@ -2381,33 +2381,21 @@ export class Lobby {
             const ru = this.rankingUpdateResult;
             const p1Snapshot: IPlayerRankSnapshot = this.buildRankSnapshotForPlayer(ru.player1);
             const p2Snapshot: IPlayerRankSnapshot = this.buildRankSnapshotForPlayer(ru.player2);
-            // Augment MI players with leaderboard rank (before/after)
-            const { getRankingKey } = await import('../ranking/RankingTypes');
-            const rankingKey = getRankingKey(this.matchmakingType, this.gameFormat, this.gamesToWinMode);
-            if (ru.player1.isMasterIllumineer && rankingKey) {
-                const [rankBefore, rankAfter] = await Promise.all([
-                    mongoService.getMasterIllumineerRankAsync(rankingKey, ru.player1.mmrBefore.rating, players[0].id),
-                    mongoService.getMasterIllumineerRankAsync(rankingKey, ru.player1.mmrAfter.rating),
-                ]);
-                if (rankBefore) {
-                    p1Snapshot.masterRankBefore = rankBefore.rank;
-                }
-                if (rankAfter) {
-                    p1Snapshot.masterRankAfter = rankAfter.rank;
-                }
+
+            // MI rank positions were already resolved in updateRankingsAsync — read directly
+            if (ru.player1.masterRankBefore != null) {
+                p1Snapshot.masterRankBefore = ru.player1.masterRankBefore;
             }
-            if (ru.player2.isMasterIllumineer && rankingKey) {
-                const [rankBefore, rankAfter] = await Promise.all([
-                    mongoService.getMasterIllumineerRankAsync(rankingKey, ru.player2.mmrBefore.rating, players[1].id),
-                    mongoService.getMasterIllumineerRankAsync(rankingKey, ru.player2.mmrAfter.rating),
-                ]);
-                if (rankBefore) {
-                    p2Snapshot.masterRankBefore = rankBefore.rank;
-                }
-                if (rankAfter) {
-                    p2Snapshot.masterRankAfter = rankAfter.rank;
-                }
+            if (ru.player1.masterRankAfter != null) {
+                p1Snapshot.masterRankAfter = ru.player1.masterRankAfter;
             }
+            if (ru.player2.masterRankBefore != null) {
+                p2Snapshot.masterRankBefore = ru.player2.masterRankBefore;
+            }
+            if (ru.player2.masterRankAfter != null) {
+                p2Snapshot.masterRankAfter = ru.player2.masterRankAfter;
+            }
+
             record.player1RankSnapshot = p1Snapshot;
             record.player2RankSnapshot = p2Snapshot;
             // rankingConfigId stays at the record level — only stamp for ranked games with points
@@ -2489,6 +2477,44 @@ export class Lobby {
     }
 
     /**
+     * Augments an {@link IRankingUpdateResult} with MI leaderboard rank positions
+     * (before and after) for any player flagged as isMasterIllumineer.
+     * Mutates result.player1 and result.player2 in place.
+     */
+    private async augmentMasterRanksAsync(
+        result: IRankingUpdateResult,
+        player1Id: string,
+        player2Id: string,
+        rankingKey: string,
+        mongoService: MongoService
+    ): Promise<void> {
+        if (result.player1.isMasterIllumineer) {
+            const [rankBefore, rankAfter] = await Promise.all([
+                mongoService.getMasterIllumineerRankAsync(rankingKey, result.player1.mmrBefore.rating, player1Id),
+                mongoService.getMasterIllumineerRankAsync(rankingKey, result.player1.mmrAfter.rating),
+            ]);
+            if (rankBefore) {
+                result.player1.masterRankBefore = rankBefore.rank;
+            }
+            if (rankAfter) {
+                result.player1.masterRankAfter = rankAfter.rank;
+            }
+        }
+        if (result.player2.isMasterIllumineer) {
+            const [rankBefore, rankAfter] = await Promise.all([
+                mongoService.getMasterIllumineerRankAsync(rankingKey, result.player2.mmrBefore.rating, player2Id),
+                mongoService.getMasterIllumineerRankAsync(rankingKey, result.player2.mmrAfter.rating),
+            ]);
+            if (rankBefore) {
+                result.player2.masterRankBefore = rankBefore.rank;
+            }
+            if (rankAfter) {
+                result.player2.masterRankAfter = rankAfter.rank;
+            }
+        }
+    }
+
+    /**
      * Computes and persists MMR + rank-points updates for both players.
      * Called for terminal games only (Bo1 always, Bo3 when the set ends).
      * Stores the result in {@link rankingUpdateResult} so it can be
@@ -2555,30 +2581,7 @@ export class Lobby {
                 const { getRankingKey } = await import('../ranking/RankingTypes');
                 const rankingKey = getRankingKey(this.matchmakingType, this.gameFormat, this.gamesToWinMode);
                 if (rankingKey) {
-                    if (result.player1.isMasterIllumineer) {
-                        const [rankBefore, rankAfter] = await Promise.all([
-                            mongoService.getMasterIllumineerRankAsync(rankingKey, result.player1.mmrBefore.rating, players[0].id),
-                            mongoService.getMasterIllumineerRankAsync(rankingKey, result.player1.mmrAfter.rating),
-                        ]);
-                        if (rankBefore) {
-                            result.player1.masterRankBefore = rankBefore.rank;
-                        }
-                        if (rankAfter) {
-                            result.player1.masterRankAfter = rankAfter.rank;
-                        }
-                    }
-                    if (result.player2.isMasterIllumineer) {
-                        const [rankBefore, rankAfter] = await Promise.all([
-                            mongoService.getMasterIllumineerRankAsync(rankingKey, result.player2.mmrBefore.rating, players[1].id),
-                            mongoService.getMasterIllumineerRankAsync(rankingKey, result.player2.mmrAfter.rating),
-                        ]);
-                        if (rankBefore) {
-                            result.player2.masterRankBefore = rankBefore.rank;
-                        }
-                        if (rankAfter) {
-                            result.player2.masterRankAfter = rankAfter.rank;
-                        }
-                    }
+                    await this.augmentMasterRanksAsync(result, players[0].id, players[1].id, rankingKey, mongoService);
                 }
             }
 

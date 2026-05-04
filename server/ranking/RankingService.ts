@@ -39,6 +39,13 @@ export interface IRankingUpdateResult {
 }
 
 // ---------------------------------------------------------------------------
+// Module-level constants
+// ---------------------------------------------------------------------------
+
+/** Glicko-2 configuration shared across all rating-period computations. */
+const GLICKO2_SETTINGS = { tau: 0.5, rating: 1000, rd: 350, vol: 0.06 } as const;
+
+// ---------------------------------------------------------------------------
 // Pure computation — exported for testability
 // ---------------------------------------------------------------------------
 
@@ -54,7 +61,7 @@ export function computeMmrUpdate(
     p2Mmr: IGlicko2Rating,
     p1Outcome: number
 ): { player1: IGlicko2Rating; player2: IGlicko2Rating } {
-    const glicko = new Glicko2({ tau: 0.5, rating: 1000, rd: 350, vol: 0.06 });
+    const glicko = new Glicko2(GLICKO2_SETTINGS);
 
     const player1 = glicko.makePlayer(p1Mmr.rating, p1Mmr.rd, p1Mmr.vol);
     const player2 = glicko.makePlayer(p2Mmr.rating, p2Mmr.rd, p2Mmr.vol);
@@ -268,8 +275,10 @@ export async function updateRatingsAsync(params: {
     const mongoService = await getMongoDbServiceAsync();
     if (mongoService) {
         try {
-            await mongoService.upsertPlayerRankingAsync(entity1);
-            await mongoService.upsertPlayerRankingAsync(entity2);
+            await Promise.all([
+                mongoService.upsertPlayerRankingAsync(entity1),
+                mongoService.upsertPlayerRankingAsync(entity2),
+            ]);
         } catch (error) {
             logger.error('RankingService: Failed to save rankings', {
                 error: error instanceof Error ? error.message : String(error),

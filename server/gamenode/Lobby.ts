@@ -65,6 +65,9 @@ interface LobbyUserWrapper extends LobbySpectatorWrapper {
     reportedBugs: number;
     role: Role;
     rankedLobbySnapshot?: IRankedLobbyUserSnapshot;
+
+    /** Glicko-2 rating at queue-join time; preserved so requeue paths can restore it. */
+    mmr?: number;
 }
 
 export interface RematchRequest {
@@ -519,7 +522,7 @@ export class Lobby {
         user.socket = socket;
     }
 
-    public async addLobbyUserAsync(user: User, socket: Socket): Promise<void> {
+    public async addLobbyUserAsync(user: User, socket: Socket, mmr?: number): Promise<void> {
         const existingUser = this.users.find((u) => u.id === user.getId());
 
         Contract.assertFalse(!existingUser && this.isFilled(), `Attempting to add user ${user.getId()} to lobby ${this.id}, but the lobby already has ${this.users.length} users`);
@@ -558,6 +561,7 @@ export class Lobby {
                 reportedBugs: 0,
                 role: user.getRole(),
                 user,
+                mmr,
             });
             logger.info(`Lobby: adding username: ${user.getUsername()}, id: ${user.getId()}, socket id: ${socket.id} to users list (${this.users.length} user(s))`, { lobbyId: this.id, userName: user.getUsername(), userId: user.getId() });
             this.gameChat.addMessage(`${user.getUsername()} has joined the lobby`);
@@ -582,7 +586,7 @@ export class Lobby {
                             socket.send('connection_error', 'Unable to requeue: deck not found');
                             return;
                         }
-                        this.server.requeueUser(socket, this.queueFormatKey, user, existingUser.deck.originalDeckList, existingUser.rankedLobbySnapshot);
+                        this.server.requeueUser(socket, this.queueFormatKey, user, existingUser.deck.originalDeckList, existingUser.rankedLobbySnapshot, existingUser.mmr);
                     }
                 );
             }
@@ -741,7 +745,7 @@ export class Lobby {
                     user.socket.send('connection_error', 'Unable to requeue: deck not found');
                     continue;
                 }
-                this.server.requeueUser(user.socket, this.queueFormatKey, user.socket.user, user.deck.originalDeckList, user.rankedLobbySnapshot);
+                this.server.requeueUser(user.socket, this.queueFormatKey, user.socket.user, user.deck.originalDeckList, user.rankedLobbySnapshot, user.mmr);
                 user.socket.send('matchmakingFailed', reason === 'declined' ? 'Opponent declined' : 'Player disconnected');
             }
 

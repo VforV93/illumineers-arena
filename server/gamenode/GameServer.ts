@@ -2141,6 +2141,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
                         user,
                         lobbyUser?.deck?.originalDeckList,
                         lobbyUser?.rankedLobbySnapshot,
+                        lobbyUser?.mmr,
                     ));
                 }
             }
@@ -2353,10 +2354,10 @@ Please try again in a bit and, thanks a lot for your patience.`,
             return Promise.resolve();
         }
 
-        await lobby.addLobbyUserAsync(player.user, socket);
+        await lobby.addLobbyUserAsync(player.user, socket, player.mmr);
         socket.registerEvent('disconnect', () => this.onQueueSocketDisconnected(socket.socket, player));
         if (!socket.eventContainsListener('requeue')) {
-            socket.registerEvent('requeue', () => this.requeueUser(socket, format, player.user, player.deck, player.rankedLobbySnapshot));
+            socket.registerEvent('requeue', () => this.requeueUser(socket, format, player.user, player.deck, player.rankedLobbySnapshot, player.mmr));
         }
 
         return Promise.resolve();
@@ -2371,6 +2372,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
         user: User,
         deck: IDecklistInternal,
         rankedLobbySnapshot?: IRankedLobbyUserSnapshot,
+        mmr?: number,
     ) {
         try {
             if (!deck) {
@@ -2389,7 +2391,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
             }
 
             // add user to queue
-            this.queue.addPlayer(format, { user, deck, socket, rankedLobbySnapshot });
+            this.queue.addPlayer(format, { user, deck, socket, rankedLobbySnapshot, mmr });
 
             void this.matchmakeAllQueuesAsync().catch((err) => {
                 logger.error('GameServer: Error in requeueUser matchmaking:', err);

@@ -1536,8 +1536,8 @@ export class GameServer {
                     return res.status(400).json({ success: false, message: `Invalid game format '${format}'` });
                 }
 
-                await this.processDeckValidation(deck, format, res, () => {
-                    const success = this.enterQueue(format, gamesToWinMode, matchmakingType, user, deck);
+                await this.processDeckValidation(deck, format, res, async () => {
+                    const success = await this.enterQueue(format, gamesToWinMode, matchmakingType, user, deck);
                     if (!success) {
                         logger.error(`GameServer (enter-queue): Error in enter-queue User ${user.getId()} failed to enter queue`);
                         return res.status(500).json({ success: false, message: 'Failed to enter queue' });
@@ -2112,20 +2112,41 @@ Please try again in a bit and, thanks a lot for your patience.`,
 
     /**
      * Put a user into the queue array. They always start with a null socket.
+     * Loads the player's current MMR from the database for matchmaking.
      */
-    private enterQueue(format: LorcanaGameFormat, gamesToWinMode: GamesToWinMode, matchmakingType: MatchmakingType, user: User, deck: IDecklistInternal): boolean {
+    private async enterQueue(format: LorcanaGameFormat, gamesToWinMode: GamesToWinMode, matchmakingType: MatchmakingType, user: User, deck: IDecklistInternal): Promise<boolean> {
         const formatKey: IQueueFormatKey = {
             matchmakingType,
             LorcanaFormat: format,
             gamesToWinMode
         };
 
+        // Load the player's MMR for this queue so the MmrRangeRule can compare ratings
+        let mmr: number | undefined;
+        try {
+            const { getRankingKey, DEFAULT_RATING } = await import('../ranking/RankingTypes');
+            const mongoService = await getMongoDbServiceAsync();
+            if (mongoService) {
+                const rankingKey = getRankingKey(matchmakingType, format, gamesToWinMode);
+                const rankingEntity = await mongoService.getPlayerRankingAsync(user.getId());
+                mmr = rankingEntity?.rankings?.[rankingKey]?.mmr?.rating ?? DEFAULT_RATING.rating;
+            } else {
+                mmr = (await import('../ranking/RankingTypes')).DEFAULT_RATING.rating;
+            }
+        } catch (error) {
+            logger.error(`GameServer: Failed to load MMR for user ${user.getId()}, using default`, {
+                error: error instanceof Error ? error.message : String(error),
+            });
+            mmr = 1000; // fallback to default
+        }
+
         this.queue.addPlayer(
             formatKey,
             {
                 user,
                 deck,
-                socket: null
+                socket: null,
+                mmr,
             }
         );
 

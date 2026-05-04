@@ -1104,12 +1104,15 @@ export class Lobby {
             // Trigger ranking update for terminal set (concede between games)
             if (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Ranked) {
                 this.rankingUpdatePromise = this.updateRankingsAsync();
-                this.patchLastGameRankingSnapshotsAsync().catch((error) => {
-                    logger.error(`Lobby ${this.id}: Failed to patch ranking snapshots after Bo3 concede`, {
-                        error: { message: error.message, stack: error.stack },
-                        lobbyId: this.id,
+                // Snapshot patching writes tier/points snapshots onto the game record — only meaningful for Ranked
+                if (this.matchmakingType === MatchmakingType.Ranked) {
+                    this.patchLastGameRankingSnapshotsAsync().catch((error) => {
+                        logger.error(`Lobby ${this.id}: Failed to patch ranking snapshots after Bo3 concede`, {
+                            error: { message: error.message, stack: error.stack },
+                            lobbyId: this.id,
+                        });
                     });
-                });
+                }
             }
             this.persistBo3MatchEndResultAsync().catch((error) => {
                 logger.error(`Lobby ${this.id}: Failed to persist Bo3 match end result`, {
@@ -2475,8 +2478,9 @@ export class Lobby {
             player2Snapshot,
         };
 
-        // Attach ranking snapshots if available (set by updateRankingsAsync for terminal games)
-        if (this.rankingUpdateResult) {
+        // Attach ranking snapshots for Ranked games only — Quick games update MMR but snapshots
+        // (tier/points/streak context) are only meaningful for the ranked ladder.
+        if (this.rankingUpdateResult && this.matchmakingType === MatchmakingType.Ranked) {
             const ru = this.rankingUpdateResult;
             const p1Snapshot: IPlayerRankSnapshot = this.buildRankSnapshotForPlayer(ru.player1);
             const p2Snapshot: IPlayerRankSnapshot = this.buildRankSnapshotForPlayer(ru.player2);
@@ -2948,12 +2952,15 @@ export class Lobby {
             this.sendLobbyState();
             if (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Ranked) {
                 this.rankingUpdatePromise = this.updateRankingsAsync();
-                this.patchLastGameRankingSnapshotsAsync().catch((error) => {
-                    logger.error(`Lobby ${this.id}: Failed to patch ranking snapshots after Bo3 one-player timeout`, {
-                        error: { message: (error as Error).message, stack: (error as Error).stack },
-                        lobbyId: this.id,
+                // Snapshot patching writes tier/points snapshots onto the game record — only meaningful for Ranked
+                if (this.matchmakingType === MatchmakingType.Ranked) {
+                    this.patchLastGameRankingSnapshotsAsync().catch((error) => {
+                        logger.error(`Lobby ${this.id}: Failed to patch ranking snapshots after Bo3 one-player timeout`, {
+                            error: { message: (error as Error).message, stack: (error as Error).stack },
+                            lobbyId: this.id,
+                        });
                     });
-                });
+                }
             }
             this.persistBo3MatchEndResultAsync().catch((error) => {
                 logger.error(`Lobby ${this.id}: Failed to persist Bo3 match end result (one-player timeout)`, {
@@ -2979,12 +2986,15 @@ export class Lobby {
             this.sendLobbyState();
             if (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Ranked) {
                 this.rankingUpdatePromise = this.updateRankingsAsync();
-                this.patchLastGameRankingSnapshotsAsync().catch((error) => {
-                    logger.error(`Lobby ${this.id}: Failed to patch ranking snapshots after Bo3 both-players timeout`, {
-                        error: { message: (error as Error).message, stack: (error as Error).stack },
-                        lobbyId: this.id,
+                // Snapshot patching writes tier/points snapshots onto the game record — only meaningful for Ranked
+                if (this.matchmakingType === MatchmakingType.Ranked) {
+                    this.patchLastGameRankingSnapshotsAsync().catch((error) => {
+                        logger.error(`Lobby ${this.id}: Failed to patch ranking snapshots after Bo3 both-players timeout`, {
+                            error: { message: (error as Error).message, stack: (error as Error).stack },
+                            lobbyId: this.id,
+                        });
                     });
-                });
+                }
             }
             this.persistBo3MatchEndResultAsync().catch((error) => {
                 logger.error(`Lobby ${this.id}: Failed to persist Bo3 match end result (both-players timeout)`, {

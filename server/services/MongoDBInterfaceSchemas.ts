@@ -233,6 +233,18 @@ const iGlicko2RatingSchema = z.object({
     vol: z.number(),
 });
 
+const iPlayerRankSnapshotSchema = z.object({
+    mmrBefore: iGlicko2RatingSchema,
+    mmrAfter: iGlicko2RatingSchema,
+    pointsBefore: z.number().optional(),
+    pointsAfter: z.number().optional(),
+    tierBefore: z.string().optional(),
+    tierAfter: z.string().optional(),
+    streakBefore: z.number().optional(),
+    streakAfter: z.number().optional(),
+    isMasterIllumineer: z.boolean().optional(),
+});
+
 // --- Ranking ---
 
 const iRankingEntrySchema = z.object({
@@ -281,25 +293,9 @@ export const iGameRecordEntitySchema = z.object({
     chatLog: z.array(iChatLogEntrySchema),
     player1Snapshot: iPlayerSnapshotSchema,
     player2Snapshot: iPlayerSnapshotSchema,
-    player1MmrBefore: iGlicko2RatingSchema.optional(),
-    player1MmrAfter: iGlicko2RatingSchema.optional(),
-    player2MmrBefore: iGlicko2RatingSchema.optional(),
-    player2MmrAfter: iGlicko2RatingSchema.optional(),
-    player1PointsBefore: z.number().optional(),
-    player1PointsAfter: z.number().optional(),
-    player2PointsBefore: z.number().optional(),
-    player2PointsAfter: z.number().optional(),
-    player1TierBefore: z.string().optional(),
-    player1TierAfter: z.string().optional(),
-    player2TierBefore: z.string().optional(),
-    player2TierAfter: z.string().optional(),
     rankingConfigId: z.string().optional(),
-    player1StreakBefore: z.number().optional(),
-    player1StreakAfter: z.number().optional(),
-    player2StreakBefore: z.number().optional(),
-    player2StreakAfter: z.number().optional(),
-    player1IsMasterIllumineer: z.boolean().optional(),
-    player2IsMasterIllumineer: z.boolean().optional(),
+    player1RankSnapshot: iPlayerRankSnapshotSchema.optional(),
+    player2RankSnapshot: iPlayerRankSnapshotSchema.optional(),
 }) as unknown as z.ZodType<IGameRecordEntity>;
 
 const iOtpOtdContextStatsSchema = z.object({

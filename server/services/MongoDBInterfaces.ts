@@ -188,6 +188,18 @@ export interface IDeckStatsEntity {
     updatedAt: string;            // ISO string
 }
 
+export interface IPlayerRankSnapshot {
+    mmrBefore: IGlicko2Rating;
+    mmrAfter: IGlicko2Rating;
+    pointsBefore?: number;
+    pointsAfter?: number;
+    tierBefore?: string;   // pre-formatted string, e.g. "GlimmerCaller - 2"
+    tierAfter?: string;
+    streakBefore?: number;
+    streakAfter?: number;
+    isMasterIllumineer?: boolean;
+}
+
 // Interface for game record
 export interface IPlayerSnapshot {
     userId: string;
@@ -234,26 +246,9 @@ export interface IGameRecordEntity {
     player1Snapshot: IPlayerSnapshot;
     player2Snapshot: IPlayerSnapshot;
     // Optional ranking snapshots (populated for Ranked matchmaking)
-    player1MmrBefore?: IGlicko2Rating;
-    player1MmrAfter?: IGlicko2Rating;
-    player2MmrBefore?: IGlicko2Rating;
-    player2MmrAfter?: IGlicko2Rating;
-    player1PointsBefore?: number;
-    player1PointsAfter?: number;
-    player2PointsBefore?: number;
-    player2PointsAfter?: number;
-    player1TierBefore?: string;
-    player1TierAfter?: string;
-    player2TierBefore?: string;
-    player2TierAfter?: string;
-    // Ranking season and enriched ranked-only snapshots
     rankingConfigId?: string;   // composite "setId:vVersion" e.g. "WIL:v1" — references RANK_rankingConfig
-    player1StreakBefore?: number;
-    player1StreakAfter?: number;
-    player2StreakBefore?: number;
-    player2StreakAfter?: number;
-    player1IsMasterIllumineer?: boolean;
-    player2IsMasterIllumineer?: boolean;
+    player1RankSnapshot?: IPlayerRankSnapshot;
+    player2RankSnapshot?: IPlayerRankSnapshot;
 }
 
 // Interface for variant card preferences

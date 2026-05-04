@@ -31,7 +31,7 @@ import type { IQueueFormatKey } from './QueueHandler';
 import { SimpleActionTimer } from '../game/core/actionTimer/SimpleActionTimer';
 import { PlayerTimeRemainingStatus } from '../game/core/actionTimer/IActionTimer';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
-import type { IBo3SetEndResultEntity, IGameRecordEntity, IPlayerSnapshot, GameResult } from '../services/MongoDBInterfaces';
+import type { IBo3SetEndResultEntity, IGameRecordEntity, IPlayerRankSnapshot, IPlayerSnapshot, GameResult } from '../services/MongoDBInterfaces';
 import { getRuntimeSettings } from '../runtimeSettings';
 import { BOT_DECK_COLORS } from '../bot/BotDeckProvider';
 import { DeckStatsService, buildStatsContextAsync } from '../services/DeckStatsService';
@@ -2413,36 +2413,45 @@ export class Lobby {
         // Attach ranking snapshots if available (set by updateRankingsAsync for terminal games)
         if (this.rankingUpdateResult) {
             const ru = this.rankingUpdateResult;
-            record.player1MmrBefore = ru.player1.mmrBefore;
-            record.player1MmrAfter = ru.player1.mmrAfter;
-            record.player2MmrBefore = ru.player2.mmrBefore;
-            record.player2MmrAfter = ru.player2.mmrAfter;
+            const p1Snapshot: IPlayerRankSnapshot = {
+                mmrBefore: ru.player1.mmrBefore,
+                mmrAfter: ru.player1.mmrAfter,
+                ...(ru.player1.pointsBefore !== undefined ? {
+                    pointsBefore: ru.player1.pointsBefore,
+                    pointsAfter: ru.player1.pointsAfter,
+                    tierBefore: ru.player1.tierBefore
+                        ? `${ru.player1.tierBefore.tier}${ru.player1.tierBefore.subTier !== null ? ' - ' + ru.player1.tierBefore.subTier : ''}`
+                        : undefined,
+                    tierAfter: ru.player1.tierAfter
+                        ? `${ru.player1.tierAfter.tier}${ru.player1.tierAfter.subTier !== null ? ' - ' + ru.player1.tierAfter.subTier : ''}`
+                        : undefined,
+                    streakBefore: ru.player1.streakBefore,
+                    streakAfter: ru.player1.streakAfter,
+                    isMasterIllumineer: ru.player1.isMasterIllumineer,
+                } : {}),
+            };
+            const p2Snapshot: IPlayerRankSnapshot = {
+                mmrBefore: ru.player2.mmrBefore,
+                mmrAfter: ru.player2.mmrAfter,
+                ...(ru.player2.pointsBefore !== undefined ? {
+                    pointsBefore: ru.player2.pointsBefore,
+                    pointsAfter: ru.player2.pointsAfter,
+                    tierBefore: ru.player2.tierBefore
+                        ? `${ru.player2.tierBefore.tier}${ru.player2.tierBefore.subTier !== null ? ' - ' + ru.player2.tierBefore.subTier : ''}`
+                        : undefined,
+                    tierAfter: ru.player2.tierAfter
+                        ? `${ru.player2.tierAfter.tier}${ru.player2.tierAfter.subTier !== null ? ' - ' + ru.player2.tierAfter.subTier : ''}`
+                        : undefined,
+                    streakBefore: ru.player2.streakBefore,
+                    streakAfter: ru.player2.streakAfter,
+                    isMasterIllumineer: ru.player2.isMasterIllumineer,
+                } : {}),
+            };
+            record.player1RankSnapshot = p1Snapshot;
+            record.player2RankSnapshot = p2Snapshot;
+            // rankingConfigId stays at the record level — only stamp for ranked games with points
             if (ru.player1.pointsBefore !== undefined) {
                 record.rankingConfigId = getRankingConfig().rankingConfigId;
-                record.player1PointsBefore = ru.player1.pointsBefore;
-                record.player1PointsAfter = ru.player1.pointsAfter;
-                record.player1TierBefore = ru.player1.tierBefore
-                    ? `${ru.player1.tierBefore.tier}${ru.player1.tierBefore.subTier !== null ? ' - ' + ru.player1.tierBefore.subTier : ''}`
-                    : undefined;
-                record.player1TierAfter = ru.player1.tierAfter
-                    ? `${ru.player1.tierAfter.tier}${ru.player1.tierAfter.subTier !== null ? ' - ' + ru.player1.tierAfter.subTier : ''}`
-                    : undefined;
-                record.player1StreakBefore = ru.player1.streakBefore;
-                record.player1StreakAfter = ru.player1.streakAfter;
-                record.player1IsMasterIllumineer = ru.player1.isMasterIllumineer;
-            }
-            if (ru.player2.pointsBefore !== undefined) {
-                record.player2PointsBefore = ru.player2.pointsBefore;
-                record.player2PointsAfter = ru.player2.pointsAfter;
-                record.player2TierBefore = ru.player2.tierBefore
-                    ? `${ru.player2.tierBefore.tier}${ru.player2.tierBefore.subTier !== null ? ' - ' + ru.player2.tierBefore.subTier : ''}`
-                    : undefined;
-                record.player2TierAfter = ru.player2.tierAfter
-                    ? `${ru.player2.tierAfter.tier}${ru.player2.tierAfter.subTier !== null ? ' - ' + ru.player2.tierAfter.subTier : ''}`
-                    : undefined;
-                record.player2StreakBefore = ru.player2.streakBefore;
-                record.player2StreakAfter = ru.player2.streakAfter;
-                record.player2IsMasterIllumineer = ru.player2.isMasterIllumineer;
             }
         }
 

@@ -6,6 +6,7 @@ import process from 'process';
 import type {
     IDeckDataEntity,
     IDeckStatsEntity,
+    IGlicko2Rating,
     IGameRecordEntity,
     IPlayerRankingEntity,
     IPlayerSnapshot,
@@ -667,6 +668,125 @@ function generateGameRecords(): IGameRecordEntity[] {
     return records;
 }
 
+// ---------------------------------------------------------------------------
+// Ranked snapshot helper
+// ---------------------------------------------------------------------------
+
+// Tier thresholds — inlined to avoid importing from RankingTypes
+const TIER_THRESHOLDS: { points: number; name: string }[] = [
+    { points: 0, name: 'InkInitiate' },
+    { points: 30, name: 'InkInitiate' },
+    { points: 60, name: 'InkInitiate' },
+    { points: 110, name: 'InkInitiate' },
+    { points: 160, name: 'GlimmerCaller' },
+    { points: 210, name: 'GlimmerCaller' },
+    { points: 260, name: 'GlimmerCaller' },
+    { points: 320, name: 'GlimmerCaller' },
+    { points: 385, name: 'LoreSeeker' },
+    { points: 455, name: 'LoreSeeker' },
+    { points: 530, name: 'LoreSeeker' },
+    { points: 650, name: 'LoreSeeker' },
+    { points: 770, name: 'IlluminaryAdept' },
+    { points: 920, name: 'IlluminaryAdept' },
+    { points: 1070, name: 'IlluminaryAdept' },
+    { points: 1300, name: 'IlluminaryAdept' },
+    { points: 1550, name: 'Master Illumineer' },
+];
+
+function tierFromPoints(points: number): string {
+    let name = 'InkInitiate';
+    for (const threshold of TIER_THRESHOLDS) {
+        if (points >= threshold.points) {
+            name = threshold.name;
+        }
+    }
+    return name;
+}
+
+function buildMmr(points: number): IGlicko2Rating {
+    return {
+        rating: Math.max(1, 1000 + points * 0.4 + randInt(-50, 50)),
+        rd: randInt(50, 200),
+        vol: 0.06,
+    };
+}
+
+function buildRankedSnapshot(
+    winnerId: string | 'draw',
+    p1: string,
+    p2: string,
+    index: number
+): Partial<IGameRecordEntity> {
+    // Use index to introduce per-game variation without disturbing the global PRNG
+    // sequence — just call rand() a deterministic number of extra times based on index.
+    // (index is already determined before calling this helper, so rand() calls here
+    //  are part of the fixed sequence.)
+    const p1PointsBefore = randInt(0, 1600);
+    const p2PointsBefore = randInt(0, 1600);
+
+    let p1PointsAfter: number;
+    let p2PointsAfter: number;
+
+    if (winnerId === p1) {
+        p1PointsAfter = p1PointsBefore + 10;
+        p2PointsAfter = Math.max(0, p2PointsBefore - 5);
+    } else if (winnerId === p2) {
+        p2PointsAfter = p2PointsBefore + 10;
+        p1PointsAfter = Math.max(0, p1PointsBefore - 5);
+    } else {
+        // draw
+        p1PointsAfter = p1PointsBefore;
+        p2PointsAfter = p2PointsBefore;
+    }
+
+    const p1MmrBefore = buildMmr(p1PointsBefore);
+    const p2MmrBefore = buildMmr(p2PointsBefore);
+
+    const p1MmrAfter: IGlicko2Rating = {
+        rating: Math.max(1,
+            p1MmrBefore.rating + (winnerId === p1 ? 20 : winnerId === p2 ? -20 : 0)),
+        rd: Math.max(10, p1MmrBefore.rd - randInt(1, 10)),
+        vol: 0.06,
+    };
+    const p2MmrAfter: IGlicko2Rating = {
+        rating: Math.max(1,
+            p2MmrBefore.rating + (winnerId === p2 ? 20 : winnerId === p1 ? -20 : 0)),
+        rd: Math.max(10, p2MmrBefore.rd - randInt(1, 10)),
+        vol: 0.06,
+    };
+
+    const p1StreakBefore = randInt(0, 4);
+    const p2StreakBefore = randInt(0, 4);
+    const p1StreakAfter = winnerId === p1 ? p1StreakBefore + 1 : 0;
+    const p2StreakAfter = winnerId === p2 ? p2StreakBefore + 1 : 0;
+
+    return {
+        rankingConfigId: 'WIL:v1',
+        player1RankSnapshot: {
+            mmrBefore: p1MmrBefore,
+            mmrAfter: p1MmrAfter,
+            pointsBefore: p1PointsBefore,
+            pointsAfter: p1PointsAfter,
+            tierBefore: tierFromPoints(p1PointsBefore),
+            tierAfter: tierFromPoints(p1PointsAfter),
+            streakBefore: p1StreakBefore,
+            streakAfter: p1StreakAfter,
+            isMasterIllumineer: p1PointsAfter >= 1550,
+        },
+        player2RankSnapshot: {
+            mmrBefore: p2MmrBefore,
+            mmrAfter: p2MmrAfter,
+            pointsBefore: p2PointsBefore,
+            pointsAfter: p2PointsAfter,
+            tierBefore: tierFromPoints(p2PointsBefore),
+            tierAfter: tierFromPoints(p2PointsAfter),
+            streakBefore: p2StreakBefore,
+            streakAfter: p2StreakAfter,
+            isMasterIllumineer: p2PointsAfter >= 1550,
+        },
+    };
+}
+
 function buildBo1Game(
     index: number,
     matchId: string,
@@ -734,6 +854,9 @@ function buildBo1Game(
                 message: { alert: { type: 'info', message: 'Game ended' } },
             },
         ],
+        ...(matchmakingType === MatchmakingType.Ranked
+            ? buildRankedSnapshot(winnerId, p1, p2, index)
+            : {}),
     };
 }
 
@@ -837,6 +960,9 @@ function buildBo3Games(
                     message: { alert: { type: 'info', message: 'Game ended' } },
                 },
             ],
+            ...(matchmakingType === MatchmakingType.Ranked
+                ? buildRankedSnapshot(winnerId, p1, p2, startIndex + records.length)
+                : {}),
         };
 
         // On the final game of the set, record how it ended

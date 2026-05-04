@@ -6,10 +6,11 @@
  * ranked games played in the target week.
  *
  * Usage:
- *   ts-node scripts/grantWeeklyRankedRewards.ts [--weekId YYYY-Www]
+ *   ts-node scripts/grantWeeklyRankedRewards.ts [--weekId YYYY-Www] [--dry-run]
  *
- * --weekId  ISO week identifier, e.g. "2026-W18".
- *           Defaults to the most recently completed week (last Monday–Sunday).
+ * --weekId   ISO week identifier, e.g. "2026-W18".
+ *            Defaults to the most recently completed week (last Monday–Sunday).
+ * --dry-run  Print what would happen without writing anything to the database.
  *
  * The script is idempotent: it uses dedupKey = "weeklyRankReward:<weekId>:<userId>:<rankingKey>"
  * so re-running for the same week is safe — already-granted entries are skipped.
@@ -101,14 +102,15 @@ function weekIdToDateRange(weekId: string): [string, string] {
 // CLI argument parsing
 // ---------------------------------------------------------------------------
 
-function parseArgs(): { weekId: string } {
+function parseArgs(): { weekId: string; dryRun: boolean } {
     const args = process.argv.slice(2);
+    const dryRun = args.includes('--dry-run');
     for (let i = 0; i < args.length; i++) {
         if (args[i] === '--weekId' && args[i + 1]) {
-            return { weekId: args[++i] };
+            return { weekId: args[++i], dryRun };
         }
     }
-    return { weekId: getPreviousWeekId() };
+    return { weekId: getPreviousWeekId(), dryRun };
 }
 
 // ---------------------------------------------------------------------------
@@ -116,8 +118,12 @@ function parseArgs(): { weekId: string } {
 // ---------------------------------------------------------------------------
 
 async function main(): Promise<void> {
-    const { weekId } = parseArgs();
+    const { weekId, dryRun } = parseArgs();
     const [weekStart, weekEnd] = weekIdToDateRange(weekId);
+
+    if (dryRun) {
+        console.log('\n[DRY RUN] No changes will be written to the database.\n');
+    }
 
     console.log(`\nWeekly Tix Rewards — week: ${weekId} (${weekStart.slice(0, 10)} → ${weekEnd.slice(0, 10)})`);
 
@@ -281,41 +287,55 @@ async function main(): Promise<void> {
 
             const dedupKey = `weeklyRankReward:${weekId}:${userId}:${rankingKey}`;
 
-            try {
-                const snapshot: ITixLedgerEntry['snapshot'] = {
-                    tier,
-                    subTier,
-                    gamesPlayed,
-                    multiplier,
-                    ...(miTopPercent !== undefined ? { miTopPercent } : {}),
-                    ...(miRankInfo !== undefined ? { miRank: miRankInfo.rank, miTotal: miRankInfo.total } : {}),
-                    ...(modeMultiplier !== 1.0 ? { modeMultiplier } : {}),
-                };
-                const walletDoc = await creditTixWithClientAsync(client, db, {
-                    userId,
-                    amount: tixAmount,
-                    reason: TixRewardReason.WeeklyRankReward,
-                    dedupKey,
-                    seasonId,
-                    weekId,
-                    createdAt: new Date().toISOString(),
-                    snapshot,
-                });
-                if (walletDoc) {
-                    grantedCount++;
-                    const miInfo = miTopPercent !== undefined ? ` top${miTopPercent}%` : '';
-                    console.log(`  Granted ${tixAmount} Tix to ${userId} [${rankingKey}] (tier=${tier}, subTier=${subTier}, games=${gamesPlayed}${miInfo})`);
-                } else {
-                    skippedCount++;
+            const miInfo = miTopPercent !== undefined ? ` top${miTopPercent}%` : '';
+            if (!dryRun) {
+                try {
+                    const snapshot: ITixLedgerEntry['snapshot'] = {
+                        tier,
+                        subTier,
+                        gamesPlayed,
+                        multiplier,
+                        ...(miTopPercent !== undefined ? { miTopPercent } : {}),
+                        ...(miRankInfo !== undefined ? { miRank: miRankInfo.rank, miTotal: miRankInfo.total } : {}),
+                        ...(modeMultiplier !== 1.0 ? { modeMultiplier } : {}),
+                    };
+                    const walletDoc = await creditTixWithClientAsync(client, db, {
+                        userId,
+                        amount: tixAmount,
+                        reason: TixRewardReason.WeeklyRankReward,
+                        dedupKey,
+                        seasonId,
+                        weekId,
+                        createdAt: new Date().toISOString(),
+                        snapshot,
+                    });
+                    if (walletDoc) {
+                        grantedCount++;
+                        console.log(`  Granted ${tixAmount} Tix to ${userId} [${rankingKey}] (tier=${tier}, subTier=${subTier}, games=${gamesPlayed}${miInfo})`);
+                    } else {
+                        skippedCount++;
+                    }
+                } catch (err) {
+                    errorCount++;
+                    console.error(`  Error granting to ${userId} [${rankingKey}]:`, err);
                 }
-            } catch (err) {
-                errorCount++;
-                console.error(`  Error granting to ${userId} [${rankingKey}]:`, err);
+            } else {
+                grantedCount++;
+                console.log(`  [DRY RUN] Would grant ${tixAmount} Tix to ${userId} [${rankingKey}] (tier=${tier}, subTier=${subTier}, games=${gamesPlayed}${miInfo})`);
             }
         }
     }
 
-    console.log(`\nDone. granted=${grantedCount}, skipped=${skippedCount}, errors=${errorCount}`);
+    console.log('\n--- Summary ---');
+    console.log(`Week:      ${weekId}`);
+    console.log(`Players:   ${rankingDocs.length}`);
+    console.log(`Granted:   ${grantedCount}`);
+    console.log(`Skipped:   ${skippedCount}`);
+    if (errorCount > 0) {
+        console.error(`Errors:    ${errorCount} (check output above)`);
+    }
+    console.log(dryRun ? '\n[DRY RUN] No changes were written.' : '\nWeekly rewards processing complete.');
+
     await client.close();
 }
 

@@ -473,6 +473,9 @@ export interface IRankingConfigEntity {
     version: number;
     createdAt: Date;
     isActive: boolean;
+    validFrom: Date;
+    validTo: Date;
+    setId: string;  // references lorcanaSets collection
     RANK_tierProgression: ITierDefinition[];
     RANK_streakBonuses: IStreakBonus[];
 }

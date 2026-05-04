@@ -1,5 +1,5 @@
 import { logger } from '../logger';
-import { getMongoDbServiceAsync } from '../services/MongoDBService';
+import type { getMongoDbServiceAsync } from '../services/MongoDBService';
 import { RankTier } from './rankingEnums';
 import type { ITierDefinition, IStreakBonus } from './rankingEnums';
 
@@ -11,31 +11,40 @@ type MongoService = NonNullable<Awaited<ReturnType<typeof getMongoDbServiceAsync
 // ---------------------------------------------------------------------------
 
 const DEFAULT_TIER_PROGRESSION: ITierDefinition[] = [
-    { tier: RankTier.InkInitiate,      subTier: 1,    pointsThreshold: 0,    winPoints: 10, lossPoints: 0,   canDeRank: false, hasStreakBonus: true  },
-    { tier: RankTier.InkInitiate,      subTier: 2,    pointsThreshold: 30,   winPoints: 10, lossPoints: 0,   canDeRank: true,  hasStreakBonus: true  },
-    { tier: RankTier.InkInitiate,      subTier: 3,    pointsThreshold: 60,   winPoints: 10, lossPoints: 0,   canDeRank: true,  hasStreakBonus: true  },
-    { tier: RankTier.InkInitiate,      subTier: 4,    pointsThreshold: 110,  winPoints: 10, lossPoints: 0,   canDeRank: true,  hasStreakBonus: true  },
-    { tier: RankTier.GlimmerCaller,    subTier: 1,    pointsThreshold: 160,  winPoints: 10, lossPoints: -5,  canDeRank: false, hasStreakBonus: true  },
-    { tier: RankTier.GlimmerCaller,    subTier: 2,    pointsThreshold: 210,  winPoints: 10, lossPoints: -5,  canDeRank: true,  hasStreakBonus: true  },
-    { tier: RankTier.GlimmerCaller,    subTier: 3,    pointsThreshold: 260,  winPoints: 10, lossPoints: -5,  canDeRank: true,  hasStreakBonus: true  },
-    { tier: RankTier.GlimmerCaller,    subTier: 4,    pointsThreshold: 320,  winPoints: 10, lossPoints: -5,  canDeRank: true,  hasStreakBonus: true  },
-    { tier: RankTier.LoreSeeker,       subTier: 1,    pointsThreshold: 385,  winPoints: 10, lossPoints: -7,  canDeRank: true,  hasStreakBonus: true  },
-    { tier: RankTier.LoreSeeker,       subTier: 2,    pointsThreshold: 455,  winPoints: 10, lossPoints: -7,  canDeRank: true,  hasStreakBonus: true  },
-    { tier: RankTier.LoreSeeker,       subTier: 3,    pointsThreshold: 530,  winPoints: 10, lossPoints: -7,  canDeRank: true,  hasStreakBonus: true  },
-    { tier: RankTier.LoreSeeker,       subTier: 4,    pointsThreshold: 650,  winPoints: 10, lossPoints: -7,  canDeRank: true,  hasStreakBonus: true  },
-    { tier: RankTier.IlluminaryAdept,  subTier: 1,    pointsThreshold: 770,  winPoints: 10, lossPoints: -10, canDeRank: true,  hasStreakBonus: false },
-    { tier: RankTier.IlluminaryAdept,  subTier: 2,    pointsThreshold: 920,  winPoints: 10, lossPoints: -10, canDeRank: true,  hasStreakBonus: false },
-    { tier: RankTier.IlluminaryAdept,  subTier: 3,    pointsThreshold: 1070, winPoints: 10, lossPoints: -10, canDeRank: true,  hasStreakBonus: false },
-    { tier: RankTier.IlluminaryAdept,  subTier: 4,    pointsThreshold: 1300, winPoints: 10, lossPoints: -10, canDeRank: true,  hasStreakBonus: false },
-    { tier: RankTier.MasterIllumineer, subTier: null, pointsThreshold: 1550, winPoints: 0,  lossPoints: 0,   canDeRank: false, hasStreakBonus: false },
+    { tier: RankTier.InkInitiate, subTier: 1, pointsThreshold: 0, winPoints: 10, lossPoints: 0, canDeRank: false, hasStreakBonus: true },
+    { tier: RankTier.InkInitiate, subTier: 2, pointsThreshold: 30, winPoints: 10, lossPoints: 0, canDeRank: true, hasStreakBonus: true },
+    { tier: RankTier.InkInitiate, subTier: 3, pointsThreshold: 60, winPoints: 10, lossPoints: 0, canDeRank: true, hasStreakBonus: true },
+    { tier: RankTier.InkInitiate, subTier: 4, pointsThreshold: 110, winPoints: 10, lossPoints: 0, canDeRank: true, hasStreakBonus: true },
+    { tier: RankTier.GlimmerCaller, subTier: 1, pointsThreshold: 160, winPoints: 10, lossPoints: -5, canDeRank: false, hasStreakBonus: true },
+    { tier: RankTier.GlimmerCaller, subTier: 2, pointsThreshold: 210, winPoints: 10, lossPoints: -5, canDeRank: true, hasStreakBonus: true },
+    { tier: RankTier.GlimmerCaller, subTier: 3, pointsThreshold: 260, winPoints: 10, lossPoints: -5, canDeRank: true, hasStreakBonus: true },
+    { tier: RankTier.GlimmerCaller, subTier: 4, pointsThreshold: 320, winPoints: 10, lossPoints: -5, canDeRank: true, hasStreakBonus: true },
+    { tier: RankTier.LoreSeeker, subTier: 1, pointsThreshold: 385, winPoints: 10, lossPoints: -7, canDeRank: true, hasStreakBonus: true },
+    { tier: RankTier.LoreSeeker, subTier: 2, pointsThreshold: 455, winPoints: 10, lossPoints: -7, canDeRank: true, hasStreakBonus: true },
+    { tier: RankTier.LoreSeeker, subTier: 3, pointsThreshold: 530, winPoints: 10, lossPoints: -7, canDeRank: true, hasStreakBonus: true },
+    { tier: RankTier.LoreSeeker, subTier: 4, pointsThreshold: 650, winPoints: 10, lossPoints: -7, canDeRank: true, hasStreakBonus: true },
+    { tier: RankTier.IlluminaryAdept, subTier: 1, pointsThreshold: 770, winPoints: 10, lossPoints: -10, canDeRank: true, hasStreakBonus: false },
+    { tier: RankTier.IlluminaryAdept, subTier: 2, pointsThreshold: 920, winPoints: 10, lossPoints: -10, canDeRank: true, hasStreakBonus: false },
+    { tier: RankTier.IlluminaryAdept, subTier: 3, pointsThreshold: 1070, winPoints: 10, lossPoints: -10, canDeRank: true, hasStreakBonus: false },
+    { tier: RankTier.IlluminaryAdept, subTier: 4, pointsThreshold: 1300, winPoints: 10, lossPoints: -10, canDeRank: true, hasStreakBonus: false },
+    { tier: RankTier.MasterIllumineer, subTier: null, pointsThreshold: 1550, winPoints: 0, lossPoints: 0, canDeRank: false, hasStreakBonus: false },
 ];
 
 const DEFAULT_STREAK_BONUSES: IStreakBonus[] = [
-    { consecutiveWins: 2, bonusPoints: 3  },
-    { consecutiveWins: 3, bonusPoints: 6  },
-    { consecutiveWins: 4, bonusPoints: 9  },
+    { consecutiveWins: 2, bonusPoints: 3 },
+    { consecutiveWins: 3, bonusPoints: 6 },
+    { consecutiveWins: 4, bonusPoints: 9 },
     { consecutiveWins: 5, bonusPoints: 12 },
 ];
+
+/** Fresh dates — used for module defaults, DB seed when RANK_rankingConfig is absent, and test harness fallbacks. */
+function createDefaultRankingValidFrom(): Date {
+    return new Date(2026, 4, 11); // 2026-05-11 00:00 local
+}
+function createDefaultRankingValidTo(): Date {
+    return new Date(2026, 6, 13); // 2026-07-13 00:00 local
+}
+const DEFAULT_RANKING_SET_ID = 'set12';
 
 // ---------------------------------------------------------------------------
 // Module-level in-memory cache
@@ -43,16 +52,35 @@ const DEFAULT_STREAK_BONUSES: IStreakBonus[] = [
 
 let _tierProgression: ITierDefinition[] = [...DEFAULT_TIER_PROGRESSION];
 let _streakBonuses: IStreakBonus[] = [...DEFAULT_STREAK_BONUSES];
-let _version: number = 1;
+let _version = 1;
 let _isActive = true;
+let _validFrom: Date = createDefaultRankingValidFrom();
+let _validTo: Date = createDefaultRankingValidTo();
+let _setId = DEFAULT_RANKING_SET_ID;
 let _loaded = false;
 
 // ---------------------------------------------------------------------------
 // Public accessors
 // ---------------------------------------------------------------------------
 
-export function getRankingConfig(): { tierProgression: ITierDefinition[]; streakBonuses: IStreakBonus[]; version: number; isActive: boolean } {
-    return { tierProgression: _tierProgression, streakBonuses: _streakBonuses, version: _version, isActive: _isActive };
+export function getRankingConfig(): {
+    tierProgression: ITierDefinition[];
+    streakBonuses: IStreakBonus[];
+    version: number;
+    isActive: boolean;
+    validFrom: Date;
+    validTo: Date;
+    setId: string;
+} {
+    return {
+        tierProgression: _tierProgression,
+        streakBonuses: _streakBonuses,
+        version: _version,
+        isActive: _isActive,
+        validFrom: _validFrom,
+        validTo: _validTo,
+        setId: _setId,
+    };
 }
 
 /**
@@ -74,6 +102,9 @@ export async function loadRankingConfigFromDb(mongoService: MongoService): Promi
                 _streakBonuses = anyDoc.RANK_streakBonuses;
                 _version = anyDoc.version;
                 _isActive = anyDoc.isActive;
+                _validFrom = anyDoc.validFrom;
+                _validTo = anyDoc.validTo;
+                _setId = anyDoc.setId;
                 _loaded = true;
                 logger.info('rankingConfig: loaded inactive config from database', { version: anyDoc.version, isActive: false });
                 return;
@@ -84,6 +115,9 @@ export async function loadRankingConfigFromDb(mongoService: MongoService): Promi
                 version: 1,
                 createdAt: new Date(),
                 isActive: true,
+                validFrom: createDefaultRankingValidFrom(),
+                validTo: createDefaultRankingValidTo(),
+                setId: DEFAULT_RANKING_SET_ID,
                 RANK_tierProgression: [...DEFAULT_TIER_PROGRESSION],
                 RANK_streakBonuses: [...DEFAULT_STREAK_BONUSES],
             });
@@ -95,12 +129,18 @@ export async function loadRankingConfigFromDb(mongoService: MongoService): Promi
             _streakBonuses = doc.RANK_streakBonuses;
             _version = doc.version;
             _isActive = doc.isActive;
+            _validFrom = doc.validFrom;
+            _validTo = doc.validTo;
+            _setId = doc.setId;
         } else {
             // Fallback to module defaults if something went wrong
             _tierProgression = [...DEFAULT_TIER_PROGRESSION];
             _streakBonuses = [...DEFAULT_STREAK_BONUSES];
             _version = 1;
             _isActive = true;
+            _validFrom = createDefaultRankingValidFrom();
+            _validTo = createDefaultRankingValidTo();
+            _setId = DEFAULT_RANKING_SET_ID;
         }
 
         _loaded = true;
@@ -134,6 +174,9 @@ export async function reloadRankingConfigFromDb(mongoService: MongoService): Pro
         _streakBonuses = doc.RANK_streakBonuses;
         _version = doc.version;
         _isActive = doc.isActive;
+        _validFrom = doc.validFrom;
+        _validTo = doc.validTo;
+        _setId = doc.setId;
         _loaded = true;
         logger.info('rankingConfig: reloaded from database', { version: doc.version, isActive: doc.isActive });
     } catch (error) {
@@ -147,11 +190,22 @@ export async function reloadRankingConfigFromDb(mongoService: MongoService): Pro
 /**
  * For test harness only — bypasses DB and sets the in-memory cache directly.
  */
-export function setRankingConfigForTesting(config: { tierProgression: ITierDefinition[]; streakBonuses: IStreakBonus[]; version?: number; isActive?: boolean }): void {
+export function setRankingConfigForTesting(config: {
+    tierProgression: ITierDefinition[];
+    streakBonuses: IStreakBonus[];
+    version?: number;
+    isActive?: boolean;
+    validFrom?: Date;
+    validTo?: Date;
+    setId?: string;
+}): void {
     _tierProgression = config.tierProgression;
     _streakBonuses = config.streakBonuses;
     _version = config.version ?? 1;
     _isActive = config.isActive ?? true;
+    _validFrom = config.validFrom ?? createDefaultRankingValidFrom();
+    _validTo = config.validTo ?? createDefaultRankingValidTo();
+    _setId = config.setId ?? DEFAULT_RANKING_SET_ID;
     _loaded = true;
 }
 

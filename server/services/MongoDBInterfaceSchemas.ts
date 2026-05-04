@@ -460,6 +460,9 @@ export const iRankingConfigEntitySchema = z.object({
         .min(1),
     createdAt: z.date(),
     isActive: z.boolean(),
+    validFrom: z.date(),
+    validTo: z.date(),
+    setId: z.string(),
     RANK_tierProgression: z.array(iTierDefinitionSchema),
     RANK_streakBonuses: z.array(iStreakBonusSchema),
 }) as unknown as z.ZodType<IRankingConfigEntity>;

@@ -206,8 +206,8 @@ export class GameServer {
         return new gameStateBuilderClass();
     }
 
-    private static readonly MATCHMAKING_DISCONNECT_COOLDOWN_SECONDS = 20;
-    private static readonly MATCHMAKING_DECLINE_COOLDOWN_SECONDS = 15;
+    private static readonly MATCHMAKING_DISCONNECT_COOLDOWN_SECONDS = 30;
+    private static readonly MATCHMAKING_DECLINE_COOLDOWN_SECONDS = 45;
 
     private readonly lobbies = new Map<string, Lobby>();
     // Seconds-based cooldowns that block a user from re-entering the queue too

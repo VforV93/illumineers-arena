@@ -92,7 +92,7 @@ const DEFAULT_SEASON_CONFIG: ISeasonConfig = {
 
 /** Fresh dates — used for module defaults, DB seed when RANK_rankingConfig is absent, and test harness fallbacks. */
 function createDefaultRankingValidFrom(): Date {
-    return new Date(2026, 5, 11, 2); // 2026-05-11 02:00 local
+    return new Date(2026, 5, 18, 2); // 2026-05-18 02:00 local
 }
 function createDefaultRankingValidTo(): Date {
     return new Date(2026, 7, 13, 2); // 2026-07-13 02:00 local

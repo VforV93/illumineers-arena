@@ -1,4 +1,4 @@
-import { MongoClient, type Db } from 'mongodb';
+import { MongoClient, type Db, type Filter, type Document, type UpdateFilter } from 'mongodb';
 import { logger } from '../logger';
 import * as Contract from '../game/core/utils/Contract';
 import type {
@@ -291,9 +291,9 @@ class MongoDBService {
     public checkKofiEmailAvailabilityAsync(email: string, excludeUserId?: string): Promise<boolean> {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
-            const query: Record<string, any> = { 'kofiData.kofiEmail': email.toLowerCase() };
+            const query: Filter<Document> = { 'kofiData.kofiEmail': email.toLowerCase() };
             if (excludeUserId) {
-                query.id = { $ne: excludeUserId };
+                query['id'] = { $ne: excludeUserId };
             }
             const existingUser = await collection.findOne(query);
             return !existingUser;
@@ -390,8 +390,8 @@ class MongoDBService {
         schema: z.ZodType<T>,
         data: unknown,
         context: string,
-        deleteCorruptedData?: () => Promise<any>
-    ): Promise<T> {
+        deleteCorruptedData?: () => Promise<unknown>
+    ): Promise<T | undefined> {
         if (!data) {
             return undefined;
         }
@@ -516,9 +516,9 @@ class MongoDBService {
     public checkUsernameAvailabilityAsync(username: string, excludeUserId?: string): Promise<boolean> {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
-            const query: Record<string, any> = { username };
+            const query: Filter<Document> = { username };
             if (excludeUserId) {
-                query.id = { $ne: excludeUserId };
+                query['id'] = { $ne: excludeUserId };
             }
             const existingUser = await collection.findOne(query);
             return !existingUser;
@@ -605,9 +605,9 @@ class MongoDBService {
     public checkEmailAvailabilityAsync(email: string, excludeUserId?: string): Promise<boolean> {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
-            const query: Record<string, any> = { email: email.toLowerCase() };
+            const query: Filter<Document> = { email: email.toLowerCase() };
             if (excludeUserId) {
-                query.id = { $ne: excludeUserId };
+                query['id'] = { $ne: excludeUserId };
             }
             const existingUser = await collection.findOne(query);
             return !existingUser;
@@ -711,7 +711,10 @@ class MongoDBService {
                         `Validate deck ${item.id} in getUserDecks`,
                         () => collection.deleteOne({ id: item.id, userId })
                     );
-                    validDecks.push(validDeck);
+                    // validateAndHandleAsync returns undefined when data is falsy; skip empty items
+                    if (validDeck) {
+                        validDecks.push(validDeck);
+                    }
                 } catch (error) {
                     logger.error('MongoDBService: Error in getUserDecks', { error: error instanceof Error ? { message: error.message, stack: error.stack } : String(error) });
                     continue; // Continue the operation if it fails
@@ -723,8 +726,8 @@ class MongoDBService {
                     ...info,
                     deck: {
                         ...info.deck,
-                        deckJSON: info.deck.deckJSON.map((card: Record<string, any>) => {
-                            const variantCardId = variantCardPreferences.find((pref: any) => pref.cardId === card.id)?.variantCardId;
+                        deckJSON: (info.deck.deckJSON ?? []).map((card) => {
+                            const variantCardId = variantCardPreferences.find((pref) => pref.cardId === card['id'])?.variantCardId;
                             return {
                                 ...card,
                                 variant_card_id: variantCardId
@@ -820,7 +823,7 @@ class MongoDBService {
         }, 'Error recording new login');
     }
 
-    public saveUserSettingsAsync(userId: string, settings: Record<string, any>) {
+    public saveUserSettingsAsync(userId: string, settings: UserPreferences) {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
             const result = await collection.updateOne(
@@ -842,15 +845,15 @@ class MongoDBService {
             const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
 
             // Build update object for nested preferences
-            const updateObject: Record<string, any> = {};
+            const updateObject: Record<string, unknown> = {};
 
-            const buildNestedUpdate = (obj: any, basePath: string[]) => {
+            const buildNestedUpdate = (obj: Record<string, unknown>, basePath: string[]) => {
                 for (const key in obj) {
                     const value = obj[key];
                     if (value !== undefined) {
                         if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
                             // It's a nested object, recurse
-                            buildNestedUpdate(value, [...basePath, key]);
+                            buildNestedUpdate(value as Record<string, unknown>, [...basePath, key]);
                         } else {
                             const path = [...basePath, key].join('.');
                             updateObject[`preferences.${path}`] = value;
@@ -859,7 +862,7 @@ class MongoDBService {
                 }
             };
 
-            buildNestedUpdate(preferences, []);
+            buildNestedUpdate(preferences as Record<string, unknown>, []);
 
             if (Object.keys(updateObject).length === 0) {
                 return;
@@ -898,20 +901,20 @@ class MongoDBService {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection(COLLECTION_NAMES.VARIANT_CARD_PREFERENCES);
 
-            const setFields: Record<string, any> = {
+            const setFields: Record<string, unknown> = {
                 'list.$.variantCardId': variantCardId,
                 'list.$.rarity': rarity,
                 updatedAt: new Date().toISOString()
             };
 
-            const unsetFields: Record<string, any> = {};
+            const unsetFields: Record<string, unknown> = {};
             if (effect !== undefined) {
                 setFields['list.$.effect'] = effect;
             } else {
                 unsetFields['list.$.effect'] = '';
             }
 
-            const updateOp: Record<string, any> = { $set: setFields };
+            const updateOp: UpdateFilter<Document> = { $set: setFields };
             if (Object.keys(unsetFields).length > 0) {
                 updateOp.$unset = unsetFields;
             }
@@ -924,10 +927,10 @@ class MongoDBService {
 
             // If no document was matched, the cardId doesn't exist in the list, so add it
             if (updateResult.matchedCount === 0) {
-                const newEntry: Record<string, any> = { cardId, variantCardId, rarity };
-                if (effect !== undefined) {
-                    newEntry.effect = effect;
-                }
+                type VariantListEntry = IVariantCardPreferencesEntity['list'][number];
+                const newEntry: VariantListEntry = effect !== undefined
+                    ? { cardId, variantCardId, rarity, effect }
+                    : { cardId, variantCardId, rarity };
                 await collection.updateOne(
                     { userId },
                     {
@@ -935,12 +938,12 @@ class MongoDBService {
                             userId: userId
                         },
                         $push: {
-                            list: newEntry as any
-                        } as any,
+                            list: newEntry as unknown
+                        } as unknown as UpdateFilter<Document>,
                         $set: {
                             updatedAt: new Date().toISOString()
                         }
-                    },
+                    } as unknown as UpdateFilter<Document>,
                     { upsert: true }
                 );
             }

@@ -41,6 +41,9 @@ import type { IGameStatsContext, IGameStatsEntry } from '../services/DeckStatsSe
 import type { IRankingUpdateResult, IPlayerRankingSnapshot } from '../ranking/RankingService';
 import { getRankingConfig } from '../ranking/rankingConfig';
 
+/** Convenience alias for the resolved, non-null MongoDB service instance. */
+type MongoService = NonNullable<Awaited<ReturnType<typeof getMongoDbServiceAsync>>>;
+
 const MAX_CHAT_MESSAGE_LENGTH = 500;
 
 interface LobbySpectatorWrapper {
@@ -2336,48 +2339,11 @@ export class Lobby {
             ? this.getBo3SetEndResultSnapshot()
             : undefined;
 
-        const buildPlayerSnapshot = (player: Player): IPlayerSnapshot => {
-            const user = player.lobbyUser;
-            if (user?.isAuthenticatedUser()) {
-                const prefs = user.getPreferences();
-                return {
-                    userId: user.getId(),
-                    username: user.getUsername(),
-                    role: user.getRole(),
-                    avatar: prefs.avatar,
-                    cardback: prefs.cardback,
-                };
-            }
-            // Fallback for unauthenticated/test users
-            return {
-                userId: player.id,
-                username: player.name,
-                role: 'Common' as Role,
-            };
-        };
+        const player1Snapshot = this.buildPlayerSnapshot(players[0]);
+        const player2Snapshot = this.buildPlayerSnapshot(players[1]);
 
-        const player1Snapshot = buildPlayerSnapshot(players[0]);
-        const player2Snapshot = buildPlayerSnapshot(players[1]);
-
-        const getDeckColors = async (player: Player, deckId: string): Promise<string[] | undefined> => {
-            // Prefer the auth user ID (same field getDeckAsync queries against in the decks collection).
-            // Fall back to player.id for bots / unauthenticated players — those decks are not in the DB
-            // anyway, so the BOT_DECK_COLORS fallback below handles them.
-            const userId = player.lobbyUser?.getId() ?? player.id;
-            try {
-                const deck = await mongoService.getDeckAsync(userId, deckId);
-                if (deck?.deck?.ink_colors) {
-                    return deck.deck.ink_colors;
-                }
-            } catch {
-                // DB lookup failed, continue to fallback
-            }
-            // Fallback for bot decks (not stored in DB)
-            return BOT_DECK_COLORS[deckId];
-        };
-
-        const player1DeckColors = await getDeckColors(players[0], player1DeckId);
-        const player2DeckColors = await getDeckColors(players[1], player2DeckId);
+        const player1DeckColors = await this.getDeckColors(players[0], player1DeckId, mongoService);
+        const player2DeckColors = await this.getDeckColors(players[1], player2DeckId, mongoService);
 
         const record: IGameRecordEntity = {
             gameId: game.id,
@@ -2457,6 +2423,44 @@ export class Lobby {
         } catch (error) {
             logger.error(`Lobby ${this.id}: Failed to save game record`, { error: { message: error.message, stack: error.stack }, lobbyId: this.id, gameId: game.id });
         }
+    }
+
+    /**
+     * Builds an {@link IPlayerSnapshot} from a game {@link Player} for embedding in a game record.
+     * Falls back gracefully when preferences are unavailable (e.g. bot players).
+     */
+    private buildPlayerSnapshot(player: Player): IPlayerSnapshot {
+        const user = player.user;
+        const prefs = player.lobbyUser?.getPreferences();
+        return {
+            userId: user.id,
+            username: user.username,
+            role: user.role,
+            avatar: prefs?.avatar ?? user.settings?.avatar,
+            cardback: prefs?.cardback ?? user.settings?.cardback,
+        };
+    }
+
+    /**
+     * Resolves deck ink colors for a player's deck.
+     * Tries the MongoDB deck document first; falls back to {@link BOT_DECK_COLORS} for bot deck IDs.
+     * Returns `undefined` when colors cannot be determined.
+     */
+    private async getDeckColors(player: Player, deckId: string, mongoService: MongoService): Promise<string[] | undefined> {
+        const lobbyUser = player.lobbyUser;
+        if (lobbyUser?.isAuthenticatedUser()) {
+            try {
+                const userId = lobbyUser.getId();
+                const deck = await mongoService.getDeckAsync(userId, deckId);
+                if (deck?.deck?.ink_colors && deck.deck.ink_colors.length > 0) {
+                    return deck.deck.ink_colors;
+                }
+            } catch {
+                // Fall through to bot-color lookup below
+            }
+        }
+        const botColors = BOT_DECK_COLORS[deckId];
+        return botColors ?? undefined;
     }
 
     /**

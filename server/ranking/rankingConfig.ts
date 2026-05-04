@@ -38,6 +38,58 @@ const DEFAULT_STREAK_BONUSES: IStreakBonus[] = [
     { consecutiveWins: 5, bonusPoints: 12 },
 ];
 
+const DEFAULT_WEEKLY_REWARD_CONFIG: IWeeklyRewardConfig = {
+    enabled: true,
+    tixByTierAndSubTier: [
+        { tier: 0, subTier: 1, tix: 3 },
+        { tier: 0, subTier: 2, tix: 5 },
+        { tier: 0, subTier: 3, tix: 7 },
+        { tier: 0, subTier: 4, tix: 9 },
+        { tier: 1, subTier: 1, tix: 10 },
+        { tier: 1, subTier: 2, tix: 13 },
+        { tier: 1, subTier: 3, tix: 16 },
+        { tier: 1, subTier: 4, tix: 20 },
+        { tier: 2, subTier: 1, tix: 20 },
+        { tier: 2, subTier: 2, tix: 25 },
+        { tier: 2, subTier: 3, tix: 30 },
+        { tier: 2, subTier: 4, tix: 37 },
+        { tier: 3, subTier: 1, tix: 35 },
+        { tier: 3, subTier: 2, tix: 42 },
+        { tier: 3, subTier: 3, tix: 50 },
+        { tier: 3, subTier: 4, tix: 60 },
+        { tier: 4, subTier: null, tix: 80 },
+    ],
+    gamesThresholds: [
+        { minGames: 0, multiplier: 0 },
+        { minGames: 50, multiplier: 1.0 },
+        { minGames: 60, multiplier: 1.02 },
+        { minGames: 70, multiplier: 1.04 },
+        { minGames: 80, multiplier: 1.06 },
+        { minGames: 90, multiplier: 1.08 },
+        { minGames: 100, multiplier: 1.1 },
+        { minGames: 110, multiplier: 1.12 },
+        { minGames: 120, multiplier: 1.14 },
+        { minGames: 130, multiplier: 1.16 },
+        { minGames: 140, multiplier: 1.18 },
+        { minGames: 150, multiplier: 1.2 },
+    ],
+    eligibleMatchmakingTypes: ['Ranked'],
+    modeMultipliers: { bestOfThree: 1.1 },
+    miTopRewards: [
+        { topPercent: 5, tix: 800 },
+        { topPercent: 10, tix: 600 },
+        { topPercent: 25, tix: 450 },
+        { topPercent: 50, tix: 350 },
+    ],
+};
+
+const DEFAULT_SEASON_CONFIG: ISeasonConfig = {
+    endReward: {
+        enabled: true,
+        tixByTier: { 0: 25, 1: 50, 2: 100, 3: 175, 4: 250 },
+    },
+};
+
 /** Fresh dates — used for module defaults, DB seed when RANK_rankingConfig is absent, and test harness fallbacks. */
 function createDefaultRankingValidFrom(): Date {
     return new Date(2026, 5, 11, 2); // 2026-05-11 02:00 local
@@ -53,8 +105,8 @@ const DEFAULT_RANKING_SET_ID = 'set12';
 
 let _tierProgression: ITierDefinition[] = [...DEFAULT_TIER_PROGRESSION];
 let _streakBonuses: IStreakBonus[] = [...DEFAULT_STREAK_BONUSES];
-let _weeklyRewardConfig: IWeeklyRewardConfig | undefined = undefined;
-let _seasonConfig: ISeasonConfig | undefined = undefined;
+let _weeklyRewardConfig: IWeeklyRewardConfig | undefined = { ...DEFAULT_WEEKLY_REWARD_CONFIG };
+let _seasonConfig: ISeasonConfig | undefined = { ...DEFAULT_SEASON_CONFIG };
 let _version = 1;
 let _isActive = true;
 let _validFrom: Date = createDefaultRankingValidFrom();
@@ -131,6 +183,8 @@ export async function loadRankingConfigFromDb(mongoService: MongoService): Promi
                 setId: DEFAULT_RANKING_SET_ID,
                 RANK_tierProgression: [...DEFAULT_TIER_PROGRESSION],
                 RANK_streakBonuses: [...DEFAULT_STREAK_BONUSES],
+                weeklyRewardConfig: { ...DEFAULT_WEEKLY_REWARD_CONFIG },
+                seasonConfig: { ...DEFAULT_SEASON_CONFIG },
             });
             doc = await mongoService.getRankingConfigAsync();
         }
@@ -149,8 +203,8 @@ export async function loadRankingConfigFromDb(mongoService: MongoService): Promi
             // Fallback to module defaults if something went wrong
             _tierProgression = [...DEFAULT_TIER_PROGRESSION];
             _streakBonuses = [...DEFAULT_STREAK_BONUSES];
-            _weeklyRewardConfig = undefined;
-            _seasonConfig = undefined;
+            _weeklyRewardConfig = { ...DEFAULT_WEEKLY_REWARD_CONFIG };
+            _seasonConfig = { ...DEFAULT_SEASON_CONFIG };
             _version = 1;
             _isActive = false;
             _validFrom = createDefaultRankingValidFrom();

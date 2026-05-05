@@ -2501,6 +2501,11 @@ Please try again in a bit and, thanks a lot for your patience.`,
             user.socket?.send('connection_error', errorMessage);
         }
 
+        for (const spectator of lobby.spectators) {
+            this.userLobbyMap.delete(spectator.id);
+            spectator.socket?.send('connection_error', errorMessage);
+        }
+
         lobby.cleanLobby();
     }
 

@@ -344,11 +344,6 @@ class Game extends EventEmitter {
         this.locationZone = new LocationZone(this);
         this.itemZone = new ItemZone(this);
         this.playZone = new PlayZone(this, this.characterZone, this.locationZone, this.itemZone);
-
-        // details.spectators?.forEach((spectator) => {
-        //     this.playersAndSpectators[spectator.id] = new Spectator(spectator.id, spectator);
-        // });
-
         this.router = options.router;
     }
 

@@ -1633,6 +1633,23 @@ export class Lobby {
                 }
             }
 
+            // Re-register connected spectators into the new game.
+            // Each Bo3 game is a fresh Game object; spectators registered in the
+            // old game's playersAndSpectators are lost and must be re-added here
+            // so that game.getState(spectator.username) can resolve them.
+            for (const spectator of this.spectators) {
+                if (spectator.socket?.socket.connected && spectator.user) {
+                    const spectatorIUser = getUserWithDefaultsSet({
+                        id: spectator.user.getId(),
+                        username: spectator.user.getUsername(),
+                        avatar: spectator.user.getPreferences().avatar,
+                        cardback: spectator.user.getPreferences().cardback,
+                        role: spectator.user.getRole(),
+                    });
+                    game.watch(spectator.socket.socket.id, spectatorIUser);
+                }
+            }
+
             // Clear transition flag now that the new game is ready to render
             this.bo3Transitioning = false;
             this.sendLobbyState(true);

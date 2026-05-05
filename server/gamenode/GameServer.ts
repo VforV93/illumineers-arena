@@ -2475,16 +2475,18 @@ Please try again in a bit and, thanks a lot for your patience.`,
         }
     }
 
-    private removeUserMaybeCleanupLobby(lobby: Lobby | null, userId: string) {
+    private removeUserMaybeCleanupLobby(lobby: Lobby | null, userId: string, wasPlayer = true) {
         lobby?.removeUser(userId);
         lobby?.removeSpectator(userId);
         if (!lobby) {
             return;
         }
 
-        // Bot lobbies have no meaningful state once the human leaves — the remaining
+        // Bot lobbies have no meaningful state once the human player leaves — the remaining
         // bot user keeps isEmpty() returning false, which would leave a zombie lobby indefinitely.
-        const shouldCleanUp = lobby.isEmpty() || lobby.matchmakingType === MatchmakingType.Bot;
+        // However, a spectator disconnecting from a bot game must NOT trigger this cleanup path,
+        // as the human player's game is still ongoing.
+        const shouldCleanUp = lobby.isEmpty() || (wasPlayer && lobby.matchmakingType === MatchmakingType.Bot);
         if (shouldCleanUp) {
             this.destroyBotPlayer(lobby.id);
             lobby.cleanLobby();
@@ -2563,7 +2565,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
             // If this was a spectator, clean up immediately — no reconnection window needed
             if (lobbyEntry?.role === UserRole.Spectator) {
                 this.userLobbyMap.delete(id);
-                this.removeUserMaybeCleanupLobby(lobby, id);
+                this.removeUserMaybeCleanupLobby(lobby, id, false);
                 return;
             }
 

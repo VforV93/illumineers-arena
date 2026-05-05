@@ -49,6 +49,7 @@ export class Deck {
     public getDecklist(): IDecklistInternal {
         return {
             deck: this.convertMapToCardList(this.deckCards),
+            ...(this.id != null && { deckID: this.id }),
         };
     }
 

@@ -1,4 +1,5 @@
-import { MongoClient, type Db } from 'mongodb';
+import { MongoClient, type Db, type Filter, type Document, type UpdateFilter } from 'mongodb';
+import { creditTixWithClientAsync } from '../wallet/WalletUtils';
 import { logger } from '../logger';
 import * as Contract from '../game/core/utils/Contract';
 import type {
@@ -14,8 +15,13 @@ import type {
     IBo3SetEndResultEntity,
     ILorcanaSetEntity,
     ISetGameStatsEntity,
-    IWeeklyGameStatsEntity
+    IWeeklyGameStatsEntity,
+    IPlayerRankingEntity,
+    IRankingConfigEntity,
+    ISeasonHistoryEntry,
+    IPlayerRankSnapshot,
 } from './MongoDBInterfaces';
+import type { ITixLedgerEntry, IUserWalletEntity } from '../wallet/WalletTypes';
 
 import type { ISerializedMessage } from '../game/Interfaces';
 import type { z } from 'zod';
@@ -27,7 +33,9 @@ import {
     iUserProfileDataEntitySchema,
     iVariantCardPreferencesEntitySchema,
     iServerSettingsEntitySchema,
-    iGameRecordEntitySchema
+    iGameRecordEntitySchema,
+    iPlayerRankingEntitySchema,
+    iRankingConfigEntitySchema
 } from './MongoDBInterfaceSchemas';
 import { type Rarity, type VariantCardEffect } from '../game/core/Constants';
 import type { Role } from '../utils/RoleUtils';
@@ -54,6 +62,13 @@ export const COLLECTION_NAMES = {
     STATS_DAILY_GAME_STATS: 'STATS_dailyGame',
     STATS_WEEKLY_GAME_STATS: 'STATS_weeklyGame',
     STATS_SET_GAME_STATS: 'STATS_setGame',
+    // Ranking config
+    RANKING_CONFIG: 'RANK_rankingConfig',
+    PLAYER_RANKINGS: 'RANK_playerRankings',
+    // Wallet & Tix
+    TIX_WALLETS: 'TIX_wallets',
+    TIX_LEDGER: 'TIX_ledger',
+    RANK_SEASON_HISTORY: 'RANK_seasonHistory',
 } as const;
 
 interface IUserScopedGameRecordFilters {
@@ -107,7 +122,7 @@ export async function getMongoDbServiceAsync() {
 
             return service;
         } catch (err) {
-            logger.error(`Failed to connect to MongoDB: ${err}`);
+            logger.error('Failed to connect to MongoDB', { error: err instanceof Error ? { message: err.message, stack: err.stack } : String(err) });
             return null;
         } finally {
             // Clear the promise so future calls can retry if this failed
@@ -119,6 +134,14 @@ export async function getMongoDbServiceAsync() {
 }
 
 class MongoDBService {
+    private static readonly GAME_RECORD_LIST_PROJECTION = {
+        chatLog: 0,
+        'player1RankSnapshot.mmrBefore': 0,
+        'player1RankSnapshot.mmrAfter': 0,
+        'player2RankSnapshot.mmrBefore': 0,
+        'player2RankSnapshot.mmrAfter': 0,
+    } as const;
+
     private client: MongoClient;
     private db: Db;
     private isLocalMode: boolean;
@@ -153,7 +176,7 @@ class MongoDBService {
 
             logger.info(`Connected to MongoDB database: ${this.databaseName}`);
         } catch (error) {
-            logger.error('Error connecting to MongoDB:', { error: { message: error.message, stack: error.stack } });
+            logger.error('Error connecting to MongoDB:', { error: error instanceof Error ? { message: error.message, stack: error.stack } : String(error) });
             throw error;
         }
     }
@@ -163,7 +186,7 @@ class MongoDBService {
             await this.client.close();
             logger.info('Disconnected from MongoDB');
         } catch (error) {
-            logger.error('Error disconnecting from MongoDB:', { error: { message: error.message, stack: error.stack } });
+            logger.error('Error disconnecting from MongoDB:', { error: error instanceof Error ? { message: error.message, stack: error.stack } : String(error) });
             throw error;
         }
     }
@@ -235,13 +258,40 @@ class MongoDBService {
             const weeklyGameStats = this.db.collection(COLLECTION_NAMES.STATS_WEEKLY_GAME_STATS);
             await weeklyGameStats.createIndex({ weekId: 1 }, { unique: true });
 
+            // Player rankings collection indexes
+            const playerRankings = this.db.collection(COLLECTION_NAMES.PLAYER_RANKINGS);
+            await playerRankings.createIndex({ userId: 1 }, { unique: true });
+
+            // Indexes for Master Illumineer leaderboard rank queries
+            const rankedKeys = ['Ranked:core:bestOfOne', 'Ranked:core:bestOfThree', 'Ranked:infinity:bestOfOne', 'Ranked:infinity:bestOfThree'];
+            for (const key of rankedKeys) {
+                await playerRankings.createIndex(
+                    { [`rankings.${key}.isMasterIllumineer`]: 1, [`rankings.${key}.mmr.rating`]: -1 },
+                    { sparse: true }
+                );
+            }
+
+            // TIX wallet indexes
+            const tixWallets = this.db.collection(COLLECTION_NAMES.TIX_WALLETS);
+            await tixWallets.createIndex({ userId: 1 }, { unique: true });
+
+            // TIX ledger indexes
+            const tixLedger = this.db.collection(COLLECTION_NAMES.TIX_LEDGER);
+            await tixLedger.createIndex({ dedupKey: 1 }, { unique: true });
+            await tixLedger.createIndex({ userId: 1, createdAt: -1 });
+
+            // Season history indexes
+            const rankSeasonHistory = this.db.collection(COLLECTION_NAMES.RANK_SEASON_HISTORY);
+            await rankSeasonHistory.createIndex({ userId: 1, seasonId: 1 }, { unique: true });
+            await rankSeasonHistory.createIndex({ seasonId: 1 });
+
             logger.info('MongoDB indexes created successfully');
 
             // Seed static Lorcana sets (idempotent upserts — safe on every startup)
             await this.upsertLorcanaSetsAsync(LORCANA_SETS);
             logger.info(`MongoDB: seeded ${LORCANA_SETS.length} Lorcana sets`);
         } catch (error) {
-            logger.error('Error creating MongoDB indexes:', { error: { message: error.message, stack: error.stack } });
+            logger.error('Error creating MongoDB indexes:', { error: error instanceof Error ? { message: error.message, stack: error.stack } : String(error) });
             throw error;
         }
     }
@@ -263,9 +313,9 @@ class MongoDBService {
     public checkKofiEmailAvailabilityAsync(email: string, excludeUserId?: string): Promise<boolean> {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
-            const query: Record<string, any> = { 'kofiData.kofiEmail': email.toLowerCase() };
+            const query: Filter<Document> = { 'kofiData.kofiEmail': email.toLowerCase() };
             if (excludeUserId) {
-                query.id = { $ne: excludeUserId };
+                query['id'] = { $ne: excludeUserId };
             }
             const existingUser = await collection.findOne(query);
             return !existingUser;
@@ -349,9 +399,9 @@ class MongoDBService {
                 processedAt: new Date().toISOString(),
             });
             return true;
-        } catch (error: any) {
+        } catch (error: unknown) {
             // E11000 = duplicate key: another concurrent retry beat us to it.
-            if (error?.code === 11000) {
+            if (typeof error === 'object' && error !== null && 'code' in error && (error as Record<string, unknown>).code === 11000) {
                 return false;
             }
             throw error;
@@ -362,8 +412,8 @@ class MongoDBService {
         schema: z.ZodType<T>,
         data: unknown,
         context: string,
-        deleteCorruptedData?: () => Promise<any>
-    ): Promise<T> {
+        deleteCorruptedData?: () => Promise<unknown>
+    ): Promise<T | undefined> {
         if (!data) {
             return undefined;
         }
@@ -382,7 +432,7 @@ class MongoDBService {
                 await deleteCorruptedData();
                 logger.info(`Successfully deleted corrupted data in ${context}`);
             } catch (deleteError) {
-                logger.error(`Failed to delete corrupted data in ${context}:`, deleteError);
+                logger.error(`Failed to delete corrupted data in ${context}:`, { error: deleteError instanceof Error ? { message: deleteError.message, stack: deleteError.stack } : String(deleteError) });
             }
         }
 
@@ -402,7 +452,7 @@ class MongoDBService {
         } catch (error) {
             logger.error('An error occurred executing MongoDB operation', {
                 context,
-                error: { message: error.message, stack: error.stack },
+                error: error instanceof Error ? { message: error.message, stack: error.stack } : String(error),
             });
             throw error;
         }
@@ -488,9 +538,9 @@ class MongoDBService {
     public checkUsernameAvailabilityAsync(username: string, excludeUserId?: string): Promise<boolean> {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
-            const query: Record<string, any> = { username };
+            const query: Filter<Document> = { username };
             if (excludeUserId) {
-                query.id = { $ne: excludeUserId };
+                query['id'] = { $ne: excludeUserId };
             }
             const existingUser = await collection.findOne(query);
             return !existingUser;
@@ -577,9 +627,9 @@ class MongoDBService {
     public checkEmailAvailabilityAsync(email: string, excludeUserId?: string): Promise<boolean> {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
-            const query: Record<string, any> = { email: email.toLowerCase() };
+            const query: Filter<Document> = { email: email.toLowerCase() };
             if (excludeUserId) {
-                query.id = { $ne: excludeUserId };
+                query['id'] = { $ne: excludeUserId };
             }
             const existingUser = await collection.findOne(query);
             return !existingUser;
@@ -683,9 +733,12 @@ class MongoDBService {
                         `Validate deck ${item.id} in getUserDecks`,
                         () => collection.deleteOne({ id: item.id, userId })
                     );
-                    validDecks.push(validDeck);
+                    // validateAndHandleAsync returns undefined when data is falsy; skip empty items
+                    if (validDeck) {
+                        validDecks.push(validDeck);
+                    }
                 } catch (error) {
-                    logger.error('MongoDBService: Error in getUserDecks ', error);
+                    logger.error('MongoDBService: Error in getUserDecks', { error: error instanceof Error ? { message: error.message, stack: error.stack } : String(error) });
                     continue; // Continue the operation if it fails
                 }
             }
@@ -695,8 +748,8 @@ class MongoDBService {
                     ...info,
                     deck: {
                         ...info.deck,
-                        deckJSON: info.deck.deckJSON.map((card: Record<string, any>) => {
-                            const variantCardId = variantCardPreferences.find((pref: any) => pref.cardId === card.id)?.variantCardId;
+                        deckJSON: (info.deck.deckJSON ?? []).map((card) => {
+                            const variantCardId = variantCardPreferences.find((pref) => pref.cardId === card['id'])?.variantCardId;
                             return {
                                 ...card,
                                 variant_card_id: variantCardId
@@ -792,7 +845,7 @@ class MongoDBService {
         }, 'Error recording new login');
     }
 
-    public saveUserSettingsAsync(userId: string, settings: Record<string, any>) {
+    public saveUserSettingsAsync(userId: string, settings: UserPreferences) {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
             const result = await collection.updateOne(
@@ -814,15 +867,15 @@ class MongoDBService {
             const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
 
             // Build update object for nested preferences
-            const updateObject: Record<string, any> = {};
+            const updateObject: Record<string, unknown> = {};
 
-            const buildNestedUpdate = (obj: any, basePath: string[]) => {
+            const buildNestedUpdate = (obj: Record<string, unknown>, basePath: string[]) => {
                 for (const key in obj) {
                     const value = obj[key];
                     if (value !== undefined) {
                         if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
                             // It's a nested object, recurse
-                            buildNestedUpdate(value, [...basePath, key]);
+                            buildNestedUpdate(value as Record<string, unknown>, [...basePath, key]);
                         } else {
                             const path = [...basePath, key].join('.');
                             updateObject[`preferences.${path}`] = value;
@@ -831,7 +884,7 @@ class MongoDBService {
                 }
             };
 
-            buildNestedUpdate(preferences, []);
+            buildNestedUpdate(preferences as Record<string, unknown>, []);
 
             if (Object.keys(updateObject).length === 0) {
                 return;
@@ -870,20 +923,20 @@ class MongoDBService {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection(COLLECTION_NAMES.VARIANT_CARD_PREFERENCES);
 
-            const setFields: Record<string, any> = {
+            const setFields: Record<string, unknown> = {
                 'list.$.variantCardId': variantCardId,
                 'list.$.rarity': rarity,
                 updatedAt: new Date().toISOString()
             };
 
-            const unsetFields: Record<string, any> = {};
+            const unsetFields: Record<string, unknown> = {};
             if (effect !== undefined) {
                 setFields['list.$.effect'] = effect;
             } else {
                 unsetFields['list.$.effect'] = '';
             }
 
-            const updateOp: Record<string, any> = { $set: setFields };
+            const updateOp: UpdateFilter<Document> = { $set: setFields };
             if (Object.keys(unsetFields).length > 0) {
                 updateOp.$unset = unsetFields;
             }
@@ -896,10 +949,10 @@ class MongoDBService {
 
             // If no document was matched, the cardId doesn't exist in the list, so add it
             if (updateResult.matchedCount === 0) {
-                const newEntry: Record<string, any> = { cardId, variantCardId, rarity };
-                if (effect !== undefined) {
-                    newEntry.effect = effect;
-                }
+                type VariantListEntry = IVariantCardPreferencesEntity['list'][number];
+                const newEntry: VariantListEntry = effect !== undefined
+                    ? { cardId, variantCardId, rarity, effect }
+                    : { cardId, variantCardId, rarity };
                 await collection.updateOne(
                     { userId },
                     {
@@ -907,12 +960,12 @@ class MongoDBService {
                             userId: userId
                         },
                         $push: {
-                            list: newEntry as any
-                        } as any,
+                            list: newEntry as unknown
+                        } as unknown as UpdateFilter<Document>,
                         $set: {
                             updatedAt: new Date().toISOString()
                         }
-                    },
+                    } as unknown as UpdateFilter<Document>,
                     { upsert: true }
                 );
             }
@@ -954,6 +1007,34 @@ class MongoDBService {
                 { $set: { bo3SetEndResult: endResult } }
             );
         }, 'Error updating Bo3 match end result');
+    }
+
+    /**
+     * Patches ranking snapshots onto an already-persisted game record.
+     * Used when a Bo3 set ends between games (concede/timeout at score 1-1)
+     * so the last game record gets the ranking data populated post-hoc.
+     */
+    public patchGameRankingSnapshotsAsync(
+        matchId: string,
+        sequenceNumber: number,
+        player1RankSnapshot: IPlayerRankSnapshot,
+        player2RankSnapshot: IPlayerRankSnapshot,
+        rankingConfigId?: string
+    ): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.GAME_RECORDS);
+            const patch: Record<string, unknown> = {
+                player1RankSnapshot,
+                player2RankSnapshot,
+            };
+            if (rankingConfigId !== undefined) {
+                patch.rankingConfigId = rankingConfigId;
+            }
+            await collection.updateOne(
+                { matchId, sequenceNumber },
+                { $set: patch }
+            );
+        }, 'Error patching game ranking snapshots');
     }
 
     private buildUserScopedGameRecordFilter(
@@ -1052,7 +1133,7 @@ class MongoDBService {
 
             const docs = await collection
                 .find(filter)
-                .project({ chatLog: 0 })
+                .project(MongoDBService.GAME_RECORD_LIST_PROJECTION)
                 .sort({ endedAt: -1, gameId: -1 })
                 .limit(limit + 1)
                 .toArray();
@@ -1070,7 +1151,7 @@ class MongoDBService {
             const collection = this.db.collection(COLLECTION_NAMES.GAME_RECORDS);
             const docs = await collection
                 .find({ matchId })
-                .project({ chatLog: 0 })
+                .project(MongoDBService.GAME_RECORD_LIST_PROJECTION)
                 .sort({ sequenceNumber: 1 })
                 .toArray();
             return docs as unknown as IGameRecordEntity[];
@@ -1580,6 +1661,321 @@ class MongoDBService {
                 .toArray();
             return docs as unknown as { weekId: string; weekStart: string; weekEnd: string }[];
         }, 'Error fetching weekly game stats summaries');
+    }
+
+    // Player Ranking Methods
+    public getPlayerRankingAsync(userId: string): Promise<IPlayerRankingEntity | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.PLAYER_RANKINGS);
+            const doc = await collection.findOne({ userId });
+            if (!doc) {
+                return null;
+            }
+            // Strip MongoDB ObjectId so downstream Zod validation sees a plain object
+            const { _id, ...rest } = doc;
+            return rest as unknown as IPlayerRankingEntity;
+        }, 'Error fetching player ranking');
+    }
+
+    /**
+     * Returns the rank position and total count of Master Illumineer players
+     * for a given ranking key, based on MMR rating.
+     * Rank 1 = highest MMR. Returns null if the player is not Master Illumineer.
+     */
+    public getMasterIllumineerRankAsync(
+        rankingKey: string,
+        playerRating: number,
+        excludeUserId?: string
+    ): Promise<{ rank: number; total: number } | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.PLAYER_RANKINGS);
+
+            const isMasterField = `rankings.${rankingKey}.isMasterIllumineer`;
+            const ratingField = `rankings.${rankingKey}.mmr.rating`;
+
+            // Count total Master Illumineer players for this key
+            const total = await collection.countDocuments({
+                [isMasterField]: true,
+            });
+
+            if (total === 0) {
+                return null;
+            }
+
+            // Count how many MI players have a HIGHER rating than this player.
+            // When excludeUserId is provided (used for "before" rank queries after ratings
+            // have already been saved), exclude that player's own document so their updated
+            // row does not inflate the count.
+            const playersAboveFilter: Record<string, unknown> = {
+                [isMasterField]: true,
+                [ratingField]: { $gt: playerRating },
+            };
+            if (excludeUserId) {
+                playersAboveFilter['userId'] = { $ne: excludeUserId };
+            }
+            const playersAbove = await collection.countDocuments(playersAboveFilter);
+
+            return {
+                rank: playersAbove + 1,
+                total,
+            };
+        }, 'Error computing Master Illumineer rank');
+    }
+
+    public upsertPlayerRankingAsync(ranking: IPlayerRankingEntity): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            await this.validateAndHandleAsync(
+                iPlayerRankingEntitySchema,
+                ranking,
+                'Upsert player ranking'
+            );
+            const collection = this.db.collection(COLLECTION_NAMES.PLAYER_RANKINGS);
+            await collection.replaceOne(
+                { userId: ranking.userId },
+                ranking,
+                { upsert: true }
+            );
+        }, 'Error upserting player ranking');
+    }
+
+    // --- Ranking Config Methods ---
+
+    /**
+     * Returns the currently active ranking config document, or null if none exists.
+     */
+    public getRankingConfigAsync(): Promise<IRankingConfigEntity | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.RANKING_CONFIG);
+            const doc = await collection
+                .find({ isActive: true })
+                .sort({ version: -1 })
+                .limit(1)
+                .toArray();
+            if (doc.length === 0) {
+                return null;
+            }
+            const { _id, ...rest } = doc[0];
+            void _id;
+            // Validate shape
+            const parsed = iRankingConfigEntitySchema.safeParse(rest);
+            if (!parsed.success) {
+                logger.error('rankingConfig: validation failed on read', parsed.error.format());
+                return null;
+            }
+            return parsed.data;
+        }, 'Error fetching ranking config');
+    }
+
+    /**
+     * Returns the most recent ranking config document regardless of isActive status.
+     * Use this to check whether any config has ever been seeded.
+     */
+    public getLatestRankingConfigAsync(): Promise<IRankingConfigEntity | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.RANKING_CONFIG);
+            const doc = await collection
+                .find({})
+                .sort({ version: -1 })
+                .limit(1)
+                .toArray();
+            if (doc.length === 0) {
+                return null;
+            }
+            return doc[0] as unknown as IRankingConfigEntity;
+        }, 'Error getting latest ranking config');
+    }
+
+    /**
+     * Inserts a new ranking config document.
+     */
+    public insertRankingConfigAsync(doc: Omit<IRankingConfigEntity, '_id'>): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.RANKING_CONFIG);
+            await collection.insertOne(doc as IRankingConfigEntity);
+        }, 'Error inserting ranking config');
+    }
+
+    /**
+     * Sets all existing ranking config documents to isActive: false.
+     */
+    public deactivateAllRankingConfigsAsync(): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.RANKING_CONFIG);
+            await collection.updateMany({}, { $set: { isActive: false } });
+        }, 'Error deactivating ranking configs');
+    }
+
+    // --- Wallet Methods ---
+
+    /**
+     * Returns the wallet document for a user, or null if not found.
+     */
+    public getWalletAsync(userId: string): Promise<IUserWalletEntity | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.TIX_WALLETS);
+            const doc = await collection.findOne({ userId });
+            if (!doc) {
+                return null;
+            }
+            const { _id, ...rest } = doc;
+            void _id;
+            return rest as unknown as IUserWalletEntity;
+        }, 'Error fetching wallet');
+    }
+
+    /**
+     * Increments the wallet balance atomically using $inc and upsert.
+     * Returns the updated wallet document.
+     */
+    public incrementWalletBalanceAsync(userId: string, amount: number): Promise<IUserWalletEntity> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.TIX_WALLETS);
+            const now = new Date().toISOString();
+            const result = await collection.findOneAndUpdate(
+                { userId },
+                {
+                    $inc: { tixBalance: amount },
+                    $set: { updatedAt: now },
+                    $setOnInsert: { userId },
+                },
+                { upsert: true, returnDocument: 'after' }
+            );
+            if (!result) {
+                throw new Error(`incrementWalletBalanceAsync: no document returned for userId=${userId}`);
+            }
+            const { _id, ...rest } = result;
+            void _id;
+            return rest as unknown as IUserWalletEntity;
+        }, 'Error incrementing wallet balance');
+    }
+
+    /**
+     * Credits Tix to a user wallet within a single MongoDB transaction.
+     * Returns the updated wallet document, or null if the dedupKey already exists.
+     */
+    public creditTixInTransactionAsync(
+        entry: Omit<ITixLedgerEntry, '_id' | 'balanceAfter'>
+    ): Promise<IUserWalletEntity | null> {
+        return creditTixWithClientAsync(this.client, this.db, entry);
+    }
+
+    // --- Ledger Methods ---
+
+    /**
+     * Inserts a ledger entry.
+     * Returns true if inserted, false if dedupKey already exists (safe to ignore).
+     */
+    public insertLedgerEntryAsync(entry: Omit<ITixLedgerEntry, '_id'>): Promise<boolean> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.TIX_LEDGER);
+            try {
+                await collection.insertOne(entry as unknown as Document);
+                return true;
+            } catch (error: unknown) {
+                if (typeof error === 'object' && error !== null && 'code' in error && (error as Record<string, unknown>).code === 11000) {
+                    return false;
+                }
+                throw error;
+            }
+        }, 'Error inserting ledger entry');
+    }
+
+    /**
+     * Fetches a single ledger entry by its dedupKey, or null if not found.
+     */
+    public getLedgerEntryByDedupKeyAsync(dedupKey: string): Promise<ITixLedgerEntry | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.TIX_LEDGER);
+            const doc = await collection.findOne({ dedupKey });
+            return doc as unknown as ITixLedgerEntry | null;
+        }, 'Error fetching ledger entry by dedupKey');
+    }
+
+    /**
+     * Returns ledger entries for a user, sorted by createdAt descending.
+     */
+    public getLedgerEntriesAsync(userId: string, limit = 20): Promise<ITixLedgerEntry[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.TIX_LEDGER);
+            const docs = await collection
+                .find({ userId })
+                .sort({ createdAt: -1 })
+                .limit(limit)
+                .toArray();
+            return docs as unknown as ITixLedgerEntry[];
+        }, 'Error fetching ledger entries');
+    }
+
+    // --- Season History Methods ---
+
+    /**
+     * Inserts a season history snapshot for a player.
+     */
+    public insertSeasonHistoryAsync(entry: ISeasonHistoryEntry): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.RANK_SEASON_HISTORY);
+            await collection.insertOne(entry as unknown as Document);
+        }, 'Error inserting season history');
+    }
+
+    /**
+     * Returns all season history entries for a given seasonId.
+     */
+    public getSeasonHistoryAsync(seasonId: string): Promise<ISeasonHistoryEntry[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.RANK_SEASON_HISTORY);
+            const docs = await collection.find({ seasonId }).toArray();
+            return docs as unknown as ISeasonHistoryEntry[];
+        }, 'Error fetching season history');
+    }
+
+    /**
+     * Returns true if any season history entry exists for the given seasonId.
+     */
+    public hasSeasonHistoryAsync(seasonId: string): Promise<boolean> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.RANK_SEASON_HISTORY);
+            const count = await collection.countDocuments({ seasonId }, { limit: 1 });
+            return count > 0;
+        }, 'Error checking season history existence');
+    }
+
+    // --- Batch / Script Methods ---
+
+    /**
+     * Returns all player ranking documents (used by batch scripts).
+     */
+    public getAllPlayerRankingsAsync(): Promise<IPlayerRankingEntity[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.PLAYER_RANKINGS);
+            const docs = await collection.find({}).toArray();
+            return docs as unknown as IPlayerRankingEntity[];
+        }, 'Error fetching all player rankings');
+    }
+
+    /**
+     * Counts ranked games played by a user within a date window.
+     * Counts game records where (player1Id === userId OR player2Id === userId)
+     * AND matchmakingType is in the provided list AND endedAt falls in [startDate, endDate].
+     */
+    public countRankedGamesByUserInWindowAsync(
+        userId: string,
+        startDate: Date,
+        endDate: Date,
+        matchmakingTypes: string[] = ['Ranked']
+    ): Promise<number> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.GAME_RECORDS);
+            const count = await collection.countDocuments({
+                $or: [{ player1Id: userId }, { player2Id: userId }],
+                matchmakingType: { $in: matchmakingTypes },
+                endedAt: {
+                    $gte: startDate.toISOString(),
+                    $lte: endDate.toISOString(),
+                },
+            });
+            return count;
+        }, 'Error counting ranked games by user in window');
     }
 
     // Clear all data (for testing purposes only)

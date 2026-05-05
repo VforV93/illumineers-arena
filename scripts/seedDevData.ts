@@ -6,14 +6,19 @@ import process from 'process';
 import type {
     IDeckDataEntity,
     IDeckStatsEntity,
+    IGlicko2Rating,
     IGameRecordEntity,
+    IPlayerRankingEntity,
     IPlayerSnapshot,
     IRecentGameResult,
+    IRankingEntry,
+    IStatBreakdown,
     IUserProfileDataEntity,
     GameResult,
 } from '../server/services/MongoDBInterfaces';
+import { RankTier } from '../server/ranking/RankingTypes';
 import { MONGODB_DATABASE_NAME, COLLECTION_NAMES } from '../server/services/MongoDBService';
-import { LorcanaGameFormat, GamesToWinMode, MatchmakingType } from '../server/LorcanaGameFormat';
+import { LorcanaGameFormat, GamesToWinMode, MatchmakingType, Bo3SetEndedReason } from '../server/LorcanaGameFormat';
 import { Role } from '../server/utils/RoleUtils';
 import {
     createEmptyDeckStats,
@@ -99,6 +104,61 @@ const SEED_USERS: IUserProfileDataEntity[] = [
         showWelcomeMessage: false,
         needsUsernameChange: false,
     },
+    {
+        id: 'seed_simba',
+        username: 'Simba',
+        email: 'simba@dev.local',
+        createdAt: '2025-02-10T12:00:00.000Z',
+        lastLogin: '2026-03-24T10:00:00.000Z',
+        usernameLastUpdatedAt: '2025-02-10T12:00:00.000Z',
+        preferences: { cardback: '1', avatar: 'common/profile-6' },
+        showWelcomeMessage: false,
+        needsUsernameChange: false,
+    },
+    {
+        id: 'seed_elsa',
+        username: 'Elsa',
+        email: 'elsa@dev.local',
+        createdAt: '2025-04-05T08:00:00.000Z',
+        lastLogin: '2026-03-25T16:00:00.000Z',
+        usernameLastUpdatedAt: '2025-04-05T08:00:00.000Z',
+        preferences: { cardback: '1', avatar: 'common/profile-7' },
+        showWelcomeMessage: false,
+        needsUsernameChange: false,
+    },
+    {
+        id: 'seed_stitch',
+        username: 'Stitch',
+        email: 'stitch@dev.local',
+        createdAt: '2025-05-20T11:00:00.000Z',
+        lastLogin: '2026-03-26T14:00:00.000Z',
+        usernameLastUpdatedAt: '2025-05-20T11:00:00.000Z',
+        preferences: { cardback: '1', avatar: 'common/profile-8' },
+        showWelcomeMessage: false,
+        needsUsernameChange: false,
+    },
+    {
+        id: 'seed_mulan',
+        username: 'Mulan',
+        email: 'mulan@dev.local',
+        createdAt: '2025-07-15T09:00:00.000Z',
+        lastLogin: '2026-03-27T12:00:00.000Z',
+        usernameLastUpdatedAt: '2025-07-15T09:00:00.000Z',
+        preferences: { cardback: '1', avatar: 'common/profile-9' },
+        showWelcomeMessage: false,
+        needsUsernameChange: false,
+    },
+    {
+        id: 'seed_moana',
+        username: 'Moana',
+        email: 'moana@dev.local',
+        createdAt: '2025-08-01T10:00:00.000Z',
+        lastLogin: '2026-03-28T18:00:00.000Z',
+        usernameLastUpdatedAt: '2025-08-01T10:00:00.000Z',
+        preferences: { cardback: '1', avatar: 'common/profile-10' },
+        showWelcomeMessage: false,
+        needsUsernameChange: false,
+    },
 ];
 
 const ALL_USER_IDS = [
@@ -107,6 +167,11 @@ const ALL_USER_IDS = [
     'seed_qui',
     'seed_quo',
     'seed_qua',
+    'seed_simba',
+    'seed_elsa',
+    'seed_stitch',
+    'seed_mulan',
+    'seed_moana',
 ];
 
 interface DeckDefinition {
@@ -139,6 +204,21 @@ const DECK_DEFINITIONS: DeckDefinition[] = [
     { userId: 'seed_qua', deckNum: 1, name: 'Ruby Sapphire Evasive', colors: ['ruby', 'sapphire'] },
     { userId: 'seed_qua', deckNum: 2, name: 'Amber Sapphire Locations', colors: ['amber', 'sapphire'] },
     { userId: 'seed_qua', deckNum: 3, name: 'Amethyst Steel Ward', colors: ['amethyst', 'steel'] },
+    // seed_simba
+    { userId: 'seed_simba', deckNum: 1, name: 'Amber Ruby Lions', colors: ['amber', 'ruby'] },
+    { userId: 'seed_simba', deckNum: 2, name: 'Emerald Steel Pridelands', colors: ['emerald', 'steel'] },
+    // seed_elsa
+    { userId: 'seed_elsa', deckNum: 1, name: 'Sapphire Amethyst Frozen', colors: ['sapphire', 'amethyst'] },
+    { userId: 'seed_elsa', deckNum: 2, name: 'Amber Sapphire Ice', colors: ['amber', 'sapphire'] },
+    // seed_stitch
+    { userId: 'seed_stitch', deckNum: 1, name: 'Ruby Emerald Experiment', colors: ['ruby', 'emerald'] },
+    { userId: 'seed_stitch', deckNum: 2, name: 'Amethyst Steel Chaos', colors: ['amethyst', 'steel'] },
+    // seed_mulan
+    { userId: 'seed_mulan', deckNum: 1, name: 'Amber Steel Honor', colors: ['amber', 'steel'] },
+    { userId: 'seed_mulan', deckNum: 2, name: 'Ruby Sapphire Warriors', colors: ['ruby', 'sapphire'] },
+    // seed_moana
+    { userId: 'seed_moana', deckNum: 1, name: 'Emerald Sapphire Ocean', colors: ['emerald', 'sapphire'] },
+    { userId: 'seed_moana', deckNum: 2, name: 'Amber Amethyst Wayfinder', colors: ['amber', 'amethyst'] },
 ];
 
 const RECENT_SET_IDS = ['set10', 'set11'];
@@ -410,17 +490,6 @@ function getDeckColors(deckId: string): string[] {
     return def ? def.colors : [];
 }
 
-interface _GameMatchSpec {
-    player1Id: string;
-    player2Id: string;
-    player1DeckId: string;
-    player2DeckId: string;
-    format: LorcanaGameFormat;
-    mode: GamesToWinMode;
-    setId: string;
-    startedAt: Date;
-}
-
 function pickTwoDistinctUsers(): [string, string] {
     const idx1 = Math.floor(rand() * ALL_USER_IDS.length);
     let idx2 = Math.floor(rand() * (ALL_USER_IDS.length - 1));
@@ -494,10 +563,10 @@ function generateGameRecords(): IGameRecordEntity[] {
         }
     }
 
-    // We target ~2000 total game records.
+    // We target ~3000 total game records.
     // Bo1 → 1 record per match; Bo3 → 2-3 records per match.
-    // We loop until we have >= 2000 records.
-    while (records.length < 2000) {
+    // We loop until we have >= 3000 records.
+    while (records.length < 3000) {
         const [p1, p2] = pickTwoDistinctUsers();
         const p1Decks = getDeckIdsForUser(p1);
         const p2Decks = getDeckIdsForUser(p2);
@@ -590,6 +659,135 @@ function generateGameRecords(): IGameRecordEntity[] {
     return records;
 }
 
+// ---------------------------------------------------------------------------
+// Ranked snapshot helper
+// ---------------------------------------------------------------------------
+
+// Tier thresholds — inlined to avoid importing from RankingTypes
+const TIER_THRESHOLDS: { points: number; name: string; subTier: number | null }[] = [
+    { points: 0, name: 'Ink Initiate', subTier: 1 },
+    { points: 30, name: 'Ink Initiate', subTier: 2 },
+    { points: 60, name: 'Ink Initiate', subTier: 3 },
+    { points: 110, name: 'Ink Initiate', subTier: 4 },
+    { points: 160, name: 'Glimmer Caller', subTier: 1 },
+    { points: 210, name: 'Glimmer Caller', subTier: 2 },
+    { points: 260, name: 'Glimmer Caller', subTier: 3 },
+    { points: 320, name: 'Glimmer Caller', subTier: 4 },
+    { points: 385, name: 'Lore Seeker', subTier: 1 },
+    { points: 455, name: 'Lore Seeker', subTier: 2 },
+    { points: 530, name: 'Lore Seeker', subTier: 3 },
+    { points: 650, name: 'Lore Seeker', subTier: 4 },
+    { points: 770, name: 'Illuminary Adept', subTier: 1 },
+    { points: 920, name: 'Illuminary Adept', subTier: 2 },
+    { points: 1070, name: 'Illuminary Adept', subTier: 3 },
+    { points: 1300, name: 'Illuminary Adept', subTier: 4 },
+    { points: 1550, name: 'Master Illumineer', subTier: null },
+];
+
+function tierFromPoints(points: number): string {
+    let name = 'Ink Initiate';
+    let subTier: number | null = 1;
+    for (const threshold of TIER_THRESHOLDS) {
+        if (points >= threshold.points) {
+            name = threshold.name;
+            subTier = threshold.subTier;
+        }
+    }
+    return subTier != null ? `${name} - ${subTier}` : name;
+}
+
+function buildMmr(points: number): IGlicko2Rating {
+    return {
+        rating: Math.max(1, 1000 + points * 0.4 + randInt(-50, 50)),
+        rd: randInt(50, 200),
+        vol: 0.06,
+    };
+}
+
+function buildRankedSnapshot(
+    winnerId: string | 'draw',
+    p1: string,
+    p2: string,
+    _index: number
+): Partial<IGameRecordEntity> {
+    // Use index to introduce per-game variation without disturbing the global PRNG
+    // sequence — just call rand() a deterministic number of extra times based on index.
+    // (index is already determined before calling this helper, so rand() calls here
+    //  are part of the fixed sequence.)
+    const p1PointsBefore = randInt(0, 1600);
+    const p2PointsBefore = randInt(0, 1600);
+
+    let p1PointsAfter: number;
+    let p2PointsAfter: number;
+
+    if (winnerId === p1) {
+        p1PointsAfter = p1PointsBefore + 10;
+        p2PointsAfter = Math.max(0, p2PointsBefore - 5);
+    } else if (winnerId === p2) {
+        p2PointsAfter = p2PointsBefore + 10;
+        p1PointsAfter = Math.max(0, p1PointsBefore - 5);
+    } else {
+        // draw
+        p1PointsAfter = p1PointsBefore;
+        p2PointsAfter = p2PointsBefore;
+    }
+
+    const p1MmrBefore = buildMmr(p1PointsBefore);
+    const p2MmrBefore = buildMmr(p2PointsBefore);
+
+    const p1MmrAfter: IGlicko2Rating = {
+        rating: Math.max(1,
+            p1MmrBefore.rating + (winnerId === p1 ? 20 : winnerId === p2 ? -20 : 0)),
+        rd: Math.max(10, p1MmrBefore.rd - randInt(1, 10)),
+        vol: 0.06,
+    };
+    const p2MmrAfter: IGlicko2Rating = {
+        rating: Math.max(1,
+            p2MmrBefore.rating + (winnerId === p2 ? 20 : winnerId === p1 ? -20 : 0)),
+        rd: Math.max(10, p2MmrBefore.rd - randInt(1, 10)),
+        vol: 0.06,
+    };
+
+    const p1StreakBefore = randInt(0, 4);
+    const p2StreakBefore = randInt(0, 4);
+    const p1StreakAfter = winnerId === p1 ? p1StreakBefore + 1 : 0;
+    const p2StreakAfter = winnerId === p2 ? p2StreakBefore + 1 : 0;
+
+    return {
+        rankingConfigId: 'WIL:v1',
+        player1RankSnapshot: {
+            mmrBefore: p1MmrBefore,
+            mmrAfter: p1MmrAfter,
+            pointsBefore: p1PointsBefore,
+            pointsAfter: p1PointsAfter,
+            tierBefore: tierFromPoints(p1PointsBefore),
+            tierAfter: tierFromPoints(p1PointsAfter),
+            streakBefore: p1StreakBefore,
+            streakAfter: p1StreakAfter,
+            isMasterIllumineer: p1PointsAfter >= 1550,
+            ...(p1PointsAfter >= 1550 ? {
+                masterRankBefore: randInt(1, 20),
+                masterRankAfter: randInt(1, 20),
+            } : {}),
+        },
+        player2RankSnapshot: {
+            mmrBefore: p2MmrBefore,
+            mmrAfter: p2MmrAfter,
+            pointsBefore: p2PointsBefore,
+            pointsAfter: p2PointsAfter,
+            tierBefore: tierFromPoints(p2PointsBefore),
+            tierAfter: tierFromPoints(p2PointsAfter),
+            streakBefore: p2StreakBefore,
+            streakAfter: p2StreakAfter,
+            isMasterIllumineer: p2PointsAfter >= 1550,
+            ...(p2PointsAfter >= 1550 ? {
+                masterRankBefore: randInt(1, 20),
+                masterRankAfter: randInt(1, 20),
+            } : {}),
+        },
+    };
+}
+
 function buildBo1Game(
     index: number,
     matchId: string,
@@ -657,6 +855,9 @@ function buildBo1Game(
                 message: { alert: { type: 'info', message: 'Game ended' } },
             },
         ],
+        ...(matchmakingType === MatchmakingType.Ranked
+            ? buildRankedSnapshot(winnerId, p1, p2, index)
+            : {}),
     };
 }
 
@@ -760,6 +961,9 @@ function buildBo3Games(
                     message: { alert: { type: 'info', message: 'Game ended' } },
                 },
             ],
+            ...(matchmakingType === MatchmakingType.Ranked
+                ? buildRankedSnapshot(winnerId, p1, p2, startIndex + records.length)
+                : {}),
         };
 
         // On the final game of the set, record how it ended
@@ -768,7 +972,7 @@ function buildBo3Games(
                 gamesToWinMode: GamesToWinMode.BestOfThree,
                 currentGameNumber: gameNum,
                 winnerIdsInOrder: [...winnerIdsInOrder],
-                setEndResult: { endedReason: 'wonTwoGames' as any },
+                setEndResult: { endedReason: Bo3SetEndedReason.WonTwoGames },
             };
         }
 
@@ -798,6 +1002,23 @@ async function seedGameRecords(
 // ---------------------------------------------------------------------------
 // Step 4: Compute and seed deck stats
 // ---------------------------------------------------------------------------
+
+function ensureMatchStatsInitialized(
+    bd: IStatBreakdown
+): asserts bd is IStatBreakdown & Required<Pick<IStatBreakdown, 'matchStats' | 'matchMatchups' | 'currentMatchWinStreak' | 'longestMatchWinStreak'>> {
+    if (!bd.matchStats) {
+        bd.matchStats = createEmptyStatBlock();
+    }
+    if (!bd.matchMatchups) {
+        bd.matchMatchups = [];
+    }
+    if (bd.currentMatchWinStreak == null) {
+        bd.currentMatchWinStreak = 0;
+    }
+    if (bd.longestMatchWinStreak == null) {
+        bd.longestMatchWinStreak = 0;
+    }
+}
 
 function computeDeckStats(
     records: IGameRecordEntity[],
@@ -866,18 +1087,7 @@ function computeDeckStats(
                 updateStatBlock(stats.overallMatch, result, otp);
                 updateByTurnRecord(stats.overallMatchByTurn, turnNum, result, otp);
 
-                if (!bd.matchStats) {
-                    bd.matchStats = createEmptyStatBlock();
-                }
-                if (!bd.matchMatchups) {
-                    bd.matchMatchups = [];
-                }
-                if (bd.currentMatchWinStreak == null) {
-                    bd.currentMatchWinStreak = 0;
-                }
-                if (bd.longestMatchWinStreak == null) {
-                    bd.longestMatchWinStreak = 0;
-                }
+                ensureMatchStatsInitialized(bd);
 
                 updateStatBlock(bd.matchStats, result, otp);
                 updateByTurnRecord(bd.byTurnMatch, turnNum, result, otp);
@@ -986,18 +1196,7 @@ function computeDeckStats(
 
             // Breakdown-level match stats
             const bd = findOrCreateBreakdown(stats, { matchmakingType, format, mode, setId });
-            if (!bd.matchStats) {
-                bd.matchStats = createEmptyStatBlock();
-            }
-            if (!bd.matchMatchups) {
-                bd.matchMatchups = [];
-            }
-            if (bd.currentMatchWinStreak == null) {
-                bd.currentMatchWinStreak = 0;
-            }
-            if (bd.longestMatchWinStreak == null) {
-                bd.longestMatchWinStreak = 0;
-            }
+            ensureMatchStatsInitialized(bd);
 
             updateStatBlock(bd.matchStats, matchResult, otp);
             updateByTurnRecord(bd.byTurnMatch, matchTurnNumber, matchResult, otp);
@@ -1046,8 +1245,258 @@ async function seedDeckStats(
     console.log(`  Done. Upserted ${statsEntities.length} deck stats entries.`);
 }
 
+// ---------------------------------------------------------------------------
+// Step 5: Seed player rankings
+// ---------------------------------------------------------------------------
+
+const RANKING_SEEDS: { userId: string; baseRating: number; points: number; tier: RankTier; subTier: number | null; isMaster: boolean }[] = [
+    // 5 Master Illumineers — ranked by MMR leaderboard
+    { userId: 'dev_exe66', baseRating: 1350, points: 1560, tier: RankTier.MasterIllumineer, subTier: null, isMaster: true },
+    { userId: 'seed_elsa', baseRating: 1350, points: 1560, tier: RankTier.MasterIllumineer, subTier: null, isMaster: true },
+    { userId: 'dev_th3w4y', baseRating: 1300, points: 600, tier: RankTier.LoreSeeker, subTier: 3, isMaster: false },
+    { userId: 'seed_simba', baseRating: 1250, points: 1560, tier: RankTier.MasterIllumineer, subTier: null, isMaster: true },
+    { userId: 'seed_mulan', baseRating: 1200, points: 1555, tier: RankTier.MasterIllumineer, subTier: null, isMaster: true },
+    // Remaining 5 — spread across lower tiers
+    { userId: 'seed_qui', baseRating: 1100, points: 1300, tier: RankTier.IlluminaryAdept, subTier: 4, isMaster: false },
+    { userId: 'seed_quo', baseRating: 1050, points: 920, tier: RankTier.IlluminaryAdept, subTier: 2, isMaster: false },
+    { userId: 'seed_stitch', baseRating: 1000, points: 530, tier: RankTier.LoreSeeker, subTier: 3, isMaster: false },
+    { userId: 'seed_qua', baseRating: 950, points: 260, tier: RankTier.GlimmerCaller, subTier: 3, isMaster: false },
+    { userId: 'seed_moana', baseRating: 900, points: 60, tier: RankTier.InkInitiate, subTier: 3, isMaster: false },
+];
+
+// Returns the { tier, subTier } pair that corresponds to a given points total,
+// using the inline TIER_THRESHOLDS table.  The enum string values match the
+// `name` strings in that table so a direct cast is safe.
+function tierObjectFromPoints(points: number): { tier: RankTier; subTier: number | null } {
+    let result = TIER_THRESHOLDS[0];
+    for (const threshold of TIER_THRESHOLDS) {
+        if (points >= threshold.points) {
+            result = threshold;
+        }
+    }
+    return { tier: result.name as RankTier, subTier: result.subTier };
+}
+
+// Base total-games ranges and win-rate by tier (approximate)
+const TIER_GAME_RANGE: Record<string, { min: number; max: number; winRate: number }> = {
+    [RankTier.MasterIllumineer]: { min: 100, max: 150, winRate: 0.65 },
+    [RankTier.IlluminaryAdept]: { min: 70, max: 100, winRate: 0.60 },
+    [RankTier.LoreSeeker]: { min: 50, max: 80, winRate: 0.55 },
+    [RankTier.GlimmerCaller]: { min: 30, max: 60, winRate: 0.50 },
+    [RankTier.InkInitiate]: { min: 15, max: 35, winRate: 0.45 },
+};
+const MI_POINTS_THRESHOLD = 1550;
+
+function buildPlayerRankings(): IPlayerRankingEntity[] {
+    return RANKING_SEEDS.map((seed) => {
+        const rankings: Record<string, IRankingEntry> = {};
+        const keys = [
+            'Ranked:core:bestOfOne',
+            'Ranked:core:bestOfThree',
+            'Quick:core:bestOfOne',
+            'Quick:core:bestOfThree',
+        ];
+
+        for (const key of keys) {
+            const isRanked = key.startsWith('Ranked:');
+            const ratingVariation = randInt(-50, 50);
+            const entry: IRankingEntry = {
+                mmr: {
+                    rating: seed.baseRating + ratingVariation,
+                    rd: randInt(100, 250),
+                    vol: 0.06,
+                },
+            };
+
+            if (isRanked) {
+                entry.points = seed.points;
+                entry.tier = seed.tier;
+                entry.subTier = seed.subTier;
+                entry.winStreak = randInt(0, 3);
+                entry.isMasterIllumineer = seed.isMaster;
+            }
+
+            // W/L/D counters
+            if (isRanked) {
+                const range = TIER_GAME_RANGE[seed.tier] ?? { min: 20, max: 80, winRate: 0.50 };
+                const baseTotal = randInt(range.min, range.max);
+                // ±10% variance on total
+                const totalVariance = Math.round(baseTotal * 0.1);
+                const total = Math.max(1, baseTotal + randInt(-totalVariance, totalVariance));
+                // draws: 0–3% of total
+                const drawFrac = rand() * 0.03;
+                const draws = Math.round(total * drawFrac);
+                const remaining = total - draws;
+                // ±10% variance on win rate
+                const winRateVariance = 0.10 * range.winRate;
+                const effectiveWinRate = Math.min(0.95, Math.max(0.05,
+                    range.winRate + (rand() * 2 - 1) * winRateVariance
+                ));
+                const wins = Math.round(remaining * effectiveWinRate);
+                const losses = remaining - wins;
+                entry.wins = wins;
+                entry.losses = losses;
+                entry.draws = draws;
+
+                // Peak ranked fields
+                const rawPeak = seed.points + randInt(0, 60);
+                const peakPoints = seed.isMaster ? Math.max(rawPeak, MI_POINTS_THRESHOLD) : rawPeak;
+                entry.peakPoints = peakPoints;
+                const peakTierObj = seed.isMaster
+                    ? { tier: RankTier.MasterIllumineer, subTier: null }
+                    : tierObjectFromPoints(peakPoints);
+                entry.peakTier = peakTierObj.tier;
+                entry.peakSubTier = peakTierObj.subTier;
+            } else {
+                // Quick keys — use a generic 20–80 range, no tier bias
+                const total = randInt(20, 80);
+                const draws = Math.round(total * rand() * 0.03);
+                const remaining = total - draws;
+                const wins = Math.round(remaining * (0.40 + rand() * 0.20));
+                const losses = remaining - wins;
+                entry.wins = wins;
+                entry.losses = losses;
+                entry.draws = draws;
+            }
+
+            // Peak MMR — always >= current, for all keys
+            entry.peakMmrRating = entry.mmr.rating + randInt(0, 80);
+
+            rankings[key] = entry;
+        }
+
+        return {
+            userId: seed.userId,
+            rankings,
+            updatedAt: new Date().toISOString(),
+        };
+    });
+}
+
+async function seedRankingConfig(db: ReturnType<MongoClient['db']>): Promise<void> {
+    console.log('\n--- Step 5: Seed RANK_rankingConfig ---');
+    const collection = db.collection('RANK_rankingConfig');
+
+    // Drop existing docs so re-seeding is idempotent
+    await collection.deleteMany({});
+
+    const tierProgression = [
+        { tier: 'Ink Initiate', subTier: 1, pointsThreshold: 0, winPoints: 10, lossPoints: 0, canDeRank: false, hasStreakBonus: true },
+        { tier: 'Ink Initiate', subTier: 2, pointsThreshold: 30, winPoints: 10, lossPoints: 0, canDeRank: true, hasStreakBonus: true },
+        { tier: 'Ink Initiate', subTier: 3, pointsThreshold: 60, winPoints: 10, lossPoints: 0, canDeRank: true, hasStreakBonus: true },
+        { tier: 'Ink Initiate', subTier: 4, pointsThreshold: 110, winPoints: 10, lossPoints: 0, canDeRank: true, hasStreakBonus: true },
+        { tier: 'Glimmer Caller', subTier: 1, pointsThreshold: 160, winPoints: 10, lossPoints: -5, canDeRank: false, hasStreakBonus: true },
+        { tier: 'Glimmer Caller', subTier: 2, pointsThreshold: 210, winPoints: 10, lossPoints: -5, canDeRank: true, hasStreakBonus: true },
+        { tier: 'Glimmer Caller', subTier: 3, pointsThreshold: 260, winPoints: 10, lossPoints: -5, canDeRank: true, hasStreakBonus: true },
+        { tier: 'Glimmer Caller', subTier: 4, pointsThreshold: 320, winPoints: 10, lossPoints: -5, canDeRank: true, hasStreakBonus: true },
+        { tier: 'Lore Seeker', subTier: 1, pointsThreshold: 385, winPoints: 10, lossPoints: -7, canDeRank: true, hasStreakBonus: true },
+        { tier: 'Lore Seeker', subTier: 2, pointsThreshold: 455, winPoints: 10, lossPoints: -7, canDeRank: true, hasStreakBonus: true },
+        { tier: 'Lore Seeker', subTier: 3, pointsThreshold: 530, winPoints: 10, lossPoints: -7, canDeRank: true, hasStreakBonus: true },
+        { tier: 'Lore Seeker', subTier: 4, pointsThreshold: 650, winPoints: 10, lossPoints: -7, canDeRank: true, hasStreakBonus: true },
+        { tier: 'Illuminary Adept', subTier: 1, pointsThreshold: 770, winPoints: 10, lossPoints: -10, canDeRank: true, hasStreakBonus: false },
+        { tier: 'Illuminary Adept', subTier: 2, pointsThreshold: 920, winPoints: 10, lossPoints: -10, canDeRank: true, hasStreakBonus: false },
+        { tier: 'Illuminary Adept', subTier: 3, pointsThreshold: 1070, winPoints: 10, lossPoints: -10, canDeRank: true, hasStreakBonus: false },
+        { tier: 'Illuminary Adept', subTier: 4, pointsThreshold: 1300, winPoints: 10, lossPoints: -10, canDeRank: true, hasStreakBonus: false },
+        { tier: 'Master Illumineer', subTier: null, pointsThreshold: 1550, winPoints: 0, lossPoints: 0, canDeRank: false, hasStreakBonus: false },
+    ];
+
+    const streakBonuses = [
+        { consecutiveWins: 2, bonusPoints: 3 },
+        { consecutiveWins: 3, bonusPoints: 6 },
+        { consecutiveWins: 4, bonusPoints: 9 },
+        { consecutiveWins: 5, bonusPoints: 12 },
+    ];
+
+    await collection.insertOne({
+        version: 1,
+        createdAt: new Date(),
+        isActive: false,
+        validFrom: new Date('2026-05-18T02:00:00.000Z'),
+        validTo: new Date('2026-07-13T02:00:00.000Z'),
+        setId: 'set12',
+        RANK_tierProgression: tierProgression,
+        RANK_streakBonuses: streakBonuses,
+        weeklyRewardConfig: {
+            enabled: true,
+            tixByTierAndSubTier: [
+                { tier: 0, subTier: 1, tix: 3 },
+                { tier: 0, subTier: 2, tix: 5 },
+                { tier: 0, subTier: 3, tix: 7 },
+                { tier: 0, subTier: 4, tix: 9 },
+                { tier: 1, subTier: 1, tix: 10 },
+                { tier: 1, subTier: 2, tix: 13 },
+                { tier: 1, subTier: 3, tix: 16 },
+                { tier: 1, subTier: 4, tix: 20 },
+                { tier: 2, subTier: 1, tix: 20 },
+                { tier: 2, subTier: 2, tix: 25 },
+                { tier: 2, subTier: 3, tix: 30 },
+                { tier: 2, subTier: 4, tix: 37 },
+                { tier: 3, subTier: 1, tix: 35 },
+                { tier: 3, subTier: 2, tix: 42 },
+                { tier: 3, subTier: 3, tix: 50 },
+                { tier: 3, subTier: 4, tix: 60 },
+                { tier: 4, subTier: null, tix: 80 },
+            ],
+            gamesThresholds: [
+                { minGames: 0, multiplier: 0 },
+                { minGames: 50, multiplier: 1.0 },
+                { minGames: 60, multiplier: 1.02 },
+                { minGames: 70, multiplier: 1.04 },
+                { minGames: 80, multiplier: 1.06 },
+                { minGames: 90, multiplier: 1.08 },
+                { minGames: 100, multiplier: 1.1 },
+                { minGames: 110, multiplier: 1.12 },
+                { minGames: 120, multiplier: 1.14 },
+                { minGames: 130, multiplier: 1.16 },
+                { minGames: 140, multiplier: 1.18 },
+                { minGames: 150, multiplier: 1.2 },
+            ],
+            eligibleMatchmakingTypes: ['Ranked'],
+            modeMultipliers: { bestOfThree: 1.1 },
+            miTopRewards: [
+                { topPercent: 5, tix: 800 },
+                { topPercent: 10, tix: 600 },
+                { topPercent: 25, tix: 450 },
+                { topPercent: 50, tix: 350 },
+            ],
+        },
+        seasonConfig: {
+            endReward: {
+                enabled: true,
+                tixByTier: { 0: 25, 1: 50, 2: 100, 3: 175, 4: 250 },
+            },
+        },
+    });
+
+    console.log('  Seeded RANK_rankingConfig (version 1) with weeklyRewardConfig and seasonConfig');
+}
+
+async function seedPlayerRankings(db: ReturnType<MongoClient['db']>): Promise<void> {
+    console.log('\n--- Step 6: Seeding player rankings ---');
+    const collection = db.collection('RANK_playerRankings');
+    const rankings = buildPlayerRankings();
+
+    for (const ranking of rankings) {
+        await collection.replaceOne(
+            { userId: ranking.userId },
+            ranking,
+            { upsert: true }
+        );
+        const rankedEntry = ranking.rankings['Ranked:core:bestOfOne'];
+        console.log(
+            `  Upserted ranking for ${ranking.userId}: ` +
+            `MMR=${Math.round(rankedEntry.mmr.rating)} | ` +
+            (rankedEntry.tier
+                ? `${rankedEntry.tier}${rankedEntry.subTier ? '-' + rankedEntry.subTier : ''} (${rankedEntry.points}pts)`
+                : 'Quick only') +
+                ` | ${rankedEntry.wins ?? 0}W/${rankedEntry.losses ?? 0}L/${rankedEntry.draws ?? 0}D`
+        );
+    }
+    console.log(`  Done. Upserted ${rankings.length} player ranking entries.`);
+}
+
 async function ensureStatsCollections(db: ReturnType<MongoClient['db']>): Promise<void> {
-    console.log('\n--- Step 5: Ensuring stats collections & indexes ---');
+    console.log('\n--- Step 7: Ensuring stats collections & indexes ---');
 
     const specs: { name: string; index: Record<string, 1>; key: string }[] = [
         { name: COLLECTION_NAMES.STATS_DAILY_GAME_STATS, index: { date: 1 }, key: 'date' },
@@ -1098,7 +1547,13 @@ async function main() {
         const statsEntities = computeDeckStats(gameRecords, decks);
         await seedDeckStats(db, statsEntities);
 
-        // Step 5: Ensure stats collections (daily / weekly / set) with their unique indexes
+        // Step 5: Ranking config
+        await seedRankingConfig(db);
+
+        // Step 6: Player rankings
+        await seedPlayerRankings(db);
+
+        // Step 7: Ensure stats collections (daily / weekly / set) with their unique indexes
         await ensureStatsCollections(db);
 
         console.log('\nAll done. Dev data seed complete.');

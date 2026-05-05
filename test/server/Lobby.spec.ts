@@ -388,6 +388,43 @@ describe('Lobby freeChat tests', function () {
                 const state = (lobby as any).getLobbyState(lobby.users[0]);
                 expect(state.freeChatEnabled).toBe(false);
             });
+
+            // ─── rankingUpdate reconnect snapshot ────────────────────────────
+
+            it('includes rankingUpdate for player 1 when rankingUpdateResult is set', function () {
+                const p1Snapshot = { mmrBefore: { rating: 1000, rd: 200, vol: 0.06 }, mmrAfter: { rating: 1020, rd: 195, vol: 0.06 } };
+                const p2Snapshot = { mmrBefore: { rating: 1000, rd: 200, vol: 0.06 }, mmrAfter: { rating: 980, rd: 195, vol: 0.06 } };
+                (lobby as any).rankingUpdateResult = { player1: p1Snapshot, player2: p2Snapshot };
+                (lobby as any).rankingUpdatePlayerIds = [lobby.users[0].id, lobby.users[1].id];
+
+                const state = (lobby as any).getLobbyState(lobby.users[0]);
+                expect(state.rankingUpdate).toEqual(p1Snapshot);
+            });
+
+            it('includes rankingUpdate for player 2 when rankingUpdateResult is set', function () {
+                const p1Snapshot = { mmrBefore: { rating: 1000, rd: 200, vol: 0.06 }, mmrAfter: { rating: 1020, rd: 195, vol: 0.06 } };
+                const p2Snapshot = { mmrBefore: { rating: 1000, rd: 200, vol: 0.06 }, mmrAfter: { rating: 980, rd: 195, vol: 0.06 } };
+                (lobby as any).rankingUpdateResult = { player1: p1Snapshot, player2: p2Snapshot };
+                (lobby as any).rankingUpdatePlayerIds = [lobby.users[0].id, lobby.users[1].id];
+
+                const state = (lobby as any).getLobbyState(lobby.users[1]);
+                expect(state.rankingUpdate).toEqual(p2Snapshot);
+            });
+
+            it('omits rankingUpdate when rankingUpdateResult is not set', function () {
+                const state = (lobby as any).getLobbyState(lobby.users[0]);
+                expect(state.rankingUpdate).toBeUndefined();
+            });
+
+            it('omits rankingUpdate for a user whose id does not match either player', function () {
+                const p1Snapshot = { mmrBefore: { rating: 1000, rd: 200, vol: 0.06 }, mmrAfter: { rating: 1020, rd: 195, vol: 0.06 } };
+                const p2Snapshot = { mmrBefore: { rating: 1000, rd: 200, vol: 0.06 }, mmrAfter: { rating: 980, rd: 195, vol: 0.06 } };
+                (lobby as any).rankingUpdateResult = { player1: p1Snapshot, player2: p2Snapshot };
+                (lobby as any).rankingUpdatePlayerIds = ['other-player-1', 'other-player-2'];
+
+                const state = (lobby as any).getLobbyState(lobby.users[0]);
+                expect(state.rankingUpdate).toBeUndefined();
+            });
         });
     });
 });

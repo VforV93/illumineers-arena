@@ -1,7 +1,9 @@
+import type { ObjectId } from 'mongodb';
 import type { Rarity, VariantCardEffect } from '../game/core/Constants';
 import type { Role, RoleSource } from '../utils/RoleUtils';
 import type { GamesToWinMode, IGameWinHistory, LorcanaGameFormat, Bo3SetEndedReason, MatchmakingType } from '../LorcanaGameFormat';
 import type { ISerializedMessage } from '../game/Interfaces';
+import type { IGlicko2Rating, IRankingEntry, RankTier, ITierDefinition, IStreakBonus } from '../ranking/RankingTypes';
 
 export enum ModerationType {
     Mute = 'Mute',
@@ -186,6 +188,20 @@ export interface IDeckStatsEntity {
     updatedAt: string;            // ISO string
 }
 
+export interface IPlayerRankSnapshot {
+    mmrBefore: IGlicko2Rating;
+    mmrAfter: IGlicko2Rating;
+    pointsBefore?: number;
+    pointsAfter?: number;
+    tierBefore?: string;   // pre-formatted string, e.g. "GlimmerCaller - 2"
+    tierAfter?: string;
+    streakBefore?: number;
+    streakAfter?: number;
+    isMasterIllumineer?: boolean;
+    masterRankBefore?: number;  // leaderboard rank among Master Illumineers before game
+    masterRankAfter?: number;   // leaderboard rank among Master Illumineers after game
+}
+
 // Interface for game record
 export interface IPlayerSnapshot {
     userId: string;
@@ -231,6 +247,10 @@ export interface IGameRecordEntity {
     chatLog: ISerializedMessage[];
     player1Snapshot: IPlayerSnapshot;
     player2Snapshot: IPlayerSnapshot;
+    // Optional ranking snapshots (populated for Ranked matchmaking)
+    rankingConfigId?: string;   // composite "setId:vVersion" e.g. "WIL:v1" — references RANK_rankingConfig
+    player1RankSnapshot?: IPlayerRankSnapshot;
+    player2RankSnapshot?: IPlayerRankSnapshot;
 }
 
 // Interface for variant card preferences
@@ -430,3 +450,86 @@ export interface IEmailWhitelistEntry {
     email: string;
     createdAt?: string;
 }
+
+// --- Player Ranking ---
+
+/**
+ * Persisted document for a single player's ranking data.
+ * Rankings are stored per-player. Each ranking key (matchmakingType:format:mode)
+ * maps to an IRankingEntry.
+ */
+export interface IPlayerRankingEntity {
+    _id?: string; // MongoDB ObjectId
+    userId: string; // Unique per player
+    /** Map from ranking key (e.g. "Ranked:core:bestOfOne") to that player's entry */
+    rankings: Record<string, IRankingEntry>;
+    updatedAt: string; // ISO string
+}
+
+// --- Ranking Config ---
+
+// --- Wallet & Tix ---
+
+export interface IWeeklyRewardThreshold {
+    minGames: number;    // inclusive lower bound of bracket
+    multiplier: number;  // 0 = no reward, 1.0 = 100%, 1.2 = 120%
+}
+
+export interface ITierSubTierReward {
+    tier: number;           // RankTier enum value (0–4)
+    subTier: number | null; // null for Master Illumineer (has no sub-tiers)
+    tix: number;
+}
+
+export interface IWeeklyMiTopReward {
+    topPercent: number;  // e.g. 5 | 10 | 25 | 50 — "in the top X% of MI players"
+    tix: number;         // base tix for this bracket (before games multiplier)
+}
+
+export interface IWeeklyRewardConfig {
+    enabled: boolean;
+    tixByTierAndSubTier: ITierSubTierReward[];
+    gamesThresholds: IWeeklyRewardThreshold[];  // sorted ascending by minGames
+    eligibleMatchmakingTypes: string[];         // e.g. ['Ranked']
+    modeMultipliers?: Record<string, number>;  // GamesToWinMode string → multiplier, e.g. { "bestOfThree": 1.1 }. Absent keys default to 1.0.
+    miTopRewards?: IWeeklyMiTopReward[];  // sorted ascending by topPercent; most exclusive checked first
+}
+
+export interface ISeasonEndRewardConfig {
+    enabled: boolean;
+    tixByTier: Record<number, number>;  // RankTier enum value (0–4) → tix for finishing at that tier
+}
+
+export interface ISeasonConfig {
+    // Soft reset rule is fixed by design: drop one tier, sub-tier 1, streak 0, MMR untouched.
+    endReward: ISeasonEndRewardConfig;
+}
+
+export interface ISeasonHistoryEntry {
+    userId: string;
+    seasonId: string;       // e.g. "set12:v1"
+    snapshotAt: string;     // ISO timestamp
+    finalRankings: Record<string, unknown>;  // copy of IRankingEntry map at time of reset
+}
+
+/**
+ * Versioned ranking configuration document.
+ * Only one document has isActive: true at any time.
+ * On reload a new document is inserted with version = maxVersion + 1.
+ */
+export interface IRankingConfigEntity {
+    _id?: ObjectId;
+    version: number;
+    createdAt: Date;
+    isActive: boolean;
+    validFrom: Date;
+    validTo: Date;
+    setId: string;  // references lorcanaSets collection
+    RANK_tierProgression: ITierDefinition[];
+    RANK_streakBonuses: IStreakBonus[];
+    weeklyRewardConfig?: IWeeklyRewardConfig;
+    seasonConfig?: ISeasonConfig;
+}
+
+// Re-export so callers don't need to import from two places
+export type { IGlicko2Rating, IRankingEntry, RankTier, ITierDefinition, IStreakBonus };

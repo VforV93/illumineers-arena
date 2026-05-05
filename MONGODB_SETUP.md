@@ -15,7 +15,7 @@ Add these environment variables to your `.env` file:
 ```bash
 # MongoDB Configuration
 USE_LOCAL_MONGODB=true
-MONGODB_URI=mongodb://illumineers-user:illumineers-password@localhost:27017/illumineers-global
+MONGODB_URI=mongodb://illumineers-user:illumineers-password@localhost:27017/illumineers-global?replicaSet=rs0
 ENVIRONMENT=development
 
 # Email access control (optional; used to seed the MongoDB collection when empty)
@@ -27,9 +27,31 @@ GAME_NODE_SOCKET_IO_PORT="9500"
 NEXTAUTH_SECRET=<your-nextauth-secret>
 ```
 
-### 3. Start MongoDB Container
+### 3. Start MongoDB
+
+MongoDB runs as three coordinated services (all started together):
+
+| Service | Role |
+|---|---|
+| `mongodb-keyfile-init` | One-shot: generates the keyfile required by auth + replica set mode, then exits |
+| `illumineers-mongodb-local` | The MongoDB server (single-node replica set, required for multi-document transactions) |
+| `mongodb-rs-init` | One-shot: waits for the server to be healthy, calls `rs.initiate()`, then exits |
+
 ```bash
-docker-compose up -d mongodb-local
+docker compose up -d
+```
+
+Wait ~20 seconds, then verify the replica set is healthy:
+
+```bash
+docker exec -it illumineers-mongodb-local mongosh -u admin -p password --eval "rs.status()" --quiet
+# Expected: "stateStr" : "PRIMARY"
+```
+
+To recreate from scratch (wipes all local data):
+
+```bash
+docker compose down -v && docker compose up -d
 ```
 
 ### 4. Test Connection

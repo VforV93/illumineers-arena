@@ -1,5 +1,9 @@
 // MongoDB initialization script for local development
-// This script runs when the MongoDB container starts for the first time
+// This script runs when the MongoDB container starts for the first time.
+// NOTE: rs.initiate() is NOT called here — it runs in the mongodb-rs-init
+// service (docker-compose.yml) after this container is healthy, because
+// the Docker entrypoint bootstraps auth against a temporary standalone mongod
+// and rs.initiate() has no effect there.
 
 // Switch to the karabast-global database
 db = db.getSiblingDB('illumineers-global');

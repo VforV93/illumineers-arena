@@ -27,15 +27,22 @@ import type { Role } from '../utils/RoleUtils';
 import type { Player } from '../game/core/Player';
 import { formatBugReport } from '../utils/bugreport/BugReportFormatter';
 import type { DiscordDispatcher } from '../game/core/DiscordDispatcher';
-import type { IQueueFormatKey } from './QueueHandler';
+import type { IQueueFormatKey, IRankedLobbyUserSnapshot } from './QueueHandler';
 import { SimpleActionTimer } from '../game/core/actionTimer/SimpleActionTimer';
 import { PlayerTimeRemainingStatus } from '../game/core/actionTimer/IActionTimer';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
-import type { IBo3SetEndResultEntity, IGameRecordEntity, IPlayerSnapshot, GameResult } from '../services/MongoDBInterfaces';
+import type { IBo3SetEndResultEntity, IGameRecordEntity, IPlayerRankSnapshot, IPlayerSnapshot, GameResult } from '../services/MongoDBInterfaces';
 import { getRuntimeSettings } from '../runtimeSettings';
 import { BOT_DECK_COLORS } from '../bot/BotDeckProvider';
 import { DeckStatsService, buildStatsContextAsync } from '../services/DeckStatsService';
 import type { IGameStatsContext, IGameStatsEntry } from '../services/DeckStatsService';
+
+
+import type { IRankingUpdateResult, IPlayerRankingSnapshot } from '../ranking/RankingService';
+import { getRankingConfig } from '../ranking/rankingConfig';
+
+/** Convenience alias for the resolved, non-null MongoDB service instance. */
+type MongoService = NonNullable<Awaited<ReturnType<typeof getMongoDbServiceAsync>>>;
 
 const MAX_CHAT_MESSAGE_LENGTH = 500;
 
@@ -57,6 +64,10 @@ interface LobbyUserWrapper extends LobbySpectatorWrapper {
     importDeckValidationErrors?: IDeckValidationFailures;
     reportedBugs: number;
     role: Role;
+    rankedLobbySnapshot?: IRankedLobbyUserSnapshot;
+
+    /** Glicko-2 rating at queue-join time; preserved so requeue paths can restore it. */
+    mmr?: number;
 }
 
 export interface RematchRequest {
@@ -161,6 +172,19 @@ export class Lobby {
 
     private readonly deckStatsService = new DeckStatsService();
 
+    /** Ranking update result, stored for inclusion in the game record */
+    private rankingUpdateResult?: IRankingUpdateResult;
+
+    /**
+     * Player IDs corresponding to player1/player2 in {@link rankingUpdateResult}.
+     * Stored at the same time as rankingUpdateResult so getLobbyState can
+     * resolve the per-user snapshot without re-querying the game object.
+     */
+    private rankingUpdatePlayerIds?: [string, string];
+
+    /** Promise that resolves when the ranking update for the current terminal game is complete */
+    private rankingUpdatePromise?: Promise<void>;
+
     public constructor(
         lobbyName: string,
         matchmakingType: MatchmakingType,
@@ -173,14 +197,14 @@ export class Lobby {
         testGameBuilder?: any
     ) {
         Contract.assertTrue(
-            [MatchmakingType.Custom, MatchmakingType.Private, MatchmakingType.Quick, MatchmakingType.Bot].includes(matchmakingType),
+            [MatchmakingType.Custom, MatchmakingType.Private, MatchmakingType.Quick, MatchmakingType.Ranked, MatchmakingType.Bot].includes(matchmakingType),
             `Lobby game type ${matchmakingType} doesn't match any MatchmakingType values`
         );
         this._id = uuid();
         this._currentMatchId = uuid();
         this._lobbyName = lobbyName || `Game #${this._id.substring(0, 6)}`;
         this.gameChat = new GameChat(() => this.sendLobbyState());
-        this.connectionLink = (matchmakingType !== MatchmakingType.Quick && matchmakingType !== MatchmakingType.Bot) ? this.createLobbyLink() : null;
+        this.connectionLink = (matchmakingType !== MatchmakingType.Quick && matchmakingType !== MatchmakingType.Ranked && matchmakingType !== MatchmakingType.Bot) ? this.createLobbyLink() : null;
         this.isPrivate = matchmakingType === MatchmakingType.Private || matchmakingType === MatchmakingType.Bot;
         this.matchmakingType = matchmakingType;
         this.cardDataGetter = cardDataGetter;
@@ -219,7 +243,7 @@ export class Lobby {
     }
 
     public get queueFormatKey(): IQueueFormatKey {
-        return { LorcanaFormat: this.format, gamesToWinMode: this.gamesToWinMode };
+        return { matchmakingType: this.matchmakingType, LorcanaFormat: this.format, gamesToWinMode: this.gamesToWinMode };
     }
 
     private get useActionTimers(): boolean {
@@ -227,7 +251,7 @@ export class Lobby {
             return false;
         }
         return (
-            (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Custom) &&
+            (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Ranked || this.matchmakingType === MatchmakingType.Custom) &&
             (process.env.ENVIRONMENT !== 'development' || process.env.USE_LOCAL_ACTION_TIMER === 'true')
         );
     }
@@ -356,6 +380,16 @@ export class Lobby {
     }
 
     public getLobbyState(user: LobbyUserWrapper): any {
+        let rankingUpdate: IPlayerRankingSnapshot | undefined;
+        if (this.rankingUpdateResult && this.rankingUpdatePlayerIds) {
+            const [p1Id, p2Id] = this.rankingUpdatePlayerIds;
+            if (user.id === p1Id) {
+                rankingUpdate = this.rankingUpdateResult.player1;
+            } else if (user.id === p2Id) {
+                rankingUpdate = this.rankingUpdateResult.player2;
+            }
+        }
+
         return {
             id: this._id,
             lobbyName: this._lobbyName,
@@ -379,6 +413,7 @@ export class Lobby {
             proceedToNextGameCountdownEndsAt: this.bo3TransitionCountdownEndsAt,
             sideboardTimeoutStatus: this.bo3LobbyReadyTimer?.timeRemainingStatus,
             freeChatEnabled: this.freeChatEnabled,
+            rankingUpdate,
         };
     }
 
@@ -405,6 +440,7 @@ export class Lobby {
             role: user.role,
             authenticated: authenticatedStatus,
             chatDisabled: false, // user.socket?.user.getModeration()?.moderationType === ModerationType.Mute || user.id === this.userWhoMutedChat,
+            ...(user.rankedLobbySnapshot != null ? { rankedLobbySnapshot: user.rankedLobbySnapshot } : {}),
         };
 
         const extendedData = fullData ? {
@@ -486,7 +522,7 @@ export class Lobby {
         user.socket = socket;
     }
 
-    public async addLobbyUserAsync(user: User, socket: Socket): Promise<void> {
+    public async addLobbyUserAsync(user: User, socket: Socket, mmr?: number): Promise<void> {
         const existingUser = this.users.find((u) => u.id === user.getId());
 
         Contract.assertFalse(!existingUser && this.isFilled(), `Attempting to add user ${user.getId()} to lobby ${this.id}, but the lobby already has ${this.users.length} users`);
@@ -525,6 +561,7 @@ export class Lobby {
                 reportedBugs: 0,
                 role: user.getRole(),
                 user,
+                mmr,
             });
             logger.info(`Lobby: adding username: ${user.getUsername()}, id: ${user.getId()}, socket id: ${socket.id} to users list (${this.users.length} user(s))`, { lobbyId: this.id, userName: user.getUsername(), userId: user.getId() });
             this.gameChat.addMessage(`${user.getUsername()} has joined the lobby`);
@@ -539,7 +576,7 @@ export class Lobby {
             return Promise.resolve();
         }
 
-        if (this.matchmakingType === MatchmakingType.Quick) {
+        if (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Ranked) {
             if (!socket.eventContainsListener('requeue')) {
                 socket.registerEvent(
                     'requeue',
@@ -549,7 +586,7 @@ export class Lobby {
                             socket.send('connection_error', 'Unable to requeue: deck not found');
                             return;
                         }
-                        this.server.requeueUser(socket, this.queueFormatKey, user, existingUser.deck.originalDeckList);
+                        this.server.requeueUser(socket, this.queueFormatKey, user, existingUser.deck.originalDeckList, existingUser.rankedLobbySnapshot, existingUser.mmr);
                     }
                 );
             }
@@ -644,7 +681,7 @@ export class Lobby {
     }
 
     public handleMatchmakingAccept(userId: string): void {
-        if (this.matchmakingType !== MatchmakingType.Quick || this.matchmakingCanceled || this.game) {
+        if ((this.matchmakingType !== MatchmakingType.Quick && this.matchmakingType !== MatchmakingType.Ranked) || this.matchmakingCanceled || this.game) {
             return;
         }
         if (!this.users.some((u) => u.id === userId)) {
@@ -671,15 +708,15 @@ export class Lobby {
     }
 
     /**
-     * Handle the remaining player(s) in a Quick lobby after a matched opponent
+     * Handle the remaining player(s) in a Quick or Ranked lobby after a matched opponent
      * has dropped (unintentional disconnect OR decline). Announces the reason,
      * requeues anyone still holding a deck after a short grace delay, then
      * removes the lobby. Called by `GameServer.handleIntentionalDisconnect` for
      * declines and by the matchmaking disconnect timeout path for drops.
      */
     public handleMatchmakingDisconnect(reason: 'declined' | 'disconnected' = 'disconnected') {
-        if (this.matchmakingType !== MatchmakingType.Quick) {
-            logger.error('Lobby: attempting to use quick lobby disconnect on non-quick lobby', { lobbyId: this.id });
+        if (this.matchmakingType !== MatchmakingType.Quick && this.matchmakingType !== MatchmakingType.Ranked) {
+            logger.error('Lobby: attempting to use matchmaking disconnect on non-matchmaking lobby', { lobbyId: this.id });
             return;
         }
 
@@ -708,7 +745,7 @@ export class Lobby {
                     user.socket.send('connection_error', 'Unable to requeue: deck not found');
                     continue;
                 }
-                this.server.requeueUser(user.socket, this.queueFormatKey, user.socket.user, user.deck.originalDeckList);
+                this.server.requeueUser(user.socket, this.queueFormatKey, user.socket.user, user.deck.originalDeckList, user.rankedLobbySnapshot, user.mmr);
                 user.socket.send('matchmakingFailed', reason === 'declined' ? 'Opponent declined' : 'Player disconnected');
             }
 
@@ -962,7 +999,7 @@ export class Lobby {
         this.rematchRequest = null;
         this.clearPostGameCleanupTimer();
         this.game = null;
-        if (this.matchmakingType === MatchmakingType.Quick) {
+        if (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Ranked) {
             this.matchmakingType = MatchmakingType.Custom;
         }
 
@@ -1070,6 +1107,22 @@ export class Lobby {
         // If there is no active game the concession only lives in memory — persist it to DB
         // so the aggregation can correctly attribute the match winner.
         if (!this.game || this.game.finishedAt != null) {
+            // Trigger ranking update only when the set ended via concession between games.
+            // When the concession just finished an active game that completed the set,
+            // handleGameEnd already called updateRankingsAsync (isBo3SetComplete() is true in
+            // that path), so calling it again here would double-apply MMR/points changes.
+            if (!this.isBo3SetComplete() && (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Ranked)) {
+                this.rankingUpdatePromise = this.updateRankingsAsync();
+                // Snapshot patching writes tier/points snapshots onto the game record — only meaningful for Ranked
+                if (this.matchmakingType === MatchmakingType.Ranked) {
+                    this.patchLastGameRankingSnapshotsAsync().catch((error) => {
+                        logger.error(`Lobby ${this.id}: Failed to patch ranking snapshots after Bo3 concede`, {
+                            error: { message: error.message, stack: error.stack },
+                            lobbyId: this.id,
+                        });
+                    });
+                }
+            }
             this.persistBo3MatchEndResultAsync().catch((error) => {
                 logger.error(`Lobby ${this.id}: Failed to persist Bo3 match end result`, {
                     error: { message: error.message, stack: error.stack },
@@ -1352,7 +1405,7 @@ export class Lobby {
      * Uses the current time as the entry timestamp.
      */
     private tryRecordExpiringMatchmakingEntry(leavingPlayerId: string): void {
-        if (this.matchmakingType !== MatchmakingType.Quick) {
+        if (this.matchmakingType !== MatchmakingType.Quick && this.matchmakingType !== MatchmakingType.Ranked) {
             return;
         }
 
@@ -2135,6 +2188,77 @@ export class Lobby {
     }
 
     /**
+     * After a Bo3 set ends between games (concede/timeout), patches the ranking
+     * snapshots onto the already-persisted last game record.
+     * Must be called only after this.rankingUpdatePromise is set.
+     */
+    private async patchLastGameRankingSnapshotsAsync(): Promise<void> {
+        if (!this.rankingUpdatePromise) {
+            return;
+        }
+        try {
+            await this.rankingUpdatePromise;
+        } catch {
+            // Already logged inside updateRankingsAsync
+            return;
+        }
+
+        if (!this.rankingUpdateResult) {
+            return;
+        }
+
+        const mongoService = await getMongoDbServiceAsync();
+        if (!mongoService) {
+            logger.warn(`Lobby ${this.id}: MongoDB unavailable, skipping ranking snapshot patch`, { lobbyId: this.id });
+            return;
+        }
+
+        const bo3History = this.winHistory as IBestOfThreeHistory;
+        const lastSequenceNumber = bo3History.currentGameNumber;
+        const ru = this.rankingUpdateResult;
+
+        const p1Snapshot: IPlayerRankSnapshot = this.buildRankSnapshotForPlayer(ru.player1);
+        const p2Snapshot: IPlayerRankSnapshot = this.buildRankSnapshotForPlayer(ru.player2);
+
+        // Copy MI rank positions
+        if (ru.player1.masterRankBefore != null) {
+            p1Snapshot.masterRankBefore = ru.player1.masterRankBefore;
+        }
+        if (ru.player1.masterRankAfter != null) {
+            p1Snapshot.masterRankAfter = ru.player1.masterRankAfter;
+        }
+        if (ru.player2.masterRankBefore != null) {
+            p2Snapshot.masterRankBefore = ru.player2.masterRankBefore;
+        }
+        if (ru.player2.masterRankAfter != null) {
+            p2Snapshot.masterRankAfter = ru.player2.masterRankAfter;
+        }
+
+        const rankingConfigId = ru.player1.pointsBefore !== undefined
+            ? getRankingConfig().rankingConfigId
+            : undefined;
+
+        try {
+            await mongoService.patchGameRankingSnapshotsAsync(
+                this._currentMatchId,
+                lastSequenceNumber,
+                p1Snapshot,
+                p2Snapshot,
+                rankingConfigId
+            );
+            logger.info(`Lobby ${this.id}: Patched ranking snapshots onto game record`, {
+                lobbyId: this.id,
+                sequenceNumber: lastSequenceNumber,
+            });
+        } catch (error) {
+            logger.error(`Lobby ${this.id}: Failed to patch ranking snapshots onto game record`, {
+                error: { message: (error as Error).message, stack: (error as Error).stack },
+                lobbyId: this.id,
+            });
+        }
+    }
+
+    /**
      * Updates match-level deck stats when a Bo3 set ends between games via concession or timeout.
      * The forfeiting player loses the match; the other player wins.
      * Flushes all buffered per-game stats plus the match result in a single DB op per player.
@@ -2272,6 +2396,16 @@ export class Lobby {
             return;
         }
 
+        // Wait for the ranking update (if any) so its result is available to embed
+        // in the game record. Errors are already caught inside updateRankingsAsync.
+        if (this.rankingUpdatePromise) {
+            try {
+                await this.rankingUpdatePromise;
+            } catch {
+                // Already logged inside updateRankingsAsync
+            }
+        }
+
         const mongoService = await getMongoDbServiceAsync();
         if (!mongoService) {
             logger.info(`Lobby ${this.id}: MongoDB service unavailable, skipping game record save`, { lobbyId: this.id });
@@ -2316,48 +2450,11 @@ export class Lobby {
             ? this.getBo3SetEndResultSnapshot()
             : undefined;
 
-        const buildPlayerSnapshot = (player: Player): IPlayerSnapshot => {
-            const user = player.lobbyUser;
-            if (user?.isAuthenticatedUser()) {
-                const prefs = user.getPreferences();
-                return {
-                    userId: user.getId(),
-                    username: user.getUsername(),
-                    role: user.getRole(),
-                    avatar: prefs.avatar,
-                    cardback: prefs.cardback,
-                };
-            }
-            // Fallback for unauthenticated/test users
-            return {
-                userId: player.id,
-                username: player.name,
-                role: 'Common' as Role,
-            };
-        };
+        const player1Snapshot = this.buildPlayerSnapshot(players[0]);
+        const player2Snapshot = this.buildPlayerSnapshot(players[1]);
 
-        const player1Snapshot = buildPlayerSnapshot(players[0]);
-        const player2Snapshot = buildPlayerSnapshot(players[1]);
-
-        const getDeckColors = async (player: Player, deckId: string): Promise<string[] | undefined> => {
-            // Prefer the auth user ID (same field getDeckAsync queries against in the decks collection).
-            // Fall back to player.id for bots / unauthenticated players — those decks are not in the DB
-            // anyway, so the BOT_DECK_COLORS fallback below handles them.
-            const userId = player.lobbyUser?.getId() ?? player.id;
-            try {
-                const deck = await mongoService.getDeckAsync(userId, deckId);
-                if (deck?.deck?.ink_colors) {
-                    return deck.deck.ink_colors;
-                }
-            } catch {
-                // DB lookup failed, continue to fallback
-            }
-            // Fallback for bot decks (not stored in DB)
-            return BOT_DECK_COLORS[deckId];
-        };
-
-        const player1DeckColors = await getDeckColors(players[0], player1DeckId);
-        const player2DeckColors = await getDeckColors(players[1], player2DeckId);
+        const player1DeckColors = await this.getDeckColors(players[0], player1DeckId, mongoService);
+        const player2DeckColors = await this.getDeckColors(players[1], player2DeckId, mongoService);
 
         const record: IGameRecordEntity = {
             gameId: game.id,
@@ -2390,6 +2487,37 @@ export class Lobby {
             player2Snapshot,
         };
 
+        // Attach ranking snapshots for Ranked games only — Quick games update MMR but snapshots
+        // (tier/points/streak context) are only meaningful for the ranked ladder.
+        if (this.rankingUpdateResult) {
+            const ru = this.rankingUpdateResult;
+            const p1Snapshot: IPlayerRankSnapshot = this.buildRankSnapshotForPlayer(ru.player1);
+            const p2Snapshot: IPlayerRankSnapshot = this.buildRankSnapshotForPlayer(ru.player2);
+
+            if (this.matchmakingType === MatchmakingType.Ranked) {
+                // MI rank positions were already resolved in updateRankingsAsync — read directly
+                if (ru.player1.masterRankBefore != null) {
+                    p1Snapshot.masterRankBefore = ru.player1.masterRankBefore;
+                }
+                if (ru.player1.masterRankAfter != null) {
+                    p1Snapshot.masterRankAfter = ru.player1.masterRankAfter;
+                }
+                if (ru.player2.masterRankBefore != null) {
+                    p2Snapshot.masterRankBefore = ru.player2.masterRankBefore;
+                }
+                if (ru.player2.masterRankAfter != null) {
+                    p2Snapshot.masterRankAfter = ru.player2.masterRankAfter;
+                }
+            }
+
+            record.player1RankSnapshot = p1Snapshot;
+            record.player2RankSnapshot = p2Snapshot;
+            // rankingConfigId stays at the record level — only stamp for ranked games with points
+            if (ru.player1.pointsBefore !== undefined) {
+                record.rankingConfigId = getRankingConfig().rankingConfigId;
+            }
+        }
+
         try {
             await mongoService.saveGameRecordAsync(record);
             this.persistedGameIds.add(game.id);
@@ -2399,11 +2527,210 @@ export class Lobby {
         }
     }
 
-    private sendGameStateToSpectator(_socket: Socket, _spectatorId: string): void {
-        // if (this.game) {
-        //     socket.send('gamestate', this.game.getState(spectatorId));
-        // }
-        throw new Error('sendGameStateToSpectator not implemented');
+    /**
+     * Builds an {@link IPlayerSnapshot} from a game {@link Player} for embedding in a game record.
+     * Falls back gracefully when preferences are unavailable (e.g. bot players).
+     */
+    private buildPlayerSnapshot(player: Player): IPlayerSnapshot {
+        const user = player.user;
+        const prefs = player.lobbyUser?.getPreferences();
+        return {
+            userId: user.id,
+            username: user.username,
+            role: user.role,
+            avatar: prefs?.avatar ?? user.settings?.avatar,
+            cardback: prefs?.cardback ?? user.settings?.cardback,
+        };
+    }
+
+    /**
+     * Resolves deck ink colors for a player's deck.
+     * Tries the MongoDB deck document first; falls back to {@link BOT_DECK_COLORS} for bot deck IDs.
+     * Returns `undefined` when colors cannot be determined.
+     */
+    private async getDeckColors(player: Player, deckId: string, mongoService: MongoService): Promise<string[] | undefined> {
+        const lobbyUser = player.lobbyUser;
+        if (lobbyUser?.isAuthenticatedUser()) {
+            try {
+                const userId = lobbyUser.getId();
+                const deck = await mongoService.getDeckAsync(userId, deckId);
+                if (deck?.deck?.ink_colors && deck.deck.ink_colors.length > 0) {
+                    return deck.deck.ink_colors;
+                }
+            } catch {
+                // Fall through to bot-color lookup below
+            }
+        }
+        const botColors = BOT_DECK_COLORS[deckId];
+        return botColors ?? undefined;
+    }
+
+    /**
+     * Builds the base {@link IPlayerRankSnapshot} for one player from a ranking-service snapshot.
+     * Tier strings are formatted as "TierName - subTier" (or just "TierName" for Master Illumineer).
+     * The async MI leaderboard rank lookup is NOT included here — callers add it after this returns.
+     */
+    private buildRankSnapshotForPlayer(player: IPlayerRankingSnapshot): IPlayerRankSnapshot {
+        return {
+            mmrBefore: player.mmrBefore,
+            mmrAfter: player.mmrAfter,
+            ...(player.pointsBefore !== undefined ? {
+                pointsBefore: player.pointsBefore,
+                pointsAfter: player.pointsAfter,
+                tierBefore: player.tierBefore
+                    ? `${player.tierBefore.tier}${player.tierBefore.subTier !== null ? ' - ' + player.tierBefore.subTier : ''}`
+                    : undefined,
+                tierAfter: player.tierAfter
+                    ? `${player.tierAfter.tier}${player.tierAfter.subTier !== null ? ' - ' + player.tierAfter.subTier : ''}`
+                    : undefined,
+                streakBefore: player.streakBefore,
+                streakAfter: player.streakAfter,
+                isMasterIllumineer: player.isMasterIllumineer,
+            } : {}),
+        };
+    }
+
+    /**
+     * Augments an {@link IRankingUpdateResult} with MI leaderboard rank positions
+     * (before and after) for any player flagged as isMasterIllumineer.
+     * Mutates result.player1 and result.player2 in place.
+     */
+    private async augmentMasterRanksAsync(
+        result: IRankingUpdateResult,
+        player1Id: string,
+        player2Id: string,
+        rankingKey: string,
+        mongoService: MongoService
+    ): Promise<void> {
+        if (result.player1.isMasterIllumineer) {
+            const [rankBefore, rankAfter] = await Promise.all([
+                mongoService.getMasterIllumineerRankAsync(rankingKey, result.player1.mmrBefore.rating, player1Id),
+                mongoService.getMasterIllumineerRankAsync(rankingKey, result.player1.mmrAfter.rating),
+            ]);
+            if (rankBefore) {
+                result.player1.masterRankBefore = rankBefore.rank;
+            }
+            if (rankAfter) {
+                result.player1.masterRankAfter = rankAfter.rank;
+            }
+        }
+        if (result.player2.isMasterIllumineer) {
+            const [rankBefore, rankAfter] = await Promise.all([
+                mongoService.getMasterIllumineerRankAsync(rankingKey, result.player2.mmrBefore.rating, player2Id),
+                mongoService.getMasterIllumineerRankAsync(rankingKey, result.player2.mmrAfter.rating),
+            ]);
+            if (rankBefore) {
+                result.player2.masterRankBefore = rankBefore.rank;
+            }
+            if (rankAfter) {
+                result.player2.masterRankAfter = rankAfter.rank;
+            }
+        }
+    }
+
+    /**
+     * Computes and persists MMR + rank-points updates for both players.
+     * Called for terminal games only (Bo1 always, Bo3 when the set ends).
+     * Stores the result in {@link rankingUpdateResult} so it can be
+     * embedded in the game record by {@link persistGameRecordAsync}.
+     */
+    private async updateRankingsAsync(): Promise<void> {
+        const game = this.game;
+        if (!game) {
+            return;
+        }
+
+        const players = game.getPlayers();
+        if (players.length !== 2) {
+            return;
+        }
+
+        // Determine the match winner
+        let winnerId: string | 'draw';
+
+        if (this.gamesToWinMode === GamesToWinMode.BestOfThree) {
+            // For Bo3, determine the set winner from winHistory
+            const bo3History = this.winHistory as IBestOfThreeHistory;
+            const winsPerPlayer = this.countWinsPerPlayer(bo3History.winnerIdsInOrder);
+            const setWinnerEntry = Object.entries(winsPerPlayer).find(([, wins]) => wins >= 2);
+            if (setWinnerEntry) {
+                winnerId = setWinnerEntry[0];
+            } else {
+                // Set ended between games (concede or timeout) — resolve winner from setEndResult
+                const sr = bo3History.setEndResult as any;
+                if (sr?.concedingPlayerId) {
+                    const winner = players.find((p) => p.id !== sr.concedingPlayerId);
+                    winnerId = winner?.id ?? 'draw';
+                } else if (sr?.timeoutPlayerId) {
+                    const winner = players.find((p) => p.id !== sr.timeoutPlayerId);
+                    winnerId = winner?.id ?? 'draw';
+                } else if (sr?.endedReason === Bo3SetEndedReason.BothPlayersLobbyTimeout) {
+                    // Neither player showed up — no competitive outcome, skip ranking update entirely.
+                    logger.info(`Lobby ${this.id}: Both players timed out in Bo3 lobby-ready phase — skipping ranking update`, { lobbyId: this.id });
+                    return;
+                } else {
+                    winnerId = 'draw';
+                }
+            }
+        } else {
+            // For Bo1, use the game winner
+            const winnerNames = game.winnerNames;
+            if (winnerNames.length > 1) {
+                winnerId = 'draw';
+            } else if (winnerNames.length === 1) {
+                const winner = players.find((p) => p.name === winnerNames[0]);
+                winnerId = winner?.id ?? 'draw';
+            } else {
+                winnerId = 'draw';
+            }
+        }
+
+        try {
+            const { updateRatingsAsync } = await import('../ranking/RankingService');
+
+            const result = await updateRatingsAsync({
+                player1Id: players[0].id,
+                player2Id: players[1].id,
+                winnerId,
+                matchmakingType: this.matchmakingType,
+                format: this.gameFormat,
+                mode: this.gamesToWinMode,
+            });
+
+            this.rankingUpdateResult = result;
+            this.rankingUpdatePlayerIds = [players[0].id, players[1].id];
+
+            logger.info(`Lobby ${this.id}: Rankings updated`, {
+                lobbyId: this.id,
+                matchmakingType: this.matchmakingType,
+                winnerId,
+                p1MmrDelta: Math.round((result.player1.mmrAfter.rating - result.player1.mmrBefore.rating) * 100) / 100,
+                p2MmrDelta: Math.round((result.player2.mmrAfter.rating - result.player2.mmrBefore.rating) * 100) / 100,
+            });
+
+            // Augment MI players with leaderboard rank before/after so the post-game UI can display them
+            const mongoService = await getMongoDbServiceAsync();
+            if (mongoService) {
+                const { getRankingKey } = await import('../ranking/RankingTypes');
+                const rankingKey = getRankingKey(this.matchmakingType, this.gameFormat, this.gamesToWinMode);
+                if (rankingKey) {
+                    await this.augmentMasterRanksAsync(result, players[0].id, players[1].id, rankingKey, mongoService);
+                }
+            }
+
+            // Emit ranking update to players so the post-game UI can show changes
+            for (const user of this.users) {
+                if (user.socket) {
+                    const playerResult = user.id === players[0].id ? result.player1 : result.player2;
+                    user.socket.send('rankingUpdate', playerResult);
+                }
+            }
+        } catch (error) {
+            logger.error(`Lobby ${this.id}: Failed to update rankings`, {
+                error: error instanceof Error ? { message: error.message, stack: error.stack } : String(error),
+                lobbyId: this.id,
+            });
+        }
     }
 
     public handleGameEnd(): void {
@@ -2436,6 +2763,12 @@ export class Lobby {
             }
             default:
                 Contract.fail(`Unknown games to win mode: ${this.gamesToWinMode}`);
+        }
+
+        // Start ranking update for terminal games (Quick or Ranked). The promise
+        // is stored so persistGameRecordAsync can await it before building the record.
+        if (isTerminalGame && (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Ranked)) {
+            this.rankingUpdatePromise = this.updateRankingsAsync();
         }
 
         const sequenceNumber = this.gamesToWinMode === GamesToWinMode.BestOfThree
@@ -2632,6 +2965,18 @@ export class Lobby {
 
             this.gameChat.addAlert(AlertType.Danger, `${timeoutPlayer.username} did not ready in time. The set has ended.`);
             this.sendLobbyState();
+            if (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Ranked) {
+                this.rankingUpdatePromise = this.updateRankingsAsync();
+                // Snapshot patching writes tier/points snapshots onto the game record — only meaningful for Ranked
+                if (this.matchmakingType === MatchmakingType.Ranked) {
+                    this.patchLastGameRankingSnapshotsAsync().catch((error) => {
+                        logger.error(`Lobby ${this.id}: Failed to patch ranking snapshots after Bo3 one-player timeout`, {
+                            error: { message: (error as Error).message, stack: (error as Error).stack },
+                            lobbyId: this.id,
+                        });
+                    });
+                }
+            }
             this.persistBo3MatchEndResultAsync().catch((error) => {
                 logger.error(`Lobby ${this.id}: Failed to persist Bo3 match end result (one-player timeout)`, {
                     error: { message: error.message, stack: error.stack },
@@ -2654,6 +2999,7 @@ export class Lobby {
 
             this.gameChat.addAlert(AlertType.Danger, 'Neither player readied in time. The set has ended.');
             this.sendLobbyState();
+            // No ranking update: neither player showed up, so no competitive outcome occurred.
             this.persistBo3MatchEndResultAsync().catch((error) => {
                 logger.error(`Lobby ${this.id}: Failed to persist Bo3 match end result (both-players timeout)`, {
                     error: { message: error.message, stack: error.stack },

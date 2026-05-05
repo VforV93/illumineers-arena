@@ -1,0 +1,206 @@
+import { RankTier } from './rankingEnums';
+import type { IWeeklyRewardConfig, ISeasonEndRewardConfig, IWeeklyMiTopReward } from '../services/MongoDBInterfaces';
+import type { IRankingEntry } from './RankingTypes';
+import type { ITierDefinition } from './rankingEnums';
+
+/**
+ * Returns the multiplier for gamesPlayed from the threshold curve.
+ * Picks the bracket with the highest minGames still <= gamesPlayed.
+ * Returns 0 if no bracket qualifies.
+ */
+export function computeMultiplier(
+    gamesPlayed: number,
+    thresholds: IWeeklyRewardConfig['gamesThresholds']
+): number {
+    let multiplier = 0;
+    let found = false;
+    for (const bracket of thresholds) {
+        if (gamesPlayed >= bracket.minGames) {
+            multiplier = bracket.multiplier;
+            found = true;
+        }
+    }
+    return found ? multiplier : 0;
+}
+
+/**
+ * Computes weekly tix. floor(baseTix * gamesMultiplier * modeMultiplier).
+ * Returns 0 if the games threshold is not met or tier/subTier is missing from config.
+ *
+ * Pass modeMultiplier (default 1.0) so both multipliers are applied in a single
+ * Math.floor, avoiding double-rounding when the caller also has a mode multiplier.
+ */
+export function computeWeeklyTix(
+    tier: RankTier,
+    subTier: number | null,
+    gamesPlayed: number,
+    config: IWeeklyRewardConfig,
+    modeMultiplier: number = 1.0
+): number {
+    // Map RankTier enum value to the numeric index used in tixByTierAndSubTier
+    const tierIndexMap: Record<RankTier, number> = {
+        [RankTier.InkInitiate]: 0,
+        [RankTier.GlimmerCaller]: 1,
+        [RankTier.LoreSeeker]: 2,
+        [RankTier.IlluminaryAdept]: 3,
+        [RankTier.MasterIllumineer]: 4,
+    };
+
+    const tierIndex = tierIndexMap[tier];
+    if (tierIndex === undefined) {
+        return 0;
+    }
+
+    const entry = config.tixByTierAndSubTier.find(
+        (e) => e.tier === tierIndex && e.subTier === subTier
+    );
+    if (!entry) {
+        return 0;
+    }
+
+    const multiplier = computeMultiplier(gamesPlayed, config.gamesThresholds);
+    if (multiplier === 0) {
+        return 0;
+    }
+
+    return Math.floor(entry.tix * multiplier * modeMultiplier);
+}
+
+/**
+ * Computes weekly tix for a Master Illumineer player, using their rank position
+ * among all MI players to determine the top-% bucket.
+ *
+ * percentile = (rank / total) * 100
+ * Scans miTopRewards ascending by topPercent; picks first bucket where percentile <= topPercent.
+ * Falls back to computeWeeklyTix(MasterIllumineer, null, gamesPlayed, config) if no bucket matches
+ * or if miTopRewards is absent/empty.
+ *
+ * @param rank          1-based rank position (rank 1 = highest MMR)
+ * @param total         total number of MI players for this ranking key
+ * @param gamesPlayed   games played in the week window
+ * @param config        weekly reward config
+ * @param modeMultiplier  mode multiplier (default 1.0); applied in the same single Math.floor
+ *                        as the games multiplier to avoid double-rounding
+ * @returns             tix amount (0 if games threshold not met)
+ */
+export function computeMiWeeklyTix(
+    rank: number,
+    total: number,
+    gamesPlayed: number,
+    config: IWeeklyRewardConfig,
+    modeMultiplier: number = 1.0
+): number {
+    const miTopRewards = config.miTopRewards;
+
+    if (!miTopRewards || miTopRewards.length === 0) {
+        return computeWeeklyTix(RankTier.MasterIllumineer, null, gamesPlayed, config, modeMultiplier);
+    }
+
+    const percentile = (rank / total) * 100;
+
+    // miTopRewards is sorted ascending by topPercent — first match wins (most exclusive)
+    const bucket = miTopRewards
+        .slice()
+        .sort((a: IWeeklyMiTopReward, b: IWeeklyMiTopReward) => a.topPercent - b.topPercent)
+        .find((b: IWeeklyMiTopReward) => percentile <= b.topPercent);
+
+    if (!bucket) {
+        // Outside all buckets — fallback to base MI tix
+        return computeWeeklyTix(RankTier.MasterIllumineer, null, gamesPlayed, config, modeMultiplier);
+    }
+
+    const multiplier = computeMultiplier(gamesPlayed, config.gamesThresholds);
+    if (multiplier === 0) {
+        return 0;
+    }
+
+    return Math.floor(bucket.tix * multiplier * modeMultiplier);
+}
+
+/**
+ * Computes season-end tix for the player's final tier. Returns 0 if tier missing from config.
+ */
+export function computeSeasonEndTix(tier: RankTier, config: ISeasonEndRewardConfig): number {
+    const tierValues: Record<RankTier, number> = {
+        [RankTier.InkInitiate]: 0,
+        [RankTier.GlimmerCaller]: 1,
+        [RankTier.LoreSeeker]: 2,
+        [RankTier.IlluminaryAdept]: 3,
+        [RankTier.MasterIllumineer]: 4,
+    };
+
+    const tierIndex = tierValues[tier];
+    if (tierIndex === undefined) {
+        return 0;
+    }
+
+    return config.tixByTier[tierIndex] ?? 0;
+}
+
+/**
+ * Looks up the mode multiplier for a given ranking key.
+ * The mode is the last colon-separated segment of the ranking key
+ * (e.g. "Ranked:core:bestOfThree" → "bestOfThree").
+ * Returns 1.0 if no multiplier is configured for that mode, or if
+ * modeMultipliers is absent from config.
+ */
+export function lookupModeMultiplier(rankingKey: string, config: IWeeklyRewardConfig): number {
+    if (!config.modeMultipliers) {
+        return 1.0;
+    }
+    const mode = rankingKey.split(':').at(-1) ?? '';
+    return config.modeMultipliers[mode] ?? 1.0;
+}
+
+/**
+ * Applies soft reset to one IRankingEntry. Returns a NEW object (no mutation).
+ * Rules:
+ *   previousTier = max(currentTier - 1, RankTier.InkInitiate)
+ *   points = minimum pointsThreshold for previousTier in tierProgression
+ *   tier = previousTier
+ *   subTier = 1
+ *   winStreak = 0
+ *   isMasterIllumineer = false
+ *   mmr = unchanged (same reference is fine)
+ */
+export function applySoftReset(entry: IRankingEntry, tierProgression: ITierDefinition[]): IRankingEntry {
+    const tierOrder: RankTier[] = [
+        RankTier.InkInitiate,
+        RankTier.GlimmerCaller,
+        RankTier.LoreSeeker,
+        RankTier.IlluminaryAdept,
+        RankTier.MasterIllumineer,
+    ];
+
+    const currentTier = entry.tier ?? RankTier.InkInitiate;
+    const currentIndex = tierOrder.indexOf(currentTier);
+    const previousIndex = Math.max(currentIndex - 1, 0);
+    const previousTier = tierOrder[previousIndex];
+
+    // Find the minimum pointsThreshold for the previousTier
+    const thresholdsForTier = tierProgression
+        .filter((def) => def.tier === previousTier)
+        .map((def) => def.pointsThreshold);
+
+    const minPoints = thresholdsForTier.length > 0
+        ? Math.min(...thresholdsForTier)
+        : 0;
+
+    return {
+        mmr: entry.mmr,
+        points: minPoints,
+        tier: previousTier,
+        subTier: 1,
+        winStreak: 0,
+        isMasterIllumineer: false,
+        // Season peak resets — old peak already captured in RANK_seasonHistory snapshot
+        peakPoints: undefined,
+        peakTier: undefined,
+        peakSubTier: undefined,
+        peakMmrRating: undefined,
+        // W/L/D counters reset on season end
+        wins: undefined,
+        losses: undefined,
+        draws: undefined,
+    };
+}

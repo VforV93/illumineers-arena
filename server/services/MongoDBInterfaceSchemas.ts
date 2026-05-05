@@ -14,7 +14,9 @@ import type {
     IBo3SetEndResultEntity,
     IPlayerSnapshot,
     IServerSettingsEntity,
-    ILorcanaSetEntity
+    ILorcanaSetEntity,
+    IPlayerRankingEntity,
+    IRankingConfigEntity
 } from './MongoDBInterfaces';
 import { Bo3SetEndedReason, GamesToWinMode, LorcanaGameFormat, MatchmakingType } from '../LorcanaGameFormat';
 import { VariantCardEffect } from '../game/core/Constants';
@@ -224,6 +226,62 @@ const iPlayerSnapshotSchema = z.object({
     cardback: z.string().optional(),
 }) as unknown as z.ZodType<IPlayerSnapshot>;
 
+// Glicko-2 rating schema
+const iGlicko2RatingSchema = z.object({
+    rating: z.number(),
+    rd: z.number(),
+    vol: z.number(),
+});
+
+const iPlayerRankSnapshotSchema = z.object({
+    mmrBefore: iGlicko2RatingSchema,
+    mmrAfter: iGlicko2RatingSchema,
+    pointsBefore: z.number().optional(),
+    pointsAfter: z.number().optional(),
+    tierBefore: z.string().optional(),
+    tierAfter: z.string().optional(),
+    streakBefore: z.number().optional(),
+    streakAfter: z.number().optional(),
+    isMasterIllumineer: z.boolean().optional(),
+    masterRankBefore: z.number().optional(),
+    masterRankAfter: z.number().optional(),
+});
+
+// --- Ranking ---
+
+const iRankingEntrySchema = z.object({
+    mmr: iGlicko2RatingSchema,
+    points: z.number().optional(),
+    tier: z.string().optional(),
+    subTier: z.number().nullable()
+        .optional(),
+    winStreak: z.number().optional(),
+    isMasterIllumineer: z.boolean().optional(),
+    // Peak fields (added in previous session — closing the schema gap)
+    peakPoints: z.number().optional(),
+    peakTier: z.string().optional(),
+    peakSubTier: z.number().nullable()
+        .optional(),
+    peakMmrRating: z.number().optional(),
+    // W/L/D match-level counters
+    wins: z.number().int()
+        .nonnegative()
+        .optional(),
+    losses: z.number().int()
+        .nonnegative()
+        .optional(),
+    draws: z.number().int()
+        .nonnegative()
+        .optional(),
+});
+
+export const iPlayerRankingEntitySchema = z.object({
+    _id: z.string().optional(),
+    userId: z.string(),
+    rankings: z.record(iRankingEntrySchema),
+    updatedAt: z.string(),
+}) as unknown as z.ZodType<IPlayerRankingEntity>;
+
 export const iGameRecordEntitySchema = z.object({
     gameId: z.string(),
     matchId: z.string(),
@@ -253,6 +311,9 @@ export const iGameRecordEntitySchema = z.object({
     chatLog: z.array(iChatLogEntrySchema),
     player1Snapshot: iPlayerSnapshotSchema,
     player2Snapshot: iPlayerSnapshotSchema,
+    rankingConfigId: z.string().optional(),
+    player1RankSnapshot: iPlayerRankSnapshotSchema.optional(),
+    player2RankSnapshot: iPlayerRankSnapshotSchema.optional(),
 }) as unknown as z.ZodType<IGameRecordEntity>;
 
 const iOtpOtdContextStatsSchema = z.object({
@@ -393,6 +454,79 @@ export const iSetGameStatsEntitySchema = iRollupSummarySchema.extend({
     archetypeMatchups: z.array(iArchetypeMatchupStatsSchema),
     computedAt: z.string(),
 }) as unknown as z.ZodType<ISetGameStatsEntity>;
+
+// --- Ranking Config ---
+
+const iTierDefinitionSchema = z.object({
+    tier: z.string(),
+    subTier: z.number().int()
+        .nullable(),
+    pointsThreshold: z.number().int()
+        .min(0),
+    winPoints: z.number().int(),
+    lossPoints: z.number().int(),
+    canDeRank: z.boolean(),
+    hasStreakBonus: z.boolean(),
+});
+
+const iStreakBonusSchema = z.object({
+    consecutiveWins: z.number().int()
+        .min(1),
+    bonusPoints: z.number().int()
+        .min(0),
+});
+
+const iWeeklyRewardThresholdSchema = z.object({
+    minGames: z.number().int()
+        .min(0),
+    multiplier: z.number(),
+});
+
+const iTierSubTierRewardSchema = z.object({
+    tier: z.number().int(),
+    subTier: z.number().int()
+        .nullable(),
+    tix: z.number(),
+});
+
+const iWeeklyMiTopRewardSchema = z.object({
+    topPercent: z.number(),
+    tix: z.number(),
+});
+
+const iWeeklyRewardConfigSchema = z.object({
+    enabled: z.boolean(),
+    tixByTierAndSubTier: z.array(iTierSubTierRewardSchema),
+    gamesThresholds: z.array(iWeeklyRewardThresholdSchema),
+    eligibleMatchmakingTypes: z.array(z.string()),
+    modeMultipliers: z.record(z.number())
+        .optional(),
+    miTopRewards: z.array(iWeeklyMiTopRewardSchema)
+        .optional(),
+});
+
+const iSeasonEndRewardConfigSchema = z.object({
+    enabled: z.boolean(),
+    tixByTier: z.record(z.number()),
+});
+
+const iSeasonConfigSchema = z.object({
+    endReward: iSeasonEndRewardConfigSchema,
+});
+
+export const iRankingConfigEntitySchema = z.object({
+    version: z.number().int()
+        .min(1),
+    createdAt: z.date(),
+    isActive: z.boolean(),
+    validFrom: z.date(),
+    validTo: z.date(),
+    setId: z.string(),
+    RANK_tierProgression: z.array(iTierDefinitionSchema),
+    RANK_streakBonuses: z.array(iStreakBonusSchema),
+    weeklyRewardConfig: iWeeklyRewardConfigSchema.optional(),
+    seasonConfig: iSeasonConfigSchema.optional(),
+}) as unknown as z.ZodType<IRankingConfigEntity>;
 
 export const iDailyGameStatsEntitySchema = z.object({
     _id: z.string().optional(),

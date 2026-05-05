@@ -2899,9 +2899,14 @@ export class Lobby {
                 Contract.fail(`Unknown games to win mode: ${this.gamesToWinMode}`);
         }
 
-        // Start ranking update for terminal games (Quick or Ranked). The promise
-        // is stored so persistGameRecordAsync can await it before building the record.
-        if (isTerminalGame && (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Ranked)) {
+        // Start ranking update for terminal games (Quick or Ranked).
+        // TimerAutoForfeit games are excluded — no MMR or rank-point changes are applied.
+        // The game record is still persisted by persistGameRecordAsync regardless.
+        if (
+            isTerminalGame &&
+            (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Ranked) &&
+            this.game.gameEndReason !== GameEndReason.TimerAutoForfeit
+        ) {
             this.rankingUpdatePromise = this.updateRankingsAsync();
         }
 

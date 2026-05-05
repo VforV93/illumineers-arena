@@ -532,9 +532,10 @@ export class Lobby {
 
     public addSpectator(user: User, socket: Socket): void {
         const existingSpectator = this.spectators.find((s) => s.id === user.getId());
-        const existingPlayer = this.users.find((s) => s.id === user.getId());
-        if (existingPlayer) {
-            this.removeUser(user.getId());
+        if (this.users.some((s) => s.id === user.getId())) {
+            // This should be unreachable: GameServer guards prevent a player from being
+            // registered as a spectator in the same lobby. Reject without touching game state.
+            logger.warn(`Lobby: addSpectator called for user ${user.getId()} who is already a player in lobby ${this.id} — rejecting spectator connection`, { lobbyId: this.id, userId: user.getId() });
             socket.disconnect();
             return;
         }

@@ -22,7 +22,7 @@ import { logger } from '../logger';
 import { GameMode } from '../GameMode';
 import Game from '../game/core/Game';
 import { GameChat } from '../game/core/chat/GameChat';
-import { AlertType, GameEndReason, GameErrorSeverity } from '../game/core/Constants';
+import { AlertType, GameEndReason, GameErrorSeverity, ZoneName } from '../game/core/Constants';
 import type { Role } from '../utils/RoleUtils';
 import type { Player } from '../game/core/Player';
 import { formatBugReport } from '../utils/bugreport/BugReportFormatter';
@@ -1375,6 +1375,25 @@ export class Lobby {
         this.lobbyOwnerId = id;
     }
 
+    private getRevealedInkColorsForPlayer(playerId: string): string[] {
+        const gamePlayer = this.game.getPlayerById(playerId);
+        if (!gamePlayer) {
+            return [];
+        }
+        const revealedCards = [
+            ...gamePlayer.getPlayCards(),
+            ...gamePlayer.getDiscardCards(),
+            ...gamePlayer.getCardsInZone(ZoneName.Inkwell),
+        ];
+        const colors = new Set<string>();
+        for (const card of revealedCards) {
+            for (const color of card.inkColors) {
+                colors.add(color);
+            }
+        }
+        return Array.from(colors).sort();
+    }
+
     public getGamePreview() {
         if (!this.game) {
             return null;
@@ -1396,8 +1415,8 @@ export class Lobby {
                 player1Lore: this.game.getPlayerById(player1.id)?.lore ?? 0,
                 player2Lore: this.game.getPlayerById(player2.id)?.lore ?? 0,
                 turnNumber: this.game.roundNumber ?? 0,
-                player1InkColors: player1.inkColors,
-                player2InkColors: player2.inkColors,
+                player1InkColors: this.getRevealedInkColorsForPlayer(player1.id),
+                player2InkColors: this.getRevealedInkColorsForPlayer(player2.id),
                 player1Role: player1.role as string,
                 player2Role: player2.role as string,
                 player1Avatar: player1.avatar,

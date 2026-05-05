@@ -68,6 +68,9 @@ interface LobbyUserWrapper extends LobbySpectatorWrapper {
 
     /** Glicko-2 rating at queue-join time; preserved so requeue paths can restore it. */
     mmr?: number;
+    inkColors: string[];
+    rankTier?: string | null;
+    rankSubTier?: number | null;
 }
 
 export interface RematchRequest {
@@ -509,6 +512,7 @@ export class Lobby {
             deck,
             reportedBugs: 0,
             role: user.getRole(),
+            inkColors: deck ? this.deckValidator.getInkColorsInDeck(deck.getDecklist()) : [],
             user,
         }));
         logger.info(`Lobby: creating username: ${user.getUsername()}, id: ${user.getId()} and adding to users list (${this.users.length} user(s))`, { lobbyId: this.id, userName: user.getUsername(), userId: user.getId() });
@@ -634,6 +638,7 @@ export class Lobby {
                 socket,
                 reportedBugs: 0,
                 role: user.getRole(),
+                inkColors: [],
                 user,
                 mmr,
             });
@@ -1305,6 +1310,7 @@ export class Lobby {
             activeUser.deck = new Deck(args[0], this.cardDataGetter);
             activeUser.deckValidationErrors = this.deckValidator.validateInternalDeck(activeUser.deck.getDecklist(),
                 this.gameFormat);
+            activeUser.inkColors = this.deckValidator.getInkColorsInDeck(activeUser.deck.getDecklist());
             // activeUser.importDeckValidationErrors = null;
             // Track deck change for Bo1 first player selection
             if (this.winHistory.gamesToWinMode === GamesToWinMode.BestOfOne) {
@@ -1383,6 +1389,20 @@ export class Lobby {
                 player2Id: player2.id,
                 player1Username: player1.socket?.user?.getUsername?.() ?? player1.id,
                 player2Username: player2.socket?.user?.getUsername?.() ?? player2.id,
+                player1Lore: (this.game as any).getPlayerById?.(player1.id)?.lore ?? 0,
+                player2Lore: (this.game as any).getPlayerById?.(player2.id)?.lore ?? 0,
+                turnNumber: (this.game as any).roundNumber ?? 0,
+                player1InkColors: player1.inkColors,
+                player2InkColors: player2.inkColors,
+                player1Role: player1.role as string,
+                player2Role: player2.role as string,
+                player1Avatar: player1.avatar,
+                player2Avatar: player2.avatar,
+                spectatorCount: this.spectators.length,
+                player1RankTier: player1.rankTier ?? null,
+                player1RankSubTier: player1.rankSubTier ?? null,
+                player2RankTier: player2.rankTier ?? null,
+                player2RankSubTier: player2.rankSubTier ?? null,
             };
         } catch (error) {
             logger.error('Lobby: error retrieving lobby game data',
@@ -1589,6 +1609,25 @@ export class Lobby {
             });
 
             await game.initialiseAsync();
+
+            // Cache ranked tier for game preview
+            if (this.matchmakingType === MatchmakingType.Ranked) {
+                try {
+                    const mongoService = await getMongoDbServiceAsync();
+                    if (mongoService) {
+                        const { getRankingKey } = await import('../ranking/RankingTypes');
+                        const rankKey = getRankingKey(this.matchmakingType, this.gameFormat, this.gamesToWinMode);
+                        for (const user of this.users) {
+                            const rankingEntity = await mongoService.getPlayerRankingAsync(user.id);
+                            const rankEntry = rankingEntity?.rankings?.[rankKey];
+                            user.rankTier = rankEntry?.tier ?? null;
+                            user.rankSubTier = rankEntry?.subTier ?? null;
+                        }
+                    }
+                } catch (e) {
+                    logger.warn('Lobby: failed to fetch rank tier for game preview', { lobbyId: this.id, error: (e as Error)?.message });
+                }
+            }
 
             // Clear transition flag now that the new game is ready to render
             this.bo3Transitioning = false;

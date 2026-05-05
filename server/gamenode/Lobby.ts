@@ -110,7 +110,7 @@ export class Lobby {
     }
 
     public users: LobbyUserWrapper[] = [];
-    // public spectators: LobbySpectatorWrapper[] = [];
+    public spectators: LobbySpectatorWrapper[] = [];
     private lobbyOwnerId: string;
     public matchmakingType: MatchmakingType;
     public gameFormat: LorcanaGameFormat;
@@ -240,6 +240,10 @@ export class Lobby {
 
     public get gamesToWinMode(): GamesToWinMode {
         return this.winHistory.gamesToWinMode;
+    }
+
+    public get spectationAllowed(): boolean {
+        return !this.isPrivate && !!this.game;
     }
 
     public get queueFormatKey(): IQueueFormatKey {
@@ -394,7 +398,7 @@ export class Lobby {
             id: this._id,
             lobbyName: this._lobbyName,
             users: this.users.map((u) => this.buildLobbyUserData(u, user?.id === u.id)),
-            spectators: {},  // Not supported yet
+            spectators: this.spectators.map((s) => ({ id: s.id, username: s.id })),
             gameOngoing: !!this.game,
             gameChat: this.gameChat,
             lobbyOwnerId: this.lobbyOwnerId,
@@ -520,6 +524,76 @@ export class Lobby {
             user.socket.disconnect();
         }
         user.socket = socket;
+    }
+
+    public addSpectator(user: User, socket: Socket): void {
+        const existingSpectator = this.spectators.find((s) => s.id === user.getId());
+        const existingPlayer = this.users.find((s) => s.id === user.getId());
+        if (existingPlayer) {
+            this.removeUser(user.getId());
+            socket.disconnect();
+            return;
+        }
+
+        // Remove any existing lobby listeners if spectator already existed and reconnected
+        if (socket.eventContainsListener('lobby')) {
+            socket.removeEventsListeners(['lobby']);
+        }
+
+        // Limited lobby message handling for spectators (no-op for now)
+        socket.registerEvent('lobby', (_socket, _command, ..._args) => {
+            // spectators cannot send lobby commands
+        });
+
+        if (!existingSpectator) {
+            this.spectators.push({
+                id: user.getId(),
+                username: user.getUsername(),
+                socket,
+                user: socket.user,
+                state: 'connected',
+            });
+        } else {
+            this.checkUpdateSocket(existingSpectator, socket);
+            existingSpectator.state = 'connected';
+        }
+
+        if (this.game) {
+            const spectatorIUser = getUserWithDefaultsSet({
+                id: user.getId(),
+                username: user.getUsername(),
+                avatar: user.getPreferences().avatar,
+                cardback: user.getPreferences().cardback,
+                role: user.getRole(),
+            });
+            this.game.watch(socket.socket.id, spectatorIUser);
+            this.sendGameStateToSpectator(socket, user.getUsername());
+        } else {
+            this.sendLobbyStateToSpectator(socket);
+        }
+        logger.info(`Lobby: adding spectator: ${user.getId()}, id: ${user.getId()} (${this.spectators.length} spectator(s))`, { lobbyId: this.id, userName: user.getId(), userId: user.getId() });
+    }
+
+    public removeSpectator(id: string): void {
+        const spectator = this.spectators.find((s) => s.id === id);
+        if (!spectator) {
+            return;
+        }
+        this.spectators = this.spectators.filter((s) => s.id !== id);
+        logger.info(`Lobby: removing spectator id: ${spectator.id}. Spectator count = ${this.spectators.length}`, { lobbyId: this.id, userId: spectator.id });
+        this.sendLobbyState();
+    }
+
+    private sendGameStateToSpectator(socket: Socket, stateKey: string): void {
+        if (this.game && socket.socket.connected) {
+            socket.send('gamestate', this.game.getState(stateKey));
+        }
+    }
+
+    private sendLobbyStateToSpectator(socket: Socket): void {
+        if (socket.socket.connected) {
+            socket.send('lobbystate', this.getLobbyState(null));
+        }
     }
 
     public async addLobbyUserAsync(user: User, socket: Socket, mmr?: number): Promise<void> {
@@ -1263,15 +1337,14 @@ export class Lobby {
             this.cancelPendingFreeChatRequest(id);
         }
 
-        // const spectator = this.spectators.find((u) => u.id === id);
-        // if (spectator) {
-        //     if (spectator.socket.id !== socketId) {
-        //         return;
-        //     }
-
-        //     spectator.state = 'disconnected';
-        //     logger.info(`Lobby: setting spectator ${spectator.username} to disconnected on socket id ${socketId}`, { lobbyId: this.id, userName: spectator.username, userId: spectator.id });
-        // }
+        const spectator = this.spectators.find((u) => u.id === id);
+        if (spectator) {
+            if (spectator.socket?.id !== socketId) {
+                return;
+            }
+            spectator.state = 'disconnected';
+            logger.info(`Lobby: setting spectator ${spectator.id} to disconnected on socket id ${socketId}`, { lobbyId: this.id, userId: spectator.id });
+        }
     }
 
     public hasOngoingGame(): boolean {
@@ -1307,7 +1380,9 @@ export class Lobby {
                 id: this.id,
                 isPrivate: this.isPrivate,
                 player1Id: player1.id,
-                player2Id: player2.id
+                player2Id: player2.id,
+                player1Username: player1.socket?.user?.getUsername?.() ?? player1.id,
+                player2Username: player2.socket?.user?.getUsername?.() ?? player2.id,
             };
         } catch (error) {
             logger.error('Lobby: error retrieving lobby game data',
@@ -1322,9 +1397,8 @@ export class Lobby {
             return user.socket?.id === socketId && user.state === 'disconnected';
         }
         // If user is not in this lobby, they are not disconnected (they left)
-        return false;
-        // const spectator = this.spectators.find((u) => u.id === id);
-        // return spectator?.socket?.id === socketId && spectator?.state === 'disconnected';
+        const spectator = this.spectators.find((u) => u.id === id);
+        return spectator?.socket?.id === socketId && spectator?.state === 'disconnected';
     }
 
     public isFilled(): boolean {
@@ -1426,7 +1500,7 @@ export class Lobby {
         this.freeChatEnabled = false;
         this.freeChatRequestInitiatorId = null;
         this.users = [];
-        // this.spectators = [];
+        this.spectators = [];
         logger.info('Lobby: cleaning lobby', { lobbyId: this.id });
     }
 
@@ -3063,11 +3137,12 @@ export class Lobby {
                 this.clearBotGameInactivityTimer();
             }
         }
-        // for (const user of this.spectators) {
-        //     if (user.socket && (user.socket.socket.connected || forceSend)) {
-        //         user.socket.send('gamestate', game.getState(user.id), () => this.safeSetUserConnected(user.id));
-        //     }
-        // }
+
+        for (const spectator of this.spectators) {
+            if (spectator.socket && (spectator.socket.socket.connected || forceSend)) {
+                spectator.socket.send('gamestate', game.getState(spectator.username), () => this.safeSetUserConnected(spectator.id));
+            }
+        }
     }
 
     private resetBotGameInactivityTimer(): void {

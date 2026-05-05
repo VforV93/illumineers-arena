@@ -16,6 +16,26 @@ export class Spectator {
         return {};
     }
 
+    public getLegalActionsForCard(_cardUuid: string): undefined {
+        return undefined;
+    }
+
+    public getLegalChallengeTargetsForCard(_cardUuid: string): undefined {
+        return undefined;
+    }
+
+    public getLegalSingerTargetsForCard(_cardUuid: string): undefined {
+        return undefined;
+    }
+
+    public getLegalMoveToLocationTargetsForCard(_cardUuid: string): undefined {
+        return undefined;
+    }
+
+    public getLegalShiftTargetsForCard(_cardUuid: string): undefined {
+        return undefined;
+    }
+
     public getShortSummary() {
         return {
             name: this.name,

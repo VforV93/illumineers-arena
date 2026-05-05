@@ -583,6 +583,10 @@ export class Lobby {
         if (!spectator) {
             return;
         }
+        // Emit leave message in game chat and remove from game's internal tracking
+        if (this.game) {
+            this.game.leave(spectator.username);
+        }
         this.spectators = this.spectators.filter((s) => s.id !== id);
         logger.info(`Lobby: removing spectator id: ${spectator.id}. Spectator count = ${this.spectators.length}`, { lobbyId: this.id, userId: spectator.id });
         this.sendLobbyState();

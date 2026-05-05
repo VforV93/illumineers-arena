@@ -1479,7 +1479,7 @@ class Game extends EventEmitter {
         // }
 
         this.playersAndSpectators[user.username] = new Spectator(socketId, user);
-        this.addMessage('{0} has joined the game as a spectator', user.username);
+        this.addMessage('{0} has joined the game as a spectator', this.playersAndSpectators[user.username]);
 
         return true;
     }
@@ -1491,7 +1491,7 @@ class Game extends EventEmitter {
             return;
         }
 
-        this.addMessage('{0} has left the game', playerName);
+        this.addMessage('{0} has left the game', player);
 
         if (this.isSpectator(player) || !this.started) {
             delete this.playersAndSpectators[playerName];

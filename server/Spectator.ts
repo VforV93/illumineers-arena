@@ -1,4 +1,5 @@
 import type { IUser } from './Settings';
+import { ChatObjectType } from './game/core/Constants';
 
 export class Spectator {
     public readonly buttons = [];
@@ -40,7 +41,8 @@ export class Spectator {
         return {
             name: this.name,
             id: this.id,
-            type: 'spectator'
+            uuid: this.id,
+            type: ChatObjectType.Spectator
         };
     }
 }

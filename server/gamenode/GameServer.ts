@@ -497,7 +497,8 @@ export class GameServer {
         // --- Active game status ---
         app.get('/active-game', authMiddleware('active-game'), (req, res) => {
             const userId = (req as any).user.getId();
-            const hasActiveGame = this.userLobbyMap.has(userId);
+            const lobbyEntry = this.userLobbyMap.get(userId);
+            const hasActiveGame = !!lobbyEntry && lobbyEntry.role !== UserRole.Spectator;
             return res.status(200).json({ hasActiveGame });
         });
 
@@ -2551,6 +2552,13 @@ Please try again in a bit and, thanks a lot for your patience.`,
                 const lobbyId = lobbyEntry.lobbyId;
                 lobby = this.lobbies.get(lobbyId);
             } else if (!isMatchmaking) {
+                return;
+            }
+
+            // If this was a spectator, clean up immediately — no reconnection window needed
+            if (lobbyEntry?.role === UserRole.Spectator) {
+                this.userLobbyMap.delete(id);
+                this.removeUserMaybeCleanupLobby(lobby, id);
                 return;
             }
 

@@ -41,7 +41,6 @@ export class Spectator {
         return {
             name: this.name,
             id: this.id,
-            uuid: this.id,
             type: ChatObjectType.Spectator
         };
     }

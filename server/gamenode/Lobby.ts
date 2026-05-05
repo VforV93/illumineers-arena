@@ -332,8 +332,8 @@ export class Lobby {
         if (bo3History.setEndResult) {
             return {
                 endedReason: bo3History.setEndResult.endedReason,
-                concedingPlayerId: (bo3History.setEndResult as any).concedingPlayerId,
-                timeoutPlayerId: (bo3History.setEndResult as any).timeoutPlayerId
+                concedingPlayerId: (bo3History.setEndResult as { concedingPlayerId?: string }).concedingPlayerId,
+                timeoutPlayerId: (bo3History.setEndResult as { timeoutPlayerId?: string }).timeoutPlayerId
             };
         }
 
@@ -401,7 +401,7 @@ export class Lobby {
             id: this._id,
             lobbyName: this._lobbyName,
             users: this.users.map((u) => this.buildLobbyUserData(u, user?.id === u.id)),
-            spectators: this.spectators.map((s) => ({ id: s.id, username: s.id })),
+            spectators: this.spectators.map((s) => ({ id: s.id, username: s.username })),
             gameOngoing: !!this.game,
             gameChat: this.gameChat,
             lobbyOwnerId: this.lobbyOwnerId,
@@ -1393,9 +1393,9 @@ export class Lobby {
                 player2Id: player2.id,
                 player1Username: player1.socket?.user?.getUsername?.() ?? player1.id,
                 player2Username: player2.socket?.user?.getUsername?.() ?? player2.id,
-                player1Lore: (this.game as any).getPlayerById?.(player1.id)?.lore ?? 0,
-                player2Lore: (this.game as any).getPlayerById?.(player2.id)?.lore ?? 0,
-                turnNumber: (this.game as any).roundNumber ?? 0,
+                player1Lore: this.game.getPlayerById(player1.id)?.lore ?? 0,
+                player2Lore: this.game.getPlayerById(player2.id)?.lore ?? 0,
+                turnNumber: this.game.roundNumber ?? 0,
                 player1InkColors: player1.inkColors,
                 player2InkColors: player2.inkColors,
                 player1Role: player1.role as string,
@@ -1621,12 +1621,12 @@ export class Lobby {
                     if (mongoService) {
                         const { getRankingKey } = await import('../ranking/RankingTypes');
                         const rankKey = getRankingKey(this.matchmakingType, this.gameFormat, this.gamesToWinMode);
-                        for (const user of this.users) {
+                        await Promise.all(this.users.map(async (user) => {
                             const rankingEntity = await mongoService.getPlayerRankingAsync(user.id);
                             const rankEntry = rankingEntity?.rankings?.[rankKey];
                             user.rankTier = rankEntry?.tier ?? null;
                             user.rankSubTier = rankEntry?.subTier ?? null;
-                        }
+                        }));
                     }
                 } catch (e) {
                     logger.warn('Lobby: failed to fetch rank tier for game preview', { lobbyId: this.id, error: (e as Error)?.message });
@@ -2297,8 +2297,8 @@ export class Lobby {
         }
         const endResult: IBo3SetEndResultEntity = {
             endedReason: bo3History.setEndResult.endedReason,
-            ...('concedingPlayerId' in bo3History.setEndResult ? { concedingPlayerId: (bo3History.setEndResult as any).concedingPlayerId } : {}),
-            ...('timeoutPlayerId' in bo3History.setEndResult ? { timeoutPlayerId: (bo3History.setEndResult as any).timeoutPlayerId } : {}),
+            ...('concedingPlayerId' in bo3History.setEndResult ? { concedingPlayerId: (bo3History.setEndResult as { concedingPlayerId: string }).concedingPlayerId } : {}),
+            ...('timeoutPlayerId' in bo3History.setEndResult ? { timeoutPlayerId: (bo3History.setEndResult as { timeoutPlayerId: string }).timeoutPlayerId } : {}),
         };
         await mongoService.updateBo3MatchEndResultAsync(this._currentMatchId, endResult);
         logger.info(`Lobby ${this.id}: Persisted Bo3 match end result`, { lobbyId: this.id, endedReason: endResult.endedReason });
@@ -2560,7 +2560,7 @@ export class Lobby {
 
         const winHistorySnapshot: IGameWinHistory = JSON.parse(JSON.stringify(this.winHistory));
         const endedReason = game.gameEndReason != null
-            ? (GameEndReason as any)[game.gameEndReason] ?? String(game.gameEndReason)
+            ? GameEndReason[game.gameEndReason] ?? String(game.gameEndReason)
             : undefined;
 
         const bo3SetEndResult = this.gamesToWinMode === GamesToWinMode.BestOfThree

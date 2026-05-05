@@ -3270,6 +3270,11 @@ export class Lobby {
         const user = this.users.find((u) => u.id === userId);
         if (user) {
             user.state = 'connected';
+            return;
+        }
+        const spectator = this.spectators.find((s) => s.id === userId);
+        if (spectator) {
+            spectator.state = 'connected';
         }
     }
 

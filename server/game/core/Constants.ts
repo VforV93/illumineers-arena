@@ -43,6 +43,7 @@ export enum SnapshotType {
 export enum ChatObjectType {
     Player = 'player',
     Card = 'card',
+    Spectator = 'spectator',
 }
 
 /**

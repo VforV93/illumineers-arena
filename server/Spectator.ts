@@ -1,4 +1,5 @@
 import type { IUser } from './Settings';
+import { ChatObjectType } from './game/core/Constants';
 
 export class Spectator {
     public readonly buttons = [];
@@ -16,11 +17,31 @@ export class Spectator {
         return {};
     }
 
+    public getLegalActionsForCard(_cardUuid: string): undefined {
+        return undefined;
+    }
+
+    public getLegalChallengeTargetsForCard(_cardUuid: string): undefined {
+        return undefined;
+    }
+
+    public getLegalSingerTargetsForCard(_cardUuid: string): undefined {
+        return undefined;
+    }
+
+    public getLegalMoveToLocationTargetsForCard(_cardUuid: string): undefined {
+        return undefined;
+    }
+
+    public getLegalShiftTargetsForCard(_cardUuid: string): undefined {
+        return undefined;
+    }
+
     public getShortSummary() {
         return {
             name: this.name,
             id: this.id,
-            type: 'spectator'
+            type: ChatObjectType.Spectator
         };
     }
 }

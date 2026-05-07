@@ -497,7 +497,8 @@ export class GameServer {
         // --- Active game status ---
         app.get('/active-game', authMiddleware('active-game'), (req, res) => {
             const userId = (req as any).user.getId();
-            const hasActiveGame = this.userLobbyMap.has(userId);
+            const lobbyEntry = this.userLobbyMap.get(userId);
+            const hasActiveGame = !!lobbyEntry && lobbyEntry.role !== UserRole.Spectator;
             return res.status(200).json({ hasActiveGame });
         });
 
@@ -1475,6 +1476,35 @@ export class GameServer {
         });
 
 
+        app.post('/spectate-game', authMiddleware('spectate-game'), (req, res, next) => {
+            try {
+                const { gameId } = req.body;
+                const user = req.user as User;
+
+                if (process.env.ENVIRONMENT !== 'development' && !user.isAuthenticatedUser()) {
+                    logger.error(`GameServer (spectate-game): Anonymous user ${user.getId()} is attempting to spectate a game.`);
+                    return res.status(401).json({ success: false, message: 'Authentication required to spectate game.' });
+                }
+
+                if (!this.canUserJoinNewLobby(user.getId())) {
+                    logger.error(`GameServer (spectate-game): User ${user.getId()} attempted to spectate while in a game`);
+                    return res.status(403).json({ success: false, message: 'User is already in a game' });
+                }
+
+                const lobby = this.lobbies.get(gameId);
+                if (!lobby || !lobby.hasOngoingGame() || !lobby.spectationAllowed) {
+                    logger.error(`GameServer (spectate-game): User ${user.getId()} attempted to spectate a game that does not exist or does not allow spectators`);
+                    return res.status(404).json({ success: false, message: 'Game not found or does not allow spectators' });
+                }
+
+                this.userLobbyMap.set(user.getId(), { lobbyId: lobby.id, role: UserRole.Spectator });
+                return res.status(200).json({ success: true });
+            } catch (err) {
+                logger.error('GameServer (spectate-game) Server error: ', err);
+                next(err);
+            }
+        });
+
         app.post('/create-lobby', authMiddleware(), async (req, res, next) => {
             try {
                 const { deck, format, isPrivate, gamesToWinMode, lobbyName } = req.body;
@@ -2077,6 +2107,41 @@ Please try again in a bit and, thanks a lot for your patience.`,
 
         const lobbyUserEntry = this.userLobbyMap.get(user.getId());
 
+        // 0. If user is a spectator
+        if (isSpectator) {
+            if (process.env.ENVIRONMENT !== 'development' && !user.isAuthenticatedUser()) {
+                logger.warn(`GameServer: anonymous user ${user.getId()} attempted to connect as spectator, disconnecting`);
+                ioSocket.disconnect();
+                return Promise.resolve();
+            }
+            if (!lobbyUserEntry || lobbyUserEntry.role !== UserRole.Spectator) {
+                logger.warn(`GameServer: User ${user.getId()} attempted to connect as spectator but is not registered, disconnecting`);
+                ioSocket.disconnect();
+                return Promise.resolve();
+            }
+            const lobbyId = lobbyUserEntry.lobbyId;
+            const lobby = this.lobbies.get(lobbyId);
+
+            if (!lobby || !lobby.hasOngoingGame()) {
+                logger.warn(`GameServer: No lobby or ongoing game for spectator ${user.getId()}, disconnecting`);
+                this.userLobbyMap.delete(user.getId());
+                ioSocket.disconnect();
+                return Promise.resolve();
+            }
+
+            if (!lobby.spectationAllowed) {
+                logger.warn(`GameServer: Spectation not allowed for lobby ${lobby.id}, disconnecting spectator ${user.getId()}`);
+                this.userLobbyMap.delete(user.getId());
+                ioSocket.disconnect();
+                return Promise.resolve();
+            }
+
+            const socket = new Socket(ioSocket);
+            this.registerDisconnect(socket, user.getId());
+            lobby.addSpectator(user, socket);
+            return Promise.resolve();
+        }
+
         // 1. If user is already in a lobby
         if (lobbyUserEntry) {
             // we check the role if it is correct
@@ -2410,16 +2475,18 @@ Please try again in a bit and, thanks a lot for your patience.`,
         }
     }
 
-    private removeUserMaybeCleanupLobby(lobby: Lobby | null, userId: string) {
+    private removeUserMaybeCleanupLobby(lobby: Lobby | null, userId: string, wasPlayer = true) {
         lobby?.removeUser(userId);
-        // lobby?.removeSpectator(userId);  TODO: implement this when introducing spectator
+        lobby?.removeSpectator(userId);
         if (!lobby) {
             return;
         }
 
-        // Bot lobbies have no meaningful state once the human leaves — the remaining
+        // Bot lobbies have no meaningful state once the human player leaves — the remaining
         // bot user keeps isEmpty() returning false, which would leave a zombie lobby indefinitely.
-        const shouldCleanUp = lobby.isEmpty() || lobby.matchmakingType === MatchmakingType.Bot;
+        // However, a spectator disconnecting from a bot game must NOT trigger this cleanup path,
+        // as the human player's game is still ongoing.
+        const shouldCleanUp = lobby.isEmpty() || (wasPlayer && lobby.matchmakingType === MatchmakingType.Bot);
         if (shouldCleanUp) {
             this.destroyBotPlayer(lobby.id);
             lobby.cleanLobby();
@@ -2434,6 +2501,11 @@ Please try again in a bit and, thanks a lot for your patience.`,
         for (const user of lobby.users) {
             this.userLobbyMap.delete(user.id);
             user.socket?.send('connection_error', errorMessage);
+        }
+
+        for (const spectator of lobby.spectators) {
+            this.userLobbyMap.delete(spectator.id);
+            spectator.socket?.send('connection_error', errorMessage);
         }
 
         lobby.cleanLobby();
@@ -2487,6 +2559,13 @@ Please try again in a bit and, thanks a lot for your patience.`,
                 const lobbyId = lobbyEntry.lobbyId;
                 lobby = this.lobbies.get(lobbyId);
             } else if (!isMatchmaking) {
+                return;
+            }
+
+            // If this was a spectator, clean up immediately — no reconnection window needed
+            if (lobbyEntry?.role === UserRole.Spectator) {
+                this.userLobbyMap.delete(id);
+                this.removeUserMaybeCleanupLobby(lobby, id, false);
                 return;
             }
 

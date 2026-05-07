@@ -22,7 +22,7 @@ import { logger } from '../logger';
 import { GameMode } from '../GameMode';
 import Game from '../game/core/Game';
 import { GameChat } from '../game/core/chat/GameChat';
-import { AlertType, GameEndReason, GameErrorSeverity } from '../game/core/Constants';
+import { AlertType, GameEndReason, GameErrorSeverity, ZoneName } from '../game/core/Constants';
 import type { Role } from '../utils/RoleUtils';
 import type { Player } from '../game/core/Player';
 import { formatBugReport } from '../utils/bugreport/BugReportFormatter';
@@ -68,6 +68,9 @@ interface LobbyUserWrapper extends LobbySpectatorWrapper {
 
     /** Glicko-2 rating at queue-join time; preserved so requeue paths can restore it. */
     mmr?: number;
+    inkColors: string[];
+    rankTier?: string | null;
+    rankSubTier?: number | null;
 }
 
 export interface RematchRequest {
@@ -110,7 +113,7 @@ export class Lobby {
     }
 
     public users: LobbyUserWrapper[] = [];
-    // public spectators: LobbySpectatorWrapper[] = [];
+    public spectators: LobbySpectatorWrapper[] = [];
     private lobbyOwnerId: string;
     public matchmakingType: MatchmakingType;
     public gameFormat: LorcanaGameFormat;
@@ -242,6 +245,10 @@ export class Lobby {
         return this.winHistory.gamesToWinMode;
     }
 
+    public get spectationAllowed(): boolean {
+        return !this.isPrivate && !!this.game;
+    }
+
     public get queueFormatKey(): IQueueFormatKey {
         return { matchmakingType: this.matchmakingType, LorcanaFormat: this.format, gamesToWinMode: this.gamesToWinMode };
     }
@@ -325,8 +332,8 @@ export class Lobby {
         if (bo3History.setEndResult) {
             return {
                 endedReason: bo3History.setEndResult.endedReason,
-                concedingPlayerId: (bo3History.setEndResult as any).concedingPlayerId,
-                timeoutPlayerId: (bo3History.setEndResult as any).timeoutPlayerId
+                concedingPlayerId: (bo3History.setEndResult as { concedingPlayerId?: string }).concedingPlayerId,
+                timeoutPlayerId: (bo3History.setEndResult as { timeoutPlayerId?: string }).timeoutPlayerId
             };
         }
 
@@ -394,7 +401,7 @@ export class Lobby {
             id: this._id,
             lobbyName: this._lobbyName,
             users: this.users.map((u) => this.buildLobbyUserData(u, user?.id === u.id)),
-            spectators: {},  // Not supported yet
+            spectators: this.spectators.map((s) => ({ id: s.id, username: s.username })),
             gameOngoing: !!this.game,
             gameChat: this.gameChat,
             lobbyOwnerId: this.lobbyOwnerId,
@@ -505,6 +512,7 @@ export class Lobby {
             deck,
             reportedBugs: 0,
             role: user.getRole(),
+            inkColors: deck ? this.deckValidator.getInkColorsInDeck(deck.getDecklist()) : [],
             user,
         }));
         logger.info(`Lobby: creating username: ${user.getUsername()}, id: ${user.getId()} and adding to users list (${this.users.length} user(s))`, { lobbyId: this.id, userName: user.getUsername(), userId: user.getId() });
@@ -520,6 +528,81 @@ export class Lobby {
             user.socket.disconnect();
         }
         user.socket = socket;
+    }
+
+    public addSpectator(user: User, socket: Socket): void {
+        const existingSpectator = this.spectators.find((s) => s.id === user.getId());
+        if (this.users.some((s) => s.id === user.getId())) {
+            // This should be unreachable: GameServer guards prevent a player from being
+            // registered as a spectator in the same lobby. Reject without touching game state.
+            logger.warn(`Lobby: addSpectator called for user ${user.getId()} who is already a player in lobby ${this.id} — rejecting spectator connection`, { lobbyId: this.id, userId: user.getId() });
+            socket.disconnect();
+            return;
+        }
+
+        // Remove any existing lobby listeners if spectator already existed and reconnected
+        if (socket.eventContainsListener('lobby')) {
+            socket.removeEventsListeners(['lobby']);
+        }
+
+        // Limited lobby message handling for spectators (no-op for now)
+        socket.registerEvent('lobby', (_socket, _command, ..._args) => {
+            // spectators cannot send lobby commands
+        });
+
+        if (!existingSpectator) {
+            this.spectators.push({
+                id: user.getId(),
+                username: user.getUsername(),
+                socket,
+                user: socket.user,
+                state: 'connected',
+            });
+        } else {
+            this.checkUpdateSocket(existingSpectator, socket);
+            existingSpectator.state = 'connected';
+        }
+
+        if (this.game) {
+            const spectatorIUser = getUserWithDefaultsSet({
+                id: user.getId(),
+                username: user.getUsername(),
+                avatar: user.getPreferences().avatar,
+                cardback: user.getPreferences().cardback,
+                role: user.getRole(),
+            });
+            this.game.watch(socket.socket.id, spectatorIUser);
+            this.sendGameStateToSpectator(socket, user.getUsername());
+        } else {
+            this.sendLobbyStateToSpectator(socket);
+        }
+        logger.info(`Lobby: adding spectator: ${user.getId()}, id: ${user.getId()} (${this.spectators.length} spectator(s))`, { lobbyId: this.id, userName: user.getId(), userId: user.getId() });
+    }
+
+    public removeSpectator(id: string): void {
+        const spectator = this.spectators.find((s) => s.id === id);
+        if (!spectator) {
+            return;
+        }
+        // Emit leave message in game chat and remove from game's internal tracking
+        if (this.game) {
+            this.game.leave(spectator.username);
+        }
+        this.spectators = this.spectators.filter((s) => s.id !== id);
+        logger.info(`Lobby: removing spectator id: ${spectator.id}. Spectator count = ${this.spectators.length}`, { lobbyId: this.id, userId: spectator.id });
+        this.sendLobbyState();
+    }
+
+    private sendGameStateToSpectator(socket: Socket, stateKey: string): void {
+        if (this.game && socket.socket.connected) {
+            socket.send('gamestate', this.game.getState(stateKey));
+        }
+    }
+
+    private sendLobbyStateToSpectator(socket: Socket): void {
+        if (socket.socket.connected) {
+            socket.send('lobbystate', this.getLobbyState(null));
+        }
     }
 
     public async addLobbyUserAsync(user: User, socket: Socket, mmr?: number): Promise<void> {
@@ -560,6 +643,7 @@ export class Lobby {
                 socket,
                 reportedBugs: 0,
                 role: user.getRole(),
+                inkColors: [],
                 user,
                 mmr,
             });
@@ -1231,6 +1315,7 @@ export class Lobby {
             activeUser.deck = new Deck(args[0], this.cardDataGetter);
             activeUser.deckValidationErrors = this.deckValidator.validateInternalDeck(activeUser.deck.getDecklist(),
                 this.gameFormat);
+            activeUser.inkColors = this.deckValidator.getInkColorsInDeck(activeUser.deck.getDecklist());
             // activeUser.importDeckValidationErrors = null;
             // Track deck change for Bo1 first player selection
             if (this.winHistory.gamesToWinMode === GamesToWinMode.BestOfOne) {
@@ -1263,15 +1348,14 @@ export class Lobby {
             this.cancelPendingFreeChatRequest(id);
         }
 
-        // const spectator = this.spectators.find((u) => u.id === id);
-        // if (spectator) {
-        //     if (spectator.socket.id !== socketId) {
-        //         return;
-        //     }
-
-        //     spectator.state = 'disconnected';
-        //     logger.info(`Lobby: setting spectator ${spectator.username} to disconnected on socket id ${socketId}`, { lobbyId: this.id, userName: spectator.username, userId: spectator.id });
-        // }
+        const spectator = this.spectators.find((u) => u.id === id);
+        if (spectator) {
+            if (spectator.socket?.id !== socketId) {
+                return;
+            }
+            spectator.state = 'disconnected';
+            logger.info(`Lobby: setting spectator ${spectator.id} to disconnected on socket id ${socketId}`, { lobbyId: this.id, userId: spectator.id });
+        }
     }
 
     public hasOngoingGame(): boolean {
@@ -1292,6 +1376,25 @@ export class Lobby {
         this.lobbyOwnerId = id;
     }
 
+    private getRevealedInkColorsForPlayer(playerId: string): string[] {
+        const gamePlayer = this.game.getPlayerById(playerId);
+        if (!gamePlayer) {
+            return [];
+        }
+        const revealedCards = [
+            ...gamePlayer.getPlayCards(),
+            ...gamePlayer.getDiscardCards(),
+            ...gamePlayer.getCardsInZone(ZoneName.Inkwell),
+        ];
+        const colors = new Set<string>();
+        for (const card of revealedCards) {
+            for (const color of card.inkColors) {
+                colors.add(color);
+            }
+        }
+        return Array.from(colors).sort();
+    }
+
     public getGamePreview() {
         if (!this.game) {
             return null;
@@ -1307,7 +1410,23 @@ export class Lobby {
                 id: this.id,
                 isPrivate: this.isPrivate,
                 player1Id: player1.id,
-                player2Id: player2.id
+                player2Id: player2.id,
+                player1Username: player1.socket?.user?.getUsername?.() ?? player1.username,
+                player2Username: player2.socket?.user?.getUsername?.() ?? player2.username,
+                player1Lore: this.game.getPlayerById(player1.id)?.lore ?? 0,
+                player2Lore: this.game.getPlayerById(player2.id)?.lore ?? 0,
+                turnNumber: this.game.roundNumber ?? 0,
+                player1InkColors: this.getRevealedInkColorsForPlayer(player1.id),
+                player2InkColors: this.getRevealedInkColorsForPlayer(player2.id),
+                player1Role: player1.role as string,
+                player2Role: player2.role as string,
+                player1Avatar: player1.avatar,
+                player2Avatar: player2.avatar,
+                spectatorCount: this.spectators.length,
+                player1RankTier: player1.rankTier ?? null,
+                player1RankSubTier: player1.rankSubTier ?? null,
+                player2RankTier: player2.rankTier ?? null,
+                player2RankSubTier: player2.rankSubTier ?? null,
             };
         } catch (error) {
             logger.error('Lobby: error retrieving lobby game data',
@@ -1322,9 +1441,8 @@ export class Lobby {
             return user.socket?.id === socketId && user.state === 'disconnected';
         }
         // If user is not in this lobby, they are not disconnected (they left)
-        return false;
-        // const spectator = this.spectators.find((u) => u.id === id);
-        // return spectator?.socket?.id === socketId && spectator?.state === 'disconnected';
+        const spectator = this.spectators.find((u) => u.id === id);
+        return spectator?.socket?.id === socketId && spectator?.state === 'disconnected';
     }
 
     public isFilled(): boolean {
@@ -1426,7 +1544,7 @@ export class Lobby {
         this.freeChatEnabled = false;
         this.freeChatRequestInitiatorId = null;
         this.users = [];
-        // this.spectators = [];
+        this.spectators = [];
         logger.info('Lobby: cleaning lobby', { lobbyId: this.id });
     }
 
@@ -1515,6 +1633,42 @@ export class Lobby {
             });
 
             await game.initialiseAsync();
+
+            // Cache ranked tier for game preview
+            if (this.matchmakingType === MatchmakingType.Ranked) {
+                try {
+                    const mongoService = await getMongoDbServiceAsync();
+                    if (mongoService) {
+                        const { getRankingKey } = await import('../ranking/RankingTypes');
+                        const rankKey = getRankingKey(this.matchmakingType, this.gameFormat, this.gamesToWinMode);
+                        await Promise.all(this.users.map(async (user) => {
+                            const rankingEntity = await mongoService.getPlayerRankingAsync(user.id);
+                            const rankEntry = rankingEntity?.rankings?.[rankKey];
+                            user.rankTier = rankEntry?.tier ?? null;
+                            user.rankSubTier = rankEntry?.subTier ?? null;
+                        }));
+                    }
+                } catch (e) {
+                    logger.warn('Lobby: failed to fetch rank tier for game preview', { lobbyId: this.id, error: (e as Error)?.message });
+                }
+            }
+
+            // Re-register connected spectators into the new game.
+            // Each Bo3 game is a fresh Game object; spectators registered in the
+            // old game's playersAndSpectators are lost and must be re-added here
+            // so that game.getState(spectator.username) can resolve them.
+            for (const spectator of this.spectators) {
+                if (spectator.socket?.socket.connected && spectator.user) {
+                    const spectatorIUser = getUserWithDefaultsSet({
+                        id: spectator.user.getId(),
+                        username: spectator.user.getUsername(),
+                        avatar: spectator.user.getPreferences().avatar,
+                        cardback: spectator.user.getPreferences().cardback,
+                        role: spectator.user.getRole(),
+                    });
+                    game.watch(spectator.socket.socket.id, spectatorIUser);
+                }
+            }
 
             // Clear transition flag now that the new game is ready to render
             this.bo3Transitioning = false;
@@ -2180,8 +2334,8 @@ export class Lobby {
         }
         const endResult: IBo3SetEndResultEntity = {
             endedReason: bo3History.setEndResult.endedReason,
-            ...('concedingPlayerId' in bo3History.setEndResult ? { concedingPlayerId: (bo3History.setEndResult as any).concedingPlayerId } : {}),
-            ...('timeoutPlayerId' in bo3History.setEndResult ? { timeoutPlayerId: (bo3History.setEndResult as any).timeoutPlayerId } : {}),
+            ...('concedingPlayerId' in bo3History.setEndResult ? { concedingPlayerId: (bo3History.setEndResult as { concedingPlayerId: string }).concedingPlayerId } : {}),
+            ...('timeoutPlayerId' in bo3History.setEndResult ? { timeoutPlayerId: (bo3History.setEndResult as { timeoutPlayerId: string }).timeoutPlayerId } : {}),
         };
         await mongoService.updateBo3MatchEndResultAsync(this._currentMatchId, endResult);
         logger.info(`Lobby ${this.id}: Persisted Bo3 match end result`, { lobbyId: this.id, endedReason: endResult.endedReason });
@@ -2443,7 +2597,7 @@ export class Lobby {
 
         const winHistorySnapshot: IGameWinHistory = JSON.parse(JSON.stringify(this.winHistory));
         const endedReason = game.gameEndReason != null
-            ? (GameEndReason as any)[game.gameEndReason] ?? String(game.gameEndReason)
+            ? GameEndReason[game.gameEndReason] ?? String(game.gameEndReason)
             : undefined;
 
         const bo3SetEndResult = this.gamesToWinMode === GamesToWinMode.BestOfThree
@@ -2765,9 +2919,14 @@ export class Lobby {
                 Contract.fail(`Unknown games to win mode: ${this.gamesToWinMode}`);
         }
 
-        // Start ranking update for terminal games (Quick or Ranked). The promise
-        // is stored so persistGameRecordAsync can await it before building the record.
-        if (isTerminalGame && (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Ranked)) {
+        // Start ranking update for terminal games (Quick or Ranked).
+        // TimerAutoForfeit games are excluded — no MMR or rank-point changes are applied.
+        // The game record is still persisted by persistGameRecordAsync regardless.
+        if (
+            isTerminalGame &&
+            (this.matchmakingType === MatchmakingType.Quick || this.matchmakingType === MatchmakingType.Ranked) &&
+            this.game.gameEndReason !== GameEndReason.TimerAutoForfeit
+        ) {
             this.rankingUpdatePromise = this.updateRankingsAsync();
         }
 
@@ -3063,11 +3222,12 @@ export class Lobby {
                 this.clearBotGameInactivityTimer();
             }
         }
-        // for (const user of this.spectators) {
-        //     if (user.socket && (user.socket.socket.connected || forceSend)) {
-        //         user.socket.send('gamestate', game.getState(user.id), () => this.safeSetUserConnected(user.id));
-        //     }
-        // }
+
+        for (const spectator of this.spectators) {
+            if (spectator.socket && (spectator.socket.socket.connected || forceSend)) {
+                spectator.socket.send('gamestate', game.getState(spectator.username), () => this.safeSetUserConnected(spectator.id));
+            }
+        }
     }
 
     private resetBotGameInactivityTimer(): void {
@@ -3110,6 +3270,11 @@ export class Lobby {
         const user = this.users.find((u) => u.id === userId);
         if (user) {
             user.state = 'connected';
+            return;
+        }
+        const spectator = this.spectators.find((s) => s.id === userId);
+        if (spectator) {
+            spectator.state = 'connected';
         }
     }
 

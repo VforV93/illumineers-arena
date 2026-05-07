@@ -175,6 +175,19 @@ export class DeckValidator {
         return this.getCardsByImplementedFilter((cardData) => cardData.implemented);
     }
 
+    public getInkColorsInDeck(deck: IDecklistInternal): string[] {
+        const inkSet = new Set<string>();
+        for (const entry of deck.deck) {
+            const cardCheckData = this.cardData.get(entry.id);
+            if (cardCheckData) {
+                for (const color of cardCheckData.ink_colors) {
+                    inkSet.add(color as string);
+                }
+            }
+        }
+        return Array.from(inkSet);
+    }
+
     public getMinimumDeckSize(format: LorcanaGameFormat): number {
         switch (format) {
             case LorcanaGameFormat.Core:

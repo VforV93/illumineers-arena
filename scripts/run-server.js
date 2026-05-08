@@ -59,6 +59,13 @@ async function runCommand() {
         env: { ...process.env, NODE_OPTIONS: '--max-old-space-size=12288' }
     });
 
+    // Incremental tsc does not re-copy these JSON inputs if they are missing from outDir;
+    // require() at runtime expects them next to the emitted .js (see LorcanaProfanityMatcher).
+    childProcess.execSync(
+        'node_modules/.bin/cpy \'./server/utils/profanityFilter/termLists/*.json\' \'./build/server/utils/profanityFilter/termLists/\'',
+        { stdio: 'inherit' }
+    );
+
     // Watch mode: tsc-watch recompiles only changed files on each save,
     // then automatically restarts the server via --onSuccess.
     console.log('Starting TypeScript watch mode...');

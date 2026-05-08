@@ -19,6 +19,9 @@ runCommand('npx concurrently "tsc --incremental" "tsc --incremental -p ./test/ts
 
 runCommand('node_modules/.bin/cpy ./test/json/ ./build/');
 runCommand('node_modules/.bin/cpy ./test/helpers/ ./build/');
+runCommand(
+    'node_modules/.bin/cpy \'./server/utils/profanityFilter/termLists/*.json\' \'./build/server/utils/profanityFilter/termLists/\''
+);
 rimraf.sync('./build/test/server');
 runCommand('node_modules/.bin/cpy ./card-data-version.txt ./build/server/');
 

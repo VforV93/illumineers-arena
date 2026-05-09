@@ -12,7 +12,7 @@ import type { ICatalogItem } from '../../server/cosmetics/CatalogTypes';
 
 describe('resolveEffectiveItem', () => {
     const items: ICatalogItem[] = [
-        { key: 'avatar.common.001', slot: 'avatar', rarity: 'common', tags: [], assets: { storageKey: 'avatar/common/115_tfc/avatar.webp' }, enabled: true, roleGrants: [Role.Common, Role.Legendary], displayOrder: 1, createdAt: '2026-01-01' },
+        { key: 'avatar.common.115_tfc', slot: 'avatar', rarity: 'common', tags: [], assets: { storageKey: 'avatar/common/115_tfc/avatar.webp' }, enabled: true, roleGrants: [Role.Common, Role.Legendary], displayOrder: 1, createdAt: '2026-01-01' },
         { key: 'avatar.legendary.001', slot: 'avatar', rarity: 'legendary', tags: [], assets: { storageKey: 'avatar/legendary/profile-1.webp' }, enabled: true, roleGrants: [Role.Legendary], displayOrder: 13, createdAt: '2026-01-01' },
         { key: 'avatar.disabled', slot: 'avatar', rarity: 'common', tags: [], assets: { storageKey: 'avatar/disabled.webp' }, enabled: false, roleGrants: [Role.Common, Role.Legendary], displayOrder: 99, createdAt: '2026-01-01' },
     ];
@@ -31,12 +31,12 @@ describe('resolveEffectiveItem', () => {
             fail('expected item');
             return;
         }
-        expect(result.item.key).toBe('avatar.common.001');
+        expect(result.item.key).toBe('avatar.common.115_tfc');
         expect(result.usedFallback).toBe(false);
     });
 
     it('M-2: opaque key input resolves the same item as legacy storageKey input', () => {
-        const a = resolveEffectiveItem('avatar.common.001', 'avatar', Role.Common);
+        const a = resolveEffectiveItem('avatar.common.115_tfc', 'avatar', Role.Common);
         const b = resolveEffectiveItem('avatar/common/115_tfc/avatar.webp', 'avatar', Role.Common);
         expect(a.item?.key).toBe(b.item?.key);
     });
@@ -44,25 +44,25 @@ describe('resolveEffectiveItem', () => {
     it('M-3: falls back when stored item is disabled', () => {
         const result = resolveEffectiveItem('avatar/disabled.webp', 'avatar', Role.Common);
         expect(result.usedFallback).toBe(true);
-        expect(result.item?.key).toBe('avatar.common.001');
+        expect(result.item?.key).toBe('avatar.common.115_tfc');
     });
 
     it('M-4: falls back when role no longer permits the stored item', () => {
         const result = resolveEffectiveItem('avatar/legendary/profile-1.webp', 'avatar', Role.Common);
         expect(result.usedFallback).toBe(true);
-        expect(result.item?.key).toBe('avatar.common.001');
+        expect(result.item?.key).toBe('avatar.common.115_tfc');
     });
 
     it('M-5: falls back when stored value is missing entirely', () => {
         const result = resolveEffectiveItem(undefined, 'avatar', Role.Common);
         expect(result.usedFallback).toBe(true);
-        expect(result.item?.key).toBe('avatar.common.001');
+        expect(result.item?.key).toBe('avatar.common.115_tfc');
     });
 
     it('M-6: falls back when stored value is empty string', () => {
         const result = resolveEffectiveItem('', 'avatar', Role.Common);
         expect(result.usedFallback).toBe(true);
-        expect(result.item?.key).toBe('avatar.common.001');
+        expect(result.item?.key).toBe('avatar.common.115_tfc');
     });
 
     it('M-7: returns undefined when no equippable item exists for slot+role', () => {

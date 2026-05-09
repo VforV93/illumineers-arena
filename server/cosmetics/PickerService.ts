@@ -3,7 +3,8 @@
  *
  * Server-composed view assembly for the FE cosmetics picker. Single read
  * endpoint per slot returns a flat, pre-sorted list with per-item status,
- * equipped flag, and status-specific hints. FE never merges across queries.
+ * equipped flag, and status-specific hints. Optional `getSlotViewAsync` options
+ * can pin equipped-owned rows ahead of other owned rows when sorting.
  */
 
 import type { Role } from '../utils/RoleUtils';
@@ -37,6 +38,15 @@ const STATUS_ORDER: Record<PickerStatus, number> = {
     lockedByReward: 4,
 };
 
+export interface IPickerGetSlotViewOptions {
+
+    /**
+     * When true, among `owned` entries, equipped items sort before non-equipped.
+     * Default false — owned items order only by status band, then displayOrder, then createdAt.
+     */
+    sortEquippedOwnedFirst?: boolean;
+}
+
 class PickerServiceImpl {
     private mongoOverride: IPickerMongoServiceLike | null = null;
 
@@ -56,15 +66,18 @@ class PickerServiceImpl {
     /**
      * Returns the server-composed picker view for a given slot. Runs through
      * the full catalog for that slot and classifies each item by acquisition
-     * status. Sort order: owned (equipped first) -> lockedByShop ->
-     * lockedByRole -> lockedByAchievement -> lockedByReward. Tiebreaker
-     * (displayOrder ?? MAX, createdAt asc).
+     * status. Sort order: status band (owned, then shop, role, achievement,
+     * reward), then displayOrder (asc), then createdAt (asc). When
+     * `options.sortEquippedOwnedFirst` is true, among `owned` rows the equipped
+     * item sorts first; default is false (displayOrder only among owned).
      */
     public async getSlotViewAsync(
         userId: string,
         role: Role,
-        slot: Slot
+        slot: Slot,
+        options?: IPickerGetSlotViewOptions
     ): Promise<ICosmeticPickerView> {
+        const sortEquippedOwnedFirst = options?.sortEquippedOwnedFirst === true;
         if (!catalogCache.isLoaded()) {
             await catalogCache.refreshAsync();
         }
@@ -168,12 +181,11 @@ class PickerServiceImpl {
 
         // 5. Sort.
         entries.sort((a, b) => {
-            // Equipped owned items first.
-            if (a.status === 'owned' && b.status === 'owned') {
+            if (sortEquippedOwnedFirst && a.status === 'owned' && b.status === 'owned') {
                 if (a.equipped !== b.equipped) {
                     return a.equipped ? -1 : 1;
                 }
-            } else {
+            } else if (a.status !== 'owned' || b.status !== 'owned') {
                 const aOrder = STATUS_ORDER[a.status];
                 const bOrder = STATUS_ORDER[b.status];
                 if (aOrder !== bOrder) {

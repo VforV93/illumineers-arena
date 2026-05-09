@@ -3,7 +3,6 @@ import { creditTixWithClientAsync } from '../wallet/WalletUtils';
 import { logger } from '../logger';
 import * as Contract from '../game/core/utils/Contract';
 import type {
-    IAssetCatalogEntity,
     IDeckDataEntity,
     IDeckStatsEntity,
     IDailyGameStatsEntity,
@@ -23,6 +22,7 @@ import type {
     IPlayerRankSnapshot,
 } from './MongoDBInterfaces';
 import type { ITixLedgerEntry, IUserWalletEntity } from '../wallet/WalletTypes';
+import type { ICatalogItem } from '../cosmetics/CatalogTypes';
 
 import type { ISerializedMessage } from '../game/Interfaces';
 import type { z } from 'zod';
@@ -70,10 +70,8 @@ export const COLLECTION_NAMES = {
     TIX_WALLETS: 'TIX_wallets',
     TIX_LEDGER: 'TIX_ledger',
     RANK_SEASON_HISTORY: 'RANK_seasonHistory',
-    // Profile personalization catalog (avatars, cardbacks)
-    ASSETS_CATALOG: 'assetsCatalog',
 
-    /** New normalized catalog collection — replaces `assetsCatalog` in Phase 1 (PR3). */
+    /** Normalized catalog collection — Phase 1 (PR3). */
     CATALOG_ITEMS: 'CATALOG_items',
 
     /**
@@ -304,12 +302,7 @@ class MongoDBService {
             await tixLedger.createIndex({ dedupKey: 1 }, { unique: true });
             await tixLedger.createIndex({ userId: 1, createdAt: -1 });
 
-            // Assets catalog indexes (legacy — removed in PR3)
-            const assetsCatalog = this.db.collection(COLLECTION_NAMES.ASSETS_CATALOG);
-            await assetsCatalog.createIndex({ id: 1 }, { unique: true });
-            await assetsCatalog.createIndex({ type: 1, order: 1 });
-
-            // CATALOG_items indexes (new normalized catalog — PR2+)
+            // CATALOG_items indexes
             const catalogItems = this.db.collection(COLLECTION_NAMES.CATALOG_ITEMS);
             await catalogItems.createIndex({ key: 1 }, { unique: true });
             await catalogItems.createIndex({ slot: 1, rarity: 1 });
@@ -1588,40 +1581,45 @@ class MongoDBService {
         }, 'Error upserting lorcana sets');
     }
 
-    // --- Assets Catalog Methods ---
+    // --- Catalog (CATALOG_items) ---
 
-    public listAssetsAsync(includeDisabled = false): Promise<IAssetCatalogEntity[]> {
+    public listCatalogItemsAsync(includeDisabled = false): Promise<ICatalogItem[]> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection(COLLECTION_NAMES.ASSETS_CATALOG);
+            const collection = this.db.collection(COLLECTION_NAMES.CATALOG_ITEMS);
             const filter = includeDisabled ? {} : { enabled: true };
-            const docs = await collection.find(filter).sort({ type: 1, order: 1 })
-                .toArray();
-            return docs as unknown as IAssetCatalogEntity[];
-        }, 'Error fetching assets catalog');
+            const docs = await collection.find(filter).toArray();
+            return docs as unknown as ICatalogItem[];
+        }, 'Error fetching catalog items');
     }
 
-    public getAssetByIdAsync(id: string): Promise<IAssetCatalogEntity | null> {
+    public getCatalogItemByKeyAsync(key: string): Promise<ICatalogItem | null> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection(COLLECTION_NAMES.ASSETS_CATALOG);
-            const doc = await collection.findOne({ id });
-            return (doc as unknown as IAssetCatalogEntity | null) ?? null;
-        }, 'Error fetching asset by id');
+            const collection = this.db.collection(COLLECTION_NAMES.CATALOG_ITEMS);
+            const doc = await collection.findOne({ key });
+            return (doc as unknown as ICatalogItem | null) ?? null;
+        }, 'Error fetching catalog item by key');
     }
 
-    public upsertAssetAsync(asset: IAssetCatalogEntity): Promise<void> {
+    public upsertCatalogItemAsync(item: ICatalogItem): Promise<void> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection(COLLECTION_NAMES.ASSETS_CATALOG);
-            const { _id, ...rest } = asset;
-            await collection.replaceOne({ id: asset.id }, rest, { upsert: true });
-        }, 'Error upserting asset');
+            const collection = this.db.collection(COLLECTION_NAMES.CATALOG_ITEMS);
+            const { _id: _omit, ...fields } = item;
+            void _omit;
+            const now = new Date().toISOString();
+            await collection.updateOne(
+                { key: item.key },
+                { $set: { ...fields, updatedAt: now } },
+                { upsert: true }
+            );
+        }, 'Error upserting catalog item');
     }
 
-    public deleteAssetAsync(id: string): Promise<boolean> {
+    public deleteCatalogItemAsync(key: string): Promise<boolean> {
         return this.executeDbOperationAsync(async () => {
-            const collection = this.db.collection(COLLECTION_NAMES.ASSETS_CATALOG);
-            const res = await collection.deleteOne({ id });
+            const collection = this.db.collection(COLLECTION_NAMES.CATALOG_ITEMS);
+            const res = await collection.deleteOne({ key });
             return res.deletedCount === 1;
-        }, 'Error deleting asset');
+        }, 'Error deleting catalog item');
     }
 
     // --- Deck Stats Methods ---

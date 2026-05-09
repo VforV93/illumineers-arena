@@ -64,6 +64,14 @@ class CatalogCacheImpl {
         return this.loaded;
     }
 
+    /**
+     * Total rows in the catalog snapshot (unique item keys). Includes every
+     * slot and disabled items — matches Mongo CATALOG_items row count after refresh.
+     */
+    public getItemCount(): number {
+        return this.byKey.size;
+    }
+
     public getByKey(key: string): ICatalogItem | undefined {
         return this.byKey.get(key);
     }

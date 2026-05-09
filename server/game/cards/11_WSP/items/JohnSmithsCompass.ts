@@ -4,7 +4,6 @@ import { ItemCard } from '../../../core/card/ItemCard';
 import type { IInPlayCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
 import type { AttacksThisPhaseWatcher } from '../../../stateWatchers/AttacksThisPhaseWatchers';
 import type { StateWatcherRegistrar } from '../../../core/stateWatcher/StateWatcherRegistrar';
-import { TargetMode } from '../../../core/Constants';
 
 export default class JohnSmithsCompass extends ItemCard {
     private attacksThisPhaseWatcher: AttacksThisPhaseWatcher;
@@ -38,17 +37,17 @@ export default class JohnSmithsCompass extends ItemCard {
                     return context.game.actionPhaseActivePlayer === context.source.owner && !this.attacksThisPhaseWatcher.someUnitAttackedControlledByPlayer({ controller: context.source.owner });
                 }
             },
-            immediateEffect: AbilityHelper.immediateEffects.deckSearch(
-                {
+            immediateEffect: AbilityHelper.immediateEffects.reveal((context) => ({
+                target: context.player.getTopCardOfDeck(),
+                useDisplayPrompt: true
+            })),
+            then: (thenContext) => {
+                return {
                     title: 'Put a character card with cost 3 or less or named Pocahontas into your hand',
-                    targetMode: TargetMode.Single,
-                    canChooseFewer: true,
-                    revealSelected: true,
-                    searchCount: 1,
-                    cardCondition: (card) => card.isCharacter() && (card.cost <= 3 || card.hasName('Pocahontas')),
-                    selectedCardsImmediateEffect: AbilityHelper.immediateEffects.moveSpecificCard()
-                }
-            )
+                    thenCondition: () => thenContext.player.getTopCardOfDeck()?.isCharacter() && (thenContext.player.getTopCardOfDeck()?.cost <= 3 || thenContext.player.getTopCardOfDeck()?.hasName('Pocahontas')),
+                    immediateEffect: AbilityHelper.immediateEffects.moveSpecificCard({ target: thenContext.player.getTopCardOfDeck() })
+                };
+            }
         });
     }
 }

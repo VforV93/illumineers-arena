@@ -15,19 +15,26 @@ export default class NanisPayback extends ActionCard {
     public override setupCardAbilities(registrar: IActionCardAbilityRegistrar<this>) {
         registrar.setActionAbility({
             title: 'Each opponent loses lore equal to the damage on chosen character of yours, to a maximum of 4 lore each. Draw a card.',
-            targetResolver: {
-                cardTypeFilter: CardType.Character,
-                controller: RelativePlayer.Self,
-                zoneFilter: ZoneName.Character,
-                immediateEffect: AbilityHelper.immediateEffects.sequential((context) => [
-                    AbilityHelper.immediateEffects.gainLore({
-                        type: GainLoreType.Other,
-                        loreAmount: -Math.min(context.target.damage ?? 0, 4),
-                        target: context.player.opponent
+            immediateEffect: AbilityHelper.immediateEffects.chooseModalEffects({
+                amountOfChoices: 2,
+                choices: () => ({
+                    ['Draw a card']: AbilityHelper.immediateEffects.draw(),
+                    ['Choose a character of yours, each opponent loses lore equal to their damage(max 4)']: AbilityHelper.immediateEffects.selectCard({
+                        activePromptTitle: 'Choose a character of yours.',
+                        cardTypeFilter: CardType.Character,
+                        controller: RelativePlayer.Self,
+                        zoneFilter: ZoneName.Character,
+                        immediateEffect: AbilityHelper.immediateEffects.sequential((context) => [
+                            AbilityHelper.immediateEffects.gainLore({
+                                type: GainLoreType.Other,
+                                loreAmount: -Math.min(context.target?.damage ?? 0, 4),
+                                target: context.player.opponent
+                            }),
+                            AbilityHelper.immediateEffects.draw({ target: context.player })
+                        ])
                     }),
-                    AbilityHelper.immediateEffects.draw()
-                ])
-            }
+                })
+            })
         });
     }
 }

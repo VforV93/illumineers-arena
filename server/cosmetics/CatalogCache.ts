@@ -97,8 +97,8 @@ class CatalogCacheImpl {
 
     /**
      * Lists every enabled catalog item where roleGrants contains the given role.
-     * Used by InventoryService.syncRolePerksAsync to determine which items to
-     * auto-grant when a user logs in or transitions to a new role.
+     * Used by InventoryService.listAsync to synthesise virtual role-perk items
+     * at read time. Items returned here are never persisted to the database.
      */
     public listByRoleGrants(role: Role): ICatalogItem[] {
         const out: ICatalogItem[] = [];

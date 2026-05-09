@@ -1,9 +1,9 @@
 /**
  * InventoryService.ts — Phase 2 (PR4a)
  *
- * Owns ownership writes, equip writes, and read-time role-perk reconciliation.
- * UserFactory + RoleUtils switch to this in PR4b; this file is wired up but
- * not yet consumed by the app.
+ * Owns ownership writes, equip writes, and read-time role-perk synthesis.
+ * Role-perk items are NEVER written to the database; they are synthesised
+ * dynamically in listAsync and discarded after the request.
  */
 
 import type { Role } from '../utils/RoleUtils';
@@ -64,7 +64,6 @@ export interface IMongoServiceLike {
         grant: Omit<IInventoryGrant, '_id'>
     ): Promise<IInventoryItem | null>;
     equipItemAsync(userId: string, slot: Slot, itemKey: string): Promise<void>;
-    updateUserPreferenceMirrorAsync(userId: string, prefs: { avatar?: string; cardback?: string }): Promise<void>;
 }
 
 class InventoryServiceImpl {
@@ -84,24 +83,53 @@ class InventoryServiceImpl {
     }
 
     /**
-     * Returns the user inventory after running role-perk reconciliation.
-     * If the user has no inventory yet, returns an empty shell.
+     * Returns the user's persistent inventory merged with virtual role-perk
+     * rows synthesised from the catalog. Virtual rows carry source:'rolePerk'
+     * and are never written to the database. Items already present in the
+     * persistent inventory are not duplicated.
      */
     public async listAsync(userId: string, role: Role): Promise<IUserInventory> {
-        await this.syncRolePerksAsync(userId, role);
-        const dbService = await this.getMongoServiceAsync();
-        if (!dbService) {
-            return this.emptyInventory(userId);
+        // Ensure cache is warm.
+        if (!catalogCache.isLoaded()) {
+            await catalogCache.refreshAsync();
         }
-        const inv = await dbService.getInventoryAsync(userId);
-        return inv ?? this.emptyInventory(userId);
+        const dbService = await this.getMongoServiceAsync();
+        const persistent = dbService
+            ? (await dbService.getInventoryAsync(userId)) ?? this.emptyInventory(userId)
+            : this.emptyInventory(userId);
+
+        // Build virtual role-perk rows from catalog — no DB write.
+        const persistentKeys = new Set(persistent.items.map((it) => it.itemKey));
+        const now = new Date().toISOString();
+        const virtualPerkItems: IInventoryItem[] = catalogCache
+            .listByRoleGrants(role)
+            .filter((catalogItem) => !persistentKeys.has(catalogItem.key))
+            .map((catalogItem) => ({
+                itemKey: catalogItem.key,
+                source: 'rolePerk' as const,
+                grantedAt: now,
+                context: { role },
+                dedupKey: '',
+            }));
+
+        return {
+            ...persistent,
+            items: [...persistent.items, ...virtualPerkItems],
+        };
     }
 
     /**
      * Grants an item. Idempotent on dedupKey (returns null on duplicate).
-     * Returns the granted item on success.
+     * Returns the granted item on success. Throws if source is 'rolePerk' —
+     * role-perk items are synthesised at read time and must never be persisted.
      */
     public async grantAsync(params: IGrantParams): Promise<IInventoryItem | null> {
+        if (params.source === 'rolePerk') {
+            throw new Error(
+                'InventoryService.grantAsync: source "rolePerk" must never be persisted. ' +
+                'Role-perk items are synthesised at read time in listAsync.'
+            );
+        }
         const dbService = await this.getMongoServiceAsync();
         if (!dbService) {
             return null;
@@ -115,47 +143,6 @@ class InventoryServiceImpl {
             createdAt: new Date().toISOString(),
         };
         return dbService.grantInventoryItemInTransactionAsync(grant);
-    }
-
-    /**
-     * Reconciles role-perk grants. For every catalog item whose roleGrants
-     * includes the user's current role, grants it as source:'rolePerk' if
-     * the user doesn't already have it via that source. Idempotent —
-     * duplicate dedupKeys are no-ops.
-     */
-    public async syncRolePerksAsync(userId: string, role: Role): Promise<void> {
-        if (!catalogCache.isLoaded()) {
-            await catalogCache.refreshAsync();
-        }
-        const eligible = catalogCache.listByRoleGrants(role);
-        if (eligible.length === 0) {
-            return;
-        }
-
-        const dbService = await this.getMongoServiceAsync();
-        if (!dbService) {
-            return;
-        }
-
-        const inventory = await dbService.getInventoryAsync(userId);
-        const existingPerkKeys = new Set(
-            (inventory?.items ?? [])
-                .filter((it) => it.source === 'rolePerk')
-                .map((it) => it.itemKey)
-        );
-
-        for (const item of eligible) {
-            if (existingPerkKeys.has(item.key)) {
-                continue;
-            }
-            await this.grantAsync({
-                userId,
-                itemKey: item.key,
-                source: 'rolePerk',
-                context: { role },
-                dedupKey: `rolePerk:${role}:${userId}:${item.key}`,
-            });
-        }
     }
 
     /**
@@ -186,7 +173,9 @@ class InventoryServiceImpl {
     /**
      * Pure equippability check. For source:'rolePerk', resolves dynamically
      * against the live catalog so admin updates to roleGrants take effect
-     * immediately. For other sources, the item is unconditionally equippable.
+     * immediately. For other sources, the item is unconditionally equippable
+     * from an ownership standpoint (catalog enabled/slot checks are done in
+     * equipAsync).
      */
     public canEquip(item: IInventoryItem, user: IEquipUser): boolean {
         if (item.source !== 'rolePerk') {
@@ -196,18 +185,15 @@ class InventoryServiceImpl {
         if (!catalogItem || !catalogItem.enabled) {
             return false;
         }
-        if (!catalogItem.roleGrants || catalogItem.roleGrants.length === 0) {
-            return false;
-        }
-        return catalogItem.roleGrants.includes(user.role);
+        return (catalogItem.roleGrants ?? []).includes(user.role);
     }
 
     /**
      * Equips an item in the given slot. Verifies catalog presence/enabled/slot
-     * match, ownership, and at least one owned row passes canEquip. Throws
-     * InventoryEquipError on any failure.
+     * match, then checks ownership via persistent rows or virtual role-perk
+     * entitlement. Throws InventoryEquipError on any failure.
      */
-    public async equipAsync(user: IEquipUser, slot: Slot, itemKey: string): Promise<void> {
+    public async equipAsync(user: IEquipUser, slot: Slot, itemKey: string): Promise<{ itemKey: string; storageKey: string | undefined }> {
         if (!catalogCache.isLoaded()) {
             await catalogCache.refreshAsync();
         }
@@ -230,15 +216,24 @@ class InventoryServiceImpl {
             throw new InventoryEquipError('NOT_OWNED', 'Database unavailable');
         }
         const inventory = await dbService.getInventoryAsync(user.id);
-        if (!inventory) {
-            throw new InventoryEquipError('NOT_OWNED', `User ${user.id} has no inventory`);
-        }
 
-        const ownedRows = inventory.items.filter((it) => it.itemKey === itemKey);
+        // Check persistent ownership first.
+        const ownedRows = (inventory?.items ?? []).filter((it) => it.itemKey === itemKey);
+
         if (ownedRows.length === 0) {
-            throw new InventoryEquipError('NOT_OWNED', `User ${user.id} does not own ${itemKey}`);
+            // No persistent ownership — check virtual role-perk entitlement.
+            const isVirtualPerk =
+                catalogItem.roleGrants !== undefined &&
+                catalogItem.roleGrants.includes(user.role);
+            if (!isVirtualPerk) {
+                throw new InventoryEquipError('NOT_OWNED', `User ${user.id} does not own ${itemKey}`);
+            }
+            // Virtual role-perk — equippable by definition (catalog already verified above).
+            await dbService.equipItemAsync(user.id, slot, itemKey);
+            return { itemKey, storageKey: catalogItem.assets.storageKey };
         }
 
+        // Persistent ownership: at least one row must pass canEquip.
         const equippableRow = ownedRows.find((it) => this.canEquip(it, user));
         if (!equippableRow) {
             throw new InventoryEquipError(
@@ -246,14 +241,15 @@ class InventoryServiceImpl {
                 `User ${user.id} cannot equip ${itemKey} (role check failed)`
             );
         }
-
         await dbService.equipItemAsync(user.id, slot, itemKey);
+        return { itemKey, storageKey: catalogItem.assets.storageKey };
     }
 
     /**
-     * Resolves the equipped storageKey (or fallback) for a slot. Used by PR4b
-     * to project equipped state into userProfiles.preferences for legacy
-     * Gameboard compatibility.
+     * Resolves the equipped storageKey (or fallback) for a slot. Checks
+     * whether the equipped item is accessible via persistent ownership or
+     * virtual role-perk entitlement. Used by PR4b to project equipped state
+     * into userProfiles.preferences for legacy Gameboard compatibility.
      */
     public async resolveEquippedAsync(
         userId: string,
@@ -268,54 +264,37 @@ class InventoryServiceImpl {
             return undefined;
         }
         const inventory = await dbService.getInventoryAsync(userId);
-
         const equippedKey = inventory?.equipped[slot];
+
         if (equippedKey) {
             const catalogItem = catalogCache.getByKey(equippedKey);
-            const ownedRows = (inventory?.items ?? []).filter((it) => it.itemKey === equippedKey);
-            const isEquippable =
-                catalogItem !== undefined &&
+            if (
+                catalogItem &&
                 catalogItem.enabled &&
-                catalogItem.slot === slot &&
-                ownedRows.some((row) => this.canEquip(row, { id: userId, role }));
-            if (isEquippable && catalogItem) {
-                return { itemKey: equippedKey, storageKey: catalogItem.assets.storageKey };
+                catalogItem.slot === slot
+            ) {
+                // Is it accessible? Persistent ownership OR virtual role-perk.
+                const persistentRows = (inventory?.items ?? []).filter(
+                    (it) => it.itemKey === equippedKey
+                );
+                const hasPersistentAccess = persistentRows.some((row) =>
+                    this.canEquip(row, { id: userId, role })
+                );
+                const hasVirtualPerkAccess =
+                    (catalogItem.roleGrants ?? []).includes(role);
+
+                if (hasPersistentAccess || hasVirtualPerkAccess) {
+                    return { itemKey: equippedKey, storageKey: catalogItem.assets.storageKey };
+                }
             }
         }
 
+        // Fall back to default for this role.
         const fallback = catalogCache.firstEquippable(slot, role);
         if (!fallback) {
             return undefined;
         }
         return { itemKey: fallback.key, storageKey: fallback.assets.storageKey };
-    }
-
-    /**
-     * Re-projects the user's inventory.equipped → userProfiles.preferences mirror.
-     * Called on login and on role transitions so that legacy Gameboard reads of
-     * preferences.{avatar,cardback} reflect the user's current effective equipped
-     * items (with role-perk fallback applied when canEquip fails).
-     *
-     * Idempotent — writes only if at least one slot's projected storageKey differs
-     * from the current preference value.
-     */
-    public async reprojectPreferencesAsync(userId: string, role: Role): Promise<void> {
-        const dbService = await this.getMongoServiceAsync();
-        if (!dbService) {
-            return;
-        }
-        const slots: Slot[] = ['avatar', 'cardback'];
-        const next: { avatar?: string; cardback?: string } = {};
-        for (const slot of slots) {
-            const resolved = await this.resolveEquippedAsync(userId, role, slot);
-            if (resolved?.storageKey !== undefined) {
-                next[slot] = resolved.storageKey;
-            }
-        }
-        if (next.avatar === undefined && next.cardback === undefined) {
-            return;
-        }
-        await dbService.updateUserPreferenceMirrorAsync(userId, next);
     }
 
     private emptyInventory(userId: string): IUserInventory {

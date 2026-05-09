@@ -17,6 +17,14 @@ export async function grantInventoryItemWithClientAsync(
     db: Db,
     grant: Omit<IInventoryGrant, '_id'>
 ): Promise<IInventoryItem | null> {
+    // Runtime safety guard — IInventoryGrant.source is typed as PersistedGrantSource
+    // (excludes 'rolePerk') but this guard catches any bypasses at runtime.
+    if ((grant.source as string) === 'rolePerk') {
+        throw new Error(
+            'grantInventoryItemWithClientAsync: source "rolePerk" must never be persisted. ' +
+            'Role-perk items are synthesised at read time in InventoryService.listAsync.'
+        );
+    }
     const session = client.startSession();
     let result: IInventoryItem | null = null;
 

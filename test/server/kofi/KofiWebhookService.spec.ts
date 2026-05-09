@@ -3,15 +3,15 @@ import sinon from 'sinon';
 import type {
     IKofiWebhookDbService,
     KofiWebhookPayload,
-} from '../../server/services/KofiWebhookService';
+} from '../../../server/services/KofiWebhookService';
 import {
     handleKofiWebhook,
     handleLinkKofiEmail,
     validateKofiWebhookVerificationToken,
-} from '../../server/services/KofiWebhookService';
-import { logger } from '../../server/logger';
-import { Role, RoleSource } from '../../server/utils/RoleUtils';
-import type { IUserProfileDataEntity } from '../../server/services/MongoDBInterfaces';
+} from '../../../server/services/KofiWebhookService';
+import { logger } from '../../../server/logger';
+import { Role, RoleSource } from '../../../server/utils/RoleUtils';
+import type { IUserProfileDataEntity } from '../../../server/services/MongoDBInterfaces';
 
 /**
  * Lightweight in-memory fake of the narrow MongoDB surface the Ko-fi webhook

@@ -1,7 +1,7 @@
 import sinon from 'sinon';
 
-import { logger } from '../../server/logger';
-import { mapKofiTierToRole, Role } from '../../server/utils/RoleUtils';
+import { logger } from '../../../server/logger';
+import { mapKofiTierToRole, Role } from '../../../server/utils/RoleUtils';
 
 describe('RoleUtils - mapKofiTierToRole', function() {
     let warnStub: sinon.SinonStub;

@@ -1,9 +1,9 @@
 import sinon from 'sinon';
 
-import { UserFactory } from '../../server/utils/user/UserFactory';
-import { Role, RoleSource } from '../../server/utils/RoleUtils';
-import { logger } from '../../server/logger';
-import type { IUserProfileDataEntity } from '../../server/services/MongoDBInterfaces';
+import { UserFactory } from '../../../server/utils/user/UserFactory';
+import { Role, RoleSource } from '../../../server/utils/RoleUtils';
+import { logger } from '../../../server/logger';
+import type { IUserProfileDataEntity } from '../../../server/services/MongoDBInterfaces';
 
 // Helpers shared across describe blocks
 function makeBaseUser(overrides: Partial<IUserProfileDataEntity> = {}): IUserProfileDataEntity {

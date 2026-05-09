@@ -207,7 +207,7 @@ function buildKofiRoleUpdates(
  * Processes a parsed Ko-fi webhook payload and mutates the caller's MongoDB
  * state via the injected db service.
  *
- * Contract (enforced by the unit tests in `test/server/KofiWebhookService.spec.ts`):
+ * Contract (enforced by the unit tests in `test/server/kofi/KofiWebhookService.spec.ts`):
  *
  *   - Only `type === 'Subscription'` events affect role / tier / kofiData.
  *       · payment  (is_subscription_payment === true)  → set role to tier role, activate
@@ -369,7 +369,7 @@ export type LinkKofiEmailOutcome =
  * is different from the currently linked one, and applies any pending
  * subscription webhooks that were received before the link was set up.
  *
- * Contract (enforced by the unit tests in `test/server/KofiWebhookService.spec.ts`):
+ * Contract (enforced by the unit tests in `test/server/kofi/KofiWebhookService.spec.ts`):
  *
  *   - A blank/missing `kofiEmail` returns 400 without mutating state.
  *   - If the email is already linked to a different user, returns 409. Both the

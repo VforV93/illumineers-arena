@@ -5,7 +5,7 @@
  * is exercised manually via npm run migrate:game-snapshots [--dry-run].
  */
 
-import { buildRewriteMap } from '../../scripts/migrateGameRecordSnapshots';
+import { buildRewriteMap } from '../../../scripts/migrateGameRecordSnapshots';
 
 describe('buildRewriteMap', () => {
     it('GS-1: emits a rewrite when current storageKey differs from old path', () => {

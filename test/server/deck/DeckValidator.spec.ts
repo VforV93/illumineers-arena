@@ -1,4 +1,4 @@
-import { CardType } from '../../server/game/core/Constants';
+import { CardType } from '../../../server/game/core/Constants';
 
 const infinityDeck = {
     deck: [

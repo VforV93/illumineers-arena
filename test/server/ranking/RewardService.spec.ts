@@ -1,7 +1,7 @@
-import { RankTier } from '../../server/ranking/rankingEnums';
-import type { ITierDefinition } from '../../server/ranking/rankingEnums';
-import type { IWeeklyRewardConfig, ISeasonEndRewardConfig } from '../../server/services/MongoDBInterfaces';
-import type { IRankingEntry } from '../../server/ranking/RankingTypes';
+import { RankTier } from '../../../server/ranking/rankingEnums';
+import type { ITierDefinition } from '../../../server/ranking/rankingEnums';
+import type { IWeeklyRewardConfig, ISeasonEndRewardConfig } from '../../../server/services/MongoDBInterfaces';
+import type { IRankingEntry } from '../../../server/ranking/RankingTypes';
 import {
     computeMultiplier,
     computeWeeklyTix,
@@ -12,7 +12,7 @@ import {
     computeWeeklyCosmetics,
     computeMiWeeklyCosmetics,
     computeSeasonEndCosmetics,
-} from '../../server/ranking/RewardService';
+} from '../../../server/ranking/RewardService';
 
 // ---------------------------------------------------------------------------
 // Toy tier progression for tests

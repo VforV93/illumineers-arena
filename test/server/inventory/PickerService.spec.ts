@@ -10,14 +10,14 @@ import {
     pickerService,
     type IPickerGetSlotViewOptions,
     type IPickerMongoServiceLike,
-} from '../../server/cosmetics/PickerService';
-import { inventoryService, type IMongoServiceLike } from '../../server/cosmetics/InventoryService';
-import { catalogCache } from '../../server/cosmetics/CatalogCache';
-import { Role } from '../../server/utils/RoleUtils';
-import type { ICatalogItem, Slot } from '../../server/cosmetics/CatalogTypes';
-import { CatalogItemRarity } from '../../server/cosmetics/CatalogTypes';
-import type { IInventoryGrant, IInventoryItem, IUserInventory } from '../../server/cosmetics/InventoryTypes';
-import type { IShopRotation } from '../../server/cosmetics/ShopTypes';
+} from '../../../server/cosmetics/PickerService';
+import { inventoryService, type IMongoServiceLike } from '../../../server/cosmetics/InventoryService';
+import { catalogCache } from '../../../server/cosmetics/CatalogCache';
+import { Role } from '../../../server/utils/RoleUtils';
+import type { ICatalogItem, Slot } from '../../../server/cosmetics/CatalogTypes';
+import { CatalogItemRarity } from '../../../server/cosmetics/CatalogTypes';
+import type { IInventoryGrant, IInventoryItem, IUserInventory } from '../../../server/cosmetics/InventoryTypes';
+import type { IShopRotation } from '../../../server/cosmetics/ShopTypes';
 
 class FakeInventoryMongo implements IMongoServiceLike {
     public inventories = new Map<string, IUserInventory>();

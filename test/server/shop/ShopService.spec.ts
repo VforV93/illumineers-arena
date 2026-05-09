@@ -6,9 +6,9 @@
  * via shopService._setMongoServiceForTesting().
  */
 
-import { shopService, type IShopMongoServiceLike } from '../../server/cosmetics/ShopService';
-import { ShopPurchaseError, type IPurchaseParams } from '../../server/cosmetics/shopUtils';
-import type { IShopPurchase, IShopRotation } from '../../server/cosmetics/ShopTypes';
+import { shopService, type IShopMongoServiceLike } from '../../../server/cosmetics/ShopService';
+import { ShopPurchaseError, type IPurchaseParams } from '../../../server/cosmetics/shopUtils';
+import type { IShopPurchase, IShopRotation } from '../../../server/cosmetics/ShopTypes';
 
 class FakeShopMongoService implements IShopMongoServiceLike {
     public rotation: IShopRotation | null = null;

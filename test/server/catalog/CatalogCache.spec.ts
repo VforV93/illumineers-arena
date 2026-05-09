@@ -5,10 +5,10 @@
  * pre-populate the cache without a live MongoDB connection.
  */
 
-import { catalogCache } from '../../server/cosmetics/CatalogCache';
-import type { ICatalogItem } from '../../server/cosmetics/CatalogTypes';
-import { CatalogItemRarity } from '../../server/cosmetics/CatalogTypes';
-import { Role } from '../../server/utils/RoleUtils';
+import { catalogCache } from '../../../server/cosmetics/CatalogCache';
+import type { ICatalogItem } from '../../../server/cosmetics/CatalogTypes';
+import { CatalogItemRarity } from '../../../server/cosmetics/CatalogTypes';
+import { Role } from '../../../server/utils/RoleUtils';
 
 describe('CatalogCache', () => {
     beforeEach(() => {

@@ -6,10 +6,10 @@
  */
 
 import type { FindOneAndUpdateOptions, FindOptions, InsertOneOptions } from 'mongodb';
-import { purchaseItemWithClientAsync, ShopPurchaseError } from '../../server/cosmetics/shopUtils';
-import { COLLECTION_NAMES } from '../../server/services/MongoDBService';
-import { TixDebitReason } from '../../server/wallet/WalletTypes';
-import type { IShopRotation } from '../../server/cosmetics/ShopTypes';
+import { purchaseItemWithClientAsync, ShopPurchaseError } from '../../../server/cosmetics/shopUtils';
+import { COLLECTION_NAMES } from '../../../server/services/MongoDBService';
+import { TixDebitReason } from '../../../server/wallet/WalletTypes';
+import type { IShopRotation } from '../../../server/cosmetics/ShopTypes';
 
 // ---------------------------------------------------------------------------
 // In-memory collection fake

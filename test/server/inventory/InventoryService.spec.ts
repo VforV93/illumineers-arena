@@ -14,18 +14,18 @@
  *   seedDefaults          IS-SD-1 … IS-SD-2
  */
 
-import { catalogCache } from '../../server/cosmetics/CatalogCache';
-import type { ICatalogItem } from '../../server/cosmetics/CatalogTypes';
-import { CatalogItemRarity } from '../../server/cosmetics/CatalogTypes';
+import { catalogCache } from '../../../server/cosmetics/CatalogCache';
+import type { ICatalogItem } from '../../../server/cosmetics/CatalogTypes';
+import { CatalogItemRarity } from '../../../server/cosmetics/CatalogTypes';
 import {
     inventoryService,
     InventoryEquipError,
     type IMongoServiceLike,
     type IGrantParams,
-} from '../../server/cosmetics/InventoryService';
-import type { IInventoryGrant, IInventoryItem, IUserInventory } from '../../server/cosmetics/InventoryTypes';
-import type { Slot } from '../../server/cosmetics/CatalogTypes';
-import { Role } from '../../server/utils/RoleUtils';
+} from '../../../server/cosmetics/InventoryService';
+import type { IInventoryGrant, IInventoryItem, IUserInventory } from '../../../server/cosmetics/InventoryTypes';
+import type { Slot } from '../../../server/cosmetics/CatalogTypes';
+import { Role } from '../../../server/utils/RoleUtils';
 
 // ---------------------------------------------------------------------------
 // FakeMongoService

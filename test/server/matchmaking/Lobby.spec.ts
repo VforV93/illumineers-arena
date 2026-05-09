@@ -1,6 +1,6 @@
-import { Lobby } from '../../server/gamenode/Lobby';
-import { LorcanaGameFormat, GamesToWinMode, MatchmakingType } from '../../server/LorcanaGameFormat';
-import type { MockUser, MockSocket } from '../helpers/Mocks';
+import { Lobby } from '../../../server/gamenode/Lobby';
+import { LorcanaGameFormat, GamesToWinMode, MatchmakingType } from '../../../server/LorcanaGameFormat';
+import type { MockUser, MockSocket } from '../../helpers/Mocks';
 
 describe('Lobby freeChat tests', function () {
     integration(function (contextRef) {

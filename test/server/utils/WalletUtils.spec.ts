@@ -17,10 +17,10 @@ import {
     creditTixWithClientAsync,
     debitTixWithClientAsync,
     InsufficientTixBalanceError,
-} from '../../server/wallet/WalletUtils';
-import type { ITixLedgerEntry } from '../../server/wallet/WalletTypes';
-import { TixRewardReason, TixDebitReason } from '../../server/wallet/WalletTypes';
-import { COLLECTION_NAMES } from '../../server/services/MongoDBService';
+} from '../../../server/wallet/WalletUtils';
+import type { ITixLedgerEntry } from '../../../server/wallet/WalletTypes';
+import { TixRewardReason, TixDebitReason } from '../../../server/wallet/WalletTypes';
+import { COLLECTION_NAMES } from '../../../server/services/MongoDBService';
 
 // ---------------------------------------------------------------------------
 // Document shapes

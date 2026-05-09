@@ -73,7 +73,7 @@ export function buildDefaultShopRotation(now: Date = new Date()): IShopRotationS
     const catalogByKey = new Map(catalogRows.map((row) => [row.key, row]));
 
     const featuredKey = 'cardback.default'; // Common tier
-    const standardKey = 'cardback.azurite-sea'; // Legendary
+    const standardKey = 'cardback.flowers'; // Legendary
     const premiumKey = 'cardback.whispers-in-the-well'; // Legendary
 
     const keys = [featuredKey, standardKey, premiumKey];

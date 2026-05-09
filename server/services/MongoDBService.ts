@@ -2154,6 +2154,14 @@ class MongoDBService {
 
     // --- Shop (SHOP_rotations, SHOP_purchases) Methods ---
 
+    /**
+     * Single “live” shop rotation at `now`: `startsAt <= now < endsAt` and `isActive`.
+     *
+     * **Overlapping windows:** If more than one document matches (operator mistake or
+     * staggered schedules), `findOne` uses `sort: { version: -1 }`, so the row with the
+     * **largest numeric `version`** wins. That tie-break is global across all
+     * `rotationId`s, not per rotation. Prefer non-overlapping active intervals in ops.
+     */
     public getActiveShopRotationAsync(now: Date = new Date()): Promise<IShopRotation | null> {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection(COLLECTION_NAMES.SHOP_ROTATIONS);
@@ -2164,6 +2172,7 @@ class MongoDBService {
                     endsAt: { $gt: isoNow },
                     isActive: true,
                 },
+                // Highest version wins when multiple rotations overlap in time.
                 { sort: { version: -1 } }
             );
             return doc ? (doc as unknown as IShopRotation) : null;

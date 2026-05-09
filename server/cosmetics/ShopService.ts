@@ -75,6 +75,9 @@ class ShopServiceImpl {
      * Returns the active rotation (if any) projected as a IShopRotationView for
      * the calling user — affordability + perUserRemaining computed per item.
      * Returns null when no rotation is active right now.
+     *
+     * Uses {@link MongoDBService.getActiveShopRotationAsync}: when several rotations
+     * overlap in time, the **highest `version`** wins (see that method’s docs).
      */
     public async getActiveRotationViewAsync(
         userId: string,

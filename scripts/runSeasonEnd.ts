@@ -33,7 +33,8 @@ import type {
 } from '../server/services/MongoDBInterfaces';
 import { TixRewardReason } from '../server/wallet/WalletTypes';
 import { creditTixWithClientAsync } from '../server/wallet/WalletUtils';
-import { computeSeasonEndTix, applySoftReset } from '../server/ranking/RewardService';
+import { computeSeasonEndTix, applySoftReset, computeSeasonEndCosmetics } from '../server/ranking/RewardService';
+import { grantInventoryItemWithClientAsync } from '../server/cosmetics/grantUtils';
 import { RankTier } from '../server/ranking/rankingEnums';
 import type { IRankingEntry } from '../server/ranking/RankingTypes';
 import type { ITierDefinition } from '../server/ranking/rankingEnums';
@@ -75,6 +76,7 @@ async function main(): Promise<void> {
     // startup, but scripts run independently and must not rely on the server
     // having started first. createIndex is idempotent — no-op if already present.
     await db.collection(COLLECTION_NAMES.TIX_LEDGER).createIndex({ dedupKey: 1 }, { unique: true });
+    await db.collection(COLLECTION_NAMES.INV_GRANTS).createIndex({ dedupKey: 1 }, { unique: true });
 
     // ------------------------------------------------------------------
     // Step 1: Load active ranking config
@@ -134,6 +136,8 @@ async function main(): Promise<void> {
     let snapshotsSaved = 0;
     let resetsApplied = 0;
     let errors = 0;
+    let cosmeticsGranted = 0;
+    let cosmeticsSkipped = 0;
 
     for (const playerRanking of rankingDocs) {
         const userId = playerRanking.userId;
@@ -196,6 +200,36 @@ async function main(): Promise<void> {
                     }
                 } else {
                     tixSkipped++;
+                }
+
+                // --- Cosmetic grants (PR5) ---
+                const cosmeticItemKeys = computeSeasonEndCosmetics(highestTier, seasonEndRewardConfig);
+                for (const itemKey of cosmeticItemKeys) {
+                    const cosmeticDedupKey = `seasonCosmetic:${seasonId}:${userId}:${itemKey}`;
+                    if (!dryRun) {
+                        try {
+                            const granted = await grantInventoryItemWithClientAsync(client, db, {
+                                userId,
+                                itemKey,
+                                source: 'seasonReward',
+                                context: { seasonId },
+                                dedupKey: cosmeticDedupKey,
+                                createdAt: new Date().toISOString(),
+                            });
+                            if (granted) {
+                                cosmeticsGranted++;
+                                console.log(`  Cosmetic: granted ${itemKey} to ${userId} (tier=${highestTier})`);
+                            } else {
+                                cosmeticsSkipped++;
+                            }
+                        } catch (err) {
+                            errors++;
+                            console.error(`  Cosmetic error for ${userId} item=${itemKey}:`, err);
+                        }
+                    } else {
+                        cosmeticsGranted++;
+                        console.log(`  [DRY RUN] Would grant cosmetic ${itemKey} to ${userId} (tier=${highestTier})`);
+                    }
                 }
             }
         }
@@ -281,6 +315,8 @@ async function main(): Promise<void> {
     console.log(`Players:         ${rankingDocs.length}`);
     console.log(`Tix granted:     ${tixGranted}`);
     console.log(`Tix skipped:     ${tixSkipped}`);
+    console.log(`Cosmetics granted:  ${cosmeticsGranted}`);
+    console.log(`Cosmetics skipped:  ${cosmeticsSkipped}`);
     console.log(`Snapshots saved: ${snapshotsSaved}`);
     console.log(`Resets applied:  ${resetsApplied}`);
     if (errors > 0) {

@@ -487,6 +487,17 @@ export interface IWeeklyMiTopReward {
     tix: number;         // base tix for this bracket (before games multiplier)
 }
 
+export interface ITierSubTierCosmetic {
+    tier: number;           // RankTier enum value (0–4)
+    subTier: number | null; // null for Master Illumineer (has no sub-tiers)
+    itemKeys: string[];     // CATALOG_items.key list granted at this tier+subTier
+}
+
+export interface IWeeklyMiTopCosmetic {
+    topPercent: number;     // e.g. 5 | 10 | 25 | 50 — "in the top X% of MI players"
+    itemKeys: string[];     // CATALOG_items.key list granted at this bracket
+}
+
 export interface IWeeklyRewardConfig {
     enabled: boolean;
     tixByTierAndSubTier: ITierSubTierReward[];
@@ -494,11 +505,14 @@ export interface IWeeklyRewardConfig {
     eligibleMatchmakingTypes: string[];         // e.g. ['Ranked']
     modeMultipliers?: Record<string, number>;  // GamesToWinMode string → multiplier, e.g. { "bestOfThree": 1.1 }. Absent keys default to 1.0.
     miTopRewards?: IWeeklyMiTopReward[];  // sorted ascending by topPercent; most exclusive checked first
+    cosmeticsByTierAndSubTier?: ITierSubTierCosmetic[];
+    miCosmetics?: IWeeklyMiTopCosmetic[];        // sorted ascending by topPercent; most exclusive checked first
 }
 
 export interface ISeasonEndRewardConfig {
     enabled: boolean;
     tixByTier: Record<number, number>;  // RankTier enum value (0–4) → tix for finishing at that tier
+    cosmeticsByTier?: Record<number, string[]>;  // RankTier enum value (0–4) → CATALOG_items.key list
 }
 
 export interface ISeasonConfig {

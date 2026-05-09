@@ -494,6 +494,18 @@ const iWeeklyMiTopRewardSchema = z.object({
     tix: z.number(),
 });
 
+const iTierSubTierCosmeticSchema = z.object({
+    tier: z.number().int(),
+    subTier: z.number().int()
+        .nullable(),
+    itemKeys: z.array(z.string()),
+});
+
+const iWeeklyMiTopCosmeticSchema = z.object({
+    topPercent: z.number(),
+    itemKeys: z.array(z.string()),
+});
+
 const iWeeklyRewardConfigSchema = z.object({
     enabled: z.boolean(),
     tixByTierAndSubTier: z.array(iTierSubTierRewardSchema),
@@ -503,11 +515,17 @@ const iWeeklyRewardConfigSchema = z.object({
         .optional(),
     miTopRewards: z.array(iWeeklyMiTopRewardSchema)
         .optional(),
+    cosmeticsByTierAndSubTier: z.array(iTierSubTierCosmeticSchema)
+        .optional(),
+    miCosmetics: z.array(iWeeklyMiTopCosmeticSchema)
+        .optional(),
 });
 
 const iSeasonEndRewardConfigSchema = z.object({
     enabled: z.boolean(),
     tixByTier: z.record(z.number()),
+    cosmeticsByTier: z.record(z.array(z.string()))
+        .optional(),
 });
 
 const iSeasonConfigSchema = z.object({

@@ -17,17 +17,44 @@ import type { IShopRotation } from '../../server/cosmetics/ShopTypes';
 
 class FakeCollection {
     public docs: Record<string, unknown>[] = [];
-    private uniqueFields: string[];
+    private uniqueSingleFields: string[];
+    private uniqueCompoundKeys: string[][];
 
-    public constructor(uniqueFields: string[] = []) {
-        this.uniqueFields = uniqueFields;
+    public constructor(uniqueSingleFields: string[] = [], uniqueCompoundKeys: string[][] = []) {
+        this.uniqueSingleFields = uniqueSingleFields;
+        this.uniqueCompoundKeys = uniqueCompoundKeys;
     }
 
     public findOne(
         filter: Record<string, unknown>,
-        _opts?: FindOptions
+        opts?: FindOptions & { sort?: Record<string, 1 | -1> }
     ): Promise<Record<string, unknown> | null> {
-        const match = this.docs.find((d) => this.matches(d, filter)) ?? null;
+        const matches = this.docs.filter((d) => this.matches(d, filter));
+        let match: Record<string, unknown> | null = matches[0] ?? null;
+        const sort = opts?.sort;
+        if (sort && Object.keys(sort).length > 0 && matches.length > 1) {
+            const sk = Object.keys(sort)[0];
+            const dir = sort[sk as keyof typeof sort] as 1 | -1;
+            const mult = dir === -1 ? -1 : 1;
+            matches.sort((a, b) => {
+                const av = a[sk] as string | number | undefined;
+                const bv = b[sk] as string | number | undefined;
+                if (av === bv) {
+                    return 0;
+                }
+                if (av === undefined) {
+                    return 1;
+                }
+                if (bv === undefined) {
+                    return -1;
+                }
+                if (typeof av === 'number' && typeof bv === 'number') {
+                    return av < bv ? -mult : mult;
+                }
+                return String(av) < String(bv) ? -mult : mult;
+            });
+            match = matches[0] ?? null;
+        }
         return Promise.resolve(match);
     }
 
@@ -41,10 +68,19 @@ class FakeCollection {
         doc: Record<string, unknown>,
         _opts?: InsertOneOptions
     ): Promise<{ insertedId: unknown }> {
-        for (const field of this.uniqueFields) {
-            if (this.docs.some((d) => d[field] === doc[field])) {
+        for (const field of this.uniqueSingleFields) {
+            if (this.docs.some((d) => d[field] === doc[field] && doc[field] !== undefined)) {
                 const err: Error & { code?: number } = new Error(
                     `E11000 duplicate key on field "${field}" value "${String(doc[field])}"`
+                );
+                err.code = 11000;
+                return Promise.reject(err);
+            }
+        }
+        for (const fields of this.uniqueCompoundKeys) {
+            if (fields.every((f) => doc[f] !== undefined) && this.docs.some((d) => fields.every((f) => d[f] === doc[f]))) {
+                const err: Error & { code?: number } = new Error(
+                    `E11000 duplicate compound key (${fields.join(',')})`
                 );
                 err.code = 11000;
                 return Promise.reject(err);
@@ -182,7 +218,7 @@ class FakeCollection {
 // ---------------------------------------------------------------------------
 
 class FakeDb {
-    public rotations = new FakeCollection(['rotationId']);
+    public rotations = new FakeCollection([], [['rotationId', 'version']]);
     public purchases = new FakeCollection(['dedupKey']);
     public ledger = new FakeCollection(['dedupKey']);
     public wallets = new FakeCollection(['userId']);
@@ -252,6 +288,8 @@ function asDb(d: FakeDb): MDb {
 function seedRotation(db: FakeDb, overrides: Partial<IShopRotation> = {}): IShopRotation {
     const rot: IShopRotation = {
         rotationId: 'rot-1',
+        version: 1,
+        isActive: true,
         startsAt: '2026-01-01T00:00:00.000Z',
         endsAt: '2099-01-01T00:00:00.000Z',
         segments: { featured: ['it-1'], standard: [], premium: [] },
@@ -293,6 +331,7 @@ describe('purchaseItemWithClientAsync', function () {
         const result = await purchaseItemWithClientAsync(asClient(client), asDb(db), {
             userId: 'user-1',
             rotationId: 'rot-1',
+            rotationVersion: 1,
             itemKey: 'it-1',
             expectedPriceTix: 100,
             now: NOW,
@@ -306,11 +345,12 @@ describe('purchaseItemWithClientAsync', function () {
         expect(result.priceTix).toBe(100);
         expect(result.itemKey).toBe('it-1');
         expect(result.rotationId).toBe('rot-1');
-        expect(result.dedupKey).toBe('shopPurchase:rot-1:user-1:it-1');
+        expect(result.rotationVersion).toBe(1);
+        expect(result.dedupKey).toBe('shopPurchase:rot-1:v1:user-1:it-1');
 
         // SHOP_purchases has one entry
         expect(db.purchases.docs.length).toBe(1);
-        expect(db.purchases.docs[0]['dedupKey']).toBe('shopPurchase:rot-1:user-1:it-1');
+        expect(db.purchases.docs[0]['dedupKey']).toBe('shopPurchase:rot-1:v1:user-1:it-1');
 
         // TIX_LEDGER has one debit entry
         expect(db.ledger.docs.length).toBe(1);
@@ -354,6 +394,7 @@ describe('purchaseItemWithClientAsync', function () {
         const first = await purchaseItemWithClientAsync(asClient(client), asDb(db), {
             userId: 'user-1',
             rotationId: 'rot-1',
+            rotationVersion: 1,
             itemKey: 'it-1',
             expectedPriceTix: 100,
             now: NOW,
@@ -363,6 +404,7 @@ describe('purchaseItemWithClientAsync', function () {
         const second = await purchaseItemWithClientAsync(asClient(client), asDb(db), {
             userId: 'user-1',
             rotationId: 'rot-1',
+            rotationVersion: 1,
             itemKey: 'it-1',
             expectedPriceTix: 100,
             now: NOW,
@@ -400,6 +442,7 @@ describe('purchaseItemWithClientAsync', function () {
             await purchaseItemWithClientAsync(asClient(client), asDb(db), {
                 userId: 'user-1',
                 rotationId: 'rot-1',
+                rotationVersion: 1,
                 itemKey: 'it-1',
                 expectedPriceTix: 100,
                 now: NOW,
@@ -444,6 +487,7 @@ describe('purchaseItemWithClientAsync', function () {
             await purchaseItemWithClientAsync(asClient(client), asDb(db), {
                 userId: 'user-1',
                 rotationId: 'rot-1',
+                rotationVersion: 1,
                 itemKey: 'unknown.item',
                 expectedPriceTix: 100,
                 now: NOW,
@@ -473,6 +517,7 @@ describe('purchaseItemWithClientAsync', function () {
             await purchaseItemWithClientAsync(asClient(client), asDb(db), {
                 userId: 'user-1',
                 rotationId: 'rot-1',
+                rotationVersion: 1,
                 itemKey: 'it-1',
                 expectedPriceTix: 99, // actual is 100
                 now: NOW,
@@ -506,9 +551,10 @@ describe('purchaseItemWithClientAsync', function () {
         db.purchases.docs.push({
             userId: 'user-1',
             rotationId: 'rot-1',
+            rotationVersion: 1,
             itemKey: 'it-1',
             priceTix: 100,
-            dedupKey: 'shopPurchase:rot-1:user-1:it-1:prior',
+            dedupKey: 'shopPurchase:rot-1:v1:user-1:it-1:prior',
             createdAt: '2026-01-01T00:00:00.000Z',
         });
 
@@ -517,6 +563,7 @@ describe('purchaseItemWithClientAsync', function () {
             await purchaseItemWithClientAsync(asClient(client), asDb(db), {
                 userId: 'user-1',
                 rotationId: 'rot-1',
+                rotationVersion: 1,
                 itemKey: 'it-1',
                 expectedPriceTix: 100,
                 now: NOW,
@@ -547,6 +594,7 @@ describe('purchaseItemWithClientAsync', function () {
             await purchaseItemWithClientAsync(asClient(client), asDb(db), {
                 userId: 'user-1',
                 rotationId: 'rot-1',
+                rotationVersion: 1,
                 itemKey: 'it-2',
                 expectedPriceTix: 250,
                 now: NOW,
@@ -580,9 +628,40 @@ describe('purchaseItemWithClientAsync', function () {
             await purchaseItemWithClientAsync(asClient(client), asDb(db), {
                 userId: 'user-1',
                 rotationId: 'rot-1',
+                rotationVersion: 1,
                 itemKey: 'it-1',
                 expectedPriceTix: 100,
                 now: NOW, // NOW is 2026-06-01, rotation ended in 2021
+            });
+        } catch (err) {
+            if (err instanceof ShopPurchaseError) {
+                caughtError = err;
+            } else {
+                throw err;
+            }
+        }
+
+        if (!caughtError) {
+            fail('Expected ShopPurchaseError to be thrown');
+            return;
+        }
+        expect(caughtError.code).toBe('NO_ACTIVE_ROTATION');
+        expect(db.purchases.docs.length).toBe(0);
+    });
+
+    it('SU-9: NO_ACTIVE_ROTATION — rotation is inactive', async function () {
+        seedRotation(db, { isActive: false });
+        seedWallet(db, 'user-1', 999);
+
+        let caughtError: ShopPurchaseError | null = null;
+        try {
+            await purchaseItemWithClientAsync(asClient(client), asDb(db), {
+                userId: 'user-1',
+                rotationId: 'rot-1',
+                rotationVersion: 1,
+                itemKey: 'it-1',
+                expectedPriceTix: 100,
+                now: NOW,
             });
         } catch (err) {
             if (err instanceof ShopPurchaseError) {

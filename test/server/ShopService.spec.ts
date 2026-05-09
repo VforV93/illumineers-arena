@@ -22,8 +22,13 @@ class FakeShopMongoService implements IShopMongoServiceLike {
         return Promise.resolve(this.rotation);
     }
 
-    public countUserPurchasesForRotationAsync(_userId: string, rotationId: string): Promise<Map<string, number>> {
-        return Promise.resolve(this.userPurchaseCounts.get(rotationId) ?? new Map<string, number>());
+    public countUserPurchasesForRotationAsync(
+        _userId: string,
+        rotationId: string,
+        rotationVersion: number
+    ): Promise<Map<string, number>> {
+        const key = `${rotationId}:${rotationVersion}`;
+        return Promise.resolve(this.userPurchaseCounts.get(key) ?? new Map<string, number>());
     }
 
     public purchaseShopItemInTransactionAsync(params: IPurchaseParams): Promise<IShopPurchase | null> {
@@ -42,6 +47,8 @@ class FakeShopMongoService implements IShopMongoServiceLike {
 function buildRotation(overrides: Partial<IShopRotation> = {}): IShopRotation {
     return {
         rotationId: 'rot-1',
+        version: 1,
+        isActive: true,
         startsAt: '2026-01-01T00:00:00.000Z',
         endsAt: '2099-01-01T00:00:00.000Z',
         segments: { featured: ['it-1'], standard: [], premium: ['it-2'] },
@@ -114,7 +121,7 @@ describe('ShopService', function () {
         it('SS-RV-2: returns view with affordability + perUserRemaining for each item', async function () {
             fake.rotation = buildRotation();
             fake.wallets.set('user-1', { tixBalance: 150 });
-            fake.userPurchaseCounts.set('rot-1', new Map([['it-1', 1]]));
+            fake.userPurchaseCounts.set('rot-1:1', new Map([['it-1', 1]]));
 
             const view = await shopService.getActiveRotationViewAsync('user-1');
             if (!view) {
@@ -123,6 +130,7 @@ describe('ShopService', function () {
             }
 
             expect(view.rotationId).toBe('rot-1');
+            expect(view.version).toBe(1);
             expect(view.items.length).toBe(2);
 
             const it1 = view.items.find((i) => i.itemKey === 'it-1');
@@ -203,13 +211,14 @@ describe('ShopService', function () {
             fake.purchaseResult = {
                 userId: 'user-1',
                 rotationId: 'rot-1',
+                rotationVersion: 1,
                 itemKey: 'it-1',
                 priceTix: 100,
-                dedupKey: 'shopPurchase:rot-1:user-1:it-1',
+                dedupKey: 'shopPurchase:rot-1:v1:user-1:it-1',
                 createdAt: '2026-01-01',
             };
 
-            const result = await shopService.purchaseAsync('user-1', 'it-1', 100);
+            const result = await shopService.purchaseAsync('user-1', 'it-1', 100, 1);
 
             if (!result) {
                 fail('expected result');
@@ -220,6 +229,7 @@ describe('ShopService', function () {
             expect(fake.purchaseCalls[0].rotationId).toBe('rot-1');
             expect(fake.purchaseCalls[0].itemKey).toBe('it-1');
             expect(fake.purchaseCalls[0].expectedPriceTix).toBe(100);
+            expect(fake.purchaseCalls[0].rotationVersion).toBe(1);
         });
 
         it('SS-PR-2: propagates ShopPurchaseError from the transactional primitive', async function () {
@@ -228,7 +238,7 @@ describe('ShopService', function () {
 
             let thrown: unknown = null;
             try {
-                await shopService.purchaseAsync('user-1', 'it-1', 100);
+                await shopService.purchaseAsync('user-1', 'it-1', 100, 1);
             } catch (err) {
                 thrown = err;
             }
@@ -242,7 +252,7 @@ describe('ShopService', function () {
 
             let thrown: unknown = null;
             try {
-                await shopService.purchaseAsync('user-1', 'it-1', 100);
+                await shopService.purchaseAsync('user-1', 'it-1', 100, 1);
             } catch (err) {
                 thrown = err;
             }
@@ -255,8 +265,22 @@ describe('ShopService', function () {
             fake.rotation = buildRotation();
             fake.purchaseResult = null;
 
-            const result = await shopService.purchaseAsync('user-1', 'it-1', 100);
+            const result = await shopService.purchaseAsync('user-1', 'it-1', 100, 1);
             expect(result).toBeNull();
+        });
+
+        it('SS-PR-5: throws NO_ACTIVE_ROTATION when rotationVersion does not match active rotation', async function () {
+            fake.rotation = buildRotation({ version: 2 });
+
+            let thrown: unknown = null;
+            try {
+                await shopService.purchaseAsync('user-1', 'it-1', 100, 1);
+            } catch (err) {
+                thrown = err;
+            }
+            expect(thrown instanceof ShopPurchaseError).toBe(true);
+            const e = thrown as ShopPurchaseError;
+            expect(e.code).toBe('NO_ACTIVE_ROTATION');
         });
     });
 });

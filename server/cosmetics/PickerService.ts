@@ -21,7 +21,11 @@ import { getMongoDbServiceAsync } from '../services/MongoDBService';
  */
 export interface IPickerMongoServiceLike {
     getActiveShopRotationAsync(now?: Date): Promise<IShopRotation | null>;
-    countUserPurchasesForRotationAsync(userId: string, rotationId: string): Promise<Map<string, number>>;
+    countUserPurchasesForRotationAsync(
+        userId: string,
+        rotationId: string,
+        rotationVersion: number
+    ): Promise<Map<string, number>>;
     getWalletAsync(userId: string): Promise<{ tixBalance: number } | null>;
 }
 
@@ -81,7 +85,11 @@ class PickerServiceImpl {
             const wallet = await dbService.getWalletAsync(userId);
             walletBalance = wallet?.tixBalance ?? 0;
             if (rotation) {
-                userPurchaseCounts = await dbService.countUserPurchasesForRotationAsync(userId, rotation.rotationId);
+                userPurchaseCounts = await dbService.countUserPurchasesForRotationAsync(
+                    userId,
+                    rotation.rotationId,
+                    rotation.version
+                );
             }
         }
 
@@ -129,6 +137,7 @@ class PickerServiceImpl {
                         equipped: false,
                         shopOffer: {
                             rotationId: rotation.rotationId,
+                            rotationVersion: rotation.version,
                             priceTix: offer.priceTix,
                             affordability: shopService.categorizeAffordability(offer.priceTix, walletBalance),
                             perUserRemaining: Math.max(0, offer.perUserLimit - purchased),

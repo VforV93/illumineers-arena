@@ -26,7 +26,11 @@ const ALMOST_THERE_DEFICIT_RATIO = 0.25;
  */
 export interface IShopMongoServiceLike {
     getActiveShopRotationAsync(now?: Date): Promise<IShopRotation | null>;
-    countUserPurchasesForRotationAsync(userId: string, rotationId: string): Promise<Map<string, number>>;
+    countUserPurchasesForRotationAsync(
+        userId: string,
+        rotationId: string,
+        rotationVersion: number
+    ): Promise<Map<string, number>>;
     purchaseShopItemInTransactionAsync(params: IPurchaseParams): Promise<IShopPurchase | null>;
     getWalletAsync(userId: string): Promise<{ tixBalance: number } | null>;
 }
@@ -89,7 +93,11 @@ class ShopServiceImpl {
         const wallet = await dbService.getWalletAsync(userId);
         const balance = wallet?.tixBalance ?? 0;
 
-        const userCounts = await dbService.countUserPurchasesForRotationAsync(userId, rotation.rotationId);
+        const userCounts = await dbService.countUserPurchasesForRotationAsync(
+            userId,
+            rotation.rotationId,
+            rotation.version
+        );
 
         const offers: IShopOffer[] = rotation.items.map((item) => {
             const purchased = userCounts.get(item.itemKey) ?? 0;
@@ -108,6 +116,7 @@ class ShopServiceImpl {
 
         return {
             rotationId: rotation.rotationId,
+            version: rotation.version,
             startsAt: rotation.startsAt,
             endsAt: rotation.endsAt,
             segments: rotation.segments,
@@ -118,12 +127,14 @@ class ShopServiceImpl {
     /**
      * Wraps the transactional purchase primitive. Returns the purchase
      * record on success; null on idempotent retry; throws ShopPurchaseError
-     * on policy violation.
+     * on policy violation. rotationVersion must match the currently active
+     * rotation returned by getActiveShopRotationAsync.
      */
     public async purchaseAsync(
         userId: string,
         itemKey: string,
-        expectedPriceTix: number
+        expectedPriceTix: number,
+        rotationVersion: number
     ): Promise<IShopPurchase | null> {
         const dbService = await this.getMongoServiceAsync();
         if (!dbService) {
@@ -133,10 +144,17 @@ class ShopServiceImpl {
         if (!rotation) {
             throw new ShopPurchaseError('NO_ACTIVE_ROTATION', 'No active rotation');
         }
+        if (rotation.version !== rotationVersion) {
+            throw new ShopPurchaseError(
+                'NO_ACTIVE_ROTATION',
+                'Shop rotation has changed; refresh and try again'
+            );
+        }
         try {
             return await dbService.purchaseShopItemInTransactionAsync({
                 userId,
                 rotationId: rotation.rotationId,
+                rotationVersion,
                 itemKey,
                 expectedPriceTix,
             });

@@ -46,6 +46,9 @@ export interface IInventoryItemContext {
     rankingKey?: string;
     role?: Role;
     shopRotationId?: string;
+
+    /** Set for shopPurchase grants — which rotation document version was used. */
+    shopRotationVersion?: number;
     achievementId?: string;
     adminGrantId?: string;
 }
@@ -72,6 +75,7 @@ export interface IInventoryGrant {
     _id?: string;
     userId: string;
     itemKey: string;
+
     /** Persisted source only — 'rolePerk' is intentionally excluded. */
     source: PersistedGrantSource;
     context: IInventoryItemContext;
@@ -100,6 +104,9 @@ const inventoryItemContextSchema = z.object({
     rankingKey: z.string().optional(),
     role: z.string().optional(),
     shopRotationId: z.string().optional(),
+    shopRotationVersion: z.number().int()
+        .positive()
+        .optional(),
     achievementId: z.string().optional(),
     adminGrantId: z.string().optional(),
 });

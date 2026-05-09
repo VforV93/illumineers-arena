@@ -43,6 +43,7 @@ export class ShopPurchaseError extends Error {
 export interface IPurchaseParams {
     userId: string;
     rotationId: string;
+    rotationVersion: number;
     itemKey: string;
     expectedPriceTix: number;
     now?: Date;
@@ -59,9 +60,10 @@ export async function purchaseItemWithClientAsync(
     try {
         await session.withTransaction(async () => {
             const now = (params.now ?? new Date()).toISOString();
-            const dedupKey = `shopPurchase:${params.rotationId}:${params.userId}:${params.itemKey}`;
-            const tixDedupKey = `shopPurchaseTix:${params.rotationId}:${params.userId}:${params.itemKey}`;
-            const grantDedupKey = `shopPurchase:${params.rotationId}:${params.userId}:${params.itemKey}`;
+            const v = params.rotationVersion;
+            const dedupKey = `shopPurchase:${params.rotationId}:v${v}:${params.userId}:${params.itemKey}`;
+            const tixDedupKey = `shopPurchaseTix:${params.rotationId}:v${v}:${params.userId}:${params.itemKey}`;
+            const grantDedupKey = `shopPurchase:${params.rotationId}:v${v}:${params.userId}:${params.itemKey}`;
 
             // 0. Idempotency check — if dedupKey already exists this is a retry; skip all writes.
             const existingPurchase = await db.collection(COLLECTION_NAMES.SHOP_PURCHASES).findOne(
@@ -76,16 +78,36 @@ export async function purchaseItemWithClientAsync(
 
             // 1. Re-read rotation inside the transaction
             const rotationDoc = await db.collection(COLLECTION_NAMES.SHOP_ROTATIONS).findOne(
-                { rotationId: params.rotationId },
+                { rotationId: params.rotationId, version: params.rotationVersion },
                 { session }
             );
             if (!rotationDoc) {
-                throw new ShopPurchaseError('NO_ACTIVE_ROTATION', `Rotation ${params.rotationId} not found`);
+                throw new ShopPurchaseError(
+                    'NO_ACTIVE_ROTATION',
+                    `Rotation ${params.rotationId} v${params.rotationVersion} not found`
+                );
             }
             const rotation = rotationDoc as unknown as IShopRotation;
 
+            if (rotation.version !== params.rotationVersion) {
+                throw new ShopPurchaseError(
+                    'NO_ACTIVE_ROTATION',
+                    `Rotation ${params.rotationId} version mismatch (expected ${params.rotationVersion})`
+                );
+            }
+
+            if (rotation.isActive === false) {
+                throw new ShopPurchaseError(
+                    'NO_ACTIVE_ROTATION',
+                    `Rotation ${params.rotationId} v${params.rotationVersion} is not active`
+                );
+            }
+
             if (now < rotation.startsAt || now >= rotation.endsAt) {
-                throw new ShopPurchaseError('NO_ACTIVE_ROTATION', `Rotation ${params.rotationId} is not active at ${now}`);
+                throw new ShopPurchaseError(
+                    'NO_ACTIVE_ROTATION',
+                    `Rotation ${params.rotationId} v${params.rotationVersion} is outside its time window at ${now}`
+                );
             }
 
             const item = rotation.items.find((i: IShopRotationItem) => i.itemKey === params.itemKey);
@@ -106,7 +128,12 @@ export async function purchaseItemWithClientAsync(
 
             // Per-user limit: count prior purchases for this user × rotation × item
             const userPurchases = await db.collection(COLLECTION_NAMES.SHOP_PURCHASES).countDocuments(
-                { userId: params.userId, rotationId: params.rotationId, itemKey: params.itemKey },
+                {
+                    userId: params.userId,
+                    rotationId: params.rotationId,
+                    rotationVersion: params.rotationVersion,
+                    itemKey: params.itemKey,
+                },
                 { session }
             );
             if (userPurchases >= item.perUserLimit) {
@@ -134,6 +161,7 @@ export async function purchaseItemWithClientAsync(
             const purchase: IShopPurchase = {
                 userId: params.userId,
                 rotationId: params.rotationId,
+                rotationVersion: params.rotationVersion,
                 itemKey: params.itemKey,
                 priceTix: item.priceTix,
                 dedupKey,
@@ -153,7 +181,11 @@ export async function purchaseItemWithClientAsync(
                     reason: TixDebitReason.ShopPurchase,
                     dedupKey: tixDedupKey,
                     createdAt: now,
-                    metadata: { rotationId: params.rotationId, itemKey: params.itemKey },
+                    metadata: {
+                        rotationId: params.rotationId,
+                        rotationVersion: params.rotationVersion,
+                        itemKey: params.itemKey,
+                    },
                 } as unknown as Record<string, unknown>,
                 { session }
             );
@@ -174,7 +206,7 @@ export async function purchaseItemWithClientAsync(
                     userId: params.userId,
                     itemKey: params.itemKey,
                     source: 'shopPurchase',
-                    context: { shopRotationId: params.rotationId },
+                    context: { shopRotationId: params.rotationId, shopRotationVersion: params.rotationVersion },
                     dedupKey: grantDedupKey,
                     createdAt: now,
                 } as unknown as Record<string, unknown>,
@@ -185,7 +217,7 @@ export async function purchaseItemWithClientAsync(
                 itemKey: params.itemKey,
                 source: 'shopPurchase',
                 grantedAt: now,
-                context: { shopRotationId: params.rotationId },
+                context: { shopRotationId: params.rotationId, shopRotationVersion: params.rotationVersion },
                 dedupKey: grantDedupKey,
             };
             await db.collection(COLLECTION_NAMES.INV_USER_INVENTORIES).updateOne(
@@ -205,7 +237,11 @@ export async function purchaseItemWithClientAsync(
 
             // 5. Increment soldCount on the matched rotation item
             await db.collection(COLLECTION_NAMES.SHOP_ROTATIONS).updateOne(
-                { rotationId: params.rotationId, 'items.itemKey': params.itemKey },
+                {
+                    rotationId: params.rotationId,
+                    version: params.rotationVersion,
+                    'items.itemKey': params.itemKey,
+                },
                 { $inc: { 'items.$.soldCount': 1 } },
                 { session }
             );

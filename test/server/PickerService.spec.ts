@@ -56,8 +56,13 @@ class FakePickerMongo implements IPickerMongoServiceLike {
         return Promise.resolve(this.rotation);
     }
 
-    public countUserPurchasesForRotationAsync(_userId: string, rotationId: string): Promise<Map<string, number>> {
-        return Promise.resolve(this.userPurchaseCounts.get(rotationId) ?? new Map());
+    public countUserPurchasesForRotationAsync(
+        _userId: string,
+        rotationId: string,
+        rotationVersion: number
+    ): Promise<Map<string, number>> {
+        const key = `${rotationId}:${rotationVersion}`;
+        return Promise.resolve(this.userPurchaseCounts.get(key) ?? new Map());
     }
 
     public getWalletAsync(userId: string): Promise<{ tixBalance: number } | null> {
@@ -93,6 +98,8 @@ function makeOwnedRow(itemKey: string, source: IInventoryItem['source'] = 'defau
 function buildRotation(items: IShopRotation['items'] = [], rotationId = 'rot-1'): IShopRotation {
     return {
         rotationId,
+        version: 1,
+        isActive: true,
         startsAt: '2026-01-01T00:00:00.000Z',
         endsAt: '2099-01-01T00:00:00.000Z',
         segments: { featured: [], standard: [], premium: [] },
@@ -234,6 +241,7 @@ describe('PickerService.getSlotViewAsync', function () {
         expect(entry.shopOffer.priceTix).toBe(100);
         expect(entry.shopOffer.affordability).toBe('premium');
         expect(entry.shopOffer.rotationId).toBe('rot-1');
+        expect(entry.shopOffer.rotationVersion).toBe(1);
     });
 
     it('PV-6: shop offer affordability tracks wallet balance (affordable)', async function () {
@@ -280,7 +288,7 @@ describe('PickerService.getSlotViewAsync', function () {
         // user already purchased once
         const counts = new Map<string, number>();
         counts.set('av-shop', 1);
-        pickFake.userPurchaseCounts.set('rot-1', counts);
+        pickFake.userPurchaseCounts.set('rot-1:1', counts);
 
         const view = await pickerService.getSlotViewAsync('user-1', Role.Common, 'avatar');
         const entry = view.items[0];

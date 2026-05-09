@@ -79,7 +79,7 @@ async function seedAsync(client: MongoClient): Promise<void> {
     const rotationsCollection = db.collection<IShopRotationSeed>(COLLECTION_NAMES.SHOP_ROTATIONS);
     const { ...rotationFields } = rotation;
     await rotationsCollection.updateOne(
-        { rotationId: rotation.rotationId },
+        { rotationId: rotation.rotationId, version: rotation.version },
         { $set: rotationFields },
         { upsert: true }
     );

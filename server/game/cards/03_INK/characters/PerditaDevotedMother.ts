@@ -16,6 +16,11 @@ export default class PerditaDevotedMother extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[COME ALONG, CHILDREN]',
+            text: 'When you play this character and whenever she quests, you may play a character with cost 2 or less from your discard for free.'
+        });
+
         const playFromDiscardEffect = AbilityHelper.immediateEffects.optional((context) => ({
             playerChoosingOptional: RelativePlayer.Self,
             title: 'Play a character with cost 2 or less from your discard for free?',
@@ -33,11 +38,13 @@ export default class PerditaDevotedMother extends CharacterCard {
 
         registrar.addWhenPlayedAbility({
             title: '[COME ALONG, CHILDREN] When you play this character, you may play a character with cost 2 or less from your discard for free.',
+            hideFromPanel: true,
             immediateEffect: playFromDiscardEffect as any,
         });
 
         registrar.addWhenQuestTriggeredAbility({
             title: '[COME ALONG, CHILDREN] Whenever she quests, you may play a character with cost 2 or less from your discard for free.',
+            hideFromPanel: true,
             immediateEffect: playFromDiscardEffect as any,
         });
     }

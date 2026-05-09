@@ -15,8 +15,14 @@ export default class JasmineQueenOfAgrabah extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[CARETAKER]',
+            text: 'When you play this character and whenever she quests, you may remove up to 2 damage from each of your characters.'
+        });
+
         registrar.addWhenPlayedAbility({
             title: '[CARETAKER] When you play this character, you may remove up to 2 damage from each of your characters.',
+            hideFromPanel: true,
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.distributeHealingAmong((context) => {
                 const myCharacters = context.player.getPlayCharacters();
@@ -35,6 +41,7 @@ export default class JasmineQueenOfAgrabah extends CharacterCard {
 
         registrar.addWhenQuestTriggeredAbility({
             title: '[CARETAKER] Whenever she quests, you may remove up to 2 damage from each of your characters.',
+            hideFromPanel: true,
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.distributeHealingAmong((context) => {
                 const myCharacters = context.player.getPlayCharacters();

@@ -15,8 +15,14 @@ export default class LittleJohnResourcefulOutlaw extends CharacterCard {
     }
 
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[OKAY, BIG SHOT]',
+            text: 'While this character is exerted, your characters with Bodyguard gain Resist +1 and get +1 <LORE>.'
+        });
+
         registrar.addConstantAbility({
             title: '[OKAY, BIG SHOT] While this character is exerted, your characters with Bodyguard gain Resist +1.',
+            hideFromPanel: true,
             condition: (context) => context.source.exerted,
             matchTarget: (card, context) =>
                 card.isCharacter() &&
@@ -27,6 +33,7 @@ export default class LittleJohnResourcefulOutlaw extends CharacterCard {
 
         registrar.addConstantAbility({
             title: '[OKAY, BIG SHOT] While this character is exerted, your characters with Bodyguard get +1 <LORE>.',
+            hideFromPanel: true,
             condition: (context) => context.source.exerted,
             matchTarget: (card, context) =>
                 card.isCharacter() &&

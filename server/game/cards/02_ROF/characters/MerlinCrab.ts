@@ -16,8 +16,14 @@ export default class MerlinCrab extends CharacterCard {
     }
 
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[READY OR NOT!]',
+            text: 'When you play this character and when he leaves play, chosen character gains Challenger +3 this turn.'
+        });
+
         registrar.addWhenPlayedAbility({
             title: '[READY OR NOT!] When you play this character, chosen character gains Challenger +3 this turn.',
+            hideFromPanel: true,
             targetResolver: {
                 cardTypeFilter: CardType.Character,
                 controller: WildcardRelativePlayer.Any,
@@ -31,6 +37,7 @@ export default class MerlinCrab extends CharacterCard {
 
         registrar.addTriggeredAbility({
             title: '[READY OR NOT!] When this character leaves play, chosen character gains Challenger +3 this turn.',
+            hideFromPanel: true,
             when: {
                 [EventName.OnCardLeavesPlay]: (event, context) => event.card === context.source,
             },

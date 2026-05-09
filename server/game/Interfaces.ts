@@ -117,6 +117,9 @@ export interface IConstantAbilityProps<TSource extends Card = Card> {
     ongoingEffect: IOngoingEffectGenerator | IOngoingEffectGenerator[];
     createCopies?: boolean;
     abilityIdentifier?: string;
+
+    /** See {@link IAbilityProps.hideFromPanel}. */
+    hideFromPanel?: boolean;
 }
 export interface IStateListenerResetProperties {
     when: WhenType;
@@ -251,6 +254,13 @@ export interface IAbilityProps<TContext extends AbilityContext> {
 
     printedAbility?: boolean;
     cannotTargetFirst?: boolean;
+
+    /**
+     * If true, this ability is suppressed from the cardAbilities summary sent to the client
+     * (the CardPanel display). The mechanical behavior is unchanged. Use when multiple registered
+     * abilities are paired with a single unified `addPrintedTextAbility` entry for display.
+     */
+    hideFromPanel?: boolean;
     effect?: string;
     effectArgs?: EffectArg | ((context: TContext) => EffectArg);
     then?: ((context?: TContext) => IThenAbilityPropsWithSystems<TContext>) | IThenAbilityPropsWithSystems<TContext>;

@@ -16,8 +16,14 @@ export default class TreasureGuardianProtectorOfTheCave extends CharacterCard {
     }
 
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[WHO DISTURBS MY SLUMBER?]',
+            text: 'This character can\'t challenge or quest unless it is at a location.'
+        });
+
         registrar.addConstantAbility({
             title: '[WHO DISTURBS MY SLUMBER?] This character can\'t challenge unless it is at a location.',
+            hideFromPanel: true,
             condition: (context) => !context.source.isInAnyLocation(),
             matchTarget: (card, context) => card === context.source,
             ongoingEffect: AbilityHelper.ongoingEffects.cardCannot({ cannot: AbilityRestriction.Attack }),
@@ -25,6 +31,7 @@ export default class TreasureGuardianProtectorOfTheCave extends CharacterCard {
 
         registrar.addConstantAbility({
             title: '[WHO DISTURBS MY SLUMBER?] This character can\'t quest unless it is at a location.',
+            hideFromPanel: true,
             condition: (context) => !context.source.isInAnyLocation(),
             matchTarget: (card, context) => card === context.source,
             ongoingEffect: AbilityHelper.ongoingEffects.cardCannot({ cannot: AbilityRestriction.Quest }),

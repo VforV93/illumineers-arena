@@ -15,8 +15,14 @@ export default class MerlinTurtle extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[GIVE ME TIME TO THINK]',
+            text: 'When you play this character and when he leaves play, look at the top 2 cards of your deck. Put one on the top of your deck and the other on the bottom.'
+        });
+
         registrar.addWhenPlayedAbility({
             title: '[GIVE ME TIME TO THINK] When you play this character, look at the top 2 cards of your deck. Put one on the top of your deck and the other on the bottom.',
+            hideFromPanel: true,
             immediateEffect: AbilityHelper.immediateEffects.deckSearch({
                 targetMode: TargetMode.UpTo,
                 canChooseFewer: false,
@@ -29,6 +35,7 @@ export default class MerlinTurtle extends CharacterCard {
 
         registrar.addTriggeredAbility({
             title: '[GIVE ME TIME TO THINK] When he leaves play, look at the top 2 cards of your deck. Put one on the top of your deck and the other on the bottom.',
+            hideFromPanel: true,
             when: {
                 [EventName.OnCardLeavesPlay]: (event, context) => event.card === context.source,
             },

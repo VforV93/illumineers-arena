@@ -12,8 +12,14 @@ export default class NamaariSingleMindedRival extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[STRATEGIC EDGE]',
+            text: 'When you play this character and at the start of your turn, you may draw a card, then choose and discard a card.'
+        });
+
         registrar.addWhenPlayedAbility({
             title: '[STRATEGIC EDGE] When you play this character, you may draw a card, then choose and discard a card.',
+            hideFromPanel: true,
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.draw(),
             ifYouDo: {
@@ -29,6 +35,7 @@ export default class NamaariSingleMindedRival extends CharacterCard {
 
         registrar.addTriggeredAbility({
             title: '[STRATEGIC EDGE] At the start of your turn, you may draw a card, then choose and discard a card.',
+            hideFromPanel: true,
             when: {
                 onSetPhase: (event, context) => context.game.actionPhaseActivePlayer === context.source.owner
             },

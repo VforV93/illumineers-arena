@@ -14,8 +14,14 @@ export default class WreckItRalphBigLug extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[BACK ON TRACK]',
+            text: 'When you play this character and whenever he quests, you may return a Racer character card with cost 6 or less from your discard to your hand. If you do, gain 1 lore.'
+        });
+
         registrar.addWhenPlayedAbility({
             title: '[BACK ON TRACK] When you play this character, you may return a Racer character card with cost 6 or less from your discard to your hand. If you do, gain 1 lore.',
+            hideFromPanel: true,
             targetResolver: {
                 canChooseNoCards: true,
                 mode: TargetMode.Exactly,
@@ -34,6 +40,7 @@ export default class WreckItRalphBigLug extends CharacterCard {
 
         registrar.addWhenQuestTriggeredAbility({
             title: '[BACK ON TRACK] Whenever he quests, you may return a Racer character card with cost 6 or less from your discard to your hand. If you do, gain 1 lore.',
+            hideFromPanel: true,
             targetResolver: {
                 canChooseNoCards: true,
                 mode: TargetMode.Exactly,

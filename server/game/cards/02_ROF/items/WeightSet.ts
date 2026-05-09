@@ -16,7 +16,7 @@ export default class WeightSet extends ItemCard {
 
     public override setupCardAbilities (registrar: IInPlayCardAbilityRegistrar<this>) {
         registrar.addTriggeredAbility({
-            title: '[TRAINING] Whenever you play a character with 4 or more {S}, you may pay 1 to draw a card.',
+            title: '[TRAINING] Whenever you play a character with 4 or more <STRENGTH>, you may pay 1 <INK_COST> to draw a card.',
             optional: true,
             when: {
                 onCardPlayed: (event, context) =>

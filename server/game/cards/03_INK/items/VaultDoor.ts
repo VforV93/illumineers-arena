@@ -16,8 +16,14 @@ export default class VaultDoor extends ItemCard {
     }
 
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
+        this.addPrintedTextAbility({
+            name: '[SEALED AWAY]',
+            text: 'Your locations and characters at locations gain Resist +1.'
+        });
+
         registrar.addConstantAbility({
             title: '[SEALED AWAY] Your locations gain Resist +1.',
+            hideFromPanel: true,
             matchTarget: (card, context) =>
                 card.isLocation() &&
                 card.controller === context.source.controller,
@@ -26,6 +32,7 @@ export default class VaultDoor extends ItemCard {
 
         registrar.addConstantAbility({
             title: '[SEALED AWAY] Your characters at locations gain Resist +1.',
+            hideFromPanel: true,
             matchTarget: (card, context) =>
                 card.isCharacter() &&
                 card.controller === context.source.controller &&

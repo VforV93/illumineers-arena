@@ -15,8 +15,14 @@ export default class TamatoaSoShiny extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[WHAT HAVE WE HERE?]',
+            text: 'When you play this character and whenever he quests, you may return an item card from your discard to your hand.'
+        });
+
         registrar.addWhenPlayedAbility({
             title: '[WHAT HAVE WE HERE?] When you play this character, you may return an item card from your discard to your hand.',
+            hideFromPanel: true,
             targetResolver: {
                 canChooseNoCards: true,
                 cardTypeFilter: CardType.Item,
@@ -28,6 +34,7 @@ export default class TamatoaSoShiny extends CharacterCard {
 
         registrar.addWhenQuestTriggeredAbility({
             title: '[WHAT HAVE WE HERE?] Whenever this character quests, you may return an item card from your discard to your hand.',
+            hideFromPanel: true,
             targetResolver: {
                 canChooseNoCards: true,
                 cardTypeFilter: CardType.Item,

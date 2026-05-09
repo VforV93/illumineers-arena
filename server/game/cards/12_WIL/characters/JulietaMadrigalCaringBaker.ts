@@ -14,8 +14,17 @@ export default class JulietaMadrigalCaringBaker extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        // Restoring Recipe is one printed ability with two trigger conditions. Display it as a single
+        // panel entry; the two registered triggers below carry the actual mechanics and are hidden
+        // from the panel via `hideFromPanel: true`.
+        this.addPrintedTextAbility({
+            name: '[Restoring Recipe]',
+            text: 'When you play this character and whenever she quests, you may remove up to 1 damage from chosen character or location.'
+        });
+
         registrar.addWhenPlayedAbility({
             title: '[Restoring Recipe] When you play this character, you may remove up to 1 damage from chosen character or location.',
+            hideFromPanel: true,
             immediateEffect: AbilityHelper.immediateEffects.distributeHealingAmong({
                 amountToDistribute: 1,
                 maxPerTarget: 1,
@@ -29,6 +38,7 @@ export default class JulietaMadrigalCaringBaker extends CharacterCard {
 
         registrar.addWhenQuestTriggeredAbility({
             title: '[Restoring Recipe] Whenever this character quests, you may remove up to 1 damage from chosen character or location.',
+            hideFromPanel: true,
             immediateEffect: AbilityHelper.immediateEffects.distributeHealingAmong({
                 amountToDistribute: 1,
                 maxPerTarget: 1,

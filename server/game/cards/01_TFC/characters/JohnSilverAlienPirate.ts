@@ -13,8 +13,14 @@ export default class JohnSilverAlienPirate extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[PICK YOUR FIGHTS]',
+            text: 'When you play this character and whenever he quests, chosen opposing character gains Reckless during their next turn.'
+        });
+
         registrar.addWhenPlayedAbility({
             title: '[PICK YOUR FIGHTS] When you play this character, chosen opposing character gains Reckless during their next turn.',
+            hideFromPanel: true,
             targetResolver: {
                 cardTypeFilter: CardType.Character,
                 controller: RelativePlayer.Opponent,
@@ -35,6 +41,7 @@ export default class JohnSilverAlienPirate extends CharacterCard {
 
         registrar.addWhenQuestTriggeredAbility({
             title: '[PICK YOUR FIGHTS] Whenever this character quests, chosen opposing character gains Reckless during their next turn.',
+            hideFromPanel: true,
             targetResolver: {
                 cardTypeFilter: CardType.Character,
                 controller: RelativePlayer.Opponent,

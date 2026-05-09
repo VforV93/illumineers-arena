@@ -16,8 +16,14 @@ export default class MerlinSquirrel extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[LOOK BEFORE YOU LEAP]',
+            text: 'When you play this character and when he leaves play, look at the top card of your deck. Put it on either the top or the bottom of your deck.'
+        });
+
         registrar.addWhenPlayedAbility({
             title: '[LOOK BEFORE YOU LEAP] When you play this character, look at the top card of your deck. Put it on either the top or the bottom of your deck.',
+            hideFromPanel: true,
             immediateEffect: AbilityHelper.immediateEffects.deckSearch({
                 targetMode: TargetMode.UpTo,
                 canChooseFewer: false,
@@ -30,6 +36,7 @@ export default class MerlinSquirrel extends CharacterCard {
 
         registrar.addTriggeredAbility({
             title: '[LOOK BEFORE YOU LEAP] When he leaves play, look at the top card of your deck. Put it on either the top or the bottom of your deck.',
+            hideFromPanel: true,
             when: {
                 [EventName.OnCardLeavesPlay]: (event, context) => event.card === context.source,
             },

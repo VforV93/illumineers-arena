@@ -16,14 +16,21 @@ export default class FangRiverCity extends LocationCard {
     }
 
     public override setupCardAbilities (registrar: IInPlayCardAbilityRegistrar<this>) {
+        this.addPrintedTextAbility({
+            name: '[SURROUNDED BY WATER]',
+            text: 'Characters gain Ward and Evasive while here.'
+        });
+
         registrar.addConstantAbility({
             title: '[SURROUNDED BY WATER] Characters gain Ward while here.',
+            hideFromPanel: true,
             matchTarget: (card, context) => card.isCharacter() && card.isInLocation(context.source),
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword(KeywordName.Ward),
         });
 
         registrar.addConstantAbility({
             title: '[SURROUNDED BY WATER] Characters gain Evasive while here.',
+            hideFromPanel: true,
             matchTarget: (card, context) => card.isCharacter() && card.isInLocation(context.source),
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword(KeywordName.Evasive),
         });

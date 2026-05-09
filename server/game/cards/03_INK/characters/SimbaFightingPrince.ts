@@ -17,8 +17,14 @@ export default class SimbaFightingPrince extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[STEP DOWN OR FIGHT]',
+            text: 'When you play this character and whenever he banishes another character in a challenge during your turn, you may choose one:<ul><li>Draw 2 cards, then choose and discard 2 cards.</li><li>Deal 2 damage to chosen character.</li></ul>'
+        });
+
         registrar.addWhenPlayedAbility({
             title: '[STEP DOWN OR FIGHT] When you play this character, you may choose one:<ul><li>Draw 2 cards, then choose and discard 2 cards.</li><li>Deal 2 damage to chosen character.</li></ul>',
+            hideFromPanel: true,
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.chooseModalEffects({
                 amountOfChoices: 1,
@@ -43,6 +49,7 @@ export default class SimbaFightingPrince extends CharacterCard {
 
         registrar.addTriggeredAbility({
             title: '[STEP DOWN OR FIGHT] Whenever this character banishes another character in a challenge during your turn, you may choose one:<ul><li>Draw 2 cards, then choose and discard 2 cards.</li><li>Deal 2 damage to chosen character.</li></ul>',
+            hideFromPanel: true,
             optional: true,
             when: {
                 onCardBanished: (event, context) =>

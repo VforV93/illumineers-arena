@@ -15,13 +15,20 @@ export default class MerlinGoat extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[HERE I COME!]',
+            text: 'When you play this character and when he leaves play, gain 1 lore.'
+        });
+
         registrar.addWhenPlayedAbility({
             title: '[HERE I COME!] When you play this character, gain 1 lore.',
+            hideFromPanel: true,
             immediateEffect: AbilityHelper.immediateEffects.gainLore({ loreAmount: 1, type: GainLoreType.Other }),
         });
 
         registrar.addTriggeredAbility({
             title: '[HERE I COME!] When this character leaves play, gain 1 lore.',
+            hideFromPanel: true,
             when: {
                 onCardLeavesPlay: (event, context) => event.card === context.source,
             },

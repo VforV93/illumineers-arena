@@ -14,8 +14,17 @@ export default class ElsaIceArtisan extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        // ENDLESS WINTER is one printed ability with two trigger conditions. Display it as a single
+        // panel entry; the two registered triggers below carry the actual mechanics and are hidden
+        // from the panel via `hideFromPanel: true`.
+        this.addPrintedTextAbility({
+            name: '[ENDLESS WINTER]',
+            text: 'When you play this character and whenever you play a location, you may exert chosen character with 3 <STRENGTH> or less.'
+        });
+
         registrar.addWhenPlayedAbility({
             title: '[ENDLESS WINTER] When you play this character, you may exert chosen character with 3 <STRENGTH> or less.',
+            hideFromPanel: true,
             targetResolver: {
                 canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,
@@ -27,6 +36,7 @@ export default class ElsaIceArtisan extends CharacterCard {
 
         registrar.addTriggeredAbility({
             title: '[ENDLESS WINTER] Whenever you play a location, you may exert chosen character with 3 <STRENGTH> or less.',
+            hideFromPanel: true,
             when: {
                 onLocationEntersPlay: (event, context) => {
                     return event.card.owner === context.source.owner;

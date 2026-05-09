@@ -15,8 +15,14 @@ export default class NoiOrphanedThief extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[HIDE AND SEEK]',
+            text: 'While you have an item in play, this character gains Resist +1 and Ward.'
+        });
+
         registrar.addConstantAbility({
             title: '[HIDE AND SEEK] While you have an item in play, this character gains Resist +1.',
+            hideFromPanel: true,
             matchTarget: (card, context) => card === context.source,
             condition: (context) => context.source.controller.getPlayItems().length > 0,
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Resist, amount: 1 }),
@@ -24,6 +30,7 @@ export default class NoiOrphanedThief extends CharacterCard {
 
         registrar.addConstantAbility({
             title: '[HIDE AND SEEK] While you have an item in play, this character gains Ward.',
+            hideFromPanel: true,
             matchTarget: (card, context) => card === context.source,
             condition: (context) => context.source.controller.getPlayItems().length > 0,
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword(KeywordName.Ward),

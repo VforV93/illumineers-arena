@@ -16,14 +16,21 @@ export default class MerlinRabbit extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[HOPPITY HIP!]',
+            text: 'When you play this character and when he leaves play, you may draw a card.'
+        });
+
         registrar.addWhenPlayedAbility({
             title: '[HOPPITY HIP!] When you play this character, you may draw a card.',
+            hideFromPanel: true,
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.draw({ amount: 1 }),
         });
 
         registrar.addTriggeredAbility({
             title: '[HOPPITY HIP!] When he leaves play, you may draw a card.',
+            hideFromPanel: true,
             optional: true,
             when: {
                 [EventName.OnCardLeavesPlay]: (event, context) => event.card === context.source,

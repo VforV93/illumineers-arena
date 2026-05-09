@@ -12,8 +12,14 @@ export default class MickeyMouseSnowboardAce extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[SLIPPERY SLOPE]',
+            text: 'When you play this character and when he leaves play, each opponent chooses and discards a card.'
+        });
+
         registrar.addWhenPlayedAbility({
             title: '[SLIPPERY SLOPE] When you play this character and when he leaves play, each opponent chooses and discards a card.',
+            hideFromPanel: true,
             immediateEffect: AbilityHelper.immediateEffects.discardCardsFromOwnHand((context) => ({
                 target: context.player.opponent,
                 amount: 1
@@ -22,6 +28,7 @@ export default class MickeyMouseSnowboardAce extends CharacterCard {
 
         registrar.addTriggeredAbility({
             title: '[SLIPPERY SLOPE] When you play this character and when he leaves play, each opponent chooses and discards a card.',
+            hideFromPanel: true,
             when: {
                 onCardLeavesPlay: (event, context) => event.card === context.source
             },

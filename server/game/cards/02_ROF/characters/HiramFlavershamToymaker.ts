@@ -15,8 +15,14 @@ export default class HiramFlavershamToymaker extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[ARTIFICER]',
+            text: 'When you play this character and whenever he quests, you may banish one of your items to draw 2 cards.'
+        });
+
         registrar.addWhenPlayedAbility({
             title: '[ARTIFICER] When you play this character, you may banish one of your items to draw 2 cards.',
+            hideFromPanel: true,
             targetResolver: {
                 canChooseNoCards: true,
                 cardTypeFilter: CardType.Item,
@@ -31,6 +37,7 @@ export default class HiramFlavershamToymaker extends CharacterCard {
 
         registrar.addWhenQuestTriggeredAbility({
             title: '[ARTIFICER] Whenever this character quests, you may banish one of your items to draw 2 cards.',
+            hideFromPanel: true,
             optional: true,
             immediateEffect: AbilityHelper.immediateEffects.selectCard({
                 activePromptTitle: 'Choose an item to banish.',

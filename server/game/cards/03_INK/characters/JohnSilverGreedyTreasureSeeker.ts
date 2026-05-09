@@ -13,8 +13,14 @@ export default class JohnSilverGreedyTreasureSeeker extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[CHART YOUR OWN COURSE]',
+            text: 'For each location you have in play, this character gains Resist +1 and gets +1 <LORE>.'
+        });
+
         registrar.addConstantAbility({
             title: '[CHART YOUR OWN COURSE] For each location you have in play, this character gains Resist +1 and gets +1 <LORE>.',
+            hideFromPanel: true,
             matchTarget: (card, context) => card === context.source,
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats((_card, context) => {
                 return {
@@ -29,6 +35,7 @@ export default class JohnSilverGreedyTreasureSeeker extends CharacterCard {
 
         registrar.addConstantAbility({
             title: '[CHART YOUR OWN COURSE] For each location you have in play, this character gains Resist +1 and gets +1 <LORE>.',
+            hideFromPanel: true,
             matchTarget: (card, context) => card === context.source,
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword((_target, context) => {
                 return { keyword: KeywordName.Resist, amount: context.source.controller.getPlayLocations().length };

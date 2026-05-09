@@ -13,8 +13,14 @@ export default class NalaUndauntedLioness extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[DETERMINED DIVERSION]',
+            text: 'While this character has no damage, she gets +1<LORE> and gains Resist +1.'
+        });
+
         registrar.addConstantAbility({
             title: '[DETERMINED DIVERSION] While this character has no damage, she gets +1<LORE> and gains Resist +1.',
+            hideFromPanel: true,
             condition: (context) => context.source.damage === 0,
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats({
                 strength: 0,
@@ -27,6 +33,7 @@ export default class NalaUndauntedLioness extends CharacterCard {
 
         registrar.addConstantAbility({
             title: '[DETERMINED DIVERSION] While this character has no damage, she gets +1<LORE> and gains Resist +1.',
+            hideFromPanel: true,
             condition: (context) => context.source.damage === 0,
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Resist, amount: 1 })
         });

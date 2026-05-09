@@ -21,14 +21,21 @@ export default class WillieTheGiantGhostOfChristmasPresent extends CharacterCard
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[THE FOOD OF GENEROSITY]',
+            text: 'This character can\'t quest or challenge unless you put a card under him this turn.'
+        });
+
         registrar.addConstantAbility({
             title: '[THE FOOD OF GENEROSITY] This character can\'t quest or challenge unless you put a card under him this turn.',
+            hideFromPanel: true,
             condition: (context) => !this.cardsPutUnderThisPhaseWatcher.someCardPutUnder((entry) => entry.hostCard === context.source),
             ongoingEffect: AbilityHelper.ongoingEffects.cardCannot({ cannot: AbilityRestriction.Quest })
         });
 
         registrar.addConstantAbility({
             title: '[THE FOOD OF GENEROSITY] This character can\'t quest or challenge unless you put a card under him this turn.',
+            hideFromPanel: true,
             condition: (context) => !this.cardsPutUnderThisPhaseWatcher.someCardPutUnder((entry) => entry.hostCard === context.source),
             ongoingEffect: AbilityHelper.ongoingEffects.cardCannot({ cannot: AbilityRestriction.Attack })
         });

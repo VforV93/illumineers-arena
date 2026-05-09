@@ -13,8 +13,14 @@ export default class UrsulaWhisperOfVanessa extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[SLIPPERY SPELL]',
+            text: 'While there\'s a card under this character, she gets +1<LORE> and gains Evasive.'
+        });
+
         registrar.addConstantAbility({
             title: '[SLIPPERY SPELL] While there\'s a card under this character, she gets +1<LORE> and gains Evasive.',
+            hideFromPanel: true,
             matchTarget: (card, context) => card.isCharacter() && card === context.source && card.hasCardUnder(),
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats({
                 strength: 0,
@@ -27,6 +33,7 @@ export default class UrsulaWhisperOfVanessa extends CharacterCard {
 
         registrar.addConstantAbility({
             title: '[SLIPPERY SPELL] While there\'s a card under this character, she gets +1<LORE> and gains Evasive.',
+            hideFromPanel: true,
             matchTarget: (card, context) => card.isCharacter() && card === context.source && card.hasCardUnder(),
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Evasive })
         });

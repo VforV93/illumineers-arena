@@ -13,9 +13,15 @@ export default class CastleWyvernAboveTheClouds extends LocationCard {
     }
 
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
+        this.addPrintedTextAbility({
+            name: '[PROTECT THIS CASTLE]',
+            text: 'Characters gain Challenger +1 and Resist +1 while here.'
+        });
+
         registrar.addConstantAbility({
             title:
                 '[PROTECT THIS CASTLE] Characters gain Challenger +1 and Resist +1 while here.',
+            hideFromPanel: true,
             matchTarget: (card, context) => card.isCharacter() && card.isInLocation(context.source),
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Challenger, amount: 1 }),
         });
@@ -23,6 +29,7 @@ export default class CastleWyvernAboveTheClouds extends LocationCard {
         registrar.addConstantAbility({
             title:
                 '[PROTECT THIS CASTLE] Characters gain Challenger +1 and Resist +1 while here.',
+            hideFromPanel: true,
             matchTarget: (card, context) => card.isCharacter() && card.isInLocation(context.source),
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Resist, amount: 1 }),
         });

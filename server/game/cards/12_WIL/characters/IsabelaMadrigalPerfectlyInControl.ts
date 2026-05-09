@@ -15,8 +15,17 @@ export default class IsabelaMadrigalPerfectlyInControl extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        // Feel Better is one printed ability with two trigger conditions. Display it as a single
+        // panel entry; the two registered triggers below carry the actual mechanics and are hidden
+        // from the panel via `hideFromPanel: true`.
+        this.addPrintedTextAbility({
+            name: '[Feel Better]',
+            text: 'When you play this character and whenever she quests, you may move all damage from chosen character of yours to this character.'
+        });
+
         registrar.addWhenPlayedAbility({
             title: '[Feel Better] When you play this character, you may move all damage from chosen character of yours to this character.',
+            hideFromPanel: true,
             targetResolver: {
                 canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,
@@ -36,6 +45,7 @@ export default class IsabelaMadrigalPerfectlyInControl extends CharacterCard {
 
         registrar.addWhenQuestTriggeredAbility({
             title: '[Feel Better] Whenever this character quests, you may move all damage from chosen character of yours to this character.',
+            hideFromPanel: true,
             targetResolver: {
                 canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,

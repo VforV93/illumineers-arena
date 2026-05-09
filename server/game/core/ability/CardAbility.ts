@@ -18,6 +18,7 @@ export abstract class CardAbility<T extends ICardAbilityState = ICardAbilityStat
     public readonly gainAbilitySource: Card;
     public readonly zoneFilter: ZoneFilter | ZoneFilter[];
     public readonly printedAbility: boolean;
+    public readonly hideFromPanel: boolean;
 
     public constructor(game: Game, card: Card, properties, type = AbilityType.Effect) {
         super(game, card, properties, type);
@@ -27,6 +28,7 @@ export abstract class CardAbility<T extends ICardAbilityState = ICardAbilityStat
         this.limit.ability = this;
 
         this.printedAbility = properties.printedAbility ?? true;
+        this.hideFromPanel = properties.hideFromPanel ?? false;
         this.zoneFilter = this.zoneOrDefault(card, properties.zoneFilter);
         this.cannotTargetFirst = !!properties.cannotTargetFirst;
         this.gainAbilitySource = properties.gainAbilitySource;

@@ -1189,20 +1189,21 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
                     title: a.name ? `${a.name} ${a.text}` : a.text,
                     gained: false,
                 })),
+            ...this.constantAbilities
+                .filter((a) => !a.hideFromPanel)
+                .map((a) => ({ abilityType: 'constant' as AbilityTypeSummary, title: a.title, gained: false })),
             ...this.triggeredAbilities
-                .filter((a) => a.printedAbility && !a.isKeywordAbility())
+                .filter((a) => a.printedAbility && !a.isKeywordAbility() && !a.hideFromPanel)
                 .map((a) => ({ abilityType: a.type as AbilityTypeSummary, title: a.title, gained: false })),
             ...this.triggeredAbilities
-                .filter((a) => !a.printedAbility && !a.isKeywordAbility())
+                .filter((a) => !a.printedAbility && !a.isKeywordAbility() && !a.hideFromPanel)
                 .map((a) => ({ abilityType: a.type as AbilityTypeSummary, title: a.title, gained: true })),
             ...dedupedEffectAbilities
-                .filter((a) => a.printedAbility)
+                .filter((a) => a.printedAbility && !a.hideFromPanel)
                 .map((a) => ({ abilityType: 'effect' as AbilityTypeSummary, title: a.title, gained: false, abilityUuid: a.uuid })),
             ...dedupedEffectAbilities
-                .filter((a) => !a.printedAbility)
+                .filter((a) => !a.printedAbility && !a.hideFromPanel)
                 .map((a) => ({ abilityType: 'effect' as AbilityTypeSummary, title: a.title, gained: true, abilityUuid: a.uuid })),
-            ...this.constantAbilities
-                .map((a) => ({ abilityType: 'constant' as AbilityTypeSummary, title: a.title, gained: false })),
         ];
 
         const state = {

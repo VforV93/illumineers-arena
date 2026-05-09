@@ -16,9 +16,15 @@ export default class SherwoodForestOutlawHideaway extends LocationCard {
     }
 
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
+        this.addPrintedTextAbility({
+            name: '[FAMILIAR TERRAIN]',
+            text: 'Characters gain Ward and "<EXERT>, 1 <INK_COST> — Deal 2 damage to chosen damaged character" while here.'
+        });
+
         // FAMILIAR TERRAIN — Characters gain Ward while here.
         registrar.addConstantAbility({
             title: '[FAMILIAR TERRAIN] Characters gain Ward while here.',
+            hideFromPanel: true,
             matchTarget: (card, context) =>
                 card.isCharacter() &&
                 card.isInLocation(context.source),
@@ -28,6 +34,7 @@ export default class SherwoodForestOutlawHideaway extends LocationCard {
         // FAMILIAR TERRAIN — Characters gain "<EXERT>, 1 — Deal 2 damage to chosen damaged character" while here.
         registrar.addConstantAbility({
             title: '[FAMILIAR TERRAIN] Characters gain "<EXERT>, 1 — Deal 2 damage to chosen damaged character" while here.',
+            hideFromPanel: true,
             matchTarget: (card, context) =>
                 card.isCharacter() &&
                 card.isInLocation(context.source),

@@ -14,14 +14,21 @@ export default class PeteSpacePirate extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[FRIGHTFUL SCHEME]',
+            text: 'While this character is exerted, opposing characters can\'t exert to sing songs and your Pirate characters gain Resist +1.'
+        });
+
         registrar.addConstantAbility({
             title: '[FRIGHTFUL SCHEME] While this character is exerted, your Pirate characters gain Resist +1.',
+            hideFromPanel: true,
             condition: (context) => context.source.exerted === true,
             matchTarget: (card, context) => card.owner === context.source.owner && card.isCharacter() && card.hasSomeSubtype(Subtype.Pirate),
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword({ keyword: KeywordName.Resist, amount: 1 })
         });
         registrar.addConstantAbility({
             title: '[FRIGHTFUL SCHEME] While this character is exerted, opposing characters can\'t exert to sing songs.',
+            hideFromPanel: true,
             condition: (context) => context.source.exerted === true,
             targetController: RelativePlayer.Opponent,
             ongoingEffect: AbilityHelper.ongoingEffects.playerCannot({ cannot: AbilityRestriction.Sing })

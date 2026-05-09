@@ -14,8 +14,14 @@ export default class HadesRuthlessTyrant extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[SHORT ON PATIENCE]',
+            text: 'When you play this character and whenever he quests, you may deal 2 damage to another chosen character of yours to draw 2 cards.'
+        });
+
         registrar.addWhenPlayedAbility({
             title: '[SHORT ON PATIENCE] When you play this character, you may deal 2 damage to another chosen character of yours to draw 2 cards.',
+            hideFromPanel: true,
             targetResolver: {
                 canChooseNoCards: true,
                 cardTypeFilter: CardType.Character,
@@ -32,6 +38,7 @@ export default class HadesRuthlessTyrant extends CharacterCard {
 
         registrar.addTriggeredAbility({
             title: '[SHORT ON PATIENCE] Whenever he quests, you may deal 2 damage to another chosen character of yours to draw 2 cards.',
+            hideFromPanel: true,
             when: {
                 onQuest: (event, context) => event.card === context.source
             },

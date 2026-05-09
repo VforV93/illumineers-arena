@@ -15,8 +15,17 @@ export default class UrsulaDealMaker extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        // Quite the Bargain is one printed ability with two trigger conditions. Display it as a single
+        // panel entry; the two registered triggers below carry the actual mechanics and are hidden
+        // from the panel via `hideFromPanel: true`.
+        this.addPrintedTextAbility({
+            name: '[Quite the Bargain]',
+            text: 'When you play this character and whenever she quests, another chosen character gets +1 <LORE> this turn.'
+        });
+
         registrar.addWhenPlayedAbility({
             title: '[Quite the Bargain] When you play this character, another chosen character gets +1 <LORE> this turn.',
+            hideFromPanel: true,
             targetResolver: {
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,
@@ -31,6 +40,7 @@ export default class UrsulaDealMaker extends CharacterCard {
 
         registrar.addWhenQuestTriggeredAbility({
             title: '[Quite the Bargain] Whenever this character quests, another chosen character gets +1 <LORE> this turn.',
+            hideFromPanel: true,
             targetResolver: {
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,

@@ -13,8 +13,14 @@ export default class BaymaxArmoredCompanion extends CharacterCard {
     }
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
+        this.addPrintedTextAbility({
+            name: '[THE TREATMENT IS WORKING]',
+            text: 'When you play this character and whenever he quests, you may remove up to 2 damage from another chosen character of yours. Gain 1 lore for each 1 damage removed this way.'
+        });
+
         registrar.addWhenPlayedAbility({
             title: '[THE TREATMENT IS WORKING] When you play this character, you may remove up to 2 damage from another chosen character of yours.',
+            hideFromPanel: true,
             immediateEffect: AbilityHelper.immediateEffects.selectCard({
                 cardTypeFilter: CardType.Character,
                 controller: RelativePlayer.Self,
@@ -44,6 +50,7 @@ export default class BaymaxArmoredCompanion extends CharacterCard {
 
         registrar.addWhenQuestTriggeredAbility({
             title: '[THE TREATMENT IS WORKING] Whenever this character quests, you may remove up to 2 damage from another chosen character of yours.',
+            hideFromPanel: true,
             immediateEffect: AbilityHelper.immediateEffects.selectCard({
                 cardTypeFilter: CardType.Character,
                 controller: RelativePlayer.Self,

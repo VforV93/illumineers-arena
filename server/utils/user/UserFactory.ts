@@ -17,8 +17,8 @@ const getDefaultSoundPreferences = () => ({
 });
 
 const getDefaultPreferences = (): UserPreferences => ({
-    avatar: 'avatar/common/profile-1.webp',
-    cardback: 'cardbacks/card-back-1.webp',
+    avatar: 'avatar/common/115_tfc/avatar.webp',
+    cardback: 'cardback/default/lorcana.webp',
     sound: getDefaultSoundPreferences()
 });
 

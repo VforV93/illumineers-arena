@@ -95,9 +95,9 @@ describe('buildDefaultCatalog', () => {
 
     it('premium cardbacks do not have roleGrants including Role.Common', () => {
         const premiumCardbacks = items.filter(
-            (i) => i.slot === 'cardback' && i.key !== 'cardback.default'
+            (i) => i.slot === 'cardback' && i.rarity === 'legendary'
         );
-        expect(premiumCardbacks.length).toBe(6);
+        expect(premiumCardbacks.length).toBe(5);
         for (const cb of premiumCardbacks) {
             expect(cb.roleGrants).not.toContain(Role.Common);
         }
@@ -126,13 +126,13 @@ describe('buildDefaultCatalog', () => {
         expect(withWrongDate.length).toBe(0);
     });
 
-    it('avatar keys follow the opaque numbering pattern (no CDN path embedded)', () => {
-        const commonAv1 = items.find((i) => i.key === 'avatar.common.001');
+    it('avatar keys are opaque (common use stable slugs; legendary use padded indices), not storage paths', () => {
+        const commonAv1 = items.find((i) => i.key === 'avatar.common.115_tfc');
         if (!commonAv1) {
-            fail('expected avatar.common.001 to be defined');
+            fail('expected avatar.common.115_tfc to be defined');
             return;
         }
-        expect(commonAv1.assets.storageKey).toBe('avatar/common/profile-1.webp');
+        expect(commonAv1.assets.storageKey).toBe('avatar/common/115_tfc/avatar.webp');
 
         const legendaryAv1 = items.find((i) => i.key === 'avatar.legendary.001');
         if (!legendaryAv1) {

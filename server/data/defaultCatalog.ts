@@ -407,6 +407,13 @@ const CARDBACK_META: CardbackMeta[] = [
         rarity: CatalogItemRarity.Legendary,
         roleGrants: PREMIUM_ROLES,
     },
+    {
+        key: 'cardback.wilds-unknown',
+        storageKey: 'cardback/set/wil.webp',
+        label: 'Wilds Unknown',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
 ];
 
 // ---------------------------------------------------------------------------

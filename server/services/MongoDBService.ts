@@ -73,6 +73,9 @@ export const COLLECTION_NAMES = {
     // Profile personalization catalog (avatars, cardbacks)
     ASSETS_CATALOG: 'assetsCatalog',
 
+    /** New normalized catalog collection — replaces `assetsCatalog` in Phase 1 (PR3). */
+    CATALOG_ITEMS: 'CATALOG_items',
+
     /**
      * Cosmetics inventory domain (Phase 0 scaffolding).
      *
@@ -301,10 +304,18 @@ class MongoDBService {
             await tixLedger.createIndex({ dedupKey: 1 }, { unique: true });
             await tixLedger.createIndex({ userId: 1, createdAt: -1 });
 
-            // Assets catalog indexes
+            // Assets catalog indexes (legacy — removed in PR3)
             const assetsCatalog = this.db.collection(COLLECTION_NAMES.ASSETS_CATALOG);
             await assetsCatalog.createIndex({ id: 1 }, { unique: true });
             await assetsCatalog.createIndex({ type: 1, order: 1 });
+
+            // CATALOG_items indexes (new normalized catalog — PR2+)
+            const catalogItems = this.db.collection(COLLECTION_NAMES.CATALOG_ITEMS);
+            await catalogItems.createIndex({ key: 1 }, { unique: true });
+            await catalogItems.createIndex({ slot: 1, rarity: 1 });
+            await catalogItems.createIndex({ tags: 1 });
+            await catalogItems.createIndex({ enabled: 1, slot: 1 });
+            await catalogItems.createIndex({ roleGrants: 1, enabled: 1 });
 
             // INV_userInventories indexes
             const invUserInventories = this.db.collection(COLLECTION_NAMES.INV_USER_INVENTORIES);

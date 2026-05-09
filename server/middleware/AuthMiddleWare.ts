@@ -97,3 +97,5 @@ export const requireCardVariantHandler = () => requireRole(Role.SuperMod, Role.I
  * Allows: Iconic, Enchanted, Legendary
  */
 export const requireCardBackHandler = () => requireRole(Role.SuperMod, Role.Iconic, Role.Enchanted, Role.Legendary, Role.Bot);
+
+export const requireBannerHandler = () => requireRole(Role.SuperMod, Role.Iconic, Role.Enchanted, Role.Legendary, Role.Bot);

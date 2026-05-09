@@ -97,10 +97,12 @@ export const checkVariantCardsPermitted = (role: Role): boolean => {
  * @param role The user's role
  * @returns The validated avatar and cardback strings
  */
-export const validatepreferencesForRole = (avatar: string, cardback: string, role: Role): { avatar: string; cardback: string } => {
+export const validatepreferencesForRole = (avatar: string, cardback: string, role: Role, banner = '1'): { avatar: string; cardback: string; banner: string } => {
     const avatarToUse = avatar.startsWith('legendary/') && role === Role.Common ? 'common/profile-1' : avatar;
 
     const cardbackToUse = role === Role.Common ? '1' : cardback;
 
-    return { avatar: avatarToUse, cardback: cardbackToUse };
+    const bannerToUse = role === Role.Common ? '1' : banner;
+
+    return { avatar: avatarToUse, cardback: cardbackToUse, banner: bannerToUse };
 };

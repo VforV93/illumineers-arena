@@ -57,6 +57,7 @@ interface LobbySpectatorWrapper {
 interface LobbyUserWrapper extends LobbySpectatorWrapper {
     avatar: string;
     cardback: string;
+    banner: string;
     state: 'connected' | 'disconnected';
     ready: boolean;
     deck?: Deck;
@@ -442,6 +443,7 @@ export class Lobby {
             username: user.username,
             avatar: user.avatar,
             cardback: user.cardback,
+            banner: user.banner,
             state: user.state,
             ready: user.ready,
             role: user.role,
@@ -498,11 +500,12 @@ export class Lobby {
             return;
         }
 
-        const { avatar, cardback } = user.getPreferences();
+        const { avatar, cardback, banner } = user.getPreferences();
 
         this.users.push(({
             id: user.getId(),
             cardback: cardback,
+            banner: banner,
             avatar: avatar,
             username: user.getUsername(),
             state: null,
@@ -569,6 +572,7 @@ export class Lobby {
                 username: user.getUsername(),
                 avatar: user.getPreferences().avatar,
                 cardback: user.getPreferences().cardback,
+                banner: user.getPreferences().banner,
                 role: user.getRole(),
             });
             this.game.watch(socket.socket.id, spectatorIUser);
@@ -632,10 +636,11 @@ export class Lobby {
             this.resendPendingFreeChatRequestIfReconnectingUser(user.getId());
             logger.info(`Lobby: setting state to connected for existing user ${user.getId()} with socket id ${socket.id}`, { lobbyId: this.id, userName: user.getUsername(), userId: user.getId() });
         } else {
-            const { avatar, cardback } = user.getPreferences();
+            const { avatar, cardback, banner } = user.getPreferences();
             this.users.push({
                 id: user.getId(),
                 cardback: cardback,
+                banner: banner,
                 avatar: avatar,
                 username: user.getUsername(),
                 state: 'connected',
@@ -1567,8 +1572,8 @@ export class Lobby {
             setupData,
             this.cardDataGetter,
             router,
-            { id: 'dev_exe66', username: 'Order66', settings: { optionSettings: { autoSingleTarget: false }, avatar: this.users[0].avatar, cardback: this.users[0].cardback } },
-            { id: 'dev_th3w4y', username: 'ThisIsTheWay', settings: { optionSettings: { autoSingleTarget: false }, avatar: this.users[1].avatar, cardback: this.users[1].cardback } },
+            { id: 'dev_exe66', username: 'Order66', settings: { optionSettings: { autoSingleTarget: false }, avatar: this.users[0].avatar, cardback: this.users[0].cardback, banner: this.users[0].banner } },
+            { id: 'dev_th3w4y', username: 'ThisIsTheWay', settings: { optionSettings: { autoSingleTarget: false }, avatar: this.users[1].avatar, cardback: this.users[1].cardback, banner: this.users[1].banner } },
             undefined,
             this.users[0].user,
             this.users[1].user
@@ -1664,6 +1669,7 @@ export class Lobby {
                         username: spectator.user.getUsername(),
                         avatar: spectator.user.getPreferences().avatar,
                         cardback: spectator.user.getPreferences().cardback,
+                        banner: spectator.user.getPreferences().banner,
                         role: spectator.user.getRole(),
                     });
                     game.watch(spectator.socket.socket.id, spectatorIUser);
@@ -1770,6 +1776,7 @@ export class Lobby {
                 username: user.username,
                 avatar: user.avatar,
                 cardback: user.cardback,
+                banner: user.banner,
                 role: user.role,
             })
         );
@@ -2694,6 +2701,7 @@ export class Lobby {
             role: user.role,
             avatar: prefs?.avatar ?? user.settings?.avatar,
             cardback: prefs?.cardback ?? user.settings?.cardback,
+            banner: prefs?.banner ?? user.settings?.banner,
         };
     }
 

@@ -84,9 +84,9 @@ export class AuthenticatedUser extends User {
         const prefs = this.userData.preferences;
         const role = this.userData.role;
 
-        const { avatar, cardback } = validatepreferencesForRole(prefs.avatar, prefs.cardback, role);
+        const { avatar, cardback, banner } = validatepreferencesForRole(prefs.avatar, prefs.cardback, role, prefs.banner);
 
-        return { ...prefs, avatar, cardback };
+        return { ...prefs, avatar, cardback, banner };
     }
 
     public needsUsernameChange(): boolean {

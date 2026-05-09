@@ -43,6 +43,7 @@ export class BotUser extends User {
         return {
             avatar: this._avatar,
             cardback: '1',
+            banner: null,
             sound: {
                 muteAllSound: true,
                 muteCardAndButtonClickSound: true,

@@ -19,6 +19,7 @@ const defaultSettings = {
     },
     avatar: 'common/profile-1',
     cardback: '1',
+    banner: '1',
 };
 
 export interface IUser {
@@ -32,6 +33,7 @@ export interface IUser {
         }>;
         avatar: string;
         cardback: string;
+        banner: string;
     }>;
     role: Role;
 }
@@ -42,6 +44,7 @@ interface IUserDefaults {
     username: string;
     avatar: string;
     cardback: string;
+    banner?: string;
     role: Role;
 }
 
@@ -54,6 +57,7 @@ export function getUserWithDefaultsSet(user: IUserDefaults): IUser {
             ...defaultSettings,
             avatar: user.avatar,
             cardback: user.cardback,
+            banner: user.banner ?? '1',
         },
         blockList: [],
         promptedActionWindows: defaultWindows,

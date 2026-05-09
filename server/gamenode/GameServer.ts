@@ -27,7 +27,7 @@ import { BotSocket } from '../bot/BotSocket';
 import { BotPlayer } from '../bot/BotPlayer';
 import { getBotOpponents, getDeckByName } from '../bot/BotDeckProvider';
 import type { IDecklistInternal, IInternalCardEntry } from '../utils/deck/DeckInterfaces';
-import { authMiddleware, requireCardBackHandler, requireCardVariantHandler, requireModerator } from '../middleware/AuthMiddleWare';
+import { authMiddleware, requireBannerHandler, requireCardBackHandler, requireCardVariantHandler, requireModerator } from '../middleware/AuthMiddleWare';
 import { UserFactory } from '../utils/user/UserFactory';
 import { Role, RoleSource } from '../utils/RoleUtils';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
@@ -893,6 +893,40 @@ export class GameServer {
                     });
                 } catch (err) {
                     logger.error('GameServer (change-cardback) Server Error: ', err);
+                    next(err);
+                }
+            });
+
+
+        app.post('/change-banner', authMiddleware('change-banner'),
+            requireBannerHandler(),
+            async (req, res, next) => {
+                try {
+                    const { newBanner } = req.body;
+                    const user = req.user as User;
+
+                    if (!newBanner || typeof newBanner !== 'string') {
+                        logger.error(`GameServer (change-banner): User ${user.getId()} submitted an invalid banner ${newBanner}`);
+                        return res.status(400).json({
+                            success: false,
+                            message: 'Banner invalid'
+                        });
+                    }
+
+                    const result = await this.userFactory.changeBannerAsync(user.getId(), newBanner);
+                    if (result.success) {
+                        return res.status(200).json({
+                            success: true,
+                            message: 'Banner successfully changed',
+                            banner: result.banner
+                        });
+                    }
+                    return res.status(403).json({
+                        success: result.success,
+                        message: result.message,
+                    });
+                } catch (err) {
+                    logger.error('GameServer (change-banner) Server Error: ', err);
                     next(err);
                 }
             });

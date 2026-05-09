@@ -46,6 +46,7 @@ export interface IUserDataEntity {
 
 export interface UserPreferences {
     cardback: string;
+    banner: string | null;
     avatar: string;
     sound?: {
         muteAllSound?: boolean;
@@ -209,6 +210,7 @@ export interface IPlayerSnapshot {
     role: Role;            // Role enum value at time of game (e.g. "Common", "Legendary")
     avatar?: string;       // from preferences
     cardback?: string;     // from preferences
+    banner?: string;       // from preferences
 }
 
 export interface IBo3SetEndResultEntity {

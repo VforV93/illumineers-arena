@@ -224,6 +224,7 @@ const iPlayerSnapshotSchema = z.object({
     role: z.string(),
     avatar: z.string().optional(),
     cardback: z.string().optional(),
+    banner: z.string().optional(),
 }) as unknown as z.ZodType<IPlayerSnapshot>;
 
 // Glicko-2 rating schema

@@ -22,7 +22,7 @@ import type {
     IPlayerRankSnapshot,
 } from './MongoDBInterfaces';
 import type { ITixLedgerEntry, IUserWalletEntity } from '../wallet/WalletTypes';
-import type { ICatalogItem, Slot } from '../cosmetics/CatalogTypes';
+import type { ICatalogItem, ICatalogRarityPriceRow, Slot } from '../cosmetics/CatalogTypes';
 import type {
     IInventoryGrant,
     IInventoryItem,
@@ -81,6 +81,9 @@ export const COLLECTION_NAMES = {
 
     /** Normalized catalog collection — Phase 1 (PR3). */
     CATALOG_ITEMS: 'CATALOG_items',
+
+    /** Default Tix price per cosmetics catalog rarity (admin + seed + cache). */
+    CATALOG_RARITY_PRICES: 'CATALOG_rarityPrices',
 
     /**
      * Cosmetics inventory domain.
@@ -315,6 +318,9 @@ class MongoDBService {
             await catalogItems.createIndex({ tags: 1 });
             await catalogItems.createIndex({ enabled: 1, slot: 1 });
             await catalogItems.createIndex({ roleGrants: 1, enabled: 1 });
+
+            const catalogRarityPrices = this.db.collection(COLLECTION_NAMES.CATALOG_RARITY_PRICES);
+            await catalogRarityPrices.createIndex({ rarity: 1 }, { unique: true });
 
             // INV_userInventories indexes
             const invUserInventories = this.db.collection(COLLECTION_NAMES.INV_USER_INVENTORIES);
@@ -1632,6 +1638,32 @@ class MongoDBService {
             const res = await collection.deleteOne({ key });
             return res.deletedCount === 1;
         }, 'Error deleting catalog item');
+    }
+
+    // --- Catalog rarity prices (CATALOG_rarityPrices) ---
+
+    public listCatalogRarityPricesAsync(): Promise<ICatalogRarityPriceRow[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.CATALOG_RARITY_PRICES);
+            const docs = await collection.find({}).toArray();
+            return docs.map((d) => ({
+                rarity: d.rarity as ICatalogRarityPriceRow['rarity'],
+                priceTix: d.priceTix === undefined || d.priceTix === null ? null : (d.priceTix as number),
+                updatedAt: typeof d.updatedAt === 'string' ? d.updatedAt : undefined,
+            }));
+        }, 'Error listing catalog rarity prices');
+    }
+
+    public upsertCatalogRarityPriceAsync(row: ICatalogRarityPriceRow): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.CATALOG_RARITY_PRICES);
+            const now = new Date().toISOString();
+            await collection.updateOne(
+                { rarity: row.rarity },
+                { $set: { rarity: row.rarity, priceTix: row.priceTix, updatedAt: now } },
+                { upsert: true }
+            );
+        }, 'Error upserting catalog rarity price');
     }
 
     // --- Deck Stats Methods ---

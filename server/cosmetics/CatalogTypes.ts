@@ -11,7 +11,35 @@ import { Role } from '../utils/RoleUtils';
 
 export type Slot = 'avatar' | 'cardback' | 'title' | 'banner' | 'background' | 'dice';
 
-export type Rarity = 'common' | 'rare' | 'epic' | 'legendary' | 'mythic';
+/**
+ * Cosmetics catalog rarity (distinct from Lorcana card print rarities).
+ * Stored in Mongo as the enum string value (e.g. `"Common"`).
+ */
+export enum CatalogItemRarity {
+    Common = 'Common',
+    Uncommon = 'Uncommon',
+    Rare = 'Rare',
+    SuperRare = 'SuperRare',
+    Legendary = 'Legendary',
+    Epic = 'Epic',
+    Enchanted = 'Enchanted',
+    Iconic = 'Iconic',
+}
+
+/**
+ * One row per rarity in `CATALOG_rarityPrices`. `priceTix: null` means not sold for Tix.
+ */
+export interface ICatalogRarityPriceRow {
+    rarity: CatalogItemRarity;
+    priceTix: number | null;
+    updatedAt?: string;
+}
+
+export const catalogRarityPriceUpsertBodySchema = z.object({
+    priceTix: z.number().int()
+        .nonnegative()
+        .nullable(),
+});
 
 /**
  * Slot-specific render data. Image-based slots (avatar, cardback, banner,
@@ -29,7 +57,7 @@ export interface ICatalogItem {
     /** Stable opaque identifier — never embed CDN paths. See PR1 docs on COLLECTION_NAMES. */
     key: string;
     slot: Slot;
-    rarity: Rarity;
+    rarity: CatalogItemRarity;
     tags: string[];
     assets: IAssetVariant;
     enabled: boolean;
@@ -46,7 +74,6 @@ export interface ICatalogItem {
 }
 
 const slotEnum = z.enum(['avatar', 'cardback', 'title', 'banner', 'background', 'dice']);
-const rarityEnum = z.enum(['common', 'rare', 'epic', 'legendary', 'mythic']);
 
 export const catalogItemSchema = z.object({
     key: z
@@ -54,7 +81,7 @@ export const catalogItemSchema = z.object({
         .min(1)
         .regex(/^[a-z0-9.-]+$/, 'key must be opaque (lowercase letters, digits, dots, dashes only)'),
     slot: slotEnum,
-    rarity: rarityEnum,
+    rarity: z.nativeEnum(CatalogItemRarity),
     tags: z.array(z.string()),
     assets: z.object({
         storageKey: z.string().optional(),

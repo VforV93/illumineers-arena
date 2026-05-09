@@ -16,6 +16,7 @@
 
 import { catalogCache } from '../../server/cosmetics/CatalogCache';
 import type { ICatalogItem } from '../../server/cosmetics/CatalogTypes';
+import { CatalogItemRarity } from '../../server/cosmetics/CatalogTypes';
 import {
     inventoryService,
     InventoryEquipError,
@@ -89,7 +90,7 @@ function makeCatalogItem(overrides: Partial<ICatalogItem> = {}): ICatalogItem {
     return {
         key: 'avatar.common.115_tfc',
         slot: 'avatar',
-        rarity: 'common',
+        rarity: CatalogItemRarity.Common,
         tags: [],
         assets: { storageKey: 'avatars/common-001.png' },
         enabled: true,

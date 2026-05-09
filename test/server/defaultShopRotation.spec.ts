@@ -46,39 +46,39 @@ describe('buildDefaultShopRotation', () => {
         expect(rotation.items.length).toBe(3);
     });
 
-    it('contains cardback.azurite-sea at priceTix 100 (affordable)', () => {
+    it('contains cardback.default at priceTix 30 (Common rarity tier)', () => {
+        const item = rotation.items.find((i) => i.itemKey === 'cardback.default');
+        if (!item) {
+            fail('expected cardback.default to be in rotation items');
+            return;
+        }
+        expect(item.priceTix).toBe(30);
+    });
+
+    it('contains cardback.azurite-sea at priceTix 300 (Legendary rarity tier)', () => {
         const item = rotation.items.find((i) => i.itemKey === 'cardback.azurite-sea');
         if (!item) {
             fail('expected cardback.azurite-sea to be in rotation items');
             return;
         }
-        expect(item.priceTix).toBe(100);
+        expect(item.priceTix).toBe(300);
     });
 
-    it('contains cardback.reign-of-the-jaffar at priceTix 500 (almost-there)', () => {
-        const item = rotation.items.find((i) => i.itemKey === 'cardback.reign-of-the-jaffar');
-        if (!item) {
-            fail('expected cardback.reign-of-the-jaffar to be in rotation items');
-            return;
-        }
-        expect(item.priceTix).toBe(500);
-    });
-
-    it('contains cardback.whispers-in-the-well at priceTix 2000 (premium)', () => {
+    it('contains cardback.whispers-in-the-well at priceTix 300 (Legendary rarity tier)', () => {
         const item = rotation.items.find((i) => i.itemKey === 'cardback.whispers-in-the-well');
         if (!item) {
             fail('expected cardback.whispers-in-the-well to be in rotation items');
             return;
         }
-        expect(item.priceTix).toBe(2000);
+        expect(item.priceTix).toBe(300);
     });
 
-    it('featured segment contains cardback.azurite-sea', () => {
-        expect(rotation.segments.featured).toContain('cardback.azurite-sea');
+    it('featured segment contains cardback.default', () => {
+        expect(rotation.segments.featured).toContain('cardback.default');
     });
 
-    it('standard segment contains cardback.reign-of-the-jaffar', () => {
-        expect(rotation.segments.standard).toContain('cardback.reign-of-the-jaffar');
+    it('standard segment contains cardback.azurite-sea', () => {
+        expect(rotation.segments.standard).toContain('cardback.azurite-sea');
     });
 
     it('premium segment contains cardback.whispers-in-the-well', () => {

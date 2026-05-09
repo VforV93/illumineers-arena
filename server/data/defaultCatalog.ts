@@ -2,23 +2,26 @@
  * defaultCatalog.ts — PR2 (Phase 0.5a)
  *
  * Defines the canonical default cosmetics catalog used by the seed orchestrator.
- * The formal ICatalogItem Zod type ships in PR3; this file uses a local seed
- * interface so it stays self-contained and import-free.
+ * Rarity uses {@link CatalogItemRarity} (see CatalogTypes).
  *
  * KEY RULE: `key` is an opaque, stable string. Storage paths live only in
  * `assets.storageKey`. Never embed CDN paths in keys.
  */
 
+import { CatalogItemRarity } from '../cosmetics/CatalogTypes';
 import { Role } from '../utils/RoleUtils';
 
+export { CatalogItemRarity } from '../cosmetics/CatalogTypes';
+export { CATALOG_RARITY_PRICE_TIX, DEFAULT_CATALOG_RARITY_PRICE_TIX, getCatalogRarityPriceTix } from '../cosmetics/catalogRarityPricing';
+
 // ---------------------------------------------------------------------------
-// Local seed types (formal ICatalogItem ships in PR3)
+// Local seed types (aligned with ICatalogItem / catalogItemSchema)
 // ---------------------------------------------------------------------------
 
 export interface ICatalogItemSeed {
     key: string;
     slot: 'avatar' | 'cardback' | 'title' | 'banner' | 'background' | 'dice';
-    rarity: 'common' | 'rare' | 'epic' | 'legendary' | 'mythic';
+    rarity: CatalogItemRarity;
     tags: string[];
     assets: {
         storageKey?: string;
@@ -59,7 +62,7 @@ interface CardbackMeta {
     key: string;
     storageKey: string;
     label: string;
-    rarity: 'common' | 'legendary';
+    rarity: CatalogItemRarity.Common | CatalogItemRarity.Legendary;
     roleGrants: Role[];
 }
 
@@ -67,7 +70,7 @@ interface AvatarMeta {
     key: string;
     storageKey: string;
     label: string;
-    rarity: 'common' | 'legendary';
+    rarity: CatalogItemRarity.Common | CatalogItemRarity.Legendary;
     roleGrants: Role[];
 }
 
@@ -76,84 +79,84 @@ const AVATAR_META: AvatarMeta[] = [
         key: 'avatar.common.115_tfc',
         storageKey: 'avatar/common/115_tfc/avatar.webp',
         label: '115 TFC',
-        rarity: 'common',
+        rarity: CatalogItemRarity.Common,
         roleGrants: COMMON_ROLES,
     },
     {
         key: 'avatar.common.190_tfc',
         storageKey: 'avatar/common/190_tfc/avatar.webp',
         label: '190 TFC',
-        rarity: 'common',
+        rarity: CatalogItemRarity.Common,
         roleGrants: COMMON_ROLES,
     },
     {
         key: 'avatar.common.90_ink',
         storageKey: 'avatar/common/90_ink/avatar.webp',
         label: '90 INK',
-        rarity: 'common',
+        rarity: CatalogItemRarity.Common,
         roleGrants: COMMON_ROLES,
     },
     {
         key: 'avatar.common.3_urs',
         storageKey: 'avatar/common/3_urs/avatar.webp',
         label: '3 URS',
-        rarity: 'common',
+        rarity: CatalogItemRarity.Common,
         roleGrants: COMMON_ROLES,
     },
     {
         key: 'avatar.common.22_rof',
         storageKey: 'avatar/common/22_rof/avatar.webp',
         label: '22 ROF',
-        rarity: 'common',
+        rarity: CatalogItemRarity.Common,
         roleGrants: COMMON_ROLES,
     },
     {
         key: 'avatar.common.93_ssk',
         storageKey: 'avatar/common/93_ssk/avatar.webp',
         label: '93 SSK',
-        rarity: 'common',
+        rarity: CatalogItemRarity.Common,
         roleGrants: COMMON_ROLES,
     },
     {
         key: 'avatar.common.107_urs',
         storageKey: 'avatar/common/107_urs/avatar.webp',
         label: '107 URS',
-        rarity: 'common',
+        rarity: CatalogItemRarity.Common,
         roleGrants: COMMON_ROLES,
     },
     {
         key: 'avatar.common.20_urs',
         storageKey: 'avatar/common/20_urs/avatar.webp',
         label: '20 URS',
-        rarity: 'common',
+        rarity: CatalogItemRarity.Common,
         roleGrants: COMMON_ROLES,
     },
     {
         key: 'avatar.common.77_ssk',
         storageKey: 'avatar/common/77_ssk/avatar.webp',
         label: '77 SSK',
-        rarity: 'common',
+        rarity: CatalogItemRarity.Common,
         roleGrants: COMMON_ROLES,
     },
     {
         key: 'avatar.common.26_rof',
         storageKey: 'avatar/common/26_rof/avatar.webp',
         label: '26 ROF',
-        rarity: 'common',
+        rarity: CatalogItemRarity.Common,
         roleGrants: COMMON_ROLES,
     },
     {
         key: 'avatar.common.109_ssk',
         storageKey: 'avatar/common/109_ssk/avatar.webp',
         label: '109 SSK',
-        rarity: 'common',
+        rarity: CatalogItemRarity.Common,
         roleGrants: COMMON_ROLES,
     },
     {
         key: 'avatar.common.143_fab',
         storageKey: 'avatar/common/143_fab/avatar.webp',
         label: '143 FAB',
-        rarity: 'common',
+        rarity: CatalogItemRarity.Common,
         roleGrants: COMMON_ROLES,
     },
 ];
@@ -163,49 +166,49 @@ const CARDBACK_META: CardbackMeta[] = [
         key: 'cardback.default',
         storageKey: 'cardback/default/lorcana.webp',
         label: 'Default',
-        rarity: 'common',
+        rarity: CatalogItemRarity.Common,
         roleGrants: COMMON_ROLES,
     },
     {
         key: 'cardback.reverse',
         storageKey: 'cardback/default/lorcana-reverse.webp',
         label: 'Reverse',
-        rarity: 'common',
+        rarity: CatalogItemRarity.Common,
         roleGrants: COMMON_ROLES,
     },
     {
         key: 'cardback.reign-of-the-jaffar',
         storageKey: 'cardback/set/rof.webp',
         label: 'Reign of the Jaffar',
-        rarity: 'legendary',
+        rarity: CatalogItemRarity.Legendary,
         roleGrants: PREMIUM_ROLES,
     },
     {
         key: 'cardback.azurite-sea',
         storageKey: 'cardback/set/azs.webp',
         label: 'Azurite Sea',
-        rarity: 'legendary',
+        rarity: CatalogItemRarity.Legendary,
         roleGrants: PREMIUM_ROLES,
     },
     {
         key: 'cardback.ursula-returns',
         storageKey: 'cardback/set/urs.webp',
         label: 'Ursula returns',
-        rarity: 'legendary',
+        rarity: CatalogItemRarity.Legendary,
         roleGrants: PREMIUM_ROLES,
     },
     {
         key: 'cardback.whispers-in-the-well',
         storageKey: 'cardback/set/whi.webp',
         label: 'Whispers in the Well',
-        rarity: 'legendary',
+        rarity: CatalogItemRarity.Legendary,
         roleGrants: PREMIUM_ROLES,
     },
     {
         key: 'cardback.winterspell',
         storageKey: 'cardback/set/wsp.webp',
         label: 'Winterspell',
-        rarity: 'legendary',
+        rarity: CatalogItemRarity.Legendary,
         roleGrants: PREMIUM_ROLES,
     },
 ];
@@ -242,7 +245,7 @@ export function buildDefaultCatalog(now: string = new Date().toISOString()): ICa
         items.push({
             key: `avatar.legendary.${padded}`,
             slot: 'avatar',
-            rarity: 'legendary',
+            rarity: CatalogItemRarity.Legendary,
             tags: ['avatar', 'premium'],
             assets: {
                 storageKey: `avatar/legendary/profile-${i}.webp`,
@@ -258,7 +261,7 @@ export function buildDefaultCatalog(now: string = new Date().toISOString()): ICa
     // Cardback
     CARDBACK_META.forEach((cb, idx) => {
         const tags = ['cardback'];
-        if (cb.rarity === 'legendary') {
+        if (cb.rarity === CatalogItemRarity.Legendary) {
             tags.push('premium');
         }
         items.push({
@@ -281,7 +284,7 @@ export function buildDefaultCatalog(now: string = new Date().toISOString()): ICa
     items.push({
         key: 'title.welcome',
         slot: 'title',
-        rarity: 'common',
+        rarity: CatalogItemRarity.Common,
         tags: ['placeholder'],
         assets: { label: 'Welcome' },
         enabled: true,
@@ -292,7 +295,7 @@ export function buildDefaultCatalog(now: string = new Date().toISOString()): ICa
     items.push({
         key: 'banner.starter',
         slot: 'banner',
-        rarity: 'common',
+        rarity: CatalogItemRarity.Common,
         tags: ['placeholder'],
         assets: { label: 'Starter' },
         enabled: true,
@@ -303,7 +306,7 @@ export function buildDefaultCatalog(now: string = new Date().toISOString()): ICa
     items.push({
         key: 'dice.classic',
         slot: 'dice',
-        rarity: 'common',
+        rarity: CatalogItemRarity.Common,
         tags: ['placeholder'],
         assets: { label: 'Classic' },
         enabled: true,

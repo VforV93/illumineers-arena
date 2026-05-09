@@ -17,8 +17,8 @@ const defaultSettings = {
     optionSettings: {
         autoSingleTarget: false
     },
-    avatar: 'common/profile-1',
-    cardback: '1',
+    avatar: 'avatar/common/profile-1.webp',
+    cardback: 'cardbacks/card-back-1.webp',
 };
 
 export interface IUser {

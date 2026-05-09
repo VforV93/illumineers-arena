@@ -3,8 +3,8 @@ import type { UserPreferences, IModerationAction } from '../services/MongoDBInte
 import { Role } from '../utils/RoleUtils';
 
 const BOT_AVATARS: Record<string, string> = {
-    Ursula: 'legendary/profile-18',
-    Scar: 'legendary/profile-3',
+    Ursula: 'bot/ursula.webp',
+    Scar: 'bot/scar.webp',
 };
 
 export class BotUser extends User {
@@ -16,7 +16,7 @@ export class BotUser extends User {
         super();
         this.id = `bot_${username.toLowerCase()}`;
         this.username = username;
-        this._avatar = BOT_AVATARS[username] ?? 'common/profile-1';
+        this._avatar = BOT_AVATARS[username] ?? 'profile-empty.webp';
     }
 
     public isAuthenticatedUser(): boolean {
@@ -42,7 +42,7 @@ export class BotUser extends User {
     public getPreferences(): UserPreferences {
         return {
             avatar: this._avatar,
-            cardback: '1',
+            cardback: 'cardbacks/card-back-1.webp',
             sound: {
                 muteAllSound: true,
                 muteCardAndButtonClickSound: true,

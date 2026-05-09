@@ -19,8 +19,8 @@ const getDefaultSoundPreferences = () => ({
 });
 
 const getDefaultPreferences = (): UserPreferences => ({
-    avatar: 'common/profile-1',
-    cardback: '1',
+    avatar: 'avatar/common/profile-1.webp',
+    cardback: 'cardbacks/card-back-1.webp',
     sound: getDefaultSoundPreferences()
 });
 

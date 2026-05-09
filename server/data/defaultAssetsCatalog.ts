@@ -8,13 +8,13 @@ const COMMON_AVATAR_COUNT = 12;
 const LEGENDARY_AVATAR_COUNT = 28;
 
 const DEFAULT_CARDBACKS: { id: string; label: string }[] = [
-    { id: '1', label: 'Default' },
-    { id: '2', label: 'Reverse' },
-    { id: '3', label: 'Reign of the Jaffar' },
-    { id: '4', label: 'Azurite Sea' },
-    { id: '5', label: 'Ursula returns' },
-    { id: '6', label: 'Whispers in the Well' },
-    { id: '7', label: 'Winterspell' },
+    { id: 'cardbacks/card-back-1.webp', label: 'Default' },
+    { id: 'cardbacks/card-back-2.webp', label: 'Reverse' },
+    { id: 'cardbacks/card-back-3.webp', label: 'Reign of the Jaffar' },
+    { id: 'cardbacks/card-back-4.webp', label: 'Azurite Sea' },
+    { id: 'cardbacks/card-back-5.webp', label: 'Ursula returns' },
+    { id: 'cardbacks/card-back-6.webp', label: 'Whispers in the Well' },
+    { id: 'cardbacks/card-back-7.webp', label: 'Winterspell' },
 ];
 
 /**
@@ -26,7 +26,7 @@ export function buildDefaultAssetsCatalog(now: string = new Date().toISOString()
     const assets: IAssetCatalogEntity[] = [];
 
     for (let i = 1; i <= COMMON_AVATAR_COUNT; i++) {
-        const id = `common/profile-${i}`;
+        const id = `avatar/common/profile-${i}.webp`;
         assets.push({
             id,
             type: 'profile',
@@ -40,7 +40,7 @@ export function buildDefaultAssetsCatalog(now: string = new Date().toISOString()
     }
 
     for (let i = 1; i <= LEGENDARY_AVATAR_COUNT; i++) {
-        const id = `legendary/profile-${i}`;
+        const id = `avatar/legendary/profile-${i}.webp`;
         assets.push({
             id,
             type: 'profile',
@@ -55,7 +55,7 @@ export function buildDefaultAssetsCatalog(now: string = new Date().toISOString()
 
     DEFAULT_CARDBACKS.forEach((cb, idx) => {
         // Cardback '1' is open to every role; the rest match the legacy paid-tier gate.
-        const allowedRoles = cb.id === '1' ? COMMON_ROLES : PREMIUM_ROLES;
+        const allowedRoles = cb.id === 'cardbacks/card-back-1.webp' ? COMMON_ROLES : PREMIUM_ROLES;
         assets.push({
             id: cb.id,
             type: 'cardback',

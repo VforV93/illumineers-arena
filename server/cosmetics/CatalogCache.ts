@@ -104,6 +104,24 @@ class CatalogCacheImpl {
     }
 
     /**
+     * Lists every enabled catalog item where roleGrants contains the given role.
+     * Used by InventoryService.syncRolePerksAsync to determine which items to
+     * auto-grant when a user logs in or transitions to a new role.
+     */
+    public listByRoleGrants(role: Role): ICatalogItem[] {
+        const out: ICatalogItem[] = [];
+        for (const item of this.byKey.values()) {
+            if (!item.enabled) {
+                continue;
+            }
+            if (item.roleGrants && item.roleGrants.includes(role)) {
+                out.push(item);
+            }
+        }
+        return out;
+    }
+
+    /**
      * Test-only — pre-populates the cache without touching Mongo.
      * PR4 can keep this helper or remove it.
      */

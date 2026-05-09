@@ -1,5 +1,5 @@
 import type { UserPreferences, IUserDataEntity, IModerationAction } from '../../services/MongoDBInterfaces';
-import { Role, validatepreferencesForRole } from '../RoleUtils';
+import { Role } from '../RoleUtils';
 
 /**
  * Abstract base User class
@@ -81,12 +81,7 @@ export class AuthenticatedUser extends User {
     }
 
     public getPreferences(): UserPreferences {
-        const prefs = this.userData.preferences;
-        const role = this.userData.role;
-
-        const { avatar, cardback } = validatepreferencesForRole(prefs.avatar, prefs.cardback, role);
-
-        return { ...prefs, avatar, cardback };
+        return this.userData.preferences;
     }
 
     public needsUsernameChange(): boolean {

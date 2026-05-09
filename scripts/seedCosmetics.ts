@@ -92,6 +92,16 @@ async function seedAsync(client: MongoClient): Promise<void> {
         console.log(`  ${padRight(slot + ':', 12)} ${String(count).padStart(2)}`);
     }
     console.log(`\nShop rotations: 1 (${rotation.rotationId}, ${rotation.items.length} items)`);
+
+    // --- Run user prefs migration (PR4b — Phase 0.5b) ---
+    const { migrateAllAsync } = await import('./migrateUserPrefsToInventory');
+    const migrationStats = await migrateAllAsync(client);
+    console.log('\nUser preferences migration:');
+    console.log(`  Users processed:     ${migrationStats.usersProcessed}`);
+    console.log(`  Grants inserted:     ${migrationStats.grantsInserted}`);
+    console.log(`  Grants skipped:      ${migrationStats.grantsSkippedDuplicate} (already migrated)`);
+    console.log(`  Equips set:          ${migrationStats.equipsSet}`);
+    console.log(`  Fallbacks used:      ${migrationStats.fallbacksUsed}`);
 }
 
 // ---------------------------------------------------------------------------

@@ -8,6 +8,7 @@ import { getMongoDbServiceAsync } from '../../services/MongoDBService';
 import { ModerationType } from '../../services/MongoDBInterfaces';
 import { Role, RoleSource } from '../RoleUtils';
 import { catalogCache } from '../../cosmetics/CatalogCache';
+import { inventoryService, InventoryEquipError } from '../../cosmetics/InventoryService';
 
 const getDefaultSoundPreferences = () => ({
     muteAllSound: false,
@@ -353,38 +354,6 @@ export class UserFactory {
         }
     }
 
-    /**
-     * Validates that the requested asset key exists in the catalog, is enabled, matches
-     * the expected slot, and is permitted for the user's role.
-     * Refreshes the in-memory cache once if the asset isn't found, so newly added catalog
-     * entries are picked up without a server restart.
-     *
-     * Uses the transitional `catalogCache.getById(assetId)` which accepts either an
-     * opaque catalog `key` OR a legacy `storageKey` so existing user prefs keep
-     * resolving until PR4 migrates them.
-     */
-    /** Returns null on success, or an error message describing why the asset can't be equipped. */
-    private async assertAssetUsableAsync(assetId: string, slot: 'avatar' | 'cardback', role: Role): Promise<string | null> {
-        if (!assetId || typeof assetId !== 'string') {
-            return 'Asset id is required';
-        }
-        let asset = catalogCache.getById(assetId);
-        if (!asset) {
-            await catalogCache.refreshAsync();
-            asset = catalogCache.getById(assetId);
-        }
-        if (!asset || asset.slot !== slot) {
-            return 'Asset not found';
-        }
-        if (!asset.enabled) {
-            return 'Asset is no longer available';
-        }
-        if (!catalogCache.isEquippableByRole(asset, role)) {
-            return 'Your role cannot equip this asset';
-        }
-        return null;
-    }
-
     public async changeAvatarAsync(userId: string, newAvatar: string): Promise<{
         success: boolean;
         avatar?: string;
@@ -396,23 +365,33 @@ export class UserFactory {
             Contract.assertNotNullLike(userProfile, `No user profile found for userId ${userId}`);
 
             const role = userProfile.role ?? Role.Common;
-            const error = await this.assertAssetUsableAsync(newAvatar, 'avatar', role);
-            if (error) {
-                return { success: false, message: error };
+
+            if (!catalogCache.isLoaded()) {
+                await catalogCache.refreshAsync();
+            }
+            const item = catalogCache.getByKey(newAvatar) ?? catalogCache.getByStorageKey(newAvatar);
+            if (!item) {
+                return { success: false, message: 'Asset not found' };
             }
 
-            await dbService.updateUserProfileAsync(userId, {
-                preferences: {
-                    ...userProfile.preferences,
-                    avatar: newAvatar
-                },
-            });
+            await inventoryService.syncRolePerksAsync(userId, role);
 
-            logger.info(`Avatar for ${userId} changed to ${newAvatar}`);
+            try {
+                await inventoryService.equipAsync({ id: userId, role }, 'avatar', item.key);
+            } catch (err) {
+                if (err instanceof InventoryEquipError) {
+                    return { success: false, message: err.message };
+                }
+                throw err;
+            }
 
+            await inventoryService.reprojectPreferencesAsync(userId, role);
+
+            const storageKey = item.assets.storageKey ?? item.key;
+            logger.info(`Avatar for ${userId} changed to ${item.key} (storageKey=${storageKey})`);
             return {
                 success: true,
-                avatar: newAvatar,
+                avatar: storageKey,
                 message: 'Avatar successfully changed',
             };
         } catch (error) {
@@ -432,23 +411,33 @@ export class UserFactory {
             Contract.assertNotNullLike(userProfile, `No user profile found for userId ${userId}`);
 
             const role = userProfile.role ?? Role.Common;
-            const error = await this.assertAssetUsableAsync(newCardback, 'cardback', role);
-            if (error) {
-                return { success: false, message: error };
+
+            if (!catalogCache.isLoaded()) {
+                await catalogCache.refreshAsync();
+            }
+            const item = catalogCache.getByKey(newCardback) ?? catalogCache.getByStorageKey(newCardback);
+            if (!item) {
+                return { success: false, message: 'Asset not found' };
             }
 
-            await dbService.updateUserProfileAsync(userId, {
-                preferences: {
-                    ...userProfile.preferences,
-                    cardback: newCardback
-                },
-            });
+            await inventoryService.syncRolePerksAsync(userId, role);
 
-            logger.info(`Cardback for ${userId} changed to ${newCardback}`);
+            try {
+                await inventoryService.equipAsync({ id: userId, role }, 'cardback', item.key);
+            } catch (err) {
+                if (err instanceof InventoryEquipError) {
+                    return { success: false, message: err.message };
+                }
+                throw err;
+            }
 
+            await inventoryService.reprojectPreferencesAsync(userId, role);
+
+            const storageKey = item.assets.storageKey ?? item.key;
+            logger.info(`Cardback for ${userId} changed to ${item.key} (storageKey=${storageKey})`);
             return {
                 success: true,
-                cardback: newCardback,
+                cardback: storageKey,
                 message: 'Cardback successfully changed',
             };
         } catch (error) {

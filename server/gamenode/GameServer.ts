@@ -31,6 +31,9 @@ import { authMiddleware, requireCardVariantHandler, requireModerator, requireRol
 import { catalogCache } from '../cosmetics/CatalogCache';
 import type { ICatalogItem, Slot } from '../cosmetics/CatalogTypes';
 import { catalogItemSchema } from '../cosmetics/CatalogTypes';
+import { inventoryService, InventoryEquipError } from '../cosmetics/InventoryService';
+import { equipRequestSchema, inventoryGrantSchema } from '../cosmetics/InventoryTypes';
+import type { IInventoryItemContext } from '../cosmetics/InventoryTypes';
 import { UserFactory } from '../utils/user/UserFactory';
 import { Role, RoleSource } from '../utils/RoleUtils';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
@@ -1010,6 +1013,96 @@ export class GameServer {
                 return res.status(200).json({ success: true });
             } catch (err) {
                 logger.error('GameServer (admin/catalog DELETE) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        // --- Inventory routes (PR4b) ---
+
+        app.get('/inventory', authMiddleware('inventory'), async (req, res, next) => {
+            try {
+                const user = req.user as User;
+                const role = user.getRole();
+                const inventory = await inventoryService.listAsync(user.getId(), role);
+                return res.status(200).json(inventory);
+            } catch (err) {
+                logger.error('GameServer (/inventory) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/inventory/equip', authMiddleware('inventory/equip'), async (req, res, next) => {
+            try {
+                const user = req.user as User;
+                const role = user.getRole();
+                const parsed = equipRequestSchema.safeParse(req.body);
+                if (!parsed.success) {
+                    const message = parsed.error.errors.map((e) => `${e.path.join('.')}: ${e.message}`).join('; ');
+                    return res.status(400).json({ success: false, message });
+                }
+                try {
+                    await inventoryService.equipAsync({ id: user.getId(), role }, parsed.data.slot, parsed.data.itemKey);
+                } catch (err) {
+                    if (err instanceof InventoryEquipError) {
+                        let status = 400;
+                        if (err.code === 'NOT_OWNED' || err.code === 'ROLE_LOCKED') {
+                            status = 403;
+                        } else if (err.code === 'CATALOG_MISSING') {
+                            status = 404;
+                        }
+                        return res.status(status).json({ success: false, code: err.code, message: err.message });
+                    }
+                    throw err;
+                }
+                await inventoryService.reprojectPreferencesAsync(user.getId(), role);
+                return res.status(200).json({ success: true });
+            } catch (err) {
+                logger.error('GameServer (/inventory/equip) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/admin/inventory/grant', authMiddleware('admin/inventory/grant'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const parsed = inventoryGrantSchema.safeParse(req.body);
+                if (!parsed.success) {
+                    const message = parsed.error.errors.map((e) => `${e.path.join('.')}: ${e.message}`).join('; ');
+                    return res.status(400).json({ success: false, message });
+                }
+                const result = await inventoryService.grantAsync({
+                    userId: parsed.data.userId,
+                    itemKey: parsed.data.itemKey,
+                    source: parsed.data.source,
+                    context: parsed.data.context as IInventoryItemContext,
+                    dedupKey: parsed.data.dedupKey,
+                });
+                return res.status(200).json({ success: true, granted: result !== null, item: result });
+            } catch (err) {
+                logger.error('GameServer (admin/inventory/grant) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/admin/role-perks/backfill', authMiddleware('admin/role-perks/backfill'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const profiles = await dbService.getAllUserProfilesAsync();
+                let processed = 0;
+                for (const profile of profiles) {
+                    const role = profile.role ?? Role.Common;
+                    await inventoryService.syncRolePerksAsync(profile.id, role);
+                    processed += 1;
+                }
+                return res.status(200).json({ success: true, processed });
+            } catch (err) {
+                logger.error('GameServer (admin/role-perks/backfill) Server Error: ', err);
                 next(err);
             }
         });

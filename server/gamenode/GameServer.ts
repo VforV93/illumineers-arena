@@ -34,6 +34,10 @@ import { catalogItemSchema } from '../cosmetics/CatalogTypes';
 import { inventoryService, InventoryEquipError } from '../cosmetics/InventoryService';
 import { equipRequestSchema, inventoryGrantSchema } from '../cosmetics/InventoryTypes';
 import type { IInventoryItemContext } from '../cosmetics/InventoryTypes';
+import { shopService } from '../cosmetics/ShopService';
+import { ShopPurchaseError } from '../cosmetics/shopUtils';
+import { purchaseRequestSchema, shopRotationSchema } from '../cosmetics/ShopTypes';
+import type { IShopRotation } from '../cosmetics/ShopTypes';
 import { UserFactory } from '../utils/user/UserFactory';
 import { Role, RoleSource } from '../utils/RoleUtils';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
@@ -1107,6 +1111,136 @@ export class GameServer {
             }
         });
 
+        // --- Shop / Prize Wall routes (PR6) ---
+
+        app.get('/shop/rotation', authMiddleware('shop/rotation'), async (req, res, next) => {
+            try {
+                const user = req.user as User;
+                const view = await shopService.getActiveRotationViewAsync(user.getId());
+                if (!view) {
+                    return res.status(404).json({ success: false, message: 'No active rotation' });
+                }
+                return res.status(200).json(view);
+            } catch (err) {
+                logger.error('GameServer (shop/rotation) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/shop/purchase', authMiddleware('shop/purchase'), async (req, res, next) => {
+            try {
+                const user = req.user as User;
+                const parsed = purchaseRequestSchema.safeParse(req.body);
+                if (!parsed.success) {
+                    const message = parsed.error.errors.map((e) => `${e.path.join('.')}: ${e.message}`).join('; ');
+                    return res.status(400).json({ success: false, message });
+                }
+                let purchase;
+                try {
+                    purchase = await shopService.purchaseAsync(user.getId(), parsed.data.itemKey, parsed.data.expectedPriceTix);
+                } catch (err) {
+                    if (err instanceof ShopPurchaseError) {
+                        let status = 400;
+                        if (err.code === 'INSUFFICIENT_BALANCE' || err.code === 'PER_USER_LIMIT_REACHED' || err.code === 'TOTAL_LIMIT_REACHED') {
+                            status = 409;
+                        } else if (err.code === 'NO_ACTIVE_ROTATION' || err.code === 'ITEM_NOT_IN_ROTATION') {
+                            status = 404;
+                        }
+                        return res.status(status).json({ success: false, code: err.code, message: err.message });
+                    }
+                    throw err;
+                }
+                if (purchase === null) {
+                    // Idempotent retry — caller already owns the item.
+                    return res.status(200).json({ success: true, idempotent: true });
+                }
+                return res.status(200).json({ success: true, purchase });
+            } catch (err) {
+                logger.error('GameServer (shop/purchase) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/admin/shop/rotations', authMiddleware('admin/shop/rotations'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const rotations = await dbService.listShopRotationsAsync();
+                return res.status(200).json({ rotations });
+            } catch (err) {
+                logger.error('GameServer (admin/shop/rotations GET) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/admin/shop/rotations', authMiddleware('admin/shop/rotations'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const parsed = shopRotationSchema.safeParse(req.body);
+                if (!parsed.success) {
+                    const message = parsed.error.errors.map((e) => `${e.path.join('.')}: ${e.message}`).join('; ');
+                    return res.status(400).json({ success: false, message });
+                }
+                const existing = await dbService.getShopRotationByIdAsync(parsed.data.rotationId);
+                if (existing) {
+                    return res.status(409).json({ success: false, message: 'Rotation already exists; use PUT to update' });
+                }
+                const rotation = parsed.data as unknown as IShopRotation;
+                await dbService.upsertShopRotationAsync(rotation);
+                return res.status(201).json({ success: true, rotation });
+            } catch (err) {
+                logger.error('GameServer (admin/shop/rotations POST) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.put('/admin/shop/rotations/:rotationId', authMiddleware('admin/shop/rotations'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const rotationId = req.params.rotationId;
+                const existing = await dbService.getShopRotationByIdAsync(rotationId);
+                if (!existing) {
+                    return res.status(404).json({ success: false, message: 'Rotation not found' });
+                }
+                const merged = { ...existing, ...(req.body as Partial<IShopRotation>), rotationId };
+                const parsed = shopRotationSchema.safeParse(merged);
+                if (!parsed.success) {
+                    const message = parsed.error.errors.map((e) => `${e.path.join('.')}: ${e.message}`).join('; ');
+                    return res.status(400).json({ success: false, message });
+                }
+                const rotation = parsed.data as unknown as IShopRotation;
+                await dbService.upsertShopRotationAsync(rotation);
+                return res.status(200).json({ success: true, rotation });
+            } catch (err) {
+                logger.error('GameServer (admin/shop/rotations PUT) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.delete('/admin/shop/rotations/:rotationId', authMiddleware('admin/shop/rotations'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const removed = await dbService.deleteShopRotationAsync(req.params.rotationId);
+                if (!removed) {
+                    return res.status(404).json({ success: false, message: 'Rotation not found' });
+                }
+                return res.status(200).json({ success: true });
+            } catch (err) {
+                logger.error('GameServer (admin/shop/rotations DELETE) Server Error: ', err);
+                next(err);
+            }
+        });
 
         app.get('/get-card-map', authMiddleware(), (req, res, next) => {
             try {

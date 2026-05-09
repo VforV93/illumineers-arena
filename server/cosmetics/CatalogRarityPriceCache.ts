@@ -4,7 +4,7 @@
  */
 
 import type { ICatalogRarityPriceRow } from './CatalogTypes';
-import { CatalogItemRarity } from './CatalogTypes';
+import type { CatalogItemRarity } from './CatalogTypes';
 import { DEFAULT_CATALOG_RARITY_PRICE_TIX } from './catalogRarityDefaults';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
 import { logger } from '../logger';
@@ -41,9 +41,11 @@ class CatalogRarityPriceCacheImpl {
      * Returns undefined when the item is not sold for Tix (`priceTix: null` in DB).
      */
     public getPriceTix(rarity: CatalogItemRarity): number | undefined {
-        if (this.loaded && this.byRarity.has(rarity)) {
-            const v = this.byRarity.get(rarity)!;
-            return v === null ? undefined : v;
+        if (this.loaded) {
+            const v = this.byRarity.get(rarity);
+            if (v !== undefined) {
+                return v === null ? undefined : v;
+            }
         }
         return DEFAULT_CATALOG_RARITY_PRICE_TIX[rarity];
     }

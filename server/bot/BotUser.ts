@@ -3,8 +3,8 @@ import type { UserPreferences, IModerationAction } from '../services/MongoDBInte
 import { Role } from '../utils/RoleUtils';
 
 const BOT_AVATARS: Record<string, string> = {
-    Ursula: 'bot/ursula.webp',
-    Scar: 'bot/scar.webp',
+    Ursula: 'avatar/legendary/59_tfc/avatar.webp',
+    Scar: 'avatar/legendary/125_rof/avatar.webp',
 };
 
 export class BotUser extends User {

@@ -51,7 +51,7 @@ describe('CatalogCache', () => {
                 slot: 'avatar',
                 rarity: CatalogItemRarity.Legendary,
                 tags: [],
-                assets: { storageKey: 'avatar/legendary/profile-1.webp', label: 'L' },
+                assets: { storageKey: 'avatar/legendary/70_tfc/avatar.webp', label: 'L' },
                 enabled: true,
                 roleGrants: [Role.Legendary],
                 displayOrder: 13,

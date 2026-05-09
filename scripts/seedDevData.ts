@@ -228,8 +228,8 @@ const RECENT_SET_IDS = ['set10', 'set11'];
 // ---------------------------------------------------------------------------
 
 const BOT_DEFINITIONS = [
-    { id: 'bot_ursula', username: 'Ursula', avatar: 'avatar/legendary/profile-18.webp', cardback: 'cardback/default/lorcana.webp' },
-    { id: 'bot_scar', username: 'Scar', avatar: 'avatar/legendary/profile-3.webp', cardback: 'cardback/default/lorcana.webp' },
+    { id: 'bot_ursula', username: 'Ursula', avatar: 'avatar/legendary/59_tfc/avatar.webp', cardback: 'cardback/default/lorcana.webp' },
+    { id: 'bot_scar', username: 'Scar', avatar: 'avatar/legendary/125_rof/avatar.webp', cardback: 'cardback/default/lorcana.webp' },
 ] as const;
 
 const BOT_DECK_DEFINITIONS: DeckDefinition[] = [

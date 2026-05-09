@@ -38,6 +38,7 @@ import { shopService } from '../cosmetics/ShopService';
 import { ShopPurchaseError } from '../cosmetics/shopUtils';
 import { purchaseRequestSchema, shopRotationSchema } from '../cosmetics/ShopTypes';
 import type { IShopRotation } from '../cosmetics/ShopTypes';
+import { pickerService } from '../cosmetics/PickerService';
 import { UserFactory } from '../utils/user/UserFactory';
 import { Role, RoleSource } from '../utils/RoleUtils';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
@@ -931,6 +932,23 @@ export class GameServer {
                 return res.status(200).json({ items });
             } catch (err) {
                 logger.error('GameServer (/catalog) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/cosmetics/picker', authMiddleware('cosmetics/picker'), async (req, res, next) => {
+            try {
+                const user = req.user as User;
+                const role = user.getRole();
+                const slotParam = (req.query.slot as string | undefined) ?? undefined;
+                const allowedSlots: Slot[] = ['avatar', 'cardback', 'title', 'banner', 'background', 'dice'];
+                if (slotParam === undefined || !allowedSlots.includes(slotParam as Slot)) {
+                    return res.status(400).json({ success: false, message: `slot query param required, one of: ${allowedSlots.join(', ')}` });
+                }
+                const view = await pickerService.getSlotViewAsync(user.getId(), role, slotParam as Slot);
+                return res.status(200).json(view);
+            } catch (err) {
+                logger.error('GameServer (cosmetics/picker) Server Error: ', err);
                 next(err);
             }
         });

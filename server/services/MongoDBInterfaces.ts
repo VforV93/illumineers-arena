@@ -69,6 +69,37 @@ export interface IUserProfileDataEntity extends IUserDataEntity {
     kofiData?: IKofiData;
 }
 
+export type AssetType = 'profile' | 'cardback';
+
+/**
+ * Catalog entry for a profile-personalization asset (avatar or cardback).
+ * Drives both server-side gating and the client picker UI.
+ */
+export interface IAssetCatalogEntity {
+    _id?: string;
+    /** Stable id stored on user preferences (e.g. "common/profile-1", "1"). */
+    id: string;
+    type: AssetType;
+    /** Display order within the type. */
+    order: number;
+    /** Path/key consumed by the client storage helpers (mirrors the legacy preference value). */
+    storageKey: string;
+    /** Optional human-readable label (e.g. cardback source). */
+    label?: string;
+    /**
+     * Roles that may equip this asset for free.
+     * Empty when the asset is redeemable-only.
+     */
+    allowedRoles: Role[];
+    /** When true the asset is reserved for the future redeem flow and cannot be equipped yet. */
+    redeemable: boolean;
+    /** Reserved for the future redeem feature; ignored by the current code paths. */
+    priceTix?: number;
+    /** Soft-disable flag — disabled assets are hidden from pickers and rejected on change. */
+    enabled: boolean;
+    createdAt: string;
+}
+
 export interface ILocalStorageDeckData {
     name: string;
     favourite: boolean;

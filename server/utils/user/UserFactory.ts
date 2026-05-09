@@ -7,6 +7,8 @@ import type { IUserDataEntity, IUserProfileDataEntity, UserPreferences } from '.
 import { getMongoDbServiceAsync } from '../../services/MongoDBService';
 import { ModerationType } from '../../services/MongoDBInterfaces';
 import { Role, RoleSource } from '../RoleUtils';
+import { assetCatalogCache } from '../../services/AssetCatalogCache';
+import type { AssetType } from '../../services/MongoDBInterfaces';
 
 const getDefaultSoundPreferences = () => ({
     muteAllSound: false,
@@ -352,6 +354,37 @@ export class UserFactory {
         }
     }
 
+    /**
+     * Validates that the requested asset id exists in the catalog, is enabled, matches
+     * the expected type, is not redeemable-only, and is permitted for the user's role.
+     * Refreshes the in-memory cache once if the asset isn't found, so newly added catalog
+     * entries are picked up without a server restart.
+     */
+    /** Returns null on success, or an error message describing why the asset can't be equipped. */
+    private async assertAssetUsableAsync(assetId: string, type: AssetType, role: Role): Promise<string | null> {
+        if (!assetId || typeof assetId !== 'string') {
+            return 'Asset id is required';
+        }
+        let asset = assetCatalogCache.getById(assetId);
+        if (!asset) {
+            await assetCatalogCache.refreshAsync();
+            asset = assetCatalogCache.getById(assetId);
+        }
+        if (!asset || asset.type !== type) {
+            return 'Asset not found';
+        }
+        if (!asset.enabled) {
+            return 'Asset is no longer available';
+        }
+        if (asset.redeemable) {
+            return 'Asset must be redeemed before it can be equipped';
+        }
+        if (!asset.allowedRoles.includes(role)) {
+            return 'Your role cannot equip this asset';
+        }
+        return null;
+    }
+
     public async changeAvatarAsync(userId: string, newAvatar: string): Promise<{
         success: boolean;
         avatar?: string;
@@ -362,11 +395,10 @@ export class UserFactory {
             const userProfile = await dbService.getUserProfileAsync(userId);
             Contract.assertNotNullLike(userProfile, `No user profile found for userId ${userId}`);
 
-            if (!newAvatar || typeof newAvatar !== 'string') {
-                return {
-                    success: false,
-                    message: 'Avatar invalid'
-                };
+            const role = userProfile.role ?? Role.Common;
+            const error = await this.assertAssetUsableAsync(newAvatar, 'profile', role);
+            if (error) {
+                return { success: false, message: error };
             }
 
             await dbService.updateUserProfileAsync(userId, {
@@ -398,6 +430,12 @@ export class UserFactory {
             const dbService = await this.dbServicePromise;
             const userProfile = await dbService.getUserProfileAsync(userId);
             Contract.assertNotNullLike(userProfile, `No user profile found for userId ${userId}`);
+
+            const role = userProfile.role ?? Role.Common;
+            const error = await this.assertAssetUsableAsync(newCardback, 'cardback', role);
+            if (error) {
+                return { success: false, message: error };
+            }
 
             await dbService.updateUserProfileAsync(userId, {
                 preferences: {

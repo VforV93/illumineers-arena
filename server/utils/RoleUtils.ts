@@ -1,4 +1,5 @@
 import { logger } from '../logger';
+import { assetCatalogCache } from '../services/AssetCatalogCache';
 
 export enum Role {
     Common = 'Common',
@@ -91,16 +92,30 @@ export const checkVariantCardsPermitted = (role: Role): boolean => {
 };
 
 /**
- * Validates and returns an appropriate avatar and cardback based on the user's role
- * @param avatar The avatar string to validate
- * @param cardback The cardback string to validate
- * @param role The user's role
- * @returns The validated avatar and cardback strings
+ * Validates the stored avatar/cardback against the assets catalog and the user's role,
+ * falling back to the lowest-order equippable asset when the stored value is no longer
+ * usable (asset removed, disabled, redeemable, or role no longer permitted).
+ *
+ * If the catalog cache hasn't been populated yet (e.g. boot before the first refresh,
+ * or no Mongo connection in development), the stored preference is returned untouched
+ * so existing behavior is preserved.
  */
 export const validatepreferencesForRole = (avatar: string, cardback: string, role: Role): { avatar: string; cardback: string } => {
-    const avatarToUse = avatar.startsWith('legendary/') && role === Role.Common ? 'common/profile-1' : avatar;
+    if (!assetCatalogCache.isLoaded()) {
+        return { avatar, cardback };
+    }
 
-    const cardbackToUse = role === Role.Common ? '1' : cardback;
+    const validate = (value: string, type: 'profile' | 'cardback', defaultValue: string): string => {
+        const asset = assetCatalogCache.getById(value);
+        if (asset && asset.type === type && assetCatalogCache.isEquippableByRole(asset, role)) {
+            return value;
+        }
+        const fallback = assetCatalogCache.firstEquippable(type, role);
+        return fallback?.id ?? defaultValue;
+    };
 
-    return { avatar: avatarToUse, cardback: cardbackToUse };
+    return {
+        avatar: validate(avatar, 'profile', avatar),
+        cardback: validate(cardback, 'cardback', cardback),
+    };
 };

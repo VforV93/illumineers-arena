@@ -45,8 +45,12 @@ export interface IUserDataEntity {
 
 
 export interface UserPreferences {
-    cardback: string;
-    avatar: string;
+    cardback?: string;
+    avatar?: string;
+    title?: string;
+    banner?: string;
+    background?: string;
+    dice?: string;
     sound?: {
         muteAllSound?: boolean;
         muteCardAndButtonClickSound?: boolean;

@@ -853,69 +853,6 @@ export class GameServer {
             }
         });
 
-        app.post('/change-avatar', authMiddleware('change-avatar'), async (req, res, next) => {
-            try {
-                const { newAvatar } = req.body;
-                const user = req.user as User;
-
-                if (!newAvatar || typeof newAvatar !== 'string') {
-                    logger.error(`GameServer (change-avatar): User ${user.getId()} submitted a invalid avatar ${newAvatar}`);
-                    return res.status(400).json({
-                        success: false,
-                        message: 'Avatar invalid'
-                    });
-                }
-
-                const result = await this.userFactory.changeAvatarAsync(user.getId(), newAvatar);
-                if (result.success) {
-                    return res.status(200).json({
-                        succeess: true,
-                        message: 'Avatar successfully changed',
-                        avatar: result.avatar
-                    });
-                }
-                return res.status(403).json({
-                    succeess: result.success,
-                    message: result.message,
-                });
-            } catch (err) {
-                logger.error('GameServer (change-avatar) Server Error: ', err);
-                next(err);
-            }
-        });
-
-        app.post('/change-cardback', authMiddleware('change-cardback'),
-            async (req, res, next) => {
-                try {
-                    const { newCardback } = req.body;
-                    const user = req.user as User;
-
-                    if (!newCardback || typeof newCardback !== 'string') {
-                        logger.error(`GameServer (change-cardback): User ${user.getId()} submitted an invalid cardback ${newCardback}`);
-                        return res.status(400).json({
-                            success: false,
-                            message: 'Cardback invalid'
-                        });
-                    }
-
-                    const result = await this.userFactory.changeCardbackAsync(user.getId(), newCardback);
-                    if (result.success) {
-                        return res.status(200).json({
-                            success: true,
-                            message: 'Cardback successfully changed',
-                            cardback: result.cardback
-                        });
-                    }
-                    return res.status(403).json({
-                        success: result.success,
-                        message: result.message,
-                    });
-                } catch (err) {
-                    logger.error('GameServer (change-cardback) Server Error: ', err);
-                    next(err);
-                }
-            });
-
         app.get('/catalog', authMiddleware('catalog'), async (req, res, next) => {
             try {
                 if (!catalogCache.isLoaded()) {

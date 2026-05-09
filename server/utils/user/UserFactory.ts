@@ -7,8 +7,6 @@ import type { IUserDataEntity, IUserProfileDataEntity, UserPreferences } from '.
 import { getMongoDbServiceAsync } from '../../services/MongoDBService';
 import { ModerationType } from '../../services/MongoDBInterfaces';
 import { Role, RoleSource } from '../RoleUtils';
-import { catalogCache } from '../../cosmetics/CatalogCache';
-import { inventoryService, InventoryEquipError } from '../../cosmetics/InventoryService';
 
 const getDefaultSoundPreferences = () => ({
     muteAllSound: false,
@@ -350,98 +348,6 @@ export class UserFactory {
             };
         } catch (error) {
             logger.error('Error changing username:', { error: { message: error.message, stack: error.stack } });
-            throw error;
-        }
-    }
-
-    public async changeAvatarAsync(userId: string, newAvatar: string): Promise<{
-        success: boolean;
-        avatar?: string;
-        message?: string;
-    }> {
-        try {
-            const dbService = await this.dbServicePromise;
-            const userProfile = await dbService.getUserProfileAsync(userId);
-            Contract.assertNotNullLike(userProfile, `No user profile found for userId ${userId}`);
-
-            const role = userProfile.role ?? Role.Common;
-
-            if (!catalogCache.isLoaded()) {
-                await catalogCache.refreshAsync();
-            }
-            const item = catalogCache.getByKey(newAvatar) ?? catalogCache.getByStorageKey(newAvatar);
-            if (!item) {
-                return { success: false, message: 'Asset not found' };
-            }
-
-            await inventoryService.syncRolePerksAsync(userId, role);
-
-            try {
-                await inventoryService.equipAsync({ id: userId, role }, 'avatar', item.key);
-            } catch (err) {
-                if (err instanceof InventoryEquipError) {
-                    return { success: false, message: err.message };
-                }
-                throw err;
-            }
-
-            await inventoryService.reprojectPreferencesAsync(userId, role);
-
-            const storageKey = item.assets.storageKey ?? item.key;
-            logger.info(`Avatar for ${userId} changed to ${item.key} (storageKey=${storageKey})`);
-            return {
-                success: true,
-                avatar: storageKey,
-                message: 'Avatar successfully changed',
-            };
-        } catch (error) {
-            logger.error('Error changing avatar:', { error: { message: error.message, stack: error.stack } });
-            throw error;
-        }
-    }
-
-    public async changeCardbackAsync(userId: string, newCardback: string): Promise<{
-        success: boolean;
-        cardback?: string;
-        message?: string;
-    }> {
-        try {
-            const dbService = await this.dbServicePromise;
-            const userProfile = await dbService.getUserProfileAsync(userId);
-            Contract.assertNotNullLike(userProfile, `No user profile found for userId ${userId}`);
-
-            const role = userProfile.role ?? Role.Common;
-
-            if (!catalogCache.isLoaded()) {
-                await catalogCache.refreshAsync();
-            }
-            const item = catalogCache.getByKey(newCardback) ?? catalogCache.getByStorageKey(newCardback);
-            if (!item) {
-                return { success: false, message: 'Asset not found' };
-            }
-
-            await inventoryService.syncRolePerksAsync(userId, role);
-
-            try {
-                await inventoryService.equipAsync({ id: userId, role }, 'cardback', item.key);
-            } catch (err) {
-                if (err instanceof InventoryEquipError) {
-                    return { success: false, message: err.message };
-                }
-                throw err;
-            }
-
-            await inventoryService.reprojectPreferencesAsync(userId, role);
-
-            const storageKey = item.assets.storageKey ?? item.key;
-            logger.info(`Cardback for ${userId} changed to ${item.key} (storageKey=${storageKey})`);
-            return {
-                success: true,
-                cardback: storageKey,
-                message: 'Cardback successfully changed',
-            };
-        } catch (error) {
-            logger.error('Error changing cardback:', { error: { message: error.message, stack: error.stack } });
             throw error;
         }
     }

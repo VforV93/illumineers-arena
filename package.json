@@ -25,6 +25,7 @@
     "seed:cosmetics": "ts-node -r dotenv/config scripts/seedCosmetics.ts",
     "seed:cosmetics:verify": "ts-node -r dotenv/config scripts/seedCosmetics.ts --verify",
     "migrate:user-prefs": "ts-node -r dotenv/config scripts/migrateUserPrefsToInventory.ts",
+    "cleanup:legacy-catalog": "ts-node -r dotenv/config scripts/dropLegacyAssetsCatalog.ts",
     "seed:dev": "npm run populate:dev-data && npm run seed:cosmetics",
     "stats:aggregate": "ts-node scripts/aggregateDailyGameStats.ts",
     "stats:rollup": "ts-node scripts/aggregateRollupStats.ts",

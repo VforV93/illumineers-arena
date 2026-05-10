@@ -1120,7 +1120,7 @@ export class GameServer {
 
         // --- Shop / Prize Wall routes (PR6) ---
 
-        app.get('/shop/rotation', authMiddleware('shop/rotation'), async (req, res, next) => {
+        app.get('/prize-wall/rotation', authMiddleware('prize-wall/rotation'), async (req, res, next) => {
             try {
                 const user = req.user as User;
                 const view = await shopService.getActiveRotationViewAsync(user.getId());
@@ -1129,12 +1129,12 @@ export class GameServer {
                 }
                 return res.status(200).json(view);
             } catch (err) {
-                logger.error('GameServer (shop/rotation) Server Error: ', err);
+                logger.error('GameServer (prize-wall/rotation) Server Error: ', err);
                 next(err);
             }
         });
 
-        app.post('/shop/purchase', authMiddleware('shop/purchase'), async (req, res, next) => {
+        app.post('/prize-wall/purchase', authMiddleware('prize-wall/purchase'), async (req, res, next) => {
             try {
                 const user = req.user as User;
                 const parsed = purchaseRequestSchema.safeParse(req.body);
@@ -1168,12 +1168,12 @@ export class GameServer {
                 }
                 return res.status(200).json({ success: true, purchase });
             } catch (err) {
-                logger.error('GameServer (shop/purchase) Server Error: ', err);
+                logger.error('GameServer (prize-wall/purchase) Server Error: ', err);
                 next(err);
             }
         });
 
-        app.get('/admin/shop/rotations', authMiddleware('admin/shop/rotations'), requireRole(Role.SuperMod), async (req, res, next) => {
+        app.get('/admin/prize-wall/rotations', authMiddleware('admin/prize-wall/rotations'), requireRole(Role.SuperMod), async (req, res, next) => {
             try {
                 const dbService = await getMongoDbServiceAsync();
                 if (!dbService) {
@@ -1182,12 +1182,12 @@ export class GameServer {
                 const rotations = await dbService.listShopRotationsAsync();
                 return res.status(200).json({ rotations });
             } catch (err) {
-                logger.error('GameServer (admin/shop/rotations GET) Server Error: ', err);
+                logger.error('GameServer (admin/prize-wall/rotations GET) Server Error: ', err);
                 next(err);
             }
         });
 
-        app.post('/admin/shop/rotations', authMiddleware('admin/shop/rotations'), requireRole(Role.SuperMod), async (req, res, next) => {
+        app.post('/admin/prize-wall/rotations', authMiddleware('admin/prize-wall/rotations'), requireRole(Role.SuperMod), async (req, res, next) => {
             try {
                 const dbService = await getMongoDbServiceAsync();
                 if (!dbService) {
@@ -1206,12 +1206,12 @@ export class GameServer {
                 await dbService.upsertShopRotationAsync(rotation);
                 return res.status(201).json({ success: true, rotation });
             } catch (err) {
-                logger.error('GameServer (admin/shop/rotations POST) Server Error: ', err);
+                logger.error('GameServer (admin/prize-wall/rotations POST) Server Error: ', err);
                 next(err);
             }
         });
 
-        app.put('/admin/shop/rotations/:rotationId', authMiddleware('admin/shop/rotations'), requireRole(Role.SuperMod), async (req, res, next) => {
+        app.put('/admin/prize-wall/rotations/:rotationId', authMiddleware('admin/prize-wall/rotations'), requireRole(Role.SuperMod), async (req, res, next) => {
             try {
                 const dbService = await getMongoDbServiceAsync();
                 if (!dbService) {
@@ -1233,12 +1233,12 @@ export class GameServer {
                 await dbService.upsertShopRotationAsync(rotation);
                 return res.status(200).json({ success: true, rotation });
             } catch (err) {
-                logger.error('GameServer (admin/shop/rotations PUT) Server Error: ', err);
+                logger.error('GameServer (admin/prize-wall/rotations PUT) Server Error: ', err);
                 next(err);
             }
         });
 
-        app.delete('/admin/shop/rotations/:rotationId', authMiddleware('admin/shop/rotations'), requireRole(Role.SuperMod), async (req, res, next) => {
+        app.delete('/admin/prize-wall/rotations/:rotationId', authMiddleware('admin/prize-wall/rotations'), requireRole(Role.SuperMod), async (req, res, next) => {
             try {
                 const dbService = await getMongoDbServiceAsync();
                 if (!dbService) {
@@ -1250,7 +1250,7 @@ export class GameServer {
                 }
                 return res.status(200).json({ success: true });
             } catch (err) {
-                logger.error('GameServer (admin/shop/rotations DELETE) Server Error: ', err);
+                logger.error('GameServer (admin/prize-wall/rotations DELETE) Server Error: ', err);
                 next(err);
             }
         });

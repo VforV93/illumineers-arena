@@ -5,6 +5,12 @@
  * ranking entry in the current season, based on their tier and the number of
  * ranked games played in the target week.
  *
+ * Production scheduling: mirror this logic in MongoDB Atlas with a Scheduled
+ * Trigger (e.g. Monday morning UTC). Source of truth for the Atlas Function body
+ * lives next to this file at `scripts/atlas/grantWeeklyRankedRewards.function.js`
+ * (same SERVICE/DB/collections as `aggregateRollupStats` Atlas port, plus wallet
+ * + inventory writes). Keep this script for local runs and `--dry-run`.
+ *
  * Usage:
  *   ts-node scripts/grantWeeklyRankedRewards.ts [--weekId YYYY-Www] [--dry-run]
  *

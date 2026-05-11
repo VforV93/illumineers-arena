@@ -33,7 +33,7 @@ import type { IQueueFormatKey, IRankedLobbyUserSnapshot } from './QueueHandler';
 import { SimpleActionTimer } from '../game/core/actionTimer/SimpleActionTimer';
 import { PlayerTimeRemainingStatus } from '../game/core/actionTimer/IActionTimer';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
-import type { IBo3SetEndResultEntity, IGameRecordEntity, IPlayerRankSnapshot, IPlayerSnapshot, GameResult } from '../services/MongoDBInterfaces';
+import type { IBo3SetEndResultEntity, IGameRecordEntity, IPlayerRankSnapshot, IPlayerSnapshot, GameResult, DiceCustomization } from '../services/MongoDBInterfaces';
 import { getRuntimeSettings } from '../runtimeSettings';
 import { BOT_DECK_COLORS } from '../bot/BotDeckProvider';
 import { DeckStatsService, buildStatsContextAsync } from '../services/DeckStatsService';
@@ -446,6 +446,7 @@ export class Lobby {
             username: user.username,
             avatar: user.avatar,
             cardback: user.cardback,
+            dice: user.dice,
             state: user.state,
             ready: user.ready,
             role: user.role,
@@ -2746,6 +2747,7 @@ export class Lobby {
             role: user.role,
             avatar: prefs?.avatar ?? user.settings?.avatar,
             cardback: prefs?.cardback ?? user.settings?.cardback,
+            dice: prefs?.dice ?? user.settings?.dice,
         };
     }
 

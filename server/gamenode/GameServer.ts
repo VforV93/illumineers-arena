@@ -42,6 +42,7 @@ import type { IShopRotation } from '../cosmetics/ShopTypes';
 import { pickerService } from '../cosmetics/PickerService';
 import { UserFactory } from '../utils/user/UserFactory';
 import { Role, RoleSource } from '../utils/RoleUtils';
+import { parseDiceCustomizationFromRequest } from '../utils/dice/diceCustomization';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
 import {
     handleKofiWebhook,
@@ -1290,6 +1291,40 @@ export class GameServer {
         //             next(err);
         //         }
         //     });
+
+        app.post('/change-dice', authMiddleware('change-dice'),
+            requireCardBackHandler(),
+            async (req, res, next) => {
+                try {
+                    const bodyDice = (req.body as { dice?: unknown })?.dice;
+                    const user = req.user as User;
+
+                    const parsed = parseDiceCustomizationFromRequest(bodyDice);
+                    if (parsed.ok === false) {
+                        logger.error(`GameServer (change-dice): User ${user.getId()} submitted invalid dice: ${parsed.message}`);
+                        return res.status(400).json({
+                            success: false,
+                            message: parsed.message,
+                        });
+                    }
+
+                    const result = await this.userFactory.changeDiceAsync(user.getId(), parsed.dice);
+                    if (result.success) {
+                        return res.status(200).json({
+                            success: true,
+                            message: result.message,
+                            dice: result.dice,
+                        });
+                    }
+                    return res.status(403).json({
+                        success: result.success,
+                        message: result.message,
+                    });
+                } catch (err) {
+                    logger.error('GameServer (change-dice) Server Error: ', err);
+                    next(err);
+                }
+            });
 
 
         app.get('/get-card-map', authMiddleware(), (req, res, next) => {

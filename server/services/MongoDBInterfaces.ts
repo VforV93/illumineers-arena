@@ -45,6 +45,14 @@ export interface IUserDataEntity {
 }
 
 
+export interface DiceCustomization {
+    number: boolean;
+    colorNumber: string;
+    colorBackground: string;
+    /** Map key for face-6 glyph; actual SVG is resolved on the client. */
+    customSix?: string;
+}
+
 export interface UserPreferences {
     cardback?: string;
     avatar?: string;
@@ -215,6 +223,7 @@ export interface IPlayerSnapshot {
     role: Role;            // Role enum value at time of game (e.g. "Common", "Legendary")
     avatar?: string;       // from preferences
     cardback?: string;     // from preferences
+    dice?: DiceCustomization;
 }
 
 export interface IBo3SetEndResultEntity {

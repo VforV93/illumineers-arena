@@ -1293,7 +1293,6 @@ export class GameServer {
         //     });
 
         app.post('/change-dice', authMiddleware('change-dice'),
-            requireCardBackHandler(),
             async (req, res, next) => {
                 try {
                     const bodyDice = (req.body as { dice?: unknown })?.dice;

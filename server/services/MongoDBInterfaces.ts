@@ -4,6 +4,7 @@ import type { Role, RoleSource } from '../utils/RoleUtils';
 import type { GamesToWinMode, IGameWinHistory, LorcanaGameFormat, Bo3SetEndedReason, MatchmakingType } from '../LorcanaGameFormat';
 import type { ISerializedMessage } from '../game/Interfaces';
 import type { IGlicko2Rating, IRankingEntry, RankTier, ITierDefinition, IStreakBonus } from '../ranking/RankingTypes';
+import type { IDiceCustomization } from '../cosmetics/CatalogTypes';
 
 export enum ModerationType {
     Mute = 'Mute',
@@ -50,7 +51,7 @@ export interface UserPreferences {
     title?: string;
     banner?: string;
     background?: string;
-    dice?: string;
+    dice?: IDiceCustomization;
     sound?: {
         muteAllSound?: boolean;
         muteCardAndButtonClickSound?: boolean;

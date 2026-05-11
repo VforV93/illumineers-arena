@@ -1,5 +1,5 @@
 import type { UserPreferences, IUserDataEntity, IModerationAction } from '../../services/MongoDBInterfaces';
-import type { Slot } from '../../cosmetics/CatalogTypes';
+import type { Slot, IDiceCustomization } from '../../cosmetics/CatalogTypes';
 import { Role } from '../RoleUtils';
 
 /**
@@ -102,11 +102,11 @@ export class AuthenticatedUser extends User {
         return this.userData.createdAt;
     }
 
-    public setPreferenceField(slot: Slot, storageKey: string): void {
+    public setPreferenceField(slot: Slot, value: string | IDiceCustomization): void {
         if (!this.userData.preferences) {
             this.userData.preferences = {};
         }
-        this.userData.preferences[slot] = storageKey;
+        (this.userData.preferences as Record<string, unknown>)[slot] = value;
     }
 
     public toJSON(): Record<string, any> {

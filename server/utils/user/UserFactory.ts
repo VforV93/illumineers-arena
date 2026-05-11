@@ -8,7 +8,7 @@ import { getMongoDbServiceAsync } from '../../services/MongoDBService';
 import { ModerationType } from '../../services/MongoDBInterfaces';
 import { Role, RoleSource } from '../RoleUtils';
 import { inventoryService } from '../../cosmetics/InventoryService';
-import type { Slot } from '../../cosmetics/CatalogTypes';
+import { DEFAULT_DICE_CUSTOMIZATION, type Slot } from '../../cosmetics/CatalogTypes';
 
 const getDefaultSoundPreferences = () => ({
     muteAllSound: false,
@@ -21,6 +21,7 @@ const getDefaultSoundPreferences = () => ({
 const getDefaultPreferences = (): UserPreferences => ({
     avatar: 'avatar/common/115_tfc/avatar.webp',
     cardback: 'cardback/default/lorcana.webp',
+    dice: DEFAULT_DICE_CUSTOMIZATION,
     sound: getDefaultSoundPreferences()
 });
 
@@ -122,11 +123,26 @@ export class UserFactory {
             // No DB write — INV_userInventories.equipped is the source of truth.
             try {
                 const ALL_COSMETIC_SLOTS: Slot[] = ['avatar', 'cardback', 'title', 'banner', 'background', 'dice'];
-                const resolvedPrefs: Partial<Record<Slot, string>> = {};
+                const resolvedPrefs: Partial<UserPreferences> = {};
                 for (const slot of ALL_COSMETIC_SLOTS) {
                     const resolved = await inventoryService.resolveEquippedAsync(userData.id, userData.role, slot);
-                    if (resolved?.storageKey !== undefined) {
-                        resolvedPrefs[slot] = resolved.storageKey;
+                    if (!resolved) {
+                        continue;
+                    }
+                    if (slot === 'dice' && resolved.dice !== undefined) {
+                        resolvedPrefs.dice = resolved.dice;
+                    } else if (resolved.storageKey !== undefined) {
+                        if (slot === 'avatar') {
+                            resolvedPrefs.avatar = resolved.storageKey;
+                        } else if (slot === 'cardback') {
+                            resolvedPrefs.cardback = resolved.storageKey;
+                        } else if (slot === 'title') {
+                            resolvedPrefs.title = resolved.storageKey;
+                        } else if (slot === 'banner') {
+                            resolvedPrefs.banner = resolved.storageKey;
+                        } else if (slot === 'background') {
+                            resolvedPrefs.background = resolved.storageKey;
+                        }
                     }
                 }
                 if (Object.keys(resolvedPrefs).length > 0) {

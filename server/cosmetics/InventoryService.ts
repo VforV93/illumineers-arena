@@ -7,7 +7,7 @@
  */
 
 import type { Role } from '../utils/RoleUtils';
-import type { Slot } from './CatalogTypes';
+import type { Slot, IDiceCustomization } from './CatalogTypes';
 import { catalogCache } from './CatalogCache';
 import type {
     GrantSource,
@@ -17,6 +17,12 @@ import type {
     IUserInventory,
 } from './InventoryTypes';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
+
+export interface InventoryEquipResult {
+    itemKey: string;
+    storageKey?: string;
+    dice?: IDiceCustomization;
+}
 
 export interface IGrantParams {
     userId: string;
@@ -193,7 +199,7 @@ class InventoryServiceImpl {
      * match, then checks ownership via persistent rows or virtual role-perk
      * entitlement. Throws InventoryEquipError on any failure.
      */
-    public async equipAsync(user: IEquipUser, slot: Slot, itemKey: string): Promise<{ itemKey: string; storageKey: string | undefined }> {
+    public async equipAsync(user: IEquipUser, slot: Slot, itemKey: string): Promise<InventoryEquipResult> {
         if (!catalogCache.isLoaded()) {
             await catalogCache.refreshAsync();
         }
@@ -230,7 +236,7 @@ class InventoryServiceImpl {
             }
             // Virtual role-perk — equippable by definition (catalog already verified above).
             await dbService.equipItemAsync(user.id, slot, itemKey);
-            return { itemKey, storageKey: catalogItem.assets.storageKey };
+            return { itemKey, storageKey: catalogItem.assets.storageKey, dice: catalogItem.assets.dice };
         }
 
         // Persistent ownership: at least one row must pass canEquip.
@@ -242,7 +248,7 @@ class InventoryServiceImpl {
             );
         }
         await dbService.equipItemAsync(user.id, slot, itemKey);
-        return { itemKey, storageKey: catalogItem.assets.storageKey };
+        return { itemKey, storageKey: catalogItem.assets.storageKey, dice: catalogItem.assets.dice };
     }
 
     /**
@@ -255,7 +261,7 @@ class InventoryServiceImpl {
         userId: string,
         role: Role,
         slot: Slot
-    ): Promise<{ itemKey: string; storageKey?: string } | undefined> {
+    ): Promise<{ itemKey: string; storageKey?: string; dice?: IDiceCustomization } | undefined> {
         if (!catalogCache.isLoaded()) {
             await catalogCache.refreshAsync();
         }
@@ -284,7 +290,7 @@ class InventoryServiceImpl {
                     (catalogItem.roleGrants ?? []).includes(role);
 
                 if (hasPersistentAccess || hasVirtualPerkAccess) {
-                    return { itemKey: equippedKey, storageKey: catalogItem.assets.storageKey };
+                    return { itemKey: equippedKey, storageKey: catalogItem.assets.storageKey, dice: catalogItem.assets.dice };
                 }
             }
         }
@@ -294,7 +300,7 @@ class InventoryServiceImpl {
         if (!fallback) {
             return undefined;
         }
-        return { itemKey: fallback.key, storageKey: fallback.assets.storageKey };
+        return { itemKey: fallback.key, storageKey: fallback.assets.storageKey, dice: fallback.assets.dice };
     }
 
     private emptyInventory(userId: string): IUserInventory {

@@ -32,7 +32,7 @@ import { catalogCache } from '../cosmetics/CatalogCache';
 import { catalogRarityPriceCache } from '../cosmetics/CatalogRarityPriceCache';
 import type { ICatalogItem, ICatalogRarityPriceRow, Slot } from '../cosmetics/CatalogTypes';
 import { catalogItemSchema, CatalogItemRarity, catalogRarityPriceUpsertBodySchema } from '../cosmetics/CatalogTypes';
-import { inventoryService, InventoryEquipError } from '../cosmetics/InventoryService';
+import { inventoryService, InventoryEquipError, type InventoryEquipResult } from '../cosmetics/InventoryService';
 import { equipRequestSchema, inventoryGrantSchema } from '../cosmetics/InventoryTypes';
 import type { IInventoryItemContext } from '../cosmetics/InventoryTypes';
 import { shopService } from '../cosmetics/ShopService';
@@ -1066,7 +1066,7 @@ export class GameServer {
                     const message = parsed.error.errors.map((e) => `${e.path.join('.')}: ${e.message}`).join('; ');
                     return res.status(400).json({ success: false, message });
                 }
-                let equipResult: { itemKey: string; storageKey: string | undefined } | undefined;
+                let equipResult: InventoryEquipResult | undefined;
                 try {
                     equipResult = await inventoryService.equipAsync({ id: user.getId(), role }, parsed.data.slot, parsed.data.itemKey);
                 } catch (err) {
@@ -1082,7 +1082,9 @@ export class GameServer {
                     throw err;
                 }
                 // Update in-memory User so getPreferences() reflects the new choice immediately.
-                if (equipResult?.storageKey !== undefined) {
+                if (parsed.data.slot === 'dice' && equipResult?.dice !== undefined) {
+                    (user as AuthenticatedUser).setPreferenceField('dice', equipResult.dice);
+                } else if (equipResult?.storageKey !== undefined) {
                     (user as AuthenticatedUser).setPreferenceField(parsed.data.slot, equipResult.storageKey);
                 }
                 return res.status(200).json({ success: true });

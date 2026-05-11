@@ -4,11 +4,12 @@
  * Defines the canonical default cosmetics catalog used by the seed orchestrator.
  * Rarity uses {@link CatalogItemRarity} (see CatalogTypes).
  *
- * KEY RULE: `key` is an opaque, stable string. Storage paths live only in
- * `assets.storageKey`. Never embed CDN paths in keys.
+ * KEY RULE: `key` is an opaque, stable string. Image slots use
+ * `assets.storageKey` only (never embed CDN paths in keys). Slot `dice` uses
+ * `assets.dice` (no storageKey).
  */
 
-import { CatalogItemRarity } from '../cosmetics/CatalogTypes';
+import { CatalogItemRarity, type IDiceCustomization } from '../cosmetics/CatalogTypes';
 import { Role } from '../utils/RoleUtils';
 
 export { CatalogItemRarity } from '../cosmetics/CatalogTypes';
@@ -26,6 +27,7 @@ export interface ICatalogItemSeed {
     assets: {
         storageKey?: string;
         label?: string;
+        dice?: IDiceCustomization;
     };
     enabled: boolean;
     roleGrants?: Role[];
@@ -428,7 +430,102 @@ const CARDBACK_META: CardbackMeta[] = [
         label: 'Flowers',
         rarity: CatalogItemRarity.Legendary,
         roleGrants: [],
-    }
+    },
+];
+
+const DICE_META: {
+    key: string;
+    label: string;
+    rarity: CatalogItemRarity.Common | CatalogItemRarity.Legendary;
+    roleGrants: Role[];
+    dice: IDiceCustomization;
+}[] = [
+    {
+        key: 'dice.classic',
+        label: 'Classic',
+        rarity: CatalogItemRarity.Common,
+        roleGrants: COMMON_ROLES,
+        dice: { number: false, colorNumber: '#000', colorBackground: ['#ffffff', '#f0f0f0'] },
+    },
+    {
+        key: 'dice.midnight',
+        label: 'Midnight',
+        rarity: CatalogItemRarity.Common,
+        roleGrants: COMMON_ROLES,
+        dice: {
+            number: false,
+            colorNumber: '#f5f5f5',
+            colorBackground: ['#1a1a1a', '#2d2d2d'],
+        },
+    },
+    {
+        key: 'dice.reign-of-jaffar',
+        label: 'Reign of Jaffar',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+        dice: {
+            number: true,
+            colorNumber: 'rgb(194, 0, 0)',
+            colorBackground: ['rgb(240, 149, 89)', 'rgb(219, 88, 36)'],
+        },
+    },
+    {
+        key: 'dice.azurite-sea',
+        label: 'Azurite Sea',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+        dice: {
+            number: true,
+            colorNumber: 'rgb(223, 255, 237)',
+            colorBackground: ['rgb(50, 100, 72)', 'rgb(116, 185, 154)'],
+            customSix: 'star',
+        },
+    },
+    {
+        key: 'dice.ursula-returns',
+        label: 'Ursula Returns',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+        dice: {
+            number: true,
+            colorNumber: 'rgb(208, 123, 37)',
+            colorBackground: ['rgb(118, 60, 193)', '#523677'],
+        },
+    },
+    {
+        key: 'dice.whispers-in-the-well',
+        label: 'Whispers In The Well',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+        dice: {
+            number: true,
+            colorNumber: 'rgb(62, 62, 62)',
+            colorBackground: ['rgb(79, 255, 135)', 'rgb(25, 186, 116)'],
+        },
+    },
+    {
+        key: 'dice.winterspell',
+        label: 'Winterspell',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+        dice: {
+            number: true,
+            colorNumber: 'rgb(38, 175, 249)',
+            colorBackground: ['rgb(182, 238, 255)', 'rgb(232, 247, 248)'],
+        },
+    },
+    {
+        key: 'dice.wild-unknown',
+        label: 'Wild unknown',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+        dice: {
+            number: true,
+            colorNumber: '#98eb22',
+            colorBackground: ['#ff7b01', '#fb4818'],
+            customSix: 'lorcana',
+        },
+    },
 ];
 
 const BACKGROUND_META: BackgroundMeta[] = [
@@ -474,8 +571,8 @@ const BACKGROUND_META: BackgroundMeta[] = [
 // ---------------------------------------------------------------------------
 
 /**
- * Builds the full default catalog (40 avatar + 7 cardback + 3 placeholder
- * items for non-image slots). Idempotent: the seed script upserts by `key`.
+ * Builds the full default catalog (avatars, cardbacks, backgrounds, dice skins,
+ * title/banner placeholders). Idempotent: the seed script upserts by `key`.
  */
 export function buildDefaultCatalog(now: string = new Date().toISOString()): ICatalogItemSeed[] {
     const items: ICatalogItemSeed[] = [];
@@ -539,6 +636,28 @@ export function buildDefaultCatalog(now: string = new Date().toISOString()): ICa
         });
     });
 
+    // Dice (data-driven appearance in `assets.dice`, no storageKey)
+    DICE_META.forEach((d, idx) => {
+        const tags = ['dice'];
+        if (d.rarity === CatalogItemRarity.Legendary) {
+            tags.push('premium');
+        }
+        items.push({
+            key: d.key,
+            slot: 'dice',
+            rarity: d.rarity,
+            tags,
+            assets: {
+                label: d.label,
+                dice: d.dice,
+            },
+            enabled: true,
+            roleGrants: d.roleGrants,
+            displayOrder: idx + 1,
+            createdAt: now,
+        });
+    });
+
     // Placeholder non-image slots (dev/QA scaffolding)
     items.push({
         key: 'title.welcome',
@@ -557,17 +676,6 @@ export function buildDefaultCatalog(now: string = new Date().toISOString()): ICa
         rarity: CatalogItemRarity.Common,
         tags: ['placeholder'],
         assets: { label: 'Starter' },
-        enabled: true,
-        roleGrants: COMMON_ROLES,
-        displayOrder: 1,
-        createdAt: now,
-    });
-    items.push({
-        key: 'dice.classic',
-        slot: 'dice',
-        rarity: CatalogItemRarity.Common,
-        tags: ['placeholder'],
-        assets: { label: 'Classic' },
         enabled: true,
         roleGrants: COMMON_ROLES,
         displayOrder: 1,

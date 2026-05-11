@@ -1,6 +1,7 @@
 import { User } from '../utils/user/User';
 import type { UserPreferences, IModerationAction } from '../services/MongoDBInterfaces';
 import { Role } from '../utils/RoleUtils';
+import { DEFAULT_DICE_CUSTOMIZATION } from '../cosmetics/CatalogTypes';
 
 const BOT_AVATARS: Record<string, string> = {
     Ursula: 'avatar/legendary/59_tfc/avatar.webp',
@@ -44,6 +45,7 @@ export class BotUser extends User {
             avatar: this._avatar,
             cardback: 'cardback/default/lorcana.webp',
             background: '<PUT-HERE-NEW-DEFAULT-PATH>',
+            dice: DEFAULT_DICE_CUSTOMIZATION,
             sound: {
                 muteAllSound: true,
                 muteCardAndButtonClickSound: true,

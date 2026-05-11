@@ -12,6 +12,24 @@ import { Role } from '../utils/RoleUtils';
 export type Slot = 'avatar' | 'cardback' | 'title' | 'banner' | 'background' | 'dice';
 
 /**
+ * In-game 3D dice appearance for slot `dice`. Stored in catalog `assets.dice` and
+ * in {@link import("../services/MongoDBInterfaces").UserPreferences UserPreferences.dice}.
+ */
+export interface IDiceCustomization {
+    number: boolean;
+    colorNumber: string;
+    /** Face gradient stops (order preserved). */
+    colorBackground: string[];
+    customSix?: string;
+}
+
+export const DEFAULT_DICE_CUSTOMIZATION: IDiceCustomization = {
+    number: false,
+    colorNumber: '#000',
+    colorBackground: ['#ffffff', '#f0f0f0'],
+};
+
+/**
  * Cosmetics catalog rarity (distinct from Lorcana card print rarities).
  * Stored in Mongo as the enum string value (e.g. `"Common"`).
  */
@@ -44,12 +62,20 @@ export const catalogRarityPriceUpsertBodySchema = z.object({
 /**
  * Slot-specific render data. Image-based slots (avatar, cardback, banner,
  * background) populate storageKey + label. Title slots use label only.
- * Dice and other future slots extend this union as they ship.
+ * Dice items use `dice` + label (no storageKey).
  */
 export interface IAssetVariant {
     storageKey?: string;
     label?: string;
+    dice?: IDiceCustomization;
 }
+
+const diceCustomizationSchema = z.object({
+    number: z.boolean(),
+    colorNumber: z.string(),
+    colorBackground: z.array(z.string()),
+    customSix: z.string().optional(),
+});
 
 export interface ICatalogItem {
     _id?: string;
@@ -86,6 +112,7 @@ export const catalogItemSchema = z.object({
     assets: z.object({
         storageKey: z.string().optional(),
         label: z.string().optional(),
+        dice: diceCustomizationSchema.optional(),
     }),
     enabled: z.boolean(),
     roleGrants: z.array(z.nativeEnum(Role)).optional(),

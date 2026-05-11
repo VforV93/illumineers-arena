@@ -1,6 +1,8 @@
 import type { PhaseName } from './game/core/Constants';
 import type { Role } from './utils/RoleUtils';
 import { LorcanaGameFormat } from './LorcanaGameFormat';
+import type { IDiceCustomization } from './cosmetics/CatalogTypes';
+import { DEFAULT_DICE_CUSTOMIZATION } from './cosmetics/CatalogTypes';
 
 export const RANKED_ELIGIBLE_FORMATS = [LorcanaGameFormat.Core, LorcanaGameFormat.Infinity];
 
@@ -20,6 +22,7 @@ const defaultSettings = {
     avatar: 'avatar/common/115_tfc/avatar.webp',
     cardback: 'cardback/default/lorcana.webp',
     background: '<PUT-HERE-NEW-DEFAULT-PATH>',
+    dice: DEFAULT_DICE_CUSTOMIZATION,
 };
 
 export interface IUser {
@@ -34,6 +37,7 @@ export interface IUser {
         avatar: string;
         cardback: string;
         background: string;
+        dice?: IDiceCustomization;
     }>;
     role: Role;
 }
@@ -46,6 +50,7 @@ interface IUserDefaults {
     cardback: string;
     background: string;
     role: Role;
+    dice?: IDiceCustomization;
 }
 
 export function getUserWithDefaultsSet(user: IUserDefaults): IUser {
@@ -58,6 +63,7 @@ export function getUserWithDefaultsSet(user: IUserDefaults): IUser {
             avatar: user.avatar,
             cardback: user.cardback,
             background: user.background,
+            dice: user.dice ?? DEFAULT_DICE_CUSTOMIZATION,
         },
         blockList: [],
         promptedActionWindows: defaultWindows,

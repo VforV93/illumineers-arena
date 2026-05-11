@@ -138,6 +138,11 @@ export abstract class UiPrompt extends BaseStep {
         return true;
     }
 
+    /** Public wrapper for {@link activeCondition} (used outside prompt subclasses, e.g. lobby claim-victory logic). */
+    public isActiveForPlayer(player: Player): boolean {
+        return this.activeCondition(player);
+    }
+
     /** Not used for card clicks since either player can always click on cards */
     protected checkPlayerAndUuid(player: Player, uuid: string) {
         Contract.assertTrue(this.activeCondition(player), `Player ${player.name} is not active for this prompt`);

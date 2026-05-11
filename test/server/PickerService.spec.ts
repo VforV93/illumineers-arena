@@ -6,7 +6,11 @@
  * Covers every status branch + sort order.
  */
 
-import { pickerService, type IPickerMongoServiceLike } from '../../server/cosmetics/PickerService';
+import {
+    pickerService,
+    type IPickerGetSlotViewOptions,
+    type IPickerMongoServiceLike,
+} from '../../server/cosmetics/PickerService';
 import { inventoryService, type IMongoServiceLike } from '../../server/cosmetics/InventoryService';
 import { catalogCache } from '../../server/cosmetics/CatalogCache';
 import { Role } from '../../server/utils/RoleUtils';
@@ -368,11 +372,11 @@ describe('PickerService.getSlotViewAsync', function () {
         expect(view.items[0].catalog.key).toBe('av-enabled');
     });
 
-    it('PV-11: items are sorted with owned/equipped first, then other owned, then locked', async function () {
-        // item A: owned but not equipped; item B: owned + equipped; item C: lockedByReward
-        const itemA = makeItem('av-a', 'avatar', { displayOrder: 2 });
-        const itemB = makeItem('av-b', 'avatar', { displayOrder: 1 });
-        const itemC = makeItem('av-c', 'avatar', { roleGrants: [], tags: [], displayOrder: 3 });
+    it('PV-11: by default owned items order by displayOrder, not equipped-first', async function () {
+        // A: lower displayOrder, not equipped; B: equipped but higher displayOrder — default lists A then B
+        const itemA = makeItem('av-a', 'avatar', { displayOrder: 1 });
+        const itemB = makeItem('av-b', 'avatar', { displayOrder: 5 });
+        const itemC = makeItem('av-c', 'avatar', { roleGrants: [], tags: [], displayOrder: 10 });
         catalogCache._replaceForTesting([itemA, itemB, itemC]);
         invFake.inventories.set('user-1', {
             userId: 'user-1',
@@ -389,13 +393,39 @@ describe('PickerService.getSlotViewAsync', function () {
             fail('expected three entries');
             return;
         }
-        // equipped owned first
+        expect(first.catalog.key).toBe('av-a');
+        expect(first.equipped).toBe(false);
+        expect(second.catalog.key).toBe('av-b');
+        expect(second.equipped).toBe(true);
+        expect(third.catalog.key).toBe('av-c');
+        expect(third.status).toBe('lockedByReward');
+    });
+
+    it('PV-11b: sortEquippedOwnedFirst pins equipped owned before other owned', async function () {
+        const itemA = makeItem('av-a', 'avatar', { displayOrder: 1 });
+        const itemB = makeItem('av-b', 'avatar', { displayOrder: 5 });
+        const itemC = makeItem('av-c', 'avatar', { roleGrants: [], tags: [], displayOrder: 10 });
+        catalogCache._replaceForTesting([itemA, itemB, itemC]);
+        invFake.inventories.set('user-1', {
+            userId: 'user-1',
+            items: [makeOwnedRow('av-a'), makeOwnedRow('av-b')],
+            equipped: { avatar: 'av-b' },
+            updatedAt: '2026-01-01',
+        });
+        pickFake.rotation = null;
+
+        const opts: IPickerGetSlotViewOptions = { sortEquippedOwnedFirst: true };
+        const view = await pickerService.getSlotViewAsync('user-1', Role.Common, 'avatar', opts);
+        expect(view.items.length).toBe(3);
+        const [first, second, third] = view.items;
+        if (!first || !second || !third) {
+            fail('expected three entries');
+            return;
+        }
         expect(first.catalog.key).toBe('av-b');
         expect(first.equipped).toBe(true);
-        // non-equipped owned second
         expect(second.catalog.key).toBe('av-a');
         expect(second.status).toBe('owned');
-        // locked last
         expect(third.catalog.key).toBe('av-c');
         expect(third.status).toBe('lockedByReward');
     });

@@ -24,7 +24,8 @@ import type { IPlayerRankingEntity, IRankingConfigEntity, IWeeklyMiTopReward } f
 import { TixRewardReason } from '../server/wallet/WalletTypes';
 import type { ITixLedgerEntry } from '../server/wallet/WalletTypes';
 import { creditTixWithClientAsync } from '../server/wallet/WalletUtils';
-import { computeWeeklyTix, computeMultiplier, computeMiWeeklyTix, lookupModeMultiplier } from '../server/ranking/RewardService';
+import { computeWeeklyTix, computeMultiplier, computeMiWeeklyTix, lookupModeMultiplier, computeWeeklyCosmetics, computeMiWeeklyCosmetics } from '../server/ranking/RewardService';
+import { grantInventoryItemWithClientAsync } from '../server/cosmetics/grantUtils';
 import { RankTier } from '../server/ranking/rankingEnums';
 
 dotenv.config();
@@ -135,6 +136,7 @@ async function main(): Promise<void> {
     // startup, but scripts run independently and must not rely on the server
     // having started first. createIndex is idempotent — no-op if already present.
     await db.collection(COLLECTION_NAMES.TIX_LEDGER).createIndex({ dedupKey: 1 }, { unique: true });
+    await db.collection(COLLECTION_NAMES.INV_GRANTS).createIndex({ dedupKey: 1 }, { unique: true });
 
     // Load active ranking config
     const configDocs = await db
@@ -222,6 +224,8 @@ async function main(): Promise<void> {
     let grantedCount = 0;
     let skippedCount = 0;
     let errorCount = 0;
+    let cosmeticsGrantedCount = 0;
+    let cosmeticsSkippedCount = 0;
 
     for (const playerRanking of rankingDocs) {
         const userId = playerRanking.userId;
@@ -330,6 +334,42 @@ async function main(): Promise<void> {
                 grantedCount++;
                 console.log(`  [DRY RUN] Would grant ${tixAmount} Tix to ${userId} [${rankingKey}] (tier=${tier}, subTier=${subTier}, games=${gamesPlayed}${miInfo})`);
             }
+
+            // --- Cosmetic grants (PR5) ---
+            let cosmeticItemKeys: string[];
+            if (tier === RankTier.MasterIllumineer && miRankInfo !== undefined) {
+                cosmeticItemKeys = computeMiWeeklyCosmetics(miRankInfo.rank, miRankInfo.total, weeklyConfig);
+            } else {
+                cosmeticItemKeys = computeWeeklyCosmetics(tier, subTier, weeklyConfig);
+            }
+
+            for (const itemKey of cosmeticItemKeys) {
+                const cosmeticDedupKey = `weeklyCosmetic:${rankingKey}:${weekId}:${userId}:${itemKey}`;
+                if (!dryRun) {
+                    try {
+                        const result = await grantInventoryItemWithClientAsync(client, db, {
+                            userId,
+                            itemKey,
+                            source: 'weeklyReward',
+                            context: { rankingKey, weekId },
+                            dedupKey: cosmeticDedupKey,
+                            createdAt: new Date().toISOString(),
+                        });
+                        if (result) {
+                            cosmeticsGrantedCount++;
+                            console.log(`  Granted cosmetic ${itemKey} to ${userId} [${rankingKey}]`);
+                        } else {
+                            cosmeticsSkippedCount++;
+                        }
+                    } catch (err) {
+                        errorCount++;
+                        console.error(`  Cosmetic error for ${userId} [${rankingKey}] item=${itemKey}:`, err);
+                    }
+                } else {
+                    cosmeticsGrantedCount++;
+                    console.log(`  [DRY RUN] Would grant cosmetic ${itemKey} to ${userId} [${rankingKey}]`);
+                }
+            }
         }
     }
 
@@ -338,6 +378,8 @@ async function main(): Promise<void> {
     console.log(`Players:   ${rankingDocs.length}`);
     console.log(`Granted:   ${grantedCount}`);
     console.log(`Skipped:   ${skippedCount}`);
+    console.log(`Cosmetics granted:  ${cosmeticsGrantedCount}`);
+    console.log(`Cosmetics skipped:  ${cosmeticsSkippedCount}`);
     if (errorCount > 0) {
         console.error(`Errors:    ${errorCount} (check output above)`);
     }

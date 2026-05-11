@@ -8,6 +8,7 @@ import { getMongoDbServiceAsync } from '../../services/MongoDBService';
 import { ModerationType } from '../../services/MongoDBInterfaces';
 import { Role, RoleSource } from '../RoleUtils';
 import { inventoryService } from '../../cosmetics/InventoryService';
+import type { Slot } from '../../cosmetics/CatalogTypes';
 
 const getDefaultSoundPreferences = () => ({
     muteAllSound: false,
@@ -116,26 +117,24 @@ export class UserFactory {
 
             userData = await this.processModerationAsync(userData);
 
-            // Resolve effective avatar/cardback from inventory + current role.
+            // Resolve effective cosmetic preferences from inventory + current role for all slots.
             // Populates in-memory prefs so all callers of user.getPreferences() are correct.
             // No DB write — INV_userInventories.equipped is the source of truth.
             try {
-                const slots: ('avatar' | 'cardback')[] = ['avatar', 'cardback'];
-                const resolvedPrefs: Partial<Record<'avatar' | 'cardback', string>> = {};
-                for (const slot of slots) {
+                const ALL_COSMETIC_SLOTS: Slot[] = ['avatar', 'cardback', 'title', 'banner', 'background', 'dice'];
+                const resolvedPrefs: Partial<Record<Slot, string>> = {};
+                for (const slot of ALL_COSMETIC_SLOTS) {
                     const resolved = await inventoryService.resolveEquippedAsync(userData.id, userData.role, slot);
                     if (resolved?.storageKey !== undefined) {
                         resolvedPrefs[slot] = resolved.storageKey;
                     }
                 }
-                if (resolvedPrefs.avatar !== undefined || resolvedPrefs.cardback !== undefined) {
-                    const nextPreferences: UserPreferences = {
+                if (Object.keys(resolvedPrefs).length > 0) {
+                    userData.preferences = {
                         ...getDefaultPreferences(),
                         ...userData.preferences,
-                        ...(resolvedPrefs.avatar !== undefined ? { avatar: resolvedPrefs.avatar } : {}),
-                        ...(resolvedPrefs.cardback !== undefined ? { cardback: resolvedPrefs.cardback } : {}),
+                        ...resolvedPrefs,
                     };
-                    userData.preferences = nextPreferences;
                 }
             } catch (err) {
                 logger.warn('Failed to resolve equipped preferences on login', { userId: userData.id, err });

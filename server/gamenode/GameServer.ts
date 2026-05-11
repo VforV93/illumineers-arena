@@ -1015,9 +1015,8 @@ export class GameServer {
                     throw err;
                 }
                 // Update in-memory User so getPreferences() reflects the new choice immediately.
-                const slotTyped = parsed.data.slot as 'avatar' | 'cardback' | string;
-                if ((slotTyped === 'avatar' || slotTyped === 'cardback') && equipResult?.storageKey !== undefined) {
-                    (user as AuthenticatedUser).setPreferenceField(slotTyped, equipResult.storageKey);
+                if (equipResult?.storageKey !== undefined) {
+                    (user as AuthenticatedUser).setPreferenceField(parsed.data.slot, equipResult.storageKey);
                 }
                 return res.status(200).json({ success: true });
             } catch (err) {

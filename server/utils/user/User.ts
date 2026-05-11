@@ -1,4 +1,5 @@
 import type { UserPreferences, IUserDataEntity, IModerationAction } from '../../services/MongoDBInterfaces';
+import type { Slot } from '../../cosmetics/CatalogTypes';
 import { Role } from '../RoleUtils';
 
 /**
@@ -101,11 +102,11 @@ export class AuthenticatedUser extends User {
         return this.userData.createdAt;
     }
 
-    public setPreferenceField(field: 'avatar' | 'cardback', storageKey: string): void {
+    public setPreferenceField(slot: Slot, storageKey: string): void {
         if (!this.userData.preferences) {
-            this.userData.preferences = { avatar: '', cardback: '' };
+            this.userData.preferences = {};
         }
-        this.userData.preferences[field] = storageKey;
+        this.userData.preferences[slot] = storageKey;
     }
 
     public toJSON(): Record<string, any> {

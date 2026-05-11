@@ -882,7 +882,16 @@ export class GameServer {
                 if (slotParam === undefined || !allowedSlots.includes(slotParam as Slot)) {
                     return res.status(400).json({ success: false, message: `slot query param required, one of: ${allowedSlots.join(', ')}` });
                 }
-                const view = await pickerService.getSlotViewAsync(user.getId(), role, slotParam as Slot);
+                const rawSortEquipped = req.query.sortEquippedOwnedFirst;
+                const sortEquippedFirstRaw = Array.isArray(rawSortEquipped) ? rawSortEquipped[0] : rawSortEquipped;
+                const sortEquippedOwnedFirst =
+                    typeof sortEquippedFirstRaw === 'string' && sortEquippedFirstRaw.toLowerCase() === 'true';
+                const view = await pickerService.getSlotViewAsync(
+                    user.getId(),
+                    role,
+                    slotParam as Slot,
+                    sortEquippedOwnedFirst ? { sortEquippedOwnedFirst: true } : undefined
+                );
                 return res.status(200).json(view);
             } catch (err) {
                 logger.error('GameServer (cosmetics/picker) Server Error: ', err);

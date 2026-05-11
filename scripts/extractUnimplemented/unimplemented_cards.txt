@@ -1,354 +1,95 @@
-1 Webby Vanderquack - Mystery Enthusiast
-1 Lexington - Small in Stature
-1 Maleficent - Monstrous Dragon
-1 Meeko - Skittish Scrounger
-1 Ursula - Whisper of Vanessa
-1 Tinker Bell - Temperamental Fairy
-1 One Last Hope
-1 Judy Hopps - Resourceful Rabbit
-1 Mulan - Charging Ahead
-1 The Islands I Pulled from the Sea
-1 Marshmallow - Cranky Climber
-1 Stitch - Alien Troublemaker
-1 Taffyta Muttonfudge - Crowd Favorite
-1 Sugar Rush Speedway - Starting Line
-1 Taffyta Muttonfudge - Sour Speedster
-1 Pete - Steamboat Rival
-1 Sugar Rush Speedway - Finish Line
-1 King Candy - Royal Racer
-1 Angela - Night Warrior
-1 King Candy - Sugar Rush Nightmare
-1 The Sword of Hercules
-1 Wreck-It Ralph - Back Seat Driver
-1 Vanellope Von Schweetz - Gutsy Go-Getter
-1 Mulan - Imperial General
-1 Blessed Bagpipes
-1 Heffalumps and Woozles
-1 Candy Drift
-1 Kida - Creative Thinker
-1 Baymax - Giant Robot
-1 The Black Cauldron
-1 Max Goof - Rockin' Teen
-1 John Smith - Undaunted Protector
-1 Max Goof - Chart Topper
-1 Sudden Scare
-1 Agrabah - Marketplace
-1 Candlehead - Dedicated Racer
-1 Ratigan - Greedy Genius
-1 Moana - Self-Taught Sailor
-1 Hudson - Determined Reader
-1 Wrong Lever!
-1 Enchantress - Unexpected Judge
-1 Gloyd Orangeboar - Fierce Competitor
-1 Pull the Lever!
-1 David Xanatos - Steel Clan Leader
-1 Mickey Mouse - Giant Mouse
-1 Might Solve a Mystery
-1 Hiro Hamada - Intuitive Thinker
-1 Beast - Gracious Prince
-1 Flintheart Glomgold - Scheming Billionaire
-1 Chip 'n' Dale - Recovery Rangers
-1 Mickey Mouse - Brave Little Prince
-1 Dalmatian Puppy - Tail Wagger
-1 Prince Charming - Protector of the Realm
-1 Donald Duck - Ghost Hunter
-1 Raya - Kumandran Rider
-1 He's a Tramp
-1 Raya - Infiltration Expert
-1 Hades - Ruthless Tyrant
-1 Elsa - Exploring the Unknown
-1 Minnie Mouse - Pirate Lookout
-1 Baymax - Low Battery
-1 Lost in the Woods
-1 All Is Found
-1 Lilo - Best Explorer Ever
-1 I'm Still Here
-1 Anastasia - Bossy Stepsister
-1 Li Shang - Newly Promoted
-1 Stopped Chaos in Its Tracks
-1 Desperate Plan
-1 Chicha - Dedicated Mother
-1 Max Goof - Rebellious Teen
-1 Aurora - Waking Beauty
-1 Grand Councilwoman - Federation Leader
-1 Shere Khan - Fierce and Furious
-1 Shere Khan - Menacing Predator
-1 Hidden Cove - Tranquil Haven
-1 Moana - Kakamora Leader
-1 Perdita - Playful Mother
-1 Skull Rock - Isolated Fortress
-1 Piglet - Pooh Pirate Captain
-1 Moana - Of Motunui
-1 Mr. Smee - Captain of the Jolly Roger
-1 Anna - True-Hearted
-1 Fidget - Sneaky Bat
-1 Pete - Pirate Scoundrel
-1 Mickey Mouse - Inspirational Warrior
-1 Ursula - Deceiver of All
-1 Wreck-It Ralph - Big Lug
-1 Mama Odie - Mystical Maven
-1 Putting It All Together
-1 Vanellope von Schweetz - Sugar Rush Princess
-1 John Silver - Stern Captain
-1 It Means No Worries
-1 Thebes - The Big Olive
-1 Robin Hood - Champion of Sherwood
-1 Second Star to the Right
-1 Stand Out
-1 Mad Hatter - Eccentric Host
-1 Minnie Mouse - Ghost Hunter
-1 Adorabeezle Winterpop - Ice Rocket Racer
-1 Alice - Accidentally Adrift
-1 Kristoff - Mining the Ruins
-1 Jasmine - Heir of Agrabah
-1 Jasmine - Soothing Princess
-1 Brom Bones - Burly Bully
-1 Panic - High-Strung Imp
-1 Ariel - Adventurous Collector
-1 Pepper - Quick-Thinking Puppy
-1 Fix-It Felix, Jr. - Pint-Sized Hero
-1 Raya - Headstrong
-1 Goofy - Groundbreaking Chef
-1 Broadway - Sturdy and Strong
-1 Maui - Whale
-1 Calhoun - Courageous Rescuer
-1 This Is My Family
-1 Tuk Tuk - Lively Partner
-1 Dolores Madrigal - Easy Listener
-1 Wendy Darling - Courageous Captain
-1 Mushu - Fast-Talking Dragon
-1 Sudden Chill
-1 Brooklyn - Second in Command
-1 Mickey Mouse - Pirate Captain
-1 Zootopia - Tundratown
-1 Goliath - Guardian of Castle Wyvern
-1 Hans - Brazen Manipulator
-1 The Queen - Jealous Beauty
-1 Duckworth - Ghost Butler
-1 Captain Hook - Underhanded
-1 The Sorcerer's Hat
-1 Rama - Vigilant Father
-1 Vanellope von Schweetz - Candy Mechanic
-1 Perdita - On the Lookout
-1 Lose the Way
-1 Robin Hood - Sharpshooter
-1 Mulan - Considerate Diplomat
-1 Jasmine - Rebellious Princess
-1 Powerline - Musical Superstar
-1 Captain Amelia - Commander of the Legacy
-1 Tug-of-War
-1 Rapunzel - High Climber
-1 Pongo - Dear Old Dad
-1 Mickey Mouse - Courageous Sailor
-1 Baloo - Carefree Bear
-1 Ba-Boom!
-1 Magic Carpet - Phantom Rug
-1 Baymax - Upgraded Robot
-1 Aurelian Gyrosensor
-1 Fishbone Quill
-1 Tinker Bell - Insistent Fairy
-1 White Agony Plains - Golden Lagoon
-1 Trust In Me
-1 Madame Medusa - Deceiving Partner
-1 Cinderella - Knight in Training
-1 Shenzi - Scar's Accomplice
-1 Hiro Hamada - Team Leader
-1 Mickey Mouse - Wayward Sorcerer
-1 Hen Wen's Visions
-1 Microbots
-1 Imperial Bow
-1 Gaston - Frightful Bully
-1 Out of Order
-1 Maximus - Team Champion
-1 Magic Broom - The Big Sweeper
-1 Perdita - Determined Mother
-1 Christopher Robin - Adventurer
-1 Chomp!
-1 Kakamora - Pirate Chief
-1 Jeweled Collar
-1 Water Has Memory
-1 Ling - Imperial Soldier
-1 Jock - Attentive Uncle
-1 Bill the Lizard - Chimney Sweep
-1 Pluto - Rescue Dog
-1 Seven Dwarfs' Mine - Secure Fortress
-1 Yen Sid - Powerful Sorcerer
-1 Merlin - Clever Clairvoyant
-1 Hiro Hamada - Future Champion
-1 Maurice - World-Famous Inventor
-1 Ariel - Determined Mermaid
-1 Daisy Duck - Musketeer Spy
-1 Starkey - Hook's Henchman
-1 Hiro Hamada - Robotics Prodigy
-1 Raksha - Fearless Mother
-1 Elisa Maza - Transformed Gargoyle
-1 Magic Broom - Dancing Duster
-1 And Then Along Came Zeus
-1 Baymax's Charging Station
-1 The Colonel - Old Sheepdog
-1 I Won't Give In
-1 Jasmine - Royal Seafarer
-1 I2I
-1 Flynn Rider - Frenemy
-1 So Much to Give
-1 Motunui - Island Paradise
-1 Mirabel Madrigal - Musically Talented
-1 Queen of Hearts - Losing Her Temper
-1 Cubby - Mighty Lost Boy
-1 Patch - Intimidating Pup
-1 Maurice's Workshop
-1 Nick Wilde - Wily Fox
-1 Mickey Mouse - Playful Sorcerer
-1 Sapphire Chromicon
-1 Bagheera - Guardian Jaguar
-1 Stitch - Team Underdog
-1 De Vil Manor - Cruella's Estate
-1 Pawpsicle
-1 Go Go Tomago - Mechanical Engineer
-1 Rhino - Motivational Speaker
-1 Minnie Mouse - Sweetheart Princess
-1 Rise of the Titans
-1 Nathaniel Flint - Notorious Pirate
-1 Mr. Smee - Bumbling Mate
-1 Cinderella - Stouthearted
-1 Isabela Madrigal - In the Moment
-1 Patch - Playful Pup
-1 The Queen - Mirror Seeker
-1 Lucky Dime
-1 Joey - Blue Pigeon
-1 Nothing We Won't Do
-1 Mickey Mouse - Stalwart Explorer
-1 Ratigan's Party - Seedy Back Room
-1 Shenzi - Hyena Pack Leader
-1 You Can Fly!
-1 The Most Diabolical Scheme
-1 The Bayou - Mysterious Swamp
-1 Maximus - Relentless Pursuer
-1 Mittens - Sassy Street Cat
-1 Hot Potato
-1 Beagle Boys - Small-Time Crooks
-1 We Know the Way
-1 Grimorum Arcanorum
-1 Detective's Badge
-1 Visiting Christmas Past
-1 99 Puppies
-1 Hans - Noble Scoundrel
+1 Aladdin - Research Assistant
+1 Amber Coil
+1 Amethyst Coil
+1 Anna - Ice Breaker
+1 Archimedes - Exceptional Owl
+1 Baloo - Ol' Iron Paws
+1 Basil - Secret Informer
+1 Beast - Frustrated Designer
 1 Belle - Apprentice Inventor
-1 Baymax - Personal Healthcare Companion
-1 Genie - Wonderful Trickster
-1 Mickey Mouse - Standard Bearer
-1 Wendy Darling - Pirate Queen
-1 Hundred Acre Island - Pooh's Home
-1 Abu - Illusory Pachyderm
-1 Rolly - Chubby Puppy
-1 Chernabog's Followers - Creatures of Evil
-1 Revive
-1 Lucky - The 15th Puppy
-1 Cinderella - Gentle and Kind
-1 Prince Phillip - Swordsman of the Realm
-1 Captain Hook - The Pirate King
-1 The Sorcerer's Tower - Wondrous Workspace
-1 Maid Marian - Delightful Dreamer
-1 Oswald - The Lucky Rabbit
-1 Shenzi - Head Hyena
-1 Calhoun - Battle-Tested
-1 Magic Broom - Illuminary Keeper
-1 Jafar - High Sultan of Lorcana
-1 Yokai - Intellectual Schemer
-1 Painting the Roses Red
-1 We've Got Company!
-1 The Huntsman - Reluctant Enforcer
-1 Restoring the Heart
-1 Pascal - Inquisitive Pet
-1 Magic Broom - Aerial Cleaner
-1 Goofy - Super Goof
-1 Duckburg - Funso's Funzone
-1 Grand Pabbie - Oldest and Wisest
-1 Transformed Chef - Castle Stove
-1 Helga Sinclair - Tough as Nails
-1 Cruella De Vil - Fashionable Cruiser
-1 Let the Storm Rage On
-1 Robin Hood - Ephemeral Archer
-1 Freckles - Good Boy
-1 Restoring Atlantis
-1 Kristoff - Reindeer Keeper
-1 Fix-It Felix, Jr. - Delighted Sightseer
-1 Philoctetes - No-Nonsense Instructor
-1 The Horned King - Triumphant Ghoul
-1 The Twins - Lost Boys
-1 Pete - Space Pirate
-1 Kanine Krunchies
-1 Seldom All They Seem
-1 Ink Amplifier
-1 Cobra Bubbles - Dedicated Official
-1 Fantastical and Magical
-1 Ariel - Treasure Collector
-1 Yokai - Scientific Supervillain
-1 Ruby Coil
-1 Magic Broom - Swift Cleaner
-1 Kronk - Junior Chipmunk
-1 Rapunzel - Sunshine
-1 Robin Hood - Capable Fighter
+1 Belle - Mechanic Extraordinaire
+1 Bucky - Nutty Rascal
+1 Card Soldiers - Royal Troops
+1 Chernabog - Creature of the Night
+1 Cheshire Cat - Perplexing Feline
+1 Cinderella - The Right One
+1 Clarabelle - News Reporter
+1 Cogsworth - Climbing Clock
+1 Cy-Bug - Invasive Enemy
+1 Daisy Duck - Multitalented Pirate
+1 Devil's Eye Diamond
+1 Dolores Madrigal - Within Earshot
+1 Donald Duck - Flustered Sorcerer
+1 Donald Duck - Lively Pirate
+1 Double Trouble
+1 Dr. Calico - Green-Eyed Man
+1 Elsa - Ice Maker
+1 Elsa - Trusted Sister
+1 Fa Zhou - War Hero
+1 Gantu - Experienced Enforcer
+1 Gizmoduck - Suited Up
+1 Goofy - Extreme Athlete
+1 Grandmother Fa - Spirited Elder
+1 Hades - Fast Talker
+1 Heihei - Expanded Consciousness
+1 Honey Lemon - Chemistry Whiz
+1 Isabela Madrigal - In the Moment
+1 Jafar - Newly Crowned
+1 Jasmine - Inspired Researcher
+1 Jebidiah Farnsworth - Expedition Cook
+1 John Silver - Vengeful Pirate
+1 Kakamora - Band of Pirates
+1 Kenai - Magical Bear
+1 Kenai - Protective Brother
+1 King of Hearts - Picky Ruler
+1 Kronk - Laid Back
+1 Kuzco - Panicked Llama
+1 Kuzco - Temporary Whale
+1 Lady Tremaine - Bitterly Jealous
+1 Lyle Tiberius Rourke - Crystallized Mercenary
+1 Mad Hatter - Unruly Eccentric
+1 Madam Mim - Cheating Spellcaster
+1 Madame Medusa - Diamond Lover
+1 Maid Marian - Badminton Ace
+1 Mariano Guzman - Handsome Suitor
+1 Marie - Favored Kitten
+1 Mattias - Arendelle General
+1 Maurice - Unconventional Inventor
+1 Maurice's Machine
+1 Merlin - Clever Clairvoyant
+1 Milo Thatch - Undaunted Scholar
+1 Miss Bianca - Unwavering Agent
+1 Monsieur D'Arque - Despicable Proprietor
+1 Orville - Albatross Air
+1 Pacha - Trekmate
+1 Peg - Natural Performer
 1 Pepa Madrigal - Sensitive Sister
-1 Billy Bones - Space Sailor
-1 Unfortunate Situation
-1 Friends on the Other Side
-1 Merlin's Cottage - The Wizard's Home
-1 Perdita - Devoted Mother
-1 Mosquito Bite
-1 Belle - Strange but Special
-1 Arthur - Determined Squire
-1 Pride Lands - Jungle Oasis
-1 Kuzco - Selfish Emperor
-1 Belle - Inventive Engineer
-1 Flynn Rider - His Own Biggest Fan
-1 Potion of Malice
-1 Kakamora - Long-Range Specialist
-1 Magic Broom - Brigade Commander
-1 Minnie Mouse - Funky Spelunker
-1 Mufasa - Ruler of Pride Rock
-1 Roger Radcliffe - Dog Lover
-1 Scarab
-1 The Game's Afoot!
-1 Go Go Tomago - Cutting Edge
-1 Yokai - Enigmatic Inventor
-1 Magic Broom - Bucket Brigade
-1 Basil - Tenacious Mouse
-1 Mr. Smee - Efficient Captain
-1 Aladdin - Barreling Through
-1 Simba - Future King
-1 Maui's Place of Exile - Hidden Island
-1 Mirabel Madrigal - Curious Child
-1 Television Set
-1 Prince Phillip - Warden of the Woods
-1 Flounder - Collector's Companion
-1 Rapunzel - Appreciative Artist
-1 Dawson - Puzzling Sleuth
-1 Good Job!
-1 Sheriff of Nottingham - Bushel Britches
-1 Brawl
-1 Jolly Roger - Hook's Ship
-1 Magica De Spell - Cruel Sorceress
-1 Look at This Family
-1 Emerald Coil
-1 Donald Duck - First Mate
-1 Vanellope von Schweetz - Random Roster Racer
-1 Coconut Basket
-1 Grewnge - Cannon Expert
-1 Hidden Inkcaster
-1 Daisy Duck - Pirate Captain
-1 Hiro Hamada - Armor Designer
-1 Pleakley - Arctic Naturalist
-1 Lady Tremaine - Sinister Socialite
-1 Hypnotic Deduction
-1 Rapunzel's Tower - Secluded Prison
-1 Tadashi Hamada - Baymax Inventor
-1 Ares - God of War
-1 Prince Phillip - Gallant Defender
-1 Lucky - Runt of the Litter
-1 Chief Bogo - Calling the Shots
-1 Julieta Madrigal - Excellent Cook
-1 Fergus McDuck - Scrooge's Father
-1 We Could Be Immortals
-1 Penny the Orphan - Clever Child
-1 Dumbo - The Flying Elephant
+1 Queen of Hearts - Unpredictable Bully
+1 Ratigan - Nefarious Criminal
+1 Raya - Guidance Seeker
+1 Razoul - Menacing Guard
+1 Restoring the Crown
+1 Scrooge McDuck - Resourceful Miser
+1 Shere Khan - Infamous Tiger
+1 Snow White - Fairest in the Land
+1 Spaghetti Dinner
+1 Stabbington Brother - With a Patch
+1 Stabbington Brother - Without a Patch
+1 Steel Coil
+1 Sven - Keen-Eyed Reindeer
+1 Tamatoa - Happy as a Clam
+1 Te Ka - Elemental Terror
+1 The Family Madrigal
+1 The Glass Slipper
+1 The Matchmaker - Unforgiving Expert
+1 The Return of Hercules
+1 Tick-Tock - Relentless Crocodile
+1 Training Staff
+1 Treasure Guardian - Foreboding Sentry
+1 Tweedledee & Tweedledum - Strange Storytellers
+1 Unconventional Tool
+1 Wake Up, Alice!
+1 Wreck-It Ralph - Hero's Duty
+1 Yokai - Intellectual Schemer
+1 Yzma - Above It All
+1 Yzma - Transformed Kitten

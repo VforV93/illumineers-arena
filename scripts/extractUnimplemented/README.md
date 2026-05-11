@@ -39,6 +39,37 @@ python3 decks_json_to_lista.py path/to/decks.json path/to/lista.txt [path/to/_ca
 
 ---
 
+## 1b. (Optional) Build a `lista_XXX.txt` for a single set
+
+**Script:** `set_to_lista.py`  
+**Input:** set code (e.g. `TFC`, `ARI`, ...)  
+**Mapper:** `test/json/_cardMap.json`  
+**Output:** `lista_<SET>.txt` (e.g. `lista_ARI.txt`)
+
+From this folder:
+
+```bash
+cd scripts/extractUnimplemented
+python3 set_to_lista.py ARI
+```
+
+What it does:
+
+- Reads `_cardMap.json` and filters all cards whose ID belongs to the given set code (IDs look like `<number>_<SET>`).
+- Writes one line per card in that set to `lista_<SET>.txt`, in the same lista-style format as `lista.txt`, but with a fixed count `1` per card.
+
+If you want to run the **unimplemented** pipeline (step 2 and 3) for a **single set only**, you can temporarily replace `lista.txt` with the per-set file, e.g.:
+
+```bash
+cd scripts/extractUnimplemented
+cp lista_ARI.txt lista.txt
+python3 find_unimplemented_cards.py
+```
+
+This will compute `unimplemented_cards.txt` using only the cards from that set.
+
+---
+
 ## 2. Detect unimplemented cards
 
 **Script:** `find_unimplemented_cards.py`  

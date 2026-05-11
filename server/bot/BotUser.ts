@@ -1,7 +1,7 @@
 import { User } from '../utils/user/User';
 import type { UserPreferences, IModerationAction } from '../services/MongoDBInterfaces';
 import { Role } from '../utils/RoleUtils';
-import { DEFAULT_DICE_CUSTOMIZATION } from '../cosmetics/CatalogTypes';
+import { DEFAULT_DICE_CUSTOMIZATION } from '../utils/dice/diceCustomization';
 
 const BOT_AVATARS: Record<string, string> = {
     Ursula: 'avatar/legendary/59_tfc/avatar.webp',

@@ -8,26 +8,10 @@
 
 import { z } from 'zod';
 import { Role } from '../utils/RoleUtils';
+import type { DiceCustomization } from '../services/MongoDBInterfaces';
 
 export type Slot = 'avatar' | 'cardback' | 'title' | 'banner' | 'background' | 'dice';
 
-/**
- * In-game 3D dice appearance for slot `dice`. Stored in catalog `assets.dice` and
- * in {@link import("../services/MongoDBInterfaces").UserPreferences UserPreferences.dice}.
- */
-export interface IDiceCustomization {
-    number: boolean;
-    colorNumber: string;
-    /** Face gradient stops (order preserved). */
-    colorBackground: string[];
-    customSix?: string;
-}
-
-export const DEFAULT_DICE_CUSTOMIZATION: IDiceCustomization = {
-    number: false,
-    colorNumber: '#000',
-    colorBackground: ['#ffffff', '#f0f0f0'],
-};
 
 /**
  * Cosmetics catalog rarity (distinct from Lorcana card print rarities).
@@ -67,7 +51,7 @@ export const catalogRarityPriceUpsertBodySchema = z.object({
 export interface IAssetVariant {
     storageKey?: string;
     label?: string;
-    dice?: IDiceCustomization;
+    dice?: DiceCustomization;
 }
 
 const diceCustomizationSchema = z.object({

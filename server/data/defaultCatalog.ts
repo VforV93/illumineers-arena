@@ -9,7 +9,8 @@
  * `assets.dice` (no storageKey).
  */
 
-import { CatalogItemRarity, type IDiceCustomization } from '../cosmetics/CatalogTypes';
+import { CatalogItemRarity } from '../cosmetics/CatalogTypes';
+import type { DiceCustomization } from '../services/MongoDBInterfaces';
 import { Role } from '../utils/RoleUtils';
 
 export { CatalogItemRarity } from '../cosmetics/CatalogTypes';
@@ -27,7 +28,7 @@ export interface ICatalogItemSeed {
     assets: {
         storageKey?: string;
         label?: string;
-        dice?: IDiceCustomization;
+        dice?: DiceCustomization;
     };
     enabled: boolean;
     roleGrants?: Role[];
@@ -438,7 +439,7 @@ const DICE_META: {
     label: string;
     rarity: CatalogItemRarity.Common | CatalogItemRarity.Legendary;
     roleGrants: Role[];
-    dice: IDiceCustomization;
+    dice: DiceCustomization;
 }[] = [
     {
         key: 'dice.classic',

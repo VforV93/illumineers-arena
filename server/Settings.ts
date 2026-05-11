@@ -1,8 +1,8 @@
 import type { PhaseName } from './game/core/Constants';
 import type { Role } from './utils/RoleUtils';
 import { LorcanaGameFormat } from './LorcanaGameFormat';
-import type { IDiceCustomization } from './cosmetics/CatalogTypes';
-import { DEFAULT_DICE_CUSTOMIZATION } from './cosmetics/CatalogTypes';
+import { DEFAULT_DICE_CUSTOMIZATION } from './utils/dice/diceCustomization';
+import type { DiceCustomization } from './services/MongoDBInterfaces';
 
 export const RANKED_ELIGIBLE_FORMATS = [LorcanaGameFormat.Core, LorcanaGameFormat.Infinity];
 
@@ -21,7 +21,7 @@ const defaultSettings = {
     },
     avatar: 'avatar/common/115_tfc/avatar.webp',
     cardback: 'cardback/default/lorcana.webp',
-    background: '<PUT-HERE-NEW-DEFAULT-PATH>',
+    background: 'background/default/default.webp',
     dice: DEFAULT_DICE_CUSTOMIZATION,
 };
 
@@ -37,7 +37,7 @@ export interface IUser {
         avatar: string;
         cardback: string;
         background: string;
-        dice?: IDiceCustomization;
+        dice?: DiceCustomization;
     }>;
     role: Role;
 }
@@ -50,7 +50,7 @@ interface IUserDefaults {
     cardback: string;
     background: string;
     role: Role;
-    dice?: IDiceCustomization;
+    dice?: DiceCustomization;
 }
 
 export function getUserWithDefaultsSet(user: IUserDefaults): IUser {

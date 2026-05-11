@@ -1,5 +1,6 @@
 import type { UserPreferences, IUserDataEntity, IModerationAction } from '../../services/MongoDBInterfaces';
-import type { Slot, IDiceCustomization } from '../../cosmetics/CatalogTypes';
+import type { Slot } from '../../cosmetics/CatalogTypes';
+import type { DiceCustomization } from '../../services/MongoDBInterfaces';
 import { Role } from '../RoleUtils';
 
 /**
@@ -102,7 +103,7 @@ export class AuthenticatedUser extends User {
         return this.userData.createdAt;
     }
 
-    public setPreferenceField(slot: Slot, value: string | IDiceCustomization): void {
+    public setPreferenceField(slot: Slot, value: string | DiceCustomization): void {
         if (!this.userData.preferences) {
             this.userData.preferences = {};
         }

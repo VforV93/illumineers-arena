@@ -7,7 +7,8 @@
  */
 
 import type { Role } from '../utils/RoleUtils';
-import type { Slot, IDiceCustomization } from './CatalogTypes';
+import type { Slot } from './CatalogTypes';
+import type { DiceCustomization } from '../services/MongoDBInterfaces';
 import { catalogCache } from './CatalogCache';
 import type {
     GrantSource,
@@ -21,7 +22,7 @@ import { getMongoDbServiceAsync } from '../services/MongoDBService';
 export interface InventoryEquipResult {
     itemKey: string;
     storageKey?: string;
-    dice?: IDiceCustomization;
+    dice?: DiceCustomization;
 }
 
 export interface IGrantParams {
@@ -261,7 +262,7 @@ class InventoryServiceImpl {
         userId: string,
         role: Role,
         slot: Slot
-    ): Promise<{ itemKey: string; storageKey?: string; dice?: IDiceCustomization } | undefined> {
+    ): Promise<{ itemKey: string; storageKey?: string; dice?: DiceCustomization } | undefined> {
         if (!catalogCache.isLoaded()) {
             await catalogCache.refreshAsync();
         }

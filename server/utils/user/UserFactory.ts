@@ -3,12 +3,13 @@ import { AuthenticatedUser } from './User';
 import { logger } from '../../logger';
 import jwt from 'jsonwebtoken';
 import * as Contract from '../../game/core/utils/Contract';
-import type { IUserDataEntity, IUserProfileDataEntity, UserPreferences, DiceCustomization } from '../../services/MongoDBInterfaces';
+import type { IUserDataEntity, IUserProfileDataEntity, UserPreferences } from '../../services/MongoDBInterfaces';
 import { getMongoDbServiceAsync } from '../../services/MongoDBService';
 import { ModerationType } from '../../services/MongoDBInterfaces';
 import { Role, RoleSource } from '../RoleUtils';
 import { inventoryService } from '../../cosmetics/InventoryService';
-import { DEFAULT_DICE_CUSTOMIZATION, type Slot } from '../../cosmetics/CatalogTypes';
+import { type Slot } from '../../cosmetics/CatalogTypes';
+import { DEFAULT_DICE_CUSTOMIZATION } from '../dice/diceCustomization';
 
 const getDefaultSoundPreferences = () => ({
     muteAllSound: false,

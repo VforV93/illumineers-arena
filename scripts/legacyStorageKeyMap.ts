@@ -32,6 +32,37 @@ const COMMON_PROFILE_TO_KEY: Record<number, string> = {
     12: 'avatar.common.143_fab',
 };
 
+const LEGENDARY_PROFILE_TO_KEY: Record<number, string> = {
+    1: 'avatar.legendary.70_tfc',
+    2: 'avatar.legendary.147_tfc',
+    3: 'avatar.legendary.125_rof',
+    4: 'avatar.legendary.42_ink',
+    5: 'avatar.legendary.173_whi',
+    6: 'avatar.legendary.59_urs',
+    7: 'avatar.legendary.150_ssk',
+    8: 'avatar.legendary.142_azs',
+    9: 'avatar.legendary.42_tfc',
+    10: 'avatar.legendary.113_tfc',
+    11: 'avatar.legendary.55_whi',
+    12: 'avatar.legendary.155_whi',
+    13: 'avatar.legendary.49_ssk',
+    14: 'avatar.legendary.73_ari',
+    15: 'avatar.legendary.31_ari',
+    16: 'avatar.legendary.21_tfc',
+    17: 'avatar.legendary.48_wsp',
+    18: 'avatar.legendary.59_tfc',
+    19: 'avatar.legendary.84_azs',
+    20: 'avatar.legendary.111_fab',
+    21: 'avatar.legendary.14_ari',
+    22: 'avatar.legendary.137_jaf',
+    23: 'avatar.legendary.142_tfc',
+    24: 'avatar.legendary.190_ink',
+    25: 'avatar.legendary.50_wsp',
+    26: 'avatar.legendary.192_wsp',
+    27: 'avatar.legendary.22_wsp',
+    28: 'avatar.legendary.93_wsp',
+};
+
 function buildCommonAvatarEntries(): Record<string, string> {
     const out: Record<string, string> = {};
     for (const [nStr, key] of Object.entries(COMMON_PROFILE_TO_KEY)) {
@@ -44,11 +75,10 @@ function buildCommonAvatarEntries(): Record<string, string> {
 
 function buildLegendaryAvatarEntries(): Record<string, string> {
     const out: Record<string, string> = {};
-    for (let i = 1; i <= 28; i++) {
-        const padded = String(i).padStart(3, '0');
-        const opaque = `avatar.legendary.${padded}`;
-        out[`avatar/legendary/profile-${i}.webp`] = opaque;
-        out[`legendary/profile-${i}`] = opaque;
+    for (const [nStr, key] of Object.entries(LEGENDARY_PROFILE_TO_KEY)) {
+        const n = Number(nStr);
+        out[`legendary/profile-${n}`] = key;
+        out[`avatar/legendary/profile-${n}.webp`] = key;
     }
     return out;
 }
@@ -56,6 +86,10 @@ function buildLegendaryAvatarEntries(): Record<string, string> {
 export const LEGACY_PATH_TO_KEY: Record<string, string> = {
     ...buildCommonAvatarEntries(),
     ...buildLegendaryAvatarEntries(),
+
+    // Bot avatars
+    'bot/scar.webp': 'avatar.legendary.125_rof',
+    'bot/ursula.webp': 'avatar.legendary.59_tfc',
 
     // Legacy numeric cardback id (pre storageKey paths)
     1: 'cardback.default',

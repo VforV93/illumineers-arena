@@ -159,6 +159,202 @@ const AVATAR_META: AvatarMeta[] = [
         rarity: CatalogItemRarity.Common,
         roleGrants: COMMON_ROLES,
     },
+    {
+        key: 'avatar.legendary.70_tfc',
+        storageKey: 'avatar/legendary/70_tfc/avatar.webp',
+        label: '70 TFC',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.147_tfc',
+        storageKey: 'avatar/legendary/147_tfc/avatar.webp',
+        label: '147 TFC',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.125_rof',
+        storageKey: 'avatar/legendary/125_rof/avatar.webp',
+        label: '125 ROF',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.42_ink',
+        storageKey: 'avatar/legendary/42_ink/avatar.webp',
+        label: '42 INK',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.173_whi',
+        storageKey: 'avatar/legendary/173_whi/avatar.webp',
+        label: '173 WHI',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.59_urs',
+        storageKey: 'avatar/legendary/59_urs/avatar.webp',
+        label: '59 URS',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.150_ssk',
+        storageKey: 'avatar/legendary/150_ssk/avatar.webp',
+        label: '150 SSK',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.142_azs  ',
+        storageKey: 'avatar/legendary/142_azs/avatar.webp',
+        label: '142 AZS',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.42_tfc',
+        storageKey: 'avatar/legendary/42_tfc/avatar.webp',
+        label: '42 TFC',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.113_tfc',
+        storageKey: 'avatar/legendary/113_tfc/avatar.webp',
+        label: '113 TFC',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.55_whi',
+        storageKey: 'avatar/legendary/55_whi/avatar.webp',
+        label: '55 WHI',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.155_whi',
+        storageKey: 'avatar/legendary/155_whi/avatar.webp',
+        label: '155 WHI',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.49_ssk',
+        storageKey: 'avatar/legendary/49_ssk/avatar.webp',
+        label: '49 SSK',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.73_ari',
+        storageKey: 'avatar/legendary/73_ari/avatar.webp',
+        label: '73 ARI',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.31_ari',
+        storageKey: 'avatar/legendary/31_ari/avatar.webp',
+        label: '31 ARI',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.21_tfc',
+        storageKey: 'avatar/legendary/21_tfc/avatar.webp',
+        label: '21 TFC',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.48_wsp',
+        storageKey: 'avatar/legendary/48_wsp/avatar.webp',
+        label: '48 WSP',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.59_tfc',
+        storageKey: 'avatar/legendary/59_tfc/avatar.webp',
+        label: '59 TFC',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.84_azs',
+        storageKey: 'avatar/legendary/84_azs/avatar.webp',
+        label: '84 AZS',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.111_fab',
+        storageKey: 'avatar/legendary/111_fab/avatar.webp',
+        label: '111 FAB',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.14_ari',
+        storageKey: 'avatar/legendary/14_ari/avatar.webp',
+        label: '14 ARI',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.137_jaf',
+        storageKey: 'avatar/legendary/137_jaf/avatar.webp',
+        label: '137 JAF',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.142_tfc',
+        storageKey: 'avatar/legendary/142_tfc/avatar.webp',
+        label: '142 TFC',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.190_ink',
+        storageKey: 'avatar/legendary/190_ink/avatar.webp',
+        label: '190 INK',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.50_wsp',
+        storageKey: 'avatar/legendary/50_wsp/avatar.webp',
+        label: '50 WSP',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.192_wsp',
+        storageKey: 'avatar/legendary/192_wsp/avatar.webp',
+        label: '192 WSP',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.22_wsp',
+        storageKey: 'avatar/legendary/22_wsp/avatar.webp',
+        label: '22 WSP',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'avatar.legendary.93_wsp',
+        storageKey: 'avatar/legendary/93_wsp/avatar.webp',
+        label: '93 WSP',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
 ];
 
 const CARDBACK_META: CardbackMeta[] = [
@@ -238,25 +434,6 @@ export function buildDefaultCatalog(now: string = new Date().toISOString()): ICa
             createdAt: now,
         });
     });
-
-    // Legendary avatars (1–28)
-    for (let i = 1; i <= 28; i++) {
-        const padded = String(i).padStart(3, '0');
-        items.push({
-            key: `avatar.legendary.${padded}`,
-            slot: 'avatar',
-            rarity: CatalogItemRarity.Legendary,
-            tags: ['avatar', 'premium'],
-            assets: {
-                storageKey: `avatar/legendary/profile-${i}.webp`,
-                label: `Legendary Avatar ${i}`,
-            },
-            enabled: true,
-            roleGrants: PREMIUM_ROLES,
-            displayOrder: 12 + i,
-            createdAt: now,
-        });
-    }
 
     // Cardback
     CARDBACK_META.forEach((cb, idx) => {

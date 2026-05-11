@@ -141,7 +141,7 @@ describe('buildDefaultCatalog', () => {
             fail('expected avatar.legendary.001 to be defined');
             return;
         }
-        expect(legendaryAv1.assets.storageKey).toBe('avatar/legendary/profile-1.webp');
+        expect(legendaryAv1.assets.storageKey).toBe('avatar/legendary/70_tfc/avatar.webp');
     });
 
     it('cardback keys are human-readable slugs, not CDN paths', () => {

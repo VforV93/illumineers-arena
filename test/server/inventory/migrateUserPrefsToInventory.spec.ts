@@ -5,11 +5,11 @@
  * Live-Mongo migration paths are exercised manually via npm run migrate:user-prefs.
  */
 
-import { resolveEffectiveItem } from '../../server/cosmetics/migrationHelpers';
-import { catalogCache } from '../../server/cosmetics/CatalogCache';
-import { Role } from '../../server/utils/RoleUtils';
-import type { ICatalogItem } from '../../server/cosmetics/CatalogTypes';
-import { CatalogItemRarity } from '../../server/cosmetics/CatalogTypes';
+import { resolveEffectiveItem } from '../../../server/cosmetics/migrationHelpers';
+import { catalogCache } from '../../../server/cosmetics/CatalogCache';
+import { Role } from '../../../server/utils/RoleUtils';
+import type { ICatalogItem } from '../../../server/cosmetics/CatalogTypes';
+import { CatalogItemRarity } from '../../../server/cosmetics/CatalogTypes';
 
 describe('resolveEffectiveItem', () => {
     const items: ICatalogItem[] = [

@@ -6,9 +6,9 @@
  */
 
 import type { FindOneAndUpdateOptions, FindOptions, InsertOneOptions } from 'mongodb';
-import { grantInventoryItemWithClientAsync } from '../../server/cosmetics/grantUtils';
-import type { IInventoryGrant, PersistedGrantSource } from '../../server/cosmetics/InventoryTypes';
-import { COLLECTION_NAMES } from '../../server/services/MongoDBService';
+import { grantInventoryItemWithClientAsync } from '../../../server/cosmetics/grantUtils';
+import type { IInventoryGrant, PersistedGrantSource } from '../../../server/cosmetics/InventoryTypes';
+import { COLLECTION_NAMES } from '../../../server/services/MongoDBService';
 
 // ---------------------------------------------------------------------------
 // In-memory collection fake

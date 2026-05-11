@@ -5,10 +5,10 @@
  * server/data/defaultCatalog.ts. No MongoDB required.
  */
 
-import { buildDefaultCatalog } from '../../server/data/defaultCatalog';
-import { CATALOG_RARITY_PRICE_TIX, getCatalogRarityPriceTix } from '../../server/cosmetics/catalogRarityPricing';
-import { CatalogItemRarity } from '../../server/cosmetics/CatalogTypes';
-import { Role } from '../../server/utils/RoleUtils';
+import { buildDefaultCatalog } from '../../../server/data/defaultCatalog';
+import { CATALOG_RARITY_PRICE_TIX, getCatalogRarityPriceTix } from '../../../server/cosmetics/catalogRarityPricing';
+import { CatalogItemRarity } from '../../../server/cosmetics/CatalogTypes';
+import { Role } from '../../../server/utils/RoleUtils';
 
 const COMMON_ROLES: Role[] = [
     Role.Common,

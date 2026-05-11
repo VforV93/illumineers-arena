@@ -2,8 +2,8 @@
  * CatalogRarityPriceCache.spec.ts
  */
 
-import { catalogRarityPriceCache } from '../../server/cosmetics/CatalogRarityPriceCache';
-import { CatalogItemRarity } from '../../server/cosmetics/CatalogTypes';
+import { catalogRarityPriceCache } from '../../../server/cosmetics/CatalogRarityPriceCache';
+import { CatalogItemRarity } from '../../../server/cosmetics/CatalogTypes';
 
 describe('CatalogRarityPriceCache', () => {
     beforeEach(() => {

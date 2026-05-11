@@ -7,10 +7,10 @@ import {
     getRankingKey,
     TIER_PROGRESSION,
     STREAK_BONUSES,
-} from '../../server/ranking/RankingTypes';
-import { computeMmrUpdate, computePointsUpdate } from '../../server/ranking/RankingService';
-import { MatchmakingType, LorcanaGameFormat, GamesToWinMode } from '../../server/LorcanaGameFormat';
-import { setRankingConfigForTesting } from '../../server/ranking/rankingConfig';
+} from '../../../server/ranking/RankingTypes';
+import { computeMmrUpdate, computePointsUpdate } from '../../../server/ranking/RankingService';
+import { MatchmakingType, LorcanaGameFormat, GamesToWinMode } from '../../../server/LorcanaGameFormat';
+import { setRankingConfigForTesting } from '../../../server/ranking/rankingConfig';
 
 beforeEach(function () {
     setRankingConfigForTesting({ tierProgression: [...TIER_PROGRESSION], streakBonuses: [...STREAK_BONUSES] });

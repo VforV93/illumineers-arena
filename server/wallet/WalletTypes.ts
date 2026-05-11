@@ -6,12 +6,16 @@ export enum TixRewardReason {
     AdminGrant = 'adminGrant',
 }
 
+export enum TixDebitReason {
+    ShopPurchase = 'shopPurchase',
+}
+
 export interface ITixLedgerEntry {
     _id?: string;
     userId: string;
-    amount: number;           // positive = credit; negative = debit (future)
+    amount: number;           // positive = credit; negative = debit
     balanceAfter: number;     // wallet balance after this entry
-    reason: TixRewardReason;
+    reason: TixRewardReason | TixDebitReason;
     dedupKey: string;         // unique — prevents double-grants
     seasonId?: string;        // e.g. "set12:v1"
     weekId?: string;          // e.g. "2026-W18"

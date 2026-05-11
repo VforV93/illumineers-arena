@@ -72,6 +72,24 @@ export const COLLECTION_NAMES = {
     RANK_SEASON_HISTORY: 'RANK_seasonHistory',
     // Profile personalization catalog (avatars, cardbacks)
     ASSETS_CATALOG: 'assetsCatalog',
+
+    /**
+     * Cosmetics inventory domain (Phase 0 scaffolding).
+     *
+     * Cosmetic item identity (`CATALOG_items.key`) is an **opaque, stable string**
+     * decoupled from CDN paths. Storage paths live exclusively in `assets.storageKey`.
+     * This avoids the kind of churn seen in commit 540dccf4 where cardback ids were
+     * refactored from `'1'` → `'cardbacks/card-back-1.webp'`.
+     *
+     * Examples of valid keys:
+     *   `avatar.common.001`, `cardback.azurite-sea`, `title.season-12-champion`
+     *
+     * Never embed file paths in keys.
+     */
+    INV_USER_INVENTORIES: 'INV_userInventories',
+    INV_GRANTS: 'INV_grants',
+    SHOP_ROTATIONS: 'SHOP_rotations',
+    SHOP_PURCHASES: 'SHOP_purchases',
 } as const;
 
 interface IUserScopedGameRecordFilters {
@@ -287,6 +305,28 @@ class MongoDBService {
             const assetsCatalog = this.db.collection(COLLECTION_NAMES.ASSETS_CATALOG);
             await assetsCatalog.createIndex({ id: 1 }, { unique: true });
             await assetsCatalog.createIndex({ type: 1, order: 1 });
+
+            // INV_userInventories indexes
+            const invUserInventories = this.db.collection(COLLECTION_NAMES.INV_USER_INVENTORIES);
+            await invUserInventories.createIndex({ userId: 1 }, { unique: true });
+            await invUserInventories.createIndex({ userId: 1, 'items.itemKey': 1 });
+
+            // INV_grants indexes
+            const invGrants = this.db.collection(COLLECTION_NAMES.INV_GRANTS);
+            await invGrants.createIndex({ dedupKey: 1 }, { unique: true });
+            await invGrants.createIndex({ userId: 1, createdAt: -1 });
+            await invGrants.createIndex({ source: 1, createdAt: -1 });
+
+            // SHOP_rotations indexes
+            const shopRotations = this.db.collection(COLLECTION_NAMES.SHOP_ROTATIONS);
+            await shopRotations.createIndex({ rotationId: 1 }, { unique: true });
+            await shopRotations.createIndex({ startsAt: 1, endsAt: 1 });
+
+            // SHOP_purchases indexes
+            const shopPurchases = this.db.collection(COLLECTION_NAMES.SHOP_PURCHASES);
+            await shopPurchases.createIndex({ dedupKey: 1 }, { unique: true });
+            await shopPurchases.createIndex({ userId: 1, createdAt: -1 });
+            await shopPurchases.createIndex({ rotationId: 1, itemKey: 1 });
 
             // Season history indexes
             const rankSeasonHistory = this.db.collection(COLLECTION_NAMES.RANK_SEASON_HISTORY);
@@ -1543,7 +1583,8 @@ class MongoDBService {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection(COLLECTION_NAMES.ASSETS_CATALOG);
             const filter = includeDisabled ? {} : { enabled: true };
-            const docs = await collection.find(filter).sort({ type: 1, order: 1 }).toArray();
+            const docs = await collection.find(filter).sort({ type: 1, order: 1 })
+                .toArray();
             return docs as unknown as IAssetCatalogEntity[];
         }, 'Error fetching assets catalog');
     }

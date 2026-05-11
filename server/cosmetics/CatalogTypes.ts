@@ -89,7 +89,7 @@ export const catalogItemSchema = z.object({
     key: z
         .string()
         .min(1)
-        .regex(/^[a-z0-9.-]+$/, 'key must be opaque (lowercase letters, digits, dots, dashes only)'),
+        .regex(/^[a-z0-9._-]+$/, 'key must be opaque (lowercase letters, digits, underscores, dots, dashes only)'),
     slot: slotEnum,
     rarity: z.nativeEnum(CatalogItemRarity),
     tags: z.array(z.string()),

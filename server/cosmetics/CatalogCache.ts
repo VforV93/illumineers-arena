@@ -9,9 +9,10 @@
  * All request-path lookups go through getByKey.
  */
 
+import type { Db } from 'mongodb';
 import type { ICatalogItem, Slot } from './CatalogTypes';
 import type { Role } from '../utils/RoleUtils';
-import { getMongoDbServiceAsync } from '../services/MongoDBService';
+import { COLLECTION_NAMES, getMongoDbServiceAsync } from '../services/MongoDBService';
 import { logger } from '../logger';
 
 class CatalogCacheImpl {
@@ -20,13 +21,27 @@ class CatalogCacheImpl {
     private bySlot = new Map<Slot, ICatalogItem[]>();
     private loaded = false;
 
-    public async refreshAsync(): Promise<void> {
-        const dbService = await getMongoDbServiceAsync();
-        if (!dbService) {
-            return;
-        }
+    /**
+     * Reloads the catalog from MongoDB. Server code omits `db` and uses the
+     * initialized MongoDBService singleton. Standalone scripts must pass their
+     * own `Db` — otherwise getMongoDbServiceAsync() is often null and the
+     * cache stays empty.
+     */
+    public async refreshAsync(db?: Db): Promise<void> {
+        let all: ICatalogItem[];
 
-        const all = await dbService.listCatalogItemsAsync(false);
+        if (db !== undefined) {
+            const collection = db.collection(COLLECTION_NAMES.CATALOG_ITEMS);
+            const docs = await collection.find({ enabled: true }).toArray();
+            all = docs as unknown as ICatalogItem[];
+        } else {
+            const dbService = await getMongoDbServiceAsync();
+            if (!dbService) {
+                logger.warn('CatalogCache.refreshAsync: MongoDBService is not initialized — catalog cache was not loaded. Pass a Db instance explicitly when calling from standalone scripts.');
+                return;
+            }
+            all = await dbService.listCatalogItemsAsync(false);
+        }
 
         const byKey = new Map<string, ICatalogItem>();
         const byStorageKey = new Map<string, ICatalogItem>();
@@ -43,14 +58,7 @@ class CatalogCacheImpl {
         }
 
         for (const list of bySlot.values()) {
-            list.sort((a, b) => {
-                const ao = a.displayOrder ?? Number.MAX_SAFE_INTEGER;
-                const bo = b.displayOrder ?? Number.MAX_SAFE_INTEGER;
-                if (ao !== bo) {
-                    return ao - bo;
-                }
-                return a.createdAt.localeCompare(b.createdAt);
-            });
+            this.sortSlotListInPlace(list);
         }
 
         this.byKey = byKey;
@@ -139,9 +147,21 @@ class CatalogCacheImpl {
             this.bySlot.set(item.slot, list);
         }
         for (const list of this.bySlot.values()) {
-            list.sort((a, b) => (a.displayOrder ?? Number.MAX_SAFE_INTEGER) - (b.displayOrder ?? Number.MAX_SAFE_INTEGER));
+            this.sortSlotListInPlace(list);
         }
         this.loaded = true;
+    }
+
+    /** Same ordering as Mongo refresh: displayOrder ascending, then createdAt. */
+    private sortSlotListInPlace(list: ICatalogItem[]): void {
+        list.sort((a, b) => {
+            const ao = a.displayOrder ?? Number.MAX_SAFE_INTEGER;
+            const bo = b.displayOrder ?? Number.MAX_SAFE_INTEGER;
+            if (ao !== bo) {
+                return ao - bo;
+            }
+            return a.createdAt.localeCompare(b.createdAt);
+        });
     }
 }
 

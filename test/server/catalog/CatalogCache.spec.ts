@@ -166,4 +166,37 @@ describe('CatalogCache', () => {
             expect(result?.key).toBe('avatar.common.115_tfc');
         });
     });
+
+    describe('slot ordering (matches refreshAsync)', () => {
+        it('listBySlot breaks ties on displayOrder using createdAt (lexicographic)', () => {
+            const sameOrder: ICatalogItem[] = [
+                {
+                    key: 'avatar.later',
+                    slot: 'avatar',
+                    rarity: CatalogItemRarity.Common,
+                    tags: [],
+                    assets: { storageKey: 'a/later.webp', label: 'B' },
+                    enabled: true,
+                    roleGrants: [Role.Common],
+                    displayOrder: 1,
+                    createdAt: '2026-02-01',
+                },
+                {
+                    key: 'avatar.earlier',
+                    slot: 'avatar',
+                    rarity: CatalogItemRarity.Common,
+                    tags: [],
+                    assets: { storageKey: 'a/earlier.webp', label: 'A' },
+                    enabled: true,
+                    roleGrants: [Role.Common],
+                    displayOrder: 1,
+                    createdAt: '2026-01-01',
+                },
+            ];
+            catalogCache._replaceForTesting(sameOrder);
+            const keys = catalogCache.listBySlot('avatar').map((i) => i.key);
+            expect(keys).toEqual(['avatar.earlier', 'avatar.later']);
+            expect(catalogCache.firstEquippable('avatar', Role.Common)?.key).toBe('avatar.earlier');
+        });
+    });
 });

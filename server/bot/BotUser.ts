@@ -1,7 +1,7 @@
 import { User } from '../utils/user/User';
-import type { UserPreferences, IModerationAction } from '../services/MongoDBInterfaces';
+import type { IModerationAction } from '../services/MongoDBInterfaces';
 import { Role } from '../utils/RoleUtils';
-import { DEFAULT_DICE_CUSTOMIZATION } from '../utils/dice/diceCustomization';
+import { mergeStoredPreferencesWithDefaults, type EffectiveUserPreferences } from '../utils/user/defaultUserPreferences';
 
 const BOT_AVATARS: Record<string, string> = {
     Ursula: 'avatar/legendary/59_tfc/avatar.webp',
@@ -40,20 +40,22 @@ export class BotUser extends User {
         return false;
     }
 
-    public getPreferences(): UserPreferences {
-        return {
-            avatar: this._avatar,
-            cardback: 'cardback/default/lorcana.webp',
-            background: '<PUT-HERE-NEW-DEFAULT-PATH>',
-            dice: DEFAULT_DICE_CUSTOMIZATION,
-            sound: {
-                muteAllSound: true,
-                muteCardAndButtonClickSound: true,
-                muteChatSound: true,
-                muteYourTurn: true,
-                muteOpponentFoundSound: true,
-            }
-        };
+    public override getPreferences(): EffectiveUserPreferences {
+        return mergeStoredPreferencesWithDefaults(
+            {
+                avatar: this._avatar,
+                cardback: 'cardback/default/lorcana.webp',
+                background: 'background/default/default.webp',
+                sound: {
+                    muteAllSound: true,
+                    muteCardAndButtonClickSound: true,
+                    muteChatSound: true,
+                    muteYourTurn: true,
+                    muteOpponentFoundSound: true,
+                },
+            },
+            Role.Bot
+        );
     }
 
     public toJSON(): Record<string, any> {

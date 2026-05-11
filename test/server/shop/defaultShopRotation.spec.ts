@@ -24,14 +24,20 @@ describe('buildDefaultShopRotation', () => {
         expect(rotation.rotationId).toBe('dev:default');
     });
 
-    it('startsAt is approximately now - 1 hour', () => {
-        const expectedStart = new Date(FIXED_NOW.getTime() - 60 * 60 * 1000).toISOString();
-        expect(rotation.startsAt).toBe(expectedStart);
+    it('startsAt is Monday 00:00 UTC of the week containing now', () => {
+        // FIXED_NOW is 2026-05-07 (Thursday UTC); week starts 2026-05-04
+        expect(rotation.startsAt).toBe('2026-05-04T00:00:00.000Z');
     });
 
-    it('endsAt is approximately now + 30 days', () => {
-        const expectedEnd = new Date(FIXED_NOW.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString();
-        expect(rotation.endsAt).toBe(expectedEnd);
+    it('endsAt is the following Monday 00:00 UTC (exclusive end after Sunday)', () => {
+        expect(rotation.endsAt).toBe('2026-05-11T00:00:00.000Z');
+    });
+
+    it('on a Tuesday, window is previous Monday 00:00 through next Monday 00:00 UTC', () => {
+        const tuesday = new Date('2026-05-12T14:30:00.000Z');
+        const r = buildDefaultShopRotation(tuesday);
+        expect(r.startsAt).toBe('2026-05-11T00:00:00.000Z');
+        expect(r.endsAt).toBe('2026-05-18T00:00:00.000Z');
     });
 
     it('rotation is immediately active (startsAt < now < endsAt)', () => {
@@ -55,10 +61,10 @@ describe('buildDefaultShopRotation', () => {
         expect(item.priceTix).toBe(30);
     });
 
-    it('contains cardback.azurite-sea at priceTix 300 (Legendary rarity tier)', () => {
-        const item = rotation.items.find((i) => i.itemKey === 'cardback.azurite-sea');
+    it('contains cardback.flowers at priceTix 300 (Legendary rarity tier)', () => {
+        const item = rotation.items.find((i) => i.itemKey === 'cardback.flowers');
         if (!item) {
-            fail('expected cardback.azurite-sea to be in rotation items');
+            fail('expected cardback.flowers to be in rotation items');
             return;
         }
         expect(item.priceTix).toBe(300);
@@ -77,8 +83,8 @@ describe('buildDefaultShopRotation', () => {
         expect(rotation.segments.featured).toContain('cardback.default');
     });
 
-    it('standard segment contains cardback.azurite-sea', () => {
-        expect(rotation.segments.standard).toContain('cardback.azurite-sea');
+    it('standard segment contains cardback.flowers', () => {
+        expect(rotation.segments.standard).toContain('cardback.flowers');
     });
 
     it('premium segment contains cardback.whispers-in-the-well', () => {

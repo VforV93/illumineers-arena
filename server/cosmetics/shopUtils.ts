@@ -63,7 +63,7 @@ export async function purchaseItemWithClientAsync(
             const v = params.rotationVersion;
             const dedupKey = `shopPurchase:${params.rotationId}:v${v}:${params.userId}:${params.itemKey}`;
             const tixDedupKey = `shopPurchaseTix:${params.rotationId}:v${v}:${params.userId}:${params.itemKey}`;
-            const grantDedupKey = `shopPurchase:${params.rotationId}:v${v}:${params.userId}:${params.itemKey}`;
+            const grantDedupKey = `shopPurchaseGrant:${params.rotationId}:v${v}:${params.userId}:${params.itemKey}`;
 
             // 0. Idempotency check — if dedupKey already exists this is a retry; skip all writes.
             const existingPurchase = await db.collection(COLLECTION_NAMES.SHOP_PURCHASES).findOne(

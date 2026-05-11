@@ -7,6 +7,9 @@
  * inventory.equipped[slot], and refreshes the preferences mirror to the
  * resolved storageKey. Idempotent — safe to re-run.
  *
+ * Legacy PR2 paths (e.g. common/profile-3, numeric cardback 1) are resolved via
+ * server/cosmetics/legacyStorageKeyMap.ts before catalog key/storageKey lookup.
+ *
  * Falls back to firstEquippable() when the stored value cannot be matched
  * against the catalog (e.g. asset removed) so users always end up with a
  * usable equipped state for their role.
@@ -18,7 +21,8 @@ import process from 'process';
 import { MONGODB_DATABASE_NAME, COLLECTION_NAMES } from '../server/services/MongoDBService';
 import { catalogCache } from '../server/cosmetics/CatalogCache';
 import type { Slot } from '../server/cosmetics/CatalogTypes';
-import type { IInventoryItem, IUserInventory } from '../server/cosmetics/InventoryTypes';
+import type { IUserInventory } from '../server/cosmetics/InventoryTypes';
+import { grantInventoryItemWithClientAsync } from '../server/cosmetics/grantUtils';
 import { Role } from '../server/utils/RoleUtils';
 import { resolveEffectiveItem } from '../server/cosmetics/migrationHelpers';
 
@@ -75,47 +79,24 @@ export async function migrateUserAsync(
         const dedupKey = `default:${user.id}:${item.key}`;
         const now = new Date().toISOString();
 
-        // 1. Insert grant ledger entry; E11000 means it's already migrated for this user.
-        try {
-            await db.collection(COLLECTION_NAMES.INV_GRANTS).insertOne({
-                userId: user.id,
-                itemKey: item.key,
-                source: 'default',
-                context: {},
-                dedupKey,
-                createdAt: now,
-            });
+        // Grant ledger + items[] push atomically (same as grantInventoryItemWithClientAsync).
+        // E11000 on dedupKey returns null — idempotent re-run; avoids a successful grant insert
+        // with a failed inventory push leaving the ledger ahead of items[].
+        const granted = await grantInventoryItemWithClientAsync(client, db, {
+            userId: user.id,
+            itemKey: item.key,
+            source: 'default',
+            context: {},
+            dedupKey,
+            createdAt: now,
+        });
+        if (granted) {
             grantsInserted += 1;
-
-            // 2. Push the corresponding inventory item into items[].
-            const inventoryItem: IInventoryItem = {
-                itemKey: item.key,
-                source: 'default',
-                grantedAt: now,
-                context: {},
-                dedupKey,
-            };
-            await db.collection<IUserInventory>(COLLECTION_NAMES.INV_USER_INVENTORIES).updateOne(
-                { userId: user.id },
-                {
-                    $push: { items: inventoryItem },
-                    $set: { updatedAt: now },
-                    $setOnInsert: {
-                        userId: user.id,
-                        equipped: {},
-                    },
-                },
-                { upsert: true }
-            );
-        } catch (err: unknown) {
-            if (typeof err === 'object' && err !== null && 'code' in err && (err as Record<string, unknown>).code === 11000) {
-                grantsSkipped += 1;
-            } else {
-                throw err;
-            }
+        } else {
+            grantsSkipped += 1;
         }
 
-        // 3. Set equipped[slot] (overwrite is fine; idempotent re-runs match).
+        // Set equipped[slot] (overwrite is fine; idempotent re-runs match).
         await db.collection<IUserInventory>(COLLECTION_NAMES.INV_USER_INVENTORIES).updateOne(
             { userId: user.id },
             {
@@ -132,7 +113,7 @@ export async function migrateUserAsync(
         );
         equipsSet += 1;
 
-        // 4. Sync preferences mirror to the resolved storageKey.
+        // Sync preferences mirror to the resolved storageKey.
         const storageKey = item.assets.storageKey;
         if (storageKey !== undefined) {
             await db.collection(COLLECTION_NAMES.USER_PROFILES).updateOne(
@@ -147,7 +128,7 @@ export async function migrateUserAsync(
 
 export async function migrateAllAsync(client: MongoClient): Promise<IMigrationStats> {
     const db = client.db(MONGODB_DATABASE_NAME);
-    await catalogCache.refreshAsync();
+    await catalogCache.refreshAsync(db);
 
     const stats: IMigrationStats = {
         usersProcessed: 0,

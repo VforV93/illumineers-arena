@@ -2,7 +2,7 @@ import type { DiceCustomization } from '../../services/MongoDBInterfaces';
 import { Role } from '../RoleUtils';
 
 /** Must stay in sync with client `CUSTOM_SIX_KEYS` in diceCustomSixMap.tsx */
-export const ALLOWED_CUSTOM_SIX_KEYS = new Set(['lorcana']);
+export const ALLOWED_CUSTOM_SIX_KEYS = new Set(['star', 'lorcana']);
 
 export const MAX_DICE_BG_COLORS = 12;
 
@@ -155,12 +155,11 @@ export function parseDiceCustomizationFromRequest(body: unknown): { ok: true; di
 }
 
 /**
- * Normalizes dice from stored user preferences for API / game (with role gate).
+ * Normalizes dice from stored user preferences for API / game.
+ * {@link Role.Common} users keep catalog-equipped colors but never receive `customSix`
+ * (premium dice faces); that field is stripped even if present in stored prefs.
  */
 export function diceCustomizationForRole(stored: DiceCustomization | undefined | null, role: Role): DiceCustomization {
-    if (role === Role.Common) {
-        return { ...DEFAULT_DICE_CUSTOMIZATION };
-    }
     if (!stored || typeof stored !== 'object') {
         return { ...DEFAULT_DICE_CUSTOMIZATION };
     }
@@ -168,7 +167,10 @@ export function diceCustomizationForRole(stored: DiceCustomization | undefined |
     const cn = typeof stored.colorNumber === 'string' ? stored.colorNumber.trim() : '';
     const colorNumber = cn.length > 0 && isSafeColorString(cn) ? cn : DEFAULT_DICE_CUSTOMIZATION.colorNumber;
     const colorBackground = normalizeStoredColorBackground(stored.colorBackground);
-    const customSix = normalizeCustomSix(stored.customSix);
+    let customSix = normalizeCustomSix(stored.customSix);
+    if (role === Role.Common) {
+        customSix = undefined;
+    }
     return {
         number,
         colorNumber,

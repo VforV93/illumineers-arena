@@ -4,7 +4,7 @@
  * Rewrites stale assets.storageKey strings in
  * gameRecords.player{1,2}Snapshot.{avatar,cardback} after a catalog asset
  * path move. The mapping (old path → opaque key) lives in
- * scripts/legacyStorageKeyMap.ts; this script resolves each opaque key
+ * server/cosmetics/legacyStorageKeyMap.ts; this script resolves each opaque key
  * against the current CATALOG_items collection to find the up-to-date
  * storageKey, then rewrites the historical snapshot.
  *
@@ -22,7 +22,7 @@ import { MongoClient } from 'mongodb';
 import process from 'process';
 import { MONGODB_DATABASE_NAME, COLLECTION_NAMES } from '../server/services/MongoDBService';
 import { catalogCache } from '../server/cosmetics/CatalogCache';
-import { LEGACY_PATH_TO_KEY } from './legacyStorageKeyMap';
+import { LEGACY_PATH_TO_KEY } from '../server/cosmetics/legacyStorageKeyMap';
 
 dotenv.config();
 
@@ -82,7 +82,7 @@ async function migrateAsync(client: MongoClient): Promise<Stats> {
     const db = client.db(MONGODB_DATABASE_NAME);
 
     // Refresh catalog cache so we have current storageKey values.
-    await catalogCache.refreshAsync();
+    await catalogCache.refreshAsync(db);
 
     const { rewrites, unusableKeys } = buildRewriteMap(
         LEGACY_PATH_TO_KEY,
@@ -204,7 +204,7 @@ async function main(): Promise<void> {
                 console.log(`  - ${p}`);
             }
 
-            console.log('\n  Add entries to scripts/legacyStorageKeyMap.ts and re-run if you want these rewritten.');
+            console.log('\n  Add entries to server/cosmetics/legacyStorageKeyMap.ts and re-run if you want these rewritten.');
         }
     } finally {
         await client.close();

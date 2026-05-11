@@ -1,7 +1,7 @@
-import type { UserPreferences, IUserDataEntity, IModerationAction } from '../../services/MongoDBInterfaces';
+import type { UserPreferences, IUserDataEntity, IModerationAction, DiceCustomization } from '../../services/MongoDBInterfaces';
 import type { Slot } from '../../cosmetics/CatalogTypes';
-import type { DiceCustomization } from '../../services/MongoDBInterfaces';
 import { Role } from '../RoleUtils';
+import { mergeStoredPreferencesWithDefaults, type EffectiveUserPreferences } from '../user/defaultUserPreferences';
 
 /**
  * Abstract base User class
@@ -82,7 +82,17 @@ export class AuthenticatedUser extends User {
         return this.userData.username;
     }
 
-    public getPreferences(): UserPreferences {
+    /**
+     * Effective preferences for API and gameplay: defaults, non-empty string fallbacks,
+     * merged sound, and role-aware dice via `mergeStoredPreferencesWithDefaults`.
+     * Persisted fields only: use `getRawPreferences()` or `userData.preferences`.
+     */
+    public override getPreferences(): EffectiveUserPreferences {
+        return mergeStoredPreferencesWithDefaults(this.userData.preferences, this.getRole());
+    }
+
+    /** Mongo-backed `preferences` subdocument as stored (may omit keys). */
+    public getRawPreferences(): UserPreferences | undefined {
         return this.userData.preferences;
     }
 

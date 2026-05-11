@@ -39,8 +39,8 @@ describe('buildDefaultCatalog', () => {
         items = buildDefaultCatalog(NOW);
     });
 
-    it('returns exactly 50 items (12 common avatars + 28 legendary avatars + 7 cardbacks + 3 placeholders)', () => {
-        expect(items.length).toBe(50);
+    it('returns exactly 64 items (40 avatars + 9 cardbacks + 5 backgrounds + 8 dice + title + banner)', () => {
+        expect(items.length).toBe(64);
     });
 
     it('every key is unique', () => {
@@ -99,17 +99,17 @@ describe('buildDefaultCatalog', () => {
         const premiumCardbacks = items.filter(
             (i) => i.slot === 'cardback' && i.rarity === CatalogItemRarity.Legendary
         );
-        expect(premiumCardbacks.length).toBe(5);
+        expect(premiumCardbacks.length).toBe(7);
         for (const cb of premiumCardbacks) {
             expect(cb.roleGrants).not.toContain(Role.Common);
         }
     });
 
-    it('placeholder items (title, banner, dice) do not have assets.storageKey', () => {
+    it('non-image cosmetic slots (title, banner, dice) do not have assets.storageKey', () => {
         const placeholders = items.filter((i) =>
             i.slot === 'title' || i.slot === 'banner' || i.slot === 'dice'
         );
-        expect(placeholders.length).toBe(3);
+        expect(placeholders.length).toBe(10);
         for (const ph of placeholders) {
             expect(ph.assets.storageKey).toBeUndefined();
         }
@@ -128,7 +128,7 @@ describe('buildDefaultCatalog', () => {
         expect(withWrongDate.length).toBe(0);
     });
 
-    it('avatar keys are opaque (common use stable slugs; legendary use padded indices), not storage paths', () => {
+    it('avatar keys are opaque stable slugs, not storage paths', () => {
         const commonAv1 = items.find((i) => i.key === 'avatar.common.115_tfc');
         if (!commonAv1) {
             fail('expected avatar.common.115_tfc to be defined');
@@ -136,9 +136,9 @@ describe('buildDefaultCatalog', () => {
         }
         expect(commonAv1.assets.storageKey).toBe('avatar/common/115_tfc/avatar.webp');
 
-        const legendaryAv1 = items.find((i) => i.key === 'avatar.legendary.001');
+        const legendaryAv1 = items.find((i) => i.key === 'avatar.legendary.70_tfc');
         if (!legendaryAv1) {
-            fail('expected avatar.legendary.001 to be defined');
+            fail('expected avatar.legendary.70_tfc to be defined');
             return;
         }
         expect(legendaryAv1.assets.storageKey).toBe('avatar/legendary/70_tfc/avatar.webp');
@@ -153,9 +153,11 @@ describe('buildDefaultCatalog', () => {
             'cardback.ursula-returns',
             'cardback.whispers-in-the-well',
             'cardback.winterspell',
+            'cardback.wilds-unknown',
+            'cardback.flowers',
         ];
         const cardbacks = items.filter((i) => i.slot === 'cardback');
-        expect(cardbacks.length).toBe(7);
+        expect(cardbacks.length).toBe(9);
         for (const key of slugKeys) {
             expect(items.some((i) => i.key === key)).toBe(true);
         }

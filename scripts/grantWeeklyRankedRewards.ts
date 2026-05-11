@@ -283,56 +283,54 @@ async function main(): Promise<void> {
                 tixAmount = computeWeeklyTix(tier, subTier, gamesPlayed, weeklyConfig, modeMultiplier);
             }
 
-            // Bail out early before any further computation if no tix earned
-            // (games threshold not met). computeWeeklyTix / computeMiWeeklyTix already
-            // return 0 in that case, so this is the canonical skip point.
-            if (tixAmount === 0) {
-                skippedCount++;
-                continue;
-            }
+            // Tix only when amount > 0 (e.g. games threshold met). Weekly cosmetics
+            // are tier-based (see computeWeeklyCosmetics / computeMiWeeklyCosmetics) and
+            // must still run when tix is 0 — same pattern as runSeasonEnd.ts.
+            if (tixAmount > 0) {
+                // Computed solely for the ledger snapshot; the same call inside
+                // computeWeeklyTix used identical arguments, so this matches tixAmount.
+                const multiplier = computeMultiplier(gamesPlayed, weeklyConfig.gamesThresholds);
 
-            // Computed here (after the skip guard) solely for the ledger snapshot;
-            // the same call inside computeWeeklyTix used identical arguments, so
-            // this value is guaranteed to match what determined tixAmount.
-            const multiplier = computeMultiplier(gamesPlayed, weeklyConfig.gamesThresholds);
+                const dedupKey = `weeklyRankReward:${weekId}:${userId}:${rankingKey}`;
 
-            const dedupKey = `weeklyRankReward:${weekId}:${userId}:${rankingKey}`;
-
-            const miInfo = miTopPercent !== undefined ? ` top${miTopPercent}%` : '';
-            if (!dryRun) {
-                try {
-                    const snapshot: ITixLedgerEntry['snapshot'] = {
-                        tier,
-                        subTier,
-                        gamesPlayed,
-                        multiplier,
-                        ...(miTopPercent !== undefined ? { miTopPercent } : {}),
-                        ...(miRankInfo !== undefined ? { miRank: miRankInfo.rank, miTotal: miRankInfo.total } : {}),
-                        ...(modeMultiplier !== 1.0 ? { modeMultiplier } : {}),
-                    };
-                    const walletDoc = await creditTixWithClientAsync(client, db, {
-                        userId,
-                        amount: tixAmount,
-                        reason: TixRewardReason.WeeklyRankReward,
-                        dedupKey,
-                        seasonId,
-                        weekId,
-                        createdAt: new Date().toISOString(),
-                        snapshot,
-                    });
-                    if (walletDoc) {
-                        grantedCount++;
-                        console.log(`  Granted ${tixAmount} Tix to ${userId} [${rankingKey}] (tier=${tier}, subTier=${subTier}, games=${gamesPlayed}${miInfo})`);
-                    } else {
-                        skippedCount++;
+                const miInfo = miTopPercent !== undefined ? ` top${miTopPercent}%` : '';
+                if (!dryRun) {
+                    try {
+                        const snapshot: ITixLedgerEntry['snapshot'] = {
+                            tier,
+                            subTier,
+                            gamesPlayed,
+                            multiplier,
+                            ...(miTopPercent !== undefined ? { miTopPercent } : {}),
+                            ...(miRankInfo !== undefined ? { miRank: miRankInfo.rank, miTotal: miRankInfo.total } : {}),
+                            ...(modeMultiplier !== 1.0 ? { modeMultiplier } : {}),
+                        };
+                        const walletDoc = await creditTixWithClientAsync(client, db, {
+                            userId,
+                            amount: tixAmount,
+                            reason: TixRewardReason.WeeklyRankReward,
+                            dedupKey,
+                            seasonId,
+                            weekId,
+                            createdAt: new Date().toISOString(),
+                            snapshot,
+                        });
+                        if (walletDoc) {
+                            grantedCount++;
+                            console.log(`  Granted ${tixAmount} Tix to ${userId} [${rankingKey}] (tier=${tier}, subTier=${subTier}, games=${gamesPlayed}${miInfo})`);
+                        } else {
+                            skippedCount++;
+                        }
+                    } catch (err) {
+                        errorCount++;
+                        console.error(`  Error granting to ${userId} [${rankingKey}]:`, err);
                     }
-                } catch (err) {
-                    errorCount++;
-                    console.error(`  Error granting to ${userId} [${rankingKey}]:`, err);
+                } else {
+                    grantedCount++;
+                    console.log(`  [DRY RUN] Would grant ${tixAmount} Tix to ${userId} [${rankingKey}] (tier=${tier}, subTier=${subTier}, games=${gamesPlayed}${miInfo})`);
                 }
             } else {
-                grantedCount++;
-                console.log(`  [DRY RUN] Would grant ${tixAmount} Tix to ${userId} [${rankingKey}] (tier=${tier}, subTier=${subTier}, games=${gamesPlayed}${miInfo})`);
+                skippedCount++;
             }
 
             // --- Cosmetic grants (PR5) ---

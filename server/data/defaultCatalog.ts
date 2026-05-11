@@ -220,7 +220,7 @@ const AVATAR_META: AvatarMeta[] = [
         roleGrants: PREMIUM_ROLES,
     },
     {
-        key: 'avatar.legendary.142_azs  ',
+        key: 'avatar.legendary.142_azs',
         storageKey: 'avatar/legendary/142_azs/avatar.webp',
         label: '142 AZS',
         rarity: CatalogItemRarity.Legendary,

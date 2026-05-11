@@ -90,17 +90,3 @@ export const requireModerator = () => requireRole(Role.SuperMod);
  * Allows: Iconic, Enchanted
  */
 export const requireCardVariantHandler = () => requireRole(Role.SuperMod, Role.Iconic, Role.Enchanted, Role.Bot);
-
-
-/**
- * Middleware to check if the user can handle card backs
- * Allows: Iconic, Enchanted, Legendary
- */
-export const requireCardBackHandler = () => requireRole(Role.SuperMod, Role.Iconic, Role.Enchanted, Role.Legendary, Role.Bot);
-
-
-/**
- * Middleware to check if the user can handle backgrounds
- * Allows: SuperMod, Iconic, Enchanted, Legendary
- */
-export const requireBackgroundHandler = () => requireRole(Role.SuperMod, Role.Iconic, Role.Enchanted, Role.Legendary, Role.Bot);

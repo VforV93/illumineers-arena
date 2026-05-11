@@ -16,7 +16,7 @@ import type { User } from '../utils/user/User';
 import type { IUser } from '../Settings';
 import { getUserWithDefaultsSet } from '../Settings';
 import type { IDeckValidationFailures } from '../utils/deck/DeckInterfaces';
-import { DEFAULT_DICE_CUSTOMIZATION } from '../utils/dice/diceCustomization';
+import { diceCustomizationForRole } from '../utils/dice/diceCustomization';
 import { ScoreType } from '../utils/deck/DeckInterfaces';
 import type { GameConfiguration } from '../game/core/GameInterfaces';
 import { logger } from '../logger';
@@ -445,6 +445,7 @@ export class Lobby {
             username: user.username,
             avatar: user.avatar,
             cardback: user.cardback,
+            background: user.background,
             dice: user.dice,
             state: user.state,
             ready: user.ready,
@@ -506,10 +507,10 @@ export class Lobby {
 
         this.users.push(({
             id: user.getId(),
-            cardback: cardback,
-            background: background,
-            avatar: avatar,
-            dice: dice ?? DEFAULT_DICE_CUSTOMIZATION,
+            cardback,
+            background,
+            avatar,
+            dice,
             username: user.getUsername(),
             state: null,
             ready: false,
@@ -576,7 +577,7 @@ export class Lobby {
                 avatar: user.getPreferences().avatar,
                 cardback: user.getPreferences().cardback,
                 background: user.getPreferences().background,
-                dice: user.getPreferences().dice ?? DEFAULT_DICE_CUSTOMIZATION,
+                dice: user.getPreferences().dice,
                 role: user.getRole(),
             });
             this.game.watch(socket.socket.id, spectatorIUser);
@@ -643,10 +644,10 @@ export class Lobby {
             const { avatar, cardback, background, dice } = user.getPreferences();
             this.users.push({
                 id: user.getId(),
-                cardback: cardback,
-                background: background,
-                avatar: avatar,
-                dice: dice ?? DEFAULT_DICE_CUSTOMIZATION,
+                cardback,
+                background,
+                avatar,
+                dice,
                 username: user.getUsername(),
                 state: 'connected',
                 ready: false,
@@ -1675,7 +1676,7 @@ export class Lobby {
                         avatar: spectator.user.getPreferences().avatar,
                         cardback: spectator.user.getPreferences().cardback,
                         background: spectator.user.getPreferences().background,
-                        dice: spectator.user.getPreferences().dice ?? DEFAULT_DICE_CUSTOMIZATION,
+                        dice: spectator.user.getPreferences().dice,
                         role: spectator.user.getRole(),
                     });
                     game.watch(spectator.socket.socket.id, spectatorIUser);
@@ -2746,7 +2747,7 @@ export class Lobby {
             role: user.role,
             avatar: prefs?.avatar ?? user.settings?.avatar,
             cardback: prefs?.cardback ?? user.settings?.cardback,
-            dice: prefs?.dice ?? user.settings?.dice,
+            dice: prefs?.dice ?? user.settings?.dice ?? diceCustomizationForRole(undefined, user.role),
         };
     }
 

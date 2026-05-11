@@ -57,17 +57,32 @@ function priceTixForCatalogKey(catalogByKey: Map<string, ICatalogItemSeed>, item
     return price;
 }
 
+/** Monday 00:00:00.000 UTC of the week that contains `d` (week = Mon–Sun). */
+function startOfUtcWeekMonday(d: Date): Date {
+    const midnightUtc = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+    const dow = new Date(midnightUtc).getUTCDay(); // 0 Sun … 6 Sat
+    const daysFromMonday = dow === 0 ? 6 : dow - 1;
+    return new Date(midnightUtc - daysFromMonday * 24 * 60 * 60 * 1000);
+}
+
+/** Instant after the last moment of Sunday UTC (exclusive `endsAt` for shop window checks). */
+function endOfUtcWeekSundayExclusive(d: Date): Date {
+    const monday = startOfUtcWeekMonday(d);
+    return new Date(monday.getTime() + 7 * 24 * 60 * 60 * 1000);
+}
+
 /**
  * Builds one dev rotation with:
  * - rotationId: 'dev:default'
- * - Window: now - 1h → now + 30d (immediately active)
+ * - Window: current UTC calendar week Mon 00:00 → next Mon 00:00 (exclusive), so uploading
+ *   mid-week still yields a full Mon–Sun window that includes `now`.
  * - 3 items priced from catalog rarity → see CATALOG_RARITY_PRICE_TIX
  */
 export function buildDefaultShopRotation(now: Date = new Date()): IShopRotationSeed {
     const nowIso = now.toISOString();
 
-    const startsAt = new Date(now.getTime() - 60 * 60 * 1000).toISOString(); // now - 1h
-    const endsAt = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString(); // now + 30d
+    const startsAt = startOfUtcWeekMonday(now).toISOString();
+    const endsAt = endOfUtcWeekSundayExclusive(now).toISOString();
 
     const catalogRows = buildDefaultCatalog(nowIso);
     const catalogByKey = new Map(catalogRows.map((row) => [row.key, row]));

@@ -367,6 +367,7 @@ describe('purchaseItemWithClientAsync', function () {
         expect(db.grants.docs.length).toBe(1);
         expect(db.grants.docs[0]['itemKey']).toBe('it-1');
         expect(db.grants.docs[0]['source']).toBe('shopPurchase');
+        expect(db.grants.docs[0]['dedupKey']).toBe('shopPurchaseGrant:rot-1:v1:user-1:it-1');
 
         // INV_USER_INVENTORIES has item
         expect(db.inventories.docs.length).toBe(1);
@@ -375,6 +376,7 @@ describe('purchaseItemWithClientAsync', function () {
         expect(items.length).toBe(1);
         expect(items[0]['itemKey']).toBe('it-1');
         expect(items[0]['source']).toBe('shopPurchase');
+        expect(items[0]['dedupKey']).toBe('shopPurchaseGrant:rot-1:v1:user-1:it-1');
 
         // SHOP_ROTATIONS soldCount incremented to 1
         const rotation = db.rotations.docs[0];

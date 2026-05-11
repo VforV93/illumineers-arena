@@ -218,7 +218,7 @@ describe('PickerService.getSlotViewAsync', function () {
         expect(entry.equipped).toBe(true);
     });
 
-    it('PV-5: lockedByShop when item is in active rotation and user lacks it', async function () {
+    it('PV-5: role-granted item in rotation is owned via virtual rolePerk (shop branch skipped)', async function () {
         const item = makeItem('av-shop', 'avatar', { roleGrants: [Role.Common] });
         catalogCache._replaceForTesting([item]);
         invFake.inventories.set('user-1', {
@@ -238,18 +238,11 @@ describe('PickerService.getSlotViewAsync', function () {
             fail('expected entry');
             return;
         }
-        expect(entry.status).toBe('lockedByShop');
-        if (!entry.shopOffer) {
-            fail('expected shopOffer');
-            return;
-        }
-        expect(entry.shopOffer.priceTix).toBe(100);
-        expect(entry.shopOffer.affordability).toBe('premium');
-        expect(entry.shopOffer.rotationId).toBe('rot-1');
-        expect(entry.shopOffer.rotationVersion).toBe(1);
+        expect(entry.status).toBe('owned');
+        expect(entry.shopOffer).toBeUndefined();
     });
 
-    it('PV-6: shop offer affordability tracks wallet balance (affordable)', async function () {
+    it('PV-6: shop rotation + wallet do not surface affordability when status is owned (virtual rolePerk)', async function () {
         const item = makeItem('av-shop', 'avatar', { roleGrants: [Role.Common] });
         catalogCache._replaceForTesting([item]);
         invFake.inventories.set('user-1', {
@@ -269,15 +262,11 @@ describe('PickerService.getSlotViewAsync', function () {
             fail('expected entry');
             return;
         }
-        expect(entry.status).toBe('lockedByShop');
-        if (!entry.shopOffer) {
-            fail('expected shopOffer');
-            return;
-        }
-        expect(entry.shopOffer.affordability).toBe('affordable');
+        expect(entry.status).toBe('owned');
+        expect(entry.shopOffer).toBeUndefined();
     });
 
-    it('PV-7: shop offer perUserRemaining accounts for prior purchases', async function () {
+    it('PV-7: prior rotation purchases do not affect status when item is owned via virtual rolePerk', async function () {
         const item = makeItem('av-shop', 'avatar', { roleGrants: [Role.Common] });
         catalogCache._replaceForTesting([item]);
         invFake.inventories.set('user-1', {
@@ -301,15 +290,11 @@ describe('PickerService.getSlotViewAsync', function () {
             fail('expected entry');
             return;
         }
-        expect(entry.status).toBe('lockedByShop');
-        if (!entry.shopOffer) {
-            fail('expected shopOffer');
-            return;
-        }
-        expect(entry.shopOffer.perUserRemaining).toBe(1);
+        expect(entry.status).toBe('owned');
+        expect(entry.shopOffer).toBeUndefined();
     });
 
-    it('PV-8: lockedByAchievement when item has achievement: tag', async function () {
+    it('PV-8: achievement tag does not change status when virtual rolePerk grants ownership', async function () {
         const item = makeItem('av-ach', 'avatar', { roleGrants: [Role.Common], tags: ['achievement:first-win'] });
         catalogCache._replaceForTesting([item]);
         invFake.inventories.set('user-1', {
@@ -325,8 +310,8 @@ describe('PickerService.getSlotViewAsync', function () {
             fail('expected entry');
             return;
         }
-        expect(entry.status).toBe('lockedByAchievement');
-        expect(entry.achievementId).toBe('first-win');
+        expect(entry.status).toBe('owned');
+        expect(entry.achievementId).toBeUndefined();
         expect(entry.equipped).toBe(false);
     });
 
@@ -345,7 +330,7 @@ describe('PickerService.getSlotViewAsync', function () {
         expect(view.items.length).toBe(0);
     });
 
-    it('PV-9b: lockedByReward when role-gated item matches no other branch', async function () {
+    it('PV-9b: role-gated catalog item without shop/achievement is owned via virtual rolePerk (not lockedByReward)', async function () {
         const item = makeItem('av-rew', 'avatar', { roleGrants: [Role.Common], tags: [] });
         catalogCache._replaceForTesting([item]);
         invFake.inventories.set('user-1', {
@@ -362,8 +347,8 @@ describe('PickerService.getSlotViewAsync', function () {
             fail('expected entry');
             return;
         }
-        expect(entry.status).toBe('lockedByReward');
-        expect(entry.rewardSource).toBe('weeklyReward');
+        expect(entry.status).toBe('owned');
+        expect(entry.rewardSource).toBeUndefined();
         expect(entry.equipped).toBe(false);
     });
 

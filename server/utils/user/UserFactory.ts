@@ -9,22 +9,7 @@ import { ModerationType } from '../../services/MongoDBInterfaces';
 import { Role, RoleSource } from '../RoleUtils';
 import { inventoryService } from '../../cosmetics/InventoryService';
 import { type Slot } from '../../cosmetics/CatalogTypes';
-import { DEFAULT_DICE_CUSTOMIZATION } from '../dice/diceCustomization';
-
-const getDefaultSoundPreferences = () => ({
-    muteAllSound: false,
-    muteCardAndButtonClickSound: false,
-    muteChatSound: false,
-    muteYourTurn: false,
-    muteOpponentFoundSound: false,
-});
-
-const getDefaultPreferences = (): UserPreferences => ({
-    avatar: 'avatar/common/115_tfc/avatar.webp',
-    cardback: 'cardback/default/lorcana.webp',
-    dice: DEFAULT_DICE_CUSTOMIZATION,
-    sound: getDefaultSoundPreferences()
-});
+import { getDefaultUserPreferences } from '../user/defaultUserPreferences';
 
 /**
  * Factory class responsible for creating the appropriate User instance
@@ -151,7 +136,7 @@ export class UserFactory {
                 }
                 if (Object.keys(resolvedPrefs).length > 0) {
                     userData.preferences = {
-                        ...getDefaultPreferences(),
+                        ...getDefaultUserPreferences(),
                         ...userData.preferences,
                         ...resolvedPrefs,
                     };
@@ -487,7 +472,7 @@ export class UserFactory {
                 createdAt: new Date().toISOString(),
                 usernameLastUpdatedAt: new Date().toISOString(),
                 showWelcomeMessage: true,
-                preferences: getDefaultPreferences(),
+                preferences: getDefaultUserPreferences(),
                 needsUsernameChange: false,
                 moderation: null,
                 role: Role.Common,

@@ -79,7 +79,6 @@ class FakeMongoService implements IMongoServiceLike {
         }
         return Promise.resolve();
     }
-
 }
 
 // ---------------------------------------------------------------------------

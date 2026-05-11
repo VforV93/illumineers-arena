@@ -29,6 +29,8 @@ import type {
     IUserInventory,
 } from '../cosmetics/InventoryTypes';
 import { grantInventoryItemWithClientAsync } from '../cosmetics/grantUtils';
+import type { IShopRotation, IShopPurchase } from '../cosmetics/ShopTypes';
+import { purchaseItemWithClientAsync, type IPurchaseParams } from '../cosmetics/shopUtils';
 
 import type { ISerializedMessage } from '../game/Interfaces';
 import type { z } from 'zod';
@@ -2169,6 +2171,83 @@ class MongoDBService {
                 .toArray();
             return docs as unknown as IInventoryGrant[];
         }, 'Error listing inventory grants');
+    }
+
+    // --- Shop (SHOP_rotations, SHOP_purchases) Methods ---
+
+    public getActiveShopRotationAsync(now: Date = new Date()): Promise<IShopRotation | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.SHOP_ROTATIONS);
+            const isoNow = now.toISOString();
+            const doc = await collection.findOne({
+                startsAt: { $lte: isoNow },
+                endsAt: { $gt: isoNow },
+            });
+            return (doc as unknown as IShopRotation | null) ?? null;
+        }, 'Error fetching active shop rotation');
+    }
+
+    public getShopRotationByIdAsync(rotationId: string): Promise<IShopRotation | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.SHOP_ROTATIONS);
+            const doc = await collection.findOne({ rotationId });
+            return (doc as unknown as IShopRotation | null) ?? null;
+        }, 'Error fetching shop rotation');
+    }
+
+    public listShopRotationsAsync(): Promise<IShopRotation[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.SHOP_ROTATIONS);
+            const docs = await collection.find({}).sort({ startsAt: -1 })
+                .toArray();
+            return docs as unknown as IShopRotation[];
+        }, 'Error listing shop rotations');
+    }
+
+    public upsertShopRotationAsync(rotation: IShopRotation): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.SHOP_ROTATIONS);
+            const { _id: _omit, ...fields } = rotation;
+            void _omit;
+            const now = new Date().toISOString();
+            await collection.updateOne(
+                { rotationId: rotation.rotationId },
+                { $set: { ...fields, updatedAt: now } },
+                { upsert: true }
+            );
+        }, 'Error upserting shop rotation');
+    }
+
+    public deleteShopRotationAsync(rotationId: string): Promise<boolean> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.SHOP_ROTATIONS);
+            const res = await collection.deleteOne({ rotationId });
+            return res.deletedCount === 1;
+        }, 'Error deleting shop rotation');
+    }
+
+    public countUserPurchasesForRotationAsync(
+        userId: string,
+        rotationId: string
+    ): Promise<Map<string, number>> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.SHOP_PURCHASES);
+            const docs = await collection.find({ userId, rotationId }).toArray();
+            const counts = new Map<string, number>();
+            for (const doc of docs as unknown as IShopPurchase[]) {
+                counts.set(doc.itemKey, (counts.get(doc.itemKey) ?? 0) + 1);
+            }
+            return counts;
+        }, 'Error counting user purchases');
+    }
+
+    public purchaseShopItemInTransactionAsync(
+        params: IPurchaseParams
+    ): Promise<IShopPurchase | null> {
+        return this.executeDbOperationAsync(
+            () => purchaseItemWithClientAsync(this.client, this.db, params),
+            'Error processing shop purchase'
+        );
     }
 
     // Clear all data (for testing purposes only)

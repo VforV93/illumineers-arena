@@ -22,7 +22,13 @@ import type {
     IPlayerRankSnapshot,
 } from './MongoDBInterfaces';
 import type { ITixLedgerEntry, IUserWalletEntity } from '../wallet/WalletTypes';
-import type { ICatalogItem } from '../cosmetics/CatalogTypes';
+import type { ICatalogItem, Slot } from '../cosmetics/CatalogTypes';
+import type {
+    IInventoryGrant,
+    IInventoryItem,
+    IUserInventory,
+} from '../cosmetics/InventoryTypes';
+import { grantInventoryItemWithClientAsync } from '../cosmetics/grantUtils';
 
 import type { ISerializedMessage } from '../game/Interfaces';
 import type { z } from 'zod';
@@ -2069,6 +2075,100 @@ class MongoDBService {
             });
             return count;
         }, 'Error counting ranked games by user in window');
+    }
+
+    // --- Inventory (INV_userInventories, INV_grants) Methods ---
+
+    public getInventoryAsync(userId: string): Promise<IUserInventory | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.INV_USER_INVENTORIES);
+            const doc = await collection.findOne({ userId });
+            return (doc as unknown as IUserInventory | null) ?? null;
+        }, 'Error fetching user inventory');
+    }
+
+    public grantInventoryItemInTransactionAsync(
+        grant: Omit<IInventoryGrant, '_id'>
+    ): Promise<IInventoryItem | null> {
+        return this.executeDbOperationAsync(
+            () => grantInventoryItemWithClientAsync(this.client, this.db, grant),
+            'Error granting inventory item'
+        );
+    }
+
+    public equipItemAsync(userId: string, slot: Slot, itemKey: string): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.INV_USER_INVENTORIES);
+            const now = new Date().toISOString();
+            await collection.updateOne(
+                { userId },
+                {
+                    $set: {
+                        [`equipped.${slot}`]: itemKey,
+                        updatedAt: now,
+                    },
+                }
+            );
+        }, 'Error equipping item');
+    }
+
+    public unequipSlotAsync(userId: string, slot: Slot): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.INV_USER_INVENTORIES);
+            const now = new Date().toISOString();
+            await collection.updateOne(
+                { userId },
+                {
+                    $unset: { [`equipped.${slot}`]: '' },
+                    $set: { updatedAt: now },
+                }
+            );
+        }, 'Error unequipping slot');
+    }
+
+    /**
+     * Projects inventory.equipped storageKeys into userProfiles.preferences as
+     * a mirror so legacy Gameboard reads of preferences.{avatar,cardback}
+     * continue to work. Only updates fields explicitly provided.
+     */
+    public updateUserPreferenceMirrorAsync(
+        userId: string,
+        prefs: { avatar?: string; cardback?: string }
+    ): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            const set: Record<string, unknown> = {};
+            if (prefs.avatar !== undefined) {
+                set['preferences.avatar'] = prefs.avatar;
+            }
+            if (prefs.cardback !== undefined) {
+                set['preferences.cardback'] = prefs.cardback;
+            }
+            if (Object.keys(set).length === 0) {
+                return;
+            }
+            const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
+            await collection.updateOne({ id: userId }, { $set: set });
+        }, 'Error updating user preference mirror');
+    }
+
+    public getAllUserProfilesAsync(): Promise<IUserProfileDataEntity[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
+            const docs = await collection.find({}).toArray();
+            return docs as unknown as IUserProfileDataEntity[];
+        }, 'Error fetching all user profiles');
+    }
+
+    public listInventoryGrantsAsync(userId: string, limit = 100): Promise<IInventoryGrant[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.INV_GRANTS);
+            const docs = await collection
+                .find({ userId })
+                .sort({ createdAt: -1 })
+                .limit(limit)
+                .toArray();
+            return docs as unknown as IInventoryGrant[];
+        }, 'Error listing inventory grants');
     }
 
     // Clear all data (for testing purposes only)

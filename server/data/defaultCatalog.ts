@@ -66,6 +66,14 @@ interface CardbackMeta {
     roleGrants: Role[];
 }
 
+interface BackgroundMeta {
+    key: string;
+    storageKey: string;
+    label: string;
+    rarity: CatalogItemRarity.Common | CatalogItemRarity.Legendary;
+    roleGrants: Role[];
+}
+
 interface AvatarMeta {
     key: string;
     storageKey: string;
@@ -420,6 +428,44 @@ const CARDBACK_META: CardbackMeta[] = [
         label: 'Flowers',
         rarity: CatalogItemRarity.Legendary,
         roleGrants: [],
+    }
+];
+
+const BACKGROUND_META: BackgroundMeta[] = [
+    {
+        key: 'background.default',
+        storageKey: 'background/default/default.webp',
+        label: 'default',
+        rarity: CatalogItemRarity.Common,
+        roleGrants: COMMON_ROLES,
+    },
+    {
+        key: 'background.reign-of-the-jaffar',
+        storageKey: 'background/set/rof.webp',
+        label: 'Reign of the Jaffar',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'background.azurite-sea',
+        storageKey: 'background/set/azs.webp',
+        label: 'Azurite Sea',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'background.ursula-returns',
+        storageKey: 'background/set/urs.webp',
+        label: 'Ursula returns',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
+    },
+    {
+        key: 'background.whispers-in-the-well',
+        storageKey: 'background/set/whi.webp',
+        label: 'Whispers in the Well',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: PREMIUM_ROLES,
     },
 ];
 
@@ -466,6 +512,28 @@ export function buildDefaultCatalog(now: string = new Date().toISOString()): ICa
             },
             enabled: true,
             roleGrants: cb.roleGrants,
+            displayOrder: idx + 1,
+            createdAt: now,
+        });
+    });
+
+    // Background
+    BACKGROUND_META.forEach((bg, idx) => {
+        const tags = ['background'];
+        if (bg.rarity === CatalogItemRarity.Legendary) {
+            tags.push('premium');
+        }
+        items.push({
+            key: bg.key,
+            slot: 'background',
+            rarity: bg.rarity,
+            tags,
+            assets: {
+                storageKey: bg.storageKey,
+                label: bg.label,
+            },
+            enabled: true,
+            roleGrants: bg.roleGrants,
             displayOrder: idx + 1,
             createdAt: now,
         });

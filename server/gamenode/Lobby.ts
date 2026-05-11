@@ -571,6 +571,7 @@ export class Lobby {
                 username: user.getUsername(),
                 avatar: user.getPreferences().avatar,
                 cardback: user.getPreferences().cardback,
+                background: user.getPreferences().background,
                 role: user.getRole(),
             });
             this.game.watch(socket.socket.id, spectatorIUser);
@@ -1667,6 +1668,7 @@ export class Lobby {
                         username: spectator.user.getUsername(),
                         avatar: spectator.user.getPreferences().avatar,
                         cardback: spectator.user.getPreferences().cardback,
+                        background: spectator.user.getPreferences().background,
                         role: spectator.user.getRole(),
                     });
                     game.watch(spectator.socket.socket.id, spectatorIUser);

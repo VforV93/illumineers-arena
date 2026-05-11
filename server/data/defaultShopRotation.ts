@@ -19,6 +19,8 @@ export interface IShopRotationItemSeed {
 
 export interface IShopRotationSeed {
     rotationId: string;
+    version: number;
+    isActive: boolean;
     startsAt: string;
     endsAt: string;
     segments: {
@@ -53,6 +55,8 @@ export function buildDefaultShopRotation(now: Date = new Date()): IShopRotationS
 
     return {
         rotationId: 'dev:default',
+        version: 1,
+        isActive: true,
         startsAt,
         endsAt,
         segments: {

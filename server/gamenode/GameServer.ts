@@ -1077,7 +1077,12 @@ export class GameServer {
                 }
                 let purchase;
                 try {
-                    purchase = await shopService.purchaseAsync(user.getId(), parsed.data.itemKey, parsed.data.expectedPriceTix);
+                    purchase = await shopService.purchaseAsync(
+                        user.getId(),
+                        parsed.data.itemKey,
+                        parsed.data.expectedPriceTix,
+                        parsed.data.rotationVersion
+                    );
                 } catch (err) {
                     if (err instanceof ShopPurchaseError) {
                         let status = 400;
@@ -1126,7 +1131,7 @@ export class GameServer {
                     const message = parsed.error.errors.map((e) => `${e.path.join('.')}: ${e.message}`).join('; ');
                     return res.status(400).json({ success: false, message });
                 }
-                const existing = await dbService.getShopRotationByIdAsync(parsed.data.rotationId);
+                const existing = await dbService.getShopRotationByIdAsync(parsed.data.rotationId, parsed.data.version);
                 if (existing) {
                     return res.status(409).json({ success: false, message: 'Rotation already exists; use PUT to update' });
                 }
@@ -1146,7 +1151,8 @@ export class GameServer {
                     return res.status(503).json({ success: false, message: 'Database unavailable' });
                 }
                 const rotationId = req.params.rotationId;
-                const existing = await dbService.getShopRotationByIdAsync(rotationId);
+                const bodyVersion = (req.body as Partial<IShopRotation>).version;
+                const existing = await dbService.getShopRotationByIdAsync(rotationId, bodyVersion);
                 if (!existing) {
                     return res.status(404).json({ success: false, message: 'Rotation not found' });
                 }

@@ -327,16 +327,22 @@ class MongoDBService {
             await invGrants.createIndex({ userId: 1, createdAt: -1 });
             await invGrants.createIndex({ source: 1, createdAt: -1 });
 
-            // SHOP_rotations indexes
+            // SHOP_rotations indexes (compound unique supports multiple versions per rotationId)
             const shopRotations = this.db.collection(COLLECTION_NAMES.SHOP_ROTATIONS);
-            await shopRotations.createIndex({ rotationId: 1 }, { unique: true });
+            try {
+                await shopRotations.dropIndex('rotationId_1');
+            } catch {
+                // Index may not exist or name differs — safe to ignore.
+            }
+            await shopRotations.createIndex({ rotationId: 1, version: 1 }, { unique: true });
             await shopRotations.createIndex({ startsAt: 1, endsAt: 1 });
+            await shopRotations.createIndex({ isActive: 1, startsAt: 1, endsAt: 1 });
 
             // SHOP_purchases indexes
             const shopPurchases = this.db.collection(COLLECTION_NAMES.SHOP_PURCHASES);
             await shopPurchases.createIndex({ dedupKey: 1 }, { unique: true });
             await shopPurchases.createIndex({ userId: 1, createdAt: -1 });
-            await shopPurchases.createIndex({ rotationId: 1, itemKey: 1 });
+            await shopPurchases.createIndex({ rotationId: 1, rotationVersion: 1, itemKey: 1 });
 
             // Season history indexes
             const rankSeasonHistory = this.db.collection(COLLECTION_NAMES.RANK_SEASON_HISTORY);
@@ -2152,28 +2158,35 @@ class MongoDBService {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection(COLLECTION_NAMES.SHOP_ROTATIONS);
             const isoNow = now.toISOString();
-            const doc = await collection.findOne({
-                startsAt: { $lte: isoNow },
-                endsAt: { $gt: isoNow },
-            });
-            return (doc as unknown as IShopRotation | null) ?? null;
+            const doc = await collection.findOne(
+                {
+                    startsAt: { $lte: isoNow },
+                    endsAt: { $gt: isoNow },
+                    isActive: true,
+                },
+                { sort: { version: -1 } }
+            );
+            return doc ? (doc as unknown as IShopRotation) : null;
         }, 'Error fetching active shop rotation');
     }
 
-    public getShopRotationByIdAsync(rotationId: string): Promise<IShopRotation | null> {
+    public getShopRotationByIdAsync(rotationId: string, version?: number): Promise<IShopRotation | null> {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection(COLLECTION_NAMES.SHOP_ROTATIONS);
-            const doc = await collection.findOne({ rotationId });
-            return (doc as unknown as IShopRotation | null) ?? null;
+            const doc =
+                version === undefined
+                    ? await collection.findOne({ rotationId }, { sort: { version: -1 } })
+                    : await collection.findOne({ rotationId, version });
+            return doc ? (doc as unknown as IShopRotation) : null;
         }, 'Error fetching shop rotation');
     }
 
     public listShopRotationsAsync(): Promise<IShopRotation[]> {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection(COLLECTION_NAMES.SHOP_ROTATIONS);
-            const docs = await collection.find({}).sort({ startsAt: -1 })
+            const docs = await collection.find({}).sort({ startsAt: -1, version: -1 })
                 .toArray();
-            return docs as unknown as IShopRotation[];
+            return docs.map((d) => d as unknown as IShopRotation);
         }, 'Error listing shop rotations');
     }
 
@@ -2184,7 +2197,7 @@ class MongoDBService {
             void _omit;
             const now = new Date().toISOString();
             await collection.updateOne(
-                { rotationId: rotation.rotationId },
+                { rotationId: rotation.rotationId, version: rotation.version },
                 { $set: { ...fields, updatedAt: now } },
                 { upsert: true }
             );
@@ -2194,18 +2207,19 @@ class MongoDBService {
     public deleteShopRotationAsync(rotationId: string): Promise<boolean> {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection(COLLECTION_NAMES.SHOP_ROTATIONS);
-            const res = await collection.deleteOne({ rotationId });
-            return res.deletedCount === 1;
+            const res = await collection.deleteMany({ rotationId });
+            return res.deletedCount > 0;
         }, 'Error deleting shop rotation');
     }
 
     public countUserPurchasesForRotationAsync(
         userId: string,
-        rotationId: string
+        rotationId: string,
+        rotationVersion: number
     ): Promise<Map<string, number>> {
         return this.executeDbOperationAsync(async () => {
             const collection = this.db.collection(COLLECTION_NAMES.SHOP_PURCHASES);
-            const docs = await collection.find({ userId, rotationId }).toArray();
+            const docs = await collection.find({ userId, rotationId, rotationVersion }).toArray();
             const counts = new Map<string, number>();
             for (const doc of docs as unknown as IShopPurchase[]) {
                 counts.set(doc.itemKey, (counts.get(doc.itemKey) ?? 0) + 1);

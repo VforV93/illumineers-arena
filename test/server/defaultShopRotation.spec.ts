@@ -15,6 +15,11 @@ describe('buildDefaultShopRotation', () => {
         rotation = buildDefaultShopRotation(FIXED_NOW);
     });
 
+    it('sets version to 1 and isActive to true', () => {
+        expect(rotation.version).toBe(1);
+        expect(rotation.isActive).toBe(true);
+    });
+
     it('sets rotationId to dev:default', () => {
         expect(rotation.rotationId).toBe('dev:default');
     });

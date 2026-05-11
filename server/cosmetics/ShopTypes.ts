@@ -22,6 +22,11 @@ export interface IShopRotationItem {
 export interface IShopRotation {
     _id?: string;
     rotationId: string;          // e.g. 'weekly:2026-W18' or 'dev:default'
+    /** Monotonic per rotationId; same calendar window can publish v2 by bumping version and deactivating v1. */
+    version: number;
+
+    /** Must be true for getActiveShopRotationAsync to return this document. */
+    isActive: boolean;
     startsAt: string;            // ISO
     endsAt: string;              // ISO
     segments: {
@@ -38,9 +43,12 @@ export interface IShopPurchase {
     _id?: string;
     userId: string;
     rotationId: string;
+    rotationVersion: number;
     itemKey: string;
     priceTix: number;
-    dedupKey: string;            // 'shopPurchase:<rotationId>:<userId>:<itemKey>'
+
+    /** Includes rotationVersion so a new version of the same rotationId can sell the same item again. */
+    dedupKey: string;
     createdAt: string;
 }
 
@@ -61,6 +69,7 @@ export interface IShopOffer {
 
 export interface IShopRotationView {
     rotationId: string;
+    version: number;
     startsAt: string;
     endsAt: string;
     segments: {
@@ -88,6 +97,11 @@ const shopRotationItemSchema = z.object({
 
 export const shopRotationSchema = z.object({
     rotationId: z.string().min(1),
+    version: z.number().int()
+        .positive()
+        .default(1),
+    isActive: z.boolean()
+        .default(true),
     startsAt: z.string(),
     endsAt: z.string(),
     segments: z.object({
@@ -104,6 +118,8 @@ export const purchaseRequestSchema = z.object({
     itemKey: z.string().min(1),
     expectedPriceTix: z.number().int()
         .nonnegative(),
+    rotationVersion: z.number().int()
+        .positive(),
 });
 
 export type IPurchaseRequest = z.infer<typeof purchaseRequestSchema>;

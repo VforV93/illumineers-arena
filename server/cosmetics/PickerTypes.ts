@@ -32,6 +32,7 @@ export interface ICosmeticPickerEntry {
     /** Set when status='lockedByShop'. */
     shopOffer?: {
         rotationId: string;
+        rotationVersion: number;
         priceTix: number;
         affordability: AffordabilityBucket;
         perUserRemaining: number;

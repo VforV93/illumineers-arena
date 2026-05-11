@@ -13,7 +13,7 @@ import * as EnumHelpers from '../game/core/utils/EnumHelpers';
 
 import { Lobby } from './Lobby';
 import Socket from '../socket';
-import type { User } from '../utils/user/User';
+import type { AuthenticatedUser, User } from '../utils/user/User';
 import * as env from '../env';
 import type { Deck } from '../utils/deck/Deck';
 import type { CardDataGetter } from '../utils/cardData/CardDataGetter';
@@ -999,8 +999,9 @@ export class GameServer {
                     const message = parsed.error.errors.map((e) => `${e.path.join('.')}: ${e.message}`).join('; ');
                     return res.status(400).json({ success: false, message });
                 }
+                let equipResult: { itemKey: string; storageKey: string | undefined } | undefined;
                 try {
-                    await inventoryService.equipAsync({ id: user.getId(), role }, parsed.data.slot, parsed.data.itemKey);
+                    equipResult = await inventoryService.equipAsync({ id: user.getId(), role }, parsed.data.slot, parsed.data.itemKey);
                 } catch (err) {
                     if (err instanceof InventoryEquipError) {
                         let status = 400;
@@ -1013,7 +1014,11 @@ export class GameServer {
                     }
                     throw err;
                 }
-                await inventoryService.reprojectPreferencesAsync(user.getId(), role);
+                // Update in-memory User so getPreferences() reflects the new choice immediately.
+                const slotTyped = parsed.data.slot as 'avatar' | 'cardback' | string;
+                if ((slotTyped === 'avatar' || slotTyped === 'cardback') && equipResult?.storageKey !== undefined) {
+                    (user as AuthenticatedUser).setPreferenceField(slotTyped, equipResult.storageKey);
+                }
                 return res.status(200).json({ success: true });
             } catch (err) {
                 logger.error('GameServer (/inventory/equip) Server Error: ', err);
@@ -1046,25 +1051,6 @@ export class GameServer {
             }
         });
 
-        app.post('/admin/role-perks/backfill', authMiddleware('admin/role-perks/backfill'), requireRole(Role.SuperMod), async (req, res, next) => {
-            try {
-                const dbService = await getMongoDbServiceAsync();
-                if (!dbService) {
-                    return res.status(503).json({ success: false, message: 'Database unavailable' });
-                }
-                const profiles = await dbService.getAllUserProfilesAsync();
-                let processed = 0;
-                for (const profile of profiles) {
-                    const role = profile.role ?? Role.Common;
-                    await inventoryService.syncRolePerksAsync(profile.id, role);
-                    processed += 1;
-                }
-                return res.status(200).json({ success: true, processed });
-            } catch (err) {
-                logger.error('GameServer (admin/role-perks/backfill) Server Error: ', err);
-                next(err);
-            }
-        });
 
         // --- Shop / Prize Wall routes (PR6) ---
 

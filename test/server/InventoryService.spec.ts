@@ -6,12 +6,12 @@
  * inventoryService._setMongoServiceForTesting. No live MongoDB required.
  *
  * Test groups:
- *   canEquip          IS-CE-1 … IS-CE-5
- *   grantAsync        IS-G-1  … IS-G-2
- *   syncRolePerks     IS-S-1  … IS-S-4
- *   equipAsync        IS-E-1  … IS-E-7
- *   resolveEquipped   IS-R-1  … IS-R-5
- *   seedDefaults      IS-SD-1 … IS-SD-2
+ *   canEquip              IS-CE-1 … IS-CE-5
+ *   grantAsync            IS-G-1  … IS-G-3
+ *   listAsync             IS-LA-1 … IS-LA-4
+ *   equipAsync            IS-E-1  … IS-E-8
+ *   resolveEquipped       IS-R-1  … IS-R-6
+ *   seedDefaults          IS-SD-1 … IS-SD-2
  */
 
 import { catalogCache } from '../../server/cosmetics/CatalogCache';
@@ -79,15 +79,6 @@ class FakeMongoService implements IMongoServiceLike {
         return Promise.resolve();
     }
 
-    public preferenceMirrorWrites: { userId: string; prefs: { avatar?: string; cardback?: string } }[] = [];
-
-    public updateUserPreferenceMirrorAsync(
-        userId: string,
-        prefs: { avatar?: string; cardback?: string }
-    ): Promise<void> {
-        this.preferenceMirrorWrites.push({ userId, prefs });
-        return Promise.resolve();
-    }
 }
 
 // ---------------------------------------------------------------------------
@@ -220,9 +211,9 @@ describe('InventoryService.grantAsync', function () {
         const params: IGrantParams = {
             userId: 'user-1',
             itemKey: 'avatar.common.001',
-            source: 'rolePerk',
-            context: { role: Role.Common },
-            dedupKey: 'rolePerk:Common:user-1:avatar.common.001',
+            source: 'default',
+            context: {},
+            dedupKey: 'default:user-1:avatar.common.001',
         };
 
         const first = await inventoryService.grantAsync(params);
@@ -240,9 +231,9 @@ describe('InventoryService.grantAsync', function () {
         const params: IGrantParams = {
             userId: 'user-1',
             itemKey: 'avatar.common.001',
-            source: 'rolePerk',
-            context: { role: Role.Legendary },
-            dedupKey: 'rolePerk:Legendary:user-1:avatar.common.001',
+            source: 'weeklyReward',
+            context: { weekId: 'week-42' },
+            dedupKey: 'weeklyReward:week-42:user-1:avatar.common.001',
         };
 
         await inventoryService.grantAsync(params);
@@ -253,16 +244,43 @@ describe('InventoryService.grantAsync', function () {
             fail('Expected one grant call');
             return;
         }
-        expect(call.context.role).toBe(Role.Legendary);
-        expect(call.source).toBe('rolePerk');
+        expect(call.context.weekId).toBe('week-42');
+        expect(call.source).toBe('weeklyReward');
+    });
+
+    it('IS-G-3: source=rolePerk throws and does not call DB', async function () {
+        const params: IGrantParams = {
+            userId: 'user-1',
+            itemKey: 'avatar.common.001',
+            source: 'rolePerk',
+            context: { role: Role.Common },
+            dedupKey: 'rolePerk:Common:user-1:avatar.common.001',
+        };
+
+        let thrown: Error | null = null;
+        try {
+            await inventoryService.grantAsync(params);
+        } catch (err) {
+            if (err instanceof Error) {
+                thrown = err;
+            }
+        }
+
+        if (!thrown) {
+            fail('Expected grantAsync to throw for source=rolePerk');
+            return;
+        }
+        expect(thrown.message).toContain('rolePerk');
+        // No DB write should have occurred
+        expect(mongo.grantCalls.length).toBe(0);
     });
 });
 
 // ---------------------------------------------------------------------------
-// syncRolePerksAsync
+// listAsync
 // ---------------------------------------------------------------------------
 
-describe('InventoryService.syncRolePerksAsync', function () {
+describe('InventoryService.listAsync', function () {
     let mongo: FakeMongoService;
 
     beforeEach(function () {
@@ -275,84 +293,70 @@ describe('InventoryService.syncRolePerksAsync', function () {
         clearCatalog();
     });
 
-    it('IS-S-1: 2 eligible catalog items + empty inventory → grants both with correct fields', async function () {
+    it('IS-LA-1: Legendary role → virtual role-perk items appear in returned list, no DB grant', async function () {
         catalogCache._replaceForTesting([
-            makeCatalogItem({ key: 'avatar.common.001', slot: 'avatar', roleGrants: [Role.Common] }),
-            makeCatalogItem({ key: 'cardback.common.001', slot: 'cardback', roleGrants: [Role.Common] }),
+            makeCatalogItem({ key: 'avatar.legendary.001', slot: 'avatar', roleGrants: [Role.Legendary] }),
+            makeCatalogItem({ key: 'cardback.legendary.001', slot: 'cardback', roleGrants: [Role.Legendary] }),
         ]);
+        mongo.inventories.set('user-1', makeInventory('user-1', []));
 
-        await inventoryService.syncRolePerksAsync('user-1', Role.Common);
+        const result = await inventoryService.listAsync('user-1', Role.Legendary);
 
-        expect(mongo.grantCalls.length).toBe(2);
+        // Two virtual items should appear
+        expect(result.items.length).toBe(2);
+        const sources = result.items.map((it) => it.source);
+        expect(sources.every((s) => s === 'rolePerk')).toBe(true);
 
-        for (const call of mongo.grantCalls) {
-            expect(call.source).toBe('rolePerk');
-            expect(call.context.role).toBe(Role.Common);
-            expect(call.userId).toBe('user-1');
-        }
-
-        const keys = mongo.grantCalls.map((c) => c.dedupKey);
-        expect(keys).toContain('rolePerk:Common:user-1:avatar.common.001');
-        expect(keys).toContain('rolePerk:Common:user-1:cardback.common.001');
+        // No DB writes
+        expect(mongo.grantCalls.length).toBe(0);
     });
 
-    it('IS-S-2: one item already in inventory as rolePerk → only grants the missing one', async function () {
+    it('IS-LA-2: Common role → no Legendary-only virtual items', async function () {
+        catalogCache._replaceForTesting([
+            makeCatalogItem({ key: 'avatar.legendary.001', slot: 'avatar', roleGrants: [Role.Legendary] }),
+            makeCatalogItem({ key: 'avatar.common.001', slot: 'avatar', roleGrants: [Role.Common] }),
+        ]);
+        mongo.inventories.set('user-1', makeInventory('user-1', []));
+
+        const result = await inventoryService.listAsync('user-1', Role.Common);
+
+        // Only Common item should be virtual
+        expect(result.items.length).toBe(1);
+        expect(result.items[0]?.itemKey).toBe('avatar.common.001');
+    });
+
+    it('IS-LA-3: item already in persistent inventory → not duplicated as virtual row', async function () {
         catalogCache._replaceForTesting([
             makeCatalogItem({ key: 'avatar.common.001', slot: 'avatar', roleGrants: [Role.Common] }),
-            makeCatalogItem({ key: 'cardback.common.001', slot: 'cardback', roleGrants: [Role.Common] }),
         ]);
-
-        // Pre-seed inventory with avatar already as rolePerk
+        // Persistent item already exists (e.g. purchased)
         mongo.inventories.set('user-1', makeInventory('user-1', [
-            makeItem({ itemKey: 'avatar.common.001', source: 'rolePerk' }),
+            makeItem({ itemKey: 'avatar.common.001', source: 'shopPurchase', dedupKey: 'shop:x' }),
         ]));
 
-        await inventoryService.syncRolePerksAsync('user-1', Role.Common);
+        const result = await inventoryService.listAsync('user-1', Role.Common);
 
-        // Only cardback should be granted
-        expect(mongo.grantCalls.length).toBe(1);
-        if (!mongo.grantCalls[0]) {
-            fail('Expected one grant call');
-            return;
-        }
-        expect(mongo.grantCalls[0].itemKey).toBe('cardback.common.001');
+        // Only the persistent row — not duplicated
+        expect(result.items.length).toBe(1);
+        expect(result.items[0]?.source).toBe('shopPurchase');
     });
 
-    it('IS-S-3: same itemKey in inventory as shopPurchase → still grants as rolePerk (separate row)', async function () {
-        catalogCache._replaceForTesting([
-            makeCatalogItem({ key: 'avatar.common.001', slot: 'avatar', roleGrants: [Role.Common] }),
-        ]);
-
-        // Pre-seed with avatar as shopPurchase, not rolePerk
-        mongo.inventories.set('user-1', makeInventory('user-1', [
-            makeItem({
-                itemKey: 'avatar.common.001',
-                source: 'shopPurchase',
-                dedupKey: 'shopPurchase:user-1:avatar.common.001',
-            }),
-        ]));
-
-        await inventoryService.syncRolePerksAsync('user-1', Role.Common);
-
-        // Should grant once as rolePerk because no rolePerk row exists for this key
-        expect(mongo.grantCalls.length).toBe(1);
-        if (!mongo.grantCalls[0]) {
-            fail('Expected one grant call');
-            return;
-        }
-        expect(mongo.grantCalls[0].source).toBe('rolePerk');
-        expect(mongo.grantCalls[0].itemKey).toBe('avatar.common.001');
-    });
-
-    it('IS-S-4: no eligible catalog items for role → zero grant calls', async function () {
-        // Catalog items exist but none match Common role
+    it('IS-LA-4: virtual perk items carry source=rolePerk and correct role context', async function () {
         catalogCache._replaceForTesting([
             makeCatalogItem({ key: 'avatar.legendary.001', slot: 'avatar', roleGrants: [Role.Legendary] }),
         ]);
+        mongo.inventories.set('user-1', makeInventory('user-1', []));
 
-        await inventoryService.syncRolePerksAsync('user-1', Role.Common);
+        const result = await inventoryService.listAsync('user-1', Role.Legendary);
 
-        expect(mongo.grantCalls.length).toBe(0);
+        const perkItem = result.items[0];
+        if (!perkItem) {
+            fail('Expected one item');
+            return;
+        }
+        expect(perkItem.source).toBe('rolePerk');
+        expect(perkItem.context.role).toBe(Role.Legendary);
+        expect(perkItem.dedupKey).toBe('');
     });
 });
 
@@ -373,15 +377,15 @@ describe('InventoryService.equipAsync', function () {
         clearCatalog();
     });
 
-    it('IS-E-1: happy path — calls equipItemAsync with correct args', async function () {
+    it('IS-E-1: happy path with persistent owned item — calls equipItemAsync and returns itemKey + storageKey', async function () {
         catalogCache._replaceForTesting([
-            makeCatalogItem({ key: 'avatar.common.001', slot: 'avatar', enabled: true, roleGrants: [Role.Common] }),
+            makeCatalogItem({ key: 'avatar.common.001', slot: 'avatar', enabled: true, roleGrants: [Role.Common], assets: { storageKey: 'avatars/common-001.png' } }),
         ]);
         mongo.inventories.set('user-1', makeInventory('user-1', [
-            makeItem({ itemKey: 'avatar.common.001', source: 'rolePerk' }),
+            makeItem({ itemKey: 'avatar.common.001', source: 'default', dedupKey: 'default:user-1:avatar.common.001' }),
         ]));
 
-        await inventoryService.equipAsync({ id: 'user-1', role: Role.Common }, 'avatar', 'avatar.common.001');
+        const result = await inventoryService.equipAsync({ id: 'user-1', role: Role.Common }, 'avatar', 'avatar.common.001');
 
         expect(mongo.equipCalls.length).toBe(1);
         if (!mongo.equipCalls[0]) {
@@ -391,6 +395,8 @@ describe('InventoryService.equipAsync', function () {
         expect(mongo.equipCalls[0].userId).toBe('user-1');
         expect(mongo.equipCalls[0].slot).toBe('avatar');
         expect(mongo.equipCalls[0].itemKey).toBe('avatar.common.001');
+        expect(result.itemKey).toBe('avatar.common.001');
+        expect(result.storageKey).toBe('avatars/common-001.png');
     });
 
     it('IS-E-2: throws CATALOG_MISSING when item not in catalog', async function () {
@@ -417,7 +423,7 @@ describe('InventoryService.equipAsync', function () {
             makeCatalogItem({ key: 'avatar.common.001', slot: 'avatar', enabled: false }),
         ]);
         mongo.inventories.set('user-1', makeInventory('user-1', [
-            makeItem({ itemKey: 'avatar.common.001' }),
+            makeItem({ itemKey: 'avatar.common.001', source: 'default', dedupKey: 'default:x' }),
         ]));
 
         let thrown: InventoryEquipError | null = null;
@@ -440,7 +446,7 @@ describe('InventoryService.equipAsync', function () {
             makeCatalogItem({ key: 'avatar.common.001', slot: 'avatar', enabled: true }),
         ]);
         mongo.inventories.set('user-1', makeInventory('user-1', [
-            makeItem({ itemKey: 'avatar.common.001' }),
+            makeItem({ itemKey: 'avatar.common.001', source: 'default', dedupKey: 'default:x' }),
         ]));
 
         let thrown: InventoryEquipError | null = null;
@@ -459,11 +465,27 @@ describe('InventoryService.equipAsync', function () {
         expect(thrown.code).toBe('SLOT_MISMATCH');
     });
 
-    it('IS-E-5: throws NOT_OWNED when user does not own the item', async function () {
+    it('IS-E-5: equips virtual role-perk item — user role matches roleGrants, no persistent row needed; returns storageKey', async function () {
         catalogCache._replaceForTesting([
-            makeCatalogItem({ key: 'avatar.common.001', slot: 'avatar', enabled: true, roleGrants: [Role.Common] }),
+            makeCatalogItem({ key: 'avatar.common.001', slot: 'avatar', enabled: true, roleGrants: [Role.Common], assets: { storageKey: 'avatars/common-001.png' } }),
         ]);
-        // User has an inventory but no items
+        // User has inventory but no persistent items
+        mongo.inventories.set('user-1', makeInventory('user-1', []));
+
+        // Should succeed — virtual role-perk entitlement
+        const result = await inventoryService.equipAsync({ id: 'user-1', role: Role.Common }, 'avatar', 'avatar.common.001');
+
+        expect(mongo.equipCalls.length).toBe(1);
+        expect(mongo.equipCalls[0]?.itemKey).toBe('avatar.common.001');
+        expect(result.itemKey).toBe('avatar.common.001');
+        expect(result.storageKey).toBe('avatars/common-001.png');
+    });
+
+    it('IS-E-6: throws NOT_OWNED when item has no roleGrants and user has no persistent row', async function () {
+        catalogCache._replaceForTesting([
+            // Item has no roleGrants — cannot be granted as virtual perk
+            makeCatalogItem({ key: 'avatar.common.001', slot: 'avatar', enabled: true, roleGrants: undefined }),
+        ]);
         mongo.inventories.set('user-1', makeInventory('user-1', []));
 
         let thrown: InventoryEquipError | null = null;
@@ -481,12 +503,12 @@ describe('InventoryService.equipAsync', function () {
         expect(thrown.code).toBe('NOT_OWNED');
     });
 
-    it('IS-E-6: throws ROLE_LOCKED when only owned row is rolePerk and user role no longer in catalog roleGrants', async function () {
+    it('IS-E-7: throws ROLE_LOCKED when only persistent row is rolePerk and user role no longer in catalog roleGrants', async function () {
         // Item now only grants to Legendary, not Common
         catalogCache._replaceForTesting([
             makeCatalogItem({ key: 'avatar.common.001', slot: 'avatar', enabled: true, roleGrants: [Role.Legendary] }),
         ]);
-        // User owns it as rolePerk from when they were Legendary, now demoted to Common
+        // Legacy rolePerk row in DB from when user was Legendary, now demoted to Common
         mongo.inventories.set('user-1', makeInventory('user-1', [
             makeItem({ itemKey: 'avatar.common.001', source: 'rolePerk' }),
         ]));
@@ -506,7 +528,7 @@ describe('InventoryService.equipAsync', function () {
         expect(thrown.code).toBe('ROLE_LOCKED');
     });
 
-    it('IS-E-7: multi-source happy path — owns rolePerk (locked) AND shopPurchase (unlocked); equips successfully', async function () {
+    it('IS-E-8: multi-source happy path — owns rolePerk (locked) AND shopPurchase (unlocked); equips successfully', async function () {
         // Item only grants to Legendary now (rolePerk locked for Common)
         catalogCache._replaceForTesting([
             makeCatalogItem({ key: 'avatar.common.001', slot: 'avatar', enabled: true, roleGrants: [Role.Legendary] }),
@@ -541,7 +563,7 @@ describe('InventoryService.resolveEquippedAsync', function () {
         clearCatalog();
     });
 
-    it('IS-R-1: equipped slot with valid owned + equippable item → returns {itemKey, storageKey}', async function () {
+    it('IS-R-1: equipped slot with persistent owned + equippable item → returns {itemKey, storageKey}', async function () {
         catalogCache._replaceForTesting([
             makeCatalogItem({
                 key: 'avatar.common.001',
@@ -553,7 +575,7 @@ describe('InventoryService.resolveEquippedAsync', function () {
         ]);
         mongo.inventories.set('user-1', makeInventory(
             'user-1',
-            [makeItem({ itemKey: 'avatar.common.001', source: 'rolePerk' })],
+            [makeItem({ itemKey: 'avatar.common.001', source: 'default', dedupKey: 'default:x' })],
             { avatar: 'avatar.common.001' }
         ));
 
@@ -612,7 +634,7 @@ describe('InventoryService.resolveEquippedAsync', function () {
         ]);
         mongo.inventories.set('user-1', makeInventory(
             'user-1',
-            [makeItem({ itemKey: 'avatar.rare.001', source: 'rolePerk' })],
+            [makeItem({ itemKey: 'avatar.rare.001', source: 'default', dedupKey: 'default:x' })],
             { avatar: 'avatar.rare.001' }
         ));
 
@@ -626,13 +648,13 @@ describe('InventoryService.resolveEquippedAsync', function () {
         expect(result.itemKey).toBe('avatar.common.001');
     });
 
-    it('IS-R-4: equipped rolePerk item, user demoted → returns fallback', async function () {
+    it('IS-R-4: equipped Legendary-only item, user demoted to Common → returns fallback', async function () {
         catalogCache._replaceForTesting([
             makeCatalogItem({
                 key: 'avatar.legendary.001',
                 slot: 'avatar',
                 enabled: true,
-                roleGrants: [Role.Legendary], // user is now Common — locked
+                roleGrants: [Role.Legendary], // user is now Common — no virtual perk access
                 assets: { storageKey: 'avatars/legendary-001.png' },
                 displayOrder: 1,
             }),
@@ -645,9 +667,10 @@ describe('InventoryService.resolveEquippedAsync', function () {
                 displayOrder: 2,
             }),
         ]);
+        // Equipped key is legendary; no persistent rows at all (virtual-only world)
         mongo.inventories.set('user-1', makeInventory(
             'user-1',
-            [makeItem({ itemKey: 'avatar.legendary.001', source: 'rolePerk', dedupKey: 'rolePerk:Legendary:user-1:avatar.legendary.001' })],
+            [],
             { avatar: 'avatar.legendary.001' }
         ));
 
@@ -661,7 +684,36 @@ describe('InventoryService.resolveEquippedAsync', function () {
         expect(result.itemKey).toBe('avatar.common.001');
     });
 
-    it('IS-R-5: no fallback available → returns undefined', async function () {
+    it('IS-R-5: equipped Legendary item, user re-promoted to Legendary → returns that item (virtual perk access)', async function () {
+        catalogCache._replaceForTesting([
+            makeCatalogItem({
+                key: 'avatar.legendary.001',
+                slot: 'avatar',
+                enabled: true,
+                roleGrants: [Role.Legendary],
+                assets: { storageKey: 'avatars/legendary-001.png' },
+                displayOrder: 1,
+            }),
+        ]);
+        // Equipped key is legendary; user is now Legendary again
+        mongo.inventories.set('user-1', makeInventory(
+            'user-1',
+            [],
+            { avatar: 'avatar.legendary.001' }
+        ));
+
+        const result = await inventoryService.resolveEquippedAsync('user-1', Role.Legendary, 'avatar');
+
+        if (!result) {
+            fail('Expected result to be defined');
+            return;
+        }
+        // hasVirtualPerkAccess = true (Legendary role matches)
+        expect(result.itemKey).toBe('avatar.legendary.001');
+        expect(result.storageKey).toBe('avatars/legendary-001.png');
+    });
+
+    it('IS-R-6: no fallback available → returns undefined', async function () {
         // Catalog is empty — no equippable item for Common in avatar slot
         catalogCache._replaceForTesting([]);
         mongo.inventories.set('user-1', makeInventory('user-1', [], {}));
@@ -725,51 +777,3 @@ describe('InventoryService.seedDefaultsAsync', function () {
     });
 });
 
-// ---------------------------------------------------------------------------
-// reprojectPreferencesAsync
-// ---------------------------------------------------------------------------
-
-describe('InventoryService.reprojectPreferencesAsync (IS-RP)', function () {
-    let mongo: FakeMongoService;
-
-    beforeEach(function () {
-        mongo = new FakeMongoService();
-        inventoryService._setMongoServiceForTesting(mongo);
-    });
-
-    afterEach(function () {
-        inventoryService._setMongoServiceForTesting(null);
-        clearCatalog();
-    });
-
-    it('IS-RP-1: writes resolved storageKeys for both slots to the preference mirror', async function () {
-        const items: ICatalogItem[] = [
-            { key: 'avatar.common.001', slot: 'avatar', rarity: 'common', tags: [], assets: { storageKey: 'avatar/common/115_tfc/avatar.webp' }, enabled: true, roleGrants: [Role.Common, Role.Legendary], displayOrder: 1, createdAt: '2026-01-01' },
-            { key: 'cardback.default', slot: 'cardback', rarity: 'common', tags: [], assets: { storageKey: 'cardback/default/lorcana.webp' }, enabled: true, roleGrants: [Role.Common, Role.Legendary], displayOrder: 1, createdAt: '2026-01-01' },
-        ];
-        catalogCache._replaceForTesting(items);
-
-        // Give the user owned items + equipped state
-        mongo.inventories.set('user-1', {
-            userId: 'user-1',
-            items: [
-                { itemKey: 'avatar.common.001', source: 'default', grantedAt: '2026-01-01', context: {}, dedupKey: 'd1' },
-                { itemKey: 'cardback.default', source: 'default', grantedAt: '2026-01-01', context: {}, dedupKey: 'd2' },
-            ],
-            equipped: { avatar: 'avatar.common.001', cardback: 'cardback.default' },
-            updatedAt: '2026-01-01',
-        });
-
-        await inventoryService.reprojectPreferencesAsync('user-1', Role.Common);
-
-        expect(mongo.preferenceMirrorWrites.length).toBe(1);
-        const write = mongo.preferenceMirrorWrites[0];
-        if (!write) {
-            fail('Expected one preference mirror write');
-            return;
-        }
-        expect(write.userId).toBe('user-1');
-        expect(write.prefs.avatar).toBe('avatar/common/115_tfc/avatar.webp');
-        expect(write.prefs.cardback).toBe('cardback/default/lorcana.webp');
-    });
-});

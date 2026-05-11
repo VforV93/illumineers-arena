@@ -83,13 +83,13 @@ export const COLLECTION_NAMES = {
     CATALOG_ITEMS: 'CATALOG_items',
 
     /**
-     * Cosmetics inventory domain (Phase 0 scaffolding).
+     * Cosmetics inventory domain.
      *
      * Cosmetic item identity (`CATALOG_items.key`) is an **opaque, stable string**
      * decoupled from CDN paths. Storage paths live exclusively in `assets.storageKey`.
      *
      * Examples of valid keys:
-     *   `avatar.common.001`, `cardback.azurite-sea`, `title.season-12-champion`
+     *   `avatar.common.115_tfc`, `cardback.azurite-sea`, `title.season-12-champion`
      *
      * Never embed file paths in keys.
      */
@@ -2124,31 +2124,6 @@ class MongoDBService {
                 }
             );
         }, 'Error unequipping slot');
-    }
-
-    /**
-     * Projects inventory.equipped storageKeys into userProfiles.preferences as
-     * a mirror so legacy Gameboard reads of preferences.{avatar,cardback}
-     * continue to work. Only updates fields explicitly provided.
-     */
-    public updateUserPreferenceMirrorAsync(
-        userId: string,
-        prefs: { avatar?: string; cardback?: string }
-    ): Promise<void> {
-        return this.executeDbOperationAsync(async () => {
-            const set: Record<string, unknown> = {};
-            if (prefs.avatar !== undefined) {
-                set['preferences.avatar'] = prefs.avatar;
-            }
-            if (prefs.cardback !== undefined) {
-                set['preferences.cardback'] = prefs.cardback;
-            }
-            if (Object.keys(set).length === 0) {
-                return;
-            }
-            const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
-            await collection.updateOne({ id: userId }, { $set: set });
-        }, 'Error updating user preference mirror');
     }
 
     public getAllUserProfilesAsync(): Promise<IUserProfileDataEntity[]> {

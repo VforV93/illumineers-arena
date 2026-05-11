@@ -7,7 +7,7 @@
 
 import type { FindOneAndUpdateOptions, FindOptions, InsertOneOptions } from 'mongodb';
 import { grantInventoryItemWithClientAsync } from '../../server/cosmetics/grantUtils';
-import type { IInventoryGrant } from '../../server/cosmetics/InventoryTypes';
+import type { IInventoryGrant, PersistedGrantSource } from '../../server/cosmetics/InventoryTypes';
 import { COLLECTION_NAMES } from '../../server/services/MongoDBService';
 
 // ---------------------------------------------------------------------------
@@ -184,9 +184,9 @@ function makeGrant(
     return {
         userId: 'user-1',
         itemKey: 'avatar.common.001',
-        source: 'rolePerk',
+        source: 'default',
         context: { role: undefined },
-        dedupKey: 'rolePerk:Common:user-1:avatar.common.001',
+        dedupKey: 'default:user-1:avatar.common.001',
         createdAt: '2026-05-07T00:00:00.000Z',
         ...overrides,
     };
@@ -216,12 +216,12 @@ describe('grantInventoryItemWithClientAsync', function () {
             return;
         }
         expect(result.itemKey).toBe('avatar.common.001');
-        expect(result.source).toBe('rolePerk');
-        expect(result.dedupKey).toBe('rolePerk:Common:user-1:avatar.common.001');
+        expect(result.source).toBe('default');
+        expect(result.dedupKey).toBe('default:user-1:avatar.common.001');
 
         // One entry in the grants ledger
         expect(db.grants.docs.length).toBe(1);
-        expect(db.grants.docs[0].dedupKey).toBe('rolePerk:Common:user-1:avatar.common.001');
+        expect(db.grants.docs[0].dedupKey).toBe('default:user-1:avatar.common.001');
 
         // One inventory doc with one item
         expect(db.inventories.docs.length).toBe(1);
@@ -233,7 +233,7 @@ describe('grantInventoryItemWithClientAsync', function () {
     });
 
     it('GU-2: idempotent retry — same dedupKey twice, second returns null, ledger has 1 entry, items unchanged', async function () {
-        const grant = makeGrant({ dedupKey: 'rolePerk:Common:user-1:avatar.common.001' });
+        const grant = makeGrant({ dedupKey: 'default:user-1:avatar.common.001' });
 
         const first = await grantInventoryItemWithClientAsync(asClient(client), asDb(db), grant);
         const second = await grantInventoryItemWithClientAsync(asClient(client), asDb(db), grant);
@@ -260,11 +260,11 @@ describe('grantInventoryItemWithClientAsync', function () {
     it('GU-3: multi-grant aggregation — same user, two different dedupKeys, both succeed', async function () {
         const grant1 = makeGrant({
             itemKey: 'avatar.common.001',
-            dedupKey: 'rolePerk:Common:user-1:avatar.common.001',
+            dedupKey: 'default:user-1:avatar.common.001',
         });
         const grant2 = makeGrant({
             itemKey: 'cardback.common.001',
-            dedupKey: 'rolePerk:Common:user-1:cardback.common.001',
+            dedupKey: 'default:user-1:cardback.common.001',
         });
 
         const r1 = await grantInventoryItemWithClientAsync(asClient(client), asDb(db), grant1);
@@ -288,13 +288,13 @@ describe('grantInventoryItemWithClientAsync', function () {
     it('GU-4: multi-source same-itemKey — same itemKey, different source+dedupKey, both succeed', async function () {
         const grant1 = makeGrant({
             itemKey: 'avatar.common.001',
-            source: 'rolePerk',
-            dedupKey: 'rolePerk:Common:user-1:avatar.common.001',
+            source: 'default',
+            dedupKey: 'default:user-1:avatar.common.001',
         });
         const grant2 = makeGrant({
             itemKey: 'avatar.common.001',
-            source: 'default',
-            dedupKey: 'default:user-1:avatar.common.001',
+            source: 'adminGrant',
+            dedupKey: 'adminGrant:user-1:avatar.common.001',
         });
 
         const r1 = await grantInventoryItemWithClientAsync(asClient(client), asDb(db), grant1);
@@ -323,11 +323,11 @@ describe('grantInventoryItemWithClientAsync', function () {
     it('GU-5: different users isolated — grants for userA and userB produce separate inventory docs', async function () {
         const grantA = makeGrant({
             userId: 'user-A',
-            dedupKey: 'rolePerk:Common:user-A:avatar.common.001',
+            dedupKey: 'default:user-A:avatar.common.001',
         });
         const grantB = makeGrant({
             userId: 'user-B',
-            dedupKey: 'rolePerk:Common:user-B:avatar.common.001',
+            dedupKey: 'default:user-B:avatar.common.001',
         });
 
         await grantInventoryItemWithClientAsync(asClient(client), asDb(db), grantA);
@@ -350,5 +350,16 @@ describe('grantInventoryItemWithClientAsync', function () {
 
         expect((invA['items'] as unknown[]).length).toBe(1);
         expect((invB['items'] as unknown[]).length).toBe(1);
+    });
+
+    it('GU-rolePerk-throws: passing source "rolePerk" throws with "must never be persisted"', async function () {
+        const grant = makeGrant({
+            source: 'rolePerk' as unknown as PersistedGrantSource,
+            dedupKey: 'rolePerk:user-1:avatar.common.001',
+        });
+
+        await expectAsync(
+            grantInventoryItemWithClientAsync(asClient(client), asDb(db), grant)
+        ).toBeRejectedWithError(/must never be persisted/);
     });
 });

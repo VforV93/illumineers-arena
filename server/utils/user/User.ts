@@ -101,6 +101,13 @@ export class AuthenticatedUser extends User {
         return this.userData.createdAt;
     }
 
+    public setPreferenceField(field: 'avatar' | 'cardback', storageKey: string): void {
+        if (!this.userData.preferences) {
+            this.userData.preferences = { avatar: '', cardback: '' };
+        }
+        this.userData.preferences[field] = storageKey;
+    }
+
     public toJSON(): Record<string, any> {
         return {
             id: this.getId(),

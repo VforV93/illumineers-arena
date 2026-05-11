@@ -119,6 +119,9 @@ export class UserFactory {
 
             userData = await this.processModerationAsync(userData);
 
+            // In case user does not have role set, fallback to Common | SafeGuard
+            const effectiveRole = userData.role ?? Role.Common;
+
             // Resolve effective cosmetic preferences from inventory + current role for all slots.
             // Populates in-memory prefs so all callers of user.getPreferences() are correct.
             // No DB write — INV_userInventories.equipped is the source of truth.
@@ -126,7 +129,7 @@ export class UserFactory {
                 const ALL_COSMETIC_SLOTS: Slot[] = ['avatar', 'cardback', 'title', 'banner', 'background', 'dice'];
                 const resolvedPrefs: Partial<UserPreferences> = {};
                 for (const slot of ALL_COSMETIC_SLOTS) {
-                    const resolved = await inventoryService.resolveEquippedAsync(userData.id, userData.role, slot);
+                    const resolved = await inventoryService.resolveEquippedAsync(userData.id, effectiveRole, slot);
                     if (!resolved) {
                         continue;
                     }

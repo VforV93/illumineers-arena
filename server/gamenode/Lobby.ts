@@ -57,6 +57,7 @@ interface LobbySpectatorWrapper {
 interface LobbyUserWrapper extends LobbySpectatorWrapper {
     avatar: string;
     cardback: string;
+    background: string;
     state: 'connected' | 'disconnected';
     ready: boolean;
     deck?: Deck;
@@ -498,11 +499,12 @@ export class Lobby {
             return;
         }
 
-        const { avatar, cardback } = user.getPreferences();
+        const { avatar, cardback, background } = user.getPreferences();
 
         this.users.push(({
             id: user.getId(),
             cardback: cardback,
+            background: background,
             avatar: avatar,
             username: user.getUsername(),
             state: null,
@@ -632,10 +634,11 @@ export class Lobby {
             this.resendPendingFreeChatRequestIfReconnectingUser(user.getId());
             logger.info(`Lobby: setting state to connected for existing user ${user.getId()} with socket id ${socket.id}`, { lobbyId: this.id, userName: user.getUsername(), userId: user.getId() });
         } else {
-            const { avatar, cardback } = user.getPreferences();
+            const { avatar, cardback, background } = user.getPreferences();
             this.users.push({
                 id: user.getId(),
                 cardback: cardback,
+                background: background,
                 avatar: avatar,
                 username: user.getUsername(),
                 state: 'connected',
@@ -1567,8 +1570,8 @@ export class Lobby {
             setupData,
             this.cardDataGetter,
             router,
-            { id: 'dev_exe66', username: 'Order66', settings: { optionSettings: { autoSingleTarget: false }, avatar: this.users[0].avatar, cardback: this.users[0].cardback } },
-            { id: 'dev_th3w4y', username: 'ThisIsTheWay', settings: { optionSettings: { autoSingleTarget: false }, avatar: this.users[1].avatar, cardback: this.users[1].cardback } },
+            { id: 'dev_exe66', username: 'Order66', settings: { optionSettings: { autoSingleTarget: false }, avatar: this.users[0].avatar, cardback: this.users[0].cardback, background: this.users[0].background } },
+            { id: 'dev_th3w4y', username: 'ThisIsTheWay', settings: { optionSettings: { autoSingleTarget: false }, avatar: this.users[1].avatar, cardback: this.users[1].cardback, background: this.users[1].background } },
             undefined,
             this.users[0].user,
             this.users[1].user
@@ -1770,6 +1773,7 @@ export class Lobby {
                 username: user.username,
                 avatar: user.avatar,
                 cardback: user.cardback,
+                background: user.background,
                 role: user.role,
             })
         );

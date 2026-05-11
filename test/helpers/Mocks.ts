@@ -43,6 +43,7 @@ export class MockUser extends User {
         return {
             avatar: 'common/profile-1',
             cardback: null,
+            background: '1',
             sound: {
                 muteAllSound: false,
                 muteCardAndButtonClickSound: false,

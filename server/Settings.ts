@@ -19,6 +19,7 @@ const defaultSettings = {
     },
     avatar: 'avatar/common/115_tfc/avatar.webp',
     cardback: 'cardback/default/lorcana.webp',
+    background: '<PUT-HERE-NEW-DEFAULT-PATH>',
 };
 
 export interface IUser {
@@ -32,6 +33,7 @@ export interface IUser {
         }>;
         avatar: string;
         cardback: string;
+        background: string;
     }>;
     role: Role;
 }
@@ -42,6 +44,7 @@ interface IUserDefaults {
     username: string;
     avatar: string;
     cardback: string;
+    background: string;
     role: Role;
 }
 
@@ -54,6 +57,7 @@ export function getUserWithDefaultsSet(user: IUserDefaults): IUser {
             ...defaultSettings,
             avatar: user.avatar,
             cardback: user.cardback,
+            background: user.background,
         },
         blockList: [],
         promptedActionWindows: defaultWindows,

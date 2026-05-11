@@ -43,6 +43,7 @@ export class BotUser extends User {
         return {
             avatar: this._avatar,
             cardback: 'cardback/default/lorcana.webp',
+            background: '<PUT-HERE-NEW-DEFAULT-PATH>',
             sound: {
                 muteAllSound: true,
                 muteCardAndButtonClickSound: true,

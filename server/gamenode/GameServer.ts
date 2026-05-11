@@ -1255,6 +1255,41 @@ export class GameServer {
             }
         });
 
+        // FOLLOW THE SAME PATTERN TO CHANGE AVATAR AND CARDBACK
+        // app.post('/change-background', authMiddleware('change-background'),
+        //     requireBackgroundHandler(),
+        //     async (req, res, next) => {
+        //         try {
+        //             const { newBackground } = req.body;
+        //             const user = req.user as User;
+
+        //             if (!newBackground || typeof newBackground !== 'string') {
+        //                 logger.error(`GameServer (change-background): User ${user.getId()} submitted an invalid background ${newBackground}`);
+        //                 return res.status(400).json({
+        //                     success: false,
+        //                     message: 'Background invalid'
+        //                 });
+        //             }
+
+        //             const result = await this.userFactory.changeBackgroundAsync(user.getId(), newBackground);
+        //             if (result.success) {
+        //                 return res.status(200).json({
+        //                     success: true,
+        //                     message: 'Background successfully changed',
+        //                     background: result.background
+        //                 });
+        //             }
+        //             return res.status(403).json({
+        //                 success: result.success,
+        //                 message: result.message,
+        //             });
+        //         } catch (err) {
+        //             logger.error('GameServer (change-background) Server Error: ', err);
+        //             next(err);
+        //         }
+        //     });
+
+
         app.get('/get-card-map', authMiddleware(), (req, res, next) => {
             try {
                 return res.json(Array.from(this.cardDataGetter.cardMap.values()));

@@ -414,6 +414,13 @@ const CARDBACK_META: CardbackMeta[] = [
         rarity: CatalogItemRarity.Legendary,
         roleGrants: PREMIUM_ROLES,
     },
+    {
+        key: 'cardback.flowers',
+        storageKey: 'cardback/redeemable/flowers.webp',
+        label: 'Flowers',
+        rarity: CatalogItemRarity.Legendary,
+        roleGrants: [],
+    },
 ];
 
 // ---------------------------------------------------------------------------

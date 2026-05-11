@@ -2,9 +2,10 @@
  * PickerService.ts — Phase 4.5 (PR7)
  *
  * Server-composed view assembly for the FE cosmetics picker. Single read
- * endpoint per slot returns a flat, pre-sorted list with per-item status,
- * equipped flag, and status-specific hints. Optional `getSlotViewAsync` options
- * can pin equipped-owned rows ahead of other owned rows when sorting.
+ * endpoint per slot returns a flat, pre-sorted list (inventory rows plus
+ * role-gated catalog items only) with per-item status, equipped flag, and
+ * status-specific hints. Optional `getSlotViewAsync` options can pin
+ * equipped-owned rows ahead of other owned rows when sorting.
  */
 
 import type { Role } from '../utils/RoleUtils';
@@ -64,12 +65,15 @@ class PickerServiceImpl {
     }
 
     /**
-     * Returns the server-composed picker view for a given slot. Runs through
-     * the full catalog for that slot and classifies each item by acquisition
-     * status. Sort order: status band (owned, then shop, role, achievement,
-     * reward), then displayOrder (asc), then createdAt (asc). When
-     * `options.sortEquippedOwnedFirst` is true, among `owned` rows the equipped
-     * item sorts first; default is false (displayOrder only among owned).
+     * Returns the server-composed picker view for a given slot. Only includes
+     * catalog rows the client should list in preferences: items the user has in
+     * inventory, plus every enabled item that declares non-empty `roleGrants`
+     * (shown whether or not the user currently has that role). Each row is
+     * classified by acquisition status. Sort order: status band (owned, then
+     * shop, role, achievement, reward), then displayOrder (asc), then createdAt
+     * (asc). When `options.sortEquippedOwnedFirst` is true, among `owned` rows
+     * the equipped item sorts first; default is false (displayOrder only among
+     * owned).
      */
     public async getSlotViewAsync(
         userId: string,
@@ -84,9 +88,17 @@ class PickerServiceImpl {
 
         // 1. Inventory (with role-perk reconciliation).
         const inventory = await inventoryService.listAsync(userId, role);
+        const ownedKeys = new Set(inventory.items.map((it) => it.itemKey));
 
-        // 2. Catalog items for the slot, enabled only.
-        const catalogItems = catalogCache.listBySlot(slot).filter((i) => i.enabled);
+        // 2. Catalog items for the slot: enabled, and (in inventory OR role-gated in catalog).
+        const catalogItems = catalogCache
+            .listBySlot(slot)
+            .filter((i) => i.enabled)
+            .filter((i) => {
+                const grants = i.roleGrants;
+                const isRoleGated = grants !== undefined && grants.length > 0;
+                return ownedKeys.has(i.key) || isRoleGated;
+            });
 
         // 3. Active shop rotation + wallet (used for affordability).
         const dbService = await this.getMongoServiceAsync();

@@ -219,7 +219,7 @@ describe('PickerService.getSlotViewAsync', function () {
     });
 
     it('PV-5: lockedByShop when item is in active rotation and user lacks it', async function () {
-        const item = makeItem('av-shop', 'avatar', { roleGrants: [] });
+        const item = makeItem('av-shop', 'avatar', { roleGrants: [Role.Common] });
         catalogCache._replaceForTesting([item]);
         invFake.inventories.set('user-1', {
             userId: 'user-1',
@@ -250,7 +250,7 @@ describe('PickerService.getSlotViewAsync', function () {
     });
 
     it('PV-6: shop offer affordability tracks wallet balance (affordable)', async function () {
-        const item = makeItem('av-shop', 'avatar', { roleGrants: [] });
+        const item = makeItem('av-shop', 'avatar', { roleGrants: [Role.Common] });
         catalogCache._replaceForTesting([item]);
         invFake.inventories.set('user-1', {
             userId: 'user-1',
@@ -278,7 +278,7 @@ describe('PickerService.getSlotViewAsync', function () {
     });
 
     it('PV-7: shop offer perUserRemaining accounts for prior purchases', async function () {
-        const item = makeItem('av-shop', 'avatar', { roleGrants: [] });
+        const item = makeItem('av-shop', 'avatar', { roleGrants: [Role.Common] });
         catalogCache._replaceForTesting([item]);
         invFake.inventories.set('user-1', {
             userId: 'user-1',
@@ -310,7 +310,7 @@ describe('PickerService.getSlotViewAsync', function () {
     });
 
     it('PV-8: lockedByAchievement when item has achievement: tag', async function () {
-        const item = makeItem('av-ach', 'avatar', { roleGrants: [], tags: ['achievement:first-win'] });
+        const item = makeItem('av-ach', 'avatar', { roleGrants: [Role.Common], tags: ['achievement:first-win'] });
         catalogCache._replaceForTesting([item]);
         invFake.inventories.set('user-1', {
             userId: 'user-1',
@@ -330,7 +330,7 @@ describe('PickerService.getSlotViewAsync', function () {
         expect(entry.equipped).toBe(false);
     });
 
-    it('PV-9: lockedByReward as fallback when no other condition matches', async function () {
+    it('PV-9: items with no inventory and no roleGrants are omitted from the view', async function () {
         const item = makeItem('av-rew', 'avatar', { roleGrants: [], tags: [] });
         catalogCache._replaceForTesting([item]);
         invFake.inventories.set('user-1', {
@@ -339,7 +339,21 @@ describe('PickerService.getSlotViewAsync', function () {
             equipped: {},
             updatedAt: '2026-01-01',
         });
-        // No rotation
+        pickFake.rotation = null;
+
+        const view = await pickerService.getSlotViewAsync('user-1', Role.Common, 'avatar');
+        expect(view.items.length).toBe(0);
+    });
+
+    it('PV-9b: lockedByReward when role-gated item matches no other branch', async function () {
+        const item = makeItem('av-rew', 'avatar', { roleGrants: [Role.Common], tags: [] });
+        catalogCache._replaceForTesting([item]);
+        invFake.inventories.set('user-1', {
+            userId: 'user-1',
+            items: [],
+            equipped: {},
+            updatedAt: '2026-01-01',
+        });
         pickFake.rotation = null;
 
         const view = await pickerService.getSlotViewAsync('user-1', Role.Common, 'avatar');
@@ -388,18 +402,16 @@ describe('PickerService.getSlotViewAsync', function () {
         pickFake.rotation = null;
 
         const view = await pickerService.getSlotViewAsync('user-1', Role.Common, 'avatar');
-        expect(view.items.length).toBe(3);
-        const [first, second, third] = view.items;
-        if (!first || !second || !third) {
-            fail('expected three entries');
+        expect(view.items.length).toBe(2);
+        const [first, second] = view.items;
+        if (!first || !second) {
+            fail('expected two entries');
             return;
         }
         expect(first.catalog.key).toBe('av-a');
         expect(first.equipped).toBe(false);
         expect(second.catalog.key).toBe('av-b');
         expect(second.equipped).toBe(true);
-        expect(third.catalog.key).toBe('av-c');
-        expect(third.status).toBe('lockedByReward');
     });
 
     it('PV-11b: sortEquippedOwnedFirst pins equipped owned before other owned', async function () {
@@ -417,23 +429,31 @@ describe('PickerService.getSlotViewAsync', function () {
 
         const opts: IPickerGetSlotViewOptions = { sortEquippedOwnedFirst: true };
         const view = await pickerService.getSlotViewAsync('user-1', Role.Common, 'avatar', opts);
-        expect(view.items.length).toBe(3);
-        const [first, second, third] = view.items;
-        if (!first || !second || !third) {
-            fail('expected three entries');
+        expect(view.items.length).toBe(2);
+        const [first, second] = view.items;
+        if (!first || !second) {
+            fail('expected two entries');
             return;
         }
         expect(first.catalog.key).toBe('av-b');
         expect(first.equipped).toBe(true);
         expect(second.catalog.key).toBe('av-a');
         expect(second.status).toBe('owned');
-        expect(third.catalog.key).toBe('av-c');
-        expect(third.status).toBe('lockedByReward');
     });
 
     it('PV-12: tie-broken by displayOrder asc among items with same status', async function () {
-        const item1 = makeItem('av-high', 'avatar', { roleGrants: [], tags: [], displayOrder: 5, createdAt: '2026-01-01' });
-        const item2 = makeItem('av-low', 'avatar', { roleGrants: [], tags: [], displayOrder: 1, createdAt: '2026-01-01' });
+        const item1 = makeItem('av-high', 'avatar', {
+            roleGrants: [Role.Common],
+            tags: [],
+            displayOrder: 5,
+            createdAt: '2026-01-01',
+        });
+        const item2 = makeItem('av-low', 'avatar', {
+            roleGrants: [Role.Common],
+            tags: [],
+            displayOrder: 1,
+            createdAt: '2026-01-01',
+        });
         catalogCache._replaceForTesting([item1, item2]);
         invFake.inventories.set('user-1', {
             userId: 'user-1',

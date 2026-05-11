@@ -15,6 +15,7 @@ import { inventoryService, type IMongoServiceLike } from '../../server/cosmetics
 import { catalogCache } from '../../server/cosmetics/CatalogCache';
 import { Role } from '../../server/utils/RoleUtils';
 import type { ICatalogItem, Slot } from '../../server/cosmetics/CatalogTypes';
+import { CatalogItemRarity } from '../../server/cosmetics/CatalogTypes';
 import type { IInventoryGrant, IInventoryItem, IUserInventory } from '../../server/cosmetics/InventoryTypes';
 import type { IShopRotation } from '../../server/cosmetics/ShopTypes';
 
@@ -78,7 +79,7 @@ function makeItem(key: string, slot: Slot, overrides: Partial<ICatalogItem> = {}
     return {
         key,
         slot,
-        rarity: 'common',
+        rarity: CatalogItemRarity.Common,
         tags: [],
         assets: { storageKey: `cdn/${key}.webp` },
         enabled: true,

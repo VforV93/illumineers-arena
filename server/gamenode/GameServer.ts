@@ -29,8 +29,9 @@ import { getBotOpponents, getDeckByName } from '../bot/BotDeckProvider';
 import type { IDecklistInternal, IInternalCardEntry } from '../utils/deck/DeckInterfaces';
 import { authMiddleware, requireCardVariantHandler, requireModerator, requireRole } from '../middleware/AuthMiddleWare';
 import { catalogCache } from '../cosmetics/CatalogCache';
-import type { ICatalogItem, Slot } from '../cosmetics/CatalogTypes';
-import { catalogItemSchema } from '../cosmetics/CatalogTypes';
+import { catalogRarityPriceCache } from '../cosmetics/CatalogRarityPriceCache';
+import type { ICatalogItem, ICatalogRarityPriceRow, Slot } from '../cosmetics/CatalogTypes';
+import { catalogItemSchema, CatalogItemRarity, catalogRarityPriceUpsertBodySchema } from '../cosmetics/CatalogTypes';
 import { inventoryService, InventoryEquipError } from '../cosmetics/InventoryService';
 import { equipRequestSchema, inventoryGrantSchema } from '../cosmetics/InventoryTypes';
 import type { IInventoryItemContext } from '../cosmetics/InventoryTypes';
@@ -203,6 +204,7 @@ export class GameServer {
         const mongoServiceForConfig = await getMongoDbServiceAsync();
         if (mongoServiceForConfig) {
             await loadRankingConfigFromDb(mongoServiceForConfig);
+            await catalogRarityPriceCache.refreshAsync();
             await catalogCache.refreshAsync();
         } else {
             logger.warn('GameServer: MongoDB not available during startup; ranking config will use defaults');
@@ -909,11 +911,68 @@ export class GameServer {
                 if (!dbService) {
                     return res.status(503).json({ success: false, message: 'Database unavailable' });
                 }
+                await catalogRarityPriceCache.refreshAsync();
                 await catalogCache.refreshAsync();
                 const count = catalogCache.getItemCount();
-                return res.status(200).json({ success: true, count });
+                const rarityPriceCount = catalogRarityPriceCache.listRowsFromCache().length;
+                return res.status(200).json({ success: true, count, rarityPriceCount });
             } catch (err) {
                 logger.error('GameServer (admin/catalog/refresh) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/admin/catalog/rarity-prices', authMiddleware('admin/catalog/rarity-prices'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const rows = await dbService.listCatalogRarityPricesAsync();
+                return res.status(200).json({ rows });
+            } catch (err) {
+                logger.error('GameServer (admin/catalog/rarity-prices GET) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.put('/admin/catalog/rarity-prices/:rarity', authMiddleware('admin/catalog/rarity-prices'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const rarityParam = req.params.rarity;
+                if (!Object.values(CatalogItemRarity).includes(rarityParam as CatalogItemRarity)) {
+                    return res.status(400).json({ success: false, message: `Unknown rarity: ${rarityParam}` });
+                }
+                const rarity = rarityParam as CatalogItemRarity;
+                const parsed = catalogRarityPriceUpsertBodySchema.safeParse(req.body);
+                if (!parsed.success) {
+                    const message = parsed.error.errors.map((e) => `${e.path.join('.')}: ${e.message}`).join('; ');
+                    return res.status(400).json({ success: false, message });
+                }
+                const row: ICatalogRarityPriceRow = { rarity, priceTix: parsed.data.priceTix };
+                await dbService.upsertCatalogRarityPriceAsync(row);
+                await catalogRarityPriceCache.refreshAsync();
+                return res.status(200).json({ success: true, row });
+            } catch (err) {
+                logger.error('GameServer (admin/catalog/rarity-prices PUT) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/admin/catalog/rarity-prices/refresh', authMiddleware('admin/catalog/rarity-prices/refresh'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                await catalogRarityPriceCache.refreshAsync();
+                const rarityPriceCount = catalogRarityPriceCache.listRowsFromCache().length;
+                return res.status(200).json({ success: true, rarityPriceCount });
+            } catch (err) {
+                logger.error('GameServer (admin/catalog/rarity-prices/refresh) Server Error: ', err);
                 next(err);
             }
         });

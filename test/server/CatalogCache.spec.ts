@@ -7,6 +7,7 @@
 
 import { catalogCache } from '../../server/cosmetics/CatalogCache';
 import type { ICatalogItem } from '../../server/cosmetics/CatalogTypes';
+import { CatalogItemRarity } from '../../server/cosmetics/CatalogTypes';
 import { Role } from '../../server/utils/RoleUtils';
 
 describe('CatalogCache', () => {
@@ -37,7 +38,7 @@ describe('CatalogCache', () => {
             {
                 key: 'avatar.common.115_tfc',
                 slot: 'avatar',
-                rarity: 'common',
+                rarity: CatalogItemRarity.Common,
                 tags: [],
                 assets: { storageKey: 'avatar/common/115_tfc/avatar.webp', label: 'A' },
                 enabled: true,
@@ -48,7 +49,7 @@ describe('CatalogCache', () => {
             {
                 key: 'avatar.legendary.001',
                 slot: 'avatar',
-                rarity: 'legendary',
+                rarity: CatalogItemRarity.Legendary,
                 tags: [],
                 assets: { storageKey: 'avatar/legendary/profile-1.webp', label: 'L' },
                 enabled: true,
@@ -59,7 +60,7 @@ describe('CatalogCache', () => {
             {
                 key: 'cardback.default',
                 slot: 'cardback',
-                rarity: 'common',
+                rarity: CatalogItemRarity.Common,
                 tags: [],
                 assets: { storageKey: 'cardback/default/lorcana.webp', label: 'D' },
                 enabled: true,
@@ -70,7 +71,7 @@ describe('CatalogCache', () => {
             {
                 key: 'avatar.disabled',
                 slot: 'avatar',
-                rarity: 'common',
+                rarity: CatalogItemRarity.Common,
                 tags: [],
                 assets: { storageKey: 'avatar/disabled.webp', label: 'X' },
                 enabled: false,
@@ -109,7 +110,7 @@ describe('CatalogCache', () => {
             const titleItem: ICatalogItem = {
                 key: 'title.test',
                 slot: 'title',
-                rarity: 'common',
+                rarity: CatalogItemRarity.Common,
                 tags: [],
                 assets: { label: 'T' },
                 enabled: true,

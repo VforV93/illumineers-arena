@@ -2,7 +2,7 @@
  * seedCosmetics.ts — PR3b (Phase 1)
  *
  * Idempotent seed orchestrator for the cosmetics stack.
- * Covers CATALOG_items and SHOP_rotations.
+ * Covers CATALOG_rarityPrices, CATALOG_items and SHOP_rotations.
  *
  * Usage:
  *   npm run seed:cosmetics            # full seed (default)
@@ -10,9 +10,12 @@
  */
 
 import * as dotenv from 'dotenv';
+import type { Db } from 'mongodb';
 import { MongoClient } from 'mongodb';
 import process from 'process';
 import { MONGODB_DATABASE_NAME, COLLECTION_NAMES } from '../server/services/MongoDBService';
+import { CatalogItemRarity } from '../server/cosmetics/CatalogTypes';
+import { DEFAULT_CATALOG_RARITY_PRICE_TIX } from '../server/cosmetics/catalogRarityDefaults';
 import { buildDefaultCatalog } from '../server/data/defaultCatalog';
 import { buildDefaultShopRotation } from '../server/data/defaultShopRotation';
 import type { ICatalogItemSeed } from '../server/data/defaultCatalog';
@@ -52,6 +55,23 @@ function countBySlot(items: ICatalogItemSeed[]): Map<string, number> {
     return counts;
 }
 
+async function seedCatalogRarityPrices(db: Db, nowIso: string): Promise<void> {
+    const coll = db.collection(COLLECTION_NAMES.CATALOG_RARITY_PRICES);
+    for (const [rarityKey, price] of Object.entries(DEFAULT_CATALOG_RARITY_PRICE_TIX)) {
+        const rarity = rarityKey as CatalogItemRarity;
+        await coll.updateOne(
+            { rarity },
+            { $set: { rarity, priceTix: price, updatedAt: nowIso } },
+            { upsert: true }
+        );
+    }
+    await coll.updateOne(
+        { rarity: CatalogItemRarity.Iconic },
+        { $set: { rarity: CatalogItemRarity.Iconic, priceTix: null, updatedAt: nowIso } },
+        { upsert: true }
+    );
+}
+
 // ---------------------------------------------------------------------------
 // Full seed
 // ---------------------------------------------------------------------------
@@ -59,6 +79,8 @@ function countBySlot(items: ICatalogItemSeed[]): Map<string, number> {
 async function seedAsync(client: MongoClient): Promise<void> {
     const db = client.db(MONGODB_DATABASE_NAME);
     const now = new Date().toISOString();
+
+    await seedCatalogRarityPrices(db, now);
 
     // --- Build data fixtures ---
     const catalogItems = buildDefaultCatalog(now);
@@ -113,6 +135,7 @@ async function verifyAsync(client: MongoClient): Promise<boolean> {
     const now = new Date();
 
     const catalogCollection = db.collection(COLLECTION_NAMES.CATALOG_ITEMS);
+    const rarityPricesCollection = db.collection(COLLECTION_NAMES.CATALOG_RARITY_PRICES);
     const rotationsCollection = db.collection(COLLECTION_NAMES.SHOP_ROTATIONS);
 
     // Catalog counts per slot
@@ -125,6 +148,9 @@ async function verifyAsync(client: MongoClient): Promise<boolean> {
         console.log(`  ${padRight(slot + ':', 12)} ${count}`);
     }
 
+    const rarityPriceCount = await rarityPricesCollection.countDocuments();
+    console.log(`\nCatalog rarity price rows (CATALOG_rarityPrices): ${rarityPriceCount}`);
+
     // Rotation counts
     const totalRotations = await rotationsCollection.countDocuments();
     const activeRotations = await rotationsCollection.countDocuments({
@@ -134,9 +160,14 @@ async function verifyAsync(client: MongoClient): Promise<boolean> {
     console.log(`\nShop rotations: ${totalRotations} total, ${activeRotations} active`);
 
     const totalCatalogCount = slotAgg.reduce((sum, r) => sum + r.count, 0);
-    const allOk = totalCatalogCount > 0;
+    const allOk = totalCatalogCount > 0 && rarityPriceCount > 0;
     if (!allOk) {
-        console.error('\nNo catalog items found — run `npm run seed:cosmetics` first.');
+        if (totalCatalogCount === 0) {
+            console.error('\nNo catalog items found — run `npm run seed:cosmetics` first.');
+        }
+        if (rarityPriceCount === 0) {
+            console.error('\nNo catalog rarity price rows — run `npm run seed:cosmetics` first.');
+        }
     } else {
         console.log('\nAll checks passed.');
     }

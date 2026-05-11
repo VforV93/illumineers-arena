@@ -9,12 +9,13 @@ import { resolveEffectiveItem } from '../../server/cosmetics/migrationHelpers';
 import { catalogCache } from '../../server/cosmetics/CatalogCache';
 import { Role } from '../../server/utils/RoleUtils';
 import type { ICatalogItem } from '../../server/cosmetics/CatalogTypes';
+import { CatalogItemRarity } from '../../server/cosmetics/CatalogTypes';
 
 describe('resolveEffectiveItem', () => {
     const items: ICatalogItem[] = [
-        { key: 'avatar.common.115_tfc', slot: 'avatar', rarity: 'common', tags: [], assets: { storageKey: 'avatar/common/115_tfc/avatar.webp' }, enabled: true, roleGrants: [Role.Common, Role.Legendary], displayOrder: 1, createdAt: '2026-01-01' },
-        { key: 'avatar.legendary.001', slot: 'avatar', rarity: 'legendary', tags: [], assets: { storageKey: 'avatar/legendary/profile-1.webp' }, enabled: true, roleGrants: [Role.Legendary], displayOrder: 13, createdAt: '2026-01-01' },
-        { key: 'avatar.disabled', slot: 'avatar', rarity: 'common', tags: [], assets: { storageKey: 'avatar/disabled.webp' }, enabled: false, roleGrants: [Role.Common, Role.Legendary], displayOrder: 99, createdAt: '2026-01-01' },
+        { key: 'avatar.common.115_tfc', slot: 'avatar', rarity: CatalogItemRarity.Common, tags: [], assets: { storageKey: 'avatar/common/115_tfc/avatar.webp' }, enabled: true, roleGrants: [Role.Common, Role.Legendary], displayOrder: 1, createdAt: '2026-01-01' },
+        { key: 'avatar.legendary.001', slot: 'avatar', rarity: CatalogItemRarity.Legendary, tags: [], assets: { storageKey: 'avatar/legendary/profile-1.webp' }, enabled: true, roleGrants: [Role.Legendary], displayOrder: 13, createdAt: '2026-01-01' },
+        { key: 'avatar.disabled', slot: 'avatar', rarity: CatalogItemRarity.Common, tags: [], assets: { storageKey: 'avatar/disabled.webp' }, enabled: false, roleGrants: [Role.Common, Role.Legendary], displayOrder: 99, createdAt: '2026-01-01' },
     ];
 
     beforeEach(() => {

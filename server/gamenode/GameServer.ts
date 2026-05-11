@@ -30,7 +30,6 @@ import type { IDecklistInternal, IInternalCardEntry } from '../utils/deck/DeckIn
 import { authMiddleware, requireCardVariantHandler, requireModerator, requireRole } from '../middleware/AuthMiddleWare';
 import { assetCatalogCache } from '../services/AssetCatalogCache';
 import type { AssetType, IAssetCatalogEntity } from '../services/MongoDBInterfaces';
-import { buildDefaultAssetsCatalog } from '../data/defaultAssetsCatalog';
 import { UserFactory } from '../utils/user/UserFactory';
 import { Role, RoleSource } from '../utils/RoleUtils';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
@@ -951,7 +950,7 @@ export class GameServer {
                 // roleLocked: enabled, non-redeemable, role not in allowedRoles — shown disabled
                 // locked: enabled, redeemable — reserved for the future redeem flow
                 const bucketize = (type: AssetType) => {
-                    const all = assetCatalogCache.listByType(type);
+                    const all = assetCatalogCache.listByType(type).filter((a) => a.enabled === true);
                     return {
                         available: all.filter((a) => assetCatalogCache.isEquippableByRole(a, role)),
                         roleLocked: all.filter((a) => !a.redeemable && !a.allowedRoles.includes(role)),
@@ -972,21 +971,17 @@ export class GameServer {
         // Admin asset management — gated to SuperMod so non-engineers can manage
         // the catalog without redeploys. Each mutation refreshes the in-memory
         // cache so changes are visible to the gating logic immediately.
-        // Re-applies the canonical default catalog (idempotent upserts) and
-        // refreshes the in-memory cache. Use to push newly added defaults from
-        // code into the live database without a redeploy.
+        // Reloads the in-memory catalog from MongoDB (no code-defined defaults).
         app.post('/admin/assets/seed', authMiddleware('admin/assets/seed'), requireRole(Role.SuperMod), async (req, res, next) => {
             try {
                 const dbService = await getMongoDbServiceAsync();
                 if (!dbService) {
                     return res.status(503).json({ success: false, message: 'Database unavailable' });
                 }
-                const assets = buildDefaultAssetsCatalog();
-                for (const asset of assets) {
-                    await dbService.upsertAssetAsync(asset);
-                }
                 await assetCatalogCache.refreshAsync();
-                return res.status(200).json({ success: true, count: assets.length });
+                const count =
+                    assetCatalogCache.listByType('profile').length + assetCatalogCache.listByType('cardback').length;
+                return res.status(200).json({ success: true, count });
             } catch (err) {
                 logger.error('GameServer (admin/assets/seed) Server Error: ', err);
                 next(err);

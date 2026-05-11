@@ -3,6 +3,7 @@ import { creditTixWithClientAsync } from '../wallet/WalletUtils';
 import { logger } from '../logger';
 import * as Contract from '../game/core/utils/Contract';
 import type {
+    IAssetCatalogEntity,
     IDeckDataEntity,
     IDeckStatsEntity,
     IDailyGameStatsEntity,
@@ -69,6 +70,8 @@ export const COLLECTION_NAMES = {
     TIX_WALLETS: 'TIX_wallets',
     TIX_LEDGER: 'TIX_ledger',
     RANK_SEASON_HISTORY: 'RANK_seasonHistory',
+    // Profile personalization catalog (avatars, cardbacks)
+    ASSETS_CATALOG: 'assetsCatalog',
 } as const;
 
 interface IUserScopedGameRecordFilters {
@@ -279,6 +282,11 @@ class MongoDBService {
             const tixLedger = this.db.collection(COLLECTION_NAMES.TIX_LEDGER);
             await tixLedger.createIndex({ dedupKey: 1 }, { unique: true });
             await tixLedger.createIndex({ userId: 1, createdAt: -1 });
+
+            // Assets catalog indexes
+            const assetsCatalog = this.db.collection(COLLECTION_NAMES.ASSETS_CATALOG);
+            await assetsCatalog.createIndex({ id: 1 }, { unique: true });
+            await assetsCatalog.createIndex({ type: 1, order: 1 });
 
             // Season history indexes
             const rankSeasonHistory = this.db.collection(COLLECTION_NAMES.RANK_SEASON_HISTORY);
@@ -1527,6 +1535,41 @@ class MongoDBService {
                 await collection.replaceOne({ id: set.id }, set, { upsert: true });
             }
         }, 'Error upserting lorcana sets');
+    }
+
+    // --- Assets Catalog Methods ---
+
+    public listAssetsAsync(includeDisabled = false): Promise<IAssetCatalogEntity[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.ASSETS_CATALOG);
+            const filter = includeDisabled ? {} : { enabled: true };
+            const docs = await collection.find(filter).sort({ type: 1, order: 1 }).toArray();
+            return docs as unknown as IAssetCatalogEntity[];
+        }, 'Error fetching assets catalog');
+    }
+
+    public getAssetByIdAsync(id: string): Promise<IAssetCatalogEntity | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.ASSETS_CATALOG);
+            const doc = await collection.findOne({ id });
+            return (doc as unknown as IAssetCatalogEntity | null) ?? null;
+        }, 'Error fetching asset by id');
+    }
+
+    public upsertAssetAsync(asset: IAssetCatalogEntity): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.ASSETS_CATALOG);
+            const { _id, ...rest } = asset;
+            await collection.replaceOne({ id: asset.id }, rest, { upsert: true });
+        }, 'Error upserting asset');
+    }
+
+    public deleteAssetAsync(id: string): Promise<boolean> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.ASSETS_CATALOG);
+            const res = await collection.deleteOne({ id });
+            return res.deletedCount === 1;
+        }, 'Error deleting asset');
     }
 
     // --- Deck Stats Methods ---

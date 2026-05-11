@@ -22,6 +22,7 @@
     "populate:server-settings": "ts-node scripts/seedServerSettings.ts",
     "populate:lorcana-sets": "ts-node scripts/seedLorcanaSets.ts",
     "populate:dev-data": "ts-node scripts/seedDevData.ts",
+    "populate:catalogue-data": "ts-node scripts/seedAssetsCatalog.ts",
     "stats:aggregate": "ts-node scripts/aggregateDailyGameStats.ts",
     "stats:rollup": "ts-node scripts/aggregateRollupStats.ts",
     "stats:rollup:weekly": "ts-node scripts/aggregateRollupStats.ts --mode weekly",

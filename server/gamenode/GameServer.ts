@@ -27,7 +27,10 @@ import { BotSocket } from '../bot/BotSocket';
 import { BotPlayer } from '../bot/BotPlayer';
 import { getBotOpponents, getDeckByName } from '../bot/BotDeckProvider';
 import type { IDecklistInternal, IInternalCardEntry } from '../utils/deck/DeckInterfaces';
-import { authMiddleware, requireCardBackHandler, requireCardVariantHandler, requireModerator } from '../middleware/AuthMiddleWare';
+import { authMiddleware, requireCardVariantHandler, requireModerator, requireRole } from '../middleware/AuthMiddleWare';
+import { assetCatalogCache } from '../services/AssetCatalogCache';
+import type { AssetType, IAssetCatalogEntity } from '../services/MongoDBInterfaces';
+import { buildDefaultAssetsCatalog } from '../data/defaultAssetsCatalog';
 import { UserFactory } from '../utils/user/UserFactory';
 import { Role, RoleSource } from '../utils/RoleUtils';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
@@ -67,6 +70,41 @@ interface ILobbyMapping {
     lobbyId: string;
     role: UserRole;
 }
+
+/** Returns the validated asset on success, or a string error message on failure. */
+const validateAssetPayload = (body: unknown): IAssetCatalogEntity | string => {
+    const a = body as Partial<IAssetCatalogEntity> | null;
+    if (!a || typeof a !== 'object') {
+        return 'Body must be an asset object';
+    }
+    if (!a.id || typeof a.id !== 'string') {
+        return 'id is required';
+    }
+    if (a.type !== 'profile' && a.type !== 'cardback') {
+        return 'type must be "profile" or "cardback"';
+    }
+    if (typeof a.order !== 'number') {
+        return 'order must be a number';
+    }
+    if (!a.storageKey || typeof a.storageKey !== 'string') {
+        return 'storageKey is required';
+    }
+    if (!Array.isArray(a.allowedRoles)) {
+        return 'allowedRoles must be an array';
+    }
+    return {
+        id: a.id,
+        type: a.type,
+        order: a.order,
+        storageKey: a.storageKey,
+        label: a.label,
+        allowedRoles: a.allowedRoles as Role[],
+        redeemable: !!a.redeemable,
+        priceTix: a.priceTix,
+        enabled: a.enabled !== false,
+        createdAt: a.createdAt ?? new Date().toISOString(),
+    };
+};
 
 type NewGameStartBlockReasonCode = 'MAINTENANCE_LOCKED' | 'TOO_MANY_ONGOING_GAMES';
 
@@ -184,6 +222,7 @@ export class GameServer {
         const mongoServiceForConfig = await getMongoDbServiceAsync();
         if (mongoServiceForConfig) {
             await loadRankingConfigFromDb(mongoServiceForConfig);
+            await assetCatalogCache.refreshAsync();
         } else {
             logger.warn('GameServer: MongoDB not available during startup; ranking config will use defaults');
         }
@@ -865,7 +904,6 @@ export class GameServer {
         });
 
         app.post('/change-cardback', authMiddleware('change-cardback'),
-            requireCardBackHandler(),
             async (req, res, next) => {
                 try {
                     const { newCardback } = req.body;
@@ -896,6 +934,130 @@ export class GameServer {
                     next(err);
                 }
             });
+
+        // Profile-personalization assets catalog --------------------------------
+        // Returns all enabled assets split by type and bucket. `available` is
+        // what the caller's role may equip now; `locked` is reserved for the
+        // future redeem flow (redeemable-only assets, surfaced as previews).
+        app.get('/assets/catalog', authMiddleware('assets-catalog'), async (req, res, next) => {
+            try {
+                if (!assetCatalogCache.isLoaded()) {
+                    await assetCatalogCache.refreshAsync();
+                }
+                const user = req.user as User;
+                const role = user.getRole();
+
+                // available: equippable now (enabled, non-redeemable, role allowed)
+                // roleLocked: enabled, non-redeemable, role not in allowedRoles — shown disabled
+                // locked: enabled, redeemable — reserved for the future redeem flow
+                const bucketize = (type: AssetType) => {
+                    const all = assetCatalogCache.listByType(type);
+                    return {
+                        available: all.filter((a) => assetCatalogCache.isEquippableByRole(a, role)),
+                        roleLocked: all.filter((a) => !a.redeemable && !a.allowedRoles.includes(role)),
+                        locked: all.filter((a) => a.redeemable),
+                    };
+                };
+
+                return res.status(200).json({
+                    profile: bucketize('profile'),
+                    cardback: bucketize('cardback'),
+                });
+            } catch (err) {
+                logger.error('GameServer (assets/catalog) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        // Admin asset management — gated to SuperMod so non-engineers can manage
+        // the catalog without redeploys. Each mutation refreshes the in-memory
+        // cache so changes are visible to the gating logic immediately.
+        // Re-applies the canonical default catalog (idempotent upserts) and
+        // refreshes the in-memory cache. Use to push newly added defaults from
+        // code into the live database without a redeploy.
+        app.post('/admin/assets/seed', authMiddleware('admin/assets/seed'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const assets = buildDefaultAssetsCatalog();
+                for (const asset of assets) {
+                    await dbService.upsertAssetAsync(asset);
+                }
+                await assetCatalogCache.refreshAsync();
+                return res.status(200).json({ success: true, count: assets.length });
+            } catch (err) {
+                logger.error('GameServer (admin/assets/seed) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/admin/assets', authMiddleware('admin/assets'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const parsed = validateAssetPayload(req.body);
+                if (typeof parsed === 'string') {
+                    return res.status(400).json({ success: false, message: parsed });
+                }
+                const existing = await dbService.getAssetByIdAsync(parsed.id);
+                if (existing) {
+                    return res.status(409).json({ success: false, message: 'Asset id already exists — use PUT to update' });
+                }
+                await dbService.upsertAssetAsync(parsed);
+                await assetCatalogCache.refreshAsync();
+                return res.status(201).json({ success: true, asset: parsed });
+            } catch (err) {
+                logger.error('GameServer (admin/assets POST) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.put('/admin/assets/:id', authMiddleware('admin/assets'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const id = req.params.id;
+                const existing = await dbService.getAssetByIdAsync(id);
+                if (!existing) {
+                    return res.status(404).json({ success: false, message: 'Asset not found' });
+                }
+                const merged = { ...existing, ...(req.body as Partial<IAssetCatalogEntity>), id };
+                const parsed = validateAssetPayload(merged);
+                if (typeof parsed === 'string') {
+                    return res.status(400).json({ success: false, message: parsed });
+                }
+                await dbService.upsertAssetAsync(parsed);
+                await assetCatalogCache.refreshAsync();
+                return res.status(200).json({ success: true, asset: parsed });
+            } catch (err) {
+                logger.error('GameServer (admin/assets PUT) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.delete('/admin/assets/:id', authMiddleware('admin/assets'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const removed = await dbService.deleteAssetAsync(req.params.id);
+                if (!removed) {
+                    return res.status(404).json({ success: false, message: 'Asset not found' });
+                }
+                await assetCatalogCache.refreshAsync();
+                return res.status(200).json({ success: true });
+            } catch (err) {
+                logger.error('GameServer (admin/assets DELETE) Server Error: ', err);
+                next(err);
+            }
+        });
 
 
         app.get('/get-card-map', authMiddleware(), (req, res, next) => {

@@ -31,7 +31,7 @@ describe('CatalogCache', () => {
     describe('with seeded items', () => {
         const items: ICatalogItem[] = [
             {
-                key: 'avatar.common.001',
+                key: 'avatar.common.115_tfc',
                 slot: 'avatar',
                 rarity: 'common',
                 tags: [],
@@ -81,7 +81,7 @@ describe('CatalogCache', () => {
         });
 
         it('getByKey resolves opaque key', () => {
-            expect(catalogCache.getByKey('avatar.common.001')?.assets.storageKey).toBe('avatar/common/115_tfc/avatar.webp');
+            expect(catalogCache.getByKey('avatar.common.115_tfc')?.assets.storageKey).toBe('avatar/common/115_tfc/avatar.webp');
         });
 
         it('getByStorageKey resolves legacy path', () => {
@@ -101,7 +101,7 @@ describe('CatalogCache', () => {
         });
 
         it('isEquippableByRole returns true for matching enabled item', () => {
-            const item = catalogCache.getByKey('avatar.common.001');
+            const item = catalogCache.getByKey('avatar.common.115_tfc');
             if (!item) {
                 fail('expected item to be defined');
                 return;
@@ -129,7 +129,7 @@ describe('CatalogCache', () => {
 
         it('firstEquippable returns lowest-displayOrder match for given role', () => {
             const result = catalogCache.firstEquippable('avatar', Role.Common);
-            expect(result?.key).toBe('avatar.common.001');
+            expect(result?.key).toBe('avatar.common.115_tfc');
         });
 
         it('firstEquippable returns undefined when no match', () => {
@@ -141,7 +141,7 @@ describe('CatalogCache', () => {
             // Both common (order 1, allows Legendary) and legendary (order 13, Legendary-only) match;
             // pick the lower displayOrder.
             const result = catalogCache.firstEquippable('avatar', Role.Legendary);
-            expect(result?.key).toBe('avatar.common.001');
+            expect(result?.key).toBe('avatar.common.115_tfc');
         });
     });
 });

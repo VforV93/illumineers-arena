@@ -3,8 +3,9 @@
  *
  * Rewrites stale assets.storageKey strings in
  * gameRecords.player{1,2}Snapshot.{avatar,cardback} after a catalog asset
- * path move. The mapping (old path → opaque key) lives in
- * server/cosmetics/legacyStorageKeyMap.ts; this script resolves each opaque key
+ * path move. The mapping (old path → opaque key) is defined in
+ * server/cosmetics/legacyStorageKeyMap.ts and imported here via
+ * ./legacyStorageKeyMap.ts; this script resolves each opaque key
  * against the current CATALOG_items collection to find the up-to-date
  * storageKey, then rewrites the historical snapshot.
  *
@@ -22,7 +23,7 @@ import { MongoClient } from 'mongodb';
 import process from 'process';
 import { MONGODB_DATABASE_NAME, COLLECTION_NAMES } from '../server/services/MongoDBService';
 import { catalogCache } from '../server/cosmetics/CatalogCache';
-import { LEGACY_PATH_TO_KEY } from '../server/cosmetics/legacyStorageKeyMap';
+import { LEGACY_PATH_TO_KEY } from './legacyStorageKeyMap';
 
 dotenv.config();
 

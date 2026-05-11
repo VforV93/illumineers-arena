@@ -206,6 +206,55 @@ export function computeMiWeeklyCosmetics(
 }
 
 /**
+ * Returns the cumulative weekly cosmetics for a player: every (tier, subTier)
+ * bucket at or below the player's current rank, deduplicated.
+ *
+ * Rules:
+ *  - Non-MI player at (tier T, subTier S): include every cosmeticsByTierAndSubTier
+ *    entry where entry.tier < T, or entry.tier === T and entry.subTier <= S.
+ *  - MI player: include every entry with entry.tier < MI tier, plus the MI
+ *    bucket from computeMiWeeklyCosmetics (which itself falls back to the MI
+ *    tier entry when miCosmetics is absent / no bucket matches). The MI tier
+ *    rows in cosmeticsByTierAndSubTier are skipped here to avoid overlap with
+ *    that fallback.
+ */
+export function computeWeeklyCumulativeCosmetics(
+    tier: RankTier,
+    subTier: number | null,
+    miRankInfo: { rank: number; total: number } | undefined,
+    config: IWeeklyRewardConfig
+): string[] {
+    const playerTierIndex = RANK_TIER_CONFIG_INDEX[tier];
+    if (playerTierIndex === undefined) {
+        return [];
+    }
+
+    const result: string[] = [];
+    const isPlayerMi = tier === RankTier.MasterIllumineer;
+    const playerSubTier = subTier ?? 0;
+
+    if (config.cosmeticsByTierAndSubTier) {
+        for (const entry of config.cosmeticsByTierAndSubTier) {
+            if (entry.tier < playerTierIndex) {
+                result.push(...entry.itemKeys);
+            } else if (!isPlayerMi && entry.tier === playerTierIndex && (entry.subTier ?? 0) <= playerSubTier) {
+                result.push(...entry.itemKeys);
+            }
+        }
+    }
+
+    if (isPlayerMi) {
+        if (miRankInfo !== undefined) {
+            result.push(...computeMiWeeklyCosmetics(miRankInfo.rank, miRankInfo.total, config));
+        } else {
+            result.push(...computeWeeklyCosmetics(RankTier.MasterIllumineer, null, config));
+        }
+    }
+
+    return Array.from(new Set(result));
+}
+
+/**
  * Returns the catalog itemKeys to grant at season end for a player finishing
  * at the given tier. Returns [] when no cosmetics are configured for the tier.
  */

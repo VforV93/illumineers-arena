@@ -24,7 +24,7 @@ import type { IPlayerRankingEntity, IRankingConfigEntity, IWeeklyMiTopReward } f
 import { TixRewardReason } from '../server/wallet/WalletTypes';
 import type { ITixLedgerEntry } from '../server/wallet/WalletTypes';
 import { creditTixWithClientAsync } from '../server/wallet/WalletUtils';
-import { computeWeeklyTix, computeMultiplier, computeMiWeeklyTix, lookupModeMultiplier, computeWeeklyCosmetics, computeMiWeeklyCosmetics } from '../server/ranking/RewardService';
+import { computeWeeklyTix, computeMultiplier, computeMiWeeklyTix, lookupModeMultiplier, computeWeeklyCumulativeCosmetics, RANK_TIER_CONFIG_INDEX } from '../server/ranking/RewardService';
 import { grantInventoryItemWithClientAsync } from '../server/cosmetics/grantUtils';
 import { RankTier } from '../server/ranking/rankingEnums';
 
@@ -332,40 +332,82 @@ async function main(): Promise<void> {
             } else {
                 skippedCount++;
             }
+        }
 
-            // --- Cosmetic grants (PR5) ---
-            let cosmeticItemKeys: string[];
-            if (tier === RankTier.MasterIllumineer && miRankInfo !== undefined) {
-                cosmeticItemKeys = computeMiWeeklyCosmetics(miRankInfo.rank, miRankInfo.total, weeklyConfig);
-            } else {
-                cosmeticItemKeys = computeWeeklyCosmetics(tier, subTier, weeklyConfig);
+        // --- Cosmetic grants (PR5) ---
+        // Weekly cosmetics are tier-based, so granting once per rankingKey
+        // would duplicate inventory items for players ranked at the same tier
+        // in multiple modes. Mirror runSeasonEnd.ts: pick the best (tier,
+        // subTier) across modes and grant once per player. Cosmetics are
+        // cumulative — a player gets every bucket at or below their current
+        // rank. MI players receive everything, including the MI bucket. For
+        // MI, pick the mode with the best percentile so the player receives
+        // the most exclusive bucket.
+        let bestTier: RankTier | undefined;
+        let bestTierIndex = -1;
+        let bestSubTier: number | null = null;
+        let bestMiRankInfo: { rank: number; total: number } | undefined;
+        let bestMiPercentile = Number.POSITIVE_INFINITY;
+
+        for (const rankingKey of Object.keys(rankingsMap)) {
+            const entry = rankingsMap[rankingKey];
+            if (!entry || entry.tier === undefined) {
+                continue;
+            }
+            const tier = entry.tier as RankTier;
+            const subTier = entry.subTier !== undefined ? entry.subTier : null;
+            const tierIndex = RANK_TIER_CONFIG_INDEX[tier] ?? -1;
+
+            // Higher tierIndex wins; within the same tier, higher subTier is
+            // closer to promotion (see rankingConfig.ts pointsThreshold order).
+            const subTierRank = subTier ?? 0;
+            const bestSubTierRank = bestSubTier ?? 0;
+            if (tierIndex > bestTierIndex || (tierIndex === bestTierIndex && subTierRank > bestSubTierRank)) {
+                bestTier = tier;
+                bestTierIndex = tierIndex;
+                bestSubTier = subTier;
             }
 
+            if (tier === RankTier.MasterIllumineer) {
+                const mi = miRankMap.get(rankingKey)?.get(userId);
+                if (mi) {
+                    const pct = (mi.rank / mi.total) * 100;
+                    if (pct < bestMiPercentile) {
+                        bestMiPercentile = pct;
+                        bestMiRankInfo = mi;
+                    }
+                }
+            }
+        }
+
+        if (bestTier !== undefined) {
+            const cosmeticItemKeys = computeWeeklyCumulativeCosmetics(bestTier, bestSubTier, bestMiRankInfo, weeklyConfig);
+
             for (const itemKey of cosmeticItemKeys) {
-                const cosmeticDedupKey = `weeklyCosmetic:${rankingKey}:${weekId}:${userId}:${itemKey}`;
+                const cosmeticDedupKey = `weeklyCosmetic:${weekId}:${userId}:${itemKey}`;
                 if (!dryRun) {
                     try {
                         const result = await grantInventoryItemWithClientAsync(client, db, {
                             userId,
                             itemKey,
                             source: 'weeklyReward',
-                            context: { rankingKey, weekId },
+                            context: { weekId },
                             dedupKey: cosmeticDedupKey,
                             createdAt: new Date().toISOString(),
                         });
                         if (result) {
                             cosmeticsGrantedCount++;
-                            console.log(`  Granted cosmetic ${itemKey} to ${userId} [${rankingKey}]`);
+                            console.log(`  Granted cosmetic ${itemKey} to ${userId} (tier=${bestTier}, subTier=${bestSubTier})`);
                         } else {
                             cosmeticsSkippedCount++;
                         }
                     } catch (err) {
                         errorCount++;
-                        console.error(`  Cosmetic error for ${userId} [${rankingKey}] item=${itemKey}:`, err);
+                        console.error(`  Cosmetic error for ${userId} item=${itemKey}:`, err);
                     }
                 } else {
                     cosmeticsGrantedCount++;
-                    console.log(`  [DRY RUN] Would grant cosmetic ${itemKey} to ${userId} [${rankingKey}]`);
+                    console.log(`  [DRY RUN] Would grant cosmetic ${itemKey} to ${userId} (tier=${bestTier}, subTier=${bestSubTier})`);
                 }
             }
         }

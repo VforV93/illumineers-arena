@@ -11,6 +11,7 @@ import {
     applySoftReset,
     computeWeeklyCosmetics,
     computeMiWeeklyCosmetics,
+    computeWeeklyCumulativeCosmetics,
     computeSeasonEndCosmetics,
 } from '../../../server/ranking/RewardService';
 
@@ -543,6 +544,73 @@ describe('computeMiWeeklyCosmetics', () => {
         const config: IWeeklyRewardConfig = { ...TEST_WEEKLY_CONFIG, miCosmetics };
         computeMiWeeklyCosmetics(2, 100, config);
         expect(JSON.stringify(miCosmetics)).toBe(before);
+    });
+});
+
+// ---------------------------------------------------------------------------
+// computeWeeklyCumulativeCosmetics
+// ---------------------------------------------------------------------------
+
+describe('computeWeeklyCumulativeCosmetics', () => {
+    const CUMULATIVE_CONFIG: IWeeklyRewardConfig = {
+        ...TEST_WEEKLY_CONFIG,
+        cosmeticsByTierAndSubTier: [
+            { tier: 0, subTier: 1, itemKeys: ['ink.1'] },
+            { tier: 0, subTier: 2, itemKeys: ['ink.2'] },
+            { tier: 1, subTier: 1, itemKeys: ['glimmer.1'] },
+            { tier: 1, subTier: 2, itemKeys: ['glimmer.2'] },
+            { tier: 2, subTier: 3, itemKeys: ['lore.3'] },
+            { tier: 4, subTier: null, itemKeys: ['master.base'] },
+        ],
+    };
+
+    it('CWCC-1: returns [] when config has no cosmeticsByTierAndSubTier and player is not MI', () => {
+        const config: IWeeklyRewardConfig = { ...TEST_WEEKLY_CONFIG };
+        expect(computeWeeklyCumulativeCosmetics(RankTier.GlimmerCaller, 2, undefined, config)).toEqual([]);
+    });
+
+    it('CWCC-2: non-MI player gets every (tier, subTier) bucket at or below their rank', () => {
+        const result = computeWeeklyCumulativeCosmetics(RankTier.GlimmerCaller, 2, undefined, CUMULATIVE_CONFIG);
+        expect(result).toEqual(['ink.1', 'ink.2', 'glimmer.1', 'glimmer.2']);
+    });
+
+    it('CWCC-3: non-MI player excludes higher subTiers within the same tier', () => {
+        const result = computeWeeklyCumulativeCosmetics(RankTier.GlimmerCaller, 1, undefined, CUMULATIVE_CONFIG);
+        expect(result).toEqual(['ink.1', 'ink.2', 'glimmer.1']);
+    });
+
+    it('CWCC-4: non-MI player at higher tier still excludes the MI tier row', () => {
+        const result = computeWeeklyCumulativeCosmetics(RankTier.LoreSeeker, 3, undefined, CUMULATIVE_CONFIG);
+        expect(result).toEqual(['ink.1', 'ink.2', 'glimmer.1', 'glimmer.2', 'lore.3']);
+    });
+
+    it('CWCC-5: MI player without rank info gets every lower-tier bucket plus MI tier fallback', () => {
+        const result = computeWeeklyCumulativeCosmetics(RankTier.MasterIllumineer, null, undefined, CUMULATIVE_CONFIG);
+        expect(result).toEqual(['ink.1', 'ink.2', 'glimmer.1', 'glimmer.2', 'lore.3', 'master.base']);
+    });
+
+    it('CWCC-6: MI player with rank info uses the matching MI bucket on top of lower tiers', () => {
+        const config: IWeeklyRewardConfig = {
+            ...CUMULATIVE_CONFIG,
+            miCosmetics: [
+                { topPercent: 5, itemKeys: ['master.top5'] },
+                { topPercent: 25, itemKeys: ['master.top25'] },
+            ],
+        };
+        const result = computeWeeklyCumulativeCosmetics(RankTier.MasterIllumineer, null, { rank: 2, total: 100 }, config);
+        expect(result).toEqual(['ink.1', 'ink.2', 'glimmer.1', 'glimmer.2', 'lore.3', 'master.top5']);
+    });
+
+    it('CWCC-7: dedupes itemKeys when the same key appears in multiple buckets', () => {
+        const config: IWeeklyRewardConfig = {
+            ...TEST_WEEKLY_CONFIG,
+            cosmeticsByTierAndSubTier: [
+                { tier: 0, subTier: 1, itemKeys: ['shared'] },
+                { tier: 1, subTier: 1, itemKeys: ['shared', 'glimmer.1'] },
+            ],
+        };
+        const result = computeWeeklyCumulativeCosmetics(RankTier.GlimmerCaller, 1, undefined, config);
+        expect(result).toEqual(['shared', 'glimmer.1']);
     });
 });
 

@@ -5,7 +5,7 @@
  * server/data/defaultCatalog.ts. No MongoDB required.
  */
 
-import { buildDefaultCatalog, toLegacyAssetEntries } from '../../server/data/defaultCatalog';
+import { buildDefaultCatalog } from '../../server/data/defaultCatalog';
 import { Role } from '../../server/utils/RoleUtils';
 
 const COMMON_ROLES: Role[] = [
@@ -160,81 +160,3 @@ describe('buildDefaultCatalog', () => {
     });
 });
 
-// ---------------------------------------------------------------------------
-// toLegacyAssetEntries
-// ---------------------------------------------------------------------------
-
-describe('toLegacyAssetEntries', () => {
-    const NOW = '2026-05-07T00:00:00.000Z';
-    let items: ReturnType<typeof buildDefaultCatalog>;
-    let legacyEntries: ReturnType<typeof toLegacyAssetEntries>;
-
-    beforeEach(() => {
-        items = buildDefaultCatalog(NOW);
-        legacyEntries = toLegacyAssetEntries(items);
-    });
-
-    it('filters to only avatar and cardback slots — produces exactly 47 entries (40 + 7)', () => {
-        expect(legacyEntries.length).toBe(47);
-    });
-
-    it('every legacy entry id equals the new assets.storageKey', () => {
-        for (const entry of legacyEntries) {
-            const seed = items.find((i) => i.assets.storageKey === entry.id);
-            if (!seed) {
-                fail(`expected a seed with storageKey '${entry.id}' to exist`);
-                return;
-            }
-            expect(entry.id).toBe(seed.assets.storageKey);
-        }
-    });
-
-    it('legacy type is profile for avatar slot items', () => {
-        const avatarSeeds = items.filter((i) => i.slot === 'avatar');
-        const profileEntries = legacyEntries.filter((e) => e.type === 'profile');
-        expect(profileEntries.length).toBe(avatarSeeds.length);
-    });
-
-    it('legacy type is cardback for cardback slot items', () => {
-        const cardbackSeeds = items.filter((i) => i.slot === 'cardback');
-        const cardbackEntries = legacyEntries.filter((e) => e.type === 'cardback');
-        expect(cardbackEntries.length).toBe(cardbackSeeds.length);
-    });
-
-    it('skips placeholder items (title, banner, dice) — they have no storageKey', () => {
-        const placeholderKeys = ['title.welcome', 'banner.starter', 'dice.classic'];
-        for (const key of placeholderKeys) {
-            const seed = items.find((i) => i.key === key);
-            if (!seed) {
-                fail(`expected placeholder item '${key}' to be defined`);
-                return;
-            }
-            // None of the legacy entries should reference these seeds
-            const matched = legacyEntries.find((e) => e.id === seed.assets.storageKey);
-            expect(matched).toBeUndefined();
-        }
-    });
-
-    it('every legacy entry has redeemable: false and enabled: true', () => {
-        for (const entry of legacyEntries) {
-            expect(entry.redeemable).toBe(false);
-            expect(entry.enabled).toBe(true);
-        }
-    });
-
-    it('legacy allowedRoles matches roleGrants from the source seed', () => {
-        const commonAvatar = legacyEntries.find((e) => e.id === 'avatar/common/profile-1.webp');
-        if (!commonAvatar) {
-            fail('expected legacy entry for avatar/common/profile-1.webp to exist');
-            return;
-        }
-        expect(commonAvatar.allowedRoles).toContain(Role.Common);
-
-        const legendaryCardback = legacyEntries.find((e) => e.id === 'cardbacks/card-back-2.webp');
-        if (!legendaryCardback) {
-            fail('expected legacy entry for cardbacks/card-back-2.webp to exist');
-            return;
-        }
-        expect(legendaryCardback.allowedRoles).not.toContain(Role.Common);
-    });
-});

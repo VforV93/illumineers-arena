@@ -1,26 +1,21 @@
 /**
- * seedCosmetics.ts — PR2 (Phase 0.5a)
+ * seedCosmetics.ts — PR3b (Phase 1)
  *
  * Idempotent seed orchestrator for the cosmetics stack.
- * Covers CATALOG_items and SHOP_rotations in this PR.
+ * Covers CATALOG_items and SHOP_rotations.
  *
  * Usage:
  *   npm run seed:cosmetics            # full seed (default)
- *   npm run seed:cosmetics:verify     # read-back only, no writes; exits non-zero on parity failure
- *
- * NOTE: The dual-write branch to legacy `assetsCatalog` is intentional during
- * the transition window (PR2 → PR3). It is deleted in PR3 along with the
- * legacy collection rename.
+ *   npm run seed:cosmetics:verify     # read-back only, no writes; exits non-zero on failure
  */
 
 import * as dotenv from 'dotenv';
 import { MongoClient } from 'mongodb';
 import process from 'process';
 import { MONGODB_DATABASE_NAME, COLLECTION_NAMES } from '../server/services/MongoDBService';
-import { buildDefaultCatalog, toLegacyAssetEntries } from '../server/data/defaultCatalog';
+import { buildDefaultCatalog } from '../server/data/defaultCatalog';
 import { buildDefaultShopRotation } from '../server/data/defaultShopRotation';
 import type { ICatalogItemSeed } from '../server/data/defaultCatalog';
-import type { IAssetCatalogEntity } from '../server/services/MongoDBInterfaces';
 import type { IShopRotationSeed } from '../server/data/defaultShopRotation';
 
 dotenv.config();
@@ -67,7 +62,6 @@ async function seedAsync(client: MongoClient): Promise<void> {
 
     // --- Build data fixtures ---
     const catalogItems = buildDefaultCatalog(now);
-    const legacyEntries = toLegacyAssetEntries(catalogItems);
     const rotation = buildDefaultShopRotation(new Date());
 
     // --- Write to CATALOG_items (new normalized collection) ---
@@ -76,17 +70,6 @@ async function seedAsync(client: MongoClient): Promise<void> {
         const { ...fields } = item;
         await catalogCollection.updateOne(
             { key: item.key },
-            { $set: fields },
-            { upsert: true }
-        );
-    }
-
-    // --- Dual-write to legacy assetsCatalog (deleted in PR3) ---
-    const legacyCollection = db.collection<IAssetCatalogEntity>(COLLECTION_NAMES.ASSETS_CATALOG);
-    for (const entry of legacyEntries) {
-        const { _id: _omit, ...fields } = entry;
-        await legacyCollection.updateOne(
-            { id: entry.id },
             { $set: fields },
             { upsert: true }
         );
@@ -103,23 +86,10 @@ async function seedAsync(client: MongoClient): Promise<void> {
 
     // --- Print summary ---
     const slotCounts = countBySlot(catalogItems);
-    const legacySlotCounts = new Map<string, number>();
-    for (const entry of legacyEntries) {
-        legacySlotCounts.set(entry.type, (legacySlotCounts.get(entry.type) ?? 0) + 1);
-    }
 
     console.log('\nCatalog items by slot:');
     for (const [slot, count] of slotCounts.entries()) {
-        // Map new slot → legacy type for mirror count
-        let legacyType: string | undefined;
-        if (slot === 'avatar') {
-            legacyType = 'profile';
-        } else if (slot === 'cardback') {
-            legacyType = 'cardback';
-        }
-        const mirrored = legacyType != null ? (legacySlotCounts.get(legacyType) ?? 0) : 0;
-        const mirrorStr = legacyType != null ? `  (legacy mirrored: ${mirrored})` : '  (legacy mirrored:  0)';
-        console.log(`  ${padRight(slot + ':', 12)} ${String(count).padStart(2)}${mirrorStr}`);
+        console.log(`  ${padRight(slot + ':', 12)} ${String(count).padStart(2)}`);
     }
     console.log(`\nShop rotations: 1 (${rotation.rotationId}, ${rotation.items.length} items)`);
 }
@@ -133,7 +103,6 @@ async function verifyAsync(client: MongoClient): Promise<boolean> {
     const now = new Date();
 
     const catalogCollection = db.collection(COLLECTION_NAMES.CATALOG_ITEMS);
-    const legacyCollection = db.collection(COLLECTION_NAMES.ASSETS_CATALOG);
     const rotationsCollection = db.collection(COLLECTION_NAMES.SHOP_ROTATIONS);
 
     // Catalog counts per slot
@@ -146,18 +115,6 @@ async function verifyAsync(client: MongoClient): Promise<boolean> {
         console.log(`  ${padRight(slot + ':', 12)} ${count}`);
     }
 
-    // Legacy mirror parity for avatar + cardback
-    const newAvatarCount = slotAgg.find((r) => r._id === 'avatar')?.count ?? 0;
-    const newCardbackCount = slotAgg.find((r) => r._id === 'cardback')?.count ?? 0;
-    const legacyProfileCount = await legacyCollection.countDocuments({ type: 'profile' });
-    const legacyCardbackCount = await legacyCollection.countDocuments({ type: 'cardback' });
-
-    console.log('\nDual-write parity:');
-    const avatarParity = newAvatarCount === legacyProfileCount;
-    const cardbackParity = newCardbackCount === legacyCardbackCount;
-    console.log(`  avatar/profile:    CATALOG_items=${newAvatarCount}  assetsCatalog=${legacyProfileCount}  ${avatarParity ? 'OK' : 'MISMATCH'}`);
-    console.log(`  cardback/cardback: CATALOG_items=${newCardbackCount}  assetsCatalog=${legacyCardbackCount}  ${cardbackParity ? 'OK' : 'MISMATCH'}`);
-
     // Rotation counts
     const totalRotations = await rotationsCollection.countDocuments();
     const activeRotations = await rotationsCollection.countDocuments({
@@ -166,9 +123,10 @@ async function verifyAsync(client: MongoClient): Promise<boolean> {
     });
     console.log(`\nShop rotations: ${totalRotations} total, ${activeRotations} active`);
 
-    const allOk = avatarParity && cardbackParity;
+    const totalCatalogCount = slotAgg.reduce((sum, r) => sum + r.count, 0);
+    const allOk = totalCatalogCount > 0;
     if (!allOk) {
-        console.error('\nParity check FAILED — run `npm run seed:cosmetics` to fix.');
+        console.error('\nNo catalog items found — run `npm run seed:cosmetics` first.');
     } else {
         console.log('\nAll checks passed.');
     }

@@ -28,8 +28,9 @@ import { BotPlayer } from '../bot/BotPlayer';
 import { getBotOpponents, getDeckByName } from '../bot/BotDeckProvider';
 import type { IDecklistInternal, IInternalCardEntry } from '../utils/deck/DeckInterfaces';
 import { authMiddleware, requireCardVariantHandler, requireModerator, requireRole } from '../middleware/AuthMiddleWare';
-import { assetCatalogCache } from '../services/AssetCatalogCache';
-import type { AssetType, IAssetCatalogEntity } from '../services/MongoDBInterfaces';
+import { catalogCache } from '../cosmetics/CatalogCache';
+import type { ICatalogItem, Slot } from '../cosmetics/CatalogTypes';
+import { catalogItemSchema } from '../cosmetics/CatalogTypes';
 import { UserFactory } from '../utils/user/UserFactory';
 import { Role, RoleSource } from '../utils/RoleUtils';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
@@ -70,39 +71,12 @@ interface ILobbyMapping {
     role: UserRole;
 }
 
-/** Returns the validated asset on success, or a string error message on failure. */
-const validateAssetPayload = (body: unknown): IAssetCatalogEntity | string => {
-    const a = body as Partial<IAssetCatalogEntity> | null;
-    if (!a || typeof a !== 'object') {
-        return 'Body must be an asset object';
+const validateCatalogItemPayload = (body: unknown): ICatalogItem | string => {
+    const parsed = catalogItemSchema.safeParse(body);
+    if (!parsed.success) {
+        return parsed.error.errors.map((e) => `${e.path.join('.')}: ${e.message}`).join('; ');
     }
-    if (!a.id || typeof a.id !== 'string') {
-        return 'id is required';
-    }
-    if (a.type !== 'profile' && a.type !== 'cardback') {
-        return 'type must be "profile" or "cardback"';
-    }
-    if (typeof a.order !== 'number') {
-        return 'order must be a number';
-    }
-    if (!a.storageKey || typeof a.storageKey !== 'string') {
-        return 'storageKey is required';
-    }
-    if (!Array.isArray(a.allowedRoles)) {
-        return 'allowedRoles must be an array';
-    }
-    return {
-        id: a.id,
-        type: a.type,
-        order: a.order,
-        storageKey: a.storageKey,
-        label: a.label,
-        allowedRoles: a.allowedRoles as Role[],
-        redeemable: !!a.redeemable,
-        priceTix: a.priceTix,
-        enabled: a.enabled !== false,
-        createdAt: a.createdAt ?? new Date().toISOString(),
-    };
+    return parsed.data as unknown as ICatalogItem;
 };
 
 type NewGameStartBlockReasonCode = 'MAINTENANCE_LOCKED' | 'TOO_MANY_ONGOING_GAMES';
@@ -221,7 +195,7 @@ export class GameServer {
         const mongoServiceForConfig = await getMongoDbServiceAsync();
         if (mongoServiceForConfig) {
             await loadRankingConfigFromDb(mongoServiceForConfig);
-            await assetCatalogCache.refreshAsync();
+            await catalogCache.refreshAsync();
         } else {
             logger.warn('GameServer: MongoDB not available during startup; ranking config will use defaults');
         }
@@ -934,36 +908,22 @@ export class GameServer {
                 }
             });
 
-        // Profile-personalization assets catalog --------------------------------
-        // Returns all enabled assets split by type and bucket. `available` is
-        // what the caller's role may equip now; `locked` is reserved for the
-        // future redeem flow (redeemable-only assets, surfaced as previews).
-        app.get('/assets/catalog', authMiddleware('assets-catalog'), async (req, res, next) => {
+        app.get('/catalog', authMiddleware('catalog'), async (req, res, next) => {
             try {
-                if (!assetCatalogCache.isLoaded()) {
-                    await assetCatalogCache.refreshAsync();
+                if (!catalogCache.isLoaded()) {
+                    await catalogCache.refreshAsync();
                 }
-                const user = req.user as User;
-                const role = user.getRole();
-
-                // available: equippable now (enabled, non-redeemable, role allowed)
-                // roleLocked: enabled, non-redeemable, role not in allowedRoles — shown disabled
-                // locked: enabled, redeemable — reserved for the future redeem flow
-                const bucketize = (type: AssetType) => {
-                    const all = assetCatalogCache.listByType(type).filter((a) => a.enabled === true);
-                    return {
-                        available: all.filter((a) => assetCatalogCache.isEquippableByRole(a, role)),
-                        roleLocked: all.filter((a) => !a.redeemable && !a.allowedRoles.includes(role)),
-                        locked: all.filter((a) => a.redeemable),
-                    };
-                };
-
-                return res.status(200).json({
-                    profile: bucketize('profile'),
-                    cardback: bucketize('cardback'),
-                });
+                const slotParam = (req.query.slot as string | undefined) ?? undefined;
+                const allowedSlots: Slot[] = ['avatar', 'cardback', 'title', 'banner', 'background', 'dice'];
+                if (slotParam !== undefined && !allowedSlots.includes(slotParam as Slot)) {
+                    return res.status(400).json({ success: false, message: `Unknown slot: ${slotParam}` });
+                }
+                const items = slotParam !== undefined
+                    ? catalogCache.listBySlot(slotParam as Slot).filter((i) => i.enabled)
+                    : allowedSlots.flatMap((s) => catalogCache.listBySlot(s).filter((i) => i.enabled));
+                return res.status(200).json({ items });
             } catch (err) {
-                logger.error('GameServer (assets/catalog) Server Error: ', err);
+                logger.error('GameServer (/catalog) Server Error: ', err);
                 next(err);
             }
         });
@@ -972,84 +932,84 @@ export class GameServer {
         // the catalog without redeploys. Each mutation refreshes the in-memory
         // cache so changes are visible to the gating logic immediately.
         // Reloads the in-memory catalog from MongoDB (no code-defined defaults).
-        app.post('/admin/assets/seed', authMiddleware('admin/assets/seed'), requireRole(Role.SuperMod), async (req, res, next) => {
+        app.post('/admin/catalog/refresh', authMiddleware('admin/catalog/refresh'), requireRole(Role.SuperMod), async (req, res, next) => {
             try {
                 const dbService = await getMongoDbServiceAsync();
                 if (!dbService) {
                     return res.status(503).json({ success: false, message: 'Database unavailable' });
                 }
-                await assetCatalogCache.refreshAsync();
+                await catalogCache.refreshAsync();
                 const count =
-                    assetCatalogCache.listByType('profile').length + assetCatalogCache.listByType('cardback').length;
+                    catalogCache.listBySlot('avatar').length + catalogCache.listBySlot('cardback').length;
                 return res.status(200).json({ success: true, count });
             } catch (err) {
-                logger.error('GameServer (admin/assets/seed) Server Error: ', err);
+                logger.error('GameServer (admin/catalog/refresh) Server Error: ', err);
                 next(err);
             }
         });
 
-        app.post('/admin/assets', authMiddleware('admin/assets'), requireRole(Role.SuperMod), async (req, res, next) => {
+        app.post('/admin/catalog', authMiddleware('admin/catalog'), requireRole(Role.SuperMod), async (req, res, next) => {
             try {
                 const dbService = await getMongoDbServiceAsync();
                 if (!dbService) {
                     return res.status(503).json({ success: false, message: 'Database unavailable' });
                 }
-                const parsed = validateAssetPayload(req.body);
+                const parsed = validateCatalogItemPayload(req.body);
                 if (typeof parsed === 'string') {
                     return res.status(400).json({ success: false, message: parsed });
                 }
-                const existing = await dbService.getAssetByIdAsync(parsed.id);
+                const existing = await dbService.getCatalogItemByKeyAsync(parsed.key);
                 if (existing) {
-                    return res.status(409).json({ success: false, message: 'Asset id already exists — use PUT to update' });
+                    return res.status(409).json({ success: false, message: 'Catalog key already exists — use PUT to update' });
                 }
-                await dbService.upsertAssetAsync(parsed);
-                await assetCatalogCache.refreshAsync();
+                await dbService.upsertCatalogItemAsync(parsed);
+                await catalogCache.refreshAsync();
                 return res.status(201).json({ success: true, asset: parsed });
             } catch (err) {
-                logger.error('GameServer (admin/assets POST) Server Error: ', err);
+                logger.error('GameServer (admin/catalog POST) Server Error: ', err);
                 next(err);
             }
         });
 
-        app.put('/admin/assets/:id', authMiddleware('admin/assets'), requireRole(Role.SuperMod), async (req, res, next) => {
+        app.put('/admin/catalog/:key', authMiddleware('admin/catalog'), requireRole(Role.SuperMod), async (req, res, next) => {
             try {
                 const dbService = await getMongoDbServiceAsync();
                 if (!dbService) {
                     return res.status(503).json({ success: false, message: 'Database unavailable' });
                 }
-                const id = req.params.id;
-                const existing = await dbService.getAssetByIdAsync(id);
+                const key = req.params.key;
+                const existing = await dbService.getCatalogItemByKeyAsync(key);
                 if (!existing) {
                     return res.status(404).json({ success: false, message: 'Asset not found' });
                 }
-                const merged = { ...existing, ...(req.body as Partial<IAssetCatalogEntity>), id };
-                const parsed = validateAssetPayload(merged);
+                const merged = { ...existing, ...(req.body as Partial<ICatalogItem>), key };
+                const parsed = validateCatalogItemPayload(merged);
                 if (typeof parsed === 'string') {
                     return res.status(400).json({ success: false, message: parsed });
                 }
-                await dbService.upsertAssetAsync(parsed);
-                await assetCatalogCache.refreshAsync();
+                await dbService.upsertCatalogItemAsync(parsed);
+                await catalogCache.refreshAsync();
                 return res.status(200).json({ success: true, asset: parsed });
             } catch (err) {
-                logger.error('GameServer (admin/assets PUT) Server Error: ', err);
+                logger.error('GameServer (admin/catalog PUT) Server Error: ', err);
                 next(err);
             }
         });
 
-        app.delete('/admin/assets/:id', authMiddleware('admin/assets'), requireRole(Role.SuperMod), async (req, res, next) => {
+        app.delete('/admin/catalog/:key', authMiddleware('admin/catalog'), requireRole(Role.SuperMod), async (req, res, next) => {
             try {
                 const dbService = await getMongoDbServiceAsync();
                 if (!dbService) {
                     return res.status(503).json({ success: false, message: 'Database unavailable' });
                 }
-                const removed = await dbService.deleteAssetAsync(req.params.id);
+                const removed = await dbService.deleteCatalogItemAsync(req.params.key);
                 if (!removed) {
                     return res.status(404).json({ success: false, message: 'Asset not found' });
                 }
-                await assetCatalogCache.refreshAsync();
+                await catalogCache.refreshAsync();
                 return res.status(200).json({ success: true });
             } catch (err) {
-                logger.error('GameServer (admin/assets DELETE) Server Error: ', err);
+                logger.error('GameServer (admin/catalog DELETE) Server Error: ', err);
                 next(err);
             }
         });

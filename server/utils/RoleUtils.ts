@@ -1,5 +1,5 @@
 import { logger } from '../logger';
-import { assetCatalogCache } from '../services/AssetCatalogCache';
+import { catalogCache } from '../cosmetics/CatalogCache';
 
 export enum Role {
     Common = 'Common',
@@ -92,30 +92,34 @@ export const checkVariantCardsPermitted = (role: Role): boolean => {
 };
 
 /**
- * Validates the stored avatar/cardback against the assets catalog and the user's role,
- * falling back to the lowest-order equippable asset when the stored value is no longer
- * usable (asset removed, disabled, redeemable, or role no longer permitted).
+ * Validates the stored avatar/cardback against the catalog and the user's role,
+ * falling back to the lowest-displayOrder equippable item when the stored value
+ * is no longer usable (item removed, disabled, or role no longer permitted).
  *
- * If the catalog cache hasn't been populated yet (e.g. boot before the first refresh,
- * or no Mongo connection in development), the stored preference is returned untouched
- * so existing behavior is preserved.
+ * Uses the transitional `catalogCache.getById(value)` which accepts either an
+ * opaque catalog `key` OR a legacy `storageKey` so existing user prefs (which
+ * still hold storage paths) keep resolving until PR4 migrates them.
+ *
+ * If the catalog cache hasn't been populated yet (e.g. boot before the first
+ * refresh, or no Mongo connection in development), the stored preference is
+ * returned untouched so existing behaviour is preserved.
  */
 export const validatepreferencesForRole = (avatar: string, cardback: string, role: Role): { avatar: string; cardback: string } => {
-    if (!assetCatalogCache.isLoaded()) {
+    if (!catalogCache.isLoaded()) {
         return { avatar, cardback };
     }
 
-    const validate = (value: string, type: 'profile' | 'cardback', defaultValue: string): string => {
-        const asset = assetCatalogCache.getById(value);
-        if (asset && asset.type === type && assetCatalogCache.isEquippableByRole(asset, role)) {
+    const validate = (value: string, slot: 'avatar' | 'cardback', defaultValue: string): string => {
+        const asset = catalogCache.getById(value);
+        if (asset && asset.slot === slot && catalogCache.isEquippableByRole(asset, role)) {
             return value;
         }
-        const fallback = assetCatalogCache.firstEquippable(type, role);
-        return fallback?.id ?? defaultValue;
+        const fallback = catalogCache.firstEquippable(slot, role);
+        return fallback?.assets.storageKey ?? fallback?.key ?? defaultValue;
     };
 
     return {
-        avatar: validate(avatar, 'profile', avatar),
+        avatar: validate(avatar, 'avatar', avatar),
         cardback: validate(cardback, 'cardback', cardback),
     };
 };

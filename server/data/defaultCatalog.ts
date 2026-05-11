@@ -9,7 +9,6 @@
  * `assets.storageKey`. Never embed CDN paths in keys.
  */
 
-import type { IAssetCatalogEntity } from '../services/MongoDBInterfaces';
 import { Role } from '../utils/RoleUtils';
 
 // ---------------------------------------------------------------------------
@@ -225,47 +224,3 @@ export function buildDefaultCatalog(now: string = new Date().toISOString()): ICa
     return items;
 }
 
-// ---------------------------------------------------------------------------
-// Legacy translator (dual-write path — deleted in PR3)
-// ---------------------------------------------------------------------------
-
-/**
- * Translates new-catalog seeds into legacy IAssetCatalogEntity rows for the
- * dual-write branch that keeps the existing app running during the rename
- * window (PR2 → PR3).
- *
- * Translation rules:
- * - Skip slots other than 'avatar' and 'cardback' (no legacy representation).
- * - legacy `id`  = `assets.storageKey`
- * - legacy `type` = 'profile' if slot === 'avatar' else 'cardback'
- * - legacy `order` = `displayOrder ?? 0`
- * - legacy `allowedRoles` = `roleGrants ?? []`
- * - legacy `redeemable: false`, `enabled: true`
- */
-export function toLegacyAssetEntries(seeds: ICatalogItemSeed[]): IAssetCatalogEntity[] {
-    const entries: IAssetCatalogEntity[] = [];
-
-    for (const seed of seeds) {
-        if (seed.slot !== 'avatar' && seed.slot !== 'cardback') {
-            continue;
-        }
-        const storageKey = seed.assets.storageKey;
-        if (!storageKey) {
-            // No storage key → no legacy identity; skip.
-            continue;
-        }
-        entries.push({
-            id: storageKey,
-            type: seed.slot === 'avatar' ? 'profile' : 'cardback',
-            order: seed.displayOrder ?? 0,
-            storageKey,
-            label: seed.assets.label,
-            allowedRoles: seed.roleGrants ?? [],
-            redeemable: false,
-            enabled: true,
-            createdAt: seed.createdAt,
-        });
-    }
-
-    return entries;
-}

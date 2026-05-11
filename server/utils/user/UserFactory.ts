@@ -7,8 +7,7 @@ import type { IUserDataEntity, IUserProfileDataEntity, UserPreferences } from '.
 import { getMongoDbServiceAsync } from '../../services/MongoDBService';
 import { ModerationType } from '../../services/MongoDBInterfaces';
 import { Role, RoleSource } from '../RoleUtils';
-import { assetCatalogCache } from '../../services/AssetCatalogCache';
-import type { AssetType } from '../../services/MongoDBInterfaces';
+import { catalogCache } from '../../cosmetics/CatalogCache';
 
 const getDefaultSoundPreferences = () => ({
     muteAllSound: false,
@@ -355,31 +354,32 @@ export class UserFactory {
     }
 
     /**
-     * Validates that the requested asset id exists in the catalog, is enabled, matches
-     * the expected type, is not redeemable-only, and is permitted for the user's role.
+     * Validates that the requested asset key exists in the catalog, is enabled, matches
+     * the expected slot, and is permitted for the user's role.
      * Refreshes the in-memory cache once if the asset isn't found, so newly added catalog
      * entries are picked up without a server restart.
+     *
+     * Uses the transitional `catalogCache.getById(assetId)` which accepts either an
+     * opaque catalog `key` OR a legacy `storageKey` so existing user prefs keep
+     * resolving until PR4 migrates them.
      */
     /** Returns null on success, or an error message describing why the asset can't be equipped. */
-    private async assertAssetUsableAsync(assetId: string, type: AssetType, role: Role): Promise<string | null> {
+    private async assertAssetUsableAsync(assetId: string, slot: 'avatar' | 'cardback', role: Role): Promise<string | null> {
         if (!assetId || typeof assetId !== 'string') {
             return 'Asset id is required';
         }
-        let asset = assetCatalogCache.getById(assetId);
+        let asset = catalogCache.getById(assetId);
         if (!asset) {
-            await assetCatalogCache.refreshAsync();
-            asset = assetCatalogCache.getById(assetId);
+            await catalogCache.refreshAsync();
+            asset = catalogCache.getById(assetId);
         }
-        if (!asset || asset.type !== type) {
+        if (!asset || asset.slot !== slot) {
             return 'Asset not found';
         }
         if (!asset.enabled) {
             return 'Asset is no longer available';
         }
-        if (asset.redeemable) {
-            return 'Asset must be redeemed before it can be equipped';
-        }
-        if (!asset.allowedRoles.includes(role)) {
+        if (!catalogCache.isEquippableByRole(asset, role)) {
             return 'Your role cannot equip this asset';
         }
         return null;
@@ -396,7 +396,7 @@ export class UserFactory {
             Contract.assertNotNullLike(userProfile, `No user profile found for userId ${userId}`);
 
             const role = userProfile.role ?? Role.Common;
-            const error = await this.assertAssetUsableAsync(newAvatar, 'profile', role);
+            const error = await this.assertAssetUsableAsync(newAvatar, 'avatar', role);
             if (error) {
                 return { success: false, message: error };
             }

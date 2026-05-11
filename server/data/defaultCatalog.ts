@@ -519,7 +519,7 @@ const DICE_META: {
         key: 'dice.wild-unknown',
         label: 'Wild unknown',
         rarity: CatalogItemRarity.Legendary,
-        roleGrants: PREMIUM_ROLES,
+        roleGrants: [],
         dice: {
             number: true,
             colorNumber: '#98eb22',

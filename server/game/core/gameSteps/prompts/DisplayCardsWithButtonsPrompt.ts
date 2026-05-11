@@ -47,6 +47,7 @@ export class DisplayCardsWithButtonsPrompt extends DisplayCardPrompt<IDisplayCar
             cardUuid: card.uuid,
             setId: card.setId,
             internalName: card.internalName,
+            type: card.type,
             selectionState: DisplayCardSelectionState.Selectable,
             ...(card.variant ? { variant: card.variant } : {}),
         }));

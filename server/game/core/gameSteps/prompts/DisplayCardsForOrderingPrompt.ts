@@ -52,6 +52,7 @@ export class DisplayCardsForOrderingPrompt extends UiPrompt {
                 cardUuid: card.uuid,
                 setId: card.setId,
                 internalName: card.internalName,
+                type: card.type,
                 selectionState: DisplayCardSelectionState.ViewOnly,
                 ...(card.variant ? { variant: card.variant } : {}),
             })),

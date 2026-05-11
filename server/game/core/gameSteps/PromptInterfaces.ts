@@ -1,4 +1,5 @@
 import type { ISetId } from '../../Interfaces';
+import type { CardType } from '../Constants';
 import type { AbilityContext } from '../ability/AbilityContext';
 import type { Card, ICardVariant } from '../card/Card';
 import type { BaseCardSelector } from '../cardSelector/BaseCardSelector';
@@ -51,6 +52,7 @@ export interface IDisplayCard {
     cardUuid: string;
     setId: ISetId;
     internalName: string;
+    type: CardType;
     selectionState: DisplayCardSelectionState;
     displayText?: string;
     selectionOrder?: number;

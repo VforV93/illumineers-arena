@@ -48,7 +48,7 @@ export interface IUserDataEntity {
 export interface DiceCustomization {
     number: boolean;
     colorNumber: string;
-    colorBackground: string;
+    colorBackground: string[];
     /** Map key for face-6 glyph; actual SVG is resolved on the client. */
     customSix?: string;
 }

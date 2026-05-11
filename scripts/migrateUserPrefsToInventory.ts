@@ -18,7 +18,7 @@ import process from 'process';
 import { MONGODB_DATABASE_NAME, COLLECTION_NAMES } from '../server/services/MongoDBService';
 import { catalogCache } from '../server/cosmetics/CatalogCache';
 import type { Slot } from '../server/cosmetics/CatalogTypes';
-import type { IInventoryItem } from '../server/cosmetics/InventoryTypes';
+import type { IInventoryItem, IUserInventory } from '../server/cosmetics/InventoryTypes';
 import { Role } from '../server/utils/RoleUtils';
 import { resolveEffectiveItem } from '../server/cosmetics/migrationHelpers';
 
@@ -95,10 +95,10 @@ export async function migrateUserAsync(
                 context: {},
                 dedupKey,
             };
-            await db.collection(COLLECTION_NAMES.INV_USER_INVENTORIES).updateOne(
+            await db.collection<IUserInventory>(COLLECTION_NAMES.INV_USER_INVENTORIES).updateOne(
                 { userId: user.id },
                 {
-                    $push: { items: inventoryItem } as unknown as Record<string, unknown>,
+                    $push: { items: inventoryItem },
                     $set: { updatedAt: now },
                     $setOnInsert: {
                         userId: user.id,
@@ -116,7 +116,7 @@ export async function migrateUserAsync(
         }
 
         // 3. Set equipped[slot] (overwrite is fine; idempotent re-runs match).
-        await db.collection(COLLECTION_NAMES.INV_USER_INVENTORIES).updateOne(
+        await db.collection<IUserInventory>(COLLECTION_NAMES.INV_USER_INVENTORIES).updateOne(
             { userId: user.id },
             {
                 $set: {

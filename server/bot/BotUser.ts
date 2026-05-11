@@ -42,7 +42,7 @@ export class BotUser extends User {
     public getPreferences(): UserPreferences {
         return {
             avatar: this._avatar,
-            cardback: 'cardbacks/card-back-1.webp',
+            cardback: 'cardback/default/lorcana.webp',
             sound: {
                 muteAllSound: true,
                 muteCardAndButtonClickSound: true,

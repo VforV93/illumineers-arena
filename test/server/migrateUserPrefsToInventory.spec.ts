@@ -12,7 +12,7 @@ import type { ICatalogItem } from '../../server/cosmetics/CatalogTypes';
 
 describe('resolveEffectiveItem', () => {
     const items: ICatalogItem[] = [
-        { key: 'avatar.common.001', slot: 'avatar', rarity: 'common', tags: [], assets: { storageKey: 'avatar/common/profile-1.webp' }, enabled: true, roleGrants: [Role.Common, Role.Legendary], displayOrder: 1, createdAt: '2026-01-01' },
+        { key: 'avatar.common.001', slot: 'avatar', rarity: 'common', tags: [], assets: { storageKey: 'avatar/common/115_tfc/avatar.webp' }, enabled: true, roleGrants: [Role.Common, Role.Legendary], displayOrder: 1, createdAt: '2026-01-01' },
         { key: 'avatar.legendary.001', slot: 'avatar', rarity: 'legendary', tags: [], assets: { storageKey: 'avatar/legendary/profile-1.webp' }, enabled: true, roleGrants: [Role.Legendary], displayOrder: 13, createdAt: '2026-01-01' },
         { key: 'avatar.disabled', slot: 'avatar', rarity: 'common', tags: [], assets: { storageKey: 'avatar/disabled.webp' }, enabled: false, roleGrants: [Role.Common, Role.Legendary], displayOrder: 99, createdAt: '2026-01-01' },
     ];
@@ -26,7 +26,7 @@ describe('resolveEffectiveItem', () => {
     });
 
     it('M-1: returns the stored item when valid, enabled, and role-permitted', () => {
-        const result = resolveEffectiveItem('avatar/common/profile-1.webp', 'avatar', Role.Common);
+        const result = resolveEffectiveItem('avatar/common/115_tfc/avatar.webp', 'avatar', Role.Common);
         if (!result.item) {
             fail('expected item');
             return;
@@ -37,7 +37,7 @@ describe('resolveEffectiveItem', () => {
 
     it('M-2: opaque key input resolves the same item as legacy storageKey input', () => {
         const a = resolveEffectiveItem('avatar.common.001', 'avatar', Role.Common);
-        const b = resolveEffectiveItem('avatar/common/profile-1.webp', 'avatar', Role.Common);
+        const b = resolveEffectiveItem('avatar/common/115_tfc/avatar.webp', 'avatar', Role.Common);
         expect(a.item?.key).toBe(b.item?.key);
     });
 

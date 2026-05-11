@@ -744,8 +744,8 @@ describe('InventoryService.reprojectPreferencesAsync (IS-RP)', function () {
 
     it('IS-RP-1: writes resolved storageKeys for both slots to the preference mirror', async function () {
         const items: ICatalogItem[] = [
-            { key: 'avatar.common.001', slot: 'avatar', rarity: 'common', tags: [], assets: { storageKey: 'avatar/common/profile-1.webp' }, enabled: true, roleGrants: [Role.Common, Role.Legendary], displayOrder: 1, createdAt: '2026-01-01' },
-            { key: 'cardback.default', slot: 'cardback', rarity: 'common', tags: [], assets: { storageKey: 'cardbacks/card-back-1.webp' }, enabled: true, roleGrants: [Role.Common, Role.Legendary], displayOrder: 1, createdAt: '2026-01-01' },
+            { key: 'avatar.common.001', slot: 'avatar', rarity: 'common', tags: [], assets: { storageKey: 'avatar/common/115_tfc/avatar.webp' }, enabled: true, roleGrants: [Role.Common, Role.Legendary], displayOrder: 1, createdAt: '2026-01-01' },
+            { key: 'cardback.default', slot: 'cardback', rarity: 'common', tags: [], assets: { storageKey: 'cardback/default/lorcana.webp' }, enabled: true, roleGrants: [Role.Common, Role.Legendary], displayOrder: 1, createdAt: '2026-01-01' },
         ];
         catalogCache._replaceForTesting(items);
 
@@ -769,7 +769,7 @@ describe('InventoryService.reprojectPreferencesAsync (IS-RP)', function () {
             return;
         }
         expect(write.userId).toBe('user-1');
-        expect(write.prefs.avatar).toBe('avatar/common/profile-1.webp');
-        expect(write.prefs.cardback).toBe('cardbacks/card-back-1.webp');
+        expect(write.prefs.avatar).toBe('avatar/common/115_tfc/avatar.webp');
+        expect(write.prefs.cardback).toBe('cardback/default/lorcana.webp');
     });
 });

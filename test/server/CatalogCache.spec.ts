@@ -35,7 +35,7 @@ describe('CatalogCache', () => {
                 slot: 'avatar',
                 rarity: 'common',
                 tags: [],
-                assets: { storageKey: 'avatar/common/profile-1.webp', label: 'A' },
+                assets: { storageKey: 'avatar/common/115_tfc/avatar.webp', label: 'A' },
                 enabled: true,
                 roleGrants: [Role.Common, Role.Legendary],
                 displayOrder: 1,
@@ -57,7 +57,7 @@ describe('CatalogCache', () => {
                 slot: 'cardback',
                 rarity: 'common',
                 tags: [],
-                assets: { storageKey: 'cardbacks/card-back-1.webp', label: 'D' },
+                assets: { storageKey: 'cardback/default/lorcana.webp', label: 'D' },
                 enabled: true,
                 roleGrants: [Role.Common, Role.Legendary],
                 displayOrder: 1,
@@ -81,11 +81,11 @@ describe('CatalogCache', () => {
         });
 
         it('getByKey resolves opaque key', () => {
-            expect(catalogCache.getByKey('avatar.common.001')?.assets.storageKey).toBe('avatar/common/profile-1.webp');
+            expect(catalogCache.getByKey('avatar.common.001')?.assets.storageKey).toBe('avatar/common/115_tfc/avatar.webp');
         });
 
         it('getByStorageKey resolves legacy path', () => {
-            expect(catalogCache.getByStorageKey('cardbacks/card-back-1.webp')?.key).toBe('cardback.default');
+            expect(catalogCache.getByStorageKey('cardback/default/lorcana.webp')?.key).toBe('cardback.default');
         });
 
         it('listBySlot returns only that slot', () => {

@@ -63,52 +63,147 @@ interface CardbackMeta {
     roleGrants: Role[];
 }
 
+interface AvatarMeta {
+    key: string;
+    storageKey: string;
+    label: string;
+    rarity: 'common' | 'legendary';
+    roleGrants: Role[];
+}
+
+const AVATAR_META: AvatarMeta[] = [
+    {
+        key: 'avatar.common.115_tfc',
+        storageKey: 'avatar/common/115_tfc/avatar.webp',
+        label: '115 TFC',
+        rarity: 'common',
+        roleGrants: COMMON_ROLES,
+    },
+    {
+        key: 'avatar.common.190_tfc',
+        storageKey: 'avatar/common/190_tfc/avatar.webp',
+        label: '190 TFC',
+        rarity: 'common',
+        roleGrants: COMMON_ROLES,
+    },
+    {
+        key: 'avatar.common.90_ink',
+        storageKey: 'avatar/common/90_ink/avatar.webp',
+        label: '90 INK',
+        rarity: 'common',
+        roleGrants: COMMON_ROLES,
+    },
+    {
+        key: 'avatar.common.3_urs',
+        storageKey: 'avatar/common/3_urs/avatar.webp',
+        label: '3 URS',
+        rarity: 'common',
+        roleGrants: COMMON_ROLES,
+    },
+    {
+        key: 'avatar.common.22_rof',
+        storageKey: 'avatar/common/22_rof/avatar.webp',
+        label: '22 ROF',
+        rarity: 'common',
+        roleGrants: COMMON_ROLES,
+    },
+    {
+        key: 'avatar.common.93_ssk',
+        storageKey: 'avatar/common/93_ssk/avatar.webp',
+        label: '93 SSK',
+        rarity: 'common',
+        roleGrants: COMMON_ROLES,
+    },
+    {
+        key: 'avatar.common.107_urs',
+        storageKey: 'avatar/common/107_urs/avatar.webp',
+        label: '107 URS',
+        rarity: 'common',
+        roleGrants: COMMON_ROLES,
+    },
+    {
+        key: 'avatar.common.20_urs',
+        storageKey: 'avatar/common/20_urs/avatar.webp',
+        label: '20 URS',
+        rarity: 'common',
+        roleGrants: COMMON_ROLES,
+    },
+    {
+        key: 'avatar.common.77_ssk',
+        storageKey: 'avatar/common/77_ssk/avatar.webp',
+        label: '77 SSK',
+        rarity: 'common',
+        roleGrants: COMMON_ROLES,
+    },
+    {
+        key: 'avatar.common.26_rof',
+        storageKey: 'avatar/common/26_rof/avatar.webp',
+        label: '26 ROF',
+        rarity: 'common',
+        roleGrants: COMMON_ROLES,
+    },
+    {
+        key: 'avatar.common.109_ssk',
+        storageKey: 'avatar/common/109_ssk/avatar.webp',
+        label: '109 SSK',
+        rarity: 'common',
+        roleGrants: COMMON_ROLES,
+    },
+    {
+        key: 'avatar.common.143_fab',
+        storageKey: 'avatar/common/143_fab/avatar.webp',
+        label: '143 FAB',
+        rarity: 'common',
+        roleGrants: COMMON_ROLES,
+    },
+];
+
 const CARDBACK_META: CardbackMeta[] = [
     {
         key: 'cardback.default',
-        storageKey: 'cardbacks/card-back-1.webp',
+        storageKey: 'cardback/default/lorcana.webp',
         label: 'Default',
         rarity: 'common',
         roleGrants: COMMON_ROLES,
     },
     {
         key: 'cardback.reverse',
-        storageKey: 'cardbacks/card-back-2.webp',
+        storageKey: 'cardback/default/lorcana-reverse.webp',
         label: 'Reverse',
-        rarity: 'legendary',
-        roleGrants: PREMIUM_ROLES,
+        rarity: 'common',
+        roleGrants: COMMON_ROLES,
     },
     {
         key: 'cardback.reign-of-the-jaffar',
-        storageKey: 'cardbacks/card-back-3.webp',
+        storageKey: 'cardback/set/rof.webp',
         label: 'Reign of the Jaffar',
         rarity: 'legendary',
         roleGrants: PREMIUM_ROLES,
     },
     {
         key: 'cardback.azurite-sea',
-        storageKey: 'cardbacks/card-back-4.webp',
+        storageKey: 'cardback/set/azs.webp',
         label: 'Azurite Sea',
         rarity: 'legendary',
         roleGrants: PREMIUM_ROLES,
     },
     {
         key: 'cardback.ursula-returns',
-        storageKey: 'cardbacks/card-back-5.webp',
+        storageKey: 'cardback/set/urs.webp',
         label: 'Ursula returns',
         rarity: 'legendary',
         roleGrants: PREMIUM_ROLES,
     },
     {
         key: 'cardback.whispers-in-the-well',
-        storageKey: 'cardbacks/card-back-6.webp',
+        storageKey: 'cardback/set/whi.webp',
         label: 'Whispers in the Well',
         rarity: 'legendary',
         roleGrants: PREMIUM_ROLES,
     },
     {
         key: 'cardback.winterspell',
-        storageKey: 'cardbacks/card-back-7.webp',
+        storageKey: 'cardback/set/wsp.webp',
         label: 'Winterspell',
         rarity: 'legendary',
         roleGrants: PREMIUM_ROLES,
@@ -120,30 +215,26 @@ const CARDBACK_META: CardbackMeta[] = [
 // ---------------------------------------------------------------------------
 
 /**
- * Builds the full default catalog (40 avatars + 7 cardbacks + 3 placeholder
+ * Builds the full default catalog (40 avatar + 7 cardback + 3 placeholder
  * items for non-image slots). Idempotent: the seed script upserts by `key`.
  */
 export function buildDefaultCatalog(now: string = new Date().toISOString()): ICatalogItemSeed[] {
     const items: ICatalogItemSeed[] = [];
 
-    // Common avatars (1–12)
-    for (let i = 1; i <= 12; i++) {
-        const padded = String(i).padStart(3, '0');
+    // Common avatars
+    AVATAR_META.forEach((av, idx) => {
         items.push({
-            key: `avatar.common.${padded}`,
+            key: av.key,
             slot: 'avatar',
-            rarity: 'common',
-            tags: ['legacy', 'avatar'],
-            assets: {
-                storageKey: `avatar/common/profile-${i}.webp`,
-                label: `Common Avatar ${i}`,
-            },
+            rarity: av.rarity,
+            tags: ['avatar'],
+            assets: { storageKey: av.storageKey, label: av.label },
             enabled: true,
-            roleGrants: COMMON_ROLES,
-            displayOrder: i,
+            roleGrants: av.roleGrants,
+            displayOrder: idx + 1,
             createdAt: now,
         });
-    }
+    });
 
     // Legendary avatars (1–28)
     for (let i = 1; i <= 28; i++) {
@@ -152,7 +243,7 @@ export function buildDefaultCatalog(now: string = new Date().toISOString()): ICa
             key: `avatar.legendary.${padded}`,
             slot: 'avatar',
             rarity: 'legendary',
-            tags: ['legacy', 'avatar', 'premium'],
+            tags: ['avatar', 'premium'],
             assets: {
                 storageKey: `avatar/legendary/profile-${i}.webp`,
                 label: `Legendary Avatar ${i}`,
@@ -164,9 +255,9 @@ export function buildDefaultCatalog(now: string = new Date().toISOString()): ICa
         });
     }
 
-    // Cardbacks
+    // Cardback
     CARDBACK_META.forEach((cb, idx) => {
-        const tags = ['legacy', 'cardback'];
+        const tags = ['cardback'];
         if (cb.rarity === 'legendary') {
             tags.push('premium');
         }

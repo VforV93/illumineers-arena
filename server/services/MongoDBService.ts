@@ -87,8 +87,6 @@ export const COLLECTION_NAMES = {
      *
      * Cosmetic item identity (`CATALOG_items.key`) is an **opaque, stable string**
      * decoupled from CDN paths. Storage paths live exclusively in `assets.storageKey`.
-     * This avoids the kind of churn seen in commit 540dccf4 where cardback ids were
-     * refactored from `'1'` → `'cardbacks/card-back-1.webp'`.
      *
      * Examples of valid keys:
      *   `avatar.common.001`, `cardback.azurite-sea`, `title.season-12-champion`

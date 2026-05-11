@@ -26,6 +26,10 @@ describe('CatalogCache', () => {
         it('listBySlot returns empty array', () => {
             expect(catalogCache.listBySlot('avatar')).toEqual([]);
         });
+
+        it('getItemCount is zero', () => {
+            expect(catalogCache.getItemCount()).toBe(0);
+        });
     });
 
     describe('with seeded items', () => {
@@ -98,6 +102,23 @@ describe('CatalogCache', () => {
 
         it('listBySlot returns empty array for unseeded slot', () => {
             expect(catalogCache.listBySlot('title')).toEqual([]);
+        });
+
+        it('getItemCount returns total rows across all slots', () => {
+            expect(catalogCache.getItemCount()).toBe(4);
+            const titleItem: ICatalogItem = {
+                key: 'title.test',
+                slot: 'title',
+                rarity: 'common',
+                tags: [],
+                assets: { label: 'T' },
+                enabled: true,
+                roleGrants: [Role.Common],
+                displayOrder: 1,
+                createdAt: '2026-01-01',
+            };
+            catalogCache._replaceForTesting([...items, titleItem]);
+            expect(catalogCache.getItemCount()).toBe(5);
         });
 
         it('isEquippableByRole returns true for matching enabled item', () => {

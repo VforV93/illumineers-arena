@@ -901,8 +901,7 @@ export class GameServer {
                     return res.status(503).json({ success: false, message: 'Database unavailable' });
                 }
                 await catalogCache.refreshAsync();
-                const count =
-                    catalogCache.listBySlot('avatar').length + catalogCache.listBySlot('cardback').length;
+                const count = catalogCache.getItemCount();
                 return res.status(200).json({ success: true, count });
             } catch (err) {
                 logger.error('GameServer (admin/catalog/refresh) Server Error: ', err);

@@ -1,0 +1,186 @@
+/**
+ * PickerService.ts — Phase 4.5 (PR7)
+ *
+ * Server-composed view assembly for the FE cosmetics picker. Single read
+ * endpoint per slot returns a flat, pre-sorted list with per-item status,
+ * equipped flag, and status-specific hints. FE never merges across queries.
+ */
+
+import type { Role } from '../utils/RoleUtils';
+import type { Slot } from './CatalogTypes';
+import { catalogCache } from './CatalogCache';
+import { inventoryService } from './InventoryService';
+import { shopService } from './ShopService';
+import type { ICosmeticPickerEntry, ICosmeticPickerView, PickerStatus } from './PickerTypes';
+import type { IShopRotation } from './ShopTypes';
+import { getMongoDbServiceAsync } from '../services/MongoDBService';
+
+/**
+ * Minimal MongoDBService surface used by PickerService — defined here so
+ * tests can inject a fake without depending on the full service.
+ */
+export interface IPickerMongoServiceLike {
+    getActiveShopRotationAsync(now?: Date): Promise<IShopRotation | null>;
+    countUserPurchasesForRotationAsync(userId: string, rotationId: string): Promise<Map<string, number>>;
+    getWalletAsync(userId: string): Promise<{ tixBalance: number } | null>;
+}
+
+const STATUS_ORDER: Record<PickerStatus, number> = {
+    owned: 0,
+    lockedByShop: 1,
+    lockedByRole: 2,
+    lockedByAchievement: 3,
+    lockedByReward: 4,
+};
+
+class PickerServiceImpl {
+    private mongoOverride: IPickerMongoServiceLike | null = null;
+
+    /** Test-only — inject a fake MongoDBService implementation. */
+    public _setMongoServiceForTesting(svc: IPickerMongoServiceLike | null): void {
+        this.mongoOverride = svc;
+    }
+
+    private async getMongoServiceAsync(): Promise<IPickerMongoServiceLike | null> {
+        if (this.mongoOverride) {
+            return this.mongoOverride;
+        }
+        const svc = await getMongoDbServiceAsync();
+        return svc as IPickerMongoServiceLike | null;
+    }
+
+    /**
+     * Returns the server-composed picker view for a given slot. Runs through
+     * the full catalog for that slot and classifies each item by acquisition
+     * status. Sort order: owned (equipped first) -> lockedByShop ->
+     * lockedByRole -> lockedByAchievement -> lockedByReward. Tiebreaker
+     * (displayOrder ?? MAX, createdAt asc).
+     */
+    public async getSlotViewAsync(
+        userId: string,
+        role: Role,
+        slot: Slot
+    ): Promise<ICosmeticPickerView> {
+        if (!catalogCache.isLoaded()) {
+            await catalogCache.refreshAsync();
+        }
+
+        // 1. Inventory (with role-perk reconciliation).
+        const inventory = await inventoryService.listAsync(userId, role);
+
+        // 2. Catalog items for the slot, enabled only.
+        const catalogItems = catalogCache.listBySlot(slot).filter((i) => i.enabled);
+
+        // 3. Active shop rotation + wallet (used for affordability).
+        const dbService = await this.getMongoServiceAsync();
+        let rotation: IShopRotation | null = null;
+        let walletBalance = 0;
+        let userPurchaseCounts = new Map<string, number>();
+        if (dbService) {
+            rotation = await dbService.getActiveShopRotationAsync();
+            const wallet = await dbService.getWalletAsync(userId);
+            walletBalance = wallet?.tixBalance ?? 0;
+            if (rotation) {
+                userPurchaseCounts = await dbService.countUserPurchasesForRotationAsync(userId, rotation.rotationId);
+            }
+        }
+
+        // 4. Classify each catalog item.
+        const entries: ICosmeticPickerEntry[] = catalogItems.map((item) => {
+            const ownedRows = inventory.items.filter((it) => it.itemKey === item.key);
+            const equipped = inventory.equipped[slot] === item.key;
+
+            // Owned: equippable now -> owned; owned-but-locked -> lockedByRole (still display equipped flag).
+            if (ownedRows.length > 0) {
+                const hasEquippableRow = ownedRows.some((row) =>
+                    inventoryService.canEquip(row, { id: userId, role })
+                );
+                if (hasEquippableRow) {
+                    return { catalog: item, status: 'owned', equipped };
+                }
+                return {
+                    catalog: item,
+                    status: 'lockedByRole',
+                    equipped,
+                    requiredRole: item.roleGrants && item.roleGrants.length > 0 ? item.roleGrants[0] : undefined,
+                };
+            }
+
+            // Not owned. Role gating?
+            const roleGrants = item.roleGrants;
+            const hasRoleGrants = roleGrants !== undefined && roleGrants.length > 0;
+            if (hasRoleGrants && roleGrants !== undefined && !roleGrants.includes(role)) {
+                return {
+                    catalog: item,
+                    status: 'lockedByRole',
+                    equipped: false,
+                    requiredRole: roleGrants[0],
+                };
+            }
+
+            // Not owned + role-permitted (or no role gating). Active shop offer?
+            if (rotation) {
+                const offer = rotation.items.find((o) => o.itemKey === item.key);
+                if (offer) {
+                    const purchased = userPurchaseCounts.get(item.key) ?? 0;
+                    return {
+                        catalog: item,
+                        status: 'lockedByShop',
+                        equipped: false,
+                        shopOffer: {
+                            rotationId: rotation.rotationId,
+                            priceTix: offer.priceTix,
+                            affordability: shopService.categorizeAffordability(offer.priceTix, walletBalance),
+                            perUserRemaining: Math.max(0, offer.perUserLimit - purchased),
+                        },
+                    };
+                }
+            }
+
+            // Achievement tag (shape 'achievement:<id>') ?
+            const achievementTag = item.tags.find((t) => t.startsWith('achievement:'));
+            if (achievementTag !== undefined) {
+                return {
+                    catalog: item,
+                    status: 'lockedByAchievement',
+                    equipped: false,
+                    achievementId: achievementTag.slice('achievement:'.length),
+                };
+            }
+
+            // Otherwise: earnable through future weekly/season reward.
+            return {
+                catalog: item,
+                status: 'lockedByReward',
+                equipped: false,
+                rewardSource: 'weeklyReward',
+            };
+        });
+
+        // 5. Sort.
+        entries.sort((a, b) => {
+            // Equipped owned items first.
+            if (a.status === 'owned' && b.status === 'owned') {
+                if (a.equipped !== b.equipped) {
+                    return a.equipped ? -1 : 1;
+                }
+            } else {
+                const aOrder = STATUS_ORDER[a.status];
+                const bOrder = STATUS_ORDER[b.status];
+                if (aOrder !== bOrder) {
+                    return aOrder - bOrder;
+                }
+            }
+            const aDisp = a.catalog.displayOrder ?? Number.MAX_SAFE_INTEGER;
+            const bDisp = b.catalog.displayOrder ?? Number.MAX_SAFE_INTEGER;
+            if (aDisp !== bDisp) {
+                return aDisp - bDisp;
+            }
+            return a.catalog.createdAt.localeCompare(b.catalog.createdAt);
+        });
+
+        return { slot, items: entries };
+    }
+}
+
+export const pickerService = new PickerServiceImpl();

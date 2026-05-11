@@ -60,6 +60,7 @@ def get_set_number(set_code: str) -> str:
         'JAF': '08',
         'FAB': '09',
         'WHI': '10',
+        'WSP': '11',
     }
     
     set_code_upper = set_code.upper()

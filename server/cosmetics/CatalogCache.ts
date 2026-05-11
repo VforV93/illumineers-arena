@@ -2,13 +2,11 @@
  * CatalogCache.ts — Phase 1 (PR3)
  *
  * In-memory snapshot of CATALOG_items, refreshed lazily on boot and after
- * admin mutations. Replaces server/services/AssetCatalogCache.ts; legacy file
- * kept until PR3b switches all callers.
+ * admin mutations. Replaces the original AssetCatalogCache.
  *
- * The transitional getById() helper accepts either an opaque key OR a legacy
- * storage-path string so existing userProfiles.preferences values keep
- * resolving during the rename window. PR4 migrates user prefs to opaque keys
- * and deletes both getByStorageKey() and getById().
+ * The byStorageKey index supports the user-prefs migration helper
+ * (migrationHelpers.ts) which maps legacy storage paths onto opaque keys.
+ * All request-path lookups go through getByKey.
  */
 
 import type { ICatalogItem, Slot } from './CatalogTypes';
@@ -70,19 +68,13 @@ class CatalogCacheImpl {
         return this.byKey.get(key);
     }
 
-    /** Compatibility lookup — used while userProfiles.preferences still hold legacy storage paths. PR4 deletes this. */
+    /**
+     * Lookup by legacy storage path. Used by the user-prefs migration helper
+     * (server/cosmetics/migrationHelpers.ts) to map pre-PR4 prefs onto the
+     * new opaque keys. Not consumed by request paths.
+     */
     public getByStorageKey(storageKey: string): ICatalogItem | undefined {
         return this.byStorageKey.get(storageKey);
-    }
-
-    /**
-     * Transitional helper — tries opaque key first, falls back to legacy storage path.
-     * Used by validatepreferencesForRole + assertAssetUsableAsync so existing user
-     * preferences keep resolving during the rename window. PR4 deletes both callers
-     * and this method.
-     */
-    public getById(value: string): ICatalogItem | undefined {
-        return this.byKey.get(value) ?? this.byStorageKey.get(value);
     }
 
     public listBySlot(slot: Slot): ICatalogItem[] {

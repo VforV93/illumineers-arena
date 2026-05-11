@@ -23,10 +23,6 @@ describe('CatalogCache', () => {
             expect(catalogCache.getByStorageKey('whatever')).toBeUndefined();
         });
 
-        it('getById returns undefined', () => {
-            expect(catalogCache.getById('whatever')).toBeUndefined();
-        });
-
         it('listBySlot returns empty array', () => {
             expect(catalogCache.listBySlot('avatar')).toEqual([]);
         });
@@ -90,14 +86,6 @@ describe('CatalogCache', () => {
 
         it('getByStorageKey resolves legacy path', () => {
             expect(catalogCache.getByStorageKey('cardbacks/card-back-1.webp')?.key).toBe('cardback.default');
-        });
-
-        it('getById falls back to storage path when key not found', () => {
-            expect(catalogCache.getById('avatar/common/profile-1.webp')?.key).toBe('avatar.common.001');
-        });
-
-        it('getById prefers key over storage path', () => {
-            expect(catalogCache.getById('avatar.common.001')?.key).toBe('avatar.common.001');
         });
 
         it('listBySlot returns only that slot', () => {

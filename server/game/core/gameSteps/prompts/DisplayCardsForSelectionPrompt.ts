@@ -74,6 +74,7 @@ export class DisplayCardsForSelectionPrompt extends DisplayCardPrompt<IDisplayCa
             cardUuid: card.uuid,
             setId: card.setId,
             internalName: card.internalName,
+            type: card.type,
             selectionState,
             selectionOrder: selectionState === DisplayCardSelectionState.Selected && this.showSelectionOrder
                 ? this.selectedCards.indexOf(card) + 1

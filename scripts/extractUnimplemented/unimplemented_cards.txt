@@ -1,95 +1,24 @@
-1 Aladdin - Research Assistant
-1 Amber Coil
-1 Amethyst Coil
-1 Anna - Ice Breaker
-1 Archimedes - Exceptional Owl
-1 Baloo - Ol' Iron Paws
-1 Basil - Secret Informer
-1 Beast - Frustrated Designer
-1 Belle - Apprentice Inventor
-1 Belle - Mechanic Extraordinaire
-1 Bucky - Nutty Rascal
-1 Card Soldiers - Royal Troops
-1 Chernabog - Creature of the Night
-1 Cheshire Cat - Perplexing Feline
-1 Cinderella - The Right One
-1 Clarabelle - News Reporter
-1 Cogsworth - Climbing Clock
-1 Cy-Bug - Invasive Enemy
-1 Daisy Duck - Multitalented Pirate
-1 Devil's Eye Diamond
-1 Dolores Madrigal - Within Earshot
-1 Donald Duck - Flustered Sorcerer
-1 Donald Duck - Lively Pirate
-1 Double Trouble
-1 Dr. Calico - Green-Eyed Man
-1 Elsa - Ice Maker
-1 Elsa - Trusted Sister
-1 Fa Zhou - War Hero
-1 Gantu - Experienced Enforcer
-1 Gizmoduck - Suited Up
-1 Goofy - Extreme Athlete
-1 Grandmother Fa - Spirited Elder
-1 Hades - Fast Talker
-1 Heihei - Expanded Consciousness
-1 Honey Lemon - Chemistry Whiz
-1 Isabela Madrigal - In the Moment
-1 Jafar - Newly Crowned
-1 Jasmine - Inspired Researcher
-1 Jebidiah Farnsworth - Expedition Cook
-1 John Silver - Vengeful Pirate
-1 Kakamora - Band of Pirates
-1 Kenai - Magical Bear
-1 Kenai - Protective Brother
-1 King of Hearts - Picky Ruler
-1 Kronk - Laid Back
-1 Kuzco - Panicked Llama
-1 Kuzco - Temporary Whale
-1 Lady Tremaine - Bitterly Jealous
-1 Lyle Tiberius Rourke - Crystallized Mercenary
-1 Mad Hatter - Unruly Eccentric
-1 Madam Mim - Cheating Spellcaster
-1 Madame Medusa - Diamond Lover
-1 Maid Marian - Badminton Ace
-1 Mariano Guzman - Handsome Suitor
-1 Marie - Favored Kitten
-1 Mattias - Arendelle General
-1 Maurice - Unconventional Inventor
-1 Maurice's Machine
-1 Merlin - Clever Clairvoyant
-1 Milo Thatch - Undaunted Scholar
-1 Miss Bianca - Unwavering Agent
-1 Monsieur D'Arque - Despicable Proprietor
-1 Orville - Albatross Air
-1 Pacha - Trekmate
-1 Peg - Natural Performer
-1 Pepa Madrigal - Sensitive Sister
-1 Queen of Hearts - Unpredictable Bully
-1 Ratigan - Nefarious Criminal
-1 Raya - Guidance Seeker
-1 Razoul - Menacing Guard
-1 Restoring the Crown
-1 Scrooge McDuck - Resourceful Miser
-1 Shere Khan - Infamous Tiger
-1 Snow White - Fairest in the Land
-1 Spaghetti Dinner
-1 Stabbington Brother - With a Patch
-1 Stabbington Brother - Without a Patch
-1 Steel Coil
-1 Sven - Keen-Eyed Reindeer
-1 Tamatoa - Happy as a Clam
-1 Te Ka - Elemental Terror
-1 The Family Madrigal
-1 The Glass Slipper
-1 The Matchmaker - Unforgiving Expert
-1 The Return of Hercules
-1 Tick-Tock - Relentless Crocodile
-1 Training Staff
-1 Treasure Guardian - Foreboding Sentry
-1 Tweedledee & Tweedledum - Strange Storytellers
-1 Unconventional Tool
-1 Wake Up, Alice!
-1 Wreck-It Ralph - Hero's Duty
-1 Yokai - Intellectual Schemer
-1 Yzma - Above It All
-1 Yzma - Transformed Kitten
+1 Ariel - Curious Traveler
+1 Buzz Lightyear - Jungle Ranger
+1 Cinderella - Resourceful Traveler
+1 Cruella De Vil - Judgmental Traveler
+1 Dash Parr - Lava Runner
+1 Gadget Hackwrench - Resourceful Mechanic
+1 Jessie - Lively Cowgirl
+1 Lenny - Toy Binoculars
+1 Luisa Madrigal - Confident Climber
+1 Maleficent - Imperious Traveler
+1 Merida - Formidable Archer
+1 Merida - Gifted Archer
+1 Mr. Incredible - Taking Out the Trash
+1 Pizza Planet - Spaceport
+1 Pocahontas - Steadfast Traveler
+1 Queen of Hearts - Impatient Traveler
+1 Remote Inklands - Desert Ruins
+1 Sid Phillips - Toy Surgeon
+1 Three Arrows
+1 Violet Parr - Learning New Powers
+1 Will o' the Wisp - Forest Spirit
+1 Woody - Jungle Guide
+1 Woody - Leader of the Toys
+1 Zipper - Tiny Helper

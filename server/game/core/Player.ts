@@ -836,6 +836,7 @@ export class Player extends GameObject<IPlayerState> {
             clock: undefined,
             ...(!(this.actionTimer instanceof NoopActionTimer) ? { timeRemaining: this.actionTimer.timeRemaining ?? 0 } : {}),
             timeRemainingStatus: this.actionTimer.timeRemainingStatus,
+            timeRemainingPaused: this.actionTimer.isPaused,
             numCardsInDeck: this.drawDeck?.length ?? 0,
             lore: this.lore,
             topCardOfDeck: undefined

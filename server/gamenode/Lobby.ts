@@ -1880,6 +1880,39 @@ export class Lobby {
     }
 
     /**
+     * Called after each game action (post-continue). Clears claim victory only when
+     * the timed-out player is no longer "on the hook" — i.e., they are neither the
+     * active player nor the currently prompted player.
+     *
+     * This fixes two bugs:
+     *  1. Active player's claim window vanished on their own actions (should persist until turn ends).
+     *  2. Mid-turn opponent-prompt cleared too early after just one of N sequential actions.
+     */
+    private maybeAutoResetClaimVictory(): void {
+        if (!this.claimVictoryAvailable || !this.game || !this.claimVictoryTargetPlayerId) {
+            return;
+        }
+
+        const timedOutPlayer = this.game.getPlayers().find(
+            (p) => p.id === this.claimVictoryTargetPlayerId
+        );
+        if (!timedOutPlayer) {
+            return;
+        }
+
+        // Is the timed-out player still the active player?
+        const isActivePlayer = this.game.actionPhaseActivePlayer?.id === timedOutPlayer.id;
+
+        // Is the timed-out player still being prompted for a decision?
+        const openPrompt = this.game.getCurrentOpenPrompt();
+        const isBeingPrompted = openPrompt != null && openPrompt.isActiveForPlayer(timedOutPlayer);
+
+        if (!isActivePlayer && !isBeingPrompted) {
+            this.clearClaimVictoryState();
+        }
+    }
+
+    /**
      * Handles a "claimVictory" game message from the opponent of the timed-out player.
      * Ends the game with the claiming player as winner.
      */
@@ -1965,9 +1998,14 @@ export class Lobby {
                 return;
             }
 
-            await this.game[command](socket.user.getId(), ...args);
+            const actingUserId = socket.user.getId();
+            await this.game[command](actingUserId, ...args);
 
             this.game.continue();
+
+            if (command !== 'chat' && this.claimVictoryAvailable) {
+                this.maybeAutoResetClaimVictory();
+            }
 
             this.sendGameState(this.game);
         } catch (error) {

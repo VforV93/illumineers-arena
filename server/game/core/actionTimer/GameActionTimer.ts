@@ -14,8 +14,17 @@ export class GameActionTimer extends SimpleActionTimer implements IActionTimer {
     private lastPlayerActionId: number | null = null;
     private activeUiPromptId: string | null = null;
 
+    /** True when the timer was stopped because it expired (timed out). Reset by start(). */
+    private _expiredAndStopped = false;
+
     public get timeRemaining(): number {
-        return this.endTime ? Math.floor((this.endTime.getTime() - Date.now()) / 1000) : null;
+        if (!this.endTime) {
+            return null;
+        }
+        // When paused, freeze the displayed remaining time at the pause instant; otherwise it
+        // would keep ticking down even though no timeout callback can fire (pause() clears them).
+        const referenceTime = this.pauseTime ?? new Date();
+        return Math.max(0, Math.floor((this.endTime.getTime() - referenceTime.getTime()) / 1000));
     }
 
     public constructor(
@@ -40,12 +49,7 @@ export class GameActionTimer extends SimpleActionTimer implements IActionTimer {
     public override start(overrideTimeLimitSeconds?: number) {
         Contract.assertTrue(overrideTimeLimitSeconds == null || overrideTimeLimitSeconds > 0, `Received invalid time limit, must be null or greater than 0: ${overrideTimeLimitSeconds}`);
 
-        // A fresh timer is starting for this player. If they were the timed-out claim target,
-        // the game has advanced (e.g. mulligan → next phase, round transition, etc.).
-        // Clear claim state so the opponent can no longer claim victory from the previous phase.
-        if (this.game.claimVictoryAvailable && this.game.claimVictoryTargetPlayerId === this.player.id) {
-            this.game.clearClaimVictory();
-        }
+        this._expiredAndStopped = false;   // explicit turn-start always clears expired state
 
         this.timerOverrideValueSeconds = overrideTimeLimitSeconds;
         this._timedOut = false;
@@ -105,10 +109,18 @@ export class GameActionTimer extends SimpleActionTimer implements IActionTimer {
             return;
         }
 
-        // If the timer was never started (both endTime and pauseTime are null), we can't resume
+        // If the timer is in a fully stopped state (endTime and pauseTime are both null):
         if (this.endTime === null && this.pauseTime === null) {
-            // This shouldn't happen in normal flow, but if it does, just return
-            // The timer will be properly started by the game initialization
+            if (this._expiredAndStopped && this.timerOverrideValueSeconds == null) {
+                // The MAIN TURN timer expired. Stay at 00:00 until the explicit turn-start
+                // (rotateActivePlayer calls start() + pause() on the player who just passed,
+                // giving them a fresh paused timer for their next turn). Restarting here
+                // would give the timed-out player a fresh 2:30 mid-turn just for taking
+                // any action (e.g. inking a card).
+                return;
+            }
+            // Normal stopped state (e.g. stopped before any prompt): start fresh.
+            this.start();
             return;
         }
 
@@ -148,6 +160,7 @@ export class GameActionTimer extends SimpleActionTimer implements IActionTimer {
         if (!this._timedOut) {
             this._timeRemainingStatus = PlayerTimeRemainingStatus.NoAlert;
         }
+        this._expiredAndStopped = this._timedOut;
         this._timedOut = false;
 
         this.timers = [];

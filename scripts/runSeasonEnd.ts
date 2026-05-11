@@ -33,7 +33,12 @@ import type {
 } from '../server/services/MongoDBInterfaces';
 import { TixRewardReason } from '../server/wallet/WalletTypes';
 import { creditTixWithClientAsync } from '../server/wallet/WalletUtils';
-import { computeSeasonEndTix, applySoftReset, computeSeasonEndCosmetics } from '../server/ranking/RewardService';
+import {
+    RANK_TIER_CONFIG_INDEX,
+    computeSeasonEndTix,
+    applySoftReset,
+    computeSeasonEndCosmetics,
+} from '../server/ranking/RewardService';
 import { grantInventoryItemWithClientAsync } from '../server/cosmetics/grantUtils';
 import { RankTier } from '../server/ranking/rankingEnums';
 import type { IRankingEntry } from '../server/ranking/RankingTypes';
@@ -149,19 +154,11 @@ async function main(): Promise<void> {
         // -----------------------------------------------------------------
         if (seasonEndRewardConfig?.enabled) {
             // Find the highest tier the player holds across all ranking keys
-            const tierValues: Record<RankTier, number> = {
-                [RankTier.InkInitiate]: 0,
-                [RankTier.GlimmerCaller]: 1,
-                [RankTier.LoreSeeker]: 2,
-                [RankTier.IlluminaryAdept]: 3,
-                [RankTier.MasterIllumineer]: 4,
-            };
-
             let highestTierValue = -1;
             let highestTier: RankTier = RankTier.InkInitiate;
             for (const entry of Object.values(rankings)) {
                 if (entry?.tier !== undefined) {
-                    const tv = tierValues[entry.tier as RankTier] ?? 0;
+                    const tv = RANK_TIER_CONFIG_INDEX[entry.tier as RankTier] ?? 0;
                     if (tv > highestTierValue) {
                         highestTierValue = tv;
                         highestTier = entry.tier as RankTier;

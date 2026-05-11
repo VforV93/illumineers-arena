@@ -4,6 +4,18 @@ import type { IRankingEntry } from './RankingTypes';
 import type { ITierDefinition } from './rankingEnums';
 
 /**
+ * Zero-based index into tier-indexed reward config rows (`tixByTier*`,
+ * `cosmeticsByTier*`). Must stay aligned with how ranking config arrays order tiers.
+ */
+export const RANK_TIER_CONFIG_INDEX: Record<RankTier, number> = {
+    [RankTier.InkInitiate]: 0,
+    [RankTier.GlimmerCaller]: 1,
+    [RankTier.LoreSeeker]: 2,
+    [RankTier.IlluminaryAdept]: 3,
+    [RankTier.MasterIllumineer]: 4,
+};
+
+/**
  * Returns the multiplier for gamesPlayed from the threshold curve.
  * Picks the bracket with the highest minGames still <= gamesPlayed.
  * Returns 0 if no bracket qualifies.
@@ -37,16 +49,7 @@ export function computeWeeklyTix(
     config: IWeeklyRewardConfig,
     modeMultiplier: number = 1.0
 ): number {
-    // Map RankTier enum value to the numeric index used in tixByTierAndSubTier
-    const tierIndexMap: Record<RankTier, number> = {
-        [RankTier.InkInitiate]: 0,
-        [RankTier.GlimmerCaller]: 1,
-        [RankTier.LoreSeeker]: 2,
-        [RankTier.IlluminaryAdept]: 3,
-        [RankTier.MasterIllumineer]: 4,
-    };
-
-    const tierIndex = tierIndexMap[tier];
+    const tierIndex = RANK_TIER_CONFIG_INDEX[tier];
     if (tierIndex === undefined) {
         return 0;
     }
@@ -121,15 +124,7 @@ export function computeMiWeeklyTix(
  * Computes season-end tix for the player's final tier. Returns 0 if tier missing from config.
  */
 export function computeSeasonEndTix(tier: RankTier, config: ISeasonEndRewardConfig): number {
-    const tierValues: Record<RankTier, number> = {
-        [RankTier.InkInitiate]: 0,
-        [RankTier.GlimmerCaller]: 1,
-        [RankTier.LoreSeeker]: 2,
-        [RankTier.IlluminaryAdept]: 3,
-        [RankTier.MasterIllumineer]: 4,
-    };
-
-    const tierIndex = tierValues[tier];
+    const tierIndex = RANK_TIER_CONFIG_INDEX[tier];
     if (tierIndex === undefined) {
         return 0;
     }
@@ -166,15 +161,7 @@ export function computeWeeklyCosmetics(
         return [];
     }
 
-    const tierIndexMap: Record<RankTier, number> = {
-        [RankTier.InkInitiate]: 0,
-        [RankTier.GlimmerCaller]: 1,
-        [RankTier.LoreSeeker]: 2,
-        [RankTier.IlluminaryAdept]: 3,
-        [RankTier.MasterIllumineer]: 4,
-    };
-
-    const tierIndex = tierIndexMap[tier];
+    const tierIndex = RANK_TIER_CONFIG_INDEX[tier];
     if (tierIndex === undefined) {
         return [];
     }
@@ -230,15 +217,7 @@ export function computeSeasonEndCosmetics(
         return [];
     }
 
-    const tierValues: Record<RankTier, number> = {
-        [RankTier.InkInitiate]: 0,
-        [RankTier.GlimmerCaller]: 1,
-        [RankTier.LoreSeeker]: 2,
-        [RankTier.IlluminaryAdept]: 3,
-        [RankTier.MasterIllumineer]: 4,
-    };
-
-    const tierIndex = tierValues[tier];
+    const tierIndex = RANK_TIER_CONFIG_INDEX[tier];
     if (tierIndex === undefined) {
         return [];
     }

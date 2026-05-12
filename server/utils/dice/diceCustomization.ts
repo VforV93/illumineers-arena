@@ -2,7 +2,7 @@ import type { DiceCustomization } from '../../services/MongoDBInterfaces';
 import { Role } from '../RoleUtils';
 
 /** Must stay in sync with client `CUSTOM_SIX_KEYS` in diceCustomSixMap.tsx */
-export const ALLOWED_CUSTOM_SIX_KEYS = new Set(['star', 'lorcana']);
+export const ALLOWED_CUSTOM_SIX_KEYS = new Set(['lorcana']);
 
 export const MAX_DICE_BG_COLORS = 12;
 

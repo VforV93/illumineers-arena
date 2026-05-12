@@ -479,7 +479,6 @@ const DICE_META: {
             number: true,
             colorNumber: 'rgb(223, 255, 237)',
             colorBackground: ['rgb(50, 100, 72)', 'rgb(116, 185, 154)'],
-            customSix: 'star',
         },
     },
     {

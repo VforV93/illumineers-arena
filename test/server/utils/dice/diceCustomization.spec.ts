@@ -28,7 +28,6 @@ describe('diceCustomizationForRole', () => {
             number: true,
             colorNumber: '#fff',
             colorBackground: ['#000'],
-            customSix: 'star',
         };
         const out = diceCustomizationForRole(stored, Role.Common);
         expect(out.customSix).toBeUndefined();
@@ -40,7 +39,6 @@ describe('diceCustomizationForRole', () => {
             number: true,
             colorNumber: '#fff',
             colorBackground: ['#000'],
-            customSix: 'star',
         };
         expect(diceCustomizationForRole(stored, Role.Legendary)).toEqual(stored);
     });

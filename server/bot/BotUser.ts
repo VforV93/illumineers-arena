@@ -1,10 +1,11 @@
 import { User } from '../utils/user/User';
-import type { UserPreferences, IModerationAction } from '../services/MongoDBInterfaces';
+import type { IModerationAction } from '../services/MongoDBInterfaces';
 import { Role } from '../utils/RoleUtils';
+import { mergeStoredPreferencesWithDefaults, type EffectiveUserPreferences } from '../utils/user/defaultUserPreferences';
 
 const BOT_AVATARS: Record<string, string> = {
-    Ursula: 'legendary/profile-18',
-    Scar: 'legendary/profile-3',
+    Ursula: 'avatar/legendary/59_tfc/avatar.webp',
+    Scar: 'avatar/legendary/125_rof/avatar.webp',
 };
 
 export class BotUser extends User {
@@ -16,7 +17,7 @@ export class BotUser extends User {
         super();
         this.id = `bot_${username.toLowerCase()}`;
         this.username = username;
-        this._avatar = BOT_AVATARS[username] ?? 'common/profile-1';
+        this._avatar = BOT_AVATARS[username] ?? 'profile-empty.webp';
     }
 
     public isAuthenticatedUser(): boolean {
@@ -39,18 +40,22 @@ export class BotUser extends User {
         return false;
     }
 
-    public getPreferences(): UserPreferences {
-        return {
-            avatar: this._avatar,
-            cardback: '1',
-            sound: {
-                muteAllSound: true,
-                muteCardAndButtonClickSound: true,
-                muteChatSound: true,
-                muteYourTurn: true,
-                muteOpponentFoundSound: true,
-            }
-        };
+    public override getPreferences(): EffectiveUserPreferences {
+        return mergeStoredPreferencesWithDefaults(
+            {
+                avatar: this._avatar,
+                cardback: 'cardback/default/lorcana.webp',
+                background: 'background/default/default.webp',
+                sound: {
+                    muteAllSound: true,
+                    muteCardAndButtonClickSound: true,
+                    muteChatSound: true,
+                    muteYourTurn: true,
+                    muteOpponentFoundSound: true,
+                },
+            },
+            Role.Bot
+        );
     }
 
     public toJSON(): Record<string, any> {

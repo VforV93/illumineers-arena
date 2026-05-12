@@ -819,6 +819,8 @@ export class Player extends GameObject<IPlayerState> {
             },
             avatar: this.user.settings.avatar,
             cardback: this.user.settings.cardback,
+            dice: this.user.settings.dice,
+            background: this.user.settings.background,
             role: this.user.role,
             disconnected: this.disconnected,
             availableInk: this.readyInksCount,

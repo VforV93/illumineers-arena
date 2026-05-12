@@ -1,7 +1,19 @@
 import { RankTier } from './rankingEnums';
-import type { IWeeklyRewardConfig, ISeasonEndRewardConfig, IWeeklyMiTopReward } from '../services/MongoDBInterfaces';
+import type { IWeeklyRewardConfig, ISeasonEndRewardConfig, IWeeklyMiTopReward, IWeeklyMiTopCosmetic } from '../services/MongoDBInterfaces';
 import type { IRankingEntry } from './RankingTypes';
 import type { ITierDefinition } from './rankingEnums';
+
+/**
+ * Zero-based index into tier-indexed reward config rows (`tixByTier*`,
+ * `cosmeticsByTier*`). Must stay aligned with how ranking config arrays order tiers.
+ */
+export const RANK_TIER_CONFIG_INDEX: Record<RankTier, number> = {
+    [RankTier.InkInitiate]: 0,
+    [RankTier.GlimmerCaller]: 1,
+    [RankTier.LoreSeeker]: 2,
+    [RankTier.IlluminaryAdept]: 3,
+    [RankTier.MasterIllumineer]: 4,
+};
 
 /**
  * Returns the multiplier for gamesPlayed from the threshold curve.
@@ -37,16 +49,7 @@ export function computeWeeklyTix(
     config: IWeeklyRewardConfig,
     modeMultiplier: number = 1.0
 ): number {
-    // Map RankTier enum value to the numeric index used in tixByTierAndSubTier
-    const tierIndexMap: Record<RankTier, number> = {
-        [RankTier.InkInitiate]: 0,
-        [RankTier.GlimmerCaller]: 1,
-        [RankTier.LoreSeeker]: 2,
-        [RankTier.IlluminaryAdept]: 3,
-        [RankTier.MasterIllumineer]: 4,
-    };
-
-    const tierIndex = tierIndexMap[tier];
+    const tierIndex = RANK_TIER_CONFIG_INDEX[tier];
     if (tierIndex === undefined) {
         return 0;
     }
@@ -121,15 +124,7 @@ export function computeMiWeeklyTix(
  * Computes season-end tix for the player's final tier. Returns 0 if tier missing from config.
  */
 export function computeSeasonEndTix(tier: RankTier, config: ISeasonEndRewardConfig): number {
-    const tierValues: Record<RankTier, number> = {
-        [RankTier.InkInitiate]: 0,
-        [RankTier.GlimmerCaller]: 1,
-        [RankTier.LoreSeeker]: 2,
-        [RankTier.IlluminaryAdept]: 3,
-        [RankTier.MasterIllumineer]: 4,
-    };
-
-    const tierIndex = tierValues[tier];
+    const tierIndex = RANK_TIER_CONFIG_INDEX[tier];
     if (tierIndex === undefined) {
         return 0;
     }
@@ -150,6 +145,133 @@ export function lookupModeMultiplier(rankingKey: string, config: IWeeklyRewardCo
     }
     const mode = rankingKey.split(':').at(-1) ?? '';
     return config.modeMultipliers[mode] ?? 1.0;
+}
+
+/**
+ * Returns the catalog itemKeys to grant for a player finishing the week at
+ * (tier, subTier). Returns [] when no cosmetics are configured for that
+ * tier+subTier or when the config has no `cosmeticsByTierAndSubTier` array.
+ */
+export function computeWeeklyCosmetics(
+    tier: RankTier,
+    subTier: number | null,
+    config: IWeeklyRewardConfig
+): string[] {
+    if (!config.cosmeticsByTierAndSubTier) {
+        return [];
+    }
+
+    const tierIndex = RANK_TIER_CONFIG_INDEX[tier];
+    if (tierIndex === undefined) {
+        return [];
+    }
+
+    const entry = config.cosmeticsByTierAndSubTier.find(
+        (e) => e.tier === tierIndex && e.subTier === subTier
+    );
+    return entry?.itemKeys ?? [];
+}
+
+/**
+ * Returns the catalog itemKeys to grant for a Master Illumineer player based
+ * on their rank position within MI (top-% bucket).
+ *
+ * percentile = (rank / total) * 100; scans miCosmetics ascending by topPercent;
+ * picks the first bucket where percentile <= topPercent (most exclusive first).
+ * Falls back to computeWeeklyCosmetics(MasterIllumineer, null, config) if
+ * miCosmetics is absent/empty or no bucket matches.
+ */
+export function computeMiWeeklyCosmetics(
+    rank: number,
+    total: number,
+    config: IWeeklyRewardConfig
+): string[] {
+    const miCosmetics = config.miCosmetics;
+    if (!miCosmetics || miCosmetics.length === 0) {
+        return computeWeeklyCosmetics(RankTier.MasterIllumineer, null, config);
+    }
+
+    const percentile = (rank / total) * 100;
+
+    const bucket = miCosmetics
+        .slice()
+        .sort((a: IWeeklyMiTopCosmetic, b: IWeeklyMiTopCosmetic) => a.topPercent - b.topPercent)
+        .find((b: IWeeklyMiTopCosmetic) => percentile <= b.topPercent);
+
+    if (!bucket) {
+        return computeWeeklyCosmetics(RankTier.MasterIllumineer, null, config);
+    }
+
+    return bucket.itemKeys;
+}
+
+/**
+ * Returns the cumulative weekly cosmetics for a player: every (tier, subTier)
+ * bucket at or below the player's current rank, deduplicated.
+ *
+ * Rules:
+ *  - Non-MI player at (tier T, subTier S): include every cosmeticsByTierAndSubTier
+ *    entry where entry.tier < T, or entry.tier === T and entry.subTier <= S.
+ *  - MI player: include every entry with entry.tier < MI tier, plus the MI
+ *    bucket from computeMiWeeklyCosmetics (which itself falls back to the MI
+ *    tier entry when miCosmetics is absent / no bucket matches). The MI tier
+ *    rows in cosmeticsByTierAndSubTier are skipped here to avoid overlap with
+ *    that fallback.
+ */
+export function computeWeeklyCumulativeCosmetics(
+    tier: RankTier,
+    subTier: number | null,
+    miRankInfo: { rank: number; total: number } | undefined,
+    config: IWeeklyRewardConfig
+): string[] {
+    const playerTierIndex = RANK_TIER_CONFIG_INDEX[tier];
+    if (playerTierIndex === undefined) {
+        return [];
+    }
+
+    const result: string[] = [];
+    const isPlayerMi = tier === RankTier.MasterIllumineer;
+    const playerSubTier = subTier ?? 0;
+
+    if (config.cosmeticsByTierAndSubTier) {
+        for (const entry of config.cosmeticsByTierAndSubTier) {
+            if (entry.tier < playerTierIndex) {
+                result.push(...entry.itemKeys);
+            } else if (!isPlayerMi && entry.tier === playerTierIndex && (entry.subTier ?? 0) <= playerSubTier) {
+                result.push(...entry.itemKeys);
+            }
+        }
+    }
+
+    if (isPlayerMi) {
+        if (miRankInfo !== undefined) {
+            result.push(...computeMiWeeklyCosmetics(miRankInfo.rank, miRankInfo.total, config));
+        } else {
+            result.push(...computeWeeklyCosmetics(RankTier.MasterIllumineer, null, config));
+        }
+    }
+
+    return Array.from(new Set(result));
+}
+
+/**
+ * Returns the catalog itemKeys to grant at season end for a player finishing
+ * at the given tier. Returns [] when no cosmetics are configured for the tier.
+ */
+export function computeSeasonEndCosmetics(
+    tier: RankTier,
+    config: ISeasonEndRewardConfig
+): string[] {
+    if (!config.cosmeticsByTier) {
+        return [];
+    }
+
+    const tierIndex = RANK_TIER_CONFIG_INDEX[tier];
+    if (tierIndex === undefined) {
+        return [];
+    }
+
+    return config.cosmeticsByTier[tierIndex] ?? [];
 }
 
 /**

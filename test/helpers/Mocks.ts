@@ -1,13 +1,16 @@
 import Socket from '../../server/socket';
 import sinon from 'sinon';
 import { User } from '../../server/utils/user/User';
-import type { UserPreferences } from '../../server/services/MongoDBInterfaces';
 import { Deck } from '../../server/utils/deck/Deck';
 import { CardDataGetter } from '../../server/utils/cardData/CardDataGetter';
 import type { IDecklistInternal, IInternalCardEntry } from '../../server/utils/deck/DeckInterfaces';
 import type { ICardDataJson, ICardMapJson, IConstructedLegalityCardMapJson } from '../../server/utils/cardData/CardDataInterfaces';
 import { Rarity, CardType, InkColor } from '../../server/game/core/Constants';
 import { Role } from '../../server/utils/RoleUtils';
+import {
+    mergeStoredPreferencesWithDefaults,
+    type EffectiveUserPreferences,
+} from '../../server/utils/user/defaultUserPreferences';
 
 export class MockUser extends User {
     public id: string;
@@ -39,18 +42,19 @@ export class MockUser extends User {
         return true;
     }
 
-    public override getPreferences(): UserPreferences {
-        return {
-            avatar: 'common/profile-1',
-            cardback: null,
-            sound: {
-                muteAllSound: false,
-                muteCardAndButtonClickSound: false,
-                muteChatSound: false,
-                muteYourTurn: false,
-                muteOpponentFoundSound: false,
-            }
-        };
+    public override getPreferences(): EffectiveUserPreferences {
+        return mergeStoredPreferencesWithDefaults(
+            {
+                sound: {
+                    muteAllSound: false,
+                    muteCardAndButtonClickSound: false,
+                    muteChatSound: false,
+                    muteYourTurn: false,
+                    muteOpponentFoundSound: false,
+                },
+            },
+            Role.Common
+        );
     }
 
     public override toJSON(): Record<string, any> {

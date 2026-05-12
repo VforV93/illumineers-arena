@@ -1,6 +1,9 @@
 import type { PhaseName } from './game/core/Constants';
 import type { Role } from './utils/RoleUtils';
 import { LorcanaGameFormat } from './LorcanaGameFormat';
+import { diceCustomizationForRole } from './utils/dice/diceCustomization';
+import type { DiceCustomization } from './services/MongoDBInterfaces';
+import { getDefaultUserPreferences } from './utils/user/defaultUserPreferences';
 
 export const RANKED_ELIGIBLE_FORMATS = [LorcanaGameFormat.Core, LorcanaGameFormat.Infinity];
 
@@ -13,12 +16,16 @@ const defaultWindows = {
     // main: true
 };
 
+const cosmeticDefaults = getDefaultUserPreferences();
+
 const defaultSettings = {
     optionSettings: {
         autoSingleTarget: false
     },
-    avatar: 'common/profile-1',
-    cardback: '1',
+    avatar: cosmeticDefaults.avatar,
+    cardback: cosmeticDefaults.cardback,
+    background: cosmeticDefaults.background,
+    dice: cosmeticDefaults.dice,
 };
 
 export interface IUser {
@@ -32,6 +39,8 @@ export interface IUser {
         }>;
         avatar: string;
         cardback: string;
+        background: string;
+        dice?: DiceCustomization;
     }>;
     role: Role;
 }
@@ -42,7 +51,9 @@ interface IUserDefaults {
     username: string;
     avatar: string;
     cardback: string;
+    background: string;
     role: Role;
+    dice?: DiceCustomization;
 }
 
 export function getUserWithDefaultsSet(user: IUserDefaults): IUser {
@@ -52,8 +63,10 @@ export function getUserWithDefaultsSet(user: IUserDefaults): IUser {
         role: user.role,
         settings: {
             ...defaultSettings,
-            avatar: user.avatar,
-            cardback: user.cardback,
+            avatar: user.avatar ?? defaultSettings.avatar,
+            cardback: user.cardback ?? defaultSettings.cardback,
+            background: user.background ?? defaultSettings.background,
+            dice: diceCustomizationForRole(user.dice, user.role),
         },
         blockList: [],
         promptedActionWindows: defaultWindows,

@@ -13,7 +13,7 @@ import * as EnumHelpers from '../game/core/utils/EnumHelpers';
 
 import { Lobby } from './Lobby';
 import Socket from '../socket';
-import type { User } from '../utils/user/User';
+import type { AuthenticatedUser, User } from '../utils/user/User';
 import * as env from '../env';
 import type { Deck } from '../utils/deck/Deck';
 import type { CardDataGetter } from '../utils/cardData/CardDataGetter';
@@ -27,7 +27,19 @@ import { BotSocket } from '../bot/BotSocket';
 import { BotPlayer } from '../bot/BotPlayer';
 import { getBotOpponents, getDeckByName } from '../bot/BotDeckProvider';
 import type { IDecklistInternal, IInternalCardEntry } from '../utils/deck/DeckInterfaces';
-import { authMiddleware, requireCardBackHandler, requireCardVariantHandler, requireModerator } from '../middleware/AuthMiddleWare';
+import { authMiddleware, requireCardVariantHandler, requireModerator, requireRole } from '../middleware/AuthMiddleWare';
+import { catalogCache } from '../cosmetics/CatalogCache';
+import { catalogRarityPriceCache } from '../cosmetics/CatalogRarityPriceCache';
+import type { ICatalogItem, ICatalogRarityPriceRow, Slot } from '../cosmetics/CatalogTypes';
+import { catalogItemSchema, CatalogItemRarity, catalogRarityPriceUpsertBodySchema } from '../cosmetics/CatalogTypes';
+import { inventoryService, InventoryEquipError, type InventoryEquipResult } from '../cosmetics/InventoryService';
+import { equipRequestSchema, inventoryGrantSchema } from '../cosmetics/InventoryTypes';
+import type { IInventoryItemContext } from '../cosmetics/InventoryTypes';
+import { shopService } from '../cosmetics/ShopService';
+import { ShopPurchaseError } from '../cosmetics/shopUtils';
+import { purchaseRequestSchema, shopRotationSchema } from '../cosmetics/ShopTypes';
+import type { IShopRotation } from '../cosmetics/ShopTypes';
+import { pickerService } from '../cosmetics/PickerService';
 import { UserFactory } from '../utils/user/UserFactory';
 import { Role, RoleSource } from '../utils/RoleUtils';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
@@ -67,6 +79,14 @@ interface ILobbyMapping {
     lobbyId: string;
     role: UserRole;
 }
+
+const validateCatalogItemPayload = (body: unknown): ICatalogItem | string => {
+    const parsed = catalogItemSchema.safeParse(body);
+    if (!parsed.success) {
+        return parsed.error.errors.map((e) => `${e.path.join('.')}: ${e.message}`).join('; ');
+    }
+    return parsed.data as unknown as ICatalogItem;
+};
 
 type NewGameStartBlockReasonCode = 'MAINTENANCE_LOCKED' | 'TOO_MANY_ONGOING_GAMES';
 
@@ -184,6 +204,8 @@ export class GameServer {
         const mongoServiceForConfig = await getMongoDbServiceAsync();
         if (mongoServiceForConfig) {
             await loadRankingConfigFromDb(mongoServiceForConfig);
+            await catalogRarityPriceCache.refreshAsync();
+            await catalogCache.refreshAsync();
         } else {
             logger.warn('GameServer: MongoDB not available during startup; ranking config will use defaults');
         }
@@ -833,70 +855,407 @@ export class GameServer {
             }
         });
 
-        app.post('/change-avatar', authMiddleware('change-avatar'), async (req, res, next) => {
+        app.get('/catalog', authMiddleware('catalog'), async (req, res, next) => {
             try {
-                const { newAvatar } = req.body;
-                const user = req.user as User;
-
-                if (!newAvatar || typeof newAvatar !== 'string') {
-                    logger.error(`GameServer (change-avatar): User ${user.getId()} submitted a invalid avatar ${newAvatar}`);
-                    return res.status(400).json({
-                        success: false,
-                        message: 'Avatar invalid'
-                    });
+                if (!catalogCache.isLoaded()) {
+                    await catalogCache.refreshAsync();
                 }
-
-                const result = await this.userFactory.changeAvatarAsync(user.getId(), newAvatar);
-                if (result.success) {
-                    return res.status(200).json({
-                        succeess: true,
-                        message: 'Avatar successfully changed',
-                        avatar: result.avatar
-                    });
+                const slotParam = (req.query.slot as string | undefined) ?? undefined;
+                const allowedSlots: Slot[] = ['avatar', 'cardback', 'title', 'banner', 'background', 'dice'];
+                if (slotParam !== undefined && !allowedSlots.includes(slotParam as Slot)) {
+                    return res.status(400).json({ success: false, message: `Unknown slot: ${slotParam}` });
                 }
-                return res.status(403).json({
-                    succeess: result.success,
-                    message: result.message,
-                });
+                const items = slotParam !== undefined
+                    ? catalogCache.listBySlot(slotParam as Slot).filter((i) => i.enabled)
+                    : allowedSlots.flatMap((s) => catalogCache.listBySlot(s).filter((i) => i.enabled));
+                return res.status(200).json({ items });
             } catch (err) {
-                logger.error('GameServer (change-avatar) Server Error: ', err);
+                logger.error('GameServer (/catalog) Server Error: ', err);
                 next(err);
             }
         });
 
-        app.post('/change-cardback', authMiddleware('change-cardback'),
-            requireCardBackHandler(),
-            async (req, res, next) => {
-                try {
-                    const { newCardback } = req.body;
-                    const user = req.user as User;
-
-                    if (!newCardback || typeof newCardback !== 'string') {
-                        logger.error(`GameServer (change-cardback): User ${user.getId()} submitted an invalid cardback ${newCardback}`);
-                        return res.status(400).json({
-                            success: false,
-                            message: 'Cardback invalid'
-                        });
-                    }
-
-                    const result = await this.userFactory.changeCardbackAsync(user.getId(), newCardback);
-                    if (result.success) {
-                        return res.status(200).json({
-                            success: true,
-                            message: 'Cardback successfully changed',
-                            cardback: result.cardback
-                        });
-                    }
-                    return res.status(403).json({
-                        success: result.success,
-                        message: result.message,
-                    });
-                } catch (err) {
-                    logger.error('GameServer (change-cardback) Server Error: ', err);
-                    next(err);
+        app.get('/cosmetics/picker', authMiddleware('cosmetics/picker'), async (req, res, next) => {
+            try {
+                const user = req.user as User;
+                const role = user.getRole();
+                const slotParam = (req.query.slot as string | undefined) ?? undefined;
+                const allowedSlots: Slot[] = ['avatar', 'cardback', 'title', 'banner', 'background', 'dice'];
+                if (slotParam === undefined || !allowedSlots.includes(slotParam as Slot)) {
+                    return res.status(400).json({ success: false, message: `slot query param required, one of: ${allowedSlots.join(', ')}` });
                 }
-            });
+                const rawSortEquipped = req.query.sortEquippedOwnedFirst;
+                const sortEquippedFirstRaw = Array.isArray(rawSortEquipped) ? rawSortEquipped[0] : rawSortEquipped;
+                const sortEquippedOwnedFirst =
+                    typeof sortEquippedFirstRaw === 'string' && sortEquippedFirstRaw.toLowerCase() === 'true';
+                const view = await pickerService.getSlotViewAsync(
+                    user.getId(),
+                    role,
+                    slotParam as Slot,
+                    sortEquippedOwnedFirst ? { sortEquippedOwnedFirst: true } : undefined
+                );
+                return res.status(200).json(view);
+            } catch (err) {
+                logger.error('GameServer (cosmetics/picker) Server Error: ', err);
+                next(err);
+            }
+        });
 
+        // Admin asset management — gated to SuperMod so non-engineers can manage
+        // the catalog without redeploys. Each mutation refreshes the in-memory
+        // cache so changes are visible to the gating logic immediately.
+        // Reloads the in-memory catalog from MongoDB (no code-defined defaults).
+        app.post('/admin/catalog/refresh', authMiddleware('admin/catalog/refresh'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                await catalogRarityPriceCache.refreshAsync();
+                await catalogCache.refreshAsync();
+                const count = catalogCache.getItemCount();
+                const rarityPriceCount = catalogRarityPriceCache.listRowsFromCache().length;
+                return res.status(200).json({ success: true, count, rarityPriceCount });
+            } catch (err) {
+                logger.error('GameServer (admin/catalog/refresh) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/admin/catalog/rarity-prices', authMiddleware('admin/catalog/rarity-prices'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const rows = await dbService.listCatalogRarityPricesAsync();
+                return res.status(200).json({ rows });
+            } catch (err) {
+                logger.error('GameServer (admin/catalog/rarity-prices GET) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.put('/admin/catalog/rarity-prices/:rarity', authMiddleware('admin/catalog/rarity-prices'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const rarityParam = req.params.rarity;
+                if (!Object.values(CatalogItemRarity).includes(rarityParam as CatalogItemRarity)) {
+                    return res.status(400).json({ success: false, message: `Unknown rarity: ${rarityParam}` });
+                }
+                const rarity = rarityParam as CatalogItemRarity;
+                const parsed = catalogRarityPriceUpsertBodySchema.safeParse(req.body);
+                if (!parsed.success) {
+                    const message = parsed.error.errors.map((e) => `${e.path.join('.')}: ${e.message}`).join('; ');
+                    return res.status(400).json({ success: false, message });
+                }
+                const row: ICatalogRarityPriceRow = { rarity, priceTix: parsed.data.priceTix };
+                await dbService.upsertCatalogRarityPriceAsync(row);
+                await catalogRarityPriceCache.refreshAsync();
+                return res.status(200).json({ success: true, row });
+            } catch (err) {
+                logger.error('GameServer (admin/catalog/rarity-prices PUT) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/admin/catalog/rarity-prices/refresh', authMiddleware('admin/catalog/rarity-prices/refresh'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                await catalogRarityPriceCache.refreshAsync();
+                const rarityPriceCount = catalogRarityPriceCache.listRowsFromCache().length;
+                return res.status(200).json({ success: true, rarityPriceCount });
+            } catch (err) {
+                logger.error('GameServer (admin/catalog/rarity-prices/refresh) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/admin/catalog', authMiddleware('admin/catalog'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const parsed = validateCatalogItemPayload(req.body);
+                if (typeof parsed === 'string') {
+                    return res.status(400).json({ success: false, message: parsed });
+                }
+                const existing = await dbService.getCatalogItemByKeyAsync(parsed.key);
+                if (existing) {
+                    return res.status(409).json({ success: false, message: 'Catalog key already exists — use PUT to update' });
+                }
+                await dbService.upsertCatalogItemAsync(parsed);
+                await catalogCache.refreshAsync();
+                return res.status(201).json({ success: true, asset: parsed });
+            } catch (err) {
+                logger.error('GameServer (admin/catalog POST) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.put('/admin/catalog/:key', authMiddleware('admin/catalog'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const key = req.params.key;
+                const existing = await dbService.getCatalogItemByKeyAsync(key);
+                if (!existing) {
+                    return res.status(404).json({ success: false, message: 'Asset not found' });
+                }
+                const merged = { ...existing, ...(req.body as Partial<ICatalogItem>), key };
+                const parsed = validateCatalogItemPayload(merged);
+                if (typeof parsed === 'string') {
+                    return res.status(400).json({ success: false, message: parsed });
+                }
+                await dbService.upsertCatalogItemAsync(parsed);
+                await catalogCache.refreshAsync();
+                return res.status(200).json({ success: true, asset: parsed });
+            } catch (err) {
+                logger.error('GameServer (admin/catalog PUT) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.delete('/admin/catalog/:key', authMiddleware('admin/catalog'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const removed = await dbService.deleteCatalogItemAsync(req.params.key);
+                if (!removed) {
+                    return res.status(404).json({ success: false, message: 'Asset not found' });
+                }
+                await catalogCache.refreshAsync();
+                return res.status(200).json({ success: true });
+            } catch (err) {
+                logger.error('GameServer (admin/catalog DELETE) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        // --- Inventory routes (PR4b) ---
+
+        app.get('/inventory', authMiddleware('inventory'), async (req, res, next) => {
+            try {
+                const user = req.user as User;
+                const role = user.getRole();
+                const inventory = await inventoryService.listAsync(user.getId(), role);
+                return res.status(200).json(inventory);
+            } catch (err) {
+                logger.error('GameServer (/inventory) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/inventory/equip', authMiddleware('inventory/equip'), async (req, res, next) => {
+            try {
+                const user = req.user as User;
+                const role = user.getRole();
+                const parsed = equipRequestSchema.safeParse(req.body);
+                if (!parsed.success) {
+                    const message = parsed.error.errors.map((e) => `${e.path.join('.')}: ${e.message}`).join('; ');
+                    return res.status(400).json({ success: false, message });
+                }
+                let equipResult: InventoryEquipResult | undefined;
+                try {
+                    equipResult = await inventoryService.equipAsync({ id: user.getId(), role }, parsed.data.slot, parsed.data.itemKey);
+                } catch (err) {
+                    if (err instanceof InventoryEquipError) {
+                        let status = 400;
+                        if (err.code === 'NOT_OWNED' || err.code === 'ROLE_LOCKED') {
+                            status = 403;
+                        } else if (err.code === 'CATALOG_MISSING') {
+                            status = 404;
+                        }
+                        return res.status(status).json({ success: false, code: err.code, message: err.message });
+                    }
+                    throw err;
+                }
+                // Update in-memory User so getPreferences() reflects the new choice immediately.
+                if (parsed.data.slot === 'dice' && equipResult?.dice !== undefined) {
+                    (user as AuthenticatedUser).setPreferenceField('dice', equipResult.dice);
+                } else if (equipResult?.storageKey !== undefined) {
+                    (user as AuthenticatedUser).setPreferenceField(parsed.data.slot, equipResult.storageKey);
+                }
+                return res.status(200).json({ success: true });
+            } catch (err) {
+                logger.error('GameServer (/inventory/equip) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/admin/inventory/grant', authMiddleware('admin/inventory/grant'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const parsed = inventoryGrantSchema.safeParse(req.body);
+                if (!parsed.success) {
+                    const message = parsed.error.errors.map((e) => `${e.path.join('.')}: ${e.message}`).join('; ');
+                    return res.status(400).json({ success: false, message });
+                }
+                const result = await inventoryService.grantAsync({
+                    userId: parsed.data.userId,
+                    itemKey: parsed.data.itemKey,
+                    source: parsed.data.source,
+                    context: parsed.data.context as IInventoryItemContext,
+                    dedupKey: parsed.data.dedupKey,
+                });
+                return res.status(200).json({ success: true, granted: result !== null, item: result });
+            } catch (err) {
+                logger.error('GameServer (admin/inventory/grant) Server Error: ', err);
+                next(err);
+            }
+        });
+
+
+        // --- Shop / Prize Wall routes (PR6) ---
+
+        app.get('/prize-wall/rotation', authMiddleware('prize-wall/rotation'), async (req, res, next) => {
+            try {
+                const user = req.user as User;
+                const view = await shopService.getActiveRotationViewAsync(user.getId());
+                if (!view) {
+                    return res.status(404).json({ success: false, message: 'No active rotation' });
+                }
+                return res.status(200).json(view);
+            } catch (err) {
+                logger.error('GameServer (prize-wall/rotation) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/prize-wall/purchase', authMiddleware('prize-wall/purchase'), async (req, res, next) => {
+            try {
+                const user = req.user as User;
+                const parsed = purchaseRequestSchema.safeParse(req.body);
+                if (!parsed.success) {
+                    const message = parsed.error.errors.map((e) => `${e.path.join('.')}: ${e.message}`).join('; ');
+                    return res.status(400).json({ success: false, message });
+                }
+                let purchase;
+                try {
+                    purchase = await shopService.purchaseAsync(
+                        user.getId(),
+                        parsed.data.itemKey,
+                        parsed.data.expectedPriceTix,
+                        parsed.data.rotationVersion
+                    );
+                } catch (err) {
+                    if (err instanceof ShopPurchaseError) {
+                        let status = 400;
+                        if (err.code === 'INSUFFICIENT_BALANCE' || err.code === 'PER_USER_LIMIT_REACHED' || err.code === 'TOTAL_LIMIT_REACHED') {
+                            status = 409;
+                        } else if (err.code === 'NO_ACTIVE_ROTATION' || err.code === 'ITEM_NOT_IN_ROTATION') {
+                            status = 404;
+                        }
+                        return res.status(status).json({ success: false, code: err.code, message: err.message });
+                    }
+                    throw err;
+                }
+                if (purchase === null) {
+                    // Idempotent retry — caller already owns the item.
+                    return res.status(200).json({ success: true, idempotent: true });
+                }
+                return res.status(200).json({ success: true, purchase });
+            } catch (err) {
+                logger.error('GameServer (prize-wall/purchase) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.get('/admin/prize-wall/rotations', authMiddleware('admin/prize-wall/rotations'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const rotations = await dbService.listShopRotationsAsync();
+                return res.status(200).json({ rotations });
+            } catch (err) {
+                logger.error('GameServer (admin/prize-wall/rotations GET) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.post('/admin/prize-wall/rotations', authMiddleware('admin/prize-wall/rotations'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const parsed = shopRotationSchema.safeParse(req.body);
+                if (!parsed.success) {
+                    const message = parsed.error.errors.map((e) => `${e.path.join('.')}: ${e.message}`).join('; ');
+                    return res.status(400).json({ success: false, message });
+                }
+                const existing = await dbService.getShopRotationByIdAsync(parsed.data.rotationId, parsed.data.version);
+                if (existing) {
+                    return res.status(409).json({ success: false, message: 'Rotation already exists; use PUT to update' });
+                }
+                const rotation = parsed.data as unknown as IShopRotation;
+                await dbService.upsertShopRotationAsync(rotation);
+                return res.status(201).json({ success: true, rotation });
+            } catch (err) {
+                logger.error('GameServer (admin/prize-wall/rotations POST) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.put('/admin/prize-wall/rotations/:rotationId', authMiddleware('admin/prize-wall/rotations'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const rotationId = req.params.rotationId;
+                const bodyVersion = (req.body as Partial<IShopRotation>).version;
+                const existing = await dbService.getShopRotationByIdAsync(rotationId, bodyVersion);
+                if (!existing) {
+                    return res.status(404).json({ success: false, message: 'Rotation not found' });
+                }
+                const merged = { ...existing, ...(req.body as Partial<IShopRotation>), rotationId };
+                const parsed = shopRotationSchema.safeParse(merged);
+                if (!parsed.success) {
+                    const message = parsed.error.errors.map((e) => `${e.path.join('.')}: ${e.message}`).join('; ');
+                    return res.status(400).json({ success: false, message });
+                }
+                const rotation = parsed.data as unknown as IShopRotation;
+                await dbService.upsertShopRotationAsync(rotation);
+                return res.status(200).json({ success: true, rotation });
+            } catch (err) {
+                logger.error('GameServer (admin/prize-wall/rotations PUT) Server Error: ', err);
+                next(err);
+            }
+        });
+
+        app.delete('/admin/prize-wall/rotations/:rotationId', authMiddleware('admin/prize-wall/rotations'), requireRole(Role.SuperMod), async (req, res, next) => {
+            try {
+                const dbService = await getMongoDbServiceAsync();
+                if (!dbService) {
+                    return res.status(503).json({ success: false, message: 'Database unavailable' });
+                }
+                const removed = await dbService.deleteShopRotationAsync(req.params.rotationId);
+                if (!removed) {
+                    return res.status(404).json({ success: false, message: 'Rotation not found' });
+                }
+                return res.status(200).json({ success: true });
+            } catch (err) {
+                logger.error('GameServer (admin/prize-wall/rotations DELETE) Server Error: ', err);
+                next(err);
+            }
+        });
 
         app.get('/get-card-map', authMiddleware(), (req, res, next) => {
             try {

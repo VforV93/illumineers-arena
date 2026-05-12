@@ -90,17 +90,3 @@ export const checkVariantCardsPermitted = (role: Role): boolean => {
     return role === Role.SuperMod || role === Role.Iconic || role === Role.Enchanted || role === Role.Bot;
 };
 
-/**
- * Validates and returns an appropriate avatar and cardback based on the user's role
- * @param avatar The avatar string to validate
- * @param cardback The cardback string to validate
- * @param role The user's role
- * @returns The validated avatar and cardback strings
- */
-export const validatepreferencesForRole = (avatar: string, cardback: string, role: Role): { avatar: string; cardback: string } => {
-    const avatarToUse = avatar.startsWith('legendary/') && role === Role.Common ? 'common/profile-1' : avatar;
-
-    const cardbackToUse = role === Role.Common ? '1' : cardback;
-
-    return { avatar: avatarToUse, cardback: cardbackToUse };
-};

@@ -1,5 +1,7 @@
-import type { UserPreferences, IUserDataEntity, IModerationAction } from '../../services/MongoDBInterfaces';
-import { Role, validatepreferencesForRole } from '../RoleUtils';
+import type { UserPreferences, IUserDataEntity, IModerationAction, DiceCustomization } from '../../services/MongoDBInterfaces';
+import type { Slot } from '../../cosmetics/CatalogTypes';
+import { Role } from '../RoleUtils';
+import { mergeStoredPreferencesWithDefaults, type EffectiveUserPreferences } from '../user/defaultUserPreferences';
 
 /**
  * Abstract base User class
@@ -80,13 +82,18 @@ export class AuthenticatedUser extends User {
         return this.userData.username;
     }
 
-    public getPreferences(): UserPreferences {
-        const prefs = this.userData.preferences;
-        const role = this.userData.role;
+    /**
+     * Effective preferences for API and gameplay: defaults, non-empty string fallbacks,
+     * merged sound, and role-aware dice via `mergeStoredPreferencesWithDefaults`.
+     * Persisted fields only: use `getRawPreferences()` or `userData.preferences`.
+     */
+    public override getPreferences(): EffectiveUserPreferences {
+        return mergeStoredPreferencesWithDefaults(this.userData.preferences, this.getRole());
+    }
 
-        const { avatar, cardback } = validatepreferencesForRole(prefs.avatar, prefs.cardback, role);
-
-        return { ...prefs, avatar, cardback };
+    /** Mongo-backed `preferences` subdocument as stored (may omit keys). */
+    public getRawPreferences(): UserPreferences | undefined {
+        return this.userData.preferences;
     }
 
     public needsUsernameChange(): boolean {
@@ -104,6 +111,13 @@ export class AuthenticatedUser extends User {
 
     public getCreatedAt(): string {
         return this.userData.createdAt;
+    }
+
+    public setPreferenceField(slot: Slot, value: string | DiceCustomization): void {
+        if (!this.userData.preferences) {
+            this.userData.preferences = {};
+        }
+        (this.userData.preferences as Record<string, unknown>)[slot] = value;
     }
 
     public toJSON(): Record<string, any> {

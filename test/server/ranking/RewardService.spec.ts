@@ -1,7 +1,7 @@
-import { RankTier } from '../../server/ranking/rankingEnums';
-import type { ITierDefinition } from '../../server/ranking/rankingEnums';
-import type { IWeeklyRewardConfig, ISeasonEndRewardConfig } from '../../server/services/MongoDBInterfaces';
-import type { IRankingEntry } from '../../server/ranking/RankingTypes';
+import { RankTier } from '../../../server/ranking/rankingEnums';
+import type { ITierDefinition } from '../../../server/ranking/rankingEnums';
+import type { IWeeklyRewardConfig, ISeasonEndRewardConfig } from '../../../server/services/MongoDBInterfaces';
+import type { IRankingEntry } from '../../../server/ranking/RankingTypes';
 import {
     computeMultiplier,
     computeWeeklyTix,
@@ -9,7 +9,11 @@ import {
     lookupModeMultiplier,
     computeSeasonEndTix,
     applySoftReset,
-} from '../../server/ranking/RewardService';
+    computeWeeklyCosmetics,
+    computeMiWeeklyCosmetics,
+    computeWeeklyCumulativeCosmetics,
+    computeSeasonEndCosmetics,
+} from '../../../server/ranking/RewardService';
 
 // ---------------------------------------------------------------------------
 // Toy tier progression for tests
@@ -428,5 +432,219 @@ describe('applySoftReset', () => {
         expect(entry.tier).toBe(entryCopy.tier);
         expect(entry.winStreak).toBe(entryCopy.winStreak);
         expect(entry.isMasterIllumineer).toBe(entryCopy.isMasterIllumineer);
+    });
+});
+
+// ---------------------------------------------------------------------------
+// computeWeeklyCosmetics (PR5)
+// ---------------------------------------------------------------------------
+
+describe('computeWeeklyCosmetics', () => {
+    it('CWC-1: returns [] when config has no cosmeticsByTierAndSubTier', () => {
+        const config: IWeeklyRewardConfig = { ...TEST_WEEKLY_CONFIG };
+        expect(computeWeeklyCosmetics(RankTier.GlimmerCaller, 1, config)).toEqual([]);
+    });
+
+    it('CWC-2: returns matching itemKeys for tier + subTier', () => {
+        const config: IWeeklyRewardConfig = {
+            ...TEST_WEEKLY_CONFIG,
+            cosmeticsByTierAndSubTier: [
+                { tier: 1, subTier: 1, itemKeys: ['avatar.glimmer.001'] },
+                { tier: 2, subTier: 3, itemKeys: ['avatar.lore.003', 'cardback.lore'] },
+            ],
+        };
+        expect(computeWeeklyCosmetics(RankTier.GlimmerCaller, 1, config)).toEqual(['avatar.glimmer.001']);
+        expect(computeWeeklyCosmetics(RankTier.LoreSeeker, 3, config)).toEqual(['avatar.lore.003', 'cardback.lore']);
+    });
+
+    it('CWC-3: returns [] when no entry matches the tier + subTier', () => {
+        const config: IWeeklyRewardConfig = {
+            ...TEST_WEEKLY_CONFIG,
+            cosmeticsByTierAndSubTier: [{ tier: 1, subTier: 1, itemKeys: ['x'] }],
+        };
+        expect(computeWeeklyCosmetics(RankTier.GlimmerCaller, 4, config)).toEqual([]);
+        expect(computeWeeklyCosmetics(RankTier.LoreSeeker, 1, config)).toEqual([]);
+    });
+
+    it('CWC-4: handles MasterIllumineer with subTier=null', () => {
+        const config: IWeeklyRewardConfig = {
+            ...TEST_WEEKLY_CONFIG,
+            cosmeticsByTierAndSubTier: [{ tier: 4, subTier: null, itemKeys: ['avatar.master.001'] }],
+        };
+        expect(computeWeeklyCosmetics(RankTier.MasterIllumineer, null, config)).toEqual(['avatar.master.001']);
+    });
+});
+
+// ---------------------------------------------------------------------------
+// computeMiWeeklyCosmetics (PR5)
+// ---------------------------------------------------------------------------
+
+describe('computeMiWeeklyCosmetics', () => {
+    it('CMC-1: falls back to base MI cosmetics when miCosmetics is absent', () => {
+        const config: IWeeklyRewardConfig = {
+            ...TEST_WEEKLY_CONFIG,
+            cosmeticsByTierAndSubTier: [{ tier: 4, subTier: null, itemKeys: ['avatar.master.base'] }],
+        };
+        expect(computeMiWeeklyCosmetics(50, 100, config)).toEqual(['avatar.master.base']);
+    });
+
+    it('CMC-2: falls back to base MI cosmetics when miCosmetics is empty', () => {
+        const config: IWeeklyRewardConfig = {
+            ...TEST_WEEKLY_CONFIG,
+            cosmeticsByTierAndSubTier: [{ tier: 4, subTier: null, itemKeys: ['avatar.master.base'] }],
+            miCosmetics: [],
+        };
+        expect(computeMiWeeklyCosmetics(50, 100, config)).toEqual(['avatar.master.base']);
+    });
+
+    it('CMC-3: picks the most exclusive matching bucket (top-5%)', () => {
+        const config: IWeeklyRewardConfig = {
+            ...TEST_WEEKLY_CONFIG,
+            miCosmetics: [
+                { topPercent: 5, itemKeys: ['avatar.master.top5'] },
+                { topPercent: 25, itemKeys: ['avatar.master.top25'] },
+                { topPercent: 50, itemKeys: ['avatar.master.top50'] },
+            ],
+        };
+        // rank=2, total=100 → percentile=2 → matches first bucket (top 5)
+        expect(computeMiWeeklyCosmetics(2, 100, config)).toEqual(['avatar.master.top5']);
+    });
+
+    it('CMC-4: picks top-25 when percentile exceeds top-5 but not top-25', () => {
+        const config: IWeeklyRewardConfig = {
+            ...TEST_WEEKLY_CONFIG,
+            miCosmetics: [
+                { topPercent: 5, itemKeys: ['top5'] },
+                { topPercent: 25, itemKeys: ['top25'] },
+            ],
+        };
+        // rank=15, total=100 → percentile=15 → fails top-5, matches top-25
+        expect(computeMiWeeklyCosmetics(15, 100, config)).toEqual(['top25']);
+    });
+
+    it('CMC-5: falls back to base MI cosmetics when no bucket matches', () => {
+        const config: IWeeklyRewardConfig = {
+            ...TEST_WEEKLY_CONFIG,
+            cosmeticsByTierAndSubTier: [{ tier: 4, subTier: null, itemKeys: ['base'] }],
+            miCosmetics: [
+                { topPercent: 5, itemKeys: ['top5'] },
+                { topPercent: 25, itemKeys: ['top25'] },
+            ],
+        };
+        // rank=80, total=100 → percentile=80 → no bucket matches → fallback
+        expect(computeMiWeeklyCosmetics(80, 100, config)).toEqual(['base']);
+    });
+
+    it('CMC-6: input miCosmetics array is not mutated by sort', () => {
+        const miCosmetics = [
+            { topPercent: 25, itemKeys: ['top25'] },
+            { topPercent: 5, itemKeys: ['top5'] },
+        ];
+        const before = JSON.stringify(miCosmetics);
+        const config: IWeeklyRewardConfig = { ...TEST_WEEKLY_CONFIG, miCosmetics };
+        computeMiWeeklyCosmetics(2, 100, config);
+        expect(JSON.stringify(miCosmetics)).toBe(before);
+    });
+});
+
+// ---------------------------------------------------------------------------
+// computeWeeklyCumulativeCosmetics
+// ---------------------------------------------------------------------------
+
+describe('computeWeeklyCumulativeCosmetics', () => {
+    const CUMULATIVE_CONFIG: IWeeklyRewardConfig = {
+        ...TEST_WEEKLY_CONFIG,
+        cosmeticsByTierAndSubTier: [
+            { tier: 0, subTier: 1, itemKeys: ['ink.1'] },
+            { tier: 0, subTier: 2, itemKeys: ['ink.2'] },
+            { tier: 1, subTier: 1, itemKeys: ['glimmer.1'] },
+            { tier: 1, subTier: 2, itemKeys: ['glimmer.2'] },
+            { tier: 2, subTier: 3, itemKeys: ['lore.3'] },
+            { tier: 4, subTier: null, itemKeys: ['master.base'] },
+        ],
+    };
+
+    it('CWCC-1: returns [] when config has no cosmeticsByTierAndSubTier and player is not MI', () => {
+        const config: IWeeklyRewardConfig = { ...TEST_WEEKLY_CONFIG };
+        expect(computeWeeklyCumulativeCosmetics(RankTier.GlimmerCaller, 2, undefined, config)).toEqual([]);
+    });
+
+    it('CWCC-2: non-MI player gets every (tier, subTier) bucket at or below their rank', () => {
+        const result = computeWeeklyCumulativeCosmetics(RankTier.GlimmerCaller, 2, undefined, CUMULATIVE_CONFIG);
+        expect(result).toEqual(['ink.1', 'ink.2', 'glimmer.1', 'glimmer.2']);
+    });
+
+    it('CWCC-3: non-MI player excludes higher subTiers within the same tier', () => {
+        const result = computeWeeklyCumulativeCosmetics(RankTier.GlimmerCaller, 1, undefined, CUMULATIVE_CONFIG);
+        expect(result).toEqual(['ink.1', 'ink.2', 'glimmer.1']);
+    });
+
+    it('CWCC-4: non-MI player at higher tier still excludes the MI tier row', () => {
+        const result = computeWeeklyCumulativeCosmetics(RankTier.LoreSeeker, 3, undefined, CUMULATIVE_CONFIG);
+        expect(result).toEqual(['ink.1', 'ink.2', 'glimmer.1', 'glimmer.2', 'lore.3']);
+    });
+
+    it('CWCC-5: MI player without rank info gets every lower-tier bucket plus MI tier fallback', () => {
+        const result = computeWeeklyCumulativeCosmetics(RankTier.MasterIllumineer, null, undefined, CUMULATIVE_CONFIG);
+        expect(result).toEqual(['ink.1', 'ink.2', 'glimmer.1', 'glimmer.2', 'lore.3', 'master.base']);
+    });
+
+    it('CWCC-6: MI player with rank info uses the matching MI bucket on top of lower tiers', () => {
+        const config: IWeeklyRewardConfig = {
+            ...CUMULATIVE_CONFIG,
+            miCosmetics: [
+                { topPercent: 5, itemKeys: ['master.top5'] },
+                { topPercent: 25, itemKeys: ['master.top25'] },
+            ],
+        };
+        const result = computeWeeklyCumulativeCosmetics(RankTier.MasterIllumineer, null, { rank: 2, total: 100 }, config);
+        expect(result).toEqual(['ink.1', 'ink.2', 'glimmer.1', 'glimmer.2', 'lore.3', 'master.top5']);
+    });
+
+    it('CWCC-7: dedupes itemKeys when the same key appears in multiple buckets', () => {
+        const config: IWeeklyRewardConfig = {
+            ...TEST_WEEKLY_CONFIG,
+            cosmeticsByTierAndSubTier: [
+                { tier: 0, subTier: 1, itemKeys: ['shared'] },
+                { tier: 1, subTier: 1, itemKeys: ['shared', 'glimmer.1'] },
+            ],
+        };
+        const result = computeWeeklyCumulativeCosmetics(RankTier.GlimmerCaller, 1, undefined, config);
+        expect(result).toEqual(['shared', 'glimmer.1']);
+    });
+});
+
+// ---------------------------------------------------------------------------
+// computeSeasonEndCosmetics (PR5)
+// ---------------------------------------------------------------------------
+
+describe('computeSeasonEndCosmetics', () => {
+    const baseSeasonConfig: ISeasonEndRewardConfig = {
+        enabled: true,
+        tixByTier: { 0: 50, 1: 100, 2: 200, 3: 400, 4: 800 },
+    };
+
+    it('CSC-1: returns [] when config has no cosmeticsByTier', () => {
+        expect(computeSeasonEndCosmetics(RankTier.GlimmerCaller, baseSeasonConfig)).toEqual([]);
+    });
+
+    it('CSC-2: returns matching itemKeys for tier', () => {
+        const config: ISeasonEndRewardConfig = {
+            ...baseSeasonConfig,
+            cosmeticsByTier: {
+                0: ['ink.001'],
+                4: ['master.banner', 'master.title'],
+            },
+        };
+        expect(computeSeasonEndCosmetics(RankTier.InkInitiate, config)).toEqual(['ink.001']);
+        expect(computeSeasonEndCosmetics(RankTier.MasterIllumineer, config)).toEqual(['master.banner', 'master.title']);
+    });
+
+    it('CSC-3: returns [] when tier missing from config', () => {
+        const config: ISeasonEndRewardConfig = {
+            ...baseSeasonConfig,
+            cosmeticsByTier: { 0: ['ink.001'] },
+        };
+        expect(computeSeasonEndCosmetics(RankTier.GlimmerCaller, config)).toEqual([]);
     });
 });

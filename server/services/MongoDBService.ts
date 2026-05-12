@@ -22,6 +22,15 @@ import type {
     IPlayerRankSnapshot,
 } from './MongoDBInterfaces';
 import type { ITixLedgerEntry, IUserWalletEntity } from '../wallet/WalletTypes';
+import type { ICatalogItem, ICatalogRarityPriceRow, Slot } from '../cosmetics/CatalogTypes';
+import type {
+    IInventoryGrant,
+    IInventoryItem,
+    IUserInventory,
+} from '../cosmetics/InventoryTypes';
+import { grantInventoryItemWithClientAsync } from '../cosmetics/grantUtils';
+import type { IShopRotation, IShopPurchase } from '../cosmetics/ShopTypes';
+import { purchaseItemWithClientAsync, type IPurchaseParams } from '../cosmetics/shopUtils';
 
 import type { ISerializedMessage } from '../game/Interfaces';
 import type { z } from 'zod';
@@ -69,6 +78,28 @@ export const COLLECTION_NAMES = {
     TIX_WALLETS: 'TIX_wallets',
     TIX_LEDGER: 'TIX_ledger',
     RANK_SEASON_HISTORY: 'RANK_seasonHistory',
+
+    /** Normalized catalog collection — Phase 1 (PR3). */
+    CATALOG_ITEMS: 'CATALOG_items',
+
+    /** Default Tix price per cosmetics catalog rarity (admin + seed + cache). */
+    CATALOG_RARITY_PRICES: 'CATALOG_rarityPrices',
+
+    /**
+     * Cosmetics inventory domain.
+     *
+     * Cosmetic item identity (`CATALOG_items.key`) is an **opaque, stable string**
+     * decoupled from CDN paths. Storage paths live exclusively in `assets.storageKey`.
+     *
+     * Examples of valid keys:
+     *   `avatar.common.115_tfc`, `cardback.azurite-sea`, `title.season-12-champion`
+     *
+     * Never embed file paths in keys.
+     */
+    INV_USER_INVENTORIES: 'INV_userInventories',
+    INV_GRANTS: 'INV_grants',
+    SHOP_ROTATIONS: 'SHOP_rotations',
+    SHOP_PURCHASES: 'SHOP_purchases',
 } as const;
 
 interface IUserScopedGameRecordFilters {
@@ -279,6 +310,45 @@ class MongoDBService {
             const tixLedger = this.db.collection(COLLECTION_NAMES.TIX_LEDGER);
             await tixLedger.createIndex({ dedupKey: 1 }, { unique: true });
             await tixLedger.createIndex({ userId: 1, createdAt: -1 });
+
+            // CATALOG_items indexes
+            const catalogItems = this.db.collection(COLLECTION_NAMES.CATALOG_ITEMS);
+            await catalogItems.createIndex({ key: 1 }, { unique: true });
+            await catalogItems.createIndex({ slot: 1, rarity: 1 });
+            await catalogItems.createIndex({ tags: 1 });
+            await catalogItems.createIndex({ enabled: 1, slot: 1 });
+            await catalogItems.createIndex({ roleGrants: 1, enabled: 1 });
+
+            const catalogRarityPrices = this.db.collection(COLLECTION_NAMES.CATALOG_RARITY_PRICES);
+            await catalogRarityPrices.createIndex({ rarity: 1 }, { unique: true });
+
+            // INV_userInventories indexes
+            const invUserInventories = this.db.collection(COLLECTION_NAMES.INV_USER_INVENTORIES);
+            await invUserInventories.createIndex({ userId: 1 }, { unique: true });
+            await invUserInventories.createIndex({ userId: 1, 'items.itemKey': 1 });
+
+            // INV_grants indexes
+            const invGrants = this.db.collection(COLLECTION_NAMES.INV_GRANTS);
+            await invGrants.createIndex({ dedupKey: 1 }, { unique: true });
+            await invGrants.createIndex({ userId: 1, createdAt: -1 });
+            await invGrants.createIndex({ source: 1, createdAt: -1 });
+
+            // SHOP_rotations indexes (compound unique supports multiple versions per rotationId)
+            const shopRotations = this.db.collection(COLLECTION_NAMES.SHOP_ROTATIONS);
+            try {
+                await shopRotations.dropIndex('rotationId_1');
+            } catch {
+                // Index may not exist or name differs — safe to ignore.
+            }
+            await shopRotations.createIndex({ rotationId: 1, version: 1 }, { unique: true });
+            await shopRotations.createIndex({ startsAt: 1, endsAt: 1 });
+            await shopRotations.createIndex({ isActive: 1, startsAt: 1, endsAt: 1 });
+
+            // SHOP_purchases indexes
+            const shopPurchases = this.db.collection(COLLECTION_NAMES.SHOP_PURCHASES);
+            await shopPurchases.createIndex({ dedupKey: 1 }, { unique: true });
+            await shopPurchases.createIndex({ userId: 1, createdAt: -1 });
+            await shopPurchases.createIndex({ rotationId: 1, rotationVersion: 1, itemKey: 1 });
 
             // Season history indexes
             const rankSeasonHistory = this.db.collection(COLLECTION_NAMES.RANK_SEASON_HISTORY);
@@ -1529,6 +1599,73 @@ class MongoDBService {
         }, 'Error upserting lorcana sets');
     }
 
+    // --- Catalog (CATALOG_items) ---
+
+    public listCatalogItemsAsync(includeDisabled = false): Promise<ICatalogItem[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.CATALOG_ITEMS);
+            const filter = includeDisabled ? {} : { enabled: true };
+            const docs = await collection.find(filter).toArray();
+            return docs as unknown as ICatalogItem[];
+        }, 'Error fetching catalog items');
+    }
+
+    public getCatalogItemByKeyAsync(key: string): Promise<ICatalogItem | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.CATALOG_ITEMS);
+            const doc = await collection.findOne({ key });
+            return (doc as unknown as ICatalogItem | null) ?? null;
+        }, 'Error fetching catalog item by key');
+    }
+
+    public upsertCatalogItemAsync(item: ICatalogItem): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.CATALOG_ITEMS);
+            const { _id: _omit, ...fields } = item;
+            void _omit;
+            const now = new Date().toISOString();
+            await collection.updateOne(
+                { key: item.key },
+                { $set: { ...fields, updatedAt: now } },
+                { upsert: true }
+            );
+        }, 'Error upserting catalog item');
+    }
+
+    public deleteCatalogItemAsync(key: string): Promise<boolean> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.CATALOG_ITEMS);
+            const res = await collection.deleteOne({ key });
+            return res.deletedCount === 1;
+        }, 'Error deleting catalog item');
+    }
+
+    // --- Catalog rarity prices (CATALOG_rarityPrices) ---
+
+    public listCatalogRarityPricesAsync(): Promise<ICatalogRarityPriceRow[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.CATALOG_RARITY_PRICES);
+            const docs = await collection.find({}).toArray();
+            return docs.map((d) => ({
+                rarity: d.rarity as ICatalogRarityPriceRow['rarity'],
+                priceTix: d.priceTix === undefined || d.priceTix === null ? null : (d.priceTix as number),
+                updatedAt: typeof d.updatedAt === 'string' ? d.updatedAt : undefined,
+            }));
+        }, 'Error listing catalog rarity prices');
+    }
+
+    public upsertCatalogRarityPriceAsync(row: ICatalogRarityPriceRow): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.CATALOG_RARITY_PRICES);
+            const now = new Date().toISOString();
+            await collection.updateOne(
+                { rarity: row.rarity },
+                { $set: { rarity: row.rarity, priceTix: row.priceTix, updatedAt: now } },
+                { upsert: true }
+            );
+        }, 'Error upserting catalog rarity price');
+    }
+
     // --- Deck Stats Methods ---
 
     public getDeckStatsAsync(deckId: string): Promise<IDeckStatsEntity | null> {
@@ -1976,6 +2113,169 @@ class MongoDBService {
             });
             return count;
         }, 'Error counting ranked games by user in window');
+    }
+
+    // --- Inventory (INV_userInventories, INV_grants) Methods ---
+
+    public getInventoryAsync(userId: string): Promise<IUserInventory | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.INV_USER_INVENTORIES);
+            const doc = await collection.findOne({ userId });
+            return (doc as unknown as IUserInventory | null) ?? null;
+        }, 'Error fetching user inventory');
+    }
+
+    public grantInventoryItemInTransactionAsync(
+        grant: Omit<IInventoryGrant, '_id'>
+    ): Promise<IInventoryItem | null> {
+        return this.executeDbOperationAsync(
+            () => grantInventoryItemWithClientAsync(this.client, this.db, grant),
+            'Error granting inventory item'
+        );
+    }
+
+    public equipItemAsync(userId: string, slot: Slot, itemKey: string): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.INV_USER_INVENTORIES);
+            const now = new Date().toISOString();
+            await collection.updateOne(
+                { userId },
+                {
+                    $set: {
+                        [`equipped.${slot}`]: itemKey,
+                        updatedAt: now,
+                    },
+                }
+            );
+        }, 'Error equipping item');
+    }
+
+    public unequipSlotAsync(userId: string, slot: Slot): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.INV_USER_INVENTORIES);
+            const now = new Date().toISOString();
+            await collection.updateOne(
+                { userId },
+                {
+                    $unset: { [`equipped.${slot}`]: '' },
+                    $set: { updatedAt: now },
+                }
+            );
+        }, 'Error unequipping slot');
+    }
+
+    public getAllUserProfilesAsync(): Promise<IUserProfileDataEntity[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.USER_PROFILES);
+            const docs = await collection.find({}).toArray();
+            return docs as unknown as IUserProfileDataEntity[];
+        }, 'Error fetching all user profiles');
+    }
+
+    public listInventoryGrantsAsync(userId: string, limit = 100): Promise<IInventoryGrant[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.INV_GRANTS);
+            const docs = await collection
+                .find({ userId })
+                .sort({ createdAt: -1 })
+                .limit(limit)
+                .toArray();
+            return docs as unknown as IInventoryGrant[];
+        }, 'Error listing inventory grants');
+    }
+
+    // --- Shop (SHOP_rotations, SHOP_purchases) Methods ---
+
+    /**
+     * Single “live” shop rotation at `now`: `startsAt <= now < endsAt` and `isActive`.
+     *
+     * **Overlapping windows:** If more than one document matches (operator mistake or
+     * staggered schedules), `findOne` uses `sort: { version: -1 }`, so the row with the
+     * **largest numeric `version`** wins. That tie-break is global across all
+     * `rotationId`s, not per rotation. Prefer non-overlapping active intervals in ops.
+     */
+    public getActiveShopRotationAsync(now: Date = new Date()): Promise<IShopRotation | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.SHOP_ROTATIONS);
+            const isoNow = now.toISOString();
+            const doc = await collection.findOne(
+                {
+                    startsAt: { $lte: isoNow },
+                    endsAt: { $gt: isoNow },
+                    isActive: true,
+                },
+                // Highest version wins when multiple rotations overlap in time.
+                { sort: { version: -1 } }
+            );
+            return doc ? (doc as unknown as IShopRotation) : null;
+        }, 'Error fetching active shop rotation');
+    }
+
+    public getShopRotationByIdAsync(rotationId: string, version?: number): Promise<IShopRotation | null> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.SHOP_ROTATIONS);
+            const doc =
+                version === undefined
+                    ? await collection.findOne({ rotationId }, { sort: { version: -1 } })
+                    : await collection.findOne({ rotationId, version });
+            return doc ? (doc as unknown as IShopRotation) : null;
+        }, 'Error fetching shop rotation');
+    }
+
+    public listShopRotationsAsync(): Promise<IShopRotation[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.SHOP_ROTATIONS);
+            const docs = await collection.find({}).sort({ startsAt: -1, version: -1 })
+                .toArray();
+            return docs.map((d) => d as unknown as IShopRotation);
+        }, 'Error listing shop rotations');
+    }
+
+    public upsertShopRotationAsync(rotation: IShopRotation): Promise<void> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.SHOP_ROTATIONS);
+            const { _id: _omit, ...fields } = rotation;
+            void _omit;
+            const now = new Date().toISOString();
+            await collection.updateOne(
+                { rotationId: rotation.rotationId, version: rotation.version },
+                { $set: { ...fields, updatedAt: now } },
+                { upsert: true }
+            );
+        }, 'Error upserting shop rotation');
+    }
+
+    public deleteShopRotationAsync(rotationId: string): Promise<boolean> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.SHOP_ROTATIONS);
+            const res = await collection.deleteMany({ rotationId });
+            return res.deletedCount > 0;
+        }, 'Error deleting shop rotation');
+    }
+
+    public countUserPurchasesForRotationAsync(
+        userId: string,
+        rotationId: string,
+        rotationVersion: number
+    ): Promise<Map<string, number>> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.SHOP_PURCHASES);
+            const docs = await collection.find({ userId, rotationId, rotationVersion }).toArray();
+            const counts = new Map<string, number>();
+            for (const doc of docs as unknown as IShopPurchase[]) {
+                counts.set(doc.itemKey, (counts.get(doc.itemKey) ?? 0) + 1);
+            }
+            return counts;
+        }, 'Error counting user purchases');
+    }
+
+    public purchaseShopItemInTransactionAsync(
+        params: IPurchaseParams
+    ): Promise<IShopPurchase | null> {
+        return this.executeDbOperationAsync(
+            () => purchaseItemWithClientAsync(this.client, this.db, params),
+            'Error processing shop purchase'
+        );
     }
 
     // Clear all data (for testing purposes only)

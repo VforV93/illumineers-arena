@@ -24,7 +24,8 @@ import type { IPlayerRankingEntity, IRankingConfigEntity, IWeeklyMiTopReward } f
 import { TixRewardReason } from '../server/wallet/WalletTypes';
 import type { ITixLedgerEntry } from '../server/wallet/WalletTypes';
 import { creditTixWithClientAsync } from '../server/wallet/WalletUtils';
-import { computeWeeklyTix, computeMultiplier, computeMiWeeklyTix, lookupModeMultiplier } from '../server/ranking/RewardService';
+import { computeWeeklyTix, computeMultiplier, computeMiWeeklyTix, lookupModeMultiplier, computeWeeklyCumulativeCosmetics, RANK_TIER_CONFIG_INDEX } from '../server/ranking/RewardService';
+import { grantInventoryItemWithClientAsync } from '../server/cosmetics/grantUtils';
 import { RankTier } from '../server/ranking/rankingEnums';
 
 dotenv.config();
@@ -135,6 +136,7 @@ async function main(): Promise<void> {
     // startup, but scripts run independently and must not rely on the server
     // having started first. createIndex is idempotent — no-op if already present.
     await db.collection(COLLECTION_NAMES.TIX_LEDGER).createIndex({ dedupKey: 1 }, { unique: true });
+    await db.collection(COLLECTION_NAMES.INV_GRANTS).createIndex({ dedupKey: 1 }, { unique: true });
 
     // Load active ranking config
     const configDocs = await db
@@ -171,10 +173,18 @@ async function main(): Promise<void> {
     // Pre-build MI rank map: for each rankingKey, compute rank and total for all
     // Master Illumineer players based on MMR. Avoids N+1 queries.
     // Map structure: rankingKey → Map<userId, { rank, total }>
+    //
+    // Used for weekly MI Tix (miTopRewards) and for percentile MI cosmetics
+    // (miCosmetics). If only miCosmetics is configured, we still need this map
+    // so computeWeeklyCumulativeCosmetics receives bestMiRankInfo.
     // ---------------------------------------------------------------------------
     const miRankMap = new Map<string, Map<string, { rank: number; total: number }>>();
 
-    if (weeklyConfig.miTopRewards && weeklyConfig.miTopRewards.length > 0) {
+    const needsMiRankMap =
+        (weeklyConfig.miTopRewards && weeklyConfig.miTopRewards.length > 0) ||
+        (weeklyConfig.miCosmetics && weeklyConfig.miCosmetics.length > 0);
+
+    if (needsMiRankMap) {
         // Collect all ranking keys that appear in any player's rankings
         const allRankingKeys = new Set<string>();
         for (const doc of rankingDocs) {
@@ -222,6 +232,8 @@ async function main(): Promise<void> {
     let grantedCount = 0;
     let skippedCount = 0;
     let errorCount = 0;
+    let cosmeticsGrantedCount = 0;
+    let cosmeticsSkippedCount = 0;
 
     for (const playerRanking of rankingDocs) {
         const userId = playerRanking.userId;
@@ -279,56 +291,132 @@ async function main(): Promise<void> {
                 tixAmount = computeWeeklyTix(tier, subTier, gamesPlayed, weeklyConfig, modeMultiplier);
             }
 
-            // Bail out early before any further computation if no tix earned
-            // (games threshold not met). computeWeeklyTix / computeMiWeeklyTix already
-            // return 0 in that case, so this is the canonical skip point.
-            if (tixAmount === 0) {
-                skippedCount++;
-                continue;
-            }
+            // Tix only when amount > 0 (e.g. games threshold met). Weekly cosmetics
+            // are tier-based (see computeWeeklyCosmetics / computeMiWeeklyCosmetics) and
+            // must still run when tix is 0 — same pattern as runSeasonEnd.ts.
+            if (tixAmount > 0) {
+                // Computed solely for the ledger snapshot; the same call inside
+                // computeWeeklyTix used identical arguments, so this matches tixAmount.
+                const multiplier = computeMultiplier(gamesPlayed, weeklyConfig.gamesThresholds);
 
-            // Computed here (after the skip guard) solely for the ledger snapshot;
-            // the same call inside computeWeeklyTix used identical arguments, so
-            // this value is guaranteed to match what determined tixAmount.
-            const multiplier = computeMultiplier(gamesPlayed, weeklyConfig.gamesThresholds);
+                const dedupKey = `weeklyRankReward:${weekId}:${userId}:${rankingKey}`;
 
-            const dedupKey = `weeklyRankReward:${weekId}:${userId}:${rankingKey}`;
-
-            const miInfo = miTopPercent !== undefined ? ` top${miTopPercent}%` : '';
-            if (!dryRun) {
-                try {
-                    const snapshot: ITixLedgerEntry['snapshot'] = {
-                        tier,
-                        subTier,
-                        gamesPlayed,
-                        multiplier,
-                        ...(miTopPercent !== undefined ? { miTopPercent } : {}),
-                        ...(miRankInfo !== undefined ? { miRank: miRankInfo.rank, miTotal: miRankInfo.total } : {}),
-                        ...(modeMultiplier !== 1.0 ? { modeMultiplier } : {}),
-                    };
-                    const walletDoc = await creditTixWithClientAsync(client, db, {
-                        userId,
-                        amount: tixAmount,
-                        reason: TixRewardReason.WeeklyRankReward,
-                        dedupKey,
-                        seasonId,
-                        weekId,
-                        createdAt: new Date().toISOString(),
-                        snapshot,
-                    });
-                    if (walletDoc) {
-                        grantedCount++;
-                        console.log(`  Granted ${tixAmount} Tix to ${userId} [${rankingKey}] (tier=${tier}, subTier=${subTier}, games=${gamesPlayed}${miInfo})`);
-                    } else {
-                        skippedCount++;
+                const miInfo = miTopPercent !== undefined ? ` top${miTopPercent}%` : '';
+                if (!dryRun) {
+                    try {
+                        const snapshot: ITixLedgerEntry['snapshot'] = {
+                            tier,
+                            subTier,
+                            gamesPlayed,
+                            multiplier,
+                            ...(miTopPercent !== undefined ? { miTopPercent } : {}),
+                            ...(miRankInfo !== undefined ? { miRank: miRankInfo.rank, miTotal: miRankInfo.total } : {}),
+                            ...(modeMultiplier !== 1.0 ? { modeMultiplier } : {}),
+                        };
+                        const walletDoc = await creditTixWithClientAsync(client, db, {
+                            userId,
+                            amount: tixAmount,
+                            reason: TixRewardReason.WeeklyRankReward,
+                            dedupKey,
+                            seasonId,
+                            weekId,
+                            createdAt: new Date().toISOString(),
+                            snapshot,
+                        });
+                        if (walletDoc) {
+                            grantedCount++;
+                            console.log(`  Granted ${tixAmount} Tix to ${userId} [${rankingKey}] (tier=${tier}, subTier=${subTier}, games=${gamesPlayed}${miInfo})`);
+                        } else {
+                            skippedCount++;
+                        }
+                    } catch (err) {
+                        errorCount++;
+                        console.error(`  Error granting to ${userId} [${rankingKey}]:`, err);
                     }
-                } catch (err) {
-                    errorCount++;
-                    console.error(`  Error granting to ${userId} [${rankingKey}]:`, err);
+                } else {
+                    grantedCount++;
+                    console.log(`  [DRY RUN] Would grant ${tixAmount} Tix to ${userId} [${rankingKey}] (tier=${tier}, subTier=${subTier}, games=${gamesPlayed}${miInfo})`);
                 }
             } else {
-                grantedCount++;
-                console.log(`  [DRY RUN] Would grant ${tixAmount} Tix to ${userId} [${rankingKey}] (tier=${tier}, subTier=${subTier}, games=${gamesPlayed}${miInfo})`);
+                skippedCount++;
+            }
+        }
+
+        // --- Cosmetic grants (PR5) ---
+        // Weekly cosmetics are tier-based, so granting once per rankingKey
+        // would duplicate inventory items for players ranked at the same tier
+        // in multiple modes. Mirror runSeasonEnd.ts: pick the best (tier,
+        // subTier) across modes and grant once per player. Cosmetics are
+        // cumulative — a player gets every bucket at or below their current
+        // rank. MI players receive everything, including the MI bucket. For
+        // MI, pick the mode with the best percentile so the player receives
+        // the most exclusive bucket.
+        let bestTier: RankTier | undefined;
+        let bestTierIndex = -1;
+        let bestSubTier: number | null = null;
+        let bestMiRankInfo: { rank: number; total: number } | undefined;
+        let bestMiPercentile = Number.POSITIVE_INFINITY;
+
+        for (const rankingKey of Object.keys(rankingsMap)) {
+            const entry = rankingsMap[rankingKey];
+            if (!entry || entry.tier === undefined) {
+                continue;
+            }
+            const tier = entry.tier as RankTier;
+            const subTier = entry.subTier !== undefined ? entry.subTier : null;
+            const tierIndex = RANK_TIER_CONFIG_INDEX[tier] ?? -1;
+
+            // Higher tierIndex wins; within the same tier, higher subTier is
+            // closer to promotion (see rankingConfig.ts pointsThreshold order).
+            const subTierRank = subTier ?? 0;
+            const bestSubTierRank = bestSubTier ?? 0;
+            if (tierIndex > bestTierIndex || (tierIndex === bestTierIndex && subTierRank > bestSubTierRank)) {
+                bestTier = tier;
+                bestTierIndex = tierIndex;
+                bestSubTier = subTier;
+            }
+
+            if (tier === RankTier.MasterIllumineer) {
+                const mi = miRankMap.get(rankingKey)?.get(userId);
+                if (mi) {
+                    const pct = (mi.rank / mi.total) * 100;
+                    if (pct < bestMiPercentile) {
+                        bestMiPercentile = pct;
+                        bestMiRankInfo = mi;
+                    }
+                }
+            }
+        }
+
+        if (bestTier !== undefined) {
+            const cosmeticItemKeys = computeWeeklyCumulativeCosmetics(bestTier, bestSubTier, bestMiRankInfo, weeklyConfig);
+
+            for (const itemKey of cosmeticItemKeys) {
+                const cosmeticDedupKey = `weeklyCosmetic:${weekId}:${userId}:${itemKey}`;
+                if (!dryRun) {
+                    try {
+                        const result = await grantInventoryItemWithClientAsync(client, db, {
+                            userId,
+                            itemKey,
+                            source: 'weeklyReward',
+                            context: { weekId },
+                            dedupKey: cosmeticDedupKey,
+                            createdAt: new Date().toISOString(),
+                        });
+                        if (result) {
+                            cosmeticsGrantedCount++;
+                            console.log(`  Granted cosmetic ${itemKey} to ${userId} (tier=${bestTier}, subTier=${bestSubTier})`);
+                        } else {
+                            cosmeticsSkippedCount++;
+                        }
+                    } catch (err) {
+                        errorCount++;
+                        console.error(`  Cosmetic error for ${userId} item=${itemKey}:`, err);
+                    }
+                } else {
+                    cosmeticsGrantedCount++;
+                    console.log(`  [DRY RUN] Would grant cosmetic ${itemKey} to ${userId} (tier=${bestTier}, subTier=${bestSubTier})`);
+                }
             }
         }
     }
@@ -338,6 +426,8 @@ async function main(): Promise<void> {
     console.log(`Players:   ${rankingDocs.length}`);
     console.log(`Granted:   ${grantedCount}`);
     console.log(`Skipped:   ${skippedCount}`);
+    console.log(`Cosmetics granted:  ${cosmeticsGrantedCount}`);
+    console.log(`Cosmetics skipped:  ${cosmeticsSkippedCount}`);
     if (errorCount > 0) {
         console.error(`Errors:    ${errorCount} (check output above)`);
     }

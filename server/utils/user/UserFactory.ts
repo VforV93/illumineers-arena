@@ -7,20 +7,9 @@ import type { IUserDataEntity, IUserProfileDataEntity, UserPreferences } from '.
 import { getMongoDbServiceAsync } from '../../services/MongoDBService';
 import { ModerationType } from '../../services/MongoDBInterfaces';
 import { Role, RoleSource } from '../RoleUtils';
-
-const getDefaultSoundPreferences = () => ({
-    muteAllSound: false,
-    muteCardAndButtonClickSound: false,
-    muteChatSound: false,
-    muteYourTurn: false,
-    muteOpponentFoundSound: false,
-});
-
-const getDefaultPreferences = (): UserPreferences => ({
-    avatar: 'common/profile-1',
-    cardback: '1',
-    sound: getDefaultSoundPreferences()
-});
+import { inventoryService } from '../../cosmetics/InventoryService';
+import { type Slot } from '../../cosmetics/CatalogTypes';
+import { getDefaultUserPreferences } from '../user/defaultUserPreferences';
 
 /**
  * Factory class responsible for creating the appropriate User instance
@@ -114,6 +103,47 @@ export class UserFactory {
             // logger.info('User profile found, processing moderation', { userId: userData.id, username: userData.username });
 
             userData = await this.processModerationAsync(userData);
+
+            // In case user does not have role set, fallback to Common | SafeGuard
+            const effectiveRole = userData.role ?? Role.Common;
+
+            // Resolve effective cosmetic preferences from inventory + current role for all slots.
+            // Populates in-memory prefs so all callers of user.getPreferences() are correct.
+            // No DB write — INV_userInventories.equipped is the source of truth.
+            try {
+                const ALL_COSMETIC_SLOTS: Slot[] = ['avatar', 'cardback', 'title', 'banner', 'background', 'dice'];
+                const resolvedPrefs: Partial<UserPreferences> = {};
+                for (const slot of ALL_COSMETIC_SLOTS) {
+                    const resolved = await inventoryService.resolveEquippedAsync(userData.id, effectiveRole, slot);
+                    if (!resolved) {
+                        continue;
+                    }
+                    if (slot === 'dice' && resolved.dice !== undefined) {
+                        resolvedPrefs.dice = resolved.dice;
+                    } else if (resolved.storageKey !== undefined) {
+                        if (slot === 'avatar') {
+                            resolvedPrefs.avatar = resolved.storageKey;
+                        } else if (slot === 'cardback') {
+                            resolvedPrefs.cardback = resolved.storageKey;
+                        } else if (slot === 'title') {
+                            resolvedPrefs.title = resolved.storageKey;
+                        } else if (slot === 'banner') {
+                            resolvedPrefs.banner = resolved.storageKey;
+                        } else if (slot === 'background') {
+                            resolvedPrefs.background = resolved.storageKey;
+                        }
+                    }
+                }
+                if (Object.keys(resolvedPrefs).length > 0) {
+                    userData.preferences = {
+                        ...getDefaultUserPreferences(),
+                        ...userData.preferences,
+                        ...resolvedPrefs,
+                    };
+                }
+            } catch (err) {
+                logger.warn('Failed to resolve equipped preferences on login', { userId: userData.id, err });
+            }
 
             // logger.info('Successfully created authenticated user', { userId: userData.id, username: userData.username });
             return new AuthenticatedUser(userData);
@@ -352,73 +382,6 @@ export class UserFactory {
         }
     }
 
-    public async changeAvatarAsync(userId: string, newAvatar: string): Promise<{
-        success: boolean;
-        avatar?: string;
-        message?: string;
-    }> {
-        try {
-            const dbService = await this.dbServicePromise;
-            const userProfile = await dbService.getUserProfileAsync(userId);
-            Contract.assertNotNullLike(userProfile, `No user profile found for userId ${userId}`);
-
-            if (!newAvatar || typeof newAvatar !== 'string') {
-                return {
-                    success: false,
-                    message: 'Avatar invalid'
-                };
-            }
-
-            await dbService.updateUserProfileAsync(userId, {
-                preferences: {
-                    ...userProfile.preferences,
-                    avatar: newAvatar
-                },
-            });
-
-            logger.info(`Avatar for ${userId} changed to ${newAvatar}`);
-
-            return {
-                success: true,
-                avatar: newAvatar,
-                message: 'Avatar successfully changed',
-            };
-        } catch (error) {
-            logger.error('Error changing avatar:', { error: { message: error.message, stack: error.stack } });
-            throw error;
-        }
-    }
-
-    public async changeCardbackAsync(userId: string, newCardback: string): Promise<{
-        success: boolean;
-        cardback?: string;
-        message?: string;
-    }> {
-        try {
-            const dbService = await this.dbServicePromise;
-            const userProfile = await dbService.getUserProfileAsync(userId);
-            Contract.assertNotNullLike(userProfile, `No user profile found for userId ${userId}`);
-
-            await dbService.updateUserProfileAsync(userId, {
-                preferences: {
-                    ...userProfile.preferences,
-                    cardback: newCardback
-                },
-            });
-
-            logger.info(`Cardback for ${userId} changed to ${newCardback}`);
-
-            return {
-                success: true,
-                cardback: newCardback,
-                message: 'Cardback successfully changed',
-            };
-        } catch (error) {
-            logger.error('Error changing cardback:', { error: { message: error.message, stack: error.stack } });
-            throw error;
-        }
-    }
-
 
     /**
  * Authenticate a user via JWT token
@@ -509,7 +472,7 @@ export class UserFactory {
                 createdAt: new Date().toISOString(),
                 usernameLastUpdatedAt: new Date().toISOString(),
                 showWelcomeMessage: true,
-                preferences: getDefaultPreferences(),
+                preferences: getDefaultUserPreferences(),
                 needsUsernameChange: false,
                 moderation: null,
                 role: Role.Common,

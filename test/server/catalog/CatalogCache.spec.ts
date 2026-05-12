@@ -105,7 +105,7 @@ describe('CatalogCache', () => {
             expect(catalogCache.listBySlot('title')).toEqual([]);
         });
 
-        it('getItemCount returns total rows across all slots', () => {
+        it('getItemCount returns unique keys in snapshot (every slot represented)', () => {
             expect(catalogCache.getItemCount()).toBe(4);
             const titleItem: ICatalogItem = {
                 key: 'title.test',

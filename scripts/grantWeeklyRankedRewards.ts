@@ -173,10 +173,18 @@ async function main(): Promise<void> {
     // Pre-build MI rank map: for each rankingKey, compute rank and total for all
     // Master Illumineer players based on MMR. Avoids N+1 queries.
     // Map structure: rankingKey → Map<userId, { rank, total }>
+    //
+    // Used for weekly MI Tix (miTopRewards) and for percentile MI cosmetics
+    // (miCosmetics). If only miCosmetics is configured, we still need this map
+    // so computeWeeklyCumulativeCosmetics receives bestMiRankInfo.
     // ---------------------------------------------------------------------------
     const miRankMap = new Map<string, Map<string, { rank: number; total: number }>>();
 
-    if (weeklyConfig.miTopRewards && weeklyConfig.miTopRewards.length > 0) {
+    const needsMiRankMap =
+        (weeklyConfig.miTopRewards && weeklyConfig.miTopRewards.length > 0) ||
+        (weeklyConfig.miCosmetics && weeklyConfig.miCosmetics.length > 0);
+
+    if (needsMiRankMap) {
         // Collect all ranking keys that appear in any player's rankings
         const allRankingKeys = new Set<string>();
         for (const doc of rankingDocs) {

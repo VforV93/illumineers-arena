@@ -1,8 +1,8 @@
 /**
  * CatalogCache.ts — Phase 1 (PR3)
  *
- * In-memory snapshot of CATALOG_items, refreshed lazily on boot and after
- * admin mutations. Replaces the original AssetCatalogCache.
+ * In-memory snapshot of enabled CATALOG_items rows, refreshed lazily on boot
+ * and after admin mutations. Replaces the original AssetCatalogCache.
  *
  * The byStorageKey index supports the user-prefs migration helper
  * (migrationHelpers.ts) which maps legacy storage paths onto opaque keys.
@@ -26,6 +26,9 @@ class CatalogCacheImpl {
      * initialized MongoDBService singleton. Standalone scripts must pass their
      * own `Db` — otherwise getMongoDbServiceAsync() is often null and the
      * cache stays empty.
+     *
+     * Only `enabled: true` documents are loaded; disabled rows remain in Mongo
+     * but are excluded from this snapshot.
      */
     public async refreshAsync(db?: Db): Promise<void> {
         let all: ICatalogItem[];
@@ -73,8 +76,12 @@ class CatalogCacheImpl {
     }
 
     /**
-     * Total rows in the catalog snapshot (unique item keys). Includes every
-     * slot and disabled items — matches Mongo CATALOG_items row count after refresh.
+     * Unique catalog keys in the current in-memory snapshot.
+     *
+     * After `refreshAsync` from MongoDB, this equals the number of enabled
+     * `CATALOG_items` documents (`{ enabled: true }`), not the full collection
+     * size when disabled rows exist. Test-only `_replaceForTesting` may load any
+     * mix of rows, including disabled items, which then contribute to this count.
      */
     public getItemCount(): number {
         return this.byKey.size;

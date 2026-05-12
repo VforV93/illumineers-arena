@@ -1999,7 +1999,32 @@ export class Lobby {
             }
 
             const actingUserId = socket.user.getId();
-            await this.game[command](actingUserId, ...args);
+            let pendingChallengeArrow: { sourceCardUuid: string; targetCardUuid: string } | null = null;
+
+            if (command === 'directAction') {
+                const payload = args[0] as
+                    | { sourceCardUuid?: string; actionType?: string; targetCardUuids?: string[] }
+                    | undefined;
+                const applied = Boolean(this.game.directAction(actingUserId, payload));
+                if (
+                    applied &&
+                    payload?.actionType === 'challenge' &&
+                    payload.targetCardUuids &&
+                    payload.targetCardUuids.length > 0 &&
+                    payload.sourceCardUuid
+                ) {
+                    pendingChallengeArrow = {
+                        sourceCardUuid: payload.sourceCardUuid,
+                        targetCardUuid: payload.targetCardUuids[0],
+                    };
+                }
+            } else {
+                await this.game[command](actingUserId, ...args);
+            }
+
+            if (pendingChallengeArrow) {
+                this.sendChallengeArrowVisual(pendingChallengeArrow);
+            }
 
             this.game.continue();
 
@@ -3241,6 +3266,20 @@ export class Lobby {
         void this.transitionToNextBo3Game('Time expired').catch((error) => {
             logger.error('Lobby: error transitioning to next Bo3 game after transition timer expired', { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
         });
+    }
+
+    /** Cosmetic only: shows challenge arrow on all connected clients (players + spectators). */
+    private sendChallengeArrowVisual(payload: { sourceCardUuid: string; targetCardUuid: string }): void {
+        for (const user of this.users) {
+            if (user.socket && user.socket.socket.connected) {
+                user.socket.send('challengeArrow', payload);
+            }
+        }
+        for (const spectator of this.spectators) {
+            if (spectator.socket && spectator.socket.socket.connected) {
+                spectator.socket.send('challengeArrow', payload);
+            }
+        }
     }
 
     public sendGameState(game: Game, forceSend = false): void {

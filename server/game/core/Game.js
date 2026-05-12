@@ -610,17 +610,18 @@ class Game extends EventEmitter {
      * Auto-dispatched by Lobby via onGameMessage.
      * @param {String} playerId
      * @param {Object} payload - { sourceCardUuid, actionType, targetCardUuids? }
+     * @returns {boolean} True if a legal direct action was queued for resolution; false on early reject.
      */
     directAction(playerId, payload) {
         const player = this.getPlayerById(playerId);
         if (!player || player !== this.actionPhaseActivePlayer) {
-            return;
+            return false;
         }
 
         const { sourceCardUuid, actionType, targetCardUuids = [], abilityUuid } = payload;
         const sourceCard = this.findAnyCardInAnyList(sourceCardUuid);
         if (!sourceCard) {
-            return;
+            return false;
         }
 
         // When an abilityUuid is provided, translate it to a stable fingerprint (title + playType)
@@ -634,7 +635,7 @@ class Game extends EventEmitter {
             const legalAbilities = player.getLegalActivatedAbilitiesForCard(sourceCardUuid);
             abilityEntry = findActionByAbilityFingerprint(legalAbilities, abilityUuid);
             if (!abilityEntry) {
-                return;
+                return false;
             }
         }
 
@@ -651,7 +652,7 @@ class Game extends EventEmitter {
         });
 
         if (legalActions.length === 0) {
-            return;
+            return false;
         }
 
         const action = legalActions[0];
@@ -667,6 +668,7 @@ class Game extends EventEmitter {
         } else {
             this.resolveAbility(context);
         }
+        return true;
     }
 
     /**

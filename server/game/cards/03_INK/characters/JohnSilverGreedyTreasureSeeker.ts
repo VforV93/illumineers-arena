@@ -22,6 +22,7 @@ export default class JohnSilverGreedyTreasureSeeker extends CharacterCard {
             title: '[CHART YOUR OWN COURSE] For each location you have in play, this character gains Resist +1 and gets +1 <LORE>.',
             hideFromPanel: true,
             matchTarget: (card, context) => card === context.source,
+            condition: (context) => context.source.controller.getPlayLocations().length > 0,
             ongoingEffect: AbilityHelper.ongoingEffects.modifyStats((_card, context) => {
                 return {
                     strength: 0,
@@ -37,6 +38,7 @@ export default class JohnSilverGreedyTreasureSeeker extends CharacterCard {
             title: '[CHART YOUR OWN COURSE] For each location you have in play, this character gains Resist +1 and gets +1 <LORE>.',
             hideFromPanel: true,
             matchTarget: (card, context) => card === context.source,
+            condition: (context) => context.source.controller.getPlayLocations().length > 0,
             ongoingEffect: AbilityHelper.ongoingEffects.gainKeyword((_target, context) => {
                 return { keyword: KeywordName.Resist, amount: context.source.controller.getPlayLocations().length };
             }),

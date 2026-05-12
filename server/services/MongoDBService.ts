@@ -2145,7 +2145,12 @@ class MongoDBService {
                         [`equipped.${slot}`]: itemKey,
                         updatedAt: now,
                     },
-                }
+                    $setOnInsert: {
+                        userId,
+                        items: [],
+                    },
+                },
+                { upsert: true }
             );
         }, 'Error equipping item');
     }

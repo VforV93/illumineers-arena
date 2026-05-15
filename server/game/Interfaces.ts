@@ -256,6 +256,14 @@ export interface IAbilityProps<TContext extends AbilityContext> {
     cannotTargetFirst?: boolean;
 
     /**
+     * When true, {@link AbilityResolver} does not cancel the ability when it has target resolvers but
+     * no legal targets for them. Prefer defining a {@link IAbilityProps.then} sub-step instead: the
+     * resolver skips this cancellation automatically whenever {@link IAbilityProps.then} is set.
+     * Use this flag only when you need the same behavior without a `then` clause. Defaults to false.
+     */
+    canResolveWithoutLegalTargets?: boolean;
+
+    /**
      * If true, this ability is suppressed from the cardAbilities summary sent to the client
      * (the CardPanel display). The mechanical behavior is unchanged. Use when multiple registered
      * abilities are paired with a single unified `addPrintedTextAbility` entry for display.

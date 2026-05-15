@@ -2,10 +2,12 @@
  * migrateUserPrefsToInventory.ts — one-shot migration for PR4b.
  *
  * Reads every userProfiles document, maps preferences.{avatar,cardback} (which
- * may hold legacy storage paths or opaque keys) to opaque catalog keys, grants
- * each as source:'default' (idempotent via dedupKey), sets
- * inventory.equipped[slot], and refreshes the preferences mirror to the
- * resolved storageKey. Idempotent — safe to re-run.
+ * may hold legacy storage paths or opaque keys) to opaque catalog keys. Items
+ * whose catalog row declares non-empty roleGrants are role-perk cosmetics
+ * (synthesised at read time in InventoryService.listAsync) — they are not
+ * inserted into the grant ledger or items[]. Other resolved items are granted
+ * as source:'default' (idempotent via dedupKey). Always sets inventory.equipped[slot]
+ * and refreshes the preferences mirror to the resolved storageKey. Idempotent — safe to re-run.
  *
  * Legacy PR2 paths (e.g. common/profile-3, numeric cardback 1) are resolved via
  * server/cosmetics/legacyStorageKeyMap.ts before catalog key/storageKey lookup.
@@ -20,7 +22,7 @@ import { MongoClient } from 'mongodb';
 import process from 'process';
 import { MONGODB_DATABASE_NAME, COLLECTION_NAMES } from '../server/services/MongoDBService';
 import { catalogCache } from '../server/cosmetics/CatalogCache';
-import type { Slot } from '../server/cosmetics/CatalogTypes';
+import type { ICatalogItem, Slot } from '../server/cosmetics/CatalogTypes';
 import type { IUserInventory } from '../server/cosmetics/InventoryTypes';
 import { grantInventoryItemWithClientAsync } from '../server/cosmetics/grantUtils';
 import { Role } from '../server/utils/RoleUtils';
@@ -28,9 +30,16 @@ import { resolveEffectiveItem } from '../server/cosmetics/migrationHelpers';
 
 export { resolveEffectiveItem } from '../server/cosmetics/migrationHelpers';
 
+/** Catalog rows with roleGrants are virtual entitlements — never persist a default grant for them. */
+function hasCatalogRoleGrants(item: ICatalogItem): boolean {
+    const grants = item.roleGrants;
+    return grants !== undefined && grants.length > 0;
+}
+
 dotenv.config();
 
-const MONGODB_URI = process.env.MONGODB_URI || '';
+// const MONGODB_URI = process.env.MONGODB_URI || '';
+const MONGODB_URI = 'mongodb+srv://buzzzo123_db_user:pippo123@illumineers-arena-mongo.lm80ntd.mongodb.net/?appName=illumineers-arena-mongo';
 
 if (!MONGODB_URI) {
     throw new Error('MONGODB_URI environment variable is required.');
@@ -79,21 +88,23 @@ export async function migrateUserAsync(
         const dedupKey = `default:${user.id}:${item.key}`;
         const now = new Date().toISOString();
 
-        // Grant ledger + items[] push atomically (same as grantInventoryItemWithClientAsync).
-        // E11000 on dedupKey returns null — idempotent re-run; avoids a successful grant insert
-        // with a failed inventory push leaving the ledger ahead of items[].
-        const granted = await grantInventoryItemWithClientAsync(client, db, {
-            userId: user.id,
-            itemKey: item.key,
-            source: 'default',
-            context: {},
-            dedupKey,
-            createdAt: now,
-        });
-        if (granted) {
-            grantsInserted += 1;
-        } else {
-            grantsSkipped += 1;
+        if (!hasCatalogRoleGrants(item)) {
+            // Grant ledger + items[] push atomically (same as grantInventoryItemWithClientAsync).
+            // E11000 on dedupKey returns null — idempotent re-run; avoids a successful grant insert
+            // with a failed inventory push leaving the ledger ahead of items[].
+            const granted = await grantInventoryItemWithClientAsync(client, db, {
+                userId: user.id,
+                itemKey: item.key,
+                source: 'default',
+                context: {},
+                dedupKey,
+                createdAt: now,
+            });
+            if (granted) {
+                grantsInserted += 1;
+            } else {
+                grantsSkipped += 1;
+            }
         }
 
         // Set equipped[slot] (overwrite is fine; idempotent re-runs match).

@@ -38,7 +38,12 @@ export class HealSystem<TContext extends AbilityContext = AbilityContext> extend
         if ((properties.isCost || mustChangeGameState !== GameStateChangeRequired.None) && (properties.amount === 0 || card.damage === 0 || card.hasRestriction(AbilityRestriction.BeHealed, context))) {
             return false;
         }
-        return super.canAffectInternal(card, context);
+        // Pending framework defeat blocks most targeting; still allow removing damage (move-damage heal step and
+        // "Then" effects in the same ability window before the defeat subwindow resolves).
+        if (card.isCharacter() && card.isInPlay() && card.pendingDefeat && properties.isRemoving) {
+            return this.isTargetTypeValid(card);
+        }
+        return super.canAffectInternal(card, context, additionalProperties, mustChangeGameState);
     }
 
     protected override addPropertiesToEvent(event, card: Card, context: TContext, additionalProperties: Partial<IHealProperties>): void {

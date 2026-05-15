@@ -1,7 +1,7 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import type { Card } from '../core/card/Card';
 import type { MsgArg } from '../core/chat/GameChat';
-import { CardType, EventName, PhaseName } from '../core/Constants';
+import { CardType, EventName, GameStateChangeRequired, PhaseName } from '../core/Constants';
 import { type ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
 import * as Contract from '../core/utils/Contract';
 import type { IDamageSource, IDefeatSource } from '../IDamageOrDefeatSource';
@@ -46,8 +46,26 @@ export class FrameworkDefeatCardSystem<TContext extends AbilityContext = Ability
     }
 
     // fully override the base canAffect method since nothing can interrupt defeat due to framework effect
-    public override canAffectInternal(card: Card): boolean {
-        return card.canBeInPlay() && card.isInPlay();
+    public override canAffectInternal(
+        card: Card,
+        context: TContext,
+        additionalProperties: Partial<IFrameworkDefeatCardProperties> = {},
+        _mustChangeGameState = GameStateChangeRequired.None
+    ): boolean {
+        if (!card.canBeInPlay() || !card.isInPlay()) {
+            return false;
+        }
+
+        const { defeatSource } = this.generatePropertiesFromContext(context, additionalProperties);
+        if (defeatSource !== DefeatSourceType.UniqueRule) {
+            // Damage-based framework defeat: re-check at resolution time — damage may have been removed by a later
+            // "Then" step of the same ability before this subwindow runs.
+            if (card.isCharacter() && card.damage < card.getWillpower()) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     protected override buildDefeatSource(defeatSource: IDamageSource | DefeatSourceType.Ability | DefeatSourceType.UniqueRule | DefeatSourceType.FrameworkEffect, event: any, card: Card, context: TContext): IDefeatSource {

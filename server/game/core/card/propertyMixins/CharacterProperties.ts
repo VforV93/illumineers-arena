@@ -1017,6 +1017,21 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             return damageAdded;
         }
 
+        public override removeDamage(amount: number): number {
+            const removed = super.removeDamage(amount);
+            if (removed > 0) {
+                this.clearPendingDamageDefeatIfHealedOutOfDangerZone();
+            }
+            return removed;
+        }
+
+        /** Clears damage-only pending defeat if healing moved damage below current willpower (see EventWindow "then" before subwindows). */
+        private clearPendingDamageDefeatIfHealedOutOfDangerZone() {
+            if (this.state.pendingDefeat && !this.state.disableOngoingEffectsForDefeat && this.damage < this.getWillpower()) {
+                this.state.pendingDefeat = false;
+            }
+        }
+
         // TODO: FFG has yet to release detailed rules about how effects are used to determine which player defeated a unit,
         // specifically for complex cases like "what if Dodonna effect is keeping a Rebel unit alive and Dodonna is defeated."
         // Need to come through and implement that in the methods below once rules 3.0 comes out.

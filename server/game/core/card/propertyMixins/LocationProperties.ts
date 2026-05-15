@@ -193,6 +193,21 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
             return damageAdded;
         }
 
+        public override removeDamage(amount: number): number {
+            const removed = super.removeDamage(amount);
+            if (removed > 0) {
+                this.clearPendingDamageDefeatIfHealedOutOfDangerZone();
+            }
+            return removed;
+        }
+
+        /** Clears damage-only pending defeat if healing moved damage below current willpower (see EventWindow "then" before subwindows). */
+        private clearPendingDamageDefeatIfHealedOutOfDangerZone() {
+            if (this.state.pendingDefeat && !this.state.disableOngoingEffectsForDefeat && this.damage < this.getWillpower()) {
+                this.state.pendingDefeat = false;
+            }
+        }
+
         /** Checks if the location has been defeated due to an ongoing effect such as Willpower reduction */
         public checkDefeatedByOngoingEffect() {
             this.checkDefeated(DefeatSourceType.FrameworkEffect);

@@ -77,8 +77,10 @@ export class EventWindow extends BaseStepWithPipeline {
             new SimpleStep(this.game, () => this.resolveEvents(), 'resolveEvents'),
             new SimpleStep(this.game, () => this.resolveGameState(), 'resolveGameState'),
             new SimpleStep(this.game, () => this.postResolutionTriggers(), 'postResolutionTriggers'),
-            new SimpleStep(this.game, () => this.resolveSubwindowEvents(), 'checkSubwindowEvents'),
+            // Resolve "then" / "if you do" before subwindows so a single card ability can finish (e.g. move damage off a
+            // character) before framework defeat subwindows from damage dealt in the same window.
             new SimpleStep(this.game, () => this.resolveSubAbilityStep(), 'checkThenAbilitySteps'),
+            new SimpleStep(this.game, () => this.resolveSubwindowEvents(), 'checkSubwindowEvents'),
             new SimpleStep(this.game, () => this.resolveTriggersIfNecessary(), 'resolveTriggersIfNecessary'),
             new SimpleStep(this.game, () => this.cleanup(), 'cleanup')
         ]);
@@ -108,10 +110,10 @@ export class EventWindow extends BaseStepWithPipeline {
     }
 
     /**
-     * Adds "sub-window" events which will have priority resolution and be resolved immediately after the currently resolving
-     * set of events, preceding the next steps of the currently resolving ability.
+     * Adds "sub-window" events which will be resolved after post-resolution triggers and after any "then" / "if you do"
+     * step for this window, but before this window's triggered-ability resolution finishes.
      *
-     * Typically used for defeat events.
+     * Typically used for framework defeat (banish) events.
      */
     public addSubwindowEvents(events) {
         this.subwindowEvents = this.subwindowEvents.concat(events);

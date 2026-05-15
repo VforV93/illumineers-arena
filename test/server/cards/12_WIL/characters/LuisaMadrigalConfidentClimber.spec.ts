@@ -34,7 +34,7 @@ describe('Luisa Madrigal Confident Climber', function() {
                 activateAbility(context);
 
                 // Distribute healing: remove 1 damage from Doc
-                context.player1.setDistributeHealingPromptState(new Map([
+                context.player1.setMoveDamagePromptState(new Map([
                     [context.docBoldKnight, 1]
                 ]));
 
@@ -68,7 +68,7 @@ describe('Luisa Madrigal Confident Climber', function() {
 
                 activateAbility(context);
 
-                context.player1.setDistributeHealingPromptState(new Map([
+                context.player1.setMoveDamagePromptState(new Map([
                     [context.docBoldKnight, 1]
                 ]));
 
@@ -104,7 +104,7 @@ describe('Luisa Madrigal Confident Climber', function() {
 
                 activateAbility(context);
 
-                context.player1.setDistributeHealingPromptState(new Map([
+                context.player1.setMoveDamagePromptState(new Map([
                     [context.docBoldKnight, 1]
                 ]));
 
@@ -114,6 +114,45 @@ describe('Luisa Madrigal Confident Climber', function() {
                 // Stitch takes 3 damage, Luisa healed to 0
                 expect(context.stitchRockStar.damage).toBe(3);
                 expect(context.luisaMadrigalConfidentClimber.damage).toBe(0);
+            });
+        });
+
+        describe('[I Can Take It] - lethal damage after first part: then burst runs before banish (printed WP 4)', function() {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        character: [
+                            { card: 'luisa madrigal_confident climber', damage: 3 },
+                            { card: 'doc_bold knight', damage: 1 }
+                        ],
+                        inkwell: 5
+                    },
+                    player2: {
+                        character: ['stitch_rock star']
+                    }
+                });
+            });
+
+            it('should resolve burst and keep Luisa in play when first part brings her to lethal damage', function () {
+                const { context } = contextRef;
+
+                expect(context.luisaMadrigalConfidentClimber.getWillpower()).toBe(4);
+
+                activateAbility(context);
+
+                context.player1.setMoveDamagePromptState(new Map([
+                    [context.docBoldKnight, 1]
+                ]));
+
+                // 3 + 1 = 4 damage meets printed WP — framework defeat must not run before "then"
+                expect(context.luisaMadrigalConfidentClimber).toBeInZone('character');
+
+                context.player1.clickCard(context.stitchRockStar);
+
+                expect(context.luisaMadrigalConfidentClimber).toBeInZone('character');
+                expect(context.luisaMadrigalConfidentClimber.damage).toBe(0);
+                expect(context.stitchRockStar.damage).toBe(4);
             });
         });
 
@@ -139,7 +178,7 @@ describe('Luisa Madrigal Confident Climber', function() {
 
                 activateAbility(context);
 
-                context.player1.setDistributeHealingPromptState(new Map([
+                context.player1.setMoveDamagePromptState(new Map([
                     [context.docBoldKnight, 1]
                 ]));
 
@@ -165,17 +204,20 @@ describe('Luisa Madrigal Confident Climber', function() {
                 });
             });
 
-            it('should still put 1 damage on self even with no damage to absorb', function () {
+            it('should not place damage on self when there is no damaged character to take damage from', function () {
                 const { context } = contextRef;
 
                 expect(context.luisaMadrigalConfidentClimber.damage).toBe(0);
 
                 activateAbility(context);
 
-                // No damage to distribute — skip
-                context.player1.setDistributeHealingPromptState(new Map());
+                // No damaged friendly other than self — moveDamage has no legal source distribution; prompt may not appear.
+                const prompt = context.player1.currentPrompt();
+                if (prompt.distributeAmongTargets) {
+                    context.player1.setMoveDamagePromptState(new Map());
+                }
 
-                expect(context.luisaMadrigalConfidentClimber.damage).toBe(1);
+                expect(context.luisaMadrigalConfidentClimber.damage).toBe(0);
             });
         });
     });

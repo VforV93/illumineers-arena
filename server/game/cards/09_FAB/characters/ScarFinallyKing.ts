@@ -14,7 +14,7 @@ export default class ScarFinallyKing extends CharacterCard {
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addConstantAbility({
-            title: '[BE GRATEFUL] Your Ally characters get +1<STRENGTH>.',
+            title: '[BE GRATEFUL] Your Ally characters get +1 <STRENGTH>.',
             matchTarget: (card, context) =>
                 card.owner === context.source.owner &&
                 card.isCharacter() &&

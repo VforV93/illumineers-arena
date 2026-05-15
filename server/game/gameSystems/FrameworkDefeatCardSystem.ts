@@ -8,6 +8,18 @@ import type { IDamageSource, IDefeatSource } from '../IDamageOrDefeatSource';
 import { DefeatSourceType } from '../IDamageOrDefeatSource';
 import { DefeatCardSystem } from './DefeatCardSystem';
 
+/** Characters/locations expose this from their property mixins (`state` is protected). */
+interface ICardWithClearPendingDamageDefeat {
+    clearPendingDamageDefeatIfHealedOutOfDangerZone(): void;
+}
+
+function clearStaleDamagePendingDefeatIfApplicable(card: Card): void {
+    if (!card.isCharacter() && !card.isLocation()) {
+        return;
+    }
+    (card as unknown as ICardWithClearPendingDamageDefeat).clearPendingDamageDefeatIfHealedOutOfDangerZone();
+}
+
 export interface IFrameworkDefeatCardProperties extends ICardTargetSystemProperties {
     defeatSource: IDamageSource | DefeatSourceType.UniqueRule | DefeatSourceType.FrameworkEffect;
     defeatedByExpiringLastingEffect?: boolean;
@@ -59,8 +71,13 @@ export class FrameworkDefeatCardSystem<TContext extends AbilityContext = Ability
         const { defeatSource } = this.generatePropertiesFromContext(context, additionalProperties);
         if (defeatSource !== DefeatSourceType.UniqueRule) {
             // Damage-based framework defeat: re-check at resolution time — damage may have been removed by a later
-            // "Then" step of the same ability before this subwindow runs.
-            if (card.isCharacter() && card.damage < card.getWillpower()) {
+            // "Then" step of the same ability before this subwindow runs. Applies to characters and locations (both use
+            // removeDamage → clearPendingDamageDefeatIfHealedOutOfDangerZone when healed below current willpower).
+            const isDamageDefeatableByWillpower = card.isCharacter() || card.isLocation();
+            if (isDamageDefeatableByWillpower && card.damage < card.getWillpower()) {
+                // Defeat event is skipped (e.g. willpower rose during a prior "Then" step). Clear stale pendingDefeat —
+                // removeDamage alone does not run when only WP changes.
+                clearStaleDamagePendingDefeatIfApplicable(card);
                 return false;
             }
         }

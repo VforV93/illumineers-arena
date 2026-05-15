@@ -5,6 +5,10 @@ import type Game from '../../Game';
 import type { GameObjectRef } from '../../GameObjectBase';
 import type { Player } from '../../Player';
 import { InPlayCard, type IInPlayCard, type IInPlayCardState, type InPlayCardConstructor } from '../baseClasses/InPlayCard';
+import {
+    clearPendingDamageDefeatAfterHealIfDamageRemoved,
+    clearPendingDamageDefeatIfHealedOutOfDangerZone as clearPendingDamageDefeatIfHealedOutOfDangerZoneShared,
+} from '../pendingDamageDefeatClear';
 import type { Card } from '../Card';
 import { InitializeCardStateOption } from '../Card';
 import { WithDamage, type ICardWithDamageProperty } from './Damage';
@@ -89,7 +93,8 @@ export interface ICharacterCard extends IInPlayCard, ICardWithPrintedSingerPrope
     unregisterAttackKeywords();
     unregisterWhenDefeatedKeywords();
     unregisterWhenCapturedKeywords();
-    checkDefeatedByOngoingEffect();
+    checkDefeatedByOngoingEffect(): void;
+    clearPendingDamageDefeatIfHealedOutOfDangerZone(): void;
     refreshWhileInPlayKeywordAbilityEffects();
     unattachUpgrade(upgrade, event);
     canSing(): boolean;
@@ -1019,17 +1024,12 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
         public override removeDamage(amount: number): number {
             const removed = super.removeDamage(amount);
-            if (removed > 0) {
-                this.clearPendingDamageDefeatIfHealedOutOfDangerZone();
-            }
+            clearPendingDamageDefeatAfterHealIfDamageRemoved(this.state, this.damage, this.getWillpower(), removed);
             return removed;
         }
 
-        /** Clears damage-only pending defeat if healing moved damage below current willpower (see EventWindow "then" before subwindows). */
-        private clearPendingDamageDefeatIfHealedOutOfDangerZone() {
-            if (this.state.pendingDefeat && !this.state.disableOngoingEffectsForDefeat && this.damage < this.getWillpower()) {
-                this.state.pendingDefeat = false;
-            }
+        public clearPendingDamageDefeatIfHealedOutOfDangerZone() {
+            clearPendingDamageDefeatIfHealedOutOfDangerZoneShared(this.state, this.damage, this.getWillpower());
         }
 
         // TODO: FFG has yet to release detailed rules about how effects are used to determine which player defeated a unit,
@@ -1046,6 +1046,8 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             // if (this.hasOngoingEffect(EffectName.CannotBeDefeatedByDamage)) {
             //     return;
             // }
+
+            this.clearPendingDamageDefeatIfHealedOutOfDangerZone();
 
             if (this.damage >= this.getWillpower() && !this.state.pendingDefeat) {
                 const defeatEvent = new FrameworkDefeatCardSystem({

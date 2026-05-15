@@ -9,6 +9,10 @@ import type { GameObjectRef } from '../../GameObjectBase';
 import StatsModifierWrapper from '../../ongoingEffect/effectImpl/StatsModifierWrapper';
 import type { Player } from '../../Player';
 import type { IInPlayCard, IInPlayCardState, InPlayCardConstructor } from '../baseClasses/InPlayCard';
+import {
+    clearPendingDamageDefeatAfterHealIfDamageRemoved,
+    clearPendingDamageDefeatIfHealedOutOfDangerZone as clearPendingDamageDefeatIfHealedOutOfDangerZoneShared,
+} from '../pendingDamageDefeatClear';
 import { InitializeCardStateOption } from '../Card';
 import type { Card } from '../Card';
 import type { ICharacterCard } from './CharacterProperties';
@@ -40,6 +44,8 @@ export interface ILocationCard extends IInPlayCard, ICardWithDamageProperty, ICa
     checkRegisterWhenPlayedKeywordAbilities(event: GameEvent): void;
     getNumericKeywordTotal(keywordName: KeywordName.Resist): number | null;
     addBoostAbility(): EffectAbility;
+    clearPendingDamageDefeatIfHealedOutOfDangerZone(): void;
+    checkDefeatedByOngoingEffect(): void;
 }
 
 
@@ -195,17 +201,12 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
 
         public override removeDamage(amount: number): number {
             const removed = super.removeDamage(amount);
-            if (removed > 0) {
-                this.clearPendingDamageDefeatIfHealedOutOfDangerZone();
-            }
+            clearPendingDamageDefeatAfterHealIfDamageRemoved(this.state, this.damage, this.getWillpower(), removed);
             return removed;
         }
 
-        /** Clears damage-only pending defeat if healing moved damage below current willpower (see EventWindow "then" before subwindows). */
-        private clearPendingDamageDefeatIfHealedOutOfDangerZone() {
-            if (this.state.pendingDefeat && !this.state.disableOngoingEffectsForDefeat && this.damage < this.getWillpower()) {
-                this.state.pendingDefeat = false;
-            }
+        public clearPendingDamageDefeatIfHealedOutOfDangerZone() {
+            clearPendingDamageDefeatIfHealedOutOfDangerZoneShared(this.state, this.damage, this.getWillpower());
         }
 
         /** Checks if the location has been defeated due to an ongoing effect such as Willpower reduction */
@@ -218,6 +219,8 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
             // if (this.hasOngoingEffect(EffectName.CannotBeDefeatedByDamage)) {
             //     return;
             // }
+
+            this.clearPendingDamageDefeatIfHealedOutOfDangerZone();
 
             if (this.damage >= this.getWillpower() && !this.state.pendingDefeat) {
                 const defeatEvent = new FrameworkDefeatCardSystem({

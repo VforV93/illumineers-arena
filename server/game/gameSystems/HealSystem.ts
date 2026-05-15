@@ -39,8 +39,9 @@ export class HealSystem<TContext extends AbilityContext = AbilityContext> extend
             return false;
         }
         // Pending framework defeat blocks most targeting; still allow removing damage (move-damage heal step and
-        // "Then" effects in the same ability window before the defeat subwindow resolves).
-        if (card.isCharacter() && card.isInPlay() && card.pendingDefeat && properties.isRemoving) {
+        // "Then" effects in the same ability window before the defeat subwindow resolves). Characters and locations
+        // share removeDamage → clearPendingDamageDefeatIfHealedOutOfDangerZone (see FrameworkDefeatCardSystem).
+        if ((card.isCharacter() || card.isLocation()) && card.isInPlay() && card.pendingDefeat && properties.isRemoving) {
             return this.isTargetTypeValid(card);
         }
         return super.canAffectInternal(card, context, additionalProperties, mustChangeGameState);

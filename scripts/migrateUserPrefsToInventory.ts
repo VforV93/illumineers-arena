@@ -38,8 +38,7 @@ function hasCatalogRoleGrants(item: ICatalogItem): boolean {
 
 dotenv.config();
 
-// const MONGODB_URI = process.env.MONGODB_URI || '';
-const MONGODB_URI = 'mongodb+srv://buzzzo123_db_user:pippo123@illumineers-arena-mongo.lm80ntd.mongodb.net/?appName=illumineers-arena-mongo';
+const MONGODB_URI = process.env.MONGODB_URI || '';
 
 if (!MONGODB_URI) {
     throw new Error('MONGODB_URI environment variable is required.');

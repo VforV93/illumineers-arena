@@ -16,7 +16,7 @@ export default class FangCrossbow extends ItemCard {
 
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
         registrar.addActionAbility({
-            title: '[CAREFUL AIM] <EXERT>, 2 <INK_COST> — Chosen character gets -2 {S} this turn.',
+            title: '[CAREFUL AIM] <EXERT>, 2 <INK_COST> — Chosen character gets -2 <STRENGTH> this turn.',
             cost: [
                 AbilityHelper.costs.exhaustSelf(),
                 AbilityHelper.costs.abilityActivationResourceCost(2),

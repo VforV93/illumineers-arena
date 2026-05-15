@@ -17,7 +17,7 @@ export default class Brawl extends ActionCard {
 
     public override setupCardAbilities(registrar: IActionCardAbilityRegistrar<this>) {
         registrar.setActionAbility({
-            title: 'Banish chosen character with 2 or less {S}.',
+            title: 'Banish chosen character with 2 or less <STRENGTH>.',
             targetResolver: {
                 cardTypeFilter: CardType.Character,
                 zoneFilter: ZoneName.Character,

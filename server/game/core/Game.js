@@ -551,11 +551,8 @@ class Game extends EventEmitter {
     }
 
     /**
-    * Creates a "sub-window" for events which will have priority resolution and
-    * be resolved immediately after the currently resolving set of events, preceding
-    * the next steps of any ability being resolved.
-    *
-    * Typically used for defeat events.
+    * Queues a "sub-window" for events on the current {@link EventWindow}. Subwindows run after that window's
+    * "then" / "if you do" steps (see EventWindow pipeline), typically for framework defeat (banish).
     */
     addSubwindowEvents(events) {
         this.currentEventWindow.addSubwindowEvents(events);

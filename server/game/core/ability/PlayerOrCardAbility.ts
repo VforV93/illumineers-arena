@@ -99,7 +99,7 @@ export abstract class PlayerOrCardAbility<T extends IPlayerOrCardAbilityState = 
         this.type = type;
         this.optional = !!properties.optional;
         this.immediateEffect = properties.immediateEffect;
-        this.canResolveWithoutLegalTargets = false;
+        this.canResolveWithoutLegalTargets = properties.canResolveWithoutLegalTargets ?? false;
         this.canBeTriggeredBy = properties.canBeTriggeredBy ?? RelativePlayer.Self;
 
         Contract.assertFalse(

@@ -25,7 +25,7 @@ export class OngoingEffectEngine {
         this.events.register([
             EventName.OnAttackCompleted,
             EventName.OnPhaseEnded,
-            EventName.OnRoundEnded,
+            EventName.OnRoundEndedCleanup,
             EventName.OnBeginRound,
             // EventName.OnTurnEnded
         ]);
@@ -205,7 +205,7 @@ export class OngoingEffectEngine {
         this.effectsChangedSinceLastCheck = this.unapplyAndRemove((effect) => effect.duration === Duration.UntilEndOfPhase);
     }
 
-    private onRoundEnded() {
+    private onRoundEndedCleanup() {
         this.effectsChangedSinceLastCheck = this.unapplyAndRemove((effect) => effect.duration === Duration.UntilEndOfRound);
     }
 

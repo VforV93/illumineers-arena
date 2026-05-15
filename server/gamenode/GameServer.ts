@@ -344,6 +344,13 @@ export class GameServer {
                         logger.error('GameServer: Error in manualDisconnect:', err);
                     }
                 });
+                // RTT probe for the game client UI (ConnectionStatusBanner). Engine-level
+                // heartbeats are not a substitute for an application-level ack round-trip.
+                socket.on('clientLatencyPing', (cb: unknown) => {
+                    if (typeof cb === 'function') {
+                        (cb as () => void)();
+                    }
+                });
             } catch (err) {
                 logger.error('GameServer: Error in socket connection:', err);
             }

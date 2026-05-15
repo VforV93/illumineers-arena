@@ -1,12 +1,24 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import type { Card } from '../core/card/Card';
 import type { MsgArg } from '../core/chat/GameChat';
-import { CardType, EventName, PhaseName } from '../core/Constants';
+import { CardType, EventName, GameStateChangeRequired, PhaseName } from '../core/Constants';
 import { type ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
 import * as Contract from '../core/utils/Contract';
 import type { IDamageSource, IDefeatSource } from '../IDamageOrDefeatSource';
 import { DefeatSourceType } from '../IDamageOrDefeatSource';
 import { DefeatCardSystem } from './DefeatCardSystem';
+
+/** Characters/locations expose this from their property mixins (`state` is protected). */
+interface ICardWithClearPendingDamageDefeat {
+    clearPendingDamageDefeatIfHealedOutOfDangerZone(): void;
+}
+
+function clearStaleDamagePendingDefeatIfApplicable(card: Card): void {
+    if (!card.isCharacter() && !card.isLocation()) {
+        return;
+    }
+    (card as unknown as ICardWithClearPendingDamageDefeat).clearPendingDamageDefeatIfHealedOutOfDangerZone();
+}
 
 export interface IFrameworkDefeatCardProperties extends ICardTargetSystemProperties {
     defeatSource: IDamageSource | DefeatSourceType.UniqueRule | DefeatSourceType.FrameworkEffect;
@@ -46,8 +58,31 @@ export class FrameworkDefeatCardSystem<TContext extends AbilityContext = Ability
     }
 
     // fully override the base canAffect method since nothing can interrupt defeat due to framework effect
-    public override canAffectInternal(card: Card): boolean {
-        return card.canBeInPlay() && card.isInPlay();
+    public override canAffectInternal(
+        card: Card,
+        context: TContext,
+        additionalProperties: Partial<IFrameworkDefeatCardProperties> = {},
+        _mustChangeGameState = GameStateChangeRequired.None
+    ): boolean {
+        if (!card.canBeInPlay() || !card.isInPlay()) {
+            return false;
+        }
+
+        const { defeatSource } = this.generatePropertiesFromContext(context, additionalProperties);
+        if (defeatSource !== DefeatSourceType.UniqueRule) {
+            // Damage-based framework defeat: re-check at resolution time — damage may have been removed by a later
+            // "Then" step of the same ability before this subwindow runs. Applies to characters and locations (both use
+            // removeDamage → clearPendingDamageDefeatIfHealedOutOfDangerZone when healed below current willpower).
+            const isDamageDefeatableByWillpower = card.isCharacter() || card.isLocation();
+            if (isDamageDefeatableByWillpower && card.damage < card.getWillpower()) {
+                // Defeat event is skipped (e.g. willpower rose during a prior "Then" step). Clear stale pendingDefeat —
+                // removeDamage alone does not run when only WP changes.
+                clearStaleDamagePendingDefeatIfApplicable(card);
+                return false;
+            }
+        }
+
+        return true;
     }
 
     protected override buildDefeatSource(defeatSource: IDamageSource | DefeatSourceType.Ability | DefeatSourceType.UniqueRule | DefeatSourceType.FrameworkEffect, event: any, card: Card, context: TContext): IDefeatSource {

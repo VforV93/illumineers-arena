@@ -6,7 +6,12 @@ import { mergeStoredPreferencesWithDefaults, type EffectiveUserPreferences } fro
 const BOT_AVATARS: Record<string, string> = {
     Ursula: 'avatar/legendary/59_tfc/avatar.webp',
     Scar: 'avatar/legendary/125_rof/avatar.webp',
+    'The Queen': 'avatar/legendary/150_ssk/avatar.webp',
 };
+
+function botSlugId(username: string): string {
+    return `bot_${username.toLowerCase().trim().replace(/\s+/g, '_')}`;
+}
 
 export class BotUser extends User {
     public readonly id: string;
@@ -15,7 +20,7 @@ export class BotUser extends User {
 
     public constructor(username = 'Bot') {
         super();
-        this.id = `bot_${username.toLowerCase()}`;
+        this.id = botSlugId(username);
         this.username = username;
         this._avatar = BOT_AVATARS[username] ?? 'profile-empty.webp';
     }

@@ -53,9 +53,33 @@ const SCAR_DECK: IDecklistInternal = {
     ],
 };
 
+// The Queen — Amber/Emerald midrange with Lady–Tramp synergies and the namesake threat
+const QUEEN_DECK: IDecklistInternal = {
+    deckID: 'bot_the_queen-deck1',
+    deck: [
+        card('76_SSK', 'merryweather_good fairy', 3, 1, 'Character'),
+        card('33_JAF', 'lady_decisive dog', 4, 1, 'Character'),
+        card('110_ARI', 'tramp_enterprising dog', 4, 2, 'Character'),
+        card('20_WSP', 'nani_stage manager', 4, 3, 'Character'),
+        card('23_WIL', 'the prince_searching for his love', 4, 1, 'Character'),
+        card('22_WIL', 'dale_ready for his shot', 4, 4, 'Character'),
+        card('16_SSK', 'daisy duck_donald\'s date', 4, 1, 'Character'),
+        card('93_WHI', 'webby vanderquack_junior prospector', 4, 4, 'Character'),
+        card('69_WSP', 'mulan_resourceful recruit', 4, 2, 'Character'),
+        card('28_ARI', 'lady_miss park avenue', 4, 5, 'Character'),
+        card('70_INK', 'cursed merfolk_ursula\'s handiwork', 4, 1, 'Character'),
+        card('7_WHI', 'eilonwy_princess of llyr', 3, 1, 'Character'),
+        card('73_WHI', 'webby vanderquack_mystery enthusiast', 4, 1, 'Character'),
+        card('32_WSP', 'ohana means family', 2, 3, 'Action'),
+        card('90_SSK', 'clarabelle_contented wallflower', 4, 3, 'Character'),
+        card('90_WIL', 'the queen_devious disguise', 4, 4, 'Character'),
+    ],
+};
+
 export const BOT_DECK_COLORS: Record<string, string[]> = {
     'bot_ursula-deck1': ['amber', 'amethyst'],
     'bot_scar-deck1': ['amber', 'ruby'],
+    'bot_the_queen-deck1': ['amber', 'emerald'],
 };
 
 export interface IBotOpponentConfig {
@@ -65,6 +89,7 @@ export interface IBotOpponentConfig {
 const BOT_OPPONENTS: IBotOpponentConfig[] = [
     { name: 'Ursula' },
     { name: 'Scar' },
+    { name: 'The Queen' },
 ];
 
 export function getBotOpponents(): IBotOpponentConfig[] {
@@ -74,6 +99,9 @@ export function getBotOpponents(): IBotOpponentConfig[] {
 export function getDeckByName(name: string): IDecklistInternal {
     if (name === 'Scar') {
         return SCAR_DECK;
+    }
+    if (name === 'The Queen') {
+        return QUEEN_DECK;
     }
     return URSULA_DECK;
 }

@@ -11,7 +11,7 @@ import * as Contract from '../../utils/Contract';
 import * as Helpers from '../../utils/Helpers.js';
 import * as EnumHelpers from '../../utils/EnumHelpers.js';
 import type { ISelectCardPromptProperties } from '../../gameSteps/PromptInterfaces';
-import { SelectCardMode } from '../../gameSteps/PromptInterfaces';
+import { PromptType, SelectCardMode } from '../../gameSteps/PromptInterfaces';
 import type { BaseCardSelector } from '../../cardSelector/BaseCardSelector';
 import type { IPassAbilityHandler } from '../../gameSteps/AbilityResolver';
 import { GameSystem } from '../../gameSystem/GameSystem';
@@ -325,7 +325,9 @@ export class CardTargetResolver extends TargetResolver<ICardTargetsResolver<Abil
                 () => this.setTargetResult(context, target),
                 // eslint-disable-next-line @typescript-eslint/no-empty-function
                 () => { }
-            ]
+            ],
+            promptType: PromptType.ChooseModal,
+            gameObject: context.source?.uuid
         });
     }
 

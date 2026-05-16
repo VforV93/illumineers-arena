@@ -10,6 +10,7 @@ import type { Player } from '../../Player';
 import type { IPassAbilityHandler } from '../../gameSteps/AbilityResolver';
 import type { GameSystem } from '../../gameSystem/GameSystem';
 import type { PlayerOrCardAbility } from '../PlayerOrCardAbility';
+import { PromptType } from '../../gameSteps/PromptInterfaces';
 
 /** Target resolver for selecting between multiple prompted choices due to an effect */
 export class SelectTargetResolver extends TargetResolver<ISelectTargetResolver<AbilityContext>> {
@@ -106,7 +107,9 @@ export class SelectTargetResolver extends TargetResolver<ISelectTargetResolver<A
             const promptProperties = Object.assign(baseProperties, {
                 activePromptTitle: activePromptTitleConcrete,
                 choices,
-                handlers
+                handlers,
+                promptType: PromptType.ChooseModal,
+                gameObject: context.source?.uuid
             });
             context.game.promptWithHandlerMenu(player, promptProperties);
         }

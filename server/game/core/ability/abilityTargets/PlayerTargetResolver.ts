@@ -12,6 +12,7 @@ import * as Helpers from '../../utils/Helpers';
 import { isArray } from 'underscore';
 import type { GameSystem } from '../../gameSystem/GameSystem';
 import type { PlayerOrCardAbility } from '../PlayerOrCardAbility';
+import { PromptType } from '../../gameSteps/PromptInterfaces';
 // import { AggregateSystem } from '../../gameSystem/AggregateSystem';
 
 // This currently assumes that every player will always be a legal target for any effect it's given.
@@ -109,7 +110,7 @@ export class PlayerTargetResolver extends TargetResolver<IPlayerTargetResolver<A
                 }
             );
 
-            Object.assign(promptProperties, { activePromptTitle, choices, handlers });
+            Object.assign(promptProperties, { activePromptTitle, choices, handlers, promptType: PromptType.ChooseModal, gameObject: context.source?.uuid });
             // TODO: figure out if we need these buttons
             /* if (player !== context.player.opponent && context.stage === Stage.PreTarget) {
                 if (!targetResults.noCostsFirstButton) {

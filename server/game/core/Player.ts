@@ -57,6 +57,10 @@ export class Player extends GameObject<IPlayerState> {
     public disconnected: boolean;
     public left: boolean;
 
+    // Co-op (DeepTrouble) seat metadata. Undefined in standard 1v1 modes.
+    public teamId?: string;
+    public isUrsula?: boolean;
+
     // TODO: Convert all Zones to Refs and let the GameStateManager keep them there alone?
     public get handZone(): HandZone {
         return this.game.gameObjectManager.get(this.state.handZone);
@@ -354,7 +358,20 @@ export class Player extends GameObject<IPlayerState> {
     }
 
     public async initialiseAsync() {
-        this.opponent = this.game.getOtherPlayer(this);
+        // DeepTrouble: "opponent" is the next seat in clockwise order so each player sees
+        // a single across-the-table view. With seats [P1, P2, Ursula]:
+        //   P1.opponent = P2, P2.opponent = Ursula, Ursula.opponent = P1.
+        const players = this.game.getPlayers();
+        if (players.length > 2) {
+            const idx = players.indexOf(this);
+            if (idx >= 0) {
+                this.opponent = players[(idx + 1) % players.length] as Player;
+            } else {
+                this.opponent = this.game.getOtherPlayer(this);
+            }
+        } else {
+            this.opponent = this.game.getOtherPlayer(this);
+        }
         await this.prepareDecksAsync();
         // console.log('initialiseAsync');
         // this.game.generateToken(this, TokenCardName.Force);
@@ -492,10 +509,20 @@ export class Player extends GameObject<IPlayerState> {
         return this.state.lore;
     }
 
+    /**
+     * Plain-value override of loreToWin (in addition to ability-based effect overrides).
+     * Used for non-standard seats like the Ursula seat in DeepTrouble (40 lore to win).
+     * Effect-based overrides still take precedence if they raise the threshold further.
+     */
+    public loreToWinOverride?: number;
+
     /** Returns the amount of lore this player needs to win (default 20, can be modified by effects). */
     public get loreToWin(): number {
         const overrides = this.getOngoingEffectValues<number>(EffectName.LoreToWin);
-        return overrides.length > 0 ? Math.max(...overrides) : 20;
+        if (overrides.length > 0) {
+            return Math.max(...overrides, this.loreToWinOverride ?? 0);
+        }
+        return this.loreToWinOverride ?? 20;
     }
 
 
@@ -781,8 +808,12 @@ export class Player extends GameObject<IPlayerState> {
     public getSummaryForZone(zone: ZoneFilter, activePlayer: Player) {
         Contract.assertFalse(zone === ZoneName.Deck, 'getSummaryForZone should not be called for the deck as it is not used in the UI');
 
+        // DeepTrouble: Ursula's hand is revealed to all players per the rules
+        // ("Reveal hand one-by-one"). Override the default opponent-hidden behavior for her hand only.
+        const revealHand = (this as any).isUrsula && zone === ZoneName.Hand;
+
         return this.getCardsInZone(zone)?.map((card) => {
-            return card.getSummary(activePlayer);
+            return card.getSummary(activePlayer, revealHand);
         }) ?? [];
     }
 
@@ -841,6 +872,8 @@ export class Player extends GameObject<IPlayerState> {
             timeRemainingPaused: this.actionTimer.isPaused,
             numCardsInDeck: this.drawDeck?.length ?? 0,
             lore: this.lore,
+            loreToWin: this.loreToWin,
+            isUrsula: !!(this as any).isUrsula,
             topCardOfDeck: undefined
         };
 

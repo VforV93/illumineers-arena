@@ -26,6 +26,11 @@ import { BotUser } from '../bot/BotUser';
 import { BotSocket } from '../bot/BotSocket';
 import { BotPlayer } from '../bot/BotPlayer';
 import { getBotOpponents, getDeckByName } from '../bot/BotDeckProvider';
+import { UrsulaUser } from '../bot/ursula/UrsulaUser';
+import { UrsulaSocket } from '../bot/ursula/UrsulaSocket';
+import { UrsulaPlayer } from '../bot/ursula/UrsulaPlayer';
+import { getUrsulaDeepTroubleDeck } from '../bot/ursula/UrsulaDeckProvider';
+import { GameMode } from '../GameMode';
 import type { IDecklistInternal, IInternalCardEntry } from '../utils/deck/DeckInterfaces';
 import { authMiddleware, requireCardVariantHandler, requireModerator, requireRole } from '../middleware/AuthMiddleWare';
 import { catalogCache } from '../cosmetics/CatalogCache';
@@ -240,6 +245,7 @@ export class GameServer {
     private readonly playerDeclinedMatchmakingTime = new Map<string, Date>();
     private readonly userLobbyMap = new Map<string, ILobbyMapping>();
     private readonly botPlayers = new Map<string, BotPlayer>();
+    private readonly ursulaPlayers = new Map<string, UrsulaPlayer>();
     private readonly io: IOServer;
     private readonly cardDataGetter: CardDataGetter;
     private readonly deckValidator: DeckValidator;
@@ -2078,6 +2084,38 @@ export class GameServer {
                 next(err);
             }
         });
+
+        app.post('/create-deep-trouble-game', authMiddleware(), async (req, res, next) => {
+            try {
+                const { deck } = req.body;
+                const user = req.user;
+
+                if (this.rejectIfNewGamesBlocked(res)) {
+                    return;
+                }
+                if (this.rejectIfOngoingGamesLimitReached(res, 'Creation not allowed')) {
+                    return;
+                }
+                if (!this.canUserJoinNewLobby(user.getId())) {
+                    logger.error(`GameServer (create-deep-trouble-game): User ${user.getId()} already in a lobby`);
+                    return res.status(403).json({
+                        success: false,
+                        title: 'Creation not allowed',
+                        message: 'You left the previous Game/Lobby abruptly or are still in one. You can reconnect or wait up to 60s before starting a new Game/Lobby.',
+                        code: 'USER_ALREADY_IN_LOBBY'
+                    });
+                }
+
+                const format = LorcanaGameFormat.Core;
+                await this.processDeckValidation(deck, format, res, async () => {
+                    await this.createDeepTroubleGame(user, deck, format);
+                    res.status(200).json({ success: true });
+                });
+            } catch (err) {
+                logger.error('GameServer (create-deep-trouble-game) Server error:', err);
+                next(err);
+            }
+        });
     }
 
     private rejectIfNewGamesBlocked(res: express.Response): boolean {
@@ -2416,6 +2454,62 @@ Please try again in a bit and, thanks a lot for your patience.`,
         logger.info(`GameServer: created bot game, lobby ${lobby.id} for user ${user.getId()}`);
     }
 
+    /**
+     * Create a "Deep Trouble" cooperative game lobby. The creator joins as the first human;
+     * additional humans (up to 4 total) join via invite, then Ursula auto-fills as a special
+     * non-human seat and the game auto-starts.
+     */
+    private async createDeepTroubleGame(
+        user: User,
+        deck: any,
+        format: LorcanaGameFormat
+    ) {
+        const ursulaUser = new UrsulaUser();
+        let lobbyRef: Lobby | null = null;
+        const ursulaPlayerInstance = new UrsulaPlayer(
+            ursulaUser.getId(),
+            () => lobbyRef?.getGame(),
+            () => {
+                const g = lobbyRef?.getGame();
+                if (g) {
+                    lobbyRef?.sendGameState(g);
+                }
+            }
+        );
+        const ursulaSocket = new UrsulaSocket(ursulaUser, (_state) => ursulaPlayerInstance.onGameStateReceived(_state));
+
+        const lobby = new Lobby(
+            'Deep Trouble',
+            MatchmakingType.Private,
+            format,
+            GamesToWinMode.BestOfOne,
+            this.cardDataGetter,
+            this.deckValidator,
+            this,
+            this.discordDispatcher,
+            this.testGameBuilder
+        );
+        lobby.isDeepTroubleGame = true;
+        lobby.gameMode = GameMode.DeepTrouble;
+        lobby.ursulaUserId = ursulaUser.getId();
+        lobbyRef = lobby;
+
+        this.lobbies.set(lobby.id, lobby);
+        this.ursulaPlayers.set(lobby.id, ursulaPlayerInstance);
+
+        // Add the creator as the first human.
+        lobby.createLobbyUser(user, deck);
+        lobby.setLobbyOwner(user.getId());
+        this.userLobbyMap.set(user.getId(), { lobbyId: lobby.id, role: UserRole.Player });
+
+        // Add Ursula's seat with the placeholder deck and her mock socket.
+        const ursulaDeck = getUrsulaDeepTroubleDeck();
+        lobby.createLobbyUser(ursulaUser, ursulaDeck);
+        await lobby.addLobbyUserAsync(ursulaUser, ursulaSocket);
+
+        logger.info(`GameServer: created DeepTrouble co-op lobby ${lobby.id} for user ${user.getId()}`);
+    }
+
     private async startTestGame(filename: string) {
         const lobby = new Lobby(
             'Test Game',
@@ -2556,6 +2650,22 @@ Please try again in a bit and, thanks a lot for your patience.`,
                     logger.info(`GameServer: bot game auto-started for lobby ${lobbyId}`);
                 } catch (err) {
                     logger.error('GameServer: error auto-starting bot game', { error: err?.message, stack: err?.stack, lobbyId });
+                }
+                this.registerDisconnect(socket, user.getId());
+                return Promise.resolve();
+            }
+
+            // Auto-start DeepTrouble co-op games once all humans have connected.
+            if (lobby.isDeepTroubleGame && !lobby.hasOngoingGame()) {
+                const humans = lobby.users.filter((u) => u.id !== lobby.ursulaUserId);
+                const allHumansConnected = humans.length >= 2 && humans.every((u) => u.state === 'connected');
+                if (allHumansConnected) {
+                    try {
+                        await lobby.startDeepTroubleGameAsync();
+                        logger.info(`GameServer: DeepTrouble co-op game auto-started for lobby ${lobbyId}`);
+                    } catch (err) {
+                        logger.error('GameServer: error auto-starting DeepTrouble game', { error: err?.message, stack: err?.stack, lobbyId });
+                    }
                 }
                 this.registerDisconnect(socket, user.getId());
                 return Promise.resolve();
@@ -2838,6 +2948,11 @@ Please try again in a bit and, thanks a lot for your patience.`,
         if (bot) {
             bot.destroy();
             this.botPlayers.delete(lobbyId);
+        }
+        const ursula = this.ursulaPlayers.get(lobbyId);
+        if (ursula) {
+            ursula.destroy();
+            this.ursulaPlayers.delete(lobbyId);
         }
     }
 

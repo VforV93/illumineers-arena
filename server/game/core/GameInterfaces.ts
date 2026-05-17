@@ -25,6 +25,9 @@ export interface GameConfiguration {
 
     /** Player ID who gets to choose who starts with initiative, or undefined for random selection */
     preselectedFirstPlayerId?: string;
+
+    /** DeepTrouble: id of the special Ursula seat, used to bypass dice-roll and tag her player. */
+    ursulaUserId?: string;
 }
 
 export interface ICurrentlyResolving {

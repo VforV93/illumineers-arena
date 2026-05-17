@@ -4,6 +4,7 @@ import { SimpleStep } from '../SimpleStep';
 import { PromptType } from '../PromptInterfaces';
 import { RollDicePrompt } from '../prompts/RollDicePrompt';
 import * as Contract from '../../utils/Contract';
+import { GameMode } from '../../../../GameMode';
 
 export class ChooseFirstPlayerPhase extends BaseStepWithPipeline {
     public constructor(game: Game) {
@@ -15,6 +16,17 @@ export class ChooseFirstPlayerPhase extends BaseStepWithPipeline {
     }
 
     private determineChooser(): void {
+        // DeepTrouble: per the published rules, "Ursula takes the first turn. She isn't one
+        // to sit around on her tentacles!" No dice roll, no chooser prompt — set initialFirstPlayer
+        // to Ursula directly via the user id passed through GameConfiguration. Mulligan happens
+        // separately during SetupPhase and only iterates humans (SequentialMulliganStep filters Ursula).
+        if (this.game.gameMode === GameMode.DeepTrouble && (this.game as any).ursulaUserId) {
+            const ursula = this.game.getPlayerById((this.game as any).ursulaUserId);
+            if (ursula) {
+                this.game.initialFirstPlayer = ursula;
+                return;
+            }
+        }
         if (this.game.preselectedFirstPlayerId) {
             const firstPlayer = this.game.getPlayerById(this.game.preselectedFirstPlayerId);
             this.game.firstPlayerChooser = firstPlayer;
@@ -24,6 +36,10 @@ export class ChooseFirstPlayerPhase extends BaseStepWithPipeline {
     }
 
     private promptChooseFirstPlayer(): void {
+        // DeepTrouble short-circuit: determineChooser already set initialFirstPlayer.
+        if (this.game.gameMode === GameMode.DeepTrouble && this.game.initialFirstPlayer) {
+            return;
+        }
         const chooser = this.game.firstPlayerChooser;
         Contract.assertNotNullLike(chooser);
 

@@ -21,8 +21,14 @@ export class SetupPhase extends Phase {
 
     private drawStartingHands() {
         // TODO: convert these to use systems
+        const ursulaUserId = (this.game as any).ursulaUserId as string | undefined;
         for (const player of this.game.getPlayers()) {
             player.shuffleDeck();
+            // DeepTrouble: Ursula doesn't draw an opening hand — she draws on her first turn
+            // per the published rules. Match by user id (isUrsula is set post-init by Lobby).
+            if (ursulaUserId && ((player as any).state?.id === ursulaUserId || (player as any).isUrsula)) {
+                continue;
+            }
             player.drawCardsToHand(player.getStartingHandSize());
         }
     }

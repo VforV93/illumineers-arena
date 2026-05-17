@@ -149,6 +149,15 @@ export class Lobby {
     /** Player ID of the bot in a bot game, used to award the win on inactivity timeout */
     public botUserId: string | null = null;
 
+    /** When true, this lobby hosts a "Deep Trouble" cooperative game vs the Ursula AI. */
+    public isDeepTroubleGame = false;
+
+    /** Player ID of the Ursula seat in a DeepTrouble game. */
+    public ursulaUserId: string | null = null;
+
+    /** GameMode for this lobby; defaults to Core, set to DeepTrouble for co-op games. */
+    public gameMode: GameMode = GameMode.Core;
+
     /** Inactivity watchdog for bot games: ends the game if no action occurs within the TTL */
     private static readonly BOT_GAME_INACTIVITY_TIMEOUT_MS = 10 * 60 * 1000; // 10 minutes
     private static readonly POST_GAME_CLEANUP_TIMEOUT_MS = 5 * 60 * 1000; // 5 minutes
@@ -257,7 +266,7 @@ export class Lobby {
     }
 
     private get useActionTimers(): boolean {
-        if (this.isBotGame) {
+        if (this.isBotGame || this.isDeepTroubleGame) {
             return false;
         }
         return (
@@ -275,6 +284,21 @@ export class Lobby {
             throw new Error(`Cannot start bot game: expected 2 users, got ${this.users.length}`);
         }
         // Mark both users as ready so startGameAsync proceeds
+        this.users.forEach((u) => u.ready = true);
+        await this.startGameAsync();
+    }
+
+    /**
+     * Starts a DeepTrouble co-op game: 2-4 humans + 1 Ursula seat.
+     */
+    public async startDeepTroubleGameAsync(): Promise<void> {
+        const humans = this.users.filter((u) => u.id !== this.ursulaUserId);
+        if (humans.length < 2 || humans.length > 4) {
+            throw new Error(`Cannot start DeepTrouble game: expected 2-4 humans, got ${humans.length}`);
+        }
+        if (!this.ursulaUserId) {
+            throw new Error('Cannot start DeepTrouble game: no Ursula seat configured');
+        }
         this.users.forEach((u) => u.ready = true);
         await this.startGameAsync();
     }
@@ -412,6 +436,8 @@ export class Lobby {
             connectionLink: this.connectionLink,
             gameType: this.matchmakingType,
             isBotGame: this.isBotGame,
+            isDeepTroubleGame: this.isDeepTroubleGame,
+            ursulaUserId: this.ursulaUserId,
             gameFormat: this.gameFormat,
             rematchRequest: this.rematchRequest,
             matchingCountdownText: this.matchingCountdownText,
@@ -1457,7 +1483,21 @@ export class Lobby {
     }
 
     public isFilled(): boolean {
+        // DeepTrouble: Ursula occupies a seat from creation but doesn't count toward the human cap.
+        // Cap humans at 4 (MVP enforces 2 via startDeepTroubleGameAsync but allow joins up to 4).
+        if (this.isDeepTroubleGame) {
+            const humans = this.users.filter((u) => u.id !== this.ursulaUserId);
+            return humans.length >= 4;
+        }
         return this.users.length >= 2;
+    }
+
+    /** Number of non-Ursula users in this lobby. */
+    public get humanUserCount(): number {
+        if (!this.isDeepTroubleGame) {
+            return this.users.length;
+        }
+        return this.users.filter((u) => u.id !== this.ursulaUserId).length;
     }
 
     public hasConnectedPlayer(): boolean {
@@ -1643,6 +1683,22 @@ export class Lobby {
                 game.attachLobbyUser(user.id, user.socket.user);
             });
 
+            // DeepTrouble: tag the Ursula seat and put all humans on the same co-op team.
+            // Must happen BEFORE initialiseAsync() — that call queues ChooseFirstPlayer / Setup /
+            // Mulligan / beginRound steps which all need these flags to behave correctly.
+            if (this.isDeepTroubleGame && this.ursulaUserId) {
+                const players = (game as any).getPlayers?.() ?? [];
+                for (const p of players) {
+                    const pid = (p as any).state?.id ?? p?.id;
+                    if (pid === this.ursulaUserId) {
+                        p.isUrsula = true;
+                        (p as any).loreToWinOverride = 40;
+                    } else {
+                        p.teamId = 'humans';
+                    }
+                }
+            }
+
             await game.initialiseAsync();
 
             // Cache ranked tier for game preview
@@ -1777,7 +1833,19 @@ export class Lobby {
     }
 
     private buildGameSettings(): GameConfiguration {
-        const players: IUser[] = this.users.map((user) =>
+        // DeepTrouble: ensure Ursula is the LAST seat in player order. With seats
+        // [P1_creator, Ursula, P2_invited] (the order users joined) we'd get a clockwise
+        // chain P1 → Ursula → P2 → P1, which puts Ursula between the humans. Reorder
+        // to [P1, P2, Ursula] so the chain becomes P1 → P2 → Ursula → P1 — i.e. each
+        // human sees a human teammate or Ursula directly across, and Ursula sees a human.
+        const orderedUsers = this.isDeepTroubleGame && this.ursulaUserId
+            ? [
+                ...this.users.filter((u) => u.id !== this.ursulaUserId),
+                ...this.users.filter((u) => u.id === this.ursulaUserId),
+            ]
+            : this.users;
+
+        const players: IUser[] = orderedUsers.map((user) =>
             getUserWithDefaultsSet({
                 id: user.id,
                 username: user.username,
@@ -1793,7 +1861,8 @@ export class Lobby {
             id: uuid(),
             allowSpectators: false,
             owner: 'Order66',
-            gameMode: GameMode.Core,
+            gameMode: this.gameMode,
+            ursulaUserId: this.ursulaUserId ?? undefined,
             players,
             cardDataGetter: this.cardDataGetter,
             useActionTimer: this.useActionTimers,

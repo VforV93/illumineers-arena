@@ -25,6 +25,8 @@ const { PhaseName } = require('./Constants.js');
 const { AbilityResolver } = require('./gameSteps/AbilityResolver');
 
 const { ActionPhase } = require('./gameSteps/phases/ActionPhase.js');
+const { UrsulaActionPhase } = require('./gameSteps/phases/UrsulaActionPhase.js');
+const { GameMode: _GameMode } = require('../../GameMode.js');
 const HandlerMenuPrompt = require('./gameSteps/prompts/HandlerMenuPrompt.js');
 const HandlerMenuMultipleSelectionPrompt = require('./gameSteps/prompts/HandlerMenuMultipleSelectionPrompt.js');
 const { GameObjectBase } = require('./GameObjectBase.js');
@@ -295,6 +297,8 @@ class Game extends EventEmitter {
 
         this.manualMode = false;
         this.gameMode = details.gameMode;
+        /** @type {string | undefined} */
+        this.ursulaUserId = details.ursulaUserId;
 
         this.currentPhase = null;
         this.buildSafeTimeoutHandler = details.buildSafeTimeout;
@@ -526,6 +530,47 @@ class Game extends EventEmitter {
     }
 
     /**
+     * Returns all players other than the given player. In 1v1 this is a single-element array;
+     * in cooperative modes (e.g. DeepTrouble) it may include multiple humans plus the AI seat.
+     * @param {Player} player
+     * @returns {Player[]}
+     */
+    getOpponents(player) {
+        return this.getPlayers().filter((p) => p.name !== player.name);
+    }
+
+    /**
+     * Returns players on the same side as the given player (excluding self). In standard 1v1
+     * this is always empty; in DeepTrouble it is the other human players.
+     * @param {Player} player
+     * @returns {Player[]}
+     */
+    getAllies(player) {
+        if (typeof player.teamId === 'undefined' || player.teamId === null) {
+            return [];
+        }
+        return this.getPlayers().filter((p) => p.name !== player.name && p.teamId === player.teamId);
+    }
+
+    /**
+     * Returns the player who should become the active player after the given one ends their turn.
+     * Standard 1v1: the opponent. DeepTrouble (3+ seats): round-robin in seat order, with Ursula
+     * always rotating into the cycle so the loop is Ursula → human1 → human2 → ... → Ursula.
+     * @param {Player} player
+     * @returns {Player}
+     */
+    getNextActivePlayer(player) {
+        const players = this.getPlayers();
+        if (this.gameMode === _GameMode.DeepTrouble && players.length > 2) {
+            const idx = players.findIndex((p) => p.name === player.name);
+            if (idx >= 0) {
+                return players[(idx + 1) % players.length];
+            }
+        }
+        return player.opponent;
+    }
+
+    /**
      * Adds a step to the pipeline queue
      * @template {import('./gameSteps/IStep.js').IStep} TStep
      * @param {TStep} step
@@ -682,11 +727,12 @@ class Game extends EventEmitter {
      * Checks if the game has a winner, a player has reached their lore threshold or a tie game
      */
     checkWinCondition() {
-        const winningPlayer = this.getPlayers().filter((player) => player.lore >= player.loreToWin);
-        if (winningPlayer.length === 1) {
-            this.endGame(winningPlayer[0], GameEndReason.GameRules);
-        } else if (winningPlayer.length === 2) { // tie game - both players win
-            this.endGame(this.getActivePlayer(), GameEndReason.GameRules);
+        const { resolveWinCondition } = require('./WinConditionResolver.js');
+        const result = resolveWinCondition(this);
+        if (result.kind === 'win') {
+            this.endGame(result.winners.length === 1 ? result.winners[0] : result.winners, result.reason);
+        } else if (result.kind === 'tie') {
+            this.endGame(this.getActivePlayer(), result.reason);
         }
     }
 
@@ -983,12 +1029,22 @@ class Game extends EventEmitter {
         this.queueSimpleStep(() => {
             this.actionPhaseActivePlayer.inkwellZone.hideInkedThisTurnCards();
         }, 'hideInkedThisTurnCards');
-        if (!isFirstRound) {
+        // DeepTrouble: per the rules "Unlike in a standard game, she draws on her first turn."
+        // So when it's Ursula's turn (any round, including the very first), we want the full
+        // Regroup/Set/Draw sequence so DrawPhase fires and she draws her N cards.
+        const isUrsulaFirstTurn = isFirstRound && this.actionPhaseActivePlayer?.isUrsula;
+        if (!isFirstRound || isUrsulaFirstTurn) {
             this.queueStep(new RegroupPhase(this));
             this.queueStep(new SetPhase(this));
             this.queueStep(new DrawPhase(this));
         }
-        this.queueStep(new ActionPhase(this, () => this.getNextActionNumber() /* , this.snapshotManager */)); // TODO
+        // DeepTrouble: when it's Ursula's turn, run the scripted action phase instead of the
+        // standard prompt-driven one. Falls back to ActionPhase for human seats and all 1v1 games.
+        if (this.gameMode === _GameMode.DeepTrouble && this.actionPhaseActivePlayer?.isUrsula) {
+            this.queueStep(new UrsulaActionPhase(this));
+        } else {
+            this.queueStep(new ActionPhase(this, () => this.getNextActionNumber() /* , this.snapshotManager */)); // TODO
+        }
 
         this.queueSimpleStep(() => this.roundEnded(), 'roundEnded');
         if (this.actionPhaseActivePlayer != null) {
@@ -1194,7 +1250,9 @@ class Game extends EventEmitter {
     }
 
     join(socketId, user) {
-        if (this.started || this.getPlayers().length === 2) {
+        const { GameMode } = require('../../GameMode.js');
+        const maxPlayers = this.gameMode === GameMode.DeepTrouble ? 5 : 2;
+        if (this.started || this.getPlayers().length >= maxPlayers) {
             return false;
         }
 
@@ -1294,12 +1352,17 @@ class Game extends EventEmitter {
                     this.clearClaimVictory();
                 }
 
-                // Rotate active player
-                this.actionPhaseActivePlayer = this.actionPhaseActivePlayer.opponent;
+                // Rotate active player (round-robin in DeepTrouble; .opponent in 1v1)
+                const prevActive = this.actionPhaseActivePlayer;
+                this.actionPhaseActivePlayer = this.getNextActivePlayer(prevActive);
 
-                // Prepare timers for the opponent (who will become active at round start)
-                this.actionPhaseActivePlayer.opponent.actionTimer.start();
-                this.actionPhaseActivePlayer.opponent.actionTimer.pause();
+                // Prepare timers for the player who will become active at round start.
+                // Skip for Ursula since she has no socket / no action timer.
+                const nextActive = this.actionPhaseActivePlayer;
+                if (nextActive && !nextActive.isUrsula && nextActive.actionTimer) {
+                    nextActive.actionTimer.start();
+                    nextActive.actionTimer.pause();
+                }
             }
         );
     }

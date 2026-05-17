@@ -1,4 +1,5 @@
 export enum GameMode {
     Core = 'core',
-    Infinity = 'infinity'
+    Infinity = 'infinity',
+    DeepTrouble = 'deep-trouble'
 }

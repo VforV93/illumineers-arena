@@ -184,7 +184,13 @@ export abstract class InkCost<TCard extends Card = Card> implements ICost<Abilit
                 }
             }
 
-            event.context.player.exertInks(amount);
+            // DeepTrouble: per published rules "Ursula doesn't pay ink to play cards.
+            // You only check to see if she has the amount of ink that would normally be needed
+            // to play them." canPay() still gates affordability above; here we skip the actual
+            // exert so her inkwell stays ready.
+            if (!(event.context.player as any).isUrsula) {
+                event.context.player.exertInks(amount);
+            }
 
             if (this.afterPayHook) {
                 this.afterPayHook(event);

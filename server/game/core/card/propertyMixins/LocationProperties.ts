@@ -5,7 +5,7 @@ import type { Zone } from '../../../Interfaces';
 import type { MoveZoneDestination, Play } from '../../Constants';
 import { EffectName, EventName, KeywordName, StatType, ZoneName } from '../../Constants';
 import type Game from '../../Game';
-import type { GameObjectRef } from '../../GameObjectBase';
+import type { GameObjectId } from '../../GameObjectBase';
 import StatsModifierWrapper from '../../ongoingEffect/effectImpl/StatsModifierWrapper';
 import type { Player } from '../../Player';
 import type { IInPlayCard, IInPlayCardState, InPlayCardConstructor } from '../baseClasses/InPlayCard';
@@ -32,7 +32,7 @@ import type { EffectAbility } from '../../ability/EffectAbility';
 import type { PlayerOrCardAbility } from '../../ability/PlayerOrCardAbility';
 
 export interface ILocationPropertiesCardState extends IInPlayCardState {
-    charactersInRefs: GameObjectRef<ICharacterCard>[] | null;
+    charactersInRefs: GameObjectId<ICharacterCard>[] | null;
 }
 
 export interface ILocationCard extends IInPlayCard, ICardWithDamageProperty, ICardWithPrintedMoveCostProperty, ICardWithPrintedQuestValueProperty, ICardWithUnderZoneProperty {
@@ -69,7 +69,7 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
         protected boostActionAbility: EffectAbility;
         private expiredLastingEffectChangedRemainingHp = false;
 
-        @stateValue<GameObjectRef<ICharacterCard>[] | null>() protected accessor charactersInRefs: GameObjectRef<ICharacterCard>[] | null = null;
+        @stateValue<GameObjectId<ICharacterCard>[] | null>() protected accessor charactersInRefs: GameObjectId<ICharacterCard>[] | null = null;
 
         public get defaultZone(): ZoneName.Location {
             return ZoneName.Location;
@@ -93,7 +93,7 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
             if (refs == null) {
                 return;
             }
-            refs.push(character.getRef());
+            refs.push(character.getObjectId());
         }
 
         public removeCharacter(character: ICharacterCard) {
@@ -103,7 +103,8 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
             if (refs == null) {
                 return;
             }
-            this.charactersInRefs = refs.filter((x) => x.uuid !== character.uuid);
+            // GameObjectId is just the uuid string — direct equality.
+            this.charactersInRefs = refs.filter((id) => id !== character.uuid);
         }
 
         public emptyLocation() {

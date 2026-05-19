@@ -2,7 +2,7 @@ import type { CardType, MoveZoneDestination, Play } from '../../Constants';
 import { AbilityRestriction, AbilityType, EffectName, EventName, KeywordName, StandardTriggeredAbilityType, StatType, WildcardRelativePlayer, ZoneName } from '../../Constants';
 import type { GameEvent } from '../../event/GameEvent';
 import type Game from '../../Game';
-import type { GameObjectRef } from '../../GameObjectBase';
+import type { GameObjectId } from '../../GameObjectBase';
 import type { Player } from '../../Player';
 import { InPlayCard, type IInPlayCard, type IInPlayCardState, type InPlayCardConstructor } from '../baseClasses/InPlayCard';
 import {
@@ -57,9 +57,9 @@ export interface ICharacterAbilityRegistar<T extends ICharacterCard> extends IIn
 }
 
 export interface ICharacterPropertiesCardState extends IInPlayCardState {
-    lastPlayerToModifyHpRef: GameObjectRef<Player> | null;
-    shiftZoneRef: GameObjectRef<ShiftZone> | null;
-    parentLocationRef: GameObjectRef<ILocationCard> | null;
+    lastPlayerToModifyHpRef: GameObjectId<Player> | null;
+    shiftZoneRef: GameObjectId<ShiftZone> | null;
+    parentLocationRef: GameObjectId<ILocationCard> | null;
 }
 
 export interface ICharacterCard extends IInPlayCard, ICardWithPrintedSingerProperty, ICardWithDamageProperty, ICardWithPrintedStrengthProperty, ICardWithPrintedQuestValueProperty, ICardWithFreshInkProperty, ICardWithUnderZoneProperty {
@@ -300,7 +300,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         }
 
         public isInLocation(location: ILocationCard): boolean {
-            return this.parentLocation?.uuid === location.getRef().uuid;
+            return this.parentLocation?.uuid === location.uuid;
         }
 
         public isInAnyLocation(): boolean {

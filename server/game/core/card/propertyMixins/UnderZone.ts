@@ -1,4 +1,4 @@
-import type { GameObjectRef } from '../../GameObjectBase';
+import type { GameObjectId } from '../../GameObjectBase';
 import type { Player } from '../../Player';
 import { UnderZone } from '../../zone/Under';
 import type { Card, CardConstructor, ICardState } from '../Card';
@@ -16,7 +16,7 @@ export interface ICardWithUnderZoneProperty extends Card {
 }
 
 export interface IWithUnderZonekState extends ICardState {
-    underZone: GameObjectRef<UnderZone> | null;
+    underZone: GameObjectId<UnderZone> | null;
 }
 
 export function WithUnderZone<TBaseClass extends CardConstructor<TState>, TState extends ICardState>(BaseClass: TBaseClass) {

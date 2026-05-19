@@ -133,7 +133,7 @@ class Game extends EventEmitter {
      * @argument {Player | null} value
      */
     set actionPhaseActivePlayer(value) {
-        this.state.actionPhaseActivePlayer = value?.getRef();
+        this.state.actionPhaseActivePlayer = value?.getObjectId();
     }
 
     get roundNumber() {
@@ -166,7 +166,7 @@ class Game extends EventEmitter {
      * @argument {Player | null} value
      */
     set initialFirstPlayer(value) {
-        this.state.initialFirstPlayer = value?.getRef();
+        this.state.initialFirstPlayer = value?.getObjectId();
     }
 
     /** @returns { Player | null } */
@@ -178,7 +178,7 @@ class Game extends EventEmitter {
      * @argument {Player | null} value
      */
     set firstPlayerChooser(value) {
-        this.state.firstPlayerChooser = value?.getRef();
+        this.state.firstPlayerChooser = value?.getObjectId();
     }
 
     /** @returns { Player | null } */
@@ -190,7 +190,7 @@ class Game extends EventEmitter {
      * @argument {Player | null} value
      */
     set currentMulliganPlayer(value) {
-        this.state.currentMulliganPlayer = value?.getRef();
+        this.state.currentMulliganPlayer = value?.getObjectId();
     }
 
     get isDebugPipeline() {
@@ -1150,7 +1150,7 @@ class Game extends EventEmitter {
 
     /**
      * @template {GameObjectBase} T
-     * @param {import('./GameObjectBase.js').GameObjectRef<T>} gameRef
+     * @param {import('./snapshot/GameStateManager').GameObjectLookup<T>} gameRef
      * @returns {T | null}
      */
     getCard(gameRef) {
@@ -1159,7 +1159,7 @@ class Game extends EventEmitter {
 
     /**
  * @template {GameObjectBase} T
- * @param {import('./GameObjectBase.js').GameObjectRef<T>} gameRef
+ * @param {import('./snapshot/GameStateManager').GameObjectLookup<T>} gameRef
  * @returns {T | null}
  */
     getFromRef(gameRef) {

@@ -1,7 +1,7 @@
 import type { PhaseName } from '../Constants';
 import { SnapshotType } from '../Constants';
 import type { Card } from '../card/Card';
-import type { GameObjectId, GameObjectRef } from '../GameObjectBase';
+import type { GameObjectId } from '../GameObjectBase';
 import type { Player } from '../Player';
 
 /**
@@ -128,11 +128,7 @@ export interface ICanRollBackResult {
 /**
  * IGameState — POJO mirrored on `Game.state` for snapshotting via v8.serialize.
  *
- * **Divergences from forceteki** (deferred):
- * - Player/Card refs are stored as `GameObjectRef<T>` (illumineers idiom — `{ isRef: true, uuid }`)
- *   rather than forceteki's branded `GameObjectId<T>`. Adopting the branded-string idiom
- *   requires migrating `getRef()` → `getObjectId()` across all GO call sites and updating
- *   `gameObjectManager.get()` to accept the branded string. Tracked as a separate future PR.
+ * **Remaining divergences from forceteki:**
  * - Lorcana-specific fields (`firstPlayerChooser`, `currentMulliganPlayer`,
  *   `resolvedFirstPlayerChooserId`) drive the mulligan and first-player selection flows;
  *   forceteki has no analogue.
@@ -144,11 +140,11 @@ export interface ICanRollBackResult {
 export interface IGameState {
     roundNumber: number;
     resolvedFirstPlayerChooserId: string | null;
-    initialFirstPlayer: GameObjectRef<Player> | null;
-    firstPlayerChooser: GameObjectRef<Player> | null;
-    currentMulliganPlayer: GameObjectRef<Player> | null;
-    actionPhaseActivePlayer: GameObjectRef<Player> | null;
-    allCards: GameObjectRef<Card>[];
+    initialFirstPlayer: GameObjectId<Player> | null;
+    firstPlayerChooser: GameObjectId<Player> | null;
+    currentMulliganPlayer: GameObjectId<Player> | null;
+    actionPhaseActivePlayer: GameObjectId<Player> | null;
+    allCards: GameObjectId<Card>[];
     actionNumber: number;
     readonly winnerNames: string[];
 }

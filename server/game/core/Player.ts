@@ -14,7 +14,7 @@ import { AbilityRestriction, AlertType, CardType, ChatObjectType, EffectName, Pl
 import { NoopActionTimer } from './actionTimer/NoopActionTimer';
 import type { AbilityContext } from './ability/AbilityContext';
 import { DeckZone } from './zone/DeckZone';
-import type { GameObjectRef } from './GameObjectBase';
+import type { GameObjectId } from './GameObjectBase';
 import { PlayerPromptState } from './PlayerPromptState';
 import * as Contract from './utils/Contract';
 import { HandZone } from './zone/HandZone';
@@ -39,11 +39,11 @@ export type IPlayForPlayerSpecificTypeCardFilterProperties = Omit<IPlayForPlayer
 
 
 export interface IPlayerState extends IGameObjectState {
-    handZone: GameObjectRef<HandZone> | null;
-    inkwellZone: GameObjectRef<InkwellZone> | null;
-    discardZone: GameObjectRef<DiscardZone> | null;
-    outsideTheGameZone: GameObjectRef<OutsideTheGameZone> | null;
-    deckZone: GameObjectRef<DeckZone> | null;
+    handZone: GameObjectId<HandZone> | null;
+    inkwellZone: GameObjectId<InkwellZone> | null;
+    discardZone: GameObjectId<DiscardZone> | null;
+    outsideTheGameZone: GameObjectId<OutsideTheGameZone> | null;
+    deckZone: GameObjectId<DeckZone> | null;
     passedActionPhase: boolean | null;
     decklist: IDeckListForLoading | null;
     numInkableCards: number;

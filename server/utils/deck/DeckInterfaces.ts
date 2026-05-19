@@ -1,6 +1,6 @@
 import type { IPlayableCard } from '../../game/core/card/baseClasses/PlayableCard';
 import type { Card } from '../../game/core/card/Card';
-import type { GameObjectRef } from '../../game/core/GameObjectBase';
+import type { GameObjectId } from '../../game/core/GameObjectBase';
 
 export interface ILorcanaDbFormatCardEntry {
     id: string;
@@ -29,10 +29,10 @@ export type IDecklistInternal = IDeckListBase & {
 };
 
 export interface IDeckListForLoading {
-    deckCards: GameObjectRef<IPlayableCard>[];
+    deckCards: GameObjectId<IPlayableCard>[];
     outOfPlayCards: any[];
-    outsideTheGameCards: GameObjectRef<Card>[];
-    allCards: GameObjectRef<Card>[];
+    outsideTheGameCards: GameObjectId<Card>[];
+    allCards: GameObjectId<Card>[];
 }
 
 export interface ICardIdAndName {

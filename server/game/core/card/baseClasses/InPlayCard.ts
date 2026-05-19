@@ -5,7 +5,7 @@ import type TriggeredAbility from '../../ability/TriggeredAbility';
 import * as CardSelectorFactory from '../../cardSelector/CardSelectorFactory';
 import type { ZoneName } from '../../Constants';
 import { AbilityRestriction, CardType, RelativePlayer, StandardTriggeredAbilityType, TargetMode, WildcardZoneName } from '../../Constants';
-import type { GameObjectRef } from '../../GameObjectBase';
+import type { GameObjectId } from '../../GameObjectBase';
 import type { ISelectCardPromptProperties } from '../../gameSteps/PromptInterfaces';
 import { SelectCardMode } from '../../gameSteps/PromptInterfaces';
 import type { Player } from '../../Player';
@@ -35,7 +35,7 @@ export interface IInPlayCardState extends IPlayableCardState {
     disableOngoingEffectsForDefeatFlag: boolean | null;
     mostRecentInPlayIdValue: number;
     pendingDefeatFlag: boolean | null;
-    parentCardRef: GameObjectRef<ICharacterCard> | null;
+    parentCardRef: GameObjectId<ICharacterCard> | null;
 }
 
 export interface IInPlayCard extends IPlayableCard, ICardWithCostProperty, ICardWithActionAbilities<IInPlayCard>, ICardWithConstantAbilities<IInPlayCard>, ICardWithTriggeredAbilities<IInPlayCard> {

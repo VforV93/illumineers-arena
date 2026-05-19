@@ -26,7 +26,7 @@ import { OngoingEffectSource } from '../ongoingEffect/OngoingEffectSource';
 import { getPrintedAttributesOverride } from '../ongoingEffect/effectImpl/PrintedAttributesOverride';
 import * as KeywordHelpers from '../ability/KeywordHelpers';
 import type { IConstantAbilityProps, IEffectAbilityProps, ISetId, ITriggeredAbilityProps, Zone } from '../../Interfaces';
-import type { GameObjectRef } from '../GameObjectBase';
+import type { GameObjectId } from '../GameObjectBase';
 import * as EnumHelpers from '../utils/EnumHelpers';
 import type { ICardWithCostProperty } from './propertyMixins/Cost';
 import type { AbilityContext } from '../ability/AbilityContext';
@@ -75,9 +75,9 @@ export interface ICardState extends IOngoingEffectSourceState {
     hiddenForOpponent: boolean;
     inkedThisTurnVisible: boolean;
 
-    controller: GameObjectRef<Player>;
+    controller: GameObjectId<Player>;
 
-    zone: GameObjectRef<Zone> | null;
+    zone: GameObjectId<Zone> | null;
     movedFromZone: ZoneName | null;
     nextAbilityIdx: number;
 }

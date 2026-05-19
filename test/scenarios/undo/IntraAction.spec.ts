@@ -11,7 +11,10 @@ describe('IntraAction — mid-action rollback', function () {
         //   Flounder str=2 vs Raya will=6 → Raya survives; Resist absorbs all 2 dmg
         // -------------------------------------------------------------------------
         describe('block 1 — mid-challenge rollback: challenger banishes defender, rollback restores both', function () {
-            // TODO(P.5 follow-up): router-mock handleSerializationFailure gap; same as P.6 blocks 1/6
+            // TODO(P.5 follow-up): router-mock handleSerializationFailure is now wired (P-router-fix),
+            // BUT the (with Undo) replay variant still fails — the second-run assertion runs after
+            // rollback and tries to clickCard on flounderVoiceOfReason which is no longer selectable
+            // (card ref staleness post-rollback). Investigation needed in IntegrationHelper.js.
             xit('challenger exerted and defender banished; rollback restores defender to board and challenger to ready', function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',

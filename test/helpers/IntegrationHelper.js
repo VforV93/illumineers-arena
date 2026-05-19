@@ -74,8 +74,14 @@ global.integration = function (definitions, enableUndo = false) {
         beforeEach(function () {
             process.env.ENVIRONMENT = 'development';
 
-            var gameRouter = jasmine.createSpyObj('gameRouter', ['gameWon', 'playerLeft', 'handleError', 'handleGameEnd']);
+            var gameRouter = jasmine.createSpyObj('gameRouter', ['gameWon', 'playerLeft', 'handleError', 'handleGameEnd', 'handleSerializationFailure']);
             gameRouter.handleError.and.callFake((game, error) => {
+                throw error;
+            });
+            // Mirror handleError: surface serialization failures with stack instead of the
+            // opaque "is not a function" the spy would otherwise produce. Game.reportSerializationFailure
+            // re-throws after this call regardless, so behavior matches production.
+            gameRouter.handleSerializationFailure.and.callFake((game, error) => {
                 throw error;
             });
 

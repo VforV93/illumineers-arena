@@ -106,9 +106,10 @@ describe('PhaseStartAndEnd — phase-boundary rollback', function () {
         // until start of your next turn (cardLastingEffectUntilStartOfNextTurn).
         // -------------------------------------------------------------------------
         describe('lost in the woods lasting effect is cleared after rollback to before song was played', function () {
-            // TODO(P.6 follow-up): the (with Undo) variant fails with a serialization error
-            // (handleSerializationFailure is not a function) in rollbackToSnapshotInternal —
-            // investigate router mock wiring in undoIntegration before enabling.
+            // TODO(P.6 follow-up): router-mock handleSerializationFailure is now wired (P-router-fix),
+            // BUT the (with Undo) replay variant still fails — the second-run assertion runs after rollback
+            // but card refs (e.g. context.captainHookForcefulDuelist) re-resolve to stale objects and
+            // toBeLessThan() fails. Investigation needed in IntegrationHelper.js context-rebuild path.
             xit('strength debuff from Lost in the Woods is reversed after rollback to pre-song snapshot', function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',

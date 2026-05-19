@@ -122,6 +122,10 @@ class Game extends EventEmitter {
         return this._snapshotManager;
     }
 
+    get gameStepsSinceLastUndo() {
+        return this.snapshotManager.gameStepsSinceLastUndo;
+    }
+
     /** @returns { import('./snapshot/GameStateManager').IGameObjectRegistrar } */
     get gameObjectManager() {
         return this._snapshotManager.gameObjectManager;

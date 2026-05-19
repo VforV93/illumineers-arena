@@ -382,7 +382,7 @@ export interface ISerializedReportState {
     lobbyId: string;
     timestamp: string;
     messages: ISerializedMessage[];
-    // gameStepsSinceLastUndo: string; // TODO: not implemented yet
+    gameStepsSinceLastUndo: string;
     gameId?: string;
     screenResolution?: { width: number; height: number } | null;
     viewport?: { width: number; height: number } | null;

@@ -2111,7 +2111,7 @@ export class Lobby {
                 player2Id,
                 this.gameFormat,
                 this.matchmakingType,
-                // this.game.gameStepsSinceLastUndo
+                this.game.gameStepsSinceLastUndo
             )
                 .catch((e) => logger.error('Server error could not be sent to Discord: Unhandled error', { error: { message: e.message, stack: e.stack }, lobbyId: this.id }));
 
@@ -2146,7 +2146,7 @@ export class Lobby {
             player2Id,
             this.gameFormat,
             this.matchmakingType,
-            // this.game.gameStepsSinceLastUndo we still don't have Undo in place
+            this.game.gameStepsSinceLastUndo
         )
             .catch((e) => logger.error('Server error could not be sent to Discord: Unhandled error', { error: { message: e.message, stack: e.stack }, lobbyId: this.id }));
 
@@ -3448,7 +3448,7 @@ export class Lobby {
                 this.id,
                 this.gameFormat,
                 this.matchmakingType,
-                // this.game?.snapshotManager.gameStepsSinceLastUndo,
+                this.game?.snapshotManager.gameStepsSinceLastUndo,
                 this.game?.id,
                 screenResolution,
                 viewport

@@ -42,7 +42,7 @@ export function formatBugReport(
     lobbyId: string,
     gameFormat: LorcanaGameFormat,
     matchType: MatchmakingType,
-    // gameStepsSinceLastUndo?: number,
+    gameStepsSinceLastUndo?: number,
     gameId?: string,
     screenResolution?: { width: number; height: number } | null,
     viewport?: { width: number; height: number } | null
@@ -66,7 +66,7 @@ export function formatBugReport(
         timestamp: new Date().toISOString(),
         screenResolution,
         viewport,
-        // gameStepsSinceLastUndo: gameStepsSinceLastUndo == null ? 'N/A' : gameStepsSinceLastUndo.toString(),
+        gameStepsSinceLastUndo: gameStepsSinceLastUndo == null ? 'N/A' : gameStepsSinceLastUndo.toString(),
         gameFormat,
         matchType
     };

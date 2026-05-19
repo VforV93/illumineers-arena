@@ -58,7 +58,7 @@ export interface IDiscordDispatcher {
         player2Id: string,
         gameFormat: LorcanaGameFormat,
         matchType: MatchmakingType,
-        // gameStepsSinceLastUndo?: number,
+        gameStepsSinceLastUndo?: number,
     ): Promise<EitherPostResponseOrBoolean>;
 
     /**
@@ -156,11 +156,11 @@ export class DiscordDispatcher implements IDiscordDispatcher {
                 value: bugReport.timestamp,
                 inline: true,
             },
-            // {
-            //     name: 'Game Steps Since Last Undo',
-            //     value: bugReport.gameStepsSinceLastUndo,
-            //     inline: true,
-            // },
+            {
+                name: 'Game Steps Since Last Undo',
+                value: bugReport.gameStepsSinceLastUndo,
+                inline: true,
+            },
             {
                 name: 'Game Format',
                 value: bugReport.gameFormat.toString(),
@@ -401,7 +401,7 @@ export class DiscordDispatcher implements IDiscordDispatcher {
         player2Id: string,
         gameFormat: LorcanaGameFormat,
         matchType: MatchmakingType,
-        // gameStepsSinceLastUndo?: number
+        gameStepsSinceLastUndo?: number
     ): Promise<EitherPostResponseOrBoolean> {
         if (!this._serverErrorWebhookUrl) {
             // If no webhook URL is configured, just log it
@@ -434,11 +434,11 @@ export class DiscordDispatcher implements IDiscordDispatcher {
                 value: error.message,
                 inline: false,
             },
-            // {
-            //     name: 'Game Steps Since Last Undo',
-            //     value: gameStepsSinceLastUndo != null ? gameStepsSinceLastUndo.toString() : 'N/A',
-            //     inline: true,
-            // },
+            {
+                name: 'Game Steps Since Last Undo',
+                value: gameStepsSinceLastUndo != null ? gameStepsSinceLastUndo.toString() : 'N/A',
+                inline: true,
+            },
             {
                 name: 'Game Format',
                 value: gameFormat.toString(),

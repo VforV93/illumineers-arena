@@ -1212,7 +1212,7 @@ class Game extends EventEmitter {
      */
     getAllShiftedCards(player) {
         return this.findAnyCardsInPlay((card) => card.isCharacter() && card.owner === player)
-            .flatMap((card) => (card.shiftZone.cards));
+            .flatMap((card) => (card.shiftZoneRef ? card.shiftZone.cards : []));
     }
 
     /**

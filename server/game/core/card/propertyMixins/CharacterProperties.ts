@@ -44,6 +44,7 @@ import type { EffectAbility } from '../../ability/EffectAbility';
 import type { ICardWithUnderZoneProperty } from './UnderZone';
 import { WithUnderZone } from './UnderZone';
 import type { IInPlayCardAbilityRegistrar } from '../AbilityRegistrationInterfaces';
+import { stateRef } from '../../state/state-decorators';
 
 
 export const CharacterPropertiesCard = WithCharacterProperties(InPlayCard);
@@ -56,18 +57,14 @@ export interface ICharacterAbilityRegistar<T extends ICharacterCard> extends IIn
 }
 
 export interface ICharacterPropertiesCardState extends IInPlayCardState {
-    // defaultArenaInternal: Arena;
-    // captureZone: GameObjectRef<CaptureZone> | null;
-    lastPlayerToModifyHp?: GameObjectRef<Player>;
-    shiftZone: GameObjectRef<ShiftZone> | null;
-    parentLocation: GameObjectRef<ILocationCard> | null;
-    // upgrades: GameObjectRef<IUpgradeCard>[] | null;
+    lastPlayerToModifyHpRef: GameObjectRef<Player> | null;
+    shiftZoneRef: GameObjectRef<ShiftZone> | null;
+    parentLocationRef: GameObjectRef<ILocationCard> | null;
 }
 
 export interface ICharacterCard extends IInPlayCard, ICardWithPrintedSingerProperty, ICardWithDamageProperty, ICardWithPrintedStrengthProperty, ICardWithPrintedQuestValueProperty, ICardWithFreshInkProperty, ICardWithUnderZoneProperty {
     get defaultZone(): Play;
     get capturedUnits(): ICharacterCard[];
-    // get captureZone(): any;  // TODO: remove this later!!!
     get lastPlayerToModifyHp(): Player;
     get isClone(): boolean;
     get shiftZone(): ShiftZone;
@@ -169,14 +166,22 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         protected pilotingConstantAbilities: IConstantAbility[];
         protected pilotingTriggeredAbilities: TriggeredAbility[];
 
+        @stateRef<Player>() protected accessor lastPlayerToModifyHpRef: Player | null = null;
+        @stateRef<ShiftZone>() protected accessor shiftZoneRef: ShiftZone | null = null;
+        @stateRef<ILocationCard>() protected accessor parentLocationRef: ILocationCard | null = null;
+
         private _attackKeywordAbilities?: (TriggeredAbility | IConstantAbility)[] = null;
         public get lastPlayerToModifyHp(): Player {
             Contract.assertTrue(this.isInPlay());
-            return this.game.gameObjectManager.get(this.state.lastPlayerToModifyHp);
+            const ref = this.lastPlayerToModifyHpRef;
+            if (ref == null) {
+                return ref as unknown as Player;
+            }
+            return ref;
         }
 
-        private set lastPlayerToModifyHp(value: Player) {
-            this.state.lastPlayerToModifyHp = value?.getRef();
+        private set lastPlayerToModifyHp(value: Player | null) {
+            this.lastPlayerToModifyHpRef = value;
         }
 
         private expiredLastingEffectChangedRemainingHp = false;
@@ -196,9 +201,13 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             return null;
         }
 
-        public get shiftZone() {
-            this.assertPropertyEnabledForZone(this.state.shiftZone, 'shiftZone');
-            return this.game.gameObjectManager.get(this.state.shiftZone);
+        public get shiftZone(): ShiftZone {
+            const ref = this.shiftZoneRef;
+            this.assertPropertyEnabledForZone(ref, 'shiftZone');
+            if (ref == null) {
+                throw new Error('shiftZoneRef unexpectedly null');
+            }
+            return ref;
         }
 
         public get shiftedCharacterCards(): ICharacterCard[] {
@@ -216,11 +225,11 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
         public get parentLocation(): ILocationCard | null {
             Contract.assertTrue(this.isInPlay());
-            return this.game.gameObjectManager.get(this.state.parentLocation);
+            return this.parentLocationRef;
         }
 
-        private set parentLocation(value: ILocationCard) {
-            this.state.parentLocation = value?.getRef();
+        private set parentLocation(value: ILocationCard | null) {
+            this.parentLocationRef = value;
         }
 
         public getCaptor(): ICharacterCard | null {
@@ -295,11 +304,11 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         }
 
         public isInAnyLocation(): boolean {
-            return this.state.parentLocation != null;
+            return this.parentLocationRef != null;
         }
 
         public hasShifted(): boolean {
-            return this.state.shiftZone != null;
+            return this.shiftZoneRef != null;
         }
 
         public hasBoosted(): boolean {
@@ -328,7 +337,6 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
         protected override setupDefaultState() {
             super.setupDefaultState();
-            // this.state.upgrades = null;
         }
 
         protected override initializeStateForAbilitySetup() {
@@ -383,13 +391,12 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         }
 
         protected setUpgradesEnabled(enabledStatus: boolean) {
-            // this.state.upgrades = enabledStatus ? [] : null;
             throw new Error('CharacterProperties.setUpgradesEnabled: not implemented');
         }
 
         protected setShiftZoneEnabled(enabledStatus: boolean) {
             const zone = enabledStatus ? new ShiftZone(this.game, this.owner, this) : null;
-            this.state.shiftZone = zone?.getRef();
+            this.shiftZoneRef = zone;
         }
 
         // ***************************************** MISC HELPERS *****************************************
@@ -1223,7 +1230,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
          * @param {ICharacterCard} character The shifting character card.
          */
         public shiftCharacter(character: ICharacterCard) {
-            this.assertPropertyEnabledForZone(this.state.shiftZone, 'shiftZone');
+            this.assertPropertyEnabledForZone(this.shiftZoneRef, 'shiftZone');
             Contract.assertEqual(character.zoneName, this.zoneName);
             Contract.assertTrue(this.zone.hasCard(character));
 

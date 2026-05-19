@@ -14,7 +14,7 @@ export default class MortyFieldmouseTinyTim extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[HOLIDAY SPIRIT] Once during your turn, whenever you put a card under one of your other characters, put the top card of your deck facedown under this character.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 onPutCardUnder: (event, context) => event.card.controller === context.source.controller && event.card !== context.source && event.card.isCharacter()
             },

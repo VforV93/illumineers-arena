@@ -18,7 +18,7 @@ export default class BrunoMadrigalOasisOracle extends CharacterCard {
         registrar.addTriggeredAbility({
             title: '[Find That Vision] Once during your turn, whenever you remove damage from one of your characters, you may look at the top 2 cards of your deck. Put one into your hand and the other on the bottom of your deck.',
             optional: true,
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 [EventName.OnDamageHealed]: (event, context) =>
                     event.isRemoving &&

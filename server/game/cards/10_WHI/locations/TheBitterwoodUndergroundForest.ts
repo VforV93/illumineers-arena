@@ -14,7 +14,7 @@ export default class TheBitterwoodUndergroundForest extends LocationCard {
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
         registrar.addTriggeredAbility({
             title: '[GATHER RESOURCES] Once during your turn, whenever you move a character with 5 <STRENGTH> or more here, you may draw a card.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 onCharacterMovesToLocation: (event, context) =>
                     event.toLocation === context.source &&

@@ -17,7 +17,7 @@ export default class KuzcoTemporaryWhale extends CharacterCard {
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[DON\'T YOU SAY A WORD] Once during your turn, whenever a card is put into your inkwell, you may return chosen character, item, or location with cost 2 or less to their player\'s hand, then that player draws a card.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 [EventName.OnCardInked]: (event, context) =>
                     event.player === context.player && context.source.owner === context.game.actionPhaseActivePlayer

@@ -1,7 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { LocationCard } from '../../../core/card/LocationCard';
 import { CardType, GainLoreType, RelativePlayer } from '../../../core/Constants';
-import * as AbilityLimit from '../../../core/ability/AbilityLimit';
 import type { StateWatcherRegistrar } from '../../../core/stateWatcher/StateWatcherRegistrar';
 import type { CardsPlayedThisPhaseWatcher } from '../../../stateWatchers/CardsPlayedThisPhaseWatcher';
 
@@ -32,7 +31,7 @@ export default class OwlIslandSecludedEntrance extends LocationCard {
             ongoingEffect: AbilityHelper.ongoingEffects.decreaseCost({
                 cardTypeFilter: CardType.Action,
                 amount: (_card, _player, context) => (context.source as ILocationCard).charactersIn?.length ?? 0,
-                limit: AbilityLimit.perRound(1),
+                limit: this.game.abilityLimit.perRound(1),
             }),
         });
 

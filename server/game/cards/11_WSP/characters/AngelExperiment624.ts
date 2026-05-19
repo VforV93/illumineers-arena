@@ -20,7 +20,7 @@ export default class AngelExperiment624 extends CharacterCard {
         });
 
         registrar.addActionAbility({ title: '[GOOD AIM] Once during your turn, you may choose and discard a card to deal 2 damage to chosen character.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             cost: AbilityHelper.costs.discardCardFromOwnHand(),
             cannotTargetFirst: true,
             targetResolver: {

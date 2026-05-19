@@ -16,7 +16,7 @@ export default class MittensSassyStreetCat extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[NO THANKS NECESSARY] Once during your turn, whenever a card is put into your inkwell, your other characters with Bodyguard get +1 <LORE> this turn.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 [EventName.OnCardInked]: (event, context) =>
                     event.player === context.player && context.source.owner === context.game.actionPhaseActivePlayer

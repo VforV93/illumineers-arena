@@ -16,7 +16,7 @@ export default class PongoDeterminedFather extends CharacterCard {
         registrar.addActionAbility({
             title: '[TWILIGHT BARK] 2 <INK_COST> — Once per turn, reveal the top card of your deck. If it\'s a character card, put it into your hand. Otherwise, put it on the bottom of your deck.',
             cost: [AbilityHelper.costs.abilityActivationResourceCost(2)],
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             immediateEffect: AbilityHelper.immediateEffects.sequential([
                 AbilityHelper.immediateEffects.reveal((context) => ({
                     target: context.player.getTopCardOfDeck(),

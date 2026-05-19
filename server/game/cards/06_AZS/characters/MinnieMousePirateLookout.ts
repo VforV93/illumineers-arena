@@ -18,7 +18,7 @@ export default class MinnieMousePirateLookout extends CharacterCard {
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[LAND, HO!] Once during your turn, whenever a card is put into your inkwell, you may return a location card from your discard to your hand.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 onCardInked: (event, context) =>
                     event.player === context.player && context.source.owner === context.game.actionPhaseActivePlayer

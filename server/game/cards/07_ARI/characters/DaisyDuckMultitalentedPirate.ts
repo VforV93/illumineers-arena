@@ -17,7 +17,7 @@ export default class DaisyDuckMultitalentedPirate extends CharacterCard {
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[FOWL PLAY] Once during your turn, whenever a card is put into your inkwell, chosen opponent chooses one of their characters and returns that card to their hand.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 [EventName.OnCardInked]: (event, context) =>
                     event.player === context.player && context.source.owner === context.game.actionPhaseActivePlayer

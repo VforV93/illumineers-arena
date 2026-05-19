@@ -17,7 +17,7 @@ export default class LyleTiberiusRourkeCrystallizedMercenary extends CharacterCa
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[EXPLOSIVE] Once during your turn, whenever a card is put into your inkwell, deal 2 damage to each character in play.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 [EventName.OnCardInked]: (event, context) =>
                     event.player === context.player &&

@@ -16,7 +16,7 @@ export default class AresGodOfWar extends CharacterCard {
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[CALL TO BATTLE] Once during your turn, whenever you put a card under one of your characters or locations, you may ready chosen character. If you do, that character can\'t quest for the rest of this turn.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 onPutCardUnder: (event, context) =>
                     event.card.controller === context.source.owner &&

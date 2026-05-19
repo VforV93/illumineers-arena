@@ -1,7 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { ActionCard } from '../../../core/card/ActionCard';
 import { AbilityRestriction, AbilityType, CardType, GainLoreType, RelativePlayer, ZoneName } from '../../../core/Constants';
-import * as AbilityLimit from '../../../core/ability/AbilityLimit';
 
 import type { IActionCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
 
@@ -47,7 +46,7 @@ export default class NextStopOlympus extends ActionCard {
                                 loreAmount: 1,
                                 type: GainLoreType.Other
                             }),
-                            limit: AbilityLimit.perRound(1)
+                            limit: this.game.abilityLimit.perRound(1)
                         })
                     })
                 ])

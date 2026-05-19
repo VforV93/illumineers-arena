@@ -1,7 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType } from '../../../core/Constants';
-import * as AbilityLimit from '../../../core/ability/AbilityLimit';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
@@ -21,7 +20,7 @@ export default class ElsaConcernedSister extends CharacterCard {
                 ongoingEffectTargetDescription: 'them',
                 effect: AbilityHelper.ongoingEffects.decreaseCost({
                     cardTypeFilter: CardType.Location,
-                    limit: AbilityLimit.perRound(1),
+                    limit: this.game.abilityLimit.perRound(1),
                     amount: 2
                 })
             })

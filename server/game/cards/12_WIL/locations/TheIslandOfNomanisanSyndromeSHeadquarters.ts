@@ -26,7 +26,7 @@ export default class TheIslandOfNomanisanSyndromeSHeadquarters extends LocationC
 
         registrar.addTriggeredAbility({
             title: '[Cheap Shot] Once during your turn, whenever a character banishes another character in a challenge while here, you may deal 2 damage to chosen character.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 onCardBanished: (event, context) => {
                     const defeatingCard = DefeatCardSystem.defeatSourceCard(event);

@@ -44,7 +44,7 @@ export default class KristoffIcyExplorer extends CharacterCard {
 
         registrar.addTriggeredAbility({
             title: '[STROKE OF LUCK] Once during your turn, whenever a card leaves your discard, draw a card.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 onCardMoved: (event, context) =>
                     event.originalZone === ZoneName.Discard &&

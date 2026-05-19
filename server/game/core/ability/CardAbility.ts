@@ -6,7 +6,6 @@ import type { Card } from '../card/Card';
 import type Game from '../Game';
 import { CardAbilityStep } from './CardAbilityStep';
 import type { AbilityContext } from './AbilityContext';
-import * as AbilityLimit from './AbilityLimit';
 import type { IPlayerOrCardAbilityState } from './PlayerOrCardAbility';
 
 export interface ICardAbilityState extends IPlayerOrCardAbilityState {
@@ -23,7 +22,7 @@ export abstract class CardAbility<T extends ICardAbilityState = ICardAbilityStat
     public constructor(game: Game, card: Card, properties, type = AbilityType.Effect) {
         super(game, card, properties, type);
 
-        this.limit = properties.limit || AbilityLimit.unlimited();  // new UnlimitedAbilityLimit(this.game);
+        this.limit = properties.limit || game.abilityLimit.unlimited();  // new UnlimitedAbilityLimit(this.game);
         this.limit.registerEvents(game);
         this.limit.ability = this;
 

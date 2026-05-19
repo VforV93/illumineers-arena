@@ -31,7 +31,7 @@ export default class RakshaFearlessMother extends CharacterCard {
 
     private getOnPatrolLimit(): IAbilityLimit {
         if (!this.onPatrolLimit) {
-            this.onPatrolLimit = AbilityHelper.limit.perRound(1);
+            this.onPatrolLimit = this.game.abilityLimit.perRound(1);
             this.onPatrolLimit.registerEvents(this.game);
         }
 

@@ -15,7 +15,7 @@ export default class TodKnowsAllTheTricks extends CharacterCard {
         registrar.addTriggeredAbility({
             title: '[IMPRESSIVE LEAPS] Twice during your turn, whenever this character is chosen for an action or an item\'s ability, you may ready him.',
             optional: true,
-            limit: AbilityHelper.limit.perRound(2),
+            limit: this.game.abilityLimit.perRound(2),
             when: {
                 onCardTarget: (event, context) =>
                     event.playerChoseTarget === true &&

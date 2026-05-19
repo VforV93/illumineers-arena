@@ -17,7 +17,7 @@ export default class TaffytaMuttonfudgeSourSpeedster extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[NEW ROSTER] Once per turn, when this character moves to a location, gain 2 lore.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 [EventName.OnCharacterMovesToLocation]: (event, context) => event.fromCharacter === context.source
             },

@@ -23,6 +23,7 @@ const { SetupPhase } = require('./gameSteps/phases/SetupPhase.js');
 const { ChooseFirstPlayerPhase } = require('./gameSteps/phases/ChooseFirstPlayerPhase.js');
 const { PhaseName } = require('./Constants.js');
 const { AbilityResolver } = require('./gameSteps/AbilityResolver');
+const { AbilityLimitInstance } = require('./ability/AbilityLimit.js');
 
 const { ActionPhase } = require('./gameSteps/phases/ActionPhase.js');
 const HandlerMenuPrompt = require('./gameSteps/prompts/HandlerMenuPrompt.js');
@@ -270,6 +271,7 @@ class Game extends EventEmitter {
         this.playersAndSpectators = {};
 
         this.gameObjectManager = new GameStateManager(this);
+        this.abilityLimit = new AbilityLimitInstance(this);
 
         this.userTimeoutDisconnect = details.userTimeoutDisconnect;
         this.clearClaimVictory = details.clearClaimVictory || (() => {});

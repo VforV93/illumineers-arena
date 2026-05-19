@@ -3,7 +3,6 @@ import { ItemCard } from '../../../core/card/ItemCard';
 import { PlayType, ZoneName } from '../../../core/Constants';
 import { CostAdjustType } from '../../../core/cost/CostAdjuster';
 import * as CostAdjusterFactory from '../../../core/cost/CostAdjusterFactory';
-import * as AbilityLimit from '../../../core/ability/AbilityLimit';
 import type { IPlayCardActionOverrides } from '../../../core/card/baseClasses/PlayableCard';
 import type { PlayCardAction } from '../../../core/ability/PlayCardAction';
 import type { IInPlayCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
@@ -55,7 +54,7 @@ export default class BuzzSArm extends ItemCard {
                 ongoingEffectTargetDescription: 'them',
                 effect: AbilityHelper.ongoingEffects.decreaseCost({
                     match: (card) => card.isAction() || card.isItem(),
-                    limit: AbilityLimit.perRound(1),
+                    limit: this.game.abilityLimit.perRound(1),
                     amount: 1,
                 }),
             }),

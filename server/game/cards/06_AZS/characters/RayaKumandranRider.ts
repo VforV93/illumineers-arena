@@ -17,7 +17,7 @@ export default class RayaKumandranRider extends CharacterCard {
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[COME ON, LET\'S DO THIS] Once during your turn, whenever a card is put into your inkwell, you may ready another chosen character of yours. They can\'t quest for the rest of this turn.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 onCardInked: (event, context) =>
                     event.player === context.player && context.source.owner === context.game.actionPhaseActivePlayer

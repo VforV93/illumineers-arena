@@ -24,7 +24,7 @@ export default class RingOfStonesPlaceOfLegends extends LocationCard {
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
         registrar.addTriggeredAbility({
             title: '[Part the Veil] Once during your turn, whenever a character moves here, gain 1 lore.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 onCharacterMovesToLocation: (event, context) =>
                     event.toLocation === context.source &&

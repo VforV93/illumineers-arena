@@ -16,7 +16,7 @@ export default class AlmaMadrigalAcceptingGrandmother extends CharacterCard {
         registrar.addTriggeredAbility({
             title: '[THE MIRACLE IS YOU] Once during your turn, whenever one or more of your characters sings a song, you may ready those characters.',
             optional: true,
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 onCardPlayed: (event, context) =>
                     context.source.owner === context.game.actionPhaseActivePlayer &&

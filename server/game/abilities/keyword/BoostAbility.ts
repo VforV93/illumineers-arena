@@ -13,8 +13,7 @@ export class BoostAbility extends EffectAbility {
         const adjustedProperties = {
             ...properties,
             cost: AbilityHelper.costs.abilityActivationResourceCost(properties.boostCost),
-            // limit: new AbilityHelper.limit(game).perRound(1),  // TODO: need refactor with PR 1497
-            limit: AbilityHelper.limit.perRound(1),  // TODO: need refactor with PR 1497
+            limit: game.abilityLimit.perRound(1),
             immediateEffect: new PutCardUnderSystem({}),
         };
         super(game, card, adjustedProperties);

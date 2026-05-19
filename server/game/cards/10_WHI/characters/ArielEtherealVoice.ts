@@ -15,7 +15,7 @@ export default class ArielEtherealVoice extends CharacterCard {
     public override setupCardAbilities (registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[COMMAND PERFORMANCE] Once during your turn, whenever you play a song, if there\'s a card under this character, you may draw a card.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 onCardPlayed: (event, context) =>
                     context.source.owner === context.game.actionPhaseActivePlayer &&

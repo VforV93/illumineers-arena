@@ -17,7 +17,7 @@ export default class AntonioMadrigalFriendToAll extends CharacterCard {
         registrar.addTriggeredAbility({
             title: '[OF COURSE THEY CAN COME] Once during your turn, whenever one of your characters sings a song, you may search your deck for a character card with cost 3 or less and reveal that card to all players. Put that card into your hand and shuffle your deck.',
             optional: true,
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 onCardPlayed: (event, context) =>
                     event.card.isSong() &&

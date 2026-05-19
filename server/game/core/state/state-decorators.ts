@@ -174,6 +174,12 @@ export function stateRef<T extends GameObjectBase>() {
                 asStateHolder(this).state[key] = idOf(value);
             },
             init(value: T | null): T | null {
+                // Subclass accessors run `init` after `super()` returns. If a mixin/base
+                // constructor already populated this slot (e.g. `callSetupWithRegistrar` during
+                // `super`), `init(undefined)` must not wipe it — unlike `set(null)` / `init(null)`.
+                if (value === undefined) {
+                    return value;
+                }
                 asStateHolder(this).state[key] = idOf(value);
                 return value;
             },
@@ -213,8 +219,11 @@ export function stateRefRequired<T extends GameObjectBase>() {
                 asStateHolder(this).state[key] = idOf(value);
             },
             init(value: T): T {
-                // Accept null/undefined so the constructor can defer assignment.
-                // The get() runtime assertion enforces the invariant.
+                // Accept null so the constructor can defer assignment; skip undefined so a value
+                // written during `super()` (before this accessor's init runs) is preserved.
+                if (value === undefined) {
+                    return value;
+                }
                 asStateHolder(this).state[key] = value == null ? null : idOf(value);
                 return value;
             },

@@ -2,6 +2,7 @@ import type { IStateListenerResetProperties, IStateListenerProperties } from '..
 import type { StateWatcherName } from '../Constants';
 import { GameObjectBase, type IGameObjectBaseState } from '../GameObjectBase';
 import { registerStateBase } from '../state/class-decorators';
+import { stateValue } from '../state/state-decorators';
 import * as Contract from '../utils/Contract';
 import type { StateWatcherRegistrar } from './StateWatcherRegistrar';
 
@@ -112,6 +113,13 @@ function fromSerializable(value: unknown, game: { gameObjectManager: { get: (id:
 export abstract class StateWatcher<TState> extends GameObjectBase<IStateWatcherState> {
     public override alwaysTrackState = true;
 
+    /**
+     * Serialised watcher entries, decorated so copyState restores them on rollback.
+     * FT uses CopyMode.UseBulkCopy on the class instead — IL chose field-level decoration
+     * to stay consistent with the per-field migration pattern established in Phase B/C.
+     */
+    @stateValue<unknown>() public accessor entries: unknown = null;
+
     public readonly name: StateWatcherName;
 
     // the state reset trigger is the end of the phase
@@ -134,7 +142,7 @@ export abstract class StateWatcher<TState> extends GameObjectBase<IStateWatcherS
         this.name = name;
 
         // Initialise serialised entries to the reset value.
-        this.state.entries = toSerializable(this.getResetValue());
+        this.entries = toSerializable(this.getResetValue());
 
         this.setupWatcher();
         Contract.assertTrue(this.stateUpdaters.length > 0, 'No state updaters registered');
@@ -151,7 +159,7 @@ export abstract class StateWatcher<TState> extends GameObjectBase<IStateWatcherS
     }
 
     public getCurrentValue(): TState {
-        return fromSerializable(this.state.entries, this.game) as TState;
+        return fromSerializable(this.entries, this.game) as TState;
     }
 
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -187,7 +195,7 @@ export abstract class StateWatcher<TState> extends GameObjectBase<IStateWatcherS
 
                 const currentValue = this.getCurrentValue();
                 const updatedValue = listener.update(currentValue, event);
-                this.state.entries = toSerializable(updatedValue);
+                this.entries = toSerializable(updatedValue);
             };
 
             for (const eventName of eventNames) {

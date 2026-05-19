@@ -70,5 +70,28 @@ describe('Player state round-trip (Phase B PR 1)', function () {
             expect(player.lore).toBe(5);
             expect(player.getState()['lore']).toBe(5);
         });
+
+        it('id (parent-decorated): direct assignment writes through to player.state', async function () {
+            const player = await setupRealPlayer();
+
+            player.id = 'overridden-player-id';
+
+            expect(player.id).toBe('overridden-player-id');
+            expect(player.getState()['id']).toBe('overridden-player-id');
+        });
+
+        it('parent-decorated id round-trips through getState/setState', async function () {
+            const player = await setupRealPlayer();
+
+            player.id = 'snapshot-id';
+            const captured = player.getState();
+
+            player.id = 'mutated';
+            expect(player.id).toBe('mutated');
+
+            player.setState(captured);
+
+            expect(player.id).toBe('snapshot-id');
+        });
     });
 });

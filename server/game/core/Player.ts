@@ -107,7 +107,7 @@ export class Player extends GameObject<IPlayerState> {
         // Contract.assertNotNullLike(game);
 
         this.user = user;
-        this.state.id = id;
+        this.id = id;
         this.printedType = 'player';
         this.socket = null;
         this.disconnected = false;

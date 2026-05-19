@@ -31,7 +31,11 @@ export interface GameObjectRef<T extends GameObjectBase = GameObjectBase> {
  */
 @registerStateBase()
 export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjectBaseState> implements IGameObjectBase<T> {
-    protected state: T;
+    // Init state as a class-field initializer (not in the constructor body) so it runs BEFORE
+    // any decorated accessor init() calls in child classes — see TC39 class-field ordering.
+    // Casting via `unknown` is intentional: concrete subclasses fully populate state via their
+    // own decorated accessors; the empty object is just the seed for the chain.
+    protected state: T = {} as unknown as T;
 
     /**
      * ID given by the game engine.
@@ -52,8 +56,6 @@ export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjec
     public constructor(
         public game: Game
     ) {
-        // @ts-expect-error state is a generic object that is defined by the deriving classes, it's essentially w/e the children want it to be.
-        this.state = {};
         // All state defaults *must* happen before registration, so we can't rely on the derived constructor to set the defaults as register will already be called.
         this.setupDefaultState();
         this.game.gameObjectManager.register(this);

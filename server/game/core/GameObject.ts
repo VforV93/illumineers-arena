@@ -8,6 +8,7 @@ import { GameObjectBase } from './GameObjectBase';
 import type { Restriction } from './ongoingEffect/effectImpl/Restriction';
 import type { IOngoingCardEffect } from './ongoingEffect/IOngoingCardEffect';
 import { registerStateBase } from './state/class-decorators';
+import { statePrimitive } from './state/state-decorators';
 
 export interface IGameObjectState extends IGameObjectBaseState {
     id: string;
@@ -19,16 +20,11 @@ export interface IGameObjectState extends IGameObjectBaseState {
 export abstract class GameObject<T extends IGameObjectState = IGameObjectState> extends GameObjectBase<T> {
     private ongoingEffects = [] as IOngoingCardEffect[];
 
+    @statePrimitive() public accessor id: string = '';
+    @statePrimitive() protected accessor nameField: string = '';
+
     public get name() {
-        return this.state.nameField;
-    }
-
-    public get id() {
-        return this.state.id;
-    }
-
-    public set id(value) {
-        this.state.id = value;
+        return this.nameField;
     }
 
     public constructor(
@@ -38,8 +34,8 @@ export abstract class GameObject<T extends IGameObjectState = IGameObjectState> 
     ) {
         super(game);
 
-        this.state.id = id ?? name;
-        this.state.nameField = name;
+        this.id = id ?? name;
+        this.nameField = name;
     }
 
     public addOngoingEffect(ongoingEffect: IOngoingCardEffect) {

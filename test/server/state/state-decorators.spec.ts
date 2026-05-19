@@ -118,3 +118,54 @@ describe('@stateRefRequired', () => {
         expect(() => host.target).toThrow();
     });
 });
+
+describe('parent-class decorator inheritance', () => {
+    @registerStateBase()
+    abstract class SyntheticParent {
+        public state: Record<string, unknown> = {};
+        // @ts-expect-error: synthetic-base caveat — runtime only needs `state` (and `game` for refs).
+        @statePrimitive() public accessor parentField: string = 'p-default';
+    }
+
+    @registerState({ copyMode: 'shallow', autoInitialize: false })
+    class SyntheticChild extends SyntheticParent {
+        // @ts-expect-error: same synthetic-base caveat.
+        @statePrimitive() public accessor childField: number = 0;
+    }
+
+    it('child instance reads default values for both parent and child decorated fields', () => {
+        const c = new SyntheticChild();
+        expect(c.parentField).toBe('p-default');
+        expect(c.childField).toBe(0);
+        expect(c.state['parentField']).toBe('p-default');
+        expect(c.state['childField']).toBe(0);
+    });
+
+    it('child can write through inherited parent accessor and own accessor', () => {
+        const c = new SyntheticChild();
+
+        c.parentField = 'set-via-child';
+        c.childField = 42;
+
+        expect(c.parentField).toBe('set-via-child');
+        expect(c.childField).toBe(42);
+        expect(c.state['parentField']).toBe('set-via-child');
+        expect(c.state['childField']).toBe(42);
+    });
+
+    it('parent and child metadata are both walked when restoring state', () => {
+        const c = new SyntheticChild();
+        c.parentField = 'before-restore';
+        c.childField = 99;
+
+        // Snapshot then mutate then restore by directly updating state (mirrors what setState does).
+        const snapshot = JSON.parse(JSON.stringify(c.state));
+        c.parentField = 'mutated';
+        c.childField = 0;
+        c.state['parentField'] = snapshot.parentField;
+        c.state['childField'] = snapshot.childField;
+
+        expect(c.parentField).toBe('before-restore');
+        expect(c.childField).toBe(99);
+    });
+});

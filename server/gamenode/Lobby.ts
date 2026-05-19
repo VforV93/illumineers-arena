@@ -82,6 +82,11 @@ export interface RematchRequest {
     mode: RematchMode;
 }
 
+/** Keys accepted by the `updateSetting` lobby command. */
+const LobbySettingKeys = {
+    RequestUndo: 'requestUndo',
+} as const;
+
 /** Internal-only methods must not be invokable via `onLobbyMessage`'s `this[command]` dispatch. */
 const DISALLOWED_LOBBY_COMMANDS = new Set([
     'clearBo3TransitionTimer',
@@ -3364,6 +3369,37 @@ export class Lobby {
         if (spectator) {
             spectator.state = 'connected';
         }
+    }
+
+    /**
+     * Lobby command: toggle lobby settings. Reachable via the `lobby` socket event.
+     * Only the lobby owner may change settings. Mirrors forceteki Lobby.ts:2205-2231.
+     */
+    private updateSetting(socket: Socket, ...args: any[]): void {
+        Contract.assertTrue(args.length === 2, 'Expected setting name and value arguments but argument length is: ' + args.length);
+        const settingName = args[0];
+        const settingValue = args[1];
+        Contract.assertTrue(typeof settingName === 'string', 'Invalid setting argument, expected string name but received: ' + settingName);
+
+        const user = this.getUser(socket.user.getId());
+        Contract.assertTrue(user.id === this.lobbyOwnerId, `User ${user.id} attempted to change lobby settings but is not the lobby owner (${this.lobbyOwnerId})`);
+
+        switch (settingName) {
+            case LobbySettingKeys.RequestUndo: {
+                Contract.assertTrue(typeof settingValue === 'boolean', `Invalid setting value for ${settingName}, expected boolean but received: ` + settingValue);
+                const newMode = settingValue ? UndoMode.Request : UndoMode.Free;
+                this.undoMode = newMode;
+                if (this.game) {
+                    this.game.setUndoConfirmationRequired(settingValue);
+                }
+                this.gameChat.addAlert(AlertType.Warning, `${user.username} has ${settingValue ? 'enabled' : 'disabled'} undo confirmation`);
+                break;
+            }
+            default:
+                Contract.fail(`Unknown setting name: ${settingName}`);
+        }
+
+        this.sendLobbyState();
     }
 
     public sendLobbyState(forceSend = false): void {

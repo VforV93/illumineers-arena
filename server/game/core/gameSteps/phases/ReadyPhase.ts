@@ -15,7 +15,7 @@ import { SelectCardMode } from '../PromptInterfaces';
 const canReadyDuringRegroup = (card: { hasRestriction: (r: string) => boolean }) =>
     !(card.hasRestriction(AbilityRestriction.DoesNotReadyDuringRegroup) || card.hasRestriction(AbilityRestriction.Ready));
 
-export class RegroupPhase extends Phase {
+export class ReadyPhase extends Phase {
     public constructor(game: Game) {
         super(game, PhaseName.Ready);
         this.initialise([

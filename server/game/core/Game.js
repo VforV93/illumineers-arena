@@ -30,7 +30,7 @@ const HandlerMenuPrompt = require('./gameSteps/prompts/HandlerMenuPrompt.js');
 const HandlerMenuMultipleSelectionPrompt = require('./gameSteps/prompts/HandlerMenuMultipleSelectionPrompt.js');
 const { GameObjectBase } = require('./GameObjectBase.js');
 const Helpers = require('./utils/Helpers.js');
-const { RegroupPhase } = require('./gameSteps/phases/RegroupPhase');
+const { ReadyPhase } = require('./gameSteps/phases/ReadyPhase');
 const { PlayZone } = require('./zone/PlayZone.js');
 const { SetPhase } = require('./gameSteps/phases/SetPhase.js');
 const { SelectCardPrompt } = require('./gameSteps/prompts/SelectCardPrompt.js');
@@ -801,9 +801,15 @@ class Game extends EventEmitter {
         this.playerHasBeenPrompted.clear();
     }
 
-    // hasBeenPrompted(player) {  // Used for snapshot
-    //     return !!this.playerHasBeenPrompted.get(player.id);
-    // }
+    /**
+     * Returns true if the given player has been prompted during the current snapshottable
+     * timepoint. Used by Phase.takeActionSnapshotsForPromptedPlayers to decide whether an
+     * end-of-phase Action snapshot is warranted.
+     * @param {Player} player
+     */
+    hasBeenPrompted(player) {
+        return !!this.playerHasBeenPrompted.get(player.id);
+    }
 
     /**
      * Prompts a player with a multiple choice menu
@@ -999,7 +1005,7 @@ class Game extends EventEmitter {
             this.actionPhaseActivePlayer.inkwellZone.hideInkedThisTurnCards();
         }, 'hideInkedThisTurnCards');
         if (!isFirstRound) {
-            this.queueStep(new RegroupPhase(this));
+            this.queueStep(new ReadyPhase(this));
             this.queueStep(new SetPhase(this));
             this.queueStep(new DrawPhase(this));
         }

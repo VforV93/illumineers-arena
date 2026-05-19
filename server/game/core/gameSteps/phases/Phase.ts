@@ -1,4 +1,4 @@
-import { AlertType, PhaseName } from '../../Constants';
+import { AlertType, PhaseName, SnapshotType } from '../../Constants';
 import { EventName } from '../../Constants';
 import type Game from '../../Game';
 import { BaseStepWithPipeline } from '../BaseStepWithPipeline';
@@ -6,18 +6,30 @@ import { SimpleStep } from '../SimpleStep';
 import type { IStep } from '../IStep';
 import { TriggerHandlingMode } from '../../event/EventWindow';
 import * as Helpers from '../../utils/Helpers';
+import { SnapshotTimepoint } from '../../snapshot/SnapshotInterfaces';
+
+/** Indicates whether a new phase is being constructed during normal game flow or as part of a rollback. */
+export enum PhaseInitializeMode {
+    Normal = 'normal',
+    RollbackToStartOfPhase = 'rollbackToStartOfPhase',
+    RollbackToWithinPhase = 'rollbackToWithinPhase',
+    RollbackToEndOfPhase = 'rollbackToEndOfPhase',
+}
 
 export abstract class Phase extends BaseStepWithPipeline {
     private steps: IStep[] = [];
 
+    protected initializeMode: PhaseInitializeMode = PhaseInitializeMode.Normal;
+
     public constructor(
         game: Game,
-        private name: PhaseName
+        protected readonly name: PhaseName
     ) {
         super(game);
     }
 
-    public initialise(steps: IStep[]): void {
+    public initialise(steps: IStep[], initializeMode: PhaseInitializeMode = PhaseInitializeMode.Normal): void {
+        this.initializeMode = initializeMode;
         this.pipeline.initialise([new SimpleStep(this.game, () => this.createPhase(), 'createPhase')]);
         const startStep = new SimpleStep(this.game, () => this.startPhase(), 'startPhase');
         const endStep = new SimpleStep(this.game, () => this.endPhase(), 'endPhase');
@@ -41,18 +53,62 @@ export abstract class Phase extends BaseStepWithPipeline {
             if (this.name !== PhaseName.Setup) {
                 this.game.addAlert(AlertType.Notification, '{0} - Turn: {1} - {2} Phase', this.game.actionPhaseActivePlayer.name, this.game.roundNumber, Helpers.upperCaseFirstLetter(this.name));
             }
-            this.game.snapshotManager.clearAllSnapshots();
+
+            // Snapshot the phase boundary unless this is a mid-phase rollback resume.
+            if (this.initializeMode === PhaseInitializeMode.Normal) {
+                this.takeStartOfPhaseSnapshot();
+            }
+        });
+    }
+
+    /**
+     * Marks the start of this phase as a snapshottable timepoint and stores a Phase snapshot.
+     * Called from `startPhase` for normal-flow construction; skipped on rollback resumes.
+     */
+    private takeStartOfPhaseSnapshot(): void {
+        this.game.snapshotManager.moveToNextTimepoint(SnapshotTimepoint.StartOfPhase);
+        this.game.snapshotManager.takeSnapshot({
+            type: SnapshotType.Phase,
+            phaseName: this.name
         });
     }
 
     protected endPhase(skipEventWindow = false): void {
+        const shouldUpdateTimepoint = this.initializeMode !== PhaseInitializeMode.RollbackToEndOfPhase;
+        // Only the Action phase has an end-of-phase snapshottable timepoint today.
+        // Setup/Ready end-of-phase rollback is unsupported (matches forceteki's design).
+        const checkTakeSnapshot = shouldUpdateTimepoint && this.name === PhaseName.Action;
+
+        if (shouldUpdateTimepoint) {
+            this.game.snapshotManager.moveToNextTimepoint(SnapshotTimepoint.EndOfPhase);
+
+            if (checkTakeSnapshot) {
+                this.game.resetPromptedPlayersTracking();
+            }
+        }
+
         if (!skipEventWindow) {
             this.game.createEventAndOpenWindow(EventName.OnPhaseEnded, null, { phase: this.name }, TriggerHandlingMode.ResolvesTriggers, () => this.game.currentPhase = null);
 
             // for post-phase state cleanup. emit directly, don't need a window.
             this.game.emit(EventName.OnPhaseEndedCleanup, { phase: this.name });
-            // // Queue this as a step so it happens AFTER the OnPhaseEnded event window completes -> Removed this again as OnRoundEndedCleanup was added
-            // this.game.queueSimpleStep(() => this.game.emit(EventName.OnPhaseEndedCleanup, { name: EventName.OnPhaseEndedCleanup, phase: this.name }), 'phaseEndedCleanup');
+        }
+
+        if (checkTakeSnapshot) {
+            // If a player was prompted during the end step, take an action snapshot so they can unwind to the prompt.
+            this.game.queueSimpleStep(() => this.takeActionSnapshotsForPromptedPlayers(), 'takeActionSnapshotsForPromptedPlayers');
+        }
+    }
+
+    /** For each prompted player at phase end, store an Action snapshot so they can unwind back to the prompt. */
+    protected takeActionSnapshotsForPromptedPlayers(): void {
+        for (const player of this.game.getPlayers()) {
+            if (this.game.hasBeenPrompted(player)) {
+                this.game.snapshotManager.takeSnapshot({
+                    type: SnapshotType.Action,
+                    playerId: player.id
+                });
+            }
         }
     }
 

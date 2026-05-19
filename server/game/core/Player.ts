@@ -1,7 +1,7 @@
 import type { IGameObjectState } from './GameObject';
 import { GameObject } from './GameObject';
 import { registerState } from './state/class-decorators';
-import { statePrimitive, stateRefRequired } from './state/state-decorators';
+import { statePrimitive, stateRefRequired, stateValue } from './state/state-decorators';
 import type { LegalActivatedAbilityEntry } from './gameSteps/legalActionTypes';
 import type Game from './Game';
 import type { IUser } from '../../Settings';
@@ -45,7 +45,7 @@ export interface IPlayerState extends IGameObjectState {
     outsideTheGameZone: GameObjectRef<OutsideTheGameZone> | null;
     deckZone: GameObjectRef<DeckZone> | null;
     passedActionPhase: boolean | null;
-    decklist: IDeckListForLoading;
+    decklist: IDeckListForLoading | null;
     numInkableCards: number;
     lore: number;
 }
@@ -59,10 +59,6 @@ export class Player extends GameObject<IPlayerState> {
     public socket: any;
     public disconnected: boolean;
     public left: boolean;
-
-    public get decklist(): IDeckListForLoading {
-        return this.state.decklist;
-    }
 
     // public get allCards() {
     //     return this.state.decklist.allCards.map(this.game.getCard);
@@ -321,7 +317,7 @@ export class Player extends GameObject<IPlayerState> {
             new PlayableZone(PlayType.PlayFromOutOfPlay, this.discardZone),
         ];
 
-        this.state.decklist = preparedDecklist;
+        this.decklist = preparedDecklist;
     }
 
     public async initialiseAsync() {
@@ -458,6 +454,8 @@ export class Player extends GameObject<IPlayerState> {
     @stateRefRequired<DeckZone>() public accessor deckZone!: DeckZone;
     @statePrimitive() public accessor passedActionPhase: boolean | null = false;
 
+    @stateValue<IDeckListForLoading | null>() public accessor decklist: IDeckListForLoading | null = null;
+
     @statePrimitive() public accessor numInkableCards: number = 1;
 
     @statePrimitive() public accessor lore: number = 0;
@@ -546,8 +544,8 @@ export class Player extends GameObject<IPlayerState> {
         }
     }
 
-    public getDecklist(): IDeckListForLoading {
-        return this.state.decklist;
+    public getDecklist(): IDeckListForLoading | null {
+        return this.decklist;
     }
 
 

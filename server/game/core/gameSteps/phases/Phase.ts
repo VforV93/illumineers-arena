@@ -81,7 +81,7 @@ export abstract class Phase extends BaseStepWithPipeline {
         });
     }
 
-    protected endPhase(initializeMode: PhaseInitializeMode = PhaseInitializeMode.Normal, skipEventWindow = false): void {
+    protected endPhase(initializeMode: PhaseInitializeMode = PhaseInitializeMode.Normal): void {
         const shouldUpdateTimepoint = initializeMode !== PhaseInitializeMode.RollbackToEndOfPhase;
         // Only the Action phase has an end-of-phase snapshottable timepoint today.
         // Setup/Ready end-of-phase rollback is unsupported (matches forceteki's design).
@@ -95,12 +95,10 @@ export abstract class Phase extends BaseStepWithPipeline {
             }
         }
 
-        if (!skipEventWindow) {
-            this.game.createEventAndOpenWindow(EventName.OnPhaseEnded, null, { phase: this.name }, TriggerHandlingMode.ResolvesTriggers, () => this.game.currentPhase = null);
+        this.game.createEventAndOpenWindow(EventName.OnPhaseEnded, null, { phase: this.name }, TriggerHandlingMode.ResolvesTriggers, () => this.game.currentPhase = null);
 
-            // for post-phase state cleanup. emit directly, don't need a window.
-            this.game.emit(EventName.OnPhaseEndedCleanup, { phase: this.name });
-        }
+        // for post-phase state cleanup. emit directly, don't need a window.
+        this.game.emit(EventName.OnPhaseEndedCleanup, { phase: this.name });
 
         if (checkTakeSnapshot) {
             // If a player was prompted during the end step, take an action snapshot so they can unwind to the prompt.

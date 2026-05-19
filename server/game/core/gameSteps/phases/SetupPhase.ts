@@ -19,8 +19,7 @@ export class SetupPhase extends Phase {
             new SequentialMulliganStep(game),
             // new InkPrompt(game, 1),
 
-            // there aren't clear game rules yet for resolving events that trigger during the setup step, so we skip the event window here
-            new SimpleStep(game, () => this.endPhase(initializeMode, true), 'endPhase')
+            new SimpleStep(game, () => this.endPhase(initializeMode), 'endPhase')
         ]);
     }
 

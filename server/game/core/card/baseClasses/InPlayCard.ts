@@ -24,6 +24,7 @@ import type { IBasicAbilityRegistrar, IInPlayCardAbilityRegistrar } from '../Abi
 import type { IDecreaseCostAbilityProps, IPlayableCard, IPlayableCardState } from './PlayableCard';
 import { PlayableCard } from './PlayableCard';
 import AbilityHelper from '../../../AbilityHelper';
+import { stateValue, statePrimitive, stateRef } from '../../state/state-decorators';
 
 const InPlayCardParent = WithAllAbilityTypes(WithCost(PlayableCard));
 
@@ -31,11 +32,10 @@ const InPlayCardParent = WithAllAbilityTypes(WithCost(PlayableCard));
 export type InPlayCardConstructor<T extends IInPlayCardState = IInPlayCardState> = new (...args: any[]) => InPlayCard<T>;
 
 export interface IInPlayCardState extends IPlayableCardState {
-    disableOngoingEffectsForDefeat: boolean | null;
-    mostRecentInPlayId: number;
-    pendingDefeat: boolean | null;
-    movedFromZone: ZoneName | null;
-    parentCard: GameObjectRef<ICharacterCard> | null;
+    disableOngoingEffectsForDefeatFlag: boolean | null;
+    mostRecentInPlayIdValue: number;
+    pendingDefeatFlag: boolean | null;
+    parentCardRef: GameObjectRef<ICharacterCard> | null;
 }
 
 export interface IInPlayCard extends IPlayableCard, ICardWithCostProperty, ICardWithActionAbilities<IInPlayCard>, ICardWithConstantAbilities<IInPlayCard>, ICardWithTriggeredAbilities<IInPlayCard> {
@@ -66,6 +66,11 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
     public readonly printedUpgradeHp: number;
     public readonly printedUpgradePower: number;
 
+    @stateValue<boolean | null>() protected accessor disableOngoingEffectsForDefeatFlag: boolean | null = null;
+    @stateValue<boolean | null>() protected accessor pendingDefeatFlag: boolean | null = null;
+    @statePrimitive() protected accessor mostRecentInPlayIdValue: number = -1;
+    @stateRef<ICharacterCard>() protected accessor parentCardRef: ICharacterCard | null = null;
+
     protected attachCondition: (card: Card) => boolean;
 
     /**
@@ -74,9 +79,13 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
      *
      * Can only be true if pendingDefeat is also true.
      */
-    public get disableOngoingEffectsForDefeat() {
-        this.assertPropertyEnabledForZone(this.state.disableOngoingEffectsForDefeat, 'disableOngoingEffectsForDefeat');
-        return this.state.disableOngoingEffectsForDefeat;
+    public get disableOngoingEffectsForDefeat(): boolean {
+        const flag = this.disableOngoingEffectsForDefeatFlag;
+        this.assertPropertyEnabledForZone(flag, 'disableOngoingEffectsForDefeat');
+        if (flag == null) {
+            return false;  // unreachable post-assertion; lint-safe
+        }
+        return flag;
     }
 
     /**
@@ -86,7 +95,7 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
      */
     public get inPlayId() {
         this.assertPropertyEnabledForZoneBoolean(EnumHelpers.isPlay(this.zoneName), 'inPlayId');
-        return this.state.mostRecentInPlayId;
+        return this.mostRecentInPlayIdValue;
     }
 
     /**
@@ -98,18 +107,22 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
             !EnumHelpers.isPlay(this.zoneName) && this.zone.hiddenForPlayers == null,
             'mostRecentInPlayId'
         );
-
-        return this.state.mostRecentInPlayId;
+        return this.mostRecentInPlayIdValue;
     }
 
     /** The card that this card is underneath */
     public get parentCard(): ICharacterCard {
-        Contract.assertNotNullLike(this.state.parentCard);
-        return this.game.gameObjectManager.get(this.state.parentCard);
+        const ref = this.parentCardRef;
+        Contract.assertNotNullLike(ref);
+        if (ref == null) {
+            // Unreachable post-assertion; satisfies TS narrowing.
+            throw new Error('parentCardRef unexpectedly null');
+        }
+        return ref;
     }
 
     protected set parentCard(value: ICharacterCard | null) {
-        this.state.parentCard = value?.getRef();
+        this.parentCardRef = value;
     }
 
     /**
@@ -118,9 +131,13 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
      *
      * When this is true, most systems cannot target the card.
      */
-    public get pendingDefeat() {
-        this.assertPropertyEnabledForZone(this.state.pendingDefeat, 'pendingDefeat');
-        return this.state.pendingDefeat;
+    public get pendingDefeat(): boolean {
+        const flag = this.pendingDefeatFlag;
+        this.assertPropertyEnabledForZone(flag, 'pendingDefeat');
+        if (flag == null) {
+            return false;  // unreachable post-assertion; lint-safe
+        }
+        return flag;
     }
 
     public constructor(owner: Player, cardData: ICardDataJson) {
@@ -133,10 +150,10 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
     protected override setupDefaultState() {
         super.setupDefaultState();
 
-        this.state.pendingDefeat = null;
-        this.state.mostRecentInPlayId = -1;
-        this.state.disableOngoingEffectsForDefeat = null;
-        this.state.parentCard = null;
+        this.pendingDefeatFlag = null;
+        this.mostRecentInPlayIdValue = -1;
+        this.disableOngoingEffectsForDefeatFlag = null;
+        this.parentCardRef = null;
     }
 
     public isInPlay(): boolean {
@@ -148,8 +165,8 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
     }
 
     protected setPendingDefeatEnabled(enabledStatus: boolean) {
-        this.state.pendingDefeat = enabledStatus ? false : null;
-        this.state.disableOngoingEffectsForDefeat = enabledStatus ? false : null;
+        this.pendingDefeatFlag = enabledStatus ? false : null;
+        this.disableOngoingEffectsForDefeatFlag = enabledStatus ? false : null;
     }
 
     public checkIsShiftable(): void {
@@ -158,7 +175,7 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
 
     public assertIsUpgrade(): void {
         Contract.assertTrue(this.isUpgrade());
-        Contract.assertNotNullLike(this.state.parentCard);
+        Contract.assertNotNullLike(this.parentCardRef);
     }
 
     public getUpgradeHp(): number {
@@ -191,7 +208,7 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
     public override getSummary(activePlayer: Player, overrideHidden: boolean = false) {
         return {
             ...super.getSummary(activePlayer, overrideHidden),
-            parentCardId: this.state.parentCard ? this.state.parentCard.uuid : null
+            parentCardId: this.parentCardRef ? this.parentCardRef.uuid : null
         };
     }
 
@@ -254,14 +271,14 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
 
             // increment to a new in-play id if we're entering play, indicating that we are now a new "copy" of this card (SWU 8.6.4)
             if (!EnumHelpers.isPlay(prevZone)) {
-                this.state.mostRecentInPlayId += 1;
+                this.mostRecentInPlayIdValue += 1;
             }
         } else {
             this.setPendingDefeatEnabled(false);
 
             // if we're moving from a visible zone (discard, capture) to a hidden zone, increment the in-play id to represent the loss of information (card becomes a new copy)
             if (EnumHelpers.isHiddenFromOpponent(this.zoneName, RelativePlayer.Self) && !EnumHelpers.isHiddenFromOpponent(prevZone, RelativePlayer.Self)) {
-                this.state.mostRecentInPlayId += 1;
+                this.mostRecentInPlayIdValue += 1;
             }
         }
     }
@@ -301,8 +318,8 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
     public registerPendingUniqueDefeat() {
         Contract.assertTrue(this.getDuplicatesInPlayForController().length > 0);
 
-        this.state.pendingDefeat = true;
-        this.state.disableOngoingEffectsForDefeat = true;
+        this.pendingDefeatFlag = true;
+        this.disableOngoingEffectsForDefeatFlag = true;
     }
 
     public checkUnique() {

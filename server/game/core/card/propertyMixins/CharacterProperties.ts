@@ -287,8 +287,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         }
 
         public override isUpgrade(): boolean {
-            return this.state.parentCard != null;
-            // throw new Error('CharacterProperties.isUpgrade: not implemented');
+            return this.parentCardRef != null;
         }
 
         public isInLocation(location: ILocationCard): boolean {
@@ -358,7 +357,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         }
 
         public override isUnit(): this is ICharacterCard {
-            return this.state.parentCard == null;
+            return this.parentCardRef == null;
         }
 
         protected override getType(): CardType {
@@ -1024,12 +1023,12 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
         public override removeDamage(amount: number): number {
             const removed = super.removeDamage(amount);
-            clearPendingDamageDefeatAfterHealIfDamageRemoved(this.state, this.damage, this.getWillpower(), removed);
+            clearPendingDamageDefeatAfterHealIfDamageRemoved(this, this.damage, this.getWillpower(), removed);
             return removed;
         }
 
         public clearPendingDamageDefeatIfHealedOutOfDangerZone() {
-            clearPendingDamageDefeatIfHealedOutOfDangerZoneShared(this.state, this.damage, this.getWillpower());
+            clearPendingDamageDefeatIfHealedOutOfDangerZoneShared(this, this.damage, this.getWillpower());
         }
 
         // TODO: FFG has yet to release detailed rules about how effects are used to determine which player defeated a unit,
@@ -1049,7 +1048,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
             this.clearPendingDamageDefeatIfHealedOutOfDangerZone();
 
-            if (this.damage >= this.getWillpower() && !this.state.pendingDefeat) {
+            if (this.damage >= this.getWillpower() && !this.pendingDefeatFlag) {
                 const defeatEvent = new FrameworkDefeatCardSystem({
                     target: this,
                     defeatSource: source,
@@ -1071,7 +1070,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                 }, `Log defeat message for ${this.internalName}`);
 
                 // mark that this unit has a defeat pending so that other effects targeting it will not resolve
-                this.state.pendingDefeat = true;
+                this.pendingDefeatFlag = true;
             }
 
             // Reset the flag becuase at this point we already know if the unit was defeated or not

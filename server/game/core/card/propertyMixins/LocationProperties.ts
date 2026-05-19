@@ -220,12 +220,12 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
 
         public override removeDamage(amount: number): number {
             const removed = super.removeDamage(amount);
-            clearPendingDamageDefeatAfterHealIfDamageRemoved(this.state, this.damage, this.getWillpower(), removed);
+            clearPendingDamageDefeatAfterHealIfDamageRemoved(this, this.damage, this.getWillpower(), removed);
             return removed;
         }
 
         public clearPendingDamageDefeatIfHealedOutOfDangerZone() {
-            clearPendingDamageDefeatIfHealedOutOfDangerZoneShared(this.state, this.damage, this.getWillpower());
+            clearPendingDamageDefeatIfHealedOutOfDangerZoneShared(this, this.damage, this.getWillpower());
         }
 
         /** Checks if the location has been defeated due to an ongoing effect such as Willpower reduction */
@@ -241,7 +241,7 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
 
             this.clearPendingDamageDefeatIfHealedOutOfDangerZone();
 
-            if (this.damage >= this.getWillpower() && !this.state.pendingDefeat) {
+            if (this.damage >= this.getWillpower() && !this.pendingDefeatFlag) {
                 const defeatEvent = new FrameworkDefeatCardSystem({
                     target: this,
                     defeatSource: source,
@@ -263,7 +263,7 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
                 }, `Log banish message for ${this.internalName}`);
 
                 // mark that this location has a banish pending so that other effects targeting it will not resolve
-                this.state.pendingDefeat = true;
+                this.pendingDefeatFlag = true;
             }
 
             // Reset the flag becuase at this point we already know if the location was defeated or not

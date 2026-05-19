@@ -1,6 +1,6 @@
 import type { Card } from '../card/Card';
 import * as Contract from '../utils/Contract';
-import type { GameObjectRef, IGameObjectBaseState } from '../GameObjectBase';
+import type { GameObjectId, IGameObjectBaseState } from '../GameObjectBase';
 import type { IZoneCardFilterProperties } from './ZoneAbstract';
 import { ZoneAbstract } from './ZoneAbstract';
 import type { MoveZoneDestination } from '../Constants';
@@ -8,7 +8,7 @@ import { registerStateBase } from '../state/class-decorators';
 import { stateValue } from '../state/state-decorators';
 
 export interface ISimpleZoneState<TCard extends Card> extends IGameObjectBaseState {
-    cardsRefs: GameObjectRef<TCard>[];
+    cardsRefs: GameObjectId<TCard>[];
 }
 
 
@@ -19,7 +19,7 @@ export interface IAddRemoveZone {
 }
 
 export interface IZoneState<TCard extends Card> extends IGameObjectBaseState {
-    cardsRefs: GameObjectRef<TCard>[];
+    cardsRefs: GameObjectId<TCard>[];
 }
 
 /**
@@ -27,7 +27,7 @@ export interface IZoneState<TCard extends Card> extends IGameObjectBaseState {
  */
 @registerStateBase()
 export abstract class SimpleZone<TCard extends Card = Card, TState extends IZoneState<TCard> = IZoneState<TCard>> extends ZoneAbstract<TCard, TState> {
-    @stateValue<GameObjectRef<TCard>[]>() protected accessor cardsRefs: GameObjectRef<TCard>[] = [];
+    @stateValue<GameObjectId<TCard>[]>() protected accessor cardsRefs: GameObjectId<TCard>[] = [];
 
     /** Number of cards in the zone */
     public override get count(): number {
@@ -56,13 +56,13 @@ export abstract class SimpleZone<TCard extends Card = Card, TState extends IZone
     public addCard(card: TCard) {
         Contract.assertFalse(this.cards.includes(card), `Attempting to add card ${card.internalName} to ${this} twice`);
 
-        this.cardsRefs.push(card.getRef());
+        this.cardsRefs.push(card.getObjectId());
     }
 
     public addCardAtIndex(card: TCard, index: number) {
         Contract.assertNonNegative(index);
         Contract.assertTrue(index <= this.cardsRefs.length, `Index ${index} is out of bounds for zone of length ${this.cardsRefs.length}`);
-        this.cardsRefs.splice(index, 0, card.getRef());
+        this.cardsRefs.splice(index, 0, card.getObjectId());
     }
 
     public removeCard(card: Card) {

@@ -24,8 +24,8 @@ describe('ShiftZone/UnderZone state round-trip (Phase B PR 20)', function () {
 
             const state = underZone.getState() as any;
             expect(state.controller).toBeTruthy();
-            expect(state.controller.isRef).toBe(true);
-            expect(state.controller.uuid).toBe(character.uuid);
+            expect(typeof state.controller).toBe('string');
+            expect(state.controller).toBe(character.uuid);
         });
 
         it('UnderZone.controller round-trips through getState/setState', function () {

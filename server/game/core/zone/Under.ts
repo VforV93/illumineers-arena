@@ -6,11 +6,11 @@ import type Game from '../Game';
 import type { Player } from '../Player';
 import { SimpleZone } from './SimpleZone';
 import type { IZoneState } from './SimpleZone';
-import type { GameObjectRef } from '../GameObjectBase';
+import type { GameObjectId } from '../GameObjectBase';
 
 
 export interface IUnderZoneState extends IZoneState<Card<ICardState>> {
-    controller: GameObjectRef<Card>;
+    controller: GameObjectId<Card>;
 }
 
 @registerState({ copyMode: 'shallow', autoInitialize: false })

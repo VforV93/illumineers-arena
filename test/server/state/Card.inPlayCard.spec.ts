@@ -20,7 +20,7 @@ describe('InPlayCard state round-trip (Phase B PR 15)', function () {
             expect(typeof state.mostRecentInPlayIdValue).toBe('number');
             expect(state.pendingDefeatFlag === false || state.pendingDefeatFlag === true || state.pendingDefeatFlag === null).toBe(true);
             expect(state.disableOngoingEffectsForDefeatFlag === false || state.disableOngoingEffectsForDefeatFlag === true || state.disableOngoingEffectsForDefeatFlag === null).toBe(true);
-            expect(state.parentCardRef === null || (typeof state.parentCardRef === 'object' && state.parentCardRef.isRef === true)).toBe(true);
+            expect(state.parentCardRef === null || typeof state.parentCardRef === 'string').toBe(true);
         });
 
         it('public pendingDefeat getter returns boolean (in-play character has it enabled to false)', function () {

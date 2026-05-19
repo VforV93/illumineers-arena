@@ -1,4 +1,4 @@
-import type { GameObjectBase, GameObjectRef } from '../GameObjectBase';
+import type { GameObjectBase, GameObjectId } from '../GameObjectBase';
 import * as Contract from '../utils/Contract';
 import { UndoArray, UndoMap, UndoSet } from './proxy-collections';
 
@@ -40,15 +40,16 @@ export function getStateFieldsForClass(cls: { [Symbol.metadata]?: object | null 
 }
 
 interface StateHolder {
-    state: Record<string, unknown>; game: { gameObjectManager: { get: (ref: GameObjectRef) => GameObjectBase | null } };
+    state: Record<string, unknown>;
+    game: { gameObjectManager: { get: (idOrRef: GameObjectId | null | undefined) => GameObjectBase | null } };
 }
 
 function asStateHolder(self: object): StateHolder {
     return self as unknown as StateHolder;
 }
 
-function refOf(go: GameObjectBase | null | undefined): GameObjectRef | null {
-    return go == null ? null : go.getRef();
+function idOf(go: GameObjectBase | null | undefined): GameObjectId | null {
+    return go == null ? null : go.getObjectId();
 }
 
 /**
@@ -150,7 +151,7 @@ export function stateValue<Value>() {
 }
 
 /**
- * @stateRef<T extends GameObjectBase>() — single GO ref. Stored as a GameObjectRef in state, resolved on get.
+ * @stateRef<T extends GameObjectBase>() — single GO ref. Stored as a GameObjectId in state, resolved on get.
  */
 export function stateRef<T extends GameObjectBase>() {
     return function <This extends GameObjectBase>(
@@ -163,17 +164,17 @@ export function stateRef<T extends GameObjectBase>() {
         }
         return {
             get(): T | null {
-                const ref = asStateHolder(this).state[key] as GameObjectRef | null | undefined;
-                if (!ref) {
+                const id = asStateHolder(this).state[key] as GameObjectId | null | undefined;
+                if (!id) {
                     return null;
                 }
-                return asStateHolder(this).game.gameObjectManager.get(ref) as T | null;
+                return asStateHolder(this).game.gameObjectManager.get(id) as T | null;
             },
             set(value: T | null): void {
-                asStateHolder(this).state[key] = refOf(value);
+                asStateHolder(this).state[key] = idOf(value);
             },
             init(value: T | null): T | null {
-                asStateHolder(this).state[key] = refOf(value);
+                asStateHolder(this).state[key] = idOf(value);
                 return value;
             },
         };
@@ -202,19 +203,19 @@ export function stateRefRequired<T extends GameObjectBase>() {
         }
         return {
             get(): T {
-                const ref = asStateHolder(this).state[key] as GameObjectRef | null | undefined;
-                Contract.assertNotNullLike(ref, `Required state ref '${key}' is unset`);
-                const resolved = asStateHolder(this).game.gameObjectManager.get(ref) as T | null;
+                const id = asStateHolder(this).state[key] as GameObjectId | null | undefined;
+                Contract.assertNotNullLike(id, `Required state ref '${key}' is unset`);
+                const resolved = asStateHolder(this).game.gameObjectManager.get(id) as T | null;
                 Contract.assertNotNullLike(resolved, `Required state ref '${key}' did not resolve`);
                 return resolved;
             },
             set(value: T): void {
-                asStateHolder(this).state[key] = refOf(value);
+                asStateHolder(this).state[key] = idOf(value);
             },
             init(value: T): T {
                 // Accept null/undefined so the constructor can defer assignment.
                 // The get() runtime assertion enforces the invariant.
-                asStateHolder(this).state[key] = value == null ? null : refOf(value);
+                asStateHolder(this).state[key] = value == null ? null : idOf(value);
                 return value;
             },
         };
@@ -236,16 +237,16 @@ export function stateRefArray<T extends GameObjectBase>() {
         }
         return {
             get(): T[] {
-                const refs = (asStateHolder(this).state[key] as GameObjectRef[] | undefined) ?? [];
+                const ids = (asStateHolder(this).state[key] as GameObjectId[] | undefined) ?? [];
                 const mgr = asStateHolder(this).game.gameObjectManager;
-                return refs.map((r) => mgr.get(r)).filter((x): x is T => !!x);
+                return ids.map((id) => mgr.get(id)).filter((x): x is T => !!x);
             },
             set(value: T[]): void {
-                asStateHolder(this).state[key] = (value ?? []).map((g) => g.getRef());
+                asStateHolder(this).state[key] = (value ?? []).map((g) => g.getObjectId());
             },
             init(value: T[] | undefined): T[] {
                 const arr = value ?? [];
-                asStateHolder(this).state[key] = arr.map((g) => g.getRef());
+                asStateHolder(this).state[key] = arr.map((g) => g.getObjectId());
                 return arr;
             },
         };
@@ -267,11 +268,11 @@ export function stateRefMap<K, V extends GameObjectBase>() {
         }
         return {
             get(): Map<K, V> {
-                const inner = (asStateHolder(this).state[key] as Map<K, GameObjectRef> | undefined) ?? new Map();
+                const inner = (asStateHolder(this).state[key] as Map<K, GameObjectId> | undefined) ?? new Map();
                 const mgr = asStateHolder(this).game.gameObjectManager;
                 const out = new Map<K, V>();
-                for (const [k, ref] of inner) {
-                    const v = mgr.get(ref) as V | null;
+                for (const [k, id] of inner) {
+                    const v = mgr.get(id) as V | null;
                     if (v) {
                         out.set(k, v);
                     }
@@ -279,19 +280,19 @@ export function stateRefMap<K, V extends GameObjectBase>() {
                 return out;
             },
             set(value: Map<K, V>): void {
-                const inner = new Map<K, GameObjectRef>();
+                const inner = new Map<K, GameObjectId>();
                 if (value) {
                     for (const [k, v] of value) {
-                        inner.set(k, v.getRef());
+                        inner.set(k, v.getObjectId());
                     }
                 }
                 asStateHolder(this).state[key] = inner;
             },
             init(value: Map<K, V> | undefined): Map<K, V> {
-                const inner = new Map<K, GameObjectRef>();
+                const inner = new Map<K, GameObjectId>();
                 if (value) {
                     for (const [k, v] of value) {
-                        inner.set(k, v.getRef());
+                        inner.set(k, v.getObjectId());
                     }
                 }
                 asStateHolder(this).state[key] = inner;
@@ -315,11 +316,11 @@ export function stateRefSet<V extends GameObjectBase>() {
         }
         return {
             get(): Set<V> {
-                const inner = (asStateHolder(this).state[key] as Set<GameObjectRef> | undefined) ?? new Set();
+                const inner = (asStateHolder(this).state[key] as Set<GameObjectId> | undefined) ?? new Set();
                 const mgr = asStateHolder(this).game.gameObjectManager;
                 const out = new Set<V>();
-                for (const ref of inner) {
-                    const v = mgr.get(ref) as V | null;
+                for (const id of inner) {
+                    const v = mgr.get(id) as V | null;
                     if (v) {
                         out.add(v);
                     }
@@ -327,19 +328,19 @@ export function stateRefSet<V extends GameObjectBase>() {
                 return out;
             },
             set(value: Set<V>): void {
-                const inner = new Set<GameObjectRef>();
+                const inner = new Set<GameObjectId>();
                 if (value) {
                     for (const v of value) {
-                        inner.add(v.getRef());
+                        inner.add(v.getObjectId());
                     }
                 }
                 asStateHolder(this).state[key] = inner;
             },
             init(value: Set<V> | undefined): Set<V> {
-                const inner = new Set<GameObjectRef>();
+                const inner = new Set<GameObjectId>();
                 if (value) {
                     for (const v of value) {
-                        inner.add(v.getRef());
+                        inner.add(v.getObjectId());
                     }
                 }
                 asStateHolder(this).state[key] = inner;
@@ -363,7 +364,7 @@ export function stateRefRecord<V extends GameObjectBase>() {
         }
         return {
             get(): Record<string, V> {
-                const inner = (asStateHolder(this).state[key] as Record<string, GameObjectRef> | undefined) ?? {};
+                const inner = (asStateHolder(this).state[key] as Record<string, GameObjectId> | undefined) ?? {};
                 const mgr = asStateHolder(this).game.gameObjectManager;
                 const out: Record<string, V> = {};
                 for (const k in inner) {
@@ -375,19 +376,19 @@ export function stateRefRecord<V extends GameObjectBase>() {
                 return out;
             },
             set(value: Record<string, V>): void {
-                const inner: Record<string, GameObjectRef> = {};
+                const inner: Record<string, GameObjectId> = {};
                 if (value) {
                     for (const k in value) {
-                        inner[k] = value[k].getRef();
+                        inner[k] = value[k].getObjectId();
                     }
                 }
                 asStateHolder(this).state[key] = inner;
             },
             init(value: Record<string, V> | undefined): Record<string, V> {
-                const inner: Record<string, GameObjectRef> = {};
+                const inner: Record<string, GameObjectId> = {};
                 if (value) {
                     for (const k in value) {
-                        inner[k] = value[k].getRef();
+                        inner[k] = value[k].getObjectId();
                     }
                 }
                 asStateHolder(this).state[key] = inner;

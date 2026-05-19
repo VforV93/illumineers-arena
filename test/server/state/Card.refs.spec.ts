@@ -27,7 +27,8 @@ describe('Card ref + sentinel fields round-trip (Phase B PR 10)', function () {
             expect(card.controller).toBe(player1);
             const state = card.getState() as any;
             expect(state.controller).toBeTruthy();
-            expect(state.controller.uuid).toBe(player1.uuid);
+            // State now stores the GameObjectId (uuid string) directly, not a GameObjectRef object.
+            expect(state.controller).toBe(player1.uuid);
         });
 
         it('zone: round-trips through getState/setState (resolved instance identity preserved)', async function () {

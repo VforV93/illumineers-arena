@@ -7,11 +7,11 @@ import type Game from '../Game';
 import type { Player } from '../Player';
 import { SimpleZone } from './SimpleZone';
 import type { IZoneState } from './SimpleZone';
-import type { GameObjectRef } from '../GameObjectBase';
+import type { GameObjectId } from '../GameObjectBase';
 import * as Contract from '../utils/Contract';
 
 export interface IShiftZoneState extends IZoneState<ICharacterCard> {
-    captor: GameObjectRef<ICharacterCard>;
+    captor: GameObjectId<ICharacterCard>;
 }
 
 @registerState({ copyMode: 'shallow', autoInitialize: false })

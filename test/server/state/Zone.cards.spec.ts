@@ -28,7 +28,7 @@ describe('SimpleZone.cards round-trip (Phase B PR 18)', function () {
             const state = handZone.getState() as any;
             expect(Array.isArray(state.cardsRefs)).toBe(true);
             expect(state.cardsRefs.length).toBe(1);
-            expect(state.cardsRefs[0].isRef).toBe(true);
+            expect(typeof state.cardsRefs[0]).toBe('string');
             expect(state.cards).toBeUndefined();
         });
 

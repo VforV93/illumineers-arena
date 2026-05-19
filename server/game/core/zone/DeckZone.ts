@@ -12,16 +12,16 @@ import { ZoneAbstract } from './ZoneAbstract';
 import type { GameEvent } from '../event/GameEvent';
 import type { IPlayableCard } from '../card/baseClasses/PlayableCard';
 import type Game from '../Game';
-import type { GameObjectRef, IGameObjectBaseState } from '../GameObjectBase';
+import type { GameObjectId, IGameObjectBaseState } from '../GameObjectBase';
 
 export interface IDeckZoneState extends IGameObjectBaseState {
-    deckRefs: GameObjectRef<IPlayableCard>[];
+    deckRefs: GameObjectId<IPlayableCard>[];
 
     // cards that have been selected for a search effect are considered "in the deck zone" but not "in the deck"
     // while the effect is resolving.
     // These cards will be moved back to deck if they are somehow still there at the end of the action
     // (e.g. Ariel Spectacular Singer).
-    searchingCardsRefs: GameObjectRef<IPlayableCard>[];
+    searchingCardsRefs: GameObjectId<IPlayableCard>[];
 }
 
 @registerState({ copyMode: 'shallow', autoInitialize: false })
@@ -30,8 +30,8 @@ export class DeckZone extends ZoneAbstract<IPlayableCard, IDeckZoneState> implem
     public override readonly owner: Player;
     public override readonly name: ZoneName.Deck;
 
-    @stateValue<GameObjectRef<IPlayableCard>[]>() protected accessor deckRefs: GameObjectRef<IPlayableCard>[] = [];
-    @stateValue<GameObjectRef<IPlayableCard>[]>() protected accessor searchingCardsRefs: GameObjectRef<IPlayableCard>[] = [];
+    @stateValue<GameObjectId<IPlayableCard>[]>() protected accessor deckRefs: GameObjectId<IPlayableCard>[] = [];
+    @stateValue<GameObjectId<IPlayableCard>[]>() protected accessor searchingCardsRefs: GameObjectId<IPlayableCard>[] = [];
 
     public override get cards(): IPlayableCard[] {
         return this.deckRefs.concat(this.searchingCardsRefs).map((x) => this.game.gameObjectManager.get(x));
@@ -67,7 +67,7 @@ export class DeckZone extends ZoneAbstract<IPlayableCard, IDeckZoneState> implem
     }
 
     public initialize(cards: IPlayableCard[]) {
-        this.deckRefs = cards.map((x) => x.getRef());
+        this.deckRefs = cards.map((x) => x.getObjectId());
 
         cards.forEach((card) => card.initializeZone(this));
     }
@@ -111,10 +111,10 @@ export class DeckZone extends ZoneAbstract<IPlayableCard, IDeckZoneState> implem
 
         switch (zone) {
             case DeckZoneDestination.DeckTop:
-                this.deckRefs.unshift(card.getRef());
+                this.deckRefs.unshift(card.getObjectId());
                 return;
             case DeckZoneDestination.DeckBottom:
-                this.deckRefs.push(card.getRef());
+                this.deckRefs.push(card.getObjectId());
                 return;
             default:
                 Contract.fail(`Unknown value for DeckZoneDestination enum: ${zone}`);
@@ -173,21 +173,23 @@ export class DeckZone extends ZoneAbstract<IPlayableCard, IDeckZoneState> implem
             );
 
             this.deckRefs.splice(foundCardInDeckIdx, 1);
-            this.searchingCardsRefs.push(card.getRef());
+            this.searchingCardsRefs.push(card.getObjectId());
         }
 
         triggeringEvent.addCleanupHandler(() => {
             for (const card of this.searchingCards) {
-                Contract.assertFalse(this.deckRefs.some((x) => x.uuid === card.uuid), `Attempting to move ${card.internalName} back to deck from search area but it is already in the deck`);
-                this.deckRefs.push(card.getRef());
+                // GameObjectId is just the uuid string — compare directly.
+                Contract.assertFalse(this.deckRefs.some((id) => id === card.uuid), `Attempting to move ${card.internalName} back to deck from search area but it is already in the deck`);
+                this.deckRefs.push(card.getObjectId());
             }
 
             this.searchingCardsRefs = [];
         });
     }
 
-    private tryGetCardIdx(card: IPlayableCard, list: GameObjectRef<IPlayableCard>[]): number | null {
-        const idx = list.findIndex((x) => x.uuid === card.uuid);
+    private tryGetCardIdx(card: IPlayableCard, list: GameObjectId<IPlayableCard>[]): number | null {
+        // GameObjectId is just the uuid string — direct equality.
+        const idx = list.findIndex((id) => id === card.uuid);
         return idx === -1 ? null : idx;
     }
 

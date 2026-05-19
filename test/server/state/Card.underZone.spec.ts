@@ -37,7 +37,8 @@ describe('UnderZone mixin state round-trip (Phase B PR 11)', function () {
             expect(card.underZone).not.toBeNull();
             const state = card.getState() as any;
             expect(state.underZone).toBeTruthy();
-            expect(typeof state.underZone.uuid).toBe('string');
+            // State now stores the GameObjectId (uuid string) directly, not a GameObjectRef object.
+            expect(typeof state.underZone).toBe('string');
         });
 
         it('round-trips through getState/setState', async function () {

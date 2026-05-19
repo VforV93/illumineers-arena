@@ -58,6 +58,8 @@ describe('@stateValue', () => {
 });
 
 describe('@stateRefRequired', () => {
+    type FakeLookup = string | { uuid: string } | null | undefined;
+
     function makeFakeRegistry() {
         const map = new Map<string, unknown>();
         return {
@@ -68,8 +70,12 @@ describe('@stateRefRequired', () => {
             },
             game: {
                 gameObjectManager: {
-                    get(ref: { uuid: string } | null | undefined) {
-                        return ref ? map.get(ref.uuid) ?? null : null;
+                    get(idOrRef: FakeLookup) {
+                        if (idOrRef == null) {
+                            return null;
+                        }
+                        const uuid = typeof idOrRef === 'string' ? idOrRef : idOrRef.uuid;
+                        return map.get(uuid) ?? null;
                     },
                 },
             },
@@ -79,7 +85,7 @@ describe('@stateRefRequired', () => {
     @registerStateBase()
     abstract class FakeRefBase {
         public state: Record<string, unknown> = {};
-        public game: { gameObjectManager: { get: (ref: { uuid: string } | null | undefined) => unknown } } = undefined as never;
+        public game: { gameObjectManager: { get: (idOrRef: FakeLookup) => unknown } } = undefined as never;
     }
 
     @registerState({ copyMode: 'shallow', autoInitialize: false })
@@ -100,11 +106,13 @@ describe('@stateRefRequired', () => {
         const host = new HostFake();
         host.game = reg.game;
 
-        const obj = reg.register('go-1', { uuid: 'go-1', getRef: () => ({ uuid: 'go-1', isRef: true as const }) } as { uuid: string });
+        // Decorator now calls go.getObjectId() (string), not go.getRef() (object).
+        const obj = reg.register('go-1', { uuid: 'go-1', getObjectId: () => 'go-1' } as { uuid: string });
         host.target = obj;
 
         expect(host.target).toBe(obj);
-        expect((host.state['target'] as { uuid: string }).uuid).toBe('go-1');
+        // State now stores the GameObjectId string directly, not a ref object.
+        expect(host.state['target']).toBe('go-1');
     });
 
     it('throws when state ref is set but resolves to null (stale ref)', () => {
@@ -112,8 +120,8 @@ describe('@stateRefRequired', () => {
         const host = new HostFake();
         host.game = reg.game;
 
-        // Manually inject a ref the registry won't resolve.
-        host.state['target'] = { uuid: 'missing', isRef: true };
+        // Manually inject a stale id string the registry won't resolve.
+        host.state['target'] = 'missing';
 
         expect(() => host.target).toThrow();
     });
@@ -196,7 +204,9 @@ describe('@statePrimitiveSetOnce', () => {
         const h = new SetOnceHost();
         h.token = 'first-write';
 
-        expect(() => { h.token = 'second-write'; }).toThrow();
+        expect(() => {
+            h.token = 'second-write';
+        }).toThrow();
         expect(h.token).toBe('first-write');
     });
 
@@ -211,6 +221,8 @@ describe('@statePrimitiveSetOnce', () => {
         expect(h.token).toBe('restored-via-state');
 
         // After the direct state mutation, the accessor setter still throws because state has a value.
-        expect(() => { h.token = 'set-after-restore'; }).toThrow();
+        expect(() => {
+            h.token = 'set-after-restore';
+        }).toThrow();
     });
 });

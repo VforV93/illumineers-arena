@@ -21,12 +21,12 @@ describe('CharacterProperties state round-trip (Phase B PR 16)', function () {
             expect(character.parentLocation).toBeNull();
         });
 
-        it('shiftZoneRef state shape (null or ref)', function () {
+        it('shiftZoneRef state shape (null or GameObjectId string)', function () {
             const { context } = contextRef;
             const character = context.elsaSnowQueen as any;
 
             const state = character.getState() as any;
-            expect(state.shiftZoneRef === null || (typeof state.shiftZoneRef === 'object' && state.shiftZoneRef.isRef === true)).toBe(true);
+            expect(state.shiftZoneRef === null || typeof state.shiftZoneRef === 'string').toBe(true);
         });
 
         it('lastPlayerToModifyHpRef defaults to null', function () {

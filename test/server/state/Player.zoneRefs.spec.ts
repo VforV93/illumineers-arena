@@ -30,14 +30,13 @@ describe('Player zone refs round-trip (Phase B PR 3)', function () {
             expect(player.deckZone).toBeTruthy();
         });
 
-        it('state holds GameObjectRefs (isRef: true) for each zone', async function () {
+        it('state holds GameObjectId strings for each zone', async function () {
             const player = await setupRealPlayer();
             const state = player.getState() as any;
 
             for (const key of ['handZone', 'inkwellZone', 'discardZone', 'outsideTheGameZone', 'deckZone']) {
                 expect(state[key]).toBeTruthy();
-                expect(state[key].isRef).toBe(true);
-                expect(typeof state[key].uuid).toBe('string');
+                expect(typeof state[key]).toBe('string');
             }
         });
 

@@ -39,12 +39,22 @@ export class ActionPhase extends Phase {
     }
 
     private setupActionPhase(initializeMode: PhaseInitializeMode) {
-        // Quick start-of-action snapshots: when the action phase starts and a player has been
-        // prompted during the start-of-phase event window, store a Quick snapshot so they can
-        // unwind back to the prompt point. Only fires on Normal flow (not on rollback resume).
+        // Quick start-of-action snapshots — added to a player's quickSnapshots queue so that
+        // their first undo of the turn rolls back to the start of the action phase rather
+        // than skipping past it.
+        //
+        // Active player: ALWAYS add. Lorcana has no post-mulligan / pre-action prompt
+        // (no SetupResource analogue), so without this seed the active player's queue would
+        // jump from Setup-Mulligan straight to the first Action snapshot, and a Previous
+        // rollback after one ink would land in the Mulligan step.
+        //
+        // Inactive player: keep the forceteki gate — only add if they were prompted during
+        // start-of-phase events (e.g. an opposing trigger targeting them). They never act
+        // during the active player's turn so a generic seed isn't needed.
         if (initializeMode === PhaseInitializeMode.Normal) {
             for (const player of this.game.getPlayers()) {
-                if (this.game.hasBeenPrompted(player)) {
+                const isActivePlayer = this.game.actionPhaseActivePlayer?.id === player.id;
+                if (isActivePlayer || this.game.hasBeenPrompted(player)) {
                     this.game.snapshotManager.addQuickStartOfActionSnapshot(player.id);
                 }
             }

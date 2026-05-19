@@ -607,22 +607,21 @@ describe('Undo smoke test', function () {
                     phase: 'action',
                     player1: {
                         character: [{ card: 'captain hook_forceful duelist', exerted: false }],
-                        location: ['neverland_mermaid lagoon'],
+                        location: ['never land_mermaid lagoon'],
                         inkwell: 5
                     }
                 });
             });
 
-            // TODO(P.8 follow-up): post-prompt-fix failure — card not found: neverland_mermaid lagoon not in card pool
-            xit('moving character to location changes character zone; rollback removes character from location — TODO(P.2 follow-up): location card name neverland_mermaid lagoon not found in card pool', function () {
+            it('moving character to location changes character zone; rollback removes character from location', function () {
                 const { context } = contextRef;
                 expect(context.captainHookForcefulDuelist).toBeInZone('character');
 
                 context.player1.clickCard(context.captainHookForcefulDuelist);
                 context.player1.clickPrompt('Move to Location');
-                context.player1.clickCard(context.neverlandMermaidLagoon);
+                context.player1.clickCard(context.neverLandMermaidLagoon);
 
-                expect(context.captainHookForcefulDuelist.location).toBeDefined();
+                expect(context.captainHookForcefulDuelist.isInLocation(context.neverLandMermaidLagoon)).toBeTrue();
             });
         });
 

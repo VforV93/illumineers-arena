@@ -20,6 +20,8 @@ import {
 import type { KeywordInstance, KeywordWithCostValues, KeywordWithNumericValue } from '../ability/KeywordInstance';
 import type { KeywordName, MoveZoneDestination, Rarity } from '../Constants';
 import * as Contract from '../utils/Contract';
+import { registerStateBase } from '../state/class-decorators';
+import { statePrimitive } from '../state/state-decorators';
 import type { IConstantAbility } from '../ongoingEffect/IConstantAbility';
 import { OngoingEffectSource } from '../ongoingEffect/OngoingEffectSource';
 import { getPrintedAttributesOverride } from '../ongoingEffect/effectImpl/PrintedAttributesOverride';
@@ -93,6 +95,7 @@ export enum InitializeCardStateOption {
  * or {@link Card.canBeExerted} to confirm that the card has the expected properties and then cast
  * to the specific card type or one of the union types in `CardTypes.js` as needed.
  */
+@registerStateBase()
 export class Card<T extends ICardState = ICardState> extends OngoingEffectSource<T> {
     public static checkHasNonKeywordRulesText(cardData: ICardDataJson) {
         const rulesText = cardData.rules_text;
@@ -136,6 +139,8 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     protected disableWhenPlayedCheck = false;
     protected disableWhenPlayedUsingShift = false;
     protected triggeredAbilities: TriggeredAbility[] = [];
+
+    @statePrimitive() public accessor nextAbilityIdx: number = 0;
 
     protected get hiddenForController() {
         return this.state.hiddenForController;
@@ -475,7 +480,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         this.state.hiddenForController = false;
         this.state.hiddenForOpponent = false;
         this.state.movedFromZone = null;
-        this.state.nextAbilityIdx = 0;
+        this.nextAbilityIdx = 0;
     }
 
     // eslint-disable-next-line @typescript-eslint/no-empty-function
@@ -531,8 +536,8 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
     /** Increments the ability index counter used for adding an index number to an ability's ID */
     private getNextAbilityIdx() {
-        this.state.nextAbilityIdx++;
-        return this.state.nextAbilityIdx - 1;
+        this.nextAbilityIdx++;
+        return this.nextAbilityIdx - 1;
     }
 
     // ******************************************* CARD TYPE HELPERS *******************************************

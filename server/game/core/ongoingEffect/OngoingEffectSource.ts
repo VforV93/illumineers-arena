@@ -4,11 +4,13 @@ import type { IOngoingEffectFactory } from '../../Interfaces';
 import { Duration, WildcardZoneName } from '../Constants';
 import type { OngoingEffect } from './OngoingEffect';
 import * as Helpers from '../utils/Helpers';
+import { registerStateBase } from '../state/class-decorators';
 
 // Here mostly as a placeholder.
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface IOngoingEffectSourceState extends IGameObjectState { }
 
+@registerStateBase()
 export class OngoingEffectSource<T extends IOngoingEffectSourceState = IOngoingEffectSourceState> extends GameObject<T> {
     public constructor(game: Game, name = 'Framework effect') {
         super(game, name);

@@ -375,7 +375,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         }
 
         protected setFreshInkEnabled(enabledStatus: boolean) {
-            this.state.freshInk = enabledStatus ? true : null;
+            this.freshInk = enabledStatus ? true : null;
         }
 
 
@@ -1260,7 +1260,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             } else {
                 this.state.exerted = shiftedCharacterCard.exerted;
             }
-            this.state.freshInk = shiftedCharacterCard.isFreshInk;
+            this.freshInk = shiftedCharacterCard.isFreshInk;
             this.state.damage = shiftedCharacterCard.damage;
             this.parentLocation = shiftedCharacterCard.parentLocation;
 
@@ -1392,7 +1392,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                     singerValue: this.getOriginalStatValue(StatType.SingerValue),
                     additionalSingerValue: this.getAdditionalStatValue(StatType.SingerValue),
                     questValue: this.getQuestValue(),
-                    freshInk: this.state.freshInk,
+                    freshInk: this.freshInk,
                     keywords: this.buildKeywordsSummary(),
                     // sentinel: hasSentinel,
                     // hidden: isHidden,
@@ -1405,7 +1405,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
             return {
                 ...super.getSummary(activePlayer, overrideHidden),
-                freshInk: this.state.freshInk,
+                freshInk: this.freshInk,
             };
         }
 
@@ -1413,7 +1413,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             if (this.isInPlay()) {
                 return {
                     ...super.getCardState(),
-                    freshInk: this.state.freshInk,
+                    freshInk: this.freshInk,
                     shiftedCharacters: this.shiftedCharacterCards || undefined
                 };
             }

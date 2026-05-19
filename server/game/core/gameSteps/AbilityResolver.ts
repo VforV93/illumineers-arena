@@ -124,7 +124,13 @@ export class AbilityResolver extends BaseStepWithPipeline {
             return;
         }
 
-        if (!this.context.ability.cannotTargetFirst) {
+        // Skip early targeting when the opponent picks targets — that selection should land in
+        // `resolveTargets` AFTER costs are paid (otherwise the opponent sees what's possible
+        // before knowing the player committed). Mirrors forceteki AbilityResolver.
+        if (
+            !this.context.ability.cannotTargetFirst &&
+            !this.context.ability.hasTargetsChosenByPlayer(this.context, this.context.player.opponent)
+        ) {
             // if the opponent is the one choosing whether to pass or not, we don't include the pass handler in the target resolver
             const passAbilityHandler = this.passAbilityHandler?.playerChoosing === this.context.player ? this.passAbilityHandler : null;
 
@@ -182,16 +188,22 @@ export class AbilityResolver extends BaseStepWithPipeline {
         this.game.openEventWindow(this.events, this.context.ability.triggerHandlingMode);
     }
 
-    // if there is an "if you do not" part of this ability, we need to resolve it if the main ability doesn't resolve
+    // if there is a `then` or `if you do not` clause on this ability, we need to resolve the
+    // sub-ability when the main ability is cancelled but resolution was committed. Forceteki
+    // covers both clauses; missing `then` here would silently drop a `then` continuation when
+    // its first step cancelled.
     private checkResolveIfYouDoNot() {
         if (!this.cancelled || !this.resolutionComplete) {
             return;
         }
 
-        if (this.context.ability.isCardAbilityStep() && this.context.ability.properties?.ifYouDoNot) {
-            const ifYouDoNotAbilityContext = this.context.ability.getSubAbilityStepContext(this.context);
-            if (ifYouDoNotAbilityContext) {
-                this.game.resolveAbility(ifYouDoNotAbilityContext);
+        if (
+            this.context.ability.isCardAbilityStep() &&
+            (this.context.ability.properties?.ifYouDoNot || this.context.ability.properties?.then)
+        ) {
+            const subAbilityStepContext = this.context.ability.getSubAbilityStepContext(this.context);
+            if (subAbilityStepContext) {
+                this.game.resolveAbility(subAbilityStepContext);
             }
         }
     }
@@ -371,10 +383,15 @@ export class AbilityResolver extends BaseStepWithPipeline {
         const ability = this.context.ability;
 
         const hasThenSubStep = !!ability.properties?.then;
+        // Opponent-chosen targets resolve here (after costs paid). Mark the player as having
+        // resolved an ability this timepoint so the snapshot machinery requires opponent
+        // confirmation if the rollback would erase what they revealed.
+        if (ability.hasTargetsChosenByPlayer(this.context, this.context.player.opponent)) {
+            this.context.player.hasResolvedAbilityThisTimepoint = true;
+        }
 
         if (
             this.context.ability.hasTargets() &&
-            !ability.checkAllTargets(this.context) &&
             !ability.hasSomeLegalTarget(this.context) &&
             !ability.canResolveWithoutLegalTargets &&
             !hasThenSubStep
@@ -399,6 +416,10 @@ export class AbilityResolver extends BaseStepWithPipeline {
             }
             return;
         }
+
+        // Catch the rare free-cost / no-target case where neither payCosts nor resolveTargets
+        // marked the flag. Mirrors forceteki AbilityResolver.executeHandler.
+        this.context.player.hasResolvedAbilityThisTimepoint = true;
 
         // Increment limits (limits aren't used up on cards in hand)
         if (this.context.ability.limit && this.context.source.zoneName !== ZoneName.Hand &&

@@ -664,9 +664,13 @@ export class Lobby {
 
         this.updateUserLastActivity(user.getId());
 
-        // if the game is already going, send game state and stop here
+        // if the game is already going, send game state and stop here.
+        // forceSend=true: this path runs on reconnect (Socket.IO opens a fresh server-side socket
+        // before its `connected` flag is observable here). Skipping the connected check guarantees
+        // the reconnecting client gets a fresh authoritative state instead of waiting for the next
+        // gameplay-triggered push.
         if (this.game) {
-            this.sendGameState(this.game);
+            this.sendGameState(this.game, true);
             this.sendLobbyState();
             return Promise.resolve();
         }
@@ -1984,6 +1988,17 @@ export class Lobby {
                 return Promise.resolve();
             }
 
+            // Client-initiated re-sync. Fired on socket reconnect to recover from any state drift
+            // (e.g. a missed gamestate push during a brief transport drop). No side effects beyond
+            // pushing the current state back; safe to call repeatedly. Must run before the
+            // post-win guard so clients can recover the final board / end-game UI if they missed
+            // the winning-state push.
+            if (command === 'requestGameState') {
+                this.updateUserLastActivity(socket.user.getId());
+                this.sendGameState(this.game, true);
+                return Promise.resolve();
+            }
+
             // Once the game has a winner, reject any game commands. Players can
             // still close the end-game popup and look at the board, but they must
             // not be able to keep playing — and chat is frozen along with the
@@ -2025,6 +2040,16 @@ export class Lobby {
             this.sendGameState(this.game);
         } catch (error) {
             logger.error('Game: error processing game message', { error: { message: error.message, stack: error.stack }, lobbyId: this.id });
+            // Re-sync the client even when the command was rejected. Otherwise a stale click
+            // (e.g. queued by the offline buffer during a brief disconnect) silently fails and
+            // the client UI stays frozen on a prompt the server no longer considers active.
+            try {
+                if (this.game) {
+                    this.sendGameState(this.game, true);
+                }
+            } catch (resyncError) {
+                logger.error('Game: error re-sending game state after failed command', { error: { message: resyncError.message, stack: resyncError.stack }, lobbyId: this.id });
+            }
             return Promise.resolve();
         }
     }

@@ -145,8 +145,17 @@ export abstract class UiPrompt extends BaseStep {
 
     /** Not used for card clicks since either player can always click on cards */
     protected checkPlayerAndUuid(player: Player, uuid: string) {
-        Contract.assertTrue(this.activeCondition(player), `Player ${player.name} is not active for this prompt`);
-        Contract.assertEqual(uuid, this.uuid);
+        const promptClass = this.constructor.name;
+        const activePlayerName = this.game.actionPhaseActivePlayer?.name ?? 'none';
+        Contract.assertTrue(
+            this.activeCondition(player),
+            `Player ${player.name} is not active for this prompt (promptClass=${promptClass}, promptUuid=${this.uuid}, incomingUuid=${uuid}, actionPhaseActivePlayer=${activePlayerName})`
+        );
+        Contract.assertEqual(
+            uuid,
+            this.uuid,
+            `Prompt UUID mismatch for player ${player.name} (promptClass=${promptClass}, expectedUuid=${this.uuid}, incomingUuid=${uuid}, actionPhaseActivePlayer=${activePlayerName})`
+        );
     }
 
     private addButtonDefaultsToPrompt(original?: IPlayerPromptStateProperties) {

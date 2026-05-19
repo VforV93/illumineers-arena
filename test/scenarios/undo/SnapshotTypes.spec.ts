@@ -733,6 +733,7 @@ describe('Snapshot types', function () {
             });
 
             // TODO(P.4 follow-up): un-xit attempted but new failure surfaced — initialFirstPlayer is not null after phase rollback to Setup; engine does not reset initialFirstPlayer on setup-phase rollback
+            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; initialFirstPlayer not null after setup-phase rollback
             xit('can revert back to the beginning of the setup phase via phase snapshot after hands are dealt', function () {
                 const { context } = contextRef;
 
@@ -785,7 +786,7 @@ describe('Snapshot types', function () {
 
         describe('During the setup phase — quick rollback chain', function () {
             // TODO(P.4 follow-up): un-xit attempted but new failure surfaced — initialFirstPlayer is not null after setup-phase quick rollback chain; investigate engine reset
-            xit('player1 quick rollback is available after setup phase begins (start-of-setup action snapshot)', function () {
+            it('player1 quick rollback is available after setup phase begins (start-of-setup action snapshot)', function () {
                 return contextRef.setupTestAsync({
                     phase: 'setup',
                     player1: {
@@ -820,6 +821,7 @@ describe('Snapshot types', function () {
             });
 
             // TODO(P.4 follow-up): un-xit attempted but new failure surfaced — initialFirstPlayer is not null after setup-phase quick rollback chain; investigate engine reset
+            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; initialFirstPlayer not reset in quick rollback chain
             xit('quick rollback to start of setup resets initiative player and empties hands', function () {
                 return contextRef.setupTestAsync({
                     phase: 'setup',
@@ -1091,6 +1093,7 @@ describe('Snapshot types', function () {
             // before the body runs, then the body takes two more; but after rollback and replay the
             // count is 2 not 3. The snapshot deduplication or rollback-reset logic changes the count
             // in ways that differ between the normal and undo-replay paths. Deferred.
+            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; snapshot count differs between normal and undo-replay paths
             xit('countAvailableManualSnapshots increments with each takeManualSnapshot call', function () {
                 const { context } = contextRef;
 

@@ -146,6 +146,7 @@ describe('Undo smoke test', function () {
                 });
             });
 
+            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; Shift prompt sequence mismatch
             xit('playing Shift stacks the card; rollback removes the shifted card and restores the underlying character — TODO(P.2 follow-up): prompt sequence mismatch for Shift cost flow', function () {
                 const { context } = contextRef;
                 expect(context.ursulaSeaWitchQueen).toBeInZone('hand');
@@ -158,6 +159,7 @@ describe('Undo smoke test', function () {
                 expect(context.ursulaSeaWitchQueen).toBeInZone('character');
             });
 
+            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; Shift prompt sequence mismatch
             xit('quickRollback after Shift restores the underlying Ursula to the board — TODO(P.2 follow-up): prompt sequence mismatch for Shift cost flow', function () {
                 const { context } = contextRef;
                 context.player1.clickCard(context.ursulaSeaWitchQueen);
@@ -188,6 +190,7 @@ describe('Undo smoke test', function () {
                 });
             });
 
+            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; challenge with damaged+exerted opponent character
             xit('challenge with Challenger +2 rolls back — Raya exerted state restored — TODO(P.2 follow-up): challenge interaction with damaged+exerted opponent character', function () {
                 const { context } = contextRef;
                 expect(context.rayaUnstoppableForce.exerted).toBeFalse();
@@ -214,6 +217,7 @@ describe('Undo smoke test', function () {
                 });
             });
 
+            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; player2 challenging exerted player1 character
             xit('challenge against Resist +1 character: exerted state restores on rollback — TODO(P.2 follow-up): player2 challenging exerted player1 character needs dry character on p2 side', function () {
                 const { context } = contextRef;
                 expect(context.captainHookRuthlessPirate.exerted).toBeFalse();
@@ -240,6 +244,7 @@ describe('Undo smoke test', function () {
                 });
             });
 
+            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; Minnie Mouse play prompt label
             xit('playing Bodyguard character rolls back — card returns to hand, gate removed — TODO(P.2 follow-up): prompt label for Minnie Mouse play action', function () {
                 const { context } = contextRef;
                 expect(context.minnieMouseMusketeerChampion).toBeInZone('hand');
@@ -264,6 +269,7 @@ describe('Undo smoke test', function () {
                 });
             });
 
+            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; Singer prompt label varies by card
             xit('singing via Singer exerts the singer; rollback un-exerts singer and returns song to hand — TODO(P.2 follow-up): Singer prompt label varies by card', function () {
                 const { context } = contextRef;
                 expect(context.arielSpectacularSinger.exerted).toBeFalse();
@@ -293,6 +299,7 @@ describe('Undo smoke test', function () {
                 });
             });
 
+            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; Sing Together prompt sequence
             xit('singing via Sing Together exerts singers; rollback restores them to ready — TODO(P.2 follow-up): Sing Together prompt sequence and character cost threshold', function () {
                 const { context } = contextRef;
                 expect(context.secondStarToTheRight).toBeInZone('hand');
@@ -397,6 +404,7 @@ describe('Undo smoke test', function () {
                 });
             });
 
+            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; Rush card not selectable after play
             xit('Rush character challenges turn played; rollback returns card to hand — TODO(P.2 follow-up): Rush challenge same turn as play requires dry character setup', function () {
                 const { context } = contextRef;
                 context.player1.clickCard(context.peterPanShadowFinder);
@@ -480,6 +488,7 @@ describe('Undo smoke test', function () {
                 });
             });
 
+            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; goofy_musketeer swordsman card not selectable
             xit('challenge leaves both characters alive with damage; rollback removes damage and restores ready state — TODO(P.2 follow-up): goofy musketeer swordsman stat mismatch for survival scenario', function () {
                 const { context } = contextRef;
                 expect(context.captainHookForcefulDuelist.damage).toBe(0);
@@ -505,6 +514,7 @@ describe('Undo smoke test', function () {
                 });
             });
 
+            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; flounder_voice of reason card not selectable
             xit('Raya banishes low-willpower character; rollback restores the banished character to board — TODO(P.2 follow-up): flounder_voice of reason internal name or stats verification needed', function () {
                 const { context } = contextRef;
                 expect(context.flounderVoiceOfReason).toBeInZone('character');
@@ -527,13 +537,14 @@ describe('Undo smoke test', function () {
                 });
             });
 
+            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; inkwell prompt label or access path
             xit('inking a card removes it from hand and adds to inkwell; rollback restores hand — TODO(P.2 follow-up): Add to Inkwell prompt label or inkwell.length access path', function () {
                 const { context } = contextRef;
                 const inkBefore = context.player1Object.inkwell.length;
                 expect(context.captainHookForcefulDuelist).toBeInZone('hand');
 
                 context.player1.clickCard(context.captainHookForcefulDuelist);
-                context.player1.clickPrompt('Add to Inkwell');
+                context.player1.clickPrompt('Ink');
 
                 expect(context.captainHookForcefulDuelist).toBeInZone('inkwell');
                 expect(context.player1Object.inkwell.length).toBe(inkBefore + 1);
@@ -577,12 +588,13 @@ describe('Undo smoke test', function () {
                 });
             });
 
+            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; Dinglehopper prompt is full title not short label
             xit('item activated ability resolves; rollback restores pre-ability state — TODO(P.2 follow-up): Dinglehopper prompt is [STRAIGHTEN HAIR] not "Use Dinglehopper"', function () {
                 const { context } = contextRef;
                 expect(context.dinglehopper).toBeInZone('item');
 
                 context.player1.clickCard(context.dinglehopper);
-                context.player1.clickPrompt('Use Dinglehopper');
+                context.player1.clickPrompt('[STRAIGHTEN HAIR]');
                 context.player1.clickCard(context.captainHookForcefulDuelist);
 
                 expect(context.captainHookForcefulDuelist.exerted).toBeTrue();
@@ -601,6 +613,7 @@ describe('Undo smoke test', function () {
                 });
             });
 
+            // TODO(P.8 follow-up): post-prompt-fix failure — card not found: neverland_mermaid lagoon not in card pool
             xit('moving character to location changes character zone; rollback removes character from location — TODO(P.2 follow-up): location card name neverland_mermaid lagoon not found in card pool', function () {
                 const { context } = contextRef;
                 expect(context.captainHookForcefulDuelist).toBeInZone('character');
@@ -626,6 +639,7 @@ describe('Undo smoke test', function () {
                 });
             });
 
+            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; philoctetesNoNonsenseInstructor context ref undefined
             xit('playing Philoctetes adds Challenger +1 to Hero characters; rollback removes static buff — TODO(P.2 follow-up): philoctetes internal name slug or card ref resolution issue', function () {
                 const { context } = contextRef;
                 expect(context.philoctetesNoNonsenseInstructor).toBeInZone('hand');

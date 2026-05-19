@@ -3,24 +3,21 @@ import { CardAbility } from './CardAbility';
 import { TriggeredAbilityContext } from './TriggeredAbilityContext';
 import { EventName, PlayType, StandardTriggeredAbilityType } from '../Constants';
 import { AbilityType, GameStateChangeRequired, RelativePlayer, Stage } from '../Constants';
-import type { ITriggeredAbilityProps, WhenType, WhenTypeOrStandard } from '../../Interfaces';
+import type { IEventRegistration, ITriggeredAbilityProps, WhenType, WhenTypeOrStandard } from '../../Interfaces';
 import type { GameEvent } from '../event/GameEvent';
 import type { Card } from '../card/Card';
 import type Game from '../Game';
-import type { TriggeredAbilityWindow } from '../gameSteps/abilityWindow/TriggeredAbilityWindow';
 import * as Contract from '../utils/Contract';
 import type { ITriggeredAbilityTargetResolver } from '../../TargetInterfaces';
 import type { Player } from '../Player';
 import type { AbilityContext } from './AbilityContext';
 import { registerStateBase, registerState } from '../state/class-decorators';
+import { statePrimitive } from '../state';
+import type { TriggeredAbilityWindow } from '../gameSteps/abilityWindow/TriggeredAbilityWindow';
 
 
 export interface ITriggeredAbilityState extends ICardAbilityState {
     isRegistered: boolean;
-}
-interface IEventRegistration {
-    name: string;
-    handler: (event: GameEvent, window: TriggeredAbilityWindow) => void;
 }
 
 /**
@@ -58,7 +55,7 @@ export abstract class TriggeredAbilityBase extends CardAbility {
     public readonly collectiveTrigger: boolean;
     public readonly standardTriggerTypes: StandardTriggeredAbilityType[] = [];
 
-    protected eventRegistrations?: IEventRegistration[];
+    protected eventRegistrations?: IEventRegistration<(event: GameEvent, window: TriggeredAbilityWindow) => void>[];
     protected eventsTriggeredFor: GameEvent[] = [];
 
     private readonly mustChangeGameState: GameStateChangeRequired;
@@ -77,6 +74,8 @@ export abstract class TriggeredAbilityBase extends CardAbility {
             trigger === StandardTriggeredAbilityType.WhenPlayedUsingShift
         );
     }
+
+    @statePrimitive() private accessor isRegistered: boolean = false;
 
     public get isWhenPlayedUsingShift() {
         return this.standardTriggerTypes.includes(StandardTriggeredAbilityType.WhenPlayedUsingShift);
@@ -204,36 +203,46 @@ export abstract class TriggeredAbilityBase extends CardAbility {
     public registerEvents() {
         if (this.eventRegistrations) {
             return;
-        } else if (this.aggregateWhen) {
-            const event = {
-                name: 'aggregateEvent:' + this.type,
-                handler: (events, window) => this.checkAggregateWhen(events, window)
-            };
-            this.eventRegistrations = [event];
-            this.game.on(event.name, event.handler);
-            return;
         }
 
-        const eventNames = Object.keys(this.when);
+        // STATE TODO: aggregateWhen is readonly, which means we can reliably recreate the eventRegistrations array in this case.
+        this.eventRegistrations = this.buildWhenEvents();
 
-        this.eventRegistrations = [];
-        eventNames.forEach((eventName) => {
-            const event = {
-                name: eventName + ':' + this.type,
-                handler: (event, window) => this.eventHandler(event, window)
-            };
+        this.eventRegistrations.forEach((event) => {
             this.game.on(event.name, event.handler);
-            this.eventRegistrations.push(event);
         });
+        this.isRegistered = true;
     }
 
     public unregisterEvents() {
-        if (this.eventRegistrations) {
-            this.eventRegistrations.forEach((event) => {
-                this.game.removeListener(event.name, event.handler);
-            });
-            this.eventRegistrations = null;
+        if (!this.eventRegistrations) {
+            return;
         }
+
+        // There is nothing unique about the event registration, as long as it's recorded as registered and supposed to be registered, we can keep it in place.
+        this.eventRegistrations.forEach((event) => {
+            this.game.removeListener(event.name, event.handler);
+        });
+        this.eventRegistrations = null;
+        this.isRegistered = false;
+    }
+
+    private buildWhenEvents(): IEventRegistration<(event: GameEvent, window: TriggeredAbilityWindow) => void>[] {
+        if (this.aggregateWhen) {
+            const event: IEventRegistration<(event: GameEvent, window: TriggeredAbilityWindow) => void> = {
+                name: 'aggregateEvent:' + this.type,
+                handler: (events, window) => this.checkAggregateWhen(events, window)
+            };
+            return [event];
+        }
+
+        const eventNames = Object.keys(this.when);
+        return eventNames.map((eventName) => {
+            return {
+                name: eventName + ':' + this.type,
+                handler: (event, window) => this.eventHandler(event, window)
+            };
+        });
     }
 
     private isTriggeredByEvent(event, context) {
@@ -266,6 +275,22 @@ export abstract class TriggeredAbilityBase extends CardAbility {
             ) {
                 window.addTriggeredAbilityToWindow(context);
             }
+        }
+    }
+
+    protected override afterSetState(oldState: ITriggeredAbilityState): void {
+        if (this.isRegistered !== oldState.isRegistered) {
+            if (this.isRegistered) {
+                this.registerEvents();
+            } else {
+                this.unregisterEvents();
+            }
+        }
+    }
+
+    public override cleanupOnRemove(oldState: ITriggeredAbilityState): void {
+        if (oldState.isRegistered) {
+            this.unregisterEvents();
         }
     }
 }

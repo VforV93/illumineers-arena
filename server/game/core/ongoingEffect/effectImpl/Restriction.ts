@@ -1,5 +1,5 @@
 import type { AbilityContext } from '../../ability/AbilityContext';
-import { OngoingEffectValueWrapper } from './OngoingEffectValueWrapper';
+import { OngoingEffectValueWrapperBase } from './OngoingEffectValueWrapper';
 import type { Card } from '../../card/Card';
 import type { FormatMessage } from '../../chat/GameChat';
 import { AbilityRestriction } from '../../Constants';
@@ -14,7 +14,7 @@ export interface RestrictionProperties {
 }
 
 @registerState({ copyMode: 'shallow', autoInitialize: false })
-export class Restriction extends OngoingEffectValueWrapper<Restriction> {
+export class Restriction extends OngoingEffectValueWrapperBase<Restriction> {
     public readonly type: string;
     public restrictedActionCondition?: (context: AbilityContext, source: Card) => boolean;
 

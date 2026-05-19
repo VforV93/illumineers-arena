@@ -107,7 +107,7 @@ export abstract class CostAdjuster extends GameObjectBase<ICostAdjusterState> {
 
         this.limit = properties.limit;
         if (this.limit) {
-            this.limit.registerEvents(game);
+            this.limit.registerEvents();
         }
 
         this.matchAbilityCosts = !!properties.matchAbilityCosts;
@@ -219,7 +219,7 @@ export abstract class CostAdjuster extends GameObjectBase<ICostAdjusterState> {
 
     public unregisterEvents(): void {
         this._isCancelled = true;
-        this.limit?.unregisterEvents(this.game);
+        this.limit?.unregisterEvents();
     }
 
     private checkMatch(card: Card) {

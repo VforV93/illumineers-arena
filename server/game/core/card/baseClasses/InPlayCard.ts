@@ -226,15 +226,15 @@ export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends I
 
     /** Add a constant ability on the card that decreases its cost under the given condition */
     protected addDecreaseCostAbility(properties: IDecreaseCostAbilityProps<this>): IConstantAbilityProps<this> {
-        return this.addConstantAbility(this.createConstantAbility(this.generateDecreaseCostAbilityProps(properties)));
+        return this.addConstantAbility(this.generateDecreaseCostAbilityProps(properties));
     }
 
     protected addPlayRestrictionAbility(properties: IPlayRestrictionAbilityProps): IConstantAbilityProps<this> {
-        return this.addConstantAbility(this.createConstantAbility({
+        return this.addConstantAbility({
             title: properties.title,
             sourceZoneFilter: WildcardZoneName.Any,
             ongoingEffect: AbilityHelper.ongoingEffects.cardCannot({ cannot: AbilityRestriction.Play, restrictedActionCondition: properties.restrictedActionCondition })
-        }));
+        });
     }
 
     // /** Add a constant ability on the card that ignores all aspect penalties under the given condition */

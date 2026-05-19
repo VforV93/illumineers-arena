@@ -3,6 +3,7 @@ import { WildcardZoneName } from '../../Constants';
 import type { IConstantAbility } from '../../ongoingEffect/IConstantAbility';
 import type { Card, CardConstructor, ICardState } from '../Card';
 import * as Contract from '../../utils/Contract';
+import type { ConstantAbility } from '../../ongoingEffect/ConstantAbility';
 
 export interface IConstantAbilityRegistrar<T extends Card> {
     addConstantAbility(properties: IConstantAbilityProps<T>): IConstantAbility;
@@ -21,9 +22,10 @@ export function WithConstantAbilities<TBaseClass extends CardConstructor<TState>
             const ability = this.createConstantAbility(properties);
             // This check is necessary to make sure on-play cost-reduction effects are registered
             if (ability.sourceZoneFilter === WildcardZoneName.Any) {
-                ability.registeredEffects = this.addEffectToEngine(ability);
+                ability.registeredEffects = this.addEffectToEngine(ability.buildEffectFactoryProps());
             }
-            this.constantAbilities.push(ability);
+            // @stateRefArray requires assignment (not mutation) to update the underlying state
+            this.constantAbilities = [...this.constantAbilities, ability];
             return ability;
         }
 
@@ -51,19 +53,25 @@ export function WithConstantAbilities<TBaseClass extends CardConstructor<TState>
              */
         public addGainedConstantAbility(properties: IConstantAbilityProps<this>): string {
             const addedAbility = this.createConstantAbility(properties);
-            this.constantAbilities.push(addedAbility);
-            addedAbility.registeredEffects = this.addEffectToEngine(addedAbility);
+            // @stateRefArray requires assignment (not mutation) to update the underlying state
+            this.constantAbilities = [...this.constantAbilities, addedAbility];
+            addedAbility.registeredEffects = this.addEffectToEngine(addedAbility.buildEffectFactoryProps());
 
             return addedAbility.uuid;
         }
 
         /** Removes a dynamically gained constant ability and unregisters its effects */
         public removeGainedConstantAbility(removeAbilityUuid: string): void {
-            let abilityToRemove: IConstantAbility = null;
-            const remainingAbilities: IConstantAbility[] = [];
+            this.removeConstantAbility(removeAbilityUuid, false);
+        }
+
+        /** Removes a dynamically gained constant ability and unregisters its effects */
+        public removeConstantAbility(removeAbilityUuid: string, printedAbility: boolean): void {
+            let abilityToRemove: ConstantAbility = null;
+            const remainingAbilities: ConstantAbility[] = [];
 
             for (const constantAbility of this.constantAbilities) {
-                if (constantAbility.uuid === removeAbilityUuid) {
+                if (constantAbility.uuid === removeAbilityUuid && constantAbility.printedAbility === printedAbility) {
                     if (abilityToRemove) {
                         Contract.fail(`Expected to find one instance of gained ability '${abilityToRemove.abilityIdentifier}' on card ${this.internalName} to remove but instead found multiple`);
                     }

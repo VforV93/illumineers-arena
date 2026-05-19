@@ -1,4 +1,3 @@
-import type { Zone } from '../../../Interfaces';
 import type { MoveZoneDestination } from '../../Constants';
 import { ZoneName, type Play } from '../../Constants';
 import type Game from '../../Game';
@@ -6,6 +5,7 @@ import type { IInPlayCard, IInPlayCardState, InPlayCardConstructor } from '../ba
 import { InitializeCardStateOption } from '../Card';
 import { WithUnderZone, type ICardWithUnderZoneProperty } from './UnderZone';
 import * as EnumHelpers from '../../utils/EnumHelpers';
+import { registerStateBase } from '../../state/class-decorators';
 
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
@@ -19,7 +19,8 @@ export interface IItemCard extends IInPlayCard, ICardWithUnderZoneProperty {
 export function WithItemProperties<TBaseClass extends InPlayCardConstructor<TState>, TState extends IInPlayCardState>(BaseClass: TBaseClass) {
     const ItemWithUnderZoneClass = WithUnderZone(BaseClass);
 
-    return class AsItem extends (ItemWithUnderZoneClass as typeof ItemWithUnderZoneClass & InPlayCardConstructor<TState & IItemPropertiesCardState>) implements IItemCard {
+    @registerStateBase()
+    class AsItem extends ItemWithUnderZoneClass implements IItemCard {
         public static registerRulesListeners(game: Game) {
             // register listeners also here like CharacterProperties?
         }
@@ -47,14 +48,16 @@ export function WithItemProperties<TBaseClass extends InPlayCardConstructor<TSta
         }
 
         // ***************************************** ----- ----- ----- *****************************************
-        protected override afterSetState(oldState) {
-            super.afterSetState(oldState);
-            // STATE: I don't wholly trust this covers all cases, but it's a good start at least.
-            if (oldState.zone?.uuid !== this.zone?.uuid) {
-                const oldZone = this.game.gameObjectManager.get<Zone>(oldState.zone);
-                this.movedFromZone = oldZone?.name;
-                this.resolveAbilitiesForNewZone();
-            }
-        }
-    };
+        // protected override afterSetState(oldState) {
+        //     super.afterSetState(oldState);
+        //     // STATE: I don't wholly trust this covers all cases, but it's a good start at least.
+        //     if (oldState.zone?.uuid !== this.zone?.uuid) {
+        //         const oldZone = this.game.gameObjectManager.get<Zone>(oldState.zone);
+        //         this.movedFromZone = oldZone?.name;
+        //         this.resolveAbilitiesForNewZone();
+        //     }
+        // }
+    }
+
+    return AsItem;
 }

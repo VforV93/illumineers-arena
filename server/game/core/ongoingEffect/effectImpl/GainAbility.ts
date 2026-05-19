@@ -4,20 +4,36 @@ import type { Card } from '../../card/Card';
 import type { FormatMessage } from '../../chat/GameChat';
 import { AbilityType } from '../../Constants';
 import type Game from '../../Game';
+import type { GameObjectId, IGameObjectBaseState } from '../../GameObjectBase';
 import { registerState } from '../../state/class-decorators';
 import { stateRef, statePrimitive, stateValue } from '../../state/state-decorators';
 import * as Contract from '../../utils/Contract';
-import { OngoingEffectValueWrapper } from './OngoingEffectValueWrapper';
+import { OngoingEffectValueWrapperBase } from './OngoingEffectValueWrapper';
+
+export interface IGainAbilityState extends IGameObjectBaseState {
+    abilityIdentifier: string;
+    abilityUuidByTargetCard: Map<string, string>;
+    gainAbilitySource: GameObjectId<Card>;
+    source: GameObjectId<Card>;
+}
 
 @registerState({ copyMode: 'shallow', autoInitialize: false })
-export class GainAbility extends OngoingEffectValueWrapper<IAbilityPropsWithType> {
+export class GainAbility extends OngoingEffectValueWrapperBase<IAbilityPropsWithType> {
     public readonly abilityType: AbilityType;
     public readonly properties: IAbilityPropsWithType;
 
-    @statePrimitive() private accessor _abilityIdentifier: string = '';
-    @stateValue<Map<string, string>>() private accessor _abilityUuidByTargetCard: Map<string, string> = new Map();
     @stateRef<Card>() private accessor _gainAbilitySource: Card | null = null;
     @stateRef<Card>() private accessor _source: Card | null = null;
+    @statePrimitive() private accessor _abilityIdentifier: string = '';
+    @stateValue<Map<string, string>>() private accessor _abilityUuidByTargetCard: Map<string, string> = new Map();
+
+    public get gainAbilitySource() {
+        return this._gainAbilitySource;
+    }
+
+    private get source() {
+        return this._source;
+    }
 
     private static abilityDescription?(props: IAbilityPropsWithType): string {
         if (props.type === AbilityType.Triggered && 'when' in props) {
@@ -72,14 +88,14 @@ export class GainAbility extends OngoingEffectValueWrapper<IAbilityPropsWithType
         super.setContext(context);
 
         this._source = this.context.source;
-        this._gainAbilitySource = this._source;
+        this._gainAbilitySource = this.source;
     }
 
     public override apply(target: InPlayCard) {
         Contract.assertNotNullLike(this._gainAbilitySource, 'gainAbility.apply() called before gainAbility.setContext()');
         Contract.assertDoesNotHaveKey(this._abilityUuidByTargetCard, target.uuid, `Attempting to apply gain ability effect '${this._abilityIdentifier}' to card ${target.internalName} twice`);
 
-        const properties = Object.assign(this.getValue(), { gainAbilitySource: this._gainAbilitySource, abilityIdentifier: this._abilityIdentifier });
+        const properties = Object.assign(this.getValue(), { gainAbilitySource: this.gainAbilitySource, abilityIdentifier: this._abilityIdentifier });
 
         let gainedAbilityUuid: string;
         switch (properties.type) {
@@ -139,5 +155,9 @@ export class GainAbility extends OngoingEffectValueWrapper<IAbilityPropsWithType
         }
 
         this._abilityUuidByTargetCard.delete(target.uuid);
+    }
+
+    public override isGainAbility(): this is GainAbility {
+        return true;
     }
 }

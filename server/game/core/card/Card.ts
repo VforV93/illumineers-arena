@@ -1,4 +1,5 @@
 import type { IOngoingEffectSourceState } from '../ongoingEffect/OngoingEffectSource';
+import type { OngoingEffect } from '../ongoingEffect/OngoingEffect';
 import type { ICardDataJson } from '../../../utils/cardData/CardDataInterfaces';
 import {
     AbilityRestriction,
@@ -21,8 +22,7 @@ import type { KeywordName, MoveZoneDestination, Rarity } from '../Constants';
 import * as Contract from '../utils/Contract';
 import { registerStateBase } from '../state/class-decorators';
 import { stateRef, stateRefArray, stateRefRequired, statePrimitive, stateValue } from '../state/state-decorators';
-import type { IConstantAbility } from '../ongoingEffect/IConstantAbility';
-import { OngoingEffectSource } from '../ongoingEffect/OngoingEffectSource';
+import { OngoingEffectSourceBase } from '../ongoingEffect/OngoingEffectSource';
 import { getPrintedAttributesOverride } from '../ongoingEffect/effectImpl/PrintedAttributesOverride';
 import * as KeywordHelpers from '../ability/KeywordHelpers';
 import type { IConstantAbilityProps, IEffectAbilityProps, ISetId, ITriggeredAbilityProps, Zone } from '../../Interfaces';
@@ -36,7 +36,6 @@ import type { ICardWithDamageProperty } from './propertyMixins/Damage';
 import type { PlayerOrCardAbility } from '../ability/PlayerOrCardAbility';
 import { EffectAbility } from '../ability/EffectAbility';
 import TriggeredAbility from '../ability/TriggeredAbility';
-import { v4 as uuidv4 } from 'uuid';
 import { ConstantAbility } from '../ongoingEffect/ConstantAbility';
 import type { ICardWithConstantAbilities } from './propertyMixins/ConstantAbilityRegistration';
 import type { ICharacterCard } from './propertyMixins/CharacterProperties';
@@ -96,7 +95,7 @@ export enum InitializeCardStateOption {
  * to the specific card type or one of the union types in `CardTypes.js` as needed.
  */
 @registerStateBase()
-export class Card<T extends ICardState = ICardState> extends OngoingEffectSource<T> {
+export class Card<T extends ICardState = ICardState> extends OngoingEffectSourceBase<T> {
     public override alwaysTrackState = true;
 
     public static checkHasNonKeywordRulesText(cardData: ICardDataJson) {
@@ -134,13 +133,13 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     protected readonly backsidePrintedSubtypes: Set<Subtype>;
 
     @stateRefArray<EffectAbility>() protected accessor effectAbilities: EffectAbility[] = [];
-    protected constantAbilities: IConstantAbility[] = [];
+    @stateRefArray<ConstantAbility>() protected accessor constantAbilities: ConstantAbility[] = [];
+    @stateRefArray<TriggeredAbility>() protected accessor triggeredAbilities: TriggeredAbility[] = [];
     protected printedTextAbilities: IPrintedTextAbility[] = [];
     protected disableWhenDefeatedCheck = false;
     protected disableOnAttackCheck = false;
     protected disableWhenPlayedCheck = false;
     protected disableWhenPlayedUsingShift = false;
-    @stateRefArray<TriggeredAbility>() protected accessor triggeredAbilities: TriggeredAbility[] = [];
 
     @stateRefRequired<Player>() public accessor controller!: Player;
     @stateRef<Zone>() public accessor zone: Zone | null = null;
@@ -374,7 +373,19 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
      * `SWU 7.3.1`: A constant ability is always in effect while the card it is on is in play. Constant abilities
      * don’t have any special text styling
      */
-    public getConstantAbilities(): IConstantAbility[] {
+    public getConstantAbilities(): ConstantAbility[] {
+        // TODO: implement this
+        // if (this.isFullyBlanked()) {
+        //     return [];
+        // }
+
+        // const constantAbilities = this.constantAbilities as ConstantAbility[];
+
+        // if (this.hasOngoingEffect(EffectName.BlankExceptFromSourceCard)) {
+        //     // Only return triggered abilities gained from the source of the blanking effect
+        //     return constantAbilities.filter((ability) => this.canGainAbilityFromSource(ability.sourceCard));
+        // }
+
         return this.constantAbilities;
     }
 
@@ -470,12 +481,8 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return new EffectAbility(this.game, this, Object.assign(this.buildGeneralAbilityProps('action'), properties));
     }
 
-    public createConstantAbility<TSource extends Card = this>(properties: IConstantAbilityProps<TSource>): IConstantAbility {
-        return new ConstantAbility(this.game, this, {
-            ...this.buildGeneralAbilityProps('constant'),
-            uuid: uuidv4(),
-            ...properties
-        });
+    public createConstantAbility<TSource extends Card = this>(properties: IConstantAbilityProps<TSource>): ConstantAbility {
+        return new ConstantAbility(this.game, this, Object.assign(this.buildGeneralAbilityProps('constant'), properties));
     }
 
     protected createTriggeredAbility<TSource extends Card = this>(properties: ITriggeredAbilityProps<TSource>): TriggeredAbility {
@@ -888,7 +895,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         this.updateConstantAbilityEffectsInternal(this.constantAbilities, from, to);
     }
 
-    protected updateConstantAbilityEffectsInternal(constantAbilities: IConstantAbility[], from: ZoneName, to: ZoneName, allowIdempotentUnregistration = false) {
+    protected updateConstantAbilityEffectsInternal(constantAbilities: readonly ConstantAbility[], from: ZoneName, to: ZoneName, allowIdempotentUnregistration = false) {
         if (!EnumHelpers.isPlay(to) || from === ZoneName.Discard) {  // || from === ZoneName.Capture
             this.removeLastingEffects();
         }
@@ -901,7 +908,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
                 !EnumHelpers.cardZoneMatches(from, constantAbility.sourceZoneFilter) &&
                 EnumHelpers.cardZoneMatches(to, constantAbility.sourceZoneFilter)
             ) {
-                constantAbility.registeredEffects = this.addEffectToEngine(constantAbility);
+                constantAbility.registeredEffects = this.addEffectToEngine(constantAbility.buildEffectFactoryProps());
             } else if (
                 EnumHelpers.cardZoneMatches(from, constantAbility.sourceZoneFilter) &&
                 !EnumHelpers.cardZoneMatches(to, constantAbility.sourceZoneFilter)
@@ -912,7 +919,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
                     continue;
                 }
 
-                this.removeEffectFromEngine(constantAbility.registeredEffects);
+                this.removeEffectFromEngine(constantAbility.registeredEffects as OngoingEffect<this>[]);
                 constantAbility.registeredEffects = [];
             }
         }

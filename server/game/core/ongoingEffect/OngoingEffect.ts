@@ -42,7 +42,7 @@ export interface IOngoingEffectState extends IGameObjectBaseState {}
  *                        and the numerical value of the effect, if any.
  */
 @registerStateBase()
-export abstract class OngoingEffect<TTarget extends GameObject> extends GameObjectBase<IOngoingEffectState> {
+export abstract class OngoingEffect<TTarget extends GameObject = GameObject> extends GameObjectBase<IOngoingEffectState> {
     public source: Card;
     // TODO: Can we make GameObject more specific? Can we add generics to the class for AbilityContext?
     public matchTarget: TTarget | ((target: TTarget, context: AbilityContext) => boolean);

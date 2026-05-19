@@ -37,23 +37,30 @@ export function copyState(instance: GameObjectBase, newState: Record<string, unk
                     target[meta.propertyKey] = (src as GameObjectId | null | undefined) ?? null;
                     break;
                 case 'refArray':
-                    target[meta.propertyKey] = Array.isArray(src) ? src.slice() : [];
+                    // Preserve null sentinel — null means "not registered", [] means "registered but empty".
+                    target[meta.propertyKey] = src === null ? null : (Array.isArray(src) ? src.slice() : []);
                     break;
                 case 'refMap':
-                    target[meta.propertyKey] = src instanceof Map ? new Map(src as Map<unknown, GameObjectId>) : new Map();
+                    // Preserve null sentinel — mirrors forceteki's createIdMap(null) → null behaviour.
+                    target[meta.propertyKey] = src === null ? null : (src instanceof Map ? new Map(src as Map<unknown, GameObjectId>) : new Map());
                     break;
                 case 'refSet':
-                    target[meta.propertyKey] = src instanceof Set ? new Set(src as Set<GameObjectId>) : new Set();
+                    // Preserve null sentinel — mirrors forceteki's createIdSet(null) → null behaviour.
+                    target[meta.propertyKey] = src === null ? null : (src instanceof Set ? new Set(src as Set<GameObjectId>) : new Set());
                     break;
                 case 'refRecord': {
-                    const out: Record<string, GameObjectId> = {};
-                    if (src && typeof src === 'object') {
-                        const r = src as Record<string, GameObjectId>;
-                        for (const k in r) {
-                            out[k] = r[k];
+                    if (src === null) {
+                        target[meta.propertyKey] = null;
+                    } else {
+                        const out: Record<string, GameObjectId> = {};
+                        if (src && typeof src === 'object') {
+                            const r = src as Record<string, GameObjectId>;
+                            for (const k in r) {
+                                out[k] = r[k];
+                            }
                         }
+                        target[meta.propertyKey] = out;
                     }
-                    target[meta.propertyKey] = out;
                     break;
                 }
             }

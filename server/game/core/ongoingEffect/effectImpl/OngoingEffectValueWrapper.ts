@@ -1,13 +1,13 @@
 import type { AbilityContext } from '../../ability/AbilityContext';
 import type { FormatMessage } from '../../chat/GameChat';
 import type Game from '../../Game';
-import { GameObjectBase, type IGameObjectBaseState } from '../../GameObjectBase';
-import { registerStateBase } from '../../state/class-decorators';
+import { GameObjectBase } from '../../GameObjectBase';
+import { registerState, registerStateBase } from '../../state/class-decorators';
+import type { GainAbility } from './GainAbility';
 
-export interface IOngoingEffectValueWrapperState extends IGameObjectBaseState {}
 
 @registerStateBase()
-export class OngoingEffectValueWrapper<TValue> extends GameObjectBase<IOngoingEffectValueWrapperState> {
+export class OngoingEffectValueWrapperBase<TValue> extends GameObjectBase {
     private value: TValue;
     public context?: AbilityContext;
     public effectDescription?: FormatMessage;
@@ -37,4 +37,19 @@ export class OngoingEffectValueWrapper<TValue> extends GameObjectBase<IOngoingEf
 
     // eslint-disable-next-line @typescript-eslint/no-empty-function
     public unapply(target): void { }
+
+    public override getGameObjectName() {
+        return 'OngoingEffectValueWrapper';
+    }
+
+    public isGainAbility(): this is GainAbility {
+        return false;
+    }
+}
+
+@registerState({ copyMode: 'shallow', autoInitialize: false })
+export class OngoingEffectValueWrapper<TValue> extends OngoingEffectValueWrapperBase<TValue> {
+    public override getGameObjectName() {
+        return 'OngoingEffectValueWrapper';
+    }
 }

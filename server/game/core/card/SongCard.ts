@@ -110,7 +110,7 @@ export class SongCard extends SongCardParent {
 
     /** Add a constant ability on the card that decreases its cost under the given condition */
     protected addDecreaseCostAbility(properties: IDecreaseCostAbilityProps<this>): void {
-        this.constantAbilities.push(this.createConstantAbility(this.generateDecreaseCostAbilityProps(properties)));
+        this.addConstantAbility(this.generateDecreaseCostAbilityProps(properties));
     }
 
     /** Add a constant ability that prevents this song from being played unless the condition is met */

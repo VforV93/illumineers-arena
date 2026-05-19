@@ -6,7 +6,7 @@ import { CostAdjustType } from '../core/cost/CostAdjuster';
 import type { CalculateOngoingEffect } from '../core/ongoingEffect/effectImpl/DynamicOngoingEffectImpl';
 import { GainAbility } from '../core/ongoingEffect/effectImpl/GainAbility';
 import { GainKeyword } from '../core/ongoingEffect/effectImpl/GainKeyword';
-import { OngoingEffectValueWrapper } from '../core/ongoingEffect/effectImpl/OngoingEffectValueWrapper';
+import { OngoingEffectValueWrapperBase } from '../core/ongoingEffect/effectImpl/OngoingEffectValueWrapper';
 import type { PlayFromDiscardProperties } from '../core/ongoingEffect/effectImpl/PlayFromDiscardProperties';
 import type { StatsModifier } from '../core/ongoingEffect/effectImpl/StatsModifier';
 import StatsModifierWrapper from '../core/ongoingEffect/effectImpl/StatsModifierWrapper';
@@ -21,7 +21,7 @@ import { playerCannot } from './playerCannot';
 
 export = {
     gainSubtype: (subtype: Subtype) => OngoingEffectBuilder.card.static(EffectName.GainSubtype,
-        asThunk((game) => new OngoingEffectValueWrapper(game, subtype, { format: 'give the {0} classification', args: [Helpers.capitalize(subtype)] }))
+        asThunk((game) => new OngoingEffectValueWrapperBase(game, subtype, { format: 'give the {0} classification', args: [Helpers.capitalize(subtype)] }))
     ),
     gainAbility: (properties: IAbilityPropsWithType) => OngoingEffectBuilder.card.static(EffectName.GainAbility, asThunk((game) => new GainAbility(game, properties))),
     gainDamageModificationAbility: (properties: IDamageModificationEffectAbilityPropsWithType) =>
@@ -51,7 +51,7 @@ export = {
             default:
                 return OngoingEffectBuilder.card.static(
                     EffectName.ModifyStats,
-                    asThunk((game) => new OngoingEffectValueWrapper(game, modifier, { format: 'give {0}', args: [StatsModifierWrapper.statsModifierDescription(modifier)] }))
+                    asThunk((game) => new OngoingEffectValueWrapperBase(game, modifier, { format: 'give {0}', args: [StatsModifierWrapper.statsModifierDescription(modifier)] }))
                 );
         }
     },

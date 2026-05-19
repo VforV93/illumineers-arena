@@ -1,7 +1,6 @@
 import { FrameworkDefeatCardSystem } from '../../../gameSystems/FrameworkDefeatCardSystem';
 import type { IDamageSource } from '../../../IDamageOrDefeatSource';
 import { DefeatSourceType } from '../../../IDamageOrDefeatSource';
-import type { Zone } from '../../../Interfaces';
 import type { MoveZoneDestination, Play } from '../../Constants';
 import { EffectName, EventName, KeywordName, StatType, ZoneName } from '../../Constants';
 import type Game from '../../Game';
@@ -28,6 +27,7 @@ import * as EnumHelpers from '../../utils/EnumHelpers';
 import type { GameEvent } from '../../event/GameEvent';
 import type { KeywordWithNumericValue } from '../../ability/KeywordInstance';
 import { BoostAbility } from '../../../abilities/keyword/BoostAbility';
+import { registerStateBase } from '../../state/class-decorators';
 import type { EffectAbility } from '../../ability/EffectAbility';
 import type { PlayerOrCardAbility } from '../../ability/PlayerOrCardAbility';
 
@@ -54,7 +54,8 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
     // create a "base" class that has the damage, hp, and power properties from other mixins
     const StatsAndDamageClass = WithUnderZone(WithDamage(WithPrintedMoveCost(WithPrintedQuestValue(BaseClass))));
 
-    return class AsLocation extends (StatsAndDamageClass as typeof StatsAndDamageClass & InPlayCardConstructor<TState & ILocationPropertiesCardState>) implements ILocationCard {
+    @registerStateBase()
+    class AsLocation extends StatsAndDamageClass implements ILocationCard {
         public static registerRulesListeners(game: Game) {
             game.on(EventName.OnLocationEntersPlay + ':postResolve', (event) => {
                 const card = event.card as Card;
@@ -345,15 +346,7 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
                 };
             }
         }
+    }
 
-        protected override afterSetState(oldState) {
-            super.afterSetState(oldState);
-            // STATE: I don't wholly trust this covers all cases, but it's a good start at least.
-            if (oldState.zone?.uuid !== this.zone?.uuid) {
-                const oldZone = this.game.gameObjectManager.get<Zone>(oldState.zone);
-                this.movedFromZone = oldZone?.name;
-                this.resolveAbilitiesForNewZone();
-            }
-        }
-    };
+    return AsLocation;
 }

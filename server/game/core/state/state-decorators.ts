@@ -224,27 +224,56 @@ export function stateRefRequired<T extends GameObjectBase>() {
 
 /**
  * @stateRefArray<T extends GameObjectBase>() — array of GO refs. Returns a fresh resolved array on get.
- * MVP: readonly view (no UndoArray wiring yet — adopt classes drive that in Phase B as needed).
+ *
+ * Null-aware: setting the field to `null` stores null in state (preserving the null sentinel for
+ * fields that use null to mean "not registered"). The getter returns null when state is null.
+ * This mirrors forceteki's createIdArray behaviour where null values pass through as-is.
+ *
+ * The decorator implementation uses `any` to accept both `T[]` and `T[] | null` field
+ * declarations without TypeScript overload complexity.
  */
+// The stateRefArray/stateRefMap/stateRefSet decorators intentionally use `any` for their
+// ClassAccessorDecorator target/result types so they can accept both nullable and non-nullable
+// field declarations (e.g. `T[] | null` and `T[]`) without requiring separate overloads.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyAccessorTarget = ClassAccessorDecoratorTarget<any, any>;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyAccessorContext = ClassAccessorDecoratorContext<any, any>;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyAccessorResult = ClassAccessorDecoratorResult<any, any>;
+
 export function stateRefArray<T extends GameObjectBase>() {
-    return function <This extends GameObjectBase>(
-        _target: ClassAccessorDecoratorTarget<This, T[]>,
-        context: ClassAccessorDecoratorContext<This, T[]>
-    ): ClassAccessorDecoratorResult<This, T[]> {
+    return function (
+        _target: AnyAccessorTarget,
+        context: AnyAccessorContext
+    ): AnyAccessorResult {
         const key = String(context.name);
         if (context.metadata) {
             recordField(context.metadata, { kind: 'refArray', propertyKey: key });
         }
         return {
-            get(): T[] {
-                const ids = (asStateHolder(this).state[key] as GameObjectId[] | undefined) ?? [];
+            get(): T[] | null {
+                const raw = asStateHolder(this).state[key];
+                if (raw === null) {
+                    // Explicit null stored in state — field was set to null (e.g. "not registered").
+                    return null;
+                }
+                const ids = (raw as GameObjectId[] | undefined) ?? [];
                 const mgr = asStateHolder(this).game.gameObjectManager;
                 return ids.map((id) => mgr.get(id)).filter((x): x is T => !!x);
             },
-            set(value: T[]): void {
-                asStateHolder(this).state[key] = (value ?? []).map((g) => g.getObjectId());
+            set(value: T[] | null): void {
+                if (value === null) {
+                    asStateHolder(this).state[key] = null;
+                } else {
+                    asStateHolder(this).state[key] = (value ?? []).map((g) => g.getObjectId());
+                }
             },
-            init(value: T[] | undefined): T[] {
+            init(value: T[] | null | undefined): T[] | null {
+                if (value === null) {
+                    asStateHolder(this).state[key] = null;
+                    return null;
+                }
                 const arr = value ?? [];
                 asStateHolder(this).state[key] = arr.map((g) => g.getObjectId());
                 return arr;
@@ -254,97 +283,119 @@ export function stateRefArray<T extends GameObjectBase>() {
 }
 
 /**
- * @stateRefMap<K, V extends GameObjectBase>() — Map of GO refs.
- * MVP: returns a freshly-constructed Map<K, V> on get.
+ * @stateRefMap<K, V extends GameObjectBase>() — Map of GO refs backed by an {@link UndoMap}.
+ *
+ * The returned {@link UndoMap} is a live proxy: every mutating call (`.set`, `.delete`, `.clear`)
+ * writes through to `state[key]` immediately, so undo/rollback sees all changes. This mirrors
+ * forceteki's backing-field + UndoMap pattern but uses the cleaner callback-based UndoMap from
+ * proxy-collections rather than class inheritance.
+ *
+ * After {@link copyState} overwrites `state[key]` during rollback, the existing UndoMap instance
+ * automatically reads from the updated state slot (its readState closure reads live). No hydration
+ * step is needed.
  */
 export function stateRefMap<K, V extends GameObjectBase>() {
     return function <This extends GameObjectBase>(
-        _target: ClassAccessorDecoratorTarget<This, Map<K, V>>,
-        context: ClassAccessorDecoratorContext<This, Map<K, V>>
-    ): ClassAccessorDecoratorResult<This, Map<K, V>> {
+        _target: AnyAccessorTarget,
+        context: AnyAccessorContext
+    ): AnyAccessorResult {
         const key = String(context.name);
         if (context.metadata) {
             recordField(context.metadata, { kind: 'refMap', propertyKey: key });
         }
+
+        function makeUndoMap(holder: StateHolder): UndoMap<K, V> {
+            return new UndoMap<K, V>(
+                () => (holder.state[key] as Map<K, string> | undefined) ?? new Map(),
+                (next) => {
+                    holder.state[key] = next;
+                },
+                (id) => holder.game.gameObjectManager.get(id as GameObjectId) as V
+            );
+        }
+
         return {
-            get(): Map<K, V> {
-                const inner = (asStateHolder(this).state[key] as Map<K, GameObjectId> | undefined) ?? new Map();
-                const mgr = asStateHolder(this).game.gameObjectManager;
-                const out = new Map<K, V>();
-                for (const [k, id] of inner) {
-                    const v = mgr.get(id) as V | null;
-                    if (v) {
-                        out.set(k, v);
-                    }
-                }
-                return out;
+            get(this: This): UndoMap<K, V> {
+                return _target.get.call(this) as UndoMap<K, V>;
             },
-            set(value: Map<K, V>): void {
-                const inner = new Map<K, GameObjectId>();
+            set(this: This, value: UndoMap<K, V>): void {
+                const holder = asStateHolder(this);
+                const inner = new Map<K, string>();
                 if (value) {
                     for (const [k, v] of value) {
-                        inner.set(k, v.getObjectId());
+                        inner.set(k, v.uuid);
                     }
                 }
-                asStateHolder(this).state[key] = inner;
+                holder.state[key] = inner;
+                _target.set.call(this, makeUndoMap(holder));
             },
-            init(value: Map<K, V> | undefined): Map<K, V> {
-                const inner = new Map<K, GameObjectId>();
+            init(this: This, value: Map<K, V> | undefined): UndoMap<K, V> {
+                const holder = asStateHolder(this);
+                const inner = new Map<K, string>();
                 if (value) {
                     for (const [k, v] of value) {
-                        inner.set(k, v.getObjectId());
+                        inner.set(k, v.uuid);
                     }
                 }
-                asStateHolder(this).state[key] = inner;
-                return value ?? new Map();
+                holder.state[key] = inner;
+                return makeUndoMap(holder);
             },
         };
     };
 }
 
 /**
- * @stateRefSet<V extends GameObjectBase>() — Set of GO refs.
+ * @stateRefSet<V extends GameObjectBase>() — Set of GO refs backed by an {@link UndoSet}.
+ *
+ * Like {@link stateRefMap}, mutations (`.add`, `.delete`, `.clear`) write through to `state[key]`
+ * immediately. After {@link copyState} the existing UndoSet instance automatically reflects the
+ * rolled-back state because its readState closure reads live from `state[key]`.
  */
 export function stateRefSet<V extends GameObjectBase>() {
     return function <This extends GameObjectBase>(
-        _target: ClassAccessorDecoratorTarget<This, Set<V>>,
-        context: ClassAccessorDecoratorContext<This, Set<V>>
-    ): ClassAccessorDecoratorResult<This, Set<V>> {
+        _target: AnyAccessorTarget,
+        context: AnyAccessorContext
+    ): AnyAccessorResult {
         const key = String(context.name);
         if (context.metadata) {
             recordField(context.metadata, { kind: 'refSet', propertyKey: key });
         }
+
+        function makeUndoSet(holder: StateHolder): UndoSet<V> {
+            return new UndoSet<V>(
+                () => (holder.state[key] as Set<string> | undefined) ?? new Set(),
+                (next) => {
+                    holder.state[key] = next;
+                },
+                (id) => holder.game.gameObjectManager.get(id as GameObjectId) as V
+            );
+        }
+
         return {
-            get(): Set<V> {
-                const inner = (asStateHolder(this).state[key] as Set<GameObjectId> | undefined) ?? new Set();
-                const mgr = asStateHolder(this).game.gameObjectManager;
-                const out = new Set<V>();
-                for (const id of inner) {
-                    const v = mgr.get(id) as V | null;
-                    if (v) {
-                        out.add(v);
-                    }
-                }
-                return out;
+            get(this: This): UndoSet<V> {
+                return _target.get.call(this) as UndoSet<V>;
             },
-            set(value: Set<V>): void {
-                const inner = new Set<GameObjectId>();
+            set(this: This, value: UndoSet<V>): void {
+                const holder = asStateHolder(this);
+                const inner = new Set<string>();
                 if (value) {
                     for (const v of value) {
-                        inner.add(v.getObjectId());
+                        inner.add(v.uuid);
                     }
                 }
-                asStateHolder(this).state[key] = inner;
+                holder.state[key] = inner;
+                _target.set.call(this, makeUndoSet(holder));
             },
-            init(value: Set<V> | undefined): Set<V> {
-                const inner = new Set<GameObjectId>();
+            init(this: This, value: Set<V> | undefined): UndoSet<V> {
+                const holder = asStateHolder(this);
+                const inner = new Set<string>();
                 if (value) {
                     for (const v of value) {
-                        inner.add(v.getObjectId());
+                        inner.add(v.uuid);
                     }
                 }
-                asStateHolder(this).state[key] = inner;
-                return value ?? new Set();
+                holder.state[key] = inner;
+                return makeUndoSet(holder);
             },
         };
     };
@@ -352,6 +403,11 @@ export function stateRefSet<V extends GameObjectBase>() {
 
 /**
  * @stateRefRecord<V extends GameObjectBase>() — Record<string, V> of GO refs.
+ *
+ * Unlike {@link stateRefMap}/{@link stateRefSet}, this reconstructs the record on every get and does
+ * NOT track in-place mutations (e.g. `record[k] = v` won't update state). Prefer {@link stateRefMap}
+ * when in-place mutation support is needed. Matches forceteki's UndoSafeRecord proxy approach in
+ * intent but not implementation — a proxy-based variant can be added if required.
  */
 export function stateRefRecord<V extends GameObjectBase>() {
     return function <This extends GameObjectBase>(

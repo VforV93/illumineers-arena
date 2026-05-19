@@ -6,7 +6,7 @@ import DetachedOngoingEffectImpl from './effectImpl/DetachedOngoingEffectImpl';
 import type { CalculateOngoingEffect } from './effectImpl/DynamicOngoingEffectImpl';
 import DynamicOngoingEffectImpl from './effectImpl/DynamicOngoingEffectImpl';
 import type { OngoingEffectImpl } from './effectImpl/OngoingEffectImpl';
-import { OngoingEffectValueWrapper } from './effectImpl/OngoingEffectValueWrapper';
+import { OngoingEffectValueWrapperBase } from './effectImpl/OngoingEffectValueWrapper';
 import StaticOngoingEffectImpl from './effectImpl/StaticOngoingEffectImpl';
 import { OngoingCardEffect } from './OngoingCardEffect';
 import { OngoingPlayerEffect } from './OngoingPlayerEffect';
@@ -18,7 +18,7 @@ interface MarkedThunk<T> {
     [ONGOING_EFFECT_THUNK_MARKER]: true;
 }
 
-export function asThunk<TImpl extends OngoingEffectImpl<any> | OngoingEffectValueWrapper<any>>(
+export function asThunk<TImpl extends OngoingEffectImpl<any> | OngoingEffectValueWrapperBase<any>>(
     fn: (game: Game) => TImpl
 ): MarkedThunk<TImpl> {
     (fn as any)[ONGOING_EFFECT_THUNK_MARKER] = true;
@@ -31,12 +31,12 @@ function isMarkedThunk(value: any): value is MarkedThunk<any> {
 
 function resolveStaticImpl<TValue>(
     type: EffectName,
-    value: OngoingEffectValueWrapper<TValue> | TValue | MarkedThunk<OngoingEffectImpl<TValue> | OngoingEffectValueWrapper<TValue>> | undefined,
+    value: OngoingEffectValueWrapperBase<TValue> | TValue | MarkedThunk<OngoingEffectImpl<TValue> | OngoingEffectValueWrapperBase<TValue>> | undefined,
     game: Game
 ): OngoingEffectImpl<TValue> {
     if (isMarkedThunk(value)) {
         const result = value(game);
-        if (result instanceof OngoingEffectValueWrapper) {
+        if (result instanceof OngoingEffectValueWrapperBase) {
             return new StaticOngoingEffectImpl(game, type, result);
         }
         return result as OngoingEffectImpl<TValue>;
@@ -46,7 +46,7 @@ function resolveStaticImpl<TValue>(
 
 export const OngoingEffectBuilder = {
     card: {
-        static: <TValue>(type: EffectName, value?: OngoingEffectValueWrapper<TValue> | TValue | MarkedThunk<OngoingEffectImpl<TValue> | OngoingEffectValueWrapper<TValue>>): IOngoingCardEffectGenerator => (game: Game, source: Card, props: IOngoingCardEffectProps) => {
+        static: <TValue>(type: EffectName, value?: OngoingEffectValueWrapperBase<TValue> | TValue | MarkedThunk<OngoingEffectImpl<TValue> | OngoingEffectValueWrapperBase<TValue>>): IOngoingCardEffectGenerator => (game: Game, source: Card, props: IOngoingCardEffectProps) => {
             const impl = resolveStaticImpl(type, value, game);
             return new OngoingCardEffect(game, source, props, impl);
         },
@@ -54,7 +54,7 @@ export const OngoingEffectBuilder = {
             new OngoingCardEffect(game, source, props, new DynamicOngoingEffectImpl(game, type, value)),
     },
     player: {
-        static: <TValue>(type: EffectName, value?: OngoingEffectValueWrapper<TValue> | TValue | MarkedThunk<OngoingEffectImpl<TValue> | OngoingEffectValueWrapper<TValue>>): IOngoingPlayerEffectGenerator => (game: Game, source: Card, props: IOngoingPlayerEffectProps) => {
+        static: <TValue>(type: EffectName, value?: OngoingEffectValueWrapperBase<TValue> | TValue | MarkedThunk<OngoingEffectImpl<TValue> | OngoingEffectValueWrapperBase<TValue>>): IOngoingPlayerEffectGenerator => (game: Game, source: Card, props: IOngoingPlayerEffectProps) => {
             const impl = resolveStaticImpl(type, value, game);
             return new OngoingPlayerEffect(game, source, props, impl);
         },

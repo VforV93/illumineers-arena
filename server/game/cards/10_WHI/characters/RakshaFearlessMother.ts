@@ -1,4 +1,3 @@
-import AbilityHelper from '../../../AbilityHelper';
 import type { IAbilityLimit } from '../../../core/ability/AbilityLimit';
 import type { AbilityContext } from '../../../core/ability/AbilityContext';
 import { CharacterCard } from '../../../core/card/CharacterCard';
@@ -32,7 +31,7 @@ export default class RakshaFearlessMother extends CharacterCard {
     private getOnPatrolLimit(): IAbilityLimit {
         if (!this.onPatrolLimit) {
             this.onPatrolLimit = this.game.abilityLimit.perRound(1);
-            this.onPatrolLimit.registerEvents(this.game);
+            this.onPatrolLimit.registerEvents();
         }
 
         return this.onPatrolLimit;

@@ -5,7 +5,7 @@ import type { CardAbility } from './CardAbility.js';
 import type Game from '../Game.js';
 import { GameObjectBase, type IGameObjectBaseState } from '../GameObjectBase.js';
 import { registerState, registerStateBase } from '../state/class-decorators.js';
-import { statePrimitive } from '../state/state-decorators.js';
+import { statePrimitive, stateValue } from '../state/state-decorators.js';
 
 export interface IAbilityLimit {
     ability?: CardAbility;
@@ -33,9 +33,8 @@ export abstract class AbilityLimit<T extends IAbilityLimitState = IAbilityLimitS
     public override alwaysTrackState = true;
 
     public ability?: CardAbility;
-    public currentUser: null | string = null;
-    // TODO(Phase C+): migrate useCount + currentUser to @stateValue once construction is stable.
-    protected useCount = new Map<string, number>();
+    @statePrimitive() public accessor currentUser: null | string = null;
+    @stateValue<Map<string, number>>() protected accessor useCount: Map<string, number> = new Map();
 
     public abstract clone(): IAbilityLimit;
     public abstract isRepeatable(): boolean;

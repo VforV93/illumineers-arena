@@ -105,7 +105,7 @@ export class ActionWindow extends UiPrompt {
     private resolveAbility(context: AbilityContext, continueQuestAll = false) {
         const resolver = this.game.resolveAbility(context);
         this.game.queueSimpleStep(() => {
-            if (resolver.resolutionComplete) {
+            if (resolver.resolutionCommitted) {
                 this.setPassStatus(false);
                 if (continueQuestAll) {
                     this.tryQuestNextCard();

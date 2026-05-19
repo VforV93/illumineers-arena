@@ -590,6 +590,7 @@ class Game extends EventEmitter {
     * "then" / "if you do" steps (see EventWindow pipeline), typically for framework defeat (banish).
     */
     addSubwindowEvents(events) {
+        Contract.assertNotNullLike(this.currentEventWindow, 'addSubwindowEvents called outside any active event window');
         this.currentEventWindow.addSubwindowEvents(events);
     }
 

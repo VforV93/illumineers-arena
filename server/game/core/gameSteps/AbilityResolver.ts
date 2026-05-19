@@ -20,7 +20,7 @@ export interface IPassAbilityHandler {
 
 export class AbilityResolver extends BaseStepWithPipeline {
     public context: AbilityContext;
-    public resolutionComplete: boolean;
+    public resolutionCommitted: boolean;
     public canCancel: boolean;
     public cancelled: boolean;
 
@@ -51,7 +51,7 @@ export class AbilityResolver extends BaseStepWithPipeline {
          * Indicates to the calling pipeline that this ability is done resolving.
          * Otherwise, repeat ability resolution (e.g. if the user clicked "cancel" halfway through)
          */
-        this.resolutionComplete = false;
+        this.resolutionCommitted = false;
 
         // if canCancel is not provided, we default to true if there is no previous ability resolver
         // this prevents us from trying to cancel an "inner" ability while the outer one still resolves
@@ -79,7 +79,7 @@ export class AbilityResolver extends BaseStepWithPipeline {
                 : this.context.player.opponent,
             handler: () => {
                 this.cancelled = true;
-                this.resolutionComplete = true;
+                this.resolutionCommitted = true;
             }
         } : null;
     }
@@ -104,7 +104,7 @@ export class AbilityResolver extends BaseStepWithPipeline {
 
         if (this.context.ability.meetsRequirements(this.context, this.ignoredRequirements, true) !== '') {
             this.cancelled = true;
-            this.resolutionComplete = true;
+            this.resolutionCommitted = true;
             return;
         }
 
@@ -193,7 +193,7 @@ export class AbilityResolver extends BaseStepWithPipeline {
     // covers both clauses; missing `then` here would silently drop a `then` continuation when
     // its first step cancelled.
     private checkResolveIfYouDoNot() {
-        if (!this.cancelled || !this.resolutionComplete) {
+        if (!this.cancelled || !this.resolutionCommitted) {
             return;
         }
 
@@ -233,7 +233,7 @@ export class AbilityResolver extends BaseStepWithPipeline {
             this.context.ability.getCosts(this.context).length === 0
         ) {
             this.cancelled = true;
-            this.resolutionComplete = true;
+            this.resolutionCommitted = true;
         }
     }
 
@@ -340,7 +340,7 @@ export class AbilityResolver extends BaseStepWithPipeline {
 
         this.game.queueSimpleStep(() => {
             if (!this.cancelled && !this.costResults.cancelled) {
-                this.resolutionComplete = true;
+                this.resolutionCommitted = true;
             }
         }, 'mark resolution committed');
     }
@@ -359,7 +359,7 @@ export class AbilityResolver extends BaseStepWithPipeline {
 
         this.game.queueSimpleStep(() => {
             if (this.costResults.cancelled) {
-                if (this.resolutionComplete) {
+                if (this.resolutionCommitted) {
                     this.game.addMessage('{0} attempted to use {1}, but did not successfully pay the required costs', this.context.player, this.context.source);
                 }
                 this.cancelled = true;
@@ -368,7 +368,7 @@ export class AbilityResolver extends BaseStepWithPipeline {
 
             if (costEvents.length > 0) {
                 this.costResults.canCancel = false;
-                this.resolutionComplete = true;
+                this.resolutionCommitted = true;
                 this.game.openEventWindow(costEvents);
             }
         }, `check + pay cost '${cost.constructor.name}'`);
@@ -460,7 +460,7 @@ export class AbilityResolver extends BaseStepWithPipeline {
             // if we hit an error resolving an ability, try to close out the ability gracefully and move on
             // to see if we can preserve a playable game state
             this.cancelled = true;
-            this.resolutionComplete = true;
+            this.resolutionCommitted = true;
 
             return true;
         }

@@ -211,6 +211,46 @@ describe('Snapshot types', function () {
             });
         });
 
+        describe('Challenge rollback', function () {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        character: [{ card: 'gaston_arrogant hunter' }],
+                        inkwell: 5
+                    },
+                    player2: {
+                        character: [{ card: 'doc_bold knight', exerted: true, damage: 1 }]
+                    }
+                });
+            });
+
+            it('rollback restores both characters after a challenge that banishes the target', function () {
+                const { context } = contextRef;
+
+                // gaston (s=4 w=2) vs doc (s=1 w=3 dmg=1) — gaston deals 4, doc has 3-1=2 willpower remaining → defeat
+                const snapshotId = contextRef.snapshot.takeManualSnapshot(context.player1Object);
+
+                context.player1.clickCard(context.gastonArrogantHunter);
+                context.player1.clickPrompt('Challenge');
+                context.player1.clickCard(context.docBoldKnight);
+
+                expect(context.docBoldKnight).toBeInZone('discard');
+                expect(context.gastonArrogantHunter.exerted).toBeTrue();
+
+                // Rollback
+                contextRef.snapshot.rollbackToSnapshot({
+                    type: 'manual',
+                    playerId: context.player1Object.id,
+                    snapshotId
+                });
+
+                expect(context.docBoldKnight).toBeInZone('character');
+                expect(context.docBoldKnight.damage).toBe(1);
+                expect(context.gastonArrogantHunter.exerted).toBeFalse();
+            });
+        });
+
         describe('Manual snapshot taken mid-turn after partial actions', function () {
             beforeEach(function () {
                 return contextRef.setupTestAsync({

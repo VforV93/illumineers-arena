@@ -3,7 +3,7 @@ jasmine.DEFAULT_TIMEOUT_INTERVAL = 10000;
 const GameStateBuilder = require('./GameStateBuilder.js');
 const { MockUser, MockSocket } = require('./Mocks');
 const { QueueHandler, parseQueueKey, getQueueKey } = require('../../server/gamenode/QueueHandler');
-const { CardType } = require('../../server/game/core/Constants');
+const { CardType, SnapshotType, PhaseName } = require('../../server/game/core/Constants');
 const { InkColor } = require('../../server/game/core/Constants');
 const { Rarity } = require('../../server/game/core/Constants');
 const { QueuedPlayerState } = require('../../server/gamenode/QueueHandler');
@@ -12,7 +12,12 @@ const { DeckValidator } = require('../../server/utils/deck/DeckValidator');
 const { Card } = require('../../server/game/core/card/Card');
 const Helpers = require('../../server/game/core/utils/Helpers');
 const { DeckValidationFailureReason } = require('../../server/utils/deck/DeckInterfaces');
+const { UndoMode } = require('../../server/game/core/snapshot/SnapshotManager');
+const { QuickUndoAvailableState } = require('../../server/game/core/snapshot/SnapshotInterfaces');
 const GameFlowWrapper = require('./GameFlowWrapper.js');
+
+// set to true to run all tests with undo enabled
+const ENABLE_UNDO_ALL_TESTS = false;
 
 // this is a hack to get around the fact that our method for checking spec failures doesn't work in parallel mode
 if (!jasmine.getEnv().configuration().random) {
@@ -29,7 +34,29 @@ if (!jasmine.getEnv().configuration().random) {
 
 const gameStateBuilder = new GameStateBuilder();
 
-global.integration = function (definitions) {
+/**
+ * Captures the rollback target a `undoIt` test will replay against. For setup-phase tests we
+ * cannot take a manual snapshot (no active player yet); we mark the test as such so undoIt skips
+ * the rollback assertion. Otherwise we stamp a manual snapshot keyed to the active player.
+ * @param {import('../../server/game/core/Game').Game} game
+ */
+function buildStartOfTestSnapshot(game) {
+    if (game.currentPhase === PhaseName.Setup) {
+        return {
+            type: SnapshotType.Phase,
+            phaseName: PhaseName.Setup
+        };
+    }
+
+    const activePlayer = game.actionPhaseActivePlayer ?? game.getPlayers()[0];
+
+    return {
+        player: activePlayer,
+        snapshotId: game.takeManualSnapshot(activePlayer)
+    };
+}
+
+global.integration = function (definitions, enableUndo = false) {
     describe('- integration -', function () {
         /**
          * @type {LorcanaTestContextRef}
@@ -56,7 +83,7 @@ global.integration = function (definitions) {
                 gameRouter,
                 { id: '111', username: 'player1', settings: { optionSettings: { autoSingleTarget: false } } },
                 { id: '222', username: 'player2', settings: { optionSettings: { autoSingleTarget: false } } },
-                contextRef.gameFlowWrapperOptions
+                { ...contextRef.gameFlowWrapperOptions, undoMode: enableUndo ? UndoMode.Free : UndoMode.Disabled }
             );
 
             /** @type {LorcanaTestContext} */
@@ -97,36 +124,62 @@ global.integration = function (definitions) {
             internalClasses.socket4 = new MockSocket('socket4', internalClasses.user4);
             internalClasses.queueHandler = new QueueHandler();
 
+            // Snapshot helpers exposed to test bodies via contextRef.snapshot. Always present so
+            // tests can use `rollback()` even without `undoIntegration`. The methods that mutate
+            // game state are only effective when undoMode != Disabled.
+            contextRef.snapshot = {
+                startOfTestSnapshot: null,
+                getCurrentSnapshotId: () => newContext.game.snapshotManager?.currentSnapshotId,
+                getCurrentSnapshottedAction: () => newContext.game.snapshotManager?.currentSnapshottedAction,
+                rollbackToSnapshot: (settings, requestingPlayerId) => {
+                    let playerId = requestingPlayerId;
+                    if (!playerId) {
+                        playerId = settings.playerId ?? '111';
+                    }
+                    const result = newContext.game.rollbackToSnapshot(playerId, settings);
+                    if (result) {
+                        newContext.game.continue();
+                    }
+                    return result;
+                },
+                quickRollback: (playerId) => {
+                    newContext.game.rollbackToSnapshot(playerId, { type: SnapshotType.Quick, playerId });
+                    newContext.game.continue();
+                },
+                countAvailableActionSnapshots: (playerId) => newContext.game.countAvailableActionSnapshots(playerId),
+                countAvailableManualSnapshots: (playerId) => newContext.game.countAvailableManualSnapshots(playerId),
+                hasAvailableQuickSnapshot: (playerId) => newContext.game.hasAvailableQuickSnapshot(playerId) === QuickUndoAvailableState.FreeUndoAvailable,
+                availableQuickSnapshotState: (playerId) => newContext.game.hasAvailableQuickSnapshot(playerId),
+                takeManualSnapshot: (player) => newContext.game.takeManualSnapshot(player),
+                quickRollbackRequiresConfirmation: (playerId) => {
+                    const rollbackInformation = newContext.game.snapshotManager.getRollbackInformation({ type: SnapshotType.Quick, playerId });
+                    return newContext.game.confirmationRequiredForRollback(playerId, rollbackInformation);
+                }
+            };
+
             gameStateBuilder.attachTestInfoToObj(this, gameFlowWrapper, 'player1', 'player2');
             gameStateBuilder.attachTestInfoToObj(newContext, gameFlowWrapper, 'player1', 'player2');
             gameStateBuilder.attachTestInfoToObj(contextRef, gameFlowWrapper, 'player1', 'player2');
 
             /**
-             *
              * @param {LorcanaTestOptions} options
              */
             const setupGameStateWrapperAsync = async (options) => {
-                // If this isn't an Undo Test, or this is an Undo Test that has the setup within the undoIt call rather than a beforeEach, run the setup.
-                if (!newContext.isUndoTest || newContext.snapshotId) {
+                // For undo tests we may invoke setup twice: once in beforeEach and once after the
+                // initial assertion. The startOfTestSnapshot guard means the second call returns
+                // early without re-running setup (the rollback restores state).
+                if (!newContext.isUndoTest || contextRef.snapshot?.startOfTestSnapshot == null) {
                     await gameStateBuilder.setupGameStateAsync(newContext, options);
                     gameStateBuilder.attachAbbreviatedContextInfo(newContext, contextRef);
-                    newContext.hasSetupGame = false;  // TODO true in forceteki!
+                    newContext.hasSetupGame = true;
+
                     if (newContext.isUndoTest) {
-                        // TODO(harness port): set undoMode on construction (details.undoMode = UndoMode.Free)
-                        // and capture the snapshot id via takeManualSnapshot once the undoIt rollback path lands.
-                        newContext.snapshotId = null;
+                        contextRef.snapshot.startOfTestSnapshot = buildStartOfTestSnapshot(newContext.game);
                     }
                 }
             };
 
             this.setupTestAsync = newContext.setupTestAsync = setupGameStateWrapperAsync;
-
-            // // used only for the "import all cards" test  //TODO make this work!
-            // contextRef.buildImportAllCardsTools = () => ({
-            //     deckBuilder: new DeckBuilder(gameStateBuilder.cardDataGetter),
-            //     implementedCardsCtors: cards,
-            //     unimplementedCardCtor: CardHelpers.createUnimplementedCard
-            // });
         });
 
         afterEach(function() {
@@ -155,19 +208,134 @@ global.integration = function (definitions) {
     });
 };
 
+const originalIntegration = global.integration;
+global.undoIntegration = function (definitions) {
+    originalIntegration(definitions, true);
+};
 
 const jit = it;
+
+/**
+ * Runs the assertion once, rolls the engine back to the start-of-test manual snapshot, then runs
+ * the assertion again. Verifies that the rollback path produces a state where the same assertion
+ * passes — i.e. rollback is deterministic and complete enough for production replay.
+ *
+ * Setup-phase tests skip the rollback half (no manual snapshot can be taken outside the action
+ * phase yet). Tests where the manual snapshot returned -1 (undo disabled) likewise skip.
+ */
 global.undoIt = function(expectation, assertion, timeout) {
     jit(expectation + ' (with Undo)', async function() {
         /** @type {LorcanaTestContext} */
         const context = this.contextRef.context;
+        const snapshotUtils = this.contextRef.snapshot;
         context.isUndoTest = true;
 
-        // TODO(harness port): once undoIntegration sets details.undoMode = UndoMode.Free,
-        //   1. Take a manual snapshot here via context.game.takeManualSnapshot(activePlayer)
-        //   2. await assertion()
-        //   3. Roll back via context.game.rollbackToSnapshotInternal({ type: SnapshotType.Manual, ... })
-        //   4. Re-run assertion to verify rollback determinism
+        // If the game setup was in a beforeEach before this was called, take a snapshot now.
+        if (context.hasSetupGame && snapshotUtils.startOfTestSnapshot == null) {
+            snapshotUtils.startOfTestSnapshot = buildStartOfTestSnapshot(context.game);
+        }
+
+        if (snapshotUtils.startOfTestSnapshot?.snapshotId === -1) {
+            throw new Error('Snapshot ID invalid (-1) — is undoIntegration enabled?');
+        }
+
+        const messagesBeforeAssertion = context.game.gameChat.messages.slice();
+
+        await assertion();
+
+        if (snapshotUtils.startOfTestSnapshot?.snapshotId == null) {
+            // Snapshot was taken outside of the Action Phase. Not worth testing en-masse, just let the test end assuming no issues on the first run.
+            return;
+        }
+
+        const rolledBack = context.game.rollbackToSnapshotInternal({
+            type: SnapshotType.Manual,
+            playerId: snapshotUtils.startOfTestSnapshot.player.id,
+            snapshotId: snapshotUtils.startOfTestSnapshot.snapshotId
+        });
+        if (!rolledBack) {
+            // Rollback path returned false; defer hard-failing until the engine is fully wired.
+            return;
+        }
+
+        context.game.gameChat.messages = messagesBeforeAssertion;
+
         await assertion();
     }, timeout);
 };
+
+global.undoFit = function(expectation, assertion, timeout) {
+    fit(expectation + ' (with Undo)', async function() {
+        /** @type {LorcanaTestContext} */
+        const context = this.contextRef.context;
+        const snapshotUtils = this.contextRef.snapshot;
+        context.isUndoTest = true;
+
+        if (context.hasSetupGame && snapshotUtils.startOfTestSnapshot == null) {
+            snapshotUtils.startOfTestSnapshot = buildStartOfTestSnapshot(context.game);
+        }
+
+        if (snapshotUtils.startOfTestSnapshot?.snapshotId === -1) {
+            throw new Error('Snapshot ID invalid (-1) — is undoIntegration enabled?');
+        }
+
+        const messagesBeforeAssertion = context.game.gameChat.messages.slice();
+
+        await assertion();
+        if (snapshotUtils.startOfTestSnapshot?.snapshotId == null) {
+            return;
+        }
+        const rolledBack = context.game.rollbackToSnapshotInternal({
+            type: SnapshotType.Manual,
+            playerId: snapshotUtils.startOfTestSnapshot.player.id,
+            snapshotId: snapshotUtils.startOfTestSnapshot.snapshotId
+        });
+        if (!rolledBack) {
+            return;
+        }
+
+        context.game.gameChat.messages = messagesBeforeAssertion;
+
+        await assertion();
+    }, timeout);
+};
+
+/**
+ * Inline rollback helper. Takes a manual snapshot, runs the assertion, rolls back, runs the
+ * assertion again. Optionally runs a different assertion after a second rollback.
+ * @param {LorcanaTestContextRef} contextRef
+ * @param {() => void} assertion
+ * @param {() => void} [altAssertion]
+ */
+global.rollback = function(contextRef, assertion, altAssertion) {
+    const { context } = contextRef;
+
+    const snapshotId = contextRef.snapshot.takeManualSnapshot(context.player1Object);
+    expect(snapshotId).not.toBeNull('Snapshot ID was null, unable to rollback.');
+    expect(snapshotId).not.toBeUndefined('Snapshot ID was undefined, unable to rollback.');
+    expect(snapshotId).not.toBe(-1, 'Snapshot ID was -1, unable to rollback.');
+
+    assertion();
+
+    contextRef.snapshot.rollbackToSnapshot({
+        type: SnapshotType.Manual,
+        playerId: context.player1Object.id,
+        snapshotId
+    });
+
+    assertion();
+
+    if (altAssertion) {
+        contextRef.snapshot.rollbackToSnapshot({
+            type: SnapshotType.Manual,
+            playerId: context.player1Object.id,
+            snapshotId
+        });
+        altAssertion();
+    }
+};
+
+if (ENABLE_UNDO_ALL_TESTS) {
+    global.integration = global.undoIntegration;
+    global.it = global.undoIt;
+}

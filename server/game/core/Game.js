@@ -290,6 +290,12 @@ class Game extends EventEmitter {
         /** @private @type {import('./snapshot/UndoLimit').UndoLimit} */
         this._freeUndoLimit = new UnlimitedUndoLimit();
 
+        /** @private @type {number} Actions taken since the last successful rollback. Reset on rollback. */
+        this._actionsSinceLastUndo = 0;
+
+        /** @private @type {{ gameState: any; settings: import('./snapshot/SnapshotInterfaces').IGetSnapshotSettings } | null} */
+        this.preUndoStateForError = null;
+
         this.abilityLimit = new AbilityLimitInstance(this);
         this.ongoingEffectEngine = new OngoingEffectEngine(this);
 
@@ -1654,6 +1660,77 @@ class Game extends EventEmitter {
             return this._snapshotManager.takeSnapshot({ type: SnapshotType.Manual, playerId: player.id });
         }
         return -1;
+    }
+
+    /**
+     * Performs the actual rollback. Public `rollbackToSnapshot(playerId, settings)` (added in
+     * PR 36.3) invokes this after handling confirmation prompts and free-undo accounting.
+     *
+     * @protected
+     * @param {import('./snapshot/SnapshotInterfaces').IGetSnapshotSettings} settings
+     * @param {(() => import('./snapshot/SnapshotInterfaces').IRollbackResult) | null} [rollbackHandler]
+     * @returns {boolean} True on successful rollback. False if undo is disabled or the rollback handler reports failure.
+     */
+    rollbackToSnapshotInternal(settings, rollbackHandler = null) {
+        if (!this.isUndoEnabled) {
+            return false;
+        }
+
+        let rollbackResult;
+        try {
+            this.preUndoStateForError = { gameState: this.captureGameState('any'), settings };
+
+            rollbackResult = rollbackHandler ? rollbackHandler() : this._snapshotManager.rollbackTo(settings);
+
+            if (!rollbackResult.success) {
+                return false;
+            }
+
+            this._actionsSinceLastUndo = 0;
+
+            this.postRollbackOperations(rollbackResult.entryPoint);
+
+            // TODO(PR 36.3+): wire `_router.handleUndoGameEnd` once router undo support lands.
+            // if (rollbackResult.rolledPastGameEnd) { this.router.handleUndoGameEnd?.(); }
+
+            return rollbackResult.success;
+        } catch (error) {
+            if (process.env.NODE_ENV !== 'test') {
+                this.reportSevereRollbackFailure(error);
+            }
+            throw error;
+        } finally {
+            this.preUndoStateForError = null;
+        }
+    }
+
+    /**
+     * Logs and escalates a rollback failure that left the engine in an unrecoverable state.
+     * Tests rethrow so the failure surfaces in the spec output.
+     * @param {Error} error
+     */
+    reportSevereRollbackFailure(error) {
+        if (process.env.NODE_ENV === 'test') {
+            throw error;
+        }
+
+        this.reportError(error, GameErrorSeverity.SevereHaltGame);
+    }
+
+    /**
+     * Rebuilds the game pipeline at the rollback entry point so play can resume.
+     *
+     * TODO(PR 36.3+): port forceteki's `initializePipelineForSetup` / `initializePipelineForRound`
+     * so this can dispatch on `entryPoint.type`. Until then, the throw below makes any rollback
+     * driven through {@link rollbackToSnapshotInternal} surface clearly that the pipeline rebuild
+     * is unimplemented — the existing low-level state restore (game.gameObjectManager.rollbackToSnapshot)
+     * remains usable for tests that don't drive the full Game rollback path.
+     *
+     * @param {import('./snapshot/SnapshotInterfaces').IRollbackEntryPoint} entryPoint
+     */
+    postRollbackOperations(entryPoint) {
+        Contract.assertNotNullLike(entryPoint);
+        throw new Error('postRollbackOperations: pipeline rebuild not yet ported (waiting on initializePipelineForSetup/Round).');
     }
 
     rollbackToSnapshot(snapshotId) {

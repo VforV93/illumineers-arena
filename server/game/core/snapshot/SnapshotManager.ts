@@ -160,6 +160,21 @@ export class SnapshotManager {
             case SnapshotType.Phase: {
                 const phaseSnapshotNumber = this.phaseSnapshots.takeSnapshot(settings.phaseName);
 
+                // Post-deal setup snapshot (second Setup phase snapshot) reveals hidden information.
+                // Mark it so Request undo mode surfaces QuickUndoAvailableState.RequestUndoAvailable
+                // even though draws bypass DrawSystem (SetupPhase.drawStartingHands).
+                if (
+                    this._undoMode === UndoMode.Request &&
+                    settings.phaseName === PhaseName.Setup &&
+                    this.#game.currentPhase === PhaseName.Setup &&
+                    this.phaseSnapshots.getSnapshotCount(PhaseName.Setup) === 2
+                ) {
+                    // Quick undo from the mulligan prompt targets the pre-deal snapshot (Previous),
+                    // not the post-deal one (Current). Flag both so Request mode applies either way.
+                    this.phaseSnapshots.setRequiresConfirmationToRollbackSnapshot(PhaseName.Setup, 0);
+                    this.phaseSnapshots.setRequiresConfirmationToRollbackSnapshot(PhaseName.Setup, -1);
+                }
+
                 if (this.#game.currentPhase === PhaseName.Ready || this.#game.currentPhase === PhaseName.Setup) {
                     this.addQuickStartOfPhaseSnapshots(this.#game.currentPhase);
                 }

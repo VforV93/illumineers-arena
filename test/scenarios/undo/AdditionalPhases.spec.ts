@@ -1,4 +1,4 @@
-/* global undoIntegration, undoIt, rollback */
+/* global undoIntegration */
 
 import { PhaseName } from '../../../server/game/core/Constants';
 import { QuickUndoAvailableState } from '../../../server/game/core/snapshot/SnapshotInterfaces';
@@ -305,13 +305,11 @@ describe('AdditionalPhases — mulligan-flow rollback', function () {
 
         // -------------------------------------------------------------------------
         // Block 6: Rollback during mulligan with reveal-info flag
-        // Mulligan draws reveal cards — DrawSystem gate should fire
-        // xit'd: requires RequestUndoAvailable mode (enableConfirmationToUndo) during
-        // setup phase which may not be wired for setup snapshots.
+        // Post-deal setup phase snapshot is flagged for confirmation when undo mode is Request
+        // (SetupPhase deals via player.drawCardsToHand, not DrawSystem).
         // -------------------------------------------------------------------------
         describe('Reveal-info gate during mulligan draws', function () {
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant fails; DrawSystem gate for setup-phase draws
-            xit('mulligan draws set requiresConfirmation flag — rollback requires RequestUndoAvailable — TODO(P.4 follow-up): verify DrawSystem gate fires for setup-phase draws in enableConfirmationToUndo mode', function () {
+            it('after starting hands are dealt, quick undo is RequestUndoAvailable in enableConfirmationToUndo mode', function () {
                 return contextRef.setupTestAsync({
                     phase: 'setup',
                     player1: {
@@ -343,7 +341,6 @@ describe('AdditionalPhases — mulligan-flow rollback', function () {
                     context.skipDiceRollPhase();
                     context.selectInitiativePlayer(context.player1);
 
-                    // After hands are drawn, DrawSystem gate should flag confirmation required
                     const state = contextRef.snapshot.availableQuickSnapshotState(context.player1Object.id);
                     expect(state).toBe(QuickUndoAvailableState.RequestUndoAvailable);
                 });
@@ -352,22 +349,120 @@ describe('AdditionalPhases — mulligan-flow rollback', function () {
 
         // -------------------------------------------------------------------------
         // Block 7: Rollback mid-sequential-mulligan (P1 done, P2 mid-prompt)
-        // xit'd: mid-mulligan prompt state is complex to drive in setup phase tests
         // -------------------------------------------------------------------------
-        describe('Rollback mid-sequential-mulligan — TODO(P.4 follow-up): mid-prompt rollback during P2 mulligan requires harness prompt-state inspection not available in setup phase', function () {
-            it('rollback while P2 is prompted restores P1 mulligan state to pre-initiative', function () {
-                // Not implemented — see TODO above
+        describe('Rollback mid-sequential-mulligan', function () {
+            it('phase rollback to start-of-setup while P2 is on mulligan prompt empties both hands', function () {
+                return contextRef
+                    .setupTestAsync({
+                        phase: 'setup',
+                        player1: {
+                            deck: [
+                                'captain hook_forceful duelist',
+                                'doc_bold knight',
+                                'gaston_arrogant hunter',
+                                'robin hood_archery contestant',
+                                'mickey mouse_true friend',
+                                'elsa_snow queen',
+                                'moana_of motunui',
+                            ]
+                        },
+                        player2: {
+                            deck: [
+                                'captain hook_forceful duelist',
+                                'doc_bold knight',
+                                'gaston_arrogant hunter',
+                                'robin hood_archery contestant',
+                                'mickey mouse_true friend',
+                                'elsa_snow queen',
+                                'moana_of motunui',
+                            ]
+                        }
+                    })
+                    .then(function () {
+                        const { context } = contextRef;
+
+                        context.skipDiceRollPhase();
+                        context.selectInitiativePlayer(context.player1);
+
+                        expect(context.player1.hand.length).toBeGreaterThan(0);
+                        expect(context.player2.hand.length).toBeGreaterThan(0);
+
+                        // First player in initiative order mulligans first; only P1 submits Done so P2 stays prompted.
+                        context.player1.clickPrompt('Done');
+                        expect(context.player2.player.currentPrompt().promptTitle).toBe('Mulligan Step');
+
+                        const result = contextRef.snapshot.rollbackToSnapshot({
+                            type: 'phase',
+                            phaseName: PhaseName.Setup,
+                            phaseOffset: -1
+                        });
+                        expect(result).toBeTrue();
+
+                        expect(context.player1.hand.length).toBe(0);
+                        expect(context.player2.hand.length).toBe(0);
+                    });
             });
         });
 
         // -------------------------------------------------------------------------
         // Block 8: Mulligan all 7 cards — rollback → original 7 back
-        // xit'd: full 7-card mulligan requires driving the mulligan discard+redraw
-        // prompts which depend on actual card-selection UX in the setup phase
         // -------------------------------------------------------------------------
-        describe('Mulligan all 7 cards — TODO(P.4 follow-up): driving full 7-card mulligan via clickCard requires knowing card order from deck; deferred', function () {
-            it('replace all 7 then rollback restores original 7', function () {
-                // Not implemented — see TODO above
+        describe('Mulligan all 7 cards', function () {
+            it('replace all 7 then manual rollback restores the same hand', function () {
+                return contextRef
+                    .setupTestAsync({
+                        phase: 'setup',
+                        player1: {
+                            deck: [
+                                'captain hook_forceful duelist',
+                                'doc_bold knight',
+                                'gaston_arrogant hunter',
+                                'robin hood_archery contestant',
+                                'mickey mouse_true friend',
+                                'elsa_snow queen',
+                                'moana_of motunui',
+                            ]
+                        },
+                        player2: {
+                            deck: [
+                                'captain hook_forceful duelist',
+                                'doc_bold knight',
+                                'gaston_arrogant hunter',
+                                'robin hood_archery contestant',
+                                'mickey mouse_true friend',
+                                'elsa_snow queen',
+                                'moana_of motunui',
+                            ]
+                        }
+                    })
+                    .then(function () {
+                        const { context } = contextRef;
+
+                        context.skipDiceRollPhase();
+                        context.selectInitiativePlayer(context.player1);
+
+                        const handUuidsBefore = context.player1.hand.map((c) => c.uuid);
+                        expect(handUuidsBefore.length).toBe(7);
+
+                        const snapshotId = contextRef.snapshot.takeManualSnapshot(context.player1Object);
+
+                        const toMulligan = [...context.player1.hand];
+                        for (const card of toMulligan) {
+                            context.player1.clickCardInDisplayCardPrompt(card);
+                        }
+                        context.player1.clickPrompt('Done');
+
+                        expect(context.player1.hand.length).toBe(7);
+
+                        const rollbackOk = contextRef.snapshot.rollbackToSnapshot({
+                            type: 'manual',
+                            playerId: context.player1Object.id,
+                            snapshotId
+                        });
+                        expect(rollbackOk).toBeTrue();
+
+                        expect(context.player1.hand.map((c) => c.uuid)).toEqual(handUuidsBefore);
+                    });
             });
         });
     });

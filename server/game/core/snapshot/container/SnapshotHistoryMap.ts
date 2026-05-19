@@ -133,7 +133,11 @@ export class SnapshotHistoryMap<T> extends SnapshotContainerBase {
     }
 
     public setRequiresConfirmationToRollbackCurrentSnapshot(key: T) {
-        const snapshot = this.getSnapshot(key, 0);
+        this.setRequiresConfirmationToRollbackSnapshot(key, 0);
+    }
+
+    public setRequiresConfirmationToRollbackSnapshot(key: T, offset: number) {
+        const snapshot = this.getSnapshot(key, offset);
         if (snapshot) {
             snapshot.requiresConfirmationToRollback = true;
         }

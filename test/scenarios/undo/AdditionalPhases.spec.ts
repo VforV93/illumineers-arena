@@ -9,9 +9,11 @@ describe('AdditionalPhases — mulligan-flow rollback', function () {
         // Block 1: Rollback to pre-mulligan restores hand
         // -------------------------------------------------------------------------
         describe('Rollback to pre-mulligan restores hand', function () {
-            // TODO(P.4 follow-up): post-write failure — investigate
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant fails; setup-phase rollback initialFirstPlayer not reset
-            xit('phase snapshot rollback to start-of-setup empties hands after hands were dealt', function () {
+            // SetupPhase takes TWO Phase snapshots under PhaseName.Setup: takeStartOfSetupSnapshot
+            // (before drawStartingHands) and takeMulliganSnapshot (after). Use phaseOffset:-1 to
+            // target the start-of-setup one (pre-draw); default phaseOffset:0 returns the most
+            // recent which is the mulligan snapshot.
+            it('phase snapshot rollback to start-of-setup empties hands after hands were dealt', function () {
                 return contextRef.setupTestAsync({
                     phase: 'setup',
                     player1: {
@@ -45,15 +47,16 @@ describe('AdditionalPhases — mulligan-flow rollback', function () {
                     expect(context.player1.hand.length).toBeGreaterThan(0);
                     expect(context.player2.hand.length).toBeGreaterThan(0);
 
-                    // Rollback to the very start of setup
+                    // Rollback to the very start of setup (pre-drawStartingHands snapshot).
                     const result = contextRef.snapshot.rollbackToSnapshot({
                         type: 'phase',
-                        phaseName: PhaseName.Setup
+                        phaseName: PhaseName.Setup,
+                        phaseOffset: -1
                     });
                     expect(result).toBeTrue();
 
-                    // After rollback: hands are empty (phase rolled back to start-of-setup)
-                    // Note: initialFirstPlayer reset after rollback is tracked in TODO(P.4 follow-up)
+                    // After rollback: hands are empty (phase rolled back to start-of-setup).
+                    // initialFirstPlayer remains set — assigned by ChooseFirstPlayerPhase before Setup.
                     expect(context.player1.hand.length).toBe(0);
                     expect(context.player2.hand.length).toBe(0);
                 });
@@ -248,9 +251,8 @@ describe('AdditionalPhases — mulligan-flow rollback', function () {
         // Block 5: Rollback after mulligan completes but before first action
         // -------------------------------------------------------------------------
         describe('Rollback after mulligan completes but before first action', function () {
-            // TODO(P.4 follow-up): post-write failure — investigate
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant fails; same setup-phase rollback issue
-            xit('phase rollback to Setup after keepStartingHand returns to pre-hand state', function () {
+            // Same as block 1: phaseOffset:-1 targets the start-of-setup snapshot, not mulligan.
+            it('phase rollback to Setup after keepStartingHand returns to pre-hand state', function () {
                 return contextRef.setupTestAsync({
                     phase: 'setup',
                     player1: {
@@ -285,15 +287,16 @@ describe('AdditionalPhases — mulligan-flow rollback', function () {
                     // Game should have advanced to action phase
                     expect(context.game.currentPhase).toBe(PhaseName.Action);
 
-                    // Roll back to start-of-setup
+                    // Roll back to start-of-setup (pre-drawStartingHands snapshot).
                     const result = contextRef.snapshot.rollbackToSnapshot({
                         type: 'phase',
-                        phaseName: PhaseName.Setup
+                        phaseName: PhaseName.Setup,
+                        phaseOffset: -1
                     });
                     expect(result).toBeTrue();
 
-                    // Back at setup start — hands empty
-                    // Note: initialFirstPlayer reset after rollback tracked in TODO(P.4 follow-up)
+                    // Back at setup start — hands empty.
+                    // initialFirstPlayer remains set — assigned by ChooseFirstPlayerPhase before Setup.
                     expect(context.player1.hand.length).toBe(0);
                     expect(context.player2.hand.length).toBe(0);
                 });

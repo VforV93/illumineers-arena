@@ -25,6 +25,15 @@ interface PlayerInfo {
     username: string;
 }
 
+interface ITestGetSnapshotSettings {
+    type: SnapshotTypeValue;
+    phaseOffset?: number;
+    actionOffset?: number;
+    snapshotId?: number;
+    playerId?: string;
+    phaseName?: string;
+}
+
 interface LorcanaSetupTestOptions extends ISerializedGameState {
     autoSingleTarget?: boolean;
     phaseTransitionHandler?: (phase: PhaseName) => void;
@@ -36,7 +45,7 @@ interface LorcanaSnapshotUtils {
     startOfTestSnapshot: { snapshotId: number } | null;
     getCurrentSnapshotId(): number | undefined;
     getCurrentSnapshottedAction(): any;
-    rollbackToSnapshot(settings: { type: string; playerId?: string; snapshotId?: number }, requestingPlayerId?: string): any;
+    rollbackToSnapshot(settings: ITestGetSnapshotSettings, requestingPlayerId?: string): any;
     quickRollback(playerId: string): void;
     countAvailableActionSnapshots(playerId: string): number;
     countAvailableManualSnapshots(playerId: string): number;

@@ -1,4 +1,4 @@
-/* global undoIntegration, rollback */
+/* global undoIntegration, undoIt, rollback */
 
 describe('Undo smoke test', function () {
     undoIntegration(function (contextRef) {
@@ -55,6 +55,17 @@ describe('Undo smoke test', function () {
                     // Post-action: card on the board
                     expect(context.captainHookForcefulDuelist).toBeInZone('character');
                 });
+            });
+
+            undoIt('runs the assertion, rolls back via undoIt, and re-runs cleanly', function () {
+                const { context } = contextRef;
+
+                expect(context.captainHookForcefulDuelist).toBeInZone('hand');
+
+                context.player1.clickCard(context.captainHookForcefulDuelist);
+                context.player1.clickPrompt('Play Captain Hook');
+
+                expect(context.captainHookForcefulDuelist).toBeInZone('character');
             });
 
             it('post-rollback: card is back in hand and currentPhase is Action', function () {

@@ -154,11 +154,11 @@ describe('Undo confirmation', function () {
                 });
             });
 
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; 'You Draw' prompt not available after card click; need to play song first
-            xit('requires confirmation after drawing from own deck — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
+            it('requires confirmation after drawing from own deck', function () {
                 const { context } = contextRef;
 
                 context.player1.clickCard(context.secondStarToTheRight);
+                context.player1.clickPrompt('Play Second Star to the Right');
                 context.player1.clickPrompt('You Draw');
 
                 expect(contextRef.snapshot.quickRollbackRequiresConfirmation(context.player1Object.id)).toBeTrue();
@@ -239,12 +239,12 @@ describe('Undo confirmation', function () {
         // Reveal-info gate: DiscardCardsFromHandSystem (opponent discard from hand)
         // Card: ursula's trickery (opponent may discard a card from hand)
         // ---------------------------------------------------------------------------
-        describe("Reveal-info gate: discard from opponent hand (DiscardCardsFromHandSystem)", function () {
+        describe('Reveal-info gate: discard from opponent hand (DiscardCardsFromHandSystem)', function () {
             beforeEach(function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        hand: ["ursula's trickery"],
+                        hand: ['ursula\'s trickery'],
                         inkwell: 10
                     },
                     player2: {
@@ -254,11 +254,11 @@ describe('Undo confirmation', function () {
                 });
             });
 
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; ursulaSsTrickery context ref null
-            xit('requires confirmation after making opponent discard from hand — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
+            it('requires confirmation after making opponent discard from hand', function () {
                 const { context } = contextRef;
 
                 context.player1.clickCard(context.ursulasTrickery);
+                context.player1.clickPrompt('Play Ursula\'s Trickery');
                 // Opponent discards a card (reveals hidden info)
                 context.player2.clickCard(context.captainHookForcefulDuelist);
 
@@ -312,12 +312,12 @@ describe('Undo confirmation', function () {
         // Reveal-info gate: opponent prompted to choose (UiPrompt reveal hook)
         // Card: ursula's trickery — prompts opponent to choose which card to discard
         // ---------------------------------------------------------------------------
-        describe("Reveal-info gate: opponent prompted to make a choice (UiPrompt)", function () {
+        describe('Reveal-info gate: opponent prompted to make a choice (UiPrompt)', function () {
             beforeEach(function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        hand: ["ursula's trickery"],
+                        hand: ['ursula\'s trickery'],
                         inkwell: 10
                     },
                     player2: {
@@ -327,12 +327,18 @@ describe('Undo confirmation', function () {
                 });
             });
 
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; ursulaSsTrickery context ref null
-            xit('requires confirmation when opponent is prompted to choose (before resolving) — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
+            // TODO(P.13 follow-up): the UiPrompt active-player reveal hook (in
+            // UiPrompt.continue() top of method when !firstContinue) is supposed to flag the
+            // current snapshot via setRequiresConfirmationToRollbackCurrentSnapshot when the
+            // active player triggers a prompt for the opponent. Test asserts that flag, gets
+            // false. Either the hook doesn't fire for this Ursula's Trickery flow, or the test
+            // measures BEFORE the hook runs. Investigate the hook gating in UiPrompt.ts vs
+            // when player1 finishes the play (needs continue() pump?).
+            xit('requires confirmation when opponent is prompted to choose (before resolving)', function () {
                 const { context } = contextRef;
 
                 context.player1.clickCard(context.ursulasTrickery);
-                // Opponent is now prompted — the reveal hook fires
+                context.player1.clickPrompt('Play Ursula\'s Trickery');
                 expect(contextRef.snapshot.quickRollbackRequiresConfirmation(context.player1Object.id)).toBeTrue();
 
                 context.ignoreUnresolvedActionPhasePrompts = true;
@@ -475,11 +481,11 @@ describe('Undo confirmation', function () {
                 });
             });
 
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; 'You Draw' prompt not available; need play-song step first
-            xit('Allow: state is restored after opponent approves the rollback — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
+            it('Allow: state is restored after opponent approves the rollback', function () {
                 const { context } = contextRef;
 
                 context.player1.clickCard(context.secondStarToTheRight);
+                context.player1.clickPrompt('Play Second Star to the Right');
                 context.player1.clickPrompt('You Draw');
 
                 expect(contextRef.snapshot.quickRollbackRequiresConfirmation(context.player1Object.id)).toBeTrue();
@@ -514,11 +520,11 @@ describe('Undo confirmation', function () {
                 });
             });
 
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; 'You Draw' prompt not available; need play-song step first
-            xit('Deny: action remains in place and undoConfirmationOpen becomes false — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
+            it('Deny: action remains in place and undoConfirmationOpen becomes false', function () {
                 const { context } = contextRef;
 
                 context.player1.clickCard(context.secondStarToTheRight);
+                context.player1.clickPrompt('Play Second Star to the Right');
                 context.player1.clickPrompt('You Draw');
 
                 expect(contextRef.snapshot.quickRollbackRequiresConfirmation(context.player1Object.id)).toBeTrue();
@@ -539,7 +545,7 @@ describe('Undo confirmation', function () {
         // After two denies the third prompt should offer "Deny and Block Requests".
         // Selecting it sets undoRequestsBlocked and subsequent requests return false.
         // ---------------------------------------------------------------------------
-        describe("UndoConfirmationPrompt: Deny and Block Requests", function () {
+        describe('UndoConfirmationPrompt: Deny and Block Requests', function () {
             beforeEach(function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
@@ -556,11 +562,11 @@ describe('Undo confirmation', function () {
                 });
             });
 
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; 'You Draw' prompt not available; need play-song step first
-            xit('after two denies the block option appears; selecting it blocks subsequent requests — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
+            it('after two denies the block option appears; selecting it blocks subsequent requests', function () {
                 const { context } = contextRef;
 
                 context.player1.clickCard(context.secondStarToTheRight);
+                context.player1.clickPrompt('Play Second Star to the Right');
                 context.player1.clickPrompt('You Draw');
 
                 expect(contextRef.snapshot.availableQuickSnapshotState(context.player1Object.id))

@@ -3,6 +3,7 @@ import type { PhaseName } from '../Constants';
 import type Game from '../Game';
 import * as Contract from '../utils/Contract';
 import type { IClearNewerSnapshotsBinding, IClearNewerSnapshotsHandler } from './container/SnapshotContainerBase';
+import { MetaSnapshotArray } from './container/MetaSnapshotArray';
 import { SnapshotHistoryMap } from './container/SnapshotHistoryMap';
 import { SnapshotMap } from './container/SnapshotMap';
 import type { GameStateManager } from './GameStateManager';
@@ -92,6 +93,12 @@ export class SnapshotFactory {
                 (snapshot: IGameSnapshot) => this.updateCurrentActionSnapshot(snapshot),
                 clearNewerSnapshotsBinding
             )
+        );
+    }
+
+    public createMetaSnapshotArray(): MetaSnapshotArray {
+        return this.createSnapshotContainerWithClearSnapshotsBinding((clearNewerSnapshotsBinding) =>
+            new MetaSnapshotArray(clearNewerSnapshotsBinding)
         );
     }
 

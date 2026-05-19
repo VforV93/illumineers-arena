@@ -2,6 +2,8 @@ export * from './SnapshotInterfaces';
 export * from './UndoLimit';
 export * from './GameStateManager';
 export * from './SnapshotFactory';
+export * from './SnapshotManager';
 export * from './container/SnapshotContainerBase';
 export * from './container/SnapshotMap';
 export * from './container/SnapshotHistoryMap';
+export * from './container/MetaSnapshotArray';

@@ -1,0 +1,485 @@
+import { PhaseName, SnapshotType } from '../Constants';
+import type Game from '../Game';
+import * as Contract from '../utils/Contract';
+import type { MetaSnapshotArray } from './container/MetaSnapshotArray';
+import { QuickRollbackPoint } from './container/MetaSnapshotArray';
+import type { SnapshotHistoryMap } from './container/SnapshotHistoryMap';
+import type { SnapshotMap } from './container/SnapshotMap';
+import type { IGameObjectRegistrar } from './GameStateManager';
+import { GameStateManager } from './GameStateManager';
+import { SnapshotFactory } from './SnapshotFactory';
+import type {
+    ICanRollBackResult,
+    IGetSnapshotSettings,
+    IManualSnapshotSettings,
+    IRollbackEntryPoint,
+    IRollbackResult,
+    ISnapshotProperties,
+    ISnapshotSettings,
+} from './SnapshotInterfaces';
+import {
+    RollbackEntryPointType,
+    RollbackRoundEntryPoint,
+    RollbackSetupEntryPoint,
+    SnapshotTimepoint,
+} from './SnapshotInterfaces';
+
+export enum UndoMode {
+    Disabled = 'disabled',
+    Request = 'request',
+    Free = 'free',
+}
+
+/**
+ * The "interface" class for managing snapshots in the game.
+ * Instantiates all of the snapshot mechanisms and manages them internally.
+ *
+ * Called by the Game for generating snapshots at key points and storing them for later rollback.
+ * Also manages the GameStateManager which is used to manage GameObjects and overall game state.
+ */
+export class SnapshotManager {
+    private static readonly SnapshotLimits = new Map<SnapshotType, number>([
+        [SnapshotType.Action, 3],
+        [SnapshotType.Phase, 2],
+    ]);
+
+    readonly #game: Game;
+    private readonly _gameStateManager: GameStateManager;
+    protected readonly snapshotFactory: SnapshotFactory;
+
+    protected readonly actionSnapshots: SnapshotHistoryMap<string>;
+    protected readonly phaseSnapshots: SnapshotHistoryMap<PhaseName>;
+    protected readonly quickSnapshots: Map<string, MetaSnapshotArray>;
+
+    /** Maps each player id to a map of snapshots by snapshot id */
+    protected readonly manualSnapshots: Map<string, SnapshotMap<number>>;
+
+    private _gameStepsSinceLastUndo?: number;
+    private _undoMode: UndoMode;
+
+    public get currentSnapshotId(): number | null {
+        return this.snapshotFactory.currentSnapshotId;
+    }
+
+    public get currentSnapshottedAction(): number | null {
+        return this.snapshotFactory.currentSnapshottedAction;
+    }
+
+    public get currentSnapshottedActivePlayer(): string | null {
+        return this.snapshotFactory.currentSnapshottedActivePlayer;
+    }
+
+    public get currentSnapshottedPhase(): PhaseName | null {
+        return this.snapshotFactory.currentSnapshottedPhase;
+    }
+
+    public get currentSnapshottedRound(): number | null {
+        return this.snapshotFactory.currentSnapshottedRound;
+    }
+
+    public get currentSnapshottedTimepointNumber(): number | null {
+        return this.snapshotFactory.currentSnapshottedTimepointNumber;
+    }
+
+    public get currentSnapshottedTimepointType(): SnapshotTimepoint | null {
+        return this.snapshotFactory.currentSnapshottedTimepointType;
+    }
+
+    public get gameStepsSinceLastUndo(): number {
+        const stepsSince = this._gameStepsSinceLastUndo;
+        if (stepsSince == null) {
+            return 0;
+        }
+        return stepsSince;
+    }
+
+    /** Exposes a version of GameStateManager that doesn't have access to rollback functionality */
+    public get gameObjectManager(): IGameObjectRegistrar {
+        return this._gameStateManager;
+    }
+
+    public get undoMode(): UndoMode {
+        return this._undoMode;
+    }
+
+    public constructor(game: Game, undoMode: UndoMode = UndoMode.Disabled) {
+        this.#game = game;
+        this._gameStateManager = new GameStateManager(game);
+        this.snapshotFactory = new SnapshotFactory(game, this._gameStateManager);
+
+        this._undoMode = undoMode;
+
+        const limits = SnapshotManager.SnapshotLimits;
+        const actionLimit = limits.get(SnapshotType.Action);
+        const phaseLimit = limits.get(SnapshotType.Phase);
+        if (actionLimit == null || phaseLimit == null) {
+            throw new Error('SnapshotManager.SnapshotLimits is missing Action or Phase entry');
+        }
+        this.actionSnapshots = this.snapshotFactory.createSnapshotHistoryMap<string>(actionLimit);
+        this.phaseSnapshots = this.snapshotFactory.createSnapshotHistoryMap<PhaseName>(phaseLimit);
+        this.manualSnapshots = new Map<string, SnapshotMap<number>>();
+
+        this.quickSnapshots = new Map<string, MetaSnapshotArray>();
+    }
+
+    /** Indicates that we're on a new action and that a new action snapshot can be taken */
+    public moveToNextTimepoint(timepoint: SnapshotTimepoint) {
+        // TODO(PR 31.x): wire Game.resetForNewTimepoint() once it lands.
+
+        if (this._undoMode === UndoMode.Disabled) {
+            // if undo is not enabled, still do explicit GO cleanup to avoid heavy memory usage
+            this._gameStateManager.removeUnusedGameObjects();
+            return;
+        }
+
+        if (timepoint === SnapshotTimepoint.Action) {
+            this.snapshotFactory.setNextSnapshotIsSamePlayer(this.#game.actionPhaseActivePlayer.id === this.currentSnapshottedActivePlayer);
+        }
+
+        this.snapshotFactory.createSnapshotForCurrentTimepoint(timepoint);
+
+        if (this._gameStepsSinceLastUndo != null) {
+            this._gameStepsSinceLastUndo++;
+        }
+    }
+
+    public takeSnapshot(settings: ISnapshotSettings): number {
+        if (this._undoMode === UndoMode.Disabled) {
+            return -1;
+        }
+
+        switch (settings.type) {
+            case SnapshotType.Action: {
+                const actionSnapshotNumber = this.actionSnapshots.takeSnapshot(settings.playerId);
+                this.addQuickActionSnapshot(settings.playerId);
+                return actionSnapshotNumber;
+            }
+            case SnapshotType.Manual:
+                return this.takeManualSnapshot(settings);
+            case SnapshotType.Phase: {
+                const phaseSnapshotNumber = this.phaseSnapshots.takeSnapshot(settings.phaseName);
+
+                if (this.#game.currentPhase === PhaseName.Ready || this.#game.currentPhase === PhaseName.Setup) {
+                    this.addQuickStartOfPhaseSnapshots(this.#game.currentPhase);
+                }
+
+                return phaseSnapshotNumber;
+            }
+            default:
+                throw new Error(`Unimplemented snapshot type in takeSnapshot: ${JSON.stringify(settings)}`);
+        }
+    }
+
+    public setUndoConfirmationRequired(enabled: boolean) {
+        this._undoMode = enabled ? UndoMode.Request : UndoMode.Free;
+    }
+
+    private addQuickActionSnapshot(playerId: string) {
+        Contract.assertNotNullLike(playerId);
+
+        let quickSnapshots = this.quickSnapshots.get(playerId);
+        if (!quickSnapshots) {
+            quickSnapshots = this.snapshotFactory.createMetaSnapshotArray();
+            this.quickSnapshots.set(playerId, quickSnapshots);
+        }
+
+        // sanity check
+        const actionSnapshotId = this.actionSnapshots.getSnapshotProperties(playerId)?.id;
+        Contract.assertTrue(actionSnapshotId === this.currentSnapshotId, `Attempting to make a quick snapshot from an action snapshot, but the latest action snapshot for ${playerId} (${actionSnapshotId}) does not match the active snapshot id (${this.currentSnapshotId}). Make sure that an action snapshot is taken before creating a quick snapshot from it.`);
+
+        quickSnapshots.addSnapshotFromMap(this.actionSnapshots, playerId);
+    }
+
+    private addQuickStartOfPhaseSnapshots(phase: PhaseName.Ready | PhaseName.Setup) {
+        // sanity check
+        const phaseSnapshotId = this.phaseSnapshots.getSnapshotProperties(phase)?.id;
+        Contract.assertTrue(phaseSnapshotId === this.currentSnapshotId, `Attempting to make a quick snapshot from a ${phase} snapshot, but the latest ${phase} phase start snapshot (${phaseSnapshotId}) does not match the active snapshot id (${this.currentSnapshotId}). Make sure that a ${phase} phase start snapshot is taken before creating a quick snapshot from it.`);
+
+        for (const player of this.#game.getPlayers()) {
+            let quickSnapshots = this.quickSnapshots.get(player.id);
+            if (!quickSnapshots) {
+                quickSnapshots = this.snapshotFactory.createMetaSnapshotArray();
+                this.quickSnapshots.set(player.id, quickSnapshots);
+            }
+
+            quickSnapshots.addSnapshotFromMap(this.phaseSnapshots, phase);
+        }
+    }
+
+    public addQuickStartOfActionSnapshot(playerId: string) {
+        if (this._undoMode === UndoMode.Disabled) {
+            return;
+        }
+
+        Contract.assertNotNullLike(playerId);
+
+        // sanity check
+        const actionSnapshotId = this.phaseSnapshots.getSnapshotProperties(PhaseName.Action)?.id;
+        Contract.assertTrue(actionSnapshotId === this.currentSnapshotId, `Attempting to make a quick snapshot from an action snapshot, but the latest action phase start snapshot (${actionSnapshotId}) does not match the active snapshot id (${this.currentSnapshotId}). Make sure that an action phase start snapshot is taken before creating a quick snapshot from it.`);
+
+        let quickSnapshots = this.quickSnapshots.get(playerId);
+        if (!quickSnapshots) {
+            quickSnapshots = this.snapshotFactory.createMetaSnapshotArray();
+            this.quickSnapshots.set(playerId, quickSnapshots);
+        }
+
+        quickSnapshots.addSnapshotFromMap(this.phaseSnapshots, PhaseName.Action);
+    }
+
+    private takeManualSnapshot(settings: IManualSnapshotSettings): number {
+        let playerSnapshots = this.manualSnapshots.get(settings.playerId);
+        if (!playerSnapshots) {
+            playerSnapshots = this.snapshotFactory.createSnapshotMap<number>();
+            this.manualSnapshots.set(settings.playerId, playerSnapshots);
+        }
+
+        const snapshotId = this.snapshotFactory.currentSnapshotId;
+        if (snapshotId == null) {
+            throw new Error('Attempting to take a manual snapshot but no current action snapshot is set');
+        }
+
+        playerSnapshots.takeSnapshot(snapshotId);
+
+        return snapshotId;
+    }
+
+    public rollbackTo(settings: IGetSnapshotSettings): IRollbackResult {
+        if (
+            this._undoMode === UndoMode.Disabled ||
+            (this._undoMode === UndoMode.Request && settings.type !== SnapshotType.Quick)
+        ) {
+            return { success: false };
+        }
+
+        return this.rollbackToInternal(settings);
+    }
+
+    public buildRollbackHandler(settings: IGetSnapshotSettings): () => IRollbackResult {
+        const quickRollbackPoint = settings.type === SnapshotType.Quick ? this.getQuickRollbackPoint(settings.playerId) : null;
+        return () => this.rollbackToInternal(settings, quickRollbackPoint);
+    }
+
+    private rollbackToInternal(settings: IGetSnapshotSettings, overrideQuickRollbackPoint?: QuickRollbackPoint | null): IRollbackResult {
+        Contract.assertFalse(settings.type !== SnapshotType.Quick && overrideQuickRollbackPoint != null, 'overrideQuickRollbackPoint can only be set when rolling back a Quick snapshot');
+
+        const gameWonBeforeRollback = this.#game.winnerNames.length > 0;
+
+        let rolledBackSnapshotIdx: number | null = null;
+        switch (settings.type) {
+            case SnapshotType.Action:
+                rolledBackSnapshotIdx = this.actionSnapshots.rollbackToSnapshot(settings.playerId, this.checkGetOffset(settings.actionOffset));
+                break;
+            case SnapshotType.Manual:
+                rolledBackSnapshotIdx = this.rollbackManualSnapshot(settings);
+                break;
+            case SnapshotType.Phase:
+                rolledBackSnapshotIdx = this.phaseSnapshots.rollbackToSnapshot(settings.phaseName, this.checkGetOffset(settings.phaseOffset));
+                break;
+            case SnapshotType.Quick: {
+                const rollbackPoint = overrideQuickRollbackPoint ?? this.getQuickRollbackPoint(settings.playerId);
+                rolledBackSnapshotIdx = this.quickRollback(settings.playerId, rollbackPoint);
+                break;
+            }
+            default:
+                throw new Error(`Unimplemented snapshot type in rollbackTo: ${JSON.stringify(settings)}`);
+        }
+
+        if (rolledBackSnapshotIdx != null) {
+            const gameWonAfterRollback = this.#game.winnerNames.length > 0;
+
+            // Throw out all snapshots after the rollback snapshot.
+            this.snapshotFactory.clearNewerSnapshots(rolledBackSnapshotIdx);
+            this._gameStepsSinceLastUndo = 0;
+            return {
+                success: true,
+                entryPoint: this.getEntryPointAfterRollback(settings),
+                rolledPastGameEnd: gameWonBeforeRollback && !gameWonAfterRollback
+            };
+        }
+
+        return { success: false };
+    }
+
+    public getRollbackInformation(settings: IGetSnapshotSettings): ICanRollBackResult {
+        switch (settings.type) {
+            case SnapshotType.Action:
+                return { requiresConfirmation: this.actionSnapshots.getSnapshotProperties(settings.playerId, this.checkGetOffset(settings.actionOffset))?.requiresConfirmationToRollback ?? true };
+            case SnapshotType.Manual:
+                return { requiresConfirmation: this.manualSnapshots.get(settings.playerId)?.getSnapshotProperties(settings.snapshotId ?? 0)?.requiresConfirmationToRollback ?? true };
+            case SnapshotType.Phase:
+                return { requiresConfirmation: this.phaseSnapshots.getSnapshotProperties(settings.phaseName, this.checkGetOffset(settings.phaseOffset))?.requiresConfirmationToRollback ?? true };
+            case SnapshotType.Quick:
+                return this.getQuickRollbackInformation(settings.playerId);
+            default:
+                throw new Error(`Unimplemented snapshot type in requiresConfirmationToRollbackTo: ${JSON.stringify(settings)}`);
+        }
+    }
+
+    private quickRollback(playerId: string, rollbackPoint: QuickRollbackPoint): number | null {
+        const quickSnapshots = this.quickSnapshots.get(playerId);
+        if (!quickSnapshots) {
+            return null;
+        }
+        const snapshotId = quickSnapshots.rollbackToSnapshot(rollbackPoint);
+
+        if (snapshotId == null) {
+            return null;
+        }
+
+        return snapshotId;
+    }
+
+    /**
+     * Returns the snapshot type to do a quick rollback to, if available.
+     *
+     * TODO(PR 31.x): port forceteki's prompt-aware quick rollback selection, adapted
+     * for Lorcana's Ready/Set/Draw collapsed-phase model. Until then, default to Current.
+     */
+    private getQuickRollbackPoint(_playerId: string): QuickRollbackPoint {
+        return QuickRollbackPoint.Current;
+    }
+
+    private rollbackManualSnapshot(settings: IGetSnapshotSettings & { type: SnapshotType.Manual }): number {
+        const rolledBackSnapshotIdx = this.manualSnapshots.get(settings.playerId)?.rollbackToSnapshot(settings.snapshotId ?? 0);
+
+        Contract.assertNotNullLike(rolledBackSnapshotIdx, `Manual snapshot with ID ${settings.snapshotId} does not exist for player ${settings.playerId}.`);
+
+        return rolledBackSnapshotIdx;
+    }
+
+    private checkGetOffset(offsetValue: number | undefined) {
+        const offset = offsetValue ?? 0;
+        Contract.assertTrue(offset < 1, `Snapshot offset must be less than 1, got ${offset}.`);
+        return offset;
+    }
+
+    private getEntryPointAfterRollback(settings: IGetSnapshotSettings): IRollbackEntryPoint {
+        switch (this.currentSnapshottedTimepointType) {
+            case SnapshotTimepoint.Mulligan:
+            case SnapshotTimepoint.SetupResource:
+                return {
+                    type: RollbackEntryPointType.Setup,
+                    entryPoint: RollbackSetupEntryPoint.WithinSetupPhase,
+                };
+            case SnapshotTimepoint.Action:
+                return {
+                    type: RollbackEntryPointType.Round,
+                    entryPoint: RollbackRoundEntryPoint.WithinActionPhase,
+                };
+            case SnapshotTimepoint.ReadyResource:
+            case SnapshotTimepoint.ReadyCards:
+                return {
+                    type: RollbackEntryPointType.Round,
+                    entryPoint: RollbackRoundEntryPoint.WithinReadyPhase,
+                };
+            case SnapshotTimepoint.StartOfPhase:
+                switch (this.currentSnapshottedPhase) {
+                    case PhaseName.Setup:
+                        return {
+                            type: RollbackEntryPointType.Setup,
+                            entryPoint: RollbackSetupEntryPoint.StartOfSetupPhase,
+                        };
+                    case PhaseName.Action:
+                        return {
+                            type: RollbackEntryPointType.Round,
+                            entryPoint: RollbackRoundEntryPoint.StartOfActionPhase,
+                        };
+                    case PhaseName.Ready:
+                        return {
+                            type: RollbackEntryPointType.Round,
+                            entryPoint: RollbackRoundEntryPoint.StartOfReadyPhase,
+                        };
+                }
+                break;
+            case SnapshotTimepoint.EndOfPhase:
+                switch (this.currentSnapshottedPhase) {
+                    case PhaseName.Setup:
+                        throw new Error('Rolling back to end of setup phase is not supported (no currently implemented card has end-of-setup-phase effects)');
+                    case PhaseName.Action:
+                        return {
+                            type: RollbackEntryPointType.Round,
+                            entryPoint: RollbackRoundEntryPoint.EndOfActionPhase,
+                        };
+                    case PhaseName.Ready:
+                        throw new Error('Rolling back to end of ready phase is not supported');
+                }
+                break;
+        }
+        Contract.fail(`Unimplemented snapshot type: ${JSON.stringify(settings)}`);
+    }
+
+    public countAvailableActionSnapshots(playerId: string): number {
+        if (this._undoMode !== UndoMode.Free) {
+            return 0;
+        }
+
+        return this.actionSnapshots.getSnapshotCount(playerId);
+    }
+
+    public countAvailableManualSnapshots(playerId: string): number {
+        return this.manualSnapshots.get(playerId)?.getSnapshotCount() ?? 0;
+    }
+
+    public countAvailablePhaseSnapshots(phaseName: PhaseName.Action | PhaseName.Ready): number {
+        if (this._undoMode !== UndoMode.Free) {
+            return 0;
+        }
+
+        return this.phaseSnapshots.getSnapshotCount(phaseName);
+    }
+
+    public hasAvailableQuickSnapshot(playerId: string): boolean {
+        const rollbackPoint = this.getQuickRollbackPoint(playerId);
+
+        return this.quickSnapshots.get(playerId)?.hasQuickSnapshot(rollbackPoint) ?? false;
+    }
+
+    private getQuickRollbackInformation(playerId: string): ICanRollBackResult {
+        const rollbackPoint = this.getQuickRollbackPoint(playerId);
+        const quickSnapshotProperties = this.quickSnapshots.get(playerId)?.getSnapshotProperties(rollbackPoint);
+        const isSameTimepoint = quickSnapshotProperties?.id === this.currentSnapshotId;
+
+        if (!quickSnapshotProperties) {
+            return { requiresConfirmation: true, isSameTimepoint };
+        }
+
+        if (this.opponentActedSinceLastSnapshot(rollbackPoint, quickSnapshotProperties)) {
+            return { requiresConfirmation: true, isSameTimepoint };
+        }
+
+        return { requiresConfirmation: quickSnapshotProperties.requiresConfirmationToRollback, isSameTimepoint };
+    }
+
+    private opponentActedSinceLastSnapshot(_rollbackPoint: QuickRollbackPoint, snapshotProperties: ISnapshotProperties) {
+        if (this.currentSnapshottedTimepointNumber == null) {
+            return true;
+        }
+
+        const timepointsSinceSnapshot = this.currentSnapshottedTimepointNumber - snapshotProperties.timepointNumber;
+
+        switch (true) {
+            case timepointsSinceSnapshot === 0 || timepointsSinceSnapshot === 1:
+                return false;
+            case timepointsSinceSnapshot === 2:
+                return !snapshotProperties.nextSnapshotIsSamePlayer;
+            case timepointsSinceSnapshot > 2:
+                return true;
+            default:
+                Contract.fail(`Negative timepoints since snapshot: ${timepointsSinceSnapshot}, between current timepoint ${this.currentSnapshottedTimepointNumber} and snapshot timepoint ${snapshotProperties.timepointNumber}`);
+        }
+    }
+
+    public setRequiresConfirmationToRollbackCurrentSnapshot(playerId: string) {
+        this.actionSnapshots.setRequiresConfirmationToRollbackCurrentSnapshot(playerId);
+    }
+
+    public clearAllSnapshots(): void {
+        this.actionSnapshots.clearAllSnapshots();
+        this.phaseSnapshots.clearAllSnapshots();
+        this.snapshotFactory.clearCurrentSnapshot();
+
+        for (const playerSnapshots of this.manualSnapshots.values()) {
+            playerSnapshots.clearAllSnapshots();
+        }
+    }
+}

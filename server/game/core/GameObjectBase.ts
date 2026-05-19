@@ -171,8 +171,6 @@ export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjec
         this._hasRef = true;
     }
 
-    // ==================== PROTECTED METHODS ====================
-
     /**
      * An overridable method so a child can set defaults for its state.
      * Always ensure to call super.setupDefaultState() as the first line if you do override this.

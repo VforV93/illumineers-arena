@@ -299,9 +299,6 @@ class Game extends EventEmitter {
             ? new PerGameUndoLimit(1)
             : new UnlimitedUndoLimit();
 
-        /** @private @type {number} Actions taken since the last successful rollback. Reset on rollback. */
-        this._actionsSinceLastUndo = 0;
-
         /** @private @type {{ gameState: any; settings: import('./snapshot/SnapshotInterfaces').IGetSnapshotSettings } | null} */
         this.preUndoStateForError = null;
 
@@ -1701,8 +1698,6 @@ class Game extends EventEmitter {
             if (!rollbackResult.success) {
                 return false;
             }
-
-            this._actionsSinceLastUndo = 0;
 
             this.postRollbackOperations(rollbackResult.entryPoint);
 

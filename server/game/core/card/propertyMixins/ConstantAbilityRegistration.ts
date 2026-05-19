@@ -4,6 +4,7 @@ import type { IConstantAbility } from '../../ongoingEffect/IConstantAbility';
 import type { Card, CardConstructor, ICardState } from '../Card';
 import * as Contract from '../../utils/Contract';
 import type { ConstantAbility } from '../../ongoingEffect/ConstantAbility';
+import { registerStateBase } from '../../state/class-decorators';
 
 export interface IConstantAbilityRegistrar<T extends Card> {
     addConstantAbility(properties: IConstantAbilityProps<T>): IConstantAbility;
@@ -17,7 +18,8 @@ export interface ICardWithConstantAbilities<T extends Card> {
 
 /** Mixin function that adds the ability to register constant abilities to a base card class. */
 export function WithConstantAbilities<TBaseClass extends CardConstructor<TState>, TState extends ICardState>(BaseClass: TBaseClass) {
-    return class WithConstantAbilities extends BaseClass {
+    @registerStateBase()
+    class WithConstantAbilities extends BaseClass {
         protected addConstantAbility(properties: IConstantAbilityProps<this>): IConstantAbility {
             const ability = this.createConstantAbility(properties);
             // This check is necessary to make sure on-play cost-reduction effects are registered
@@ -91,5 +93,7 @@ export function WithConstantAbilities<TBaseClass extends CardConstructor<TState>
             this.removeEffectFromEngine(abilityToRemove.registeredEffects);
             abilityToRemove.registeredEffects = [];
         }
-    };
+    }
+
+    return WithConstantAbilities;
 }

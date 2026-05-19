@@ -2,6 +2,7 @@ import { EffectName } from '../../Constants';
 import { getPrintedAttributesOverride } from '../../ongoingEffect/effectImpl/PrintedAttributesOverride';
 import * as Contract from '../../utils/Contract';
 import type { Card, CardConstructor } from '../Card';
+import { registerStateBase } from '../../state/class-decorators';
 
 export interface ICardWithPrintedWillpowerProperty extends Card {
     getPrintedWillpower(): number;
@@ -13,7 +14,8 @@ export interface ICardWithPrintedWillpowerProperty extends Card {
  * Note that this _does not_ add the damage property. See {@link WithDamage} for that.
  */
 export function WithPrintedWillpower<TBaseClass extends CardConstructor>(BaseClass: TBaseClass) {
-    return class WithPrintedWillpower extends BaseClass implements ICardWithPrintedWillpowerProperty {
+    @registerStateBase()
+    class WithPrintedWillpower extends BaseClass implements ICardWithPrintedWillpowerProperty {
         public readonly printedWillpower: number;
 
         // see Card constructor for list of expected args
@@ -38,5 +40,7 @@ export function WithPrintedWillpower<TBaseClass extends CardConstructor>(BaseCla
             }
             return this.printedWillpower;
         }
-    };
+    }
+
+    return WithPrintedWillpower;
 }

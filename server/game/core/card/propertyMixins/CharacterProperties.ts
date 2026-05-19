@@ -9,7 +9,7 @@ import {
     clearPendingDamageDefeatAfterHealIfDamageRemoved,
     clearPendingDamageDefeatIfHealedOutOfDangerZone as clearPendingDamageDefeatIfHealedOutOfDangerZoneShared,
 } from '../pendingDamageDefeatClear';
-import type { Card } from '../Card';
+import type { Card, CardConstructor } from '../Card';
 import { InitializeCardStateOption } from '../Card';
 import { WithDamage, type ICardWithDamageProperty } from './Damage';
 import { WithPrintedStrength, type ICardWithPrintedStrengthProperty } from './PrintedStrength';
@@ -123,7 +123,7 @@ export interface ICharacterCard extends IInPlayCard, ICardWithPrintedSingerPrope
  */
 export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor<TState>, TState extends IInPlayCardState>(BaseClass: TBaseClass) {
     // create a "base" class that has the damage, hp, and power properties from other mixins
-    const StatsAndDamageClass = WithPrintedSingerValue(WithUnderZone(WithFreshInk(WithDamage(WithPrintedStrength(WithPrintedQuestValue(BaseClass))))));
+    const StatsAndDamageClass = WithPrintedSingerValue(WithUnderZone(WithFreshInk(WithDamage(WithPrintedStrength(WithPrintedQuestValue(BaseClass as TBaseClass & CardConstructor<TState>))))));
 
     @registerStateBase()
     class AsCharacter extends StatsAndDamageClass implements ICharacterCard {

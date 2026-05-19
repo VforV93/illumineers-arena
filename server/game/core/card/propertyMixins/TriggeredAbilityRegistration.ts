@@ -4,6 +4,7 @@ import type TriggeredAbility from '../../ability/TriggeredAbility';
 import type { Card, CardConstructor, ICardState } from '../Card';
 import * as Contract from '../../utils/Contract';
 import DamageModificationAbility from '../../ability/DamageModificationAbility';
+import { registerStateBase } from '../../state/class-decorators';
 
 export interface ITriggeredAbilityRegistrar<T extends Card> {
     addTriggeredAbility(properties: ITriggeredAbilityProps<T>): TriggeredAbility;
@@ -27,7 +28,8 @@ export interface ICardWithTriggeredAbilities<T extends Card> {
 
 /** Mixin function that adds the ability to register triggered abilities to a base card class. */
 export function WithTriggeredAbilities<TBaseClass extends CardConstructor<TState>, TState extends ICardState>(BaseClass: TBaseClass) {
-    return class WithTriggeredAbilities extends BaseClass {
+    @registerStateBase()
+    class WithTriggeredAbilities extends BaseClass {
         /**
          * `SWU 7.6.1`: Triggered abilities have bold text indicating their triggering condition, starting with the word
          * “When” or “On”, followed by a colon and an effect. Examples of triggered abilities are “When Played,”
@@ -161,5 +163,7 @@ export function WithTriggeredAbilities<TBaseClass extends CardConstructor<TState
         public removeGainedDamageModificationAbility(removeAbilityUuid: string): void {
             this.removeGainedTriggeredAbility(removeAbilityUuid);
         }
-    };
+    }
+
+    return WithTriggeredAbilities;
 }

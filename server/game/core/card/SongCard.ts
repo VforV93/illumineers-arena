@@ -17,14 +17,16 @@ import { PlaySongAction } from '../../actions/PlaySongAction';
 import type { InitializeCardStateOption } from './Card';
 import type { IBasicAbilityRegistrar, ISongCardAbilityRegistrar } from './AbilityRegistrationInterfaces';
 import AbilityHelper from '../../AbilityHelper';
+import { registerStateBase } from '../state/class-decorators';
+import { stateRef } from '../state/state-decorators';
 
 const SongCardParent = WithStandardAbilitySetup(WithAllAbilityTypes(WithCost(PlayableCard)));
 
 export type ISongCard = IActionCard;
 
-
+@registerStateBase()
 export class SongCard extends SongCardParent {
-    private _actionAbility: ActionAbility;
+    @stateRef<ActionAbility>() private accessor _actionAbility: ActionAbility;
 
     public constructor(owner: Player, cardData: ICardDataJson) {
         super(owner, cardData);

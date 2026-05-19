@@ -17,7 +17,8 @@ import type { ICardWithCostProperty } from '../propertyMixins/Cost';
 import type { UnderZone } from '../../zone/Under';
 import { InkAction } from '../../../actions/InkAction';
 import OngoingEffectLibrary from '../../../ongoingEffects/OngoingEffectLibrary';
-import { stateValue } from '../../state/state-decorators';
+import { registerStateBase } from '../../state/class-decorators';
+import { statePrimitive } from '../../state/state-decorators';
 
 
 export type IPlayCardActionOverrides = Omit<IPlayCardActionPropertiesBase, 'playType'>;
@@ -64,10 +65,11 @@ export interface IPlayableCardState extends ICardState {
  * Implements the basic pieces for a card to be able to be played (non-leader) or deployed (leader),
  * as well as exhausted status.
  */
+@registerStateBase()
 export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> extends Card<T> implements ICardWithExertProperty {
     protected preEnterPlayAbilities: PreEnterPlayAbility[] = [];
 
-    @stateValue<boolean | null>() protected accessor exertedFlag: boolean | null = null;
+    @statePrimitive() protected accessor exertedFlag: boolean | null = null;
 
     public get exerted(): boolean {
         const flag = this.exertedFlag;

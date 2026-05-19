@@ -9,10 +9,12 @@ import type { IPlayableCard } from './baseClasses/PlayableCard';
 import type { IItemCard } from './propertyMixins/ItemProperties';
 import { WithItemProperties } from './propertyMixins/ItemProperties';
 import { WithStandardAbilitySetup } from './propertyMixins/StandardAbilitySetup';
+import { registerStateBase } from '../state/class-decorators';
 
 
 const ItemCardParent = WithItemProperties(WithStandardAbilitySetup(InPlayCard));
 
+@registerStateBase()
 export class ItemCardInternal extends ItemCardParent implements IItemCard {
     protected _entersExertedFromPlayAction?: boolean;
 
@@ -69,6 +71,7 @@ export class ItemCardInternal extends ItemCardParent implements IItemCard {
     }
 }
 
+@registerStateBase()
 export class ItemCard extends ItemCardInternal {
     protected override state: never;
 }

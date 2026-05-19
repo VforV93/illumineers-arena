@@ -2,6 +2,7 @@ import type { IActionAbilityProps } from '../../../Interfaces';
 import type PreEnterPlayAbility from '../../ability/PreEnterPlayAbility';
 import type { Card } from '../Card';
 import type { IPlayableCardState, PlayableCardConstructor } from '../baseClasses/PlayableCard';
+import { registerStateBase } from '../../state/class-decorators';
 
 export interface IPreEnterPlayAbilityRegistrar<T extends Card> {
     addPreEnterPlayAbility(properties: IActionAbilityProps<T>): PreEnterPlayAbility;
@@ -13,7 +14,8 @@ export interface ICardWithPreEnterPlayAbilities {
 
 /** Mixin function that adds the ability to register pre-enter play abilities to a base card class. */
 export function WithPreEnterPlayAbilities<TBaseClass extends PlayableCardConstructor<TState>, TState extends IPlayableCardState>(BaseClass: TBaseClass) {
-    return class WithPreEnterPlayAbilities extends BaseClass {
+    @registerStateBase()
+    class WithPreEnterPlayAbilities extends BaseClass {
         public getPreEnterPlayAbilities(): PreEnterPlayAbility[] {
             return this.preEnterPlayAbilities;
         }
@@ -38,5 +40,7 @@ export function WithPreEnterPlayAbilities<TBaseClass extends PlayableCardConstru
                 ...registrar
             };
         }
-    };
+    }
+
+    return WithPreEnterPlayAbilities;
 }

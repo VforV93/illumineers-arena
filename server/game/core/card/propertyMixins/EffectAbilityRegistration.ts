@@ -2,6 +2,7 @@ import type { IEffectAbilityProps } from '../../../Interfaces';
 import type { EffectAbility } from '../../ability/EffectAbility';
 import type { Card, CardConstructor, ICardState } from '../Card';
 import * as Contract from '../../utils/Contract';
+import { registerStateBase } from '../../state/class-decorators';
 
 export interface IEffectAbilityRegistrar<T extends Card> {
     addActionAbility(properties: IEffectAbilityProps<T>): EffectAbility;
@@ -15,7 +16,8 @@ export interface ICardWithActionAbilities<T extends Card> {
 
 /** Mixin function that adds the ability to register action abilities to a base card class. */
 export function WithActionAbilities<TBaseClass extends CardConstructor<TState>, TState extends ICardState>(BaseClass: TBaseClass) {
-    return class WithActionAbilities extends BaseClass {
+    @registerStateBase()
+    class WithActionAbilities extends BaseClass {
         protected addActionAbility(properties: IEffectAbilityProps<this>): EffectAbility {
             const ability = this.createEffectAbility(properties);
             this.effectAbilities = [...this.effectAbilities, ability];
@@ -61,5 +63,7 @@ export function WithActionAbilities<TBaseClass extends CardConstructor<TState>, 
 
             this.effectAbilities = updatedAbilityList;
         }
-    };
+    }
+
+    return WithActionAbilities;
 }

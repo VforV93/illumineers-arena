@@ -16,6 +16,8 @@ import { NoActionSystem } from '../../gameSystems/NoActionSystem';
 import { PlayActionAction } from '../../actions/PlayActionAction';
 import type { IActionCardAbilityRegistrar, IBasicAbilityRegistrar } from './AbilityRegistrationInterfaces';
 import AbilityHelper from '../../AbilityHelper';
+import { registerStateBase } from '../state/class-decorators';
+import { stateRef } from '../state/state-decorators';
 
 const ActionCardParent = WithCost(WithStandardAbilitySetup(PlayableCard));
 
@@ -47,8 +49,9 @@ export interface IActionCard extends IPlayableCard, ICardWithCostProperty {
     getActionAbility(): ActionAbility;
 }
 
+@registerStateBase()
 export class ActionCard extends ActionCardParent {
-    private _actionAbility: ActionAbility;
+    @stateRef<ActionAbility>() private accessor _actionAbility: ActionAbility;
 
     public constructor(owner: Player, cardData: ICardDataJson) {
         super(owner, cardData);

@@ -4,7 +4,7 @@ import { UnderZone } from '../../zone/Under';
 import type { Card, CardConstructor, ICardState } from '../Card';
 import * as EnumHelpers from '../../utils/EnumHelpers';
 import { stateRef } from '../../state/state-decorators';
-
+import { registerStateBase } from '../../state/class-decorators';
 
 export interface ICardWithUnderZoneProperty extends Card {
     setUnderZoneEnabled(enabledStatus: boolean): void;
@@ -20,7 +20,8 @@ export interface IWithUnderZonekState extends ICardState {
 }
 
 export function WithUnderZone<TBaseClass extends CardConstructor<TState>, TState extends ICardState>(BaseClass: TBaseClass) {
-    return class WithUnderZone extends (BaseClass as TBaseClass & CardConstructor<TState & IWithUnderZonekState>) implements ICardWithUnderZoneProperty {
+    @registerStateBase()
+    class WithUnderZone extends (BaseClass as TBaseClass & CardConstructor<TState & IWithUnderZonekState>) implements ICardWithUnderZoneProperty {
         @stateRef<UnderZone>() public accessor underZone: UnderZone | null = null;
 
         public constructor(...args: any[]) {
@@ -60,5 +61,7 @@ export function WithUnderZone<TBaseClass extends CardConstructor<TState>, TState
             }
             return summary;
         }
-    };
+    }
+
+    return WithUnderZone;
 }

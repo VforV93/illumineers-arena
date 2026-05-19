@@ -2,6 +2,7 @@ import type { MoveZoneDestination } from '../../Constants';
 import { ZoneName, type Play } from '../../Constants';
 import type Game from '../../Game';
 import type { IInPlayCard, IInPlayCardState, InPlayCardConstructor } from '../baseClasses/InPlayCard';
+import type { CardConstructor } from '../Card';
 import { InitializeCardStateOption } from '../Card';
 import { WithUnderZone, type ICardWithUnderZoneProperty } from './UnderZone';
 import * as EnumHelpers from '../../utils/EnumHelpers';
@@ -17,10 +18,9 @@ export interface IItemCard extends IInPlayCard, ICardWithUnderZoneProperty {
 
 
 export function WithItemProperties<TBaseClass extends InPlayCardConstructor<TState>, TState extends IInPlayCardState>(BaseClass: TBaseClass) {
-    const ItemWithUnderZoneClass = WithUnderZone(BaseClass);
-
+    const ItemWithUnderZoneClass = WithUnderZone(BaseClass as TBaseClass & CardConstructor<TState>);
     @registerStateBase()
-    class AsItem extends ItemWithUnderZoneClass implements IItemCard {
+    class AsItem extends ItemWithUnderZoneClass {
         public static registerRulesListeners(game: Game) {
             // register listeners also here like CharacterProperties?
         }

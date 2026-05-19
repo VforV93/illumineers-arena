@@ -12,9 +12,11 @@ import type { IPlayableCard } from './baseClasses/PlayableCard';
 import type { IPlayCardActionProperties } from '../ability/PlayCardAction';
 import { PlayLocationAction } from '../../actions/PlayLocationAction';
 import type { IBasicAbilityRegistrar } from './AbilityRegistrationInterfaces';
+import { registerStateBase } from '../state/class-decorators';
 
 const LocationCardParent = WithLocationProperties(WithStandardAbilitySetup(InPlayCard));
 
+@registerStateBase()
 export class LocationCardInternal extends LocationCardParent implements ILocationCard {
     public constructor(owner: Player, cardData: ICardDataJson) {
         super(owner, cardData);
@@ -76,6 +78,7 @@ export class LocationCardInternal extends LocationCardParent implements ILocatio
 }
 
 
+@registerStateBase()
 export class LocationCard extends LocationCardInternal {
     protected override state: never;
 }

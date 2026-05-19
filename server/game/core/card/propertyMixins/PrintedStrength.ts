@@ -2,6 +2,7 @@ import type { Card, CardConstructor, ICardState } from '../Card';
 import * as Contract from '../../utils/Contract';
 import { EffectName } from '../../Constants';
 import { getPrintedAttributesOverride } from '../../ongoingEffect/effectImpl/PrintedAttributesOverride';
+import { registerStateBase } from '../../state/class-decorators';
 
 
 export interface ICardWithPrintedStrengthProperty extends Card {
@@ -11,7 +12,8 @@ export interface ICardWithPrintedStrengthProperty extends Card {
 
 /** Mixin function that adds the `printedPower` property to a base class. */
 export function WithPrintedStrength<TBaseClass extends CardConstructor<TState>, TState extends ICardState>(BaseClass: TBaseClass) {
-    return class WithPrintedPower extends (BaseClass as TBaseClass & CardConstructor<TState>) {
+    @registerStateBase()
+    class WithPrintedPower extends (BaseClass as TBaseClass & CardConstructor<TState>) {
         public readonly printedPower: number;
 
         // see Card constructor for list of expected args
@@ -36,5 +38,7 @@ export function WithPrintedStrength<TBaseClass extends CardConstructor<TState>, 
             }
             return this.printedPower;
         }
-    };
+    }
+
+    return WithPrintedPower;
 }

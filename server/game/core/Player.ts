@@ -375,7 +375,7 @@ export class Player extends GameObject<IPlayerState> {
      */
     public removeCostAdjuster(adjuster: CostAdjuster) {
         if (this.costAdjusters.includes(adjuster)) {
-            adjuster.unregisterEvents();
+            adjuster.cancel();
             // @stateRefArray requires assignment (not mutation) to update the underlying state.
             this._costAdjusters = this.costAdjusters.filter((r) => r !== adjuster);
         }

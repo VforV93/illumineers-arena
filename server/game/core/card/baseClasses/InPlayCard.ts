@@ -24,12 +24,14 @@ import type { IBasicAbilityRegistrar, IInPlayCardAbilityRegistrar } from '../Abi
 import type { IDecreaseCostAbilityProps, IPlayableCard, IPlayableCardState } from './PlayableCard';
 import { PlayableCard } from './PlayableCard';
 import AbilityHelper from '../../../AbilityHelper';
-import { stateValue, statePrimitive, stateRef } from '../../state/state-decorators';
+import { statePrimitive, stateRef } from '../../state/state-decorators';
+import { registerStateBase } from '../../state/class-decorators';
 
 const InPlayCardParent = WithAllAbilityTypes(WithCost(PlayableCard));
 
 // required for mixins to be based on this class
-export type InPlayCardConstructor<T extends IInPlayCardState = IInPlayCardState> = new (...args: any[]) => InPlayCard<T>;
+export type InPlayCardConstructor<T extends IInPlayCardState = IInPlayCardState> =
+    T extends IInPlayCardState ? new (...args: any[]) => InPlayCard : never;
 
 export interface IInPlayCardState extends IPlayableCardState {
     disableOngoingEffectsForDefeatFlag: boolean | null;
@@ -62,12 +64,13 @@ export interface IInPlayCard extends IPlayableCard, ICardWithCostProperty, ICard
  * 2. Defeat state management
  * 3. Uniqueness management
  */
-export class InPlayCard<T extends IInPlayCardState = IInPlayCardState> extends InPlayCardParent<T> implements IInPlayCard {
+@registerStateBase()
+export class InPlayCard extends InPlayCardParent implements IInPlayCard {
     public readonly printedUpgradeHp: number;
     public readonly printedUpgradePower: number;
 
-    @stateValue<boolean | null>() protected accessor disableOngoingEffectsForDefeatFlag: boolean | null = null;
-    @stateValue<boolean | null>() protected accessor pendingDefeatFlag: boolean | null = null;
+    @statePrimitive() protected accessor disableOngoingEffectsForDefeatFlag: boolean | null = null;
+    @statePrimitive() protected accessor pendingDefeatFlag: boolean | null = null;
     @statePrimitive() protected accessor mostRecentInPlayIdValue: number = -1;
     @stateRef<ICharacterCard>() protected accessor parentCardRef: ICharacterCard | null = null;
 

@@ -6,7 +6,7 @@ import type { Card, CardConstructor, ICardState } from '../Card';
 import { WithPrintedWillpower, type ICardWithPrintedWillpowerProperty } from './PrintedWillpower';
 import type { Attack } from '../../attack/Attack';
 import { statePrimitive, stateValue } from '../../state/state-decorators';
-
+import { registerStateBase } from '../../state/class-decorators';
 
 export interface ICardWithDamageProperty extends ICardWithPrintedWillpowerProperty {
     setActiveAttack(attack: Attack);
@@ -35,7 +35,8 @@ export interface IWithDamageState extends ICardState {
 export function WithDamage<TBaseClass extends CardConstructor<TState>, TState extends ICardState>(BaseClass: TBaseClass) {
     const WillpowerClass = WithPrintedWillpower(BaseClass);
 
-    return class WithDamage extends (WillpowerClass as typeof WillpowerClass & CardConstructor<TState & IWithDamageState>) implements ICardWithDamageProperty {
+    @registerStateBase()
+    class WithDamage extends (WillpowerClass as typeof WillpowerClass & CardConstructor<TState & IWithDamageState>) implements ICardWithDamageProperty {
         @statePrimitive() protected accessor attackEnabled: boolean = false;
         @stateValue<number | null>() protected accessor damageValue: number | null = null;
 
@@ -161,5 +162,7 @@ export function WithDamage<TBaseClass extends CardConstructor<TState>, TState ex
             // Active Attack is transitive and should always be null during the start of an action
             this._activeAttack = null;
         }
-    };
+    }
+
+    return WithDamage;
 }

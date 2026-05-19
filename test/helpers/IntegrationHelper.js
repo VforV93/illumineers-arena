@@ -112,9 +112,9 @@ global.integration = function (definitions) {
                     gameStateBuilder.attachAbbreviatedContextInfo(newContext, contextRef);
                     newContext.hasSetupGame = false;  // TODO true in forceteki!
                     if (newContext.isUndoTest) {
-                        newContext.snapshotId = newContext.game.enableUndo(() => {
-                            return null; // newContext.game.takeSnapshot();
-                        });
+                        // TODO(harness port): set undoMode on construction (details.undoMode = UndoMode.Free)
+                        // and capture the snapshot id via takeManualSnapshot once the undoIt rollback path lands.
+                        newContext.snapshotId = null;
                     }
                 }
             };
@@ -163,29 +163,11 @@ global.undoIt = function(expectation, assertion, timeout) {
         const context = this.contextRef.context;
         context.isUndoTest = true;
 
-        // If the game setup was in a beforeEach before this was called, take a snapshot.
-        if (context.hasSetupGame) {
-            context.snapshotId = context.game.enableUndo(() => {
-                return context.game.takeSnapshot();
-            });
-        }
-
-        if (context.snapshotId === -1) {
-            throw new Error('Snapshot ID invalid');
-        }
-
+        // TODO(harness port): once undoIntegration sets details.undoMode = UndoMode.Free,
+        //   1. Take a manual snapshot here via context.game.takeManualSnapshot(activePlayer)
+        //   2. await assertion()
+        //   3. Roll back via context.game.rollbackToSnapshotInternal({ type: SnapshotType.Manual, ... })
+        //   4. Re-run assertion to verify rollback determinism
         await assertion();
-        if (context.snapshotId == null) {
-            // Snapshot was taken outside of the Action Phase. Not worth testing en-masse, just let the test end assuming no issues on the first run.
-            return;
-        }
-        // const rolledBack = context.game.enableUndo(() => {
-        //     return context.game.rollbackToSnapshot(context.snapshotId);
-        // });
-        // if (!rolledBack) {
-        //     // Probably want this to throw an error later, but for now this will let us filter out tests outside the scope vs tests that are actually breaking rollback.
-        //     return;
-        // }
-        // await assertion();
     }, timeout);
 };

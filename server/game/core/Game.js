@@ -116,7 +116,6 @@ function injectPreSelectedTargets(action, context, targetCardUuids, actionType, 
 
 class Game extends EventEmitter {
     #debug;
-    #experimental;
 
     /** @returns { import('./snapshot/SnapshotManager').SnapshotManager } */
     get snapshotManager() {
@@ -202,7 +201,7 @@ class Game extends EventEmitter {
     }
 
     get isUndoEnabled() {
-        return this.#experimental.undo;
+        return this._snapshotManager.undoMode !== UndoMode.Disabled;
     }
 
     // TODO is this never used?
@@ -286,12 +285,15 @@ class Game extends EventEmitter {
         // a class-level getter that forwards to it. Order matters: this MUST come before any
         // GO-creating singleton (AbilityLimitInstance, OngoingEffectEngine, StateWatcherRegistrar)
         // because their `super(game)` calls `game.gameObjectManager.register(this)`.
-        this._snapshotManager = new SnapshotManager(this, UndoMode.Disabled);
+        const undoMode = details.undoMode ?? UndoMode.Disabled;
+        this._snapshotManager = new SnapshotManager(this, undoMode);
 
-        // Default to unlimited free undos. setUndoConfirmationRequired(true) flips this to PerGameUndoLimit(1)
-        // when the lobby opts into Request mode.
+        // Initialise the free-undo limiter to match the configured mode: Request mode caps each
+        // player to one free undo per game; Free/Disabled mode allows unlimited.
         /** @private @type {import('./snapshot/UndoLimit').UndoLimit} */
-        this._freeUndoLimit = new UnlimitedUndoLimit();
+        this._freeUndoLimit = undoMode === UndoMode.Request
+            ? new PerGameUndoLimit(1)
+            : new UnlimitedUndoLimit();
 
         /** @private @type {number} Actions taken since the last successful rollback. Reset on rollback. */
         this._actionsSinceLastUndo = 0;
@@ -325,7 +327,6 @@ class Game extends EventEmitter {
 
         // Debug flags, intended only for manual testing, and should always be false. Use the debug methods to temporarily flag these on.
         this.#debug = { pipeline: false };
-        this.#experimental = { undo: false };
 
         this.manualMode = false;
         this.gameMode = details.gameMode;
@@ -1991,10 +1992,6 @@ class Game extends EventEmitter {
 
     debugPipeline(fcn) {
         throw new Error('debugPipeline: not implemented');
-    }
-
-    enableUndo(fcn) {
-        throw new Error('enableUndo: not implemented');
     }
 
     /**

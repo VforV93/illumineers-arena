@@ -8,6 +8,7 @@ import type { ActionWindow } from './gameSteps/ActionWindow';
 import type { Attack } from './attack/Attack';
 import type { EventWindow } from './event/EventWindow';
 import type { UiPrompt } from './gameSteps/prompts/UiPrompt';
+import type { UndoMode } from './snapshot/SnapshotManager';
 
 export interface GameConfiguration {
     id: string;
@@ -25,6 +26,12 @@ export interface GameConfiguration {
 
     /** Player ID who gets to choose who starts with initiative, or undefined for random selection */
     preselectedFirstPlayerId?: string;
+
+    /**
+     * Snapshot/undo mode for the game. Defaults to {@link UndoMode.Disabled}. Tests opt into
+     * {@link UndoMode.Free} via the undo harness; production lobbies pick Disabled or Request.
+     */
+    undoMode?: UndoMode;
 }
 
 export interface ICurrentlyResolving {

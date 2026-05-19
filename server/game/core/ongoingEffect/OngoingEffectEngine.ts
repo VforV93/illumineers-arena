@@ -4,30 +4,79 @@ import type { OngoingEffect } from './OngoingEffect';
 import type { OngoingEffectSource } from './OngoingEffectSource';
 import { EventRegistrar } from '../event/EventRegistrar';
 import type Game from '../Game';
-import { GameObjectBase, type IGameObjectBaseState } from '../GameObjectBase';
+import { GameObjectBase, type GameObjectId, type IGameObjectBaseState } from '../GameObjectBase';
 import { registerState } from '../state/class-decorators';
+import { stateRefArray, statePrimitive } from '../state/state-decorators';
 import * as Contract from '../utils/Contract';
 import * as Helpers from '../utils/Helpers';
 import { DelayedEffectType } from '../../gameSystems/DelayedEffectSystem';
 
-interface ICustomDurationEvent {
-    name: string;
-    handler: (...args: any[]) => void;
-    effect: OngoingEffect<any>;
+interface ICustomDurationEventState extends IGameObjectBaseState {
+    isRegistered: boolean;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface IOngoingEffectEngineState extends IGameObjectBaseState {}
+/**
+ * GO wrapper around a registered listener for a Custom-duration ongoing effect. Snapshot/undo
+ * needs the listener registration state to round-trip: after rollback, the engine inspects each
+ * event's `isRegistered` field via `afterSetState` and re-registers (or unregisters) on the
+ * Game's emitter to match the snapshotted state. Mirrors forceteki's `CustomDurationEvent`.
+ */
+@registerState({ copyMode: 'shallow', autoInitialize: false })
+class CustomDurationEvent extends GameObjectBase<ICustomDurationEventState> {
+    public readonly name: string;
+    public readonly handler: (...args: any[]) => void;
+    public readonly effect: OngoingEffect<any>;
+
+    @statePrimitive() private accessor isRegistered: boolean = false;
+
+    public constructor(game: Game, name: string, handler: (...args: any[]) => void, effect: OngoingEffect<any>) {
+        super(game);
+        this.name = name;
+        this.handler = handler;
+        this.effect = effect;
+    }
+
+    public registerEvent(): void {
+        this.isRegistered = true;
+        this.game.on(this.name, this.handler);
+    }
+
+    public unregisterEvent(): void {
+        this.isRegistered = false;
+        this.game.removeListener(this.name, this.handler);
+    }
+
+    protected override afterSetState(oldState: ICustomDurationEventState): void {
+        if (this.isRegistered !== oldState.isRegistered) {
+            if (this.isRegistered) {
+                this.registerEvent();
+            } else {
+                this.unregisterEvent();
+            }
+        }
+    }
+
+    public override cleanupOnRemove(oldState: ICustomDurationEventState): void {
+        if (oldState.isRegistered) {
+            this.unregisterEvent();
+        }
+    }
+}
+
+export interface IOngoingEffectEngineState extends IGameObjectBaseState {
+    effects: GameObjectId<OngoingEffect<any>>[];
+    customDurationEvents: GameObjectId<CustomDurationEvent>[];
+}
 
 @registerState({ copyMode: 'shallow', autoInitialize: false })
 export class OngoingEffectEngine extends GameObjectBase<IOngoingEffectEngineState> {
     public override alwaysTrackState = true;
 
     public events: EventRegistrar;
-    // TODO(Phase D): migrate effects/customDurationEvents/effectsChangedSinceLastCheck to @stateRefArray/@statePrimitive once snapshot machinery exposes them.
-    public effects: OngoingEffect<any>[] = [];
-    public customDurationEvents: ICustomDurationEvent[] = [];
     public effectsChangedSinceLastCheck = false;
+
+    @stateRefArray<OngoingEffect<any>>() public accessor effects: OngoingEffect<any>[] = [];
+    @stateRefArray<CustomDurationEvent>() public accessor customDurationEvents: CustomDurationEvent[] = [];
 
     public constructor(game: Game) {
         super(game);
@@ -42,7 +91,8 @@ export class OngoingEffectEngine extends GameObjectBase<IOngoingEffectEngineStat
     }
 
     public add(effect: OngoingEffect<any>) {
-        this.effects.push(effect);
+        // @stateRefArray accessors require assignment (not mutation) to update the underlying state.
+        this.effects = [...this.effects, effect];
         if (effect.duration === Duration.Custom) {
             this.registerCustomDurationEvents(effect);
         }
@@ -234,21 +284,21 @@ export class OngoingEffectEngine extends GameObjectBase<IOngoingEffectEngineStat
         }
 
         const handler = this.createCustomDurationHandler(effect);
+        const newEvents: CustomDurationEvent[] = [];
         for (const eventName of Object.keys(effect.until)) {
-            this.customDurationEvents.push({
-                name: eventName,
-                handler: handler,
-                effect: effect
-            });
-            this.game.on(eventName, handler);
+            const newEvent = new CustomDurationEvent(this.game, eventName, handler, effect);
+            newEvent.registerEvent();
+            newEvents.push(newEvent);
         }
+
+        this.customDurationEvents = [...this.customDurationEvents, ...newEvents];
     }
 
     private unregisterCustomDurationEvents(effect: OngoingEffect<any>) {
-        const remainingEvents: ICustomDurationEvent[] = [];
+        const remainingEvents: CustomDurationEvent[] = [];
         for (const event of this.customDurationEvents) {
             if (event.effect === effect) {
-                this.game.removeListener(event.name, event.handler);
+                event.unregisterEvent();
             } else {
                 remainingEvents.push(event);
             }
@@ -270,5 +320,15 @@ export class OngoingEffectEngine extends GameObjectBase<IOngoingEffectEngineStat
 
     public getDebugInfo() {
         return this.effects.map((effect) => effect.getDebugInfo());
+    }
+
+    /**
+     * Snapshot rollback hook: re-resolve all ongoing-effect targets after state restore so the
+     * resolved-target list reflects the post-rollback game state. Without this, a snapshot taken
+     * after a target was added/removed would leave stale targets visible until the next
+     * `effectsChangedSinceLastCheck` flip.
+     */
+    public override afterSetAllState() {
+        this.resolveEffects(true);
     }
 }

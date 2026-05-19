@@ -1,4 +1,4 @@
-import type seedrandom from 'seedrandom';
+import type { IRandomness } from '../Randomness';
 import type { Card } from '../card/Card';
 import type { MoveZoneDestination } from '../Constants';
 import { ZoneName, DeckZoneDestination, WildcardRelativePlayer } from '../Constants';
@@ -147,7 +147,7 @@ export class DeckZone extends ZoneAbstract<IPlayableCard, IDeckZoneState> implem
         this.state.searchingCards.splice(foundCardInSearchingCardsIdx, 1);
     }
 
-    public shuffle(randomGenerator: seedrandom) {
+    public shuffle(randomGenerator: IRandomness) {
         this.state.deck = Helpers.shuffle(this.state.deck, randomGenerator);
     }
 

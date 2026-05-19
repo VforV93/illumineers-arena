@@ -1,5 +1,7 @@
 import type { IGameObjectState } from './GameObject';
 import { GameObject } from './GameObject';
+import { registerState } from './state/class-decorators';
+import { statePrimitive } from './state/state-decorators';
 import type { LegalActivatedAbilityEntry } from './gameSteps/legalActionTypes';
 import type Game from './Game';
 import type { IUser } from '../../Settings';
@@ -48,6 +50,7 @@ export interface IPlayerState extends IGameObjectState {
     lore: number;
 }
 
+@registerState({ copyMode: 'shallow', autoInitialize: false })
 export class Player extends GameObject<IPlayerState> {
     public user: IUser;
     private _lobbyUser?: User;
@@ -143,7 +146,6 @@ export class Player extends GameObject<IPlayerState> {
         this.socket = null;
         this.disconnected = false;
         this.left = false;
-        this.state.lore = 0;
 
         if (useTimer) {
             this.actionTimer = new GameActionTimer(
@@ -174,7 +176,6 @@ export class Player extends GameObject<IPlayerState> {
         // mainly used for testing purposes
         this.state.outsideTheGameZone = new OutsideTheGameZone(game, this).getRef();
         this.state.deckZone = new DeckZone(game, this).getRef();
-        this.state.numInkableCards = 1;
 
         this.limitedPlayed = 0;
         this.playableZones = [];
@@ -480,17 +481,9 @@ export class Player extends GameObject<IPlayerState> {
         return this.inkwellZone.exertedInkCount;
     }
 
-    public get numInkableCards() {
-        return this.state.numInkableCards;
-    }
+    @statePrimitive() public accessor numInkableCards: number = 1;
 
-    public set numInkableCards(value: number) {
-        this.state.numInkableCards = value;
-    }
-
-    public get lore() {
-        return this.state.lore;
-    }
+    @statePrimitive() public accessor lore: number = 0;
 
     /** Returns the amount of lore this player needs to win (default 20, can be modified by effects). */
     public get loreToWin(): number {
@@ -553,7 +546,7 @@ export class Player extends GameObject<IPlayerState> {
             return;
         }
 
-        this.state.lore = Math.max(0, this.state.lore + amount);
+        this.lore = Math.max(0, this.lore + amount);
     }
 
     /**

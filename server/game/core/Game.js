@@ -1,5 +1,5 @@
 const EventEmitter = require('events');
-const seedrandom = require('seedrandom');
+const { SeedrandomRandomness } = require('./Randomness.js');
 
 const { Player } = require('./Player.js');
 const Contract = require('./utils/Contract.js');
@@ -319,7 +319,7 @@ class Game extends EventEmitter {
 
         this.stateWatcherRegistrar = new StateWatcherRegistrar(this);
         this.movedCards = [];
-        this.randomGenerator = seedrandom();
+        this.randomGenerator = new SeedrandomRandomness();
         this.cardDataGetter = details.cardDataGetter;
 
         /** @type {import('../Interfaces').IClientUIProperties} */

@@ -1,0 +1,317 @@
+import type { GameObjectBase, GameObjectRef } from '../GameObjectBase';
+import { UndoArray, UndoMap, UndoSet } from './proxy-collections';
+
+/**
+ * State decorator metadata captured per (class, property).
+ */
+export type StateFieldKind = 'primitive' | 'value' | 'ref' | 'refArray' | 'refMap' | 'refSet' | 'refRecord';
+
+export interface StateFieldMeta {
+    kind: StateFieldKind;
+    propertyKey: string;
+}
+
+/**
+ * Per-class registry of decorated field metadata, keyed by the class's [Symbol.metadata] object.
+ * The TC39 decorator runtime makes [Symbol.metadata] available to decorator context as
+ * `context.metadata` — we attach our list to a dedicated symbol on it.
+ */
+const STATE_FIELDS = Symbol('illumineers.stateFields');
+
+interface MetaWithFields {
+    [STATE_FIELDS]?: StateFieldMeta[];
+}
+
+function recordField(metadata: object, meta: StateFieldMeta): void {
+    const m = metadata as MetaWithFields;
+    if (!m[STATE_FIELDS]) {
+        m[STATE_FIELDS] = [];
+    }
+    m[STATE_FIELDS].push(meta);
+}
+
+export function getStateFieldsForClass(cls: { [Symbol.metadata]?: object | null } | null | undefined): StateFieldMeta[] {
+    if (!cls) {
+        return [];
+    }
+    const meta = cls[Symbol.metadata] as MetaWithFields | null | undefined;
+    return meta?.[STATE_FIELDS] ?? [];
+}
+
+interface StateHolder {
+    state: Record<string, unknown>; game: { gameObjectManager: { get: (ref: GameObjectRef) => GameObjectBase | null } };
+}
+
+function asStateHolder(self: object): StateHolder {
+    return self as unknown as StateHolder;
+}
+
+function refOf(go: GameObjectBase | null | undefined): GameObjectRef | null {
+    return go == null ? null : go.getRef();
+}
+
+/**
+ * @statePrimitive — for string | number | boolean fields stored directly in state.
+ * Use as: `@statePrimitive() accessor count = 0;`
+ */
+export function statePrimitive() {
+    return function <This extends GameObjectBase, Value>(
+        _target: ClassAccessorDecoratorTarget<This, Value>,
+        context: ClassAccessorDecoratorContext<This, Value>
+    ): ClassAccessorDecoratorResult<This, Value> {
+        const key = String(context.name);
+        if (context.metadata) {
+            recordField(context.metadata, { kind: 'primitive', propertyKey: key });
+        }
+        return {
+            get(): Value {
+                return asStateHolder(this).state[key] as Value;
+            },
+            set(value: Value): void {
+                asStateHolder(this).state[key] = value as unknown;
+            },
+            init(value: Value): Value {
+                asStateHolder(this).state[key] = value as unknown;
+                return value;
+            },
+        };
+    };
+}
+
+/**
+ * @stateValue — for any structured-clone-safe non-GO value (objects, arrays of primitives, Maps/Sets of primitives).
+ * Stored via structuredClone on set/init to keep state isolated from caller-held references.
+ */
+export function stateValue<Value>() {
+    return function <This extends GameObjectBase>(
+        _target: ClassAccessorDecoratorTarget<This, Value>,
+        context: ClassAccessorDecoratorContext<This, Value>
+    ): ClassAccessorDecoratorResult<This, Value> {
+        const key = String(context.name);
+        if (context.metadata) {
+            recordField(context.metadata, { kind: 'value', propertyKey: key });
+        }
+        return {
+            get(): Value {
+                return asStateHolder(this).state[key] as Value;
+            },
+            set(value: Value): void {
+                asStateHolder(this).state[key] = value === undefined ? undefined : structuredClone(value);
+            },
+            init(value: Value): Value {
+                asStateHolder(this).state[key] = value === undefined ? undefined : structuredClone(value);
+                return value;
+            },
+        };
+    };
+}
+
+/**
+ * @stateRef<T extends GameObjectBase>() — single GO ref. Stored as a GameObjectRef in state, resolved on get.
+ */
+export function stateRef<T extends GameObjectBase>() {
+    return function <This extends GameObjectBase>(
+        _target: ClassAccessorDecoratorTarget<This, T | null>,
+        context: ClassAccessorDecoratorContext<This, T | null>
+    ): ClassAccessorDecoratorResult<This, T | null> {
+        const key = String(context.name);
+        if (context.metadata) {
+            recordField(context.metadata, { kind: 'ref', propertyKey: key });
+        }
+        return {
+            get(): T | null {
+                const ref = asStateHolder(this).state[key] as GameObjectRef | null | undefined;
+                if (!ref) {
+                    return null;
+                }
+                return asStateHolder(this).game.gameObjectManager.get(ref) as T | null;
+            },
+            set(value: T | null): void {
+                asStateHolder(this).state[key] = refOf(value);
+            },
+            init(value: T | null): T | null {
+                asStateHolder(this).state[key] = refOf(value);
+                return value;
+            },
+        };
+    };
+}
+
+/**
+ * @stateRefArray<T extends GameObjectBase>() — array of GO refs. Returns a fresh resolved array on get.
+ * MVP: readonly view (no UndoArray wiring yet — adopt classes drive that in Phase B as needed).
+ */
+export function stateRefArray<T extends GameObjectBase>() {
+    return function <This extends GameObjectBase>(
+        _target: ClassAccessorDecoratorTarget<This, T[]>,
+        context: ClassAccessorDecoratorContext<This, T[]>
+    ): ClassAccessorDecoratorResult<This, T[]> {
+        const key = String(context.name);
+        if (context.metadata) {
+            recordField(context.metadata, { kind: 'refArray', propertyKey: key });
+        }
+        return {
+            get(): T[] {
+                const refs = (asStateHolder(this).state[key] as GameObjectRef[] | undefined) ?? [];
+                const mgr = asStateHolder(this).game.gameObjectManager;
+                return refs.map((r) => mgr.get(r)).filter((x): x is T => !!x);
+            },
+            set(value: T[]): void {
+                asStateHolder(this).state[key] = (value ?? []).map((g) => g.getRef());
+            },
+            init(value: T[] | undefined): T[] {
+                const arr = value ?? [];
+                asStateHolder(this).state[key] = arr.map((g) => g.getRef());
+                return arr;
+            },
+        };
+    };
+}
+
+/**
+ * @stateRefMap<K, V extends GameObjectBase>() — Map of GO refs.
+ * MVP: returns a freshly-constructed Map<K, V> on get.
+ */
+export function stateRefMap<K, V extends GameObjectBase>() {
+    return function <This extends GameObjectBase>(
+        _target: ClassAccessorDecoratorTarget<This, Map<K, V>>,
+        context: ClassAccessorDecoratorContext<This, Map<K, V>>
+    ): ClassAccessorDecoratorResult<This, Map<K, V>> {
+        const key = String(context.name);
+        if (context.metadata) {
+            recordField(context.metadata, { kind: 'refMap', propertyKey: key });
+        }
+        return {
+            get(): Map<K, V> {
+                const inner = (asStateHolder(this).state[key] as Map<K, GameObjectRef> | undefined) ?? new Map();
+                const mgr = asStateHolder(this).game.gameObjectManager;
+                const out = new Map<K, V>();
+                for (const [k, ref] of inner) {
+                    const v = mgr.get(ref) as V | null;
+                    if (v) {
+                        out.set(k, v);
+                    }
+                }
+                return out;
+            },
+            set(value: Map<K, V>): void {
+                const inner = new Map<K, GameObjectRef>();
+                if (value) {
+                    for (const [k, v] of value) {
+                        inner.set(k, v.getRef());
+                    }
+                }
+                asStateHolder(this).state[key] = inner;
+            },
+            init(value: Map<K, V> | undefined): Map<K, V> {
+                const inner = new Map<K, GameObjectRef>();
+                if (value) {
+                    for (const [k, v] of value) {
+                        inner.set(k, v.getRef());
+                    }
+                }
+                asStateHolder(this).state[key] = inner;
+                return value ?? new Map();
+            },
+        };
+    };
+}
+
+/**
+ * @stateRefSet<V extends GameObjectBase>() — Set of GO refs.
+ */
+export function stateRefSet<V extends GameObjectBase>() {
+    return function <This extends GameObjectBase>(
+        _target: ClassAccessorDecoratorTarget<This, Set<V>>,
+        context: ClassAccessorDecoratorContext<This, Set<V>>
+    ): ClassAccessorDecoratorResult<This, Set<V>> {
+        const key = String(context.name);
+        if (context.metadata) {
+            recordField(context.metadata, { kind: 'refSet', propertyKey: key });
+        }
+        return {
+            get(): Set<V> {
+                const inner = (asStateHolder(this).state[key] as Set<GameObjectRef> | undefined) ?? new Set();
+                const mgr = asStateHolder(this).game.gameObjectManager;
+                const out = new Set<V>();
+                for (const ref of inner) {
+                    const v = mgr.get(ref) as V | null;
+                    if (v) {
+                        out.add(v);
+                    }
+                }
+                return out;
+            },
+            set(value: Set<V>): void {
+                const inner = new Set<GameObjectRef>();
+                if (value) {
+                    for (const v of value) {
+                        inner.add(v.getRef());
+                    }
+                }
+                asStateHolder(this).state[key] = inner;
+            },
+            init(value: Set<V> | undefined): Set<V> {
+                const inner = new Set<GameObjectRef>();
+                if (value) {
+                    for (const v of value) {
+                        inner.add(v.getRef());
+                    }
+                }
+                asStateHolder(this).state[key] = inner;
+                return value ?? new Set();
+            },
+        };
+    };
+}
+
+/**
+ * @stateRefRecord<V extends GameObjectBase>() — Record<string, V> of GO refs.
+ */
+export function stateRefRecord<V extends GameObjectBase>() {
+    return function <This extends GameObjectBase>(
+        _target: ClassAccessorDecoratorTarget<This, Record<string, V>>,
+        context: ClassAccessorDecoratorContext<This, Record<string, V>>
+    ): ClassAccessorDecoratorResult<This, Record<string, V>> {
+        const key = String(context.name);
+        if (context.metadata) {
+            recordField(context.metadata, { kind: 'refRecord', propertyKey: key });
+        }
+        return {
+            get(): Record<string, V> {
+                const inner = (asStateHolder(this).state[key] as Record<string, GameObjectRef> | undefined) ?? {};
+                const mgr = asStateHolder(this).game.gameObjectManager;
+                const out: Record<string, V> = {};
+                for (const k in inner) {
+                    const v = mgr.get(inner[k]) as V | null;
+                    if (v) {
+                        out[k] = v;
+                    }
+                }
+                return out;
+            },
+            set(value: Record<string, V>): void {
+                const inner: Record<string, GameObjectRef> = {};
+                if (value) {
+                    for (const k in value) {
+                        inner[k] = value[k].getRef();
+                    }
+                }
+                asStateHolder(this).state[key] = inner;
+            },
+            init(value: Record<string, V> | undefined): Record<string, V> {
+                const inner: Record<string, GameObjectRef> = {};
+                if (value) {
+                    for (const k in value) {
+                        inner[k] = value[k].getRef();
+                    }
+                }
+                asStateHolder(this).state[key] = inner;
+                return value ?? {};
+            },
+        };
+    };
+}
+
+// Re-export proxy collections for convenience.
+export { UndoArray, UndoMap, UndoSet };

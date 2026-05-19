@@ -36,8 +36,15 @@ export enum DeckZoneDestination {
 }
 
 export enum SnapshotType {
+    Action = 'action',
+    Manual = 'manual',
+    Phase = 'phase',
+    Quick = 'quick',
+
+    /** @deprecated migrate to Manual; kept until Phase E for back-compat with Player.canUndo and the legacy GameStateManager */
     Player = 'player',
-    Turn = 'turn'
+    /** @deprecated migrate to Phase; kept until Phase E */
+    Turn = 'turn',
 }
 
 export enum ChatObjectType {

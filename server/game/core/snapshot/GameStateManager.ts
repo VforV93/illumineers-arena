@@ -109,15 +109,15 @@ export class GameStateManager implements IGameObjectRegistrar {
     }
 
     /**
-     * Serializes the current game state (game.state + all registered GO states) into
-     * two v8-serialized Buffers suitable for embedding in an IGameSnapshot.
+     * Removes unused game objects then serializes all remaining GO states into a
+     * single v8 Buffer (`Record<uuid, IGameObjectBaseState>`).
      *
-     * Called by SnapshotFactory (PR 30.3) when taking a snapshot.
+     * The caller (SnapshotFactory) is responsible for separately serializing
+     * `game.state` into `IGameSnapshot.gameState`; this method returns only the
+     * `states` Buffer (i.e. `IGameSnapshot.states`).
      */
-    public buildGameStateForSnapshot(): { gameState: Buffer; states: Buffer } {
+    public buildGameStateForSnapshot(): Buffer {
         this.removeUnusedGameObjects();
-
-        const gameState = v8.serialize(this.game.state);
 
         const stateRecord: Record<string, IGameObjectBaseState> = {};
         for (const go of this.allGameObjects) {
@@ -125,9 +125,7 @@ export class GameStateManager implements IGameObjectRegistrar {
             // for serialization purposes, just with an extra clone. Acceptable until PR 31 adds getStateUnsafe.
             stateRecord[go.uuid] = go.getState();
         }
-        const states = v8.serialize(stateRecord);
-
-        return { gameState, states };
+        return v8.serialize(stateRecord);
     }
 
     /**

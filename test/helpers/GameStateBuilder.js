@@ -19,7 +19,13 @@ class GameStateBuilder {
             throw new TestSetupError(`Json card definitions folder ${directory} not found, please run 'npm run get-cards'`);
         }
 
-        this.proxiedGameFlowWrapperMethods = ['advancePhases', 'startGameAsync'];
+        this.proxiedGameFlowWrapperMethods = [
+            'advancePhases',
+            'startGameAsync',
+            'selectInitiativePlayer',
+            'skipDiceRollPhase',
+            'keepStartingHand',
+        ];
         this.cardDataGetter = new UnitTestCardDataGetter(directory);
         this.deckBuilder = new DeckBuilder(this.cardDataGetter);
 

@@ -423,6 +423,19 @@ export class SnapshotManager {
                             type: RollbackEntryPointType.Round,
                             entryPoint: RollbackRoundEntryPoint.StartOfReadyPhase,
                         };
+                    case PhaseName.Set:
+                    case PhaseName.Draw:
+                        return {
+                            type: RollbackEntryPointType.Round,
+                            // Beginning phase = Ready → Set → Draw. We don't have separate
+                            // entry-point variants for Set/Draw today — collapsing into Ready
+                            // means rolling back to start-of-Set or start-of-Draw will rebuild
+                            // the pipeline at start-of-Ready and re-run Ready+Set+Draw to land
+                            // in the same state. Functionally correct but slightly less efficient
+                            // than per-sub-phase resume. Promote to dedicated entry points if
+                            // a card needs precise mid-Beginning-phase rollback semantics.
+                            entryPoint: RollbackRoundEntryPoint.StartOfReadyPhase,
+                        };
                 }
                 break;
             case SnapshotTimepoint.EndOfPhase:
@@ -436,6 +449,9 @@ export class SnapshotManager {
                         };
                     case PhaseName.Ready:
                         throw new Error('Rolling back to end of ready phase is not supported');
+                    case PhaseName.Set:
+                    case PhaseName.Draw:
+                        throw new Error(`Rolling back to end of ${this.currentSnapshottedPhase} phase is not supported`);
                 }
                 break;
         }

@@ -12,7 +12,7 @@ export class ActionPhase extends Phase {
 
     private prevPlayerPassed = false;
 
-    public constructor(game: Game, getNextActionNumber: () => number) {
+    public constructor(game: Game, getNextActionNumber: () => number, initializeMode: PhaseInitializeMode = PhaseInitializeMode.Normal) {
         super(game, PhaseName.Action);
 
         this.getNextActionNumber = getNextActionNumber;
@@ -21,7 +21,7 @@ export class ActionPhase extends Phase {
             new SimpleStep(this.game, () => this.setupActionPhase(), 'setupActionPhase'),
             new SimpleStep(this.game, () => this.queueNextAction(), 'queueNextAction'),
             new SimpleStep(this.game, () => this.tearDownActionPhase(), 'tearDownActionPhase'),
-        ]);
+        ], initializeMode);
     }
 
     private setupActionPhase() {

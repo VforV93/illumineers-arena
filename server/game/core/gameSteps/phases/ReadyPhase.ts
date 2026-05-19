@@ -1,6 +1,6 @@
 import { AbilityRestriction, CardType, EffectName, EventName, PhaseName, RelativePlayer, TargetMode, ZoneName } from '../../Constants';
 import type Game from '../../Game';
-import { Phase } from './Phase';
+import { Phase, PhaseInitializeMode } from './Phase';
 import { SimpleStep } from '../SimpleStep';
 import { GameEvent } from '../../event/GameEvent';
 import * as GameSystemLibrary from '../../../gameSystems/GameSystemLibrary';
@@ -16,11 +16,11 @@ const canReadyDuringRegroup = (card: { hasRestriction: (r: string) => boolean })
     !(card.hasRestriction(AbilityRestriction.DoesNotReadyDuringRegroup) || card.hasRestriction(AbilityRestriction.Ready));
 
 export class ReadyPhase extends Phase {
-    public constructor(game: Game) {
+    public constructor(game: Game, initializeMode: PhaseInitializeMode = PhaseInitializeMode.Normal) {
         super(game, PhaseName.Ready);
         this.initialise([
             new SimpleStep(game, () => this.readyAllCards(), 'readyAllCards'),
-        ]);
+        ], initializeMode);
     }
 
     private readyAllCards() {

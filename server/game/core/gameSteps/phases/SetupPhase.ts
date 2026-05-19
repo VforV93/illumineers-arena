@@ -1,14 +1,17 @@
 import type Game from '../../Game';
-import { Phase } from './Phase';
+import { Phase, PhaseInitializeMode } from './Phase';
 import { SimpleStep } from '../SimpleStep';
 import { PhaseName, SnapshotType } from '../../Constants';
 import { SequentialMulliganStep } from '../SequentialMulliganStep';
 import { SnapshotTimepoint } from '../../snapshot/SnapshotInterfaces';
 
 export class SetupPhase extends Phase {
-    public constructor(game: Game) {
+    public constructor(game: Game, initializeMode: PhaseInitializeMode = PhaseInitializeMode.Normal) {
         const name = PhaseName.Setup;
         super(game, name);
+        // Store the mode on the base for potential future use (e.g. skipping start-of-phase
+        // snapshots on rollback resume). Per-step skip-already-done logic ships in PR 36.6+.
+        this.initializeMode = initializeMode;
         this.game.currentPhase = name;
         this.pipeline.initialise([
             new SimpleStep(game, () => this.takeStartOfSetupSnapshot(), 'takeStartOfSetupSnapshot'),

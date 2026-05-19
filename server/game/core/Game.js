@@ -7,7 +7,8 @@ const { AbilityContext } = require('./ability/AbilityContext.js');
 const { EventWindow, TriggerHandlingMode } = require('./event/EventWindow.js');
 const { SnapshotManager, UndoMode } = require('./snapshot/SnapshotManager.js');
 const { PerGameUndoLimit, UnlimitedUndoLimit } = require('./snapshot/UndoLimit.js');
-const { QuickUndoAvailableState, RollbackEntryPointType } = require('./snapshot/SnapshotInterfaces.js');
+const { QuickUndoAvailableState, RollbackEntryPointType, RollbackRoundEntryPoint } = require('./snapshot/SnapshotInterfaces.js');
+const { PhaseInitializeMode } = require('./gameSteps/phases/Phase.js');
 const UndoConfirmationPrompt = require('./gameSteps/prompts/UndoConfirmationPrompt.js');
 const { OngoingEffectEngine } = require('./ongoingEffect/OngoingEffectEngine.js');
 const { CharacterPropertiesCard } = require('./card/propertyMixins/CharacterProperties.js');
@@ -1744,14 +1745,15 @@ class Game extends EventEmitter {
      * Rebuilds the pipeline so game play continues from the setup phase. Called by
      * {@link postRollbackOperations} when rolling back into setup.
      *
-     * TODO(PR 36.5+): thread {@link import('./gameSteps/phases/Phase').PhaseInitializeMode} through
-     * SetupPhase so this can resume mid-phase rather than rebuilding from the start.
-     *
-     * @param {import('./snapshot/SnapshotInterfaces').RollbackSetupEntryPoint | null} [_rollbackEntryPoint]
+     * @param {import('./snapshot/SnapshotInterfaces').RollbackSetupEntryPoint | null} [rollbackEntryPoint]
      */
-    initializePipelineForSetup(_rollbackEntryPoint = null) {
+    initializePipelineForSetup(rollbackEntryPoint = null) {
+        const setupPhaseInitializeMode = rollbackEntryPoint == null
+            ? PhaseInitializeMode.Normal
+            : PhaseInitializeMode.RollbackToWithinPhase;
+
         this.pipeline.initialise([
-            new SetupPhase(this),
+            new SetupPhase(this, setupPhaseInitializeMode),
             new SimpleStep(this, () => this.beginRound(), 'beginRound')
         ]);
     }
@@ -1760,43 +1762,63 @@ class Game extends EventEmitter {
      * Rebuilds the pipeline so game play continues from the current round. Called by
      * {@link postRollbackOperations} when rolling back into a round (Ready/Action).
      *
-     * TODO(PR 36.5+): thread {@link import('./gameSteps/phases/Phase').PhaseInitializeMode} through
-     * ReadyPhase/ActionPhase so this can resume mid-phase rather than rebuilding from the start.
+     * Phase initializeMode is derived from the entry point:
+     * - StartOf{Phase} → RollbackToStartOfPhase
+     * - Within{Phase}  → RollbackToWithinPhase
+     * - EndOf{Phase}   → RollbackToEndOfPhase
      *
-     * @param {import('./snapshot/SnapshotInterfaces').RollbackRoundEntryPoint | null} [_rollbackEntryPoint]
+     * Per-phase skip-already-done-work logic ships in PR 36.6+; for now phases just store the mode.
+     *
+     * @param {import('./snapshot/SnapshotInterfaces').RollbackRoundEntryPoint | null} [rollbackEntryPoint]
      */
-    initializePipelineForRound(_rollbackEntryPoint = null) {
+    initializePipelineForRound(rollbackEntryPoint = null) {
+        const isRollback = rollbackEntryPoint != null;
         const isFirstRound = this.actionPhaseActivePlayer == null;
         if (isFirstRound) {
             this.actionPhaseActivePlayer = this.initialFirstPlayer;
         }
 
+        // Skip Ready/Set/Draw when:
+        // - rolling back to anything in the Action phase (those phases already happened pre-snapshot)
+        // - on the first round (no Ready/Set/Draw before round 1's action phase)
+        const skipReadySetDraw =
+            rollbackEntryPoint === RollbackRoundEntryPoint.StartOfActionPhase ||
+            rollbackEntryPoint === RollbackRoundEntryPoint.WithinActionPhase ||
+            rollbackEntryPoint === RollbackRoundEntryPoint.EndOfActionPhase ||
+            isFirstRound;
+
+        // Skip the round-start hooks (OnBeginRound event, increment round, hide inked) on rollback;
+        // they already fired for this round before the snapshot was taken.
+        const includeRoundStart = !isRollback;
+
         const steps = [];
 
-        steps.push(new SimpleStep(this, () => {
-            this.actionPhaseActivePlayer.passedActionPhase = false;
-        }, 'resetPassedActionPhase'));
+        if (includeRoundStart) {
+            steps.push(new SimpleStep(this, () => {
+                this.actionPhaseActivePlayer.passedActionPhase = false;
+            }, 'resetPassedActionPhase'));
 
-        steps.push(new SimpleStep(this, () => {
-            this.createEventAndOpenWindow(EventName.OnBeginRound, null, {}, TriggerHandlingMode.ResolvesTriggers);
-        }, 'onBeginRound'));
+            steps.push(new SimpleStep(this, () => {
+                this.createEventAndOpenWindow(EventName.OnBeginRound, null, {}, TriggerHandlingMode.ResolvesTriggers);
+            }, 'onBeginRound'));
 
-        steps.push(new SimpleStep(this, () => {
-            if (this.actionPhaseActivePlayer === this.initialFirstPlayer) {
-                this.roundNumber++;
-            }
-        }, 'incrementRoundNumber'));
+            steps.push(new SimpleStep(this, () => {
+                if (this.actionPhaseActivePlayer === this.initialFirstPlayer) {
+                    this.roundNumber++;
+                }
+            }, 'incrementRoundNumber'));
 
-        steps.push(new SimpleStep(this, () => {
-            this.actionPhaseActivePlayer.inkwellZone.hideInkedThisTurnCards();
-        }, 'hideInkedThisTurnCards'));
+            steps.push(new SimpleStep(this, () => {
+                this.actionPhaseActivePlayer.inkwellZone.hideInkedThisTurnCards();
+            }, 'hideInkedThisTurnCards'));
+        }
 
-        if (!isFirstRound) {
-            steps.push(new ReadyPhase(this));
+        if (!skipReadySetDraw) {
+            steps.push(new ReadyPhase(this, this._readyPhaseInitializeMode(rollbackEntryPoint)));
             steps.push(new SetPhase(this));
             steps.push(new DrawPhase(this));
         }
-        steps.push(new ActionPhase(this, () => this.getNextActionNumber()));
+        steps.push(new ActionPhase(this, () => this.getNextActionNumber(), this._actionPhaseInitializeMode(rollbackEntryPoint)));
 
         steps.push(new SimpleStep(this, () => this.roundEnded(), 'roundEnded'));
         steps.push(new SimpleStep(this, () => {
@@ -1805,6 +1827,42 @@ class Game extends EventEmitter {
         steps.push(new SimpleStep(this, () => this.beginRound(), 'beginRound'));
 
         this.pipeline.initialise(steps);
+    }
+
+    /**
+     * @private
+     * @param {import('./snapshot/SnapshotInterfaces').RollbackRoundEntryPoint | null} rollbackEntryPoint
+     * @returns {PhaseInitializeMode}
+     */
+    _readyPhaseInitializeMode(rollbackEntryPoint) {
+        switch (rollbackEntryPoint) {
+            case RollbackRoundEntryPoint.StartOfReadyPhase:
+                return PhaseInitializeMode.RollbackToStartOfPhase;
+            case RollbackRoundEntryPoint.WithinReadyPhase:
+                return PhaseInitializeMode.RollbackToWithinPhase;
+            case RollbackRoundEntryPoint.EndOfReadyPhase:
+                return PhaseInitializeMode.RollbackToEndOfPhase;
+            default:
+                return PhaseInitializeMode.Normal;
+        }
+    }
+
+    /**
+     * @private
+     * @param {import('./snapshot/SnapshotInterfaces').RollbackRoundEntryPoint | null} rollbackEntryPoint
+     * @returns {PhaseInitializeMode}
+     */
+    _actionPhaseInitializeMode(rollbackEntryPoint) {
+        switch (rollbackEntryPoint) {
+            case RollbackRoundEntryPoint.StartOfActionPhase:
+                return PhaseInitializeMode.RollbackToStartOfPhase;
+            case RollbackRoundEntryPoint.WithinActionPhase:
+                return PhaseInitializeMode.RollbackToWithinPhase;
+            case RollbackRoundEntryPoint.EndOfActionPhase:
+                return PhaseInitializeMode.RollbackToEndOfPhase;
+            default:
+                return PhaseInitializeMode.Normal;
+        }
     }
 
     /**

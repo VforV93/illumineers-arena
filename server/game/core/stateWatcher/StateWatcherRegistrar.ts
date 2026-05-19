@@ -1,16 +1,24 @@
 import type { IStateListenerProperties } from '../../Interfaces';
 import type Game from '../Game';
+import { GameObjectBase, type IGameObjectBaseState } from '../GameObjectBase';
+import { registerState } from '../state/class-decorators';
 import * as Contract from '../utils/Contract';
+
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface IStateWatcherRegistrarState extends IGameObjectBaseState { }
 
 /**
  * Helper for managing the operation of {@link StateWatcher} implementations.
  * Holds the state objects that the watchers interact with, registers the
  * triggers for updating them, and tracks which watcher types are registered.
  */
-export class StateWatcherRegistrar {
+@registerState({ copyMode: 'shallow', autoInitialize: false })
+export class StateWatcherRegistrar extends GameObjectBase<IStateWatcherRegistrarState> {
     private watchedState = new Map<string, any>();
+    private handlers = new Map<string, { eventName: string; handler: (event: any) => void }[]>();
 
-    public constructor(public readonly game: Game) {
+    public constructor(game: Game) {
+        super(game);
     }
 
     public isRegistered(watcherKey: string) {
@@ -24,6 +32,8 @@ export class StateWatcherRegistrar {
 
         // set the initial state value
         this.setStateValue(watcherKey, initialValue, true);
+
+        const watcherHandlers: { eventName: string; handler: (event: any) => void }[] = [];
 
         for (const listener of listeners) {
             const eventNames = Object.keys(listener.when);
@@ -39,8 +49,27 @@ export class StateWatcherRegistrar {
                 this.setStateValue(watcherKey, updatedStateValue);
             };
 
-            eventNames.forEach((eventName) => this.game.on(eventName, stateUpdateHandler));
+            for (const eventName of eventNames) {
+                this.game.on(eventName, stateUpdateHandler);
+                watcherHandlers.push({ eventName, handler: stateUpdateHandler });
+            }
         }
+
+        this.handlers.set(watcherKey, watcherHandlers);
+    }
+
+    public unregister(watcherKey: string): void {
+        const watcherHandlers = this.handlers.get(watcherKey);
+        if (!watcherHandlers) {
+            return;
+        }
+
+        for (const { eventName, handler } of watcherHandlers) {
+            this.game.removeListener(eventName, handler);
+        }
+
+        this.handlers.delete(watcherKey);
+        this.watchedState.delete(watcherKey);
     }
 
     public getStateValue(watcherKey: string): any {

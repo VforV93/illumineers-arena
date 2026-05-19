@@ -1,8 +1,13 @@
 import type { IStateListenerResetProperties, IStateListenerProperties } from '../../Interfaces';
 import type { Card } from '../card/Card';
 import type { StateWatcherName } from '../Constants';
+import { GameObjectBase, type IGameObjectBaseState } from '../GameObjectBase';
+import { registerStateBase } from '../state/class-decorators';
 import * as Contract from '../utils/Contract';
 import type { StateWatcherRegistrar } from './StateWatcherRegistrar';
+
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface IStateWatcherState extends IGameObjectBaseState { }
 
 /**
  * State watchers are used for cards that need to refer to events that happened in the past.
@@ -19,7 +24,10 @@ import type { StateWatcherRegistrar } from './StateWatcherRegistrar';
  * - a state reset method that provides an initial state to reset to
  * - a set of event triggers which will update the stored state to keep the history
  */
-export abstract class StateWatcher<TState> {
+@registerStateBase()
+export abstract class StateWatcher<TState> extends GameObjectBase<IStateWatcherState> {
+    public override alwaysTrackState = true;
+
     private readonly registrationKey: string;
     private stateUpdaters: IStateListenerProperties<TState>[] = [];
 
@@ -35,6 +43,8 @@ export abstract class StateWatcher<TState> {
         private readonly registrar: StateWatcherRegistrar,
         card: Card
     ) {
+        super(registrar.game);
+
         this.registrationKey = card.internalName + '.' + name;
 
         if (registrar.isRegistered(this.registrationKey)) {
@@ -42,6 +52,10 @@ export abstract class StateWatcher<TState> {
         }
 
         this.registrar.register(this.registrationKey, this.getResetValue(), this.generateListenerRegistrations());
+    }
+
+    public override cleanupOnRemove(_oldState: IStateWatcherState): void {
+        this.registrar.unregister(this.registrationKey);
     }
 
     // Child classes override this method to perform their addUpdater() calls

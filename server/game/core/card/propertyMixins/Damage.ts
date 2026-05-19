@@ -5,6 +5,7 @@ import * as Contract from '../../utils/Contract';
 import type { Card, CardConstructor, ICardState } from '../Card';
 import { WithPrintedWillpower, type ICardWithPrintedWillpowerProperty } from './PrintedWillpower';
 import type { Attack } from '../../attack/Attack';
+import { statePrimitive, stateValue } from '../../state/state-decorators';
 
 
 export interface ICardWithDamageProperty extends ICardWithPrintedWillpowerProperty {
@@ -22,9 +23,9 @@ export interface ICardWithDamageProperty extends ICardWithPrintedWillpowerProper
 
 export interface IWithDamageState extends ICardState {
     attackEnabled: boolean;
-    damage?: number;
+    damageValue: number | null;       // renamed from `damage?: number`, type tightened
     // TODO: This is the idea, but I don't know how attack IDs will work.
-    activeAttackUuid?: any;
+    activeAttackUuid?: any;            // unchanged, dead field
 }
 
 /**
@@ -35,22 +36,20 @@ export function WithDamage<TBaseClass extends CardConstructor<TState>, TState ex
     const WillpowerClass = WithPrintedWillpower(BaseClass);
 
     return class WithDamage extends (WillpowerClass as typeof WillpowerClass & CardConstructor<TState & IWithDamageState>) implements ICardWithDamageProperty {
+        @statePrimitive() protected accessor attackEnabled: boolean = false;
+        @stateValue<number | null>() protected accessor damageValue: number | null = null;
+
         // STATE TODO: How do we handle full objects? This would need to be saved as a activeAttackRef (likely it's UUID)
         private _activeAttack?: Attack = null;
 
-        protected override setupDefaultState() {
-            super.setupDefaultState();
-            this.state.attackEnabled = false;
-        }
-
         public setActiveAttack(attack: Attack) {
             Contract.assertNotNullLike(attack);
-            this.assertPropertyEnabledForZoneBoolean(this.state.attackEnabled, 'activeAttack');
+            this.assertPropertyEnabledForZoneBoolean(this.attackEnabled, 'activeAttack');
             this._activeAttack = attack;
         }
 
         public unsetActiveAttack() {
-            this.assertPropertyEnabledForZoneBoolean(this.state.attackEnabled, 'activeAttack');
+            this.assertPropertyEnabledForZoneBoolean(this.attackEnabled, 'activeAttack');
             if (this._activeAttack !== null) {
                 this._activeAttack = null;
             }
@@ -61,22 +60,27 @@ export function WithDamage<TBaseClass extends CardConstructor<TState>, TState ex
         }
 
         public get activeAttack() {
-            this.assertPropertyEnabledForZoneBoolean(this.state.attackEnabled, 'activeAttack');
+            this.assertPropertyEnabledForZoneBoolean(this.attackEnabled, 'activeAttack');
             return this._activeAttack;
         }
 
         public get damage(): number {
-            this.assertPropertyEnabledForZone(this.state.damage, 'damage');
-            return this.state.damage;
+            const dmg = this.damageValue;
+            this.assertPropertyEnabledForZone(dmg, 'damage');
+            if (dmg == null) {
+                // Unreachable post-assertion; satisfies TS narrowing without `!`.
+                return 0;
+            }
+            return dmg;
         }
 
         protected set damage(value: number) {
-            this.assertPropertyEnabledForZone(this.state.damage, 'damage');
-            this.state.damage = value;
+            this.assertPropertyEnabledForZone(this.damageValue, 'damage');
+            this.damageValue = value;
         }
 
         public get remainingHp(): number {
-            this.assertPropertyEnabledForZone(this.state.damage, 'damage');
+            this.assertPropertyEnabledForZone(this.damageValue, 'damage');
             return Math.max(0, this.getWillpower() - this.damage);
         }
 
@@ -94,7 +98,7 @@ export function WithDamage<TBaseClass extends CardConstructor<TState>, TState ex
             // damage source is only needed for tracking cause of defeat on units but we should enforce that it's provided consistently
             Contract.assertNotNullLike(source);
 
-            this.assertPropertyEnabledForZone(this.state.damage, 'damage');
+            this.assertPropertyEnabledForZone(this.damageValue, 'damage');
 
             if (amount === 0) {
                 return 0;
@@ -113,7 +117,7 @@ export function WithDamage<TBaseClass extends CardConstructor<TState>, TState ex
         /** @returns The amount of damage actually removed */
         public removeDamage(amount: number): number {
             Contract.assertNonNegative(amount);
-            this.assertPropertyEnabledForZone(this.state.damage, 'damage');
+            this.assertPropertyEnabledForZone(this.damageValue, 'damage');
 
             if (amount === 0 || this.damage === 0) {
                 return 0;
@@ -126,19 +130,19 @@ export function WithDamage<TBaseClass extends CardConstructor<TState>, TState ex
         }
 
         protected setDamageEnabled(enabledStatus: boolean) {
-            this.state.damage = enabledStatus ? 0 : null;
+            this.damageValue = enabledStatus ? 0 : null;
         }
 
         public canHaveActiveAttack(): boolean {
-            return this.state.attackEnabled;
+            return this.attackEnabled;
         }
 
         public override getSummary(activePlayer: Player, overrideHidden: boolean = false) {
-            return { ...super.getSummary(activePlayer, overrideHidden), damage: this.state.damage };
+            return { ...super.getSummary(activePlayer, overrideHidden), damage: this.damageValue };
         }
 
         public override getCardState(): any {
-            return { ...super.getCardState(), damage: this.state.damage };
+            return { ...super.getCardState(), damage: this.damageValue };
         }
 
         protected setActiveAttackEnabled(enabledStatus: boolean) {
@@ -150,7 +154,7 @@ export function WithDamage<TBaseClass extends CardConstructor<TState>, TState ex
                 Contract.assertIsNullLike(this._activeAttack, `Moved ${this.internalName} to ${this.zoneName} but it has an active attack set`);
             }
 
-            this.state.attackEnabled = enabledStatus;
+            this.attackEnabled = enabledStatus;
         }
     };
 }

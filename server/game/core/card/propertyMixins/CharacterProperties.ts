@@ -1261,7 +1261,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                 this.exerted = shiftedCharacterCard.exerted;
             }
             this.freshInk = shiftedCharacterCard.isFreshInk;
-            this.state.damage = shiftedCharacterCard.damage;
+            this.damageValue = shiftedCharacterCard.damage;
             this.parentLocation = shiftedCharacterCard.parentLocation;
 
             // by distinghuish them with:

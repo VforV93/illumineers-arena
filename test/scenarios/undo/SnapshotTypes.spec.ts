@@ -173,6 +173,44 @@ describe('Snapshot types', function () {
             });
         });
 
+        describe('Cross-round rollback', function () {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ['captain hook_forceful duelist'],
+                        inkwell: 5
+                    }
+                });
+            });
+
+            it('rolls back from round 2 action phase back into round 1', function () {
+                const { context } = contextRef;
+
+                expect(context.game.roundNumber).toBe(1);
+                const snapshotId = contextRef.snapshot.takeManualSnapshot(context.player1Object);
+
+                // Both players pass through round 1
+                context.player1.passAction();
+                context.player2.passAction();
+
+                // Round 2 should have begun (Ready/Set/Draw + Action phase)
+                expect(context.game.roundNumber).toBe(2);
+
+                // Roll back across the round boundary
+                contextRef.snapshot.rollbackToSnapshot({
+                    type: 'manual',
+                    playerId: context.player1Object.id,
+                    snapshotId
+                });
+
+                expect(context.game.roundNumber).toBe(1);
+                expect(context.captainHookForcefulDuelist).toBeInZone('hand');
+                expect(context.game.actionPhaseActivePlayer).toBe(context.player1Object);
+                expect(context.game.currentPhase).toBe(PhaseName.Action);
+            });
+        });
+
         describe('Manual snapshot taken mid-turn after partial actions', function () {
             beforeEach(function () {
                 return contextRef.setupTestAsync({

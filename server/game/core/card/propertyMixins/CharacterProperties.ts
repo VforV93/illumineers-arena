@@ -1275,15 +1275,10 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             // 2. Having printedAbility false
 
             // Transfer ongoing effects from other sources to the new shifted character
-            // This ensures duration tracking works correctly and removes them from the covered card
-            for (const ongoingEffectImpl of shiftedCharacterCard.getOngoingEffectsNotPersistent()) {
-                const effectWrapper = this.game.ongoingEffectEngine.effects.find(
-                    (effect) => effect.impl === (ongoingEffectImpl as any)
-                );
-                if (!effectWrapper) {
-                    continue;
-                }
-
+            // This ensures duration tracking works correctly and removes them from the covered card.
+            // Post K.9: GameObject.ongoingEffects stores OngoingCardEffect wrappers directly,
+            // so we iterate them and operate on each wrapper without an extra .find() lookup.
+            for (const effectWrapper of shiftedCharacterCard.getOngoingEffectsNotPersistent()) {
                 // If the effect was targeting the shifted character directly, retarget it
                 if (effectWrapper.hasTarget(shiftedCharacterCard as any)) {
                     effectWrapper.removeTarget(shiftedCharacterCard as any);

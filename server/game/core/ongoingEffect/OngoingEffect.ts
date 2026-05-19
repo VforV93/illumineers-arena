@@ -82,6 +82,12 @@ export abstract class OngoingEffect<TTarget extends GameObject> extends GameObje
 
         this.impl.duration = this.duration;
         this.impl.isConditional = !!properties.condition;
+
+        // Keep the impl GO reachable from the snapshot reachability sweep — without this, the
+        // OngoingEffectEngine.effects array references the OngoingEffect wrapper GO but nothing
+        // references the impl, so it gets removed by removeUnusedGameObjects between snapshots.
+        // Mirrors forceteki OngoingEffect constructor.
+        this.impl.getObjectId();
     }
 
     public refreshContext() {

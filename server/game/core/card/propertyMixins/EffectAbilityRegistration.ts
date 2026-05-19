@@ -18,7 +18,7 @@ export function WithActionAbilities<TBaseClass extends CardConstructor<TState>, 
     return class WithActionAbilities extends BaseClass {
         protected addActionAbility(properties: IEffectAbilityProps<this>): EffectAbility {
             const ability = this.createEffectAbility(properties);
-            this.effectAbilities.push(ability);
+            this.effectAbilities = [...this.effectAbilities, ability];
             return ability;
         }
 
@@ -49,7 +49,7 @@ export function WithActionAbilities<TBaseClass extends CardConstructor<TState>, 
         */
         public addGainedActionAbility(properties: IEffectAbilityProps): string {
             const addedAbility = this.createEffectAbility(properties);
-            this.effectAbilities.push(addedAbility);
+            this.effectAbilities = [...this.effectAbilities, addedAbility];
 
             return addedAbility.uuid;
         }

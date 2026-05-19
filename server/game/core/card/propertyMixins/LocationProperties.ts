@@ -22,7 +22,7 @@ import { WithPrintedMoveCost } from './PrintedMoveCost';
 import { WithPrintedQuestValue, type ICardWithPrintedQuestValueProperty } from './PrintedQuestValue';
 import * as Contract from '../../utils/Contract';
 import { stateValue } from '../../state/state-decorators';
-import type { IOngoingCardEffect } from '../../ongoingEffect/IOngoingCardEffect';
+import type { OngoingCardEffect } from '../../ongoingEffect/OngoingCardEffect';
 import { WithUnderZone, type ICardWithUnderZoneProperty } from './UnderZone';
 import * as EnumHelpers from '../../utils/EnumHelpers';
 import type { GameEvent } from '../../event/GameEvent';
@@ -291,15 +291,15 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
             return floor ? Math.max(0, stat) : stat;
         }
 
-        private getStatModifiers(exclusions: (string[] | ((effect: IOngoingCardEffect) => boolean)) = []): StatsModifierWrapper[] {
-            let rawEffects: IOngoingCardEffect[];
+        private getStatModifiers(exclusions: (string[] | ((effect: OngoingCardEffect) => boolean)) = []): StatsModifierWrapper[] {
+            let rawEffects: OngoingCardEffect[];
             if (typeof exclusions === 'function') {
                 rawEffects = this.getOngoingEffects().filter((effect) => !exclusions(effect));
             } else {
                 rawEffects = this.getOngoingEffects().filter((effect) => !exclusions.includes(effect.type));
             }
 
-            const modifierEffects: IOngoingCardEffect[] = rawEffects.filter((effect) => effect.type === EffectName.ModifyStats);
+            const modifierEffects: OngoingCardEffect[] = rawEffects.filter((effect) => effect.type === EffectName.ModifyStats);
             const wrappedStatsModifiers = modifierEffects.map((modifierEffect) => StatsModifierWrapper.fromEffect(modifierEffect, this));
 
             return wrappedStatsModifiers;

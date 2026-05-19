@@ -4,10 +4,15 @@ import type Game from '../../Game';
 import { OngoingEffectImpl } from './OngoingEffectImpl';
 import type { AbilityContext } from '../../ability/AbilityContext';
 import { registerState } from '../../state/class-decorators';
+import { stateRef } from '../../state/state-decorators';
 
 @registerState({ copyMode: 'shallow', autoInitialize: false })
 export default class StaticOngoingEffectImpl<TValue> extends OngoingEffectImpl<TValue> {
-    public readonly valueWrapper: OngoingEffectValueWrapper<TValue>;
+    @stateRef<OngoingEffectValueWrapper<TValue>>() private accessor _valueWrapper: OngoingEffectValueWrapper<TValue> | null = null;
+
+    public get valueWrapper(): OngoingEffectValueWrapper<TValue> {
+        return this._valueWrapper as OngoingEffectValueWrapper<TValue>;
+    }
 
     public override get effectDescription() {
         return this.valueWrapper.effectDescription;
@@ -17,9 +22,9 @@ export default class StaticOngoingEffectImpl<TValue> extends OngoingEffectImpl<T
         super(game, type);
 
         if (value instanceof OngoingEffectValueWrapper) {
-            this.valueWrapper = value;
+            this._valueWrapper = value;
         } else {
-            this.valueWrapper = new OngoingEffectValueWrapper(this.game, value);
+            this._valueWrapper = new OngoingEffectValueWrapper(this.game, value);
         }
     }
 

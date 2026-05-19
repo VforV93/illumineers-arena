@@ -20,7 +20,7 @@ import type { KeywordInstance, KeywordWithCostValues, KeywordWithNumericValue } 
 import type { KeywordName, MoveZoneDestination, Rarity } from '../Constants';
 import * as Contract from '../utils/Contract';
 import { registerStateBase } from '../state/class-decorators';
-import { stateRef, stateRefRequired, statePrimitive, stateValue } from '../state/state-decorators';
+import { stateRef, stateRefArray, stateRefRequired, statePrimitive, stateValue } from '../state/state-decorators';
 import type { IConstantAbility } from '../ongoingEffect/IConstantAbility';
 import { OngoingEffectSource } from '../ongoingEffect/OngoingEffectSource';
 import { getPrintedAttributesOverride } from '../ongoingEffect/effectImpl/PrintedAttributesOverride';
@@ -133,7 +133,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     protected readonly printedSubtypes: Set<Subtype>;
     protected readonly backsidePrintedSubtypes: Set<Subtype>;
 
-    protected effectAbilities: EffectAbility[] = [];
+    @stateRefArray<EffectAbility>() protected accessor effectAbilities: EffectAbility[] = [];
     protected constantAbilities: IConstantAbility[] = [];
     protected printedTextAbilities: IPrintedTextAbility[] = [];
     protected disableWhenDefeatedCheck = false;

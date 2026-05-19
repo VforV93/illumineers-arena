@@ -348,7 +348,7 @@ class Game extends EventEmitter {
             actionPhaseActivePlayer: null,
             roundNumber: 0,
             allCards: [],
-            actionNumber: -1,
+            actionNumber: 0,
             winnerNames: []
         };
 

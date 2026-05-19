@@ -26,16 +26,11 @@ export class ActionPhase extends Phase {
         }
 
         // queueNextAction is the action loop. Skip it when the rollback target is end-of-phase
-        // (the loop already completed pre-snapshot). When resuming inside the phase, reuse the
-        // snapshot's actionNumber for the first window — bumping it via getNextActionNumber()
-        // makes checkUpdateSnapshots take a fresh post-rollback snapshot and breaks consecutive
-        // undo (the new entry becomes the next "Previous" target, so undo loops between two
-        // states). Mirrors forceteki ActionPhase.ts:34 (`queueNextAction(game.actionNumber)`).
+        // (the loop already completed pre-snapshot). The first window always uses the current
+        // game.actionNumber — on Normal flow this is the value bumped before the phase started,
+        // on rollback it's the snapshot's value. Mirrors forceteki ActionPhase.ts:34.
         if (initializeMode !== PhaseInitializeMode.RollbackToEndOfPhase) {
-            const reuseSnapshotActionNumber =
-                initializeMode === PhaseInitializeMode.RollbackToWithinPhase ||
-                initializeMode === PhaseInitializeMode.RollbackToStartOfPhase;
-            phaseSteps.push(new SimpleStep(this.game, () => this.queueNextAction(reuseSnapshotActionNumber), 'queueNextAction'));
+            phaseSteps.push(new SimpleStep(this.game, () => this.queueNextAction(this.game.actionNumber), 'queueNextAction'));
         }
 
         phaseSteps.push(new SimpleStep(this.game, () => this.tearDownActionPhase(), 'tearDownActionPhase'));
@@ -60,12 +55,12 @@ export class ActionPhase extends Phase {
         }
     }
 
-    public queueNextAction(postUndo = false) {
+    public queueNextAction(actionNumber: number) {
         this.game.queueStep(new ActionWindow(
             this.game,
             this.prevPlayerPassed,
             this.passStatusHandler,
-            postUndo ? this.game.actionNumber : this.getNextActionNumber(),
+            actionNumber,
         ));
 
         this.game.queueSimpleStep(() => this.rotateActiveQueueNextAction(), 'rotateActiveQueueNextAction');
@@ -77,7 +72,7 @@ export class ActionPhase extends Phase {
 
         this.game.queueSimpleStep(() => {
             if (!currentActivePlayerPaased) {  //  !== null
-                this.game.queueSimpleStep(() => this.queueNextAction(), 'queueNextAction');
+                this.game.queueSimpleStep(() => this.queueNextAction(this.getNextActionNumber()), 'queueNextAction');
             }
         }, 'check active player queue next action');
     }
@@ -95,7 +90,9 @@ export class ActionPhase extends Phase {
 
     public postRollbackOperations() {
         this.resetPhase();
-        this.queueNextAction(true);
+        // Reuse the snapshot's actionNumber for the resumed window — same as the constructor's
+        // first-window queueing in any rollback initializeMode.
+        this.queueNextAction(this.game.actionNumber);
 
         // continue the action phase again.
         this.continue();

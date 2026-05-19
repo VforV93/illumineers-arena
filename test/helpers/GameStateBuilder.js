@@ -206,6 +206,34 @@ class GameStateBuilder {
 
         Util.refreshGameState(context.game);
 
+        // Refresh the snapshot history so it reflects the post-setup state. Without this, manual
+        // snapshots taken inside `undoIt`/`rollback()` stamp the pre-setup StartOfPhase snapshot,
+        // and rolling back reverts the test helper's hand/inkwell/character placements. Mirrors
+        // forceteki's GameStateBuilder.setupGameStateAsync.
+        if (options.phase !== 'setup' && context.game.isUndoEnabled) {
+            const { SnapshotType, PhaseName } = require('../../server/game/core/Constants');
+            const { SnapshotTimepoint } = require('../../server/game/core/snapshot/SnapshotInterfaces');
+
+            context.game.snapshotManager.clearAllSnapshots();
+            context.game.state.actionNumber = 0;
+
+            context.game.snapshotManager.moveToNextTimepoint(SnapshotTimepoint.StartOfPhase);
+            context.game.snapshotManager.takeSnapshot({
+                type: SnapshotType.Phase,
+                phaseName: context.game.currentPhase
+            });
+
+            context.game.snapshotManager.moveToNextTimepoint(SnapshotTimepoint.Action);
+            context.game.snapshotManager.takeSnapshot({
+                type: SnapshotType.Action,
+                playerId: context.game.actionPhaseActivePlayer?.id ?? context.game.getPlayers()[0].id
+            });
+
+            // currentPhase=Action StartOfPhase snapshot is the canonical anchor for action-phase
+            // tests; ensure prompted-player tracking starts clean too.
+            context.game.resetPromptedPlayersTracking?.();
+        }
+
         this.attachAbbreviatedContextInfo(context, context);
     }
 

@@ -32,6 +32,20 @@ interface LorcanaSetupTestOptions extends ISerializedGameState {
     [field: string]: any;
 }
 
+interface LorcanaSnapshotUtils {
+    startOfTestSnapshot: { snapshotId: number } | null;
+    getCurrentSnapshotId(): number | undefined;
+    getCurrentSnapshottedAction(): any;
+    rollbackToSnapshot(settings: { type: string; playerId?: string; snapshotId?: number }, requestingPlayerId?: string): any;
+    quickRollback(playerId: string): void;
+    countAvailableActionSnapshots(playerId: string): number;
+    countAvailableManualSnapshots(playerId: string): number;
+    hasAvailableQuickSnapshot(playerId: string): boolean;
+    availableQuickSnapshotState(playerId: string): any;
+    takeManualSnapshot(player: Player): number;
+    quickRollbackRequiresConfirmation(playerId: string): boolean;
+}
+
 interface LorcanaTestContextRef {
     context: LorcanaTestContext;
     internalClasses: ClassesTestContext;
@@ -47,6 +61,7 @@ interface LorcanaTestContextRef {
         preselectedFirstPlayerId?: string | null;
     };
     snapshotId?: number;
+    snapshot: LorcanaSnapshotUtils;
     setupTestAsync: (options?: LorcanaSetupTestOptions) => Promise;
     startGameAsync(): Promise;
     advancePhases(endphase: string, transitionHandler?: (phase: PhaseName) => void): void;
@@ -138,4 +153,7 @@ declare namespace jasmine {
  */
 declare function undoIt(expectation: string, assertion?: jasmine.ImplementationCallback, timeout?: number): void;
 
+declare let undoIntegration: (definitions: ((contextRef: LorcanaTestContextRef) => void) | (() => void)) => void;
+
+declare function rollback(contextRef: LorcanaTestContextRef, assertion: () => void | Promise<void>): void;
 

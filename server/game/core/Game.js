@@ -1235,6 +1235,7 @@ class Game extends EventEmitter {
                     started: this.started,
                     gameMode: this.gameMode,
                     winners: this.winnerNames,
+                    undoEnabled: this.isUndoEnabled,
                     claimVictoryAvailable: this.claimVictoryAvailable,
                     claimVictoryTargetPlayerName: this.claimVictoryTargetPlayerName,
                     claimVictoryTargetPlayerId: this.claimVictoryTargetPlayerId,

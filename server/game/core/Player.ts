@@ -10,7 +10,7 @@ import { PlayerTimeRemainingStatus, type IActionTimer } from './actionTimer/IAct
 import * as Helpers from './utils/Helpers';
 import type { Card } from './card/Card';
 import type { MoveZoneDestination, ZoneFilter, CardActionType } from './Constants';
-import { AbilityRestriction, AlertType, CardType, ChatObjectType, EffectName, PlayType, RelativePlayer, WildcardRelativePlayer, WildcardZoneName, ZoneName } from './Constants';
+import { AbilityRestriction, AlertType, CardType, ChatObjectType, EffectName, PhaseName, PlayType, RelativePlayer, WildcardRelativePlayer, WildcardZoneName, ZoneName } from './Constants';
 import { NoopActionTimer } from './actionTimer/NoopActionTimer';
 import type { AbilityContext } from './ability/AbilityContext';
 import { DeckZone } from './zone/DeckZone';
@@ -835,6 +835,7 @@ export class Player extends GameObject<IPlayerState> {
             user: safeUser,
             promptState: promptState,
             canUndo: this.game.snapshotManager.countAvailableActionSnapshots(this.id) > 0,
+            snapshotData: this.buildAvailableSnapshotsState(isActivePlayer),
             isActivePlayer,
             clock: undefined,
             ...(!(this.actionTimer instanceof NoopActionTimer) ? { timeRemaining: this.actionTimer.timeRemaining ?? 0 } : {}),
@@ -860,6 +861,34 @@ export class Player extends GameObject<IPlayerState> {
         // }
 
         return summary;
+    }
+
+    /**
+     * Builds the snapshot-availability block for the game-state payload.
+     * Returns null when undo is disabled so JSON serialisation omits it.
+     * Mirrors forceteki Player.ts:1233-1259.
+     * @param isActionPhaseActivePlayer - true when this player currently holds action-phase priority
+     */
+    private buildAvailableSnapshotsState(isActionPhaseActivePlayer: boolean) {
+        if (!this.game.isUndoEnabled) {
+            return null;
+        }
+
+        let availableActionSnapshots = this.game.countAvailableActionSnapshots(this.id);
+        const hasStartOfCurrentActionSnapshot = isActionPhaseActivePlayer && availableActionSnapshots > 0;
+
+        if (hasStartOfCurrentActionSnapshot) {
+            // don't count the "start of current action" snapshot in the history list
+            availableActionSnapshots -= 1;
+        }
+
+        return {
+            startOfCurrentAction: hasStartOfCurrentActionSnapshot,
+            actionSnapshots: availableActionSnapshots,
+            actionPhaseSnapshots: this.game.countAvailablePhaseSnapshots(PhaseName.Action),
+            readyPhaseSnapshots: this.game.countAvailablePhaseSnapshots(PhaseName.Ready),
+            quickSnapshotAvailable: this.game.hasAvailableQuickSnapshot(this.id),
+        };
     }
 
     /**

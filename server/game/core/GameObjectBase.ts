@@ -46,6 +46,13 @@ export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjec
      */
     public alwaysTrackState = false;
 
+    /**
+     * Stubbed to always return true in PR 30.2 — proper reachability tracking lands in PR 31
+     * along with `removeUnusedGameObjects`. Returning true here keeps every GO in the registry
+     * (no GC), which is the safe behavior pre-orchestrator.
+     */
+    public readonly hasRef = true;
+
     @statePrimitiveSetOnce<string>() public accessor uuid!: string;
 
     /**

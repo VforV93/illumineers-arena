@@ -5,7 +5,7 @@ const { Player } = require('./Player.js');
 const Contract = require('./utils/Contract.js');
 const { AbilityContext } = require('./ability/AbilityContext.js');
 const { EventWindow, TriggerHandlingMode } = require('./event/EventWindow.js');
-const { GameStateManager } = require('./GameStateManager.js');
+const { GameStateManager } = require('./snapshot/GameStateManager.js');
 const { OngoingEffectEngine } = require('./ongoingEffect/OngoingEffectEngine.js');
 const { CharacterPropertiesCard } = require('./card/propertyMixins/CharacterProperties.js');
 const { LocationCard } = require('./card/LocationCard.js');
@@ -305,7 +305,8 @@ class Game extends EventEmitter {
         /** @private @type {boolean} */
         this._serializationFailure = false;
 
-        /** @type { import('./GameStateManager.js').IGameState } */
+        // TODO(PR 30.4 / PR 31): swap to canonical IGameState once Game.state migrates to the POJO target shape.
+        /** @type { import('./snapshot/SnapshotInterfaces').IGameStateRuntime } */
         this.state = {
             initialFirstPlayer: null,  // TODO: rename this to decide first player
             firstPlayerChooser: null,

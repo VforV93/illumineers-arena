@@ -800,7 +800,8 @@ export class Player extends GameObject<IPlayerState> {
             // stats: this.getStats(),
             user: safeUser,
             promptState: promptState,
-            canUndo: this.game.gameObjectManager.canUndo(this),
+            // TODO(PR 31): wire via SnapshotManager.canUndo(player) once SnapshotManager lands.
+            canUndo: false,
             isActivePlayer,
             clock: undefined,
             ...(!(this.actionTimer instanceof NoopActionTimer) ? { timeRemaining: this.actionTimer.timeRemaining ?? 0 } : {}),

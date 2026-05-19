@@ -1,6 +1,8 @@
 import type { PhaseName } from '../Constants';
 import { SnapshotType } from '../Constants';
-import type { IGameObjectBase } from '../GameObjectBase';
+import type { Card } from '../card/Card';
+import type { GameObjectRef, IGameObjectBase } from '../GameObjectBase';
+import type { Player } from '../Player';
 
 // A generic helper type
 declare const __brand: unique symbol;
@@ -133,9 +135,9 @@ export interface ICanRollBackResult {
 }
 
 /**
- * IGameState — POJO mirrored on Game.state for snapshotting. Phase C migrates
- * Game.state to this exact shape; until then, the existing GameStateManager
- * shape coexists.
+ * Canonical IGameState — POJO migration target for Game.state, mirrors forceteki.
+ * Game.state currently uses {@link IGameStateRuntime} (the legacy ref-based shape);
+ * PR 30.4 / PR 31 migrates Game.state to this shape and drops IGameStateRuntime.
  */
 export interface IGameState {
     roundNumber: number;
@@ -150,6 +152,24 @@ export interface IGameState {
     prevActionPhasePlayerPassed?: boolean;
     lastGameEventId?: number;
     winnerNames: string[];
+}
+
+/**
+ * IGameStateRuntime — current (legacy) shape of Game.state, kept solely so that
+ * Game.js's JSDoc and downstream type inference (e.g. Game.allCards) keep working
+ * during the snapshot-store migration. Will be deleted in PR 30.4 / PR 31 when
+ * Game.state migrates to the canonical {@link IGameState}.
+ */
+export interface IGameStateRuntime {
+    roundNumber: number;
+    resolvedFirstPlayerChooserId: string | null;
+    initialFirstPlayer: GameObjectRef<Player> | null;
+    firstPlayerChooser: GameObjectRef<Player> | null;
+    currentMulliganPlayer: GameObjectRef<Player> | null;
+    actionPhaseActivePlayer: GameObjectRef<Player> | null;
+    allCards: GameObjectRef<Card>[];
+    actionNumber: number;
+    readonly winnerNames: string[];
 }
 
 /**

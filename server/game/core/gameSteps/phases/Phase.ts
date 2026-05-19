@@ -41,7 +41,7 @@ export abstract class Phase extends BaseStepWithPipeline {
             if (this.name !== PhaseName.Setup) {
                 this.game.addAlert(AlertType.Notification, '{0} - Turn: {1} - {2} Phase', this.game.actionPhaseActivePlayer.name, this.game.roundNumber, Helpers.upperCaseFirstLetter(this.name));
             }
-            this.game.gameObjectManager.clearSnapshots();
+            // TODO(PR 31): wire SnapshotManager.clearSnapshots() at start of phase once SnapshotManager lands.
         });
     }
 

@@ -21,6 +21,44 @@ describe('Undo smoke test', function () {
             });
         });
 
+        describe('Robin Hood Archery Contestant — triggered ability rollback', function () {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ['robin hood_archery contestant'],
+                        inkwell: 5
+                    },
+                    player2: {
+                        character: [{ card: 'captain hook_forceful duelist', damage: 1 }]
+                    }
+                });
+            });
+
+            undoIt('When-Played lore gain rolls back via undoIt', function () {
+                const { context } = contextRef;
+                expect(context.player1.lore).toBe(0);
+                context.player1.clickCard(context.robinHoodArcheryContestant);
+                context.player1.clickPrompt('Play Robin Hood');
+                expect(context.player1.lore).toBe(1);
+                expect(context.robinHoodArcheryContestant).toBeInZone('character');
+            });
+
+            it('quickRollback restores lore to 0 after the When-Played ability resolved', function () {
+                const { context } = contextRef;
+                expect(context.player1.lore).toBe(0);
+
+                context.player1.clickCard(context.robinHoodArcheryContestant);
+                context.player1.clickPrompt('Play Robin Hood');
+                expect(context.player1.lore).toBe(1);
+
+                contextRef.snapshot.quickRollback(context.player1Object.id);
+
+                expect(context.player1.lore).toBe(0);
+                expect(context.robinHoodArcheryContestant).toBeInZone('hand');
+            });
+        });
+
         describe('rollback()', function () {
             beforeEach(function () {
                 return contextRef.setupTestAsync({

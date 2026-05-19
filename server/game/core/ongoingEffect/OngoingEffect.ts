@@ -7,6 +7,7 @@ import type Game from '../Game';
 import { GameObjectBase, type IGameObjectBaseState } from '../GameObjectBase';
 import type { GameObject } from '../GameObject';
 import { registerStateBase } from '../state/class-decorators';
+import { stateRefArray } from '../state/state-decorators';
 import * as Contract from '../utils/Contract';
 import type { OngoingEffectImpl } from './effectImpl/OngoingEffectImpl';
 
@@ -51,7 +52,7 @@ export abstract class OngoingEffect<TTarget extends GameObject> extends GameObje
     public sourceZoneFilter: ZoneFilter | ZoneFilter[];
     public impl: OngoingEffectImpl<any>;
     public ongoingEffect: IOngoingEffectProps<TTarget>;
-    public targets: TTarget[];
+    @stateRefArray<TTarget>() public accessor targets: TTarget[] = [];
     public context: AbilityContext;
 
     public constructor(game: Game, source: Card, properties: IOngoingEffectProps<TTarget>, effectImpl: OngoingEffectImpl<any>) {
@@ -69,7 +70,6 @@ export abstract class OngoingEffect<TTarget extends GameObject> extends GameObje
         this.sourceZoneFilter = properties.sourceZoneFilter || WildcardZoneName.AnyPlay;
         this.impl = effectImpl;
         this.ongoingEffect = properties;
-        this.targets = [];
         this.refreshContext();
 
         this.impl.duration = this.duration;
@@ -98,7 +98,8 @@ export abstract class OngoingEffect<TTarget extends GameObject> extends GameObje
     }
 
     public addTarget(target) {
-        this.targets.push(target);
+        // @stateRefArray accessors require assignment (not mutation) to update underlying state.
+        this.targets = [...this.targets, target];
         this.impl.apply(target);
     }
 
@@ -182,5 +183,30 @@ export abstract class OngoingEffect<TTarget extends GameObject> extends GameObje
             condition: this.condition(this.context),
             effect: this.impl.getDebugInfo()
         };
+    }
+
+    /**
+     * Snapshot rollback hook: refresh the AbilityContext after state restore so its `source`
+     * reference resolves through the rolled-back GO graph. Mirrors forceteki OngoingEffect.
+     */
+    public override afterSetAllState() {
+        this.refreshContext();
+    }
+
+    /**
+     * Snapshot rollback hook: when this effect's GO is being removed (created post-snapshot
+     * and the snapshot didn't include it), unapply it from any targets it was attached to so
+     * residual side effects (e.g. a `gainKeyword` effect leaving Reckless on the target) don't
+     * persist after rollback. The targets list lives on the GO state we receive as `oldState`.
+     */
+    public override cleanupOnRemove(oldState: IOngoingEffectState): void {
+        // The targets array is stored as GameObjectIds on state; resolve and unapply.
+        const oldTargetIds = ((oldState as unknown as { targets?: unknown[] }).targets ?? []) as string[];
+        for (const targetId of oldTargetIds) {
+            const target = this.game.gameObjectManager.get(targetId as unknown as never) as TTarget | null;
+            if (target) {
+                this.impl.unapply(target);
+            }
+        }
     }
 }

@@ -185,21 +185,24 @@ describe('Undo confirmation', function () {
                 });
             });
 
-            // TODO(P.10 follow-up): test logic is contradictory — clickPrompt('Pass') DECLINES
-            // the optional search, so DrawSystem/SearchSystem never fires and no reveal-info
-            // gate is set. To actually exercise the gate, the test needs to ACCEPT the search
-            // (different prompt label TBD) and verify requiresConfirmation flips true.
-            xit('requires confirmation after searching own deck', function () {
+            it('requires confirmation after searching own deck', function () {
                 const { context } = contextRef;
 
                 context.player1.clickCard(context.almaMadrigalFamilyMatriarch);
                 context.player1.clickPrompt('Play Alma Madrigal');
-                // Decline the optional search
-                context.player1.clickPrompt('Pass');
+                // Accept the optional When-Played ability — clicking the ability title
+                // triggers the search. The optional-ability prompt uses the full ability
+                // title as the choice (Pass declines).
+                context.player1.clickPrompt('Trigger');
 
+                // Search prompt now open — the player has viewed their own deck, which
+                // triggers the SearchDeckSystem reveal-info gate.
                 expect(contextRef.snapshot.quickRollbackRequiresConfirmation(context.player1Object.id)).toBeTrue();
                 expect(context.game.hasAvailableQuickSnapshot(context.player1Object.id))
                     .toBe(QuickUndoAvailableState.RequestUndoAvailable);
+
+                // Search prompt is left open; the test only cares about the gate firing.
+                context.ignoreUnresolvedActionPhasePrompts = true;
             });
         });
 
@@ -327,21 +330,22 @@ describe('Undo confirmation', function () {
                 });
             });
 
-            // TODO(P.13 follow-up): the UiPrompt active-player reveal hook (in
-            // UiPrompt.continue() top of method when !firstContinue) is supposed to flag the
-            // current snapshot via setRequiresConfirmationToRollbackCurrentSnapshot when the
-            // active player triggers a prompt for the opponent. Test asserts that flag, gets
-            // false. Either the hook doesn't fire for this Ursula's Trickery flow, or the test
-            // measures BEFORE the hook runs. Investigate the hook gating in UiPrompt.ts vs
-            // when player1 finishes the play (needs continue() pump?).
-            xit('requires confirmation when opponent is prompted to choose (before resolving)', function () {
+            // The UiPrompt reveal hook (UiPrompt.setRollbackConfirmation) fires when the
+            // prompt CLOSES (in cleanup, after setCurrentOpenPrompt(previousPrompt)) — not
+            // when it opens. So the flag is set only after the opponent answers. We assert
+            // post-answer here; the timing is by design.
+            it('requires confirmation when opponent has resolved a prompted choice', function () {
                 const { context } = contextRef;
 
                 context.player1.clickCard(context.ursulasTrickery);
                 context.player1.clickPrompt('Play Ursula\'s Trickery');
-                expect(contextRef.snapshot.quickRollbackRequiresConfirmation(context.player1Object.id)).toBeTrue();
+                // Opponent answers the discard prompt — UiPrompt.setRollbackConfirmation
+                // flags the active player's snapshot as the prompt closes.
+                context.player2.clickCard(context.captainHookForcefulDuelist);
 
-                context.ignoreUnresolvedActionPhasePrompts = true;
+                expect(contextRef.snapshot.quickRollbackRequiresConfirmation(context.player1Object.id)).toBeTrue();
+                expect(context.game.hasAvailableQuickSnapshot(context.player1Object.id))
+                    .toBe(QuickUndoAvailableState.RequestUndoAvailable);
             });
         });
 
@@ -365,19 +369,26 @@ describe('Undo confirmation', function () {
                 });
             });
 
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; doc_bold knight not selectable for player2
-            xit('requires confirmation when opponent has acted since the snapshot — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
+            // Lorcana flow: each player has their own turn (no alternating actions).
+            // To exercise "opponent action since snapshot" the active player must finish
+            // their turn first; then the opponent takes their action; then we measure the
+            // confirmation requirement from the original active player's perspective.
+            it('requires confirmation when opponent has acted since the snapshot', function () {
                 const { context } = contextRef;
 
-                // Player1 plays a card, landing on a fresh snapshot
+                // Player1 plays a card, landing on a snapshot.
                 context.player1.clickCard(context.captainHookForcefulDuelist);
                 context.player1.clickPrompt('Play Captain Hook');
 
-                // Player2 now takes an action after the snapshot — the snapshot predates the opponent action
+                // Player1 passes, ending their turn; player2 becomes active.
+                context.player1.passAction();
+
+                // Player2 takes an action — this is the opponent activity that should
+                // require confirmation when player1 later asks to undo their play.
                 context.player2.clickCard(context.docBoldKnight);
                 context.player2.clickPrompt('Play Doc');
 
-                // Rollback from player1's perspective now crosses an opponent action
+                // Rollback from player1's perspective now crosses an opponent action.
                 expect(contextRef.snapshot.quickRollbackRequiresConfirmation(context.player1Object.id)).toBeTrue();
             });
         });

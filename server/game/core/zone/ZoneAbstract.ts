@@ -6,6 +6,7 @@ import type Game from '../Game';
 import * as EnumHelpers from '../utils/EnumHelpers';
 import type { IGameObjectBaseState } from '../GameObjectBase';
 import { GameObjectBase } from '../GameObjectBase';
+import { registerStateBase } from '../state/class-decorators';
 
 /**
  * Collection of filters for searching cards in a zone.
@@ -33,6 +34,7 @@ export interface IAddRemoveZone {
 /**
  * Base class for all Zone types. Defines some common properties and methods.
  */
+@registerStateBase()
 export abstract class ZoneAbstract<TCard extends Card = Card, TState extends IGameObjectBaseState = IGameObjectBaseState> extends GameObjectBase<TState> {
     public readonly owner: Player | Game;
 

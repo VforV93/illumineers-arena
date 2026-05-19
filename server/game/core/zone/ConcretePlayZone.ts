@@ -4,11 +4,13 @@ import type Game from '../Game';
 import type { ICMPlayZoneCardFilterProperties } from './ConcreteOrMetaPlayZone';
 import { ConcreteOrMetaPlayZone } from './ConcreteOrMetaPlayZone';
 import type { IAddRemoveZone } from './ZoneAbstract';
+import { registerStateBase } from '../state/class-decorators';
 
 
 /**
  * Base class for the "concrete" play zones - character, location and item - which are not the meta-zone PlayZone
  */
+@registerStateBase()
 export abstract class ConcretePlayZone extends ConcreteOrMetaPlayZone implements IAddRemoveZone {
     public override readonly hiddenForPlayers: null;
     public abstract override readonly name: ZoneName;

@@ -4,9 +4,11 @@ import type { GameObjectRef, IGameObjectBaseState } from '../GameObjectBase';
 import type { IZoneCardFilterProperties } from './ZoneAbstract';
 import { ZoneAbstract } from './ZoneAbstract';
 import type { MoveZoneDestination } from '../Constants';
+import { registerStateBase } from '../state/class-decorators';
+import { stateValue } from '../state/state-decorators';
 
 export interface ISimpleZoneState<TCard extends Card> extends IGameObjectBaseState {
-    cards: GameObjectRef<TCard>[];
+    cardsRefs: GameObjectRef<TCard>[];
 }
 
 
@@ -17,25 +19,28 @@ export interface IAddRemoveZone {
 }
 
 export interface IZoneState<TCard extends Card> extends IGameObjectBaseState {
-    cards: GameObjectRef<TCard>[];
+    cardsRefs: GameObjectRef<TCard>[];
 }
 
 /**
  * Base class for all Zones that contain a list of Cards. Defines some common properties and methods.
  */
+@registerStateBase()
 export abstract class SimpleZone<TCard extends Card = Card, TState extends IZoneState<TCard> = IZoneState<TCard>> extends ZoneAbstract<TCard, TState> {
+    @stateValue<GameObjectRef<TCard>[]>() protected accessor cardsRefs: GameObjectRef<TCard>[] = [];
+
     /** Number of cards in the zone */
     public override get count(): number {
-        return this.state.cards.length;
+        return this.cardsRefs.length;
     }
 
     public override get cards(): TCard[] {
-        return this.state.cards.map((x) => this.game.gameObjectManager.get(x));
+        return this.cardsRefs.map((x) => this.game.gameObjectManager.get(x));
     }
 
     protected override setupDefaultState() {
         super.setupDefaultState();
-        this.state.cards = [];
+        this.cardsRefs = [];
     }
 
     /** Get the cards from this zone with an optional filter */
@@ -51,13 +56,13 @@ export abstract class SimpleZone<TCard extends Card = Card, TState extends IZone
     public addCard(card: TCard) {
         Contract.assertFalse(this.cards.includes(card), `Attempting to add card ${card.internalName} to ${this} twice`);
 
-        this.state.cards.push(card.getRef());
+        this.cardsRefs.push(card.getRef());
     }
 
     public addCardAtIndex(card: TCard, index: number) {
         Contract.assertNonNegative(index);
-        Contract.assertTrue(index <= this.state.cards.length, `Index ${index} is out of bounds for zone of length ${this.state.cards.length}`);
-        this.state.cards.splice(index, 0, card.getRef());
+        Contract.assertTrue(index <= this.cardsRefs.length, `Index ${index} is out of bounds for zone of length ${this.cardsRefs.length}`);
+        this.cardsRefs.splice(index, 0, card.getRef());
     }
 
     public removeCard(card: Card) {
@@ -65,7 +70,7 @@ export abstract class SimpleZone<TCard extends Card = Card, TState extends IZone
 
         Contract.assertFalse(cardIdx === -1, `Attempting to remove card ${card.internalName} from ${this} but it is not there. Its current zone is ${card.zone}.`);
 
-        this.state.cards.splice(cardIdx, 1);
+        this.cardsRefs.splice(cardIdx, 1);
     }
 
     public override toString() {

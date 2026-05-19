@@ -4,7 +4,9 @@ import { ZoneName } from '../Constants';
 import type Game from '../Game';
 import type { Player } from '../Player';
 import { PlayerZone } from './PlayerZone';
+import { registerState } from '../state/class-decorators';
 
+@registerState({ copyMode: 'shallow', autoInitialize: false })
 export class DiscardZone extends PlayerZone<IPlayableCard> {
     public override readonly hiddenForPlayers: null;
     public override readonly name: ZoneName.Discard;

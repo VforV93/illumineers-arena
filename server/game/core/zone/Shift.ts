@@ -1,3 +1,4 @@
+import { registerState } from '../state/class-decorators';
 import type { Card } from '../card/Card';
 import type { ICharacterCard } from '../card/propertyMixins/CharacterProperties';
 import { ZoneName } from '../Constants';
@@ -6,6 +7,7 @@ import type { Player } from '../Player';
 import { SimpleZone } from './SimpleZone';
 import * as Contract from '../utils/Contract';
 
+@registerState({ copyMode: 'shallow', autoInitialize: false })
 export class ShiftZone extends SimpleZone<ICharacterCard> {
     public readonly captor: ICharacterCard;
     public override readonly hiddenForPlayers: null;

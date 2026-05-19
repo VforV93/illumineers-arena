@@ -1,4 +1,5 @@
 // import type { UpgradeCard } from '../card/UpgradeCard';
+import { registerState } from '../state/class-decorators';
 import type { IInPlayCard } from '../card/baseClasses/InPlayCard';
 import type { ZoneName } from '../Constants';
 import { WildcardZoneName } from '../Constants';
@@ -15,6 +16,7 @@ export interface IPlayZoneCardFilterProperties extends ICMPlayZoneCardFilterProp
 
 export type IPlaySpecificTypeCardFilterProperties = Omit<IPlayZoneCardFilterProperties, 'type'>;
 
+@registerState({ copyMode: 'shallow', autoInitialize: false })
 export class PlayZone extends ConcreteOrMetaPlayZone {
     public override readonly hiddenForPlayers: null;
     public override readonly name: WildcardZoneName.AnyPlay;

@@ -1,3 +1,4 @@
+import { registerState } from '../state/class-decorators';
 import type { IRandomness } from '../Randomness';
 import type { Card } from '../card/Card';
 import type { MoveZoneDestination } from '../Constants';
@@ -22,6 +23,7 @@ export interface IDeckZoneState extends IGameObjectBaseState {
     searchingCards: GameObjectRef<IPlayableCard>[];
 }
 
+@registerState({ copyMode: 'shallow', autoInitialize: false })
 export class DeckZone extends ZoneAbstract<IPlayableCard, IDeckZoneState> implements IAddRemoveZone {
     public override readonly hiddenForPlayers: WildcardRelativePlayer.Any;
     public override readonly owner: Player;

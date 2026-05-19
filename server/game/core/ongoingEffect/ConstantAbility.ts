@@ -58,6 +58,10 @@ export class ConstantAbility extends GameObjectBase implements IConstantAbility 
         return this.properties.printedAbility ?? true;
     }
 
+    public get hideFromPanel(): boolean {
+        return this.properties.hideFromPanel ?? false;
+    }
+
     public get gainAbilitySource(): Card | undefined {
         return this.properties.gainAbilitySource;
     }

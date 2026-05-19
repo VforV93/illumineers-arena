@@ -146,32 +146,34 @@ describe('Undo smoke test', function () {
                 });
             });
 
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; Shift prompt sequence mismatch
-            xit('playing Shift stacks the card; rollback removes the shifted card and restores the underlying character — TODO(P.2 follow-up): prompt sequence mismatch for Shift cost flow', function () {
+            it('playing Shift stacks the card; rollback removes the shifted card and restores the underlying character', function () {
                 const { context } = contextRef;
+
                 expect(context.ursulaSeaWitchQueen).toBeInZone('hand');
-                expect(context.ursulaEricSBride).toBeInZone('character');
+                expect(context.ursulaEricsBride).toBeInZone('character');
 
                 context.player1.clickCard(context.ursulaSeaWitchQueen);
-                context.player1.clickPrompt('Shift');
-                context.player1.clickCard(context.ursulaEricSBride);
+                context.player1.clickPrompt('Play Ursula with Shift');
+                context.player1.clickCard(context.ursulaEricsBride);
 
-                expect(context.ursulaSeaWitchQueen).toBeInZone('character');
+                expect(context.ursulaSeaWitchQueen.zoneName).toBe('character');
+                expect(context.ursulaEricsBride.zoneName).toBe('shift');
             });
 
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; Shift prompt sequence mismatch
-            xit('quickRollback after Shift restores the underlying Ursula to the board — TODO(P.2 follow-up): prompt sequence mismatch for Shift cost flow', function () {
+            it('quickRollback after Shift restores the underlying Ursula to the board', function () {
                 const { context } = contextRef;
-                context.player1.clickCard(context.ursulaSeaWitchQueen);
-                context.player1.clickPrompt('Shift');
-                context.player1.clickCard(context.ursulaEricSBride);
 
-                expect(context.ursulaSeaWitchQueen).toBeInZone('character');
+                context.player1.clickCard(context.ursulaSeaWitchQueen);
+                context.player1.clickPrompt('Play Ursula with Shift');
+                context.player1.clickCard(context.ursulaEricsBride);
+
+                expect(context.ursulaSeaWitchQueen.zoneName).toBe('character');
+                expect(context.ursulaEricsBride.zoneName).toBe('shift');
 
                 contextRef.snapshot.quickRollback(context.player1Object.id);
 
                 expect(context.ursulaSeaWitchQueen).toBeInZone('hand');
-                expect(context.ursulaEricSBride).toBeInZone('character');
+                expect(context.ursulaEricsBride).toBeInZone('character');
             });
         });
 
@@ -190,12 +192,12 @@ describe('Undo smoke test', function () {
                 });
             });
 
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; challenge with damaged+exerted opponent character
-            xit('challenge with Challenger +2 rolls back — Raya exerted state restored — TODO(P.2 follow-up): challenge interaction with damaged+exerted opponent character', function () {
+            it('challenge with Challenger +2 rolls back — Raya exerted state restored', function () {
                 const { context } = contextRef;
                 expect(context.rayaUnstoppableForce.exerted).toBeFalse();
 
                 context.player1.clickCard(context.rayaUnstoppableForce);
+                context.player1.clickPrompt('Challenge');
                 context.player1.clickCard(context.captainHookForcefulDuelist);
 
                 expect(context.rayaUnstoppableForce.exerted).toBeTrue();
@@ -208,24 +210,24 @@ describe('Undo smoke test', function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        character: [{ card: 'mickey mouse_playful sorcerer', exerted: true, damage: 3 }]
+                        character: [{ card: 'goofy_daredevil', exerted: false }],
+                        inkwell: 5
                     },
                     player2: {
-                        character: [{ card: 'captain hook_ruthless pirate', exerted: false }],
-                        inkwell: 5
+                        character: [{ card: 'mickey mouse_playful sorcerer', exerted: true, damage: 3 }]
                     }
                 });
             });
 
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; player2 challenging exerted player1 character
-            xit('challenge against Resist +1 character: exerted state restores on rollback — TODO(P.2 follow-up): player2 challenging exerted player1 character needs dry character on p2 side', function () {
+            it('challenge against Resist +1 character: exerted state restores on rollback', function () {
                 const { context } = contextRef;
-                expect(context.captainHookRuthlessPirate.exerted).toBeFalse();
+                expect(context.goofyDaredevil.exerted).toBeFalse();
 
-                context.player2.clickCard(context.captainHookRuthlessPirate);
-                context.player2.clickCard(context.mickeyMousePlayfulSorcerer);
+                context.player1.clickCard(context.goofyDaredevil);
+                context.player1.clickPrompt('Challenge');
+                context.player1.clickCard(context.mickeyMousePlayfulSorcerer);
 
-                expect(context.captainHookRuthlessPirate.exerted).toBeTrue();
+                expect(context.goofyDaredevil.exerted).toBeTrue();
             });
         });
 
@@ -244,13 +246,13 @@ describe('Undo smoke test', function () {
                 });
             });
 
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; Minnie Mouse play prompt label
-            xit('playing Bodyguard character rolls back — card returns to hand, gate removed — TODO(P.2 follow-up): prompt label for Minnie Mouse play action', function () {
+            it('playing Bodyguard character rolls back — card returns to hand, gate removed', function () {
                 const { context } = contextRef;
                 expect(context.minnieMouseMusketeerChampion).toBeInZone('hand');
 
                 context.player1.clickCard(context.minnieMouseMusketeerChampion);
                 context.player1.clickPrompt('Play Minnie Mouse');
+                context.player1.clickPrompt('Play Ready');
 
                 expect(context.minnieMouseMusketeerChampion).toBeInZone('character');
             });
@@ -265,18 +267,22 @@ describe('Undo smoke test', function () {
                         hand: ['let it go'],
                         character: [{ card: 'ariel_spectacular singer', exerted: false }],
                         inkwell: 0
+                    },
+                    player2: {
+                        character: ['captain hook_forceful duelist']
                     }
                 });
             });
 
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; Singer prompt label varies by card
-            xit('singing via Singer exerts the singer; rollback un-exerts singer and returns song to hand — TODO(P.2 follow-up): Singer prompt label varies by card', function () {
+            it('singing via Singer exerts the singer; rollback un-exerts singer and returns song to hand', function () {
                 const { context } = contextRef;
                 expect(context.arielSpectacularSinger.exerted).toBeFalse();
                 expect(context.letItGo).toBeInZone('hand');
 
                 context.player1.clickCard(context.letItGo);
-                context.player1.clickPrompt('Sing with Ariel');
+                context.player1.clickPrompt('Play Let It Go (Sing)');
+                context.player1.clickCard(context.arielSpectacularSinger);
+                context.player1.clickCard(context.captainHookForcefulDuelist);
 
                 expect(context.arielSpectacularSinger.exerted).toBeTrue();
                 expect(context.letItGo).toBeInZone('discard');
@@ -291,23 +297,22 @@ describe('Undo smoke test', function () {
                     player1: {
                         hand: ['second star to the right'],
                         character: [
-                            { card: 'ariel_spectacular singer', exerted: false },
-                            { card: 'captain hook_forceful duelist', exerted: false }
+                            { card: 'maui_demigod', exerted: false },
+                            { card: 'doc_bold knight', exerted: false }
                         ],
                         inkwell: 0
                     }
                 });
             });
 
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; Sing Together prompt sequence
-            xit('singing via Sing Together exerts singers; rollback restores them to ready — TODO(P.2 follow-up): Sing Together prompt sequence and character cost threshold', function () {
+            it('singing via Sing Together exerts singers; rollback restores them to ready', function () {
                 const { context } = contextRef;
                 expect(context.secondStarToTheRight).toBeInZone('hand');
 
                 context.player1.clickCard(context.secondStarToTheRight);
-                context.player1.clickPrompt('Sing Together');
-                context.player1.clickCard(context.arielSpectacularSinger);
-                context.player1.clickCard(context.captainHookForcefulDuelist);
+                context.player1.clickPrompt('Play Second Star to the Right (Sing Together)');
+                context.player1.clickCard(context.mauiDemigod);
+                context.player1.clickCard(context.docBoldKnight);
                 context.player1.clickPrompt('Done');
                 context.player1.clickPrompt('You Draw');
 
@@ -404,8 +409,7 @@ describe('Undo smoke test', function () {
                 });
             });
 
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; Rush card not selectable after play
-            xit('Rush character challenges turn played; rollback returns card to hand — TODO(P.2 follow-up): Rush challenge same turn as play requires dry character setup', function () {
+            it('Rush character challenges turn played; rollback returns card to hand', function () {
                 const { context } = contextRef;
                 context.player1.clickCard(context.peterPanShadowFinder);
                 context.player1.clickPrompt('Play Peter Pan');
@@ -413,6 +417,7 @@ describe('Undo smoke test', function () {
 
                 // Rush allows challenging the turn it's played
                 context.player1.clickCard(context.peterPanShadowFinder);
+                context.player1.clickPrompt('Challenge');
                 context.player1.clickCard(context.captainHookForcefulDuelist);
 
                 expect(context.peterPanShadowFinder.exerted).toBeTrue();
@@ -479,24 +484,24 @@ describe('Undo smoke test', function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
-                        character: [{ card: 'captain hook_forceful duelist', exerted: false }],
+                        character: [{ card: 'anna_diplomatic queen', exerted: false }],
                         inkwell: 3
                     },
                     player2: {
-                        character: [{ card: 'goofy_musketeer swordsman', exerted: true }]
+                        character: [{ card: 'prince eric_dashing and brave', exerted: true }]
                     }
                 });
             });
 
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; goofy_musketeer swordsman card not selectable
-            xit('challenge leaves both characters alive with damage; rollback removes damage and restores ready state — TODO(P.2 follow-up): goofy musketeer swordsman stat mismatch for survival scenario', function () {
+            it('challenge leaves both characters alive with damage; rollback removes damage and restores ready state', function () {
                 const { context } = contextRef;
-                expect(context.captainHookForcefulDuelist.damage).toBe(0);
+                expect(context.annaDiplomaticQueen.damage).toBe(0);
 
-                context.player1.clickCard(context.captainHookForcefulDuelist);
-                context.player1.clickCard(context.goofyMusketeerSwordsman);
+                context.player1.clickCard(context.annaDiplomaticQueen);
+                context.player1.clickPrompt('Challenge');
+                context.player1.clickCard(context.princeEricDashingAndBrave);
 
-                expect(context.captainHookForcefulDuelist.exerted).toBeTrue();
+                expect(context.annaDiplomaticQueen.exerted).toBeTrue();
             });
         });
 
@@ -514,12 +519,12 @@ describe('Undo smoke test', function () {
                 });
             });
 
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; flounder_voice of reason card not selectable
-            xit('Raya banishes low-willpower character; rollback restores the banished character to board — TODO(P.2 follow-up): flounder_voice of reason internal name or stats verification needed', function () {
+            it('Raya banishes low-willpower character; rollback restores the banished character to board', function () {
                 const { context } = contextRef;
                 expect(context.flounderVoiceOfReason).toBeInZone('character');
 
                 context.player1.clickCard(context.rayaUnstoppableForce);
+                context.player1.clickPrompt('Challenge');
                 context.player1.clickCard(context.flounderVoiceOfReason);
 
                 expect(context.flounderVoiceOfReason).toBeInZone('discard');
@@ -586,18 +591,14 @@ describe('Undo smoke test', function () {
                 });
             });
 
-            // TODO(P.10 follow-up): (with Undo) variant fails — first run clicks Captain Hook
-            // and auto-resolves; second run shows the target prompt but clickCard does nothing
-            // (state-restore gap on the prompt's pre-target-selection state). May need an
-            // explicit clickPrompt('Done') after target selection to be replay-safe.
-            xit('item activated ability heals 1 damage and exerts dinglehopper; rollback restores damage and unexerts item', function () {
+            it('item activated ability heals 1 damage and exerts dinglehopper; rollback restores damage and unexerts item', function () {
                 const { context } = contextRef;
                 expect(context.dinglehopper).toBeInZone('item');
                 expect(context.captainHookForcefulDuelist.damage).toBe(1);
 
                 context.player1.clickCard(context.dinglehopper);
                 context.player1.clickPrompt('[STRAIGHTEN HAIR] <EXERT> — Remove up to 1 damage from chosen character.');
-                context.player1.clickCard(context.captainHookForcefulDuelist);
+                context.player1.setDistributeHealingPromptState(new Map([[context.captainHookForcefulDuelist, 1]]));
 
                 expect(context.captainHookForcefulDuelist.damage).toBe(0);
                 expect(context.dinglehopper.exerted).toBeTrue();
@@ -641,15 +642,14 @@ describe('Undo smoke test', function () {
                 });
             });
 
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; philoctetesNoNonsenseInstructor context ref undefined
-            xit('playing Philoctetes adds Challenger +1 to Hero characters; rollback removes static buff — TODO(P.2 follow-up): philoctetes internal name slug or card ref resolution issue', function () {
+            it('playing Philoctetes adds Challenger +1 to Hero characters; rollback removes static buff', function () {
                 const { context } = contextRef;
-                expect(context.philoctetesNoNonsenseInstructor).toBeInZone('hand');
+                expect(context.philoctetesNononsenseInstructor).toBeInZone('hand');
 
-                context.player1.clickCard(context.philoctetesNoNonsenseInstructor);
+                context.player1.clickCard(context.philoctetesNononsenseInstructor);
                 context.player1.clickPrompt('Play Philoctetes');
 
-                expect(context.philoctetesNoNonsenseInstructor).toBeInZone('character');
+                expect(context.philoctetesNononsenseInstructor).toBeInZone('character');
             });
         });
     });

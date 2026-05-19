@@ -16,6 +16,13 @@ export abstract class TriggerWindowBase extends BaseStep {
     /** Triggered effects / abilities that have not yet been resolved, organized by owning player */
     protected unresolved = new Map<Player, TriggeredAbilityContext[]>();
 
+    /**
+     * Tracks which `(ability, event)` pairs have already been added to this window. Without this,
+     * the same trigger can register twice when an ability is re-emitted during nested resolution
+     * (e.g. parent-window event re-emit inside `resolveEvents`). Mirrors forceteki TriggerWindowBase.
+     */
+    protected triggeredAbilityEvents = new Map<TriggeredAbility, GameEvent[]>();
+
     /** Already resolved effects / abilities */
     protected resolved: { ability: TriggeredAbility; event: GameEvent }[] = [];
 
@@ -114,6 +121,14 @@ export abstract class TriggerWindowBase extends BaseStep {
 
     public addTriggeredAbilityToWindow(context: TriggeredAbilityContext) {
         if ((context.event.canResolve || context.event.isResolved) && context.ability) {
+            // Duplicate guard: if this ability already has this exact event registered, skip.
+            const existingEvents = this.triggeredAbilityEvents.get(context.ability) || [];
+            if (existingEvents.includes(context.event)) {
+                return;
+            }
+            existingEvents.push(context.event);
+            this.triggeredAbilityEvents.set(context.ability, existingEvents);
+
             if (!this.unresolved.has(context.player)) {
                 this.unresolved.set(context.player, [context]);
             } else {

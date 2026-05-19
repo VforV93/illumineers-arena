@@ -1,7 +1,7 @@
 import type { IGameObjectState } from './GameObject';
 import { GameObject } from './GameObject';
 import { registerState } from './state/class-decorators';
-import { statePrimitive } from './state/state-decorators';
+import { statePrimitive, stateRefRequired } from './state/state-decorators';
 import type { LegalActivatedAbilityEntry } from './gameSteps/legalActionTypes';
 import type Game from './Game';
 import type { IUser } from '../../Settings';
@@ -39,11 +39,11 @@ export type IPlayForPlayerSpecificTypeCardFilterProperties = Omit<IPlayForPlayer
 
 
 export interface IPlayerState extends IGameObjectState {
-    handZone: GameObjectRef<HandZone>;
-    inkwellZone: GameObjectRef<InkwellZone>;
-    discardZone: GameObjectRef<DiscardZone>;
-    outsideTheGameZone: GameObjectRef<OutsideTheGameZone>;
-    deckZone: GameObjectRef<DeckZone>;
+    handZone: GameObjectRef<HandZone> | null;
+    inkwellZone: GameObjectRef<InkwellZone> | null;
+    discardZone: GameObjectRef<DiscardZone> | null;
+    outsideTheGameZone: GameObjectRef<OutsideTheGameZone> | null;
+    deckZone: GameObjectRef<DeckZone> | null;
     passedActionPhase: boolean | null;
     decklist: IDeckListForLoading;
     numInkableCards: number;
@@ -59,28 +59,6 @@ export class Player extends GameObject<IPlayerState> {
     public socket: any;
     public disconnected: boolean;
     public left: boolean;
-
-    // TODO: Convert all Zones to Refs and let the GameStateManager keep them there alone?
-    public get handZone(): HandZone {
-        return this.game.gameObjectManager.get(this.state.handZone);
-    }
-
-    public get inkwellZone(): InkwellZone {
-        return this.game.gameObjectManager.get(this.state.inkwellZone);
-    }
-
-    public get discardZone(): DiscardZone {
-        return this.game.gameObjectManager.get(this.state.discardZone);
-    }
-
-    public get outsideTheGameZone(): OutsideTheGameZone {
-        return this.game.gameObjectManager.get(this.state.outsideTheGameZone);
-    }
-
-    public get deckZone(): DeckZone {
-        return this.game.gameObjectManager.get(this.state.deckZone);
-    }
-
 
     public get decklist(): IDeckListForLoading {
         return this.state.decklist;
@@ -162,12 +140,12 @@ export class Player extends GameObject<IPlayerState> {
         }
 
         this.canTakeActionsThisPhase = null;
-        this.state.handZone = new HandZone(game, this).getRef();
-        this.state.inkwellZone = new InkwellZone(game, this).getRef();
-        this.state.discardZone = new DiscardZone(game, this).getRef();
+        this.handZone = new HandZone(game, this);
+        this.inkwellZone = new InkwellZone(game, this);
+        this.discardZone = new DiscardZone(game, this);
         // mainly used for testing purposes
-        this.state.outsideTheGameZone = new OutsideTheGameZone(game, this).getRef();
-        this.state.deckZone = new DeckZone(game, this).getRef();
+        this.outsideTheGameZone = new OutsideTheGameZone(game, this);
+        this.deckZone = new DeckZone(game, this);
 
         this.limitedPlayed = 0;
         this.playableZones = [];
@@ -473,6 +451,11 @@ export class Player extends GameObject<IPlayerState> {
         return this.inkwellZone.exertedInkCount;
     }
 
+    @stateRefRequired<HandZone>() public accessor handZone!: HandZone;
+    @stateRefRequired<InkwellZone>() public accessor inkwellZone!: InkwellZone;
+    @stateRefRequired<DiscardZone>() public accessor discardZone!: DiscardZone;
+    @stateRefRequired<OutsideTheGameZone>() public accessor outsideTheGameZone!: OutsideTheGameZone;
+    @stateRefRequired<DeckZone>() public accessor deckZone!: DeckZone;
     @statePrimitive() public accessor passedActionPhase: boolean | null = false;
 
     @statePrimitive() public accessor numInkableCards: number = 1;
@@ -722,7 +705,6 @@ export class Player extends GameObject<IPlayerState> {
             case ZoneName.Hand:
                 return this.handZone.cards;
             case ZoneName.Deck:
-                Contract.assertNotNullLike(this.deckZone);
                 return this.deckZone.cards;
             case ZoneName.Discard:
                 return this.discardZone.cards;

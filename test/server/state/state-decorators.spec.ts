@@ -1,4 +1,4 @@
-import { statePrimitive, stateValue } from '../../../server/game/core/state/state-decorators';
+import { statePrimitive, stateRefRequired, stateValue } from '../../../server/game/core/state/state-decorators';
 import { registerState, registerStateBase } from '../../../server/game/core/state/class-decorators';
 
 // Minimal fake mirroring the relevant slice of GameObjectBase for decorator-only testing.
@@ -54,5 +54,67 @@ describe('@stateValue', () => {
         // We test via type-cast since the contract permits undefined-valued state.
         (f as unknown as { meta: undefined }).meta = undefined;
         expect(f.state.meta).toBeUndefined();
+    });
+});
+
+describe('@stateRefRequired', () => {
+    function makeFakeRegistry() {
+        const map = new Map<string, unknown>();
+        return {
+            register(uuid: string, obj: { uuid: string }) {
+                obj.uuid = uuid;
+                map.set(uuid, obj);
+                return obj;
+            },
+            game: {
+                gameObjectManager: {
+                    get(ref: { uuid: string } | null | undefined) {
+                        return ref ? map.get(ref.uuid) ?? null : null;
+                    },
+                },
+            },
+        };
+    }
+
+    @registerStateBase()
+    abstract class FakeRefBase {
+        public state: Record<string, unknown> = {};
+        public game: { gameObjectManager: { get: (ref: { uuid: string } | null | undefined) => unknown } } = undefined as never;
+    }
+
+    @registerState({ copyMode: 'shallow', autoInitialize: false })
+    class HostFake extends FakeRefBase {
+        // @ts-expect-error: FakeRefBase does not extend GameObjectBase; runtime path only reads `state`.
+        @stateRefRequired<{ uuid: string }>() public accessor target!: { uuid: string };
+    }
+
+    it('throws when read before being set', () => {
+        const reg = makeFakeRegistry();
+        const host = new HostFake();
+        host.game = reg.game;
+        expect(() => host.target).toThrow();
+    });
+
+    it('returns the resolved instance after assignment', () => {
+        const reg = makeFakeRegistry();
+        const host = new HostFake();
+        host.game = reg.game;
+
+        const obj = reg.register('go-1', { uuid: 'go-1', getRef: () => ({ uuid: 'go-1', isRef: true as const }) } as { uuid: string });
+        host.target = obj;
+
+        expect(host.target).toBe(obj);
+        expect((host.state['target'] as { uuid: string }).uuid).toBe('go-1');
+    });
+
+    it('throws when state ref is set but resolves to null (stale ref)', () => {
+        const reg = makeFakeRegistry();
+        const host = new HostFake();
+        host.game = reg.game;
+
+        // Manually inject a ref the registry won't resolve.
+        host.state['target'] = { uuid: 'missing', isRef: true };
+
+        expect(() => host.target).toThrow();
     });
 });

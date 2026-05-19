@@ -1,4 +1,5 @@
 import type { GameObjectBase, GameObjectRef } from '../GameObjectBase';
+import * as Contract from '../utils/Contract';
 import { UndoArray, UndoMap, UndoSet } from './proxy-collections';
 
 /**
@@ -131,6 +132,47 @@ export function stateRef<T extends GameObjectBase>() {
             },
             init(value: T | null): T | null {
                 asStateHolder(this).state[key] = refOf(value);
+                return value;
+            },
+        };
+    };
+}
+
+/**
+ * @stateRefRequired<T extends GameObjectBase>() — single GO ref with a non-null contract.
+ *
+ * Like @stateRef, but the getter asserts the ref is set and resolves to a live GameObject.
+ * Use this when the field is an INVARIANT (e.g. constructed in the owning class's constructor
+ * and never unset). Lets callers treat the public getter as `T` (not `T | null`) without
+ * adding a guard at every call site.
+ *
+ * Storage: identical to @stateRef — state holds a GameObjectRef. The decorator's set() and
+ * init() accept null/undefined for construction sequencing; only get() asserts.
+ */
+export function stateRefRequired<T extends GameObjectBase>() {
+    return function <This extends GameObjectBase>(
+        _target: ClassAccessorDecoratorTarget<This, T>,
+        context: ClassAccessorDecoratorContext<This, T>
+    ): ClassAccessorDecoratorResult<This, T> {
+        const key = String(context.name);
+        if (context.metadata) {
+            recordField(context.metadata, { kind: 'ref', propertyKey: key });
+        }
+        return {
+            get(): T {
+                const ref = asStateHolder(this).state[key] as GameObjectRef | null | undefined;
+                Contract.assertNotNullLike(ref, `Required state ref '${key}' is unset`);
+                const resolved = asStateHolder(this).game.gameObjectManager.get(ref) as T | null;
+                Contract.assertNotNullLike(resolved, `Required state ref '${key}' did not resolve`);
+                return resolved;
+            },
+            set(value: T): void {
+                asStateHolder(this).state[key] = refOf(value);
+            },
+            init(value: T): T {
+                // Accept null/undefined so the constructor can defer assignment.
+                // The get() runtime assertion enforces the invariant.
+                asStateHolder(this).state[key] = value == null ? null : refOf(value);
                 return value;
             },
         };

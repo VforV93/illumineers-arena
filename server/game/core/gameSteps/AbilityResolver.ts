@@ -314,6 +314,11 @@ export class AbilityResolver extends BaseStepWithPipeline {
         );
         const orderedCosts = metaActionCosts.concat(otherCosts);
 
+        // Mark the resolving player as having resolved an ability this timepoint. Used by the
+        // snapshot machinery's confirmation logic so that opponent rollbacks following an ability
+        // resolution require explicit confirmation when undoMode is Request.
+        this.context.player.hasResolvedAbilityThisTimepoint = true;
+
         for (const cost of orderedCosts) {
             this.game.queueSimpleStep(
                 () => this.queueGameStepsForCost(cost),

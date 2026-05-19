@@ -833,6 +833,9 @@ class Game extends EventEmitter {
      */
     resetForNewTimepoint() {
         this.resetPromptedPlayersTracking();
+        for (const player of this.getPlayers()) {
+            player.hasResolvedAbilityThisTimepoint = false;
+        }
     }
 
     /**

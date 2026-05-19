@@ -6,12 +6,13 @@ const Contract = require('./utils/Contract.js');
 const { AbilityContext } = require('./ability/AbilityContext.js');
 const { EventWindow, TriggerHandlingMode } = require('./event/EventWindow.js');
 const { SnapshotManager, UndoMode } = require('./snapshot/SnapshotManager.js');
+const { PerGameUndoLimit, UnlimitedUndoLimit } = require('./snapshot/UndoLimit.js');
 const { OngoingEffectEngine } = require('./ongoingEffect/OngoingEffectEngine.js');
 const { CharacterPropertiesCard } = require('./card/propertyMixins/CharacterProperties.js');
 const { LocationCard } = require('./card/LocationCard.js');
 const { GamePipeline } = require('./GamePipeline.js');
 const { Card } = require('./card/Card.js');
-const { AlertType, EventName, GameEndReason, GameErrorSeverity } = require('./Constants.js');
+const { AlertType, EventName, GameEndReason, GameErrorSeverity, SnapshotType } = require('./Constants.js');
 const { Spectator } = require('../../Spectator.js');
 const { GameChat } = require('./chat/GameChat.js');
 const GameOverPrompt = require('./gameSteps/prompts/GameOverPrompt.js');
@@ -283,6 +284,12 @@ class Game extends EventEmitter {
         // GO-creating singleton (AbilityLimitInstance, OngoingEffectEngine, StateWatcherRegistrar)
         // because their `super(game)` calls `game.gameObjectManager.register(this)`.
         this._snapshotManager = new SnapshotManager(this, UndoMode.Disabled);
+
+        // Default to unlimited free undos. setUndoConfirmationRequired(true) flips this to PerGameUndoLimit(1)
+        // when the lobby opts into Request mode.
+        /** @private @type {import('./snapshot/UndoLimit').UndoLimit} */
+        this._freeUndoLimit = new UnlimitedUndoLimit();
+
         this.abilityLimit = new AbilityLimitInstance(this);
         this.ongoingEffectEngine = new OngoingEffectEngine(this);
 
@@ -1589,8 +1596,64 @@ class Game extends EventEmitter {
     }
 
 
-    takeSnapshot() {
-        throw new Error('takeSnapshot: not implemented');
+    /**
+     * Toggles whether quick undo requests require opponent confirmation. When enabled, switches the
+     * SnapshotManager to {@link UndoMode.Request} and limits the requesting player to a single free
+     * undo per game; disabling restores unlimited free undos under {@link UndoMode.Free}.
+     * @param {boolean} enabled
+     */
+    setUndoConfirmationRequired(enabled) {
+        if (
+            (enabled && this._snapshotManager.undoMode === UndoMode.Request) ||
+            (!enabled && this._snapshotManager.undoMode !== UndoMode.Request)
+        ) {
+            return;
+        }
+
+        this._snapshotManager.setUndoConfirmationRequired(enabled);
+        this._freeUndoLimit = enabled
+            ? new PerGameUndoLimit(1)
+            : new UnlimitedUndoLimit();
+    }
+
+    /**
+     * @param {string} playerId
+     * @returns {number}
+     */
+    countAvailableActionSnapshots(playerId) {
+        Contract.assertNotNullLike(playerId);
+        return this._snapshotManager.countAvailableActionSnapshots(playerId);
+    }
+
+    /**
+     * @param {string} playerId
+     * @returns {number}
+     */
+    countAvailableManualSnapshots(playerId) {
+        Contract.assertNotNullLike(playerId);
+        return this._snapshotManager.countAvailableManualSnapshots(playerId);
+    }
+
+    /**
+     * @param {PhaseName.Action | PhaseName.Ready} phaseName
+     * @returns {number}
+     */
+    countAvailablePhaseSnapshots(phaseName) {
+        Contract.assertNotNullLike(phaseName);
+        return this._snapshotManager.countAvailablePhaseSnapshots(phaseName);
+    }
+
+    /**
+     * Takes a manual snapshot of the current game state for the given player.
+     * @param {Player} player
+     * @returns {number} Snapshot id, or -1 if undo is disabled.
+     */
+    takeManualSnapshot(player) {
+        if (this.isUndoEnabled) {
+            Contract.assertHasProperty(player, 'id', 'Player must have an id to take a manual snapshot');
+            return this._snapshotManager.takeSnapshot({ type: SnapshotType.Manual, playerId: player.id });
+        }
+        return -1;
     }
 
     rollbackToSnapshot(snapshotId) {

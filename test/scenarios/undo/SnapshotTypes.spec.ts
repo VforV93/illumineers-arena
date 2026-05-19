@@ -732,13 +732,8 @@ describe('Snapshot types', function () {
                 });
             });
 
-            // TODO(P.1 follow-up): context.skipDiceRollPhase and clickPrompt('Yourself') path does not
-            // produce the initiative-selection state reliably — selectInitiativePlayer is not proxied
-            // on context (only advancePhases/startGameAsync are). Full setup-phase initiative-select
-            // rollback is deferred to P.4 (AdditionalPhases.spec.ts) which owns mulligan/setup flow.
+            // TODO(P.4 follow-up): un-xit attempted but new failure surfaced — initialFirstPlayer is not null after phase rollback to Setup; engine does not reset initialFirstPlayer on setup-phase rollback
             xit('can revert back to the beginning of the setup phase via phase snapshot after hands are dealt', function () {
-                // Drives initiative selection via raw prompt clicks (selectInitiativePlayer is not
-                // proxied on context — only advancePhases and startGameAsync are).
                 const { context } = contextRef;
 
                 return contextRef.setupTestAsync({
@@ -767,9 +762,8 @@ describe('Snapshot types', function () {
                     }
                 }).then(function () {
                     // Skip dice roll and select player1 as the initiative player
-                    context.skipDiceRollPhase?.();
-                    // Prompt: choose who starts — player1 clicks 'Yourself'
-                    context.player1.clickPrompt('Yourself');
+                    context.skipDiceRollPhase();
+                    context.selectInitiativePlayer(context.player1);
 
                     // Hands should now be dealt
                     expect(context.player1.hand.length).toBeGreaterThan(0);
@@ -782,7 +776,7 @@ describe('Snapshot types', function () {
                     expect(rollbackResult).toBeTrue();
 
                     // After rollback, no initiative player has been selected — hands are empty
-                    expect(context.game.initiativePlayer).toBeNull();
+                    expect(context.game.initialFirstPlayer).toBeNull();
                     expect(context.player1.hand.length).toBe(0);
                     expect(context.player2.hand.length).toBe(0);
                 });
@@ -790,17 +784,7 @@ describe('Snapshot types', function () {
         });
 
         describe('During the setup phase — quick rollback chain', function () {
-            // TODO(P.1 follow-up): selectInitiativePlayer is not proxied onto context by
-            // GameStateBuilder (proxiedGameFlowWrapperMethods = ['advancePhases', 'startGameAsync']).
-            // Setup-phase quick-rollback chain tests that need initiative selection must drive
-            // prompts manually (skipDiceRoll + clickPrompt). The OQ-P2 contract test above works
-            // without initiative. Full mulligan quick-rollback chains (forceteki §During setup phase,
-            // quick snapshots) are deferred to P.4 (AdditionalPhases.spec.ts) which owns mulligan
-            // rollback coverage.
-
-            // TODO(P.1 follow-up): context.skipDiceRollPhase is not proxied on context. These setup-phase
-            // quick-rollback chain tests require initiative selection which can't be driven reliably
-            // without the proxied helper. Deferred to P.4 (AdditionalPhases.spec.ts).
+            // TODO(P.4 follow-up): un-xit attempted but new failure surfaced — initialFirstPlayer is not null after setup-phase quick rollback chain; investigate engine reset
             xit('player1 quick rollback is available after setup phase begins (start-of-setup action snapshot)', function () {
                 return contextRef.setupTestAsync({
                     phase: 'setup',
@@ -821,9 +805,9 @@ describe('Snapshot types', function () {
                 }).then(function () {
                     const { context } = contextRef;
 
-                    // Skip dice roll, then select player1 as initiative player via prompt
-                    context.skipDiceRollPhase?.();
-                    context.player1.clickPrompt('Yourself');
+                    // Skip dice roll and select player1 as initiative player
+                    context.skipDiceRollPhase();
+                    context.selectInitiativePlayer(context.player1);
 
                     // Player1 has taken one setup action (selecting initiative).
                     // A quick snapshot should exist for both players.
@@ -835,8 +819,7 @@ describe('Snapshot types', function () {
                 });
             });
 
-            // TODO(P.1 follow-up): Same blocker as above — initiative selection not driveable without
-            // the proxied selectInitiativePlayer. Deferred to P.4.
+            // TODO(P.4 follow-up): un-xit attempted but new failure surfaced — initialFirstPlayer is not null after setup-phase quick rollback chain; investigate engine reset
             xit('quick rollback to start of setup resets initiative player and empties hands', function () {
                 return contextRef.setupTestAsync({
                     phase: 'setup',
@@ -866,13 +849,12 @@ describe('Snapshot types', function () {
                     const { context } = contextRef;
 
                     // Select initiative player (deals hands)
-                    context.skipDiceRollPhase?.();
-                    context.player1.clickPrompt('Yourself');
+                    context.skipDiceRollPhase();
+                    context.selectInitiativePlayer(context.player1);
                     expect(context.player1.hand.length).toBeGreaterThan(0);
 
                     // Both players keep hands
-                    context.player1.clickPrompt('Done');
-                    context.player2.clickPrompt('Done');
+                    context.keepStartingHand();
 
                     // Roll all the way back to setup start
                     let result = true;
@@ -890,7 +872,7 @@ describe('Snapshot types', function () {
                     expect(contextRef.snapshot.hasAvailableQuickSnapshot(context.player1Object.id)).toBeFalse();
 
                     // Game is back at start-of-setup
-                    expect(context.game.initiativePlayer).toBeNull();
+                    expect(context.game.initialFirstPlayer).toBeNull();
                     expect(context.player1.hand.length).toBe(0);
                     expect(context.player2.hand.length).toBe(0);
                 });

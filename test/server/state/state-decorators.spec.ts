@@ -1,4 +1,4 @@
-import { statePrimitive, stateRefRequired, stateValue } from '../../../server/game/core/state/state-decorators';
+import { statePrimitive, statePrimitiveSetOnce, stateRefRequired, stateValue } from '../../../server/game/core/state/state-decorators';
 import { registerState, registerStateBase } from '../../../server/game/core/state/class-decorators';
 
 // Minimal fake mirroring the relevant slice of GameObjectBase for decorator-only testing.
@@ -167,5 +167,50 @@ describe('parent-class decorator inheritance', () => {
 
         expect(c.parentField).toBe('before-restore');
         expect(c.childField).toBe(99);
+    });
+});
+
+describe('@statePrimitiveSetOnce', () => {
+    @registerStateBase()
+    abstract class SetOnceBase {
+        public state: Record<string, unknown> = {};
+    }
+
+    @registerState({ copyMode: 'shallow', autoInitialize: false })
+    class SetOnceHost extends SetOnceBase {
+        // @ts-expect-error: synthetic-base caveat — runtime only needs `state`.
+        @statePrimitiveSetOnce<string>() public accessor token!: string;
+    }
+
+    it('allows the first assignment when state value is undefined', () => {
+        const h = new SetOnceHost();
+        expect(h.state['token']).toBeUndefined();
+
+        h.token = 'first-write';
+
+        expect(h.token).toBe('first-write');
+        expect(h.state['token']).toBe('first-write');
+    });
+
+    it('throws on a second assignment after the first', () => {
+        const h = new SetOnceHost();
+        h.token = 'first-write';
+
+        expect(() => { h.token = 'second-write'; }).toThrow();
+        expect(h.token).toBe('first-write');
+    });
+
+    it('allows direct state-bag mutation to bypass the setter (snapshot restore path)', () => {
+        const h = new SetOnceHost();
+        h.token = 'initial';
+
+        // Simulate a snapshot restore writing directly to state (this is what copyState does).
+        h.state['token'] = 'restored-via-state';
+
+        // The accessor read returns the restored value.
+        expect(h.token).toBe('restored-via-state');
+
+        // After the direct state mutation, the accessor setter still throws because state has a value.
+        expect(() => { h.token = 'set-after-restore'; }).toThrow();
     });
 });

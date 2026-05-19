@@ -1,6 +1,6 @@
 import type Game from './Game';
 import { registerStateBase } from './state/class-decorators';
-import * as Contract from './utils/Contract';
+import { statePrimitiveSetOnce } from './state/state-decorators';
 import * as Helpers from './utils/Helpers';
 
 export interface IGameObjectBaseState {
@@ -37,17 +37,7 @@ export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjec
     // own decorated accessors; the empty object is just the seed for the chain.
     protected state: T = {} as unknown as T;
 
-    /**
-     * ID given by the game engine.
-     */
-    public get uuid() {
-        return this.state.uuid;
-    }
-
-    public set uuid(value) {
-        Contract.assertIsNullLike(this.state.uuid, `Tried to set the engine ID of a object that already contains an ID: ${this.state.uuid}`);
-        this.state.uuid = value;
-    }
+    @statePrimitiveSetOnce<string>() public accessor uuid!: string;
 
     /**
      * Creates a new GameObjectBase instance.
@@ -95,7 +85,7 @@ export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjec
      * @returns A GameObjectRef containing the UUID of this object
      */
     public getRef<T extends GameObjectBase = this>(): GameObjectRef<T> {
-        const ref = { isRef: true, uuid: this.state.uuid };
+        const ref = { isRef: true, uuid: this.uuid };
 
         if (Helpers.isDevelopment()) {
             // This property is for debugging purposes only and should never be referenced within the code.

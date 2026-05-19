@@ -93,5 +93,21 @@ describe('Player state round-trip (Phase B PR 1)', function () {
 
             expect(player.id).toBe('snapshot-id');
         });
+
+        it('uuid (parent-decorated, set-once): is set to a non-empty string after registration and round-trips through state', async function () {
+            const player = await setupRealPlayer();
+
+            expect(typeof player.uuid).toBe('string');
+            expect(player.uuid.length).toBeGreaterThan(0);
+
+            const captured = player.getState();
+            expect(captured['uuid']).toBe(player.uuid);
+
+            // setState restores cleanly even though the decorator's setter is set-once.
+            // copyState writes directly to state, bypassing the setter — verifies the assertion
+            // doesn't gate snapshot restore.
+            player.setState(captured);
+            expect(player.uuid).toBe(captured['uuid']);
+        });
     });
 });

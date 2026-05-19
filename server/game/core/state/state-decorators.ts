@@ -80,6 +80,48 @@ export function statePrimitive() {
 }
 
 /**
+ * @statePrimitiveSetOnce<T>() — set-once primitive field. Asserts the current state value is
+ * null/undefined before allowing a set. Use for fields that have a one-time-write invariant
+ * (e.g. uuid assigned at registration time).
+ *
+ * Storage: identical to @statePrimitive — state holds the primitive directly. The decorator's
+ * set() asserts via Contract.assertIsNullLike. init() does NOT count as a "set" — it bypasses
+ * the assertion so default initialization works. setState/copyState write directly to state and
+ * also bypass the setter, which is correct (snapshot restore must succeed regardless of prior value).
+ */
+export function statePrimitiveSetOnce<Value>() {
+    return function <This extends GameObjectBase>(
+        _target: ClassAccessorDecoratorTarget<This, Value>,
+        context: ClassAccessorDecoratorContext<This, Value>
+    ): ClassAccessorDecoratorResult<This, Value> {
+        const key = String(context.name);
+        if (context.metadata) {
+            recordField(context.metadata, { kind: 'primitive', propertyKey: key });
+        }
+        return {
+            get(): Value {
+                return asStateHolder(this).state[key] as Value;
+            },
+            set(value: Value): void {
+                const current = asStateHolder(this).state[key];
+                Contract.assertIsNullLike(
+                    current,
+                    `Tried to set '${key}' but it already has value: ${String(current)}`
+                );
+                asStateHolder(this).state[key] = value as unknown;
+            },
+            init(value: Value): Value {
+                // Initial value (often undefined for `accessor uuid!: T;` declarations) goes
+                // straight to state. This does NOT count as a "set" — the constructor body's
+                // first real assignment via the setter will then satisfy the null-like check.
+                asStateHolder(this).state[key] = value as unknown;
+                return value;
+            },
+        };
+    };
+}
+
+/**
  * @stateValue — for any structured-clone-safe non-GO value (objects, arrays of primitives, Maps/Sets of primitives).
  * Stored via structuredClone on set/init to keep state isolated from caller-held references.
  */

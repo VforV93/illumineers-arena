@@ -223,7 +223,7 @@ describe('Undo confirmation', function () {
             });
 
             // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; doloresMadrigalHearsEverything context ref null
-            xit('requires confirmation after viewing opponent hand — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
+            it('requires confirmation after viewing opponent hand — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
                 const { context } = contextRef;
 
                 context.player1.clickCard(context.doloresMadrigalHearsEverything);
@@ -258,7 +258,7 @@ describe('Undo confirmation', function () {
             xit('requires confirmation after making opponent discard from hand — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
                 const { context } = contextRef;
 
-                context.player1.clickCard(context.ursulaSsTrickery);
+                context.player1.clickCard(context.ursulasTrickery);
                 // Opponent discards a card (reveals hidden info)
                 context.player2.clickCard(context.captainHookForcefulDuelist);
 
@@ -331,7 +331,7 @@ describe('Undo confirmation', function () {
             xit('requires confirmation when opponent is prompted to choose (before resolving) — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
                 const { context } = contextRef;
 
-                context.player1.clickCard(context.ursulaSsTrickery);
+                context.player1.clickCard(context.ursulasTrickery);
                 // Opponent is now prompted — the reveal hook fires
                 expect(contextRef.snapshot.quickRollbackRequiresConfirmation(context.player1Object.id)).toBeTrue();
 

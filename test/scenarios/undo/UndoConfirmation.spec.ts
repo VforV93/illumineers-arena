@@ -1,4 +1,4 @@
-/* global undoIntegration */
+/* global undoIntegration, specIt */
 
 import { PhaseName } from '../../../server/game/core/Constants';
 import { QuickUndoAvailableState } from '../../../server/game/core/snapshot/SnapshotInterfaces';
@@ -273,13 +273,42 @@ describe('Undo confirmation', function () {
 
         // ---------------------------------------------------------------------------
         // Reveal-info gate: DiscardFromDeckSystem
-        // Card: dale_mischievous ranger
-        // TODO(P.3 follow-up): verify dale's exact prompt label and whether it has
-        // a DiscardFromDeckSystem path before un-xit-ing this case.
+        // Card: dale_mischievous ranger — [NUTS ABOUT PRANKS] optional discardFromDeck(3)
+        // then choose a character for -3 strength (DiscardFromDeckSystem flags the snapshot).
         // ---------------------------------------------------------------------------
         describe('Reveal-info gate: discard from own deck (DiscardFromDeckSystem)', function () {
-            it('requires confirmation after discarding from own deck', function () {
-                void 0;
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ['dale_mischievous ranger'],
+                        inkwell: 5,
+                        deck: [
+                            'doc_bold knight',
+                            'gaston_arrogant hunter',
+                            'robin hood_archery contestant',
+                            'doc_bold knight'
+                        ]
+                    },
+                    player2: {
+                        character: ['captain hook_forceful duelist']
+                    },
+                    enableConfirmationToUndo: true
+                });
+            });
+
+            undoIt('requires confirmation after discarding from own deck', function () {
+                const { context } = contextRef;
+
+                context.player1.clickCard(context.daleMischievousRanger);
+                context.player1.clickPrompt('Play Dale');
+
+                context.player1.clickPrompt('Trigger');
+                context.player1.clickCard(context.captainHookForcefulDuelist);
+
+                expect(contextRef.snapshot.quickRollbackRequiresConfirmation(context.player1Object.id)).toBeTrue();
+                expect(context.game.hasAvailableQuickSnapshot(context.player1Object.id))
+                    .toBe(QuickUndoAvailableState.RequestUndoAvailable);
             });
         });
 

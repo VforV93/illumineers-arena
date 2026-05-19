@@ -1,6 +1,6 @@
-/* global undoIntegration, undoIt, rollback */
 
-import { PhaseName } from '../../../server/game/core/Constants';
+import { PhaseName, WildcardZoneName } from '../../../server/game/core/Constants';
+import type { ICharacterCard } from '../../../server/game/core/card/propertyMixins/CharacterProperties';
 
 describe('PhaseStartAndEnd — phase-boundary rollback', function () {
     undoIntegration(function (contextRef) {
@@ -8,45 +8,62 @@ describe('PhaseStartAndEnd — phase-boundary rollback', function () {
         // Block 1: phaseOffset:0 rollback to start-of-Ready (round 2)
         // -------------------------------------------------------------------------
         describe('phaseOffset:0 rollback to start-of-Ready restores exerted characters', function () {
-            // TODO(P.6 follow-up): prompt label is 'Quest' not 'Quest';
-            // also the (with Undo) variant fails with a serialization error in rollbackToSnapshotInternal.
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; serialization error in rollbackToSnapshotInternal
-            xit('characters exerted during action phase are re-readied after rollback to start of Ready phase', function () {
-                return contextRef.setupTestAsync({
-                    phase: 'action',
-                    player1: {
-                        character: ['captain hook_forceful duelist'],
-                        inkwell: 3,
-                    },
-                    player2: {}
-                }).then(function () {
-                    const { context } = contextRef;
+            undoIt('characters exerted during action phase are re-readied after rollback to start of Ready phase', function () {
+                return contextRef
+                    .setupTestAsync({
+                        phase: 'action',
+                        player1: {
+                            character: ['captain hook_forceful duelist'],
+                            inkwell: 3,
+                            deck: [
+                                'doc_bold knight',
+                                'gaston_arrogant hunter',
+                                'robin hood_archery contestant',
+                                'captain hook_forceful duelist',
+                                'doc_bold knight'
+                            ]
+                        },
+                        player2: {
+                            deck: [
+                                'captain hook_forceful duelist',
+                                'doc_bold knight',
+                                'gaston_arrogant hunter',
+                                'robin hood_archery contestant',
+                                'captain hook_forceful duelist'
+                            ]
+                        }
+                    })
+                    .then(function () {
+                        const { context } = contextRef;
+                        const hook = () =>
+                            context.player1.findCardByName(
+                                'captain hook_forceful duelist',
+                                WildcardZoneName.Any
+                            ) as ICharacterCard;
 
-                    // Exert Captain Hook by questing
-                    context.player1.clickCard(context.captainHookForcefulDuelist);
-                    context.player1.clickPrompt('Quest');
+                        const loreBeforeQuest = context.player1.lore;
 
-                    expect(context.captainHookForcefulDuelist.exhausted).toBeTrue();
-                    expect(context.player1.lore).toBeGreaterThan(0);
+                        context.player1.clickCard('captain hook_forceful duelist');
+                        context.player1.clickPrompt('Quest');
 
-                    // Advance to Ready phase (both players pass action phase)
-                    context.player2.clickPrompt('Pass');
-                    context.player1.clickPrompt('Pass');
+                        expect(hook().exerted).toBeTrue();
+                        expect(context.player1.lore).toBeGreaterThan(loreBeforeQuest);
 
-                    // Now in Ready phase
-                    expect(context.game.currentPhase).toBe(PhaseName.Ready);
+                        context.player1.passAction();
+                        context.player2.passAction();
 
-                    // Rollback to start of Ready phase
-                    const result = contextRef.snapshot.rollbackToSnapshot({
-                        type: 'phase',
-                        phaseName: PhaseName.Ready,
-                        phaseOffset: 0
+                        expect(context.game.roundNumber).toBe(2);
+
+                        const result = contextRef.snapshot.rollbackToSnapshot({
+                            type: 'phase',
+                            phaseName: PhaseName.Ready,
+                            phaseOffset: 0
+                        });
+                        expect(result).toBeTrue();
+
+                        const hookAfter = hook();
+                        expect(hookAfter.exerted).toBeFalse();
                     });
-                    expect(result).toBeTrue();
-
-                    // After rollback: back at start of Ready phase
-                    expect(context.game.currentPhase).toBe(PhaseName.Ready);
-                });
             });
         });
 
@@ -54,12 +71,60 @@ describe('PhaseStartAndEnd — phase-boundary rollback', function () {
         // Block 2: Rollback to Set phase start
         // -------------------------------------------------------------------------
         describe('rollback to Set phase start re-applies location lore', function () {
-            // TODO(P.6 follow-up): location-with-lore card lookup needed —
-            // existing location cards have conditional or triggered lore, not a simple
-            // base {L}; need to verify base lore property and how Set phase lore gain
-            // is tracked in the snapshot. Correct key is `location` not `locations`.
-            it('lore from a location in play is re-applied after rollback to Set phase start', function () {
-                // TODO(P.6 follow-up): see xdescribe comment above
+            undoIt('lore from a location in play is re-applied after rollback to Set phase start', function () {
+                return contextRef
+                    .setupTestAsync({
+                        phase: 'action',
+                        player1: {
+                            location: [{ card: 'never land_mermaid lagoon' }],
+                            character: ['doc_bold knight'],
+                            hand: ['captain hook_forceful duelist'],
+                            inkwell: 5,
+                            deck: [
+                                'doc_bold knight',
+                                'gaston_arrogant hunter',
+                                'robin hood_archery contestant',
+                                'captain hook_forceful duelist',
+                                'doc_bold knight'
+                            ]
+                        },
+                        player2: {
+                            deck: [
+                                'captain hook_forceful duelist',
+                                'doc_bold knight',
+                                'gaston_arrogant hunter',
+                                'robin hood_archery contestant',
+                                'captain hook_forceful duelist'
+                            ]
+                        }
+                    })
+                    .then(function () {
+                        const { context } = contextRef;
+
+                        context.player1.passAction();
+                        context.player2.passAction();
+                        expect(context.game.roundNumber).toBe(2);
+
+                        const loreAfterSetBeforeAction = context.player1.lore;
+                        expect(loreAfterSetBeforeAction).toBe(1);
+
+                        context.player1.clickCard('doc_bold knight');
+                        context.player1.clickPrompt('Quest');
+                        expect(context.player1.lore).toBeGreaterThan(loreAfterSetBeforeAction);
+
+                        context.player1.clickCard('captain hook_forceful duelist');
+                        context.player1.clickPrompt('Play Captain Hook');
+
+                        const rollbackOk = contextRef.snapshot.rollbackToSnapshot({
+                            type: 'phase',
+                            phaseName: PhaseName.Set
+                        });
+                        expect(rollbackOk).toBeTrue();
+
+                        expect(context.game.roundNumber).toBe(2);
+                        expect(context.player1.lore).toBe(loreAfterSetBeforeAction);
+                        expect(context.player1.findCardByName('captain hook_forceful duelist', WildcardZoneName.Any)).toBeInZone('hand');
+                    });
             });
         });
 
@@ -67,12 +132,68 @@ describe('PhaseStartAndEnd — phase-boundary rollback', function () {
         // Block 3: Rollback to Draw phase start
         // -------------------------------------------------------------------------
         describe('rollback to Draw phase start returns drawn card to deck', function () {
-            // TODO(P.6 follow-up): P.0 prereq collapses Set/Draw rollback to
-            // collapse-to-StartOfReadyPhase — need to verify Draw phase snapshot
-            // timepoint is separate and whether a phase snapshot for Draw is taken
-            // before the draw action fires
-            it('drawn card returns to deck after rollback to start of Draw phase', function () {
-                // TODO(P.6 follow-up): see xdescribe comment above
+            undoIt('drawn card returns to deck after rollback to start of Draw phase', function () {
+                return contextRef
+                    .setupTestAsync({
+                        phase: 'action',
+                        player1: {
+                            hand: ['captain hook_forceful duelist'],
+                            inkwell: 5,
+                            deck: [
+                                'doc_bold knight',
+                                'gaston_arrogant hunter',
+                                'robin hood_archery contestant',
+                                'mulan_elite archer',
+                                'doc_bold knight'
+                            ]
+                        },
+                        player2: {
+                            deck: [
+                                'captain hook_forceful duelist',
+                                'doc_bold knight',
+                                'gaston_arrogant hunter',
+                                'robin hood_archery contestant',
+                                'captain hook_forceful duelist'
+                            ]
+                        }
+                    })
+                    .then(function () {
+                        const { context } = contextRef;
+
+                        context.player1.passAction();
+                        context.player2.passAction();
+                        expect(context.game.roundNumber).toBe(2);
+
+                        const hookCard = context.player1.findCardByName(
+                            'captain hook_forceful duelist',
+                            WildcardZoneName.Any
+                        );
+                        const drawnFromDeck = context.player1.hand.find(
+                            (c) => c.internalName !== 'captain hook_forceful duelist'
+                        );
+                        expect(drawnFromDeck).toBeDefined();
+                        const drawnInternal = drawnFromDeck.internalName;
+
+                        const deckSizeAfterDraw = context.player1.deck.length;
+
+                        context.player1.clickCard(hookCard);
+                        context.player1.clickPrompt('Play Captain Hook');
+
+                        expect(context.player1.hand.some((c) => c.internalName === drawnInternal)).toBeTrue();
+                        expect(context.player1.deck.length).toBe(deckSizeAfterDraw);
+
+                        const rollbackOk = contextRef.snapshot.rollbackToSnapshot({
+                            type: 'phase',
+                            phaseName: PhaseName.Draw
+                        });
+                        expect(rollbackOk).toBeTrue();
+
+                        expect(context.game.roundNumber).toBe(2);
+                        expect(context.player1.deck.some((c) => c.internalName === drawnInternal)).toBeTrue();
+                        expect(context.player1.findCardByName('captain hook_forceful duelist', WildcardZoneName.Any)).toBeInZone(
+                            'hand'
+                        );
+                    });
             });
         });
 
@@ -80,11 +201,55 @@ describe('PhaseStartAndEnd — phase-boundary rollback', function () {
         // Block 4: Quick rollback chain across Ready→Action boundary
         // -------------------------------------------------------------------------
         describe('quick rollback chain across Ready→Action boundary', function () {
-            // TODO(P.6 follow-up): chain semantics across multiple phase boundaries
-            // need to verify how many quick snapshots are created across phase
-            // transitions and whether the chain reaches back into Action phase
-            it('sequential quick rollbacks from Ready phase reach back to Action phase', function () {
-                // TODO(P.6 follow-up): see xdescribe comment above
+            undoIt('sequential quick rollbacks from Ready phase reach back to Action phase', function () {
+                return contextRef
+                    .setupTestAsync({
+                        phase: 'action',
+                        player1: {
+                            hand: ['captain hook_forceful duelist'],
+                            inkwell: 5,
+                            deck: [
+                                'doc_bold knight',
+                                'gaston_arrogant hunter',
+                                'robin hood_archery contestant',
+                                'captain hook_forceful duelist',
+                                'doc_bold knight'
+                            ]
+                        },
+                        player2: {
+                            deck: [
+                                'captain hook_forceful duelist',
+                                'doc_bold knight',
+                                'gaston_arrogant hunter',
+                                'robin hood_archery contestant',
+                                'captain hook_forceful duelist'
+                            ]
+                        }
+                    })
+                    .then(function () {
+                        const { context } = contextRef;
+
+                        context.player1.passAction();
+                        context.player2.passAction();
+                        expect(context.game.roundNumber).toBe(2);
+                        expect(context.game.currentPhase).toBe(PhaseName.Action);
+
+                        expect(contextRef.snapshot.hasAvailableQuickSnapshot(context.player1Object.id)).toBeTrue();
+
+                        context.player1.clickCard('captain hook_forceful duelist');
+                        context.player1.clickPrompt('Play Captain Hook');
+                        expect(context.player1.findCardByName('captain hook_forceful duelist', WildcardZoneName.Any)).toBeInZone('character');
+
+                        expect(contextRef.snapshot.hasAvailableQuickSnapshot(context.player1Object.id)).toBeTrue();
+                        contextRef.snapshot.quickRollback(context.player1Object.id);
+                        expect(context.player1.findCardByName('captain hook_forceful duelist', WildcardZoneName.Any)).toBeInZone('hand');
+
+                        expect(contextRef.snapshot.hasAvailableQuickSnapshot(context.player1Object.id)).toBeTrue();
+                        contextRef.snapshot.quickRollback(context.player1Object.id);
+
+                        expect(context.game.currentPhase).toBe(PhaseName.Action);
+                        expect(context.player1.findCardByName('captain hook_forceful duelist', WildcardZoneName.Any)).toBeInZone('hand');
+                    });
             });
         });
 
@@ -92,12 +257,70 @@ describe('PhaseStartAndEnd — phase-boundary rollback', function () {
         // Block 5: "at-start-of-your-turn" trigger re-fires after rollback
         // -------------------------------------------------------------------------
         describe('at-start-of-your-turn trigger re-fires after rollback to before trigger', function () {
-            // TODO(P.6 follow-up): no at-start-of-your-turn trigger card available in pool.
-            // grep -rln "OnBeginningPhase|EventName.OnPhaseStarted|onTurnStart|whenPlayerStartsTurn"
-            // server/game/cards/ returned no results — all beginning-phase events are
-            // system-level (ready inks, dry cards, location lore), not card abilities.
-            it('start-of-turn trigger re-fires on replay after rollback to pre-trigger snapshot', function () {
-                // TODO(P.6 follow-up): no start-of-turn trigger card available in card pool
+            undoIt('start-of-turn trigger re-fires on replay after rollback to pre-trigger snapshot', function () {
+                return contextRef
+                    .setupTestAsync({
+                        phase: 'action',
+                        player1: {
+                            character: [{ card: 'pluto_determined defender', damage: 4 }]
+                        },
+                        player2: {
+                            deck: [
+                                'doc_bold knight',
+                                'gaston_arrogant hunter',
+                                'robin hood_archery contestant',
+                                'captain hook_forceful duelist',
+                                'doc_bold knight'
+                            ]
+                        }
+                    })
+                    .then(function () {
+                        const { context } = contextRef;
+                        const pluto = () =>
+                            context.player1.findCardByName(
+                                'pluto_determined defender',
+                                WildcardZoneName.Any
+                            ) as ICharacterCard;
+
+                        expect(pluto().damage).toBe(4);
+                        const snapshotId = contextRef.snapshot.takeManualSnapshot(context.player1Object);
+
+                        context.player1.passAction();
+                        context.player2.passAction();
+
+                        expect(context.game.roundNumber).toBe(2);
+                        expect(pluto().damage).toBe(4);
+
+                        expect(context.player1).toBeAbleToSelectExactly([pluto()]);
+                        context.player1.setDistributeHealingPromptState(
+                            new Map([
+                                [pluto(), 3]
+                            ])
+                        );
+                        expect(pluto().damage).toBe(1);
+
+                        const rolledBack = contextRef.snapshot.rollbackToSnapshot({
+                            type: 'manual',
+                            playerId: context.player1Object.id,
+                            snapshotId
+                        });
+                        expect(rolledBack).toBeTrue();
+                        expect(context.game.roundNumber).toBe(1);
+                        expect(pluto().damage).toBe(4);
+
+                        context.player1.passAction();
+                        context.player2.passAction();
+
+                        expect(context.game.roundNumber).toBe(2);
+                        expect(pluto().damage).toBe(4);
+                        expect(context.player1).toBeAbleToSelectExactly([pluto()]);
+                        context.player1.setDistributeHealingPromptState(
+                            new Map([
+                                [pluto(), 3]
+                            ])
+                        );
+                        expect(pluto().damage).toBe(1);
+                    });
             });
         });
 
@@ -107,36 +330,32 @@ describe('PhaseStartAndEnd — phase-boundary rollback', function () {
         // until start of your next turn (cardLastingEffectUntilStartOfNextTurn).
         // -------------------------------------------------------------------------
         describe('lost in the woods lasting effect is cleared after rollback to before song was played', function () {
-            // TODO(P.6 follow-up): router-mock handleSerializationFailure is now wired (P-router-fix),
-            // BUT the (with Undo) replay variant still fails — the second-run assertion runs after rollback
-            // but card refs (e.g. context.captainHookForcefulDuelist) re-resolve to stale objects and
-            // toBeLessThan() fails. Investigation needed in IntegrationHelper.js context-rebuild path.
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; card refs re-resolve to stale objects after rollback
-            xit('strength debuff from Lost in the Woods is reversed after rollback to pre-song snapshot', function () {
+            undoIt('strength debuff from Lost in the Woods is reversed after rollback to pre-song snapshot', function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
                         hand: ['lost in the woods'],
-                        inkwell: 5,
+                        inkwell: 5
                     },
                     player2: {
-                        character: ['captain hook_forceful duelist'],
+                        character: ['captain hook_forceful duelist']
                     }
                 }).then(function () {
                     const { context } = contextRef;
 
-                    const hookStrengthBefore = context.captainHookForcefulDuelist['strength'];
+                    const hook = context.player2.findCardByName(
+                        'captain hook_forceful duelist',
+                        WildcardZoneName.Any
+                    ) as ICharacterCard;
+                    const hookStrengthBefore = hook.getStrength();
 
-                    // Take a manual snapshot before playing the song
                     const snapshotId = contextRef.snapshot.takeManualSnapshot(context.player1Object);
 
-                    // Play Lost in the Woods — all opposing chars get -2 strength until start of next turn
-                    context.player1.clickCard(context.lostInTheWoods);
+                    context.player1.clickCard('lost in the woods');
                     context.player1.clickPrompt('Play Lost in the Woods');
 
-                    expect(context.captainHookForcefulDuelist['strength']).toBeLessThan(hookStrengthBefore);
+                    expect(hook.getStrength()).toBeLessThan(hookStrengthBefore);
 
-                    // Rollback to before the song was played
                     const result = contextRef.snapshot.rollbackToSnapshot({
                         type: 'manual',
                         playerId: context.player1Object.id,
@@ -144,9 +363,12 @@ describe('PhaseStartAndEnd — phase-boundary rollback', function () {
                     });
                     expect(result).toBeTrue();
 
-                    // Debuff is gone — strength is restored
-                    expect(context.captainHookForcefulDuelist['strength']).toBe(hookStrengthBefore);
-                    expect(context.lostInTheWoods).toBeInZone('hand');
+                    const hookAfter = context.player2.findCardByName(
+                        'captain hook_forceful duelist',
+                        WildcardZoneName.Any
+                    ) as ICharacterCard;
+                    expect(hookAfter.getStrength()).toBe(hookStrengthBefore);
+                    expect(context.player1.findCardByName('lost in the woods', WildcardZoneName.Any)).toBeInZone('hand');
                 });
             });
         });
@@ -155,37 +377,152 @@ describe('PhaseStartAndEnd — phase-boundary rollback', function () {
         // Block 7: Bodyguard forces opponent re-target; rollback before resolution
         // -------------------------------------------------------------------------
         describe('Bodyguard forces opponent re-target; rollback before resolution clears prompt', function () {
-            // TODO(P.6 follow-up): Bodyguard challenge prompt sequence — the
-            // Bodyguard keyword is engine-handled; driving a challenge against
-            // a non-Bodyguard when a Bodyguard is present requires the engine to
-            // reject or re-route the target selection; exact prompt label needed
-            it('rollback fired before Bodyguard re-target resolves clears queued prompt state', function () {
-                // TODO(P.6 follow-up): see xdescribe comment above
+            undoIt('rollback while challenge targeting is open clears the challenge prompt', function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        character: ['goofy_musketeer', 'doc_bold knight'],
+                        inkwell: 3
+                    },
+                    player2: {
+                        character: ['namaari_morning mist'],
+                        inkwell: 5
+                    }
+                }).then(function () {
+                    const { context } = contextRef;
+
+                    context.player1.passAction();
+
+                    context.player2.clickCard(context.namaariMorningMist);
+                    expect(context.player2).toHaveEnabledPromptButtons(['Challenge', 'Quest', 'Cancel']);
+                    context.player2.clickPrompt('Challenge');
+                    expect(context.player2).toBeAbleToSelectExactly([
+                        context.player1.findCardByName('goofy_musketeer', WildcardZoneName.Any) as ICharacterCard
+                    ]);
+
+                    const snapshotId = contextRef.snapshot.takeManualSnapshot(context.player2Object);
+                    const rolledBack = contextRef.snapshot.rollbackToSnapshot({
+                        type: 'manual',
+                        playerId: context.player2Object.id,
+                        snapshotId
+                    });
+                    expect(rolledBack).toBeTrue();
+
+                    const namaari = context.player2.findCardByName(
+                        'namaari_morning mist',
+                        WildcardZoneName.Any
+                    ) as ICharacterCard;
+                    expect(namaari.exerted).toBeFalse();
+                    expect(context.player2.currentPrompt().promptTitle).not.toContain('Challenge');
+                });
             });
         });
 
         // -------------------------------------------------------------------------
         // Block 8: Opponent-prompt effect; rollback after opponent answers
+        // Sudden Chill: manual snapshot on P2 after the discard prompt opens; rolling back
+        // rewinds the whole play so the song returns to P1's hand and Elsa returns to P2's hand.
         // -------------------------------------------------------------------------
         describe('opponent-prompt effect; rollback after opponent answers restores consistency', function () {
-            // TODO(P.6 follow-up): need opponent-prompt card identified —
-            // Donald Duck Musketeer Soldier fires a "chosen character gets +1 strength"
-            // prompt on the ACTIVE player, not on the opponent; a card that specifically
-            // prompts the opponent to choose has not been identified in the pool yet
-            it('rollback after opponent answers opponent-choice prompt re-presents the prompt', function () {
-                // TODO(P.6 follow-up): no opponent-choice-prompt card verified in pool
+            undoIt('rollback after opponent discards restores Elsa to hand and rewinds the song to P1 hand', function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ['sudden chill'],
+                        inkwell: 3
+                    },
+                    player2: {
+                        hand: ['elsa_snow queen', 'pete_born to cheat']
+                    }
+                }).then(function () {
+                    const { context } = contextRef;
+
+                    context.player1.clickCard(context.suddenChill);
+                    context.player1.clickPrompt('Play Sudden Chill');
+
+                    expect(context.player2).toBeAbleToSelectExactly([context.elsaSnowQueen, context.peteBornToCheat]);
+                    expect(context.player1.findCardByName('sudden chill', WildcardZoneName.Any)).toBeInZone('discard');
+
+                    const snapshotId = contextRef.snapshot.takeManualSnapshot(context.player2Object);
+
+                    context.player2.clickCard(context.elsaSnowQueen);
+
+                    const rolledBack = contextRef.snapshot.rollbackToSnapshot({
+                        type: 'manual',
+                        playerId: context.player2Object.id,
+                        snapshotId
+                    });
+                    expect(rolledBack).toBeTrue();
+
+                    expect(context.elsaSnowQueen).toBeInZone('hand');
+                    expect(context.player1.findCardByName('sudden chill', WildcardZoneName.Any)).toBeInZone('hand');
+                });
             });
         });
 
         // -------------------------------------------------------------------------
-        // Block 9: Multi-trigger ordering — ≥2 start-of-turn triggers on same player
+        // Block 9: Multi-trigger ordering — ≥2 start-of-your-turn triggers on same player
         // -------------------------------------------------------------------------
         describe('multi-trigger ordering: ≥2 at-start-of-your-turn triggers on same active player', function () {
-            // TODO(P.6 follow-up): only one start-of-turn-trigger card found in pool.
-            // grep -rln "OnBeginningPhase|EventName.OnPhaseStarted|onTurnStart|whenPlayerStartsTurn"
-            // server/game/cards/ returned no results — see block 5 note.
-            it('deterministic trigger order is preserved across rollback when ≥2 start-of-turn triggers are present', function () {
-                // TODO(P.6 follow-up): only one start-of-turn-trigger card found in pool
+            undoIt('deterministic trigger order is preserved across rollback when ≥2 start-of-turn triggers are present', function () {
+                return contextRef
+                    .setupTestAsync({
+                        phase: 'action',
+                        player1: {
+                            character: ['pacha_emperor\'s guide'],
+                            item: ['plate armor'],
+                            location: ['merlin\'s cottage_the wizard\'s home'],
+                            lore: 0,
+                            deck: [
+                                'doc_bold knight',
+                                'gaston_arrogant hunter',
+                                'robin hood_archery contestant',
+                                'captain hook_forceful duelist',
+                                'doc_bold knight'
+                            ]
+                        },
+                        player2: {
+                            deck: [
+                                'captain hook_forceful duelist',
+                                'doc_bold knight',
+                                'gaston_arrogant hunter',
+                                'robin hood_archery contestant',
+                                'captain hook_forceful duelist'
+                            ]
+                        }
+                    })
+                    .then(function () {
+                        const { context } = contextRef;
+
+                        const snapshotId = contextRef.snapshot.takeManualSnapshot(context.player1Object);
+
+                        context.player1.passAction();
+                        context.player2.passAction();
+
+                        context.player1.clickPrompt(
+                            '[HELPFUL SUPPLIES] At the start of your turn, if you have an item in play, gain 1 lore.'
+                        );
+
+                        const loreAfterFirstPass = context.player1.lore;
+                        expect(loreAfterFirstPass).toBe(2);
+
+                        const rolledBack = contextRef.snapshot.rollbackToSnapshot({
+                            type: 'manual',
+                            playerId: context.player1Object.id,
+                            snapshotId
+                        });
+                        expect(rolledBack).toBeTrue();
+                        expect(context.player1.lore).toBe(0);
+
+                        context.player1.passAction();
+                        context.player2.passAction();
+
+                        context.player1.clickPrompt(
+                            '[HELPFUL SUPPLIES] At the start of your turn, if you have an item in play, gain 1 lore.'
+                        );
+
+                        expect(context.player1.lore).toBe(loreAfterFirstPass);
+                    });
             });
         });
     });

@@ -32,6 +32,7 @@ class UndoConfirmationPrompt extends HandlerMenuPrompt {
         const props = {
             activePromptTitle: `Your opponent would like to undo ${promptTypeMessage}`,
             waitingPromptTitle: 'Waiting for opponent to decide whether to allow undo',
+            promptType: 'UndoConfirmation',
             choices,
             handlers
         };

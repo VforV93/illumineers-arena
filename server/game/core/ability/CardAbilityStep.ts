@@ -13,14 +13,14 @@ import type { IAbilityPropsWithSystems } from '../../Interfaces.js';
 import type { GameSystem } from '../gameSystem/GameSystem.js';
 import type { FormatMessage, MsgArg } from '../chat/GameChat.js';
 import * as ChatHelpers from '../chat/ChatHelpers';
-import { registerState } from '../state/class-decorators.js';
+import { registerState, registerStateBase } from '../state/class-decorators.js';
 
 /**
  * Represents one step from a card's text ability. Checks are simpler than for a
  * full card ability, since it is assumed the ability is already resolving (see `CardAbility.js`).
  */
-@registerState({ copyMode: 'shallow', autoInitialize: false })
-export class CardAbilityStep extends PlayerOrCardAbility {
+@registerStateBase()
+export abstract class CardAbilityStep extends PlayerOrCardAbility {
     private handler: (context: AbilityContext) => void;
 
     public constructor(game: Game, card: Card, properties, type = AbilityType.Effect) {
@@ -294,7 +294,7 @@ export class CardAbilityStep extends PlayerOrCardAbility {
     }
 
     private buildSubAbilityStep(subAbilityStepProps) {
-        return new CardAbilityStep(this.game, this.card, subAbilityStepProps, this.type);
+        return new FrameworkCardAbilityStep(this.game, this.card, subAbilityStepProps, this.type);
     }
 
     private getCanBeTriggeredBy(subAbilityStep, context: AbilityContext) {
@@ -310,3 +310,6 @@ export class CardAbilityStep extends PlayerOrCardAbility {
         return true;
     }
 }
+
+@registerState({ copyMode: 'shallow', autoInitialize: false })
+export class FrameworkCardAbilityStep extends CardAbilityStep { }

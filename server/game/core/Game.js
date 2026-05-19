@@ -5,7 +5,7 @@ const { Player } = require('./Player.js');
 const Contract = require('./utils/Contract.js');
 const { AbilityContext } = require('./ability/AbilityContext.js');
 const { EventWindow, TriggerHandlingMode } = require('./event/EventWindow.js');
-const { GameStateManager } = require('./snapshot/GameStateManager.js');
+const { SnapshotManager, UndoMode } = require('./snapshot/SnapshotManager.js');
 const { OngoingEffectEngine } = require('./ongoingEffect/OngoingEffectEngine.js');
 const { CharacterPropertiesCard } = require('./card/propertyMixins/CharacterProperties.js');
 const { LocationCard } = require('./card/LocationCard.js');
@@ -113,6 +113,16 @@ function injectPreSelectedTargets(action, context, targetCardUuids, actionType, 
 class Game extends EventEmitter {
     #debug;
     #experimental;
+
+    /** @returns { import('./snapshot/SnapshotManager').SnapshotManager } */
+    get snapshotManager() {
+        return this._snapshotManager;
+    }
+
+    /** @returns { import('./snapshot/GameStateManager').IGameObjectRegistrar } */
+    get gameObjectManager() {
+        return this._snapshotManager.gameObjectManager;
+    }
 
     /** @returns { Player | null } */
     get actionPhaseActivePlayer() {
@@ -268,7 +278,11 @@ class Game extends EventEmitter {
 
         this.playersAndSpectators = {};
 
-        this.gameObjectManager = new GameStateManager(this);
+        // SnapshotManager owns the GameStateManager registry; `this.gameObjectManager` is
+        // a class-level getter that forwards to it. Order matters: this MUST come before any
+        // GO-creating singleton (AbilityLimitInstance, OngoingEffectEngine, StateWatcherRegistrar)
+        // because their `super(game)` calls `game.gameObjectManager.register(this)`.
+        this._snapshotManager = new SnapshotManager(this, UndoMode.Disabled);
         this.abilityLimit = new AbilityLimitInstance(this);
         this.ongoingEffectEngine = new OngoingEffectEngine(this);
 

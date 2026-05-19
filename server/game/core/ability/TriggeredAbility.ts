@@ -49,7 +49,7 @@ interface IEventRegistration {
  *            be in order to activate the reaction. Defaults to 'play area'.
  */
 
-export default class TriggeredAbility extends CardAbility<ITriggeredAbillityState> {
+export default class TriggeredAbility extends CardAbility {
     public readonly when?: WhenType;
     public readonly aggregateWhen?: (events: GameEvent[], context: TriggeredAbilityContext) => boolean;
     public readonly anyPlayer: boolean;

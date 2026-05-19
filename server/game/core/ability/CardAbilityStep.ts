@@ -1,4 +1,3 @@
-import type { IPlayerOrCardAbilityState } from './PlayerOrCardAbility.js';
 import { PlayerOrCardAbility } from './PlayerOrCardAbility.js';
 import { AbilityType, PlayType, RelativePlayer, WildcardRelativePlayer, SubStepCheck } from '../Constants.js';
 import { addInitiateAttackProperties } from '../attack/AttackHelpers.js';
@@ -19,7 +18,7 @@ import * as ChatHelpers from '../chat/ChatHelpers';
  * Represents one step from a card's text ability. Checks are simpler than for a
  * full card ability, since it is assumed the ability is already resolving (see `CardAbility.js`).
  */
-export class CardAbilityStep<T extends IPlayerOrCardAbilityState = IPlayerOrCardAbilityState> extends PlayerOrCardAbility<T> {
+export class CardAbilityStep extends PlayerOrCardAbility {
     private handler: (context: AbilityContext) => void;
 
     public constructor(game: Game, card: Card, properties, type = AbilityType.Effect) {

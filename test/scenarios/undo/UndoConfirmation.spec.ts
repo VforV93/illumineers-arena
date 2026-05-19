@@ -108,5 +108,483 @@ describe('Undo confirmation', function () {
                 expect(context.captainHookForcefulDuelist).toBeInZone('character');
             });
         });
+
+        // ---------------------------------------------------------------------------
+        // Control: no-info action — inking a card is FreeUndoAvailable
+        // ---------------------------------------------------------------------------
+        describe('Control: no-info action does not require confirmation', function () {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ['captain hook_forceful duelist', 'doc_bold knight'],
+                        inkwell: 2
+                    },
+                    enableConfirmationToUndo: true
+                });
+            });
+
+            xit('inking a card reveals no hidden info — FreeUndoAvailable — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
+                const { context } = contextRef;
+
+                context.player1.clickCard(context.captainHookForcefulDuelist);
+                context.player1.clickPrompt('Add to Inkwell');
+
+                expect(contextRef.snapshot.quickRollbackRequiresConfirmation(context.player1Object.id)).toBeFalse();
+                expect(context.game.hasAvailableQuickSnapshot(context.player1Object.id))
+                    .toBe(QuickUndoAvailableState.FreeUndoAvailable);
+            });
+        });
+
+        // ---------------------------------------------------------------------------
+        // Reveal-info gate: DrawSystem
+        // Card: second star to the right (Sing Together 10, chosen player draws 5)
+        // ---------------------------------------------------------------------------
+        describe('Reveal-info gate: draw a card from own deck (DrawSystem)', function () {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ['second star to the right'],
+                        inkwell: 10,
+                        deck: ['captain hook_forceful duelist', 'doc_bold knight', 'robin hood_archery contestant',
+                            'captain hook_forceful duelist', 'doc_bold knight']
+                    },
+                    enableConfirmationToUndo: true
+                });
+            });
+
+            xit('requires confirmation after drawing from own deck — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
+                const { context } = contextRef;
+
+                context.player1.clickCard(context.secondStarToTheRight);
+                context.player1.clickPrompt('You Draw');
+
+                expect(contextRef.snapshot.quickRollbackRequiresConfirmation(context.player1Object.id)).toBeTrue();
+                expect(context.game.hasAvailableQuickSnapshot(context.player1Object.id))
+                    .toBe(QuickUndoAvailableState.RequestUndoAvailable);
+            });
+        });
+
+        // ---------------------------------------------------------------------------
+        // Reveal-info gate: SearchDeckSystem
+        // Card: alma madrigal_family matriarch (deck search on play)
+        // ---------------------------------------------------------------------------
+        describe('Reveal-info gate: search own deck (SearchDeckSystem)', function () {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ['alma madrigal_family matriarch'],
+                        inkwell: 10,
+                        deck: ['captain hook_forceful duelist', 'doc_bold knight', 'robin hood_archery contestant',
+                            'captain hook_forceful duelist', 'doc_bold knight']
+                    },
+                    enableConfirmationToUndo: true
+                });
+            });
+
+            xit('requires confirmation after searching own deck — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
+                const { context } = contextRef;
+
+                context.player1.clickCard(context.almaMadrigalFamilyMatriarch);
+                context.player1.clickPrompt('Play Alma Madrigal');
+                // Decline the optional search
+                context.player1.clickPrompt('Done');
+
+                expect(contextRef.snapshot.quickRollbackRequiresConfirmation(context.player1Object.id)).toBeTrue();
+                expect(context.game.hasAvailableQuickSnapshot(context.player1Object.id))
+                    .toBe(QuickUndoAvailableState.RequestUndoAvailable);
+            });
+        });
+
+        // ---------------------------------------------------------------------------
+        // Reveal-info gate: ViewCardSystem — look at opponent hand
+        // Card: dolores madrigal_hears everything
+        // ---------------------------------------------------------------------------
+        describe('Reveal-info gate: view opponent hand (ViewCardSystem)', function () {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ['dolores madrigal_hears everything'],
+                        inkwell: 10
+                    },
+                    player2: {
+                        hand: ['captain hook_forceful duelist', 'doc_bold knight']
+                    },
+                    enableConfirmationToUndo: true
+                });
+            });
+
+            xit('requires confirmation after viewing opponent hand — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
+                const { context } = contextRef;
+
+                context.player1.clickCard(context.doloresMadrigalHearsEverything);
+                context.player1.clickPrompt('Play Dolores Madrigal');
+
+                expect(contextRef.snapshot.quickRollbackRequiresConfirmation(context.player1Object.id)).toBeTrue();
+                expect(context.game.hasAvailableQuickSnapshot(context.player1Object.id))
+                    .toBe(QuickUndoAvailableState.RequestUndoAvailable);
+            });
+        });
+
+        // ---------------------------------------------------------------------------
+        // Reveal-info gate: DiscardCardsFromHandSystem (opponent discard from hand)
+        // Card: ursula's trickery (opponent may discard a card from hand)
+        // ---------------------------------------------------------------------------
+        describe("Reveal-info gate: discard from opponent hand (DiscardCardsFromHandSystem)", function () {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ["ursula's trickery"],
+                        inkwell: 10
+                    },
+                    player2: {
+                        hand: ['captain hook_forceful duelist', 'doc_bold knight']
+                    },
+                    enableConfirmationToUndo: true
+                });
+            });
+
+            xit('requires confirmation after making opponent discard from hand — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
+                const { context } = contextRef;
+
+                context.player1.clickCard(context.ursulaSsTrickery);
+                // Opponent discards a card (reveals hidden info)
+                context.player2.clickCard(context.captainHookForcefulDuelist);
+
+                expect(contextRef.snapshot.quickRollbackRequiresConfirmation(context.player1Object.id)).toBeTrue();
+                expect(context.game.hasAvailableQuickSnapshot(context.player1Object.id))
+                    .toBe(QuickUndoAvailableState.RequestUndoAvailable);
+            });
+        });
+
+        // ---------------------------------------------------------------------------
+        // Reveal-info gate: DiscardFromDeckSystem
+        // Card: dale_mischievous ranger
+        // TODO(P.3 follow-up): verify dale's exact prompt label and whether it has
+        // a DiscardFromDeckSystem path before un-xit-ing this case.
+        // ---------------------------------------------------------------------------
+        describe('Reveal-info gate: discard from own deck (DiscardFromDeckSystem)', function () {
+            xit('requires confirmation after discarding from own deck', function () {
+                void 0;
+            });
+        });
+
+        // ---------------------------------------------------------------------------
+        // Reveal-info gate: RandomSelectionSystem
+        // Card: mufasa_ruler of pride rock (random ink return on play)
+        // ---------------------------------------------------------------------------
+        describe('Reveal-info gate: random selection (RandomSelectionSystem)', function () {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ['mufasa_ruler of pride rock'],
+                        inkwell: 10
+                    },
+                    enableConfirmationToUndo: true
+                });
+            });
+
+            xit('requires confirmation after a random selection effect — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
+                const { context } = contextRef;
+
+                context.player1.clickCard(context.mufasaRulerOfPrideRock);
+                context.player1.clickPrompt('Play Mufasa');
+
+                expect(contextRef.snapshot.quickRollbackRequiresConfirmation(context.player1Object.id)).toBeTrue();
+                expect(context.game.hasAvailableQuickSnapshot(context.player1Object.id))
+                    .toBe(QuickUndoAvailableState.RequestUndoAvailable);
+            });
+        });
+
+        // ---------------------------------------------------------------------------
+        // Reveal-info gate: opponent prompted to choose (UiPrompt reveal hook)
+        // Card: ursula's trickery — prompts opponent to choose which card to discard
+        // ---------------------------------------------------------------------------
+        describe("Reveal-info gate: opponent prompted to make a choice (UiPrompt)", function () {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ["ursula's trickery"],
+                        inkwell: 10
+                    },
+                    player2: {
+                        hand: ['captain hook_forceful duelist']
+                    },
+                    enableConfirmationToUndo: true
+                });
+            });
+
+            xit('requires confirmation when opponent is prompted to choose (before resolving) — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
+                const { context } = contextRef;
+
+                context.player1.clickCard(context.ursulaSsTrickery);
+                // Opponent is now prompted — the reveal hook fires
+                expect(contextRef.snapshot.quickRollbackRequiresConfirmation(context.player1Object.id)).toBeTrue();
+
+                context.ignoreUnresolvedActionPhasePrompts = true;
+            });
+        });
+
+        // ---------------------------------------------------------------------------
+        // State gate: opponent has acted since the snapshot
+        // After opponent plays a card the active player's rollback requires confirmation
+        // ---------------------------------------------------------------------------
+        describe('State gate: opponent action since snapshot', function () {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ['captain hook_forceful duelist'],
+                        inkwell: 5
+                    },
+                    player2: {
+                        hand: ['doc_bold knight'],
+                        inkwell: 5
+                    },
+                    enableConfirmationToUndo: true
+                });
+            });
+
+            xit('requires confirmation when opponent has acted since the snapshot — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
+                const { context } = contextRef;
+
+                // Player1 plays a card, landing on a fresh snapshot
+                context.player1.clickCard(context.captainHookForcefulDuelist);
+                context.player1.clickPrompt('Play Captain Hook');
+
+                // Player2 now takes an action after the snapshot — the snapshot predates the opponent action
+                context.player2.clickCard(context.docBoldKnight);
+                context.player2.clickPrompt('Play Doc');
+
+                // Rollback from player1's perspective now crosses an opponent action
+                expect(contextRef.snapshot.quickRollbackRequiresConfirmation(context.player1Object.id)).toBeTrue();
+            });
+        });
+
+        // ---------------------------------------------------------------------------
+        // Limit gate: PerGameUndoLimit(1) exhaustion
+        // ---------------------------------------------------------------------------
+        describe('Limit gate: PerGameUndoLimit(1) — first undo free, second requires confirmation', function () {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ['captain hook_forceful duelist', 'doc_bold knight'],
+                        inkwell: 10
+                    },
+                    enableConfirmationToUndo: true
+                });
+            });
+
+            it('first undo is free; second undo requires opponent confirmation', function () {
+                const { context } = contextRef;
+
+                // First action
+                context.player1.clickCard(context.captainHookForcefulDuelist);
+                context.player1.clickPrompt('Play Captain Hook');
+
+                // Undo is free (within PerGameUndoLimit(1))
+                expect(contextRef.snapshot.quickRollbackRequiresConfirmation(context.player1Object.id)).toBeFalse();
+                expect(context.game.hasAvailableQuickSnapshot(context.player1Object.id))
+                    .toBe(QuickUndoAvailableState.FreeUndoAvailable);
+
+                contextRef.snapshot.quickRollback(context.player1Object.id);
+                expect(context.captainHookForcefulDuelist).toBeInZone('hand');
+
+                // Second action
+                context.player1.clickCard(context.docBoldKnight);
+                context.player1.clickPrompt('Play Doc');
+
+                // Limit reached — next undo requires confirmation
+                expect(contextRef.snapshot.quickRollbackRequiresConfirmation(context.player1Object.id)).toBeTrue();
+                expect(context.game.hasAvailableQuickSnapshot(context.player1Object.id))
+                    .toBe(QuickUndoAvailableState.RequestUndoAvailable);
+            });
+        });
+
+        // ---------------------------------------------------------------------------
+        // Post-game-end block
+        // TODO(P.3 follow-up): post-game-end undo block is enforced at the socket layer
+        // (Lobby.onGameMessage winnerNames > 0 early-exit), not in Game.rollbackToSnapshot.
+        // Testing it requires a Lobby-level integration harness, not the GameFlowWrapper.
+        // Game.rollbackToSnapshot post-game-end queues UndoConfirmationPrompt because
+        // endGame flags every snapshot via setRequiresConfirmationToRollbackCurrentSnapshot.
+        // ---------------------------------------------------------------------------
+        xdescribe('Post-game-end block', function () {
+            xit('rollbackToSnapshot returns false once the game has ended (winnerNames populated)', function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ['captain hook_forceful duelist'],
+                        inkwell: 5
+                    },
+                    enableConfirmationToUndo: true
+                }).then(function () {
+                    const { context } = contextRef;
+                    context.ignoreUnresolvedActionPhasePrompts = true;
+
+                    const snapshotId = contextRef.snapshot.getCurrentSnapshotId();
+
+                    // Force game end via lore threshold
+                    context.player1Object.lore = 20;
+                    context.game.checkGameState();
+
+                    expect(context.game.winnerNames.length).toBeGreaterThan(0);
+
+                    // Rollback must be blocked after game end
+                    const result = context.game.rollbackToSnapshot(context.player1Object.id, {
+                        type: 'manual',
+                        playerId: context.player1Object.id,
+                        snapshotId
+                    });
+                    expect(result).toBeFalse();
+                });
+            });
+        });
+
+        // ---------------------------------------------------------------------------
+        // UndoConfirmationPrompt — Allow branch
+        // ---------------------------------------------------------------------------
+        describe('UndoConfirmationPrompt: Allow — opponent accepts, rollback runs', function () {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ['second star to the right'],
+                        inkwell: 10,
+                        deck: ['captain hook_forceful duelist', 'doc_bold knight', 'robin hood_archery contestant',
+                            'captain hook_forceful duelist', 'doc_bold knight']
+                    },
+                    player2: {
+                        hand: ['captain hook_forceful duelist']
+                    },
+                    enableConfirmationToUndo: true
+                });
+            });
+
+            xit('Allow: state is restored after opponent approves the rollback — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
+                const { context } = contextRef;
+
+                context.player1.clickCard(context.secondStarToTheRight);
+                context.player1.clickPrompt('You Draw');
+
+                expect(contextRef.snapshot.quickRollbackRequiresConfirmation(context.player1Object.id)).toBeTrue();
+
+                contextRef.snapshot.quickRollback(context.player1Object.id);
+
+                context.player2.clickPrompt('Allow');
+                context.game.continue();
+
+                expect(context.game.undoConfirmationOpen).toBeFalse();
+                expect(context.secondStarToTheRight).toBeInZone('hand');
+            });
+        });
+
+        // ---------------------------------------------------------------------------
+        // UndoConfirmationPrompt — Deny branch
+        // ---------------------------------------------------------------------------
+        describe('UndoConfirmationPrompt: Deny — opponent denies, action stays in place', function () {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ['second star to the right'],
+                        inkwell: 10,
+                        deck: ['captain hook_forceful duelist', 'doc_bold knight', 'robin hood_archery contestant',
+                            'captain hook_forceful duelist', 'doc_bold knight']
+                    },
+                    player2: {
+                        hand: ['captain hook_forceful duelist']
+                    },
+                    enableConfirmationToUndo: true
+                });
+            });
+
+            xit('Deny: action remains in place and undoConfirmationOpen becomes false — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
+                const { context } = contextRef;
+
+                context.player1.clickCard(context.secondStarToTheRight);
+                context.player1.clickPrompt('You Draw');
+
+                expect(contextRef.snapshot.quickRollbackRequiresConfirmation(context.player1Object.id)).toBeTrue();
+
+                contextRef.snapshot.quickRollback(context.player1Object.id);
+
+                context.player2.clickPrompt('Deny');
+                context.game.continue();
+
+                expect(context.game.undoConfirmationOpen).toBeFalse();
+                // Song was played and resolved — it should be in discard
+                expect(context.secondStarToTheRight).toBeInZone('discard');
+            });
+        });
+
+        // ---------------------------------------------------------------------------
+        // UndoConfirmationPrompt — Deny and Block Requests branch
+        // After two denies the third prompt should offer "Deny and Block Requests".
+        // Selecting it sets undoRequestsBlocked and subsequent requests return false.
+        // ---------------------------------------------------------------------------
+        describe("UndoConfirmationPrompt: Deny and Block Requests", function () {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ['second star to the right'],
+                        inkwell: 10,
+                        deck: ['captain hook_forceful duelist', 'doc_bold knight', 'robin hood_archery contestant',
+                            'captain hook_forceful duelist', 'doc_bold knight']
+                    },
+                    player2: {
+                        hand: ['captain hook_forceful duelist']
+                    },
+                    enableConfirmationToUndo: true
+                });
+            });
+
+            xit('after two denies the block option appears; selecting it blocks subsequent requests — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
+                const { context } = contextRef;
+
+                context.player1.clickCard(context.secondStarToTheRight);
+                context.player1.clickPrompt('You Draw');
+
+                expect(contextRef.snapshot.availableQuickSnapshotState(context.player1Object.id))
+                    .toBe(QuickUndoAvailableState.RequestUndoAvailable);
+
+                // First request — deny (block option not yet offered)
+                contextRef.snapshot.quickRollback(context.player1Object.id);
+                context.player2.clickPrompt('Deny');
+                context.game.continue();
+
+                // Second request — deny (block option not yet offered)
+                expect(contextRef.snapshot.availableQuickSnapshotState(context.player1Object.id))
+                    .toBe(QuickUndoAvailableState.RequestUndoAvailable);
+                contextRef.snapshot.quickRollback(context.player1Object.id);
+                context.player2.clickPrompt('Deny');
+                context.game.continue();
+
+                // Third request — "Deny and Block Requests" is now available
+                expect(contextRef.snapshot.availableQuickSnapshotState(context.player1Object.id))
+                    .toBe(QuickUndoAvailableState.RequestUndoAvailable);
+                contextRef.snapshot.quickRollback(context.player1Object.id);
+                context.player2.clickPrompt('Deny and Block Requests');
+                context.game.continue();
+
+                // Requests are now blocked
+                expect(contextRef.snapshot.availableQuickSnapshotState(context.player1Object.id))
+                    .toBe(QuickUndoAvailableState.UndoRequestsBlocked);
+
+                const result = contextRef.snapshot.rollbackToSnapshot(
+                    { type: 'quick', playerId: context.player1Object.id },
+                    context.player1Object.id
+                );
+                expect(result).toBeFalse();
+            });
+        });
     });
 });

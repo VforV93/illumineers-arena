@@ -4,6 +4,8 @@ import type { OngoingEffect } from './OngoingEffect';
 import type { OngoingEffectSource } from './OngoingEffectSource';
 import { EventRegistrar } from '../event/EventRegistrar';
 import type Game from '../Game';
+import { GameObjectBase, type IGameObjectBaseState } from '../GameObjectBase';
+import { registerState } from '../state/class-decorators';
 import * as Contract from '../utils/Contract';
 import * as Helpers from '../utils/Helpers';
 import { DelayedEffectType } from '../../gameSystems/DelayedEffectSystem';
@@ -14,13 +16,19 @@ interface ICustomDurationEvent {
     effect: OngoingEffect<any>;
 }
 
-export class OngoingEffectEngine {
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface IOngoingEffectEngineState extends IGameObjectBaseState {}
+
+@registerState({ copyMode: 'shallow', autoInitialize: false })
+export class OngoingEffectEngine extends GameObjectBase<IOngoingEffectEngineState> {
     public events: EventRegistrar;
+    // TODO(Phase D): migrate effects/customDurationEvents/effectsChangedSinceLastCheck to @stateRefArray/@statePrimitive once snapshot machinery exposes them.
     public effects: OngoingEffect<any>[] = [];
     public customDurationEvents: ICustomDurationEvent[] = [];
     public effectsChangedSinceLastCheck = false;
 
-    public constructor(private game: Game) {
+    public constructor(game: Game) {
+        super(game);
         this.events = new EventRegistrar(game, this);
         this.events.register([
             EventName.OnAttackCompleted,

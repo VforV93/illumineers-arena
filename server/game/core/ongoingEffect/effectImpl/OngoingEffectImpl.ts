@@ -1,13 +1,20 @@
 import type { AbilityContext } from '../../ability/AbilityContext';
 import type { FormatMessage } from '../../chat/GameChat';
 import type { Duration, EffectName } from '../../Constants';
+import type Game from '../../Game';
+import { GameObjectBase, type IGameObjectBaseState } from '../../GameObjectBase';
+import { registerStateBase } from '../../state/class-decorators';
 
-export abstract class OngoingEffectImpl<TValue> {
+export interface IOngoingEffectImplState extends IGameObjectBaseState {}
+
+@registerStateBase()
+export abstract class OngoingEffectImpl<TValue> extends GameObjectBase<IOngoingEffectImplState> {
     public duration?: Duration = null;
     public isConditional = false;
     protected context?: AbilityContext = null;
 
-    public constructor(public readonly type: EffectName) {
+    public constructor(game: Game, public readonly type: EffectName) {
+        super(game);
     }
 
     public get effectDescription(): FormatMessage | undefined {

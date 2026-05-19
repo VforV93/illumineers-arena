@@ -1,18 +1,17 @@
 import type { PhaseName } from '../Constants';
 import { SnapshotType } from '../Constants';
-import type { GameObjectBase } from '../GameObjectBase';
+import type { IGameObjectBase } from '../GameObjectBase';
 
-/**
- * Branded GameObject identifier used by the snapshot/undo state model.
- * The runtime value is a string (the GameObject uuid). The brand prevents
- * mixing ids of different concrete classes at compile time.
- *
- * Note: existing code uses `GameObjectRef<T>` ({ isRef: true; uuid: string }).
- * `GameObjectId<T>` is the new identity used by the v8-serializable state shape.
- * The two coexist; Phase B and later migrate consumers.
- */
-export type GameObjectId<T extends GameObjectBase = GameObjectBase> =
-    string & { readonly __brand: unique symbol; readonly __for?: T };
+// A generic helper type
+declare const __brand: unique symbol;
+declare const __gameObjectTypeBrand: unique symbol;
+
+// eslint-disable-next-line @typescript-eslint/consistent-type-definitions
+type Brand<B> = { [__brand]: B };
+type Branded<T, B> = T & Brand<B>;
+// A branded type for GameObject IDs. This is just a string, but the branding prevents it from being accidentally interchanged with other strings.
+export type GameObjectId<T extends IGameObjectBase = IGameObjectBase> = Branded<string, 'GameObjectId'> & { readonly [__gameObjectTypeBrand]?: T };
+
 
 /**
  * Re-export so consumers can import all snapshot types from this module.

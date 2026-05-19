@@ -3,8 +3,10 @@ import type { IAbilityLimit } from '../ability/AbilityLimit';
 import type { Card } from '../card/Card';
 import type { CardTypeFilter, PlayType } from '../Constants';
 import { WildcardCardType } from '../Constants';
+import { GameObjectBase, type IGameObjectBaseState } from '../GameObjectBase';
 import type Game from '../Game';
 import type { Player } from '../Player';
+import { registerStateBase } from '../state/class-decorators';
 import * as EnumHelpers from '../utils/EnumHelpers';
 import type { ICostAdjustEvaluationIntermediateResult, ICostAdjustmentResolutionProperties, ICostAdjustTriggerResult } from './CostInterfaces';
 import type { CostAdjustStage } from './CostInterfaces';
@@ -63,7 +65,11 @@ export type ICostAdjusterProperties =
   | IForFreeCostAdjusterProperties
   | IModifyPayStageCostAdjusterProperties;
 
-export abstract class CostAdjuster {
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface ICostAdjusterState extends IGameObjectBaseState { }
+
+@registerStateBase()
+export abstract class CostAdjuster extends GameObjectBase<ICostAdjusterState> {
     public readonly costAdjustType: CostAdjustType;
     public readonly costAdjustStage: CostAdjustStage;
 
@@ -78,11 +84,12 @@ export abstract class CostAdjuster {
     private _isCancelled = false;
 
     public constructor(
-        protected game: Game,
+        game: Game,
         protected source: Card,
         costStage: CostAdjustStage,
         properties: ICostAdjusterProperties
     ) {
+        super(game);
         this.costAdjustType = properties.costAdjustType;
         this.costAdjustStage = costStage;
 

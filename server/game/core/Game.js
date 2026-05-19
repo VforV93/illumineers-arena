@@ -256,8 +256,6 @@ class Game extends EventEmitter {
         /** @private @readonly @type {Lobby} */
         this._router = options.router;
 
-        this.ongoingEffectEngine = new OngoingEffectEngine(this);
-
         this.gameChat = new GameChat(details.pushUpdate);
 
         this.pipeline = new GamePipeline();
@@ -272,6 +270,7 @@ class Game extends EventEmitter {
 
         this.gameObjectManager = new GameStateManager(this);
         this.abilityLimit = new AbilityLimitInstance(this);
+        this.ongoingEffectEngine = new OngoingEffectEngine(this);
 
         this.userTimeoutDisconnect = details.userTimeoutDisconnect;
         this.clearClaimVictory = details.clearClaimVictory || (() => {});

@@ -1,12 +1,19 @@
 import type { AbilityContext } from '../../ability/AbilityContext';
 import type { FormatMessage } from '../../chat/GameChat';
+import type Game from '../../Game';
+import { GameObjectBase, type IGameObjectBaseState } from '../../GameObjectBase';
+import { registerStateBase } from '../../state/class-decorators';
 
-export class OngoingEffectValueWrapper<TValue> {
+export interface IOngoingEffectValueWrapperState extends IGameObjectBaseState {}
+
+@registerStateBase()
+export class OngoingEffectValueWrapper<TValue> extends GameObjectBase<IOngoingEffectValueWrapperState> {
     private value: TValue;
     public context?: AbilityContext;
     public effectDescription?: FormatMessage;
 
-    public constructor(value: TValue, effectDescription?: FormatMessage | string) {
+    public constructor(game: Game, value: TValue, effectDescription?: FormatMessage | string) {
+        super(game);
         // @ts-expect-error
         this.value = value == null ? true : value;
 

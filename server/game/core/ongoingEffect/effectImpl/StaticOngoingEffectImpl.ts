@@ -1,10 +1,11 @@
 import { OngoingEffectValueWrapper } from './OngoingEffectValueWrapper';
 import type { EffectName } from '../../Constants';
-// import type { AbilityContext } from '../../ability/AbilityContext';
+import type Game from '../../Game';
 import { OngoingEffectImpl } from './OngoingEffectImpl';
 import type { AbilityContext } from '../../ability/AbilityContext';
+import { registerState } from '../../state/class-decorators';
 
-
+@registerState({ copyMode: 'shallow', autoInitialize: false })
 export default class StaticOngoingEffectImpl<TValue> extends OngoingEffectImpl<TValue> {
     public readonly valueWrapper: OngoingEffectValueWrapper<TValue>;
 
@@ -12,13 +13,13 @@ export default class StaticOngoingEffectImpl<TValue> extends OngoingEffectImpl<T
         return this.valueWrapper.effectDescription;
     }
 
-    public constructor(type: EffectName, value: OngoingEffectValueWrapper<TValue> | TValue) {
-        super(type);
+    public constructor(game: Game, type: EffectName, value: OngoingEffectValueWrapper<TValue> | TValue) {
+        super(game, type);
 
         if (value instanceof OngoingEffectValueWrapper) {
             this.valueWrapper = value;
         } else {
-            this.valueWrapper = new OngoingEffectValueWrapper(value);
+            this.valueWrapper = new OngoingEffectValueWrapper(this.game, value);
         }
     }
 
@@ -49,4 +50,3 @@ export default class StaticOngoingEffectImpl<TValue> extends OngoingEffectImpl<T
         return Object.assign(super.getDebugInfo(), { value: this.valueWrapper });
     }
 }
-

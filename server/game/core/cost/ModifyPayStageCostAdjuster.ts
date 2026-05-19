@@ -1,11 +1,13 @@
 import type { AbilityContext } from '../ability/AbilityContext';
 import type { Card } from '../card/Card';
 import type Game from '../Game';
+import { registerState } from '../state/class-decorators';
 import type { IModifyPayStageCostAdjusterProperties } from './CostAdjuster';
 import { CostAdjuster } from './CostAdjuster';
 import type { ICostAdjustmentResolutionProperties } from './CostInterfaces';
 import { CostAdjustStage } from './CostInterfaces';
 
+@registerState({ copyMode: 'shallow', autoInitialize: false })
 export class ModifyPayStageCostAdjuster extends CostAdjuster {
     private readonly payStageAmountFn: (currentAmount: number) => number;
 

@@ -6,7 +6,6 @@ import {
     CardType,
     ChatObjectType,
     DeckZoneDestination,
-    Duration,
     EffectName,
     EventName,
     RelativePlayer,
@@ -38,6 +37,7 @@ import type { PlayerOrCardAbility } from '../ability/PlayerOrCardAbility';
 import { EffectAbility } from '../ability/EffectAbility';
 import TriggeredAbility from '../ability/TriggeredAbility';
 import { v4 as uuidv4 } from 'uuid';
+import { ConstantAbility } from '../ongoingEffect/ConstantAbility';
 import type { ICardWithConstantAbilities } from './propertyMixins/ConstantAbilityRegistration';
 import type { ICharacterCard } from './propertyMixins/CharacterProperties';
 import type { IInPlayCard } from './baseClasses/InPlayCard';
@@ -469,15 +469,11 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     }
 
     public createConstantAbility<TSource extends Card = this>(properties: IConstantAbilityProps<TSource>): IConstantAbility {
-        const sourceZoneFilter = properties.sourceZoneFilter || WildcardZoneName.AnyPlay;
-
-        return {
-            duration: Duration.Persistent,
-            sourceZoneFilter,
-            ...properties,
+        return new ConstantAbility(this.game, this, {
             ...this.buildGeneralAbilityProps('constant'),
-            uuid: uuidv4()
-        };
+            uuid: uuidv4(),
+            ...properties
+        });
     }
 
     protected createTriggeredAbility<TSource extends Card = this>(properties: ITriggeredAbilityProps<TSource>): TriggeredAbility {

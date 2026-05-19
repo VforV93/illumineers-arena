@@ -1,21 +1,25 @@
 import type { AbilityContext } from '../../ability/AbilityContext';
 import type { EffectName } from '../../Constants';
+import type Game from '../../Game';
 import { GameObject } from '../../GameObject';
 import { OngoingEffectValueWrapper } from './OngoingEffectValueWrapper';
 import StaticOngoingEffectImpl from './StaticOngoingEffectImpl';
+import { registerState } from '../../state/class-decorators';
 
 export type CalculateOngoingEffect<TValue> = (target: any, context: AbilityContext) => TValue;
 export type CalculateOngoingEffectValueWrapper<TValue> = (target: any, context: AbilityContext) => TValue | OngoingEffectValueWrapper<TValue>;
 
 // TODO: eventually this will subclass OngoingEffectImpl directly
+@registerState({ copyMode: 'shallow', autoInitialize: false })
 export default class DynamicOngoingEffectImpl<TValue> extends StaticOngoingEffectImpl<TValue> {
     private values: Record<string, OngoingEffectValueWrapper<TValue>> = {};
 
     public constructor(
+        game: Game,
         type: EffectName,
         private calculate: CalculateOngoingEffectValueWrapper<TValue>
     ) {
-        super(type, null);
+        super(game, type, null);
     }
 
     public override apply(target) {
@@ -54,7 +58,7 @@ export default class DynamicOngoingEffectImpl<TValue> extends StaticOngoingEffec
             return value;
         }
 
-        return new OngoingEffectValueWrapper(value);
+        return new OngoingEffectValueWrapper(this.game, value);
     }
 
     private compareValues(oldValue: TValue, newValue: TValue) {

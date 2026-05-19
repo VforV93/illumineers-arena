@@ -4,9 +4,14 @@ import type { Card } from '../card/Card';
 import type { ZoneFilter } from '../Constants';
 import { Duration, WildcardZoneName, EffectName } from '../Constants';
 import type Game from '../Game';
+import { GameObjectBase, type IGameObjectBaseState } from '../GameObjectBase';
 import type { GameObject } from '../GameObject';
+import { registerStateBase } from '../state/class-decorators';
 import * as Contract from '../utils/Contract';
 import type { OngoingEffectImpl } from './effectImpl/OngoingEffectImpl';
+
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface IOngoingEffectState extends IGameObjectBaseState {}
 
 /**
  * Represents a card based effect applied to one or more targets.
@@ -35,8 +40,8 @@ import type { OngoingEffectImpl } from './effectImpl/OngoingEffectImpl';
  * impl                 - object with details of effect to be applied. Includes duration
  *                        and the numerical value of the effect, if any.
  */
-export abstract class OngoingEffect<TTarget extends GameObject> {
-    public game: Game;
+@registerStateBase()
+export abstract class OngoingEffect<TTarget extends GameObject> extends GameObjectBase<IOngoingEffectState> {
     public source: Card;
     // TODO: Can we make GameObject more specific? Can we add generics to the class for AbilityContext?
     public matchTarget: TTarget | ((target: TTarget, context: AbilityContext) => boolean);
@@ -55,7 +60,7 @@ export abstract class OngoingEffect<TTarget extends GameObject> {
             `${source.internalName} is not a legal target for an effect with duration '${Duration.WhileSourceInPlay}'`
         );
 
-        this.game = game;
+        super(game);
         this.source = source;
         this.matchTarget = properties.matchTarget || (() => true);
         this.duration = properties.duration;

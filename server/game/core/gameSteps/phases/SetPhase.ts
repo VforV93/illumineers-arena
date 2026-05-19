@@ -13,10 +13,14 @@ import { Phase, PhaseInitializeMode } from './Phase';
 export class SetPhase extends Phase {
     public constructor(game: Game, initializeMode: PhaseInitializeMode = PhaseInitializeMode.Normal) {
         super(game, PhaseName.Set);
-        this.initialise([
-            new SimpleStep(game, () => this.gainLoreFromLocations(), 'gainLoreFromLocations'),
-            new SimpleStep(game, () => this.dryAllCards(), 'dryAllCards'),
-        ], initializeMode);
+
+        const phaseSteps: SimpleStep[] = [];
+        if (initializeMode !== PhaseInitializeMode.RollbackToEndOfPhase) {
+            phaseSteps.push(new SimpleStep(game, () => this.gainLoreFromLocations(), 'gainLoreFromLocations'));
+            phaseSteps.push(new SimpleStep(game, () => this.dryAllCards(), 'dryAllCards'));
+        }
+
+        this.initialise(phaseSteps, initializeMode);
     }
 
 

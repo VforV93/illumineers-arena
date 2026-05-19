@@ -17,11 +17,23 @@ export class ActionPhase extends Phase {
 
         this.getNextActionNumber = getNextActionNumber;
 
-        this.initialise([
-            new SimpleStep(this.game, () => this.setupActionPhase(), 'setupActionPhase'),
-            new SimpleStep(this.game, () => this.queueNextAction(), 'queueNextAction'),
-            new SimpleStep(this.game, () => this.tearDownActionPhase(), 'tearDownActionPhase'),
-        ], initializeMode);
+        const phaseSteps: SimpleStep[] = [];
+
+        // setupActionPhase opens player.resetForActionPhase + start-of-action quick snapshots.
+        // Only re-run on Normal flow or when explicitly resuming at the start of the phase.
+        if (initializeMode === PhaseInitializeMode.Normal || initializeMode === PhaseInitializeMode.RollbackToStartOfPhase) {
+            phaseSteps.push(new SimpleStep(this.game, () => this.setupActionPhase(), 'setupActionPhase'));
+        }
+
+        // queueNextAction is the action loop. Skip it when the rollback target is end-of-phase
+        // (the loop already completed pre-snapshot).
+        if (initializeMode !== PhaseInitializeMode.RollbackToEndOfPhase) {
+            phaseSteps.push(new SimpleStep(this.game, () => this.queueNextAction(), 'queueNextAction'));
+        }
+
+        phaseSteps.push(new SimpleStep(this.game, () => this.tearDownActionPhase(), 'tearDownActionPhase'));
+
+        this.initialise(phaseSteps, initializeMode);
     }
 
     private setupActionPhase() {

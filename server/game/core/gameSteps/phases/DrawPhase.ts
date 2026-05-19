@@ -9,9 +9,13 @@ import { Phase, PhaseInitializeMode } from './Phase';
 export class DrawPhase extends Phase {
     public constructor(game: Game, initializeMode: PhaseInitializeMode = PhaseInitializeMode.Normal) {
         super(game, PhaseName.Draw);
-        this.initialise([
-            new SimpleStep(game, () => this.drawOne(), 'drawOne'),
-        ], initializeMode);
+
+        const phaseSteps: SimpleStep[] = [];
+        if (initializeMode !== PhaseInitializeMode.RollbackToEndOfPhase) {
+            phaseSteps.push(new SimpleStep(game, () => this.drawOne(), 'drawOne'));
+        }
+
+        this.initialise(phaseSteps, initializeMode);
     }
 
     private drawOne() {

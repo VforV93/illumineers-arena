@@ -45,16 +45,26 @@ export abstract class Phase extends BaseStepWithPipeline {
     }
 
     protected startPhase(): void {
+        // currentPhase tracking must always run — it's not part of Game.state and isn't restored
+        // by the snapshot machinery. Hoisted out of the event callback so RollbackToWithinPhase
+        // (which skips the OnPhaseStarted window) still updates currentPhase correctly.
+        this.game.currentPhase = this.name;
+
+        // On RollbackToWithinPhase, skip the OnPhaseStarted event window: it already fired
+        // before the snapshot we just rolled back to, and re-firing would re-trigger handlers.
+        if (this.initializeMode === PhaseInitializeMode.RollbackToWithinPhase) {
+            return;
+        }
+
         // reset trackers indicating if a player has been prompted
         this.game.resetPromptedPlayersTracking();
 
         this.game.createEventAndOpenWindow(EventName.OnPhaseStarted, null, { phase: this.name }, TriggerHandlingMode.ResolvesTriggers, () => {
-            this.game.currentPhase = this.name;
             if (this.name !== PhaseName.Setup) {
                 this.game.addAlert(AlertType.Notification, '{0} - Turn: {1} - {2} Phase', this.game.actionPhaseActivePlayer.name, this.game.roundNumber, Helpers.upperCaseFirstLetter(this.name));
             }
 
-            // Snapshot the phase boundary unless this is a mid-phase rollback resume.
+            // Snapshot the phase boundary unless this is a rollback resume.
             if (this.initializeMode === PhaseInitializeMode.Normal) {
                 this.takeStartOfPhaseSnapshot();
             }

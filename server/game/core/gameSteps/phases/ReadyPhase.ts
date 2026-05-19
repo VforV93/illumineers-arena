@@ -18,9 +18,14 @@ const canReadyDuringRegroup = (card: { hasRestriction: (r: string) => boolean })
 export class ReadyPhase extends Phase {
     public constructor(game: Game, initializeMode: PhaseInitializeMode = PhaseInitializeMode.Normal) {
         super(game, PhaseName.Ready);
-        this.initialise([
-            new SimpleStep(game, () => this.readyAllCards(), 'readyAllCards'),
-        ], initializeMode);
+
+        const phaseSteps: SimpleStep[] = [];
+        // readyAllCards is the only inner step; skip it when rolling back to the end of the phase.
+        if (initializeMode !== PhaseInitializeMode.RollbackToEndOfPhase) {
+            phaseSteps.push(new SimpleStep(game, () => this.readyAllCards(), 'readyAllCards'));
+        }
+
+        this.initialise(phaseSteps, initializeMode);
     }
 
     private readyAllCards() {

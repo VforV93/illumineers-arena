@@ -14,7 +14,7 @@ fs.mkdirSync('./build/server', { recursive: true });
 // Run TypeScript compilation with increased heap to handle the large codebase.
 // Run `npm run build` for a clean production build.
 runCommand('npx concurrently "tsc --incremental" "tsc --incremental -p ./test/tsconfig.json"', {
-    env: { ...process.env, NODE_OPTIONS: '--max-old-space-size=12288' }
+    env: { ...process.env, NODE_OPTIONS: '--max-old-space-size=16192' }
 });
 
 runCommand('node_modules/.bin/cpy ./test/json/ ./build/');

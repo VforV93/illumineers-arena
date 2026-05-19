@@ -56,7 +56,7 @@ async function runCommand() {
     console.log('Compiling test helpers...');
     childProcess.execSync('npx tsc --incremental -p ./test/tsconfig.json', {
         stdio: 'inherit',
-        env: { ...process.env, NODE_OPTIONS: '--max-old-space-size=12288' }
+        env: { ...process.env, NODE_OPTIONS: '--max-old-space-size=16192' }
     });
 
     // Incremental tsc does not re-copy these JSON inputs if they are missing from outDir;

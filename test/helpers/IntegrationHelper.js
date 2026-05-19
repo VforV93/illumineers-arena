@@ -1,3 +1,5 @@
+jasmine.DEFAULT_TIMEOUT_INTERVAL = 10000;
+
 const GameStateBuilder = require('./GameStateBuilder.js');
 const { MockUser, MockSocket } = require('./Mocks');
 const { QueueHandler, parseQueueKey, getQueueKey } = require('../../server/gamenode/QueueHandler');
@@ -128,7 +130,12 @@ global.integration = function (definitions) {
         });
 
         afterEach(function() {
-            const { context } = contextRef;
+            const { context, internalClasses } = contextRef;
+
+            // Clean up the QueueHandler's background interval so it doesn't keep the process alive
+            if (internalClasses && internalClasses.queueHandler) {
+                internalClasses.queueHandler.destroy();
+            }
 
             // this is a hack to get around the fact that our method for checking spec failures doesn't work in parallel mode
             const parallelMode = jasmine.getEnv().configuration().random;

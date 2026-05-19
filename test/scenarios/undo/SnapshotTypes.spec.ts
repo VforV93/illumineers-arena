@@ -133,6 +133,46 @@ describe('Snapshot types', function () {
             });
         });
 
+        describe('Cross-turn rollback', function () {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ['captain hook_forceful duelist'],
+                        inkwell: 5
+                    }
+                });
+            });
+
+            it('rolls back to player1 turn after player2 has passed', function () {
+                const { context } = contextRef;
+
+                expect(context.game.actionPhaseActivePlayer).toBe(context.player1Object);
+
+                const snapshotId = contextRef.snapshot.takeManualSnapshot(context.player1Object);
+
+                // Player1 plays Captain Hook
+                context.player1.clickCard(context.captainHookForcefulDuelist);
+                context.player1.clickPrompt('Play Captain Hook');
+                expect(context.captainHookForcefulDuelist).toBeInZone('character');
+
+                // Player1 passes — control transfers to player2
+                context.player1.passAction();
+                expect(context.game.actionPhaseActivePlayer).toBe(context.player2Object);
+
+                // Roll back to before player1's action
+                contextRef.snapshot.rollbackToSnapshot({
+                    type: 'manual',
+                    playerId: context.player1Object.id,
+                    snapshotId
+                });
+
+                expect(context.captainHookForcefulDuelist).toBeInZone('hand');
+                expect(context.game.actionPhaseActivePlayer).toBe(context.player1Object);
+                expect(context.game.currentPhase).toBe(PhaseName.Action);
+            });
+        });
+
         describe('Manual snapshot taken mid-turn after partial actions', function () {
             beforeEach(function () {
                 return contextRef.setupTestAsync({

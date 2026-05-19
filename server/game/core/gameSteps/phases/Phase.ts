@@ -1,5 +1,4 @@
-import { AlertType, PhaseName, SnapshotType } from '../../Constants';
-import { EventName } from '../../Constants';
+import { AlertType, EventName, PhaseName, SnapshotType } from '../../Constants';
 import type Game from '../../Game';
 import { BaseStepWithPipeline } from '../BaseStepWithPipeline';
 import { SimpleStep } from '../SimpleStep';

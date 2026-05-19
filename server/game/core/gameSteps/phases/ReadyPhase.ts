@@ -11,6 +11,7 @@ import type { Player } from '../../Player';
 import * as CardSelectorFactory from '../../cardSelector/CardSelectorFactory';
 import type { ISelectCardPromptProperties } from '../PromptInterfaces';
 import { SelectCardMode } from '../PromptInterfaces';
+import { SnapshotTimepoint } from '../../snapshot/SnapshotInterfaces';
 
 const canReadyDuringRegroup = (card: { hasRestriction: (r: string) => boolean }) =>
     !(card.hasRestriction(AbilityRestriction.DoesNotReadyDuringRegroup) || card.hasRestriction(AbilityRestriction.Ready));
@@ -22,13 +23,26 @@ export class ReadyPhase extends Phase {
         const phaseSteps: SimpleStep[] = [];
         // readyAllCards is the only inner step; skip it when rolling back to the end of the phase.
         if (initializeMode !== PhaseInitializeMode.RollbackToEndOfPhase) {
-            phaseSteps.push(new SimpleStep(game, () => this.readyAllCards(), 'readyAllCards'));
+            phaseSteps.push(new SimpleStep(game, () => this.readyAllCards(initializeMode), 'readyAllCards'));
         }
 
         this.initialise(phaseSteps, initializeMode);
     }
 
-    private readyAllCards() {
+    private readyAllCards(initializeMode: PhaseInitializeMode) {
+        // Take a fresh ReadyCards intra-phase snapshot unless we're already resuming from one
+        // (RollbackToWithinPhase resumes are landing here from a ReadyCards snapshot — skip the
+        // snapshot to avoid clobbering the state we just rolled back to). Mirrors forceteki's
+        // RegroupPhase.readyAllCards gating.
+        const checkTakeSnapshot =
+            initializeMode === PhaseInitializeMode.Normal ||
+            this.game.snapshotManager.currentSnapshottedTimepointType !== SnapshotTimepoint.ReadyCards;
+        if (checkTakeSnapshot) {
+            // reset trackers indicating if a player has been prompted
+            this.game.resetPromptedPlayersTracking();
+            this.game.snapshotManager.moveToNextTimepoint(SnapshotTimepoint.ReadyCards);
+        }
+
         const player = this.game.actionPhaseActivePlayer;
         // Include Characters, Items, and Locations - all exertable play cards can ready during Regroup
         const playCardsThatCanReady = player.getPlayCards({ condition: (card) => canReadyDuringRegroup(card) }) as ICardWithExertProperty[];
@@ -103,6 +117,11 @@ export class ReadyPhase extends Phase {
                 ? [...charactersThatNeedReadying, ...nonCharacterCardsThatNeedReadying, ...player.inkwell]
                 : [...playCardsThatCanReady, ...nonCharacterCardsThatNeedReadying, ...player.inkwell];
             this.readyCardsAndOpenEventWindow(player, cardsToReady);
+        }
+
+        if (checkTakeSnapshot) {
+            // If a player was prompted during the ready step, store an Action snapshot so they can unwind to the prompt point.
+            this.game.queueSimpleStep(() => this.takeActionSnapshotsForPromptedPlayers(), 'takeActionSnapshotsForPromptedPlayers');
         }
     }
 

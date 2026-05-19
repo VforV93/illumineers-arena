@@ -229,7 +229,7 @@ export class Lobby {
         this.server = gameServer;
         this.discordDispatcher = discordDispatcher;
         // Private and Bot lobbies default to Free undo; Quick/Ranked default to Request (confirmation required).
-        this.undoMode = (matchmakingType === MatchmakingType.Private || matchmakingType === MatchmakingType.Bot || matchmakingType === MatchmakingType.Custom)
+        this.undoMode = (matchmakingType === MatchmakingType.Private || matchmakingType === MatchmakingType.Bot)
             ? UndoMode.Free
             : UndoMode.Request;
 

@@ -124,7 +124,7 @@ export class SnapshotManager {
 
     /** Indicates that we're on a new action and that a new action snapshot can be taken */
     public moveToNextTimepoint(timepoint: SnapshotTimepoint) {
-        // TODO(PR 31.x): wire Game.resetForNewTimepoint() once it lands.
+        this.#game.resetForNewTimepoint();
 
         if (this._undoMode === UndoMode.Disabled) {
             // if undo is not enabled, still do explicit GO cleanup to avoid heavy memory usage

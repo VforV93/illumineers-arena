@@ -806,6 +806,16 @@ class Game extends EventEmitter {
     }
 
     /**
+     * Called by SnapshotManager when moving to a new snapshottable timepoint. Clears any
+     * per-timepoint tracking state (currently the prompted-players map) so that
+     * `hasBeenPrompted(player)` correctly reports prompts that happen AT or AFTER the new
+     * timepoint, not stale ones from before. Mirrors forceteki's `Game.resetForNewTimepoint`.
+     */
+    resetForNewTimepoint() {
+        this.resetPromptedPlayersTracking();
+    }
+
+    /**
      * Returns true if the given player has been prompted during the current snapshottable
      * timepoint. Used by Phase.takeActionSnapshotsForPromptedPlayers to decide whether an
      * end-of-phase Action snapshot is warranted.

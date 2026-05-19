@@ -1256,9 +1256,9 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
             // If entersExerted is provided (from Bodyguard prompt), use it; otherwise copy from shifted character
             if (entersExerted !== undefined) {
-                this.state.exerted = entersExerted;
+                this.exerted = entersExerted;
             } else {
-                this.state.exerted = shiftedCharacterCard.exerted;
+                this.exerted = shiftedCharacterCard.exerted;
             }
             this.freshInk = shiftedCharacterCard.isFreshInk;
             this.state.damage = shiftedCharacterCard.damage;

@@ -29,7 +29,7 @@ describe('Gaston Pure Paragon', function () {
                         player1: {
                             hand: ['gaston_pure paragon'],
                             character: [
-                                { card: 'basil_practiced detective', damage: 1 },
+                                { card: 'captain hook_forceful duelist', damage: 1 },
                                 { card: 'elsa_snow queen', damage: 2 }
                             ],
                             inkwell: 5
@@ -55,7 +55,7 @@ describe('Gaston Pure Paragon', function () {
                     player1: {
                         hand: ['gaston_pure paragon'],
                         character: [
-                            { card: 'basil_practiced detective', damage: 1 },
+                            { card: 'captain hook_forceful duelist', damage: 1 },
                             { card: 'elsa_snow queen', damage: 1 },
                             { card: 'doc_bold knight', damage: 1 },
                             { card: 'ariel_adventurous collector', damage: 1 }

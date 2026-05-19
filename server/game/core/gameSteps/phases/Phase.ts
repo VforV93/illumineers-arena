@@ -17,10 +17,6 @@ export enum PhaseInitializeMode {
 }
 
 export abstract class Phase extends BaseStepWithPipeline {
-    private steps: IStep[] = [];
-
-    protected initializeMode: PhaseInitializeMode = PhaseInitializeMode.Normal;
-
     public constructor(
         game: Game,
         protected readonly name: PhaseName
@@ -28,34 +24,40 @@ export abstract class Phase extends BaseStepWithPipeline {
         super(game);
     }
 
-    public initialise(steps: IStep[], initializeMode: PhaseInitializeMode = PhaseInitializeMode.Normal): void {
-        this.initializeMode = initializeMode;
-        this.pipeline.initialise([new SimpleStep(this.game, () => this.createPhase(), 'createPhase')]);
-        const startStep = new SimpleStep(this.game, () => this.startPhase(), 'startPhase');
-        const endStep = new SimpleStep(this.game, () => this.endPhase(), 'endPhase');
-        this.steps = [startStep, ...steps, endStep];
-    }
+    /**
+     * Builds the phase pipeline as a flat list of conditionally-included SimpleSteps. Mirrors
+     * forceteki's structure so rollback resumes deterministically: each phase boundary is a
+     * separate pipeline entry (not nested in an event-window callback).
+     *
+     * Step layout:
+     *   1. setCurrentPhase                — always
+     *   2. takeStartOfPhaseSnapshot       — Normal flow only
+     *   3. startPhase (OnPhaseStarted +   — skipped on RollbackToWithinPhase (already fired)
+     *      addAlert)
+     *   4. ...subclass steps...
+     *   5. endPhase(initializeMode)       — always; honours mode internally
+     */
+    protected initialise(steps: IStep[], initializeMode: PhaseInitializeMode = PhaseInitializeMode.Normal): void {
+        const startSteps: IStep[] = [
+            new SimpleStep(this.game, () => this.game.currentPhase = this.name, 'setCurrentPhase')
+        ];
 
-    protected createPhase(): void {
-        this.game.createEventAndOpenWindow(EventName.OnPhaseCreated, null, { phase: this.name }, TriggerHandlingMode.CannotHaveTriggers, () => {
-            for (const step of this.steps) {
-                this.game.queueStep(step);
-            }
-        });
+        if (initializeMode === PhaseInitializeMode.Normal) {
+            startSteps.push(new SimpleStep(this.game, () => this.takeStartOfPhaseSnapshot(), 'takeStartOfPhaseSnapshot'));
+        }
+
+        if (initializeMode !== PhaseInitializeMode.RollbackToWithinPhase) {
+            startSteps.push(new SimpleStep(this.game, () => this.startPhase(), 'startPhase'));
+        }
+
+        this.pipeline.initialise([
+            ...startSteps,
+            ...steps,
+            new SimpleStep(this.game, () => this.endPhase(initializeMode), 'endPhase')
+        ]);
     }
 
     protected startPhase(): void {
-        // currentPhase tracking must always run — it's not part of Game.state and isn't restored
-        // by the snapshot machinery. Hoisted out of the event callback so RollbackToWithinPhase
-        // (which skips the OnPhaseStarted window) still updates currentPhase correctly.
-        this.game.currentPhase = this.name;
-
-        // On RollbackToWithinPhase, skip the OnPhaseStarted event window: it already fired
-        // before the snapshot we just rolled back to, and re-firing would re-trigger handlers.
-        if (this.initializeMode === PhaseInitializeMode.RollbackToWithinPhase) {
-            return;
-        }
-
         // reset trackers indicating if a player has been prompted
         this.game.resetPromptedPlayersTracking();
 
@@ -63,17 +65,13 @@ export abstract class Phase extends BaseStepWithPipeline {
             if (this.name !== PhaseName.Setup) {
                 this.game.addAlert(AlertType.Notification, '{0} - Turn: {1} - {2} Phase', this.game.actionPhaseActivePlayer.name, this.game.roundNumber, Helpers.upperCaseFirstLetter(this.name));
             }
-
-            // Snapshot the phase boundary unless this is a rollback resume.
-            if (this.initializeMode === PhaseInitializeMode.Normal) {
-                this.takeStartOfPhaseSnapshot();
-            }
         });
     }
 
     /**
      * Marks the start of this phase as a snapshottable timepoint and stores a Phase snapshot.
-     * Called from `startPhase` for normal-flow construction; skipped on rollback resumes.
+     * Runs as a dedicated pipeline step on Normal flow only — skipped on every rollback mode
+     * (start-of-phase rollback shouldn't overwrite the snapshot it just rolled back to).
      */
     private takeStartOfPhaseSnapshot(): void {
         this.game.snapshotManager.moveToNextTimepoint(SnapshotTimepoint.StartOfPhase);
@@ -83,8 +81,8 @@ export abstract class Phase extends BaseStepWithPipeline {
         });
     }
 
-    protected endPhase(skipEventWindow = false): void {
-        const shouldUpdateTimepoint = this.initializeMode !== PhaseInitializeMode.RollbackToEndOfPhase;
+    protected endPhase(initializeMode: PhaseInitializeMode = PhaseInitializeMode.Normal, skipEventWindow = false): void {
+        const shouldUpdateTimepoint = initializeMode !== PhaseInitializeMode.RollbackToEndOfPhase;
         // Only the Action phase has an end-of-phase snapshottable timepoint today.
         // Setup/Ready end-of-phase rollback is unsupported (matches forceteki's design).
         const checkTakeSnapshot = shouldUpdateTimepoint && this.name === PhaseName.Action;

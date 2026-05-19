@@ -35,7 +35,7 @@ describe('Robin Hood Timely Contestant', function () {
                         },
                         player2: {
                             character: [
-                                { card: 'basil_practiced detective', damage: 2 },
+                                { card: 'doc_bold knight', damage: 2 },
                                 { card: 'elsa_snow queen', damage: 1 }
                             ]
                         }

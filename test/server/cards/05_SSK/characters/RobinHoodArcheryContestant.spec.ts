@@ -9,7 +9,7 @@ describe('Robin Hood Archery Contestant', function() {
                             hand: ['robin hood_archery contestant']
                         },
                         player2: {
-                            character: [{ card: 'basil_practiced detective', damage: 1 }]
+                            character: [{ card: 'captain hook_forceful duelist', damage: 1 }]
                         }
                     });
                 });

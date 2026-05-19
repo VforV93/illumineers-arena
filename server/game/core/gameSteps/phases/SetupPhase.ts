@@ -9,10 +9,9 @@ export class SetupPhase extends Phase {
     public constructor(game: Game, initializeMode: PhaseInitializeMode = PhaseInitializeMode.Normal) {
         const name = PhaseName.Setup;
         super(game, name);
-        // Store the mode on the base for potential future use (e.g. skipping start-of-phase
-        // snapshots on rollback resume). Per-step skip-already-done logic ships in PR 36.6+.
-        this.initializeMode = initializeMode;
         this.game.currentPhase = name;
+        // SetupPhase still bypasses Phase.initialise — it builds its own pipeline because the
+        // mulligan flow has its own snapshotting. Phase.initialise alignment ships in PR I.2.
         this.pipeline.initialise([
             new SimpleStep(game, () => this.takeStartOfSetupSnapshot(), 'takeStartOfSetupSnapshot'),
             new SimpleStep(game, () => this.drawStartingHands(), 'drawStartingHands'),
@@ -21,7 +20,7 @@ export class SetupPhase extends Phase {
             // new InkPrompt(game, 1),
 
             // there aren't clear game rules yet for resolving events that trigger during the setup step, so we skip the event window here
-            new SimpleStep(game, () => this.endPhase(true), 'endPhase')
+            new SimpleStep(game, () => this.endPhase(initializeMode, true), 'endPhase')
         ]);
     }
 

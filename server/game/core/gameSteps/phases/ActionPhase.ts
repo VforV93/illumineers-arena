@@ -22,7 +22,7 @@ export class ActionPhase extends Phase {
         // setupActionPhase opens player.resetForActionPhase + start-of-action quick snapshots.
         // Only re-run on Normal flow or when explicitly resuming at the start of the phase.
         if (initializeMode === PhaseInitializeMode.Normal || initializeMode === PhaseInitializeMode.RollbackToStartOfPhase) {
-            phaseSteps.push(new SimpleStep(this.game, () => this.setupActionPhase(), 'setupActionPhase'));
+            phaseSteps.push(new SimpleStep(this.game, () => this.setupActionPhase(initializeMode), 'setupActionPhase'));
         }
 
         // queueNextAction is the action loop. Skip it when the rollback target is end-of-phase
@@ -36,11 +36,11 @@ export class ActionPhase extends Phase {
         this.initialise(phaseSteps, initializeMode);
     }
 
-    private setupActionPhase() {
+    private setupActionPhase(initializeMode: PhaseInitializeMode) {
         // Quick start-of-action snapshots: when the action phase starts and a player has been
         // prompted during the start-of-phase event window, store a Quick snapshot so they can
         // unwind back to the prompt point. Only fires on Normal flow (not on rollback resume).
-        if (this.initializeMode === PhaseInitializeMode.Normal) {
+        if (initializeMode === PhaseInitializeMode.Normal) {
             for (const player of this.game.getPlayers()) {
                 if (this.game.hasBeenPrompted(player)) {
                     this.game.snapshotManager.addQuickStartOfActionSnapshot(player.id);

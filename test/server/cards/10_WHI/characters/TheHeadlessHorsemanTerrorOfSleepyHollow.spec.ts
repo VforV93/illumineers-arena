@@ -76,7 +76,7 @@ describe('The Headless Horseman - Terror Of Sleepy Hollow', function() {
                         inkwell: 7
                     },
                     player2: {
-                        character: [{ card: 'captain hook_forceful duelist', damage: 3 }]
+                        character: [{ card: 'agnarr_king of arendelle', damage: 3 }]
                     }
                 });
             });
@@ -84,19 +84,19 @@ describe('The Headless Horseman - Terror Of Sleepy Hollow', function() {
             it('should not be able to target characters with more than 2 damage', function () {
                 const { context } = contextRef;
 
-                expect(context.captainHookForcefulDuelist).toBeInZone('character');
-                expect(context.captainHookForcefulDuelist.damage).toBe(3);
+                expect(context.agnarrKingOfArendelle).toBeInZone('character');
+                expect(context.agnarrKingOfArendelle.damage).toBe(3);
 
                 // Play The Headless Horseman
                 context.player1.clickCard(context.theHeadlessHorsemanTerrorOfSleepyHollow);
                 context.player1.clickPrompt('Play The Headless Horseman');
 
-                // Should not be able to select Captain Hook
-                expect(context.player1).toBeAbleToSelectNoneOf([context.captainHookForcefulDuelist]);
+                // Should not be able to select Agnarr (strength 3 > 2; ability filters strength <= 2)
+                expect(context.player1).toBeAbleToSelectNoneOf([context.agnarrKingOfArendelle]);
 
-                // Horseman should still be in play, Captain Hook unchanged
+                // Horseman should still be in play, Agnarr unchanged
                 expect(context.theHeadlessHorsemanTerrorOfSleepyHollow).toBeInZone('character');
-                expect(context.captainHookForcefulDuelist).toBeInZone('character');
+                expect(context.agnarrKingOfArendelle).toBeInZone('character');
             });
         });
 
@@ -153,8 +153,8 @@ describe('The Headless Horseman - Terror Of Sleepy Hollow', function() {
                     player2: {
                         character: [
                             { card: 'jafar_wicked sorcerer', damage: 2 },
-                            { card: 'gaston_arrogant hunter', damage: 3 },
-                            { card: 'scar_fiery usurper', damage: 5 }
+                            { card: 'agnarr_king of arendelle', damage: 3 },
+                            { card: 'agustin madrigal_exceptionally kind', damage: 5 }
                         ]
                     }
                 });
@@ -170,15 +170,15 @@ describe('The Headless Horseman - Terror Of Sleepy Hollow', function() {
                 // Should only be able to select Jafar
                 expect(context.player1).toBeAbleToSelectExactly([context.jafarWickedSorcerer]);
                 expect(context.player1).toBeAbleToSelectNoneOf([
-                    context.gastonArrogantHunter,
-                    context.scarFieryUsurper
+                    context.agnarrKingOfArendelle,
+                    context.agustinMadrigalExceptionallyKind
                 ]);
 
                 context.player1.clickCard(context.jafarWickedSorcerer);
 
                 expect(context.jafarWickedSorcerer).toBeInZone('discard');
-                expect(context.gastonArrogantHunter).toBeInZone('character');
-                expect(context.scarFieryUsurper).toBeInZone('character');
+                expect(context.agnarrKingOfArendelle).toBeInZone('character');
+                expect(context.agustinMadrigalExceptionallyKind).toBeInZone('character');
             });
         });
 

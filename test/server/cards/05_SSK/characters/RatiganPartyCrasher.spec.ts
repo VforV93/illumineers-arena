@@ -7,7 +7,7 @@ describe('Ratigan Party Crasher', function () {
                     player1: {
                         character: [
                             'ratigan_party crasher',
-                            { card: 'basil_practiced detective', damage: 1 }
+                            { card: 'arthur_novice sparrow', damage: 1 }
                         ]
                     }
                 });
@@ -16,8 +16,8 @@ describe('Ratigan Party Crasher', function () {
             it('should give +2 strength to damaged friendly characters', function () {
                 const { context } = contextRef;
 
-                // Basil normally has S=2; with damage and Ratigan's effect, S=4
-                expect(context.basilPracticedDetective.getStrength()).toBe(4);
+                // Arthur normally has S=2; with damage and Ratigan's effect, S=4
+                expect(context.arthurNoviceSparrow.getStrength()).toBe(4);
             });
 
             it('should not affect undamaged characters', function () {

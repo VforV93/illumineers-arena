@@ -120,6 +120,10 @@ class GameStateBuilder {
             context.player2Object.user.settings.optionSettings.autoSingleTarget = autoSingleTarget;
         }
 
+        if (options.hasOwnProperty('enableConfirmationToUndo')) {
+            context.game.setUndoConfirmationRequired(!!options.enableConfirmationToUndo);
+        }
+
         // Set lobby users so that variant preferences are loaded when building cards (e.g. enchanted artwork for dev players)
         if (lobbyUser1) {
             context.player1Object.setLobbyUser(lobbyUser1);
@@ -260,7 +264,8 @@ class GameStateBuilder {
             'phase',
             'phaseTransitionHandler',
             'autoSingleTarget',
-            'testUndo'
+            'testUndo',
+            'enableConfirmationToUndo'
         ];
 
         // Check for unknown properties

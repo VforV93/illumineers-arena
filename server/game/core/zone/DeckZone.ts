@@ -1,4 +1,5 @@
 import { registerState } from '../state/class-decorators';
+import { stateValue } from '../state/state-decorators';
 import type { IRandomness } from '../Randomness';
 import type { Card } from '../card/Card';
 import type { MoveZoneDestination } from '../Constants';
@@ -14,13 +15,13 @@ import type Game from '../Game';
 import type { GameObjectRef, IGameObjectBaseState } from '../GameObjectBase';
 
 export interface IDeckZoneState extends IGameObjectBaseState {
-    deck: GameObjectRef<IPlayableCard>[];
+    deckRefs: GameObjectRef<IPlayableCard>[];
 
     // cards that have been selected for a search effect are considered "in the deck zone" but not "in the deck"
     // while the effect is resolving.
     // These cards will be moved back to deck if they are somehow still there at the end of the action
     // (e.g. Ariel Spectacular Singer).
-    searchingCards: GameObjectRef<IPlayableCard>[];
+    searchingCardsRefs: GameObjectRef<IPlayableCard>[];
 }
 
 @registerState({ copyMode: 'shallow', autoInitialize: false })
@@ -29,24 +30,27 @@ export class DeckZone extends ZoneAbstract<IPlayableCard, IDeckZoneState> implem
     public override readonly owner: Player;
     public override readonly name: ZoneName.Deck;
 
+    @stateValue<GameObjectRef<IPlayableCard>[]>() protected accessor deckRefs: GameObjectRef<IPlayableCard>[] = [];
+    @stateValue<GameObjectRef<IPlayableCard>[]>() protected accessor searchingCardsRefs: GameObjectRef<IPlayableCard>[] = [];
+
     public override get cards(): IPlayableCard[] {
-        return this.state.deck.concat(this.state.searchingCards).map((x) => this.game.gameObjectManager.get(x));
+        return this.deckRefs.concat(this.searchingCardsRefs).map((x) => this.game.gameObjectManager.get(x));
     }
 
     public get deck(): IPlayableCard[] {
-        return this.state.deck.map((x) => this.game.gameObjectManager.get(x));
+        return this.deckRefs.map((x) => this.game.gameObjectManager.get(x));
     }
 
     public get searchingCards(): IPlayableCard[] {
-        return this.state.searchingCards.map((x) => this.game.gameObjectManager.get(x));
+        return this.searchingCardsRefs.map((x) => this.game.gameObjectManager.get(x));
     }
 
     public override get count() {
-        return this.state.deck.length;
+        return this.deckRefs.length;
     }
 
     public get topCard(): IPlayableCard | null {
-        return this.state.deck.length > 0 ? this.game.gameObjectManager.get(this.state.deck[0]) : null;
+        return this.deckRefs.length > 0 ? this.game.gameObjectManager.get(this.deckRefs[0]) : null;
     }
 
     public constructor(game: Game, owner: Player) {
@@ -58,12 +62,12 @@ export class DeckZone extends ZoneAbstract<IPlayableCard, IDeckZoneState> implem
 
     protected override setupDefaultState(): void {
         super.setupDefaultState();
-        this.state.deck = [];
-        this.state.searchingCards = [];
+        this.deckRefs = [];
+        this.searchingCardsRefs = [];
     }
 
     public initialize(cards: IPlayableCard[]) {
-        this.state.deck = cards.map((x) => x.getRef());
+        this.deckRefs = cards.map((x) => x.getRef());
 
         cards.forEach((card) => card.initializeZone(this));
     }
@@ -107,10 +111,10 @@ export class DeckZone extends ZoneAbstract<IPlayableCard, IDeckZoneState> implem
 
         switch (zone) {
             case DeckZoneDestination.DeckTop:
-                this.state.deck.unshift(card.getRef());
+                this.deckRefs.unshift(card.getRef());
                 return;
             case DeckZoneDestination.DeckBottom:
-                this.state.deck.push(card.getRef());
+                this.deckRefs.push(card.getRef());
                 return;
             default:
                 Contract.fail(`Unknown value for DeckZoneDestination enum: ${zone}`);
@@ -122,15 +126,15 @@ export class DeckZone extends ZoneAbstract<IPlayableCard, IDeckZoneState> implem
     }
 
     public removeTopCard(): IPlayableCard | null {
-        const card = this.state.deck.pop();
+        const card = this.deckRefs.pop();
         return this.game.gameObjectManager.get(card);
     }
 
     public removeCard(card: Card) {
         Contract.assertTrue(card.isPlayable());
 
-        const foundCardInDeckIdx = this.tryGetCardIdx(card, this.state.deck);
-        const foundCardInSearchingCardsIdx = this.tryGetCardIdx(card, this.state.searchingCards);
+        const foundCardInDeckIdx = this.tryGetCardIdx(card, this.deckRefs);
+        const foundCardInSearchingCardsIdx = this.tryGetCardIdx(card, this.searchingCardsRefs);
 
         Contract.assertFalse(
             foundCardInDeckIdx == null && foundCardInSearchingCardsIdx == null,
@@ -142,15 +146,15 @@ export class DeckZone extends ZoneAbstract<IPlayableCard, IDeckZoneState> implem
         );
 
         if (foundCardInDeckIdx != null) {
-            this.state.deck.splice(foundCardInDeckIdx, 1);
+            this.deckRefs.splice(foundCardInDeckIdx, 1);
             return;
         }
 
-        this.state.searchingCards.splice(foundCardInSearchingCardsIdx, 1);
+        this.searchingCardsRefs.splice(foundCardInSearchingCardsIdx, 1);
     }
 
     public shuffle(randomGenerator: IRandomness) {
-        this.state.deck = Helpers.shuffle(this.state.deck, randomGenerator);
+        this.deckRefs = Helpers.shuffle(this.deckRefs, randomGenerator);
     }
 
     /**
@@ -162,23 +166,23 @@ export class DeckZone extends ZoneAbstract<IPlayableCard, IDeckZoneState> implem
         for (const card of Helpers.asArray(cards)) {
             Contract.assertTrue(card.isPlayable());
 
-            const foundCardInDeckIdx = this.tryGetCardIdx(card, this.state.deck);
+            const foundCardInDeckIdx = this.tryGetCardIdx(card, this.deckRefs);
             Contract.assertNotNullLike(
                 foundCardInDeckIdx,
                 `Attempting to move card ${card.internalName} to the searching area of ${this} but it is not in the deck. Its current zone is ${card.zone}.`
             );
 
-            this.state.deck.splice(foundCardInDeckIdx, 1);
-            this.state.searchingCards.push(card.getRef());
+            this.deckRefs.splice(foundCardInDeckIdx, 1);
+            this.searchingCardsRefs.push(card.getRef());
         }
 
         triggeringEvent.addCleanupHandler(() => {
             for (const card of this.searchingCards) {
-                Contract.assertFalse(this.state.deck.some((x) => x.uuid === card.uuid), `Attempting to move ${card.internalName} back to deck from search area but it is already in the deck`);
-                this.state.deck.push(card.getRef());
+                Contract.assertFalse(this.deckRefs.some((x) => x.uuid === card.uuid), `Attempting to move ${card.internalName} back to deck from search area but it is already in the deck`);
+                this.deckRefs.push(card.getRef());
             }
 
-            this.state.searchingCards = [];
+            this.searchingCardsRefs = [];
         });
     }
 

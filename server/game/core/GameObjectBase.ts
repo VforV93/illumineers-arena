@@ -1,6 +1,7 @@
 import type Game from './Game';
 import { registerStateBase } from './state/class-decorators';
 import { statePrimitiveSetOnce } from './state/state-decorators';
+import * as Contract from './utils/Contract';
 import * as Helpers from './utils/Helpers';
 
 export interface IGameObjectBaseState {
@@ -26,6 +27,11 @@ export interface GameObjectRef<T extends GameObjectBase = GameObjectBase> {
     uuid: string;
 }
 
+// NOTE: the canonical branded `GameObjectId<T>` lives in `snapshot/SnapshotInterfaces.ts`. We
+// don't import it here to avoid a circular dep — when state fields migrate from
+// `GameObjectRef<T>` to `GameObjectId<T>` (Phase H follow-up), `getObjectId()` will land on
+// this class and consume that type.
+
 /**
  * GameObjectBase simply defines this as an object with state, and with a unique identifier.
  */
@@ -42,16 +48,31 @@ export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjec
      * GO holds a ref to it. Subclasses set this to `true` when their identity must
      * survive snapshots regardless of reachability (e.g. `StateWatcher`).
      *
-     * Read by the snapshot machinery's reachability sweep (Phase C+).
+     * Read by the snapshot machinery's reachability sweep.
      */
     public alwaysTrackState = false;
 
+    private _cannotHaveRefs = false;
+    private _hasRef = false;
+
+    public get cannotHaveRefs(): boolean {
+        return this._cannotHaveRefs;
+    }
+
     /**
-     * Stubbed to always return true in PR 30.2 — proper reachability tracking lands in PR 31
-     * along with `removeUnusedGameObjects`. Returning true here keeps every GO in the registry
-     * (no GC), which is the safe behavior pre-orchestrator.
+     * True if at least one ref to this GO has been created (via {@link getRef}) OR if
+     * {@link alwaysTrackState} is set. Used by `removeUnusedGameObjects` to garbage-collect
+     * GOs that were never wired into the game state.
+     *
+     * NOTE: PR 34.1 keeps this stubbed to `true` (matches the pre-existing PR 30.2 behavior —
+     * no GC). The `_hasRef` field is wired but no caller flips it yet. PR 34.2 will:
+     *   1. Make `getRef()` call `markReferenced()` to set `_hasRef = true`.
+     *   2. Flip this getter to return `this._hasRef || this.alwaysTrackState`.
      */
-    public readonly hasRef = true;
+    // eslint-disable-next-line @typescript-eslint/class-literal-property-style
+    public get hasRef(): boolean {
+        return true;
+    }
 
     @statePrimitiveSetOnce<string>() public accessor uuid!: string;
 
@@ -86,6 +107,35 @@ export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjec
      */
     public getState() {
         return structuredClone(this.state);
+    }
+
+    /**
+     * Returns the live state object without cloning. Use only for serialization paths
+     * (e.g. `v8.serialize` inside `buildGameStateForSnapshot`) where the consumer immediately
+     * makes its own copy. Mutating this reference outside that context will silently corrupt
+     * snapshots.
+     * @deprecated Be ***very*** careful — this returns a direct reference and should never be stored.
+     */
+    public getStateUnsafe(): T {
+        return this.state;
+    }
+
+    /**
+     * Returns a debug-friendly name for this GO (e.g. for assertion messages). Subclasses
+     * override to produce more useful labels (e.g. Card returns the card's title).
+     */
+    public getGameObjectName(): string {
+        return 'GameObject';
+    }
+
+    /**
+     * Marks this GO as cannot-have-refs. Used by `createWithoutRefsUnsafe` (forthcoming) to opt a
+     * transient GO out of the registry / reachability sweep. Throws if any ref has already been
+     * created.
+     */
+    public setCannotHaveRefs(): void {
+        Contract.assertFalse(this._hasRef, `Attempting to set cannotHaveRefs=true on ${this.getGameObjectName()} (UUID: ${this.uuid}) but it already has refs (hasRef: true)`);
+        this._cannotHaveRefs = true;
     }
 
     /**
@@ -140,6 +190,18 @@ export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjec
      */
     public getObject<T extends GameObjectBase>(ref: GameObjectRef<T>): T {
         return this.game.gameObjectManager.get(ref);
+    }
+
+    // ==================== PROTECTED METHODS ====================
+
+    /**
+     * Records that a reference to this GO exists. PR 34.2 will wire this into {@link getRef}.
+     * Forceteki additionally calls `assertInitialized` here — illumineers defers that until the
+     * `initialize()` lifecycle is wired through production.
+     */
+    protected markReferenced(operation: string): void {
+        Contract.assertFalse(this.cannotHaveRefs, `Attempting to ${operation} for ${this.getGameObjectName()} (UUID: ${this.uuid}) but it cannot have refs (cannotHaveRefs: true)`);
+        this._hasRef = true;
     }
 
     // ==================== PROTECTED METHODS ====================

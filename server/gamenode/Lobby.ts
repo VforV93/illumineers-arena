@@ -19,6 +19,7 @@ import type { IDeckValidationFailures } from '../utils/deck/DeckInterfaces';
 import { diceCustomizationForRole } from '../utils/dice/diceCustomization';
 import { ScoreType } from '../utils/deck/DeckInterfaces';
 import type { GameConfiguration } from '../game/core/GameInterfaces';
+import { UndoMode } from '../game/core/snapshot/SnapshotManager';
 import { logger } from '../logger';
 import { GameMode } from '../GameMode';
 import Game from '../game/core/Game';
@@ -109,6 +110,9 @@ export class Lobby {
     private readonly lobbyCreateTime: Date = new Date();
     private readonly previousAuthenticatedStatusByUser = new Map<string, boolean>();
     private readonly discordDispatcher: DiscordDispatcher;
+
+    // configurable lobby properties
+    private undoMode: UndoMode = UndoMode.Free;
 
     private game?: Game | null;
     public get isGameOngoing(): boolean {
@@ -219,6 +223,10 @@ export class Lobby {
         this.gameFormat = gameFormat;
         this.server = gameServer;
         this.discordDispatcher = discordDispatcher;
+        // Private and Bot lobbies default to Free undo; Quick/Ranked default to Request (confirmation required).
+        this.undoMode = (matchmakingType === MatchmakingType.Private || matchmakingType === MatchmakingType.Bot || matchmakingType === MatchmakingType.Custom)
+            ? UndoMode.Free
+            : UndoMode.Request;
 
         switch (gamesToWinMode) {
             case GamesToWinMode.BestOfOne:
@@ -1801,6 +1809,7 @@ export class Lobby {
             players,
             cardDataGetter: this.cardDataGetter,
             useActionTimer: this.useActionTimers,
+            undoMode: this.undoMode,
             preselectedFirstPlayerId: this.determineFirstPlayer(),
             pushUpdate: () => this.sendGameState(this.game),
             buildSafeTimeout: (callback: () => void, delayMs: number, errorMessage: string) =>

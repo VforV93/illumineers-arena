@@ -225,6 +225,15 @@ const jit = it;
  */
 global.undoIt = function(expectation, assertion, timeout) {
     jit(expectation + ' (with Undo)', async function() {
+        // Skip the rollback wrapper when this test isn't inside an `integration()` block —
+        // unit specs (e.g. state-decorator tests) don't have a contextRef populated. Falling
+        // through to undoIt would crash when reading `this.contextRef.context`. ENABLE_UNDO_ALL_TESTS
+        // routes every `it` here, so this guard keeps non-integration tests intact.
+        if (!this.contextRef || !this.contextRef.context || !this.contextRef.snapshot) {
+            await assertion();
+            return;
+        }
+
         /** @type {LorcanaTestContext} */
         const context = this.contextRef.context;
         const snapshotUtils = this.contextRef.snapshot;
@@ -266,6 +275,11 @@ global.undoIt = function(expectation, assertion, timeout) {
 
 global.undoFit = function(expectation, assertion, timeout) {
     fit(expectation + ' (with Undo)', async function() {
+        if (!this.contextRef || !this.contextRef.context || !this.contextRef.snapshot) {
+            await assertion();
+            return;
+        }
+
         /** @type {LorcanaTestContext} */
         const context = this.contextRef.context;
         const snapshotUtils = this.contextRef.snapshot;

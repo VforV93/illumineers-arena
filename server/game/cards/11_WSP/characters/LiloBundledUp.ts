@@ -1,4 +1,3 @@
-import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { DamageModificationType } from '../../../core/Constants';
 

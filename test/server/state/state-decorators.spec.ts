@@ -107,7 +107,11 @@ describe('@stateRefRequired', () => {
         host.game = reg.game;
 
         // Decorator now calls go.getObjectId() (string), not go.getRef() (object).
-        const obj = reg.register('go-1', { uuid: 'go-1', getObjectId: () => 'go-1' } as { uuid: string });
+        const registered: { uuid: string; getObjectId: () => string } = {
+            uuid: 'go-1',
+            getObjectId: () => 'go-1',
+        };
+        const obj = reg.register('go-1', registered);
         host.target = obj;
 
         expect(host.target).toBe(obj);

@@ -327,7 +327,10 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
                     additionalWillpower: this.getAdditionalStatValue(StatType.Willpower),
                     questValue: this.getQuestValue(),
                     keywords: this.buildKeywordsSummary(),
-                    charactersInIds: this.charactersIn?.map((card) => card.uuid) || undefined,
+                    charactersInIds:
+                        this.charactersInRefs != null
+                            ? this.charactersInRefs.map((id) => this.game.gameObjectManager.get(id).uuid)
+                            : undefined,
                     isDefender: this.isInPlay() && this.isDefending(),
                 };
             }
@@ -340,9 +343,12 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
 
         public override getCardState(): any {
             if (this.isInPlay()) {
+                const refs = this.charactersInRefs;
                 return {
                     ...super.getCardState(),
-                    charactersIn: this.charactersIn || undefined
+                    ...(refs != null
+                        ? { charactersIn: refs.map((id) => this.game.gameObjectManager.get(id)) }
+                        : {})
                 };
             }
         }

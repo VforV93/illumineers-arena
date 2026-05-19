@@ -1,12 +1,10 @@
-/* global undoIntegration */
-
 // OQ-P1: GameStateBuilder.setupGameStateAsync bypasses the 60-card deck minimum for tests.
 // DeckBuilder.customDeck() is used by the test harness and does NOT enforce a minimum deck size —
 // it just converts named card strings into card objects. The 60-card check only fires in the
 // production Lobby/DeckValidator path, which is skipped when tests call game.initialiseAsync()
 // directly. Setup-phase specs below can use short decks freely.
 
-import { PhaseName } from '../../../server/game/core/Constants';
+import { PhaseName, WildcardZoneName } from '../../../server/game/core/Constants';
 
 describe('Snapshot types', function () {
     undoIntegration(function (contextRef) {
@@ -1081,20 +1079,81 @@ describe('Snapshot types', function () {
         // -------------------------------------------------------------------------
 
         describe('Phase snapshot rollback at start of Set or Draw phase', function () {
-            // P.0 prereq added Set/Draw arms to getEntryPointAfterRollback (collapse to
-            // StartOfReadyPhase). The engine accepts the rollback, but a default
-            // setupTestAsync({ phase: 'action' }) lands in ROUND 1's Action phase, and
-            // Game.initializePipelineForRound skips Ready/Set/Draw on the first round
-            // (`isFirstRound → skipReadySetDraw=true`), so no Set/Draw phase snapshots
-            // exist to roll back to. Reaching round 2 from `phase:'action'` requires
-            // both players to pass and the round to advance, which the harness doesn't
-            // expose simply. Defer until a multi-round setup helper lands.
-            xit('rollback to PhaseName.Set succeeds and restores pre-action state', function () {
-                // TODO(P.15 follow-up): need round-2 setup so Set phase snapshot exists
+            // Round 1 skips Ready/Set/Draw (Game.initializePipelineForRound: isFirstRound →
+            // skipReadySetDraw). After both players pass, round 2 runs Ready → Set → Draw →
+            // Action; Phase.takeStartOfPhaseSnapshot records PhaseName.Set / Draw snapshots.
+            // Rollback entry points for Set/Draw collapse to StartOfReadyPhase (SnapshotManager
+            // getEntryPointAfterRollback) and the pipeline replays from there.
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ['captain hook_forceful duelist'],
+                        inkwell: 5,
+                        deck: [
+                            'doc_bold knight',
+                            'gaston_arrogant hunter',
+                            'robin hood_archery contestant',
+                            'captain hook_forceful duelist',
+                            'doc_bold knight'
+                        ]
+                    },
+                    player2: {
+                        deck: [
+                            'captain hook_forceful duelist',
+                            'doc_bold knight',
+                            'gaston_arrogant hunter',
+                            'robin hood_archery contestant',
+                            'captain hook_forceful duelist'
+                        ]
+                    }
+                });
             });
 
-            xit('rollback to PhaseName.Draw succeeds and restores pre-action state', function () {
-                // TODO(P.15 follow-up): need round-2 setup so Draw phase snapshot exists
+            undoIt('rollback to PhaseName.Set succeeds and restores pre-action state', function () {
+                const { context } = contextRef;
+
+                context.player1.passAction();
+                context.player2.passAction();
+                expect(context.game.roundNumber).toBe(2);
+
+                context.player1.clickCard('captain hook_forceful duelist');
+                context.player1.clickPrompt('Play Captain Hook');
+                expect(context.player1.findCardByName('captain hook_forceful duelist', WildcardZoneName.Any)).toBeInZone(
+                    'character'
+                );
+
+                const rollbackResult = contextRef.snapshot.rollbackToSnapshot({
+                    type: 'phase',
+                    phaseName: PhaseName.Set
+                });
+                expect(rollbackResult).toBeTrue();
+
+                expect(context.game.roundNumber).toBe(2);
+                expect(context.player1.findCardByName('captain hook_forceful duelist', WildcardZoneName.Any)).toBeInZone('hand');
+            });
+
+            undoIt('rollback to PhaseName.Draw succeeds and restores pre-action state', function () {
+                const { context } = contextRef;
+
+                context.player1.passAction();
+                context.player2.passAction();
+                expect(context.game.roundNumber).toBe(2);
+
+                context.player1.clickCard('captain hook_forceful duelist');
+                context.player1.clickPrompt('Play Captain Hook');
+                expect(context.player1.findCardByName('captain hook_forceful duelist', WildcardZoneName.Any)).toBeInZone(
+                    'character'
+                );
+
+                const rollbackResult = contextRef.snapshot.rollbackToSnapshot({
+                    type: 'phase',
+                    phaseName: PhaseName.Draw
+                });
+                expect(rollbackResult).toBeTrue();
+
+                expect(context.game.roundNumber).toBe(2);
+                expect(context.player1.findCardByName('captain hook_forceful duelist', WildcardZoneName.Any)).toBeInZone('hand');
             });
         });
 

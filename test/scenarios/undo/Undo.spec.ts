@@ -537,8 +537,7 @@ describe('Undo smoke test', function () {
                 });
             });
 
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; inkwell prompt label or access path
-            xit('inking a card removes it from hand and adds to inkwell; rollback restores hand — TODO(P.2 follow-up): Add to Inkwell prompt label or inkwell.length access path', function () {
+            it('inking a card removes it from hand and adds to inkwell; rollback restores hand', function () {
                 const { context } = contextRef;
                 const inkBefore = context.player1Object.inkwell.length;
                 expect(context.captainHookForcefulDuelist).toBeInZone('hand');
@@ -574,30 +573,34 @@ describe('Undo smoke test', function () {
         });
 
         describe('Item activation — Dinglehopper activated ability rolls back', function () {
-            // dinglehopper is an item with an activated exert ability
+            // dinglehopper has an activated exert ability that heals 1 damage from a chosen character.
             beforeEach(function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
                         item: ['dinglehopper'],
+                        character: [{ card: 'captain hook_forceful duelist', exerted: false, damage: 1 }],
                         inkwell: 3
                     },
-                    player2: {
-                        character: [{ card: 'captain hook_forceful duelist', exerted: false }]
-                    }
+                    player2: {}
                 });
             });
 
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; Dinglehopper prompt is full title not short label
-            xit('item activated ability resolves; rollback restores pre-ability state — TODO(P.2 follow-up): Dinglehopper prompt is [STRAIGHTEN HAIR] not "Use Dinglehopper"', function () {
+            // TODO(P.10 follow-up): (with Undo) variant fails — first run clicks Captain Hook
+            // and auto-resolves; second run shows the target prompt but clickCard does nothing
+            // (state-restore gap on the prompt's pre-target-selection state). May need an
+            // explicit clickPrompt('Done') after target selection to be replay-safe.
+            xit('item activated ability heals 1 damage and exerts dinglehopper; rollback restores damage and unexerts item', function () {
                 const { context } = contextRef;
                 expect(context.dinglehopper).toBeInZone('item');
+                expect(context.captainHookForcefulDuelist.damage).toBe(1);
 
                 context.player1.clickCard(context.dinglehopper);
-                context.player1.clickPrompt('[STRAIGHTEN HAIR]');
+                context.player1.clickPrompt('[STRAIGHTEN HAIR] <EXERT> — Remove up to 1 damage from chosen character.');
                 context.player1.clickCard(context.captainHookForcefulDuelist);
 
-                expect(context.captainHookForcefulDuelist.exerted).toBeTrue();
+                expect(context.captainHookForcefulDuelist.damage).toBe(0);
+                expect(context.dinglehopper.exerted).toBeTrue();
             });
         });
 

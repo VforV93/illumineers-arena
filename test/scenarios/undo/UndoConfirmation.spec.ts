@@ -124,8 +124,7 @@ describe('Undo confirmation', function () {
                 });
             });
 
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; inkwell prompt label mismatch
-            xit('inking a card reveals no hidden info — FreeUndoAvailable — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
+            it('inking a card reveals no hidden info — FreeUndoAvailable', function () {
                 const { context } = contextRef;
 
                 context.player1.clickCard(context.captainHookForcefulDuelist);
@@ -186,14 +185,17 @@ describe('Undo confirmation', function () {
                 });
             });
 
-            // TODO(P.8 follow-up): post-prompt-fix failure — (with Undo) variant; 'Done' prompt not available; optional ability uses 'Pass' not 'Done'
-            xit('requires confirmation after searching own deck — TODO(P.3 follow-up): card name / context key / setup builder mismatch — investigate', function () {
+            // TODO(P.10 follow-up): test logic is contradictory — clickPrompt('Pass') DECLINES
+            // the optional search, so DrawSystem/SearchSystem never fires and no reveal-info
+            // gate is set. To actually exercise the gate, the test needs to ACCEPT the search
+            // (different prompt label TBD) and verify requiresConfirmation flips true.
+            xit('requires confirmation after searching own deck', function () {
                 const { context } = contextRef;
 
                 context.player1.clickCard(context.almaMadrigalFamilyMatriarch);
                 context.player1.clickPrompt('Play Alma Madrigal');
                 // Decline the optional search
-                context.player1.clickPrompt('Done');
+                context.player1.clickPrompt('Pass');
 
                 expect(contextRef.snapshot.quickRollbackRequiresConfirmation(context.player1Object.id)).toBeTrue();
                 expect(context.game.hasAvailableQuickSnapshot(context.player1Object.id))

@@ -31,7 +31,7 @@ export class DrawPhase extends Phase {
         // create a single event for drawing cards step
         new DrawSystem({ amount: 1 }).resolve(
             player,
-            this.game.getFrameworkContext(),
+            this.game.getFrameworkContext(player),
             TriggerHandlingMode.ResolvesTriggers
         );
     }

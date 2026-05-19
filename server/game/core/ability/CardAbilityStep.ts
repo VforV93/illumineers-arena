@@ -13,11 +13,13 @@ import type { IAbilityPropsWithSystems } from '../../Interfaces.js';
 import type { GameSystem } from '../gameSystem/GameSystem.js';
 import type { FormatMessage, MsgArg } from '../chat/GameChat.js';
 import * as ChatHelpers from '../chat/ChatHelpers';
+import { registerState } from '../state/class-decorators.js';
 
 /**
  * Represents one step from a card's text ability. Checks are simpler than for a
  * full card ability, since it is assumed the ability is already resolving (see `CardAbility.js`).
  */
+@registerState({ copyMode: 'shallow', autoInitialize: false })
 export class CardAbilityStep extends PlayerOrCardAbility {
     private handler: (context: AbilityContext) => void;
 

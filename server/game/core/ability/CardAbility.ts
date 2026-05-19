@@ -7,11 +7,13 @@ import type Game from '../Game';
 import { CardAbilityStep } from './CardAbilityStep';
 import type { AbilityContext } from './AbilityContext';
 import type { IPlayerOrCardAbilityState } from './PlayerOrCardAbility';
+import { registerStateBase } from '../state/class-decorators';
 
 export interface ICardAbilityState extends IPlayerOrCardAbilityState {
     placeholder?: false;
 }
 
+@registerStateBase()
 export abstract class CardAbility extends CardAbilityStep {
     public readonly abilityIdentifier: string;
     public readonly gainAbilitySource: Card;

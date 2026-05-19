@@ -12,9 +12,10 @@ import * as Contract from '../utils/Contract';
 import type { ITriggeredAbilityTargetResolver } from '../../TargetInterfaces';
 import type { Player } from '../Player';
 import type { AbilityContext } from './AbilityContext';
+import { registerStateBase, registerState } from '../state/class-decorators';
 
 
-export interface ITriggeredAbillityState extends ICardAbilityState {
+export interface ITriggeredAbilityState extends ICardAbilityState {
     isRegistered: boolean;
 }
 interface IEventRegistration {
@@ -49,7 +50,8 @@ interface IEventRegistration {
  *            be in order to activate the reaction. Defaults to 'play area'.
  */
 
-export default class TriggeredAbility extends CardAbility {
+@registerStateBase()
+export abstract class TriggeredAbilityBase extends CardAbility {
     public readonly when?: WhenType;
     public readonly aggregateWhen?: (events: GameEvent[], context: TriggeredAbilityContext) => boolean;
     public readonly anyPlayer: boolean;
@@ -267,3 +269,6 @@ export default class TriggeredAbility extends CardAbility {
         }
     }
 }
+
+@registerState({ copyMode: 'shallow', autoInitialize: false })
+export default class TriggeredAbility extends TriggeredAbilityBase { }

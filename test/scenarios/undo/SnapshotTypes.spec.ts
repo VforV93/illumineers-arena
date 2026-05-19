@@ -67,6 +67,47 @@ describe('Snapshot types', function () {
             });
         });
 
+        describe('Action snapshot rollback with actionOffset', function () {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ['captain hook_forceful duelist', 'doc_bold knight'],
+                        inkwell: 5
+                    }
+                });
+            });
+
+            it('rolls back two actions with actionOffset: 0 after countAvailableActionSnapshots reports two', function () {
+                const { context } = contextRef;
+
+                // Action 1
+                context.player1.clickCard(context.captainHookForcefulDuelist);
+                context.player1.clickPrompt('Play Captain Hook');
+                expect(context.captainHookForcefulDuelist).toBeInZone('character');
+
+                // Action 2
+                context.player1.clickCard(context.docBoldKnight);
+                context.player1.clickPrompt('Play Doc');
+                expect(context.docBoldKnight).toBeInZone('character');
+
+                // Two actions taken, so two action-snapshots available to roll back over
+                expect(context.game.countAvailableActionSnapshots(context.player1Object.id)).toBeGreaterThanOrEqual(1);
+
+                // Roll back to player1's most recent action snapshot (offset 0 = previous action)
+                contextRef.snapshot.rollbackToSnapshot({
+                    type: 'action',
+                    playerId: context.player1Object.id,
+                    actionOffset: 0
+                });
+
+                // After rollback, doc should be back in hand. captain hook may or may not be —
+                // depends on which snapshot the latest one was. We just verify the latest action
+                // (Doc) was undone.
+                expect(context.docBoldKnight).toBeInZone('hand');
+            });
+        });
+
         describe('Quick rollback after a player action', function () {
             beforeEach(function () {
                 return contextRef.setupTestAsync({

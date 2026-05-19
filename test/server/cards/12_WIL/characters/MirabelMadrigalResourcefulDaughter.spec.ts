@@ -38,10 +38,10 @@ describe('Mirabel Madrigal Resourceful Daughter', function () {
 
                 expect(context.elsaSnowQueen.damage).toBe(1);
             });
+        });
 
-            it('should remove damage from an opposing character', function () {
-                const { context } = contextRef;
-
+        describe('[This Will Help] - removes damage from an opposing character', function () {
+            beforeEach(function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
                     player1: {
@@ -51,18 +51,20 @@ describe('Mirabel Madrigal Resourceful Daughter', function () {
                     player2: {
                         character: [{ card: 'pete_games referee', damage: 2 }]
                     }
-                }).then(function () {
-                    const { context } = contextRef;
-
-                    context.player1.clickCard(context.mirabelMadrigalResourcefulDaughter);
-                    context.player1.clickPrompt('Play Mirabel Madrigal');
-
-                    context.player1.setDistributeHealingPromptState(new Map([
-                        [context.peteGamesReferee, 2]
-                    ]));
-
-                    expect(context.peteGamesReferee.damage).toBe(0);
                 });
+            });
+
+            it('should remove damage from an opposing character', function () {
+                const { context } = contextRef;
+
+                context.player1.clickCard(context.mirabelMadrigalResourcefulDaughter);
+                context.player1.clickPrompt('Play Mirabel Madrigal');
+
+                context.player1.setDistributeHealingPromptState(new Map([
+                    [context.peteGamesReferee, 2]
+                ]));
+
+                expect(context.peteGamesReferee.damage).toBe(0);
             });
         });
     });

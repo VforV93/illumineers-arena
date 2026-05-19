@@ -17,7 +17,8 @@ const { QuickUndoAvailableState } = require('../../server/game/core/snapshot/Sna
 const GameFlowWrapper = require('./GameFlowWrapper.js');
 
 // set to true to run all tests with undo enabled
-const ENABLE_UNDO_ALL_TESTS = false;
+const ENABLE_UNDO_ALL_TESTS = true;
+// const ENABLE_UNDO_ALL_TESTS = false;
 
 // this is a hack to get around the fact that our method for checking spec failures doesn't work in parallel mode
 if (!jasmine.getEnv().configuration().random) {
@@ -161,10 +162,31 @@ global.integration = function (definitions, enableUndo = false) {
             gameStateBuilder.attachTestInfoToObj(newContext, gameFlowWrapper, 'player1', 'player2');
             gameStateBuilder.attachTestInfoToObj(contextRef, gameFlowWrapper, 'player1', 'player2');
 
+            // Undo-style tests allow up to 2 setupTestAsync calls per case (e.g. nested describe
+            // beforeEach hooks, or beforeEach + one call inside it). This must be set here — not
+            // only inside undoIt — because nested beforeEach runs before the it callback, and
+            // undoIt sets isUndoTest too late for that path. Matches forceteki intent when the
+            // suite runs with undo (ENABLE_UNDO_ALL_TESTS or integration(..., true)).
+            newContext.isUndoTest = ENABLE_UNDO_ALL_TESTS || enableUndo;
+
+            newContext.setupCallCount = 0;
+
             /**
              * @param {LorcanaTestOptions} options
              */
             const setupGameStateWrapperAsync = async (options) => {
+                // For undo tests allow at most 2 setup calls: one in beforeEach, one inside the
+                // it body (before the assertion). A third call is always a mistake. Mirrors forceteki.
+                const maxSetupCount = newContext.isUndoTest ? 2 : 1;
+                if (newContext.setupCallCount >= maxSetupCount) {
+                    throw new Error(
+                        `TestSetupError: There have been ${newContext.setupCallCount + 1} calls to setupTestAsync during this test ` +
+                        `(expected at most ${maxSetupCount}). Typical causes: setupTestAsync in both a beforeEach and inside the it body, ` +
+                        `or more than ${maxSetupCount} nested beforeEach setups when undo-style limits apply.`
+                    );
+                }
+                newContext.setupCallCount++;
+
                 // For undo tests we may invoke setup twice: once in beforeEach and once after the
                 // initial assertion. The startOfTestSnapshot guard means the second call returns
                 // early without re-running setup (the rollback restores state).

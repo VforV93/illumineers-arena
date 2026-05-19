@@ -92,6 +92,11 @@ interface LorcanaTestContext {
 
     startGameAsync(): Promise;
 
+    setupCallCount: number;
+
+    /** True when the suite runs undo-style tests ({@link ENABLE_UNDO_ALL_TESTS} or `integration(..., true)`). */
+    isUndoTest?: boolean;
+
     // To account for any dynamically added cards or objects, we have a free-form accessor.
     [field: string]: any;
 }

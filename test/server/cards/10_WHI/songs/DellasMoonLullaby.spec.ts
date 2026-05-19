@@ -1,6 +1,10 @@
 describe('Della\'s Moon Lullaby', function() {
     integration(function(contextRef) {
         describe('Della\'s Moon Lullaby\'s ability, Chosen opposing character gets -2<STRENGTH> until the start of your next turn. Draw a card.', function() {
+            // "Multiple opposing characters" is a sibling suite with its own single beforeEach — nested
+            // beforeEach + undo skips the inner setupTestAsync after the first snapshot.
+
+            describe('single opposing character', function () {
             beforeEach(function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
@@ -106,6 +110,7 @@ describe('Della\'s Moon Lullaby', function() {
 
                 // At start of player1's next turn, strength should return to normal
                 expect(context.elsaSnowQueen.getStrength()).toBe(initialStrength);
+            });
             });
 
             describe('when there are multiple opposing characters', function() {

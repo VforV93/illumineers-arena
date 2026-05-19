@@ -1,7 +1,7 @@
 import type { IGameObjectState } from './GameObject';
 import { GameObject } from './GameObject';
 import { registerState } from './state/class-decorators';
-import { statePrimitive, stateRefRequired, stateValue } from './state/state-decorators';
+import { statePrimitive, stateRefArray, stateRefRequired, stateValue } from './state/state-decorators';
 import type { LegalActivatedAbilityEntry } from './gameSteps/legalActionTypes';
 import type Game from './Game';
 import type { IUser } from '../../Settings';
@@ -48,6 +48,7 @@ export interface IPlayerState extends IGameObjectState {
     decklist: IDeckListForLoading | null;
     numInkableCards: number;
     lore: number;
+    costAdjusters: GameObjectId<CostAdjuster>[];
 }
 
 @registerState({ copyMode: 'shallow', autoInitialize: false })
@@ -87,7 +88,11 @@ export class Player extends GameObject<IPlayerState> {
     public readonly actionTimer: IActionTimer;
     private limitedPlayed: number;
 
-    private costAdjusters: any[];
+    @stateRefArray<CostAdjuster>() private accessor _costAdjusters: CostAdjuster[] = [];
+    private get costAdjusters(): CostAdjuster[] {
+        return this._costAdjusters;
+    }
+
     private abilityMaxByIdentifier: Record<string, any>;
     public promptedActionWindows: { setup?: boolean; action: boolean; ready: boolean };
 
@@ -178,8 +183,6 @@ export class Player extends GameObject<IPlayerState> {
         /** @type {Deck} */
         this.decklistNames = null;
 
-        /** @type {CostAdjuster[]} */
-        this.costAdjusters = [];
         this.abilityMaxByIdentifier = {}; // This records max limits for abilities
         this.promptedActionWindows = user.promptedActionWindows || {
             // these flags represent phase settings
@@ -362,7 +365,8 @@ export class Player extends GameObject<IPlayerState> {
      * @param {CostAdjuster} costAdjuster
      */
     public addCostAdjuster(costAdjuster: CostAdjuster) {
-        this.costAdjusters.push(costAdjuster);
+        // @stateRefArray requires assignment (not mutation) to update the underlying state.
+        this._costAdjusters = [...this._costAdjusters, costAdjuster];
     }
 
     /**
@@ -372,7 +376,8 @@ export class Player extends GameObject<IPlayerState> {
     public removeCostAdjuster(adjuster: CostAdjuster) {
         if (this.costAdjusters.includes(adjuster)) {
             adjuster.unregisterEvents();
-            this.costAdjusters = this.costAdjusters.filter((r) => r !== adjuster);
+            // @stateRefArray requires assignment (not mutation) to update the underlying state.
+            this._costAdjusters = this.costAdjusters.filter((r) => r !== adjuster);
         }
     }
 

@@ -247,14 +247,24 @@ class GameStateBuilder {
      * @param {any} toObj
      */
     attachAbbreviatedContextInfo(fromContext, toObj) {
-        if ('cardPropertyNames' in toObj) {
+        const names = fromContext.cardPropertyNames;
+        if (!names) {
             return;
         }
-
-        for (const cardName of fromContext.cardPropertyNames) {
+        // contextRef is reused across it() blocks in the same integration(). Without removing stale
+        // card keys, a second setupTestAsync (sibling describe / different deck) would hit the old
+        // early-return and leave abbreviated refs pointing at the previous game or missing new cards.
+        if (toObj.cardPropertyNames) {
+            for (const oldName of toObj.cardPropertyNames) {
+                if (!names.includes(oldName)) {
+                    delete toObj[oldName];
+                }
+            }
+        }
+        for (const cardName of names) {
             toObj[cardName] = fromContext[cardName];
         }
-        toObj.cardPropertyNames = [...fromContext.cardPropertyNames];
+        toObj.cardPropertyNames = [...names];
     }
 
     validateTopLevelOptions(options) {

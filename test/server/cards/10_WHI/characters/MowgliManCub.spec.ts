@@ -1,6 +1,9 @@
 describe('Mowgli Man Cub', function() {
     integration(function(contextRef) {
         describe('Mowgli Man Cub\'s ability [HAVE A BETTER LOOK] When you play this character, chosen opponent reveals their hand and discards a non-character card of their choice.', function() {
+            // Sibling describes: one setupTestAsync each — nested beforeEach + undo skips inner setup.
+
+            describe('opponent has non-character cards in hand', function () {
             beforeEach(function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
@@ -50,6 +53,7 @@ describe('Mowgli Man Cub', function() {
                 if (remainingCharacter) {
                     expect(remainingCharacter).toBeInZone('hand');
                 }
+            });
             });
 
             describe('when the opponent has no non-character cards in hand', function () {

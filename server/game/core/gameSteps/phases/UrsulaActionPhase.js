@@ -1,6 +1,9 @@
 const { Phase } = require('./Phase.js');
-const { PhaseName, KeywordName } = require('../../Constants.js');
+const { PhaseName, KeywordName, CardType, ZoneName, TargetMode } = require('../../Constants.js');
+const { WildcardRelativePlayer } = require('../../Constants.js');
 const { SimpleStep } = require('../SimpleStep.js');
+const { SelectCardMode } = require('../PromptInterfaces.js');
+const CardSelectorFactory = require('../../cardSelector/CardSelectorFactory.js');
 
 /**
  * Ursula's action phase in DeepTrouble. Replaces the standard prompt-driven ActionPhase
@@ -72,50 +75,81 @@ class UrsulaActionPhase extends Phase {
                 continue;
             }
 
-            // 2) Reckless challenge fallback. Need a legal exerted human-controlled defender.
-            const defender = this.pickRecklessChallengeTarget(ursula, char);
-            if (!defender) continue;
+            // 2) Reckless challenge fallback. Need at least one legal defender.
+            const legalDefenders = this.collectLegalDefenders(ursula);
+            if (legalDefenders.length === 0) continue;
 
-            this.executeManualChallenge(char, defender);
+            // Per rules "players choose defender" — route a SelectCardPrompt to the first
+            // human in seat order. They see the prompt; other humans see a waiting indicator.
+            // Queue as a SimpleStep so each Reckless challenge resolves serially in pipeline order.
+            // Capture char and legalDefenders in closure for the queued step.
+            const attackerForStep = char;
+            this.game.queueSimpleStep(() => this.queueRecklessChallengePrompt(ursula, attackerForStep), 'ursulaRecklessChallenge');
         }
     }
 
     /**
-     * Pick a defender across all human boards: must be a character that's exerted (per Lorcana
-     * challenge rules). Respect Bodyguard precedence: if any defender on the targeted human's
-     * board has Bodyguard, the choice is restricted to bodyguards.
-     *
-     * Deterministic: lowest current strength among legal candidates, tiebreak by name.
+     * Collect all legal Reckless-challenge defender candidates: characters controlled by a human,
+     * in the Character zone, currently exerted. Bodyguard precedence: if any candidate has
+     * Bodyguard, restrict to bodyguards.
      */
-    pickRecklessChallengeTarget(ursula, _attacker) {
+    collectLegalDefenders(ursula) {
         const humans = (this.game.getOpponents ? this.game.getOpponents(ursula) : []).filter((p) => !p.isUrsula);
-        if (humans.length === 0) return null;
-
-        // Gather all exerted human characters across boards.
         let candidates = [];
-        for (const human of humans) {
-            if (typeof human.getPlayCharacters !== 'function') continue;
-            const chars = human.getPlayCharacters({}) || [];
-            for (const c of chars) {
+        for (const h of humans) {
+            if (typeof h.getPlayCharacters !== 'function') continue;
+            for (const c of (h.getPlayCharacters({}) || [])) {
                 if (c && c.exerted) candidates.push(c);
             }
         }
-        if (candidates.length === 0) return null;
-
-        // Bodyguard precedence: if any candidate has Bodyguard, restrict to bodyguards.
         const bodyguards = candidates.filter((c) =>
             typeof c.hasSomeKeyword === 'function' && c.hasSomeKeyword(KeywordName.Bodyguard)
         );
         if (bodyguards.length > 0) candidates = bodyguards;
+        return candidates;
+    }
 
-        // Lowest current strength wins. Stable tiebreak by name.
-        candidates.sort((a, b) => {
-            const sa = typeof a.getStrength === 'function' ? a.getStrength() : 0;
-            const sb = typeof b.getStrength === 'function' ? b.getStrength() : 0;
-            if (sa !== sb) return sa - sb;
-            return String(a.title || a.name || '').localeCompare(String(b.title || b.name || ''));
+    /**
+     * Open a SelectCardPrompt for a designated human asking them to pick the defender for an
+     * incoming Reckless challenge. The handler executes the manual challenge against the chosen
+     * card. If no legal defenders remain at prompt time (e.g. defenders were banished mid-turn)
+     * the step exits cleanly.
+     */
+    queueRecklessChallengePrompt(ursula, attacker) {
+        // Re-collect at prompt time in case board state changed since we queued this step.
+        const legal = this.collectLegalDefenders(ursula);
+        if (legal.length === 0) return;
+        if (!attacker || attacker.exerted || (typeof attacker.isInPlay === 'function' && !attacker.isInPlay())) return;
+
+        const humans = (this.game.getOpponents ? this.game.getOpponents(ursula) : []).filter((p) => !p.isUrsula);
+        if (humans.length === 0) return;
+        const chooser = humans[0];
+
+        const legalSet = new Set(legal);
+
+        const selector = CardSelectorFactory.create({
+            mode: TargetMode.Single,
+            cardTypeFilter: CardType.Character,
+            zoneFilter: ZoneName.Character,
+            controller: WildcardRelativePlayer.Any,
+            cardCondition: (card) => legalSet.has(card),
         });
-        return candidates[0];
+
+        const attackerTitle = attacker.title ?? attacker.name ?? 'an Ursula character';
+
+        this.game.promptForSelect(chooser, {
+            activePromptTitle: `Ursula challenges with ${attackerTitle} — choose the defender`,
+            waitingPromptTitle: `Waiting for an Illumineer to choose the defender for ${attackerTitle}`,
+            source: 'Ursula\'s Reckless Challenge',
+            isOpponentEffect: true,
+            selector,
+            selectCardMode: SelectCardMode.Single,
+            onSelect: (card) => {
+                const defender = Array.isArray(card) ? card[0] : card;
+                if (defender) this.executeManualChallenge(attacker, defender);
+                return true;
+            },
+        });
     }
 
     /**

@@ -67,6 +67,31 @@ describe('Snapshot types', function () {
             });
         });
 
+        describe('Quick rollback after a player action', function () {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ['captain hook_forceful duelist'],
+                        inkwell: 5
+                    }
+                });
+            });
+
+            it('quickRollback returns the played card to hand', function () {
+                const { context } = contextRef;
+
+                context.player1.clickCard(context.captainHookForcefulDuelist);
+                context.player1.clickPrompt('Play Captain Hook');
+                expect(context.captainHookForcefulDuelist).toBeInZone('character');
+
+                contextRef.snapshot.quickRollback(context.player1Object.id);
+
+                expect(context.captainHookForcefulDuelist).toBeInZone('hand');
+                expect(context.game.currentPhase).toBe(PhaseName.Action);
+            });
+        });
+
         describe('Manual snapshot taken mid-turn after partial actions', function () {
             beforeEach(function () {
                 return contextRef.setupTestAsync({

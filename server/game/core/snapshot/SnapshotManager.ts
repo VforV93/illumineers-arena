@@ -1,5 +1,6 @@
 import { PhaseName, SnapshotType } from '../Constants';
 import type Game from '../Game';
+import { PromptType } from '../gameSteps/PromptInterfaces';
 import * as Contract from '../utils/Contract';
 import type { MetaSnapshotArray } from './container/MetaSnapshotArray';
 import { QuickRollbackPoint } from './container/MetaSnapshotArray';
@@ -330,13 +331,44 @@ export class SnapshotManager {
     }
 
     /**
-     * Returns the snapshot type to do a quick rollback to, if available.
-     *
-     * TODO(PR 31.x): port forceteki's prompt-aware quick rollback selection, adapted
-     * for Lorcana's Ready/Set/Draw collapsed-phase model. Until then, default to Current.
+     * Returns the snapshot type to do a quick rollback to. Mirrors forceteki's prompt-aware
+     * selection, adapted for Lorcana:
+     *   - Lorcana has no Ready-phase resource-selection step (forceteki's Regroup-Resource
+     *     branch is omitted — locked Q5 collapses Ready/Set/Draw into a single timepoint).
+     *   - Mid-action prompt: roll back to start-of-action (Current).
+     *   - Stale-snapshot timepoints (StartOfPhase / EndOfPhase / ReadyCards) where no fresh
+     *     quick snapshot has been added since the last action: roll back to Current.
+     *   - Otherwise: roll back to Previous.
      */
-    private getQuickRollbackPoint(_playerId: string): QuickRollbackPoint {
-        return QuickRollbackPoint.Current;
+    private getQuickRollbackPoint(playerId: string): QuickRollbackPoint {
+        const player = this.#game.getPlayerById(playerId);
+        const playerPromptType = player?.promptState?.promptType;
+
+        // If we're mid-action and the active prompt is something other than the action window,
+        // roll back to start-of-action.
+        if (this.currentSnapshottedTimepointType === SnapshotTimepoint.Action && playerPromptType !== PromptType.ActionWindow) {
+            return QuickRollbackPoint.Current;
+        }
+
+        // If we're at a step that doesn't normally have a snapshot AND we haven't taken one
+        // for this timepoint yet, the previous snapshot is conceptually still "Current".
+        const stalePointTimepoints: SnapshotTimepoint[] = [
+            SnapshotTimepoint.ReadyCards,
+            SnapshotTimepoint.StartOfPhase,
+            SnapshotTimepoint.EndOfPhase,
+        ];
+        const mostRecentQuickId = this.quickSnapshots.get(playerId)?.getMostRecentSnapshotId();
+        if (
+            this.currentSnapshottedTimepointType != null &&
+            stalePointTimepoints.includes(this.currentSnapshottedTimepointType) &&
+            mostRecentQuickId != null &&
+            this.currentSnapshotId != null &&
+            mostRecentQuickId < this.currentSnapshotId
+        ) {
+            return QuickRollbackPoint.Current;
+        }
+
+        return QuickRollbackPoint.Previous;
     }
 
     private rollbackManualSnapshot(settings: IGetSnapshotSettings & { type: SnapshotType.Manual }): number {

@@ -7,7 +7,7 @@ const { AbilityContext } = require('./ability/AbilityContext.js');
 const { EventWindow, TriggerHandlingMode } = require('./event/EventWindow.js');
 const { SnapshotManager, UndoMode } = require('./snapshot/SnapshotManager.js');
 const { PerGameUndoLimit, UnlimitedUndoLimit } = require('./snapshot/UndoLimit.js');
-const { QuickUndoAvailableState } = require('./snapshot/SnapshotInterfaces.js');
+const { QuickUndoAvailableState, RollbackEntryPointType } = require('./snapshot/SnapshotInterfaces.js');
 const UndoConfirmationPrompt = require('./gameSteps/prompts/UndoConfirmationPrompt.js');
 const { OngoingEffectEngine } = require('./ongoingEffect/OngoingEffectEngine.js');
 const { CharacterPropertiesCard } = require('./card/propertyMixins/CharacterProperties.js');
@@ -1724,18 +1724,87 @@ class Game extends EventEmitter {
 
     /**
      * Rebuilds the game pipeline at the rollback entry point so play can resume.
-     *
-     * TODO(PR 36.3+): port forceteki's `initializePipelineForSetup` / `initializePipelineForRound`
-     * so this can dispatch on `entryPoint.type`. Until then, the throw below makes any rollback
-     * driven through {@link rollbackToSnapshotInternal} surface clearly that the pipeline rebuild
-     * is unimplemented — the existing low-level state restore (game.gameObjectManager.rollbackToSnapshot)
-     * remains usable for tests that don't drive the full Game rollback path.
-     *
      * @param {import('./snapshot/SnapshotInterfaces').IRollbackEntryPoint} entryPoint
      */
     postRollbackOperations(entryPoint) {
         Contract.assertNotNullLike(entryPoint);
-        throw new Error('postRollbackOperations: pipeline rebuild not yet ported (waiting on initializePipelineForSetup/Round).');
+        this.pipeline.clearSteps();
+        this.initializeCurrentlyResolving();
+        if (entryPoint.type === RollbackEntryPointType.Setup) {
+            this.initializePipelineForSetup(entryPoint.entryPoint);
+        } else if (entryPoint.type === RollbackEntryPointType.Round) {
+            this.initializePipelineForRound(entryPoint.entryPoint);
+        } else {
+            Contract.fail(`Unknown rollback entry point type: ${/** @type {*} */ (entryPoint).type}`);
+        }
+        this.pipeline.continue(this);
+    }
+
+    /**
+     * Rebuilds the pipeline so game play continues from the setup phase. Called by
+     * {@link postRollbackOperations} when rolling back into setup.
+     *
+     * TODO(PR 36.5+): thread {@link import('./gameSteps/phases/Phase').PhaseInitializeMode} through
+     * SetupPhase so this can resume mid-phase rather than rebuilding from the start.
+     *
+     * @param {import('./snapshot/SnapshotInterfaces').RollbackSetupEntryPoint | null} [_rollbackEntryPoint]
+     */
+    initializePipelineForSetup(_rollbackEntryPoint = null) {
+        this.pipeline.initialise([
+            new SetupPhase(this),
+            new SimpleStep(this, () => this.beginRound(), 'beginRound')
+        ]);
+    }
+
+    /**
+     * Rebuilds the pipeline so game play continues from the current round. Called by
+     * {@link postRollbackOperations} when rolling back into a round (Ready/Action).
+     *
+     * TODO(PR 36.5+): thread {@link import('./gameSteps/phases/Phase').PhaseInitializeMode} through
+     * ReadyPhase/ActionPhase so this can resume mid-phase rather than rebuilding from the start.
+     *
+     * @param {import('./snapshot/SnapshotInterfaces').RollbackRoundEntryPoint | null} [_rollbackEntryPoint]
+     */
+    initializePipelineForRound(_rollbackEntryPoint = null) {
+        const isFirstRound = this.actionPhaseActivePlayer == null;
+        if (isFirstRound) {
+            this.actionPhaseActivePlayer = this.initialFirstPlayer;
+        }
+
+        const steps = [];
+
+        steps.push(new SimpleStep(this, () => {
+            this.actionPhaseActivePlayer.passedActionPhase = false;
+        }, 'resetPassedActionPhase'));
+
+        steps.push(new SimpleStep(this, () => {
+            this.createEventAndOpenWindow(EventName.OnBeginRound, null, {}, TriggerHandlingMode.ResolvesTriggers);
+        }, 'onBeginRound'));
+
+        steps.push(new SimpleStep(this, () => {
+            if (this.actionPhaseActivePlayer === this.initialFirstPlayer) {
+                this.roundNumber++;
+            }
+        }, 'incrementRoundNumber'));
+
+        steps.push(new SimpleStep(this, () => {
+            this.actionPhaseActivePlayer.inkwellZone.hideInkedThisTurnCards();
+        }, 'hideInkedThisTurnCards'));
+
+        if (!isFirstRound) {
+            steps.push(new ReadyPhase(this));
+            steps.push(new SetPhase(this));
+            steps.push(new DrawPhase(this));
+        }
+        steps.push(new ActionPhase(this, () => this.getNextActionNumber()));
+
+        steps.push(new SimpleStep(this, () => this.roundEnded(), 'roundEnded'));
+        steps.push(new SimpleStep(this, () => {
+            this.rotateActivePlayer();
+        }, 'rotatePlayerAtRoundStart'));
+        steps.push(new SimpleStep(this, () => this.beginRound(), 'beginRound'));
+
+        this.pipeline.initialise(steps);
     }
 
     /**

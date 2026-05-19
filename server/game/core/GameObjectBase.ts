@@ -37,6 +37,15 @@ export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjec
     // own decorated accessors; the empty object is just the seed for the chain.
     protected state: T = {} as unknown as T;
 
+    /**
+     * If true, this GO's state is always included in snapshots — even if no other
+     * GO holds a ref to it. Subclasses set this to `true` when their identity must
+     * survive snapshots regardless of reachability (e.g. `StateWatcher`).
+     *
+     * Read by the snapshot machinery's reachability sweep (Phase C+).
+     */
+    public alwaysTrackState = false;
+
     @statePrimitiveSetOnce<string>() public accessor uuid!: string;
 
     /**
@@ -78,6 +87,22 @@ export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjec
      */
     // eslint-disable-next-line @typescript-eslint/no-empty-function
     public afterSetAllState() { }
+
+    /**
+     * A function for game to call on a GameObject that is being REMOVED during a
+     * snapshot rollback (i.e. the GO was created after the snapshot was taken, so
+     * restoring the snapshot drops it). Use this hook to unregister listeners,
+     * remove from external registries, or otherwise tear down the GO's external
+     * footprint.
+     *
+     * The `oldState` parameter is the GO's state at the moment of removal — useful
+     * if cleanup needs to read fields that the rollback has just overwritten.
+     *
+     * Default: no-op. Subclasses with external footprints (e.g. {@link StateWatcher},
+     * {@link AbilityLimit}'s event-listener subclasses) override this hook.
+     */
+    // eslint-disable-next-line @typescript-eslint/no-empty-function, @typescript-eslint/no-unused-vars
+    public cleanupOnRemove(oldState: T): void { }
 
     /**
      * Creates a reference to this game object.

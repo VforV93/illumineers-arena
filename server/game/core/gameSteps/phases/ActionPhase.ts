@@ -26,9 +26,16 @@ export class ActionPhase extends Phase {
         }
 
         // queueNextAction is the action loop. Skip it when the rollback target is end-of-phase
-        // (the loop already completed pre-snapshot).
+        // (the loop already completed pre-snapshot). When resuming inside the phase, reuse the
+        // snapshot's actionNumber for the first window — bumping it via getNextActionNumber()
+        // makes checkUpdateSnapshots take a fresh post-rollback snapshot and breaks consecutive
+        // undo (the new entry becomes the next "Previous" target, so undo loops between two
+        // states). Mirrors forceteki ActionPhase.ts:34 (`queueNextAction(game.actionNumber)`).
         if (initializeMode !== PhaseInitializeMode.RollbackToEndOfPhase) {
-            phaseSteps.push(new SimpleStep(this.game, () => this.queueNextAction(), 'queueNextAction'));
+            const reuseSnapshotActionNumber =
+                initializeMode === PhaseInitializeMode.RollbackToWithinPhase ||
+                initializeMode === PhaseInitializeMode.RollbackToStartOfPhase;
+            phaseSteps.push(new SimpleStep(this.game, () => this.queueNextAction(reuseSnapshotActionNumber), 'queueNextAction'));
         }
 
         phaseSteps.push(new SimpleStep(this.game, () => this.tearDownActionPhase(), 'tearDownActionPhase'));

@@ -1886,6 +1886,20 @@ class Game extends EventEmitter {
 
         const player = this.getPlayerById(playerId);
 
+        // Lorcana divergence from forceteki: turns are multi-action and only the
+        // active player acts during the Action phase. Hide undo for the inactive
+        // player during their opponent's turn — rolling back a stale cross-turn
+        // snapshot would rewind the opponent's whole turn, which is never the
+        // intent. Setup/Mulligan phases are excluded so both players can undo
+        // their own setup choices.
+        if (
+            this.currentPhase === PhaseName.Action &&
+            this.actionPhaseActivePlayer != null &&
+            this.actionPhaseActivePlayer.id !== playerId
+        ) {
+            return QuickUndoAvailableState.NoSnapshotAvailable;
+        }
+
         if (!this._snapshotManager.hasAvailableQuickSnapshot(playerId)) {
             return QuickUndoAvailableState.NoSnapshotAvailable;
         }

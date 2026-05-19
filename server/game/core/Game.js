@@ -721,6 +721,10 @@ class Game extends EventEmitter {
 
         for (const player of this.getPlayers()) {
             player.actionTimer.stop();
+
+            // Lock end-of-game state: any rollback past this snapshot must require confirmation,
+            // so a player can't silently undo the game's end.
+            this.snapshotManager.setRequiresConfirmationToRollbackCurrentSnapshot(player.id);
         }
 
         // Clear claim victory state if active (e.g. game ended via lore win while claim window was open)

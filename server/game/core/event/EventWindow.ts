@@ -195,10 +195,13 @@ export class EventWindow extends BaseStepWithPipeline {
     protected resolveEvents() {
         const eventsToResolve = this._events.sort((event) => event.order);
 
-        // we emit triggered abilities here to ensure that they get triggered in case e.g. an ability is blanked during event resolution
+        // we emit triggered abilities here to ensure that they get triggered in case e.g. an ability is blanked during event resolution.
+        // Scope the emit to THIS window's events — without the explicit argument, emitEvents fires
+        // across the parent window's accumulated triggeringEvents under PassesTriggersToParentWindow,
+        // re-registering parent triggers and (without K.3's duplicate guard) double-firing them.
         if (this.triggerHandlingMode !== TriggerHandlingMode.CannotHaveTriggers) {
             this._triggeredAbilityWindow.addTriggeringEvents(this._events);
-            this._triggeredAbilityWindow.emitEvents();
+            this._triggeredAbilityWindow.emitEvents(this._events);
         }
 
         for (const event of eventsToResolve) {

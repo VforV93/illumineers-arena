@@ -27,11 +27,11 @@ export default class FantasticalAndMagical extends SongCard {
             immediateEffect: AbilityHelper.immediateEffects.sequential((context) => {
                 // Find this song in the cards played this phase to get the singers
                 const playedEntry = this.cardsPlayedThisPhaseWatcher.getCurrentValue().find(
-                    (entry) => entry.card === context.source && entry.playEvent.playType === PlayType.PlayFromHandSingTogether
+                    (entry) => entry.card === context.source && entry.playType === PlayType.PlayFromHandSingTogether
                 );
 
-                // Get the singers from the play event (set in PlayActionAction.moveEventToDiscard from context.targets.cost)
-                const singers = playedEntry?.playEvent?.singers ?? [];
+                // Get the singers captured in the watcher entry (set in PlayActionAction.moveEventToDiscard from context.targets.cost)
+                const singers = playedEntry?.singers ?? [];
                 const singersCount = Array.isArray(singers) ? singers.length : 0;
                 return [
                     AbilityHelper.immediateEffects.draw({ target: context.player, amount: singersCount }),

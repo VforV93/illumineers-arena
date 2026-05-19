@@ -34,9 +34,9 @@ export default class GoldenHarpEnchanterOfTheLand extends CharacterCard {
                     (entry) =>
                         entry.card.isSong() &&
                         entry.card.controller === context.source.controller &&
-                        (entry.playEvent.playType === PlayType.PlayFromHand ||
-                          entry.playEvent.playType === PlayType.PlayFromHandSing ||
-                          entry.playEvent.playType === PlayType.PlayFromHandSingTogether)
+                        (entry.playType === PlayType.PlayFromHand ||
+                          entry.playType === PlayType.PlayFromHandSing ||
+                          entry.playType === PlayType.PlayFromHandSingTogether)
                 ),
                 onTrue: AbilityHelper.immediateEffects.defeat((ctx) => ({ target: ctx.source })),
                 onFalse: AbilityHelper.immediateEffects.noAction(),

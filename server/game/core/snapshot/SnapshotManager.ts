@@ -371,12 +371,14 @@ export class SnapshotManager {
         return QuickRollbackPoint.Previous;
     }
 
-    private rollbackManualSnapshot(settings: IGetSnapshotSettings & { type: SnapshotType.Manual }): number {
+    private rollbackManualSnapshot(settings: IGetSnapshotSettings & { type: SnapshotType.Manual }): number | null {
         const rolledBackSnapshotIdx = this.manualSnapshots.get(settings.playerId)?.rollbackToSnapshot(settings.snapshotId ?? 0);
 
-        Contract.assertNotNullLike(rolledBackSnapshotIdx, `Manual snapshot with ID ${settings.snapshotId} does not exist for player ${settings.playerId}.`);
-
-        return rolledBackSnapshotIdx;
+        // Null means the snapshot either never existed or was already cleared by a prior rollback
+        // (e.g. a phase-snapshot rollback calls clearNewerSnapshots, which removes manual snapshots
+        // taken after the rollback point). Returning null lets the caller treat this as
+        // { success: false } rather than throwing — mirrors forceteki's graceful-skip behaviour.
+        return rolledBackSnapshotIdx ?? null;
     }
 
     private checkGetOffset(offsetValue: number | undefined) {

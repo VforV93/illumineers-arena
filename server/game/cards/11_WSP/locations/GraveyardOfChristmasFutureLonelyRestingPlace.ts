@@ -26,7 +26,7 @@ export default class GraveyardOfChristmasFutureLonelyRestingPlace extends Locati
                 onSetPhase: (event, context) => context.game.actionPhaseActivePlayer === context.source.owner && context.source.numberOfCardsUnder() > 0
             },
             optional: true,
-            immediateEffect: AbilityHelper.immediateEffects.moveSpecificCard((context) => ({ target: context.source.underZone.getCards() })),
+            immediateEffect: AbilityHelper.immediateEffects.moveSpecificCard((context) => ({ target: context.source.underZone?.getCards() ?? [] })),
             ifYouDo: (ifYouDoContext) => ({
                 title: 'Banish this location.',
                 thenCondition: () => ifYouDoContext.events[0].totalMoved > 0,

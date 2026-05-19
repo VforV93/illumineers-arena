@@ -1221,7 +1221,7 @@ class Game extends EventEmitter {
      * @returns {Array}
      */
     getAllFaceupCardsUnder(player) {
-        return this.findAnyCardsInPlay((card) => card.owner === player).flatMap((card) => (card.underZone.cards.filter((c) => !c.facedown)));
+        return this.findAnyCardsInPlay((card) => card.owner === player).flatMap((card) => (card.underZone?.cards.filter((c) => !c.facedown) ?? []));
     }
 
     /**

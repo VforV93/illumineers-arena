@@ -38,7 +38,7 @@ export function WithItemProperties<TBaseClass extends InPlayCardConstructor<TSta
         }
 
         public override moveTo(targetZoneName: MoveZoneDestination, initializeCardState: InitializeCardStateOption = InitializeCardStateOption.Initialize) {
-            if (!EnumHelpers.isPlay(targetZoneName as ZoneName) && this.state.underZone != null) {
+            if (!EnumHelpers.isPlay(targetZoneName as ZoneName) && this.underZone != null) {
                 for (const cardUnder of [...this.underZone.cards]) {
                     cardUnder.moveTo(targetZoneName, initializeCardState);
                 }

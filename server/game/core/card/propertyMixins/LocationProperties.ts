@@ -21,6 +21,7 @@ import type { ICardWithPrintedMoveCostProperty } from './PrintedMoveCost';
 import { WithPrintedMoveCost } from './PrintedMoveCost';
 import { WithPrintedQuestValue, type ICardWithPrintedQuestValueProperty } from './PrintedQuestValue';
 import * as Contract from '../../utils/Contract';
+import { stateValue } from '../../state/state-decorators';
 import type { IOngoingCardEffect } from '../../ongoingEffect/IOngoingCardEffect';
 import { WithUnderZone, type ICardWithUnderZoneProperty } from './UnderZone';
 import * as EnumHelpers from '../../utils/EnumHelpers';
@@ -31,7 +32,7 @@ import type { EffectAbility } from '../../ability/EffectAbility';
 import type { PlayerOrCardAbility } from '../../ability/PlayerOrCardAbility';
 
 export interface ILocationPropertiesCardState extends IInPlayCardState {
-    charactersIn: GameObjectRef<ICharacterCard>[] | null;
+    charactersInRefs: GameObjectRef<ICharacterCard>[] | null;
 }
 
 export interface ILocationCard extends IInPlayCard, ICardWithDamageProperty, ICardWithPrintedMoveCostProperty, ICardWithPrintedQuestValueProperty, ICardWithUnderZoneProperty {
@@ -68,23 +69,41 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
         protected boostActionAbility: EffectAbility;
         private expiredLastingEffectChangedRemainingHp = false;
 
+        @stateValue<GameObjectRef<ICharacterCard>[] | null>() protected accessor charactersInRefs: GameObjectRef<ICharacterCard>[] | null = null;
+
         public get defaultZone(): ZoneName.Location {
             return ZoneName.Location;
         }
 
         public get charactersIn(): ICharacterCard[] {
-            this.assertPropertyEnabledForZone(this.state.charactersIn, 'charactersIn');
-            return this.state.charactersIn.map((x) => this.game.gameObjectManager.get(x));
+            const refs = this.charactersInRefs;
+            this.assertPropertyEnabledForZone(refs, 'charactersIn');
+            if (refs == null) {
+                // assertPropertyEnabledForZone throws on null; this branch is unreachable but
+                // satisfies TS narrowing without using a non-null assertion.
+                return [];
+            }
+            return refs.map((x) => this.game.gameObjectManager.get(x));
         }
 
         public addCharacter(character: ICharacterCard) {
             Contract.assertTrue(character.isCharacter());
-            this.state.charactersIn.push(character.getRef());
+            const refs = this.charactersInRefs;
+            this.assertPropertyEnabledForZone(refs, 'charactersIn');
+            if (refs == null) {
+                return;
+            }
+            refs.push(character.getRef());
         }
 
         public removeCharacter(character: ICharacterCard) {
             Contract.assertTrue(character.isCharacter());
-            this.state.charactersIn = this.state.charactersIn.filter((x) => x.uuid !== character.uuid);
+            const refs = this.charactersInRefs;
+            this.assertPropertyEnabledForZone(refs, 'charactersIn');
+            if (refs == null) {
+                return;
+            }
+            this.charactersInRefs = refs.filter((x) => x.uuid !== character.uuid);
         }
 
         public emptyLocation() {
@@ -107,7 +126,7 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
 
         protected override setupDefaultState() {
             super.setupDefaultState();
-            this.state.charactersIn = null;
+            this.charactersInRefs = null;
         }
 
         protected override initializeStateForAbilitySetup() {
@@ -129,14 +148,14 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
         }
 
         protected setCharactersInEnabled(enabledStatus: boolean) {
-            this.state.charactersIn = enabledStatus ? [] : null;
+            this.charactersInRefs = enabledStatus ? [] : null;
         }
 
         // ***************************************** MISC HELPERS *****************************************
 
 
         public override moveTo(targetZoneName: MoveZoneDestination, initializeCardState: InitializeCardStateOption = InitializeCardStateOption.Initialize) {
-            if (!EnumHelpers.isPlay(targetZoneName as any) && this.state.underZone != null) {
+            if (!EnumHelpers.isPlay(targetZoneName as any) && this.underZone != null) {
                 for (const cardUnder of [...this.underZone.cards]) {
                     cardUnder.moveTo(targetZoneName, initializeCardState);
                 }

@@ -304,7 +304,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         }
 
         public hasBoosted(): boolean {
-            return this.state.underZone != null && this.underZone.getCards().length > 0;
+            return this.underZone != null && this.underZone.getCards().length > 0;
         }
 
         // ****************************************** CONSTRUCTOR ******************************************
@@ -454,7 +454,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             }
 
             // TODO: check the rules and understand what would happen if a boosted card is moved to a non-play zone
-            if (!EnumHelpers.isPlay(targetZoneName as any) && this.state.underZone != null) {
+            if (!EnumHelpers.isPlay(targetZoneName as any) && this.underZone != null) {
                 for (const cardUnder of [...this.underZone.cards]) {
                     cardUnder.moveTo(targetZoneName, initializeCardState);
                 }

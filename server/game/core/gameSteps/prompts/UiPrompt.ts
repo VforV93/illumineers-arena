@@ -18,6 +18,10 @@ export abstract class UiPrompt extends BaseStep {
     // this is passed to the FE for the sake of being able to inform the player by e.g. making a sound
     private playerIsNewlyActive = new Map<Player, boolean>();
 
+    /** Tracks every player who was rendered this prompt at least once — drives the
+     *  rollback-confirmation gate in `complete()`. */
+    private playersActiveForPrompt: Player[] = [];
+
     public constructor(game: Game) {
         super(game);
 
@@ -69,6 +73,34 @@ export abstract class UiPrompt extends BaseStep {
     public complete(): void {
         this.completed = true;
         this.game.setCurrentOpenPrompt(this.previousPrompt);
+
+        // If this prompt was shown to a non-active player and discloses new info to them,
+        // require opponent confirmation for the active player to roll back past this snapshot.
+        this.setRollbackConfirmation(this.playersActiveForPrompt);
+    }
+
+    /**
+     * Iterates the players who saw this prompt and, when the prompt is not for the
+     * action-phase active player AND it reveals new info to the opponent, flags the
+     * active player's current snapshot as requiring confirmation to undo.
+     */
+    protected setRollbackConfirmation(playersActiveForPrompt: Player[]): void {
+        for (const player of playersActiveForPrompt) {
+            if (this.game.actionPhaseActivePlayer && this.game.actionPhaseActivePlayer !== player && this.isOpponentRevealNewInfoPrompt()) {
+                this.game.snapshotManager.setRequiresConfirmationToRollbackCurrentSnapshot(this.game.actionPhaseActivePlayer.id);
+            }
+        }
+    }
+
+    /**
+     * Returns true if this prompt reveals new (hidden) information to its target player.
+     * Default true — almost every interactive prompt discloses something the opponent
+     * shouldn't be able to silently undo. Subclasses override to opt out (e.g. pure
+     * yes/no confirmations that reveal nothing).
+     */
+    // eslint-disable-next-line @typescript-eslint/class-literal-property-style
+    protected isOpponentRevealNewInfoPrompt(): boolean {
+        return true;
     }
 
     public override onMenuCommand(player: Player, arg: string, uuid: string, method: string): boolean {
@@ -88,6 +120,9 @@ export abstract class UiPrompt extends BaseStep {
     public setPrompt(): void {
         for (const player of this.game.getPlayers()) {
             if (this.activeCondition(player)) {
+                if (!this.playersActiveForPrompt.includes(player)) {
+                    this.playersActiveForPrompt.push(player);
+                }
                 player.activeForPreviousPrompt = true;
                 player.setPrompt(this.addButtonDefaultsToPrompt(this.activePrompt(player)));
 

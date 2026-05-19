@@ -1,8 +1,7 @@
 import { PhaseName } from '../../Constants';
 import type Game from '../../Game';
-import { Phase } from './Phase';
+import { Phase, PhaseInitializeMode } from './Phase';
 import { SimpleStep } from '../SimpleStep';
-// import type { SnapshotManager } from '../../snapshot/SnapshotManager';
 import { ActionWindow } from '../ActionWindow';
 
 export class ActionPhase extends Phase {
@@ -11,14 +10,11 @@ export class ActionPhase extends Phase {
     // each ActionWindow will use this handler to indicate if the window was passed or not
     private readonly passStatusHandler = (passed: boolean) => this.prevPlayerPassed = passed;
 
-    // private readonly snapshotManager: SnapshotManager;
-
     private prevPlayerPassed = false;
 
-    public constructor(game: Game, getNextActionNumber: () => number /* , snapshotManager: SnapshotManager */) {
+    public constructor(game: Game, getNextActionNumber: () => number) {
         super(game, PhaseName.Action);
 
-        // this.snapshotManager = snapshotManager;
         this.getNextActionNumber = getNextActionNumber;
 
         this.initialise([
@@ -29,6 +25,17 @@ export class ActionPhase extends Phase {
     }
 
     private setupActionPhase() {
+        // Quick start-of-action snapshots: when the action phase starts and a player has been
+        // prompted during the start-of-phase event window, store a Quick snapshot so they can
+        // unwind back to the prompt point. Only fires on Normal flow (not on rollback resume).
+        if (this.initializeMode === PhaseInitializeMode.Normal) {
+            for (const player of this.game.getPlayers()) {
+                if (this.game.hasBeenPrompted(player)) {
+                    this.game.snapshotManager.addQuickStartOfActionSnapshot(player.id);
+                }
+            }
+        }
+
         for (const player of this.game.getPlayers()) {
             player.resetForActionPhase();
         }
@@ -40,7 +47,6 @@ export class ActionPhase extends Phase {
             this.prevPlayerPassed,
             this.passStatusHandler,
             postUndo ? this.game.actionNumber : this.getNextActionNumber(),
-            // this.snapshotManager
         ));
 
         this.game.queueSimpleStep(() => this.rotateActiveQueueNextAction(), 'rotateActiveQueueNextAction');

@@ -44,7 +44,7 @@ export interface IPlayerState extends IGameObjectState {
     discardZone: GameObjectRef<DiscardZone>;
     outsideTheGameZone: GameObjectRef<OutsideTheGameZone>;
     deckZone: GameObjectRef<DeckZone>;
-    passedActionPhase: boolean;
+    passedActionPhase: boolean | null;
     decklist: IDeckListForLoading;
     numInkableCards: number;
     lore: number;
@@ -81,14 +81,6 @@ export class Player extends GameObject<IPlayerState> {
         return this.game.gameObjectManager.get(this.state.deckZone);
     }
 
-
-    public get passedActionPhase() {
-        return this.state.passedActionPhase;
-    }
-
-    public set passedActionPhase(value: boolean | null) {
-        this.state.passedActionPhase = value;
-    }
 
     public get decklist(): IDeckListForLoading {
         return this.state.decklist;
@@ -480,6 +472,8 @@ export class Player extends GameObject<IPlayerState> {
     public get exertedInkCount() {
         return this.inkwellZone.exertedInkCount;
     }
+
+    @statePrimitive() public accessor passedActionPhase: boolean | null = false;
 
     @statePrimitive() public accessor numInkableCards: number = 1;
 

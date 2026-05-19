@@ -4,6 +4,7 @@ import { SimpleStep } from '../SimpleStep';
 import { PhaseName, SnapshotType } from '../../Constants';
 import { SequentialMulliganStep } from '../SequentialMulliganStep';
 import { SnapshotTimepoint } from '../../snapshot/SnapshotInterfaces';
+import type { IStep } from '../IStep';
 
 export class SetupPhase extends Phase {
     public constructor(game: Game, initializeMode: PhaseInitializeMode = PhaseInitializeMode.Normal) {
@@ -12,11 +13,29 @@ export class SetupPhase extends Phase {
         this.game.currentPhase = name;
         // SetupPhase still bypasses Phase.initialise — it builds its own pipeline because the
         // mulligan flow has its own snapshotting. Phase.initialise alignment ships in PR I.2.
-        this.pipeline.initialise([
-            new SimpleStep(game, () => this.takeStartOfSetupSnapshot(), 'takeStartOfSetupSnapshot'),
-            new SimpleStep(game, () => this.drawStartingHands(), 'drawStartingHands'),
-            new SimpleStep(game, () => this.takeMulliganSnapshot(), 'takeMulliganSnapshot'),
+        const isRollback = initializeMode === PhaseInitializeMode.RollbackToWithinPhase;
+
+        // Pre-mulligan: start-of-phase snapshot, draw starting hands, take pre-mulligan snapshot.
+        // Skip on rollback — the rolled-back state already has 7 cards in hand and re-running
+        // drawStartingHands would duplicate them (giving 14). Mirrors forceteki SetupPhase.ts:23-29.
+        const setupSteps: IStep[] = [];
+        if (!isRollback) {
+            setupSteps.push(
+                new SimpleStep(game, () => this.takeStartOfSetupSnapshot(), 'takeStartOfSetupSnapshot'),
+                new SimpleStep(game, () => this.drawStartingHands(), 'drawStartingHands'),
+                new SimpleStep(game, () => this.takeMulliganSnapshot(), 'takeMulliganSnapshot'),
+            );
+        }
+
+        // Mulligan prompt: always runs when rolling back (so the user can redo their choice) and
+        // on Normal flow. Mirrors forceteki SetupPhase.ts:32-37.
+        const mulliganSteps: IStep[] = [
             new SequentialMulliganStep(game),
+        ];
+
+        this.pipeline.initialise([
+            ...setupSteps,
+            ...mulliganSteps,
             // new InkPrompt(game, 1),
 
             new SimpleStep(game, () => this.endPhase(initializeMode), 'endPhase')

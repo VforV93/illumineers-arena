@@ -135,32 +135,22 @@ export interface ICanRollBackResult {
 }
 
 /**
- * Canonical IGameState — POJO migration target for Game.state, mirrors forceteki.
- * Game.state currently uses {@link IGameStateRuntime} (the legacy ref-based shape);
- * PR 30.4 / PR 31 migrates Game.state to this shape and drops IGameStateRuntime.
+ * IGameState — POJO mirrored on `Game.state` for snapshotting via v8.serialize.
+ *
+ * **Divergences from forceteki** (deferred):
+ * - Player/Card refs are stored as `GameObjectRef<T>` (illumineers idiom — `{ isRef: true, uuid }`)
+ *   rather than forceteki's branded `GameObjectId<T>`. Adopting the branded-string idiom
+ *   requires migrating `getRef()` → `getObjectId()` across all GO call sites and updating
+ *   `gameObjectManager.get()` to accept the branded string. Tracked as a separate future PR.
+ * - Lorcana-specific fields (`firstPlayerChooser`, `currentMulliganPlayer`,
+ *   `resolvedFirstPlayerChooserId`) drive the mulligan and first-player selection flows;
+ *   forceteki has no analogue.
+ * - Forceteki has `currentPhase` and `movedCards` on `Game.state`; illumineers stores those
+ *   on `Game` directly. Migrating them into `state` would touch every getter that reads
+ *   `game.currentPhase` / `game.movedCards` — out of scope for the snapshot/undo subsystem,
+ *   which serializes `state` as-is.
  */
 export interface IGameState {
-    roundNumber: number;
-    actionNumber: number;
-    currentPhase: PhaseName;
-    initiativePlayer?: GameObjectId | null;
-    actionPhaseActivePlayer?: GameObjectId | null;
-    initialFirstPlayer?: GameObjectId | null;
-    allCards: GameObjectId[];
-    movedCards?: GameObjectId[];
-    isInitiativeClaimed?: boolean;
-    prevActionPhasePlayerPassed?: boolean;
-    lastGameEventId?: number;
-    winnerNames: string[];
-}
-
-/**
- * IGameStateRuntime — current (legacy) shape of Game.state, kept solely so that
- * Game.js's JSDoc and downstream type inference (e.g. Game.allCards) keep working
- * during the snapshot-store migration. Will be deleted in PR 30.4 / PR 31 when
- * Game.state migrates to the canonical {@link IGameState}.
- */
-export interface IGameStateRuntime {
     roundNumber: number;
     resolvedFirstPlayerChooserId: string | null;
     initialFirstPlayer: GameObjectRef<Player> | null;

@@ -305,8 +305,7 @@ class Game extends EventEmitter {
         /** @private @type {boolean} */
         this._serializationFailure = false;
 
-        // TODO(PR 30.4 / PR 31): swap to canonical IGameState once Game.state migrates to the POJO target shape.
-        /** @type { import('./snapshot/SnapshotInterfaces').IGameStateRuntime } */
+        /** @type { import('./snapshot/SnapshotInterfaces').IGameState } */
         this.state = {
             initialFirstPlayer: null,  // TODO: rename this to decide first player
             firstPlayerChooser: null,

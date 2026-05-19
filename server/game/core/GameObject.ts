@@ -7,6 +7,7 @@ import type { IGameObjectBaseState } from './GameObjectBase';
 import { GameObjectBase } from './GameObjectBase';
 import type { Restriction } from './ongoingEffect/effectImpl/Restriction';
 import type { IOngoingCardEffect } from './ongoingEffect/IOngoingCardEffect';
+import { registerStateBase } from './state/class-decorators';
 
 export interface IGameObjectState extends IGameObjectBaseState {
     id: string;
@@ -14,6 +15,7 @@ export interface IGameObjectState extends IGameObjectBaseState {
 }
 
 // TODO: Rename to TargetableGameObject? Or something to imply this is a object with effects (as opposed to an Ability).
+@registerStateBase()
 export abstract class GameObject<T extends IGameObjectState = IGameObjectState> extends GameObjectBase<T> {
     private ongoingEffects = [] as IOngoingCardEffect[];
 

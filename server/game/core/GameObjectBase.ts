@@ -1,4 +1,5 @@
 import type Game from './Game';
+import { registerStateBase } from './state/class-decorators';
 import * as Contract from './utils/Contract';
 import * as Helpers from './utils/Helpers';
 
@@ -28,6 +29,7 @@ export interface GameObjectRef<T extends GameObjectBase = GameObjectBase> {
 /**
  * GameObjectBase simply defines this as an object with state, and with a unique identifier.
  */
+@registerStateBase()
 export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjectBaseState> implements IGameObjectBase<T> {
     protected state: T;
 

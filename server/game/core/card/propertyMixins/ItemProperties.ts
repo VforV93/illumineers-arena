@@ -50,7 +50,7 @@ export function WithItemProperties<TBaseClass extends InPlayCardConstructor<TSta
         protected override afterSetState(oldState) {
             super.afterSetState(oldState);
             // STATE: I don't wholly trust this covers all cases, but it's a good start at least.
-            if (oldState.zone?.uuid !== this.state.zone.uuid) {
+            if (oldState.zone?.uuid !== this.zone?.uuid) {
                 const oldZone = this.game.gameObjectManager.get<Zone>(oldState.zone);
                 this.movedFromZone = oldZone?.name;
                 this.resolveAbilitiesForNewZone();

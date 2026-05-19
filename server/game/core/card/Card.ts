@@ -21,7 +21,7 @@ import type { KeywordInstance, KeywordWithCostValues, KeywordWithNumericValue } 
 import type { KeywordName, MoveZoneDestination, Rarity } from '../Constants';
 import * as Contract from '../utils/Contract';
 import { registerStateBase } from '../state/class-decorators';
-import { statePrimitive } from '../state/state-decorators';
+import { stateRef, stateRefRequired, statePrimitive, stateValue } from '../state/state-decorators';
 import type { IConstantAbility } from '../ongoingEffect/IConstantAbility';
 import { OngoingEffectSource } from '../ongoingEffect/OngoingEffectSource';
 import { getPrintedAttributesOverride } from '../ongoingEffect/effectImpl/PrintedAttributesOverride';
@@ -75,7 +75,7 @@ export interface ICardState extends IOngoingEffectSourceState {
     hiddenForOpponent: boolean;
     inkedThisTurnVisible: boolean;
 
-    controllerRef: GameObjectRef<Player>;
+    controller: GameObjectRef<Player>;
 
     zone: GameObjectRef<Zone> | null;
     movedFromZone: ZoneName | null;
@@ -140,31 +140,14 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     protected disableWhenPlayedUsingShift = false;
     protected triggeredAbilities: TriggeredAbility[] = [];
 
+    @stateRefRequired<Player>() public accessor controller!: Player;
+    @stateRef<Zone>() public accessor zone: Zone | null = null;
+    @stateValue<ZoneName | null>() protected accessor movedFromZone: ZoneName | null = null;
+    @statePrimitive() public accessor facedown: boolean = false;
+    @statePrimitive() protected accessor hiddenForController: boolean = false;
+    @statePrimitive() protected accessor hiddenForOpponent: boolean = false;
+    @statePrimitive() public accessor inkedThisTurnVisible: boolean = false;
     @statePrimitive() public accessor nextAbilityIdx: number = 0;
-
-    protected get hiddenForController() {
-        return this.state.hiddenForController;
-    }
-
-    protected get hiddenForOpponent() {
-        return this.state.hiddenForOpponent;
-    }
-
-    public get inkedThisTurnVisible() {
-        return this.state.inkedThisTurnVisible;
-    }
-
-    public set inkedThisTurnVisible(value: boolean) {
-        this.state.inkedThisTurnVisible = value;
-    }
-
-    protected get movedFromZone() {
-        return this.state.movedFromZone;
-    }
-
-    protected set movedFromZone(value: ZoneName | null) {
-        this.state.movedFromZone = value;
-    }
 
     // eslint-disable-next-line @typescript-eslint/class-literal-property-style
     protected get overrideNotImplemented(): boolean {
@@ -207,18 +190,6 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
     public get backSideTitle(): string {
         return this._backSideTitle;
-    }
-
-    public get controller(): Player {
-        return this.game.gameObjectManager.get(this.state.controllerRef);
-    }
-
-    protected set controller(value: Player) {
-        this.state.controllerRef = value.getRef();
-    }
-
-    public get facedown(): boolean {
-        return this.state.facedown;
     }
 
     public get internalName(): string {
@@ -308,14 +279,6 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     /** This method is needed due to a bug in TypeScript with mix-ins and getters */
     protected getType(): CardType {
         return this.printedType;
-    }
-
-    public get zone(): Zone | null {
-        return this.state.zone ? this.game.gameObjectManager.get(this.state.zone) : null;
-    }
-
-    protected set zone(zone: Zone | null) {
-        this.state.zone = zone?.getRef();
     }
 
     public get zoneName(): ZoneName {
@@ -476,10 +439,10 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     protected override setupDefaultState() {
         super.setupDefaultState();
 
-        this.state.facedown = true;
-        this.state.hiddenForController = false;
-        this.state.hiddenForOpponent = false;
-        this.state.movedFromZone = null;
+        this.facedown = true;
+        this.hiddenForController = false;
+        this.hiddenForOpponent = false;
+        this.movedFromZone = null;
         this.nextAbilityIdx = 0;
     }
 
@@ -738,7 +701,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
      * @param targetZoneName Zone to move to
      */
     public moveTo(targetZoneName: MoveZoneDestination, initializeCardState: InitializeCardStateOption = InitializeCardStateOption.Initialize, index?: number) {
-        Contract.assertNotNullLike(this.state.zone, `Attempting to move card ${this.internalName} before initializing zone`);
+        Contract.assertNotNullLike(this.zone, `Attempting to move card ${this.internalName} before initializing zone`);
 
         const prevZone = this.zoneName;
         const resetController = EnumHelpers.zoneMoveRequiresControllerReset(prevZone, targetZoneName);
@@ -781,7 +744,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         this.postMoveSteps(prevZone, initializeCardState);
 
         if (facedown !== undefined) {
-            this.state.facedown = facedown;
+            this.facedown = facedown;
         }
     }
 
@@ -962,7 +925,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     protected updateKeywordAbilityEffects(from: ZoneName, to: ZoneName) { }
 
     public initializeZone(zone: Zone) {
-        Contract.assertIsNullLike(this.state.zone, `Attempting to initialize zone for card ${this.internalName} to ${zone.name} but it is already set`);
+        Contract.assertIsNullLike(this.zone, `Attempting to initialize zone for card ${this.internalName} to ${zone.name} but it is already set`);
 
         this.zone = zone;
 
@@ -982,47 +945,47 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
      * Subclass methods should override this and call the super method to ensure all statuses are set correctly.
      */
     protected initializeForCurrentZone(prevZone?: ZoneName) {
-        this.state.hiddenForOpponent = EnumHelpers.isHiddenFromOpponent(this.zoneName, RelativePlayer.Self);
+        this.hiddenForOpponent = EnumHelpers.isHiddenFromOpponent(this.zoneName, RelativePlayer.Self);
 
         switch (this.zoneName) {
             case ZoneName.Character:
             case ZoneName.Location:
             case ZoneName.Item:
-                this.state.facedown = false;
-                this.state.hiddenForController = false;
-                this.state.inkedThisTurnVisible = false;
+                this.facedown = false;
+                this.hiddenForController = false;
+                this.inkedThisTurnVisible = false;
                 break;
 
             case ZoneName.Inkwell:
-                this.state.facedown = true;
-                this.state.hiddenForController = true;
-                this.state.inkedThisTurnVisible = false;
+                this.facedown = true;
+                this.hiddenForController = true;
+                this.inkedThisTurnVisible = false;
                 break;
 
             case ZoneName.Deck:
-                this.state.facedown = true;
-                this.state.hiddenForController = true;
-                this.state.inkedThisTurnVisible = false;
+                this.facedown = true;
+                this.hiddenForController = true;
+                this.inkedThisTurnVisible = false;
                 break;
 
             case ZoneName.Hand:
-                this.state.facedown = false;
-                this.state.hiddenForController = false;
-                this.state.inkedThisTurnVisible = false;
+                this.facedown = false;
+                this.hiddenForController = false;
+                this.inkedThisTurnVisible = false;
                 break;
 
             case ZoneName.Under:
-                this.state.facedown = true;
-                this.state.hiddenForController = true;
-                this.state.inkedThisTurnVisible = false;
+                this.facedown = true;
+                this.hiddenForController = true;
+                this.inkedThisTurnVisible = false;
                 break;
 
             case ZoneName.Shift:
             case ZoneName.Discard:
             case ZoneName.OutsideTheGame:
-                this.state.facedown = false;
-                this.state.hiddenForController = false;
-                this.state.inkedThisTurnVisible = false;
+                this.facedown = false;
+                this.hiddenForController = false;
+                this.inkedThisTurnVisible = false;
                 break;
 
             default:
@@ -1266,9 +1229,9 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     private isHiddenForPlayer(player: Player) {
         switch (player) {
             case this.controller:
-                return (this.isInkwell() && !this.state.inkedThisTurnVisible) || this.state.hiddenForController;
+                return (this.isInkwell() && !this.inkedThisTurnVisible) || this.hiddenForController;
             case this.controller.opponent:
-                return (this.isInkwell() && !this.state.inkedThisTurnVisible) || this.state.hiddenForOpponent;
+                return (this.isInkwell() && !this.inkedThisTurnVisible) || this.hiddenForOpponent;
             default:
                 Contract.fail(`Unknown player: ${player}`);
                 return false;

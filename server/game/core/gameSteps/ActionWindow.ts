@@ -1,6 +1,6 @@
 import { UiPrompt } from './prompts/UiPrompt.js';
 import type { LegalActivatedAbilityEntry } from './legalActionTypes.js';
-import { CardActionType, EffectName, EventName, KeywordName } from '../Constants.js';
+import { CardActionType, EffectName, EventName, KeywordName, PhaseName, SnapshotType } from '../Constants.js';
 import * as EnumHelpers from '../utils/EnumHelpers.js';
 import * as Contract from '../utils/Contract.js';
 import type Game from '../Game.js';
@@ -13,7 +13,7 @@ import type { SelectCardSystem } from '../../gameSystems/SelectCardSystem.js';
 import type { PlayerOrCardAbility } from '../ability/PlayerOrCardAbility.js';
 import type { PlayCardAction } from '../ability/PlayCardAction.js';
 import { PromptType, type IButton } from './PromptInterfaces.js';
-// import type { SnapshotManager } from '../snapshot/SnapshotManager.js';
+import { SnapshotTimepoint } from '../snapshot/SnapshotInterfaces.js';
 
 export class ActionWindow extends UiPrompt {
     public static readonly title = 'Action Window';
@@ -23,7 +23,6 @@ export class ActionWindow extends UiPrompt {
     private readonly activePlayer: Player;
     private readonly prevPlayerPassed: boolean;
     private readonly setPassStatus: (passed: boolean) => boolean;
-    // private readonly snapshotManager: SnapshotManager;
 
     private autoQuestCards: Card[] = [];
 
@@ -32,12 +31,10 @@ export class ActionWindow extends UiPrompt {
         prevPlayerPassed: boolean,
         setPassStatus: (passed: boolean) => boolean,
         actionNumber: number,
-        // snapshotManager: SnapshotManager,
     ) {
         super(game);
         this.prevPlayerPassed = prevPlayerPassed;
         this.setPassStatus = setPassStatus;
-        // this.snapshotManager = snapshotManager;
         this.actionNumber = actionNumber;
 
         this.activePlayer = this.game.actionPhaseActivePlayer;
@@ -177,7 +174,7 @@ export class ActionWindow extends UiPrompt {
     }
 
     public override continue() {
-        // this.checkUpdateSnapshots();
+        this.checkUpdateSnapshots();
 
         // TODO: do we need promptedActionWindows?
         if (!this.activePlayer.promptedActionWindows[ActionWindow.windowName]) {
@@ -194,28 +191,35 @@ export class ActionWindow extends UiPrompt {
         return completed;
     }
 
-    // TODO: see if there's better logic for determining when and how to advance the turn, take new snapshots, etc.
+    /**
+     * Called from `continue()` on every action-window pump. Decides whether a new Action
+     * snapshot (per player action) and / or a Phase snapshot (when entering the Action phase
+     * fresh) should be taken before this prompt resolves.
+     *
+     * UndoMode.Disabled short-circuits inside SnapshotManager so this is effectively a no-op
+     * until Phase G turns undo on.
+     */
     private checkUpdateSnapshots() {
-        throw new Error('ActionWindow.checkUpdateSnapshots not implemented');
-        // const needsActionSnapshot = this.snapshotManager.currentSnapshottedAction !== this.actionNumber;
-        // const needsActionPhaseStartSnapshot =
-        //     this.snapshotManager.currentSnapshottedPhase !== this.game.currentPhase ||
-        //     this.snapshotManager.currentSnapshottedRound !== this.game.roundNumber;
+        const snapshotManager = this.game.snapshotManager;
+        const needsActionSnapshot = snapshotManager.currentSnapshottedAction !== this.actionNumber;
+        const needsActionPhaseStartSnapshot =
+            snapshotManager.currentSnapshottedPhase !== this.game.currentPhase ||
+            snapshotManager.currentSnapshottedRound !== this.game.roundNumber;
 
-        // if (needsActionSnapshot) {
-        //     this.snapshotManager.moveToNextAction();
-        //     this.snapshotManager.takeSnapshot({
-        //         type: SnapshotType.Action,
-        //         playerId: this.activePlayer.id
-        //     });
-        // }
+        if (needsActionSnapshot) {
+            snapshotManager.moveToNextTimepoint(SnapshotTimepoint.Action);
+            snapshotManager.takeSnapshot({
+                type: SnapshotType.Action,
+                playerId: this.activePlayer.id
+            });
+        }
 
-        // if (needsActionPhaseStartSnapshot) {
-        //     this.snapshotManager.takeSnapshot({
-        //         type: SnapshotType.Phase,
-        //         phaseName: PhaseName.Action
-        //     });
-        // }
+        if (needsActionPhaseStartSnapshot) {
+            snapshotManager.takeSnapshot({
+                type: SnapshotType.Phase,
+                phaseName: PhaseName.Action
+            });
+        }
     }
 
     private stopActionTimer() {

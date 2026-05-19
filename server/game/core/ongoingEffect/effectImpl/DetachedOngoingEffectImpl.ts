@@ -17,11 +17,11 @@ export default class DetachedOngoingEffectImpl<TValue> extends OngoingEffectImpl
         this.unapplyFunc = unapplyFunc;
     }
 
-    public apply(target: any) {
+    public apply(_effect, target: any) {
         this.detachedState[target.uuid] = this.applyFunc(target, this.context, this.detachedState[target.uuid]);
     }
 
-    public unapply(target: any) {
+    public unapply(_effect, target: any) {
         this.detachedState[target.uuid] = this.unapplyFunc(target, this.context, this.detachedState[target.uuid]);
         if (this.detachedState[target.uuid] === undefined) {
             // eslint-disable-next-line @typescript-eslint/no-dynamic-delete

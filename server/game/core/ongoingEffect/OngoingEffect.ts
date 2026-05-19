@@ -55,6 +55,14 @@ export abstract class OngoingEffect<TTarget extends GameObject> extends GameObje
     @stateRefArray<TTarget>() public accessor targets: TTarget[] = [];
     public context: AbilityContext;
 
+    public get type() {
+        return this.impl.type;
+    }
+
+    public getValue(target?: any) {
+        return this.impl.getValue(target);
+    }
+
     public constructor(game: Game, source: Card, properties: IOngoingEffectProps<TTarget>, effectImpl: OngoingEffectImpl<any>) {
         Contract.assertFalse(
             properties.duration === Duration.WhileSourceInPlay && !source.canBeInPlay(),
@@ -97,10 +105,11 @@ export abstract class OngoingEffect<TTarget extends GameObject> extends GameObje
         return [];
     }
 
-    public addTarget(target) {
+    public addTarget(target: TTarget) {
         // @stateRefArray accessors require assignment (not mutation) to update underlying state.
         this.targets = [...this.targets, target];
-        this.impl.apply(target);
+        // eslint-disable-next-line prefer-spread
+        this.impl.apply(this, target);
     }
 
     public removeTarget(target) {
@@ -108,7 +117,7 @@ export abstract class OngoingEffect<TTarget extends GameObject> extends GameObje
     }
 
     public removeTargets(targets: TTarget[]) {
-        targets.forEach((target) => this.impl.unapply(target));
+        targets.forEach((target) => this.impl.unapply(this, target));
         this.targets = this.targets.filter((target) => !targets.includes(target));
     }
 
@@ -117,7 +126,7 @@ export abstract class OngoingEffect<TTarget extends GameObject> extends GameObje
     }
 
     public cancel() {
-        this.targets.forEach((target) => this.impl.unapply(target));
+        this.targets.forEach((target) => this.impl.unapply(this, target));
         this.targets = [];
     }
 
@@ -191,22 +200,5 @@ export abstract class OngoingEffect<TTarget extends GameObject> extends GameObje
      */
     public override afterSetAllState() {
         this.refreshContext();
-    }
-
-    /**
-     * Snapshot rollback hook: when this effect's GO is being removed (created post-snapshot
-     * and the snapshot didn't include it), unapply it from any targets it was attached to so
-     * residual side effects (e.g. a `gainKeyword` effect leaving Reckless on the target) don't
-     * persist after rollback. The targets list lives on the GO state we receive as `oldState`.
-     */
-    public override cleanupOnRemove(oldState: IOngoingEffectState): void {
-        // The targets array is stored as GameObjectIds on state; resolve and unapply.
-        const oldTargetIds = ((oldState as unknown as { targets?: unknown[] }).targets ?? []) as string[];
-        for (const targetId of oldTargetIds) {
-            const target = this.game.gameObjectManager.get(targetId as unknown as never) as TTarget | null;
-            if (target) {
-                this.impl.unapply(target);
-            }
-        }
     }
 }

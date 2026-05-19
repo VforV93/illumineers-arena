@@ -11,7 +11,6 @@ import type { ICardWithPrintedQuestValueProperty } from './propertyMixins/Printe
 import type { IPlayableCard } from './baseClasses/PlayableCard';
 import type { IPlayCardActionProperties } from '../ability/PlayCardAction';
 import { PlayLocationAction } from '../../actions/PlayLocationAction';
-import type { IOngoingCardEffect } from '../ongoingEffect/IOngoingCardEffect';
 import type { IBasicAbilityRegistrar } from './AbilityRegistrationInterfaces';
 
 const LocationCardParent = WithLocationProperties(WithStandardAbilitySetup(InPlayCard));
@@ -40,7 +39,7 @@ export class LocationCardInternal extends LocationCardParent implements ILocatio
                 this.setDamageEnabled(true);
                 this.setExertEnabled(true);
                 this.setCharactersInEnabled(true);
-                this.addOngoingEffect(AbilityHelper.ongoingEffects.cardCannot(AbilityRestriction.Ready)(this.game, this, {}) as unknown as IOngoingCardEffect);
+                this.addOngoingEffect(AbilityHelper.ongoingEffects.cardCannot(AbilityRestriction.Ready)(this.game, this, {}));
                 this.setUnderZoneEnabled(true);
                 break;
 

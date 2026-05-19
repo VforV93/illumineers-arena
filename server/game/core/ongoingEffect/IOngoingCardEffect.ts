@@ -7,8 +7,12 @@ import type { GameObject } from '../GameObject';
 // so it will be a big effort to categorize them and set up machinery for separating them out
 export interface IOngoingCardEffect {
     type: EffectName;
-    value: any;
+
+    /** Optional now: concrete OngoingEffectImpl subclasses don't expose `value` directly. */
+    value?: any;
     getValue: <T = any>(obj: GameObject) => T;
-    context: AbilityContext;
+
+    /** Optional to align with OngoingEffectImpl's `context?` field. */
+    context?: AbilityContext;
     duration?: Duration;
 }

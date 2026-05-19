@@ -1,13 +1,13 @@
-import type { GameObjectBase, GameObjectRef } from '../GameObjectBase';
+import type { GameObjectBase, GameObjectId } from '../GameObjectBase';
 import { getStateFieldsForClass } from './state-decorators';
 
 /**
  * Walks the prototype chain of `instance.constructor` and, for each class with state-field metadata,
  * copies the named field from `newState` into `instance.state` according to the field kind.
  *
- * Refs are stored in state as GameObjectRef objects (not resolved). The decorator getters resolve
- * them on read via `instance.game.gameObjectManager.get(ref)`. Therefore copyState only has to
- * write the right shape into `instance.state`.
+ * Refs are stored in state as branded GameObjectId strings. The decorator getters resolve them
+ * on read via `instance.game.gameObjectManager.get(id)`. Therefore copyState only has to write
+ * the right shape into `instance.state`.
  */
 export function copyState(instance: GameObjectBase, newState: Record<string, unknown>): void {
     const seen = new Set<string>();
@@ -34,21 +34,21 @@ export function copyState(instance: GameObjectBase, newState: Record<string, unk
                     target[meta.propertyKey] = src === undefined ? undefined : structuredClone(src);
                     break;
                 case 'ref':
-                    target[meta.propertyKey] = (src as GameObjectRef | null | undefined) ?? null;
+                    target[meta.propertyKey] = (src as GameObjectId | null | undefined) ?? null;
                     break;
                 case 'refArray':
                     target[meta.propertyKey] = Array.isArray(src) ? src.slice() : [];
                     break;
                 case 'refMap':
-                    target[meta.propertyKey] = src instanceof Map ? new Map(src as Map<unknown, GameObjectRef>) : new Map();
+                    target[meta.propertyKey] = src instanceof Map ? new Map(src as Map<unknown, GameObjectId>) : new Map();
                     break;
                 case 'refSet':
-                    target[meta.propertyKey] = src instanceof Set ? new Set(src as Set<GameObjectRef>) : new Set();
+                    target[meta.propertyKey] = src instanceof Set ? new Set(src as Set<GameObjectId>) : new Set();
                     break;
                 case 'refRecord': {
-                    const out: Record<string, GameObjectRef> = {};
+                    const out: Record<string, GameObjectId> = {};
                     if (src && typeof src === 'object') {
-                        const r = src as Record<string, GameObjectRef>;
+                        const r = src as Record<string, GameObjectId>;
                         for (const k in r) {
                             out[k] = r[k];
                         }

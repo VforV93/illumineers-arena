@@ -377,7 +377,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
         protected setCaptureZoneEnabled(enabledStatus: boolean) {
             // const zone = enabledStatus ? new CaptureZone(this.game, this.owner, this) : null;
-            // this.state.captureZone = zone?.getRef();
+            // this.state.captureZone = zone?.getObjectId();
             throw new Error('CharacterProperties.setCaptureZoneEnabled: not implemented');
         }
 

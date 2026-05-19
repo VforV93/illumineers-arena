@@ -2,7 +2,6 @@ import type Game from './Game';
 import { registerStateBase } from './state/class-decorators';
 import { statePrimitiveSetOnce } from './state/state-decorators';
 import * as Contract from './utils/Contract';
-import * as Helpers from './utils/Helpers';
 
 declare const __gameObjectIdBrand: unique symbol;
 declare const __gameObjectTypeBrand: unique symbol;
@@ -12,32 +11,12 @@ export interface IGameObjectBaseState {
 }
 
 export interface IGameObjectBase<T extends IGameObjectBaseState = IGameObjectBaseState> {
-    getRef<TRef extends GameObjectBase<T>>(): GameObjectRef<TRef>;
-}
-
-/**
- * A wrapper object that contains a UUID. This should be used when saving any object reference to the state object.
- * Never create an object with this interface manually, instead always use {@link GameObjectBase.getRef} to create an instance.
- * @template T The template itself is unused, but it can provide some type safety, or at least awareness,
- * of what type the GameObjectRef was created from. See the Card.controller set property for an example.
- * @example this.state.controllerRef = player.getRef();
- * // ... elsewhere
- * const player = this.game.gameObjectManager.get(this.state.controllerRef);
- *
- * @deprecated Use {@link GameObjectId} via {@link GameObjectBase.getObjectId} for new code.
- *             `GameObjectRef` is preserved for backward-compat during the GameObjectId migration
- *             but new state fields and call sites should adopt the branded-string form.
- */
-// eslint-disable-next-line @typescript-eslint/no-unused-vars, unused-imports/no-unused-vars
-export interface GameObjectRef<T extends GameObjectBase = GameObjectBase> {
-    isRef: true;
-    uuid: string;
+    getObjectId(): GameObjectId<this>;
 }
 
 /**
  * Branded-string GO identifier. Mirrors forceteki. Use {@link GameObjectBase.getObjectId} to
- * obtain one. State fields should declare `GameObjectId<T>` (or arrays/maps of) to migrate
- * away from `GameObjectRef<T>`.
+ * obtain one. State fields declare `GameObjectId<T>` (or arrays/maps of).
  */
 export type GameObjectId<T extends IGameObjectBase = IGameObjectBase> =
     string & { readonly [__gameObjectIdBrand]: 'GameObjectId' } & { readonly [__gameObjectTypeBrand]?: T };
@@ -70,7 +49,7 @@ export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjec
     }
 
     /**
-     * True if at least one ref to this GO has been created (via {@link getRef}) OR if
+     * True if at least one ID for this GO has been created (via {@link getObjectId}) OR if
      * {@link alwaysTrackState} is set. Used by `removeUnusedGameObjects` to garbage-collect
      * GOs that were never wired into the game state.
      */
@@ -166,33 +145,7 @@ export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjec
     public cleanupOnRemove(oldState: T): void { }
 
     /**
-     * Creates a reference to this game object.
-     * @template T - The type of the game object reference
-     * @returns A GameObjectRef containing the UUID of this object
-     */
-    public getRef<T extends GameObjectBase = this>(): GameObjectRef<T> {
-        // Mark the GO as referenced so reachability tracking knows to keep it.
-        this.markReferenced('create a state ref');
-
-        const ref = { isRef: true, uuid: this.uuid };
-
-        if (Helpers.isDevelopment()) {
-            // This property is for debugging purposes only and should never be referenced within the code.
-            Object.defineProperty(ref, 'gameObject', {
-                value: this,
-                writable: false,
-                enumerable: false,
-                configurable: false,
-            });
-        }
-
-        return ref as GameObjectRef<T>;
-    }
-
-    /**
-     * Forceteki-aligned: returns this GO's UUID as a typed branded ID. Records the GO as
-     * referenced (same semantics as {@link getRef}). Prefer this for state fields that follow
-     * the new branded-string idiom.
+     * Returns this GO's UUID as a typed branded ID. Records the GO as referenced.
      */
     public getObjectId(): GameObjectId<this> {
         this.markReferenced('create a state id');
@@ -200,20 +153,17 @@ export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjec
     }
 
     /**
-     * Shortcut to get the Game Object from a Ref.
-     * @template T - The type of the game object to retrieve
-     * @param ref - The GameObjectRef to resolve
-     * @returns The game object instance
+     * Shortcut to get the Game Object from a typed ID.
      */
-    public getObject<T extends GameObjectBase>(ref: GameObjectRef<T>): T {
-        return this.game.gameObjectManager.get(ref);
+    public getObject<T extends GameObjectBase>(id: GameObjectId<T>): T {
+        return this.game.gameObjectManager.get(id);
     }
 
     // ==================== PROTECTED METHODS ====================
 
     /**
-     * Records that a reference to this GO exists. PR 34.2 will wire this into {@link getRef}.
-     * Forceteki additionally calls `assertInitialized` here — illumineers defers that until the
+     * Records that a reference to this GO exists. Wired into {@link getObjectId}. Forceteki
+     * additionally calls `assertInitialized` here — illumineers defers that until the
      * `initialize()` lifecycle is wired through production.
      */
     protected markReferenced(operation: string): void {

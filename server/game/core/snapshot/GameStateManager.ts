@@ -1,21 +1,19 @@
 import v8 from 'node:v8';
 import { GameErrorSeverity } from '../Constants';
 import type Game from '../Game';
-import type { GameObjectBase, GameObjectId, GameObjectRef, IGameObjectBaseState } from '../GameObjectBase';
+import type { GameObjectBase, GameObjectId, IGameObjectBaseState } from '../GameObjectBase';
 import type { IGameSnapshot } from './SnapshotInterfaces';
 import * as Contract from '../utils/Contract';
 import * as Helpers from '../utils/Helpers';
 
 /**
- * Identifier accepted by {@link GameStateManager.get} — either the legacy `GameObjectRef<T>`
- * (object with `uuid`) or the new branded `GameObjectId<T>` (string). Both round-trip to the
- * same registry entry.
+ * Nullable identifier accepted by {@link GameStateManager.get}.
  */
-export type GameObjectLookup<T extends GameObjectBase = GameObjectBase> = GameObjectRef<T> | GameObjectId<T> | null | undefined;
+export type GameObjectLookup<T extends GameObjectBase = GameObjectBase> = GameObjectId<T> | null | undefined;
 
 export interface IGameObjectRegistrar {
     register(gameObject: GameObjectBase | GameObjectBase[]): void;
-    get<T extends GameObjectBase>(idOrRef: GameObjectLookup<T>): T | null;
+    get<T extends GameObjectBase>(id: GameObjectLookup<T>): T | null;
 
     /**
      * Avoid using this outside of advanced scenarios. This cannot enforce type safety
@@ -43,11 +41,11 @@ export class GameStateManager implements IGameObjectRegistrar {
         this.game = game;
     }
 
-    public get<T extends GameObjectBase>(idOrRef: GameObjectLookup<T>): T | null {
-        if (idOrRef == null) {
+    public get<T extends GameObjectBase>(id: GameObjectLookup<T>): T | null {
+        if (id == null) {
             return null;
         }
-        const uuid = typeof idOrRef === 'string' ? idOrRef : idOrRef.uuid;
+        const uuid = id;
         if (!uuid) {
             return null;
         }

@@ -189,7 +189,7 @@ export function stateRef<T extends GameObjectBase>() {
  * and never unset). Lets callers treat the public getter as `T` (not `T | null`) without
  * adding a guard at every call site.
  *
- * Storage: identical to @stateRef — state holds a GameObjectRef. The decorator's set() and
+ * Storage: identical to @stateRef — state holds a GameObjectId. The decorator's set() and
  * init() accept null/undefined for construction sequencing; only get() asserts.
  */
 export function stateRefRequired<T extends GameObjectBase>() {

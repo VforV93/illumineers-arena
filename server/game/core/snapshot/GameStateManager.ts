@@ -1,14 +1,21 @@
 import v8 from 'node:v8';
 import { GameErrorSeverity } from '../Constants';
 import type Game from '../Game';
-import type { GameObjectBase, GameObjectRef, IGameObjectBaseState } from '../GameObjectBase';
+import type { GameObjectBase, GameObjectId, GameObjectRef, IGameObjectBaseState } from '../GameObjectBase';
 import type { IGameSnapshot } from './SnapshotInterfaces';
 import * as Contract from '../utils/Contract';
 import * as Helpers from '../utils/Helpers';
 
+/**
+ * Identifier accepted by {@link GameStateManager.get} — either the legacy `GameObjectRef<T>`
+ * (object with `uuid`) or the new branded `GameObjectId<T>` (string). Both round-trip to the
+ * same registry entry.
+ */
+export type GameObjectLookup<T extends GameObjectBase = GameObjectBase> = GameObjectRef<T> | GameObjectId<T> | null | undefined;
+
 export interface IGameObjectRegistrar {
     register(gameObject: GameObjectBase | GameObjectBase[]): void;
-    get<T extends GameObjectBase>(gameObjectRef: GameObjectRef<T>): T | null;
+    get<T extends GameObjectBase>(idOrRef: GameObjectLookup<T>): T | null;
 
     /**
      * Avoid using this outside of advanced scenarios. This cannot enforce type safety
@@ -36,13 +43,17 @@ export class GameStateManager implements IGameObjectRegistrar {
         this.game = game;
     }
 
-    public get<T extends GameObjectBase>(gameObjectRef: GameObjectRef<T>): T | null {
-        if (!gameObjectRef?.uuid) {
+    public get<T extends GameObjectBase>(idOrRef: GameObjectLookup<T>): T | null {
+        if (idOrRef == null) {
+            return null;
+        }
+        const uuid = typeof idOrRef === 'string' ? idOrRef : idOrRef.uuid;
+        if (!uuid) {
             return null;
         }
 
-        const ref = this.gameObjectMapping.get(gameObjectRef.uuid);
-        const errorMessage = `Tried to get a Game Object but the UUID is not registered: ${gameObjectRef.uuid}. This *VERY* bad and should not be possible w/o breaking the engine, stop everything and fix this now.`;
+        const ref = this.gameObjectMapping.get(uuid);
+        const errorMessage = `Tried to get a Game Object but the UUID is not registered: ${uuid}. This *VERY* bad and should not be possible w/o breaking the engine, stop everything and fix this now.`;
         try {
             Contract.assertNotNullLike(ref, errorMessage);
         } catch (error) {

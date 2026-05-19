@@ -1,24 +1,15 @@
 import type { PhaseName } from '../Constants';
 import { SnapshotType } from '../Constants';
 import type { Card } from '../card/Card';
-import type { GameObjectRef, IGameObjectBase } from '../GameObjectBase';
+import type { GameObjectId, GameObjectRef } from '../GameObjectBase';
 import type { Player } from '../Player';
-
-// A generic helper type
-declare const __brand: unique symbol;
-declare const __gameObjectTypeBrand: unique symbol;
-
-// eslint-disable-next-line @typescript-eslint/consistent-type-definitions
-type Brand<B> = { [__brand]: B };
-type Branded<T, B> = T & Brand<B>;
-// A branded type for GameObject IDs. This is just a string, but the branding prevents it from being accidentally interchanged with other strings.
-export type GameObjectId<T extends IGameObjectBase = IGameObjectBase> = Branded<string, 'GameObjectId'> & { readonly [__gameObjectTypeBrand]?: T };
-
 
 /**
  * Re-export so consumers can import all snapshot types from this module.
  */
 export { SnapshotType };
+// Re-exported for convenience — canonical declaration lives in GameObjectBase.
+export type { GameObjectId };
 
 export enum SnapshotTimepoint {
     StartOfPhase = 'startOfPhase',

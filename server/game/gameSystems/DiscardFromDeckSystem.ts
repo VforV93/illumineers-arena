@@ -99,6 +99,10 @@ export class DiscardFromDeckSystem<TContext extends AbilityContext = AbilityCont
                 continue;
             }
 
+            // Discarding from a deck reveals which cards are no longer in the deck —
+            // flag the snapshot so future rollbacks past this point require confirmation.
+            context.game.snapshotManager.setRequiresConfirmationToRollbackCurrentSnapshot(context.player.id);
+
             const topCards = player.getTopCardsOfDeck(amount);
             topCards.forEach((card) => this.generateEventsForCard(card, context, events, additionalProperties));
 

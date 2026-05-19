@@ -119,11 +119,11 @@ export class GameStateManager implements IGameObjectRegistrar {
     public buildGameStateForSnapshot(): Buffer {
         this.removeUnusedGameObjects();
 
+        // v8.serialize makes its own copy of the state, so getStateUnsafe (no clone) is safe here
+        // and avoids a structuredClone per GO. Mirrors forceteki's serialization path.
         const stateRecord: Record<string, IGameObjectBaseState> = {};
         for (const go of this.allGameObjects) {
-            // getState() does a structuredClone internally — functionally equivalent to getStateUnsafe()
-            // for serialization purposes, just with an extra clone. Acceptable until PR 31 adds getStateUnsafe.
-            stateRecord[go.uuid] = go.getState();
+            stateRecord[go.uuid] = go.getStateUnsafe();
         }
         return v8.serialize(stateRecord);
     }
@@ -154,8 +154,10 @@ export class GameStateManager implements IGameObjectRegistrar {
                     const go = this.allGameObjects[i];
                     // TODO(PR 31): add initialized guard once GameObjectBase tracks it
 
-                    // getState() does a structuredClone so we hold a stable copy of the pre-rollback state.
-                    const oldState = go.getState();
+                    // setState swaps `this.state` to a new (structured-cloned) object, so the
+                    // existing reference returned by getStateUnsafe stays stable as our oldState
+                    // even after the swap — no per-GO clone needed. Mirrors forceteki.
+                    const oldState = go.getStateUnsafe();
 
                     const updatedState = snapshotStatesByUuid[go.uuid];
                     if (!updatedState) {

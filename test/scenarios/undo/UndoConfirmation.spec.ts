@@ -73,6 +73,9 @@ describe('Undo confirmation', function () {
                 // The card is still on the board because the prompt is awaiting opponent input.
                 expect(requested).toBeTrue();
                 expect(context.game.undoConfirmationOpen).toBeTrue();
+                expect(context.game.hasAvailableQuickSnapshot(context.player1Object.id)).toBe(
+                    QuickUndoAvailableState.WaitingForConfirmation
+                );
                 expect(context.captainHookForcefulDuelist).toBeInZone('character');
 
                 // Opponent allows
@@ -82,6 +85,39 @@ describe('Undo confirmation', function () {
                 expect(context.game.undoConfirmationOpen).toBeFalse();
                 expect(context.captainHookForcefulDuelist).toBeInZone('hand');
                 expect(context.game.currentPhase).toBe(PhaseName.Action);
+            });
+
+            it('does not queue a second confirmation prompt while one is already pending', function () {
+                const { context } = contextRef;
+
+                context.player1.clickCard(context.captainHookForcefulDuelist);
+                context.player1.clickPrompt('Play Captain Hook');
+
+                contextRef.snapshot.quickRollback(context.player1Object.id);
+
+                context.player1.clickCard(context.captainHookForcefulDuelist);
+                context.player1.clickPrompt('Play Captain Hook');
+
+                const first = context.game.rollbackToSnapshot(context.player1Object.id, {
+                    type: 'quick',
+                    playerId: context.player1Object.id
+                });
+                context.game.continue();
+
+                expect(first).toBeTrue();
+                expect(context.game.undoConfirmationOpen).toBeTrue();
+
+                const second = context.game.rollbackToSnapshot(context.player1Object.id, {
+                    type: 'quick',
+                    playerId: context.player1Object.id
+                });
+                expect(second).toBeFalse();
+                expect(context.game.undoConfirmationOpen).toBeTrue();
+
+                context.player2.clickPrompt('Deny');
+                context.game.continue();
+
+                expect(context.game.undoConfirmationOpen).toBeFalse();
             });
 
             it('Deny on the confirmation prompt leaves the action in place', function () {

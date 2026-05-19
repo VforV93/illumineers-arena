@@ -1913,13 +1913,18 @@ class Game extends EventEmitter {
 
     /**
      * Public entry point. Returns true on success or when the engine has prompted the opponent for
-     * confirmation; returns false if the request is blocked.
+     * confirmation; returns false if the request is blocked (undo disabled, a confirmation prompt
+     * is already open, undo requests blocked for this player, or rollback failed).
      * @param {string} playerId
      * @param {import('./snapshot/SnapshotInterfaces').IGetSnapshotSettings} settings
      * @returns {boolean}
      */
     rollbackToSnapshot(playerId, settings) {
         if (!this.isUndoEnabled) {
+            return false;
+        }
+
+        if (this.undoConfirmationOpen) {
             return false;
         }
 
@@ -1964,6 +1969,7 @@ class Game extends EventEmitter {
             if (settings.type !== SnapshotType.Quick && settings.type !== SnapshotType.Action) {
                 undoTypePromptMessage = `to ${message}`;
             }
+            this.undoConfirmationOpen = true;
             this.addAlert(AlertType.Notification, '{0} has requested to undo', player);
             this.queueStep(new UndoConfirmationPrompt(this, player.opponent, undoTypePromptMessage, performRollback));
             return true;

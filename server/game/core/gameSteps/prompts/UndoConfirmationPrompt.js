@@ -37,8 +37,6 @@ class UndoConfirmationPrompt extends HandlerMenuPrompt {
             handlers
         };
 
-        game.undoConfirmationOpen = true;
-
         super(game, promptedPlayer, props);
     }
 

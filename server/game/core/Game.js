@@ -7,6 +7,8 @@ const { AbilityContext } = require('./ability/AbilityContext.js');
 const { EventWindow, TriggerHandlingMode } = require('./event/EventWindow.js');
 const { SnapshotManager, UndoMode } = require('./snapshot/SnapshotManager.js');
 const { PerGameUndoLimit, UnlimitedUndoLimit } = require('./snapshot/UndoLimit.js');
+const { QuickUndoAvailableState } = require('./snapshot/SnapshotInterfaces.js');
+const UndoConfirmationPrompt = require('./gameSteps/prompts/UndoConfirmationPrompt.js');
 const { OngoingEffectEngine } = require('./ongoingEffect/OngoingEffectEngine.js');
 const { CharacterPropertiesCard } = require('./card/propertyMixins/CharacterProperties.js');
 const { LocationCard } = require('./card/LocationCard.js');
@@ -295,6 +297,9 @@ class Game extends EventEmitter {
 
         /** @private @type {{ gameState: any; settings: import('./snapshot/SnapshotInterfaces').IGetSnapshotSettings } | null} */
         this.preUndoStateForError = null;
+
+        /** @type {boolean} True while an UndoConfirmationPrompt is awaiting opponent response. */
+        this.undoConfirmationOpen = false;
 
         this.abilityLimit = new AbilityLimitInstance(this);
         this.ongoingEffectEngine = new OngoingEffectEngine(this);
@@ -1733,8 +1738,124 @@ class Game extends EventEmitter {
         throw new Error('postRollbackOperations: pipeline rebuild not yet ported (waiting on initializePipelineForSetup/Round).');
     }
 
-    rollbackToSnapshot(snapshotId) {
-        throw new Error('rollbackToSnapshot: not implemented');
+    /**
+     * Reports whether the requesting player has a quick-undo snapshot available, and under what
+     * condition it can be used. Mirrors forceteki's tri-state: free / request / blocked.
+     * @param {string} playerId
+     * @returns {QuickUndoAvailableState}
+     */
+    hasAvailableQuickSnapshot(playerId) {
+        Contract.assertNotNullLike(playerId);
+
+        if (this.undoConfirmationOpen) {
+            return QuickUndoAvailableState.WaitingForConfirmation;
+        }
+
+        const player = this.getPlayerById(playerId);
+
+        if (!this._snapshotManager.hasAvailableQuickSnapshot(playerId)) {
+            return QuickUndoAvailableState.NoSnapshotAvailable;
+        }
+
+        const rollbackInformation = this._snapshotManager.getRollbackInformation({ type: SnapshotType.Quick, playerId });
+        if (this.confirmationRequiredForRollback(playerId, rollbackInformation)) {
+            return player.undoRequestsBlocked ? QuickUndoAvailableState.UndoRequestsBlocked : QuickUndoAvailableState.RequestUndoAvailable;
+        }
+
+        return QuickUndoAvailableState.FreeUndoAvailable;
+    }
+
+    /**
+     * Public entry point. Returns true on success or when the engine has prompted the opponent for
+     * confirmation; returns false if the request is blocked.
+     * @param {string} playerId
+     * @param {import('./snapshot/SnapshotInterfaces').IGetSnapshotSettings} settings
+     * @returns {boolean}
+     */
+    rollbackToSnapshot(playerId, settings) {
+        if (!this.isUndoEnabled) {
+            return false;
+        }
+
+        const player = this.getPlayerById(playerId);
+        const rollbackInformation = this._snapshotManager.getRollbackInformation(settings);
+
+        let message;
+        switch (settings.type) {
+            case SnapshotType.Manual:
+                message = 'a previous bookmark';
+                break;
+            case SnapshotType.Phase:
+                message = `the start of the ${settings.phaseName} phase (round ${this.roundNumber})`;
+                break;
+            case SnapshotType.Quick:
+                message = `their ${rollbackInformation.isSameTimepoint ? 'current' : 'previous'} action`;
+                break;
+            case SnapshotType.Action:
+                message = 'their previous action';
+                break;
+            default:
+                Contract.fail(`Unknown snapshot type: ${/** @type {*} */ (settings).type}`);
+        }
+
+        const rollbackHandler = this._snapshotManager.buildRollbackHandler(settings);
+
+        const performRollback = () => {
+            const result = this.rollbackToSnapshotInternal(settings, rollbackHandler);
+            if (!result) {
+                return false;
+            }
+            this.addAlert(AlertType.Notification, '{0} has rolled back to {1}', player, message);
+            return true;
+        };
+
+        if (this.confirmationRequiredForRollback(playerId, rollbackInformation)) {
+            if (player.undoRequestsBlocked) {
+                return false;
+            }
+
+            let undoTypePromptMessage = message;
+            if (settings.type !== SnapshotType.Quick && settings.type !== SnapshotType.Action) {
+                undoTypePromptMessage = `to ${message}`;
+            }
+            this.addAlert(AlertType.Notification, '{0} has requested to undo', player);
+            this.queueStep(new UndoConfirmationPrompt(this, player.opponent, undoTypePromptMessage, performRollback));
+            return true;
+        }
+
+        const result = performRollback();
+        if (result) {
+            this._freeUndoLimit.incrementUses(playerId);
+        }
+        return result;
+    }
+
+    /**
+     * Decides whether a rollback request requires opponent confirmation: limited free undos,
+     * snapshot-flagged reveal events, or opponent ability resolutions since the last timepoint.
+     * @private
+     * @param {string} playerId
+     * @param {import('./snapshot/SnapshotInterfaces').ICanRollBackResult} rollbackInformation
+     * @returns {boolean}
+     */
+    confirmationRequiredForRollback(playerId, rollbackInformation) {
+        if (this._snapshotManager.undoMode !== UndoMode.Request) {
+            return false;
+        }
+
+        if (rollbackInformation.requiresConfirmation || this._freeUndoLimit.hasReachedLimit(playerId)) {
+            return true;
+        }
+
+        const player = this.getPlayerById(playerId);
+        const opponent = player.opponent;
+
+        // Active player rolling back their own action phase action — never reveals opponent info.
+        if (this.currentPhase === PhaseName.Action && this.actionPhaseActivePlayer === player) {
+            return false;
+        }
+
+        return !!opponent.hasResolvedAbilityThisTimepoint;
     }
 
     debug(settings, fcn) {

@@ -101,6 +101,33 @@ export class Player extends GameObject<IPlayerState> {
 
     public activeForPreviousPrompt = false;
 
+    /**
+     * True if this player has resolved an ability since the last snapshottable timepoint.
+     * Read by `Game.confirmationRequiredForRollback` so the engine can demand opponent confirmation
+     * when an undo would erase information the opponent has now seen. Reset by the snapshot machinery
+     * at each new timepoint.
+     */
+    public hasResolvedAbilityThisTimepoint = false;
+
+    private _rejectedOpponentUndoRequests = 0;
+    private _undoRequestsBlocked = false;
+
+    public get rejectedOpponentUndoRequests(): number {
+        return this._rejectedOpponentUndoRequests;
+    }
+
+    public get undoRequestsBlocked(): boolean {
+        return this._undoRequestsBlocked;
+    }
+
+    public incrementRejectedOpponentUndoRequests(): void {
+        this._rejectedOpponentUndoRequests++;
+    }
+
+    public setUndoRequestsBlocked(blocked: boolean): void {
+        this._undoRequestsBlocked = blocked;
+    }
+
     public constructor(id: string, user: IUser, game: Game, useTimer = false) {
         super(game, user.username);
 

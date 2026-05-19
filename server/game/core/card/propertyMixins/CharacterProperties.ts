@@ -528,7 +528,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                     }
                 }
             });
-            this.triggeredAbilities.push(ability);
+            this.triggeredAbilities = [...this.triggeredAbilities, ability];
             return ability;
         }
 
@@ -923,7 +923,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             const vanishAbility = new VanishAbility(this.game, this, { title: this.title + ' ' + this.subtitle, ...this.buildGeneralAbilityProps('keyword_vanish'), ...vanishKeyword.abilityProps });
 
             vanishAbility.registerEvents();
-            this.triggeredAbilities.push(vanishAbility);
+            this.triggeredAbilities = [...this.triggeredAbilities, vanishAbility];
             return vanishAbility;
         }
 

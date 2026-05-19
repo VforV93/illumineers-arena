@@ -140,7 +140,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     protected disableOnAttackCheck = false;
     protected disableWhenPlayedCheck = false;
     protected disableWhenPlayedUsingShift = false;
-    protected triggeredAbilities: TriggeredAbility[] = [];
+    @stateRefArray<TriggeredAbility>() protected accessor triggeredAbilities: TriggeredAbility[] = [];
 
     @stateRefRequired<Player>() public accessor controller!: Player;
     @stateRef<Zone>() public accessor zone: Zone | null = null;

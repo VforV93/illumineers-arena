@@ -59,7 +59,7 @@ export function WithTriggeredAbilities<TBaseClass extends CardConstructor<TState
 
         protected addTriggeredAbility(properties: ITriggeredAbilityProps<this>): TriggeredAbility {
             const ability = this.createTriggeredAbility(properties);
-            this.triggeredAbilities.push(ability);
+            this.triggeredAbilities = [...this.triggeredAbilities, ability];
             return ability;
         }
 
@@ -67,7 +67,7 @@ export function WithTriggeredAbilities<TBaseClass extends CardConstructor<TState
             const ability = this.createReplacementEffectAbility(properties);
 
             // for initialization and tracking purposes, a ReplacementEffect is basically a Triggered ability
-            this.triggeredAbilities.push(ability);
+            this.triggeredAbilities = [...this.triggeredAbilities, ability];
 
             return ability;
         }
@@ -80,7 +80,7 @@ export function WithTriggeredAbilities<TBaseClass extends CardConstructor<TState
             const ability = this.createDamageModificationAbility({ ...properties, printedAbility: true });
 
             // for initialization and tracking purposes, a DamageModification is basically a Triggered ability
-            this.triggeredAbilities.push(ability);
+            this.triggeredAbilities = [...this.triggeredAbilities, ability];
 
             return ability;
         }
@@ -97,7 +97,7 @@ export function WithTriggeredAbilities<TBaseClass extends CardConstructor<TState
              */
         public addGainedTriggeredAbility(properties: ITriggeredAbilityProps): string {
             const addedAbility = this.createTriggeredAbility(properties);
-            this.triggeredAbilities.push(addedAbility);
+            this.triggeredAbilities = [...this.triggeredAbilities, addedAbility];
             addedAbility.registerEvents();
 
             return addedAbility.uuid;
@@ -110,7 +110,7 @@ export function WithTriggeredAbilities<TBaseClass extends CardConstructor<TState
              */
         public addGainedReplacementEffectAbility(properties: IReplacementEffectAbilityProps): string {
             const addedAbility = this.createReplacementEffectAbility(properties);
-            this.triggeredAbilities.push(addedAbility);
+            this.triggeredAbilities = [...this.triggeredAbilities, addedAbility];
             addedAbility.registerEvents();
 
             return addedAbility.uuid;
@@ -123,7 +123,7 @@ export function WithTriggeredAbilities<TBaseClass extends CardConstructor<TState
          */
         public addGainedDamageModificationAbility<TSource extends Card = this>(properties: IDamageModificationAbilityProps<TSource>): string {
             const addedAbility = this.createDamageModificationAbility({ ...properties });
-            this.triggeredAbilities.push(addedAbility);
+            this.triggeredAbilities = [...this.triggeredAbilities, addedAbility];
             addedAbility.registerEvents();
 
             return addedAbility.uuid;

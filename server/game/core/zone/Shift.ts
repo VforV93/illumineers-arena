@@ -1,15 +1,22 @@
 import { registerState } from '../state/class-decorators';
+import { stateRefRequired } from '../state/state-decorators';
 import type { Card } from '../card/Card';
 import type { ICharacterCard } from '../card/propertyMixins/CharacterProperties';
 import { ZoneName } from '../Constants';
 import type Game from '../Game';
 import type { Player } from '../Player';
 import { SimpleZone } from './SimpleZone';
+import type { IZoneState } from './SimpleZone';
+import type { GameObjectRef } from '../GameObjectBase';
 import * as Contract from '../utils/Contract';
 
+export interface IShiftZoneState extends IZoneState<ICharacterCard> {
+    captor: GameObjectRef<ICharacterCard>;
+}
+
 @registerState({ copyMode: 'shallow', autoInitialize: false })
-export class ShiftZone extends SimpleZone<ICharacterCard> {
-    public readonly captor: ICharacterCard;
+export class ShiftZone extends SimpleZone<ICharacterCard, IShiftZoneState> {
+    @stateRefRequired<ICharacterCard>() public accessor captor!: ICharacterCard;
     public override readonly hiddenForPlayers: null;
     public override readonly name: ZoneName.Shift;
     public override readonly owner: Player;

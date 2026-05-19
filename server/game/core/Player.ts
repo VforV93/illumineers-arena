@@ -52,6 +52,8 @@ export interface IPlayerState extends IGameObjectState {
 
 @registerState({ copyMode: 'shallow', autoInitialize: false })
 export class Player extends GameObject<IPlayerState> {
+    public override alwaysTrackState = true;
+
     public user: IUser;
     private _lobbyUser?: User;
     public printedType: string;

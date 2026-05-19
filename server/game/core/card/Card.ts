@@ -97,6 +97,8 @@ export enum InitializeCardStateOption {
  */
 @registerStateBase()
 export class Card<T extends ICardState = ICardState> extends OngoingEffectSource<T> {
+    public override alwaysTrackState = true;
+
     public static checkHasNonKeywordRulesText(cardData: ICardDataJson) {
         const rulesText = cardData.rules_text;
         if (rulesText !== null && rulesText !== '') {

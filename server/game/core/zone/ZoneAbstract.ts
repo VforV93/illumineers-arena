@@ -36,6 +36,8 @@ export interface IAddRemoveZone {
  */
 @registerStateBase()
 export abstract class ZoneAbstract<TCard extends Card = Card, TState extends IGameObjectBaseState = IGameObjectBaseState> extends GameObjectBase<TState> {
+    public override alwaysTrackState = true;
+
     public readonly owner: Player | Game;
 
     /** Set of players that this zone is hidden for. If `null`, not hidden for any player. */

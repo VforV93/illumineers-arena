@@ -30,6 +30,8 @@ export interface IRepeatableAbilityLimitState extends IPerGameAbilityLimitState 
 
 @registerStateBase()
 export abstract class AbilityLimit<T extends IAbilityLimitState = IAbilityLimitState> extends GameObjectBase<T> implements IAbilityLimit {
+    public override alwaysTrackState = true;
+
     public ability?: CardAbility;
     public currentUser: null | string = null;
     // TODO(Phase C+): migrate useCount + currentUser to @stateValue once construction is stable.

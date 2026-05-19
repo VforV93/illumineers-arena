@@ -21,6 +21,8 @@ export interface IOngoingEffectEngineState extends IGameObjectBaseState {}
 
 @registerState({ copyMode: 'shallow', autoInitialize: false })
 export class OngoingEffectEngine extends GameObjectBase<IOngoingEffectEngineState> {
+    public override alwaysTrackState = true;
+
     public events: EventRegistrar;
     // TODO(Phase D): migrate effects/customDurationEvents/effectsChangedSinceLastCheck to @stateRefArray/@statePrimitive once snapshot machinery exposes them.
     public effects: OngoingEffect<any>[] = [];

@@ -63,15 +63,9 @@ export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjec
      * True if at least one ref to this GO has been created (via {@link getRef}) OR if
      * {@link alwaysTrackState} is set. Used by `removeUnusedGameObjects` to garbage-collect
      * GOs that were never wired into the game state.
-     *
-     * NOTE: PR 34.1 keeps this stubbed to `true` (matches the pre-existing PR 30.2 behavior —
-     * no GC). The `_hasRef` field is wired but no caller flips it yet. PR 34.2 will:
-     *   1. Make `getRef()` call `markReferenced()` to set `_hasRef = true`.
-     *   2. Flip this getter to return `this._hasRef || this.alwaysTrackState`.
      */
-    // eslint-disable-next-line @typescript-eslint/class-literal-property-style
     public get hasRef(): boolean {
-        return true;
+        return this._hasRef || this.alwaysTrackState;
     }
 
     @statePrimitiveSetOnce<string>() public accessor uuid!: string;
@@ -167,6 +161,9 @@ export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjec
      * @returns A GameObjectRef containing the UUID of this object
      */
     public getRef<T extends GameObjectBase = this>(): GameObjectRef<T> {
+        // Mark the GO as referenced so reachability tracking knows to keep it.
+        this.markReferenced('create a state ref');
+
         const ref = { isRef: true, uuid: this.uuid };
 
         if (Helpers.isDevelopment()) {

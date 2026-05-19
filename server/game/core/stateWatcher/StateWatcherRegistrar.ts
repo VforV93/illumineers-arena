@@ -14,6 +14,8 @@ export interface IStateWatcherRegistrarState extends IGameObjectBaseState { }
  */
 @registerState({ copyMode: 'shallow', autoInitialize: false })
 export class StateWatcherRegistrar extends GameObjectBase<IStateWatcherRegistrarState> {
+    public override alwaysTrackState = true;
+
     private watchedState = new Map<string, any>();
     private handlers = new Map<string, { eventName: string; handler: (event: any) => void }[]>();
 

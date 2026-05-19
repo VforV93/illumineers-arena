@@ -14,11 +14,8 @@ export type ICardsEnteredPlayThisPhase = EnteredCardEntry[];
 
 // there is a known issue where CardsEnteredPlayThisPhaseWatcher currently doesn't work with leaders
 export class CardsEnteredPlayThisPhaseWatcher extends StateWatcher<EnteredCardEntry[]> {
-    public constructor(
-        registrar: StateWatcherRegistrar,
-        card: Card
-    ) {
-        super(StateWatcherName.CardsEnteredPlayThisPhase, registrar, card);
+    public constructor(registrar: StateWatcherRegistrar) {
+        super(StateWatcherName.CardsEnteredPlayThisPhase, registrar);
     }
 
     /**

@@ -1,5 +1,5 @@
 import { StateWatcher } from '../core/stateWatcher/StateWatcher';
-import type { CardType } from '../core/Constants';
+import type { CardType, PlayType } from '../core/Constants';
 import { StateWatcherName } from '../core/Constants';
 import type { StateWatcherRegistrar } from '../core/stateWatcher/StateWatcherRegistrar';
 import type { Player } from '../core/Player';
@@ -9,7 +9,13 @@ import type { IPlayableCard } from '../core/card/baseClasses/PlayableCard';
 
 export interface PlayedCardEntry {
     card: IPlayableCard;
-    playEvent: any;
+
+    /** The play type extracted from the play event (serialisable string enum, not the raw event). */
+    playType: PlayType | null;
+
+    /** Characters that sang this song (Sing / Sing-Together only). Card refs are serialised to
+     *  { __goId } markers by StateWatcherRegistrar, so snapshot rollback preserves them. */
+    singers: Card[];
     inPlayId?: number;
     playedBy: Player;
     parentCard?: IInPlayCard;
@@ -21,11 +27,8 @@ export interface PlayedCardEntry {
 export type ICardsPlayedThisPhase = PlayedCardEntry[];
 
 export class CardsPlayedThisPhaseWatcher extends StateWatcher<PlayedCardEntry[]> {
-    public constructor(
-        registrar: StateWatcherRegistrar,
-        card: Card
-    ) {
-        super(StateWatcherName.CardsPlayedThisPhase, registrar, card);
+    public constructor(registrar: StateWatcherRegistrar) {
+        super(StateWatcherName.CardsPlayedThisPhase, registrar);
     }
 
     /**
@@ -60,9 +63,14 @@ export class CardsPlayedThisPhaseWatcher extends StateWatcher<PlayedCardEntry[]>
                 const parentCard = isShifted ? event.card.parentCard : null;
                 const parentCardInPlayId = isShifted && parentCard?.canBeInPlay() ? parentCard.inPlayId : null;
 
+                const singers: Card[] = Array.isArray(event.singers) ? event.singers
+                    : Array.isArray(event.additionalContext?.singers) ? event.additionalContext.singers
+                        : [];
+
                 return currentState.concat({
                     card: event.card,
-                    playEvent: event,
+                    playType: (event.playType ?? event.additionalContext?.playType ?? null) as PlayType | null,
+                    singers,
                     parentCard: parentCard,
                     parentCardInPlayId: parentCardInPlayId,
                     inPlayId: event.card.inPlayId ?? null,

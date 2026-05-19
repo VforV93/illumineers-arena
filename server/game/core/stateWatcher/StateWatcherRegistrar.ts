@@ -1,99 +1,56 @@
-import type { IStateListenerProperties } from '../../Interfaces';
+import type { StateWatcherName } from '../Constants';
 import type Game from '../Game';
 import { GameObjectBase, type IGameObjectBaseState } from '../GameObjectBase';
 import { registerState } from '../state/class-decorators';
-import * as Contract from '../utils/Contract';
+import { stateRefMap } from '../state/state-decorators';
+import type { StateWatcher } from './StateWatcher';
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface IStateWatcherRegistrarState extends IGameObjectBaseState { }
+export interface IStateWatcherRegistrarState extends IGameObjectBaseState {
+
+    /** Map<StateWatcherName, uuid> stored by the @stateRefMap decorator. */
+    watchers: Map<StateWatcherName, string>;
+}
 
 /**
  * Helper for managing the operation of {@link StateWatcher} implementations.
- * Holds the state objects that the watchers interact with, registers the
- * triggers for updating them, and tracks which watcher types are registered.
+ * Tracks which watcher types are registered and provides factory-based access
+ * so that each watcher type is instantiated at most once per game.
  */
 @registerState({ copyMode: 'shallow', autoInitialize: false })
 export class StateWatcherRegistrar extends GameObjectBase<IStateWatcherRegistrarState> {
     public override alwaysTrackState = true;
 
-    private watchedState = new Map<string, any>();
-    private handlers = new Map<string, { eventName: string; handler: (event: any) => void }[]>();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    @stateRefMap<StateWatcherName, StateWatcher<any>>()
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    private accessor watchers = new Map<StateWatcherName, StateWatcher<any>>();
 
     public constructor(game: Game) {
         super(game);
     }
 
-    public isRegistered(watcherKey: string) {
-        return this.watchedState.has(watcherKey);
+    public isRegistered(watcherName: StateWatcherName): boolean {
+        return this.watchers.has(watcherName);
     }
 
-    public register(watcherKey: string, initialValue: any, listeners: IStateListenerProperties<any>[]) {
-        if (this.isRegistered(watcherKey)) {
-            return;
+    /**
+     * Returns the watcher for the given name, creating it via the factory if not yet registered.
+     * Guarantees that each watcher type is instantiated at most once for the lifetime of the game.
+     */
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    public registerWatcher<TWatcher extends StateWatcher<any>>(
+        name: StateWatcherName,
+        watcherFactory: (registrar: StateWatcherRegistrar) => TWatcher
+    ): TWatcher {
+        let watcher = this.watchers.get(name) as TWatcher | undefined;
+        if (!watcher) {
+            watcher = watcherFactory(this);
+            this.watchers.set(name, watcher);
         }
-
-        // set the initial state value
-        this.setStateValue(watcherKey, initialValue, true);
-
-        const watcherHandlers: { eventName: string; handler: (event: any) => void }[] = [];
-
-        for (const listener of listeners) {
-            const eventNames = Object.keys(listener.when);
-
-            // build a handler that will use the listener's update handler to generate a new state value and then store it
-            const stateUpdateHandler = (event) => {
-                if (!listener.when[event.name](event)) {
-                    return;
-                }
-
-                const currentStateValue = this.getStateValue(watcherKey);
-                const updatedStateValue = listener.update(currentStateValue, event);
-                this.setStateValue(watcherKey, updatedStateValue);
-            };
-
-            for (const eventName of eventNames) {
-                this.game.on(eventName, stateUpdateHandler);
-                watcherHandlers.push({ eventName, handler: stateUpdateHandler });
-            }
-        }
-
-        this.handlers.set(watcherKey, watcherHandlers);
+        return watcher;
     }
 
-    public unregister(watcherKey: string): void {
-        const watcherHandlers = this.handlers.get(watcherKey);
-        if (!watcherHandlers) {
-            return;
-        }
-
-        for (const { eventName, handler } of watcherHandlers) {
-            this.game.removeListener(eventName, handler);
-        }
-
-        this.handlers.delete(watcherKey);
-        this.watchedState.delete(watcherKey);
-    }
-
-    public getStateValue(watcherKey: string): any {
-        if (!this.assertRegistered(watcherKey)) {
-            return null;
-        }
-
-        return this.watchedState.get(watcherKey);
-    }
-
-    public setStateValue(watcherKey: string, newValue: any, initializing: boolean = false) {
-        if (!initializing && !this.assertRegistered(watcherKey)) {
-            return;
-        }
-
-        this.watchedState.set(watcherKey, newValue);
-    }
-
-    private assertRegistered(watcherKey: string) {
-        Contract.assertTrue(this.isRegistered(watcherKey),
-            `Watcher '${watcherKey}' not found in registered watcher list: ${Array.from(this.watchedState.keys()).join(', ')}`);
-
-        return true;
+    public override getGameObjectName(): string {
+        return 'StateWatcherRegistrar';
     }
 }

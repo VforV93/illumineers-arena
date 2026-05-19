@@ -22,11 +22,8 @@ export interface CardPutUnderEntry {
 export type ICardsPutUnderThisPhase = CardPutUnderEntry[];
 
 export class CardsPutUnderThisPhaseWatcher extends StateWatcher<ICardsPutUnderThisPhase> {
-    public constructor(
-        registrar: StateWatcherRegistrar,
-        card: Card
-    ) {
-        super(StateWatcherName.CardsPutUnderThisPhase, registrar, card);
+    public constructor(registrar: StateWatcherRegistrar) {
+        super(StateWatcherName.CardsPutUnderThisPhase, registrar);
     }
 
     /** Returns the list of cards put under another card this phase */

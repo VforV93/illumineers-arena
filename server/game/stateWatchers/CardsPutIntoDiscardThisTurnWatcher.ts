@@ -13,11 +13,8 @@ export interface CardPutIntoDiscardEntry {
 export type ICardsPutIntoDiscardThisTurn = CardPutIntoDiscardEntry[];
 
 export class CardsPutIntoDiscardThisTurnWatcher extends StateWatcher<ICardsPutIntoDiscardThisTurn> {
-    public constructor(
-        registrar: StateWatcherRegistrar,
-        card: Card
-    ) {
-        super(StateWatcherName.CardsPutIntoDiscardThisTurn, registrar, card);
+    public constructor(registrar: StateWatcherRegistrar) {
+        super(StateWatcherName.CardsPutIntoDiscardThisTurn, registrar);
     }
 
     public override getCurrentValue(): ICardsPutIntoDiscardThisTurn {

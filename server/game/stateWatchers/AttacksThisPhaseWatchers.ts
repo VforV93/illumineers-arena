@@ -18,11 +18,8 @@ export interface AttackEntry {
 export type IAttacksThisPhase = AttackEntry[];
 
 export class AttacksThisPhaseWatcher extends StateWatcher<IAttacksThisPhase> {
-    public constructor(
-        registrar: StateWatcherRegistrar,
-        card: Card
-    ) {
-        super(StateWatcherName.AttacksThisPhase, registrar, card);
+    public constructor(registrar: StateWatcherRegistrar) {
+        super(StateWatcherName.AttacksThisPhase, registrar);
     }
 
     /**

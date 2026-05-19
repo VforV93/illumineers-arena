@@ -1,5 +1,6 @@
 import type { Card } from '../core/card/Card';
 import type { StateWatcherRegistrar } from '../core/stateWatcher/StateWatcherRegistrar';
+import { StateWatcherName } from '../core/Constants';
 import { AttacksThisPhaseWatcher } from './AttacksThisPhaseWatchers';
 import { CardsDrawnThisTurnWatcher } from './CardsDrawnThisTurnWatcher';
 import { CardsLeftDiscardThisTurnWatcher } from './CardsLeftDiscardThisTurnWatcher';
@@ -11,15 +12,40 @@ import { CharactersHealedThisPhaseWatcher } from './CharactersHealedThisPhaseWat
 import { CardsInkedThisTurnWatcher } from './CardsInkedThisTurnWatcher';
 import { DamageThisPhaseWatcher } from './DamageThisPhaseWatcher';
 
+// The `_card` parameter is kept for backward compatibility with card implementations that call
+// `AbilityHelper.stateWatchers.xxx(registrar, this)`. It is intentionally unused here because
+// each watcher type is now a singleton per game — registerWatcher() returns the existing instance
+// on subsequent calls, mirroring the forceteki design.
+/* eslint-disable @typescript-eslint/no-unused-vars */
 export = {
-    attacksThisPhase: (registrar: StateWatcherRegistrar, card: Card) => new AttacksThisPhaseWatcher(registrar, card),
-    cardsLeftDiscardThisTurn: (registrar: StateWatcherRegistrar, card: Card) => new CardsLeftDiscardThisTurnWatcher(registrar, card),
-    cardsPutIntoDiscardThisTurn: (registrar: StateWatcherRegistrar, card: Card) => new CardsPutIntoDiscardThisTurnWatcher(registrar, card),
-    cardsDrawnThisTurn: (registrar: StateWatcherRegistrar, card: Card) => new CardsDrawnThisTurnWatcher(registrar, card),
-    cardsPlayedThisPhase: (registrar: StateWatcherRegistrar, card: Card) => new CardsPlayedThisPhaseWatcher(registrar, card),
-    cardsPutUnderThisPhase: (registrar: StateWatcherRegistrar, card: Card) => new CardsPutUnderThisPhaseWatcher(registrar, card),
-    charactersDefeatedThisPhase: (registrar: StateWatcherRegistrar, card: Card) => new CharactersDefeatedThisPhaseWatcher(registrar, card),
-    charactersHealedThisPhase: (registrar: StateWatcherRegistrar, card: Card) => new CharactersHealedThisPhaseWatcher(registrar, card),
-    cardsInkedThisTurn: (registrar: StateWatcherRegistrar, card: Card) => new CardsInkedThisTurnWatcher(registrar, card),
-    damageThisPhase: (registrar: StateWatcherRegistrar, card: Card) => new DamageThisPhaseWatcher(registrar, card),
+    attacksThisPhase: (registrar: StateWatcherRegistrar, _card: Card) =>
+        registrar.registerWatcher(StateWatcherName.AttacksThisPhase, (r) => new AttacksThisPhaseWatcher(r)),
+
+    cardsLeftDiscardThisTurn: (registrar: StateWatcherRegistrar, _card: Card) =>
+        registrar.registerWatcher(StateWatcherName.CardsLeftDiscardThisTurn, (r) => new CardsLeftDiscardThisTurnWatcher(r)),
+
+    cardsPutIntoDiscardThisTurn: (registrar: StateWatcherRegistrar, _card: Card) =>
+        registrar.registerWatcher(StateWatcherName.CardsPutIntoDiscardThisTurn, (r) => new CardsPutIntoDiscardThisTurnWatcher(r)),
+
+    cardsDrawnThisTurn: (registrar: StateWatcherRegistrar, _card: Card) =>
+        registrar.registerWatcher(StateWatcherName.CardsDrawnThisTurn, (r) => new CardsDrawnThisTurnWatcher(r)),
+
+    cardsPlayedThisPhase: (registrar: StateWatcherRegistrar, _card: Card) =>
+        registrar.registerWatcher(StateWatcherName.CardsPlayedThisPhase, (r) => new CardsPlayedThisPhaseWatcher(r)),
+
+    cardsPutUnderThisPhase: (registrar: StateWatcherRegistrar, _card: Card) =>
+        registrar.registerWatcher(StateWatcherName.CardsPutUnderThisPhase, (r) => new CardsPutUnderThisPhaseWatcher(r)),
+
+    charactersDefeatedThisPhase: (registrar: StateWatcherRegistrar, _card: Card) =>
+        registrar.registerWatcher(StateWatcherName.CharactersBanishedThisPhase, (r) => new CharactersDefeatedThisPhaseWatcher(r)),
+
+    charactersHealedThisPhase: (registrar: StateWatcherRegistrar, _card: Card) =>
+        registrar.registerWatcher(StateWatcherName.CharactersHealedThisPhase, (r) => new CharactersHealedThisPhaseWatcher(r)),
+
+    cardsInkedThisTurn: (registrar: StateWatcherRegistrar, _card: Card) =>
+        registrar.registerWatcher(StateWatcherName.CardsInkedThisTurn, (r) => new CardsInkedThisTurnWatcher(r)),
+
+    damageThisPhase: (registrar: StateWatcherRegistrar, _card: Card) =>
+        registrar.registerWatcher(StateWatcherName.DamageThisPhase, (r) => new DamageThisPhaseWatcher(r)),
 };
+/* eslint-enable @typescript-eslint/no-unused-vars */

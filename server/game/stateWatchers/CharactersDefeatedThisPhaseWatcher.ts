@@ -2,7 +2,6 @@ import { StateWatcher } from '../core/stateWatcher/StateWatcher';
 import { StateWatcherName } from '../core/Constants';
 import type { StateWatcherRegistrar } from '../core/stateWatcher/StateWatcherRegistrar';
 import type { Player } from '../core/Player';
-import type { Card } from '../core/card/Card';
 import * as EnumHelpers from '../core/utils/EnumHelpers';
 import type { ICharacterCard } from '../core/card/propertyMixins/CharacterProperties';
 import type { IDefeatSource } from '../IDamageOrDefeatSource';
@@ -27,11 +26,8 @@ interface InCharacterUnit {
 export type ICharactersDefeatedThisPhase = DefeatedCharacterEntry[];
 
 export class CharactersDefeatedThisPhaseWatcher extends StateWatcher<DefeatedCharacterEntry[]> {
-    public constructor(
-        registrar: StateWatcherRegistrar,
-        card: Card
-    ) {
-        super(StateWatcherName.CharactersBanishedThisPhase, registrar, card);
+    public constructor(registrar: StateWatcherRegistrar) {
+        super(StateWatcherName.CharactersBanishedThisPhase, registrar);
     }
 
     /**

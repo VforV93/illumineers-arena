@@ -53,44 +53,50 @@ const SCAR_DECK: IDecklistInternal = {
     ],
 };
 
-// The Queen — Amber/Emerald midrange with Lady–Tramp synergies and the namesake threat
+// The Queen — Amethyst/Sapphire midrange (boost / heal package)
 const QUEEN_DECK: IDecklistInternal = {
     deckID: 'bot_the_queen-deck1',
     deck: [
-        card('76_SSK', 'merryweather_good fairy', 3, 1, 'Character'),
-        card('33_JAF', 'lady_decisive dog', 4, 1, 'Character'),
-        card('110_ARI', 'tramp_enterprising dog', 4, 2, 'Character'),
-        card('20_WSP', 'nani_stage manager', 4, 3, 'Character'),
-        card('23_WIL', 'the prince_searching for his love', 4, 1, 'Character'),
-        card('22_WIL', 'dale_ready for his shot', 4, 4, 'Character'),
-        card('16_SSK', 'daisy duck_donald\'s date', 4, 1, 'Character'),
-        card('93_WHI', 'webby vanderquack_junior prospector', 4, 4, 'Character'),
-        card('69_WSP', 'mulan_resourceful recruit', 4, 2, 'Character'),
-        card('28_ARI', 'lady_miss park avenue', 4, 5, 'Character'),
-        card('70_INK', 'cursed merfolk_ursula\'s handiwork', 4, 1, 'Character'),
-        card('7_WHI', 'eilonwy_princess of llyr', 3, 1, 'Character'),
-        card('73_WHI', 'webby vanderquack_mystery enthusiast', 4, 1, 'Character'),
-        card('32_WSP', 'ohana means family', 2, 3, 'Action'),
-        card('90_SSK', 'clarabelle_contented wallflower', 4, 3, 'Character'),
-        card('90_WIL', 'the queen_devious disguise', 4, 4, 'Character'),
+        card('153_SSK', 'basil_practiced detective', 4, 1, 'Character'),
+        card('62_WIL', 'luisa madrigal_pushing through', 4, 1, 'Character'),
+        card('157_SSK', 'tipo_growing son', 4, 2, 'Character'),
+        card('163_AZS', 'sail the azurite sea', 4, 2, 'Action'),
+        card('43_WHI', 'iago_stompin\' mad', 4, 2, 'Character'),
+        card('66_WHI', 'junior woodchuck guidebook', 4, 2, 'Item'),
+        card('145_WSP', 'darkwing duck_drake mallard', 4, 2, 'Character'),
+        card('36_WIL', 'alma madrigal_leading the way', 4, 2, 'Character'),
+        card('60_WHI', 'cheshire cat_inexplicable', 4, 3, 'Character'),
+        card('45_FAB', 'dumbo_ninth wonder of the universe', 4, 4, 'Character'),
+        card('48_SSK', 'elsa_the fifth spirit', 4, 5, 'Character'),
+        card('56_WHI', 'hades_looking for a deal', 4, 5, 'Character'),
+        card('49_WIL', 'mrs. incredible_super stretchy', 4, 5, 'Character'),
+        card('60_WIL', 'luisa madrigal_confident climber', 4, 5, 'Character'),
+        card('55_WHI', 'demona_scourge of the wyvern clan', 4, 6, 'Character'),
     ],
 };
 
 export const BOT_DECK_COLORS: Record<string, string[]> = {
     'bot_ursula-deck1': ['amber', 'amethyst'],
     'bot_scar-deck1': ['amber', 'ruby'],
-    'bot_the_queen-deck1': ['amber', 'emerald'],
+    'bot_the_queen-deck1': ['amethyst', 'sapphire'],
 };
 
 export interface IBotOpponentConfig {
     name: string;
+    /** When true, the human chooses which of their saved decks the bot plays. */
+    usesPlayerDeck?: boolean;
 }
 
 const BOT_OPPONENTS: IBotOpponentConfig[] = [
     { name: 'Ursula' },
     { name: 'Scar' },
     { name: 'The Queen' },
+    { name: 'Morph', usesPlayerDeck: true },
 ];
+
+export function botUsesPlayerSelectedDeck(botOpponentName: string): boolean {
+    return BOT_OPPONENTS.some((b) => b.name === botOpponentName && b.usesPlayerDeck === true);
+}
 
 export function getBotOpponents(): IBotOpponentConfig[] {
     return BOT_OPPONENTS;
@@ -104,4 +110,17 @@ export function getDeckByName(name: string): IDecklistInternal {
         return QUEEN_DECK;
     }
     return URSULA_DECK;
+}
+
+export function resolveBotDeck(
+    botOpponentName: string,
+    playerSelectedBotDeck?: IDecklistInternal
+): IDecklistInternal {
+    if (botUsesPlayerSelectedDeck(botOpponentName)) {
+        if (!playerSelectedBotDeck?.deck?.length) {
+            throw new Error(`Bot deck required for opponent "${botOpponentName}"`);
+        }
+        return playerSelectedBotDeck;
+    }
+    return getDeckByName(botOpponentName);
 }

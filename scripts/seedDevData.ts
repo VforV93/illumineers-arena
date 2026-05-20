@@ -231,12 +231,13 @@ const BOT_DEFINITIONS = [
     { id: 'bot_ursula', username: 'Ursula', cardback: 'cardback/default/lorcana.webp' },
     { id: 'bot_scar', username: 'Scar', cardback: 'cardback/default/lorcana.webp' },
     { id: 'bot_the_queen', username: 'The Queen', cardback: 'cardback/default/lorcana.webp' },
+    { id: 'bot_morph', username: 'Morph', cardback: 'cardback/default/lorcana.webp' },
 ] as const;
 
 const BOT_DECK_DEFINITIONS: DeckDefinition[] = [
     { userId: 'bot_ursula', deckNum: 1, name: 'Ursula Bot Deck', colors: ['amber', 'amethyst'] },
     { userId: 'bot_scar', deckNum: 1, name: 'Scar Bot Deck', colors: ['amber', 'ruby'] },
-    { userId: 'bot_the_queen', deckNum: 1, name: 'The Queen Bot Deck', colors: ['amber', 'emerald'] },
+    { userId: 'bot_the_queen', deckNum: 1, name: 'The Queen Bot Deck', colors: ['amethyst', 'sapphire'] },
 ];
 
 // ---------------------------------------------------------------------------

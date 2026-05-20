@@ -17,14 +17,16 @@ import { PlaySongAction } from '../../actions/PlaySongAction';
 import type { InitializeCardStateOption } from './Card';
 import type { IBasicAbilityRegistrar, ISongCardAbilityRegistrar } from './AbilityRegistrationInterfaces';
 import AbilityHelper from '../../AbilityHelper';
+import { registerStateBase } from '../state/class-decorators';
+import { stateRef } from '../state/state-decorators';
 
 const SongCardParent = WithStandardAbilitySetup(WithAllAbilityTypes(WithCost(PlayableCard)));
 
 export type ISongCard = IActionCard;
 
-
+@registerStateBase()
 export class SongCard extends SongCardParent {
-    private _actionAbility: ActionAbility;
+    @stateRef<ActionAbility>() private accessor _actionAbility: ActionAbility;
 
     public constructor(owner: Player, cardData: ICardDataJson) {
         super(owner, cardData);
@@ -110,7 +112,7 @@ export class SongCard extends SongCardParent {
 
     /** Add a constant ability on the card that decreases its cost under the given condition */
     protected addDecreaseCostAbility(properties: IDecreaseCostAbilityProps<this>): void {
-        this.constantAbilities.push(this.createConstantAbility(this.generateDecreaseCostAbilityProps(properties)));
+        this.addConstantAbility(this.generateDecreaseCostAbilityProps(properties));
     }
 
     /** Add a constant ability that prevents this song from being played unless the condition is met */

@@ -7,16 +7,20 @@ import { TriggerHandlingMode } from '../../event/EventWindow';
 import { GameEvent } from '../../event/GameEvent';
 import type Game from '../../Game';
 import { SimpleStep } from '../SimpleStep';
-import { Phase } from './Phase';
+import { Phase, PhaseInitializeMode } from './Phase';
 
 
 export class SetPhase extends Phase {
-    public constructor(game: Game) {
+    public constructor(game: Game, initializeMode: PhaseInitializeMode = PhaseInitializeMode.Normal) {
         super(game, PhaseName.Set);
-        this.initialise([
-            new SimpleStep(game, () => this.gainLoreFromLocations(), 'gainLoreFromLocations'),
-            new SimpleStep(game, () => this.dryAllCards(), 'dryAllCards'),
-        ]);
+
+        const phaseSteps: SimpleStep[] = [];
+        if (initializeMode !== PhaseInitializeMode.RollbackToEndOfPhase) {
+            phaseSteps.push(new SimpleStep(game, () => this.gainLoreFromLocations(), 'gainLoreFromLocations'));
+            phaseSteps.push(new SimpleStep(game, () => this.dryAllCards(), 'dryAllCards'));
+        }
+
+        this.initialise(phaseSteps, initializeMode);
     }
 
 

@@ -14,6 +14,6 @@ if (fs.existsSync('./.tsbuildinfo-server')) {
 }
 fs.mkdirSync('./build/server', { recursive: true });
 
-runCommand('node --max-old-space-size=12288 node_modules/typescript/bin/tsc');
+runCommand('node --max-old-space-size=16192 node_modules/typescript/bin/tsc');
 runCommand('node_modules/.bin/cpy ./test/json/ ./build/');
 runCommand('node_modules/.bin/cpy ./card-data-version.txt ./build/server/');

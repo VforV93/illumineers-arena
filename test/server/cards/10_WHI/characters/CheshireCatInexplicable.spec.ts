@@ -224,7 +224,7 @@ describe('Cheshire Cat Inexplicable', function() {
                     player1: {
                         character: [
                             'cheshire cat_inexplicable',
-                            { card: 'elsa_snow queen', damage: 3 }
+                            { card: 'elsa_snow queen', damage: 2 }
                         ],
                         deck: ['basil_practiced detective'],
                         inkwell: 5
@@ -238,7 +238,7 @@ describe('Cheshire Cat Inexplicable', function() {
             it('should not trigger the ability when there are no opposing characters to move damage to', function () {
                 const { context } = contextRef;
 
-                expect(context.elsaSnowQueen.damage).toBe(3);
+                expect(context.elsaSnowQueen.damage).toBe(2);
 
                 // Use Boost ability
                 context.player1.clickCard(context.cheshireCatInexplicable);
@@ -247,7 +247,7 @@ describe('Cheshire Cat Inexplicable', function() {
                 // Ability checks for opposing characters, finds none, and does nothing
                 // Should be back in action phase
                 expect(context.cheshireCatInexplicable.hasCardUnder()).toBeTrue();
-                expect(context.elsaSnowQueen.damage).toBe(3);  // unchanged
+                expect(context.elsaSnowQueen.damage).toBe(2);  // unchanged
             });
         });
 

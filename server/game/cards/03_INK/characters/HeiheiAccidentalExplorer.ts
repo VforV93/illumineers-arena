@@ -23,7 +23,7 @@ export default class HeiheiAccidentalExplorer extends CharacterCard {
                     event.toZone === ZoneName.Character &&
                     context.source.isInAnyLocation(),
             },
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             immediateEffect: AbilityHelper.immediateEffects.gainLore((context) => ({
                 target: context.player.opponent,
                 loreAmount: -1,

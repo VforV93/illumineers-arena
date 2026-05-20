@@ -1,11 +1,10 @@
 import { FrameworkDefeatCardSystem } from '../../../gameSystems/FrameworkDefeatCardSystem';
 import type { IDamageSource } from '../../../IDamageOrDefeatSource';
 import { DefeatSourceType } from '../../../IDamageOrDefeatSource';
-import type { Zone } from '../../../Interfaces';
 import type { MoveZoneDestination, Play } from '../../Constants';
 import { EffectName, EventName, KeywordName, StatType, ZoneName } from '../../Constants';
 import type Game from '../../Game';
-import type { GameObjectRef } from '../../GameObjectBase';
+import type { GameObjectId } from '../../GameObjectBase';
 import StatsModifierWrapper from '../../ongoingEffect/effectImpl/StatsModifierWrapper';
 import type { Player } from '../../Player';
 import type { IInPlayCard, IInPlayCardState, InPlayCardConstructor } from '../baseClasses/InPlayCard';
@@ -21,17 +20,19 @@ import type { ICardWithPrintedMoveCostProperty } from './PrintedMoveCost';
 import { WithPrintedMoveCost } from './PrintedMoveCost';
 import { WithPrintedQuestValue, type ICardWithPrintedQuestValueProperty } from './PrintedQuestValue';
 import * as Contract from '../../utils/Contract';
-import type { IOngoingCardEffect } from '../../ongoingEffect/IOngoingCardEffect';
+import { stateValue } from '../../state/state-decorators';
+import type { OngoingCardEffect } from '../../ongoingEffect/OngoingCardEffect';
 import { WithUnderZone, type ICardWithUnderZoneProperty } from './UnderZone';
 import * as EnumHelpers from '../../utils/EnumHelpers';
 import type { GameEvent } from '../../event/GameEvent';
 import type { KeywordWithNumericValue } from '../../ability/KeywordInstance';
 import { BoostAbility } from '../../../abilities/keyword/BoostAbility';
+import { registerStateBase } from '../../state/class-decorators';
 import type { EffectAbility } from '../../ability/EffectAbility';
 import type { PlayerOrCardAbility } from '../../ability/PlayerOrCardAbility';
 
 export interface ILocationPropertiesCardState extends IInPlayCardState {
-    charactersIn: GameObjectRef<ICharacterCard>[] | null;
+    charactersInRefs: GameObjectId<ICharacterCard>[] | null;
 }
 
 export interface ILocationCard extends IInPlayCard, ICardWithDamageProperty, ICardWithPrintedMoveCostProperty, ICardWithPrintedQuestValueProperty, ICardWithUnderZoneProperty {
@@ -53,7 +54,8 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
     // create a "base" class that has the damage, hp, and power properties from other mixins
     const StatsAndDamageClass = WithUnderZone(WithDamage(WithPrintedMoveCost(WithPrintedQuestValue(BaseClass))));
 
-    return class AsLocation extends (StatsAndDamageClass as typeof StatsAndDamageClass & InPlayCardConstructor<TState & ILocationPropertiesCardState>) implements ILocationCard {
+    @registerStateBase()
+    class AsLocation extends StatsAndDamageClass implements ILocationCard {
         public static registerRulesListeners(game: Game) {
             game.on(EventName.OnLocationEntersPlay + ':postResolve', (event) => {
                 const card = event.card as Card;
@@ -68,23 +70,42 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
         protected boostActionAbility: EffectAbility;
         private expiredLastingEffectChangedRemainingHp = false;
 
+        @stateValue<GameObjectId<ICharacterCard>[] | null>() protected accessor charactersInRefs: GameObjectId<ICharacterCard>[] | null = null;
+
         public get defaultZone(): ZoneName.Location {
             return ZoneName.Location;
         }
 
         public get charactersIn(): ICharacterCard[] {
-            this.assertPropertyEnabledForZone(this.state.charactersIn, 'charactersIn');
-            return this.state.charactersIn.map((x) => this.game.gameObjectManager.get(x));
+            const refs = this.charactersInRefs;
+            this.assertPropertyEnabledForZone(refs, 'charactersIn');
+            if (refs == null) {
+                // assertPropertyEnabledForZone throws on null; this branch is unreachable but
+                // satisfies TS narrowing without using a non-null assertion.
+                return [];
+            }
+            return refs.map((x) => this.game.gameObjectManager.get(x));
         }
 
         public addCharacter(character: ICharacterCard) {
             Contract.assertTrue(character.isCharacter());
-            this.state.charactersIn.push(character.getRef());
+            const refs = this.charactersInRefs;
+            this.assertPropertyEnabledForZone(refs, 'charactersIn');
+            if (refs == null) {
+                return;
+            }
+            refs.push(character.getObjectId());
         }
 
         public removeCharacter(character: ICharacterCard) {
             Contract.assertTrue(character.isCharacter());
-            this.state.charactersIn = this.state.charactersIn.filter((x) => x.uuid !== character.uuid);
+            const refs = this.charactersInRefs;
+            this.assertPropertyEnabledForZone(refs, 'charactersIn');
+            if (refs == null) {
+                return;
+            }
+            // GameObjectId is just the uuid string — direct equality.
+            this.charactersInRefs = refs.filter((id) => id !== character.uuid);
         }
 
         public emptyLocation() {
@@ -107,7 +128,7 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
 
         protected override setupDefaultState() {
             super.setupDefaultState();
-            this.state.charactersIn = null;
+            this.charactersInRefs = null;
         }
 
         protected override initializeStateForAbilitySetup() {
@@ -129,14 +150,14 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
         }
 
         protected setCharactersInEnabled(enabledStatus: boolean) {
-            this.state.charactersIn = enabledStatus ? [] : null;
+            this.charactersInRefs = enabledStatus ? [] : null;
         }
 
         // ***************************************** MISC HELPERS *****************************************
 
 
         public override moveTo(targetZoneName: MoveZoneDestination, initializeCardState: InitializeCardStateOption = InitializeCardStateOption.Initialize) {
-            if (!EnumHelpers.isPlay(targetZoneName as any) && this.state.underZone != null) {
+            if (!EnumHelpers.isPlay(targetZoneName as any) && this.underZone != null) {
                 for (const cardUnder of [...this.underZone.cards]) {
                     cardUnder.moveTo(targetZoneName, initializeCardState);
                 }
@@ -201,12 +222,12 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
 
         public override removeDamage(amount: number): number {
             const removed = super.removeDamage(amount);
-            clearPendingDamageDefeatAfterHealIfDamageRemoved(this.state, this.damage, this.getWillpower(), removed);
+            clearPendingDamageDefeatAfterHealIfDamageRemoved(this, this.damage, this.getWillpower(), removed);
             return removed;
         }
 
         public clearPendingDamageDefeatIfHealedOutOfDangerZone() {
-            clearPendingDamageDefeatIfHealedOutOfDangerZoneShared(this.state, this.damage, this.getWillpower());
+            clearPendingDamageDefeatIfHealedOutOfDangerZoneShared(this, this.damage, this.getWillpower());
         }
 
         /** Checks if the location has been defeated due to an ongoing effect such as Willpower reduction */
@@ -222,7 +243,7 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
 
             this.clearPendingDamageDefeatIfHealedOutOfDangerZone();
 
-            if (this.damage >= this.getWillpower() && !this.state.pendingDefeat) {
+            if (this.damage >= this.getWillpower() && !this.pendingDefeatFlag) {
                 const defeatEvent = new FrameworkDefeatCardSystem({
                     target: this,
                     defeatSource: source,
@@ -244,7 +265,7 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
                 }, `Log banish message for ${this.internalName}`);
 
                 // mark that this location has a banish pending so that other effects targeting it will not resolve
-                this.state.pendingDefeat = true;
+                this.pendingDefeatFlag = true;
             }
 
             // Reset the flag becuase at this point we already know if the location was defeated or not
@@ -271,15 +292,15 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
             return floor ? Math.max(0, stat) : stat;
         }
 
-        private getStatModifiers(exclusions: (string[] | ((effect: IOngoingCardEffect) => boolean)) = []): StatsModifierWrapper[] {
-            let rawEffects: IOngoingCardEffect[];
+        private getStatModifiers(exclusions: (string[] | ((effect: OngoingCardEffect) => boolean)) = []): StatsModifierWrapper[] {
+            let rawEffects: OngoingCardEffect[];
             if (typeof exclusions === 'function') {
                 rawEffects = this.getOngoingEffects().filter((effect) => !exclusions(effect));
             } else {
                 rawEffects = this.getOngoingEffects().filter((effect) => !exclusions.includes(effect.type));
             }
 
-            const modifierEffects: IOngoingCardEffect[] = rawEffects.filter((effect) => effect.type === EffectName.ModifyStats);
+            const modifierEffects: OngoingCardEffect[] = rawEffects.filter((effect) => effect.type === EffectName.ModifyStats);
             const wrappedStatsModifiers = modifierEffects.map((modifierEffect) => StatsModifierWrapper.fromEffect(modifierEffect, this));
 
             return wrappedStatsModifiers;
@@ -306,7 +327,10 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
                     additionalWillpower: this.getAdditionalStatValue(StatType.Willpower),
                     questValue: this.getQuestValue(),
                     keywords: this.buildKeywordsSummary(),
-                    charactersInIds: this.charactersIn?.map((card) => card.uuid) || undefined,
+                    charactersInIds:
+                        this.charactersInRefs != null
+                            ? this.charactersInRefs.map((id) => this.game.gameObjectManager.get(id).uuid)
+                            : undefined,
                     isDefender: this.isInPlay() && this.isDefending(),
                 };
             }
@@ -319,21 +343,16 @@ export function WithLocationProperties<TBaseClass extends InPlayCardConstructor<
 
         public override getCardState(): any {
             if (this.isInPlay()) {
+                const refs = this.charactersInRefs;
                 return {
                     ...super.getCardState(),
-                    charactersIn: this.charactersIn || undefined
+                    ...(refs != null
+                        ? { charactersIn: refs.map((id) => this.game.gameObjectManager.get(id)) }
+                        : {})
                 };
             }
         }
+    }
 
-        protected override afterSetState(oldState) {
-            super.afterSetState(oldState);
-            // STATE: I don't wholly trust this covers all cases, but it's a good start at least.
-            if (oldState.zone?.uuid !== this.state.zone.uuid) {
-                const oldZone = this.game.gameObjectManager.get<Zone>(oldState.zone);
-                this.movedFromZone = oldZone?.name;
-                this.resolveAbilitiesForNewZone();
-            }
-        }
-    };
+    return AsLocation;
 }

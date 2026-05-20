@@ -17,7 +17,7 @@ export default class NortonNimnulMisanthropicGenius extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[Devitalizer Ray] Once during your turn, whenever you play an item, chosen opposing character gets -2 <STRENGTH> this turn.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 onCardPlayed: (event, context) =>
                     event.card.isItem() &&

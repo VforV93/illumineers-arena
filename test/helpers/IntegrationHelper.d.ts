@@ -25,11 +25,34 @@ interface PlayerInfo {
     username: string;
 }
 
+interface ITestGetSnapshotSettings {
+    type: SnapshotTypeValue;
+    phaseOffset?: number;
+    actionOffset?: number;
+    snapshotId?: number;
+    playerId?: string;
+    phaseName?: string;
+}
+
 interface LorcanaSetupTestOptions extends ISerializedGameState {
     autoSingleTarget?: boolean;
     phaseTransitionHandler?: (phase: PhaseName) => void;
     testUndo?: boolean;
     [field: string]: any;
+}
+
+interface LorcanaSnapshotUtils {
+    startOfTestSnapshot: { snapshotId: number } | null;
+    getCurrentSnapshotId(): number | undefined;
+    getCurrentSnapshottedAction(): any;
+    rollbackToSnapshot(settings: ITestGetSnapshotSettings, requestingPlayerId?: string): any;
+    quickRollback(playerId: string): void;
+    countAvailableActionSnapshots(playerId: string): number;
+    countAvailableManualSnapshots(playerId: string): number;
+    hasAvailableQuickSnapshot(playerId: string): boolean;
+    availableQuickSnapshotState(playerId: string): any;
+    takeManualSnapshot(player: Player): number;
+    quickRollbackRequiresConfirmation(playerId: string): boolean;
 }
 
 interface LorcanaTestContextRef {
@@ -47,6 +70,7 @@ interface LorcanaTestContextRef {
         preselectedFirstPlayerId?: string | null;
     };
     snapshotId?: number;
+    snapshot: LorcanaSnapshotUtils;
     setupTestAsync: (options?: LorcanaSetupTestOptions) => Promise;
     startGameAsync(): Promise;
     advancePhases(endphase: string, transitionHandler?: (phase: PhaseName) => void): void;
@@ -67,6 +91,11 @@ interface LorcanaTestContext {
     requireResolvedRegroupPhasePrompts: boolean;
 
     startGameAsync(): Promise;
+
+    setupCallCount: number;
+
+    /** True when the suite runs undo-style tests ({@link ENABLE_UNDO_ALL_TESTS} or `integration(..., true)`). */
+    isUndoTest?: boolean;
 
     // To account for any dynamically added cards or objects, we have a free-form accessor.
     [field: string]: any;
@@ -138,4 +167,7 @@ declare namespace jasmine {
  */
 declare function undoIt(expectation: string, assertion?: jasmine.ImplementationCallback, timeout?: number): void;
 
+declare let undoIntegration: (definitions: ((contextRef: LorcanaTestContextRef) => void) | (() => void)) => void;
+
+declare function rollback(contextRef: LorcanaTestContextRef, assertion: () => void | Promise<void>): void;
 

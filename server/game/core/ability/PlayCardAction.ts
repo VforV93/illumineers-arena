@@ -9,6 +9,7 @@ import type { ICost } from '../cost/ICost';
 import type { AbilityContext } from './AbilityContext';
 import { PlayerAction } from './PlayerAction';
 import { TriggerHandlingMode } from '../event/EventWindow.js';
+import { registerStateBase } from '../state/class-decorators';
 import * as Helpers from '../utils/Helpers';
 import * as Contract from '../utils/Contract';
 import { GameEvent } from '../event/GameEvent';
@@ -68,6 +69,7 @@ export type IPlayCardActionProperties = IStandardPlayActionProperties | IShiftPl
 
 export type PlayCardContext = AbilityContext & { onPlayCardSource: any };
 
+@registerStateBase()
 export abstract class PlayCardAction extends PlayerAction {
     public readonly costAdjusters: CostAdjuster[];
     public readonly playType: PlayType;

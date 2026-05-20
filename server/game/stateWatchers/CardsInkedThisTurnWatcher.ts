@@ -13,11 +13,8 @@ export interface CardInkedEntry {
 export type ICardsInkedThisTurn = CardInkedEntry[];
 
 export class CardsInkedThisTurnWatcher extends StateWatcher<ICardsInkedThisTurn> {
-    public constructor(
-        registrar: StateWatcherRegistrar,
-        card: Card
-    ) {
-        super(StateWatcherName.CardsInkedThisTurn, registrar, card);
+    public constructor(registrar: StateWatcherRegistrar) {
+        super(StateWatcherName.CardsInkedThisTurn, registrar);
     }
 
     /** True if the given player put at least one card into their inkwell this turn. */

@@ -4,9 +4,15 @@ import type { Card } from '../card/Card';
 import type { ZoneFilter } from '../Constants';
 import { Duration, WildcardZoneName, EffectName } from '../Constants';
 import type Game from '../Game';
+import { GameObjectBase, type IGameObjectBaseState } from '../GameObjectBase';
 import type { GameObject } from '../GameObject';
+import { registerStateBase } from '../state/class-decorators';
+import { stateRefArray } from '../state/state-decorators';
 import * as Contract from '../utils/Contract';
 import type { OngoingEffectImpl } from './effectImpl/OngoingEffectImpl';
+
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface IOngoingEffectState extends IGameObjectBaseState {}
 
 /**
  * Represents a card based effect applied to one or more targets.
@@ -35,8 +41,8 @@ import type { OngoingEffectImpl } from './effectImpl/OngoingEffectImpl';
  * impl                 - object with details of effect to be applied. Includes duration
  *                        and the numerical value of the effect, if any.
  */
-export abstract class OngoingEffect<TTarget extends GameObject> {
-    public game: Game;
+@registerStateBase()
+export abstract class OngoingEffect<TTarget extends GameObject = GameObject> extends GameObjectBase<IOngoingEffectState> {
     public source: Card;
     // TODO: Can we make GameObject more specific? Can we add generics to the class for AbilityContext?
     public matchTarget: TTarget | ((target: TTarget, context: AbilityContext) => boolean);
@@ -46,8 +52,16 @@ export abstract class OngoingEffect<TTarget extends GameObject> {
     public sourceZoneFilter: ZoneFilter | ZoneFilter[];
     public impl: OngoingEffectImpl<any>;
     public ongoingEffect: IOngoingEffectProps<TTarget>;
-    public targets: TTarget[];
+    @stateRefArray<TTarget>() public accessor targets: TTarget[] = [];
     public context: AbilityContext;
+
+    public get type() {
+        return this.impl.type;
+    }
+
+    public getValue(target?: any) {
+        return this.impl.getValue(target);
+    }
 
     public constructor(game: Game, source: Card, properties: IOngoingEffectProps<TTarget>, effectImpl: OngoingEffectImpl<any>) {
         Contract.assertFalse(
@@ -55,7 +69,7 @@ export abstract class OngoingEffect<TTarget extends GameObject> {
             `${source.internalName} is not a legal target for an effect with duration '${Duration.WhileSourceInPlay}'`
         );
 
-        this.game = game;
+        super(game);
         this.source = source;
         this.matchTarget = properties.matchTarget || (() => true);
         this.duration = properties.duration;
@@ -64,11 +78,16 @@ export abstract class OngoingEffect<TTarget extends GameObject> {
         this.sourceZoneFilter = properties.sourceZoneFilter || WildcardZoneName.AnyPlay;
         this.impl = effectImpl;
         this.ongoingEffect = properties;
-        this.targets = [];
         this.refreshContext();
 
         this.impl.duration = this.duration;
         this.impl.isConditional = !!properties.condition;
+
+        // Keep the impl GO reachable from the snapshot reachability sweep — without this, the
+        // OngoingEffectEngine.effects array references the OngoingEffect wrapper GO but nothing
+        // references the impl, so it gets removed by removeUnusedGameObjects between snapshots.
+        // Mirrors forceteki OngoingEffect constructor.
+        this.impl.getObjectId();
     }
 
     public refreshContext() {
@@ -92,9 +111,11 @@ export abstract class OngoingEffect<TTarget extends GameObject> {
         return [];
     }
 
-    public addTarget(target) {
-        this.targets.push(target);
-        this.impl.apply(target);
+    public addTarget(target: TTarget) {
+        // @stateRefArray accessors require assignment (not mutation) to update underlying state.
+        this.targets = [...this.targets, target];
+        // eslint-disable-next-line prefer-spread
+        this.impl.apply(this, target);
     }
 
     public removeTarget(target) {
@@ -102,7 +123,7 @@ export abstract class OngoingEffect<TTarget extends GameObject> {
     }
 
     public removeTargets(targets: TTarget[]) {
-        targets.forEach((target) => this.impl.unapply(target));
+        targets.forEach((target) => this.impl.unapply(this, target));
         this.targets = this.targets.filter((target) => !targets.includes(target));
     }
 
@@ -111,7 +132,7 @@ export abstract class OngoingEffect<TTarget extends GameObject> {
     }
 
     public cancel() {
-        this.targets.forEach((target) => this.impl.unapply(target));
+        this.targets.forEach((target) => this.impl.unapply(this, target));
         this.targets = [];
     }
 
@@ -177,5 +198,13 @@ export abstract class OngoingEffect<TTarget extends GameObject> {
             condition: this.condition(this.context),
             effect: this.impl.getDebugInfo()
         };
+    }
+
+    /**
+     * Snapshot rollback hook: refresh the AbilityContext after state restore so its `source`
+     * reference resolves through the rolled-back GO graph. Mirrors forceteki OngoingEffect.
+     */
+    public override afterSetAllState() {
+        this.refreshContext();
     }
 }

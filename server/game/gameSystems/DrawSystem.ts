@@ -1,5 +1,7 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import { /* DamageType, */ EventName } from '../core/Constants';
+import * as Contract from '../core/utils/Contract';
+import type { GameEvent } from '../core/event/GameEvent';
 import type { IPlayerTargetSystemProperties } from '../core/gameSystem/PlayerTargetSystem';
 import { PlayerTargetSystem } from '../core/gameSystem/PlayerTargetSystem';
 import type { Player } from '../core/Player';
@@ -21,6 +23,16 @@ export class DrawSystem<TContext extends AbilityContext = AbilityContext> extend
     };
 
     public eventHandler(event): void {
+        const gameEvent = event as GameEvent;
+        Contract.assertNotNullLike(gameEvent.context);
+        Contract.assertNotNullLike(gameEvent.context.player);
+
+        // If the active player drew cards from their own deck, future rollbacks past this snapshot
+        // disclose hidden info — flag the snapshot as requiring opponent confirmation to undo.
+        if (event.player === gameEvent.context.player && event.amount > 0 && event.player.drawDeck.length > 0) {
+            gameEvent.context.game.snapshotManager.setRequiresConfirmationToRollbackCurrentSnapshot(gameEvent.context.player.id);
+        }
+
         event.player.drawCardsToHand(event.amount);
     }
 

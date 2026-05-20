@@ -14,7 +14,7 @@ export default class ZootopiaPoliceHeadquarters extends LocationCard {
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
         registrar.addTriggeredAbility({
             title: '[NEW INFORMATION] Once during your turn, whenever you move a character here, you may draw a card, then choose and discard a card.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 onCharacterMovesToLocation: (event, context) =>
                     (event.card === context.source || event.toLocation === context.source) &&

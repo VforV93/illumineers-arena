@@ -2,6 +2,7 @@ import type { Card, CardConstructor, ICardState } from '../Card';
 import * as Contract from '../../utils/Contract';
 import { EffectName } from '../../Constants';
 import { getPrintedAttributesOverride } from '../../ongoingEffect/effectImpl/PrintedAttributesOverride';
+import { registerStateBase } from '../../state/class-decorators';
 
 export interface ICardWithPrintedMoveCostProperty extends Card {
     getPrintedMoveCost(): number;
@@ -10,7 +11,8 @@ export interface ICardWithPrintedMoveCostProperty extends Card {
 
 /** Mixin function that adds the `printedMoveCost` property to a base class. */
 export function WithPrintedMoveCost<TBaseClass extends CardConstructor<TState>, TState extends ICardState>(BaseClass: TBaseClass) {
-    return class WithPrintedMoveCost extends (BaseClass as TBaseClass & CardConstructor<TState>) {
+    @registerStateBase()
+    class WithPrintedMoveCost extends (BaseClass as TBaseClass & CardConstructor<TState>) {
         public readonly printedMoveCost: number;
 
         // see Card constructor for list of expected args
@@ -35,5 +37,7 @@ export function WithPrintedMoveCost<TBaseClass extends CardConstructor<TState>, 
             }
             return this.printedMoveCost;
         }
-    };
+    }
+
+    return WithPrintedMoveCost;
 }

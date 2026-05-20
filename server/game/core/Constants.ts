@@ -36,8 +36,10 @@ export enum DeckZoneDestination {
 }
 
 export enum SnapshotType {
-    Player = 'player',
-    Turn = 'turn'
+    Action = 'action',
+    Manual = 'manual',
+    Phase = 'phase',
+    Quick = 'quick',
 }
 
 export enum ChatObjectType {
@@ -423,7 +425,6 @@ export enum EventName {
     OnLookAtCard = 'onLookAtCard',
     OnLookMoveDeckCardsTopOrBottom = 'onLookMoveDeckCardsTopOrBottom',
     OnPassActionPhasePriority = 'onPassActionPhasePriority',
-    OnPhaseCreated = 'onPhaseCreated',
     OnPhaseEnded = 'onPhaseEnded',
     OnPhaseEndedCleanup = 'onPhaseEndedCleanup',
     OnPhaseStarted = 'onPhaseStarted',

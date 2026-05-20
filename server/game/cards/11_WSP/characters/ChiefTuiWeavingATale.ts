@@ -14,7 +14,7 @@ export default class ChiefTuiWeavingATale extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[AND THEN...] Once during your turn, whenever a card is put into your inkwell, look at the top card of your deck. You may put it on either the top or the bottom of your deck.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 onCardInked: (event, context) =>
                     event.player === context.player && context.source.owner === context.game.actionPhaseActivePlayer

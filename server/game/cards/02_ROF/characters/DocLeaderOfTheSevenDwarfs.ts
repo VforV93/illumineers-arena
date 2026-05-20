@@ -1,7 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType } from '../../../core/Constants';
-import * as AbilityLimit from '../../../core/ability/AbilityLimit';
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
 // rules_text: SHARE AND SHARE ALIKE Whenever this character quests, you pay 1 less for the next character you play this turn.
@@ -23,7 +22,7 @@ export default class DocLeaderOfTheSevenDwarfs extends CharacterCard {
                 ongoingEffectTargetDescription: 'them',
                 effect: AbilityHelper.ongoingEffects.decreaseCost({
                     cardTypeFilter: CardType.Character,
-                    limit: AbilityLimit.perRound(1),
+                    limit: this.game.abilityLimit.perRound(1),
                     amount: 1,
                 }),
             }),

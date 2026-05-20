@@ -2,22 +2,23 @@ import type { CardType, MoveZoneDestination, Play } from '../../Constants';
 import { AbilityRestriction, AbilityType, EffectName, EventName, KeywordName, StandardTriggeredAbilityType, StatType, WildcardRelativePlayer, ZoneName } from '../../Constants';
 import type { GameEvent } from '../../event/GameEvent';
 import type Game from '../../Game';
-import type { GameObjectRef } from '../../GameObjectBase';
+import type { GameObjectId } from '../../GameObjectBase';
 import type { Player } from '../../Player';
 import { InPlayCard, type IInPlayCard, type IInPlayCardState, type InPlayCardConstructor } from '../baseClasses/InPlayCard';
 import {
     clearPendingDamageDefeatAfterHealIfDamageRemoved,
     clearPendingDamageDefeatIfHealedOutOfDangerZone as clearPendingDamageDefeatIfHealedOutOfDangerZoneShared,
 } from '../pendingDamageDefeatClear';
-import type { Card } from '../Card';
+import type { Card, CardConstructor } from '../Card';
 import { InitializeCardStateOption } from '../Card';
 import { WithDamage, type ICardWithDamageProperty } from './Damage';
 import { WithPrintedStrength, type ICardWithPrintedStrengthProperty } from './PrintedStrength';
 import * as Contract from '../../utils/Contract';
-import type { IAbilityPropsWithType, IConstantAbilityProps, ITriggeredAbilityBaseProps, ITriggeredAbilityProps, IWhenQuestTriggeredAbilityProps, WhenTypeOrStandard, Zone } from '../../../Interfaces';
+import type { IAbilityPropsWithType, IConstantAbilityProps, ITriggeredAbilityBaseProps, ITriggeredAbilityProps, IWhenQuestTriggeredAbilityProps, WhenTypeOrStandard } from '../../../Interfaces';
 import type { SimpleZone } from '../../zone/SimpleZone';
 import type { ActionAbility } from '../../ability/ActionAbility';
-import type { IConstantAbility } from '../../ongoingEffect/IConstantAbility';
+import type { ConstantAbility } from '../../ongoingEffect/ConstantAbility';
+import type { TriggeredAbilityBase } from '../../ability/TriggeredAbility';
 import TriggeredAbility from '../../ability/TriggeredAbility';
 import type { PlayerOrCardAbility } from '../../ability/PlayerOrCardAbility';
 import { DefeatSourceType, type IDamageSource } from '../../../IDamageOrDefeatSource';
@@ -35,7 +36,7 @@ import type { ILocationCard } from './LocationProperties';
 import { MoveToLocationAction } from '../../../actions/MoveToLocationAction';
 import { InitiateAttackAction } from '../../../actions/InitiateAttackAction';
 import { QuestAction } from '../../../actions/QuestAction';
-import type { IOngoingCardEffect } from '../../ongoingEffect/IOngoingCardEffect';
+import type { OngoingCardEffect } from '../../ongoingEffect/OngoingCardEffect';
 import { WithPrintedSingerValue, type ICardWithPrintedSingerProperty } from './PrintedSingerValue';
 import { VanishAbility } from '../../../abilities/keyword/VanishAbility';
 import type { KeywordWithNumericValue, VanishKeywordInstance } from '../../ability/KeywordInstance';
@@ -44,7 +45,8 @@ import type { EffectAbility } from '../../ability/EffectAbility';
 import type { ICardWithUnderZoneProperty } from './UnderZone';
 import { WithUnderZone } from './UnderZone';
 import type { IInPlayCardAbilityRegistrar } from '../AbilityRegistrationInterfaces';
-
+import { statePrimitive, stateRef, stateRefArray } from '../../state/state-decorators';
+import { registerStateBase } from '../../state/class-decorators';
 
 export const CharacterPropertiesCard = WithCharacterProperties(InPlayCard);
 
@@ -56,18 +58,14 @@ export interface ICharacterAbilityRegistar<T extends ICharacterCard> extends IIn
 }
 
 export interface ICharacterPropertiesCardState extends IInPlayCardState {
-    // defaultArenaInternal: Arena;
-    // captureZone: GameObjectRef<CaptureZone> | null;
-    lastPlayerToModifyHp?: GameObjectRef<Player>;
-    shiftZone: GameObjectRef<ShiftZone> | null;
-    parentLocation: GameObjectRef<ILocationCard> | null;
-    // upgrades: GameObjectRef<IUpgradeCard>[] | null;
+    lastPlayerToModifyHpRef: GameObjectId<Player> | null;
+    shiftZoneRef: GameObjectId<ShiftZone> | null;
+    parentLocationRef: GameObjectId<ILocationCard> | null;
 }
 
 export interface ICharacterCard extends IInPlayCard, ICardWithPrintedSingerProperty, ICardWithDamageProperty, ICardWithPrintedStrengthProperty, ICardWithPrintedQuestValueProperty, ICardWithFreshInkProperty, ICardWithUnderZoneProperty {
     get defaultZone(): Play;
     get capturedUnits(): ICharacterCard[];
-    // get captureZone(): any;  // TODO: remove this later!!!
     get lastPlayerToModifyHp(): Player;
     get isClone(): boolean;
     get shiftZone(): ShiftZone;
@@ -125,9 +123,10 @@ export interface ICharacterCard extends IInPlayCard, ICardWithPrintedSingerPrope
  */
 export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor<TState>, TState extends IInPlayCardState>(BaseClass: TBaseClass) {
     // create a "base" class that has the damage, hp, and power properties from other mixins
-    const StatsAndDamageClass = WithPrintedSingerValue(WithUnderZone(WithFreshInk(WithDamage(WithPrintedStrength(WithPrintedQuestValue(BaseClass))))));
+    const StatsAndDamageClass = WithPrintedSingerValue(WithUnderZone(WithFreshInk(WithDamage(WithPrintedStrength(WithPrintedQuestValue(BaseClass as TBaseClass & CardConstructor<TState>))))));
 
-    return class AsCharacter extends (StatsAndDamageClass as typeof StatsAndDamageClass & InPlayCardConstructor<TState & ICharacterPropertiesCardState>) implements ICharacterCard {
+    @registerStateBase()
+    class AsCharacter extends StatsAndDamageClass implements ICharacterCard {
         public static registerRulesListeners(game: Game) {
             // register listeners for when-played keyword abilities (see comment in EventWindow.ts for explanation of 'postResolve')
             game.on(EventName.OnUnitEntersPlay + ':postResolve', (event) => {
@@ -164,27 +163,48 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         }
 
         // ************************************* FIELDS AND PROPERTIES *************************************
-        protected pilotingActionAbilities: ActionAbility[];
-        protected boostActionAbility: EffectAbility;
-        protected pilotingConstantAbilities: IConstantAbility[];
-        protected pilotingTriggeredAbilities: TriggeredAbility[];
+        private readonly defaultAttackAction: InitiateAttackAction;
 
-        private _attackKeywordAbilities?: (TriggeredAbility | IConstantAbility)[] = null;
+        @stateRef()
+        private accessor lastPlayerToModifyHpRef: Player | null = null;
+
         public get lastPlayerToModifyHp(): Player {
             Contract.assertTrue(this.isInPlay());
-            return this.game.gameObjectManager.get(this.state.lastPlayerToModifyHp);
+            return this.lastPlayerToModifyHpRef;
         }
 
-        private set lastPlayerToModifyHp(value: Player) {
-            this.state.lastPlayerToModifyHp = value?.getRef();
-        }
+        @stateRefArray()
+        private accessor _attackKeywordAbilities: (TriggeredAbilityBase | ConstantAbility)[] | null = null;
 
-        private expiredLastingEffectChangedRemainingHp = false;
+        @stateRefArray()
+        private accessor _whenCapturedKeywordAbilities: TriggeredAbilityBase[] | null = null;
 
-        private _whenCapturedKeywordAbilities?: TriggeredAbility[] = null;
-        private _whenDefeatedKeywordAbilities?: TriggeredAbility[] = null;
-        private _whenPlayedKeywordAbilities?: TriggeredAbility[] = null;
-        private _whileInPlayKeywordAbilities?: IConstantAbility[] = null;
+        @stateRefArray()
+        private accessor _whenDefeatedKeywordAbilities: TriggeredAbilityBase[] | null = null;
+
+        @stateRefArray()
+        private accessor _whenPlayedKeywordAbilities: TriggeredAbilityBase[] | null = null;
+
+        @stateRefArray()
+        private accessor _whileInPlayKeywordAbilities: ConstantAbility[] | null = null;
+
+        @stateRefArray()
+        protected accessor pilotingActionAbilities: ActionAbility[] = [];
+
+        @stateRefArray()
+        protected accessor pilotingTriggeredAbilities: TriggeredAbilityBase[] = [];
+
+        @stateRefArray()
+        private accessor _pilotingConstantAbilities: ConstantAbility[] = []
+
+        @stateRef()
+        protected accessor boostActionAbility: EffectAbility;
+
+        @stateRef<ShiftZone>() protected accessor shiftZoneRef: ShiftZone | null = null;
+        @stateRef<ILocationCard>() protected accessor parentLocationRef: ILocationCard | null = null;
+
+        @statePrimitive()
+        private accessor _expiredLastingEffectChangedRemainingHp: boolean = false;
 
         // private _cardsPlayedThisWatcher: CardsPlayedThisPhaseWatcher;  TODO: implement this???
         // private _leadersDeployedThisPhaseWatcher: LeadersDeployedThisPhaseWatcher;
@@ -196,9 +216,13 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             return null;
         }
 
-        public get shiftZone() {
-            this.assertPropertyEnabledForZone(this.state.shiftZone, 'shiftZone');
-            return this.game.gameObjectManager.get(this.state.shiftZone);
+        public get shiftZone(): ShiftZone {
+            const ref = this.shiftZoneRef;
+            this.assertPropertyEnabledForZone(ref, 'shiftZone');
+            if (ref == null) {
+                throw new Error('shiftZoneRef unexpectedly null');
+            }
+            return ref;
         }
 
         public get shiftedCharacterCards(): ICharacterCard[] {
@@ -216,11 +240,11 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
         public get parentLocation(): ILocationCard | null {
             Contract.assertTrue(this.isInPlay());
-            return this.game.gameObjectManager.get(this.state.parentLocation);
+            return this.parentLocationRef;
         }
 
-        private set parentLocation(value: ILocationCard) {
-            this.state.parentLocation = value?.getRef();
+        private set parentLocation(value: ILocationCard | null) {
+            this.parentLocationRef = value;
         }
 
         public getCaptor(): ICharacterCard | null {
@@ -287,24 +311,26 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         }
 
         public override isUpgrade(): boolean {
-            return this.state.parentCard != null;
-            // throw new Error('CharacterProperties.isUpgrade: not implemented');
+            return this.parentCardRef != null;
         }
 
         public isInLocation(location: ILocationCard): boolean {
-            return this.parentLocation?.uuid === location.getRef().uuid;
+            if (!this.isInPlay()) {
+                return false;
+            }
+            return this.parentLocation?.uuid === location.uuid;
         }
 
         public isInAnyLocation(): boolean {
-            return this.state.parentLocation != null;
+            return this.parentLocationRef != null;
         }
 
         public hasShifted(): boolean {
-            return this.state.shiftZone != null;
+            return this.shiftZoneRef != null;
         }
 
         public hasBoosted(): boolean {
-            return this.state.underZone != null && this.underZone.getCards().length > 0;
+            return this.underZone != null && this.underZone.getCards().length > 0;
         }
 
         // ****************************************** CONSTRUCTOR ******************************************
@@ -325,19 +351,15 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
             // this._cardsPlayedThisWatcher = AbilityHelper.stateWatchers.cardsPlayedThisPhase(this.owner.game.stateWatcherRegistrar, this);
             // this._leadersDeployedThisPhaseWatcher = AbilityHelper.stateWatchers.leadersDeployedThisPhase(this.owner.game.stateWatcherRegistrar, this);
+            this.defaultAttackAction = new InitiateAttackAction(this.game, this);
         }
 
         protected override setupDefaultState() {
             super.setupDefaultState();
-            // this.state.upgrades = null;
         }
 
         protected override initializeStateForAbilitySetup() {
             super.initializeStateForAbilitySetup();
-            this.boostActionAbility = null;
-            this.pilotingActionAbilities = [];
-            this.pilotingConstantAbilities = [];
-            this.pilotingTriggeredAbilities = [];
         }
 
         // ****************************************** PROPERTY HELPERS ******************************************
@@ -358,7 +380,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         }
 
         public override isUnit(): this is ICharacterCard {
-            return this.state.parentCard == null;
+            return this.parentCardRef == null;
         }
 
         protected override getType(): CardType {
@@ -370,12 +392,12 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
         protected setCaptureZoneEnabled(enabledStatus: boolean) {
             // const zone = enabledStatus ? new CaptureZone(this.game, this.owner, this) : null;
-            // this.state.captureZone = zone?.getRef();
+            // this.state.captureZone = zone?.getObjectId();
             throw new Error('CharacterProperties.setCaptureZoneEnabled: not implemented');
         }
 
         protected setFreshInkEnabled(enabledStatus: boolean) {
-            this.state.freshInk = enabledStatus ? true : null;
+            this.freshInk = enabledStatus ? true : null;
         }
 
 
@@ -384,13 +406,12 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         }
 
         protected setUpgradesEnabled(enabledStatus: boolean) {
-            // this.state.upgrades = enabledStatus ? [] : null;
             throw new Error('CharacterProperties.setUpgradesEnabled: not implemented');
         }
 
         protected setShiftZoneEnabled(enabledStatus: boolean) {
             const zone = enabledStatus ? new ShiftZone(this.game, this.owner, this) : null;
-            this.state.shiftZone = zone?.getRef();
+            this.shiftZoneRef = zone;
         }
 
         // ***************************************** MISC HELPERS *****************************************
@@ -454,7 +475,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             }
 
             // TODO: check the rules and understand what would happen if a boosted card is moved to a non-play zone
-            if (!EnumHelpers.isPlay(targetZoneName as any) && this.state.underZone != null) {
+            if (!EnumHelpers.isPlay(targetZoneName as any) && this.underZone != null) {
                 for (const cardUnder of [...this.underZone.cards]) {
                     cardUnder.moveTo(targetZoneName, initializeCardState);
                 }
@@ -473,7 +494,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
         // ***************************************** ABILITY HELPERS *****************************************
         public override getActions(): PlayerOrCardAbility[] {
-            const actions = super.getActions().concat([new InitiateAttackAction(this.game, this), new QuestAction(this.game, this, {})]);
+            const actions = super.getActions().concat([this.defaultAttackAction, new QuestAction(this.game, this, {})]);
 
             const _targetCondition = (attachTarget: Card, context: AbilityContext) => {
                 return attachTarget.isLocation() && attachTarget.isInPlay() && !(context.source.isCharacter() && context.source.isInLocation(attachTarget));
@@ -522,7 +543,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                     }
                 }
             });
-            this.triggeredAbilities.push(ability);
+            this.triggeredAbilities = [...this.triggeredAbilities, ability];
             return ability;
         }
 
@@ -579,7 +600,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             //         this.pilotingActionAbilities.push(this.createActionAbility(properties));
             //         break;
             //     case AbilityType.Constant:
-            //         this.pilotingConstantAbilities.push(this.createConstantAbility(properties));
+            //         this._pilotingConstantAbilities.push(this.createConstantAbility(properties));
             //         break;
             //     case AbilityType.Triggered:
             //         this.pilotingTriggeredAbilities.push(this.createTriggeredAbility(properties));
@@ -662,22 +683,22 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             return triggeredAbilities;
         }
 
-        public override getConstantAbilities(): IConstantAbility[] {
+        public override getConstantAbilities(): ConstantAbility[] {
             if (this.isBlank()) {
                 return [];
             }
 
             // if (EnumHelpers.isUnitUpgrade(this.getType())) {
-            //     return this.pilotingConstantAbilities;
+            //     return this._pilotingConstantAbilities;
             // }
 
-            let constantAbilities = super.getConstantAbilities();  // EnumHelpers.isUnitUpgrade(this.getType()) ? this.pilotingConstantAbilities : super.getConstantAbilities();
+            let constantAbilities = super.getConstantAbilities();  // EnumHelpers.isUnitUpgrade(this.getType()) ? this._pilotingConstantAbilities : super.getConstantAbilities();
 
             // add any temporarily registered attack abilities from keywords
             if (this._attackKeywordAbilities !== null) {
                 constantAbilities = constantAbilities.concat(
                     this._attackKeywordAbilities.filter((ability) => !(ability instanceof TriggeredAbility))
-                        .map((ability) => ability as IConstantAbility)
+                        .map((ability) => ability as ConstantAbility)
                 );
             }
 
@@ -694,7 +715,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         }
 
         protected override updateConstantAbilityEffects(from: ZoneName, to: ZoneName): void {
-            super.updateConstantAbilityEffectsInternal(this.pilotingConstantAbilities.concat(this.constantAbilities), from, to, true);
+            super.updateConstantAbilityEffectsInternal(this._pilotingConstantAbilities.concat(this.constantAbilities), from, to, true);
         }
 
         /** Register / un-register the effects for any abilities from keywords */
@@ -917,7 +938,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             const vanishAbility = new VanishAbility(this.game, this, { title: this.title + ' ' + this.subtitle, ...this.buildGeneralAbilityProps('keyword_vanish'), ...vanishKeyword.abilityProps });
 
             vanishAbility.registerEvents();
-            this.triggeredAbilities.push(vanishAbility);
+            this.triggeredAbilities = [...this.triggeredAbilities, vanishAbility];
             return vanishAbility;
         }
 
@@ -978,7 +999,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                 if (ability instanceof TriggeredAbility) {
                     ability.unregisterEvents();
                 } else {
-                    this.removeEffectFromEngine(ability.registeredEffects[0]);
+                    this.removeEffectFromEngine((ability as ConstantAbility).registeredEffects[0]);
                 }
             }
 
@@ -1014,7 +1035,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             const damageAdded = super.addDamage(amount, source);
 
             if (damageAdded > 0) {
-                this.expiredLastingEffectChangedRemainingHp = false;
+                this._expiredLastingEffectChangedRemainingHp = false;
             }
 
             this.checkDefeated(source);
@@ -1024,12 +1045,12 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
         public override removeDamage(amount: number): number {
             const removed = super.removeDamage(amount);
-            clearPendingDamageDefeatAfterHealIfDamageRemoved(this.state, this.damage, this.getWillpower(), removed);
+            clearPendingDamageDefeatAfterHealIfDamageRemoved(this, this.damage, this.getWillpower(), removed);
             return removed;
         }
 
         public clearPendingDamageDefeatIfHealedOutOfDangerZone() {
-            clearPendingDamageDefeatIfHealedOutOfDangerZoneShared(this.state, this.damage, this.getWillpower());
+            clearPendingDamageDefeatIfHealedOutOfDangerZoneShared(this, this.damage, this.getWillpower());
         }
 
         // TODO: FFG has yet to release detailed rules about how effects are used to determine which player defeated a unit,
@@ -1049,11 +1070,11 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
             this.clearPendingDamageDefeatIfHealedOutOfDangerZone();
 
-            if (this.damage >= this.getWillpower() && !this.state.pendingDefeat) {
+            if (this.damage >= this.getWillpower() && !this.pendingDefeatFlag) {
                 const defeatEvent = new FrameworkDefeatCardSystem({
                     target: this,
                     defeatSource: source,
-                    defeatedByExpiringLastingEffect: this.expiredLastingEffectChangedRemainingHp,
+                    defeatedByExpiringLastingEffect: this._expiredLastingEffectChangedRemainingHp,
                 }).generateEvent(
                     this.game.getFrameworkContext(typeof source === 'object' ? source.player : null)
                 );
@@ -1071,11 +1092,11 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                 }, `Log defeat message for ${this.internalName}`);
 
                 // mark that this unit has a defeat pending so that other effects targeting it will not resolve
-                this.state.pendingDefeat = true;
+                this.pendingDefeatFlag = true;
             }
 
             // Reset the flag becuase at this point we already know if the unit was defeated or not
-            this.expiredLastingEffectChangedRemainingHp = false;
+            this._expiredLastingEffectChangedRemainingHp = false;
         }
 
         private getAdditionalStatValue(statType: StatType, floor = true, excludeModifiers: string[] = []) {
@@ -1109,15 +1130,15 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
         }
 
         // TODO: add a summary method that logs these modifiers (i.e., the names, amounts, etc.)
-        private getStatModifiers(exclusions: (string[] | ((effect: IOngoingCardEffect) => boolean)) = []): StatsModifierWrapper[] {
-            let rawEffects: IOngoingCardEffect[];
+        private getStatModifiers(exclusions: (string[] | ((effect: OngoingCardEffect) => boolean)) = []): StatsModifierWrapper[] {
+            let rawEffects: OngoingCardEffect[];
             if (typeof exclusions === 'function') {
                 rawEffects = this.getOngoingEffects().filter((effect) => !exclusions(effect));
             } else {
                 rawEffects = this.getOngoingEffects().filter((effect) => !exclusions.includes(effect.type));
             }
 
-            const modifierEffects: IOngoingCardEffect[] = rawEffects.filter((effect) => effect.type === EffectName.ModifyStats);
+            const modifierEffects: OngoingCardEffect[] = rawEffects.filter((effect) => effect.type === EffectName.ModifyStats);
             const wrappedStatsModifiers = modifierEffects.map((modifierEffect) => StatsModifierWrapper.fromEffect(modifierEffect, this));
 
             // exclusions.includes('challenger')
@@ -1208,7 +1229,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             // this.assertPropertyEnabledForZone(this.state.upgrades, 'upgrades');
             // this.state.upgrades = this.state.upgrades.filter((card) => card.uuid !== upgrade.uuid);
             // if (upgrade.getPrintedHp() !== 0) {
-            //     this.lastPlayerToModifyHp = event?.context?.ability ? event.context.ability.controller : upgrade.owner;
+            //     this._lastPlayerToModifyHp = event?.context?.ability ? event.context.ability.controller : upgrade.owner;
             // }
         }
 
@@ -1224,7 +1245,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
          * @param {ICharacterCard} character The shifting character card.
          */
         public shiftCharacter(character: ICharacterCard) {
-            this.assertPropertyEnabledForZone(this.state.shiftZone, 'shiftZone');
+            this.assertPropertyEnabledForZone(this.shiftZoneRef, 'shiftZone');
             Contract.assertEqual(character.zoneName, this.zoneName);
             Contract.assertTrue(this.zone.hasCard(character));
 
@@ -1256,12 +1277,12 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
             // If entersExerted is provided (from Bodyguard prompt), use it; otherwise copy from shifted character
             if (entersExerted !== undefined) {
-                this.state.exerted = entersExerted;
+                this.exerted = entersExerted;
             } else {
-                this.state.exerted = shiftedCharacterCard.exerted;
+                this.exerted = shiftedCharacterCard.exerted;
             }
-            this.state.freshInk = shiftedCharacterCard.isFreshInk;
-            this.state.damage = shiftedCharacterCard.damage;
+            this.freshInk = shiftedCharacterCard.isFreshInk;
+            this.damageValue = shiftedCharacterCard.damage;
             this.parentLocation = shiftedCharacterCard.parentLocation;
 
             // by distinghuish them with:
@@ -1269,15 +1290,10 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             // 2. Having printedAbility false
 
             // Transfer ongoing effects from other sources to the new shifted character
-            // This ensures duration tracking works correctly and removes them from the covered card
-            for (const ongoingEffectImpl of shiftedCharacterCard.getOngoingEffectsNotPersistent()) {
-                const effectWrapper = this.game.ongoingEffectEngine.effects.find(
-                    (effect) => effect.impl === (ongoingEffectImpl as any)
-                );
-                if (!effectWrapper) {
-                    continue;
-                }
-
+            // This ensures duration tracking works correctly and removes them from the covered card.
+            // Post K.9: GameObject.ongoingEffects stores OngoingCardEffect wrappers directly,
+            // so we iterate them and operate on each wrapper without an extra .find() lookup.
+            for (const effectWrapper of shiftedCharacterCard.getOngoingEffectsNotPersistent()) {
                 // If the effect was targeting the shifted character directly, retarget it
                 if (effectWrapper.hasTarget(shiftedCharacterCard as any)) {
                     effectWrapper.removeTarget(shiftedCharacterCard as any);
@@ -1392,7 +1408,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
                     singerValue: this.getOriginalStatValue(StatType.SingerValue),
                     additionalSingerValue: this.getAdditionalStatValue(StatType.SingerValue),
                     questValue: this.getQuestValue(),
-                    freshInk: this.state.freshInk,
+                    freshInk: this.freshInk,
                     keywords: this.buildKeywordsSummary(),
                     // sentinel: hasSentinel,
                     // hidden: isHidden,
@@ -1405,7 +1421,7 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
 
             return {
                 ...super.getSummary(activePlayer, overrideHidden),
-                freshInk: this.state.freshInk,
+                freshInk: this.freshInk,
             };
         }
 
@@ -1413,40 +1429,42 @@ export function WithCharacterProperties<TBaseClass extends InPlayCardConstructor
             if (this.isInPlay()) {
                 return {
                     ...super.getCardState(),
-                    freshInk: this.state.freshInk,
+                    freshInk: this.freshInk,
                     shiftedCharacters: this.shiftedCharacterCards || undefined
                 };
             }
         }
 
-        public override addOngoingEffect(ongoingEffect: IOngoingCardEffect): void {
+        public override addOngoingEffect(ongoingEffect: OngoingCardEffect): void {
             if (ongoingEffect.type === EffectName.ModifyStats && ongoingEffect?.getValue(this)?.hp !== 0) {
-                this.lastPlayerToModifyHp = ongoingEffect.context.source.controller;
-                this.expiredLastingEffectChangedRemainingHp = false;
+                this.lastPlayerToModifyHpRef = ongoingEffect.context.source.controller;
+                this._expiredLastingEffectChangedRemainingHp = false;
             }
             super.addOngoingEffect(ongoingEffect);
         }
 
-        public override removeOngoingEffect(ongoingEffect: IOngoingCardEffect): void {
+        public override removeOngoingEffect(ongoingEffect: OngoingCardEffect): void {
             if (ongoingEffect.type === EffectName.ModifyStats && ongoingEffect?.getValue(this)?.hp !== 0) {
                 if (this.game.currentAbilityResolver?.context?.player) {
-                    this.lastPlayerToModifyHp = this.game.currentAbilityResolver.context.player;
+                    this.lastPlayerToModifyHpRef = this.game.currentAbilityResolver.context.player;
                 }
 
-                this.expiredLastingEffectChangedRemainingHp = ongoingEffect.context.ongoingEffect?.isLastingEffect ?? false;
+                this._expiredLastingEffectChangedRemainingHp = ongoingEffect.context.ongoingEffect?.isLastingEffect ?? false;
             }
             super.removeOngoingEffect(ongoingEffect);
         }
 
-        protected override afterSetState(oldState) {
-            super.afterSetState(oldState);
-            // STATE: I don't wholly trust this covers all cases, but it's a good start at least.
-            if (oldState.zone?.uuid !== this.state.zone.uuid) {
-                const oldZone = this.game.gameObjectManager.get<Zone>(oldState.zone);
-                this.movedFromZone = oldZone?.name;
-                this.resolveAbilitiesForNewZone();
-            }
-        }
-    };
+        // protected override afterSetState(oldState) {
+        //     super.afterSetState(oldState);
+        //     // STATE: I don't wholly trust this covers all cases, but it's a good start at least.
+        //     if (oldState.zone?.uuid !== this.zone?.uuid) {
+        //         const oldZone = this.game.gameObjectManager.get<Zone>(oldState.zone);
+        //         this.movedFromZone = oldZone?.name;
+        //         this.resolveAbilitiesForNewZone();
+        //     }
+        // }
+    }
+
+    return AsCharacter;
 }
 

@@ -6,7 +6,9 @@ import * as Helpers from '../utils/Helpers.js';
 import type { AbilityContext } from '../ability/AbilityContext';
 import type { IPlayableCard } from '../card/baseClasses/PlayableCard';
 import type Game from '../Game';
+import { registerState } from '../state/class-decorators';
 
+@registerState({ copyMode: 'shallow', autoInitialize: false })
 export class InkwellZone extends PlayerZone<IPlayableCard> {
     public override readonly hiddenForPlayers: WildcardRelativePlayer.Any;
     public override readonly name: ZoneName.Inkwell;
@@ -39,7 +41,7 @@ export class InkwellZone extends PlayerZone<IPlayableCard> {
         // Cards is an accessor and a copy of the array.
         let cards = this.cards;
         this.cards.forEach((card) => card.exerted = false);
-        Helpers.shuffleArray(this.state.cards, context.game.randomGenerator);
+        Helpers.shuffleArray(this.cardsRefs, context.game.randomGenerator);
 
         // Reacquire cards array in new, shuffled order.
         cards = this.cards;

@@ -1,47 +1,63 @@
 import type Game from './Game';
+import { registerStateBase } from './state/class-decorators';
+import { statePrimitiveSetOnce } from './state/state-decorators';
 import * as Contract from './utils/Contract';
-import * as Helpers from './utils/Helpers';
+
+declare const __gameObjectIdBrand: unique symbol;
+declare const __gameObjectTypeBrand: unique symbol;
 
 export interface IGameObjectBaseState {
     uuid: string;
 }
 
 export interface IGameObjectBase<T extends IGameObjectBaseState = IGameObjectBaseState> {
-    getRef<TRef extends GameObjectBase<T>>(): GameObjectRef<TRef>;
+    getObjectId(): GameObjectId<this>;
 }
 
 /**
- * A wrapper object that contains a UUID. This should be used when saving any object reference to the state object.
- * Never create an object with this interface manually, instead always use {@link GameObjectBase.getRef} to create an instance.
- * @template T The template itself is unused, but it can provide some type safety, or at least awareness,
- * of what type the GameObjectRef was created from. See the Card.controller set property for an example.
- * @example this.state.controllerRef = player.getRef();
- * // ... elsewhere
- * const player = this.game.gameObjectManager.get(this.state.controllerRef);
+ * Branded-string GO identifier. Mirrors forceteki. Use {@link GameObjectBase.getObjectId} to
+ * obtain one. State fields declare `GameObjectId<T>` (or arrays/maps of).
  */
-// eslint-disable-next-line @typescript-eslint/no-unused-vars, unused-imports/no-unused-vars
-export interface GameObjectRef<T extends GameObjectBase = GameObjectBase> {
-    isRef: true;
-    uuid: string;
-}
+export type GameObjectId<T extends IGameObjectBase = IGameObjectBase> =
+    string & { readonly [__gameObjectIdBrand]: 'GameObjectId' } & { readonly [__gameObjectTypeBrand]?: T };
 
 /**
  * GameObjectBase simply defines this as an object with state, and with a unique identifier.
  */
+@registerStateBase()
 export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjectBaseState> implements IGameObjectBase<T> {
-    protected state: T;
+    // Init state as a class-field initializer (not in the constructor body) so it runs BEFORE
+    // any decorated accessor init() calls in child classes — see TC39 class-field ordering.
+    // Casting via `unknown` is intentional: concrete subclasses fully populate state via their
+    // own decorated accessors; the empty object is just the seed for the chain.
+    protected state: T = {} as unknown as T;
 
     /**
-     * ID given by the game engine.
+     * If true, this GO's state is always included in snapshots — even if no other
+     * GO holds a ref to it. Subclasses set this to `true` when their identity must
+     * survive snapshots regardless of reachability (e.g. `StateWatcher`).
+     *
+     * Read by the snapshot machinery's reachability sweep.
      */
-    public get uuid() {
-        return this.state.uuid;
+    public alwaysTrackState = false;
+
+    private _cannotHaveRefs = false;
+    private _hasRef = false;
+
+    public get cannotHaveRefs(): boolean {
+        return this._cannotHaveRefs;
     }
 
-    public set uuid(value) {
-        Contract.assertIsNullLike(this.state.uuid, `Tried to set the engine ID of a object that already contains an ID: ${this.state.uuid}`);
-        this.state.uuid = value;
+    /**
+     * True if at least one ID for this GO has been created (via {@link getObjectId}) OR if
+     * {@link alwaysTrackState} is set. Used by `removeUnusedGameObjects` to garbage-collect
+     * GOs that were never wired into the game state.
+     */
+    public get hasRef(): boolean {
+        return this._hasRef || this.alwaysTrackState;
     }
+
+    @statePrimitiveSetOnce<string>() public accessor uuid!: string;
 
     /**
      * Creates a new GameObjectBase instance.
@@ -50,8 +66,6 @@ export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjec
     public constructor(
         public game: Game
     ) {
-        // @ts-expect-error state is a generic object that is defined by the deriving classes, it's essentially w/e the children want it to be.
-        this.state = {};
         // All state defaults *must* happen before registration, so we can't rely on the derived constructor to set the defaults as register will already be called.
         this.setupDefaultState();
         this.game.gameObjectManager.register(this);
@@ -79,6 +93,35 @@ export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjec
     }
 
     /**
+     * Returns the live state object without cloning. Use only for serialization paths
+     * (e.g. `v8.serialize` inside `buildGameStateForSnapshot`) where the consumer immediately
+     * makes its own copy. Mutating this reference outside that context will silently corrupt
+     * snapshots.
+     * @deprecated Be ***very*** careful — this returns a direct reference and should never be stored.
+     */
+    public getStateUnsafe(): T {
+        return this.state;
+    }
+
+    /**
+     * Returns a debug-friendly name for this GO (e.g. for assertion messages). Subclasses
+     * override to produce more useful labels (e.g. Card returns the card's title).
+     */
+    public getGameObjectName(): string {
+        return 'GameObject';
+    }
+
+    /**
+     * Marks this GO as cannot-have-refs. Used by `createWithoutRefsUnsafe` (forthcoming) to opt a
+     * transient GO out of the registry / reachability sweep. Throws if any ref has already been
+     * created.
+     */
+    public setCannotHaveRefs(): void {
+        Contract.assertFalse(this._hasRef, `Attempting to set cannotHaveRefs=true on ${this.getGameObjectName()} (UUID: ${this.uuid}) but it already has refs (hasRef: true)`);
+        this._cannotHaveRefs = true;
+    }
+
+    /**
      * A function for game to call on all objects after all state has been rolled back.
      * For example, to cache calculated values.
      */
@@ -86,37 +129,47 @@ export abstract class GameObjectBase<T extends IGameObjectBaseState = IGameObjec
     public afterSetAllState() { }
 
     /**
-     * Creates a reference to this game object.
-     * @template T - The type of the game object reference
-     * @returns A GameObjectRef containing the UUID of this object
+     * A function for game to call on a GameObject that is being REMOVED during a
+     * snapshot rollback (i.e. the GO was created after the snapshot was taken, so
+     * restoring the snapshot drops it). Use this hook to unregister listeners,
+     * remove from external registries, or otherwise tear down the GO's external
+     * footprint.
+     *
+     * The `oldState` parameter is the GO's state at the moment of removal — useful
+     * if cleanup needs to read fields that the rollback has just overwritten.
+     *
+     * Default: no-op. Subclasses with external footprints (e.g. {@link StateWatcher},
+     * {@link AbilityLimit}'s event-listener subclasses) override this hook.
      */
-    public getRef<T extends GameObjectBase = this>(): GameObjectRef<T> {
-        const ref = { isRef: true, uuid: this.state.uuid };
+    // eslint-disable-next-line @typescript-eslint/no-empty-function, @typescript-eslint/no-unused-vars
+    public cleanupOnRemove(oldState: T): void { }
 
-        if (Helpers.isDevelopment()) {
-            // This property is for debugging purposes only and should never be referenced within the code.
-            Object.defineProperty(ref, 'gameObject', {
-                value: this,
-                writable: false,
-                enumerable: false,
-                configurable: false,
-            });
-        }
-
-        return ref as GameObjectRef<T>;
+    /**
+     * Returns this GO's UUID as a typed branded ID. Records the GO as referenced.
+     */
+    public getObjectId(): GameObjectId<this> {
+        this.markReferenced('create a state id');
+        return this.uuid as GameObjectId<this>;
     }
 
     /**
-     * Shortcut to get the Game Object from a Ref.
-     * @template T - The type of the game object to retrieve
-     * @param ref - The GameObjectRef to resolve
-     * @returns The game object instance
+     * Shortcut to get the Game Object from a typed ID.
      */
-    public getObject<T extends GameObjectBase>(ref: GameObjectRef<T>): T {
-        return this.game.gameObjectManager.get(ref);
+    public getObject<T extends GameObjectBase>(id: GameObjectId<T>): T {
+        return this.game.gameObjectManager.get(id);
     }
 
     // ==================== PROTECTED METHODS ====================
+
+    /**
+     * Records that a reference to this GO exists. Wired into {@link getObjectId}. Forceteki
+     * additionally calls `assertInitialized` here — illumineers defers that until the
+     * `initialize()` lifecycle is wired through production.
+     */
+    protected markReferenced(operation: string): void {
+        Contract.assertFalse(this.cannotHaveRefs, `Attempting to ${operation} for ${this.getGameObjectName()} (UUID: ${this.uuid}) but it cannot have refs (cannotHaveRefs: true)`);
+        this._hasRef = true;
+    }
 
     /**
      * An overridable method so a child can set defaults for its state.

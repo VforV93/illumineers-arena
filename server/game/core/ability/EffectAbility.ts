@@ -9,6 +9,7 @@ import type { IPassAbilityHandler } from '../gameSteps/AbilityResolver.js';
 import * as Contract from '../utils/Contract.js';
 import { ExertSystem } from '../../gameSystems/ExertSystem.js';
 import { PromptType } from '../gameSteps/PromptInterfaces.js';
+import { registerState } from '../state/class-decorators.js';
 
 /**
  * Represents an action ability provided by card text.
@@ -32,6 +33,7 @@ import { PromptType } from '../gameSteps/PromptInterfaces.js';
  * clickToActivate - boolean that indicates the action should be activated when
  *                   the card is clicked.
  */
+@registerState({ copyMode: 'shallow', autoInitialize: false })
 export class EffectAbility extends CardAbility {
     protected anyPlayer: boolean;
     protected phase: string;

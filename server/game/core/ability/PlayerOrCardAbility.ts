@@ -12,7 +12,6 @@ import type { ICost } from '../cost/ICost.js';
 import type { Player } from '../Player.js';
 import * as Contract from '../utils/Contract.js';
 import * as Helpers from '../utils/Helpers.js';
-import { v4 as uuidv4 } from 'uuid';
 import type { IActionTargetResolver, ITargetResolverBase } from '../../TargetInterfaces.js';
 import { CardTargetResolver } from './abilityTargets/CardTargetResolver.js';
 import { SelectTargetResolver } from './abilityTargets/SelectTargetResolver.js';
@@ -26,7 +25,8 @@ import type { EffectAbility } from './EffectAbility.js';
 import type { GameSystem } from '../gameSystem/GameSystem.js';
 import type { InitiateAttackAction } from '../../actions/InitiateAttackAction.js';
 import type { MsgArg } from '../chat/GameChat.js';
-import type { IGameObjectBaseState } from '../GameObjectBase.js';
+import { GameObjectBase, type IGameObjectBaseState } from '../GameObjectBase.js';
+import { registerStateBase } from '../state/class-decorators.js';
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface IPlayerOrCardAbilityState extends IGameObjectBaseState { }
@@ -46,7 +46,8 @@ export type IPlayerOrCardAbilityProps<TContext extends AbilityContext> = IAbilit
  * `player` that is executing the action, and the `source` card object that the
  * ability is generated from.
  */
-export abstract class PlayerOrCardAbility<T extends IPlayerOrCardAbilityState = IPlayerOrCardAbilityState> {
+@registerStateBase()
+export abstract class PlayerOrCardAbility extends GameObjectBase<IPlayerOrCardAbilityState> {
     /**
      * Human-readable label for this ability, shown in the game log and card panel.
      *
@@ -62,8 +63,6 @@ export abstract class PlayerOrCardAbility<T extends IPlayerOrCardAbilityState = 
     public targetResolvers: TargetResolver<any>[];
     public cannotTargetFirst: boolean;
 
-    public readonly uuid: string;
-    public readonly game: Game;
     public readonly type: AbilityType;
     public readonly optional: boolean;
     public readonly immediateEffect?: GameSystem;
@@ -82,6 +81,8 @@ export abstract class PlayerOrCardAbility<T extends IPlayerOrCardAbilityState = 
     }
 
     public constructor(game: Game, card: Card, properties: IPlayerOrCardAbilityProps<AbilityContext>, type = AbilityType.Effect) {
+        super(game);
+
         Contract.assertStringValue(properties.title);
 
         const hasImmediateEffect = properties.immediateEffect != null;
@@ -94,7 +95,6 @@ export abstract class PlayerOrCardAbility<T extends IPlayerOrCardAbilityState = 
 
         Contract.assertFalse(systemTypesCount > 1, 'Cannot create ability with multiple system initialization properties');
 
-        this.uuid = uuidv4();
         this.title = properties.title;
         this.type = type;
         this.optional = !!properties.optional;
@@ -109,7 +109,6 @@ export abstract class PlayerOrCardAbility<T extends IPlayerOrCardAbilityState = 
         this.playerChoosingOptional = properties.playerChoosingOptional ?? RelativePlayer.Self;
         this.optionalButtonTextOverride = properties.optionalButtonTextOverride;
 
-        this.game = game;
         this.card = card;
         this.properties = properties;
         this.cannotTargetFirst = properties.cannotTargetFirst ?? false;
@@ -139,7 +138,7 @@ export abstract class PlayerOrCardAbility<T extends IPlayerOrCardAbilityState = 
         this.nonDependentTargets = this.targetResolvers.filter((target) => !target.dependsOnOtherTarget);
     }
 
-    public toString() {
+    public override toString() {
         return this.properties.cardName
             ? `'${this.properties.cardName} ability: ${this.title}'`
             : `'Ability: ${this.title}'`;

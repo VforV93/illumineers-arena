@@ -1,6 +1,6 @@
 import type { Card } from '../../card/Card';
 import type Game from '../../Game';
-import { OngoingEffectSource } from '../../ongoingEffect/OngoingEffectSource';
+import { OngoingEffectSourceBase } from '../../ongoingEffect/OngoingEffectSource';
 import type { Player } from '../../Player';
 import type { IPlayerPromptStateProperties } from '../../PlayerPromptState';
 import type { IDisplayCardsOrderProperties } from '../PromptInterfaces';
@@ -12,7 +12,7 @@ export class DisplayCardsForOrderingPrompt extends UiPrompt {
     private readonly choosingPlayer: Player;
     private readonly displayCards: Card[];
     private readonly orderedCardsHandler: (cards: Card[]) => void;
-    private readonly source: OngoingEffectSource;
+    private readonly source: OngoingEffectSourceBase;
     private readonly menuTitle: string;
     private readonly promptTitle: string;
 
@@ -25,7 +25,7 @@ export class DisplayCardsForOrderingPrompt extends UiPrompt {
         this.orderedCardsHandler = properties.orderedCardsHandler;
 
         if (typeof properties.source === 'string') {
-            this.source = new OngoingEffectSource(game, properties.source);
+            this.source = new OngoingEffectSourceBase(game, properties.source);
         } else {
             this.source = properties.source;
         }

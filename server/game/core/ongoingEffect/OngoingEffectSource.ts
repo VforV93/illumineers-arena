@@ -4,12 +4,14 @@ import type { IOngoingEffectFactory } from '../../Interfaces';
 import { Duration, WildcardZoneName } from '../Constants';
 import type { OngoingEffect } from './OngoingEffect';
 import * as Helpers from '../utils/Helpers';
+import { registerState, registerStateBase } from '../state/class-decorators';
 
 // Here mostly as a placeholder.
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface IOngoingEffectSourceState extends IGameObjectState { }
 
-export class OngoingEffectSource<T extends IOngoingEffectSourceState = IOngoingEffectSourceState> extends GameObject<T> {
+@registerStateBase()
+export class OngoingEffectSourceBase<T extends IOngoingEffectSourceState = IOngoingEffectSourceState> extends GameObject<T> {
     public constructor(game: Game, name = 'Framework effect') {
         super(game, name);
     }
@@ -79,7 +81,7 @@ export class OngoingEffectSource<T extends IOngoingEffectSourceState = IOngoingE
         return [this.game.ongoingEffectEngine.add(ongoingEffect(this.game, this, propertiesWithoutEffect))];
     }
 
-    public removeEffectFromEngine(effects: OngoingEffect<this> | OngoingEffect<this>[]) {
+    public removeEffectFromEngine(effects: OngoingEffect | OngoingEffect[]) {
         this.game.ongoingEffectEngine.unapplyAndRemove((effect) => Helpers.asArray(effects).includes(effect));
     }
 
@@ -87,3 +89,9 @@ export class OngoingEffectSource<T extends IOngoingEffectSourceState = IOngoingE
         this.game.ongoingEffectEngine.removeLastingEffects(this);
     }
 }
+
+// This class intentionally adds no logic.
+// @registerState classes are terminal (cannot be further extended), but we still need
+// a concrete, instantiable type for OngoingEffectSourceBase.
+@registerState({ copyMode: 'shallow', autoInitialize: false })
+export class OngoingEffectSource extends OngoingEffectSourceBase { }

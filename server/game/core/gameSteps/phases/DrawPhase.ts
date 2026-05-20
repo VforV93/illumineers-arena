@@ -3,15 +3,19 @@ import { AbilityRestriction, GameEndReason, PhaseName } from '../../Constants';
 import { TriggerHandlingMode } from '../../event/EventWindow';
 import type Game from '../../Game';
 import { SimpleStep } from '../SimpleStep';
-import { Phase } from './Phase';
+import { Phase, PhaseInitializeMode } from './Phase';
 
 
 export class DrawPhase extends Phase {
-    public constructor(game: Game) {
+    public constructor(game: Game, initializeMode: PhaseInitializeMode = PhaseInitializeMode.Normal) {
         super(game, PhaseName.Draw);
-        this.initialise([
-            new SimpleStep(game, () => this.drawOne(), 'drawOne'),
-        ]);
+
+        const phaseSteps: SimpleStep[] = [];
+        if (initializeMode !== PhaseInitializeMode.RollbackToEndOfPhase) {
+            phaseSteps.push(new SimpleStep(game, () => this.drawOne(), 'drawOne'));
+        }
+
+        this.initialise(phaseSteps, initializeMode);
     }
 
     private drawOne() {
@@ -31,7 +35,7 @@ export class DrawPhase extends Phase {
         // create a single event for drawing cards step
         new DrawSystem({ amount: 1 }).resolve(
             player,
-            this.game.getFrameworkContext(),
+            this.game.getFrameworkContext(player),
             TriggerHandlingMode.ResolvesTriggers
         );
     }

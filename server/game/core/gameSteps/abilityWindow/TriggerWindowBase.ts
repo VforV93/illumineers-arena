@@ -16,6 +16,13 @@ export abstract class TriggerWindowBase extends BaseStep {
     /** Triggered effects / abilities that have not yet been resolved, organized by owning player */
     protected unresolved = new Map<Player, TriggeredAbilityContext[]>();
 
+    /**
+     * Tracks which `(ability, event)` pairs have already been added to this window. Without this,
+     * the same trigger can register twice when an ability is re-emitted during nested resolution
+     * (e.g. parent-window event re-emit inside `resolveEvents`). Mirrors forceteki TriggerWindowBase.
+     */
+    protected triggeredAbilityEvents = new Map<TriggeredAbility, GameEvent[]>();
+
     /** Already resolved effects / abilities */
     protected resolved: { ability: TriggeredAbility; event: GameEvent }[] = [];
 
@@ -114,6 +121,14 @@ export abstract class TriggerWindowBase extends BaseStep {
 
     public addTriggeredAbilityToWindow(context: TriggeredAbilityContext) {
         if ((context.event.canResolve || context.event.isResolved) && context.ability) {
+            // Duplicate guard: if this ability already has this exact event registered, skip.
+            const existingEvents = this.triggeredAbilityEvents.get(context.ability) || [];
+            if (existingEvents.includes(context.event)) {
+                return;
+            }
+            existingEvents.push(context.event);
+            this.triggeredAbilityEvents.set(context.ability, existingEvents);
+
             if (!this.unresolved.has(context.player)) {
                 this.unresolved.set(context.player, [context]);
             } else {
@@ -123,8 +138,6 @@ export abstract class TriggerWindowBase extends BaseStep {
             if (this.resolvePlayerOrder && !this.resolvePlayerOrder.includes(context.player)) {
                 this.resolvePlayerOrder.push(context.player);
             }
-
-            // this.logBagState('addTriggeredAbilityToWindow');
         }
     }
 
@@ -206,7 +219,6 @@ export abstract class TriggerWindowBase extends BaseStep {
 
         let abilitiesToResolve = this.unresolved.get(this.currentlyResolvingPlayer) ?? [];
 
-        // this.logBagState(`promptUnresolvedAbilities:start:${this.getPlayerDebugLabel(this.currentlyResolvingPlayer)}`);
 
         // if none of the player's remaining abilities can resolve, skip to the next player
         if (!this.canAnyAbilitiesResolve(abilitiesToResolve)) {
@@ -250,43 +262,6 @@ export abstract class TriggerWindowBase extends BaseStep {
 
         this.resolveAbility(abilityContextToResolve);
         return false;
-    }
-
-    private getPlayerDebugLabel(player: Player | null | undefined) {
-        if (!player) {
-            return 'unknown-player';
-        }
-
-        const fallbackFields = player as unknown as { username?: string; name?: string; id?: string; state?: { id?: string } };
-
-        return player.user?.username ??
-          fallbackFields.username ??
-          fallbackFields.name ??
-          fallbackFields.state?.id ??
-          fallbackFields.id ??
-          'unknown-player';
-    }
-
-    /** Debug helper: prints the current bag of unresolved abilities */
-    private logBagState(origin: string) {
-        const snapshot = [...this.unresolved].map(([player, contexts]) => {
-            const playerLabel = this.getPlayerDebugLabel(player);
-
-            const abilities =
-                contexts.length > 0
-                    ? contexts.map((ctx) => {
-                        const sourceTitle = ctx.source?.title ?? ctx.source?.internalName ?? 'unknown-source';
-                        const abilityTitle = ctx.ability?.title ?? 'unknown-ability';
-                        return `${abilityTitle} @ ${sourceTitle}`;
-                    }).join('; ')
-                    : 'none';
-
-            return `${playerLabel}: [${abilities}]`;
-        });
-
-        const message = snapshot.length > 0 ? snapshot.join(' | ') : 'none';
-        // Debug log requested by user; leave as console.log for visibility
-        console.log(`[TriggerWindow][${origin}] pending abilities -> ${message}`);
     }
 
     /** Get the set of yet-unresolved abilities for the player whose turn it is to do resolution */
@@ -379,7 +354,7 @@ export abstract class TriggerWindowBase extends BaseStep {
 
         // if we can't find the ability to remove from the list, we have to error or else get stuck in an infinite loop
         if (justResolvedAbility == null) {
-            throw Error(`Could not find the resolved ability of card ${justResolvedAbility.source.internalName} in the list of unresolved abilities for player ${this.currentlyResolvingPlayer}`);
+            throw Error(`Could not find the resolved ability of card ${resolver.context.source?.internalName ?? 'unknown'} in the list of unresolved abilities for player ${this.currentlyResolvingPlayer}`);
         }
 
         unresolvedAbilitiesForPlayer.splice(unresolvedAbilitiesForPlayer.indexOf(justResolvedAbility), 1);

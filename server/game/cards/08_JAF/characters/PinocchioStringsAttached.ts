@@ -17,7 +17,7 @@ export default class PinocchioStringsAttached extends CharacterCard {
         registrar.addTriggeredAbility({
             title: '[GOT TO KEEP REAL QUIET] Once during your turn, whenever you ready this character, you may draw a card.',
             optional: true,
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 [EventName.OnCardReadied]: (event, context) =>
                     event.card === context.source &&

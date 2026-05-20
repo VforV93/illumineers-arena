@@ -15,7 +15,7 @@ export default class MrLitwakArcadeOwner extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[THE GANG\'S ALL HERE] Once during your turn, whenever you play another character, you may ready this character. He can\'t quest or challenge for the rest of this turn.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 onCardPlayed: (event, context) =>
                     event.card.isCharacter() &&

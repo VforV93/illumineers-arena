@@ -29,7 +29,7 @@ export default class WisdomOfTheWillow extends ActionCard {
                         playerChoosingOptional: RelativePlayer.Self,
                         innerSystem: AbilityHelper.immediateEffects.draw()
                     }),
-                    limit: AbilityHelper.limit.unlimited()
+                    limit: this.game.abilityLimit.unlimited()
                 })
             }))
         });

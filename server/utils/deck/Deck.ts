@@ -106,7 +106,7 @@ export class Deck {
 
             for (const cardCopy of cardCopies) {
                 Contract.assertTrue(cardCopy.isPlayable(), `Card ${cardCopy.internalName} cannot be in the deck`);
-                result.deckCards.push(cardCopy.getRef());
+                result.deckCards.push(cardCopy.getObjectId());
             }
         }
         result.allCards.push(...result.deckCards);

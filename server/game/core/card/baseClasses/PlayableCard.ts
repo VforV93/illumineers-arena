@@ -17,6 +17,8 @@ import type { ICardWithCostProperty } from '../propertyMixins/Cost';
 import type { UnderZone } from '../../zone/Under';
 import { InkAction } from '../../../actions/InkAction';
 import OngoingEffectLibrary from '../../../ongoingEffects/OngoingEffectLibrary';
+import { registerStateBase } from '../../state/class-decorators';
+import { statePrimitive } from '../../state/state-decorators';
 
 
 export type IPlayCardActionOverrides = Omit<IPlayCardActionPropertiesBase, 'playType'>;
@@ -55,7 +57,7 @@ export interface IPlayableCard extends ICardWithExertProperty, ICardWithCostProp
 }
 
 export interface IPlayableCardState extends ICardState {
-    exerted: boolean | null;
+    exertedFlag: boolean | null;
 }
 
 /**
@@ -63,17 +65,25 @@ export interface IPlayableCardState extends ICardState {
  * Implements the basic pieces for a card to be able to be played (non-leader) or deployed (leader),
  * as well as exhausted status.
  */
+@registerStateBase()
 export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> extends Card<T> implements ICardWithExertProperty {
     protected preEnterPlayAbilities: PreEnterPlayAbility[] = [];
 
+    @statePrimitive() protected accessor exertedFlag: boolean | null = null;
+
     public get exerted(): boolean {
-        this.assertPropertyEnabledForZone(this.state.exerted, 'exerted');
-        return this.state.exerted;
+        const flag = this.exertedFlag;
+        this.assertPropertyEnabledForZone(flag, 'exerted');
+        if (flag == null) {
+            // Unreachable post-assertion; satisfies TS narrowing without `!`.
+            return false;
+        }
+        return flag;
     }
 
     public set exerted(val: boolean) {
-        this.assertPropertyEnabledForZone(this.state.exerted, 'exerted');
-        this.state.exerted = val;
+        this.assertPropertyEnabledForZone(this.exertedFlag, 'exerted');
+        this.exertedFlag = val;
     }
 
     // see Card constructor for list of expected args
@@ -185,14 +195,14 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
     }
 
     public exert() {
-        this.assertPropertyEnabledForZone(this.state.exerted, 'exerted');
-        this.state.exerted = true;
+        this.assertPropertyEnabledForZone(this.exertedFlag, 'exerted');
+        this.exertedFlag = true;
     }
 
 
     public ready() {
-        this.assertPropertyEnabledForZone(this.state.exerted, 'exerted');
-        this.state.exerted = false;
+        this.assertPropertyEnabledForZone(this.exertedFlag, 'exerted');
+        this.exertedFlag = false;
     }
 
     public override canBeExerted(): this is IPlayableCard {
@@ -207,7 +217,7 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
         // not append cost or inkable — doing so would leak card identity information to the opponent.
         // Exerted is always null for hidden-zone cards and is safe to include for consistency.
         if (baseSummary.hidden === true) {
-            return { ...baseSummary, exerted: this.state.exerted };
+            return { ...baseSummary, exerted: this.exertedFlag };
         }
 
         let printedCost: number | undefined;
@@ -236,21 +246,21 @@ export class PlayableCard<T extends IPlayableCardState = IPlayableCardState> ext
                         abilityUuid: a.abilityUuid,
                     }));
                     const cardAbilities = [...(baseSummary.cardAbilities ?? []), ...alternatePlays];
-                    return { ...baseSummary, cardAbilities, exerted: this.state.exerted, printedCost, cost, inkable: this.inkable };
+                    return { ...baseSummary, cardAbilities, exerted: this.exertedFlag, printedCost, cost, inkable: this.inkable };
                 }
             }
         }
 
-        return { ...baseSummary, exerted: this.state.exerted, printedCost, cost, inkable: this.inkable };
+        return { ...baseSummary, exerted: this.exertedFlag, printedCost, cost, inkable: this.inkable };
     }
 
     public override getCardState(): any {
         return { ...super.getCardState(),
-            exerted: this.state.exerted };
+            exerted: this.exertedFlag };
     }
 
     protected setExertEnabled(enabledStatus: boolean) {
-        this.state.exerted = enabledStatus ? true : null;
+        this.exertedFlag = enabledStatus ? true : null;
     }
 
 

@@ -1,5 +1,7 @@
 import type { IGameObjectState } from './GameObject';
 import { GameObject } from './GameObject';
+import { registerState } from './state/class-decorators';
+import { statePrimitive, stateRefArray, stateRefRequired, stateValue } from './state/state-decorators';
 import type { LegalActivatedAbilityEntry } from './gameSteps/legalActionTypes';
 import type Game from './Game';
 import type { IUser } from '../../Settings';
@@ -8,11 +10,11 @@ import { PlayerTimeRemainingStatus, type IActionTimer } from './actionTimer/IAct
 import * as Helpers from './utils/Helpers';
 import type { Card } from './card/Card';
 import type { MoveZoneDestination, ZoneFilter, CardActionType } from './Constants';
-import { AbilityRestriction, AlertType, CardType, ChatObjectType, EffectName, PlayType, RelativePlayer, WildcardRelativePlayer, WildcardZoneName, ZoneName } from './Constants';
+import { AbilityRestriction, AlertType, CardType, ChatObjectType, EffectName, PhaseName, PlayType, RelativePlayer, WildcardRelativePlayer, WildcardZoneName, ZoneName } from './Constants';
 import { NoopActionTimer } from './actionTimer/NoopActionTimer';
 import type { AbilityContext } from './ability/AbilityContext';
 import { DeckZone } from './zone/DeckZone';
-import type { GameObjectRef } from './GameObjectBase';
+import type { GameObjectId } from './GameObjectBase';
 import { PlayerPromptState } from './PlayerPromptState';
 import * as Contract from './utils/Contract';
 import { HandZone } from './zone/HandZone';
@@ -37,18 +39,22 @@ export type IPlayForPlayerSpecificTypeCardFilterProperties = Omit<IPlayForPlayer
 
 
 export interface IPlayerState extends IGameObjectState {
-    handZone: GameObjectRef<HandZone>;
-    inkwellZone: GameObjectRef<InkwellZone>;
-    discardZone: GameObjectRef<DiscardZone>;
-    outsideTheGameZone: GameObjectRef<OutsideTheGameZone>;
-    deckZone: GameObjectRef<DeckZone>;
-    passedActionPhase: boolean;
-    decklist: IDeckListForLoading;
+    handZone: GameObjectId<HandZone> | null;
+    inkwellZone: GameObjectId<InkwellZone> | null;
+    discardZone: GameObjectId<DiscardZone> | null;
+    outsideTheGameZone: GameObjectId<OutsideTheGameZone> | null;
+    deckZone: GameObjectId<DeckZone> | null;
+    passedActionPhase: boolean | null;
+    decklist: IDeckListForLoading | null;
     numInkableCards: number;
     lore: number;
+    costAdjusters: GameObjectId<CostAdjuster>[];
 }
 
+@registerState({ copyMode: 'shallow', autoInitialize: false })
 export class Player extends GameObject<IPlayerState> {
+    public override alwaysTrackState = true;
+
     public user: IUser;
     private _lobbyUser?: User;
     public printedType: string;
@@ -56,40 +62,6 @@ export class Player extends GameObject<IPlayerState> {
     public socket: any;
     public disconnected: boolean;
     public left: boolean;
-
-    // TODO: Convert all Zones to Refs and let the GameStateManager keep them there alone?
-    public get handZone(): HandZone {
-        return this.game.gameObjectManager.get(this.state.handZone);
-    }
-
-    public get inkwellZone(): InkwellZone {
-        return this.game.gameObjectManager.get(this.state.inkwellZone);
-    }
-
-    public get discardZone(): DiscardZone {
-        return this.game.gameObjectManager.get(this.state.discardZone);
-    }
-
-    public get outsideTheGameZone(): OutsideTheGameZone {
-        return this.game.gameObjectManager.get(this.state.outsideTheGameZone);
-    }
-
-    public get deckZone(): DeckZone {
-        return this.game.gameObjectManager.get(this.state.deckZone);
-    }
-
-
-    public get passedActionPhase() {
-        return this.state.passedActionPhase;
-    }
-
-    public set passedActionPhase(value: boolean | null) {
-        this.state.passedActionPhase = value;
-    }
-
-    public get decklist(): IDeckListForLoading {
-        return this.state.decklist;
-    }
 
     // public get allCards() {
     //     return this.state.decklist.allCards.map(this.game.getCard);
@@ -116,7 +88,11 @@ export class Player extends GameObject<IPlayerState> {
     public readonly actionTimer: IActionTimer;
     private limitedPlayed: number;
 
-    private costAdjusters: any[];
+    @stateRefArray<CostAdjuster>() private accessor _costAdjusters: CostAdjuster[] = [];
+    private get costAdjusters(): CostAdjuster[] {
+        return this._costAdjusters;
+    }
+
     private abilityMaxByIdentifier: Record<string, any>;
     public promptedActionWindows: { setup?: boolean; action: boolean; ready: boolean };
 
@@ -130,6 +106,33 @@ export class Player extends GameObject<IPlayerState> {
 
     public activeForPreviousPrompt = false;
 
+    /**
+     * True if this player has resolved an ability since the last snapshottable timepoint.
+     * Read by `Game.confirmationRequiredForRollback` so the engine can demand opponent confirmation
+     * when an undo would erase information the opponent has now seen. Reset by the snapshot machinery
+     * at each new timepoint.
+     */
+    public hasResolvedAbilityThisTimepoint = false;
+
+    private _rejectedOpponentUndoRequests = 0;
+    private _undoRequestsBlocked = false;
+
+    public get rejectedOpponentUndoRequests(): number {
+        return this._rejectedOpponentUndoRequests;
+    }
+
+    public get undoRequestsBlocked(): boolean {
+        return this._undoRequestsBlocked;
+    }
+
+    public incrementRejectedOpponentUndoRequests(): void {
+        this._rejectedOpponentUndoRequests++;
+    }
+
+    public setUndoRequestsBlocked(blocked: boolean): void {
+        this._undoRequestsBlocked = blocked;
+    }
+
     public constructor(id: string, user: IUser, game: Game, useTimer = false) {
         super(game, user.username);
 
@@ -138,12 +141,11 @@ export class Player extends GameObject<IPlayerState> {
         // Contract.assertNotNullLike(game);
 
         this.user = user;
-        this.state.id = id;
+        this.id = id;
         this.printedType = 'player';
         this.socket = null;
         this.disconnected = false;
         this.left = false;
-        this.state.lore = 0;
 
         if (useTimer) {
             this.actionTimer = new GameActionTimer(
@@ -168,13 +170,12 @@ export class Player extends GameObject<IPlayerState> {
         }
 
         this.canTakeActionsThisPhase = null;
-        this.state.handZone = new HandZone(game, this).getRef();
-        this.state.inkwellZone = new InkwellZone(game, this).getRef();
-        this.state.discardZone = new DiscardZone(game, this).getRef();
+        this.handZone = new HandZone(game, this);
+        this.inkwellZone = new InkwellZone(game, this);
+        this.discardZone = new DiscardZone(game, this);
         // mainly used for testing purposes
-        this.state.outsideTheGameZone = new OutsideTheGameZone(game, this).getRef();
-        this.state.deckZone = new DeckZone(game, this).getRef();
-        this.state.numInkableCards = 1;
+        this.outsideTheGameZone = new OutsideTheGameZone(game, this);
+        this.deckZone = new DeckZone(game, this);
 
         this.limitedPlayed = 0;
         this.playableZones = [];
@@ -182,8 +183,6 @@ export class Player extends GameObject<IPlayerState> {
         /** @type {Deck} */
         this.decklistNames = null;
 
-        /** @type {CostAdjuster[]} */
-        this.costAdjusters = [];
         this.abilityMaxByIdentifier = {}; // This records max limits for abilities
         this.promptedActionWindows = user.promptedActionWindows || {
             // these flags represent phase settings
@@ -350,7 +349,7 @@ export class Player extends GameObject<IPlayerState> {
             new PlayableZone(PlayType.PlayFromOutOfPlay, this.discardZone),
         ];
 
-        this.state.decklist = preparedDecklist;
+        this.decklist = preparedDecklist;
     }
 
     public async initialiseAsync() {
@@ -366,7 +365,8 @@ export class Player extends GameObject<IPlayerState> {
      * @param {CostAdjuster} costAdjuster
      */
     public addCostAdjuster(costAdjuster: CostAdjuster) {
-        this.costAdjusters.push(costAdjuster);
+        // @stateRefArray requires assignment (not mutation) to update the underlying state.
+        this._costAdjusters = [...this._costAdjusters, costAdjuster];
     }
 
     /**
@@ -375,8 +375,9 @@ export class Player extends GameObject<IPlayerState> {
      */
     public removeCostAdjuster(adjuster: CostAdjuster) {
         if (this.costAdjusters.includes(adjuster)) {
-            adjuster.unregisterEvents();
-            this.costAdjusters = this.costAdjusters.filter((r) => r !== adjuster);
+            adjuster.cancel();
+            // @stateRefArray requires assignment (not mutation) to update the underlying state.
+            this._costAdjusters = this.costAdjusters.filter((r) => r !== adjuster);
         }
     }
 
@@ -480,17 +481,18 @@ export class Player extends GameObject<IPlayerState> {
         return this.inkwellZone.exertedInkCount;
     }
 
-    public get numInkableCards() {
-        return this.state.numInkableCards;
-    }
+    @stateRefRequired<HandZone>() public accessor handZone!: HandZone;
+    @stateRefRequired<InkwellZone>() public accessor inkwellZone!: InkwellZone;
+    @stateRefRequired<DiscardZone>() public accessor discardZone!: DiscardZone;
+    @stateRefRequired<OutsideTheGameZone>() public accessor outsideTheGameZone!: OutsideTheGameZone;
+    @stateRefRequired<DeckZone>() public accessor deckZone!: DeckZone;
+    @statePrimitive() public accessor passedActionPhase: boolean | null = false;
 
-    public set numInkableCards(value: number) {
-        this.state.numInkableCards = value;
-    }
+    @stateValue<IDeckListForLoading | null>() public accessor decklist: IDeckListForLoading | null = null;
 
-    public get lore() {
-        return this.state.lore;
-    }
+    @statePrimitive() public accessor numInkableCards: number = 1;
+
+    @statePrimitive() public accessor lore: number = 0;
 
     /** Returns the amount of lore this player needs to win (default 20, can be modified by effects). */
     public get loreToWin(): number {
@@ -553,7 +555,7 @@ export class Player extends GameObject<IPlayerState> {
             return;
         }
 
-        this.state.lore = Math.max(0, this.state.lore + amount);
+        this.lore = Math.max(0, this.lore + amount);
     }
 
     /**
@@ -576,8 +578,8 @@ export class Player extends GameObject<IPlayerState> {
         }
     }
 
-    public getDecklist(): IDeckListForLoading {
-        return this.state.decklist;
+    public getDecklist(): IDeckListForLoading | null {
+        return this.decklist;
     }
 
 
@@ -735,7 +737,6 @@ export class Player extends GameObject<IPlayerState> {
             case ZoneName.Hand:
                 return this.handZone.cards;
             case ZoneName.Deck:
-                Contract.assertNotNullLike(this.deckZone);
                 return this.deckZone.cards;
             case ZoneName.Discard:
                 return this.discardZone.cards;
@@ -833,7 +834,8 @@ export class Player extends GameObject<IPlayerState> {
             // stats: this.getStats(),
             user: safeUser,
             promptState: promptState,
-            canUndo: this.game.gameObjectManager.canUndo(this),
+            canUndo: this.game.snapshotManager.countAvailableActionSnapshots(this.id) > 0,
+            snapshotData: this.buildAvailableSnapshotsState(isActivePlayer),
             isActivePlayer,
             clock: undefined,
             ...(!(this.actionTimer instanceof NoopActionTimer) ? { timeRemaining: this.actionTimer.timeRemaining ?? 0 } : {}),
@@ -859,6 +861,34 @@ export class Player extends GameObject<IPlayerState> {
         // }
 
         return summary;
+    }
+
+    /**
+     * Builds the snapshot-availability block for the game-state payload.
+     * Returns null when undo is disabled so JSON serialisation omits it.
+     * Mirrors forceteki Player.ts:1233-1259.
+     * @param isActionPhaseActivePlayer - true when this player currently holds action-phase priority
+     */
+    private buildAvailableSnapshotsState(isActionPhaseActivePlayer: boolean) {
+        if (!this.game.isUndoEnabled) {
+            return null;
+        }
+
+        let availableActionSnapshots = this.game.countAvailableActionSnapshots(this.id);
+        const hasStartOfCurrentActionSnapshot = isActionPhaseActivePlayer && availableActionSnapshots > 0;
+
+        if (hasStartOfCurrentActionSnapshot) {
+            // don't count the "start of current action" snapshot in the history list
+            availableActionSnapshots -= 1;
+        }
+
+        return {
+            startOfCurrentAction: hasStartOfCurrentActionSnapshot,
+            actionSnapshots: availableActionSnapshots,
+            actionPhaseSnapshots: this.game.countAvailablePhaseSnapshots(PhaseName.Action),
+            readyPhaseSnapshots: this.game.countAvailablePhaseSnapshots(PhaseName.Ready),
+            quickSnapshotAvailable: this.game.hasAvailableQuickSnapshot(this.id),
+        };
     }
 
     /**

@@ -1,5 +1,6 @@
 import type { Card, CardConstructor, ICardState } from '../Card';
-
+import { statePrimitive } from '../../state/state-decorators';
+import { registerStateBase } from '../../state/class-decorators';
 
 export interface ICardWithFreshInkProperty extends Card {
     get isFreshInk(): boolean;
@@ -15,29 +16,32 @@ export interface IWithFreshInkState extends ICardState {
  * Mixin function that adds the `freshInk` property and corresponding methods to a base class.
  */
 export function WithFreshInk<TBaseClass extends CardConstructor<TState>, TState extends ICardState>(BaseClass: TBaseClass) {
-    return class WithFreshInk extends (BaseClass as TBaseClass & CardConstructor<TState & IWithFreshInkState>) implements ICardWithFreshInkProperty {
+    @registerStateBase()
+    class WithFreshInk extends (BaseClass as TBaseClass & CardConstructor<TState & IWithFreshInkState>) implements ICardWithFreshInkProperty {
+        @statePrimitive() public accessor freshInk: boolean | null = null;
+
         // see Card constructor for list of expected args
         public constructor(...args: any[]) {
             super(...args);
             const [Player, cardData] = this.unpackConstructorArgs(...args);
-
-            this.state.freshInk = null;
         }
 
         public get isFreshInk(): boolean {
-            return this.state.freshInk ?? false;
+            return this.freshInk ?? false;
         }
 
         public makeFreshInk(): void {
-            this.state.freshInk = true;
+            this.freshInk = true;
         }
 
         public dry(): void {
-            this.state.freshInk = false;
+            this.freshInk = false;
         }
 
         public override hasFreshInk(): this is ICardWithFreshInkProperty {
             return true;
         }
-    };
+    }
+
+    return WithFreshInk;
 }

@@ -5,10 +5,12 @@ import type { IZoneState } from './SimpleZone';
 import { SimpleZone } from './SimpleZone';
 import type { IAddRemoveZone } from './ZoneAbstract';
 import * as Contract from '../utils/Contract';
+import { registerStateBase } from '../state/class-decorators';
 
 /**
  * Base class for zones that are player specific.
  */
+@registerStateBase()
 export abstract class PlayerZone<TCard extends Card, TState extends IZoneState<TCard> = IZoneState<TCard>> extends SimpleZone<TCard, TState> implements IAddRemoveZone {
     public abstract override readonly name: ZoneName;
     public override readonly owner: Player;

@@ -19,7 +19,7 @@ export default class LennyToyBinoculars extends CharacterCard {
         });
         registrar.addTriggeredAbility({
             title: '[Comin\' Up Fast] Once during your turn, whenever you play an action, you may ready this character.',
-            optional: true, limit: AbilityHelper.limit.perRound(1),
+            optional: true, limit: this.game.abilityLimit.perRound(1),
             when: { onCardPlayed: (event, context) => event.card.isAction() && event.player === context.source.owner && context.source.owner === context.game.actionPhaseActivePlayer },
             immediateEffect: AbilityHelper.immediateEffects.ready((context) => ({ target: context.source })),
         });

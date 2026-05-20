@@ -1,25 +1,29 @@
 import type { AbilityContext } from '../../ability/AbilityContext';
 import type { EffectName } from '../../Constants';
+import type Game from '../../Game';
 import { GameObject } from '../../GameObject';
-import { OngoingEffectValueWrapper } from './OngoingEffectValueWrapper';
+import { OngoingEffectValueWrapperBase } from './OngoingEffectValueWrapper';
 import StaticOngoingEffectImpl from './StaticOngoingEffectImpl';
+import { registerState } from '../../state/class-decorators';
 
 export type CalculateOngoingEffect<TValue> = (target: any, context: AbilityContext) => TValue;
-export type CalculateOngoingEffectValueWrapper<TValue> = (target: any, context: AbilityContext) => TValue | OngoingEffectValueWrapper<TValue>;
+export type CalculateOngoingEffectValueWrapper<TValue> = (target: any, context: AbilityContext) => TValue | OngoingEffectValueWrapperBase<TValue>;
 
 // TODO: eventually this will subclass OngoingEffectImpl directly
+@registerState({ copyMode: 'shallow', autoInitialize: false })
 export default class DynamicOngoingEffectImpl<TValue> extends StaticOngoingEffectImpl<TValue> {
-    private values: Record<string, OngoingEffectValueWrapper<TValue>> = {};
+    private values: Record<string, OngoingEffectValueWrapperBase<TValue>> = {};
 
     public constructor(
+        game: Game,
         type: EffectName,
         private calculate: CalculateOngoingEffectValueWrapper<TValue>
     ) {
-        super(type, null);
+        super(game, type, null);
     }
 
-    public override apply(target) {
-        super.apply(target);
+    public override apply(effect, target) {
+        super.apply(effect, target);
 
         this.recalculate(target);
     }
@@ -40,21 +44,21 @@ export default class DynamicOngoingEffectImpl<TValue> extends StaticOngoingEffec
         return this.values[target.uuid]?.getValue();
     }
 
-    private setValue(target: GameObject, value: OngoingEffectValueWrapper<TValue>) {
+    private setValue(target: GameObject, value: OngoingEffectValueWrapperBase<TValue>) {
         this.values[target.uuid]?.unapply(target);
         this.values[target.uuid] = value;
         value.apply(target);
         return value.getValue();
     }
 
-    private recalculateValue(target, context: AbilityContext): OngoingEffectValueWrapper<TValue> {
+    private recalculateValue(target, context: AbilityContext): OngoingEffectValueWrapperBase<TValue> {
         const value = this.calculate(target, context);
 
-        if (value instanceof OngoingEffectValueWrapper) {
+        if (value instanceof OngoingEffectValueWrapperBase) {
             return value;
         }
 
-        return new OngoingEffectValueWrapper(value);
+        return new OngoingEffectValueWrapperBase(this.game, value);
     }
 
     private compareValues(oldValue: TValue, newValue: TValue) {

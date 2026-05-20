@@ -1,4 +1,4 @@
-import type seedrandom from 'seedrandom';
+import type { IRandomness } from '../Randomness';
 import * as Contract from './Contract';
 import type { CardTypeFilter } from '../Constants';
 import { CardType, ZoneName } from '../Constants';
@@ -7,9 +7,9 @@ import type Game from '../Game';
 import type { ISerializationError } from '../../Interfaces';
 
 /* Randomize array in-place using Durstenfeld shuffle algorithm */
-export function shuffleArray<T>(array: T[], randomGenerator: seedrandom): void {
+export function shuffleArray<T>(array: T[], randomGenerator: IRandomness): void {
     for (let i = array.length - 1; i > 0; i--) {
-        const j = Math.floor(randomGenerator() * (i + 1));
+        const j = Math.floor(randomGenerator.next() * (i + 1));
         const temp = array[i];
         array[i] = array[j];
         array[j] = temp;
@@ -42,12 +42,12 @@ export function getSingleOrThrow<T>(val: T | T[]): T {
     return val[0];
 }
 
-export function getRandomArrayElements(array: any[], nValues: number, randomGenerator: seedrandom) {
+export function getRandomArrayElements(array: any[], nValues: number, randomGenerator: IRandomness) {
     Contract.assertTrue(nValues <= array.length, `Attempting to retrieve ${nValues} random elements from an array of length ${array.length}`);
 
     const chosenItems = [];
     for (let i = 0; i < nValues; i++) {
-        const index = Math.floor(randomGenerator() * array.length);
+        const index = Math.floor(randomGenerator.next() * array.length);
         const choice = array.splice(index, 1)[0];
 
         chosenItems.push(choice);
@@ -62,10 +62,10 @@ export function capitalize(value: string): string {
 
 // TODO: remove this
 /** @deprecated Use `shuffleArray` instead */
-export function shuffle<T>(array: T[], randomGenerator: seedrandom): T[] {
+export function shuffle<T>(array: T[], randomGenerator: IRandomness): T[] {
     const shuffleArray = [...array];
     for (let i = shuffleArray.length - 1; i > 0; i--) {
-        const j = Math.floor(randomGenerator() * (i + 1));
+        const j = Math.floor(randomGenerator.next() * (i + 1));
         [shuffleArray[i], shuffleArray[j]] = [shuffleArray[j], shuffleArray[i]];
     }
     return shuffleArray;
@@ -197,8 +197,8 @@ export function upperCaseFirstLetter(str: string): string {
     return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
-export function randomItem<T>(array: T[], randomGenerator: seedrandom): undefined | T {
-    const j = Math.floor(randomGenerator() * array.length);
+export function randomItem<T>(array: T[], randomGenerator: IRandomness): undefined | T {
+    const j = Math.floor(randomGenerator.next() * array.length);
     return array[j];
 }
 

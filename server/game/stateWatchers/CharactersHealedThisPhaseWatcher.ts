@@ -13,11 +13,8 @@ export interface CharacterHealedEntry {
 export type ICharactersHealedThisPhase = CharacterHealedEntry[];
 
 export class CharactersHealedThisPhaseWatcher extends StateWatcher<ICharactersHealedThisPhase> {
-    public constructor(
-        registrar: StateWatcherRegistrar,
-        card: Card
-    ) {
-        super(StateWatcherName.CharactersHealedThisPhase, registrar, card);
+    public constructor(registrar: StateWatcherRegistrar) {
+        super(StateWatcherName.CharactersHealedThisPhase, registrar);
     }
 
     /** Returns true if any character controlled by the given player had damage removed this phase */

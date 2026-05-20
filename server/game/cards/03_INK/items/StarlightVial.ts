@@ -1,7 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { ItemCard } from '../../../core/card/ItemCard';
 import { CardType } from '../../../core/Constants';
-import * as AbilityLimit from '../../../core/ability/AbilityLimit';
 
 import type { IInPlayCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
 
@@ -25,7 +24,7 @@ export default class StarlightVial extends ItemCard {
                 ongoingEffectTargetDescription: 'them',
                 effect: AbilityHelper.ongoingEffects.decreaseCost({
                     cardTypeFilter: CardType.Action,
-                    limit: AbilityLimit.perRound(1),
+                    limit: this.game.abilityLimit.perRound(1),
                     amount: 2,
                 }),
             }),

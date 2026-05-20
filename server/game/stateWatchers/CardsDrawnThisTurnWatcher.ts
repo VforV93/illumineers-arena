@@ -11,11 +11,8 @@ export interface DrawnCardEntry {
 }
 
 export class CardsDrawnThisTurnWatcher extends StateWatcher<DrawnCardEntry[]> {
-    public constructor(
-        registrar: StateWatcherRegistrar,
-        card: Card
-    ) {
-        super(StateWatcherName.CardsDrawnThisTurn, registrar, card);
+    public constructor(registrar: StateWatcherRegistrar) {
+        super(StateWatcherName.CardsDrawnThisTurn, registrar);
     }
 
     /**

@@ -101,7 +101,7 @@ export class RollDicePrompt extends UiPrompt {
             return false;
         }
 
-        const roll = Math.floor(this.game.randomGenerator() * 6) + 1;
+        const roll = Math.floor(this.game.randomGenerator.next() * 6) + 1;
         this.pendingRolls.set(player, roll);
         this.game.addMessage('{0} rolled a {1}', player, roll);
 
@@ -115,7 +115,7 @@ export class RollDicePrompt extends UiPrompt {
 
             if (rollA === rollB) {
                 const tied = rollA;
-                const [newA, newB] = rollDistinctOrderedPair(() => this.game.randomGenerator());
+                const [newA, newB] = rollDistinctOrderedPair(() => this.game.randomGenerator.next());
                 rollA = newA;
                 rollB = newB;
                 this.game.addMessage('Tie at {0}! New rolls: {1} ({2}) vs {3} ({4})', tied, a, newA, b, newB);

@@ -19,7 +19,13 @@ class GameStateBuilder {
             throw new TestSetupError(`Json card definitions folder ${directory} not found, please run 'npm run get-cards'`);
         }
 
-        this.proxiedGameFlowWrapperMethods = ['advancePhases', 'startGameAsync'];
+        this.proxiedGameFlowWrapperMethods = [
+            'advancePhases',
+            'startGameAsync',
+            'selectInitiativePlayer',
+            'skipDiceRollPhase',
+            'keepStartingHand',
+        ];
         this.cardDataGetter = new UnitTestCardDataGetter(directory);
         this.deckBuilder = new DeckBuilder(this.cardDataGetter);
 
@@ -120,6 +126,10 @@ class GameStateBuilder {
             context.player2Object.user.settings.optionSettings.autoSingleTarget = autoSingleTarget;
         }
 
+        if (options.hasOwnProperty('enableConfirmationToUndo')) {
+            context.game.setUndoConfirmationRequired(!!options.enableConfirmationToUndo);
+        }
+
         // Set lobby users so that variant preferences are loaded when building cards (e.g. enchanted artwork for dev players)
         if (lobbyUser1) {
             context.player1Object.setLobbyUser(lobbyUser1);
@@ -206,6 +216,34 @@ class GameStateBuilder {
 
         Util.refreshGameState(context.game);
 
+        // Refresh the snapshot history so it reflects the post-setup state. Without this, manual
+        // snapshots taken inside `undoIt`/`rollback()` stamp the pre-setup StartOfPhase snapshot,
+        // and rolling back reverts the test helper's hand/inkwell/character placements. Mirrors
+        // forceteki's GameStateBuilder.setupGameStateAsync.
+        if (options.phase !== 'setup' && context.game.isUndoEnabled) {
+            const { SnapshotType, PhaseName } = require('../../server/game/core/Constants');
+            const { SnapshotTimepoint } = require('../../server/game/core/snapshot/SnapshotInterfaces');
+
+            context.game.snapshotManager.clearAllSnapshots();
+            context.game.state.actionNumber = 0;
+
+            context.game.snapshotManager.moveToNextTimepoint(SnapshotTimepoint.StartOfPhase);
+            context.game.snapshotManager.takeSnapshot({
+                type: SnapshotType.Phase,
+                phaseName: context.game.currentPhase
+            });
+
+            context.game.snapshotManager.moveToNextTimepoint(SnapshotTimepoint.Action);
+            context.game.snapshotManager.takeSnapshot({
+                type: SnapshotType.Action,
+                playerId: context.game.actionPhaseActivePlayer?.id ?? context.game.getPlayers()[0].id
+            });
+
+            // currentPhase=Action StartOfPhase snapshot is the canonical anchor for action-phase
+            // tests; ensure prompted-player tracking starts clean too.
+            context.game.resetPromptedPlayersTracking?.();
+        }
+
         this.attachAbbreviatedContextInfo(context, context);
     }
 
@@ -215,14 +253,24 @@ class GameStateBuilder {
      * @param {any} toObj
      */
     attachAbbreviatedContextInfo(fromContext, toObj) {
-        if ('cardPropertyNames' in toObj) {
+        const names = fromContext.cardPropertyNames;
+        if (!names) {
             return;
         }
-
-        for (const cardName of fromContext.cardPropertyNames) {
+        // contextRef is reused across it() blocks in the same integration(). Without removing stale
+        // card keys, a second setupTestAsync (sibling describe / different deck) would hit the old
+        // early-return and leave abbreviated refs pointing at the previous game or missing new cards.
+        if (toObj.cardPropertyNames) {
+            for (const oldName of toObj.cardPropertyNames) {
+                if (!names.includes(oldName)) {
+                    delete toObj[oldName];
+                }
+            }
+        }
+        for (const cardName of names) {
             toObj[cardName] = fromContext[cardName];
         }
-        toObj.cardPropertyNames = [...fromContext.cardPropertyNames];
+        toObj.cardPropertyNames = [...names];
     }
 
     validateTopLevelOptions(options) {
@@ -232,7 +280,8 @@ class GameStateBuilder {
             'phase',
             'phaseTransitionHandler',
             'autoSingleTarget',
-            'testUndo'
+            'testUndo',
+            'enableConfirmationToUndo'
         ];
 
         // Check for unknown properties

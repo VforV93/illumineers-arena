@@ -31,9 +31,9 @@ export default class I2ISong extends SongCard {
                 AbilityHelper.immediateEffects.gainLore((context) => ({ loreAmount: 2, type: GainLoreType.Other, target: context.player.opponent })),
                 AbilityHelper.immediateEffects.conditional((context) => {
                     const playedEntry = this.cardsPlayedThisPhaseWatcher.getCurrentValue().find(
-                        (entry) => entry.card === context.source && entry.playEvent.playType === PlayType.PlayFromHandSingTogether
+                        (entry) => entry.card === context.source && entry.playType === PlayType.PlayFromHandSingTogether
                     );
-                    const singers = playedEntry?.playEvent?.singers ?? [];
+                    const singers = playedEntry?.singers ?? [];
                     const singersCount = Array.isArray(singers) ? singers.length : 0;
 
                     return {

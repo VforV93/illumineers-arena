@@ -5,7 +5,9 @@ import type Game from '../Game';
 import type { AbilityContext } from './AbilityContext';
 import { CardAbility } from './CardAbility';
 import * as Contract from '../utils/Contract';
+import { registerState } from '../state/class-decorators';
 
+@registerState({ copyMode: 'shallow', autoInitialize: false })
 export default class PreEnterPlayAbility extends CardAbility {
     public constructor(
         game: Game,

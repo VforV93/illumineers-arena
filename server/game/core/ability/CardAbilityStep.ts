@@ -1,4 +1,3 @@
-import type { IPlayerOrCardAbilityState } from './PlayerOrCardAbility.js';
 import { PlayerOrCardAbility } from './PlayerOrCardAbility.js';
 import { AbilityType, PlayType, RelativePlayer, WildcardRelativePlayer, SubStepCheck } from '../Constants.js';
 import { addInitiateAttackProperties } from '../attack/AttackHelpers.js';
@@ -14,12 +13,14 @@ import type { IAbilityPropsWithSystems } from '../../Interfaces.js';
 import type { GameSystem } from '../gameSystem/GameSystem.js';
 import type { FormatMessage, MsgArg } from '../chat/GameChat.js';
 import * as ChatHelpers from '../chat/ChatHelpers';
+import { registerState, registerStateBase } from '../state/class-decorators.js';
 
 /**
  * Represents one step from a card's text ability. Checks are simpler than for a
  * full card ability, since it is assumed the ability is already resolving (see `CardAbility.js`).
  */
-export class CardAbilityStep<T extends IPlayerOrCardAbilityState = IPlayerOrCardAbilityState> extends PlayerOrCardAbility<T> {
+@registerStateBase()
+export abstract class CardAbilityStep extends PlayerOrCardAbility {
     private handler: (context: AbilityContext) => void;
 
     public constructor(game: Game, card: Card, properties, type = AbilityType.Effect) {
@@ -293,7 +294,7 @@ export class CardAbilityStep<T extends IPlayerOrCardAbilityState = IPlayerOrCard
     }
 
     private buildSubAbilityStep(subAbilityStepProps) {
-        return new CardAbilityStep(this.game, this.card, subAbilityStepProps, this.type);
+        return new FrameworkCardAbilityStep(this.game, this.card, subAbilityStepProps, this.type);
     }
 
     private getCanBeTriggeredBy(subAbilityStep, context: AbilityContext) {
@@ -309,3 +310,6 @@ export class CardAbilityStep<T extends IPlayerOrCardAbilityState = IPlayerOrCard
         return true;
     }
 }
+
+@registerState({ copyMode: 'shallow', autoInitialize: false })
+export class FrameworkCardAbilityStep extends CardAbilityStep { }

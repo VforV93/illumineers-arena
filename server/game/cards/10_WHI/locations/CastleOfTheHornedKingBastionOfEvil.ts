@@ -15,7 +15,7 @@ export default class CastleOfTheHornedKingBastionOfEvil extends LocationCard {
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
         registrar.addTriggeredAbility({
             title: '[INTO THE GLOOM] Once during your turn, whenever a character quests while here, you may ready chosen item.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 onQuest: (event, context) =>
                     event.card?.isCharacter() &&

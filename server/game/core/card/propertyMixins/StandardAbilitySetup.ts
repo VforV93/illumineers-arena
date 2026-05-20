@@ -1,6 +1,7 @@
 import * as Contract from '../../utils/Contract';
 import type { IBasicAbilityRegistrar } from '../AbilityRegistrationInterfaces';
 import type { CardConstructor, ICardState } from '../Card';
+import { registerStateBase } from '../../state/class-decorators';
 
 // interface StandardAbilitySetupCard {
 //     unpackConstructorArgs(...args: any[]): [unknown, { rules_text?: string | null }];
@@ -13,7 +14,8 @@ import type { CardConstructor, ICardState } from '../Card';
 
 /** Mixin function that creates a version of the base class that is a Token. */
 export function WithStandardAbilitySetup<TBaseClass extends CardConstructor<TState>, TState extends ICardState>(BaseClass: TBaseClass) {
-    return class WithStandardAbilitySetup extends BaseClass {
+    @registerStateBase()
+    class WithStandardAbilitySetup extends BaseClass {
         // see Card constructor for list of expected args
         public constructor(...args: any[]) {
             super(...args);
@@ -47,5 +49,7 @@ export function WithStandardAbilitySetup<TBaseClass extends CardConstructor<TSta
          */
         // eslint-disable-next-line @typescript-eslint/no-empty-function
         protected setupCardAbilities(registrar?: IBasicAbilityRegistrar<this>) { }
-    };
+    }
+
+    return WithStandardAbilitySetup;
 }

@@ -55,6 +55,12 @@ export class DiscardCardsFromHandSystem<TContext extends AbilityContext = Abilit
                 continue;
             }
 
+            // Discarding from an opponent's hand reveals hidden info — flag the snapshot
+            // so future rollbacks past this point require opponent confirmation.
+            if (player !== context.player) {
+                context.game.snapshotManager.setRequiresConfirmationToRollbackCurrentSnapshot(context.player.id);
+            }
+
             if (this.canAffect(player, context, additionalProperties)) {
                 events.push(this.generateRetargetedEvent(player, context, additionalProperties));
             }

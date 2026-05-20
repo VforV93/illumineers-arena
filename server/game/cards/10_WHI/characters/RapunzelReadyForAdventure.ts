@@ -27,7 +27,7 @@ export default class RapunzelReadyForAdventure extends CharacterCard {
                     type: AbilityType.DamageModification,
                     modificationType: DamageModificationType.PreventAll,
                     damagePreventionScope: DamagePreventionScope.Dealt,
-                    limit: AbilityHelper.limit.perRound(1),
+                    limit: this.game.abilityLimit.perRound(1),
                 }),
             })),
         });

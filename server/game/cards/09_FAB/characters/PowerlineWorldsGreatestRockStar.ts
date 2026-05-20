@@ -16,7 +16,7 @@ export default class PowerlineWorldsGreatestRockStar extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[MASH-UP] Once during your turn, whenever this character sings a song, look at the top 4 cards of your deck. You may reveal a song card with cost 9 or less and play it for free. Put the rest on the bottom of your deck in any order.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 onCardPlayed: (event, context) =>
                     context.source.owner === context.game.actionPhaseActivePlayer &&

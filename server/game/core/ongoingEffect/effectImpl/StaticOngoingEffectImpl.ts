@@ -1,34 +1,40 @@
-import { OngoingEffectValueWrapper } from './OngoingEffectValueWrapper';
+import { OngoingEffectValueWrapperBase } from './OngoingEffectValueWrapper';
 import type { EffectName } from '../../Constants';
-// import type { AbilityContext } from '../../ability/AbilityContext';
+import type Game from '../../Game';
 import { OngoingEffectImpl } from './OngoingEffectImpl';
 import type { AbilityContext } from '../../ability/AbilityContext';
+import { registerState } from '../../state/class-decorators';
+import { stateRef } from '../../state/state-decorators';
 
-
+@registerState({ copyMode: 'shallow', autoInitialize: false })
 export default class StaticOngoingEffectImpl<TValue> extends OngoingEffectImpl<TValue> {
-    public readonly valueWrapper: OngoingEffectValueWrapper<TValue>;
+    @stateRef<OngoingEffectValueWrapperBase<TValue>>() private accessor _valueWrapper: OngoingEffectValueWrapperBase<TValue> | null = null;
+
+    public get valueWrapper(): OngoingEffectValueWrapperBase<TValue> {
+        return this._valueWrapper as OngoingEffectValueWrapperBase<TValue>;
+    }
 
     public override get effectDescription() {
         return this.valueWrapper.effectDescription;
     }
 
-    public constructor(type: EffectName, value: OngoingEffectValueWrapper<TValue> | TValue) {
-        super(type);
+    public constructor(game: Game, type: EffectName, value: OngoingEffectValueWrapperBase<TValue> | TValue) {
+        super(game, type);
 
-        if (value instanceof OngoingEffectValueWrapper) {
-            this.valueWrapper = value;
+        if (value instanceof OngoingEffectValueWrapperBase) {
+            this._valueWrapper = value;
         } else {
-            this.valueWrapper = new OngoingEffectValueWrapper(value);
+            this._valueWrapper = new OngoingEffectValueWrapperBase(this.game, value);
         }
     }
 
-    public apply(target) {
-        target.addOngoingEffect(this);
+    public apply(effect, target) {
+        target.addOngoingEffect(effect);
         this.valueWrapper.apply(target);
     }
 
-    public unapply(target) {
-        target.removeOngoingEffect(this);
+    public unapply(effect, target) {
+        target.removeOngoingEffect(effect);
         this.valueWrapper.unapply(target);
     }
 
@@ -49,4 +55,3 @@ export default class StaticOngoingEffectImpl<TValue> extends OngoingEffectImpl<T
         return Object.assign(super.getDebugInfo(), { value: this.valueWrapper });
     }
 }
-

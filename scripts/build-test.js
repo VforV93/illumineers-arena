@@ -5,7 +5,7 @@ const rimraf = require('rimraf');
 
 // Explicit node invocation (same idea as build-server.js) so heap size does not
 // depend on merging NODE_OPTIONS. Test tsconfig pulls in the full server graph.
-const TSC = 'node --max-old-space-size=12288 ' + path.join('node_modules', 'typescript', 'bin', 'tsc');
+const TSC = 'node --max-old-space-size=16192 ' + path.join('node_modules', 'typescript', 'bin', 'tsc');
 
 function runCommand(command, env = {}) {
     console.log('----------------------');

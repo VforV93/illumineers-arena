@@ -1,6 +1,7 @@
 import { Lobby } from '../../../server/gamenode/Lobby';
 import { LorcanaGameFormat, GamesToWinMode, MatchmakingType } from '../../../server/LorcanaGameFormat';
 import type { MockUser, MockSocket } from '../../helpers/Mocks';
+import { logger } from '../../../server/logger';
 
 describe('Lobby freeChat tests', function () {
     integration(function (contextRef) {
@@ -271,6 +272,8 @@ describe('Lobby freeChat tests', function () {
                 // before buildGameSettings is called, so spies are already captured.
                 spyOn(lobby as any, 'buildGameSettings').and.throwError('stop-before-game');
                 gameServer.getNewGameStartBlockReason.and.returnValue(null);
+                // startGameAsync catches the thrown error and logs it; keep the suite output clean.
+                spyOn(logger, 'error').and.stub();
             });
 
             it('notifies both players and clears the request when a game starts with a pending free-chat invite', async function () {

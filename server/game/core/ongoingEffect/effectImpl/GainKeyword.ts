@@ -1,12 +1,15 @@
 import type { IKeywordProperties, KeywordNameOrProperties } from '../../../Interfaces';
-import { OngoingEffectValueWrapper } from './OngoingEffectValueWrapper';
+import { OngoingEffectValueWrapperBase } from './OngoingEffectValueWrapper';
 import * as Helpers from '../../utils/Helpers';
 import * as KeywordHelpers from '../../ability/KeywordHelpers';
 import type { Card } from '../../card/Card';
 import type { FormatMessage } from '../../chat/GameChat';
+import type Game from '../../Game';
+import { registerState } from '../../state/class-decorators';
 
-export class GainKeyword extends OngoingEffectValueWrapper<IKeywordProperties | IKeywordProperties[]> {
-    public constructor(keywordProps: KeywordNameOrProperties | KeywordNameOrProperties[]) {
+@registerState({ copyMode: 'shallow', autoInitialize: false })
+export class GainKeyword extends OngoingEffectValueWrapperBase<IKeywordProperties | IKeywordProperties[]> {
+    public constructor(game: Game, keywordProps: KeywordNameOrProperties | KeywordNameOrProperties[]) {
         const effectDescription: FormatMessage = {
             format: 'give {0}',
             args: Helpers.asArray(keywordProps).map((keyword) => {
@@ -15,11 +18,11 @@ export class GainKeyword extends OngoingEffectValueWrapper<IKeywordProperties | 
         };
 
         if (Array.isArray(keywordProps)) {
-            super(keywordProps.map((keyword) => (typeof keyword === 'string' ? { keyword } : keyword)), effectDescription);
+            super(game, keywordProps.map((keyword) => (typeof keyword === 'string' ? { keyword } : keyword)), effectDescription);
         } else if (typeof keywordProps === 'string') {
-            super({ keyword: keywordProps }, effectDescription);
+            super(game, { keyword: keywordProps }, effectDescription);
         } else {
-            super(keywordProps, effectDescription);
+            super(game, keywordProps, effectDescription);
         }
     }
 

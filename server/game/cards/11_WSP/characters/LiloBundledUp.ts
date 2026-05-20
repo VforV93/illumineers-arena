@@ -1,4 +1,3 @@
-import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { DamageModificationType } from '../../../core/Constants';
 
@@ -15,7 +14,7 @@ export default class LiloBundledUp extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addDamageModificationAbility({
             title: '[EXTRA LAYERS] During each opponent\'s turn, the first time this character would take damage, she takes no damage instead.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             modificationType: DamageModificationType.PreventAll,
             shouldCardHaveDamageModification: (card, context) =>
                 !!context &&

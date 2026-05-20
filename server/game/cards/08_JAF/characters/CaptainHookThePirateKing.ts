@@ -16,7 +16,7 @@ export default class CaptainHookThePirateKing extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[GIVE \'EM ALL YOU GOT!] Once during your turn, whenever an opposing character is damaged, your Pirate characters get +2 <STRENGTH> and gain Resist +2 this turn.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 onDamageDealt: (event, context) =>
                     context.source.owner === context.game.actionPhaseActivePlayer &&

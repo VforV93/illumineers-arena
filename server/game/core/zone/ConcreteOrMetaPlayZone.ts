@@ -7,11 +7,13 @@ import type { Player } from '../Player';
 import type { IZoneState } from './SimpleZone';
 import { SimpleZone } from './SimpleZone';
 import type { IZoneCardFilterProperties } from './ZoneAbstract';
+import { registerStateBase } from '../state/class-decorators';
 
 export interface ICMPlayZoneCardFilterProperties extends IZoneCardFilterProperties {
     controller?: Player;
 }
 
+@registerStateBase()
 export abstract class ConcreteOrMetaPlayZone<TState extends IZoneState<IInPlayCard> = IZoneState<IInPlayCard>> extends SimpleZone<IInPlayCard, TState> {
     public override readonly hiddenForPlayers: null;
     public override readonly owner: Game;

@@ -15,7 +15,7 @@ export default class AliceWellReadWhisper extends CharacterCard {
         registrar.addWhenQuestTriggeredAbility({
             title: '[MYSTICAL INSIGHT] Whenever this character quests, put all cards from under her into your hand.',
             immediateEffect: AbilityHelper.immediateEffects.moveSpecificCard((context) => ({
-                target: context.source.underZone.getCards()
+                target: context.source.underZone?.getCards() ?? []
             }))
         });
     }

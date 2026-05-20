@@ -5,8 +5,10 @@ import type { IActionAbilityProps } from '../../Interfaces.js';
 import type { Card } from '../card/Card.js';
 import type Game from '../Game.js';
 import { TriggerHandlingMode } from '../event/EventWindow.js';
+import { registerState } from '../state/class-decorators.js';
 
 // It was EventAbility, but it was renamed to ActionAbility, representing the Action CardType.
+@registerState({ copyMode: 'shallow', autoInitialize: false })
 export class ActionAbility extends CardAbility {
     protected anyPlayer: boolean;
     protected phase: string;

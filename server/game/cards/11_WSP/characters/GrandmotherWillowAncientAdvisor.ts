@@ -1,7 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { CharacterCard } from '../../../core/card/CharacterCard';
 import { CardType, RelativePlayer } from '../../../core/Constants';
-import * as AbilityLimit from '../../../core/ability/AbilityLimit';
 
 import type { ICharacterAbilityRegistar } from '../../../core/card/propertyMixins/CharacterProperties';
 
@@ -20,7 +19,7 @@ export default class GrandmotherWillowAncientAdvisor extends CharacterCard {
             targetController: RelativePlayer.Self,
             ongoingEffect: AbilityHelper.ongoingEffects.decreaseCost({
                 cardTypeFilter: CardType.Character,
-                limit: AbilityLimit.perRound(1),
+                limit: this.game.abilityLimit.perRound(1),
                 amount: 1
             })
         });

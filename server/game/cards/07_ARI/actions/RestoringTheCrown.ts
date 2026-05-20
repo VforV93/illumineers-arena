@@ -37,7 +37,7 @@ export default class RestoringTheCrown extends ActionCard {
                             loreAmount: 2,
                             type: GainLoreType.Other,
                         }),
-                        limit: AbilityHelper.limit.unlimited(),
+                        limit: this.game.abilityLimit.unlimited(),
                     }),
                 })),
             ]),

@@ -6,7 +6,9 @@ import type { Card } from './card/Card';
 import type { IGameObjectBaseState } from './GameObjectBase';
 import { GameObjectBase } from './GameObjectBase';
 import type { Restriction } from './ongoingEffect/effectImpl/Restriction';
-import type { IOngoingCardEffect } from './ongoingEffect/IOngoingCardEffect';
+import type { OngoingCardEffect } from './ongoingEffect/OngoingCardEffect';
+import { registerStateBase } from './state/class-decorators';
+import { statePrimitive, stateRefArray } from './state/state-decorators';
 
 export interface IGameObjectState extends IGameObjectBaseState {
     id: string;
@@ -14,19 +16,15 @@ export interface IGameObjectState extends IGameObjectBaseState {
 }
 
 // TODO: Rename to TargetableGameObject? Or something to imply this is a object with effects (as opposed to an Ability).
+@registerStateBase()
 export abstract class GameObject<T extends IGameObjectState = IGameObjectState> extends GameObjectBase<T> {
-    private ongoingEffects = [] as IOngoingCardEffect[];
+    @stateRefArray<OngoingCardEffect>() private accessor ongoingEffects: OngoingCardEffect[] = [];
+
+    @statePrimitive() public accessor id: string = '';
+    @statePrimitive() protected accessor nameField: string = '';
 
     public get name() {
-        return this.state.nameField;
-    }
-
-    public get id() {
-        return this.state.id;
-    }
-
-    public set id(value) {
-        this.state.id = value;
+        return this.nameField;
     }
 
     public constructor(
@@ -36,15 +34,15 @@ export abstract class GameObject<T extends IGameObjectState = IGameObjectState> 
     ) {
         super(game);
 
-        this.state.id = id ?? name;
-        this.state.nameField = name;
+        this.id = id ?? name;
+        this.nameField = name;
     }
 
-    public addOngoingEffect(ongoingEffect: IOngoingCardEffect) {
-        this.ongoingEffects.push(ongoingEffect);
+    public addOngoingEffect(ongoingEffect: OngoingCardEffect) {
+        this.ongoingEffects = [...this.ongoingEffects, ongoingEffect];
     }
 
-    public removeOngoingEffect(ongoingEffect: IOngoingCardEffect) {
+    public removeOngoingEffect(ongoingEffect: OngoingCardEffect) {
         this.ongoingEffects = this.ongoingEffects.filter((e) => e !== ongoingEffect);
     }
 
@@ -138,7 +136,7 @@ export abstract class GameObject<T extends IGameObjectState = IGameObjectState> 
         return this.ongoingEffects.filter((ongoingEffect) => !suppressedEffects.includes(ongoingEffect));
     }
 
-    public getOngoingEffectsNotPersistent(): IOngoingCardEffect[] {  // source: Card
+    public getOngoingEffectsNotPersistent(): OngoingCardEffect[] {  // source: Card
         // return this.ongoingEffects.filter((ongoingEffect) => ongoingEffect.context.source.uuid !== this.uuid);
         return this.ongoingEffects.filter((ongoingEffect) => ongoingEffect.duration !== Duration.Persistent);
     }

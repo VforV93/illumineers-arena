@@ -5,7 +5,9 @@ import type { Card } from '../card/Card';
 import type Game from '../Game';
 import * as EnumHelpers from '../utils/EnumHelpers';
 import ReplacementAbilityBase from './ReplacementAbilityBase';
+import { registerState } from '../state/class-decorators';
 
+@registerState({ copyMode: 'shallow', autoInitialize: false })
 export default class DamageModificationAbility extends ReplacementAbilityBase {
     public constructor(game: Game, card: Card, properties: IDamageModificationAbilityProps) {
         const { onlyIfYouDoEffect, damagePreventionScope = DamagePreventionScope.Both, ...otherProps } = properties;

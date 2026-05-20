@@ -16,11 +16,8 @@ export interface DamageDealtEntry {
 export type IDamageDealtThisPhase = DamageDealtEntry[];
 
 export class DamageThisPhaseWatcher extends StateWatcher<IDamageDealtThisPhase> {
-    public constructor(
-        registrar: StateWatcherRegistrar,
-        card: Card
-    ) {
-        super(StateWatcherName.DamageThisPhase, registrar, card);
+    public constructor(registrar: StateWatcherRegistrar) {
+        super(StateWatcherName.DamageThisPhase, registrar);
     }
 
     // public getDamageDealtByPlayer(player: Player, filter: (entry: DamageDealtEntry) => boolean = () => true): IDamageDealtThisPhase {

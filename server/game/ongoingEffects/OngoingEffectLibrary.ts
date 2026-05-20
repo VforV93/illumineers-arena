@@ -6,11 +6,11 @@ import { CostAdjustType } from '../core/cost/CostAdjuster';
 import type { CalculateOngoingEffect } from '../core/ongoingEffect/effectImpl/DynamicOngoingEffectImpl';
 import { GainAbility } from '../core/ongoingEffect/effectImpl/GainAbility';
 import { GainKeyword } from '../core/ongoingEffect/effectImpl/GainKeyword';
-import { OngoingEffectValueWrapper } from '../core/ongoingEffect/effectImpl/OngoingEffectValueWrapper';
+import { OngoingEffectValueWrapperBase } from '../core/ongoingEffect/effectImpl/OngoingEffectValueWrapper';
 import type { PlayFromDiscardProperties } from '../core/ongoingEffect/effectImpl/PlayFromDiscardProperties';
 import type { StatsModifier } from '../core/ongoingEffect/effectImpl/StatsModifier';
 import StatsModifierWrapper from '../core/ongoingEffect/effectImpl/StatsModifierWrapper';
-import { OngoingEffectBuilder } from '../core/ongoingEffect/OngoingEffectBuilder';
+import { asThunk, OngoingEffectBuilder } from '../core/ongoingEffect/OngoingEffectBuilder';
 import * as Helpers from '../core/utils/Helpers';
 import type { IAbilityPropsWithType, IDamageModificationEffectAbilityPropsWithType, ITriggeredAbilityProps, KeywordNameOrProperties } from '../Interfaces';
 import { cardCannot } from './CardCannot';
@@ -21,11 +21,11 @@ import { playerCannot } from './playerCannot';
 
 export = {
     gainSubtype: (subtype: Subtype) => OngoingEffectBuilder.card.static(EffectName.GainSubtype,
-        new OngoingEffectValueWrapper(subtype, { format: 'give the {0} classification', args: [Helpers.capitalize(subtype)] })
+        asThunk((game) => new OngoingEffectValueWrapperBase(game, subtype, { format: 'give the {0} classification', args: [Helpers.capitalize(subtype)] }))
     ),
-    gainAbility: (properties: IAbilityPropsWithType) => OngoingEffectBuilder.card.static(EffectName.GainAbility, new GainAbility(properties)),
+    gainAbility: (properties: IAbilityPropsWithType) => OngoingEffectBuilder.card.static(EffectName.GainAbility, asThunk((game) => new GainAbility(game, properties))),
     gainDamageModificationAbility: (properties: IDamageModificationEffectAbilityPropsWithType) =>
-        OngoingEffectBuilder.card.static(EffectName.GainAbility, new GainAbility(properties)),
+        OngoingEffectBuilder.card.static(EffectName.GainAbility, asThunk((game) => new GainAbility(game, properties))),
     canAttackReadyCharacters: (filter?: SubtypeFilter | ((card: Card) => boolean)) => {
         if (filter !== undefined) {
             return OngoingEffectBuilder.card.static(EffectName.CanAttackReadyCharacters, filter);
@@ -37,13 +37,13 @@ export = {
         switch (typeof keywordOrKeywordProperties) {
             case 'function':
                 return OngoingEffectBuilder.card.dynamic(EffectName.GainKeyword,
-                    (target, context) => new GainKeyword(keywordOrKeywordProperties(target, context)));
+                    (target, context) => new GainKeyword(target.game, keywordOrKeywordProperties(target, context)));
             default:
-                return OngoingEffectBuilder.card.static(EffectName.GainKeyword, new GainKeyword(keywordOrKeywordProperties));
+                return OngoingEffectBuilder.card.static(EffectName.GainKeyword, asThunk((game) => new GainKeyword(game, keywordOrKeywordProperties)));
         }
     },
     loseKeyword: (keywordOrKeywordProperties: KeywordNameOrProperties) =>
-        OngoingEffectBuilder.card.static(EffectName.LoseKeyword, new GainKeyword(keywordOrKeywordProperties)),
+        OngoingEffectBuilder.card.static(EffectName.LoseKeyword, asThunk((game) => new GainKeyword(game, keywordOrKeywordProperties))),
     modifyStats: (modifier: StatsModifier | CalculateOngoingEffect<StatsModifier>) => {
         switch (typeof modifier) {
             case 'function':
@@ -51,7 +51,7 @@ export = {
             default:
                 return OngoingEffectBuilder.card.static(
                     EffectName.ModifyStats,
-                    new OngoingEffectValueWrapper(modifier, { format: 'give {0}', args: [StatsModifierWrapper.statsModifierDescription(modifier)] })
+                    asThunk((game) => new OngoingEffectValueWrapperBase(game, modifier, { format: 'give {0}', args: [StatsModifierWrapper.statsModifierDescription(modifier)] }))
                 );
         }
     },

@@ -17,7 +17,7 @@ export default class SugarRushSpeedwayStartingLine extends LocationCard {
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
         registrar.addActionAbility({
             title: '[ON YOUR MARKS!] Once per turn, you may <EXERT> chosen character here and deal them 1 damage to move them to another location for free.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             targetResolver: {
                 cardTypeFilter: CardType.Character,
                 controller: WildcardRelativePlayer.Any,

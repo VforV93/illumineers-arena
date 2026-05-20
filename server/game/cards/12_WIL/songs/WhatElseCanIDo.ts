@@ -28,8 +28,8 @@ export default class WhatElseCanIDo extends SongCard {
                 const wasSungByCharacter = this.cardsPlayedThisPhaseWatcher.getCurrentValue().some(
                     (entry) =>
                         entry.card === context.source &&
-                        (entry.playEvent.playType === PlayType.PlayFromHandSing ||
-                          entry.playEvent.playType === PlayType.PlayFromHandSingTogether)
+                        (entry.playType === PlayType.PlayFromHandSing ||
+                          entry.playType === PlayType.PlayFromHandSingTogether)
                 );
                 return [
                     AbilityHelper.immediateEffects.deckSearch({

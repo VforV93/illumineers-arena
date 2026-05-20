@@ -9,7 +9,9 @@ import type { Card } from '../card/Card';
 import type { IOngoingCardEffectProps } from '../../Interfaces';
 import type { OngoingEffectImpl } from './effectImpl/OngoingEffectImpl';
 import type { AbilityContext } from '../ability/AbilityContext';
+import { registerState } from '../state/class-decorators';
 
+@registerState({ copyMode: 'shallow', autoInitialize: false })
 export class OngoingCardEffect extends OngoingEffect<Card> {
     public readonly targetsSourceOnly: boolean;
     public readonly targetZoneFilter: ZoneFilter;

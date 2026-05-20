@@ -21,7 +21,7 @@ export default class DopeyDrawnToMusic extends CharacterCard {
 
         registrar.addTriggeredAbility({
             title: '[Distant Melody] Once during your turn, whenever you play a song, this character gets +1 <LORE> this turn.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 onCardPlayed: (event, context) =>
                     event.card.isSong() &&

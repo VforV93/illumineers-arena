@@ -16,7 +16,7 @@ class GameFlowWrapper {
      * @param {any} router
      * @param {PlayerInfo} player1Info
      * @param {PlayerInfo} player2Info
-     * @param {{ useActionTimer?: boolean }} options
+     * @param {{ useActionTimer?: boolean; preselectedFirstPlayerId?: string; undoMode?: import('../../server/game/core/snapshot/SnapshotManager.js').UndoMode }} options
      */
     constructor(cardDataGetter, router, player1Info, player2Info, options = {}) {
         /** @type {import('../../server/game/core/GameInterfaces.js').GameConfiguration} */
@@ -37,6 +37,7 @@ class GameFlowWrapper {
             userTimeoutDisconnect: () => undefined,
             useActionTimer: options.useActionTimer ?? false,
             preselectedFirstPlayerId: options.preselectedFirstPlayerId ?? null,
+            undoMode: options.undoMode,
         };
 
         this.game = new Game(details, { router });

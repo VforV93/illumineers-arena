@@ -16,6 +16,8 @@ import { NoActionSystem } from '../../gameSystems/NoActionSystem';
 import { PlayActionAction } from '../../actions/PlayActionAction';
 import type { IActionCardAbilityRegistrar, IBasicAbilityRegistrar } from './AbilityRegistrationInterfaces';
 import AbilityHelper from '../../AbilityHelper';
+import { registerStateBase } from '../state/class-decorators';
+import { stateRef } from '../state/state-decorators';
 
 const ActionCardParent = WithCost(WithStandardAbilitySetup(PlayableCard));
 
@@ -47,19 +49,15 @@ export interface IActionCard extends IPlayableCard, ICardWithCostProperty {
     getActionAbility(): ActionAbility;
 }
 
+@registerStateBase()
 export class ActionCard extends ActionCardParent {
-    private _actionAbility: ActionAbility;
+    @stateRef<ActionAbility>() private accessor _actionAbility: ActionAbility;
 
     public constructor(owner: Player, cardData: ICardDataJson) {
         super(owner, cardData);
         Contract.assertEqual(this.printedType, CardType.Action);
 
         // Contract.assertFalse(this.hasImplementationFile && !this._actionAbility, 'Action card\'s ability was not initialized');
-
-        // currently the only constant abilities an action card can have are those that reduce cost, which are always active regardless of zone
-        for (const constantAbility of this.constantAbilities) {
-            constantAbility.registeredEffects = this.addEffectToEngine(constantAbility);
-        }
     }
 
     public override isAction(): this is IActionCard {
@@ -131,16 +129,24 @@ export class ActionCard extends ActionCardParent {
 
     /** Add a constant ability on the card that decreases its cost under the given condition */
     protected addDecreaseCostAbility(properties: IDecreaseCostAbilityProps<this>): void {
-        this.constantAbilities.push(this.createConstantAbility(this.generateDecreaseCostAbilityProps(properties)));
+        const ability = this.createConstantAbility(this.generateDecreaseCostAbilityProps(properties));
+        if (ability.sourceZoneFilter === WildcardZoneName.Any) {
+            ability.registeredEffects = this.addEffectToEngine(ability.buildEffectFactoryProps());
+        }
+        // @stateRefArray requires assignment (not mutation) to update the underlying state
+        this.constantAbilities = [...this.constantAbilities, ability];
     }
 
     /** Add a constant ability that prevents this action card from being played unless the condition is met */
     protected addPlayRestrictionAbility(properties: IPlayRestrictionAbilityProps): void {
-        this.constantAbilities.push(this.createConstantAbility({
+        const ability = this.createConstantAbility({
             title: properties.title,
             sourceZoneFilter: WildcardZoneName.Any,
             ongoingEffect: AbilityHelper.ongoingEffects.cardCannot({ cannot: AbilityRestriction.Play, restrictedActionCondition: properties.restrictedActionCondition })
-        }));
+        });
+        ability.registeredEffects = this.addEffectToEngine(ability.buildEffectFactoryProps());
+        // @stateRefArray requires assignment (not mutation) to update the underlying state
+        this.constantAbilities = [...this.constantAbilities, ability];
     }
 
     protected override getAbilityRegistrar(): IActionCardAbilityRegistrar<this> {

@@ -7,7 +7,7 @@
     "build-test": "node scripts/build-test.js",
     "test": "node scripts/build-test.js && npm run jasmine",
     "test-parallel": "node scripts/build-test.js && npm run jasmine-parallel",
-    "jasmine": "node --enable-source-maps node_modules/jasmine/bin/jasmine --config=./jasmine.json --random=false",
+    "jasmine": "node --max-old-space-size=16192 --enable-source-maps node_modules/jasmine/bin/jasmine --config=./jasmine.json --random=false",
     "jasmine-parallel": "node --enable-source-maps node_modules/jasmine/bin/jasmine --config=./jasmine.json --parallel=4 --random=true",
     "lint": "eslint --quiet",
     "lint-fix": "eslint --quiet --fix",

@@ -102,6 +102,7 @@ export interface IOngoingEffectProps<TTarget> {
 /** Interface definition for addConstantAbility */
 export interface IConstantAbilityProps<TSource extends Card = Card> {
     title: string;
+    contextTitle?: (context: AbilityContext<TSource>) => string;
     sourceZoneFilter?: ZoneFilter | ZoneFilter[];
 
     /** A handler to enable or disable the ability's effects depending on game context */
@@ -115,11 +116,15 @@ export interface IConstantAbilityProps<TSource extends Card = Card> {
     cardName?: string;
     uuid?: string;
     ongoingEffect: IOngoingEffectGenerator | IOngoingEffectGenerator[];
-    createCopies?: boolean;
     abilityIdentifier?: string;
 
     /** See {@link IAbilityProps.hideFromPanel}. */
     hideFromPanel?: boolean;
+    createCopies?: boolean;
+    printedAbility?: boolean;
+
+    /** If this is a gained ability, gives the source card that is giving the ability */
+    gainAbilitySource?: Card;
 }
 export interface IStateListenerResetProperties {
     when: WhenType;
@@ -377,7 +382,7 @@ export interface ISerializedReportState {
     lobbyId: string;
     timestamp: string;
     messages: ISerializedMessage[];
-    // gameStepsSinceLastUndo: string; // TODO: not implemented yet
+    gameStepsSinceLastUndo: string;
     gameId?: string;
     screenResolution?: { width: number; height: number } | null;
     viewport?: { width: number; height: number } | null;

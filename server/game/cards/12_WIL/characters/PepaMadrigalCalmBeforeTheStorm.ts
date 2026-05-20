@@ -25,7 +25,7 @@ export default class PepaMadrigalCalmBeforeTheStorm extends CharacterCard {
 
         registrar.addTriggeredAbility({
             title: '[Silver Lining] Once during your turn, whenever you remove 1 or more damage from one of your characters, draw a card.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 [EventName.OnDamageHealed]: (event, context) =>
                     event.isRemoving &&

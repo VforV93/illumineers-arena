@@ -2,6 +2,8 @@ import type { Card, CardConstructor, ICardState } from '../Card';
 import * as Contract from '../../utils/Contract';
 import { getPrintedAttributesOverride } from '../../ongoingEffect/effectImpl/PrintedAttributesOverride';
 import { EffectName } from '../../Constants';
+import { registerStateBase } from '../../state/class-decorators';
+
 
 export interface ICardWithPrintedSingerProperty extends Card {
     getPrintedSingerValue(): number;
@@ -9,7 +11,8 @@ export interface ICardWithPrintedSingerProperty extends Card {
 }
 
 export function WithPrintedSingerValue<TBaseClass extends CardConstructor<TState>, TState extends ICardState>(BaseClass: TBaseClass) {
-    return class WithPrintedSingerValue extends (BaseClass as TBaseClass & CardConstructor<TState>) {
+    @registerStateBase()
+    class WithPrintedSingerValue extends (BaseClass as TBaseClass & CardConstructor<TState>) {
         public readonly printedSinger: number;
 
         public constructor(...args: any[]) {
@@ -37,5 +40,7 @@ export function WithPrintedSingerValue<TBaseClass extends CardConstructor<TState
         public override hasSingerValue(): this is ICardWithPrintedSingerProperty {
             return true;
         }
-    };
+    }
+
+    return WithPrintedSingerValue;
 }

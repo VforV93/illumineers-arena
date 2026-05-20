@@ -15,7 +15,7 @@ export default class CruellaDeVilStyleIcon extends CharacterCard {
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addTriggeredAbility({
             title: '[OUT OF SEASON] Once during your turn, whenever a character with cost 2 or less is banished, put the top card of your deck into your inkwell facedown and exerted.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 onCardBanished: (event, context) =>
                     context.source.owner === context.game.actionPhaseActivePlayer &&

@@ -1,7 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { LocationCard } from '../../../core/card/LocationCard';
 import { CardType } from '../../../core/Constants';
-import * as AbilityLimit from '../../../core/ability/AbilityLimit';
 
 import type { IInPlayCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
 
@@ -28,7 +27,7 @@ export default class DuckburgFunsoSFunzone extends LocationCard {
                 ongoingEffectTargetDescription: 'them',
                 effect: AbilityHelper.ongoingEffects.decreaseCost({
                     cardTypeFilter: CardType.Character,
-                    limit: AbilityLimit.perRound(1),
+                    limit: this.game.abilityLimit.perRound(1),
                     amount: 2
                 })
             })

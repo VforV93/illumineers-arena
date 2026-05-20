@@ -1,17 +1,21 @@
 const EventEmitter = require('events');
-const seedrandom = require('seedrandom');
+const { SeedrandomRandomness } = require('./Randomness.js');
 
 const { Player } = require('./Player.js');
 const Contract = require('./utils/Contract.js');
 const { AbilityContext } = require('./ability/AbilityContext.js');
 const { EventWindow, TriggerHandlingMode } = require('./event/EventWindow.js');
-const { GameStateManager } = require('./GameStateManager.js');
+const { SnapshotManager, UndoMode } = require('./snapshot/SnapshotManager.js');
+const { PerGameUndoLimit, UnlimitedUndoLimit } = require('./snapshot/UndoLimit.js');
+const { QuickUndoAvailableState, RollbackEntryPointType, RollbackRoundEntryPoint } = require('./snapshot/SnapshotInterfaces.js');
+const { PhaseInitializeMode } = require('./gameSteps/phases/Phase.js');
+const UndoConfirmationPrompt = require('./gameSteps/prompts/UndoConfirmationPrompt.js');
 const { OngoingEffectEngine } = require('./ongoingEffect/OngoingEffectEngine.js');
 const { CharacterPropertiesCard } = require('./card/propertyMixins/CharacterProperties.js');
 const { LocationCard } = require('./card/LocationCard.js');
 const { GamePipeline } = require('./GamePipeline.js');
 const { Card } = require('./card/Card.js');
-const { AlertType, EventName, GameEndReason, GameErrorSeverity } = require('./Constants.js');
+const { AlertType, EventName, GameEndReason, GameErrorSeverity, SnapshotType } = require('./Constants.js');
 const { Spectator } = require('../../Spectator.js');
 const { GameChat } = require('./chat/GameChat.js');
 const GameOverPrompt = require('./gameSteps/prompts/GameOverPrompt.js');
@@ -23,13 +27,14 @@ const { SetupPhase } = require('./gameSteps/phases/SetupPhase.js');
 const { ChooseFirstPlayerPhase } = require('./gameSteps/phases/ChooseFirstPlayerPhase.js');
 const { PhaseName } = require('./Constants.js');
 const { AbilityResolver } = require('./gameSteps/AbilityResolver');
+const { AbilityLimitInstance } = require('./ability/AbilityLimit.js');
 
 const { ActionPhase } = require('./gameSteps/phases/ActionPhase.js');
 const HandlerMenuPrompt = require('./gameSteps/prompts/HandlerMenuPrompt.js');
 const HandlerMenuMultipleSelectionPrompt = require('./gameSteps/prompts/HandlerMenuMultipleSelectionPrompt.js');
 const { GameObjectBase } = require('./GameObjectBase.js');
 const Helpers = require('./utils/Helpers.js');
-const { RegroupPhase } = require('./gameSteps/phases/RegroupPhase');
+const { ReadyPhase } = require('./gameSteps/phases/ReadyPhase');
 const { PlayZone } = require('./zone/PlayZone.js');
 const { SetPhase } = require('./gameSteps/phases/SetPhase.js');
 const { SelectCardPrompt } = require('./gameSteps/prompts/SelectCardPrompt.js');
@@ -111,7 +116,20 @@ function injectPreSelectedTargets(action, context, targetCardUuids, actionType, 
 
 class Game extends EventEmitter {
     #debug;
-    #experimental;
+
+    /** @returns { import('./snapshot/SnapshotManager').SnapshotManager } */
+    get snapshotManager() {
+        return this._snapshotManager;
+    }
+
+    get gameStepsSinceLastUndo() {
+        return this.snapshotManager.gameStepsSinceLastUndo;
+    }
+
+    /** @returns { import('./snapshot/GameStateManager').IGameObjectRegistrar } */
+    get gameObjectManager() {
+        return this._snapshotManager.gameObjectManager;
+    }
 
     /** @returns { Player | null } */
     get actionPhaseActivePlayer() {
@@ -122,7 +140,7 @@ class Game extends EventEmitter {
      * @argument {Player | null} value
      */
     set actionPhaseActivePlayer(value) {
-        this.state.actionPhaseActivePlayer = value?.getRef();
+        this.state.actionPhaseActivePlayer = value?.getObjectId();
     }
 
     get roundNumber() {
@@ -155,7 +173,7 @@ class Game extends EventEmitter {
      * @argument {Player | null} value
      */
     set initialFirstPlayer(value) {
-        this.state.initialFirstPlayer = value?.getRef();
+        this.state.initialFirstPlayer = value?.getObjectId();
     }
 
     /** @returns { Player | null } */
@@ -167,7 +185,7 @@ class Game extends EventEmitter {
      * @argument {Player | null} value
      */
     set firstPlayerChooser(value) {
-        this.state.firstPlayerChooser = value?.getRef();
+        this.state.firstPlayerChooser = value?.getObjectId();
     }
 
     /** @returns { Player | null } */
@@ -179,7 +197,7 @@ class Game extends EventEmitter {
      * @argument {Player | null} value
      */
     set currentMulliganPlayer(value) {
-        this.state.currentMulliganPlayer = value?.getRef();
+        this.state.currentMulliganPlayer = value?.getObjectId();
     }
 
     get isDebugPipeline() {
@@ -187,7 +205,7 @@ class Game extends EventEmitter {
     }
 
     get isUndoEnabled() {
-        return this.#experimental.undo;
+        return this._snapshotManager.undoMode !== UndoMode.Disabled;
     }
 
     // TODO is this never used?
@@ -255,8 +273,6 @@ class Game extends EventEmitter {
         /** @private @readonly @type {Lobby} */
         this._router = options.router;
 
-        this.ongoingEffectEngine = new OngoingEffectEngine(this);
-
         this.gameChat = new GameChat(details.pushUpdate);
 
         this.pipeline = new GamePipeline();
@@ -269,7 +285,28 @@ class Game extends EventEmitter {
 
         this.playersAndSpectators = {};
 
-        this.gameObjectManager = new GameStateManager(this);
+        // SnapshotManager owns the GameStateManager registry; `this.gameObjectManager` is
+        // a class-level getter that forwards to it. Order matters: this MUST come before any
+        // GO-creating singleton (AbilityLimitInstance, OngoingEffectEngine, StateWatcherRegistrar)
+        // because their `super(game)` calls `game.gameObjectManager.register(this)`.
+        const undoMode = details.undoMode ?? UndoMode.Disabled;
+        this._snapshotManager = new SnapshotManager(this, undoMode);
+
+        // Initialise the free-undo limiter to match the configured mode: Request mode caps each
+        // player to one free undo per game; Free/Disabled mode allows unlimited.
+        /** @private @type {import('./snapshot/UndoLimit').UndoLimit} */
+        this._freeUndoLimit = undoMode === UndoMode.Request
+            ? new PerGameUndoLimit(1)
+            : new UnlimitedUndoLimit();
+
+        /** @private @type {{ gameState: any; settings: import('./snapshot/SnapshotInterfaces').IGetSnapshotSettings } | null} */
+        this.preUndoStateForError = null;
+
+        /** @type {boolean} True while an UndoConfirmationPrompt is awaiting opponent response. */
+        this.undoConfirmationOpen = false;
+
+        this.abilityLimit = new AbilityLimitInstance(this);
+        this.ongoingEffectEngine = new OngoingEffectEngine(this);
 
         this.userTimeoutDisconnect = details.userTimeoutDisconnect;
         this.clearClaimVictory = details.clearClaimVictory || (() => {});
@@ -289,9 +326,18 @@ class Game extends EventEmitter {
         /** @type {Map<string, boolean>} */
         this.playerHasBeenPrompted = new Map();
 
+        // Two-stage tracker for Beginning-phase prompts (e.g. start-of-turn triggers like Donald
+        // Duck "Perfect Gentleman"). The live flag flips to true on every setCurrentOpenPrompt and
+        // is reset on StartOfReady. The frozen flag is captured when the StartOfAction phase
+        // snapshot is taken — that's the snapshot the start-of-Action undo would roll back across,
+        // so freezing there ensures ActionWindow's own opening prompt can't pollute the value.
+        // SnapshotManager.isNoOpStartOfActionRollback reads `beginningPhaseHadPrompt` (the frozen
+        // value) to decide whether the undo is meaningful or a no-op.
+        this._beginningPhasePromptLive = false;
+        this._beginningPhasePromptFrozen = false;
+
         // Debug flags, intended only for manual testing, and should always be false. Use the debug methods to temporarily flag these on.
         this.#debug = { pipeline: false };
-        this.#experimental = { undo: false };
 
         this.manualMode = false;
         this.gameMode = details.gameMode;
@@ -304,7 +350,7 @@ class Game extends EventEmitter {
         /** @private @type {boolean} */
         this._serializationFailure = false;
 
-        /** @type { import('./GameStateManager.js').IGameState } */
+        /** @type { import('./snapshot/SnapshotInterfaces').IGameState } */
         this.state = {
             initialFirstPlayer: null,  // TODO: rename this to decide first player
             firstPlayerChooser: null,
@@ -313,13 +359,13 @@ class Game extends EventEmitter {
             actionPhaseActivePlayer: null,
             roundNumber: 0,
             allCards: [],
-            actionNumber: -1,
+            actionNumber: 0,
             winnerNames: []
         };
 
         this.stateWatcherRegistrar = new StateWatcherRegistrar(this);
         this.movedCards = [];
-        this.randomGenerator = seedrandom();
+        this.randomGenerator = new SeedrandomRandomness();
         this.cardDataGetter = details.cardDataGetter;
 
         /** @type {import('../Interfaces').IClientUIProperties} */
@@ -555,6 +601,7 @@ class Game extends EventEmitter {
     * "then" / "if you do" steps (see EventWindow pipeline), typically for framework defeat (banish).
     */
     addSubwindowEvents(events) {
+        Contract.assertNotNullLike(this.currentEventWindow, 'addSubwindowEvents called outside any active event window');
         this.currentEventWindow.addSubwindowEvents(events);
     }
 
@@ -706,6 +753,10 @@ class Game extends EventEmitter {
 
         for (const player of this.getPlayers()) {
             player.actionTimer.stop();
+
+            // Lock end-of-game state: any rollback past this snapshot must require confirmation,
+            // so a player can't silently undo the game's end.
+            this.snapshotManager.setRequiresConfirmationToRollbackCurrentSnapshot(player.id);
         }
 
         // Clear claim victory state if active (e.g. game ended via lore win while claim window was open)
@@ -777,18 +828,69 @@ class Game extends EventEmitter {
                     this.playerHasBeenPrompted.set(player.id, true);
                 }
             }
+
+            // Flip the live tracker on every prompt. The phase scoping (only count
+            // Ready/Set/Draw) is enforced by reset at StartOfReady and freeze at
+            // StartOfAction, so we don't need to check currentPhase here — and
+            // checking it would miss bag-queued trigger prompts that resolve after
+            // currentPhase has already advanced.
+            this._beginningPhasePromptLive = true;
         }
 
         this.currentlyResolving.openPrompt = currentPrompt;
+    }
+
+    /**
+     * Called by SnapshotManager.addQuickStartOfPhaseSnapshots when Ready's start-of-phase quick
+     * snapshot is taken — starts a fresh tracking window for the new turn's Beginning phase.
+     */
+    resetBeginningPhasePromptTracking() {
+        this._beginningPhasePromptLive = false;
+        this._beginningPhasePromptFrozen = false;
+    }
+
+    /**
+     * Called by SnapshotManager.takeSnapshot when Action's start-of-phase snapshot is taken —
+     * captures whether any prompt opened during Ready/Set/Draw, then resets the live tracker so
+     * ActionWindow's own prompt (which fires right after this) can't retroactively flip the
+     * frozen value.
+     */
+    freezeBeginningPhasePromptTracking() {
+        this._beginningPhasePromptFrozen = this._beginningPhasePromptLive;
+        this._beginningPhasePromptLive = false;
+    }
+
+    /** Frozen view of whether the most recent Ready/Set/Draw produced a prompt. */
+    get beginningPhaseHadPrompt() {
+        return this._beginningPhasePromptFrozen;
     }
 
     resetPromptedPlayersTracking() {
         this.playerHasBeenPrompted.clear();
     }
 
-    // hasBeenPrompted(player) {  // Used for snapshot
-    //     return !!this.playerHasBeenPrompted.get(player.id);
-    // }
+    /**
+     * Called by SnapshotManager when moving to a new snapshottable timepoint. Clears any
+     * per-timepoint tracking state (currently the prompted-players map) so that
+     * `hasBeenPrompted(player)` correctly reports prompts that happen AT or AFTER the new
+     * timepoint, not stale ones from before. Mirrors forceteki's `Game.resetForNewTimepoint`.
+     */
+    resetForNewTimepoint() {
+        this.resetPromptedPlayersTracking();
+        for (const player of this.getPlayers()) {
+            player.hasResolvedAbilityThisTimepoint = false;
+        }
+    }
+
+    /**
+     * Returns true if the given player has been prompted during the current snapshottable
+     * timepoint. Used by Phase.takeActionSnapshotsForPromptedPlayers to decide whether an
+     * end-of-phase Action snapshot is warranted.
+     * @param {Player} player
+     */
+    hasBeenPrompted(player) {
+        return !!this.playerHasBeenPrompted.get(player.id);
+    }
 
     /**
      * Prompts a player with a multiple choice menu
@@ -984,7 +1086,7 @@ class Game extends EventEmitter {
             this.actionPhaseActivePlayer.inkwellZone.hideInkedThisTurnCards();
         }, 'hideInkedThisTurnCards');
         if (!isFirstRound) {
-            this.queueStep(new RegroupPhase(this));
+            this.queueStep(new ReadyPhase(this));
             this.queueStep(new SetPhase(this));
             this.queueStep(new DrawPhase(this));
         }
@@ -1115,7 +1217,7 @@ class Game extends EventEmitter {
 
     /**
      * @template {GameObjectBase} T
-     * @param {import('./GameObjectBase.js').GameObjectRef<T>} gameRef
+     * @param {import('./snapshot/GameStateManager').GameObjectLookup<T>} gameRef
      * @returns {T | null}
      */
     getCard(gameRef) {
@@ -1124,7 +1226,7 @@ class Game extends EventEmitter {
 
     /**
  * @template {GameObjectBase} T
- * @param {import('./GameObjectBase.js').GameObjectRef<T>} gameRef
+ * @param {import('./snapshot/GameStateManager').GameObjectLookup<T>} gameRef
  * @returns {T | null}
  */
     getFromRef(gameRef) {
@@ -1176,6 +1278,7 @@ class Game extends EventEmitter {
                     started: this.started,
                     gameMode: this.gameMode,
                     winners: this.winnerNames,
+                    undoEnabled: this.isUndoEnabled,
                     claimVictoryAvailable: this.claimVictoryAvailable,
                     claimVictoryTargetPlayerName: this.claimVictoryTargetPlayerName,
                     claimVictoryTargetPlayerId: this.claimVictoryTargetPlayerId,
@@ -1212,7 +1315,7 @@ class Game extends EventEmitter {
      */
     getAllShiftedCards(player) {
         return this.findAnyCardsInPlay((card) => card.isCharacter() && card.owner === player)
-            .flatMap((card) => (card.shiftZone.cards));
+            .flatMap((card) => (card.shiftZoneRef ? card.shiftZone.cards : []));
     }
 
     /**
@@ -1221,7 +1324,7 @@ class Game extends EventEmitter {
      * @returns {Array}
      */
     getAllFaceupCardsUnder(player) {
-        return this.findAnyCardsInPlay((card) => card.owner === player).flatMap((card) => (card.underZone.cards.filter((c) => !c.facedown)));
+        return this.findAnyCardsInPlay((card) => card.owner === player).flatMap((card) => (card.underZone?.cards.filter((c) => !c.facedown) ?? []));
     }
 
     /**
@@ -1554,12 +1657,415 @@ class Game extends EventEmitter {
     }
 
 
-    takeSnapshot() {
-        throw new Error('takeSnapshot: not implemented');
+    /**
+     * Toggles whether quick undo requests require opponent confirmation. When enabled, switches the
+     * SnapshotManager to {@link UndoMode.Request} and limits the requesting player to a single free
+     * undo per game; disabling restores unlimited free undos under {@link UndoMode.Free}.
+     * @param {boolean} enabled
+     */
+    setUndoConfirmationRequired(enabled) {
+        if (
+            (enabled && this._snapshotManager.undoMode === UndoMode.Request) ||
+            (!enabled && this._snapshotManager.undoMode !== UndoMode.Request)
+        ) {
+            return;
+        }
+
+        this._snapshotManager.setUndoConfirmationRequired(enabled);
+        this._freeUndoLimit = enabled
+            ? new PerGameUndoLimit(1)
+            : new UnlimitedUndoLimit();
     }
 
-    rollbackToSnapshot(snapshotId) {
-        throw new Error('rollbackToSnapshot: not implemented');
+    /**
+     * @param {string} playerId
+     * @returns {number}
+     */
+    countAvailableActionSnapshots(playerId) {
+        Contract.assertNotNullLike(playerId);
+        return this._snapshotManager.countAvailableActionSnapshots(playerId);
+    }
+
+    /**
+     * @param {string} playerId
+     * @returns {number}
+     */
+    countAvailableManualSnapshots(playerId) {
+        Contract.assertNotNullLike(playerId);
+        return this._snapshotManager.countAvailableManualSnapshots(playerId);
+    }
+
+    /**
+     * @param {PhaseName.Action | PhaseName.Ready} phaseName
+     * @returns {number}
+     */
+    countAvailablePhaseSnapshots(phaseName) {
+        Contract.assertNotNullLike(phaseName);
+        return this._snapshotManager.countAvailablePhaseSnapshots(phaseName);
+    }
+
+    /**
+     * Takes a manual snapshot of the current game state for the given player.
+     * @param {Player} player
+     * @returns {number} Snapshot id, or -1 if undo is disabled.
+     */
+    takeManualSnapshot(player) {
+        if (this.isUndoEnabled) {
+            Contract.assertHasProperty(player, 'id', 'Player must have an id to take a manual snapshot');
+            return this._snapshotManager.takeSnapshot({ type: SnapshotType.Manual, playerId: player.id });
+        }
+        return -1;
+    }
+
+    /**
+     * Performs the actual rollback. Public `rollbackToSnapshot(playerId, settings)` (added in
+     * PR 36.3) invokes this after handling confirmation prompts and free-undo accounting.
+     *
+     * @protected
+     * @param {import('./snapshot/SnapshotInterfaces').IGetSnapshotSettings} settings
+     * @param {(() => import('./snapshot/SnapshotInterfaces').IRollbackResult) | null} [rollbackHandler]
+     * @returns {boolean} True on successful rollback. False if undo is disabled or the rollback handler reports failure.
+     */
+    rollbackToSnapshotInternal(settings, rollbackHandler = null) {
+        if (!this.isUndoEnabled) {
+            return false;
+        }
+
+        let rollbackResult;
+        try {
+            this.preUndoStateForError = { gameState: this.captureGameState('any'), settings };
+
+            rollbackResult = rollbackHandler ? rollbackHandler() : this._snapshotManager.rollbackTo(settings);
+
+            if (!rollbackResult.success) {
+                return false;
+            }
+
+            this.postRollbackOperations(rollbackResult.entryPoint);
+
+            // TODO(PR 36.3+): wire `_router.handleUndoGameEnd` once router undo support lands.
+            // if (rollbackResult.rolledPastGameEnd) { this.router.handleUndoGameEnd?.(); }
+
+            return rollbackResult.success;
+        } catch (error) {
+            if (process.env.NODE_ENV !== 'test') {
+                this.reportSevereRollbackFailure(error);
+            }
+            throw error;
+        } finally {
+            this.preUndoStateForError = null;
+        }
+    }
+
+    /**
+     * Logs and escalates a rollback failure that left the engine in an unrecoverable state.
+     * Tests rethrow so the failure surfaces in the spec output.
+     * @param {Error} error
+     */
+    reportSevereRollbackFailure(error) {
+        if (process.env.NODE_ENV === 'test') {
+            throw error;
+        }
+
+        this.reportError(error, GameErrorSeverity.SevereHaltGame);
+    }
+
+    /**
+     * Rebuilds the game pipeline at the rollback entry point so play can resume.
+     * @param {import('./snapshot/SnapshotInterfaces').IRollbackEntryPoint} entryPoint
+     */
+    postRollbackOperations(entryPoint) {
+        Contract.assertNotNullLike(entryPoint);
+        this.pipeline.clearSteps();
+        this.initializeCurrentlyResolving();
+        if (entryPoint.type === RollbackEntryPointType.Setup) {
+            this.initializePipelineForSetup(entryPoint.entryPoint);
+        } else if (entryPoint.type === RollbackEntryPointType.Round) {
+            this.initializePipelineForRound(entryPoint.entryPoint);
+        } else {
+            Contract.fail(`Unknown rollback entry point type: ${/** @type {*} */ (entryPoint).type}`);
+        }
+        this.pipeline.continue(this);
+    }
+
+    /**
+     * Rebuilds the pipeline so game play continues from the setup phase. Called by
+     * {@link postRollbackOperations} when rolling back into setup.
+     *
+     * @param {import('./snapshot/SnapshotInterfaces').RollbackSetupEntryPoint | null} [rollbackEntryPoint]
+     */
+    initializePipelineForSetup(rollbackEntryPoint = null) {
+        const setupPhaseInitializeMode = rollbackEntryPoint == null
+            ? PhaseInitializeMode.Normal
+            : PhaseInitializeMode.RollbackToWithinPhase;
+
+        this.pipeline.initialise([
+            new SetupPhase(this, setupPhaseInitializeMode),
+            new SimpleStep(this, () => this.beginRound(), 'beginRound')
+        ]);
+    }
+
+    /**
+     * Rebuilds the pipeline so game play continues from the current round. Called by
+     * {@link postRollbackOperations} when rolling back into a round (Ready/Action).
+     *
+     * Phase initializeMode is derived from the entry point:
+     * - StartOf{Phase} → RollbackToStartOfPhase
+     * - Within{Phase}  → RollbackToWithinPhase
+     * - EndOf{Phase}   → RollbackToEndOfPhase
+     *
+     * Per-phase skip-already-done-work logic ships in PR 36.6+; for now phases just store the mode.
+     *
+     * @param {import('./snapshot/SnapshotInterfaces').RollbackRoundEntryPoint | null} [rollbackEntryPoint]
+     */
+    initializePipelineForRound(rollbackEntryPoint = null) {
+        const isRollback = rollbackEntryPoint != null;
+        const isFirstRound = this.actionPhaseActivePlayer == null;
+        if (isFirstRound) {
+            this.actionPhaseActivePlayer = this.initialFirstPlayer;
+        }
+
+        // Skip Ready/Set/Draw when:
+        // - rolling back to anything in the Action phase (those phases already happened pre-snapshot)
+        // - on the first round (no Ready/Set/Draw before round 1's action phase)
+        const skipReadySetDraw =
+            rollbackEntryPoint === RollbackRoundEntryPoint.StartOfActionPhase ||
+            rollbackEntryPoint === RollbackRoundEntryPoint.WithinActionPhase ||
+            rollbackEntryPoint === RollbackRoundEntryPoint.EndOfActionPhase ||
+            isFirstRound;
+
+        // Skip the round-start hooks (OnBeginRound event, increment round, hide inked) on rollback;
+        // they already fired for this round before the snapshot was taken.
+        const includeRoundStart = !isRollback;
+
+        const steps = [];
+
+        if (includeRoundStart) {
+            steps.push(new SimpleStep(this, () => {
+                this.actionPhaseActivePlayer.passedActionPhase = false;
+            }, 'resetPassedActionPhase'));
+
+            steps.push(new SimpleStep(this, () => {
+                this.createEventAndOpenWindow(EventName.OnBeginRound, null, {}, TriggerHandlingMode.ResolvesTriggers);
+            }, 'onBeginRound'));
+
+            steps.push(new SimpleStep(this, () => {
+                if (this.actionPhaseActivePlayer === this.initialFirstPlayer) {
+                    this.roundNumber++;
+                }
+            }, 'incrementRoundNumber'));
+
+            steps.push(new SimpleStep(this, () => {
+                this.actionPhaseActivePlayer.inkwellZone.hideInkedThisTurnCards();
+            }, 'hideInkedThisTurnCards'));
+        }
+
+        if (!skipReadySetDraw) {
+            steps.push(new ReadyPhase(this, this._readyPhaseInitializeMode(rollbackEntryPoint)));
+            steps.push(new SetPhase(this));
+            steps.push(new DrawPhase(this));
+        }
+        steps.push(new ActionPhase(this, () => this.getNextActionNumber(), this._actionPhaseInitializeMode(rollbackEntryPoint)));
+
+        steps.push(new SimpleStep(this, () => this.roundEnded(), 'roundEnded'));
+        steps.push(new SimpleStep(this, () => {
+            this.rotateActivePlayer();
+        }, 'rotatePlayerAtRoundStart'));
+        steps.push(new SimpleStep(this, () => this.beginRound(), 'beginRound'));
+
+        this.pipeline.initialise(steps);
+    }
+
+    /**
+     * @private
+     * @param {import('./snapshot/SnapshotInterfaces').RollbackRoundEntryPoint | null} rollbackEntryPoint
+     * @returns {PhaseInitializeMode}
+     */
+    _readyPhaseInitializeMode(rollbackEntryPoint) {
+        switch (rollbackEntryPoint) {
+            case RollbackRoundEntryPoint.StartOfReadyPhase:
+                return PhaseInitializeMode.RollbackToStartOfPhase;
+            case RollbackRoundEntryPoint.WithinReadyPhase:
+                return PhaseInitializeMode.RollbackToWithinPhase;
+            case RollbackRoundEntryPoint.EndOfReadyPhase:
+                return PhaseInitializeMode.RollbackToEndOfPhase;
+            default:
+                return PhaseInitializeMode.Normal;
+        }
+    }
+
+    /**
+     * @private
+     * @param {import('./snapshot/SnapshotInterfaces').RollbackRoundEntryPoint | null} rollbackEntryPoint
+     * @returns {PhaseInitializeMode}
+     */
+    _actionPhaseInitializeMode(rollbackEntryPoint) {
+        switch (rollbackEntryPoint) {
+            case RollbackRoundEntryPoint.StartOfActionPhase:
+                return PhaseInitializeMode.RollbackToStartOfPhase;
+            case RollbackRoundEntryPoint.WithinActionPhase:
+                return PhaseInitializeMode.RollbackToWithinPhase;
+            case RollbackRoundEntryPoint.EndOfActionPhase:
+                return PhaseInitializeMode.RollbackToEndOfPhase;
+            default:
+                return PhaseInitializeMode.Normal;
+        }
+    }
+
+    /**
+     * Reports whether the requesting player has a quick-undo snapshot available, and under what
+     * condition it can be used. Mirrors forceteki's tri-state: free / request / blocked.
+     * @param {string} playerId
+     * @returns {QuickUndoAvailableState}
+     */
+    hasAvailableQuickSnapshot(playerId) {
+        Contract.assertNotNullLike(playerId);
+
+        if (this.undoConfirmationOpen) {
+            return QuickUndoAvailableState.WaitingForConfirmation;
+        }
+
+        const player = this.getPlayerById(playerId);
+
+        // Lorcana divergence from forceteki: turns are multi-action and only the
+        // active player acts during the Action phase. Hide undo for the inactive
+        // player during their opponent's turn — rolling back a stale cross-turn
+        // snapshot would rewind the opponent's whole turn, which is never the
+        // intent. Setup/Mulligan phases are excluded so both players can undo
+        // their own setup choices.
+        if (
+            this.currentPhase === PhaseName.Action &&
+            this.actionPhaseActivePlayer != null &&
+            this.actionPhaseActivePlayer.id !== playerId
+        ) {
+            return QuickUndoAvailableState.NoSnapshotAvailable;
+        }
+
+        // Hide undo during Ready/Set/Draw. Without this gate the button briefly
+        // reappears for both players between two passes that end a round —
+        // currentPhase leaves Action, the active-player check above stops firing,
+        // and the snapshot-only checks pass against the StartOfReady quick
+        // snapshot until the next Action phase suppresses it again. The
+        // start-of-Action undo (after a Beginning-phase trigger prompt) still
+        // rolls back across these phases — players just don't see the button
+        // while Ready/Set/Draw are running.
+        if (
+            this.currentPhase === PhaseName.Ready ||
+            this.currentPhase === PhaseName.Set ||
+            this.currentPhase === PhaseName.Draw
+        ) {
+            return QuickUndoAvailableState.NoSnapshotAvailable;
+        }
+
+        if (!this._snapshotManager.hasAvailableQuickSnapshot(playerId)) {
+            return QuickUndoAvailableState.NoSnapshotAvailable;
+        }
+
+        const rollbackInformation = this._snapshotManager.getRollbackInformation({ type: SnapshotType.Quick, playerId });
+        if (this.confirmationRequiredForRollback(playerId, rollbackInformation)) {
+            return player.undoRequestsBlocked ? QuickUndoAvailableState.UndoRequestsBlocked : QuickUndoAvailableState.RequestUndoAvailable;
+        }
+
+        return QuickUndoAvailableState.FreeUndoAvailable;
+    }
+
+    /**
+     * Public entry point. Returns true on success or when the engine has prompted the opponent for
+     * confirmation; returns false if the request is blocked (undo disabled, a confirmation prompt
+     * is already open, undo requests blocked for this player, or rollback failed).
+     * @param {string} playerId
+     * @param {import('./snapshot/SnapshotInterfaces').IGetSnapshotSettings} settings
+     * @returns {boolean}
+     */
+    rollbackToSnapshot(playerId, settings) {
+        if (!this.isUndoEnabled) {
+            return false;
+        }
+
+        if (this.undoConfirmationOpen) {
+            return false;
+        }
+
+        const player = this.getPlayerById(playerId);
+        const rollbackInformation = this._snapshotManager.getRollbackInformation(settings);
+
+        let message;
+        switch (settings.type) {
+            case SnapshotType.Manual:
+                message = 'a previous bookmark';
+                break;
+            case SnapshotType.Phase:
+                message = `the start of the ${settings.phaseName} phase (round ${this.roundNumber})`;
+                break;
+            case SnapshotType.Quick:
+                message = `their ${rollbackInformation.isSameTimepoint ? 'current' : 'previous'} action`;
+                break;
+            case SnapshotType.Action:
+                message = 'their previous action';
+                break;
+            default:
+                Contract.fail(`Unknown snapshot type: ${/** @type {*} */ (settings).type}`);
+        }
+
+        const rollbackHandler = this._snapshotManager.buildRollbackHandler(settings);
+
+        const performRollback = () => {
+            const result = this.rollbackToSnapshotInternal(settings, rollbackHandler);
+            if (!result) {
+                return false;
+            }
+            this.addAlert(AlertType.Notification, '{0} has rolled back to {1}', player, message);
+            return true;
+        };
+
+        if (this.confirmationRequiredForRollback(playerId, rollbackInformation)) {
+            if (player.undoRequestsBlocked) {
+                return false;
+            }
+
+            let undoTypePromptMessage = message;
+            if (settings.type !== SnapshotType.Quick && settings.type !== SnapshotType.Action) {
+                undoTypePromptMessage = `to ${message}`;
+            }
+            this.undoConfirmationOpen = true;
+            this.addAlert(AlertType.Notification, '{0} has requested to undo', player);
+            this.queueStep(new UndoConfirmationPrompt(this, player.opponent, undoTypePromptMessage, performRollback));
+            return true;
+        }
+
+        const result = performRollback();
+        if (result) {
+            this._freeUndoLimit.incrementUses(playerId);
+        }
+        return result;
+    }
+
+    /**
+     * Decides whether a rollback request requires opponent confirmation: limited free undos,
+     * snapshot-flagged reveal events, or opponent ability resolutions since the last timepoint.
+     * @private
+     * @param {string} playerId
+     * @param {import('./snapshot/SnapshotInterfaces').ICanRollBackResult} rollbackInformation
+     * @returns {boolean}
+     */
+    confirmationRequiredForRollback(playerId, rollbackInformation) {
+        if (this._snapshotManager.undoMode !== UndoMode.Request) {
+            return false;
+        }
+
+        if (rollbackInformation.requiresConfirmation || this._freeUndoLimit.hasReachedLimit(playerId)) {
+            return true;
+        }
+
+        const player = this.getPlayerById(playerId);
+        const opponent = player.opponent;
+
+        // Active player rolling back their own action phase action — never reveals opponent info.
+        if (this.currentPhase === PhaseName.Action && this.actionPhaseActivePlayer === player) {
+            return false;
+        }
+
+        return !!opponent.hasResolvedAbilityThisTimepoint;
     }
 
     debug(settings, fcn) {
@@ -1568,10 +2074,6 @@ class Game extends EventEmitter {
 
     debugPipeline(fcn) {
         throw new Error('debugPipeline: not implemented');
-    }
-
-    enableUndo(fcn) {
-        throw new Error('enableUndo: not implemented');
     }
 
     /**

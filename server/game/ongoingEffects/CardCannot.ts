@@ -1,6 +1,6 @@
 import type { Card } from '../core/card/Card';
 import { EffectName } from '../core/Constants';
-import { OngoingEffectBuilder } from '../core/ongoingEffect/OngoingEffectBuilder';
+import { asThunk, OngoingEffectBuilder } from '../core/ongoingEffect/OngoingEffectBuilder';
 import { Restriction } from '../core/ongoingEffect/effectImpl/Restriction';
 import type { AbilityContext } from '../core/ability/AbilityContext';
 
@@ -14,10 +14,11 @@ type ICardCannotProperties =
 export function cardCannot(properties: ICardCannotProperties) {
     return OngoingEffectBuilder.card.static(
         EffectName.AbilityRestrictions,
-        new Restriction(
+        asThunk((game) => new Restriction(
+            game,
             typeof properties === 'string'
                 ? { type: properties }
                 : Object.assign({ type: properties.cannot }, properties)
-        )
+        ))
     );
 }

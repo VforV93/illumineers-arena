@@ -519,6 +519,16 @@ export class PlayerInteractionWrapper {
             }
 
             if (options.damage != null) {
+                // Reject setups that put a character at or beyond the defeat threshold. This is
+                // an illegal game state — a character with damage >= willpower would be defeated
+                // by the framework check during the very next resolveGameState. Tests intending
+                // to verify "damaged character" effects must use damage < willpower.
+                const willpower = (card as ICharacterCard).getWillpower();
+                if (options.damage >= willpower) {
+                    throw new TestSetupError(
+                        `Cannot set ${card.internalName} with damage ${options.damage} >= willpower ${willpower}: this is an illegal game state (character would be defeated). Use a lower damage value or a character with higher willpower.`
+                    );
+                }
                 (card as ICardWithDamageProperty).damage = options.damage;
             }
 

@@ -1,4 +1,5 @@
 import type { IOngoingEffectSourceState } from '../ongoingEffect/OngoingEffectSource';
+import type { OngoingEffect } from '../ongoingEffect/OngoingEffect';
 import type { ICardDataJson } from '../../../utils/cardData/CardDataInterfaces';
 import {
     AbilityRestriction,
@@ -6,7 +7,6 @@ import {
     CardType,
     ChatObjectType,
     DeckZoneDestination,
-    Duration,
     EffectName,
     EventName,
     RelativePlayer,
@@ -20,12 +20,13 @@ import {
 import type { KeywordInstance, KeywordWithCostValues, KeywordWithNumericValue } from '../ability/KeywordInstance';
 import type { KeywordName, MoveZoneDestination, Rarity } from '../Constants';
 import * as Contract from '../utils/Contract';
-import type { IConstantAbility } from '../ongoingEffect/IConstantAbility';
-import { OngoingEffectSource } from '../ongoingEffect/OngoingEffectSource';
+import { registerStateBase } from '../state/class-decorators';
+import { stateRef, stateRefArray, stateRefRequired, statePrimitive, stateValue } from '../state/state-decorators';
+import { OngoingEffectSourceBase } from '../ongoingEffect/OngoingEffectSource';
 import { getPrintedAttributesOverride } from '../ongoingEffect/effectImpl/PrintedAttributesOverride';
 import * as KeywordHelpers from '../ability/KeywordHelpers';
 import type { IConstantAbilityProps, IEffectAbilityProps, ISetId, ITriggeredAbilityProps, Zone } from '../../Interfaces';
-import type { GameObjectRef } from '../GameObjectBase';
+import type { GameObjectId } from '../GameObjectBase';
 import * as EnumHelpers from '../utils/EnumHelpers';
 import type { ICardWithCostProperty } from './propertyMixins/Cost';
 import type { AbilityContext } from '../ability/AbilityContext';
@@ -35,7 +36,7 @@ import type { ICardWithDamageProperty } from './propertyMixins/Damage';
 import type { PlayerOrCardAbility } from '../ability/PlayerOrCardAbility';
 import { EffectAbility } from '../ability/EffectAbility';
 import TriggeredAbility from '../ability/TriggeredAbility';
-import { v4 as uuidv4 } from 'uuid';
+import { ConstantAbility } from '../ongoingEffect/ConstantAbility';
 import type { ICardWithConstantAbilities } from './propertyMixins/ConstantAbilityRegistration';
 import type { ICharacterCard } from './propertyMixins/CharacterProperties';
 import type { IInPlayCard } from './baseClasses/InPlayCard';
@@ -73,9 +74,9 @@ export interface ICardState extends IOngoingEffectSourceState {
     hiddenForOpponent: boolean;
     inkedThisTurnVisible: boolean;
 
-    controllerRef: GameObjectRef<Player>;
+    controller: GameObjectId<Player>;
 
-    zone: GameObjectRef<Zone> | null;
+    zone: GameObjectId<Zone> | null;
     movedFromZone: ZoneName | null;
     nextAbilityIdx: number;
 }
@@ -93,7 +94,10 @@ export enum InitializeCardStateOption {
  * or {@link Card.canBeExerted} to confirm that the card has the expected properties and then cast
  * to the specific card type or one of the union types in `CardTypes.js` as needed.
  */
-export class Card<T extends ICardState = ICardState> extends OngoingEffectSource<T> {
+@registerStateBase()
+export class Card<T extends ICardState = ICardState> extends OngoingEffectSourceBase<T> {
+    public override alwaysTrackState = true;
+
     public static checkHasNonKeywordRulesText(cardData: ICardDataJson) {
         const rulesText = cardData.rules_text;
         if (rulesText !== null && rulesText !== '') {
@@ -128,38 +132,23 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     protected readonly printedSubtypes: Set<Subtype>;
     protected readonly backsidePrintedSubtypes: Set<Subtype>;
 
-    protected effectAbilities: EffectAbility[] = [];
-    protected constantAbilities: IConstantAbility[] = [];
+    @stateRefArray<EffectAbility>() protected accessor effectAbilities: EffectAbility[] = [];
+    @stateRefArray<ConstantAbility>() protected accessor constantAbilities: ConstantAbility[] = [];
+    @stateRefArray<TriggeredAbility>() protected accessor triggeredAbilities: TriggeredAbility[] = [];
     protected printedTextAbilities: IPrintedTextAbility[] = [];
     protected disableWhenDefeatedCheck = false;
     protected disableOnAttackCheck = false;
     protected disableWhenPlayedCheck = false;
     protected disableWhenPlayedUsingShift = false;
-    protected triggeredAbilities: TriggeredAbility[] = [];
 
-    protected get hiddenForController() {
-        return this.state.hiddenForController;
-    }
-
-    protected get hiddenForOpponent() {
-        return this.state.hiddenForOpponent;
-    }
-
-    public get inkedThisTurnVisible() {
-        return this.state.inkedThisTurnVisible;
-    }
-
-    public set inkedThisTurnVisible(value: boolean) {
-        this.state.inkedThisTurnVisible = value;
-    }
-
-    protected get movedFromZone() {
-        return this.state.movedFromZone;
-    }
-
-    protected set movedFromZone(value: ZoneName | null) {
-        this.state.movedFromZone = value;
-    }
+    @stateRefRequired<Player>() public accessor controller!: Player;
+    @stateRef<Zone>() public accessor zone: Zone | null = null;
+    @stateValue<ZoneName | null>() protected accessor movedFromZone: ZoneName | null = null;
+    @statePrimitive() public accessor facedown: boolean = false;
+    @statePrimitive() protected accessor hiddenForController: boolean = false;
+    @statePrimitive() protected accessor hiddenForOpponent: boolean = false;
+    @statePrimitive() public accessor inkedThisTurnVisible: boolean = false;
+    @statePrimitive() public accessor nextAbilityIdx: number = 0;
 
     // eslint-disable-next-line @typescript-eslint/class-literal-property-style
     protected get overrideNotImplemented(): boolean {
@@ -202,18 +191,6 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
     public get backSideTitle(): string {
         return this._backSideTitle;
-    }
-
-    public get controller(): Player {
-        return this.game.gameObjectManager.get(this.state.controllerRef);
-    }
-
-    protected set controller(value: Player) {
-        this.state.controllerRef = value.getRef();
-    }
-
-    public get facedown(): boolean {
-        return this.state.facedown;
     }
 
     public get internalName(): string {
@@ -303,14 +280,6 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     /** This method is needed due to a bug in TypeScript with mix-ins and getters */
     protected getType(): CardType {
         return this.printedType;
-    }
-
-    public get zone(): Zone | null {
-        return this.state.zone ? this.game.gameObjectManager.get(this.state.zone) : null;
-    }
-
-    protected set zone(zone: Zone | null) {
-        this.state.zone = zone?.getRef();
     }
 
     public get zoneName(): ZoneName {
@@ -404,7 +373,19 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
      * `SWU 7.3.1`: A constant ability is always in effect while the card it is on is in play. Constant abilities
      * don’t have any special text styling
      */
-    public getConstantAbilities(): IConstantAbility[] {
+    public getConstantAbilities(): ConstantAbility[] {
+        // TODO: implement this
+        // if (this.isFullyBlanked()) {
+        //     return [];
+        // }
+
+        // const constantAbilities = this.constantAbilities as ConstantAbility[];
+
+        // if (this.hasOngoingEffect(EffectName.BlankExceptFromSourceCard)) {
+        //     // Only return triggered abilities gained from the source of the blanking effect
+        //     return constantAbilities.filter((ability) => this.canGainAbilityFromSource(ability.sourceCard));
+        // }
+
         return this.constantAbilities;
     }
 
@@ -471,11 +452,11 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     protected override setupDefaultState() {
         super.setupDefaultState();
 
-        this.state.facedown = true;
-        this.state.hiddenForController = false;
-        this.state.hiddenForOpponent = false;
-        this.state.movedFromZone = null;
-        this.state.nextAbilityIdx = 0;
+        this.facedown = true;
+        this.hiddenForController = false;
+        this.hiddenForOpponent = false;
+        this.movedFromZone = null;
+        this.nextAbilityIdx = 0;
     }
 
     // eslint-disable-next-line @typescript-eslint/no-empty-function
@@ -500,16 +481,8 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         return new EffectAbility(this.game, this, Object.assign(this.buildGeneralAbilityProps('action'), properties));
     }
 
-    public createConstantAbility<TSource extends Card = this>(properties: IConstantAbilityProps<TSource>): IConstantAbility {
-        const sourceZoneFilter = properties.sourceZoneFilter || WildcardZoneName.AnyPlay;
-
-        return {
-            duration: Duration.Persistent,
-            sourceZoneFilter,
-            ...properties,
-            ...this.buildGeneralAbilityProps('constant'),
-            uuid: uuidv4()
-        };
+    public createConstantAbility<TSource extends Card = this>(properties: IConstantAbilityProps<TSource>): ConstantAbility {
+        return new ConstantAbility(this.game, this, Object.assign(this.buildGeneralAbilityProps('constant'), properties));
     }
 
     protected createTriggeredAbility<TSource extends Card = this>(properties: ITriggeredAbilityProps<TSource>): TriggeredAbility {
@@ -531,8 +504,8 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
 
     /** Increments the ability index counter used for adding an index number to an ability's ID */
     private getNextAbilityIdx() {
-        this.state.nextAbilityIdx++;
-        return this.state.nextAbilityIdx - 1;
+        this.nextAbilityIdx++;
+        return this.nextAbilityIdx - 1;
     }
 
     // ******************************************* CARD TYPE HELPERS *******************************************
@@ -733,7 +706,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
      * @param targetZoneName Zone to move to
      */
     public moveTo(targetZoneName: MoveZoneDestination, initializeCardState: InitializeCardStateOption = InitializeCardStateOption.Initialize, index?: number) {
-        Contract.assertNotNullLike(this.state.zone, `Attempting to move card ${this.internalName} before initializing zone`);
+        Contract.assertNotNullLike(this.zone, `Attempting to move card ${this.internalName} before initializing zone`);
 
         const prevZone = this.zoneName;
         const resetController = EnumHelpers.zoneMoveRequiresControllerReset(prevZone, targetZoneName);
@@ -776,7 +749,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         this.postMoveSteps(prevZone, initializeCardState);
 
         if (facedown !== undefined) {
-            this.state.facedown = facedown;
+            this.facedown = facedown;
         }
     }
 
@@ -922,7 +895,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
         this.updateConstantAbilityEffectsInternal(this.constantAbilities, from, to);
     }
 
-    protected updateConstantAbilityEffectsInternal(constantAbilities: IConstantAbility[], from: ZoneName, to: ZoneName, allowIdempotentUnregistration = false) {
+    protected updateConstantAbilityEffectsInternal(constantAbilities: readonly ConstantAbility[], from: ZoneName, to: ZoneName, allowIdempotentUnregistration = false) {
         if (!EnumHelpers.isPlay(to) || from === ZoneName.Discard) {  // || from === ZoneName.Capture
             this.removeLastingEffects();
         }
@@ -935,7 +908,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
                 !EnumHelpers.cardZoneMatches(from, constantAbility.sourceZoneFilter) &&
                 EnumHelpers.cardZoneMatches(to, constantAbility.sourceZoneFilter)
             ) {
-                constantAbility.registeredEffects = this.addEffectToEngine(constantAbility);
+                constantAbility.registeredEffects = this.addEffectToEngine(constantAbility.buildEffectFactoryProps());
             } else if (
                 EnumHelpers.cardZoneMatches(from, constantAbility.sourceZoneFilter) &&
                 !EnumHelpers.cardZoneMatches(to, constantAbility.sourceZoneFilter)
@@ -946,7 +919,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
                     continue;
                 }
 
-                this.removeEffectFromEngine(constantAbility.registeredEffects);
+                this.removeEffectFromEngine(constantAbility.registeredEffects as OngoingEffect<this>[]);
                 constantAbility.registeredEffects = [];
             }
         }
@@ -957,7 +930,7 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     protected updateKeywordAbilityEffects(from: ZoneName, to: ZoneName) { }
 
     public initializeZone(zone: Zone) {
-        Contract.assertIsNullLike(this.state.zone, `Attempting to initialize zone for card ${this.internalName} to ${zone.name} but it is already set`);
+        Contract.assertIsNullLike(this.zone, `Attempting to initialize zone for card ${this.internalName} to ${zone.name} but it is already set`);
 
         this.zone = zone;
 
@@ -977,47 +950,47 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
      * Subclass methods should override this and call the super method to ensure all statuses are set correctly.
      */
     protected initializeForCurrentZone(prevZone?: ZoneName) {
-        this.state.hiddenForOpponent = EnumHelpers.isHiddenFromOpponent(this.zoneName, RelativePlayer.Self);
+        this.hiddenForOpponent = EnumHelpers.isHiddenFromOpponent(this.zoneName, RelativePlayer.Self);
 
         switch (this.zoneName) {
             case ZoneName.Character:
             case ZoneName.Location:
             case ZoneName.Item:
-                this.state.facedown = false;
-                this.state.hiddenForController = false;
-                this.state.inkedThisTurnVisible = false;
+                this.facedown = false;
+                this.hiddenForController = false;
+                this.inkedThisTurnVisible = false;
                 break;
 
             case ZoneName.Inkwell:
-                this.state.facedown = true;
-                this.state.hiddenForController = true;
-                this.state.inkedThisTurnVisible = false;
+                this.facedown = true;
+                this.hiddenForController = true;
+                this.inkedThisTurnVisible = false;
                 break;
 
             case ZoneName.Deck:
-                this.state.facedown = true;
-                this.state.hiddenForController = true;
-                this.state.inkedThisTurnVisible = false;
+                this.facedown = true;
+                this.hiddenForController = true;
+                this.inkedThisTurnVisible = false;
                 break;
 
             case ZoneName.Hand:
-                this.state.facedown = false;
-                this.state.hiddenForController = false;
-                this.state.inkedThisTurnVisible = false;
+                this.facedown = false;
+                this.hiddenForController = false;
+                this.inkedThisTurnVisible = false;
                 break;
 
             case ZoneName.Under:
-                this.state.facedown = true;
-                this.state.hiddenForController = true;
-                this.state.inkedThisTurnVisible = false;
+                this.facedown = true;
+                this.hiddenForController = true;
+                this.inkedThisTurnVisible = false;
                 break;
 
             case ZoneName.Shift:
             case ZoneName.Discard:
             case ZoneName.OutsideTheGame:
-                this.state.facedown = false;
-                this.state.hiddenForController = false;
-                this.state.inkedThisTurnVisible = false;
+                this.facedown = false;
+                this.hiddenForController = false;
+                this.inkedThisTurnVisible = false;
                 break;
 
             default:
@@ -1261,9 +1234,9 @@ export class Card<T extends ICardState = ICardState> extends OngoingEffectSource
     private isHiddenForPlayer(player: Player) {
         switch (player) {
             case this.controller:
-                return (this.isInkwell() && !this.state.inkedThisTurnVisible) || this.state.hiddenForController;
+                return (this.isInkwell() && !this.inkedThisTurnVisible) || this.hiddenForController;
             case this.controller.opponent:
-                return (this.isInkwell() && !this.state.inkedThisTurnVisible) || this.state.hiddenForOpponent;
+                return (this.isInkwell() && !this.inkedThisTurnVisible) || this.hiddenForOpponent;
             default:
                 Contract.fail(`Unknown player: ${player}`);
                 return false;

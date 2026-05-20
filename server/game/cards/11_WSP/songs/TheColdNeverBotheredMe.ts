@@ -1,7 +1,6 @@
 import AbilityHelper from '../../../AbilityHelper';
 import { SongCard } from '../../../core/card/SongCard';
 import { CardType, TargetMode } from '../../../core/Constants';
-import * as AbilityLimit from '../../../core/ability/AbilityLimit';
 import type { ISongCardAbilityRegistrar } from '../../../core/card/AbilityRegistrationInterfaces';
 
 export default class TheColdNeverBotheredMe extends SongCard {
@@ -32,7 +31,7 @@ export default class TheColdNeverBotheredMe extends SongCard {
                     ongoingEffectTargetDescription: 'them',
                     effect: AbilityHelper.ongoingEffects.decreaseCost({
                         cardTypeFilter: CardType.Location,
-                        limit: AbilityLimit.perRound(1),
+                        limit: this.game.abilityLimit.perRound(1),
                         amount: 3
                     })
                 })

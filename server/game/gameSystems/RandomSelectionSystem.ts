@@ -80,6 +80,12 @@ export class RandomSelectionSystem<TContext extends AbilityContext = AbilityCont
     public override queueGenerateEventGameSteps(events: GameEvent[], context: TContext, additionalProperties: Partial<IRandomSelectionSystemProperties<TContext>> = {}): void {
         const properties = this.generatePropertiesFromContext(context, additionalProperties);
 
+        // A random selection produces a non-replayable outcome — flag every player's current
+        // snapshot so future rollbacks past this point require confirmation.
+        for (const player of context.game.getPlayers()) {
+            context.game.snapshotManager.setRequiresConfirmationToRollbackCurrentSnapshot(player.id);
+        }
+
         properties.innerSystem.queueGenerateEventGameSteps(events, context, additionalProperties);
     }
 }

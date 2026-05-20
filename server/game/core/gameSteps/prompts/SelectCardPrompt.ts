@@ -2,7 +2,7 @@ import { AbilityContext } from '../../ability/AbilityContext';
 import type { Card } from '../../card/Card';
 import type { BaseCardSelector } from '../../cardSelector/BaseCardSelector';
 import type Game from '../../Game';
-import { OngoingEffectSource } from '../../ongoingEffect/OngoingEffectSource';
+import { OngoingEffectSourceBase } from '../../ongoingEffect/OngoingEffectSource';
 import type { Player } from '../../Player';
 import type { IPlayerPromptStateProperties } from '../../PlayerPromptState';
 import * as Contract from '../../utils/Contract';
@@ -63,7 +63,7 @@ export class SelectCardPrompt extends UiPrompt {
     private readonly promptTitle: string;
     private readonly properties: ISelectCardPromptProperties;
     private readonly selector: BaseCardSelector<AbilityContext>;
-    private readonly source: OngoingEffectSource;
+    private readonly source: OngoingEffectSourceBase;
 
     private previouslySelectedCards?: Card[];
     private selectedCards: Card[];
@@ -73,7 +73,7 @@ export class SelectCardPrompt extends UiPrompt {
 
         this.choosingPlayer = choosingPlayer;
         if (typeof properties.source === 'string') {
-            properties.source = new OngoingEffectSource(game, properties.source);
+            properties.source = new OngoingEffectSourceBase(game, properties.source);
         } else if (properties.context && properties.context.source) {
             properties.source = properties.context.source;
         }

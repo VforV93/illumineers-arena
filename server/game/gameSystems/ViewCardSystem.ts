@@ -1,6 +1,7 @@
 import type { AbilityContext } from '../core/ability/AbilityContext';
 import type { Card } from '../core/card/Card';
 import type { MsgArg } from '../core/chat/GameChat';
+import { ZoneName } from '../core/Constants';
 import type { GameEvent } from '../core/event/GameEvent';
 import type { ICardTargetSystemProperties } from '../core/gameSystem/CardTargetSystem';
 import { CardTargetSystem } from '../core/gameSystem/CardTargetSystem';
@@ -79,6 +80,15 @@ export abstract class ViewCardSystem<TContext extends AbilityContext = AbilityCo
         const event = this.createEvent(null, context, additionalProperties);
         this.updateEvent(event, cards, context, additionalProperties);
         events.push(event);
+
+        // Looking at opponent cards or your own deck reveals hidden info — flag the snapshot
+        // so future rollbacks past this point require opponent confirmation. LookAtSystem
+        // extends ViewCardSystem so this branch covers both look-at and view-card paths.
+        const isViewingOpponentCards = cards.some((card) => card.controller !== context.player);
+        const isViewingOwnDeck = cards.some((card) => card.zoneName === ZoneName.Deck && card.controller === context.player);
+        if (isViewingOpponentCards || isViewingOwnDeck) {
+            context.game.snapshotManager.setRequiresConfirmationToRollbackCurrentSnapshot(context.player.id);
+        }
     }
 
     public override addPropertiesToEvent(event, cards, context: TContext, additionalProperties): void {

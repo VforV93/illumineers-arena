@@ -16,9 +16,11 @@ import { PlayShiftCharacterFromOutOfPlayAction } from '../../actions/PlayShiftCh
 import type { Card } from './Card';
 import type { AbilityContext } from '../ability/AbilityContext';
 import { subtypeMatches } from '../utils/EnumHelpers';
+import { registerStateBase } from '../state/class-decorators';
 
 const CharacterCardParent = WithCharacterProperties(WithStandardAbilitySetup(InPlayCard));
 
+@registerStateBase()
 export class CharacterCardInternal extends CharacterCardParent implements ICharacterCard {
     public constructor(owner: Player, cardData: ICardDataJson) {
         super(owner, cardData);
@@ -149,6 +151,7 @@ export class CharacterCardInternal extends CharacterCardParent implements IChara
 }
 
 /** used for derived implementations classes. */
+@registerStateBase()
 export class CharacterCard extends CharacterCardInternal {
     protected override state: never;
 }

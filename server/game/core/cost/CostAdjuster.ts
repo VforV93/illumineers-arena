@@ -3,11 +3,14 @@ import type { IAbilityLimit } from '../ability/AbilityLimit';
 import type { Card } from '../card/Card';
 import type { CardTypeFilter, PlayType } from '../Constants';
 import { WildcardCardType } from '../Constants';
+import { GameObjectBase, type IGameObjectBaseState } from '../GameObjectBase';
 import type Game from '../Game';
 import type { Player } from '../Player';
+import { registerStateBase } from '../state/class-decorators';
 import * as EnumHelpers from '../utils/EnumHelpers';
 import type { ICostAdjustEvaluationIntermediateResult, ICostAdjustmentResolutionProperties, ICostAdjustTriggerResult } from './CostInterfaces';
 import type { CostAdjustStage } from './CostInterfaces';
+import { statePrimitive } from '../state/state-decorators';
 
 export enum CostAdjustType {
     Increase = 'increase',
@@ -63,7 +66,12 @@ export type ICostAdjusterProperties =
   | IForFreeCostAdjusterProperties
   | IModifyPayStageCostAdjusterProperties;
 
-export abstract class CostAdjuster {
+export interface ICostAdjusterState extends IGameObjectBaseState {
+    isCancelled: boolean;
+}
+
+@registerStateBase()
+export abstract class CostAdjuster extends GameObjectBase<ICostAdjusterState> {
     public readonly costAdjustType: CostAdjustType;
     public readonly costAdjustStage: CostAdjustStage;
 
@@ -75,14 +83,17 @@ export abstract class CostAdjuster {
     private readonly playType?: PlayType;
     private readonly attachTargetCondition?: (attachTarget: Card, adjusterSource: Card, context: AbilityContext<any>) => boolean;
     private readonly matchAbilityCosts: boolean;
-    private _isCancelled = false;
+
+    @statePrimitive()
+    protected accessor isCancelled: boolean;
 
     public constructor(
-        protected game: Game,
+        game: Game,
         protected source: Card,
         costStage: CostAdjustStage,
         properties: ICostAdjusterProperties
     ) {
+        super(game);
         this.costAdjustType = properties.costAdjustType;
         this.costAdjustStage = costStage;
 
@@ -100,7 +111,7 @@ export abstract class CostAdjuster {
 
         this.limit = properties.limit;
         if (this.limit) {
-            this.limit.registerEvents(game);
+            this.limit.registerEvents();
         }
 
         this.matchAbilityCosts = !!properties.matchAbilityCosts;
@@ -136,7 +147,7 @@ export abstract class CostAdjuster {
      * `evaluationResult.matchingAdjusters` and calls `applyMaxAdjustmentAmount` to update the cost.
      */
     public resolveCostAdjustment(card: Card, context: AbilityContext, evaluationResult: ICostAdjustEvaluationIntermediateResult): void {
-        if (this._isCancelled || !this.canAdjust(card, context)) {
+        if (this.isCancelled || !this.canAdjust(card, context)) {
             return;
         }
 
@@ -158,7 +169,7 @@ export abstract class CostAdjuster {
      * in `triggeredAdjusters` so limits can be incremented after payment.
      */
     public checkApplyCostAdjustment(card: Card, context: AbilityContext, triggerResult: ICostAdjustTriggerResult): void {
-        if (this._isCancelled || !this.canAdjust(card, context)) {
+        if (this.isCancelled || !this.canAdjust(card, context)) {
             return;
         }
 
@@ -207,12 +218,8 @@ export abstract class CostAdjuster {
     }
 
     public cancel(): void {
-        this._isCancelled = true;
-    }
-
-    public unregisterEvents(): void {
-        this._isCancelled = true;
-        this.limit?.unregisterEvents(this.game);
+        this.isCancelled = true;
+        this.limit?.unregisterEvents();
     }
 
     private checkMatch(card: Card) {

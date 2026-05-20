@@ -132,6 +132,9 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
         const cards = this.getDeck(player).slice(0, amount);
         this.promptSelectCards(event, additionalProperties, cards, new Set());
         events.push(event);
+        // Searching a deck reveals card positions / contents — flag the snapshot so future
+        // rollbacks past this point require confirmation.
+        context.game.snapshotManager.setRequiresConfirmationToRollbackCurrentSnapshot(player.id);
     }
 
     private getNumCards(numCards: Derivable<number>, context: TContext): number {

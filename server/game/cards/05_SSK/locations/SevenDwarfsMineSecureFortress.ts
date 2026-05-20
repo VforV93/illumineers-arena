@@ -17,7 +17,7 @@ export default class SevenDwarfsMineSecureFortress extends LocationCard {
     public override setupCardAbilities(registrar: IInPlayCardAbilityRegistrar<this>) {
         registrar.addTriggeredAbility({
             title: '[MOUNTAIN DEFENSE] During your turn, the first time you move a character here, you may deal 1 damage to chosen character. If the moved character is a Knight, deal 2 damage instead.',
-            limit: AbilityHelper.limit.perRound(1),
+            limit: this.game.abilityLimit.perRound(1),
             when: {
                 onCharacterMovesToLocation: (event, context) =>
                     event.toLocation === context.source &&

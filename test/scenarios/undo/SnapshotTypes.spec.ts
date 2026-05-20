@@ -1078,12 +1078,14 @@ describe('Snapshot types', function () {
         // logical state as the snapshot.
         // -------------------------------------------------------------------------
 
-        describe('Phase snapshot rollback at start of Set or Draw phase', function () {
+        describe('Phase snapshot rollback at start of Set phase', function () {
             // Round 1 skips Ready/Set/Draw (Game.initializePipelineForRound: isFirstRound →
             // skipReadySetDraw). After both players pass, round 2 runs Ready → Set → Draw →
-            // Action; Phase.takeStartOfPhaseSnapshot records PhaseName.Set / Draw snapshots.
-            // Rollback entry points for Set/Draw collapse to StartOfReadyPhase (SnapshotManager
+            // Action; Phase.takeStartOfPhaseSnapshot records the PhaseName.Set snapshot.
+            // Rollback entry point for Set collapses to StartOfReadyPhase (SnapshotManager
             // getEntryPointAfterRollback) and the pipeline replays from there.
+            // Draw is intentionally not snapshotted (single deterministic step; rollback
+            // would collapse to StartOfReadyPhase anyway — see Phase.initialise).
             beforeEach(function () {
                 return contextRef.setupTestAsync({
                     phase: 'action',
@@ -1126,29 +1128,6 @@ describe('Snapshot types', function () {
                 const rollbackResult = contextRef.snapshot.rollbackToSnapshot({
                     type: 'phase',
                     phaseName: PhaseName.Set
-                });
-                expect(rollbackResult).toBeTrue();
-
-                expect(context.game.roundNumber).toBe(2);
-                expect(context.player1.findCardByName('captain hook_forceful duelist', WildcardZoneName.Any)).toBeInZone('hand');
-            });
-
-            undoIt('rollback to PhaseName.Draw succeeds and restores pre-action state', function () {
-                const { context } = contextRef;
-
-                context.player1.passAction();
-                context.player2.passAction();
-                expect(context.game.roundNumber).toBe(2);
-
-                context.player1.clickCard('captain hook_forceful duelist');
-                context.player1.clickPrompt('Play Captain Hook');
-                expect(context.player1.findCardByName('captain hook_forceful duelist', WildcardZoneName.Any)).toBeInZone(
-                    'character'
-                );
-
-                const rollbackResult = contextRef.snapshot.rollbackToSnapshot({
-                    type: 'phase',
-                    phaseName: PhaseName.Draw
                 });
                 expect(rollbackResult).toBeTrue();
 

@@ -41,7 +41,10 @@ export abstract class Phase extends BaseStepWithPipeline {
             new SimpleStep(this.game, () => this.game.currentPhase = this.name, 'setCurrentPhase')
         ];
 
-        if (initializeMode === PhaseInitializeMode.Normal) {
+        // Draw is a single deterministic step (draw 1) with no rollback target of its own:
+        // start-of-Draw rollback collapses to StartOfReadyPhase in SnapshotManager.getQuickRollbackEntryPoint,
+        // so the Draw snapshot is never used. Skip the deep-copy to save memory/CPU per turn.
+        if (initializeMode === PhaseInitializeMode.Normal && this.name !== PhaseName.Draw) {
             startSteps.push(new SimpleStep(this.game, () => this.takeStartOfPhaseSnapshot(), 'takeStartOfPhaseSnapshot'));
         }
 

@@ -129,79 +129,15 @@ describe('PhaseStartAndEnd — phase-boundary rollback', function () {
         });
 
         // -------------------------------------------------------------------------
-        // Block 3: Rollback to Draw phase start
+        // Block 4: Undo is unavailable at the start of round 2 Action phase.
+        // Beginning phase (Ready → Set → Draw) is fully deterministic in the
+        // common case, so rolling back to StartOfReady would replay the same
+        // sequence and land at the same state. SnapshotManager suppresses the
+        // undo button rather than offering a no-op (see SnapshotManager
+        // .isNoOpStartOfActionRollback).
         // -------------------------------------------------------------------------
-        describe('rollback to Draw phase start returns drawn card to deck', function () {
-            undoIt('drawn card returns to deck after rollback to start of Draw phase', function () {
-                return contextRef
-                    .setupTestAsync({
-                        phase: 'action',
-                        player1: {
-                            hand: ['captain hook_forceful duelist'],
-                            inkwell: 5,
-                            deck: [
-                                'doc_bold knight',
-                                'gaston_arrogant hunter',
-                                'robin hood_archery contestant',
-                                'mulan_elite archer',
-                                'doc_bold knight'
-                            ]
-                        },
-                        player2: {
-                            deck: [
-                                'captain hook_forceful duelist',
-                                'doc_bold knight',
-                                'gaston_arrogant hunter',
-                                'robin hood_archery contestant',
-                                'captain hook_forceful duelist'
-                            ]
-                        }
-                    })
-                    .then(function () {
-                        const { context } = contextRef;
-
-                        context.player1.passAction();
-                        context.player2.passAction();
-                        expect(context.game.roundNumber).toBe(2);
-
-                        const hookCard = context.player1.findCardByName(
-                            'captain hook_forceful duelist',
-                            WildcardZoneName.Any
-                        );
-                        const drawnFromDeck = context.player1.hand.find(
-                            (c) => c.internalName !== 'captain hook_forceful duelist'
-                        );
-                        expect(drawnFromDeck).toBeDefined();
-                        const drawnInternal = drawnFromDeck.internalName;
-
-                        const deckSizeAfterDraw = context.player1.deck.length;
-
-                        context.player1.clickCard(hookCard);
-                        context.player1.clickPrompt('Play Captain Hook');
-
-                        expect(context.player1.hand.some((c) => c.internalName === drawnInternal)).toBeTrue();
-                        expect(context.player1.deck.length).toBe(deckSizeAfterDraw);
-
-                        const rollbackOk = contextRef.snapshot.rollbackToSnapshot({
-                            type: 'phase',
-                            phaseName: PhaseName.Draw
-                        });
-                        expect(rollbackOk).toBeTrue();
-
-                        expect(context.game.roundNumber).toBe(2);
-                        expect(context.player1.deck.some((c) => c.internalName === drawnInternal)).toBeTrue();
-                        expect(context.player1.findCardByName('captain hook_forceful duelist', WildcardZoneName.Any)).toBeInZone(
-                            'hand'
-                        );
-                    });
-            });
-        });
-
-        // -------------------------------------------------------------------------
-        // Block 4: Quick rollback chain across Ready→Action boundary
-        // -------------------------------------------------------------------------
-        describe('quick rollback chain across Ready→Action boundary', function () {
-            undoIt('sequential quick rollbacks from Ready phase reach back to Action phase', function () {
+        describe('undo unavailable at start of round 2 Action phase', function () {
+            undoIt('hasAvailableQuickSnapshot is false before the active player takes any action', function () {
                 return contextRef
                     .setupTestAsync({
                         phase: 'action',
@@ -234,21 +170,22 @@ describe('PhaseStartAndEnd — phase-boundary rollback', function () {
                         expect(context.game.roundNumber).toBe(2);
                         expect(context.game.currentPhase).toBe(PhaseName.Action);
 
-                        expect(contextRef.snapshot.hasAvailableQuickSnapshot(context.player1Object.id)).toBeTrue();
+                        // Start of round 2 Action with no action taken: undo target would be
+                        // StartOfReady, which replays a deterministic Ready→Set→Draw — suppressed.
+                        expect(contextRef.snapshot.hasAvailableQuickSnapshot(context.player1Object.id)).toBeFalse();
 
+                        // After playing a card, the player can undo their own action.
                         context.player1.clickCard('captain hook_forceful duelist');
                         context.player1.clickPrompt('Play Captain Hook');
                         expect(context.player1.findCardByName('captain hook_forceful duelist', WildcardZoneName.Any)).toBeInZone('character');
-
                         expect(contextRef.snapshot.hasAvailableQuickSnapshot(context.player1Object.id)).toBeTrue();
+
                         contextRef.snapshot.quickRollback(context.player1Object.id);
                         expect(context.player1.findCardByName('captain hook_forceful duelist', WildcardZoneName.Any)).toBeInZone('hand');
 
-                        expect(contextRef.snapshot.hasAvailableQuickSnapshot(context.player1Object.id)).toBeTrue();
-                        contextRef.snapshot.quickRollback(context.player1Object.id);
-
-                        expect(context.game.currentPhase).toBe(PhaseName.Action);
-                        expect(context.player1.findCardByName('captain hook_forceful duelist', WildcardZoneName.Any)).toBeInZone('hand');
+                        // After undoing back to start of Action, the suppression applies again —
+                        // the chain stops here instead of replaying Ready/Set/Draw for no gain.
+                        expect(contextRef.snapshot.hasAvailableQuickSnapshot(context.player1Object.id)).toBeFalse();
                     });
             });
         });

@@ -678,5 +678,144 @@ describe('Undo confirmation', function () {
                 expect(result).toBeFalse();
             });
         });
+
+        // -------------------------------------------------------------------------
+        // Suppress no-op undo at start of Action phase (round 2+).
+        // Beginning phase = Ready → Set → Draw. Draw isn't snapshotted; Set has no
+        // quick snapshot; Ready has a StartOfPhase quick snapshot. Without this
+        // gate, the active player's first undo of the turn would target
+        // StartOfReady and replay the deterministic Ready→Set→Draw sequence,
+        // landing at the same state — a confusing no-op surfaced as
+        // RequestUndoAvailable.
+        // -------------------------------------------------------------------------
+        describe('No-op undo at start of Action phase is suppressed', function () {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        hand: ['captain hook_forceful duelist'],
+                        inkwell: 5,
+                        deck: [
+                            'doc_bold knight',
+                            'gaston_arrogant hunter',
+                            'robin hood_archery contestant',
+                            'captain hook_forceful duelist',
+                            'doc_bold knight'
+                        ]
+                    },
+                    player2: {
+                        deck: [
+                            'captain hook_forceful duelist',
+                            'doc_bold knight',
+                            'gaston_arrogant hunter',
+                            'robin hood_archery contestant',
+                            'captain hook_forceful duelist'
+                        ]
+                    },
+                    enableConfirmationToUndo: true
+                });
+            });
+
+            it('reports NoSnapshotAvailable for the active player at the start of round 2 Action phase', function () {
+                const { context } = contextRef;
+
+                // End round 1 (which skips Ready/Set/Draw); round 2 runs the full
+                // Beginning phase, landing the active player at start of Action
+                // with no actions yet.
+                context.player1.passAction();
+                context.player2.passAction();
+                expect(context.game.roundNumber).toBe(2);
+                expect(context.game.currentPhase).toBe(PhaseName.Action);
+
+                // Previous quick snapshot would point to StartOfReady — but
+                // rolling back replays a deterministic Ready→Set→Draw and lands
+                // at the same state, so the engine suppresses the undo entirely.
+                expect(contextRef.snapshot.availableQuickSnapshotState(context.player1Object.id))
+                    .toBe(QuickUndoAvailableState.NoSnapshotAvailable);
+            });
+
+            it('reports a non-suppressed state again after the active player takes their first action in round 2', function () {
+                const { context } = contextRef;
+
+                context.player1.passAction();
+                context.player2.passAction();
+                expect(context.game.roundNumber).toBe(2);
+
+                // Sanity: suppression applies BEFORE the first action.
+                expect(contextRef.snapshot.availableQuickSnapshotState(context.player1Object.id))
+                    .toBe(QuickUndoAvailableState.NoSnapshotAvailable);
+
+                // First action of round 2: ink a card (no hidden-info reveal).
+                context.player1.clickCard('captain hook_forceful duelist');
+                context.player1.clickPrompt('Ink');
+
+                // Now the active player should have a free undo of their action.
+                expect(contextRef.snapshot.availableQuickSnapshotState(context.player1Object.id))
+                    .toBe(QuickUndoAvailableState.FreeUndoAvailable);
+            });
+        });
+
+        // -------------------------------------------------------------------------
+        // Suppression must NOT fire when a Beginning-phase trigger prompted the
+        // active player (e.g. Donald Duck "Perfect Gentleman"'s onSetPhase optional
+        // draw). Rolling back to StartOfReady is meaningful here — the replay
+        // re-fires the trigger and gives the player another shot at the choice.
+        // -------------------------------------------------------------------------
+        describe('Start-of-Action undo stays available when a Beginning-phase trigger prompted the player', function () {
+            beforeEach(function () {
+                return contextRef.setupTestAsync({
+                    phase: 'action',
+                    player1: {
+                        character: ['donald duck_perfect gentleman'],
+                        inkwell: 5
+                    },
+                    player2: {
+                        hand: ['stitch_carefree surfer']
+                    },
+                    enableConfirmationToUndo: true
+                });
+            });
+
+            it('does not suppress when Donald Duck Perfect Gentleman triggers at start of round 2', function () {
+                const { context } = contextRef;
+
+                // End round 1 → Beginning phase of round 2 fires Donald's onSetPhase trigger.
+                context.player1.passAction();
+                context.player2.passAction();
+
+                // Player 1 takes the draw.
+                expect(context.player1).toHaveEnabledPromptButton('Trigger');
+                context.player1.clickPrompt('Trigger');
+
+                // Player 2 declines.
+                expect(context.player2).toHaveEnabledPromptButton('Pass');
+                context.player2.clickPrompt('Pass');
+
+                expect(context.game.roundNumber).toBe(2);
+                expect(context.game.currentPhase).toBe(PhaseName.Action);
+
+                // Suppression must NOT fire — the Beginning-phase prompt makes the
+                // start-of-Action undo meaningful (replay re-fires Donald's trigger).
+                expect(contextRef.snapshot.availableQuickSnapshotState(context.player1Object.id))
+                    .not.toBe(QuickUndoAvailableState.NoSnapshotAvailable);
+            });
+
+            it('hides undo while Donald Duck\'s Set-phase prompt is open (no flicker for either player)', function () {
+                const { context } = contextRef;
+
+                // End round 1; pipeline pauses mid-Set on Donald's "Draw a card?" prompt.
+                context.player1.passAction();
+                context.player2.passAction();
+
+                expect(context.game.currentPhase).toBe(PhaseName.Set);
+
+                // Both players hidden while the Beginning phase is running — this is
+                // the gate that prevents the appear-disappear flicker on round-end pass.
+                expect(contextRef.snapshot.availableQuickSnapshotState(context.player1Object.id))
+                    .toBe(QuickUndoAvailableState.NoSnapshotAvailable);
+                expect(contextRef.snapshot.availableQuickSnapshotState(context.player2Object.id))
+                    .toBe(QuickUndoAvailableState.NoSnapshotAvailable);
+            });
+        });
     });
 });

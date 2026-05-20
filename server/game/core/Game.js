@@ -326,6 +326,16 @@ class Game extends EventEmitter {
         /** @type {Map<string, boolean>} */
         this.playerHasBeenPrompted = new Map();
 
+        // Two-stage tracker for Beginning-phase prompts (e.g. start-of-turn triggers like Donald
+        // Duck "Perfect Gentleman"). The live flag flips to true on every setCurrentOpenPrompt and
+        // is reset on StartOfReady. The frozen flag is captured when the StartOfAction phase
+        // snapshot is taken — that's the snapshot the start-of-Action undo would roll back across,
+        // so freezing there ensures ActionWindow's own opening prompt can't pollute the value.
+        // SnapshotManager.isNoOpStartOfActionRollback reads `beginningPhaseHadPrompt` (the frozen
+        // value) to decide whether the undo is meaningful or a no-op.
+        this._beginningPhasePromptLive = false;
+        this._beginningPhasePromptFrozen = false;
+
         // Debug flags, intended only for manual testing, and should always be false. Use the debug methods to temporarily flag these on.
         this.#debug = { pipeline: false };
 
@@ -818,9 +828,41 @@ class Game extends EventEmitter {
                     this.playerHasBeenPrompted.set(player.id, true);
                 }
             }
+
+            // Flip the live tracker on every prompt. The phase scoping (only count
+            // Ready/Set/Draw) is enforced by reset at StartOfReady and freeze at
+            // StartOfAction, so we don't need to check currentPhase here — and
+            // checking it would miss bag-queued trigger prompts that resolve after
+            // currentPhase has already advanced.
+            this._beginningPhasePromptLive = true;
         }
 
         this.currentlyResolving.openPrompt = currentPrompt;
+    }
+
+    /**
+     * Called by SnapshotManager.addQuickStartOfPhaseSnapshots when Ready's start-of-phase quick
+     * snapshot is taken — starts a fresh tracking window for the new turn's Beginning phase.
+     */
+    resetBeginningPhasePromptTracking() {
+        this._beginningPhasePromptLive = false;
+        this._beginningPhasePromptFrozen = false;
+    }
+
+    /**
+     * Called by SnapshotManager.takeSnapshot when Action's start-of-phase snapshot is taken —
+     * captures whether any prompt opened during Ready/Set/Draw, then resets the live tracker so
+     * ActionWindow's own prompt (which fires right after this) can't retroactively flip the
+     * frozen value.
+     */
+    freezeBeginningPhasePromptTracking() {
+        this._beginningPhasePromptFrozen = this._beginningPhasePromptLive;
+        this._beginningPhasePromptLive = false;
+    }
+
+    /** Frozen view of whether the most recent Ready/Set/Draw produced a prompt. */
+    get beginningPhaseHadPrompt() {
+        return this._beginningPhasePromptFrozen;
     }
 
     resetPromptedPlayersTracking() {
@@ -1895,6 +1937,22 @@ class Game extends EventEmitter {
             this.currentPhase === PhaseName.Action &&
             this.actionPhaseActivePlayer != null &&
             this.actionPhaseActivePlayer.id !== playerId
+        ) {
+            return QuickUndoAvailableState.NoSnapshotAvailable;
+        }
+
+        // Hide undo during Ready/Set/Draw. Without this gate the button briefly
+        // reappears for both players between two passes that end a round —
+        // currentPhase leaves Action, the active-player check above stops firing,
+        // and the snapshot-only checks pass against the StartOfReady quick
+        // snapshot until the next Action phase suppresses it again. The
+        // start-of-Action undo (after a Beginning-phase trigger prompt) still
+        // rolls back across these phases — players just don't see the button
+        // while Ready/Set/Draw are running.
+        if (
+            this.currentPhase === PhaseName.Ready ||
+            this.currentPhase === PhaseName.Set ||
+            this.currentPhase === PhaseName.Draw
         ) {
             return QuickUndoAvailableState.NoSnapshotAvailable;
         }

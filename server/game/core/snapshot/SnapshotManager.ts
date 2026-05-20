@@ -179,6 +179,13 @@ export class SnapshotManager {
                     this.addQuickStartOfPhaseSnapshots(this.#game.currentPhase);
                 }
 
+                // Freeze the Beginning-phase prompt tracker at start of Action, BEFORE
+                // ActionWindow's own prompt opens (which would otherwise flip the live tracker
+                // and make every turn look like it had a Beginning-phase prompt).
+                if (settings.phaseName === PhaseName.Action && this.#game.currentPhase === PhaseName.Action) {
+                    this.#game.freezeBeginningPhasePromptTracking();
+                }
+
                 return phaseSnapshotNumber;
             }
             default:
@@ -210,6 +217,11 @@ export class SnapshotManager {
         // sanity check
         const phaseSnapshotId = this.phaseSnapshots.getSnapshotProperties(phase)?.id;
         Contract.assertTrue(phaseSnapshotId === this.currentSnapshotId, `Attempting to make a quick snapshot from a ${phase} snapshot, but the latest ${phase} phase start snapshot (${phaseSnapshotId}) does not match the active snapshot id (${this.currentSnapshotId}). Make sure that a ${phase} phase start snapshot is taken before creating a quick snapshot from it.`);
+
+        // New Beginning phase = new prompt-tracking window for isNoOpStartOfActionRollback.
+        if (phase === PhaseName.Ready) {
+            this.#game.resetBeginningPhasePromptTracking();
+        }
 
         for (const player of this.#game.getPlayers()) {
             let quickSnapshots = this.quickSnapshots.get(player.id);
@@ -495,6 +507,14 @@ export class SnapshotManager {
 
     public hasAvailableQuickSnapshot(playerId: string): boolean {
         const rollbackPoint = this.getQuickRollbackPoint(playerId);
+        const snapshotProperties = this.quickSnapshots.get(playerId)?.getSnapshotProperties(rollbackPoint);
+        if (!snapshotProperties) {
+            return false;
+        }
+
+        if (this.isNoOpStartOfActionRollback(rollbackPoint, snapshotProperties)) {
+            return false;
+        }
 
         return this.quickSnapshots.get(playerId)?.hasQuickSnapshot(rollbackPoint) ?? false;
     }
@@ -508,11 +528,38 @@ export class SnapshotManager {
             return { requiresConfirmation: true, isSameTimepoint };
         }
 
+        if (this.isNoOpStartOfActionRollback(rollbackPoint, quickSnapshotProperties)) {
+            return { requiresConfirmation: true, isSameTimepoint };
+        }
+
         if (this.opponentActedSinceLastSnapshot(rollbackPoint, quickSnapshotProperties)) {
             return { requiresConfirmation: true, isSameTimepoint };
         }
 
         return { requiresConfirmation: quickSnapshotProperties.requiresConfirmationToRollback, isSameTimepoint };
+    }
+
+    /**
+     * At the start of Action phase (no actions taken yet), the active player's `Previous` quick
+     * snapshot resolves to the Beginning-phase `StartOfReady` snapshot when Ready/Set/Draw had no
+     * prompted choice (Draw is no longer snapshotted; Set has no quick snapshot; a Ready prompt
+     * would have inserted an Action quick snapshot in between). Rolling back replays a fully
+     * deterministic Ready → Set → Draw and lands at the same state — surfacing it as
+     * `RequestUndoAvailable` confuses players without providing value. Suppress it here.
+     *
+     * When a Beginning-phase trigger prompted any player (e.g. Donald Duck "Perfect Gentleman"'s
+     * onSetPhase optional draw), the rollback IS meaningful — the replay re-fires the trigger and
+     * gives the player another shot at the choice — so the frozen flag keeps the undo available.
+     */
+    private isNoOpStartOfActionRollback(rollbackPoint: QuickRollbackPoint, snapshotProperties: ISnapshotProperties): boolean {
+        return (
+            this.currentSnapshottedTimepointType === SnapshotTimepoint.StartOfPhase &&
+            this.currentSnapshottedPhase === PhaseName.Action &&
+            rollbackPoint === QuickRollbackPoint.Previous &&
+            snapshotProperties.timepoint === SnapshotTimepoint.StartOfPhase &&
+            snapshotProperties.phase === PhaseName.Ready &&
+            !this.#game.beginningPhaseHadPrompt
+        );
     }
 
     private opponentActedSinceLastSnapshot(_rollbackPoint: QuickRollbackPoint, snapshotProperties: ISnapshotProperties) {

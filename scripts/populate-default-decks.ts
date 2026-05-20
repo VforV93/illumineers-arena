@@ -958,6 +958,7 @@ async function populateDefaultDecks(): Promise<void> {
         const botConfigs = [
             { userId: 'bot_ursula', name: 'Ursula - Bot Deck', botName: 'Ursula' },
             { userId: 'bot_scar', name: 'Scar - Bot Deck', botName: 'Scar' },
+            { userId: 'bot_the_queen', name: 'The Queen - Bot Deck', botName: 'The Queen' },
         ];
 
         for (const { userId, name, botName } of botConfigs) {

@@ -2068,7 +2068,7 @@ export class GameServer {
                     });
                 }
 
-                const format = LorcanaGameFormat.Core;
+                const format = LorcanaGameFormat.Infinity;
                 await this.processDeckValidation(deck, format, res, async () => {
                     await this.createBotGame(user, deck, format, botOpponent);
                     res.status(200).json({ success: true });

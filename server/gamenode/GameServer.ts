@@ -2070,11 +2070,21 @@ export class GameServer {
 
                 const format = LorcanaGameFormat.Infinity;
                 const opponentName = botOpponent ?? 'Ursula';
+
+                const allowedBots = getBotOpponents().map((o) => o.name);
+                if (!allowedBots.includes(opponentName)) {
+                    return res.status(400).json({
+                        success: false,
+                        title: 'Unknown bot opponent',
+                        message: `"${opponentName}" is not an available Practice bot.`,
+                    });
+                }
+
                 if (botUsesPlayerSelectedDeck(opponentName) && (!botDeck?.deck || botDeck.deck.length === 0)) {
                     return res.status(400).json({
                         success: false,
                         title: 'No Bot Deck Selected',
-                        message: 'Select a deck for Morph to play.',
+                        message: `Select a deck for ${opponentName} to play.`,
                     });
                 }
 

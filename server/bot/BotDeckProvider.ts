@@ -53,36 +53,14 @@ const SCAR_DECK: IDecklistInternal = {
     ],
 };
 
-// The Queen — Amethyst/Sapphire midrange (boost / heal package)
-const QUEEN_DECK: IDecklistInternal = {
-    deckID: 'bot_the_queen-deck1',
-    deck: [
-        card('153_SSK', 'basil_practiced detective', 4, 1, 'Character'),
-        card('62_WIL', 'luisa madrigal_pushing through', 4, 1, 'Character'),
-        card('157_SSK', 'tipo_growing son', 4, 2, 'Character'),
-        card('163_AZS', 'sail the azurite sea', 4, 2, 'Action'),
-        card('43_WHI', 'iago_stompin\' mad', 4, 2, 'Character'),
-        card('66_WHI', 'junior woodchuck guidebook', 4, 2, 'Item'),
-        card('145_WSP', 'darkwing duck_drake mallard', 4, 2, 'Character'),
-        card('36_WIL', 'alma madrigal_leading the way', 4, 2, 'Character'),
-        card('60_WHI', 'cheshire cat_inexplicable', 4, 3, 'Character'),
-        card('45_FAB', 'dumbo_ninth wonder of the universe', 4, 4, 'Character'),
-        card('48_SSK', 'elsa_the fifth spirit', 4, 5, 'Character'),
-        card('56_WHI', 'hades_looking for a deal', 4, 5, 'Character'),
-        card('49_WIL', 'mrs. incredible_super stretchy', 4, 5, 'Character'),
-        card('60_WIL', 'luisa madrigal_confident climber', 4, 5, 'Character'),
-        card('55_WHI', 'demona_scourge of the wyvern clan', 4, 6, 'Character'),
-    ],
-};
-
 export const BOT_DECK_COLORS: Record<string, string[]> = {
     'bot_ursula-deck1': ['amber', 'amethyst'],
     'bot_scar-deck1': ['amber', 'ruby'],
-    'bot_the_queen-deck1': ['amethyst', 'sapphire'],
 };
 
 export interface IBotOpponentConfig {
     name: string;
+
     /** When true, the human chooses which of their saved decks the bot plays. */
     usesPlayerDeck?: boolean;
 }
@@ -90,7 +68,6 @@ export interface IBotOpponentConfig {
 const BOT_OPPONENTS: IBotOpponentConfig[] = [
     { name: 'Ursula' },
     { name: 'Scar' },
-    { name: 'The Queen' },
     { name: 'Morph', usesPlayerDeck: true },
 ];
 
@@ -105,9 +82,6 @@ export function getBotOpponents(): IBotOpponentConfig[] {
 export function getDeckByName(name: string): IDecklistInternal {
     if (name === 'Scar') {
         return SCAR_DECK;
-    }
-    if (name === 'The Queen') {
-        return QUEEN_DECK;
     }
     return URSULA_DECK;
 }

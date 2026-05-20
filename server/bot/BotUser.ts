@@ -6,12 +6,13 @@ import { mergeStoredPreferencesWithDefaults, type EffectiveUserPreferences } fro
 const BOT_AVATARS: Record<string, string> = {
     Ursula: 'avatar/legendary/59_tfc/avatar.webp',
     Scar: 'avatar/legendary/125_rof/avatar.webp',
-    'The Queen': 'avatar/legendary/150_ssk/avatar.webp',
     Morph: 'avatar/legendary/81_ink/avatar.webp',
 };
 
 function botSlugId(username: string): string {
-    return `bot_${username.toLowerCase().trim().replace(/\s+/g, '_')}`;
+    const trimmed = username.toLowerCase().trim();
+    const normalized = trimmed.replace(/\s+/g, '_');
+    return `bot_${normalized}`;
 }
 
 export class BotUser extends User {

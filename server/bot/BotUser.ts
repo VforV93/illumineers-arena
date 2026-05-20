@@ -1,6 +1,7 @@
 import { User } from '../utils/user/User';
 import type { IModerationAction } from '../services/MongoDBInterfaces';
 import { Role } from '../utils/RoleUtils';
+import { botUserIdFromUsername } from '../utils/bot/botUserId';
 import { mergeStoredPreferencesWithDefaults, type EffectiveUserPreferences } from '../utils/user/defaultUserPreferences';
 
 const BOT_AVATARS: Record<string, string> = {
@@ -9,12 +10,6 @@ const BOT_AVATARS: Record<string, string> = {
     Morph: 'avatar/legendary/81_ink/avatar.webp',
 };
 
-function botSlugId(username: string): string {
-    const trimmed = username.toLowerCase().trim();
-    const normalized = trimmed.replace(/\s+/g, '_');
-    return `bot_${normalized}`;
-}
-
 export class BotUser extends User {
     public readonly id: string;
     public readonly username: string;
@@ -22,7 +17,7 @@ export class BotUser extends User {
 
     public constructor(username = 'Bot') {
         super();
-        this.id = botSlugId(username);
+        this.id = botUserIdFromUsername(username);
         this.username = username;
         this._avatar = BOT_AVATARS[username] ?? 'profile-empty.webp';
     }

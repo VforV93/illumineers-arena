@@ -62,12 +62,12 @@ export interface IBotOpponentConfig {
     name: string;
 
     /** When true, the human chooses which of their saved decks the bot plays. */
-    usesPlayerDeck?: boolean;
+    usesPlayerDeck: boolean;
 }
 
 const BOT_OPPONENTS: IBotOpponentConfig[] = [
-    { name: 'Ursula' },
-    { name: 'Scar' },
+    { name: 'Ursula', usesPlayerDeck: false },
+    { name: 'Scar', usesPlayerDeck: false },
     { name: 'Morph', usesPlayerDeck: true },
 ];
 

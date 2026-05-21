@@ -60,12 +60,20 @@ export const BOT_DECK_COLORS: Record<string, string[]> = {
 
 export interface IBotOpponentConfig {
     name: string;
+
+    /** When true, the human chooses which of their saved decks the bot plays. */
+    usesPlayerDeck: boolean;
 }
 
 const BOT_OPPONENTS: IBotOpponentConfig[] = [
-    { name: 'Ursula' },
-    { name: 'Scar' },
+    { name: 'Ursula', usesPlayerDeck: false },
+    { name: 'Scar', usesPlayerDeck: false },
+    { name: 'Morph', usesPlayerDeck: true },
 ];
+
+export function botUsesPlayerSelectedDeck(botOpponentName: string): boolean {
+    return BOT_OPPONENTS.some((b) => b.name === botOpponentName && b.usesPlayerDeck === true);
+}
 
 export function getBotOpponents(): IBotOpponentConfig[] {
     return BOT_OPPONENTS;
@@ -76,4 +84,17 @@ export function getDeckByName(name: string): IDecklistInternal {
         return SCAR_DECK;
     }
     return URSULA_DECK;
+}
+
+export function resolveBotDeck(
+    botOpponentName: string,
+    playerSelectedBotDeck?: IDecklistInternal
+): IDecklistInternal {
+    if (botUsesPlayerSelectedDeck(botOpponentName)) {
+        if (!playerSelectedBotDeck?.deck?.length) {
+            throw new Error(`Bot deck required for opponent "${botOpponentName}"`);
+        }
+        return playerSelectedBotDeck;
+    }
+    return getDeckByName(botOpponentName);
 }

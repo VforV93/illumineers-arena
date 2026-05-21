@@ -224,12 +224,13 @@ const DECK_DEFINITIONS: DeckDefinition[] = [
 const RECENT_SET_IDS = ['set10', 'set11'];
 
 // ---------------------------------------------------------------------------
-// Bot seed data (mirrors BotUser avatars and defaults)
+// Bot seed data (user ids + cardback; avatars are bundled on the client for Role.Bot)
 // ---------------------------------------------------------------------------
 
 const BOT_DEFINITIONS = [
-    { id: 'bot_ursula', username: 'Ursula', avatar: 'avatar/legendary/59_tfc/avatar.webp', cardback: 'cardback/default/lorcana.webp' },
-    { id: 'bot_scar', username: 'Scar', avatar: 'avatar/legendary/125_rof/avatar.webp', cardback: 'cardback/default/lorcana.webp' },
+    { id: 'bot_ursula', username: 'Ursula', cardback: 'cardback/default/lorcana.webp' },
+    { id: 'bot_scar', username: 'Scar', cardback: 'cardback/default/lorcana.webp' },
+    { id: 'bot_morph', username: 'Morph', cardback: 'cardback/default/lorcana.webp' },
 ] as const;
 
 const BOT_DECK_DEFINITIONS: DeckDefinition[] = [
@@ -400,8 +401,7 @@ function getPlayerSnapshot(userId: string): IPlayerSnapshot {
         return {
             userId,
             username: bot.username,
-            role: Role.Common,
-            avatar: bot.avatar,
+            role: Role.Bot,
             cardback: bot.cardback,
         };
     }

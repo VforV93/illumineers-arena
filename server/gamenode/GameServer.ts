@@ -25,7 +25,7 @@ import { RANKED_ELIGIBLE_FORMATS } from '../Settings';
 import { BotUser } from '../bot/BotUser';
 import { BotSocket } from '../bot/BotSocket';
 import { BotPlayer } from '../bot/BotPlayer';
-import { getBotOpponents, getDeckByName } from '../bot/BotDeckProvider';
+import { botUsesPlayerSelectedDeck, getBotOpponents, resolveBotDeck } from '../bot/BotDeckProvider';
 import type { IDecklistInternal, IInternalCardEntry } from '../utils/deck/DeckInterfaces';
 import { authMiddleware, requireCardVariantHandler, requireModerator, requireRole } from '../middleware/AuthMiddleWare';
 import { catalogCache } from '../cosmetics/CatalogCache';
@@ -2049,7 +2049,7 @@ export class GameServer {
 
         app.post('/create-bot-game', authMiddleware(), async (req, res, next) => {
             try {
-                const { deck, botOpponent } = req.body;
+                const { deck, botDeck, botOpponent } = req.body;
                 const user = req.user;
 
                 if (this.rejectIfNewGamesBlocked(res)) {
@@ -2068,11 +2068,40 @@ export class GameServer {
                     });
                 }
 
-                const format = LorcanaGameFormat.Core;
-                await this.processDeckValidation(deck, format, res, async () => {
-                    await this.createBotGame(user, deck, format, botOpponent);
-                    res.status(200).json({ success: true });
-                });
+                const format = LorcanaGameFormat.Infinity;
+                const opponentName = botOpponent ?? 'Ursula';
+
+                const allowedBots = getBotOpponents().map((o) => o.name);
+                if (!allowedBots.includes(opponentName)) {
+                    return res.status(400).json({
+                        success: false,
+                        title: 'Unknown bot opponent',
+                        message: `"${opponentName}" is not an available Practice bot.`,
+                    });
+                }
+
+                if (botUsesPlayerSelectedDeck(opponentName) && (!botDeck?.deck || botDeck.deck.length === 0)) {
+                    return res.status(400).json({
+                        success: false,
+                        title: 'No Bot Deck Selected',
+                        message: `Select a deck for ${opponentName} to play.`,
+                    });
+                }
+
+                const playerDeckErrors = this.deckValidator.validateInternalDeck(deck, format);
+                if (Object.keys(playerDeckErrors).length > 0) {
+                    return res.status(400).json({ success: false, errors: playerDeckErrors });
+                }
+
+                if (botUsesPlayerSelectedDeck(opponentName)) {
+                    const botDeckErrors = this.deckValidator.validateInternalDeck(botDeck, format);
+                    if (Object.keys(botDeckErrors).length > 0) {
+                        return res.status(400).json({ success: false, errors: botDeckErrors });
+                    }
+                }
+
+                await this.createBotGame(user, deck, format, opponentName, botDeck);
+                res.status(200).json({ success: true });
             } catch (err) {
                 logger.error('GameServer (create-bot-game) Server error:', err);
                 next(err);
@@ -2364,7 +2393,8 @@ Please try again in a bit and, thanks a lot for your patience.`,
         user: User,
         deck: any,
         format: LorcanaGameFormat,
-        botOpponentName?: string
+        botOpponentName?: string,
+        playerSelectedBotDeck?: IDecklistInternal
     ) {
         // Create bot user, socket, and player
         const botUser = new BotUser(botOpponentName ?? 'Ursula');
@@ -2409,7 +2439,7 @@ Please try again in a bit and, thanks a lot for your patience.`,
         this.userLobbyMap.set(user.getId(), { lobbyId: lobby.id, role: UserRole.Player });
 
         // Add bot player with its deck and socket
-        const botDeck = getDeckByName(botOpponentName ?? 'Ursula');
+        const botDeck = resolveBotDeck(botOpponentName ?? 'Ursula', playerSelectedBotDeck);
         lobby.createLobbyUser(botUser, botDeck);
         await lobby.addLobbyUserAsync(botUser, botSocket);
 

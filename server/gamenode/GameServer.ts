@@ -528,14 +528,16 @@ export class GameServer {
             const userId = (req as any).user.getId();
             const lobbyEntry = this.userLobbyMap.get(userId);
             const lobby = lobbyEntry ? this.lobbies.get(lobbyEntry.lobbyId) : null;
-            // A finished game (winners declared) keeps the lobby alive for the
-            // end-game popup / rematch flow, but it should not count as an
-            // active game for the "Continue Game" indicator.
-            const gameFinished = !!lobby && lobby.hasOngoingGame() && !lobby.isGameInProgress();
+            // A finished match (Bo1 with a winner, or Bo3 with a decided set)
+            // keeps the lobby alive for the end-game popup / rematch flow, but
+            // it should not count as an active game for the "Continue Game"
+            // indicator. Inter-game Bo3 transitions are NOT finished — the
+            // just-finished game is still on the lobby with winnerNames set
+            // until transitionToNextBo3Game clears it.
             const hasActiveGame =
                 !!lobbyEntry &&
                 lobbyEntry.role !== UserRole.Spectator &&
-                !gameFinished;
+                !lobby?.isMatchFinished();
             return res.status(200).json({ hasActiveGame });
         });
 
@@ -2232,8 +2234,13 @@ Please try again in a bit and, thanks a lot for your patience.`,
             if (previousLobby) {
                 const userLastActivity = previousLobby.getLastActivityForUser(userId);
 
-                const previousGameFinished = previousLobby.hasOngoingGame() && !previousLobby.isGameInProgress();
-                if (previousRole === UserRole.Player && !previousGameFinished) {
+                // Bo1 with a winner, or Bo3 with a decided set — the match
+                // is fully over and the lobby is only kept alive for the
+                // rematch popup. Inter-game Bo3 transitions are NOT finished
+                // (just-finished game still on lobby with winnerNames set),
+                // so the 60s grace timer still applies there.
+                const previousMatchFinished = previousLobby.isMatchFinished();
+                if (previousRole === UserRole.Player && !previousMatchFinished) {
                     if (userLastActivity == null) {
                         return true;
                     }

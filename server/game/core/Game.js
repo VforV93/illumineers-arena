@@ -1950,6 +1950,7 @@ class Game extends EventEmitter {
         // rolls back across these phases — players just don't see the button
         // while Ready/Set/Draw are running.
         if (
+            this.currentPhase === PhaseName.Setup ||
             this.currentPhase === PhaseName.Ready ||
             this.currentPhase === PhaseName.Set ||
             this.currentPhase === PhaseName.Draw

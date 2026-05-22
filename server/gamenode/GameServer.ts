@@ -527,7 +527,15 @@ export class GameServer {
         app.get('/active-game', authMiddleware('active-game'), (req, res) => {
             const userId = (req as any).user.getId();
             const lobbyEntry = this.userLobbyMap.get(userId);
-            const hasActiveGame = !!lobbyEntry && lobbyEntry.role !== UserRole.Spectator;
+            const lobby = lobbyEntry ? this.lobbies.get(lobbyEntry.lobbyId) : null;
+            // A finished game (winners declared) keeps the lobby alive for the
+            // end-game popup / rematch flow, but it should not count as an
+            // active game for the "Continue Game" indicator.
+            const gameFinished = !!lobby && lobby.hasOngoingGame() && !lobby.isGameInProgress();
+            const hasActiveGame =
+                !!lobbyEntry &&
+                lobbyEntry.role !== UserRole.Spectator &&
+                !gameFinished;
             return res.status(200).json({ hasActiveGame });
         });
 
@@ -2224,7 +2232,8 @@ Please try again in a bit and, thanks a lot for your patience.`,
             if (previousLobby) {
                 const userLastActivity = previousLobby.getLastActivityForUser(userId);
 
-                if (previousRole === UserRole.Player) {
+                const previousGameFinished = previousLobby.hasOngoingGame() && !previousLobby.isGameInProgress();
+                if (previousRole === UserRole.Player && !previousGameFinished) {
                     if (userLastActivity == null) {
                         return true;
                     }

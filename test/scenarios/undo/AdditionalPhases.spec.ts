@@ -465,5 +465,63 @@ describe('AdditionalPhases — mulligan-flow rollback', function () {
                     });
             });
         });
+
+        // -------------------------------------------------------------------------
+        // Block: Waiting mulligan player has no undo button.
+        // During SequentialMulliganPrompt, only the player currently being prompted
+        // (game.currentMulliganPlayer) should see the undo button. The other
+        // player has no pending state and accepting their request would roll back
+        // across the deal, leaving the prompt re-queued against an empty hand.
+        // -------------------------------------------------------------------------
+        describe('Waiting mulligan player cannot request undo', function () {
+            it('reports NoSnapshotAvailable for the non-active mulligan player', function () {
+                return contextRef
+                    .setupTestAsync({
+                        phase: 'setup',
+                        player1: {
+                            deck: [
+                                'captain hook_forceful duelist',
+                                'doc_bold knight',
+                                'gaston_arrogant hunter',
+                                'robin hood_archery contestant',
+                                'mickey mouse_true friend',
+                                'elsa_snow queen',
+                                'moana_of motunui',
+                            ]
+                        },
+                        player2: {
+                            deck: [
+                                'captain hook_forceful duelist',
+                                'doc_bold knight',
+                                'gaston_arrogant hunter',
+                                'robin hood_archery contestant',
+                                'mickey mouse_true friend',
+                                'elsa_snow queen',
+                                'moana_of motunui',
+                            ]
+                        },
+                        enableConfirmationToUndo: true
+                    })
+                    .then(function () {
+                        const { context } = contextRef;
+
+                        context.skipDiceRollPhase();
+                        context.selectInitiativePlayer(context.player1);
+
+                        // Player1 is the SequentialMulliganPrompt's choosing player.
+                        expect(context.game.currentMulliganPlayer).toBe(context.player1Object);
+
+                        // The waiting player must not see undo — accepting a request from them
+                        // would roll back the deal and corrupt the mulligan prompt.
+                        expect(contextRef.snapshot.availableQuickSnapshotState(context.player2Object.id))
+                            .toBe(QuickUndoAvailableState.NoSnapshotAvailable);
+
+                        // The active mulligan player still sees an undo affordance (Request mode
+                        // surfaces RequestUndoAvailable on the post-deal Setup snapshot).
+                        expect(contextRef.snapshot.availableQuickSnapshotState(context.player1Object.id))
+                            .not.toBe(QuickUndoAvailableState.NoSnapshotAvailable);
+                    });
+            });
+        });
     });
 });

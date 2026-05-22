@@ -792,7 +792,7 @@ describe('Snapshot types', function () {
         });
 
         describe('During the setup phase — quick rollback chain', function () {
-            it('player1 quick rollback is available after setup phase begins (start-of-setup action snapshot)', function () {
+            it('quick rollback is suppressed during setup for both players (setup choices are not undoable)', function () {
                 return contextRef.setupTestAsync({
                     phase: 'setup',
                     player1: {
@@ -816,13 +816,10 @@ describe('Snapshot types', function () {
                     context.skipDiceRollPhase();
                     context.selectInitiativePlayer(context.player1);
 
-                    // Player1 has taken one setup action (selecting initiative).
-                    // A quick snapshot should exist for both players.
-                    const p1HasQuick = contextRef.snapshot.hasAvailableQuickSnapshot(context.player1Object.id);
-                    const p2HasQuick = contextRef.snapshot.hasAvailableQuickSnapshot(context.player2Object.id);
-
-                    // At least one of them has a quick snapshot available after initiative selection
-                    expect(p1HasQuick || p2HasQuick).toBeTrue();
+                    // Setup choices (initiative, starting-hand deal, mulligan) are
+                    // intentionally not undoable — the mulligan IS the do-over.
+                    expect(contextRef.snapshot.hasAvailableQuickSnapshot(context.player1Object.id)).toBeFalse();
+                    expect(contextRef.snapshot.hasAvailableQuickSnapshot(context.player2Object.id)).toBeFalse();
                 });
             });
 

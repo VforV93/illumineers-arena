@@ -157,7 +157,7 @@ describe('AdditionalPhases — mulligan-flow rollback', function () {
                 });
             });
 
-            it('quick rollback is available for both players after initiative is selected', function () {
+            it('quick rollback is not available for either player during setup (initiative + mulligan)', function () {
                 return contextRef.setupTestAsync({
                     phase: 'setup',
                     player1: {
@@ -180,11 +180,10 @@ describe('AdditionalPhases — mulligan-flow rollback', function () {
                     context.skipDiceRollPhase();
                     context.selectInitiativePlayer(context.player1);
 
-                    const p1HasQuick = contextRef.snapshot.hasAvailableQuickSnapshot(context.player1Object.id);
-                    const p2HasQuick = contextRef.snapshot.hasAvailableQuickSnapshot(context.player2Object.id);
-
-                    // At least one player has a quick snapshot after initiative selection
-                    expect(p1HasQuick || p2HasQuick).toBeTrue();
+                    // Setup choices (initiative, starting-hand deal, mulligan) are
+                    // intentionally not undoable — the mulligan IS the do-over.
+                    expect(contextRef.snapshot.hasAvailableQuickSnapshot(context.player1Object.id)).toBeFalse();
+                    expect(contextRef.snapshot.hasAvailableQuickSnapshot(context.player2Object.id)).toBeFalse();
                 });
             });
         });
@@ -304,12 +303,12 @@ describe('AdditionalPhases — mulligan-flow rollback', function () {
         });
 
         // -------------------------------------------------------------------------
-        // Block 6: Rollback during mulligan with reveal-info flag
-        // Post-deal setup phase snapshot is flagged for confirmation when undo mode is Request
-        // (SetupPhase deals via player.drawCardsToHand, not DrawSystem).
+        // Block 6: Rollback during mulligan
+        // Undo is suppressed during all of Setup (initiative, starting-hand deal,
+        // mulligan) regardless of undo mode — the mulligan is the do-over.
         // -------------------------------------------------------------------------
         describe('Reveal-info gate during mulligan draws', function () {
-            it('after starting hands are dealt, quick undo is RequestUndoAvailable in enableConfirmationToUndo mode', function () {
+            it('after starting hands are dealt, quick undo is suppressed during setup even in enableConfirmationToUndo mode', function () {
                 return contextRef.setupTestAsync({
                     phase: 'setup',
                     player1: {
@@ -342,7 +341,7 @@ describe('AdditionalPhases — mulligan-flow rollback', function () {
                     context.selectInitiativePlayer(context.player1);
 
                     const state = contextRef.snapshot.availableQuickSnapshotState(context.player1Object.id);
-                    expect(state).toBe(QuickUndoAvailableState.RequestUndoAvailable);
+                    expect(state).toBe(QuickUndoAvailableState.NoSnapshotAvailable);
                 });
             });
         });
@@ -511,15 +510,13 @@ describe('AdditionalPhases — mulligan-flow rollback', function () {
                         // Player1 is the SequentialMulliganPrompt's choosing player.
                         expect(context.game.currentMulliganPlayer).toBe(context.player1Object);
 
-                        // The waiting player must not see undo — accepting a request from them
-                        // would roll back the deal and corrupt the mulligan prompt.
+                        // Setup is fully blocked from undo for both players — the
+                        // waiting player can't roll back the deal, and the active
+                        // mulligan player has the mulligan itself as the do-over.
                         expect(contextRef.snapshot.availableQuickSnapshotState(context.player2Object.id))
                             .toBe(QuickUndoAvailableState.NoSnapshotAvailable);
-
-                        // The active mulligan player still sees an undo affordance (Request mode
-                        // surfaces RequestUndoAvailable on the post-deal Setup snapshot).
                         expect(contextRef.snapshot.availableQuickSnapshotState(context.player1Object.id))
-                            .not.toBe(QuickUndoAvailableState.NoSnapshotAvailable);
+                            .toBe(QuickUndoAvailableState.NoSnapshotAvailable);
                     });
             });
         });

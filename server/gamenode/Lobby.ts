@@ -1400,6 +1400,24 @@ export class Lobby {
         return !!this.game && !(this.game.winnerNames?.length > 0);
     }
 
+    /**
+     * A match is "finished" when there is no possibility of continuing play.
+     * For Bo1 that's when the single game has a winner. For Bo3 the match
+     * keeps going across the inter-game transition window (10s timer, or
+     * until both players confirm), so the current game having a winner is
+     * not enough — the set itself must have ended (someone reached 2 wins
+     * or conceded). winHistory.setEndResult is the canonical Bo3 terminator.
+     */
+    public isMatchFinished(): boolean {
+        if (!this.game || !(this.game.winnerNames?.length > 0)) {
+            return false;
+        }
+        if (this.winHistory.gamesToWinMode === GamesToWinMode.BestOfThree) {
+            return !!this.winHistory.setEndResult;
+        }
+        return true;
+    }
+
     public setLobbyOwner(id: string): void {
         this.lobbyOwnerId = id;
     }

@@ -1941,15 +1941,24 @@ class Game extends EventEmitter {
             return QuickUndoAvailableState.NoSnapshotAvailable;
         }
 
-        // Hide undo during Ready/Set/Draw. Without this gate the button briefly
-        // reappears for both players between two passes that end a round —
-        // currentPhase leaves Action, the active-player check above stops firing,
-        // and the snapshot-only checks pass against the StartOfReady quick
-        // snapshot until the next Action phase suppresses it again. The
-        // start-of-Action undo (after a Beginning-phase trigger prompt) still
-        // rolls back across these phases — players just don't see the button
-        // while Ready/Set/Draw are running.
+        // Hide undo during Setup/Ready/Set/Draw.
+        //
+        // Setup: initiative selection, starting-hand deal, and the sequential
+        // mulligan prompt are all transient setup choices — rolling back across
+        // them is more confusing than useful (the mulligan IS the do-over), and
+        // accepting an undo request from the waiting player during a
+        // SequentialMulliganPrompt would roll back across the deal and leave the
+        // prompt re-queued against an empty hand.
+        //
+        // Ready/Set/Draw: without this gate the button briefly reappears for
+        // both players between two passes that end a round — currentPhase leaves
+        // Action, the active-player check above stops firing, and the
+        // snapshot-only checks pass against the StartOfReady quick snapshot
+        // until the next Action phase suppresses it again. The start-of-Action
+        // undo (after a Beginning-phase trigger prompt) still rolls back across
+        // these phases — players just don't see the button while they run.
         if (
+            this.currentPhase === PhaseName.Setup ||
             this.currentPhase === PhaseName.Ready ||
             this.currentPhase === PhaseName.Set ||
             this.currentPhase === PhaseName.Draw

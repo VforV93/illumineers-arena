@@ -1372,6 +1372,31 @@ class Game extends EventEmitter {
     }
 
     /**
+     * Idempotent variant of {@link attachLobbyUser}. Used by the lobby's reconnect
+     * path after a game restore (`replayFromSessionAsync` skips the initial
+     * attachment because no socket-bound User exists at boot), so the first
+     * reconnect must wire it up while subsequent reconnects must not re-trigger
+     * the "already set" assertion.
+     * @param {string} playerId
+     * @param {any} lobbyUser
+     * @returns {boolean} true if a new attachment happened, false if already attached
+     */
+    attachLobbyUserIfMissing(playerId, lobbyUser) {
+        if (!Object.prototype.hasOwnProperty.call(this.playersAndSpectators, playerId)) {
+            return false;
+        }
+        const player = this.playersAndSpectators[playerId];
+        if (!this.isPlayer(player)) {
+            return false;
+        }
+        if (player.lobbyUser) {
+            return false;
+        }
+        player.setLobbyUser(lobbyUser);
+        return true;
+    }
+
+    /**
      * Get all players (not spectators) with the first player at index 0
      * @returns {Player[]} Array of Player objects
      */

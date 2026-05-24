@@ -720,7 +720,12 @@ export class Lobby {
         // the reconnecting client gets a fresh authoritative state instead of waiting for the next
         // gameplay-triggered push.
         if (this.game) {
-            this.sendGameState(this.game, true);
+            // After a game restore (`replayFromSessionAsync`), `attachLobbyUser`
+            // was skipped at boot because no socket-bound User existed yet. The
+            // first reconnect must wire it up so end-of-game stats can resolve
+            // the authenticated user; subsequent reconnects no-op.
+            this.game.attachLobbyUserIfMissing(user.getId(), socket.user);
+            this.sendGameState(this.game);
             this.sendLobbyState();
             return Promise.resolve();
         }
@@ -2870,7 +2875,8 @@ export class Lobby {
      *      order, using the same dispatch path as `onGameMessage`.
      *
      * Skipped relative to the normal start path:
-     *   - `attachLobbyUser` — no socket-bound User instances at boot
+     *   - `attachLobbyUser` — no socket-bound User instances at boot; the lobby
+     *     wires this up on the first reconnect via `attachLobbyUserIfMissing`
      *   - `registerDisconnect` — no sockets yet
      *   - spectator re-attachment, `sendLobbyState`, `sendGameState`
      *   - `createGameSessionAsync` — the session record already exists in Mongo

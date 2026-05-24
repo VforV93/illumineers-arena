@@ -4,6 +4,7 @@ import type { Role, RoleSource } from '../utils/RoleUtils';
 import type { GamesToWinMode, IGameWinHistory, LorcanaGameFormat, Bo3SetEndedReason, MatchmakingType } from '../LorcanaGameFormat';
 import type { ISerializedMessage } from '../game/Interfaces';
 import type { IGlicko2Rating, IRankingEntry, RankTier, ITierDefinition, IStreakBonus } from '../ranking/RankingTypes';
+import type { IDecklistInternal } from '../utils/deck/DeckInterfaces';
 
 export enum ModerationType {
     Mute = 'Mute',
@@ -264,6 +265,80 @@ export interface IGameRecordEntity {
     rankingConfigId?: string;   // composite "setId:vVersion" e.g. "WIL:v1" — references RANK_rankingConfig
     player1RankSnapshot?: IPlayerRankSnapshot;
     player2RankSnapshot?: IPlayerRankSnapshot;
+}
+
+/**
+ * Per-player reconstruction inputs needed to rebuild the Game/Player object
+ * graph when replaying a persisted command log.
+ *
+ * Array index in {@link IGameSessionEntity.players} defines the order in which
+ * users are passed back through `Lobby.buildGameSettings()` on rehydration,
+ * preserving the same player-construction order as the original game start.
+ */
+export interface IGameSessionPlayer {
+    userId: string;
+    username: string;
+    avatar: string;
+    background: string;
+    dice: DiceCustomization;
+    cardback: string;
+    role: Role;
+    inkColors: string[];
+    deckList: IDecklistInternal;  // Deck.originalDeckList — re-instantiable via `new Deck(deckList, cardDataGetter)`
+}
+
+/**
+ * One persisted, replayable command from a game's input stream. Captured as
+ * each mutating command flows through `Lobby.onGameMessage` so that on a
+ * fresh container the engine can be brought back to current state by replaying
+ * the log against a freshly-constructed Game.
+ */
+export interface IGameCommandLogEntry {
+    seq: number;          // monotonic per-game sequence; replay verifies ordering
+    command: string;      // method name on Game (e.g. 'menuButton', 'directAction')
+    userId: string;       // socket.user.getId() at the time of the command
+    args: unknown[];      // command arguments (must be JSON-serializable)
+    timestamp: string;    // ISO — informational only
+}
+
+/**
+ * Active in-progress game session persisted as a replay-log so the next
+ * container can rehydrate ongoing games on boot. Distinct from IGameRecordEntity
+ * (immutable post-game record); session docs are short-lived (TTL'd) and deleted
+ * once the game finishes.
+ *
+ * Determinism guarantee: with `rngSeed` plumbed into the engine's
+ * SeedrandomRandomness and the full `commands` log replayed in order, the
+ * resulting Game state is byte-identical to the original.
+ */
+export interface IGameSessionEntity {
+    _id?: string;
+    gameId: string;             // unique per active game (Game.id)
+    lobbyId: string;             // for routing reconnects to the right Lobby
+    matchId?: string;            // present for Bo3 sets
+
+    // Reconstruction inputs (rebuild Game from scratch via the normal start path)
+    players: IGameSessionPlayer[];   // construction order is implicit in array order
+    gameFormat: LorcanaGameFormat;
+    gamesToWinMode: GamesToWinMode;
+    matchmakingType: MatchmakingType;
+
+    // Determinism inputs
+    rngSeed: string;            // seed for SeedrandomRandomness — same seed → same RNG sequence
+
+    /**
+     * Player ID forwarded to GameConfiguration.preselectedFirstPlayerId at
+     * game start (loser of previous game in a Bo3 set, or undefined for a
+     * random first-player roll). Captured here so the replayed game makes
+     * the same first-player decision.
+     */
+    preselectedFirstPlayerId?: string;
+
+    // Replay log — every mutating command since game start, in order
+    commands: IGameCommandLogEntry[];
+
+    createdAt: string;           // ISO timestamp
+    expireAt: Date;              // TTL marker — Mongo TTL index sweeps these
 }
 
 // Interface for variant card preferences

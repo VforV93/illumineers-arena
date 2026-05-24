@@ -34,6 +34,7 @@ import { SimpleActionTimer } from '../game/core/actionTimer/SimpleActionTimer';
 import { PlayerTimeRemainingStatus } from '../game/core/actionTimer/IActionTimer';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
 import type { IBo3SetEndResultEntity, IGameRecordEntity, IPlayerRankSnapshot, IPlayerSnapshot, GameResult, DiceCustomization } from '../services/MongoDBInterfaces';
+import type { IGameCommandLogEntry, IGameSessionEntity, IGameSessionPlayer } from '../services/MongoDBInterfaces';
 import { getRuntimeSettings } from '../runtimeSettings';
 import { BOT_DECK_COLORS } from '../bot/BotDeckProvider';
 import { DeckStatsService, buildStatsContextAsync } from '../services/DeckStatsService';
@@ -171,6 +172,42 @@ export class Lobby {
     private claimVictoryAutoForfeitTimer: NodeJS.Timeout | null = null;
 
     private persistedGameIds = new Set<string>();
+
+    /**
+     * Seed used by the current game's PRNG. Generated once per game start
+     * (or restored from a persisted session on rehydration) and forwarded to
+     * the engine via GameConfiguration.rngSeed. Required for deterministic
+     * replay-log resume after a deploy.
+     */
+    private _currentRngSeed: string | null = null;
+
+    /**
+     * Monotonic sequence number for the active game's persisted command log.
+     * Resets at every game start and increments once per logged command.
+     */
+    private _currentCommandSeq = 0;
+
+    /**
+     * When set, `buildGameSettings` uses this value for the engine's
+     * `preselectedFirstPlayerId` instead of running `determineFirstPlayer()`.
+     * Populated only on the resume path (replay-log rehydration) so the
+     * replayed game makes the same first-player decision as the original.
+     *
+     * Sentinel: `undefined` → not in resume mode (use determineFirstPlayer);
+     * `string` → use the override; `null` is intentionally absent (we drop the
+     * field from session docs when the original was random).
+     */
+    private _resumePreselectedFirstPlayerId: string | undefined = undefined;
+    private _resumeOverrideActive = false;
+
+    /**
+     * Original game.id from the persisted session, threaded through
+     * `buildGameSettings` so the rehydrated Game keeps the same identity. Without
+     * this, a fresh uuid would be assigned and `appendCommandToGameSessionAsync`
+     * (keyed on game.id) would never find the existing session — new moves on the
+     * resumed game would silently fail to persist.
+     */
+    private _resumeGameId: string | null = null;
 
     /**
      * Buffers per-game results for Bo3 matches. Applied only when the match is definitively
@@ -1652,6 +1689,14 @@ export class Lobby {
                 this.freeChatRequestInitiatorId = null;
             }
             this.statsUpdateStatus.clear();
+            // Fresh seed + reset replay log counter per game start so each game in a Bo3 set
+            // is independently replayable. Also clear any leftover resume-mode overrides
+            // (e.g. if the previous game in a Bo3 set was rehydrated from a session).
+            this._currentRngSeed = uuid();
+            this._currentCommandSeq = 0;
+            this._resumeGameId = null;
+            this._resumeOverrideActive = false;
+            this._resumePreselectedFirstPlayerId = undefined;
             const game = new Game(this.buildGameSettings(), { router: this });
             this.game = game;
             game.started = true;
@@ -1679,6 +1724,11 @@ export class Lobby {
             });
 
             await game.initialiseAsync();
+
+            // Persist the active game session (seed + reconstruction inputs + empty replay log)
+            // so a fresh container can rehydrate this game on boot. Failures are logged but
+            // never block the game from starting — resume support is best-effort.
+            void this.createGameSessionAsync();
 
             // Cache ranked tier for game preview
             if (this.matchmakingType === MatchmakingType.Ranked) {
@@ -1825,7 +1875,7 @@ export class Lobby {
         );
 
         return {
-            id: uuid(),
+            id: this._resumeOverrideActive && this._resumeGameId ? this._resumeGameId : uuid(),
             allowSpectators: false,
             owner: 'Order66',
             gameMode: GameMode.Core,
@@ -1833,7 +1883,10 @@ export class Lobby {
             cardDataGetter: this.cardDataGetter,
             useActionTimer: this.useActionTimers,
             undoMode: this.undoMode,
-            preselectedFirstPlayerId: this.determineFirstPlayer(),
+            preselectedFirstPlayerId: this._resumeOverrideActive
+                ? this._resumePreselectedFirstPlayerId
+                : this.determineFirstPlayer(),
+            rngSeed: this._currentRngSeed ?? undefined,
             pushUpdate: () => this.sendGameState(this.game),
             buildSafeTimeout: (callback: () => void, delayMs: number, errorMessage: string) =>
                 this.buildSafeTimeout(callback, delayMs, errorMessage),
@@ -2068,6 +2121,18 @@ export class Lobby {
             if (command !== 'chat' && this.claimVictoryAvailable) {
                 this.maybeAutoResetClaimVictory();
             }
+
+            // Persist the command to the replay log so a fresh container can rehydrate this
+            // game on boot. Awaited (not fire-and-forget) so we don't send updated state to
+            // clients before the command is durably logged — that ordering is what makes
+            // replay-log resume safe under deploy.
+            await this.appendCommandToSessionAsync({
+                seq: ++this._currentCommandSeq,
+                command,
+                userId: actingUserId,
+                args,
+                timestamp: new Date().toISOString(),
+            });
 
             this.sendGameState(this.game);
         } catch (error) {
@@ -2788,6 +2853,237 @@ export class Lobby {
             logger.info(`Lobby ${this.id}: Saved game record ${game.id}`, { lobbyId: this.id, sequenceNumber: resolvedSequenceNumber });
         } catch (error) {
             logger.error(`Lobby ${this.id}: Failed to save game record`, { error: { message: error.message, stack: error.stack }, lobbyId: this.id, gameId: game.id });
+        }
+
+        // Game has finished — drop the active session so it isn't replayed on next boot.
+        void this.deleteGameSessionAsync(game.id);
+    }
+
+    /**
+     * Rebuilds this lobby's game from a persisted replay-log session:
+     *   1. Reconstructs LobbyUserWrappers (with decks) from session.players.
+     *   2. Restores the original RNG seed + first-player preselection so the
+     *      replayed game makes byte-identical engine decisions.
+     *   3. Creates a fresh Game and runs `initialiseAsync` (cards built,
+     *      pipeline seeded with ChooseFirstPlayerPhase / SetupPhase / beginRound).
+     *   4. Replays each command in `session.commands` against the engine, in
+     *      order, using the same dispatch path as `onGameMessage`.
+     *
+     * Skipped relative to the normal start path:
+     *   - `attachLobbyUser` — no socket-bound User instances at boot
+     *   - `registerDisconnect` — no sockets yet
+     *   - spectator re-attachment, `sendLobbyState`, `sendGameState`
+     *   - `createGameSessionAsync` — the session record already exists in Mongo
+     *
+     * Errors during individual command replay are logged but don't abort the
+     * loop; a stale or malformed entry shouldn't sabotage the whole rehydration.
+     */
+    public async replayFromSessionAsync(session: IGameSessionEntity): Promise<void> {
+        try {
+            this.gameStarting = true;
+
+            // 1. Restore identity + determinism inputs
+            this._currentMatchId = session.matchId ?? this._currentMatchId;
+            this._currentRngSeed = session.rngSeed;
+            this._currentCommandSeq = session.commands.length;
+            this._resumeGameId = session.gameId;
+            if (session.preselectedFirstPlayerId !== undefined) {
+                this._resumePreselectedFirstPlayerId = session.preselectedFirstPlayerId;
+            }
+            this._resumeOverrideActive = true;
+
+            // 2. Reconstruct the lobby's users (no sockets — they reconnect later)
+            this.users = session.players.map((p) => ({
+                id: p.userId,
+                username: p.username,
+                avatar: p.avatar,
+                background: p.background,
+                cardback: p.cardback,
+                dice: p.dice,
+                role: p.role,
+                state: 'disconnected',
+                ready: false,
+                socket: null,
+                deck: new Deck(p.deckList, this.cardDataGetter),
+                reportedBugs: 0,
+                inkColors: p.inkColors,
+            }));
+
+            // 3. Build engine (uses the seed + preselectedFirstPlayerId override)
+            const game = new Game(this.buildGameSettings(), { router: this });
+            this.game = game;
+            game.started = true;
+
+            for (const user of this.users) {
+                Contract.assertNotNullLike(user.deck, `Resume: user ${user.id} has no deck`);
+                game.selectDeck(user.id, user.deck);
+            }
+
+            await game.initialiseAsync();
+
+            // 4. Replay every persisted command, in order, mirroring onGameMessage.
+            // `game.isReplaying` tells UiPrompt to skip its UUID equality assertion —
+            // prompt UUIDs are non-deterministic per-instance, so the original log's
+            // UUIDs won't match the freshly-rebuilt prompts here.
+            game.isReplaying = true;
+            for (const entry of session.commands) {
+                if (game.winnerNames?.length > 0) {
+                    // Game finished mid-replay (e.g., concede was the last command).
+                    // Stop draining the rest of the log.
+                    break;
+                }
+                if (!game[entry.command] || typeof game[entry.command] !== 'function') {
+                    logger.warn(`Lobby ${this.id}: replay skipping unknown command`, { lobbyId: this.id, gameId: session.gameId, command: entry.command, seq: entry.seq });
+                    continue;
+                }
+                try {
+                    await game[entry.command](entry.userId, ...entry.args);
+                    game.continue();
+                } catch (error) {
+                    logger.error(`Lobby ${this.id}: replay error`, {
+                        lobbyId: this.id,
+                        gameId: session.gameId,
+                        seq: entry.seq,
+                        command: entry.command,
+                        error: error instanceof Error ? { message: error.message, stack: error.stack } : String(error),
+                    });
+                }
+            }
+
+            game.isReplaying = false;
+            this.gameStarting = false;
+            this._resumeOverrideActive = false;
+            logger.info(`Lobby ${this.id}: replay complete`, { lobbyId: this.id, gameId: game.id, replayed: session.commands.length, round: game.roundNumber });
+        } catch (error) {
+            if (this.game) {
+                this.game.isReplaying = false;
+            }
+            this.gameStarting = false;
+            this._resumeOverrideActive = false;
+            logger.error(`Lobby ${this.id}: replayFromSessionAsync failed`, {
+                lobbyId: this.id,
+                gameId: session.gameId,
+                error: error instanceof Error ? { message: error.message, stack: error.stack } : String(error),
+            });
+            throw error;
+        }
+    }
+
+    /**
+     * Persists an initial game session record (seed + reconstruction inputs +
+     * empty command log) so a fresh container can rehydrate this game on boot.
+     *
+     * Subsequent commands flowing through `onGameMessage` are appended to the
+     * `commands` array via `appendCommandToGameSessionAsync` for replay.
+     *
+     * Best-effort — logged-and-swallowed on failure. Resume isn't a hard
+     * dependency of gameplay; if Mongo is down, games still play normally.
+     */
+    private async createGameSessionAsync(): Promise<void> {
+        const game = this.game;
+        if (!game?.id) {
+            return;
+        }
+        if (!this._currentRngSeed) {
+            logger.warn(`Lobby ${this.id}: missing rng seed at session create, skipping`, { lobbyId: this.id, gameId: game.id });
+            return;
+        }
+
+        try {
+            const mongoService = await getMongoDbServiceAsync();
+            if (!mongoService) {
+                return;
+            }
+
+            const players: IGameSessionPlayer[] = [];
+            for (const user of this.users) {
+                if (!user.deck) {
+                    return;
+                }
+                players.push({
+                    userId: user.id,
+                    username: user.username,
+                    avatar: user.avatar,
+                    background: user.background,
+                    dice: user.dice,
+                    cardback: user.cardback,
+                    role: user.role,
+                    inkColors: user.inkColors,
+                    deckList: user.deck.originalDeckList,
+                });
+            }
+
+            const now = new Date();
+            const SESSION_TTL_MS = 24 * 60 * 60 * 1000;
+
+            const session: IGameSessionEntity = {
+                gameId: game.id,
+                lobbyId: this.id,
+                matchId: this._currentMatchId,
+                players,
+                gameFormat: this.gameFormat,
+                gamesToWinMode: this.gamesToWinMode,
+                matchmakingType: this.matchmakingType,
+                rngSeed: this._currentRngSeed,
+                preselectedFirstPlayerId: game.preselectedFirstPlayerId ?? undefined,
+                commands: [],
+                createdAt: now.toISOString(),
+                expireAt: new Date(now.getTime() + SESSION_TTL_MS),
+            };
+
+            await mongoService.saveGameSessionAsync(session);
+            logger.info(`Lobby ${this.id}: created game session record`, { lobbyId: this.id, gameId: game.id });
+        } catch (error) {
+            logger.error(`Lobby ${this.id}: failed to create game session record`, {
+                lobbyId: this.id,
+                gameId: game.id,
+                error: error instanceof Error ? { message: error.message, stack: error.stack } : String(error),
+            });
+        }
+    }
+
+    /**
+     * Appends one command to the active game session's replay log. Awaited
+     * inline from `onGameMessage` so commands are durably persisted before
+     * clients see the resulting state.
+     *
+     * Errors are logged but never thrown — losing one log entry degrades the
+     * resume guarantee for that game but doesn't break gameplay.
+     */
+    private async appendCommandToSessionAsync(entry: IGameCommandLogEntry): Promise<void> {
+        const game = this.game;
+        if (!game?.id) {
+            return;
+        }
+        try {
+            const mongoService = await getMongoDbServiceAsync();
+            if (!mongoService) {
+                return;
+            }
+            await mongoService.appendCommandToGameSessionAsync(game.id, entry);
+        } catch (error) {
+            logger.warn(`Lobby ${this.id}: failed to append command to session log`, {
+                lobbyId: this.id,
+                gameId: game.id,
+                seq: entry.seq,
+                error: error instanceof Error ? error.message : String(error),
+            });
+        }
+    }
+
+    private async deleteGameSessionAsync(gameId: string): Promise<void> {
+        try {
+            const mongoService = await getMongoDbServiceAsync();
+            if (!mongoService) {
+                return;
+            }
+            await mongoService.deleteGameSessionAsync(gameId);
+        } catch (error) {
+            logger.warn(`Lobby ${this.id}: failed to delete game session`, {
+                lobbyId: this.id,
+                gameId,
+                error: error instanceof Error ? error.message : String(error),
+            });
         }
     }
 

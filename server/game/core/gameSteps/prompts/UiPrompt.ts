@@ -98,7 +98,7 @@ export abstract class UiPrompt extends BaseStep {
      * shouldn't be able to silently undo. Subclasses override to opt out (e.g. pure
      * yes/no confirmations that reveal nothing).
      */
-    // eslint-disable-next-line @typescript-eslint/class-literal-property-style
+
     protected isOpponentRevealNewInfoPrompt(): boolean {
         return true;
     }

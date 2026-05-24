@@ -43,6 +43,7 @@ import { pickerService } from '../cosmetics/PickerService';
 import { UserFactory } from '../utils/user/UserFactory';
 import { Role, RoleSource } from '../utils/RoleUtils';
 import { getMongoDbServiceAsync } from '../services/MongoDBService';
+import type { IGameSessionEntity } from '../services/MongoDBInterfaces';
 import {
     handleKofiWebhook,
     handleLinkKofiEmail,
@@ -210,11 +211,19 @@ export class GameServer {
             logger.warn('GameServer: MongoDB not available during startup; ranking config will use defaults');
         }
 
-        return new GameServer(
+        const gameServer = new GameServer(
             cardDataGetter,
             await DeckValidator.createAsync(cardDataGetter),
             testGameBuilder
         );
+
+        // Rehydrate any in-progress games from persisted replay logs before opening
+        // socket connections to clients. The io.use middleware below 503s incoming
+        // connections until this finishes — that's the cross-deploy resume gate.
+        await gameServer.rehydrateGamesAsync();
+        gameServer.markRehydrationComplete();
+
+        return gameServer;
     }
 
     private static getTestGameBuilder() {
@@ -233,6 +242,14 @@ export class GameServer {
     private static readonly MATCHMAKING_DECLINE_COOLDOWN_SECONDS = 45;
 
     private readonly lobbies = new Map<string, Lobby>();
+
+    /**
+     * False until `rehydrateGamesAsync` has finished replaying all persisted
+     * sessions. While false, the io.use gate rejects incoming socket connections
+     * with a 503 — preventing reconnecting clients from racing the rehydration
+     * (and getting routed into an empty `userLobbyMap`).
+     */
+    private _rehydrationReady = false;
     // Seconds-based cooldowns that block a user from re-entering the queue too
     // quickly after either an unintentional matchmaking-phase drop or an
     // explicit decline. See `canUserJoinNewLobby` / `getDeclineCooldownRemainingSeconds`.
@@ -295,6 +312,15 @@ export class GameServer {
                 origin: env.corsOrigins,
                 methods: ['GET', 'POST']
             }
+        });
+
+        // Reconnect gate — block socket connections until rehydration finishes so
+        // reconnecting clients don't get routed into an empty userLobbyMap.
+        this.io.use((_socket, next) => {
+            if (!this._rehydrationReady) {
+                return next(new Error('Server warming up'));
+            }
+            return next();
         });
 
         // Setup Socket.IO middleware for Next-auth token verification
@@ -2923,6 +2949,90 @@ Please try again in a bit and, thanks a lot for your patience.`,
         lobby.cleanLobby();
     }
 
+
+    /**
+     * Fetches every persisted game session from Mongo and rehydrates the
+     * corresponding lobbies by replaying their command logs against fresh Game
+     * instances. Called once on boot, before clients are allowed to connect.
+     *
+     * Per-session failures are logged + skipped — one malformed log shouldn't
+     * sink the whole rehydration. Sessions that successfully rehydrate are
+     * registered into `lobbies` and `userLobbyMap` so reconnecting users find
+     * their game via the existing `/active-game` lookup path.
+     *
+     * Empty in tests / fresh installs (no sessions in Mongo) — completes in ms.
+     */
+    public async rehydrateGamesAsync(): Promise<void> {
+        const mongoService = await getMongoDbServiceAsync();
+        if (!mongoService) {
+            logger.warn('GameServer: MongoDB unavailable at rehydration; skipping');
+            return;
+        }
+
+        let sessions: IGameSessionEntity[] = [];
+        try {
+            sessions = await mongoService.getAllGameSessionsAsync();
+        } catch (error) {
+            logger.error('GameServer: failed to fetch game sessions for rehydration', {
+                error: error instanceof Error ? { message: error.message, stack: error.stack } : String(error),
+            });
+            return;
+        }
+
+        if (sessions.length === 0) {
+            logger.info('GameServer: no game sessions to rehydrate');
+            return;
+        }
+
+        logger.info(`GameServer: rehydrating ${sessions.length} game session(s) from replay log`);
+
+        let restored = 0;
+        for (const session of sessions) {
+            try {
+                const lobby = new Lobby(
+                    `Resumed Game ${session.gameId.substring(0, 6)}`,
+                    session.matchmakingType,
+                    session.gameFormat,
+                    session.gamesToWinMode,
+                    this.cardDataGetter,
+                    this.deckValidator,
+                    this,
+                    this.discordDispatcher,
+                    this.testGameBuilder
+                );
+
+                await lobby.replayFromSessionAsync(session);
+
+                this.lobbies.set(lobby.id, lobby);
+                for (const player of session.players) {
+                    this.userLobbyMap.set(player.userId, { lobbyId: lobby.id, role: UserRole.Player });
+                }
+                restored++;
+            } catch (error) {
+                logger.error(`GameServer: failed to rehydrate game ${session.gameId}, skipping`, {
+                    gameId: session.gameId,
+                    lobbyId: session.lobbyId,
+                    error: error instanceof Error ? { message: error.message, stack: error.stack } : String(error),
+                });
+                // Drop the unreplayable session so it doesn't keep failing on the next boot.
+                try {
+                    await mongoService.deleteGameSessionAsync(session.gameId);
+                } catch {
+                    // Best effort.
+                }
+            }
+        }
+
+        logger.info(`GameServer: rehydration done — ${restored}/${sessions.length} restored`);
+    }
+
+    /**
+     * Flips the rehydration gate so the io.use middleware starts accepting
+     * client connections. Called from createAsync after rehydrateGamesAsync.
+     */
+    public markRehydrationComplete(): void {
+        this._rehydrationReady = true;
+    }
 
     public onQueueSocketDisconnected(socket: Socket, player: QueuedPlayer) {
         if (!socket?.socket || !player?.user) {

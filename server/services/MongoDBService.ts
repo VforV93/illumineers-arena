@@ -12,6 +12,8 @@ import type {
     IVariantCardPreferencesEntity,
     IServerSettingsEntity,
     IGameRecordEntity,
+    IGameSessionEntity,
+    IGameCommandLogEntry,
     IBo3SetEndResultEntity,
     ILorcanaSetEntity,
     ISetGameStatsEntity,
@@ -62,6 +64,7 @@ export const COLLECTION_NAMES = {
     VARIANT_CARD_PREFERENCES: 'variantCardPreferences',
     EMAIL_WHITELIST: 'emailWhitelist',
     GAME_RECORDS: 'gameRecords',
+    GAME_SESSIONS: 'gameSessions',
     LORCANA_SETS: 'lorcanaSets',
     SERVER_SETTINGS: 'serverSettings',
     PROCESSED_KOFI_WEBHOOKS: 'KOFI_processedWebhooks',
@@ -271,6 +274,12 @@ class MongoDBService {
 
             // Game records: endedAt for daily aggregation range queries
             await gameRecords.createIndex({ endedAt: 1 });
+
+            // Active game sessions (replay logs) — unique per active game, TTL sweep on expireAt
+            const gameSessions = this.db.collection(COLLECTION_NAMES.GAME_SESSIONS);
+            await gameSessions.createIndex({ gameId: 1 }, { unique: true });
+            await gameSessions.createIndex({ lobbyId: 1 });
+            await gameSessions.createIndex({ expireAt: 1 }, { expireAfterSeconds: 0 });
 
             // Deck stats collection indexes
             const deckStats = this.db.collection(COLLECTION_NAMES.STATS_DECK_STATS);
@@ -1062,6 +1071,50 @@ class MongoDBService {
 
             return { success: true };
         }, 'Error saving game record');
+    }
+
+    // Game Session Methods (active replay logs for cross-deploy resume)
+    public saveGameSessionAsync(session: IGameSessionEntity) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.GAME_SESSIONS);
+            await collection.replaceOne(
+                { gameId: session.gameId },
+                session,
+                { upsert: true }
+            );
+            return { success: true };
+        }, 'Error saving game session');
+    }
+
+    public getAllGameSessionsAsync(): Promise<IGameSessionEntity[]> {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection<IGameSessionEntity>(COLLECTION_NAMES.GAME_SESSIONS);
+            return await collection.find({}).toArray();
+        }, 'Error fetching game sessions');
+    }
+
+    public deleteGameSessionAsync(gameId: string) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.GAME_SESSIONS);
+            await collection.deleteOne({ gameId });
+            return { success: true };
+        }, 'Error deleting game session');
+    }
+
+    /**
+     * Atomically appends a single command to a game session's replay log via $push.
+     * Called inline from Lobby.onGameMessage after the engine accepts the command,
+     * adding one Mongo write per move on the hot path.
+     */
+    public appendCommandToGameSessionAsync(gameId: string, entry: IGameCommandLogEntry) {
+        return this.executeDbOperationAsync(async () => {
+            const collection = this.db.collection(COLLECTION_NAMES.GAME_SESSIONS);
+            await collection.updateOne(
+                { gameId },
+                { $push: { commands: entry } } as unknown as UpdateFilter<Document>
+            );
+            return { success: true };
+        }, 'Error appending command to game session');
     }
 
     /**

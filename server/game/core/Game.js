@@ -283,6 +283,16 @@ class Game extends EventEmitter {
         this.started = false;
         this.statsUpdated = false;
 
+        /**
+         * True while {@link Lobby.replayFromSessionAsync} is feeding persisted
+         * commands through the engine on container boot. UiPrompt.checkPlayerAndUuid
+         * skips its UUID equality assertion when this is set, because prompt UUIDs
+         * are generated per-instance (`uuid()` at construction) and therefore differ
+         * between the original game and the replay.
+         * @type {boolean}
+         */
+        this.isReplaying = false;
+
         this.playersAndSpectators = {};
 
         // SnapshotManager owns the GameStateManager registry; `this.gameObjectManager` is
@@ -365,7 +375,7 @@ class Game extends EventEmitter {
 
         this.stateWatcherRegistrar = new StateWatcherRegistrar(this);
         this.movedCards = [];
-        this.randomGenerator = new SeedrandomRandomness();
+        this.randomGenerator = new SeedrandomRandomness(details.rngSeed);
         this.cardDataGetter = details.cardDataGetter;
 
         /** @type {import('../Interfaces').IClientUIProperties} */
@@ -1035,7 +1045,15 @@ class Game extends EventEmitter {
      * Sets up Player objects, creates allCards, starts the game pipeline
      */
     async initialiseAsync() {
-        await Promise.all(this.getPlayers().map((player) => player.initialiseAsync()));
+        // Serial player init (not Promise.all) so GameObject UUIDs are assigned in a
+        // deterministic order. Each Player.initialiseAsync builds the player's deck via
+        // async Mongo lookups (variant card prefs) — running them in parallel means
+        // card-construction interleaving depends on Mongo response timing, which breaks
+        // replay-log resume: the persisted command log references UUIDs from the
+        // original game's interleaving, but a fresh replay would assign different ones.
+        for (const player of this.getPlayers()) {
+            await player.initialiseAsync();
+        }
 
         this.state.allCards = this.getPlayers().reduce(
             (cards, player) => {

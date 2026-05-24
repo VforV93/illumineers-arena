@@ -28,6 +28,14 @@ export interface GameConfiguration {
     preselectedFirstPlayerId?: string;
 
     /**
+     * Seed for the engine's PRNG. When provided, gameplay is deterministic
+     * given the same command sequence — required for replay-log resume after a
+     * container redeploy. Generated once at game start by the Lobby and
+     * persisted to the gameSession record.
+     */
+    rngSeed?: string;
+
+    /**
      * Snapshot/undo mode for the game. Defaults to {@link UndoMode.Disabled}. Tests opt into
      * {@link UndoMode.Free} via the undo harness; production lobbies pick Disabled or Request.
      */

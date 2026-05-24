@@ -89,11 +89,35 @@ export class DefeatCardSystem<TContext extends AbilityContext = AbilityContext, 
             if (card.parentLocation !== null) {
                 card.removeFromLocation();
             }
+            event.context.game.addAnimationEvent({
+                type: 'BANISH_CARD',
+                payload: {
+                    cardId: card.uuid,
+                    cardDefinitionId: card.internalName,
+                    controllerId: card.controller.id,
+                },
+            });
             card.moveTo(ZoneName.Discard);
         } else if (card.isLocation()) {
             card.emptyLocation();
+            event.context.game.addAnimationEvent({
+                type: 'BANISH_CARD',
+                payload: {
+                    cardId: card.uuid,
+                    cardDefinitionId: card.internalName,
+                    controllerId: card.controller.id,
+                },
+            });
             card.moveTo(ZoneName.Discard);
         } else {
+            event.context.game.addAnimationEvent({
+                type: 'BANISH_CARD',
+                payload: {
+                    cardId: card.uuid,
+                    cardDefinitionId: card.internalName,
+                    controllerId: card.controller.id,
+                },
+            });
             card.moveTo(ZoneName.Discard);
         }
     }

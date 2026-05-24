@@ -407,6 +407,15 @@ export interface IInkCardAnimationEvent extends IAnimationEventBase {
     };
 }
 
+export interface IBanishCardAnimationEvent extends IAnimationEventBase {
+    type: 'BANISH_CARD';
+    payload: {
+        cardId: string;
+        cardDefinitionId: string;
+        controllerId: string;
+    };
+}
+
 /** Union of all animation events. Add new variants as phases progress. */
 export type IAnimationEvent =
   | IPlayCardAnimationEvent
@@ -414,7 +423,8 @@ export type IAnimationEvent =
   | IDrawCardAnimationEvent
   | IChallengeDamageAnimationEvent
   | IGainLoreAnimationEvent
-  | IInkCardAnimationEvent;
+  | IInkCardAnimationEvent
+  | IBanishCardAnimationEvent;
 
 export interface ISetId {
     set: string;

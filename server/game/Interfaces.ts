@@ -399,13 +399,22 @@ export interface IGainLoreAnimationEvent extends IAnimationEventBase {
     };
 }
 
+export interface IInkCardAnimationEvent extends IAnimationEventBase {
+    type: 'INK_CARD';
+    payload: {
+        playerId: string;
+        cardId: string;
+    };
+}
+
 /** Union of all animation events. Add new variants as phases progress. */
 export type IAnimationEvent =
   | IPlayCardAnimationEvent
   | IPlayActionAnimationEvent
   | IDrawCardAnimationEvent
   | IChallengeDamageAnimationEvent
-  | IGainLoreAnimationEvent;
+  | IGainLoreAnimationEvent
+  | IInkCardAnimationEvent;
 
 export interface ISetId {
     set: string;

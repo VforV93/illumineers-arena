@@ -37,6 +37,13 @@ export class InkCardSystem<TContext extends AbilityContext = AbilityContext> ext
         Contract.assertTrue(card.isPlayable());
 
         card.moveTo(ZoneName.Inkwell);
+        event.context.game.addAnimationEvent({
+            type: 'INK_CARD',
+            payload: {
+                playerId: event.inkControllingPlayer.id,
+                cardId: event.card.uuid,
+            },
+        });
         card.inkedThisTurnVisible = event.isVisible;
         if (event.reduceInkableCards) {
             event.player.numInkableCards--;

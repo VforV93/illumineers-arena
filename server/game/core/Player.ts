@@ -311,6 +311,14 @@ export class Player extends GameObject<IPlayerState> {
     public drawCardsToHand(numCards: number) {
         for (const card of this.drawDeck.slice(0, numCards)) {
             card.moveTo(ZoneName.Hand);
+            this.game.addAnimationEvent({
+                type: 'DRAW_CARD',
+                payload: {
+                    playerId: this.id,
+                    cardId: card.uuid,
+                    remainingDeckSize: this.drawDeck.length,
+                },
+            });
         }
     }
 

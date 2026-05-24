@@ -379,7 +379,10 @@ class Game extends EventEmitter {
         this.cardDataGetter = details.cardDataGetter;
 
         /** @type {import('../Interfaces').IClientUIProperties} */
-        this.clientUIProperties = {};
+        this.clientUIProperties = { animationEvents: [] };
+
+        /** Monotonically increasing sequence counter for animation events */
+        this._animationEventSequence = 0;
 
         this.registerGlobalRulesListeners();
 
@@ -423,6 +426,22 @@ class Game extends EventEmitter {
         // @ts-expect-error
         this.gameChat.addMessage(...arguments);
         // console.log(...arguments);
+    }
+
+    /**
+     * Appends an animation event to the clientUIProperties log.
+     * Called by game steps to record events for the frontend animation system.
+     * @param {any} eventWithoutMeta
+     */
+    addAnimationEvent(eventWithoutMeta) {
+        const { randomUUID } = require('crypto');
+        /** @type {import('../Interfaces').IAnimationEvent} */
+        const event = {
+            id: randomUUID(),
+            sequence: ++this._animationEventSequence,
+            ...eventWithoutMeta,
+        };
+        this.clientUIProperties.animationEvents.push(event);
     }
 
     /**

@@ -307,7 +307,105 @@ export interface ILastPlayedCard {
 
 export interface IClientUIProperties {
     lastPlayedCard?: ILastPlayedCard;
+
+    /** Ordered list of animation events since the last player action. Cleared at the start of each new player action. */
+    animationEvents: IAnimationEvent[];
 }
+
+// ─── Animation Event Types ────────────────────────────────────────────────────
+
+export type AnimationEventType =
+  | 'PLAY_CARD'
+  | 'PLAY_ACTION'
+  | 'DRAW_CARD'
+  | 'CHALLENGE_DAMAGE'
+  | 'GAIN_LORE'
+    // Declared but not yet populated in Phase 1 — instrumented in later phases:
+  | 'QUEST'
+  | 'BANISH_CARD'
+  | 'MOVE_CARD'
+  | 'DEAL_DAMAGE'
+  | 'PUT_DAMAGE_COUNTER'
+  | 'REMOVE_DAMAGE'
+  | 'INK_CARD'
+  | 'REVEAL_CARD'
+  | 'SHIFT_CHARACTER'
+  | 'ABILITY_TRIGGERED'
+  | 'TURN_START'
+  | 'TURN_END'
+  | 'GAME_OVER';
+
+export interface IAnimationEventBase {
+
+    /** Unique ID for deduplication on the client */
+    id: string;
+    type: AnimationEventType;
+
+    /** Monotonically increasing per game, for ordering */
+    sequence: number;
+}
+
+export interface IPlayCardAnimationEvent extends IAnimationEventBase {
+    type: 'PLAY_CARD';
+    payload: {
+        playerId: string;
+        cardId: string;
+        cardDefinitionId: string;
+        inkPaid: number;
+        cardType: string;
+    };
+}
+
+export interface IPlayActionAnimationEvent extends IAnimationEventBase {
+    type: 'PLAY_ACTION';
+    payload: {
+        playerId: string;
+        cardId: string;
+        cardDefinitionId: string;
+        inkPaid: number;
+        playedAsSong: boolean;
+        singerCardId?: string;
+    };
+}
+
+export interface IDrawCardAnimationEvent extends IAnimationEventBase {
+    type: 'DRAW_CARD';
+    payload: {
+        playerId: string;
+        cardId: string;
+        remainingDeckSize: number;
+    };
+}
+
+export interface IChallengeDamageAnimationEvent extends IAnimationEventBase {
+    type: 'CHALLENGE_DAMAGE';
+    payload: {
+        challengerId: string;
+        challengedId: string;
+        challengerBaseDamage: number;
+        challengedBaseDamage: number;
+        challengerResist: number;
+        challengedResist: number;
+    };
+}
+
+export interface IGainLoreAnimationEvent extends IAnimationEventBase {
+    type: 'GAIN_LORE';
+    payload: {
+        playerId: string;
+        amount: number;
+        sourceCardId: string;
+        newTotal: number;
+    };
+}
+
+/** Union of all animation events. Add new variants as phases progress. */
+export type IAnimationEvent =
+  | IPlayCardAnimationEvent
+  | IPlayActionAnimationEvent
+  | IDrawCardAnimationEvent
+  | IChallengeDamageAnimationEvent
+  | IGainLoreAnimationEvent;
 
 export interface ISetId {
     set: string;

@@ -8,6 +8,7 @@ import type { GameEvent } from '../event/GameEvent';
 import { TriggerHandlingMode } from '../event/EventWindow';
 import { DamageSystem } from '../../gameSystems/DamageSystem';
 import type { IAttackableCard } from '../card/CardInterfaces';
+import { KeywordName } from '../Constants';
 
 export class AttackFlow extends BaseStepWithPipeline {
     public constructor(
@@ -91,6 +92,21 @@ export class AttackFlow extends BaseStepWithPipeline {
         // }
 
         if (inPlayTargets.length > 0) {
+            // Push animation event before damage resolves so the frontend
+            // can sequence the animation. Values are pre-resist base damage.
+            const challengedTarget = inPlayTargets[0];
+            this.context.game.addAnimationEvent({
+                type: 'CHALLENGE_DAMAGE',
+                payload: {
+                    challengerId: this.attack.attacker.uuid,
+                    challengedId: challengedTarget.uuid,
+                    challengerBaseDamage: this.attack.getAttackerCombatDamage(this.context) ?? 0,
+                    challengedBaseDamage: this.attack.getTargetCombatDamage(this.context) ?? 0,
+                    challengerResist: (this.attack.attacker as any).getNumericKeywordTotal?.(KeywordName.Resist) ?? 0,
+                    challengedResist: (challengedTarget as any).getNumericKeywordTotal?.(KeywordName.Resist) ?? 0,
+                },
+            });
+
             const attackerDealsDamageBeforeDefender = this.attack.attackerDealsDamageBeforeDefender();
 
             const attackerDamageEvents = inPlayTargets.map((target) => this.createAttackerDamageEvent(target));

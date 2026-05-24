@@ -34,6 +34,15 @@ export class GainLoreSystem<TContext extends AbilityContext = AbilityContext, TP
             actualLoreChange += playerActualChange;
             if (playerActualChange > 0) {
                 event.context.game.addMessage('{0} gains {1} lore', player, playerActualChange);
+                event.context.game.addAnimationEvent({
+                    type: 'GAIN_LORE',
+                    payload: {
+                        playerId: player.id,
+                        amount: playerActualChange,
+                        sourceCardId: event.context.source?.uuid ?? 'unknown',
+                        newTotal: player.lore,
+                    },
+                });
             } else if (playerActualChange < 0) {
                 event.context.game.addMessage('{0} loses {1} lore', player, -playerActualChange);
             }

@@ -442,6 +442,7 @@ export class AbilityResolver extends BaseStepWithPipeline {
         // PlayCardAction will set it again when playing an action card.
         if (this.context.ability.isPlayerAction()) {
             this.context.game.clientUIProperties.lastPlayedCard = undefined;
+            this.context.game.clientUIProperties.animationEvents = [];
         }
 
         this.context.ability.executeHandler(this.context);

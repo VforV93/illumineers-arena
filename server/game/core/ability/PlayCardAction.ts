@@ -306,8 +306,31 @@ export abstract class PlayCardAction extends PlayerAction {
                 playType: context.playType,
                 inkColors: context.source.inkColors,
             };
+            context.game.addAnimationEvent({
+                type: 'PLAY_ACTION',
+                payload: {
+                    playerId: context.player.id,
+                    cardId: context.source.uuid,
+                    cardDefinitionId: context.source.internalName ?? context.source.name,
+                    inkPaid: this.getAdjustedCost(context),
+                    playedAsSong: context.playType === 'playFromHandSing' || context.playType === 'playFromHandSingTogether',
+                    singerCardId: context.singer?.uuid,
+                },
+            });
         } else {
             context.game.clientUIProperties.lastPlayedCard = undefined;
+            if (!!context.playType) {
+                context.game.addAnimationEvent({
+                    type: 'PLAY_CARD',
+                    payload: {
+                        playerId: context.player.id,
+                        cardId: context.source.uuid,
+                        cardDefinitionId: context.source.internalName ?? context.source.name,
+                        inkPaid: this.getAdjustedCost(context),
+                        cardType: context.source.type,
+                    },
+                });
+            }
         }
     }
 

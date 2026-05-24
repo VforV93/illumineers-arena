@@ -93,7 +93,7 @@ export class DefeatCardSystem<TContext extends AbilityContext = AbilityContext, 
                 type: 'BANISH_CARD',
                 payload: {
                     cardId: card.uuid,
-                    cardDefinitionId: card.internalName,
+                    cardDefinitionId: card.id,
                     controllerId: card.controller.id,
                 },
             });
@@ -104,7 +104,7 @@ export class DefeatCardSystem<TContext extends AbilityContext = AbilityContext, 
                 type: 'BANISH_CARD',
                 payload: {
                     cardId: card.uuid,
-                    cardDefinitionId: card.internalName,
+                    cardDefinitionId: card.id,
                     controllerId: card.controller.id,
                 },
             });
@@ -114,7 +114,7 @@ export class DefeatCardSystem<TContext extends AbilityContext = AbilityContext, 
                 type: 'BANISH_CARD',
                 payload: {
                     cardId: card.uuid,
-                    cardDefinitionId: card.internalName,
+                    cardDefinitionId: card.id,
                     controllerId: card.controller.id,
                 },
             });

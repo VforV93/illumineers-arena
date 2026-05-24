@@ -416,6 +416,17 @@ export interface IBanishCardAnimationEvent extends IAnimationEventBase {
     };
 }
 
+export interface IRevealCardAnimationEvent extends IAnimationEventBase {
+    type: 'REVEAL_CARD';
+    payload: {
+        cardId: string;
+        cardDefinitionId: string;
+        controllerId: string;
+        revealedFromZone: string;
+        sourceCardName: string | null;
+    };
+}
+
 /** Union of all animation events. Add new variants as phases progress. */
 export type IAnimationEvent =
   | IPlayCardAnimationEvent
@@ -424,7 +435,8 @@ export type IAnimationEvent =
   | IChallengeDamageAnimationEvent
   | IGainLoreAnimationEvent
   | IInkCardAnimationEvent
-  | IBanishCardAnimationEvent;
+  | IBanishCardAnimationEvent
+  | IRevealCardAnimationEvent;
 
 export interface ISetId {
     set: string;

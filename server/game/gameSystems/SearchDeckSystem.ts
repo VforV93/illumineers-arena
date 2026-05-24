@@ -380,6 +380,30 @@ export class SearchDeckSystem<TContext extends AbilityContext = AbilityContext, 
         }
 
         if (properties.revealSelected) {
+            // Emit a REVEAL_CARD animation event for each selected card so the client
+            // shows the card flying from the deck to the right-side reveal panel.
+            // Guard against duplicates in the same game tick.
+            const alreadyEmittedCardIds = new Set<string>(
+                (context.game.clientUIProperties.animationEvents as Array<{ type: string; payload: { cardId?: string } }>)
+                    .filter((e) => e.type === 'REVEAL_CARD')
+                    .map((e) => e.payload.cardId)
+                    .filter(Boolean) as string[]
+            );
+            for (const card of selectedCards) {
+                if (!alreadyEmittedCardIds.has(card.uuid)) {
+                    context.game.addAnimationEvent({
+                        type: 'REVEAL_CARD',
+                        payload: {
+                            cardId: card.uuid,
+                            cardDefinitionId: card.id,
+                            controllerId: card.controller.id,
+                            revealedFromZone: ZoneName.Deck,
+                            sourceCardName: context.source?.titleAndSubtitle ?? null,
+                        },
+                    });
+                    alreadyEmittedCardIds.add(card.uuid);
+                }
+            }
             return context.game.addMessage('{0} selects {1}', choosingPlayer, Array.from(selectedCards));
         }
 

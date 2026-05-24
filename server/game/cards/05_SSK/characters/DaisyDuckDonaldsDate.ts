@@ -20,13 +20,13 @@ export default class DaisyDuckDonaldsDate extends CharacterCard {
                 return [
                     AbilityHelper.immediateEffects.reveal({
                         target: topCard,
-                        useDisplayPrompt: true,
+                        useDisplayPrompt: false,
                         promptedPlayer: RelativePlayer.Self,
                         activePromptTitle: 'Reveal the top card of your opponent\'s deck'
                     }),
                     AbilityHelper.immediateEffects.reveal({
                         target: topCard,
-                        useDisplayPrompt: true,
+                        useDisplayPrompt: false,
                         promptedPlayer: RelativePlayer.Opponent,
                         activePromptTitle: 'Reveal the top card of your deck',
                     }),

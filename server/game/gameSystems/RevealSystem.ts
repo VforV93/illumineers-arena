@@ -23,6 +23,40 @@ export class RevealSystem<TContext extends AbilityContext = AbilityContext> exte
         useDisplayPrompt: null
     };
 
+    public override eventHandler(event): void {
+        if (event.promptHandler) {
+            event.promptHandler();
+        }
+
+        // Emit a REVEAL_CARD animation event for each revealed card.
+        // Guard against duplicates: DaisyDuck-style cards call reveal twice (once
+        // per player) for the same card in the same game tick, which would otherwise
+        // produce two overlay animations for one reveal.
+        const alreadyEmittedCardIds = new Set<string>(
+            (event.context.game.clientUIProperties.animationEvents as Array<{ type: string; payload: { cardId?: string } }>)
+                .filter((e) => e.type === 'REVEAL_CARD')
+                .map((e) => e.payload.cardId)
+                .filter(Boolean) as string[]
+        );
+
+        for (const card of (event.cards as Card[] ?? [])) {
+            if (alreadyEmittedCardIds.has(card.uuid)) {
+                continue;
+            }
+            event.context.game.addAnimationEvent({
+                type: 'REVEAL_CARD',
+                payload: {
+                    cardId: card.uuid,
+                    cardDefinitionId: card.id,
+                    controllerId: card.controller.id,
+                    revealedFromZone: event.revealedFromZone ?? card.zoneName,
+                    sourceCardName: event.context.source?.titleAndSubtitle ?? null,
+                },
+            });
+            alreadyEmittedCardIds.add(card.uuid);
+        }
+    }
+
     public override checkEventCondition(event): boolean {
         for (const card of event.cards) {
             if (!this.canAffect(card, event.context)) {

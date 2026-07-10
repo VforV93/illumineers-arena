@@ -1,0 +1,25 @@
+{
+  "name": "I'm Never Not by Your Side",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [
+    "Sing Together"
+  ],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "<Sing Together> 5 (Any number of your or your teammates' characters with total cost 5 or more may {E} to sing this song for free.)\n\nRemove up to 4 damage total from any number of your characters. You gain 1 lore for each 1 damage removed this way.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "33"
+  },
+  "rarity": "uncommon",
+  "id": "33_ATV",
+  "internal_name": "i'm never not by your side"
+}

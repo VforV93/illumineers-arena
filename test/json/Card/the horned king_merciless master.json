@@ -1,0 +1,29 @@
+{
+  "name": "The Horned King",
+  "subtitle": "Merciless Master",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 5,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "King",
+    "Sorcerer"
+  ],
+  "rules_text": "\\Cauldron's Power\\ While this character is exerted, you may play characters from your discard. If you do, they enter play exerted. (You pay all costs.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "22"
+  },
+  "rarity": "legendary",
+  "id": "22_ATV",
+  "internal_name": "the horned king_merciless master"
+}

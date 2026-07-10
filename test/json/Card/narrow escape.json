@@ -1,0 +1,21 @@
+{
+  "name": "Narrow Escape",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Return up to 2 chosen characters, items, or locations with cost 2 or less each to their player's hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "69"
+  },
+  "rarity": "common",
+  "id": "69_ATV",
+  "internal_name": "narrow escape"
+}

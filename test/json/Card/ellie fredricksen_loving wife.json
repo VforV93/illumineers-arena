@@ -1,0 +1,27 @@
+{
+  "name": "Ellie Fredricksen",
+  "subtitle": "Loving Wife",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Adventurous Heart\\ Whenever you play a location, gain 1 lore.",
+  "flavor_text": "\"Every moment we're together is an adventure.\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "75"
+  },
+  "rarity": "common",
+  "id": "75_ATV",
+  "internal_name": "ellie fredricksen_loving wife"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Isabela Madrigal",
+  "subtitle": "Kind Cultivator",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "",
+  "flavor_text": "She didn't just clear the vines from her friends' path—she turned the tendrils into beautiful scenery.",
+  "set_id": {
+    "set": "ATV",
+    "number": "3"
+  },
+  "rarity": "common",
+  "id": "3_ATV",
+  "internal_name": "isabela madrigal_kind cultivator"
+}

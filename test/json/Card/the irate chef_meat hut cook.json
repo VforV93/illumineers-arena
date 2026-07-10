@@ -1,0 +1,26 @@
+{
+  "name": "The Irate Chef",
+  "subtitle": "Meat Hut Cook",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"All right, buster, that's it! You want a special order, then <you> make it!\"\n—The Irate Chef",
+  "set_id": {
+    "set": "ATV",
+    "number": "190"
+  },
+  "rarity": "uncommon",
+  "id": "190_ATV",
+  "internal_name": "the irate chef_meat hut cook"
+}

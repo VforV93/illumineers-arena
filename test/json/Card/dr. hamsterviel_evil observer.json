@@ -1,0 +1,31 @@
+{
+  "name": "Dr. Hamsterviel",
+  "subtitle": "Evil Observer",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Alert"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Alien",
+    "Inventor"
+  ],
+  "rules_text": "<Alert> (This character can challenge as if they had Evasive.)",
+  "flavor_text": "\"No one can hide from me. From here I can see <everything>!\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "184"
+  },
+  "rarity": "uncommon",
+  "id": "184_ATV",
+  "internal_name": "dr. hamsterviel_evil observer"
+}

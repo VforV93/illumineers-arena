@@ -1,0 +1,27 @@
+{
+  "name": "Aladdin",
+  "subtitle": "Doing His Part",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "\\Clear It Out\\ When you play this character, you may pay 1 {I} to banish chosen item.",
+  "flavor_text": "“I don't know what that is, but let's send it back where it came from.”",
+  "set_id": {
+    "set": "ATV",
+    "number": "85"
+  },
+  "rarity": "common",
+  "id": "85_ATV",
+  "internal_name": "aladdin_doing his part"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "RAHR!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen character gets +3 {S} this turn.",
+  "flavor_text": "\"Did you see the look on my face? It was the scariest one yet!\"\n—Mike Wazowski",
+  "set_id": {
+    "set": "ATV",
+    "number": "136"
+  },
+  "rarity": "common",
+  "id": "136_ATV",
+  "internal_name": "rahr!"
+}

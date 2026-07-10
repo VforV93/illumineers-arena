@@ -1,0 +1,28 @@
+{
+  "name": "Celia Mae",
+  "subtitle": "Friendly Receptionist",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Monster"
+  ],
+  "rules_text": "\\Please Hold\\ When you play this character, you may pay 1 {I} to ready chosen character of yours. They can't quest or challenge for the rest of this turn.",
+  "flavor_text": "\"You'll have to speak up. I can't hear you over my hair.\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "6"
+  },
+  "rarity": "uncommon",
+  "id": "6_ATV",
+  "internal_name": "celia mae_friendly receptionist"
+}

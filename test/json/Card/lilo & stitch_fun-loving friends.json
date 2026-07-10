@@ -1,0 +1,34 @@
+{
+  "name": "Lilo & Stitch",
+  "subtitle": "Fun-Loving Friends",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 3,
+  "keywords": [
+    "Shift",
+    "Resist",
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Team",
+    "Hero",
+    "Alien"
+  ],
+  "rules_text": "<Shift> 3 {I} (You may pay 3 {I} to play this on top of one of your characters named Lilo or Stitch.)\n\n<Resist> +1 (Damage dealt to this character is reduced by 1.)\n\n<Support> (Whenever this character quests, you may add their {S} to another chosen character's {S} this turn.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "31"
+  },
+  "rarity": "super",
+  "id": "31_ATV",
+  "internal_name": "lilo & stitch_fun-loving friends"
+}

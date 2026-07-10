@@ -1,0 +1,27 @@
+{
+  "name": "Gaston",
+  "subtitle": "Superior Archer",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "\\Watch This!\\ When you play this character, you may banish chosen character with 5 {S} or more.",
+  "flavor_text": "\"Is that the best you can do? Let me show you how a <real> marksman does it!\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "15"
+  },
+  "rarity": "uncommon",
+  "id": "15_ATV",
+  "internal_name": "gaston_superior archer"
+}

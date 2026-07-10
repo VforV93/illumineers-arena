@@ -1,0 +1,21 @@
+{
+  "name": "One and Only",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Choose a character. Banish all other characters with the same name as that character.",
+  "flavor_text": "\"Is that. . . . me? The vine made a copy of <me> to defend itself?!\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "67"
+  },
+  "rarity": "uncommon",
+  "id": "67_ATV",
+  "internal_name": "one and only"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Christopher Robin",
+  "subtitle": "Hunny Sage",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst",
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Hunny"
+  ],
+  "rules_text": "\\Gather the Party\\ You can have other Hunny characters in your deck regardless of ink type.\n\n\\Magical Summons\\ When you play this character, you may search your deck for a Hunny card, reveal it, and put it in your hand. If you do, shuffle your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "61"
+  },
+  "rarity": "legendary",
+  "id": "61_ATV",
+  "internal_name": "christopher robin_hunny sage"
+}

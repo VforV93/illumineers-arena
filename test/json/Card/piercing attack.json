@@ -1,0 +1,21 @@
+{
+  "name": "Piercing Attack",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Deal 2 damage to chosen character. This damage can't be reduced by <Resist>.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "102"
+  },
+  "rarity": "common",
+  "id": "102_ATV",
+  "internal_name": "piercing attack"
+}

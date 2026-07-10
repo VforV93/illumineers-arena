@@ -1,0 +1,28 @@
+{
+  "name": "Jasmine",
+  "subtitle": "Vine Expert",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "\\Shared Resources\\ When you play this character, each player draws a card.",
+  "flavor_text": "“This looks like a problem, and I've got a solution!”",
+  "set_id": {
+    "set": "ATV",
+    "number": "20"
+  },
+  "rarity": "common",
+  "id": "20_ATV",
+  "internal_name": "jasmine_vine expert"
+}

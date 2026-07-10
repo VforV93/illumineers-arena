@@ -1,0 +1,21 @@
+{
+  "name": "Windstorm",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Deal 1 damage to each opposing character and location. Then, deal 2 damage to each opposing character with <Evasive> and each opposing location with <Evasive>.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "203"
+  },
+  "rarity": "rare",
+  "id": "203_ATV",
+  "internal_name": "windstorm"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Carl Fredricksen & Russell",
+  "subtitle": "Intrepid Explorers",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald",
+    "ruby"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Team",
+    "Hero"
+  ],
+  "rules_text": "<Shift> 4 {I} (You may pay 4 {I} to play this on top of one of your characters named Carl Fredricksen or Russell.)\n\n\\Outdoor Skills\\ While this character is at a location, all characters at that location get +1 {L} and gain <Evasive>. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "98"
+  },
+  "rarity": "rare",
+  "id": "98_ATV",
+  "internal_name": "carl fredricksen & russell_intrepid explorers"
+}

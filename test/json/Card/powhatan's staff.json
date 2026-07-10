@@ -1,0 +1,21 @@
+{
+  "name": "Powhatan's Staff",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Step Forward\\ {E}, 1 {I} — The next character you play this turn enters play exerted and gains <Bodyguard> until the start of your next turn. (An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "36"
+  },
+  "rarity": "uncommon",
+  "id": "36_ATV",
+  "internal_name": "powhatan's staff"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Tod",
+  "subtitle": "Clever Fox",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "\\Problem Solving\\ When you play this character, draw 2 cards, then choose and discard a card.",
+  "flavor_text": "“This would be a lot easier if these vines tasted better.\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "81"
+  },
+  "rarity": "uncommon",
+  "id": "81_ATV",
+  "internal_name": "tod_clever fox"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Tinker Bell",
+  "subtitle": "Finding a Way",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Fairy"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"Tink, what do you see over there? Do you think we can get in?\"\n—Peter Pan",
+  "set_id": {
+    "set": "ATV",
+    "number": "56"
+  },
+  "rarity": "uncommon",
+  "id": "56_ATV",
+  "internal_name": "tinker bell_finding a way"
+}

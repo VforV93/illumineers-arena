@@ -1,0 +1,28 @@
+{
+  "name": "Belle",
+  "subtitle": "Always Reading",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "\\Dreaming of More\\ You pay 1 {I} less to shift a character on top of this character.",
+  "flavor_text": "“I just finished the most wonderful story about a beanstalk and an ogre . . .\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "148"
+  },
+  "rarity": "common",
+  "id": "148_ATV",
+  "internal_name": "belle_always reading"
+}

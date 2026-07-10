@@ -1,0 +1,30 @@
+{
+  "name": "Madam Mim",
+  "subtitle": "Hummingbird",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "<Evasive> (Only characters with Evasive can challenge this character.)\n\n\\Just How I Like It\\ All cards in your hand count as having {C}.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "86"
+  },
+  "rarity": "uncommon",
+  "id": "86_ATV",
+  "internal_name": "madam mim_hummingbird"
+}

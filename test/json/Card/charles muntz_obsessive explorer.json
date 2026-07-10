@@ -1,0 +1,28 @@
+{
+  "name": "Charles Muntz",
+  "subtitle": "Obsessive Explorer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Inventor"
+  ],
+  "rules_text": "\\Useful Gear\\ Whenever you play an item, look at the top card of your deck. Put it on either the top or the bottom of your deck.\n\n\\Find That Bird!\\ Whenever this character quests, look at the top card of your deck. If it's a character card named Kevin, you may reveal it and put it into your hand to gain 3 lore. Otherwise, put it on either the top or the bottom of your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "162"
+  },
+  "rarity": "super",
+  "id": "162_ATV",
+  "internal_name": "charles muntz_obsessive explorer"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Carl Fredricksen",
+  "subtitle": "On the Move",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "\\Moving Partner\\ Whenever you play a location, you may move this character and up to 1 of your other characters to that location for free. \n\n\\Adventure Awaits\\ Whenever this character quests while at a location, draw cards equal to that location's {L}.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "113"
+  },
+  "rarity": "super",
+  "id": "113_ATV",
+  "internal_name": "carl fredricksen_on the move"
+}

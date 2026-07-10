@@ -1,0 +1,28 @@
+{
+  "name": "Randall Boggs",
+  "subtitle": "Scary Smart",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Monster"
+  ],
+  "rules_text": "\\Get Outta Here!\\ When you play this character, put chosen character of yours into your inkwell facedown and exerted.\n\n\\Devious Plan\\ At the end of your turn, if all cards in your inkwell are exerted, gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "153"
+  },
+  "rarity": "rare",
+  "id": "153_ATV",
+  "internal_name": "randall boggs_scary smart"
+}

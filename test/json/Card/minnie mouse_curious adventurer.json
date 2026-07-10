@@ -1,0 +1,27 @@
+{
+  "name": "Minnie Mouse",
+  "subtitle": "Curious Adventurer",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "Minnie peered through the snarl of thorns. Was that a narrow passage into the vine? She wondered how far it might go.",
+  "set_id": {
+    "set": "ATV",
+    "number": "87"
+  },
+  "rarity": "common",
+  "id": "87_ATV",
+  "internal_name": "minnie mouse_curious adventurer"
+}

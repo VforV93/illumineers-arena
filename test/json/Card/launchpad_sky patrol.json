@@ -1,0 +1,29 @@
+{
+  "name": "Launchpad",
+  "subtitle": "Sky Patrol",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Alert"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "<Alert> (This character can challenge as if they had Evasive.)",
+  "flavor_text": "Launchpad: “Don't worry, DW, I'll make sure we crash there safely!” \nDarkwing Duck: “That's what I'm afraid of.”",
+  "set_id": {
+    "set": "ATV",
+    "number": "143"
+  },
+  "rarity": "common",
+  "id": "143_ATV",
+  "internal_name": "launchpad_sky patrol"
+}

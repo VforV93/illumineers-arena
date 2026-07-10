@@ -1,0 +1,29 @@
+{
+  "name": "Winnie the Pooh",
+  "subtitle": "Hunny Archmage",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Sorcerer",
+    "Hunny"
+  ],
+  "rules_text": "\\Stick Together\\ While you have 2 or more other Hunny characters in play, this character gets +2 {L}.",
+  "flavor_text": "Hunnymancy is a powerful magic, suitable only for the pure of heart.",
+  "set_id": {
+    "set": "ATV",
+    "number": "40"
+  },
+  "rarity": "common",
+  "id": "40_ATV",
+  "internal_name": "winnie the pooh_hunny archmage"
+}

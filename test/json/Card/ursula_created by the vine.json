@@ -1,0 +1,27 @@
+{
+  "name": "Ursula",
+  "subtitle": "Created by the Vine",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Floodborn",
+    "Vineling"
+  ],
+  "rules_text": "\\Energy Sap\\ Whenever one of your Floodborn characters quests, chosen opposing character gets -1 {S} until the start of your next turn.",
+  "flavor_text": "The vine-created copy of Vanessa was as dangerous as it was beautiful.",
+  "set_id": {
+    "set": "ATV",
+    "number": "26"
+  },
+  "rarity": "rare",
+  "id": "26_ATV",
+  "internal_name": "ursula_created by the vine"
+}

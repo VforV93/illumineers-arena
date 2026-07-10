@@ -1,0 +1,21 @@
+{
+  "name": "Look What You've Done",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Deal 2 damage to chosen character. During your turn, when you discard this card, you may play it from your discard. (You pay all costs.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "200"
+  },
+  "rarity": "uncommon",
+  "id": "200_ATV",
+  "internal_name": "look what you've done"
+}

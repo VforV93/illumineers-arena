@@ -1,0 +1,21 @@
+{
+  "name": "Petrify",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Exert chosen opposing character.",
+  "flavor_text": "\"What's making that awful noise? It sounds like it's coming our way.\"\n—Shanzay, an Illumineer",
+  "set_id": {
+    "set": "ATV",
+    "number": "66"
+  },
+  "rarity": "common",
+  "id": "66_ATV",
+  "internal_name": "petrify"
+}

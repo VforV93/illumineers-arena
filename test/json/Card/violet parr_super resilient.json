@@ -1,0 +1,31 @@
+{
+  "name": "Violet Parr",
+  "subtitle": "Super Resilient",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Resist"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Hero"
+  ],
+  "rules_text": "<Shift> 3 {I} (You may pay 3 {I} to play this on top of one of your characters named Violet Parr.)\n\n<Resist> +1 (Damage dealt to this character is reduced by 1.)\n\n\\Heroic Synergy\\ Whenever you play this or another Hero character, you may draw a card, then choose and discard a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "176"
+  },
+  "rarity": "super",
+  "id": "176_ATV",
+  "internal_name": "violet parr_super resilient"
+}

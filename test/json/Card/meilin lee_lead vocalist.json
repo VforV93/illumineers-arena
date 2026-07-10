@@ -1,0 +1,30 @@
+{
+  "name": "Meilin Lee",
+  "subtitle": "Lead Vocalist",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 0,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Red_Panda"
+  ],
+  "rules_text": "<Singer> 3 (This character counts as cost 3 to sing songs.)\n\n\\Band Loyalty\\ This character can't sing songs without <Sing Together>.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "7"
+  },
+  "rarity": "uncommon",
+  "id": "7_ATV",
+  "internal_name": "meilin lee_lead vocalist"
+}

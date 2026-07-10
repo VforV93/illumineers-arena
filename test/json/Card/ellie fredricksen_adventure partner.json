@@ -1,0 +1,27 @@
+{
+  "name": "Ellie Fredricksen",
+  "subtitle": "Adventure Partner",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Always with You\\ When this character is banished, you may put this card into your inkwell facedown and exerted.",
+  "flavor_text": "“Adventure has a way of finding us wherever we go.”",
+  "set_id": {
+    "set": "ATV",
+    "number": "149"
+  },
+  "rarity": "common",
+  "id": "149_ATV",
+  "internal_name": "ellie fredricksen_adventure partner"
+}

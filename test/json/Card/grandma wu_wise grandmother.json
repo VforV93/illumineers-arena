@@ -1,0 +1,30 @@
+{
+  "name": "Grandma Wu",
+  "subtitle": "Wise Grandmother",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Red_Panda"
+  ],
+  "rules_text": "<Challenger> +2 (While challenging, this character gets +2 {S}.) \n\n\\Ancestral Understanding\\ When you shift a character on top of this character, gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "53"
+  },
+  "rarity": "rare",
+  "id": "53_ATV",
+  "internal_name": "grandma wu_wise grandmother"
+}

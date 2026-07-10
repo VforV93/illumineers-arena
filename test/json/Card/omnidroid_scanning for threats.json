@@ -1,0 +1,27 @@
+{
+  "name": "Omnidroid",
+  "subtitle": "Scanning for Threats",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Robot"
+  ],
+  "rules_text": "\\Factory Settings\\ While this character has no damage, it gets +2 {S}.",
+  "flavor_text": "“All right, let's see who's gonna be facing <this> bad boy!”\n—Syndrome",
+  "set_id": {
+    "set": "ATV",
+    "number": "188"
+  },
+  "rarity": "common",
+  "id": "188_ATV",
+  "internal_name": "omnidroid_scanning for threats"
+}

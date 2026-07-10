@@ -1,0 +1,28 @@
+{
+  "name": "Ming Lee",
+  "subtitle": "Overprotective Parent",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Red_Panda"
+  ],
+  "rules_text": "\\You're Grounded\\ When you shift a character on top of this character, chosen opposing exerted character can't ready at the start of their next turn.",
+  "flavor_text": "“How could she do this to her own <mother>?”",
+  "set_id": {
+    "set": "ATV",
+    "number": "49"
+  },
+  "rarity": "rare",
+  "id": "49_ATV",
+  "internal_name": "ming lee_overprotective parent"
+}

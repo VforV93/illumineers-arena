@@ -1,0 +1,28 @@
+{
+  "name": "Antonio Madrigal",
+  "subtitle": "Animal Doctor",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Madrigal"
+  ],
+  "rules_text": "\\Healing Hands\\ When you play this character, you may remove up to 3 damage from chosen character of yours. If you removed damage this way, put the top card of your deck into your inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "157"
+  },
+  "rarity": "uncommon",
+  "id": "157_ATV",
+  "internal_name": "antonio madrigal_animal doctor"
+}

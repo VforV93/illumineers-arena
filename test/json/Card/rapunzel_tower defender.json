@@ -1,0 +1,28 @@
+{
+  "name": "Rapunzel",
+  "subtitle": "Tower Defender",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "\\The Fates' Design\\ When you play this character, you may choose and discard a card. If you do, return chosen character to their player's hand.",
+  "flavor_text": "\"I . . . said . . . GET . . . OUT!\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "80"
+  },
+  "rarity": "common",
+  "id": "80_ATV",
+  "internal_name": "rapunzel_tower defender"
+}

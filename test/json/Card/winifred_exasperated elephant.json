@@ -1,0 +1,29 @@
+{
+  "name": "Winifred",
+  "subtitle": "Exasperated Elephant",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "<Ward> (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "\"Hathi! Stop yapping about your medal and do something about this renegade vegetation!”",
+  "set_id": {
+    "set": "ATV",
+    "number": "84"
+  },
+  "rarity": "common",
+  "id": "84_ATV",
+  "internal_name": "winifred_exasperated elephant"
+}

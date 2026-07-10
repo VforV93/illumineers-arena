@@ -1,0 +1,21 @@
+{
+  "name": "Prophetic Vision",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Shuffle your deck, then reveal the top card. If it's an action card, you may play it for free. Otherwise, put it on the bottom of your deck, then each opponent loses 1 lore and you gain 1 lore.",
+  "flavor_text": "The vision showed the city but not the source of its power.",
+  "set_id": {
+    "set": "ATV",
+    "number": "137"
+  },
+  "rarity": "uncommon",
+  "id": "137_ATV",
+  "internal_name": "prophetic vision"
+}

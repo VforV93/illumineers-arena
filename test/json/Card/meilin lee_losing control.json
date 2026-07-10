@@ -1,0 +1,28 @@
+{
+  "name": "Meilin Lee",
+  "subtitle": "Losing Control",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Red_Panda"
+  ],
+  "rules_text": "\\Red Panda Power\\ When you play this character, look at the top 4 cards of your deck. You may reveal a Red Panda character card or a song card and put it into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "16"
+  },
+  "rarity": "rare",
+  "id": "16_ATV",
+  "internal_name": "meilin lee_losing control"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Colonel Hathi",
+  "subtitle": "On the March",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "\\Hup, Two, Three, Four\\ Whenever this character quests, you may move him to one of your locations for free.",
+  "flavor_text": "\"March, march, march. No complaining.\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "116"
+  },
+  "rarity": "common",
+  "id": "116_ATV",
+  "internal_name": "colonel hathi_on the march"
+}

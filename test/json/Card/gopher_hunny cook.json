@@ -1,0 +1,28 @@
+{
+  "name": "Gopher",
+  "subtitle": "Hunny Cook",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Hunny"
+  ],
+  "rules_text": "\\Down the Hole\\ This character may enter play exerted.\n\n\\Fortifying Meal\\ During an opponent's turn, while this character is exerted, your other Hunny characters gain <Resist> +1. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "78"
+  },
+  "rarity": "rare",
+  "id": "78_ATV",
+  "internal_name": "gopher_hunny cook"
+}

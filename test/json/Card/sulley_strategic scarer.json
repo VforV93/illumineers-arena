@@ -1,0 +1,28 @@
+{
+  "name": "Sulley",
+  "subtitle": "Strategic Scarer",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Monster"
+  ],
+  "rules_text": "\\Jump Scare\\ While you have 5 or more cards in your inkwell, this character gets +2 {S}.",
+  "flavor_text": "\"Show them what it takes to be our top scarer!\"\n—Henry J. Waternoose III",
+  "set_id": {
+    "set": "ATV",
+    "number": "152"
+  },
+  "rarity": "common",
+  "id": "152_ATV",
+  "internal_name": "sulley_strategic scarer"
+}

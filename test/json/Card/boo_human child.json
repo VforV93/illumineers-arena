@@ -1,0 +1,27 @@
+{
+  "name": "Boo",
+  "subtitle": "Human Child",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 0,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "\\Making Memories\\ While you have 5 or more cards in your inkwell, this character gets +2 {L}.",
+  "flavor_text": "For the rest of her life, Boo would remember her friend, Kitty.",
+  "set_id": {
+    "set": "ATV",
+    "number": "160"
+  },
+  "rarity": "rare",
+  "id": "160_ATV",
+  "internal_name": "boo_human child"
+}

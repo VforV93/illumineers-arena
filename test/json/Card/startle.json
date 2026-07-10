@@ -1,0 +1,21 @@
+{
+  "name": "Startle",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen character gets -3 {S} this turn.",
+  "flavor_text": "“Hey, careful, buddy! That's not me. That's a vine copy of me!\"\n—Aladdin",
+  "set_id": {
+    "set": "ATV",
+    "number": "169"
+  },
+  "rarity": "common",
+  "id": "169_ATV",
+  "internal_name": "startle"
+}

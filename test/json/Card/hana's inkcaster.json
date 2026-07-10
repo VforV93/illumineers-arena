@@ -1,0 +1,21 @@
+{
+  "name": "Hana's Inkcaster",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Rejuvenating Flourish\\ {E} — Remove up to 2 damage from chosen character. If there's a card under that character, they gain <Resist> +1 until the start of your next turn. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "171"
+  },
+  "rarity": "uncommon",
+  "id": "171_ATV",
+  "internal_name": "hana's inkcaster"
+}

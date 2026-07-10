@@ -1,0 +1,28 @@
+{
+  "name": "Roz",
+  "subtitle": "Always Watching",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Monster"
+  ],
+  "rules_text": "\\Always\\ Each opponent plays with the top card of their deck faceup.",
+  "flavor_text": "\"And I'm sure you filed your paperwork correctly. For once.\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "145"
+  },
+  "rarity": "common",
+  "id": "145_ATV",
+  "internal_name": "roz_always watching"
+}

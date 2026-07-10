@@ -1,0 +1,28 @@
+{
+  "name": "Beast",
+  "subtitle": "Fierce Defender",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "\\Formidable Love\\ While you have a character named Belle in play, this character gets +2 {S}.",
+  "flavor_text": "The Beast treasured two things above all: the enchanted rose and the love who could break his curse.",
+  "set_id": {
+    "set": "ATV",
+    "number": "122"
+  },
+  "rarity": "common",
+  "id": "122_ATV",
+  "internal_name": "beast_fierce defender"
+}

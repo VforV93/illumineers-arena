@@ -1,0 +1,27 @@
+{
+  "name": "The Bear",
+  "subtitle": "Territorial Animal",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "\\Savage Fury\\ While this character has damage, he gets +3 {S}.",
+  "flavor_text": "\"Look, Copper. The vine's no match for that bear!\"\n—Amos Slade",
+  "set_id": {
+    "set": "ATV",
+    "number": "112"
+  },
+  "rarity": "common",
+  "id": "112_ATV",
+  "internal_name": "the bear_territorial animal"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Mrs. Hasagawa",
+  "subtitle": "Fruit Vendor",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "The old woman turned as the vine's shadow fell over her fruit stand. \"Hello, dear! More mangoes today?\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "150"
+  },
+  "rarity": "uncommon",
+  "id": "150_ATV",
+  "internal_name": "mrs. hasagawa_fruit vendor"
+}

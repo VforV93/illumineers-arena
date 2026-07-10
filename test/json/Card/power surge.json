@@ -1,0 +1,21 @@
+{
+  "name": "Power Surge",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Each player puts the top 2 cards of their deck into their inkwell facedown and exerted.",
+  "flavor_text": "Sulley: \"What was that?\" \nMike: \"I have no idea, but it would be really great if it didn't do it again.\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "166"
+  },
+  "rarity": "uncommon",
+  "id": "166_ATV",
+  "internal_name": "power surge"
+}

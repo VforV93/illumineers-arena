@@ -1,0 +1,28 @@
+{
+  "name": "Eeyore",
+  "subtitle": "Hunny Scholar",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Hunny"
+  ],
+  "rules_text": "\\Hunny Tactics\\ Whenever this character quests, chosen Hunny character of yours gets +1 {L} and gains <Ward> until the start of your next turn. (Opponents can't choose them except to challenge.)",
+  "flavor_text": "\"It's okay. Pile more things on. I'll be fine.”",
+  "set_id": {
+    "set": "ATV",
+    "number": "164"
+  },
+  "rarity": "uncommon",
+  "id": "164_ATV",
+  "internal_name": "eeyore_hunny scholar"
+}

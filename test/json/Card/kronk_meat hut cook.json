@@ -1,0 +1,29 @@
+{
+  "name": "Kronk",
+  "subtitle": "Meat Hut Cook",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Resist"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "<Resist> +1 (Damage dealt to this character is reduced by 1.)\n\n\\Pickup!\\ Once during your turn, you may pay 1 {I} to draw a card, then choose and discard a card.",
+  "flavor_text": "\"You want that extra crispy?\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "191"
+  },
+  "rarity": "rare",
+  "id": "191_ATV",
+  "internal_name": "kronk_meat hut cook"
+}

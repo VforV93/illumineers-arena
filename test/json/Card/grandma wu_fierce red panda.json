@@ -1,0 +1,30 @@
+{
+  "name": "Grandma Wu",
+  "subtitle": "Fierce Red Panda",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 7,
+  "quest_value": 1,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Red_Panda"
+  ],
+  "rules_text": "<Temporary Shift> 4 {I} (You may pay 4 {I} to play this on top of one of your characters named Grandma Wu. At the end of your turn, remove all damage from this character and return only this card to your hand.)\n\n\\Intimidating Charge\\ Whenever this character challenges another character, you gain 2 lore and each opponent loses 2 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "120"
+  },
+  "rarity": "rare",
+  "id": "120_ATV",
+  "internal_name": "grandma wu_fierce red panda"
+}

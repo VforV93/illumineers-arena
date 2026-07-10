@@ -1,0 +1,30 @@
+{
+  "name": "Roo",
+  "subtitle": "Hunny Rogue",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Hunny"
+  ],
+  "rules_text": "<Ward> (Opponents can't choose this character except to challenge.)\n\n\\Elusive Expertise\\ While you have another Hunny character in play, this character gains <Evasive>. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "83"
+  },
+  "rarity": "uncommon",
+  "id": "83_ATV",
+  "internal_name": "roo_hunny rogue"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Quackerjack",
+  "subtitle": "Loony Toymaker",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Villain",
+    "Inventor"
+  ],
+  "rules_text": "\\Evil Design\\ When you play this character and whenever he quests, put the top 4 cards of your deck into your discard. You may deal 1 damage to chosen character for each item card put into your discard this way.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "147"
+  },
+  "rarity": "legendary",
+  "id": "147_ATV",
+  "internal_name": "quackerjack_loony toymaker"
+}

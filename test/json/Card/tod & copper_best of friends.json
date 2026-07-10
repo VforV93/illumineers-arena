@@ -1,0 +1,32 @@
+{
+  "name": "Tod & Copper",
+  "subtitle": "Best of Friends",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Team",
+    "Hero",
+    "Puppy"
+  ],
+  "rules_text": "<Shift> 2 {I} (You may pay 2 {I} to play this on top of one of your characters named Tod or Copper.)\n\n<Evasive> (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "94"
+  },
+  "rarity": "rare",
+  "id": "94_ATV",
+  "internal_name": "tod & copper_best of friends"
+}

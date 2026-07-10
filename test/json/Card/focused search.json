@@ -1,0 +1,21 @@
+{
+  "name": "Focused Search",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Look at the top 4 cards of your deck. You may reveal a character card named Kevin or an item card and put it into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "167"
+  },
+  "rarity": "common",
+  "id": "167_ATV",
+  "internal_name": "focused search"
+}

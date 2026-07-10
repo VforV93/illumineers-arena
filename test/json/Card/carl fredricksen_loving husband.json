@@ -1,0 +1,27 @@
+{
+  "name": "Carl Fredricksen",
+  "subtitle": "Loving Husband",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "\\Take My Hand\\ When you play this character, you pay 2 {I} less for the next character named Ellie Fredricksen you play this turn.",
+  "flavor_text": "“You know, Ellie, I think we're going to be together forever.”",
+  "set_id": {
+    "set": "ATV",
+    "number": "74"
+  },
+  "rarity": "uncommon",
+  "id": "74_ATV",
+  "internal_name": "carl fredricksen_loving husband"
+}

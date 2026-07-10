@@ -1,0 +1,28 @@
+{
+  "name": "Mike Wazowski",
+  "subtitle": "Well-Rounded Entertainer",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Monster"
+  ],
+  "rules_text": "\\Make 'Em Laugh\\ When you play this character, you may pay 2 {I} to give chosen character +1 {L} this turn.",
+  "flavor_text": "\"Hey, good evening, how are ya? Nice to see ya. I tell you it's great to be here in . . . your room. Where are you from?\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "21"
+  },
+  "rarity": "common",
+  "id": "21_ATV",
+  "internal_name": "mike wazowski_well-rounded entertainer"
+}

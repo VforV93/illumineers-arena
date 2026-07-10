@@ -1,0 +1,28 @@
+{
+  "name": "Stitch",
+  "subtitle": "Protector of Frogs",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Alien"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"MY frog! It is very important!\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "180"
+  },
+  "rarity": "common",
+  "id": "180_ATV",
+  "internal_name": "stitch_protector of frogs"
+}

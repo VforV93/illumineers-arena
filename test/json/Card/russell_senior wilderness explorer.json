@@ -1,0 +1,29 @@
+{
+  "name": "Russell",
+  "subtitle": "Senior Wilderness Explorer",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn",
+    "Hero"
+  ],
+  "rules_text": "<Shift> 3 {I} (You may pay 3 {I} to play this on top of one of your characters named Russell.)\n\n\\Base Camp\\ Your characters at locations get +1 {S}.\n\n\\Good Leadership\\ Whenever one of your characters with 4 {S} or more quests, gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "79"
+  },
+  "rarity": "super",
+  "id": "79_ATV",
+  "internal_name": "russell_senior wilderness explorer"
+}

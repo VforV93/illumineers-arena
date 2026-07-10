@@ -1,0 +1,29 @@
+{
+  "name": "Hades",
+  "subtitle": "Meticulous Schemer",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 3,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "<Ward> (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "\"This little guy is so hideous! I love it! And the way it sucks up flood ink? Even I couldn't have planned it any better.\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "156"
+  },
+  "rarity": "uncommon",
+  "id": "156_ATV",
+  "internal_name": "hades_meticulous schemer"
+}

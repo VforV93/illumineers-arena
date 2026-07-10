@@ -1,0 +1,27 @@
+{
+  "name": "Kevin",
+  "subtitle": "Flightless Bird",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Back to the Nest\\ Whenever this character quests, put this card on the top of your deck.",
+  "flavor_text": "\"She has been gathering food for her babies and must get back to them.\"\n—Dug",
+  "set_id": {
+    "set": "ATV",
+    "number": "88"
+  },
+  "rarity": "uncommon",
+  "id": "88_ATV",
+  "internal_name": "kevin_flightless bird"
+}

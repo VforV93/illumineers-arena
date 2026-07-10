@@ -1,0 +1,24 @@
+{
+  "name": "Paradise Falls",
+  "subtitle": "Exotic Destination",
+  "type": "location",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "willpower": 7,
+  "quest_value": 1,
+  "move_cost": 2,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Quite a Sight\\ While you have a character here, this location gets +3 {L}.",
+  "flavor_text": "A land lost in time.",
+  "set_id": {
+    "set": "ATV",
+    "number": "108"
+  },
+  "rarity": "rare",
+  "id": "108_ATV",
+  "internal_name": "paradise falls_exotic destination"
+}

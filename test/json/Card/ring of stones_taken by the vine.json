@@ -1,0 +1,24 @@
+{
+  "name": "Ring of Stones",
+  "subtitle": "Taken by the Vine",
+  "type": "location",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "willpower": 7,
+  "quest_value": 1,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Deep Wisdom\\ Your Floodborn characters get +1 {L}.",
+  "flavor_text": "The tendrils wrapped around each stone, searching for more ink.",
+  "set_id": {
+    "set": "ATV",
+    "number": "73"
+  },
+  "rarity": "rare",
+  "id": "73_ATV",
+  "internal_name": "ring of stones_taken by the vine"
+}

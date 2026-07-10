@@ -1,0 +1,29 @@
+{
+  "name": "Donald Duck",
+  "subtitle": "Vineling Rider",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "<Rush> (This character can challenge the turn they're played.)",
+  "flavor_text": "Mickey Mouse: \"I wouldn't do that, Donald!\"\nDonald Duck: \"That's why I have more fun!\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "124"
+  },
+  "rarity": "common",
+  "id": "124_ATV",
+  "internal_name": "donald duck_vineling rider"
+}

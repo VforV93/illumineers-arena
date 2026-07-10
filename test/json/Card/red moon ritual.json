@@ -1,0 +1,25 @@
+{
+  "name": "Red Moon Ritual",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 7,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [
+    "Sing Together"
+  ],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "<Sing Together> 7 (Any number of your or your teammates' characters with total cost 7 or more may {E} to sing this song for free.)\n\nBanish chosen character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "134"
+  },
+  "rarity": "uncommon",
+  "id": "134_ATV",
+  "internal_name": "red moon ritual"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Copper",
+  "subtitle": "Creative Storyteller",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Puppy"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"And then Chief was sleeping, but the vine touched his leg, and he jumped up in the air like <this>!\"\n—Copper",
+  "set_id": {
+    "set": "ATV",
+    "number": "90"
+  },
+  "rarity": "uncommon",
+  "id": "90_ATV",
+  "internal_name": "copper_creative storyteller"
+}

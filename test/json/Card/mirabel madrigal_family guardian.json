@@ -1,0 +1,28 @@
+{
+  "name": "Mirabel Madrigal",
+  "subtitle": "Family Guardian",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 7,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Madrigal"
+  ],
+  "rules_text": "\\Miraculous Protection\\ Whenever you remove damage from one of your characters, you may ready them. If you do, they can't quest or challenge for the rest of this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "25"
+  },
+  "rarity": "rare",
+  "id": "25_ATV",
+  "internal_name": "mirabel madrigal_family guardian"
+}

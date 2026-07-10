@@ -1,0 +1,23 @@
+{
+  "name": "To Wither a Flower",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 4 or more can {E} to sing this song for free.) \n\nDeal 2 damage to each opposing damaged character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "101"
+  },
+  "rarity": "rare",
+  "id": "101_ATV",
+  "internal_name": "to wither a flower"
+}

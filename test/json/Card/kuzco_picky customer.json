@@ -1,0 +1,27 @@
+{
+  "name": "Kuzco",
+  "subtitle": "Picky Customer",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "King"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"Give me the chili cheese sampler, hold the chili and put the cheese on the side. Oh, and extra gravy . . . Hey! Are you listening? I'm ordering here!\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "111"
+  },
+  "rarity": "uncommon",
+  "id": "111_ATV",
+  "internal_name": "kuzco_picky customer"
+}

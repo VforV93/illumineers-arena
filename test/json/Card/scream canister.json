@@ -1,0 +1,21 @@
+{
+  "name": "Scream Canister",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Erratic Screams\\ {E}, 2 {I} — Exert all cards in your inkwell. Exert chosen opposing character with 2 {S} or less.",
+  "flavor_text": "\"'Those screams are unstable, Randall.' Pffft.  Maybe for <you>, you big hairball.\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "139"
+  },
+  "rarity": "uncommon",
+  "id": "139_ATV",
+  "internal_name": "scream canister"
+}

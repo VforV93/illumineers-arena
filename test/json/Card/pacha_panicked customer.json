@@ -1,0 +1,29 @@
+{
+  "name": "Pacha",
+  "subtitle": "Panicked Customer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 6,
+  "quest_value": 0,
+  "keywords": [
+    "Reckless"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "<Reckless> (This character can't quest and must challenge each turn if able.)\n\n\\Adrenaline Surge\\ During your turn, this character gets +4 {S}.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "118"
+  },
+  "rarity": "uncommon",
+  "id": "118_ATV",
+  "internal_name": "pacha_panicked customer"
+}

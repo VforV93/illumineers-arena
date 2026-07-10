@@ -138,7 +138,7 @@
       },
       {
         "id": "30P1_INK",
-        "rarity": "enchanted",
+        "rarity": "special_challenge",
         "effect": "lava"
       },
       {
@@ -597,7 +597,7 @@
       },
       {
         "id": "5P3_FAB",
-        "rarity": "special_challenge_enchanted",
+        "rarity": "special_challenge",
         "effect": "magma"
       }
     ]
@@ -689,6 +689,10 @@
         "id": "1C1_TFC",
         "rarity": "special_challenge",
         "effect": "tempest"
+      },
+      {
+        "id": "9C2_TFC",
+        "rarity": "special_challenge"
       },
       {
         "id": "133_WHI",
@@ -3315,7 +3319,7 @@
       },
       {
         "id": "38P1_URS",
-        "rarity": "enchanted",
+        "rarity": "special_challenge",
         "effect": "lava"
       }
     ]
@@ -4164,7 +4168,7 @@
       },
       {
         "id": "3P2_SSK",
-        "rarity": "special",
+        "rarity": "special_challenge",
         "effect": "silver"
       }
     ]
@@ -4209,7 +4213,7 @@
       },
       {
         "id": "7P2_SSK",
-        "rarity": "enchanted",
+        "rarity": "special_challenge",
         "effect": "verticalwave"
       }
     ]
@@ -4324,7 +4328,7 @@
       },
       {
         "id": "4P2_SSK",
-        "rarity": "special",
+        "rarity": "special_challenge",
         "effect": "silver"
       }
     ]
@@ -4444,7 +4448,7 @@
       },
       {
         "id": "5P2_SSK",
-        "rarity": "special",
+        "rarity": "special_challenge",
         "effect": "silver"
       }
     ]
@@ -4519,7 +4523,7 @@
       },
       {
         "id": "6P2_SSK",
-        "rarity": "special",
+        "rarity": "special_challenge",
         "effect": "silver"
       }
     ]
@@ -4643,7 +4647,7 @@
       },
       {
         "id": "10P2_AZS",
-        "rarity": "special",
+        "rarity": "special_challenge",
         "effect": "silver"
       }
     ]
@@ -4733,7 +4737,7 @@
       },
       {
         "id": "11P2_AZS",
-        "rarity": "special",
+        "rarity": "special_challenge",
         "effect": "silver"
       }
     ]
@@ -4862,14 +4866,14 @@
         "effect": "silver"
       },
       {
-        "id": "12P2_AZS",
-        "rarity": "special",
-        "effect": "silver"
-      },
-      {
         "id": "17P3_AZS",
         "rarity": "special",
         "effect": "calendarwave"
+      },
+      {
+        "id": "12P2_AZS",
+        "rarity": "special_challenge",
+        "effect": "silver"
       }
     ]
   },
@@ -4898,7 +4902,7 @@
       },
       {
         "id": "14P2_AZS",
-        "rarity": "enchanted",
+        "rarity": "special_challenge",
         "effect": "verticalwave"
       }
     ]
@@ -4943,7 +4947,7 @@
       },
       {
         "id": "13P2_AZS",
-        "rarity": "special",
+        "rarity": "special_challenge",
         "effect": "silver"
       }
     ]
@@ -5271,7 +5275,7 @@
       },
       {
         "id": "24BP2_ARI",
-        "rarity": "special_challenge_enchanted",
+        "rarity": "special_challenge",
         "effect": "verticalwave"
       }
     ]
@@ -5670,7 +5674,7 @@
       },
       {
         "id": "33P2_JAF",
-        "rarity": "special_challenge_enchanted",
+        "rarity": "special_challenge",
         "effect": "verticalwave"
       }
     ]
@@ -6783,7 +6787,7 @@
       },
       {
         "id": "24P3_WHI",
-        "rarity": "special_challenge_enchanted",
+        "rarity": "special_challenge",
         "effect": "magma"
       }
     ]
@@ -7142,7 +7146,7 @@
       },
       {
         "id": "34P3_WSP",
-        "rarity": "special_challenge_enchanted",
+        "rarity": "special_challenge",
         "effect": "magma"
       }
     ]
@@ -7369,6 +7373,11 @@
         "id": "31P3_WSP",
         "rarity": "special",
         "effect": "silver"
+      },
+      {
+        "id": "1PD1_WSP",
+        "rarity": "special",
+        "effect": "glitter"
       }
     ]
   },
@@ -7564,6 +7573,11 @@
         "id": "222_WSP",
         "rarity": "epic",
         "effect": "satin"
+      },
+      {
+        "id": "2PD1_WSP",
+        "rarity": "special",
+        "effect": "glitter"
       }
     ]
   },
@@ -7701,7 +7715,7 @@
       },
       {
         "id": "54P3_WIL",
-        "rarity": "special_challenge_enchanted",
+        "rarity": "special_challenge",
         "effect": "magma"
       }
     ]
@@ -8398,6 +8412,730 @@
         "id": "240_WIL",
         "rarity": "enchanted",
         "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "7_ATV",
+    "variants": [
+      {
+        "id": "7_ATV",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "10P4_ATV",
+        "rarity": "special_challenge",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "12_ATV",
+    "variants": [
+      {
+        "id": "12_ATV",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "3PD1_ATV",
+        "rarity": "special",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "16_ATV",
+    "variants": [
+      {
+        "id": "16_ATV",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "210_ATV",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "18_ATV",
+    "variants": [
+      {
+        "id": "18_ATV",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "226_ATV",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "19_ATV",
+    "variants": [
+      {
+        "id": "19_ATV",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "209_ATV",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "20_ATV",
+    "variants": [
+      {
+        "id": "20_ATV",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "208_ATV",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "27_ATV",
+    "variants": [
+      {
+        "id": "27_ATV",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "227_ATV",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "28_ATV",
+    "variants": [
+      {
+        "id": "28_ATV",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "228_ATV",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "29_ATV",
+    "variants": [
+      {
+        "id": "29_ATV",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "229_ATV",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "30_ATV",
+    "variants": [
+      {
+        "id": "30_ATV",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "230_ATV",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "31_ATV",
+    "variants": [
+      {
+        "id": "31_ATV",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "244_ATV",
+        "rarity": "iconic",
+        "effect": "lore"
+      }
+    ]
+  },
+  {
+    "id": "40_ATV",
+    "variants": [
+      {
+        "id": "40_ATV",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "212_ATV",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "46_ATV",
+    "variants": [
+      {
+        "id": "46_ATV",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "4PD1_ATV",
+        "rarity": "special",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "50_ATV",
+    "variants": [
+      {
+        "id": "50_ATV",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "231_ATV",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "51_ATV",
+    "variants": [
+      {
+        "id": "51_ATV",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "213_ATV",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "54_ATV",
+    "variants": [
+      {
+        "id": "54_ATV",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "211_ATV",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "57_ATV",
+    "variants": [
+      {
+        "id": "57_ATV",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "9P4_ATV",
+        "rarity": "special_challenge",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "59_ATV",
+    "variants": [
+      {
+        "id": "59_ATV",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "232_ATV",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "60_ATV",
+    "variants": [
+      {
+        "id": "60_ATV",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "233_ATV",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "62_ATV",
+    "variants": [
+      {
+        "id": "62_ATV",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "234_ATV",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "63_ATV",
+    "variants": [
+      {
+        "id": "63_ATV",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "235_ATV",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "77_ATV",
+    "variants": [
+      {
+        "id": "77_ATV",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "5PD1_ATV",
+        "rarity": "special",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "88_ATV",
+    "variants": [
+      {
+        "id": "88_ATV",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "215_ATV",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "89_ATV",
+    "variants": [
+      {
+        "id": "89_ATV",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "216_ATV",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "93_ATV",
+    "variants": [
+      {
+        "id": "93_ATV",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "214_ATV",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "94_ATV",
+    "variants": [
+      {
+        "id": "94_ATV",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "236_ATV",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "95_ATV",
+    "variants": [
+      {
+        "id": "95_ATV",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "15P4_ATV",
+        "rarity": "special_challenge"
+      },
+      {
+        "id": "16P4_ATV",
+        "rarity": "special_challenge",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "98_ATV",
+    "variants": [
+      {
+        "id": "98_ATV",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "237_ATV",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "99_ATV",
+    "variants": [
+      {
+        "id": "99_ATV",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "238_ATV",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "100_ATV",
+    "variants": [
+      {
+        "id": "100_ATV",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "239_ATV",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "114_ATV",
+    "variants": [
+      {
+        "id": "114_ATV",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "219_ATV",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "119_ATV",
+    "variants": [
+      {
+        "id": "119_ATV",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "218_ATV",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "123_ATV",
+    "variants": [
+      {
+        "id": "123_ATV",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "217_ATV",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "125_ATV",
+    "variants": [
+      {
+        "id": "125_ATV",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "240_ATV",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "127_ATV",
+    "variants": [
+      {
+        "id": "127_ATV",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "6PD1_ATV",
+        "rarity": "special",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "132_ATV",
+    "variants": [
+      {
+        "id": "132_ATV",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "245_ATV",
+        "rarity": "iconic",
+        "effect": "lore"
+      }
+    ]
+  },
+  {
+    "id": "133_ATV",
+    "variants": [
+      {
+        "id": "133_ATV",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "241_ATV",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "145_ATV",
+    "variants": [
+      {
+        "id": "145_ATV",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "221_ATV",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "146_ATV",
+    "variants": [
+      {
+        "id": "146_ATV",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "7PD1_ATV",
+        "rarity": "special",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "153_ATV",
+    "variants": [
+      {
+        "id": "153_ATV",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "11P4_ATV",
+        "rarity": "special_challenge",
+        "effect": "silver"
+      }
+    ]
+  },
+  {
+    "id": "163_ATV",
+    "variants": [
+      {
+        "id": "163_ATV",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "220_ATV",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "165_ATV",
+    "variants": [
+      {
+        "id": "165_ATV",
+        "rarity": "super_rare",
+        "effect": "silver"
+      },
+      {
+        "id": "242_ATV",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "175_ATV",
+    "variants": [
+      {
+        "id": "175_ATV",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "222_ATV",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "186_ATV",
+    "variants": [
+      {
+        "id": "186_ATV",
+        "rarity": "uncommon",
+        "effect": "silver"
+      },
+      {
+        "id": "225_ATV",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "191_ATV",
+    "variants": [
+      {
+        "id": "191_ATV",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "223_ATV",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "192_ATV",
+    "variants": [
+      {
+        "id": "192_ATV",
+        "rarity": "common",
+        "effect": "silver"
+      },
+      {
+        "id": "224_ATV",
+        "rarity": "epic",
+        "effect": "satin"
+      }
+    ]
+  },
+  {
+    "id": "194_ATV",
+    "variants": [
+      {
+        "id": "194_ATV",
+        "rarity": "legendary",
+        "effect": "silver"
+      },
+      {
+        "id": "243_ATV",
+        "rarity": "enchanted",
+        "effect": "magma"
+      }
+    ]
+  },
+  {
+    "id": "195_ATV",
+    "variants": [
+      {
+        "id": "195_ATV",
+        "rarity": "rare",
+        "effect": "silver"
+      },
+      {
+        "id": "8PD1_ATV",
+        "rarity": "special",
+        "effect": "satin"
       }
     ]
   }

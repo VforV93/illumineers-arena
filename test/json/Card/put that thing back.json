@@ -1,0 +1,23 @@
+{
+  "name": "Put That Thing Back",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 4 or more can {E} to sing this song for free.) \n\nReturn chosen character or item to their player's hand.",
+  "flavor_text": ". . . Where it came from or so help me",
+  "set_id": {
+    "set": "ATV",
+    "number": "103"
+  },
+  "rarity": "uncommon",
+  "id": "103_ATV",
+  "internal_name": "put that thing back"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "You Broke My Smolder",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Discard your hand. Draw 2 cards.",
+  "flavor_text": "\"You know, this happens a lot more often than you'd think.\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "201"
+  },
+  "rarity": "uncommon",
+  "id": "201_ATV",
+  "internal_name": "you broke my smolder"
+}

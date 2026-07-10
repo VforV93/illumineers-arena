@@ -1,0 +1,23 @@
+{
+  "name": "It's Gonna Be Great!",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 2 or more can {E} to sing this song for free.) \n\nReady chosen character. They can't quest for the rest of this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "138"
+  },
+  "rarity": "common",
+  "id": "138_ATV",
+  "internal_name": "it's gonna be great!"
+}

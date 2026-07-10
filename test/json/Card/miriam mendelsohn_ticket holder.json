@@ -1,0 +1,27 @@
+{
+  "name": "Miriam Mendelsohn",
+  "subtitle": "Ticket Holder",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\I Got 'Em!\\ When you play this character, each player draws a card.",
+  "flavor_text": "“Most things are, like, whatever. But my friends are, like, <yeah>!”",
+  "set_id": {
+    "set": "ATV",
+    "number": "9"
+  },
+  "rarity": "common",
+  "id": "9_ATV",
+  "internal_name": "miriam mendelsohn_ticket holder"
+}

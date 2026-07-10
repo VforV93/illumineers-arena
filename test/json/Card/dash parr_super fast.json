@@ -1,0 +1,31 @@
+{
+  "name": "Dash Parr",
+  "subtitle": "Super Fast",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Shift",
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Hero"
+  ],
+  "rules_text": "<Shift> 3 {I} (You may pay 3 {I} to play this on top of one of your characters named Dash Parr.)\n\n<Evasive> (Only characters with Evasive can challenge this character.)\n\n\\Follow Me!\\ Whenever this character quests, you may reveal the top card of your deck. If you do, you may play it. Otherwise, put it into your discard. (You pay all costs.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "109"
+  },
+  "rarity": "rare",
+  "id": "109_ATV",
+  "internal_name": "dash parr_super fast"
+}

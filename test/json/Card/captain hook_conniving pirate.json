@@ -1,0 +1,29 @@
+{
+  "name": "Captain Hook",
+  "subtitle": "Conniving Pirate",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Pirate",
+    "Captain"
+  ],
+  "rules_text": "\\Have At You\\ Whenever this character challenges another character, gain 1 lore.",
+  "flavor_text": "“Smee! We have some uninvited guests—time to show them our famed hospitality.\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "130"
+  },
+  "rarity": "uncommon",
+  "id": "130_ATV",
+  "internal_name": "captain hook_conniving pirate"
+}

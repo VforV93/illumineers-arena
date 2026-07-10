@@ -1,0 +1,27 @@
+{
+  "name": "Alpha",
+  "subtitle": "Pack Leader",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Who Wants a Treat?\\ Whenever you play an item, chosen character gets +1 {S} and gains <Resist> +1 this turn. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "“Now we will find the small mailman and The One Who Smells of Prunes.”",
+  "set_id": {
+    "set": "ATV",
+    "number": "151"
+  },
+  "rarity": "rare",
+  "id": "151_ATV",
+  "internal_name": "alpha_pack leader"
+}

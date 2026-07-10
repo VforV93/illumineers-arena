@@ -1,0 +1,27 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Inquisitive Explorer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"Oh boy, I knew climbing this vine would be worth it. There's so much to see up here!\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "155"
+  },
+  "rarity": "common",
+  "id": "155_ATV",
+  "internal_name": "mickey mouse_inquisitive explorer"
+}

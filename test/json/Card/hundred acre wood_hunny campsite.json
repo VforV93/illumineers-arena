@@ -1,0 +1,26 @@
+{
+  "name": "Hundred Acre Wood",
+  "subtitle": "Hunny Campsite",
+  "type": "location",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "willpower": 6,
+  "quest_value": 1,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [
+    "Hunny"
+  ],
+  "rules_text": "\\Home Away from Home\\ Characters get +1 {W} while here.\n\n\\Hunny Quest\\ Hunny characters get +1 {L} while here.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "175"
+  },
+  "rarity": "uncommon",
+  "id": "175_ATV",
+  "internal_name": "hundred acre wood_hunny campsite"
+}

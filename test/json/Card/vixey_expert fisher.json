@@ -1,0 +1,27 @@
+{
+  "name": "Vixey",
+  "subtitle": "Expert Fisher",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Stealing In\\ When you play this character, if you have a character with <Evasive> in play, you may return chosen character, item, or location with cost 2 or less to their player's hand.",
+  "flavor_text": "\"I've got my dinner. Where's yours, Tod?\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "46"
+  },
+  "rarity": "rare",
+  "id": "46_ATV",
+  "internal_name": "vixey_expert fisher"
+}

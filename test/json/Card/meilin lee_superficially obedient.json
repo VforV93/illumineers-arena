@@ -1,0 +1,28 @@
+{
+  "name": "Meilin Lee",
+  "subtitle": "Superficially Obedient",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Red_Panda"
+  ],
+  "rules_text": "\\Newfound Confidence\\ When you shift a character on top of her, this character gains <Evasive> until the start of your next turn. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "44"
+  },
+  "rarity": "common",
+  "id": "44_ATV",
+  "internal_name": "meilin lee_superficially obedient"
+}

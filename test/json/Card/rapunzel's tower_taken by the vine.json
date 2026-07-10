@@ -1,0 +1,24 @@
+{
+  "name": "Rapunzel's Tower",
+  "subtitle": "Taken by the Vine",
+  "type": "location",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "willpower": 8,
+  "quest_value": 1,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Embracing Change\\ Your Floodborn characters get +2 {W}.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "37"
+  },
+  "rarity": "uncommon",
+  "id": "37_ATV",
+  "internal_name": "rapunzel's tower_taken by the vine"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Boo",
+  "subtitle": "Energetic Child",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 0,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "<Rush> (This character can challenge the turn they're played.)\n\n\\Kid-Tastrophe!\\ Whenever this character challenges another character with 3 {S} or less, banish that character. (No damage is dealt in that challenge.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "127"
+  },
+  "rarity": "rare",
+  "id": "127_ATV",
+  "internal_name": "boo_energetic child"
+}

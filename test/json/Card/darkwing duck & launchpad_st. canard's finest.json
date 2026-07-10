@@ -1,0 +1,34 @@
+{
+  "name": "Darkwing Duck & Launchpad",
+  "subtitle": "St. Canard's Finest",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire",
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 7,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Team",
+    "Super",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "<Shift> 5 {I} (You may pay 5 {I} to play this on top of one of your characters named Darkwing Duck or Launchpad.)\n\n<Ward> (Opponents can't choose this character except to challenge.)\n\n\\Victory Pose\\ During your turn, whenever this character banishes another character in a challenge, gain 2 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "165"
+  },
+  "rarity": "super",
+  "id": "165_ATV",
+  "internal_name": "darkwing duck & launchpad_st. canard's finest"
+}

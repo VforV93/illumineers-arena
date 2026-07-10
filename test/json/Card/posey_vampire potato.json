@@ -1,0 +1,29 @@
+{
+  "name": "Posey",
+  "subtitle": "Vampire Potato",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 7,
+  "willpower": 8,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Monster"
+  ],
+  "rules_text": "<Potato Shift> 5 {I} (You may pay 5 {I} to play this on top of one of your items named Potato.)",
+  "flavor_text": "“She's alive! Alive, I tell you!”\n—Dr. Bushroot",
+  "set_id": {
+    "set": "ATV",
+    "number": "91"
+  },
+  "rarity": "uncommon",
+  "id": "91_ATV",
+  "internal_name": "posey_vampire potato"
+}

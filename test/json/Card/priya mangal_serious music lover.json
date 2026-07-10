@@ -1,0 +1,27 @@
+{
+  "name": "Priya Mangal",
+  "subtitle": "Serious Music Lover",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\This Is My Jam\\ When you play this character, if there's a song card in your discard, gain 1 lore.",
+  "flavor_text": "\"I was born to do this.\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "8"
+  },
+  "rarity": "common",
+  "id": "8_ATV",
+  "internal_name": "priya mangal_serious music lover"
+}

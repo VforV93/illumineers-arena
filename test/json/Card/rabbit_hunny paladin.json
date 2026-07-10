@@ -1,0 +1,31 @@
+{
+  "name": "Rabbit",
+  "subtitle": "Hunny Paladin",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Knight",
+    "Hunny"
+  ],
+  "rules_text": "<Bodyguard> (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) \n\n\\Hunny Aura\\ When you play this character, chosen Hunny character gets +1 {L} this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "5"
+  },
+  "rarity": "uncommon",
+  "id": "5_ATV",
+  "internal_name": "rabbit_hunny paladin"
+}

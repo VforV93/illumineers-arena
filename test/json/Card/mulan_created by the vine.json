@@ -1,0 +1,28 @@
+{
+  "name": "Mulan",
+  "subtitle": "Created by the Vine",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Floodborn",
+    "Princess",
+    "Vineling"
+  ],
+  "rules_text": "\\Demolish\\ Whenever you play this or another Floodborn character, you may banish chosen item.",
+  "flavor_text": "This replica is just as good in a fight as the original—no training necessary.",
+  "set_id": {
+    "set": "ATV",
+    "number": "192"
+  },
+  "rarity": "common",
+  "id": "192_ATV",
+  "internal_name": "mulan_created by the vine"
+}

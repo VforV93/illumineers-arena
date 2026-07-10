@@ -1,0 +1,33 @@
+{
+  "name": "Pocahontas & Meeko",
+  "subtitle": "Adventurous Friends",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Team",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "<Shift> 2 {I} (You may pay 2 {I} to play this on top of one of your characters named Pocahontas or Meeko.)\n\n<Evasive>\n\n\\Welcome Return\\ Whenever this character quests, you may return chosen character of yours with cost 1 to your hand. If you do, you may play a character with cost 1 for free.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "27"
+  },
+  "rarity": "legendary",
+  "id": "27_ATV",
+  "internal_name": "pocahontas & meeko_adventurous friends"
+}

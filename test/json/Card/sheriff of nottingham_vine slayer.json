@@ -1,0 +1,29 @@
+{
+  "name": "Sheriff of Nottingham",
+  "subtitle": "Vine Slayer",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 6,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "<Challenger> +3 (While challenging, this character gets +3 {S}.)",
+  "flavor_text": "“Now, look here, you overgrown weed . . .\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "181"
+  },
+  "rarity": "common",
+  "id": "181_ATV",
+  "internal_name": "sheriff of nottingham_vine slayer"
+}

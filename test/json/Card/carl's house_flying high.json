@@ -1,0 +1,24 @@
+{
+  "name": "Carl's House",
+  "subtitle": "Flying High",
+  "type": "location",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "willpower": 6,
+  "quest_value": 0,
+  "move_cost": 0,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Moving Day\\ Once during your turn, you may move chosen character from here to another location for free. If you do, gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "142"
+  },
+  "rarity": "rare",
+  "id": "142_ATV",
+  "internal_name": "carl's house_flying high"
+}

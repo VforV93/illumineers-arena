@@ -1,0 +1,28 @@
+{
+  "name": "Ming Lee",
+  "subtitle": "Proud Parent",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Mentor",
+    "Red_Panda"
+  ],
+  "rules_text": "\\Biggest Fan\\ If you have a character named Mei Lee in play, you pay 1 {I} less to play this character.\n\n\\Follow the Music\\ If you played a song this turn, you pay 1 {I} less to play this character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "2"
+  },
+  "rarity": "rare",
+  "id": "2_ATV",
+  "internal_name": "ming lee_proud parent"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Woody",
+  "subtitle": "Town Sheriff",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Toy"
+  ],
+  "rules_text": "\\Move Along\\ When you play this character, until the start of your next turn, chosen opposing character can't challenge and must quest if able.",
+  "flavor_text": "\"This town ain't big enough for the two of us.\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "13"
+  },
+  "rarity": "common",
+  "id": "13_ATV",
+  "internal_name": "woody_town sheriff"
+}

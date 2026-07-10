@@ -1,0 +1,28 @@
+{
+  "name": "Morph",
+  "subtitle": "Little Imitator",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Alien"
+  ],
+  "rules_text": "\\Advanced Mimicry\\ You can shift any character on top of this character. (This includes all Shift variants.)",
+  "flavor_text": "\"Listen up. I've got a <special> job for you.\"\n—John Silver",
+  "set_id": {
+    "set": "ATV",
+    "number": "57"
+  },
+  "rarity": "uncommon",
+  "id": "57_ATV",
+  "internal_name": "morph_little imitator"
+}

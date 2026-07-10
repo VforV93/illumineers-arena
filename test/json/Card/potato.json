@@ -1,0 +1,21 @@
+{
+  "name": "Potato",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Full of Potential\\ This item enters play exerted.",
+  "flavor_text": "It doesn't have much flavor.",
+  "set_id": {
+    "set": "ATV",
+    "number": "105"
+  },
+  "rarity": "common",
+  "id": "105_ATV",
+  "internal_name": "potato"
+}

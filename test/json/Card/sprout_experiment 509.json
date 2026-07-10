@@ -1,0 +1,29 @@
+{
+  "name": "Sprout",
+  "subtitle": "Experiment 509",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Resist"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Alien"
+  ],
+  "rules_text": "<Resist> +1 (Damage dealt to this character is reduced by 1.)\n\n\\Botanical Evil\\ When you play this character, you may choose and discard an Alien character card or a location card from your hand. If you do, deal 2 damage to chosen character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "179"
+  },
+  "rarity": "rare",
+  "id": "179_ATV",
+  "internal_name": "sprout_experiment 509"
+}

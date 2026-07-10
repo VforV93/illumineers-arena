@@ -1,0 +1,30 @@
+{
+  "name": "Mushu",
+  "subtitle": "Stealthy Dragon",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Dragon"
+  ],
+  "rules_text": "<Evasive> (Only characters with Evasive can challenge this character.)\n\n\\Tip the Scales\\ Whenever this character quests, if an opponent has more cards in their hand than you, you may draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "97"
+  },
+  "rarity": "legendary",
+  "id": "97_ATV",
+  "internal_name": "mushu_stealthy dragon"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Aladdin & Genie",
+  "subtitle": "Mischievous Pals",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst",
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Team",
+    "Hero"
+  ],
+  "rules_text": "<Shift> 3 {I} (You may pay 3 {I} to play this on top of one of your characters named Aladdin or Genie.)\n\n\\Sleight of Hand\\ When you play this character, you may put any number of cards from your hand on the bottom of your deck in any order. If you do, draw that number of cards plus 1.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "59"
+  },
+  "rarity": "super",
+  "id": "59_ATV",
+  "internal_name": "aladdin & genie_mischievous pals"
+}

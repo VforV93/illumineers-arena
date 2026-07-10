@@ -1,0 +1,30 @@
+{
+  "name": "Kanga",
+  "subtitle": "Hunny Bard",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Hunny"
+  ],
+  "rules_text": "<Singer> 5 (This character counts as cost 5 to sing songs.)",
+  "flavor_text": "No matter how scary things got, Kanga's uplifting tunes kept the party's spirits—and courage—high.",
+  "set_id": {
+    "set": "ATV",
+    "number": "23"
+  },
+  "rarity": "common",
+  "id": "23_ATV",
+  "internal_name": "kanga_hunny bard"
+}

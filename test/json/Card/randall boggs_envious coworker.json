@@ -1,0 +1,30 @@
+{
+  "name": "Randall Boggs",
+  "subtitle": "Envious Coworker",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 1,
+  "quest_value": 0,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Monster"
+  ],
+  "rules_text": "<Evasive> (Only characters with Evasive can challenge this character.)\n\n\\After-Hours Project\\ While all cards in your inkwell are exerted, this character gets +2 {L}.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "123"
+  },
+  "rarity": "rare",
+  "id": "123_ATV",
+  "internal_name": "randall boggs_envious coworker"
+}

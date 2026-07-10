@@ -1,0 +1,23 @@
+{
+  "name": "Big Book of Hunny",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Hunny"
+  ],
+  "rules_text": "\\Invoke Hunny\\ {E}, 2 {I} — Reveal the top card of your deck. If it's a Hunny card, put it into your hand. Otherwise, put it on the bottom of your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "174"
+  },
+  "rarity": "uncommon",
+  "id": "174_ATV",
+  "internal_name": "big book of hunny"
+}

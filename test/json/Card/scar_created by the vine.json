@@ -1,0 +1,27 @@
+{
+  "name": "Scar",
+  "subtitle": "Created by the Vine",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Floodborn",
+    "Vineling"
+  ],
+  "rules_text": "\\Victor's Reward\\ During your turn, whenever one of your Floodborn characters banishes another character in a challenge, gain 1 lore.\n\n\\Fill the Ranks\\ During an opponent's turn, whenever one of your Floodborn characters is banished, draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "194"
+  },
+  "rarity": "legendary",
+  "id": "194_ATV",
+  "internal_name": "scar_created by the vine"
+}

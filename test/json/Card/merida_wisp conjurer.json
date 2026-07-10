@@ -1,0 +1,29 @@
+{
+  "name": "Merida",
+  "subtitle": "Wisp Conjurer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess",
+    "Sorcerer"
+  ],
+  "rules_text": "\\Focused Energy\\ This character may enter play exerted to draw a card.\n\n\\Beckon\\ During your turn, whenever another character of yours enters play exerted, you may draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "50"
+  },
+  "rarity": "legendary",
+  "id": "50_ATV",
+  "internal_name": "merida_wisp conjurer"
+}

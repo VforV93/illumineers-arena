@@ -1,0 +1,27 @@
+{
+  "name": "Diablo",
+  "subtitle": "Protecting His Mistress",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Flurry of Feathers\\ Your characters named Maleficent gain <Resist> +1. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "\"You are the only one I can trust, my pet.\"\n—Maleficent",
+  "set_id": {
+    "set": "ATV",
+    "number": "193"
+  },
+  "rarity": "common",
+  "id": "193_ATV",
+  "internal_name": "diablo_protecting his mistress"
+}

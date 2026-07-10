@@ -1,0 +1,25 @@
+{
+  "name": "Nobody Like U",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [
+    "Sing Together"
+  ],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "<Sing Together> 5 (Any number of your or your teammates' characters with total cost 5 or more may {E} to sing this song for free.)\nPlay a character with cost 4 or less for free.",
+  "flavor_text": "You're never not on my mind",
+  "set_id": {
+    "set": "ATV",
+    "number": "35"
+  },
+  "rarity": "rare",
+  "id": "35_ATV",
+  "internal_name": "nobody like u"
+}

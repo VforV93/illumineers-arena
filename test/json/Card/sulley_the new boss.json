@@ -1,0 +1,30 @@
+{
+  "name": "Sulley",
+  "subtitle": "The New Boss",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Monster"
+  ],
+  "rules_text": "<Bodyguard> (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.) \n\n\\Rehire\\ When you play this character, you may return a character card from your discard to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "24"
+  },
+  "rarity": "super",
+  "id": "24_ATV",
+  "internal_name": "sulley_the new boss"
+}

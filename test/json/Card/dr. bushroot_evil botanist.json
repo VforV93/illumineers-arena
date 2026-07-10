@@ -1,0 +1,30 @@
+{
+  "name": "Dr. Bushroot",
+  "subtitle": "Evil Botanist",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 3,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Villain"
+  ],
+  "rules_text": "<Ward> (Opponents can't choose this character except to challenge.)\n\n\\Fair is Fair\\ Whenever this character is challenged, chosen opponent chooses and discards a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "92"
+  },
+  "rarity": "rare",
+  "id": "92_ATV",
+  "internal_name": "dr. bushroot_evil botanist"
+}

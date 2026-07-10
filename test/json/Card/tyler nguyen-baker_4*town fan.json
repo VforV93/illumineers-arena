@@ -1,0 +1,27 @@
+{
+  "name": "Tyler Nguyen-Baker",
+  "subtitle": "4*Town Fan",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "“I can't believe they're right there! This is the best day of my life!”",
+  "set_id": {
+    "set": "ATV",
+    "number": "4"
+  },
+  "rarity": "common",
+  "id": "4_ATV",
+  "internal_name": "tyler nguyen-baker_4*town fan"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Meeko",
+  "subtitle": "Lucky Raccoon",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "He didn't know how he was going to carry all of this fruit, but he sure was going to try.",
+  "set_id": {
+    "set": "ATV",
+    "number": "47"
+  },
+  "rarity": "common",
+  "id": "47_ATV",
+  "internal_name": "meeko_lucky raccoon"
+}

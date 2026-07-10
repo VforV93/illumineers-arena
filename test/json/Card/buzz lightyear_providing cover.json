@@ -1,0 +1,29 @@
+{
+  "name": "Buzz Lightyear",
+  "subtitle": "Providing Cover",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Toy",
+    "Captain"
+  ],
+  "rules_text": "\\Action Figure\\ When you play this character, choose one of the following. If you have another Toy character in play, choose both instead:\n• You may return an action card with cost 2 or less from your discard to your hand.\n• You may play an action with cost 2 or less for free.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "77"
+  },
+  "rarity": "rare",
+  "id": "77_ATV",
+  "internal_name": "buzz lightyear_providing cover"
+}

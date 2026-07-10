@@ -1,0 +1,30 @@
+{
+  "name": "Omnidroid",
+  "subtitle": "Ultimate Iteration",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 8,
+  "willpower": 8,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Resist"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Robot"
+  ],
+  "rules_text": "<Shift> 6 {I} (You may pay 6 {I} to play this on top of one of your characters named Omnidroid.)\n\n<Resist> +2 (Damage dealt to this character is reduced by 2.)\n\n\\Return on Investment\\ When you shift this character, you may return all cards under it to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "196"
+  },
+  "rarity": "rare",
+  "id": "196_ATV",
+  "internal_name": "omnidroid_ultimate iteration"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Abu",
+  "subtitle": "Wise Sultan",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Ruler for a Day\\ When this character quests, banish him.",
+  "flavor_text": "\"Well, that's just great. I guess anyone can be sultan now.\"\n—Iago",
+  "set_id": {
+    "set": "ATV",
+    "number": "43"
+  },
+  "rarity": "uncommon",
+  "id": "43_ATV",
+  "internal_name": "abu_wise sultan"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Vine Entrance",
+  "subtitle": "Ominous Passageway",
+  "type": "location",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "willpower": 7,
+  "quest_value": 1,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Root of Power\\ The first time a Floodborn character moves here each turn, you may deal 1 damage to chosen character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "207"
+  },
+  "rarity": "rare",
+  "id": "207_ATV",
+  "internal_name": "vine entrance_ominous passageway"
+}

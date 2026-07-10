@@ -1,0 +1,27 @@
+{
+  "name": "Russell",
+  "subtitle": "Junior Wilderness Explorer",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "\\Assisting the Elderly Badge\\ Whenever this character quests, you may move him and one of your other characters to the same location for free.",
+  "flavor_text": "“An Explorer is a friend to all, be it plants or fish or tiny mole.”",
+  "set_id": {
+    "set": "ATV",
+    "number": "82"
+  },
+  "rarity": "common",
+  "id": "82_ATV",
+  "internal_name": "russell_junior wilderness explorer"
+}

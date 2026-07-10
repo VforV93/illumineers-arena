@@ -1,0 +1,27 @@
+{
+  "name": "Pain",
+  "subtitle": "Running with Scissors",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 5,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Multipurpose Tool\\ When you play this character, if you have a character card named Panic in your discard, gain 2 lore.",
+  "flavor_text": "\"Hey, you were right—this <is> fun!\"\n—Pain",
+  "set_id": {
+    "set": "ATV",
+    "number": "48"
+  },
+  "rarity": "common",
+  "id": "48_ATV",
+  "internal_name": "pain_running with scissors"
+}

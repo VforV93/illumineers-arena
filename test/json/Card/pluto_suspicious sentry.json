@@ -1,0 +1,29 @@
+{
+  "name": "Pluto",
+  "subtitle": "Suspicious Sentry",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 3,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "<Support> (Whenever this character quests, you may add their {S} to another chosen character's {S} this turn.)",
+  "flavor_text": "He didn't like the smell of that vine one bit.",
+  "set_id": {
+    "set": "ATV",
+    "number": "161"
+  },
+  "rarity": "common",
+  "id": "161_ATV",
+  "internal_name": "pluto_suspicious sentry"
+}

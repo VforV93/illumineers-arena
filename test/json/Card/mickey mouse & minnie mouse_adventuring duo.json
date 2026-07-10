@@ -1,0 +1,31 @@
+{
+  "name": "Mickey Mouse & Minnie Mouse",
+  "subtitle": "Adventuring Duo",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald",
+    "sapphire"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 5,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Team",
+    "Hero"
+  ],
+  "rules_text": "<Duo Shift> 0 {I} (You may pay 0 {I} to play this on top of two of your characters, one named Mickey Mouse and one named Minnie Mouse.)\n\n\\Thinking of You\\ If this character would be banished, put them into your inkwell facedown and exerted instead.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "99"
+  },
+  "rarity": "legendary",
+  "id": "99_ATV",
+  "internal_name": "mickey mouse & minnie mouse_adventuring duo"
+}

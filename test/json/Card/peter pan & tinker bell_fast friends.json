@@ -1,0 +1,32 @@
+{
+  "name": "Peter Pan & Tinker Bell",
+  "subtitle": "Fast Friends",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst",
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Team",
+    "Hero",
+    "Fairy"
+  ],
+  "rules_text": "<Shift> 4 {I} (You may pay 4 {I} to play this on top of one of your characters named Peter Pan or Tinker Bell.)\n\n\\You Can Fly!\\ Your characters gain <Evasive>. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "60"
+  },
+  "rarity": "super",
+  "id": "60_ATV",
+  "internal_name": "peter pan & tinker bell_fast friends"
+}

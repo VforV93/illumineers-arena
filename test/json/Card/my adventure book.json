@@ -1,0 +1,21 @@
+{
+  "name": "My Adventure Book",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\New Memories\\ {E}, 1 {I} — Reveal the top card of your deck. If it's a non-character card or a character card named Kevin, put it into your hand. Otherwise, put it on the bottom of your deck.",
+  "flavor_text": "\"Thanks for the adventure—now go have a new one! Love, Ellie\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "106"
+  },
+  "rarity": "uncommon",
+  "id": "106_ATV",
+  "internal_name": "my adventure book"
+}

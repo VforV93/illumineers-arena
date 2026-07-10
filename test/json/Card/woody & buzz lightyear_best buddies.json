@@ -1,0 +1,33 @@
+{
+  "name": "Woody & Buzz Lightyear",
+  "subtitle": "Best Buddies",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 3,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Team",
+    "Hero",
+    "Toy",
+    "Captain"
+  ],
+  "rules_text": "<Shift> 5 {I} (You may pay 5 {I} to play this on top of one of your characters named Woody or Buzz Lightyear.) \n\n\\To Infinity . . .\\ When you play this character, if chosen opponent has more cards in their hand than you, draw cards until you have the same number.\n\n\\. . . And Beyond!\\ Whenever this character quests, you may play a card with cost 2 or less for free.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "28"
+  },
+  "rarity": "legendary",
+  "id": "28_ATV",
+  "internal_name": "woody & buzz lightyear_best buddies"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Attack of the Vine!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Your Floodborn characters gain <Resist> +2 and can challenge ready characters this turn. (Damage dealt to them is reduced by 2.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "202"
+  },
+  "rarity": "rare",
+  "id": "202_ATV",
+  "internal_name": "attack of the vine!"
+}

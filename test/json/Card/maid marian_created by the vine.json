@@ -1,0 +1,28 @@
+{
+  "name": "Maid Marian",
+  "subtitle": "Created by the Vine",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Floodborn",
+    "Princess",
+    "Vineling"
+  ],
+  "rules_text": "\\Inkflow\\ Whenever one of your Floodborn characters is banished, you may put the top card of your deck into your inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "158"
+  },
+  "rarity": "rare",
+  "id": "158_ATV",
+  "internal_name": "maid marian_created by the vine"
+}

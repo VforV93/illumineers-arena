@@ -1,0 +1,33 @@
+{
+  "name": "Belle & Beast",
+  "subtitle": "Certain as the Sun",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby",
+    "sapphire"
+  ],
+  "strength": 6,
+  "willpower": 7,
+  "quest_value": 3,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Team",
+    "Hero",
+    "Prince",
+    "Princess"
+  ],
+  "rules_text": "<Shift> 6 {I} (You may pay 6 {I} to play this on top of one of your characters named Belle or Beast.)\n\n\\Inspiring Dance\\ Whenever this character quests, ready all cards in your inkwell.\n\n\\Appreciative Audience\\ 6 {I} — Ready your other characters. They can't quest for the rest of this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "132"
+  },
+  "rarity": "super",
+  "id": "132_ATV",
+  "internal_name": "belle & beast_certain as the sun"
+}

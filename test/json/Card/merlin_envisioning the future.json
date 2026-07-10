@@ -1,0 +1,28 @@
+{
+  "name": "Merlin",
+  "subtitle": "Envisioning the Future",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Mentor",
+    "Sorcerer"
+  ],
+  "rules_text": "\\Minor Trickery\\ When you play this character, you may draw a card from the bottom of your deck.\n\n\\Age of Inconvenience\\ When this character is banished, put this card from your discard on the bottom of your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "146"
+  },
+  "rarity": "rare",
+  "id": "146_ATV",
+  "internal_name": "merlin_envisioning the future"
+}

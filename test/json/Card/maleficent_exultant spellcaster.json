@@ -1,0 +1,28 @@
+{
+  "name": "Maleficent",
+  "subtitle": "Exultant Spellcaster",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"Such destruction! Look around—vines as far as the eye can see. And here we sit, at the heart of it.\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "39"
+  },
+  "rarity": "common",
+  "id": "39_ATV",
+  "internal_name": "maleficent_exultant spellcaster"
+}

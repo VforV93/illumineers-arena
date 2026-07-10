@@ -1,0 +1,24 @@
+{
+  "name": "Beast's Castle",
+  "subtitle": "Overrun by the Vine",
+  "type": "location",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "willpower": 7,
+  "quest_value": 1,
+  "move_cost": 2,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Imminent Threat\\ Your Floodborn characters gain <Rush>. (They can challenge the turn they're played.)",
+  "flavor_text": "A deep rumble echoed through the forest as the vine ripped the castle from its foundation.",
+  "set_id": {
+    "set": "ATV",
+    "number": "141"
+  },
+  "rarity": "rare",
+  "id": "141_ATV",
+  "internal_name": "beast's castle_overrun by the vine"
+}

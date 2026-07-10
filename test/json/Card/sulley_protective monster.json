@@ -1,0 +1,28 @@
+{
+  "name": "Sulley",
+  "subtitle": "Protective Monster",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Monster"
+  ],
+  "rules_text": "\\Fearsome Glare\\ When you play this character, you may exert all cards in your inkwell.\n \n\\Riled Up\\ While all cards in your inkwell are exerted, this character gains <Rush>. (They can challenge the turn they're played.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "128"
+  },
+  "rarity": "uncommon",
+  "id": "128_ATV",
+  "internal_name": "sulley_protective monster"
+}

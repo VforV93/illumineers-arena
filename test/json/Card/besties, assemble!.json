@@ -1,0 +1,21 @@
+{
+  "name": "Besties, Assemble!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Look at the top 4 cards of your deck. You may reveal a character card and put it into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "“We <all> da bomb!”\n—Miriam",
+  "set_id": {
+    "set": "ATV",
+    "number": "34"
+  },
+  "rarity": "common",
+  "id": "34_ATV",
+  "internal_name": "besties, assemble!"
+}

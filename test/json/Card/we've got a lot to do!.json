@@ -1,0 +1,23 @@
+{
+  "name": "We've Got a Lot to Do!",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can {E} to sing this song for free.) \n\nPut chosen item or location into its player's inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "168"
+  },
+  "rarity": "common",
+  "id": "168_ATV",
+  "internal_name": "we've got a lot to do!"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Source of the Vine",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Siphon\\ Whenever an opposing character quests, you gain 1 lore unless their player pays 1 {I}.\n\n\\Radiant Bloom\\ {E}, 2 {I} — Gain 1 lore.",
+  "flavor_text": "\"Soon it'll drain every drop of ink in Lorcana . . .\"\n—Hana, an Illumineer",
+  "set_id": {
+    "set": "ATV",
+    "number": "72"
+  },
+  "rarity": "super",
+  "id": "72_ATV",
+  "internal_name": "source of the vine"
+}

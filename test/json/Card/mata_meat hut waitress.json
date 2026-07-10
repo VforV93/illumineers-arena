@@ -1,0 +1,26 @@
+{
+  "name": "Mata",
+  "subtitle": "Meat Hut Waitress",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"Three pork combos, extra bacon on the side, two chili cheese samplers, a basket of liver and onion rings, a catch of the day, and a steak cut in the shape of a trout.\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "182"
+  },
+  "rarity": "common",
+  "id": "182_ATV",
+  "internal_name": "mata_meat hut waitress"
+}

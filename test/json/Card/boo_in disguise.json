@@ -1,0 +1,28 @@
+{
+  "name": "Boo",
+  "subtitle": "In Disguise",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Monster"
+  ],
+  "rules_text": "\\You're Safe Now\\ While you have an exerted character named Sulley in play, this character can't be challenged.",
+  "flavor_text": "\"Sullivan's cousin's sister's daughter is a real go-getter. Lots of potential.”\n—Henry J. Waternoose III",
+  "set_id": {
+    "set": "ATV",
+    "number": "19"
+  },
+  "rarity": "uncommon",
+  "id": "19_ATV",
+  "internal_name": "boo_in disguise"
+}

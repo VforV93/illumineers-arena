@@ -1,0 +1,21 @@
+{
+  "name": "Broken Pod",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Renewal Process\\ {E}, 1 {I} — Put a card from chosen player's discard on the bottom of their deck.",
+  "flavor_text": "\"Looks like another vineling's on the loose. Let's go get it.\" \n—Venturo, an Illumineer",
+  "set_id": {
+    "set": "ATV",
+    "number": "70"
+  },
+  "rarity": "uncommon",
+  "id": "70_ATV",
+  "internal_name": "broken pod"
+}

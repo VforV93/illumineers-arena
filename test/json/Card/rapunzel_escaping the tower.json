@@ -1,0 +1,28 @@
+{
+  "name": "Rapunzel",
+  "subtitle": "Escaping the Tower",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "\\The Call of Adventure\\ Once during your turn, you may discard a card to give this character +1 {L} and <Evasive> until the start of your next turn. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "95"
+  },
+  "rarity": "super",
+  "id": "95_ATV",
+  "internal_name": "rapunzel_escaping the tower"
+}

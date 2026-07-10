@@ -1,0 +1,29 @@
+{
+  "name": "Lilo",
+  "subtitle": "Patient Weaver",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "<Support> (Whenever this character quests, you may add their {S} to another chosen character's {S} this turn.)",
+  "flavor_text": "\"Okay Scrump, now it's time for the finishing touches.\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "10"
+  },
+  "rarity": "common",
+  "id": "10_ATV",
+  "internal_name": "lilo_patient weaver"
+}

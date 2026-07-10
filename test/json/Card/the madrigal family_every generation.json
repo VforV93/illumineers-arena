@@ -1,0 +1,31 @@
+{
+  "name": "The Madrigal Family",
+  "subtitle": "Every Generation",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber",
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 8,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Team",
+    "Madrigal"
+  ],
+  "rules_text": "<Madrigal Shift> 3 {I} (You may pay 3 {I} to play this on top of one of your Madrigal characters.)\n\n\\Family Blessings\\ Once during your turn, whenever you remove 1 or more damage from one of your characters, put the top card of your deck into your inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "30"
+  },
+  "rarity": "rare",
+  "id": "30_ATV",
+  "internal_name": "the madrigal family_every generation"
+}

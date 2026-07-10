@@ -1,0 +1,23 @@
+{
+  "name": "We'll Save Our Village",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 2 or more can {E} to sing this song for free.) \n\nYour characters and locations gain <Resist> +1 until the start of your next turn. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "199"
+  },
+  "rarity": "common",
+  "id": "199_ATV",
+  "internal_name": "we'll save our village"
+}

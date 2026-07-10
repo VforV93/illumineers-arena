@@ -1,0 +1,21 @@
+{
+  "name": "Laugh Canister",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Copycat\\ {E} — Put the top card of your deck into your inkwell facedown and exerted. Chosen opponent may put the top card of their deck into their inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "172"
+  },
+  "rarity": "rare",
+  "id": "172_ATV",
+  "internal_name": "laugh canister"
+}

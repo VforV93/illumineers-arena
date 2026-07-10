@@ -1,0 +1,28 @@
+{
+  "name": "Mike Wazowski",
+  "subtitle": "Heroic Climber",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 0,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Monster"
+  ],
+  "rules_text": "\\Find a Friend\\ When you play this character and whenever he quests, each player reveals the top card of their deck. If it's a character card, they may put it into their hand. Otherwise, put it on the bottom of their deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "18"
+  },
+  "rarity": "super",
+  "id": "18_ATV",
+  "internal_name": "mike wazowski_heroic climber"
+}

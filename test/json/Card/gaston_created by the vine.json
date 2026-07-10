@@ -1,0 +1,27 @@
+{
+  "name": "Gaston",
+  "subtitle": "Created by the Vine",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Floodborn",
+    "Vineling"
+  ],
+  "rules_text": "\\Drawing Strength\\ Your Floodborn characters get +1 {S}.",
+  "flavor_text": "\"Of course the vine would copy me. Look at him! He's almost as handsome as I am.\"\n—Gaston",
+  "set_id": {
+    "set": "ATV",
+    "number": "115"
+  },
+  "rarity": "common",
+  "id": "115_ATV",
+  "internal_name": "gaston_created by the vine"
+}

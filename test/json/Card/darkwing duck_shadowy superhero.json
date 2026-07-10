@@ -1,0 +1,29 @@
+{
+  "name": "Darkwing Duck",
+  "subtitle": "Shadowy Superhero",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "\\Preemptive Strike\\ When you play this character, you may deal 1 damage to chosen character.",
+  "flavor_text": "“No one messes with Darkwing Duck and gets away with it!”",
+  "set_id": {
+    "set": "ATV",
+    "number": "187"
+  },
+  "rarity": "common",
+  "id": "187_ATV",
+  "internal_name": "darkwing duck_shadowy superhero"
+}

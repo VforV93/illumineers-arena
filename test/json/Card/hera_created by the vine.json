@@ -1,0 +1,29 @@
+{
+  "name": "Hera",
+  "subtitle": "Created by the Vine",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Floodborn",
+    "Queen",
+    "Deity",
+    "Vineling"
+  ],
+  "rules_text": "\\Mystical Boon\\ Whenever you play this or another Floodborn character, gain 1 lore.",
+  "flavor_text": "You could do a lot worse than make a copy of a goddess.",
+  "set_id": {
+    "set": "ATV",
+    "number": "55"
+  },
+  "rarity": "uncommon",
+  "id": "55_ATV",
+  "internal_name": "hera_created by the vine"
+}

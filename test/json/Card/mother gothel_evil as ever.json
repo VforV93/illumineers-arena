@@ -1,0 +1,27 @@
+{
+  "name": "Mother Gothel",
+  "subtitle": "Evil as Ever",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "\\Mummy's Back\\ During your turn, when you discard this card, you may play this character from your discard. (You pay all costs.)",
+  "flavor_text": "\"Well, I'm glad <somebody> let me up!\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "93"
+  },
+  "rarity": "common",
+  "id": "93_ATV",
+  "internal_name": "mother gothel_evil as ever"
+}

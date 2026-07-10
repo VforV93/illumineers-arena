@@ -1,0 +1,21 @@
+{
+  "name": "Vine Pod",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Fragile Husk\\ This item enters play exerted.\n\n\\Regenerate\\ {E}, 1 {I} — Banish chosen character of yours. You may play a character with the same name as that character for free.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "107"
+  },
+  "rarity": "rare",
+  "id": "107_ATV",
+  "internal_name": "vine pod"
+}

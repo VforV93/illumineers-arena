@@ -1,0 +1,28 @@
+{
+  "name": "4*Town",
+  "subtitle": "Hottest Band of the Year",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "<Singer> 5 (This character counts as cost 5 to sing songs.)\n\n\\Star Performance\\ Whenever this character sings a song with <Sing Together>, draw a card.",
+  "flavor_text": "\"I never met nobody . . . like you.\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "17"
+  },
+  "rarity": "rare",
+  "id": "17_ATV",
+  "internal_name": "4*town_hottest band of the year"
+}

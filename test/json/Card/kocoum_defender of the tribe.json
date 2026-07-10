@@ -1,0 +1,29 @@
+{
+  "name": "Kocoum",
+  "subtitle": "Defender of the Tribe",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 3,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "<Bodyguard> (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "“It's dangerous out there.”",
+  "set_id": {
+    "set": "ATV",
+    "number": "11"
+  },
+  "rarity": "common",
+  "id": "11_ATV",
+  "internal_name": "kocoum_defender of the tribe"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Mrs. Incredible",
+  "subtitle": "Created by the Vine",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Floodborn",
+    "Super",
+    "Vineling"
+  ],
+  "rules_text": "\\Torrent\\ Whenever one of your Floodborn characters quests, you pay 1 {I} less for the next character you shift this turn.",
+  "flavor_text": "The vine's copy took her most valuable possession: her identity.",
+  "set_id": {
+    "set": "ATV",
+    "number": "51"
+  },
+  "rarity": "rare",
+  "id": "51_ATV",
+  "internal_name": "mrs. incredible_created by the vine"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Buzz Lightyear",
+  "subtitle": "Grounded",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Toy",
+    "Captain"
+  ],
+  "rules_text": "\\Not a Flying Toy\\ This character can't gain <Evasive>.",
+  "flavor_text": "\"Star Command, the foliage on this planet is uniquely disarming.\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "76"
+  },
+  "rarity": "common",
+  "id": "76_ATV",
+  "internal_name": "buzz lightyear_grounded"
+}

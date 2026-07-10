@@ -1,0 +1,21 @@
+{
+  "name": "Translation Collar",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\You Are My Friend\\ {E}, 1 {I} — Chosen character gets +1 {L} and gains <Support> this turn. (Whenever they quest, you may add their {S} to another chosen character's {S} this turn.)",
+  "flavor_text": "\"SQUIRREL!\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "173"
+  },
+  "rarity": "rare",
+  "id": "173_ATV",
+  "internal_name": "translation collar"
+}

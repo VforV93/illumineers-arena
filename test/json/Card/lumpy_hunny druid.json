@@ -1,0 +1,28 @@
+{
+  "name": "Lumpy",
+  "subtitle": "Hunny Druid",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Hunny"
+  ],
+  "rules_text": "\\Welcome Healing\\ When you play this character, you may move up to 2 damage from chosen character to chosen opposing character.",
+  "flavor_text": "“Time for the heffalump healing touch!”",
+  "set_id": {
+    "set": "ATV",
+    "number": "42"
+  },
+  "rarity": "uncommon",
+  "id": "42_ATV",
+  "internal_name": "lumpy_hunny druid"
+}

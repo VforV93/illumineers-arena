@@ -1,0 +1,27 @@
+{
+  "name": "Abby Park",
+  "subtitle": "Over the Top",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Rock the Mic\\ Once during your turn, whenever you play a song, you may ready this character. If you do, she can't quest or challenge for the rest of this turn.",
+  "flavor_text": "Putting the \"POW\" in \"power ballad\"!",
+  "set_id": {
+    "set": "ATV",
+    "number": "14"
+  },
+  "rarity": "uncommon",
+  "id": "14_ATV",
+  "internal_name": "abby park_over the top"
+}

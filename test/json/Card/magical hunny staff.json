@@ -1,0 +1,23 @@
+{
+  "name": "Magical Hunny Staff",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Hunny"
+  ],
+  "rules_text": "\\Gift of the Hive\\ Once during your turn, you may pay 1 {I} to give chosen character of yours the Hunny classification until the start of your next turn.\n\n\\Spell of Swiftness\\ {E}, 2 {I} — Chosen Hunny character of yours gains <Evasive> until the start of your next turn. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "71"
+  },
+  "rarity": "rare",
+  "id": "71_ATV",
+  "internal_name": "magical hunny staff"
+}

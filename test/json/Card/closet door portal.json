@@ -1,0 +1,21 @@
+{
+  "name": "Closet Door Portal",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Knock, Knock\\ This item enters play exerted.\n\n\\Who's There?\\ {E}, 2 {I} — Look at the top 3 cards of your deck. You may reveal a character, item, or location card with cost 6 or less and play it for free. Put the rest on the bottom of your deck in any order. Put this card into your inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "170"
+  },
+  "rarity": "super",
+  "id": "170_ATV",
+  "internal_name": "closet door portal"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Winnie the Pooh & Piglet",
+  "subtitle": "Hunny Mages",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst",
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 0,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Team",
+    "Hero",
+    "Sorcerer",
+    "Hunny"
+  ],
+  "rules_text": "<Shift> 3 {I} (You may pay 3 {I} to play this on top of one of your characters named Winnie the Pooh or Piglet.)\n\n\\Magical Mix\\ This character gets +1 {L} for each different ink type of characters you have in play.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "62"
+  },
+  "rarity": "super",
+  "id": "62_ATV",
+  "internal_name": "winnie the pooh & piglet_hunny mages"
+}

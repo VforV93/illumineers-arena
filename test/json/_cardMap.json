@@ -27394,5 +27394,2505 @@
         ],
         "ink_cost": 3,
         "type": "location"
+    },
+    {
+        "id": "1_ATV",
+        "internal_name": "woody_helping a friend",
+        "name": "Woody",
+        "subtitle": "Helping a Friend",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "2_ATV",
+        "internal_name": "ming lee_proud parent",
+        "name": "Ming Lee",
+        "subtitle": "Proud Parent",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "3_ATV",
+        "internal_name": "isabela madrigal_kind cultivator",
+        "name": "Isabela Madrigal",
+        "subtitle": "Kind Cultivator",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "4_ATV",
+        "internal_name": "tyler nguyen-baker_4*town fan",
+        "name": "Tyler Nguyen-Baker",
+        "subtitle": "4*Town Fan",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "5_ATV",
+        "internal_name": "rabbit_hunny paladin",
+        "name": "Rabbit",
+        "subtitle": "Hunny Paladin",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "6_ATV",
+        "internal_name": "celia mae_friendly receptionist",
+        "name": "Celia Mae",
+        "subtitle": "Friendly Receptionist",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "7_ATV",
+        "internal_name": "meilin lee_lead vocalist",
+        "name": "Meilin Lee",
+        "subtitle": "Lead Vocalist",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "8_ATV",
+        "internal_name": "priya mangal_serious music lover",
+        "name": "Priya Mangal",
+        "subtitle": "Serious Music Lover",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "9_ATV",
+        "internal_name": "miriam mendelsohn_ticket holder",
+        "name": "Miriam Mendelsohn",
+        "subtitle": "Ticket Holder",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "10_ATV",
+        "internal_name": "lilo_patient weaver",
+        "name": "Lilo",
+        "subtitle": "Patient Weaver",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "11_ATV",
+        "internal_name": "kocoum_defender of the tribe",
+        "name": "Kocoum",
+        "subtitle": "Defender of the Tribe",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "12_ATV",
+        "internal_name": "pocahontas_guiding the tribe",
+        "name": "Pocahontas",
+        "subtitle": "Guiding the Tribe",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "13_ATV",
+        "internal_name": "woody_town sheriff",
+        "name": "Woody",
+        "subtitle": "Town Sheriff",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "14_ATV",
+        "internal_name": "abby park_over the top",
+        "name": "Abby Park",
+        "subtitle": "Over the Top",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "15_ATV",
+        "internal_name": "gaston_superior archer",
+        "name": "Gaston",
+        "subtitle": "Superior Archer",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "16_ATV",
+        "internal_name": "meilin lee_losing control",
+        "name": "Meilin Lee",
+        "subtitle": "Losing Control",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "17_ATV",
+        "internal_name": "4*town_hottest band of the year",
+        "name": "4*Town",
+        "subtitle": "Hottest Band of the Year",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "18_ATV",
+        "internal_name": "mike wazowski_heroic climber",
+        "name": "Mike Wazowski",
+        "subtitle": "Heroic Climber",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "19_ATV",
+        "internal_name": "boo_in disguise",
+        "name": "Boo",
+        "subtitle": "In Disguise",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "20_ATV",
+        "internal_name": "jasmine_vine expert",
+        "name": "Jasmine",
+        "subtitle": "Vine Expert",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "21_ATV",
+        "internal_name": "mike wazowski_well-rounded entertainer",
+        "name": "Mike Wazowski",
+        "subtitle": "Well-Rounded Entertainer",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "22_ATV",
+        "internal_name": "the horned king_merciless master",
+        "name": "The Horned King",
+        "subtitle": "Merciless Master",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "23_ATV",
+        "internal_name": "kanga_hunny bard",
+        "name": "Kanga",
+        "subtitle": "Hunny Bard",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "24_ATV",
+        "internal_name": "sulley_the new boss",
+        "name": "Sulley",
+        "subtitle": "The New Boss",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "25_ATV",
+        "internal_name": "mirabel madrigal_family guardian",
+        "name": "Mirabel Madrigal",
+        "subtitle": "Family Guardian",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "26_ATV",
+        "internal_name": "ursula_created by the vine",
+        "name": "Ursula",
+        "subtitle": "Created by the Vine",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "27_ATV",
+        "internal_name": "pocahontas & meeko_adventurous friends",
+        "name": "Pocahontas & Meeko",
+        "subtitle": "Adventurous Friends",
+        "set": "ATV",
+        "ink_colors": [
+            "amber",
+            "amethyst"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "28_ATV",
+        "internal_name": "woody & buzz lightyear_best buddies",
+        "name": "Woody & Buzz Lightyear",
+        "subtitle": "Best Buddies",
+        "set": "ATV",
+        "ink_colors": [
+            "amber",
+            "emerald"
+        ],
+        "ink_cost": 7,
+        "type": "character"
+    },
+    {
+        "id": "29_ATV",
+        "internal_name": "sulley & boo_scare buddies",
+        "name": "Sulley & Boo",
+        "subtitle": "Scare Buddies",
+        "set": "ATV",
+        "ink_colors": [
+            "amber",
+            "ruby"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "30_ATV",
+        "internal_name": "the madrigal family_every generation",
+        "name": "The Madrigal Family",
+        "subtitle": "Every Generation",
+        "set": "ATV",
+        "ink_colors": [
+            "amber",
+            "sapphire"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "31_ATV",
+        "internal_name": "lilo & stitch_fun-loving friends",
+        "name": "Lilo & Stitch",
+        "subtitle": "Fun-Loving Friends",
+        "set": "ATV",
+        "ink_colors": [
+            "amber",
+            "steel"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "32_ATV",
+        "internal_name": "if i didn't have you",
+        "name": "If I Didn't Have You",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 3,
+        "type": "song"
+    },
+    {
+        "id": "33_ATV",
+        "internal_name": "i'm never not by your side",
+        "name": "I'm Never Not by Your Side",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 5,
+        "type": "song"
+    },
+    {
+        "id": "34_ATV",
+        "internal_name": "besties, assemble!",
+        "name": "Besties, Assemble!",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 1,
+        "type": "action"
+    },
+    {
+        "id": "35_ATV",
+        "internal_name": "nobody like u",
+        "name": "Nobody Like U",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 5,
+        "type": "song"
+    },
+    {
+        "id": "36_ATV",
+        "internal_name": "powhatan's staff",
+        "name": "Powhatan's Staff",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 1,
+        "type": "item"
+    },
+    {
+        "id": "37_ATV",
+        "internal_name": "rapunzel's tower_taken by the vine",
+        "name": "Rapunzel's Tower",
+        "subtitle": "Taken by the Vine",
+        "set": "ATV",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 4,
+        "type": "location"
+    },
+    {
+        "id": "38_ATV",
+        "internal_name": "fflewddur fflam_luckless bard",
+        "name": "Fflewddur Fflam",
+        "subtitle": "Luckless Bard",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "39_ATV",
+        "internal_name": "maleficent_exultant spellcaster",
+        "name": "Maleficent",
+        "subtitle": "Exultant Spellcaster",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "40_ATV",
+        "internal_name": "winnie the pooh_hunny archmage",
+        "name": "Winnie the Pooh",
+        "subtitle": "Hunny Archmage",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "41_ATV",
+        "internal_name": "panic_hammer enthusiast",
+        "name": "Panic",
+        "subtitle": "Hammer Enthusiast",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "42_ATV",
+        "internal_name": "lumpy_hunny druid",
+        "name": "Lumpy",
+        "subtitle": "Hunny Druid",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "43_ATV",
+        "internal_name": "abu_wise sultan",
+        "name": "Abu",
+        "subtitle": "Wise Sultan",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "44_ATV",
+        "internal_name": "meilin lee_superficially obedient",
+        "name": "Meilin Lee",
+        "subtitle": "Superficially Obedient",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "45_ATV",
+        "internal_name": "genie_hard to grasp",
+        "name": "Genie",
+        "subtitle": "Hard to Grasp",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "46_ATV",
+        "internal_name": "vixey_expert fisher",
+        "name": "Vixey",
+        "subtitle": "Expert Fisher",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "47_ATV",
+        "internal_name": "meeko_lucky raccoon",
+        "name": "Meeko",
+        "subtitle": "Lucky Raccoon",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "48_ATV",
+        "internal_name": "pain_running with scissors",
+        "name": "Pain",
+        "subtitle": "Running with Scissors",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "49_ATV",
+        "internal_name": "ming lee_overprotective parent",
+        "name": "Ming Lee",
+        "subtitle": "Overprotective Parent",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "50_ATV",
+        "internal_name": "merida_wisp conjurer",
+        "name": "Merida",
+        "subtitle": "Wisp Conjurer",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "51_ATV",
+        "internal_name": "mrs. incredible_created by the vine",
+        "name": "Mrs. Incredible",
+        "subtitle": "Created by the Vine",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "52_ATV",
+        "internal_name": "pete_created by the vine",
+        "name": "Pete",
+        "subtitle": "Created by the Vine",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "53_ATV",
+        "internal_name": "grandma wu_wise grandmother",
+        "name": "Grandma Wu",
+        "subtitle": "Wise Grandmother",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "54_ATV",
+        "internal_name": "heihei_created by the vine",
+        "name": "Heihei",
+        "subtitle": "Created by the Vine",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "55_ATV",
+        "internal_name": "hera_created by the vine",
+        "name": "Hera",
+        "subtitle": "Created by the Vine",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "56_ATV",
+        "internal_name": "tinker bell_finding a way",
+        "name": "Tinker Bell",
+        "subtitle": "Finding a Way",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "57_ATV",
+        "internal_name": "morph_little imitator",
+        "name": "Morph",
+        "subtitle": "Little Imitator",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "58_ATV",
+        "internal_name": "peter pan_playful prankster",
+        "name": "Peter Pan",
+        "subtitle": "Playful Prankster",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "59_ATV",
+        "internal_name": "aladdin & genie_mischievous pals",
+        "name": "Aladdin & Genie",
+        "subtitle": "Mischievous Pals",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst",
+            "emerald"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "60_ATV",
+        "internal_name": "peter pan & tinker bell_fast friends",
+        "name": "Peter Pan & Tinker Bell",
+        "subtitle": "Fast Friends",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst",
+            "ruby"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "61_ATV",
+        "internal_name": "christopher robin_hunny sage",
+        "name": "Christopher Robin",
+        "subtitle": "Hunny Sage",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst",
+            "sapphire"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "62_ATV",
+        "internal_name": "winnie the pooh & piglet_hunny mages",
+        "name": "Winnie the Pooh & Piglet",
+        "subtitle": "Hunny Mages",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst",
+            "sapphire"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "63_ATV",
+        "internal_name": "maleficent & diablo_evil incarnate",
+        "name": "Maleficent & Diablo",
+        "subtitle": "Evil Incarnate",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst",
+            "steel"
+        ],
+        "ink_cost": 7,
+        "type": "character"
+    },
+    {
+        "id": "64_ATV",
+        "internal_name": "you've got some punch",
+        "name": "You've Got Some Punch",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 2,
+        "type": "song"
+    },
+    {
+        "id": "65_ATV",
+        "internal_name": "with a few good friends",
+        "name": "With a Few Good Friends",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 6,
+        "type": "song"
+    },
+    {
+        "id": "66_ATV",
+        "internal_name": "petrify",
+        "name": "Petrify",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 1,
+        "type": "action"
+    },
+    {
+        "id": "67_ATV",
+        "internal_name": "one and only",
+        "name": "One and Only",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 3,
+        "type": "action"
+    },
+    {
+        "id": "68_ATV",
+        "internal_name": "protective aura",
+        "name": "Protective Aura",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 2,
+        "type": "action"
+    },
+    {
+        "id": "69_ATV",
+        "internal_name": "narrow escape",
+        "name": "Narrow Escape",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 4,
+        "type": "action"
+    },
+    {
+        "id": "70_ATV",
+        "internal_name": "broken pod",
+        "name": "Broken Pod",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 1,
+        "type": "item"
+    },
+    {
+        "id": "71_ATV",
+        "internal_name": "magical hunny staff",
+        "name": "Magical Hunny Staff",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 1,
+        "type": "item"
+    },
+    {
+        "id": "72_ATV",
+        "internal_name": "source of the vine",
+        "name": "Source of the Vine",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 4,
+        "type": "item"
+    },
+    {
+        "id": "73_ATV",
+        "internal_name": "ring of stones_taken by the vine",
+        "name": "Ring of Stones",
+        "subtitle": "Taken by the Vine",
+        "set": "ATV",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 4,
+        "type": "location"
+    },
+    {
+        "id": "74_ATV",
+        "internal_name": "carl fredricksen_loving husband",
+        "name": "Carl Fredricksen",
+        "subtitle": "Loving Husband",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "75_ATV",
+        "internal_name": "ellie fredricksen_loving wife",
+        "name": "Ellie Fredricksen",
+        "subtitle": "Loving Wife",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "76_ATV",
+        "internal_name": "buzz lightyear_grounded",
+        "name": "Buzz Lightyear",
+        "subtitle": "Grounded",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "77_ATV",
+        "internal_name": "buzz lightyear_providing cover",
+        "name": "Buzz Lightyear",
+        "subtitle": "Providing Cover",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "78_ATV",
+        "internal_name": "gopher_hunny cook",
+        "name": "Gopher",
+        "subtitle": "Hunny Cook",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "79_ATV",
+        "internal_name": "russell_senior wilderness explorer",
+        "name": "Russell",
+        "subtitle": "Senior Wilderness Explorer",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "80_ATV",
+        "internal_name": "rapunzel_tower defender",
+        "name": "Rapunzel",
+        "subtitle": "Tower Defender",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "81_ATV",
+        "internal_name": "tod_clever fox",
+        "name": "Tod",
+        "subtitle": "Clever Fox",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "82_ATV",
+        "internal_name": "russell_junior wilderness explorer",
+        "name": "Russell",
+        "subtitle": "Junior Wilderness Explorer",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "83_ATV",
+        "internal_name": "roo_hunny rogue",
+        "name": "Roo",
+        "subtitle": "Hunny Rogue",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "84_ATV",
+        "internal_name": "winifred_exasperated elephant",
+        "name": "Winifred",
+        "subtitle": "Exasperated Elephant",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "85_ATV",
+        "internal_name": "aladdin_doing his part",
+        "name": "Aladdin",
+        "subtitle": "Doing His Part",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "86_ATV",
+        "internal_name": "madam mim_hummingbird",
+        "name": "Madam Mim",
+        "subtitle": "Hummingbird",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "87_ATV",
+        "internal_name": "minnie mouse_curious adventurer",
+        "name": "Minnie Mouse",
+        "subtitle": "Curious Adventurer",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "88_ATV",
+        "internal_name": "kevin_flightless bird",
+        "name": "Kevin",
+        "subtitle": "Flightless Bird",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "89_ATV",
+        "internal_name": "peter pan_created by the vine",
+        "name": "Peter Pan",
+        "subtitle": "Created by the Vine",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "90_ATV",
+        "internal_name": "copper_creative storyteller",
+        "name": "Copper",
+        "subtitle": "Creative Storyteller",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "91_ATV",
+        "internal_name": "posey_vampire potato",
+        "name": "Posey",
+        "subtitle": "Vampire Potato",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 7,
+        "type": "character"
+    },
+    {
+        "id": "92_ATV",
+        "internal_name": "dr. bushroot_evil botanist",
+        "name": "Dr. Bushroot",
+        "subtitle": "Evil Botanist",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "93_ATV",
+        "internal_name": "mother gothel_evil as ever",
+        "name": "Mother Gothel",
+        "subtitle": "Evil as Ever",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "94_ATV",
+        "internal_name": "tod & copper_best of friends",
+        "name": "Tod & Copper",
+        "subtitle": "Best of Friends",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "95_ATV",
+        "internal_name": "rapunzel_escaping the tower",
+        "name": "Rapunzel",
+        "subtitle": "Escaping the Tower",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "96_ATV",
+        "internal_name": "cetus_mighty serpent",
+        "name": "Cetus",
+        "subtitle": "Mighty Serpent",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "97_ATV",
+        "internal_name": "mushu_stealthy dragon",
+        "name": "Mushu",
+        "subtitle": "Stealthy Dragon",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "98_ATV",
+        "internal_name": "carl fredricksen & russell_intrepid explorers",
+        "name": "Carl Fredricksen & Russell",
+        "subtitle": "Intrepid Explorers",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald",
+            "ruby"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "99_ATV",
+        "internal_name": "mickey mouse & minnie mouse_adventuring duo",
+        "name": "Mickey Mouse & Minnie Mouse",
+        "subtitle": "Adventuring Duo",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald",
+            "sapphire"
+        ],
+        "ink_cost": 7,
+        "type": "character"
+    },
+    {
+        "id": "100_ATV",
+        "internal_name": "rapunzel & flynn rider_unlikely pair",
+        "name": "Rapunzel & Flynn Rider",
+        "subtitle": "Unlikely Pair",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald",
+            "steel"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "101_ATV",
+        "internal_name": "to wither a flower",
+        "name": "To Wither a Flower",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 4,
+        "type": "song"
+    },
+    {
+        "id": "102_ATV",
+        "internal_name": "piercing attack",
+        "name": "Piercing Attack",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 2,
+        "type": "action"
+    },
+    {
+        "id": "103_ATV",
+        "internal_name": "put that thing back",
+        "name": "Put That Thing Back",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 4,
+        "type": "song"
+    },
+    {
+        "id": "104_ATV",
+        "internal_name": "scout ahead",
+        "name": "Scout Ahead",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 1,
+        "type": "action"
+    },
+    {
+        "id": "105_ATV",
+        "internal_name": "potato",
+        "name": "Potato",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 1,
+        "type": "item"
+    },
+    {
+        "id": "106_ATV",
+        "internal_name": "my adventure book",
+        "name": "My Adventure Book",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 3,
+        "type": "item"
+    },
+    {
+        "id": "107_ATV",
+        "internal_name": "vine pod",
+        "name": "Vine Pod",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 4,
+        "type": "item"
+    },
+    {
+        "id": "108_ATV",
+        "internal_name": "paradise falls_exotic destination",
+        "name": "Paradise Falls",
+        "subtitle": "Exotic Destination",
+        "set": "ATV",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 4,
+        "type": "location"
+    },
+    {
+        "id": "109_ATV",
+        "internal_name": "dash parr_super fast",
+        "name": "Dash Parr",
+        "subtitle": "Super Fast",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "110_ATV",
+        "internal_name": "yzma_choosy customer",
+        "name": "Yzma",
+        "subtitle": "Choosy Customer",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "111_ATV",
+        "internal_name": "kuzco_picky customer",
+        "name": "Kuzco",
+        "subtitle": "Picky Customer",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "112_ATV",
+        "internal_name": "the bear_territorial animal",
+        "name": "The Bear",
+        "subtitle": "Territorial Animal",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "113_ATV",
+        "internal_name": "carl fredricksen_on the move",
+        "name": "Carl Fredricksen",
+        "subtitle": "On the Move",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "114_ATV",
+        "internal_name": "dash parr_dodgeball dynamo",
+        "name": "Dash Parr",
+        "subtitle": "Dodgeball Dynamo",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "115_ATV",
+        "internal_name": "gaston_created by the vine",
+        "name": "Gaston",
+        "subtitle": "Created by the Vine",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "116_ATV",
+        "internal_name": "colonel hathi_on the march",
+        "name": "Colonel Hathi",
+        "subtitle": "On the March",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "117_ATV",
+        "internal_name": "splodyhead_experiment 619",
+        "name": "Splodyhead",
+        "subtitle": "Experiment 619",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "118_ATV",
+        "internal_name": "pacha_panicked customer",
+        "name": "Pacha",
+        "subtitle": "Panicked Customer",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "119_ATV",
+        "internal_name": "sun yee_red panda spirit",
+        "name": "Sun Yee",
+        "subtitle": "Red Panda Spirit",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "120_ATV",
+        "internal_name": "grandma wu_fierce red panda",
+        "name": "Grandma Wu",
+        "subtitle": "Fierce Red Panda",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 7,
+        "type": "character"
+    },
+    {
+        "id": "121_ATV",
+        "internal_name": "king louie_king of swing",
+        "name": "King Louie",
+        "subtitle": "King of Swing",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "122_ATV",
+        "internal_name": "beast_fierce defender",
+        "name": "Beast",
+        "subtitle": "Fierce Defender",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "123_ATV",
+        "internal_name": "randall boggs_envious coworker",
+        "name": "Randall Boggs",
+        "subtitle": "Envious Coworker",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "124_ATV",
+        "internal_name": "donald duck_vineling rider",
+        "name": "Donald Duck",
+        "subtitle": "Vineling Rider",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "125_ATV",
+        "internal_name": "meilin lee_popular red panda",
+        "name": "Meilin Lee",
+        "subtitle": "Popular Red Panda",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "126_ATV",
+        "internal_name": "tigger_hunny barbarian",
+        "name": "Tigger",
+        "subtitle": "Hunny Barbarian",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "127_ATV",
+        "internal_name": "boo_energetic child",
+        "name": "Boo",
+        "subtitle": "Energetic Child",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "128_ATV",
+        "internal_name": "sulley_protective monster",
+        "name": "Sulley",
+        "subtitle": "Protective Monster",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "129_ATV",
+        "internal_name": "ming lee_giant red panda",
+        "name": "Ming Lee",
+        "subtitle": "Giant Red Panda",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 9,
+        "type": "character"
+    },
+    {
+        "id": "130_ATV",
+        "internal_name": "captain hook_conniving pirate",
+        "name": "Captain Hook",
+        "subtitle": "Conniving Pirate",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "131_ATV",
+        "internal_name": "peter pan_vine duelist",
+        "name": "Peter Pan",
+        "subtitle": "Vine Duelist",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "132_ATV",
+        "internal_name": "belle & beast_certain as the sun",
+        "name": "Belle & Beast",
+        "subtitle": "Certain as the Sun",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby",
+            "sapphire"
+        ],
+        "ink_cost": 8,
+        "type": "character"
+    },
+    {
+        "id": "133_ATV",
+        "internal_name": "dash parr & violet parr_super siblings",
+        "name": "Dash Parr & Violet Parr",
+        "subtitle": "Super Siblings",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby",
+            "steel"
+        ],
+        "ink_cost": 8,
+        "type": "character"
+    },
+    {
+        "id": "134_ATV",
+        "internal_name": "red moon ritual",
+        "name": "Red Moon Ritual",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 7,
+        "type": "song"
+    },
+    {
+        "id": "135_ATV",
+        "internal_name": "red alert",
+        "name": "Red Alert",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 4,
+        "type": "action"
+    },
+    {
+        "id": "136_ATV",
+        "internal_name": "rahr!",
+        "name": "RAHR!",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 1,
+        "type": "action"
+    },
+    {
+        "id": "137_ATV",
+        "internal_name": "prophetic vision",
+        "name": "Prophetic Vision",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 2,
+        "type": "action"
+    },
+    {
+        "id": "138_ATV",
+        "internal_name": "it's gonna be great!",
+        "name": "It's Gonna Be Great!",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 2,
+        "type": "song"
+    },
+    {
+        "id": "139_ATV",
+        "internal_name": "scream canister",
+        "name": "Scream Canister",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 2,
+        "type": "item"
+    },
+    {
+        "id": "140_ATV",
+        "internal_name": "bunch of balloons",
+        "name": "Bunch of Balloons",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 1,
+        "type": "item"
+    },
+    {
+        "id": "141_ATV",
+        "internal_name": "beast's castle_overrun by the vine",
+        "name": "Beast's Castle",
+        "subtitle": "Overrun by the Vine",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 4,
+        "type": "location"
+    },
+    {
+        "id": "142_ATV",
+        "internal_name": "carl's house_flying high",
+        "name": "Carl's House",
+        "subtitle": "Flying High",
+        "set": "ATV",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 2,
+        "type": "location"
+    },
+    {
+        "id": "143_ATV",
+        "internal_name": "launchpad_sky patrol",
+        "name": "Launchpad",
+        "subtitle": "Sky Patrol",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "144_ATV",
+        "internal_name": "dug_good boy",
+        "name": "Dug",
+        "subtitle": "Good Boy",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "145_ATV",
+        "internal_name": "roz_always watching",
+        "name": "Roz",
+        "subtitle": "Always Watching",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "146_ATV",
+        "internal_name": "merlin_envisioning the future",
+        "name": "Merlin",
+        "subtitle": "Envisioning the Future",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "147_ATV",
+        "internal_name": "quackerjack_loony toymaker",
+        "name": "Quackerjack",
+        "subtitle": "Loony Toymaker",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "148_ATV",
+        "internal_name": "belle_always reading",
+        "name": "Belle",
+        "subtitle": "Always Reading",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "149_ATV",
+        "internal_name": "ellie fredricksen_adventure partner",
+        "name": "Ellie Fredricksen",
+        "subtitle": "Adventure Partner",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "150_ATV",
+        "internal_name": "mrs. hasagawa_fruit vendor",
+        "name": "Mrs. Hasagawa",
+        "subtitle": "Fruit Vendor",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "151_ATV",
+        "internal_name": "alpha_pack leader",
+        "name": "Alpha",
+        "subtitle": "Pack Leader",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "152_ATV",
+        "internal_name": "sulley_strategic scarer",
+        "name": "Sulley",
+        "subtitle": "Strategic Scarer",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "153_ATV",
+        "internal_name": "randall boggs_scary smart",
+        "name": "Randall Boggs",
+        "subtitle": "Scary Smart",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "154_ATV",
+        "internal_name": "piglet_hunny mage apprentice",
+        "name": "Piglet",
+        "subtitle": "Hunny Mage Apprentice",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "155_ATV",
+        "internal_name": "mickey mouse_inquisitive explorer",
+        "name": "Mickey Mouse",
+        "subtitle": "Inquisitive Explorer",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "156_ATV",
+        "internal_name": "hades_meticulous schemer",
+        "name": "Hades",
+        "subtitle": "Meticulous Schemer",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "157_ATV",
+        "internal_name": "antonio madrigal_animal doctor",
+        "name": "Antonio Madrigal",
+        "subtitle": "Animal Doctor",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "158_ATV",
+        "internal_name": "maid marian_created by the vine",
+        "name": "Maid Marian",
+        "subtitle": "Created by the Vine",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "159_ATV",
+        "internal_name": "robin hood_created by the vine",
+        "name": "Robin Hood",
+        "subtitle": "Created by the Vine",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "160_ATV",
+        "internal_name": "boo_human child",
+        "name": "Boo",
+        "subtitle": "Human Child",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "161_ATV",
+        "internal_name": "pluto_suspicious sentry",
+        "name": "Pluto",
+        "subtitle": "Suspicious Sentry",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "162_ATV",
+        "internal_name": "charles muntz_obsessive explorer",
+        "name": "Charles Muntz",
+        "subtitle": "Obsessive Explorer",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "163_ATV",
+        "internal_name": "henry j. waternoose iii_chief executive officer",
+        "name": "Henry J. Waternoose III",
+        "subtitle": "Chief Executive Officer",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "164_ATV",
+        "internal_name": "eeyore_hunny scholar",
+        "name": "Eeyore",
+        "subtitle": "Hunny Scholar",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "165_ATV",
+        "internal_name": "darkwing duck & launchpad_st. canard's finest",
+        "name": "Darkwing Duck & Launchpad",
+        "subtitle": "St. Canard's Finest",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire",
+            "steel"
+        ],
+        "ink_cost": 7,
+        "type": "character"
+    },
+    {
+        "id": "166_ATV",
+        "internal_name": "power surge",
+        "name": "Power Surge",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 4,
+        "type": "action"
+    },
+    {
+        "id": "167_ATV",
+        "internal_name": "focused search",
+        "name": "Focused Search",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 1,
+        "type": "action"
+    },
+    {
+        "id": "168_ATV",
+        "internal_name": "we've got a lot to do!",
+        "name": "We've Got a Lot to Do!",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 3,
+        "type": "song"
+    },
+    {
+        "id": "169_ATV",
+        "internal_name": "startle",
+        "name": "Startle",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 1,
+        "type": "action"
+    },
+    {
+        "id": "170_ATV",
+        "internal_name": "closet door portal",
+        "name": "Closet Door Portal",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 4,
+        "type": "item"
+    },
+    {
+        "id": "171_ATV",
+        "internal_name": "hana's inkcaster",
+        "name": "Hana's Inkcaster",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 2,
+        "type": "item"
+    },
+    {
+        "id": "172_ATV",
+        "internal_name": "laugh canister",
+        "name": "Laugh Canister",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 3,
+        "type": "item"
+    },
+    {
+        "id": "173_ATV",
+        "internal_name": "translation collar",
+        "name": "Translation Collar",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 2,
+        "type": "item"
+    },
+    {
+        "id": "174_ATV",
+        "internal_name": "big book of hunny",
+        "name": "Big Book of Hunny",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 2,
+        "type": "item"
+    },
+    {
+        "id": "175_ATV",
+        "internal_name": "hundred acre wood_hunny campsite",
+        "name": "Hundred Acre Wood",
+        "subtitle": "Hunny Campsite",
+        "set": "ATV",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 3,
+        "type": "location"
+    },
+    {
+        "id": "176_ATV",
+        "internal_name": "violet parr_super resilient",
+        "name": "Violet Parr",
+        "subtitle": "Super Resilient",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "177_ATV",
+        "internal_name": "aladdin_created by the vine",
+        "name": "Aladdin",
+        "subtitle": "Created by the Vine",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "178_ATV",
+        "internal_name": "willie the giant_created by the vine",
+        "name": "Willie the Giant",
+        "subtitle": "Created by the Vine",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "179_ATV",
+        "internal_name": "sprout_experiment 509",
+        "name": "Sprout",
+        "subtitle": "Experiment 509",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "180_ATV",
+        "internal_name": "stitch_protector of frogs",
+        "name": "Stitch",
+        "subtitle": "Protector of Frogs",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "181_ATV",
+        "internal_name": "sheriff of nottingham_vine slayer",
+        "name": "Sheriff of Nottingham",
+        "subtitle": "Vine Slayer",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "182_ATV",
+        "internal_name": "mata_meat hut waitress",
+        "name": "Mata",
+        "subtitle": "Meat Hut Waitress",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "183_ATV",
+        "internal_name": "violet parr_force field practice",
+        "name": "Violet Parr",
+        "subtitle": "Force Field Practice",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "184_ATV",
+        "internal_name": "dr. hamsterviel_evil observer",
+        "name": "Dr. Hamsterviel",
+        "subtitle": "Evil Observer",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "185_ATV",
+        "internal_name": "owl_hunny ranger",
+        "name": "Owl",
+        "subtitle": "Hunny Ranger",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "186_ATV",
+        "internal_name": "megavolt_electrical menace",
+        "name": "Megavolt",
+        "subtitle": "Electrical Menace",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "187_ATV",
+        "internal_name": "darkwing duck_shadowy superhero",
+        "name": "Darkwing Duck",
+        "subtitle": "Shadowy Superhero",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "188_ATV",
+        "internal_name": "omnidroid_scanning for threats",
+        "name": "Omnidroid",
+        "subtitle": "Scanning for Threats",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "189_ATV",
+        "internal_name": "flynn rider_high-climbing rogue",
+        "name": "Flynn Rider",
+        "subtitle": "High-Climbing Rogue",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "190_ATV",
+        "internal_name": "the irate chef_meat hut cook",
+        "name": "The Irate Chef",
+        "subtitle": "Meat Hut Cook",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "191_ATV",
+        "internal_name": "kronk_meat hut cook",
+        "name": "Kronk",
+        "subtitle": "Meat Hut Cook",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "192_ATV",
+        "internal_name": "mulan_created by the vine",
+        "name": "Mulan",
+        "subtitle": "Created by the Vine",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "193_ATV",
+        "internal_name": "diablo_protecting his mistress",
+        "name": "Diablo",
+        "subtitle": "Protecting His Mistress",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "194_ATV",
+        "internal_name": "scar_created by the vine",
+        "name": "Scar",
+        "subtitle": "Created by the Vine",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "195_ATV",
+        "internal_name": "maximus_relentless stallion",
+        "name": "Maximus",
+        "subtitle": "Relentless Stallion",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "196_ATV",
+        "internal_name": "omnidroid_ultimate iteration",
+        "name": "Omnidroid",
+        "subtitle": "Ultimate Iteration",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 8,
+        "type": "character"
+    },
+    {
+        "id": "197_ATV",
+        "internal_name": "the vine_towering stalk",
+        "name": "The Vine",
+        "subtitle": "Towering Stalk",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 10,
+        "type": "character"
+    },
+    {
+        "id": "198_ATV",
+        "internal_name": "cower before me!",
+        "name": "Cower Before Me!",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 2,
+        "type": "action"
+    },
+    {
+        "id": "199_ATV",
+        "internal_name": "we'll save our village",
+        "name": "We'll Save Our Village",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 2,
+        "type": "song"
+    },
+    {
+        "id": "200_ATV",
+        "internal_name": "look what you've done",
+        "name": "Look What You've Done",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 2,
+        "type": "action"
+    },
+    {
+        "id": "201_ATV",
+        "internal_name": "you broke my smolder",
+        "name": "You Broke My Smolder",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 1,
+        "type": "action"
+    },
+    {
+        "id": "202_ATV",
+        "internal_name": "attack of the vine!",
+        "name": "Attack of the Vine!",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 6,
+        "type": "action"
+    },
+    {
+        "id": "203_ATV",
+        "internal_name": "windstorm",
+        "name": "Windstorm",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 4,
+        "type": "action"
+    },
+    {
+        "id": "204_ATV",
+        "internal_name": "discarded armor",
+        "name": "Discarded Armor",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 1,
+        "type": "item"
+    },
+    {
+        "id": "205_ATV",
+        "internal_name": "the weedwhacker",
+        "name": "The Weedwhacker",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 3,
+        "type": "item"
+    },
+    {
+        "id": "206_ATV",
+        "internal_name": "absorbing bloom",
+        "name": "Absorbing Bloom",
+        "subtitle": "",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 2,
+        "type": "item"
+    },
+    {
+        "id": "207_ATV",
+        "internal_name": "vine entrance_ominous passageway",
+        "name": "Vine Entrance",
+        "subtitle": "Ominous Passageway",
+        "set": "ATV",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 3,
+        "type": "location"
     }
 ]

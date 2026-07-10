@@ -1,0 +1,27 @@
+{
+  "name": "Cetus",
+  "subtitle": "Mighty Serpent",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 6,
+  "willpower": 7,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Monster"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"Okay, so this vine? Not in my plans. But I'm a resourceful god. Gotta roll with punches. Adapt. Bring out the sea serpent.\"\n—Hades",
+  "set_id": {
+    "set": "ATV",
+    "number": "96"
+  },
+  "rarity": "common",
+  "id": "96_ATV",
+  "internal_name": "cetus_mighty serpent"
+}

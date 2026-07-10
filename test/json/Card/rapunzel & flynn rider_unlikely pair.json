@@ -1,0 +1,33 @@
+{
+  "name": "Rapunzel & Flynn Rider",
+  "subtitle": "Unlikely Pair",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald",
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Team",
+    "Hero",
+    "Prince",
+    "Princess"
+  ],
+  "rules_text": "<Shift> 3 {I} (You may pay 3 {I} to play this on top of one of your characters named Rapunzel or Flynn Rider.)\n\n\\Clever Swap\\ Whenever this character quests, you may draw a card, then choose and discard a card.\n\n\\Fresh Start\\ During your turn, whenever you discard a character card, you may play that character from your discard. (You pay all costs.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "100"
+  },
+  "rarity": "legendary",
+  "id": "100_ATV",
+  "internal_name": "rapunzel & flynn rider_unlikely pair"
+}

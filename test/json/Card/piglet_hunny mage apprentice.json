@@ -1,0 +1,29 @@
+{
+  "name": "Piglet",
+  "subtitle": "Hunny Mage Apprentice",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Sorcerer",
+    "Hunny"
+  ],
+  "rules_text": "",
+  "flavor_text": "“It's okay, Piglet. Being scared doesn't mean you're not brave. In fact, I think you can only be brave if you're scared first!”\n—Christopher Robin, Hunny Sage",
+  "set_id": {
+    "set": "ATV",
+    "number": "154"
+  },
+  "rarity": "common",
+  "id": "154_ATV",
+  "internal_name": "piglet_hunny mage apprentice"
+}

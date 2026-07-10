@@ -1,0 +1,29 @@
+{
+  "name": "King Louie",
+  "subtitle": "King of Swing",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "King"
+  ],
+  "rules_text": "<Singer> 6 (This character counts as cost 6 to sing songs.)",
+  "flavor_text": "\"Come on, groove with ol' King Louie. You cats need to relax!\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "121"
+  },
+  "rarity": "common",
+  "id": "121_ATV",
+  "internal_name": "king louie_king of swing"
+}

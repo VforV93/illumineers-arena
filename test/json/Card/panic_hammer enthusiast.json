@@ -1,0 +1,29 @@
+{
+  "name": "Panic",
+  "subtitle": "Hammer Enthusiast",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 1,
+  "quest_value": 2,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "<Rush> (This character can challenge the turn they're played.)",
+  "flavor_text": "Pain: \"Are you sure this is gonna work?\"\nPanic: \"We're about to find out!\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "41"
+  },
+  "rarity": "common",
+  "id": "41_ATV",
+  "internal_name": "panic_hammer enthusiast"
+}

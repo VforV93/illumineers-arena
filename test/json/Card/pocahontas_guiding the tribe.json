@@ -1,0 +1,28 @@
+{
+  "name": "Pocahontas",
+  "subtitle": "Guiding the Tribe",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "\\Stay Close\\ When you play this character, you may play a character with cost 1 for free.",
+  "flavor_text": "“These vines are far from natural. They must end somewhere.\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "12"
+  },
+  "rarity": "rare",
+  "id": "12_ATV",
+  "internal_name": "pocahontas_guiding the tribe"
+}

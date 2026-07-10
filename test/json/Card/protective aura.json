@@ -1,0 +1,21 @@
+{
+  "name": "Protective Aura",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Your Floodborn characters gain <Evasive> until the start of your next turn. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "The glow of the vine-created replicas was beautiful . . . but unsettling.",
+  "set_id": {
+    "set": "ATV",
+    "number": "68"
+  },
+  "rarity": "uncommon",
+  "id": "68_ATV",
+  "internal_name": "protective aura"
+}

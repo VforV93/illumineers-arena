@@ -1,0 +1,28 @@
+{
+  "name": "Flynn Rider",
+  "subtitle": "High-Climbing Rogue",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Prince"
+  ],
+  "rules_text": "\\We Can Work This Out\\ Whenever an opponent chooses this character for an action or ability, they choose and discard a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "189"
+  },
+  "rarity": "common",
+  "id": "189_ATV",
+  "internal_name": "flynn rider_high-climbing rogue"
+}

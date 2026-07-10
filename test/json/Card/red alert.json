@@ -1,0 +1,21 @@
+{
+  "name": "Red Alert",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Banish chosen character with 3 {S} or less. If you have a Monster character in play, chosen opponent loses 1 lore.",
+  "flavor_text": "“Please remain calm. This is not a drill.”\n—CDA Agent",
+  "set_id": {
+    "set": "ATV",
+    "number": "135"
+  },
+  "rarity": "uncommon",
+  "id": "135_ATV",
+  "internal_name": "red alert"
+}

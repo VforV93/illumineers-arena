@@ -1,0 +1,28 @@
+{
+  "name": "Henry J. Waternoose III",
+  "subtitle": "Chief Executive Officer",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Monster"
+  ],
+  "rules_text": "\\The Bottom Line\\ While you have more cards in your inkwell than each opposing player, this character gets +2 {L} and gains <Ward>. (Opponents can't choose them except to challenge.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "163"
+  },
+  "rarity": "rare",
+  "id": "163_ATV",
+  "internal_name": "henry j. waternoose iii_chief executive officer"
+}

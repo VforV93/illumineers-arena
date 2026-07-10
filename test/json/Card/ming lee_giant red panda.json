@@ -1,0 +1,31 @@
+{
+  "name": "Ming Lee",
+  "subtitle": "Giant Red Panda",
+  "type": "character",
+  "ink_cost": 9,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 10,
+  "willpower": 10,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Giant",
+    "Red_Panda"
+  ],
+  "rules_text": "<Temporary Shift> 7 {I} (You may pay 7 {I} to play this on top of one of your characters named Ming Lee. At the end of your turn, remove all damage from this character and return only this card to your hand.)\n\n\\Path of Destruction\\ Whenever this character challenges another character, ready her. She can't quest for the rest of this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "129"
+  },
+  "rarity": "super",
+  "id": "129_ATV",
+  "internal_name": "ming lee_giant red panda"
+}

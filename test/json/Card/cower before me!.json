@@ -1,0 +1,21 @@
+{
+  "name": "Cower Before Me!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Up to 2 chosen opposing characters can't challenge during their next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "198"
+  },
+  "rarity": "common",
+  "id": "198_ATV",
+  "internal_name": "cower before me!"
+}

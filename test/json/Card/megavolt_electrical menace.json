@@ -1,0 +1,28 @@
+{
+  "name": "Megavolt",
+  "subtitle": "Electrical Menace",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Villain"
+  ],
+  "rules_text": "\\Force Field\\ While you have no cards in your hand, this character gains <Resist> +2. (Damage dealt to them is reduced by 2.)",
+  "flavor_text": "“This guy's a real live wire!”\n—Launchpad",
+  "set_id": {
+    "set": "ATV",
+    "number": "186"
+  },
+  "rarity": "uncommon",
+  "id": "186_ATV",
+  "internal_name": "megavolt_electrical menace"
+}

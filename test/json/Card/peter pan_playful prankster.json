@@ -1,0 +1,27 @@
+{
+  "name": "Peter Pan",
+  "subtitle": "Playful Prankster",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "\\Stay Right There\\ When you play this character, chosen opposing character can't ready at the start of their next turn.",
+  "flavor_text": "\"I've never met a problem I couldn't solve.\"",
+  "set_id": {
+    "set": "ATV",
+    "number": "58"
+  },
+  "rarity": "common",
+  "id": "58_ATV",
+  "internal_name": "peter pan_playful prankster"
+}

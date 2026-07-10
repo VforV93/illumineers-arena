@@ -1,0 +1,21 @@
+{
+  "name": "Discarded Armor",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Found Equipment\\ {E} — If you discarded a card this turn, chosen character of yours gains <Resist> +1 until the start of your next turn. (Damage dealt to them is reduced by 1.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "204"
+  },
+  "rarity": "uncommon",
+  "id": "204_ATV",
+  "internal_name": "discarded armor"
+}

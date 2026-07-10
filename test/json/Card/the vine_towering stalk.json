@@ -1,0 +1,28 @@
+{
+  "name": "The Vine",
+  "subtitle": "Towering Stalk",
+  "type": "character",
+  "ink_cost": 10,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 10,
+  "willpower": 10,
+  "quest_value": 3,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Floodborn"
+  ],
+  "rules_text": "<Floodborn Shift> 7 {I} (You may pay 7 {I} to play this on top of one of your Floodborn characters.)\n \n\\Saturate\\ Your other exerted Floodborn characters gain <Bodyguard>.\n\n\\Hostile Swarm\\ During an opponent's turn, whenever one of your Floodborn characters is banished, deal 1 damage to each opposing character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "197"
+  },
+  "rarity": "super",
+  "id": "197_ATV",
+  "internal_name": "the vine_towering stalk"
+}

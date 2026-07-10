@@ -1,0 +1,27 @@
+{
+  "name": "Maximus",
+  "subtitle": "Relentless Stallion",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\No Escape\\ If you discarded a card this turn, this character gains <Challenger> +2 and can challenge ready characters this turn. (They get +2 {S} while challenging.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "ATV",
+    "number": "195"
+  },
+  "rarity": "rare",
+  "id": "195_ATV",
+  "internal_name": "maximus_relentless stallion"
+}

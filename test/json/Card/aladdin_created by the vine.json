@@ -1,0 +1,27 @@
+{
+  "name": "Aladdin",
+  "subtitle": "Created by the Vine",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Floodborn",
+    "Vineling"
+  ],
+  "rules_text": "\\The Vine Provides\\ Whenever one of your Floodborn characters quests, you may draw a card, then choose and discard a card.",
+  "flavor_text": "\"Wait, that's not an Aladdin glimmer—that's a vineling replica!\" \n—Shanzay, an Illumineer",
+  "set_id": {
+    "set": "ATV",
+    "number": "177"
+  },
+  "rarity": "rare",
+  "id": "177_ATV",
+  "internal_name": "aladdin_created by the vine"
+}

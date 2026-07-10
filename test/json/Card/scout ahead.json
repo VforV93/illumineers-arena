@@ -1,0 +1,21 @@
+{
+  "name": "Scout Ahead",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "If an opponent has more lore than you, gain 2 lore.",
+  "flavor_text": "When the odds seem longest, Mickey and Minnie will find their way through.",
+  "set_id": {
+    "set": "ATV",
+    "number": "104"
+  },
+  "rarity": "common",
+  "id": "104_ATV",
+  "internal_name": "scout ahead"
+}

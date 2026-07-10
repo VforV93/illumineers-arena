@@ -61,6 +61,7 @@ def get_set_number(set_code: str) -> str:
         "WHI": "10",
         "WSP": "11",
         "WIL": "12",
+        "ATV": "13",
     }
 
     set_code_upper = set_code.upper()

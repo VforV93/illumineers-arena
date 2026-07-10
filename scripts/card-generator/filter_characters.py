@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""
+r"""
 Script to filter character cards based on specific rules.
 
 Filters JSON files in test/json/Card folder by:
@@ -8,8 +8,9 @@ Filters JSON files in test/json/Card folder by:
 
 Filtering rules:
 1. If keywords is empty: keep the JSON only if rules_text is empty or "" or undefined
-2. If keywords is not empty: check if rules_text has some words all caps locked.
-   If it has all caps words, ignore the file.
+2. If keywords is not empty: check if rules_text has a named ability, i.e. text
+   delimited by backslashes (e.g. \. . . And Beyond!\).
+   If it has a named ability, ignore the file.
 
 Returns a list of filenames (without .json extension) that passed the filters.
 """
@@ -20,35 +21,26 @@ from pathlib import Path
 from typing import List, Optional
 
 
-def has_all_caps_words(text: str) -> bool:
-    """
-    Check if text contains words that are all caps (at least 2 characters).
-    
+def has_named_ability(text: str) -> bool:
+    r"""
+    Check if text contains a named ability, i.e. a segment delimited by
+    backslashes. After JSON parsing, ability names are wrapped as \<name>\,
+    e.g. rules_text "... \. . . And Beyond!\ Whenever this character quests...".
+
     Examples:
-    - "BIG PRIZE Whenever" -> True (has "BIG" and "PRIZE")
-    - "Evasive (Only characters" -> False (no all caps words)
-    - "BLOW THE WHISTLE When" -> True (has "BLOW", "THE", "WHISTLE")
-    - "Vanish (When an opponent..." -> False (no all caps words)
+    - "\To Infinity . . .\ When you play..." -> True (named ability)
+    - "\. . . And Beyond!\ Whenever..." -> True (named ability)
+    - "Evasive (Only characters with Evasive can challenge them.)" -> False
+    - "Vanish (When an opponent..." -> False
     """
     if not text:
         return False
-    
-    # Find words that are all caps and at least 2 characters long
-    # This regex finds sequences of uppercase letters (at least 2) that are word boundaries
-    all_caps_pattern = r'\b[A-Z]{2,}\b'
-    matches = re.findall(all_caps_pattern, text)
-    
-    # We want to find standalone all-caps words/phrases
-    # Common patterns: "BIG PRIZE", "BLOW THE WHISTLE", "GRASPING TRUNK"
-    # These are ability names in all caps
-    if len(matches) >= 1:
-        # Check if we have at least one all-caps word that's not part of a parenthetical
-        # We'll consider it an all-caps word if it's 2+ characters and all uppercase
-        for match in matches:
-            if len(match) >= 2 and match.isupper():
-                return True
-    
-    return False
+
+    # Match a segment opening with a backslash, containing any non-backslash
+    # characters, and closing with a backslash — this is how named abilities
+    # are delimited in rules_text.
+    named_ability_pattern = r'\\[^\\]+\\'
+    return re.search(named_ability_pattern, text) is not None
 
 
 def should_keep_card(card_data: dict) -> bool:
@@ -57,25 +49,25 @@ def should_keep_card(card_data: dict) -> bool:
     
     Rules:
     1. If keywords is empty: keep only if rules_text is empty/""/undefined
-    2. If keywords is not empty: keep only if rules_text does NOT have all caps words
+    2. If keywords is not empty: keep only if rules_text does NOT have a named ability
     """
     keywords = card_data.get('keywords', [])
     rules_text = card_data.get('rules_text', '')
-    
+
     # Normalize rules_text: treat None, empty string, or undefined as empty
     if rules_text is None or rules_text == '':
         rules_text = ''
-    
+
     # Rule 1: If keywords is empty, keep only if rules_text is empty
     if not keywords or len(keywords) == 0:
         return rules_text == ''
-    
-    # Rule 2: If keywords is not empty, check if rules_text has all caps words
-    # If it has all caps words, ignore (return False)
-    if has_all_caps_words(rules_text):
+
+    # Rule 2: If keywords is not empty, check if rules_text has a named ability
+    # (backslash-delimited). If it has one, ignore (return False)
+    if has_named_ability(rules_text):
         return False
-    
-    # If keywords is not empty and no all caps words, keep it
+
+    # If keywords is not empty and no named ability, keep it
     return True
 
 
@@ -148,7 +140,7 @@ def filter_ssk_characters(json_dir: Path, set_code: str) -> List[str]:
             if not keywords or len(keywords) == 0:
                 reason = "keywords empty but rules_text not empty"
             else:
-                reason = "has all caps words in rules_text"
+                reason = "has named ability (backslash-delimited) in rules_text"
             print(f"⏭️  {internal_name} (filtered: {reason})")
     
     return filtered_cards

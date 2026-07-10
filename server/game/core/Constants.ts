@@ -370,6 +370,9 @@ export enum Subtype {
     Giant = 'giant',
     Dinosaur = 'dinosaur',
     Toy = 'toy',
+    Vineling = 'vineling',
+    RedPanda = 'red_panda',
+    Team = 'team',
 
     Song = 'song'  // Song cards are type `Action`, subtype `Song`
 }

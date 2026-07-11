@@ -16,7 +16,7 @@ export default class DiabloProtectingHisMistress extends CharacterCard {
 
     public override setupCardAbilities(registrar: ICharacterAbilityRegistar<this>) {
         registrar.addConstantAbility({
-            title: '[Flurry of Feathers] Your characters named Maleficent gain <Resist> +1.',
+            title: '[Flurry of Feathers] Your characters named Maleficent gain Resist +1.',
             matchTarget: (card, context) =>
                 card.isCharacter() &&
                 card.controller === context.source.controller &&

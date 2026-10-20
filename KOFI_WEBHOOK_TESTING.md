@@ -1,7 +1,7 @@
 # Ko-fi Webhook Local Testing
 
 Base URL: `http://localhost:9500`
-Verification Token: `4f26d754-1239-4dd2-9a43-bc7bf2f63401`
+Verification Token: `YOUR_KOFI_VERIFICATION_TOKEN` (use the `KOFI_VERIFICATION_TOKEN` value from your local `.env`; never commit a real token)
 
 ---
 
@@ -10,7 +10,7 @@ Verification Token: `4f26d754-1239-4dd2-9a43-bc7bf2f63401`
 ```bash
 curl -X POST http://localhost:9500/kofi/webhook \
   -H "Content-Type: application/x-www-form-urlencoded" \
-  -d 'data={"verification_token":"4f26d754-1239-4dd2-9a43-bc7bf2f63401","type":"Subscription","is_subscription_payment":true,"is_first_subscription_payment":true,"email":"supporter@example.com","tier_name":"Legendary","amount":"5.00","kofi_transaction_id":"sub_001","from_name":"John Doe","message":"Love the game!"}'
+  -d 'data={"verification_token":"YOUR_KOFI_VERIFICATION_TOKEN","type":"Subscription","is_subscription_payment":true,"is_first_subscription_payment":true,"email":"supporter@example.com","tier_name":"Legendary","amount":"5.00","kofi_transaction_id":"sub_001","from_name":"John Doe","message":"Love the game!"}'
 ```
 
 Expected: `{"status":"stored_for_linking"}` (if no user has linked that email yet) or `{"status":"ok"}` (if a user has linked `supporter@example.com`).
@@ -22,7 +22,7 @@ Expected: `{"status":"stored_for_linking"}` (if no user has linked that email ye
 ```bash
 curl -X POST http://localhost:9500/kofi/webhook \
   -H "Content-Type: application/x-www-form-urlencoded" \
-  -d 'data={"verification_token":"4f26d754-1239-4dd2-9a43-bc7bf2f63401","type":"Subscription","is_subscription_payment":true,"is_first_subscription_payment":true,"email":"supporter@example.com","tier_name":"Enchanted","amount":"10.00","kofi_transaction_id":"sub_002","from_name":"Jane Doe","message":""}'
+  -d 'data={"verification_token":"YOUR_KOFI_VERIFICATION_TOKEN","type":"Subscription","is_subscription_payment":true,"is_first_subscription_payment":true,"email":"supporter@example.com","tier_name":"Enchanted","amount":"10.00","kofi_transaction_id":"sub_002","from_name":"Jane Doe","message":""}'
 ```
 
 ---
@@ -32,7 +32,7 @@ curl -X POST http://localhost:9500/kofi/webhook \
 ```bash
 curl -X POST http://localhost:9500/kofi/webhook \
   -H "Content-Type: application/x-www-form-urlencoded" \
-  -d 'data={"verification_token":"4f26d754-1239-4dd2-9a43-bc7bf2f63401","type":"Subscription","is_subscription_payment":true,"is_first_subscription_payment":false,"email":"supporter@example.com","tier_name":"Legendary","amount":"5.00","kofi_transaction_id":"sub_003","from_name":"John Doe","message":""}'
+  -d 'data={"verification_token":"YOUR_KOFI_VERIFICATION_TOKEN","type":"Subscription","is_subscription_payment":true,"is_first_subscription_payment":false,"email":"supporter@example.com","tier_name":"Legendary","amount":"5.00","kofi_transaction_id":"sub_003","from_name":"John Doe","message":""}'
 ```
 
 Expected: Updates `lastPaymentAt`, resets `isActive: true`, clears `expiresAt`.
@@ -44,7 +44,7 @@ Expected: Updates `lastPaymentAt`, resets `isActive: true`, clears `expiresAt`.
 ```bash
 curl -X POST http://localhost:9500/kofi/webhook \
   -H "Content-Type: application/x-www-form-urlencoded" \
-  -d 'data={"verification_token":"4f26d754-1239-4dd2-9a43-bc7bf2f63401","type":"Subscription","is_subscription_payment":false,"is_first_subscription_payment":false,"email":"supporter@example.com","tier_name":"Legendary","amount":"0","kofi_transaction_id":"sub_004","from_name":"John Doe","message":""}'
+  -d 'data={"verification_token":"YOUR_KOFI_VERIFICATION_TOKEN","type":"Subscription","is_subscription_payment":false,"is_first_subscription_payment":false,"email":"supporter@example.com","tier_name":"Legendary","amount":"0","kofi_transaction_id":"sub_004","from_name":"John Doe","message":""}'
 ```
 
 Expected: `{"status":"cancellation_processed"}`. Sets `isActive: false` and `expiresAt` to 30 days after last payment. Role stays until expiry.
@@ -57,21 +57,21 @@ Small donation (< $3 = Common):
 ```bash
 curl -X POST http://localhost:9500/kofi/webhook \
   -H "Content-Type: application/x-www-form-urlencoded" \
-  -d 'data={"verification_token":"4f26d754-1239-4dd2-9a43-bc7bf2f63401","type":"Donation","is_subscription_payment":false,"is_first_subscription_payment":false,"email":"donor@example.com","tier_name":null,"amount":"2.00","kofi_transaction_id":"don_001","from_name":"Small Donor","message":"Thanks!"}'
+  -d 'data={"verification_token":"YOUR_KOFI_VERIFICATION_TOKEN","type":"Donation","is_subscription_payment":false,"is_first_subscription_payment":false,"email":"donor@example.com","tier_name":null,"amount":"2.00","kofi_transaction_id":"don_001","from_name":"Small Donor","message":"Thanks!"}'
 ```
 
 Medium donation ($3-9 = Legendary):
 ```bash
 curl -X POST http://localhost:9500/kofi/webhook \
   -H "Content-Type: application/x-www-form-urlencoded" \
-  -d 'data={"verification_token":"4f26d754-1239-4dd2-9a43-bc7bf2f63401","type":"Donation","is_subscription_payment":false,"is_first_subscription_payment":false,"email":"donor@example.com","tier_name":null,"amount":"5.00","kofi_transaction_id":"don_002","from_name":"Medium Donor","message":"Keep it up!"}'
+  -d 'data={"verification_token":"YOUR_KOFI_VERIFICATION_TOKEN","type":"Donation","is_subscription_payment":false,"is_first_subscription_payment":false,"email":"donor@example.com","tier_name":null,"amount":"5.00","kofi_transaction_id":"don_002","from_name":"Medium Donor","message":"Keep it up!"}'
 ```
 
 Large donation ($10+ = Enchanted):
 ```bash
 curl -X POST http://localhost:9500/kofi/webhook \
   -H "Content-Type: application/x-www-form-urlencoded" \
-  -d 'data={"verification_token":"4f26d754-1239-4dd2-9a43-bc7bf2f63401","type":"Donation","is_subscription_payment":false,"is_first_subscription_payment":false,"email":"donor@example.com","tier_name":null,"amount":"15.00","kofi_transaction_id":"don_003","from_name":"Big Donor","message":"Amazing project!"}'
+  -d 'data={"verification_token":"YOUR_KOFI_VERIFICATION_TOKEN","type":"Donation","is_subscription_payment":false,"is_first_subscription_payment":false,"email":"donor@example.com","tier_name":null,"amount":"15.00","kofi_transaction_id":"don_003","from_name":"Big Donor","message":"Amazing project!"}'
 ```
 
 ---
@@ -126,14 +126,14 @@ curl http://localhost:9500/kofi-link-status \
    ```bash
    curl -X POST http://localhost:9500/kofi/webhook \
      -H "Content-Type: application/x-www-form-urlencoded" \
-     -d 'data={"verification_token":"4f26d754-1239-4dd2-9a43-bc7bf2f63401","type":"Subscription","is_subscription_payment":true,"is_first_subscription_payment":true,"email":"test@example.com","tier_name":"Legendary","amount":"5.00","kofi_transaction_id":"e2e_001","from_name":"Test User","message":""}'
+     -d 'data={"verification_token":"YOUR_KOFI_VERIFICATION_TOKEN","type":"Subscription","is_subscription_payment":true,"is_first_subscription_payment":true,"email":"test@example.com","tier_name":"Legendary","amount":"5.00","kofi_transaction_id":"e2e_001","from_name":"Test User","message":""}'
    ```
 4. **Refresh the app** — role should be updated to Legendary
 5. **Send cancellation**:
    ```bash
    curl -X POST http://localhost:9500/kofi/webhook \
      -H "Content-Type: application/x-www-form-urlencoded" \
-     -d 'data={"verification_token":"4f26d754-1239-4dd2-9a43-bc7bf2f63401","type":"Subscription","is_subscription_payment":false,"is_first_subscription_payment":false,"email":"test@example.com","tier_name":"Legendary","amount":"0","kofi_transaction_id":"e2e_002","from_name":"Test User","message":""}'
+     -d 'data={"verification_token":"YOUR_KOFI_VERIFICATION_TOKEN","type":"Subscription","is_subscription_payment":false,"is_first_subscription_payment":false,"email":"test@example.com","tier_name":"Legendary","amount":"0","kofi_transaction_id":"e2e_002","from_name":"Test User","message":""}'
    ```
 6. Role stays until 30 days after last payment, then downgrades to Common on next login.
 
@@ -145,7 +145,7 @@ curl http://localhost:9500/kofi-link-status \
    ```bash
    curl -X POST http://localhost:9500/kofi/webhook \
      -H "Content-Type: application/x-www-form-urlencoded" \
-     -d 'data={"verification_token":"4f26d754-1239-4dd2-9a43-bc7bf2f63401","type":"Subscription","is_subscription_payment":true,"is_first_subscription_payment":true,"email":"pending@example.com","tier_name":"Enchanted","amount":"10.00","kofi_transaction_id":"unmatched_001","from_name":"Pending User","message":""}'
+     -d 'data={"verification_token":"YOUR_KOFI_VERIFICATION_TOKEN","type":"Subscription","is_subscription_payment":true,"is_first_subscription_payment":true,"email":"pending@example.com","tier_name":"Enchanted","amount":"10.00","kofi_transaction_id":"unmatched_001","from_name":"Pending User","message":""}'
    ```
    Expected: `{"status":"stored_for_linking"}`
 

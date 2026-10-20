@@ -1662,6 +1662,10 @@ export class GameServer {
                     ...deck,
                     userId: user.getId()
                 };
+                // Built-in decks are listed for every user and cannot be deleted; only seed scripts may create them.
+                if (deckWithUserId.deck && typeof deckWithUserId.deck === 'object') {
+                    deckWithUserId.deck = { ...deckWithUserId.deck, isBuiltInDeck: false };
+                }
                 const newDeck = await this.deckService.saveDeckAsync(deckWithUserId, user, this.deckValidator);
                 return res.status(200).json({
                     success: true,
@@ -1929,29 +1933,11 @@ export class GameServer {
             }
         });
 
-        app.get('/test-game-setups', (_, res, next) => {
-            try {
-                const testSetupFilenames = this.getTestSetupGames();
-                return res.json(testSetupFilenames);
-            } catch (err) {
-                logger.error('GameServer: Error in test-game=setups:', err);
-                next(err);
-            }
-        });
-
-        app.post('/start-test-game', async (req, res, next) => {
-            const { filename } = req.body;
-            try {
-                if (this.rejectIfNewGamesBlocked(res)) {
-                    return;
-                }
-                await this.startTestGame(filename);
-                return res.status(200).json({ success: true });
-            } catch (err) {
-                logger.error('GameServer: Error in start-test=game:', err);
-                next(err);
-            }
-        });
+        // Test-game tooling: development only (same gate as testGameBuilder), authenticated, and
+        // restricted to the files actually present in test/gameSetups.
+        if (process.env.ENVIRONMENT === 'development') {
+            this.setupTestGameRoutes(app);
+        }
 
         app.post('/enter-queue', authMiddleware(), async (req, res, next) => {
             try {
@@ -2430,7 +2416,39 @@ Please try again in a bit and, thanks a lot for your patience.`,
         logger.info(`GameServer: created bot game, lobby ${lobby.id} for user ${user.getId()}`);
     }
 
+    private setupTestGameRoutes(app: express.Application) {
+        app.get('/test-game-setups', authMiddleware(), (_, res, next) => {
+            try {
+                const testSetupFilenames = this.getTestSetupGames();
+                return res.json(testSetupFilenames);
+            } catch (err) {
+                logger.error('GameServer: Error in test-game=setups:', err);
+                next(err);
+            }
+        });
+
+        app.post('/start-test-game', authMiddleware(), async (req, res, next) => {
+            const { filename } = req.body;
+            try {
+                if (typeof filename !== 'string' || !this.getTestSetupGames().includes(filename)) {
+                    return res.status(400).json({ success: false, message: 'Unknown test game setup' });
+                }
+                if (this.rejectIfNewGamesBlocked(res)) {
+                    return;
+                }
+                await this.startTestGame(filename);
+                return res.status(200).json({ success: true });
+            } catch (err) {
+                logger.error('GameServer: Error in start-test=game:', err);
+                next(err);
+            }
+        });
+    }
+
     private async startTestGame(filename: string) {
+        // Resolve the dev users first so a missing profile doesn't leave an orphaned lobby behind.
+        const order66 = await this.userFactory.getAuthenticatedUserByIdAsync('dev_exe66');
+        const theWay = await this.userFactory.getAuthenticatedUserByIdAsync('dev_th3w4y');
         const lobby = new Lobby(
             'Test Game',
             MatchmakingType.Custom,
@@ -2443,8 +2461,6 @@ Please try again in a bit and, thanks a lot for your patience.`,
             this.testGameBuilder
         );
         this.lobbies.set(lobby.id, lobby);
-        const order66 = await this.userFactory.getAuthenticatedUserByIdAsync('dev_exe66');
-        const theWay = await this.userFactory.getAuthenticatedUserByIdAsync('dev_th3w4y');
         lobby.createLobbyUser(order66);
         lobby.createLobbyUser(theWay);
         this.userLobbyMap.set(order66.getId(), { lobbyId: lobby.id, role: UserRole.Player });

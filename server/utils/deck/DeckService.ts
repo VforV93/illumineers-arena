@@ -279,9 +279,10 @@ export class DeckService {
                 `DeckService: Invalid parameters for soft delete operation. userId: ${userId}, deckId: ${deckId}`
             );
 
-            // Verify the deck belongs to this user before soft deleting
+            // Verify the deck belongs to this user before soft deleting. getDeckAsync also falls back
+            // to shared built-in decks, which must not be modified on behalf of a single user.
             const deck = await dbService.getDeckAsync(userId, deckId);
-            if (!deck) {
+            if (!deck || deck.userId !== userId) {
                 logger.error(`DeckService: Deck ${deckId} not found for user ${userId}`);
                 return null;
             }
@@ -342,8 +343,9 @@ export class DeckService {
                 'DeckService: contentDeckId (computed from deck list) is required'
             );
 
+            // getDeckAsync also falls back to shared built-in decks; only the owner may edit a deck.
             const deck = await dbService.getDeckAsync(userId, deckId);
-            if (!deck) {
+            if (!deck || deck.userId !== userId) {
                 logger.error(`DeckService: Deck ${deckId} not found for user ${userId}`);
                 return null;
             }

@@ -20,11 +20,12 @@ import { diceCustomizationForRole } from '../utils/dice/diceCustomization';
 import { ScoreType } from '../utils/deck/DeckInterfaces';
 import type { GameConfiguration } from '../game/core/GameInterfaces';
 import { UndoMode } from '../game/core/snapshot/SnapshotManager';
+import { QuickUndoAvailableState } from '../game/core/snapshot/SnapshotInterfaces';
 import { logger } from '../logger';
 import { GameMode } from '../GameMode';
 import Game from '../game/core/Game';
 import { GameChat } from '../game/core/chat/GameChat';
-import { AlertType, GameEndReason, GameErrorSeverity, ZoneName } from '../game/core/Constants';
+import { AlertType, GameEndReason, GameErrorSeverity, SnapshotType, ZoneName } from '../game/core/Constants';
 import type { Role } from '../utils/RoleUtils';
 import type { Player } from '../game/core/Player';
 import { formatBugReport } from '../utils/bugreport/BugReportFormatter';
@@ -2061,7 +2062,21 @@ export class Lobby {
             }
 
             const actingUserId = socket.user.getId();
-            await this.game[command](actingUserId, ...args);
+            let commandArgs = args;
+
+            if (command === 'rollbackToSnapshot') {
+                if (!this.isAllowedClientRollback(actingUserId, args[0])) {
+                    logger.warn('Lobby: rejected client rollback request', { lobbyId: this.id, userId: actingUserId });
+                    // Re-sync like a rollback the engine refuses, so a stale undo button gets hidden.
+                    this.sendGameState(this.game);
+                    return;
+                }
+
+                // Rebuild the settings so no other client-supplied field reaches the engine.
+                commandArgs = [{ type: SnapshotType.Quick, playerId: actingUserId }];
+            }
+
+            await this.game[command](actingUserId, ...commandArgs);
 
             this.game.continue();
 
@@ -2084,6 +2099,26 @@ export class Lobby {
             }
             return Promise.resolve();
         }
+    }
+
+    /**
+     * The client's only rollback is the undo button: a quick rollback for the acting player.
+     * `Game.rollbackToSnapshot` trusts its settings (engine and test callers use every snapshot
+     * type, for either player), so this rejects other snapshot types, the opponent's `playerId`,
+     * and any rollback the undo button would not offer. `hasAvailableQuickSnapshot` hides it from
+     * the inactive player during the Action phase and during Setup/Ready/Set/Draw.
+     */
+    private isAllowedClientRollback(actingUserId: string, settings: unknown): boolean {
+        if (settings == null || typeof settings !== 'object') {
+            return false;
+        }
+
+        const { type, playerId } = settings as { type?: unknown; playerId?: unknown };
+        if (type !== SnapshotType.Quick || playerId !== actingUserId) {
+            return false;
+        }
+
+        return this.game.hasAvailableQuickSnapshot(actingUserId) !== QuickUndoAvailableState.NoSnapshotAvailable;
     }
 
     private buildSafeTimeout(callback: () => void, delayMs: number, errorMessage: string): NodeJS.Timeout {

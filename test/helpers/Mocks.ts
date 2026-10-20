@@ -173,10 +173,6 @@ export class MockSocket extends Socket {
         }
     }
 
-    public override onAuthenticate(token: string): void {
-        // Mock implementation - do nothing
-    }
-
     public override onDisconnect(reason: string): void {
         this.emit('disconnect', this, reason);
     }

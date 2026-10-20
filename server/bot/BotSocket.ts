@@ -72,10 +72,6 @@ export class BotSocket extends Socket {
         // no-op
     }
 
-    public override onAuthenticate(_token) {
-        // no-op
-    }
-
     public override onDisconnect(_reason) {
         // no-op
     }

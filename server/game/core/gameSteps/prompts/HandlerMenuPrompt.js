@@ -170,7 +170,8 @@ class HandlerMenuPrompt extends UiPrompt {
     /** @override */
     menuCommand(player, arg) {
         if (typeof arg === 'string') {
-            if (arg === 'cancel') {
+            // The 'cancel' button is only offered in manual mode (see activePrompt).
+            if (arg === 'cancel' && this.game.manualMode) {
                 this.complete();
                 return true;
             }
@@ -183,7 +184,9 @@ class HandlerMenuPrompt extends UiPrompt {
             return false;
         }
 
-        if (!this.properties.handlers[arg]) {
+        // arg comes from the client: only accept an index of an actual handler, never a key that
+        // resolves through the array prototype (e.g. 'pop', 'constructor').
+        if (!Number.isInteger(arg) || arg < 0 || arg >= this.properties.handlers.length) {
             return false;
         }
 

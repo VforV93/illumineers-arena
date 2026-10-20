@@ -1,8 +1,5 @@
 const { logger } = require('./logger');
 const EventEmitter = require('events');
-const jwt = require('jsonwebtoken');
-const env = require('./env.js');
-const Contract = require('./game/core/utils/Contract');
 
 class Socket extends EventEmitter {
     constructor(socket) {
@@ -12,7 +9,6 @@ class Socket extends EventEmitter {
         this.user = socket.data.user;
 
         socket.on('error', this.onError.bind(this));
-        socket.on('authenticate', this.onAuthenticate.bind(this));
         socket.on('disconnect', this.onDisconnect.bind(this));
     }
 
@@ -65,20 +61,6 @@ class Socket extends EventEmitter {
         } catch (err) {
             logger.info('WebSocket Error:', err);
         }
-    }
-
-    onAuthenticate(token) {
-        Contract.assertTrue(!!env.NEXTAUTH_SECRET, 'NEXTAUTH_SECRET environment variable must be set and not empty for authentication to work');
-        jwt.verify(token, env.NEXTAUTH_SECRET, (err, user) => {
-            if (err) {
-                logger.info(err);
-                return;
-            }
-
-            this.socket.request.user = user;
-            this.user = user;
-            this.emit('authenticate', this, user);
-        });
     }
 
     onDisconnect(reason) {

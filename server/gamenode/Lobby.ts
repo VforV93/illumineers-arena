@@ -20,6 +20,7 @@ import { diceCustomizationForRole } from '../utils/dice/diceCustomization';
 import { ScoreType } from '../utils/deck/DeckInterfaces';
 import type { GameConfiguration } from '../game/core/GameInterfaces';
 import { UndoMode } from '../game/core/snapshot/SnapshotManager';
+import { QuickUndoAvailableState, SnapshotType } from '../game/core/snapshot/SnapshotInterfaces';
 import { logger } from '../logger';
 import { GameMode } from '../GameMode';
 import Game from '../game/core/Game';
@@ -87,15 +88,42 @@ const LobbySettingKeys = {
     RequestUndo: 'requestUndo',
 } as const;
 
-/** Internal-only methods must not be invokable via `onLobbyMessage`'s `this[command]` dispatch. */
-const DISALLOWED_LOBBY_COMMANDS = new Set([
-    'clearBo3TransitionTimer',
-    'cancelPendingFreeChatRequest',
-    'resendPendingFreeChatRequestIfReconnectingUser',
-    // Quick-match internals: must only run from GameServer / socket events, not `lobby` command dispatch.
-    'markMatchmakingCanceled',
-    'handleMatchmakingDisconnect',
-    'handleMatchmakingAccept',
+/**
+ * Lobby methods a client may invoke via the `lobby` socket event. `onLobbyMessage` dispatches
+ * `this[command]` and TS `private` is not enforced at runtime, so everything else (ranking
+ * updates, game-end handling, timers, win-history rewrites, matchmaking internals, ...) must stay
+ * off this list.
+ */
+const CLIENT_LOBBY_COMMANDS = new Set([
+    'setReadyStatus',
+    'sendChatMessage',
+    'requestFreeChat',
+    'respondFreeChat',
+    'requestRematch',
+    'rematch',
+    'startGameAsync',
+    'proceedToNextBo3Game',
+    'concedeBo3',
+    'changeDeck',
+    'reportBug',
+    'updateSetting',
+]);
+
+/**
+ * Game methods a client may invoke via the `game` socket event (`requestGameState` and
+ * `claimVictory` are handled by the lobby itself). Same reasoning as {@link CLIENT_LOBBY_COMMANDS}:
+ * `onGameMessage` dispatches `this.game[command]`.
+ */
+const CLIENT_GAME_COMMANDS = new Set([
+    'cardClicked',
+    'directAction',
+    'questAll',
+    'menuButton',
+    'perCardMenuButton',
+    'statefulPromptResults',
+    'concede',
+    'chat',
+    'rollbackToSnapshot',
 ]);
 
 export class Lobby {
@@ -1993,10 +2021,40 @@ export class Lobby {
         this.game.endGame(claimingPlayer, GameEndReason.ClaimVictory);
     }
 
+    /**
+     * Server-side preconditions for client-sent lobby commands that the UI only offers in certain
+     * states. Internal callers invoke these methods directly and are not subject to this check.
+     * @returns the reason the command is rejected, or null if it may run
+     */
+    private getClientLobbyCommandRejection(userId: string, command: string): string | null {
+        const opponentRequest = this.rematchRequest && this.rematchRequest.initiator !== userId ? this.rematchRequest : null;
+        switch (command) {
+            case 'startGameAsync':
+                if (this.gameStarting) {
+                    return 'a game is already starting';
+                }
+                if (this.game) {
+                    // Starting over an existing game is only the accept side of an opponent's quick-rematch request.
+                    return opponentRequest?.mode === RematchMode.Reset ? null : 'a game already exists and the opponent has not requested a reset';
+                }
+                return this.isFilled() && this.users.every((user) => user.ready) ? null : 'not all players are ready';
+            case 'rematch':
+                return opponentRequest ? null : 'the opponent has not requested a rematch';
+            default:
+                return null;
+        }
+    }
+
     private async onLobbyMessage(socket: Socket, command: string, ...args): Promise<void> {
         try {
-            if (DISALLOWED_LOBBY_COMMANDS.has(command)) {
-                logger.warn('Lobby: rejected disallowed lobby command', { lobbyId: this.id, userId: socket.user.getId(), command });
+            if (typeof command !== 'string' || !CLIENT_LOBBY_COMMANDS.has(command)) {
+                logger.warn('Lobby: rejected disallowed lobby command', { lobbyId: this.id, userId: socket.user.getId(), command: String(command) });
+                return;
+            }
+
+            const rejection = this.getClientLobbyCommandRejection(socket.user.getId(), command);
+            if (rejection) {
+                logger.warn(`Lobby: rejected lobby command ${command}: ${rejection}`, { lobbyId: this.id, userId: socket.user.getId() });
                 return;
             }
 
@@ -2016,7 +2074,7 @@ export class Lobby {
         try {
             this.gameMessageErrorCount = 0;
 
-            if (!this.game) {
+            if (!this.game || typeof command !== 'string') {
                 return Promise.resolve();
             }
 
@@ -2049,6 +2107,11 @@ export class Lobby {
                 return this.handleClaimVictory(socket);
             }
 
+            if (!CLIENT_GAME_COMMANDS.has(command)) {
+                logger.warn('Lobby: rejected disallowed game command', { lobbyId: this.id, userId: socket.user.getId(), command });
+                return;
+            }
+
             if (command === 'chat') {
                 const msg = args[0];
                 if (typeof msg !== 'string' || msg.length > MAX_CHAT_MESSAGE_LENGTH) {
@@ -2061,7 +2124,16 @@ export class Lobby {
             }
 
             const actingUserId = socket.user.getId();
-            await this.game[command](actingUserId, ...args);
+            let commandArgs = args;
+            if (command === 'rollbackToSnapshot') {
+                // Clients may only quick-undo their own last action, and only when the undo button
+                // would be offered. Never trust the client's snapshot type / playerId / offsets.
+                if (this.game.hasAvailableQuickSnapshot(actingUserId) === QuickUndoAvailableState.NoSnapshotAvailable) {
+                    return;
+                }
+                commandArgs = [{ type: SnapshotType.Quick, playerId: actingUserId }];
+            }
+            await this.game[command](actingUserId, ...commandArgs);
 
             this.game.continue();
 

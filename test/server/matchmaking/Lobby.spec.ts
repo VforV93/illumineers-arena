@@ -376,6 +376,184 @@ describe('Lobby freeChat tests', function () {
 
                 expect(acceptSpy).not.toHaveBeenCalled();
             });
+
+            it('rejects any method that is not on the client allowlist (e.g. ranking / game-end internals)', async function () {
+                const rankingSpy = jasmine.createSpy('updateRankingsAsync');
+                const gameEndSpy = jasmine.createSpy('handleGameEnd');
+                const historySpy = jasmine.createSpy('initializeBo3History');
+                (lobby as any).updateRankingsAsync = rankingSpy;
+                (lobby as any).handleGameEnd = gameEndSpy;
+                (lobby as any).initializeBo3History = historySpy;
+
+                await (lobby as any).onLobbyMessage(socket1, 'updateRankingsAsync');
+                await (lobby as any).onLobbyMessage(socket1, 'handleGameEnd');
+                await (lobby as any).onLobbyMessage(socket1, 'initializeBo3History');
+
+                expect(rankingSpy).not.toHaveBeenCalled();
+                expect(gameEndSpy).not.toHaveBeenCalled();
+                expect(historySpy).not.toHaveBeenCalled();
+            });
+
+            it('rejects a non-string command (array coercion must not bypass the allowlist)', async function () {
+                const cancelSpy = jasmine.createSpy('markMatchmakingCanceled');
+                const readySpy = jasmine.createSpy('setReadyStatus');
+                (lobby as any).markMatchmakingCanceled = cancelSpy;
+                (lobby as any).setReadyStatus = readySpy;
+
+                await (lobby as any).onLobbyMessage(socket1, ['markMatchmakingCanceled']);
+                await (lobby as any).onLobbyMessage(socket1, ['setReadyStatus'], true);
+
+                expect(cancelSpy).not.toHaveBeenCalled();
+                expect(readySpy).not.toHaveBeenCalled();
+            });
+
+            it('dispatches allowlisted commands', async function () {
+                spyOn(lobby as any, 'sendLobbyState');
+                const readySpy = jasmine.createSpy('setReadyStatus');
+                (lobby as any).setReadyStatus = readySpy;
+
+                await (lobby as any).onLobbyMessage(socket1, 'setReadyStatus', true);
+
+                expect(readySpy).toHaveBeenCalledWith(socket1, true);
+            });
+
+            describe('startGameAsync from a client', function () {
+                let startSpy: jasmine.Spy;
+
+                beforeEach(function () {
+                    spyOn(lobby as any, 'sendLobbyState');
+                    startSpy = jasmine.createSpy('startGameAsync');
+                    (lobby as any).startGameAsync = startSpy;
+                });
+
+                it('is rejected while a game exists (cannot restart a live game)', async function () {
+                    (lobby as any).game = { winnerNames: [], onPlayerAction: () => undefined };
+                    lobby.users.forEach((u) => u.ready = true);
+
+                    await (lobby as any).onLobbyMessage(socket1, 'startGameAsync');
+
+                    expect(startSpy).not.toHaveBeenCalled();
+                });
+
+                it('is rejected when the caller made the Reset request themselves', async function () {
+                    (lobby as any).game = { winnerNames: [], onPlayerAction: () => undefined };
+                    (lobby as any).rematchRequest = { initiator: user1.getId(), mode: 'reset' };
+
+                    await (lobby as any).onLobbyMessage(socket1, 'startGameAsync');
+
+                    expect(startSpy).not.toHaveBeenCalled();
+                });
+
+                it('accepts the opponent\'s Reset request', async function () {
+                    (lobby as any).game = { winnerNames: [], onPlayerAction: () => undefined };
+                    (lobby as any).rematchRequest = { initiator: user1.getId(), mode: 'reset' };
+
+                    await (lobby as any).onLobbyMessage(socket2, 'startGameAsync');
+
+                    expect(startSpy).toHaveBeenCalled();
+                });
+
+                it('is rejected pre-game until both players are ready', async function () {
+                    lobby.users[0].ready = true;
+
+                    await (lobby as any).onLobbyMessage(socket1, 'startGameAsync');
+
+                    expect(startSpy).not.toHaveBeenCalled();
+                });
+
+                it('starts pre-game when both players are ready', async function () {
+                    lobby.users.forEach((u) => u.ready = true);
+
+                    await (lobby as any).onLobbyMessage(socket1, 'startGameAsync');
+
+                    expect(startSpy).toHaveBeenCalled();
+                });
+            });
+
+            describe('rematch from a client', function () {
+                let rematchSpy: jasmine.Spy;
+
+                beforeEach(function () {
+                    spyOn(lobby as any, 'sendLobbyState');
+                    rematchSpy = jasmine.createSpy('rematch');
+                    (lobby as any).rematch = rematchSpy;
+                });
+
+                it('is rejected without a pending request', async function () {
+                    await (lobby as any).onLobbyMessage(socket1, 'rematch');
+
+                    expect(rematchSpy).not.toHaveBeenCalled();
+                });
+
+                it('is rejected for the request initiator', async function () {
+                    (lobby as any).rematchRequest = { initiator: user1.getId(), mode: 'regular' };
+
+                    await (lobby as any).onLobbyMessage(socket1, 'rematch');
+
+                    expect(rematchSpy).not.toHaveBeenCalled();
+                });
+
+                it('accepts the opponent\'s request', async function () {
+                    (lobby as any).rematchRequest = { initiator: user1.getId(), mode: 'regular' };
+
+                    await (lobby as any).onLobbyMessage(socket2, 'rematch');
+
+                    expect(rematchSpy).toHaveBeenCalled();
+                });
+            });
+        });
+
+        // ─── onGameMessage (game command dispatch) ───────────────────────────────
+
+        describe('onGameMessage', function () {
+            let fakeGame: any;
+
+            beforeEach(function () {
+                fakeGame = {
+                    winnerNames: [],
+                    onPlayerAction: jasmine.createSpy('onPlayerAction'),
+                    continue: jasmine.createSpy('continue'),
+                    endGame: jasmine.createSpy('endGame'),
+                    watch: jasmine.createSpy('watch'),
+                    initialiseAsync: jasmine.createSpy('initialiseAsync'),
+                    cardClicked: jasmine.createSpy('cardClicked'),
+                    rollbackToSnapshot: jasmine.createSpy('rollbackToSnapshot').and.returnValue(true),
+                    hasAvailableQuickSnapshot: jasmine.createSpy('hasAvailableQuickSnapshot').and.returnValue('freeUndoAvailable'),
+                };
+                (lobby as any).game = fakeGame;
+                spyOn(lobby as any, 'sendGameState');
+            });
+
+            it('rejects game methods that are not on the client allowlist', async function () {
+                await (lobby as any).onGameMessage(socket1, 'endGame', 'GameRules');
+                await (lobby as any).onGameMessage(socket1, 'watch', { username: user2.getId() });
+                await (lobby as any).onGameMessage(socket1, 'initialiseAsync');
+                await (lobby as any).onGameMessage(socket1, ['endGame']);
+
+                expect(fakeGame.endGame).not.toHaveBeenCalled();
+                expect(fakeGame.watch).not.toHaveBeenCalled();
+                expect(fakeGame.initialiseAsync).not.toHaveBeenCalled();
+            });
+
+            it('dispatches allowlisted commands as the socket\'s user', async function () {
+                await (lobby as any).onGameMessage(socket1, 'cardClicked', 'card-1');
+
+                expect(fakeGame.cardClicked).toHaveBeenCalledWith(user1.getId(), 'card-1');
+            });
+
+            it('forces undo to a Quick rollback of the caller\'s own snapshot', async function () {
+                await (lobby as any).onGameMessage(socket1, 'rollbackToSnapshot', { type: 'phase', phaseName: 'action', phaseOffset: -5, playerId: user2.getId() });
+
+                expect(fakeGame.rollbackToSnapshot).toHaveBeenCalledWith(user1.getId(), { type: 'quick', playerId: user1.getId() });
+            });
+
+            it('rejects undo when no quick snapshot is available to the caller', async function () {
+                fakeGame.hasAvailableQuickSnapshot.and.returnValue('noSnapshotAvailable');
+
+                await (lobby as any).onGameMessage(socket1, 'rollbackToSnapshot', { type: 'quick', playerId: user1.getId() });
+
+                expect(fakeGame.rollbackToSnapshot).not.toHaveBeenCalled();
+            });
         });
 
         // ─── getLobbyState ────────────────────────────────────────────────────────

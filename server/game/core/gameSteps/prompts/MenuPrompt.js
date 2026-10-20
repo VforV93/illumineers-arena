@@ -41,7 +41,8 @@ class MenuPrompt extends UiPrompt {
 
     /** @override */
     menuCommand(player, arg, method) {
-        if (!this.context[method]) {
+        // method comes from the client: only call methods that one of this prompt's buttons offers.
+        if (typeof method !== 'string' || !this.hasMethodButton(method) || typeof this.context[method] !== 'function') {
             return false;
         }
 

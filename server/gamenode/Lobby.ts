@@ -98,6 +98,22 @@ const DISALLOWED_LOBBY_COMMANDS = new Set([
     'handleMatchmakingAccept',
 ]);
 
+/**
+ * `Game` methods the client may invoke through a `game` socket message. Anything else on `Game`
+ * (e.g. `endGame`, `rotateActivePlayer`, `queueStep`) is engine-internal and must not be dispatchable.
+ * `requestGameState` and `claimVictory` are handled by the lobby itself before dispatch.
+ */
+const ALLOWED_GAME_COMMANDS = new Set([
+    'cardClicked',
+    'menuButton',
+    'perCardMenuButton',
+    'statefulPromptResults',
+    'directAction',
+    'chat',
+    'concede',
+    'rollbackToSnapshot',
+]);
+
 export class Lobby {
     private static readonly MaxGameMessageErrors = 100;
     private static readonly Bo3TransitionCountdownSeconds = 10;
@@ -2056,7 +2072,8 @@ export class Lobby {
                 }
             }
 
-            if (!this.game[command] || typeof this.game[command] !== 'function') {
+            if (!ALLOWED_GAME_COMMANDS.has(command)) {
+                logger.warn('Lobby: rejected disallowed game command', { lobbyId: this.id, userId: socket.user.getId(), command });
                 return;
             }
 

@@ -462,6 +462,9 @@ export class AbilityResolver extends BaseStepWithPipeline {
             this.cancelled = true;
             this.resolutionCommitted = true;
 
+            // the resetGameAbilityResolver step won't run now, and a stale resolver would block Game.directAction
+            this.resetGameAbilityResolver();
+
             return true;
         }
     }

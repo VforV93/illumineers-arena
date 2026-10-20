@@ -657,7 +657,14 @@ class Game extends EventEmitter {
      */
     directAction(playerId, payload) {
         const player = this.getPlayerById(playerId);
-        if (!player || player !== this.actionPhaseActivePlayer) {
+        if (!player || player !== this.actionPhaseActivePlayer || !payload) {
+            return;
+        }
+
+        // Direct actions stand in for a click on the action window, so they are only legal while that window
+        // is the prompt awaiting input. Otherwise e.g. a quest could resolve in the middle of a song's singer choice.
+        const actionWindow = this.currentActionWindow;
+        if (!actionWindow || this.getCurrentOpenPrompt() !== actionWindow || this.currentAbilityResolver != null) {
             return;
         }
 
@@ -706,11 +713,7 @@ class Game extends EventEmitter {
         // Route through the ActionWindow's resolveAbility wrapper so the post-resolution step
         // that calls complete() is queued. Calling Game.resolveAbility directly would skip that
         // step and leave the action window permanently open (same player's turn forever).
-        if (this.currentActionWindow) {
-            this.currentActionWindow.resolveDirectAction(context);
-        } else {
-            this.resolveAbility(context);
-        }
+        actionWindow.resolveDirectAction(context);
     }
 
     /**

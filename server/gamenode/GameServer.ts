@@ -12,6 +12,7 @@ import * as Helpers from '../game/core/utils/Helpers';
 import * as EnumHelpers from '../game/core/utils/EnumHelpers';
 
 import { Lobby } from './Lobby';
+import { createSocketAuthMiddleware } from './SocketAuth';
 import Socket from '../socket';
 import type { AuthenticatedUser, User } from '../utils/user/User';
 import * as env from '../env';
@@ -297,41 +298,8 @@ export class GameServer {
             }
         });
 
-        // Setup Socket.IO middleware for Next-auth token verification
-        this.io.use((socket, next) => {
-            (async () => {
-                try {
-                    const token = socket.handshake.auth.token as string | undefined;
-                    let user: User | null = null;
-
-                    if (token) {
-                        const queryUser = socket.handshake.query.user as unknown;
-                        if (queryUser) {
-                            const userData = typeof queryUser === 'string' ? JSON.parse(queryUser) : queryUser;
-                            if (userData?.authenticated) {
-                                // Create authenticated user instance using provided data + token verification
-                                user = await this.userFactory.verifyTokenAndCreateAuthenticatedUser(token, userData);
-                            } else {
-                                user = await this.userFactory.createUserFromTokenAsync(token);
-                            }
-                        } else {
-                            user = await this.userFactory.createUserFromTokenAsync(token);
-                        }
-                    }
-
-                    if (user.isAuthenticatedUser()) {
-                        socket.data.user = user;
-                        return next();
-                    }
-
-                    logger.error('Socket connection rejected: Error when creating user, no valid authentication provided');
-                    return next(new Error('Authentication failed'));
-                } catch (error) {
-                    logger.error('Socket auth middleware error:', error);
-                    return next(new Error('Authentication error'));
-                }
-            })();
-        });
+        // Setup Socket.IO middleware for Next-auth token verification (token-only, see SocketAuth.ts)
+        this.io.use(createSocketAuthMiddleware(this.userFactory));
         // Currently for IOSockets we can use DefaultEventsMap but later we can customize these.
         this.io.on('connection', async (socket: IOSocket<DefaultEventsMap, DefaultEventsMap, DefaultEventsMap, SocketData>) => {
             try {

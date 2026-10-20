@@ -3,7 +3,7 @@ import { AuthenticatedUser } from './User';
 import { logger } from '../../logger';
 import jwt from 'jsonwebtoken';
 import * as Contract from '../../game/core/utils/Contract';
-import type { IUserDataEntity, IUserProfileDataEntity, UserPreferences } from '../../services/MongoDBInterfaces';
+import type { IUserProfileDataEntity, UserPreferences } from '../../services/MongoDBInterfaces';
 import { getMongoDbServiceAsync } from '../../services/MongoDBService';
 import { ModerationType } from '../../services/MongoDBInterfaces';
 import { Role, RoleSource } from '../RoleUtils';
@@ -170,50 +170,6 @@ export class UserFactory {
         }
 
         return new AuthenticatedUser(userProfile);
-    }
-
-    /**
-     * Verifies JWT token and creates an AuthenticatedUser from the provided user data
-     * @param token JWT token to verify
-     * @param userData User data to create the AuthenticatedUser with
-     * @returns AuthenticatedUser instance if token is valid, null otherwise
-     */
-    public async verifyTokenAndCreateAuthenticatedUser(token: string, userData: IUserDataEntity): Promise<AuthenticatedUser | null> {
-        try {
-            const secret = process.env.NEXTAUTH_SECRET;
-            Contract.assertTrue(!!secret, 'NEXTAUTH_SECRET environment variable must be set and not empty for authentication to work');
-
-            const decoded = jwt.verify(token, secret) as { userId: string };
-            if (!decoded.userId) {
-                throw new Error('Parameter userId missing in JWT token');
-            }
-
-            // Update the user data with the decoded UUID
-            const updatedUserData = {
-                ...userData,
-                id: decoded.userId
-            };
-            const updatedUserDataWithEmail = updatedUserData as IUserDataEntity & { email?: string };
-
-            // Re-check email whitelist on every request to ensure access is still valid
-            // Note: IUserDataEntity doesn't have email, but we check if it exists for safety
-            if (updatedUserDataWithEmail.email) {
-                const whitelistCheck = await this.isEmailWhitelistedAsync(updatedUserDataWithEmail.email);
-                if (whitelistCheck.whitelistEnabled && !whitelistCheck.allowed) {
-                    logger.warn('Access denied: User email no longer in whitelist', {
-                        userId: updatedUserData.id,
-                        username: updatedUserData.username,
-                        email: updatedUserDataWithEmail.email
-                    });
-                    throw new Error('Access denied: Your email address is no longer authorized to access this application.');
-                }
-            }
-
-            return new AuthenticatedUser(updatedUserData);
-        } catch (error) {
-            logger.error('Error verifying JWT token:', { error: { message: error.message, stack: error.stack } });
-            throw error;
-        }
     }
 
     public async setWelcomeMessageStatus(userId: string): Promise<boolean> {

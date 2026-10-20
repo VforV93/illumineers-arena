@@ -105,7 +105,19 @@ export abstract class UiPrompt extends BaseStep {
 
     public override onMenuCommand(player: Player, arg: string, uuid: string, method: string): boolean {
         this.checkPlayerAndUuid(player, uuid);
+        if (this.isDisabledButtonArg(player, arg)) {
+            return false;
+        }
         return this.menuCommand(player, arg, uuid);
+    }
+
+    /**
+     * True when `arg` belongs to a button this prompt showed `player` as disabled. Args that match no
+     * button (card uuids, dropdown options, orderings) are left to `menuCommand` to validate.
+     */
+    private isDisabledButtonArg(player: Player, arg: string): boolean {
+        const button = Helpers.asArray(player.promptState.buttons).find((button) => String(button.arg) === String(arg));
+        return !!button?.disabled;
     }
 
     public waitingPrompt() {

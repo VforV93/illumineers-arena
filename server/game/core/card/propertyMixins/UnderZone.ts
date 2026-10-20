@@ -56,7 +56,9 @@ export function WithUnderZone<TBaseClass extends CardConstructor<TState>, TState
             if (EnumHelpers.isPlay(this.zoneName) && this.underZone != null) {
                 return {
                     ...summary,
-                    underCards: this.underZone.getCards().map((card) => ({ id: card.uuid, facedown: card.facedown }))
+                    // Face-down cards (e.g. from Boost) are hidden from both players. Uuids follow decklist order,
+                    // so sending one would identify the card; send only its slot so the client can still count it.
+                    underCards: this.underZone.getCards().map((card) => (card.facedown ? { facedown: true } : { id: card.uuid, facedown: false }))
                 };
             }
             return summary;

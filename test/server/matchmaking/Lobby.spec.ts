@@ -378,6 +378,49 @@ describe('Lobby freeChat tests', function () {
             });
         });
 
+        // ─── onGameMessage (game command allowlist) ───────────────────────────────
+
+        describe('onGameMessage', function () {
+            const internalGameMethods = [
+                'endGame',
+                'rotateActivePlayer',
+                'beginRound',
+                'shuffleDeck',
+                'initialiseAsync',
+                'queueStep',
+                'setUndoConfirmationRequired',
+                'questAll',
+                'togglePromptedActionWindow',
+                'emit',
+            ];
+
+            let game: jasmine.SpyObj<any>;
+
+            beforeEach(function () {
+                game = jasmine.createSpyObj('game', ['continue', 'onPlayerAction', 'cardClicked', ...internalGameMethods]);
+                game.winnerNames = [];
+                (lobby as any).game = game;
+                spyOn(lobby, 'sendGameState').and.stub();
+                spyOn(logger, 'warn').and.stub();
+            });
+
+            it('dispatches a client command to the game with the acting user id', async function () {
+                await (lobby as any).onGameMessage(socket1, 'cardClicked', 'card-uuid');
+
+                expect(game.cardClicked).toHaveBeenCalledWith(user1.getId(), 'card-uuid');
+                expect(game.continue).toHaveBeenCalled();
+            });
+
+            for (const command of internalGameMethods) {
+                it(`rejects the engine-internal Game method '${command}'`, async function () {
+                    await (lobby as any).onGameMessage(socket1, command, user2.getId());
+
+                    expect(game[command]).not.toHaveBeenCalled();
+                    expect(game.continue).not.toHaveBeenCalled();
+                });
+            }
+        });
+
         // ─── getLobbyState ────────────────────────────────────────────────────────
 
         describe('getLobbyState', function () {

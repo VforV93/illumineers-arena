@@ -227,8 +227,7 @@ export class ActionWindow extends UiPrompt {
     }
 
     public override activePromptInternal(player: Player): IPlayerPromptStateProperties {
-        const { recklessCardAction, mustQuestCardAction, overrideActionPromptTitle, hasQuestableCharacters } = this.getSelectableCards();
-        const passDisabled = recklessCardAction || mustQuestCardAction;
+        const { passDisabled, overrideActionPromptTitle, hasQuestableCharacters } = this.getSelectableCards();
 
         const buttons: IButton[] = [
             { text: 'Quest All', arg: 'questAll', disabled: !hasQuestableCharacters },
@@ -273,6 +272,11 @@ export class ActionWindow extends UiPrompt {
                 return true;
 
             case 'pass':
+                // Same condition that disables the Pass button: a Reckless character that can challenge or a
+                // must-quest character that can quest has to act first.
+                if (this.getSelectableCards().passDisabled) {
+                    return false;
+                }
                 this.pass();
                 return true;
 
@@ -490,7 +494,8 @@ export class ActionWindow extends UiPrompt {
             }
         }
 
-        return { cardsWithLegalActions, legalActionsPerCard, recklessCardAction: recklessCardAction, mustQuestCardAction, overrideActionPromptTitle, hasQuestableCharacters };
+        const passDisabled = recklessCardAction || mustQuestCardAction;
+        return { cardsWithLegalActions, legalActionsPerCard, passDisabled, overrideActionPromptTitle, hasQuestableCharacters };
     }
 
     // IMPORTANT: the below code is referenced in the debugging guide (docs/debugging-guide.md). If you make changes here, make sure to update that document as well.

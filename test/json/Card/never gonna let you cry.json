@@ -1,0 +1,25 @@
+{
+  "name": "Never Gonna Let You Cry",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [
+    "Sing Together"
+  ],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "<Sing Together> 5 (Any number of your or your teammates' characters with total cost 5 or more may {E} to sing this song for free.)\n\nReturn up to 2 character cards with cost 2 or less each from your discard to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "30"
+  },
+  "rarity": "uncommon",
+  "id": "30_HPC",
+  "internal_name": "never gonna let you cry"
+}

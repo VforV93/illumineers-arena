@@ -1,0 +1,28 @@
+{
+  "name": "Pete",
+  "subtitle": "Suave Showoff",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "<Bodyguard> (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+  "flavor_text": "\"Powerline's going to want a picture with <me>.\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "5"
+  },
+  "rarity": "common",
+  "id": "5_HPC",
+  "internal_name": "pete_suave showoff"
+}

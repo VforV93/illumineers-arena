@@ -1,0 +1,28 @@
+{
+  "name": "Tadashi Hamada",
+  "subtitle": "Making Waves",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Inventor"
+  ],
+  "rules_text": "\\Urgent Delivery\\ When this character is banished, get 2 ink drops. (Each ink drop may be removed to pay 1 {I}.)",
+  "flavor_text": "“I've got to get these ink drops to Hiro and Honey Lemon before the lab closes!\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "112"
+  },
+  "rarity": "uncommon",
+  "id": "112_HPC",
+  "internal_name": "tadashi hamada_making waves"
+}

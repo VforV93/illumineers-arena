@@ -1,0 +1,26 @@
+{
+  "name": "Merlin's Shop and Smithy",
+  "subtitle": "Magical Market",
+  "type": "location",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "willpower": 6,
+  "quest_value": 0,
+  "move_cost": 2,
+  "keywords": [],
+  "subtypes": [
+    "Hyperia_City"
+  ],
+  "rules_text": "\\Open for Business\\ Once during your turn, whenever a character moves here, draw a card and gain 1 lore.",
+  "flavor_text": "\"If we don't have it, we can make it!\"\n—Shop slogan",
+  "set_id": {
+    "set": "HPC",
+    "number": "68"
+  },
+  "rarity": "uncommon",
+  "id": "68_HPC",
+  "internal_name": "merlin's shop and smithy_magical market"
+}

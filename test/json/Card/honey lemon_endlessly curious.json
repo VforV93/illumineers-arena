@@ -1,0 +1,29 @@
+{
+  "name": "Honey Lemon",
+  "subtitle": "Endlessly Curious",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Hero",
+    "Inventor"
+  ],
+  "rules_text": "\\Shocking Breakthrough\\ Whenever this character quests, you pay 1 {I} less for the next item you play this turn.",
+  "flavor_text": "\"These geodes have really supercharged my research!\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "151"
+  },
+  "rarity": "common",
+  "id": "151_HPC",
+  "internal_name": "honey lemon_endlessly curious"
+}

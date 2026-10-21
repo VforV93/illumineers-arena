@@ -1,0 +1,29 @@
+{
+  "name": "Baymax",
+  "subtitle": "Qualified Physician",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Super",
+    "Hero",
+    "Robot"
+  ],
+  "rules_text": "\\Medical Assistance\\ Whenever this character quests, remove up to 2 damage from chosen character.",
+  "flavor_text": "“On a scale from 1 to 10, how would you rate your pain?”",
+  "set_id": {
+    "set": "HPC",
+    "number": "140"
+  },
+  "rarity": "common",
+  "id": "140_HPC",
+  "internal_name": "baymax_qualified physician"
+}

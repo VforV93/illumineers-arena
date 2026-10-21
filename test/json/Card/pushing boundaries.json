@@ -1,0 +1,21 @@
+{
+  "name": "Pushing Boundaries",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen character of yours takes no damage while challenging this turn. Get 1 ink drop. (You may remove an ink drop to pay 1 {I}.)",
+  "flavor_text": "\"There's no way your chem balls will hold up against these upgraded plasma blades!\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "129"
+  },
+  "rarity": "uncommon",
+  "id": "129_HPC",
+  "internal_name": "pushing boundaries"
+}

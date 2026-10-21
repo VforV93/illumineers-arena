@@ -1,0 +1,27 @@
+{
+  "name": "Kit Cloudkicker",
+  "subtitle": "Unpredictable Courier",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"Sorry! I've got a delivery on the other side of the city and it can't wait!\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "174"
+  },
+  "rarity": "common",
+  "id": "174_HPC",
+  "internal_name": "kit cloudkicker_unpredictable courier"
+}

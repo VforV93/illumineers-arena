@@ -1,0 +1,27 @@
+{
+  "name": "Horace",
+  "subtitle": "Clumsy Clod",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Bungled It\\ When you play this character, deal 1 damage to chosen opposing damaged character.",
+  "flavor_text": "“Watch it, Jasper—you hit my plank with your face!”",
+  "set_id": {
+    "set": "HPC",
+    "number": "82"
+  },
+  "rarity": "common",
+  "id": "82_HPC",
+  "internal_name": "horace_clumsy clod"
+}

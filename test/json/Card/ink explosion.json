@@ -1,0 +1,21 @@
+{
+  "name": "Ink Explosion",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Deal 4 damage to chosen character. Get 1 ink drop. (You may remove an ink drop to pay 1 {I}.)",
+  "flavor_text": "“I prefer the term ‘unanticipated rapid deconstruction.'”\n—Honey Lemon",
+  "set_id": {
+    "set": "HPC",
+    "number": "198"
+  },
+  "rarity": "common",
+  "id": "198_HPC",
+  "internal_name": "ink explosion"
+}

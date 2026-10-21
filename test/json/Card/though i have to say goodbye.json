@@ -1,0 +1,23 @@
+{
+  "name": "Though I Have to Say Goodbye",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 2 or more can {E} to sing this song for free.) \n\nPut the top 3 cards of your deck into your discard. Chosen character gets +1 {S} this turn for each song card in your discard.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "131"
+  },
+  "rarity": "rare",
+  "id": "131_HPC",
+  "internal_name": "though i have to say goodbye"
+}

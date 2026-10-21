@@ -1,0 +1,30 @@
+{
+  "name": "Baloo",
+  "subtitle": "Freight Pilot",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Resist"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Captain"
+  ],
+  "rules_text": "<Resist> +1 (Damage dealt to this character is reduced by 1.)",
+  "flavor_text": "“Hey, no fair! You're <air> pirates—you're not supposed to attack me on the <ground>!”",
+  "set_id": {
+    "set": "HPC",
+    "number": "191"
+  },
+  "rarity": "common",
+  "id": "191_HPC",
+  "internal_name": "baloo_freight pilot"
+}

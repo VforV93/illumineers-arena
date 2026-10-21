@@ -1,0 +1,21 @@
+{
+  "name": "Spyglass Hat",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Hat Couture\\ Whenever you play this or another item, if the item you played has a different name than each other item you have in play, you may put a card from your hand into your inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "168"
+  },
+  "rarity": "rare",
+  "id": "168_HPC",
+  "internal_name": "spyglass hat"
+}

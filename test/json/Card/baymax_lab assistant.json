@@ -1,0 +1,29 @@
+{
+  "name": "Baymax",
+  "subtitle": "Lab Assistant",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Hero",
+    "Robot"
+  ],
+  "rules_text": "\\Resupply\\ When you play this character, if you have 2 or more items in play, get 2 ink drops. (Each ink drop may be removed to pay 1 {I}.)",
+  "flavor_text": "\"My analysis concludes that ink drops can improve operational outcomes by 80#%.\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "85"
+  },
+  "rarity": "rare",
+  "id": "85_HPC",
+  "internal_name": "baymax_lab assistant"
+}

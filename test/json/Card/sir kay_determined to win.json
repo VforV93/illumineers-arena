@@ -1,0 +1,27 @@
+{
+  "name": "Sir Kay",
+  "subtitle": "Determined to Win",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Knight"
+  ],
+  "rules_text": "\\Competitive Edge\\ While you have an ink drop, this character gains <Challenger> +3. (They get +3 {S} while challenging.)",
+  "flavor_text": "”Pffft. Not like I need an ink drop to win. But I won't say no.”",
+  "set_id": {
+    "set": "HPC",
+    "number": "181"
+  },
+  "rarity": "common",
+  "id": "181_HPC",
+  "internal_name": "sir kay_determined to win"
+}

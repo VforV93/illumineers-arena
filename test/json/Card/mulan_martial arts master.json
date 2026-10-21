@@ -1,0 +1,28 @@
+{
+  "name": "Mulan",
+  "subtitle": "Martial Arts Master",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "\\Way of the Hero\\ When you play this character, chosen character gets +2 {S} and gains \"Whenever this character challenges another character, draw a card\" this turn.\n\n\\Warrior Spirit\\ Whenever this character quests, chosen character gains <Rush> this turn. (They can challenge the turn they're played.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "127"
+  },
+  "rarity": "legendary",
+  "id": "127_HPC",
+  "internal_name": "mulan_martial arts master"
+}

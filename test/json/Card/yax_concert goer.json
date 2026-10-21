@@ -1,0 +1,27 @@
+{
+  "name": "Yax",
+  "subtitle": "Concert Goer",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 7,
+  "willpower": 9,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"Oh, wow, man. The stage is lit up like the Great Illuminary. Wait . . . 'Illuminary' . . . Is <that> why they call it that? Whoa . . .\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "8"
+  },
+  "rarity": "uncommon",
+  "id": "8_HPC",
+  "internal_name": "yax_concert goer"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Khan Transport Delivery",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Draw a card. Get 1 ink drop. (You may remove an ink drop to pay 1 {I}.)",
+  "flavor_text": "“What we sell is power. The power of convenience.”\n—Shere Khan",
+  "set_id": {
+    "set": "HPC",
+    "number": "199"
+  },
+  "rarity": "common",
+  "id": "199_HPC",
+  "internal_name": "khan transport delivery"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "King Louie",
+  "subtitle": "Ice Cream Virtuoso",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "King"
+  ],
+  "rules_text": "<Support> (Whenever this character quests, you may add their {S} to another chosen character's {S} this turn.)",
+  "flavor_text": "“Boy, I got flavors you've only ever dreamed of!”",
+  "set_id": {
+    "set": "HPC",
+    "number": "141"
+  },
+  "rarity": "common",
+  "id": "141_HPC",
+  "internal_name": "king louie_ice cream virtuoso"
+}

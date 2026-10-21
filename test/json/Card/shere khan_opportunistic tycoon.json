@@ -1,0 +1,27 @@
+{
+  "name": "Shere Khan",
+  "subtitle": "Opportunistic Tycoon",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain"
+  ],
+  "rules_text": "\\One-Sided Deal\\ When you play this character, each opponent may choose and discard a card. For each opponent who doesn't, get 1 ink drop. (Each ink drop may be removed to pay 1 {I}.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "81"
+  },
+  "rarity": "uncommon",
+  "id": "81_HPC",
+  "internal_name": "shere khan_opportunistic tycoon"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Elisa Maza",
+  "subtitle": "Hardworking Detective",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "\\Follow the Trail\\ When you play this character, if you have another Detective character in play, chosen opponent reveals their hand and discards a non-character card of your choice.",
+  "flavor_text": "\"Where are these geodes coming from?\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "16"
+  },
+  "rarity": "uncommon",
+  "id": "16_HPC",
+  "internal_name": "elisa maza_hardworking detective"
+}

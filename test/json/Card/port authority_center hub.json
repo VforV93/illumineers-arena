@@ -1,0 +1,26 @@
+{
+  "name": "Port Authority",
+  "subtitle": "Center Hub",
+  "type": "location",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "willpower": 8,
+  "quest_value": 2,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [
+    "Hyperia_City"
+  ],
+  "rules_text": "\\Welcome to Town\\ Once during your turn, whenever a character moves here, each player gets 1 ink drop and gains 1 lore. (Each ink drop may be removed to pay 1 {I}.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "34"
+  },
+  "rarity": "uncommon",
+  "id": "34_HPC",
+  "internal_name": "port authority_center hub"
+}

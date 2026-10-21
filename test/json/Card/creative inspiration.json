@@ -1,0 +1,21 @@
+{
+  "name": "Creative Inspiration",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Draw 4 cards.",
+  "flavor_text": "\"I love this city. Just me, my inkcaster, and some murals to paint.\"\n—Cordelia, an Illumineer",
+  "set_id": {
+    "set": "HPC",
+    "number": "65"
+  },
+  "rarity": "rare",
+  "id": "65_HPC",
+  "internal_name": "creative inspiration"
+}

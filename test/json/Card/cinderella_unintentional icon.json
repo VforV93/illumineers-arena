@@ -1,0 +1,30 @@
+{
+  "name": "Cinderella",
+  "subtitle": "Unintentional Icon",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 3,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "<Shift> 5 {I} (You may pay 5 {I} to play this on top of one of your characters named Cinderella.)\n\n\\Bespoke Design\\ At the end of your turn, you may look at the top 2 cards of your deck. Put one on either the top or the bottom of your deck and the other into your inkwell facedown and exerted.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "157"
+  },
+  "rarity": "super",
+  "id": "157_HPC",
+  "internal_name": "cinderella_unintentional icon"
+}

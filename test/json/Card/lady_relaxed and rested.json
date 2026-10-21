@@ -1,0 +1,29 @@
+{
+  "name": "Lady",
+  "subtitle": "Relaxed and Rested",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "<Ward> (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "\"This glimmer makes me feel so safe. Anytime I inkcast her, I know things will be okay.\"\n—Cordelia, an Illumineer",
+  "set_id": {
+    "set": "HPC",
+    "number": "79"
+  },
+  "rarity": "uncommon",
+  "id": "79_HPC",
+  "internal_name": "lady_relaxed and rested"
+}

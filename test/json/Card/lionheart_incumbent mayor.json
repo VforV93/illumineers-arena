@@ -1,0 +1,28 @@
+{
+  "name": "Lionheart",
+  "subtitle": "Incumbent Mayor",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 7,
+  "quest_value": 2,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "<Bodyguard> (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)\n\n\\Approval Rating\\ When you play this character, up to 2 chosen characters get +1 {L} this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "18"
+  },
+  "rarity": "rare",
+  "id": "18_HPC",
+  "internal_name": "lionheart_incumbent mayor"
+}

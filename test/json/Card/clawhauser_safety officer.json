@@ -1,0 +1,30 @@
+{
+  "name": "Clawhauser",
+  "subtitle": "Safety Officer",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Bodyguard"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Detective"
+  ],
+  "rules_text": "<Bodyguard> (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)\n\n\\Everyone's Buddy\\ You can't play this character unless you played another character this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "15"
+  },
+  "rarity": "uncommon",
+  "id": "15_HPC",
+  "internal_name": "clawhauser_safety officer"
+}

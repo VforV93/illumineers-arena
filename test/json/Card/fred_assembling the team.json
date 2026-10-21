@@ -1,0 +1,28 @@
+{
+  "name": "Fred",
+  "subtitle": "Assembling the Team",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Hero"
+  ],
+  "rules_text": "\\Brain Trust\\ When you play this character, look at the top 4 cards of your deck. You may reveal a Super character card or an item card and put it into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "76"
+  },
+  "rarity": "uncommon",
+  "id": "76_HPC",
+  "internal_name": "fred_assembling the team"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Tick-Tock",
+  "subtitle": "Canal Croc",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 9,
+  "willpower": 9,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "",
+  "flavor_text": "There are no alligators in the canals of Hyperia City. There is, however, a crocodile.",
+  "set_id": {
+    "set": "HPC",
+    "number": "175"
+  },
+  "rarity": "uncommon",
+  "id": "175_HPC",
+  "internal_name": "tick-tock_canal croc"
+}

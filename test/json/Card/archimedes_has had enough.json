@@ -1,0 +1,29 @@
+{
+  "name": "Archimedes",
+  "subtitle": "Has Had Enough",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "<Evasive> (Only characters with Evasive can challenge this character.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "41"
+  },
+  "rarity": "common",
+  "id": "41_HPC",
+  "internal_name": "archimedes_has had enough"
+}

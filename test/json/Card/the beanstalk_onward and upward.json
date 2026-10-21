@@ -1,0 +1,24 @@
+{
+  "name": "The Beanstalk",
+  "subtitle": "Onward and Upward",
+  "type": "location",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "willpower": 6,
+  "quest_value": 0,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\The Distant Reaches\\ Characters get +1 {S} and gain <Evasive> while here. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "102"
+  },
+  "rarity": "rare",
+  "id": "102_HPC",
+  "internal_name": "the beanstalk_onward and upward"
+}

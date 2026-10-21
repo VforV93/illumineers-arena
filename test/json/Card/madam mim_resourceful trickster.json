@@ -1,0 +1,28 @@
+{
+  "name": "Madam Mim",
+  "subtitle": "Resourceful Trickster",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 7,
+  "willpower": 5,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "\\Upper Hand\\ When you play this character, if you removed an ink drop to play her, draw 2 cards.\n\n\\Bauble Game\\ Once during your turn, whenever you remove an ink drop, draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "59"
+  },
+  "rarity": "legendary",
+  "id": "59_HPC",
+  "internal_name": "madam mim_resourceful trickster"
+}

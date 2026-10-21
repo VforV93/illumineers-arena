@@ -1,0 +1,29 @@
+{
+  "name": "Flash",
+  "subtitle": "Efficient Clerk",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [
+    "Resist"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "<Resist> +1 (Damage dealt to this character is reduced by 1.)\n\n\\Take . . . Your . . . Time\\ All characters lose <Rush> and can't gain <Rush>.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "171"
+  },
+  "rarity": "rare",
+  "id": "171_HPC",
+  "internal_name": "flash_efficient clerk"
+}

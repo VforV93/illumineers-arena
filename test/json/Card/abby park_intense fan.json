@@ -1,0 +1,27 @@
+{
+  "name": "Abby Park",
+  "subtitle": "Intense Fan",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Dream Come True\\ When you play this character, reveal the top card of your deck. If it's a character card with <Singer> or a song card, you may put it into your hand. Otherwise, put it on the bottom of your deck.",
+  "flavor_text": "\"Best. Concert. EVER!\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "104"
+  },
+  "rarity": "common",
+  "id": "104_HPC",
+  "internal_name": "abby park_intense fan"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Nick Wilde",
+  "subtitle": "Toy Drive Officer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Detective"
+  ],
+  "rules_text": "<Support> (Whenever this character quests, you may add their {S} to another chosen character's {S} this turn.)\n\n\\Community Outreach\\ At the end of your turn, if you played 2 or more characters this turn, draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "14"
+  },
+  "rarity": "super",
+  "id": "14_HPC",
+  "internal_name": "nick wilde_toy drive officer"
+}

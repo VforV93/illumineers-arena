@@ -1,0 +1,27 @@
+{
+  "name": "Berlioz",
+  "subtitle": "Tiny Rascal",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 0,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Sharp Little Claws\\ When you play this character, you may deal 1 damage to chosen character.",
+  "flavor_text": "\"This'll show that mean ol' butler.\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "186"
+  },
+  "rarity": "rare",
+  "id": "186_HPC",
+  "internal_name": "berlioz_tiny rascal"
+}

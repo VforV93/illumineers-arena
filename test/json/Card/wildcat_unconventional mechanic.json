@@ -1,0 +1,27 @@
+{
+  "name": "Wildcat",
+  "subtitle": "Unconventional Mechanic",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Well, That's Broken\\ When you play this character, you may banish chosen item.",
+  "flavor_text": "“Hoooo boy, I'm gonna need a spool of wire, a spatula, and at least seven ice cubes to get this running again.”",
+  "set_id": {
+    "set": "HPC",
+    "number": "180"
+  },
+  "rarity": "common",
+  "id": "180_HPC",
+  "internal_name": "wildcat_unconventional mechanic"
+}

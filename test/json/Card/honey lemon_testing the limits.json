@@ -1,0 +1,29 @@
+{
+  "name": "Honey Lemon",
+  "subtitle": "Testing the Limits",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Hero",
+    "Inventor"
+  ],
+  "rules_text": "\\Advanced Chemistry\\ When you play this character and whenever she quests, you may banish chosen item of yours. If you do, draw a card and get 1 ink drop. (You may remove an ink drop to pay 1 {I}.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "93"
+  },
+  "rarity": "rare",
+  "id": "93_HPC",
+  "internal_name": "honey lemon_testing the limits"
+}

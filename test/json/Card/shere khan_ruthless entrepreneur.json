@@ -1,0 +1,27 @@
+{
+  "name": "Shere Khan",
+  "subtitle": "Ruthless Entrepreneur",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 7,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain"
+  ],
+  "rules_text": "\\Quietly Released\\ When you play this character, put chosen opposing character with 3 {S} or less on the bottom of their player's deck.",
+  "flavor_text": "\"Unfortunately, your usefulness has come to an end.\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "83"
+  },
+  "rarity": "super",
+  "id": "83_HPC",
+  "internal_name": "shere khan_ruthless entrepreneur"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Minnie Mouse",
+  "subtitle": "Urban Visionary",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 3,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "<Ward> (Opponents can't choose this character except to challenge.)\n\n\\All by Design\\ At the end of your turn, if this character is exerted, you may look at the cards in your inkwell and then you may return one to your hand. If you do either, exert all cards in your inkwell.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "155"
+  },
+  "rarity": "super",
+  "id": "155_HPC",
+  "internal_name": "minnie mouse_urban visionary"
+}

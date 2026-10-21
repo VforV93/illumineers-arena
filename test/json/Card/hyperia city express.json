@@ -1,0 +1,21 @@
+{
+  "name": "Hyperia City Express",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Easy Commute\\ {E} — Move a character of yours to a location for free.\n\n\\Stylish Convenience\\ Your Hyperia City locations get +2 {W}.",
+  "flavor_text": "Arrive on time, every time.",
+  "set_id": {
+    "set": "HPC",
+    "number": "201"
+  },
+  "rarity": "uncommon",
+  "id": "201_HPC",
+  "internal_name": "hyperia city express"
+}

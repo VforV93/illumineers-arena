@@ -1,0 +1,23 @@
+{
+  "name": "Magnificent, Marvelous",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 4 or more can {E} to sing this song for free.) \n\nGain 2 lore. Draw a card.",
+  "flavor_text": ". . . Mad Madam Mim",
+  "set_id": {
+    "set": "HPC",
+    "number": "64"
+  },
+  "rarity": "uncommon",
+  "id": "64_HPC",
+  "internal_name": "magnificent, marvelous"
+}

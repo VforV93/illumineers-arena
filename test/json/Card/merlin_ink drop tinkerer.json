@@ -1,0 +1,30 @@
+{
+  "name": "Merlin",
+  "subtitle": "Ink Drop Tinkerer",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 6,
+  "willpower": 8,
+  "quest_value": 3,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Mentor",
+    "Sorcerer"
+  ],
+  "rules_text": "<Shift> 5 {I} (You may pay 5 {I} to play this on top of one of your characters named Merlin.)\n\n\\What a Discovery!\\ When you play this character, get 1 ink drop. If you used <Shift> to play him, get 2 ink drops instead. (Each ink drop may be removed to pay 1 {I}.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "52"
+  },
+  "rarity": "rare",
+  "id": "52_HPC",
+  "internal_name": "merlin_ink drop tinkerer"
+}

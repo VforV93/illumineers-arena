@@ -1,0 +1,31 @@
+{
+  "name": "Arthur",
+  "subtitle": "Jousting Knight",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Shift",
+    "Challenger"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Knight"
+  ],
+  "rules_text": "<Shift> 4 {I} (You may pay 4 {I} to play this on top of one of your characters named Arthur.)\n\n<Challenger> +2 (While challenging, this character gets +2 {S}.)\n\n\\Victory Purse\\ During your turn, whenever this character banishes another character in a challenge, draw a card and get 1 ink drop. (You may remove an ink drop to pay 1 {I}.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "193"
+  },
+  "rarity": "super",
+  "id": "193_HPC",
+  "internal_name": "arthur_jousting knight"
+}

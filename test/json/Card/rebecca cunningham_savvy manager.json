@@ -1,0 +1,27 @@
+{
+  "name": "Rebecca Cunningham",
+  "subtitle": "Savvy Manager",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Due Diligence\\ When you play this character, you may draw a card, then choose and discard a card.",
+  "flavor_text": "As the owner of Higher for Hire, she prides herself on running a tight ship.",
+  "set_id": {
+    "set": "HPC",
+    "number": "80"
+  },
+  "rarity": "common",
+  "id": "80_HPC",
+  "internal_name": "rebecca cunningham_savvy manager"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Sir Pellinore",
+  "subtitle": "Tougher Than He Looks",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Knight"
+  ],
+  "rules_text": "<Challenger> +2 (While challenging, this character gets +2 {S}.)\n\n\\Spoils of Victory\\ During your turn, whenever this character banishes another character in a challenge, get 1 ink drop. (You may remove an ink drop to pay 1 {I}.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "184"
+  },
+  "rarity": "uncommon",
+  "id": "184_HPC",
+  "internal_name": "sir pellinore_tougher than he looks"
+}

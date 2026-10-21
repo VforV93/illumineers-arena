@@ -1,0 +1,31 @@
+{
+  "name": "Don Karnage",
+  "subtitle": "Debonair Pirate",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Prince",
+    "Pirate"
+  ],
+  "rules_text": "<Shift> 4 {I} (You may pay 4 {I} to play this on top of one of your characters named Don Karnage.)\n\n\\Lasting Impression\\ When you play this character, deal 1 damage to each opposing character. This damage can't be reduced by <Resist>.\n\n\\So Suave\\ While this character is exerted, each opposing damaged character gets -1 {L}.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "88"
+  },
+  "rarity": "super",
+  "id": "88_HPC",
+  "internal_name": "don karnage_debonair pirate"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Wasabi",
+  "subtitle": "Future Thinker",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Hero",
+    "Inventor"
+  ],
+  "rules_text": "\\Safety First\\ When you play this character, if you removed an ink drop to play him, your other characters gain <Resist> +1 and <Ward> until the start of your next turn. (Damage dealt to them is reduced by 1. Opponents can't choose them except to challenge.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "139"
+  },
+  "rarity": "uncommon",
+  "id": "139_HPC",
+  "internal_name": "wasabi_future thinker"
+}

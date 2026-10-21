@@ -1,0 +1,27 @@
+{
+  "name": "Mamá Imelda",
+  "subtitle": "No-Nonsense Ancestor",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor"
+  ],
+  "rules_text": "\\Let Me Through\\ When you play this character, put 3 cards from your discard on the bottom of your deck in any order or banish her.",
+  "flavor_text": "“I have several bones to pick with you!”\n—Mamá Imelda",
+  "set_id": {
+    "set": "HPC",
+    "number": "51"
+  },
+  "rarity": "rare",
+  "id": "51_HPC",
+  "internal_name": "mamá imelda_no-nonsense ancestor"
+}

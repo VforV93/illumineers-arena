@@ -1,0 +1,29 @@
+{
+  "name": "Héctor Rivera",
+  "subtitle": "Worldwide Sensation",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Mentor"
+  ],
+  "rules_text": "<Shift> 4 {I} (You may pay 4 {I} to play this on top of one of your characters named Héctor Rivera.)\n\n\\Big Hit\\ Whenever this character quests and whenever he sings a song for the first time each turn, look at the top 3 cards of your deck. You may reveal a song card and put it into your hand. Put the rest into your discard.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "106"
+  },
+  "rarity": "legendary",
+  "id": "106_HPC",
+  "internal_name": "héctor rivera_worldwide sensation"
+}

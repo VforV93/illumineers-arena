@@ -1,0 +1,29 @@
+{
+  "name": "Ernesto de la Cruz",
+  "subtitle": "Idol of Millions",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "<Singer> 5 (This character counts as cost 5 to sing songs.)\n\n\\Top the Charts\\ While an opponent has a song card in their discard, this character gets +1 {L}.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "118"
+  },
+  "rarity": "common",
+  "id": "118_HPC",
+  "internal_name": "ernesto de la cruz_idol of millions"
+}

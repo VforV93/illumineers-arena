@@ -1,0 +1,26 @@
+{
+  "name": "Central Station",
+  "subtitle": "Transportation Hub",
+  "type": "location",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "willpower": 2,
+  "quest_value": 0,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [
+    "Hyperia_City"
+  ],
+  "rules_text": "\\Free Souvenir\\ Once during your turn, whenever a character moves here, get 1 ink drop. (You may remove an ink drop to pay 1 {I}.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "203"
+  },
+  "rarity": "common",
+  "id": "203_HPC",
+  "internal_name": "central station_transportation hub"
+}

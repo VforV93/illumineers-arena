@@ -1,0 +1,26 @@
+{
+  "name": "Abigail & Amelia",
+  "subtitle": "Gossiping Geese",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"I say, did you see that inkcaster, Abigail?\"\n\"Simply marvelous, Amelia. I do enjoy how each one matches its Illumineer's interests.\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "143"
+  },
+  "rarity": "common",
+  "id": "143_HPC",
+  "internal_name": "abigail & amelia_gossiping geese"
+}

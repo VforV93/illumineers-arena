@@ -1,0 +1,26 @@
+{
+  "name": "Khan Industries",
+  "subtitle": "Greenway Landmark",
+  "type": "location",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "willpower": 8,
+  "quest_value": 2,
+  "move_cost": 2,
+  "keywords": [],
+  "subtypes": [
+    "Hyperia_City"
+  ],
+  "rules_text": "\\High Security\\ Characters can't be challenged while here.",
+  "flavor_text": "Shere Khan's business headquarters, home to an ink drop empire.",
+  "set_id": {
+    "set": "HPC",
+    "number": "204"
+  },
+  "rarity": "rare",
+  "id": "204_HPC",
+  "internal_name": "khan industries_greenway landmark"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Meilin Lee",
+  "subtitle": "Ecstatic Fan",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Red_Panda"
+  ],
+  "rules_text": "<Singer> 5 (This character counts as cost 5 to sing songs.)\n\n\\Super Stoked\\ Once during your turn, whenever you play a song, get 1 ink drop. (You may remove an ink drop to pay 1 {I}.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "123"
+  },
+  "rarity": "common",
+  "id": "123_HPC",
+  "internal_name": "meilin lee_ecstatic fan"
+}

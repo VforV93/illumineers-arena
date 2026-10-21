@@ -1,0 +1,28 @@
+{
+  "name": "Judy Hopps",
+  "subtitle": "Helpful Officer",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "\\To the Rescue\\ When you play this character, remove up to 2 damage from chosen character.",
+  "flavor_text": "“Is it the heat? Or are you just starstruck?\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "9"
+  },
+  "rarity": "common",
+  "id": "9_HPC",
+  "internal_name": "judy hopps_helpful officer"
+}

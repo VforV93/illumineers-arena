@@ -1,0 +1,29 @@
+{
+  "name": "Captain Hook",
+  "subtitle": "Concerned Captain",
+  "type": "character",
+  "ink_cost": 8,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 9,
+  "willpower": 9,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Pirate",
+    "Captain"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"Absolutely no pixies, children, or crocodiles allowed aboard the Jolly Roger.\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "77"
+  },
+  "rarity": "uncommon",
+  "id": "77_HPC",
+  "internal_name": "captain hook_concerned captain"
+}

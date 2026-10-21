@@ -1,0 +1,29 @@
+{
+  "name": "Kit Cloudkicker",
+  "subtitle": "Sure Shot",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "<Shift> 3 {I} (You may pay 3 {I} to play this on top of one of your characters named Kit Cloudkicker.)\n\n\\Aerial Acrobatics\\ Whenever this character quests, choose one:\n• Get 1 ink drop. (You may remove an ink drop to pay 1 {I}.)\n• Deal 1 damage to chosen character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "192"
+  },
+  "rarity": "super",
+  "id": "192_HPC",
+  "internal_name": "kit cloudkicker_sure shot"
+}

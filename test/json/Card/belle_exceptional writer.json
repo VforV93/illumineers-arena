@@ -1,0 +1,30 @@
+{
+  "name": "Belle",
+  "subtitle": "Exceptional Writer",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "<Shift> 3 {I} (You may pay 3 {I} to play this on top of one of your characters named Belle.)\n\n\\Hyperia City Tips\\ During your turn, whenever this character exerts, you pay 2 {I} less for the next action you play this turn.\n\n\\Hyperia City Secrets\\ During your turn, whenever you play a third action, gain 3 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "90"
+  },
+  "rarity": "legendary",
+  "id": "90_HPC",
+  "internal_name": "belle_exceptional writer"
+}

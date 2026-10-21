@@ -1,0 +1,27 @@
+{
+  "name": "Lady Tremaine",
+  "subtitle": "Scornful Snob",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 0,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "\\Delicate Sensibilities\\ Once during your turn, whenever you play a song, you may deal 1 damage to this character. If you do, draw a card.\n\n\\Harsh Critique\\ Opposing characters with <Singer> enter play with 1 damage.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "126"
+  },
+  "rarity": "super",
+  "id": "126_HPC",
+  "internal_name": "lady tremaine_scornful snob"
+}

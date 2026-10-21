@@ -27394,5 +27394,2453 @@
         ],
         "ink_cost": 3,
         "type": "location"
+    },
+    {
+        "id": "1_HPC",
+        "internal_name": "fru fru_vip guest",
+        "name": "Fru Fru",
+        "subtitle": "VIP Guest",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "2_HPC",
+        "internal_name": "abuelita_loving grandmother",
+        "name": "Abuelita",
+        "subtitle": "Loving Grandmother",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "3_HPC",
+        "internal_name": "max goof_music lover",
+        "name": "Max Goof",
+        "subtitle": "Music Lover",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "4_HPC",
+        "internal_name": "gazelle_pop diva",
+        "name": "Gazelle",
+        "subtitle": "Pop Diva",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "5_HPC",
+        "internal_name": "pete_suave showoff",
+        "name": "Pete",
+        "subtitle": "Suave Showoff",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "6_HPC",
+        "internal_name": "miriam mendelsohn_front-row fan",
+        "name": "Miriam Mendelsohn",
+        "subtitle": "Front-Row Fan",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "7_HPC",
+        "internal_name": "priya mangal_immovable fan",
+        "name": "Priya Mangal",
+        "subtitle": "Immovable Fan",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "8_HPC",
+        "internal_name": "yax_concert goer",
+        "name": "Yax",
+        "subtitle": "Concert Goer",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 7,
+        "type": "character"
+    },
+    {
+        "id": "9_HPC",
+        "internal_name": "judy hopps_helpful officer",
+        "name": "Judy Hopps",
+        "subtitle": "Helpful Officer",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "10_HPC",
+        "internal_name": "miguel rivera_promising musician",
+        "name": "Miguel Rivera",
+        "subtitle": "Promising Musician",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "11_HPC",
+        "internal_name": "nick wilde_inquisitive harbormaster",
+        "name": "Nick Wilde",
+        "subtitle": "Inquisitive Harbormaster",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "12_HPC",
+        "internal_name": "p.j. pete_devoted fan",
+        "name": "P.J. Pete",
+        "subtitle": "Devoted Fan",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "13_HPC",
+        "internal_name": "mr. manchas_service with a smile",
+        "name": "Mr. Manchas",
+        "subtitle": "Service with a Smile",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "14_HPC",
+        "internal_name": "nick wilde_toy drive officer",
+        "name": "Nick Wilde",
+        "subtitle": "Toy Drive Officer",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "15_HPC",
+        "internal_name": "clawhauser_safety officer",
+        "name": "Clawhauser",
+        "subtitle": "Safety Officer",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "16_HPC",
+        "internal_name": "elisa maza_hardworking detective",
+        "name": "Elisa Maza",
+        "subtitle": "Hardworking Detective",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "17_HPC",
+        "internal_name": "powerline_megastar",
+        "name": "Powerline",
+        "subtitle": "Megastar",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "18_HPC",
+        "internal_name": "lionheart_incumbent mayor",
+        "name": "Lionheart",
+        "subtitle": "Incumbent Mayor",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "19_HPC",
+        "internal_name": "aurora_delightful musician",
+        "name": "Aurora",
+        "subtitle": "Delightful Musician",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "20_HPC",
+        "internal_name": "russell_finding adventure",
+        "name": "Russell",
+        "subtitle": "Finding Adventure",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "21_HPC",
+        "internal_name": "miguel rivera_street musician",
+        "name": "Miguel Rivera",
+        "subtitle": "Street Musician",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "22_HPC",
+        "internal_name": "goofy_knows the band",
+        "name": "Goofy",
+        "subtitle": "Knows the Band",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "23_HPC",
+        "internal_name": "mickey mouse_best in town",
+        "name": "Mickey Mouse",
+        "subtitle": "Best in Town",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "24_HPC",
+        "internal_name": "judy hopps_always vigilant",
+        "name": "Judy Hopps",
+        "subtitle": "Always Vigilant",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "25_HPC",
+        "internal_name": "nick wilde_providing backup",
+        "name": "Nick Wilde",
+        "subtitle": "Providing Backup",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "26_HPC",
+        "internal_name": "miguel rivera_accomplished musician",
+        "name": "Miguel Rivera",
+        "subtitle": "Accomplished Musician",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "27_HPC",
+        "internal_name": "shed your weary load",
+        "name": "Shed Your Weary Load",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 5,
+        "type": "song"
+    },
+    {
+        "id": "28_HPC",
+        "internal_name": "never too far apart",
+        "name": "Never Too Far Apart",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 9,
+        "type": "song"
+    },
+    {
+        "id": "29_HPC",
+        "internal_name": "remember me",
+        "name": "Remember Me",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 6,
+        "type": "song"
+    },
+    {
+        "id": "30_HPC",
+        "internal_name": "never gonna let you cry",
+        "name": "Never Gonna Let You Cry",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 5,
+        "type": "song"
+    },
+    {
+        "id": "31_HPC",
+        "internal_name": "ancestral guitar",
+        "name": "Ancestral Guitar",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 2,
+        "type": "item"
+    },
+    {
+        "id": "32_HPC",
+        "internal_name": "speaker stack",
+        "name": "Speaker Stack",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 2,
+        "type": "item"
+    },
+    {
+        "id": "33_HPC",
+        "internal_name": "mamá imelda's blessing",
+        "name": "Mamá Imelda's Blessing",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 1,
+        "type": "item"
+    },
+    {
+        "id": "34_HPC",
+        "internal_name": "port authority_center hub",
+        "name": "Port Authority",
+        "subtitle": "Center Hub",
+        "set": "HPC",
+        "ink_colors": [
+            "amber"
+        ],
+        "ink_cost": 4,
+        "type": "location"
+    },
+    {
+        "id": "35_HPC",
+        "internal_name": "owen burnett_xanatos's assistant",
+        "name": "Owen Burnett",
+        "subtitle": "Xanatos's Assistant",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "36_HPC",
+        "internal_name": "scuttle_directing traffic",
+        "name": "Scuttle",
+        "subtitle": "Directing Traffic",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "37_HPC",
+        "internal_name": "david xanatos_arcane industrialist",
+        "name": "David Xanatos",
+        "subtitle": "Arcane Industrialist",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "38_HPC",
+        "internal_name": "lexington_fearless flier",
+        "name": "Lexington",
+        "subtitle": "Fearless Flier",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "39_HPC",
+        "internal_name": "merlin_bauble expert",
+        "name": "Merlin",
+        "subtitle": "Bauble Expert",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "40_HPC",
+        "internal_name": "pepita_watchful alebrije",
+        "name": "Pepita",
+        "subtitle": "Watchful Alebrije",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "41_HPC",
+        "internal_name": "archimedes_has had enough",
+        "name": "Archimedes",
+        "subtitle": "Has Had Enough",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "42_HPC",
+        "internal_name": "tía victoria_disapproving ancestor",
+        "name": "Tía Victoria",
+        "subtitle": "Disapproving Ancestor",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "43_HPC",
+        "internal_name": "dante_enthusiastic stray",
+        "name": "Dante",
+        "subtitle": "Enthusiastic Stray",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "44_HPC",
+        "internal_name": "mamá coco_visiting the park",
+        "name": "Mamá Coco",
+        "subtitle": "Visiting the Park",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "45_HPC",
+        "internal_name": "tinker bell_curious fairy",
+        "name": "Tinker Bell",
+        "subtitle": "Curious Fairy",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "46_HPC",
+        "internal_name": "madam mim_bauble chaser",
+        "name": "Madam Mim",
+        "subtitle": "Bauble Chaser",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "47_HPC",
+        "internal_name": "peter pan's shadow_elusive prankster",
+        "name": "Peter Pan's Shadow",
+        "subtitle": "Elusive Prankster",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "48_HPC",
+        "internal_name": "dante_strange and endearing",
+        "name": "Dante",
+        "subtitle": "Strange and Endearing",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "49_HPC",
+        "internal_name": "fox xanatos_charismatic outlaw",
+        "name": "Fox Xanatos",
+        "subtitle": "Charismatic Outlaw",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "50_HPC",
+        "internal_name": "brooklyn_full throttle",
+        "name": "Brooklyn",
+        "subtitle": "Full Throttle",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "51_HPC",
+        "internal_name": "mamá imelda_no-nonsense ancestor",
+        "name": "Mamá Imelda",
+        "subtitle": "No-Nonsense Ancestor",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "52_HPC",
+        "internal_name": "merlin_ink drop tinkerer",
+        "name": "Merlin",
+        "subtitle": "Ink Drop Tinkerer",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 7,
+        "type": "character"
+    },
+    {
+        "id": "53_HPC",
+        "internal_name": "goliath_transformed warrior",
+        "name": "Goliath",
+        "subtitle": "Transformed Warrior",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "54_HPC",
+        "internal_name": "dante_loyal alebrije",
+        "name": "Dante",
+        "subtitle": "Loyal Alebrije",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "55_HPC",
+        "internal_name": "rapunzel_outgoing artist",
+        "name": "Rapunzel",
+        "subtitle": "Outgoing Artist",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "56_HPC",
+        "internal_name": "demona_imperious spellcaster",
+        "name": "Demona",
+        "subtitle": "Imperious Spellcaster",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "57_HPC",
+        "internal_name": "merlin_profoundly curious",
+        "name": "Merlin",
+        "subtitle": "Profoundly Curious",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "58_HPC",
+        "internal_name": "archimedes_messenger owl",
+        "name": "Archimedes",
+        "subtitle": "Messenger Owl",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "59_HPC",
+        "internal_name": "madam mim_resourceful trickster",
+        "name": "Madam Mim",
+        "subtitle": "Resourceful Trickster",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 8,
+        "type": "character"
+    },
+    {
+        "id": "60_HPC",
+        "internal_name": "everyone knows juanita",
+        "name": "Everyone Knows Juanita",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 5,
+        "type": "song"
+    },
+    {
+        "id": "61_HPC",
+        "internal_name": "mim's malice",
+        "name": "Mim's Malice",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 2,
+        "type": "action"
+    },
+    {
+        "id": "62_HPC",
+        "internal_name": "higitus figitus",
+        "name": "Higitus Figitus",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 6,
+        "type": "song"
+    },
+    {
+        "id": "63_HPC",
+        "internal_name": "un poco loco",
+        "name": "Un Poco Loco",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 3,
+        "type": "song"
+    },
+    {
+        "id": "64_HPC",
+        "internal_name": "magnificent, marvelous",
+        "name": "Magnificent, Marvelous",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 4,
+        "type": "song"
+    },
+    {
+        "id": "65_HPC",
+        "internal_name": "creative inspiration",
+        "name": "Creative Inspiration",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 7,
+        "type": "action"
+    },
+    {
+        "id": "66_HPC",
+        "internal_name": "merlin's wand",
+        "name": "Merlin's Wand",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 2,
+        "type": "item"
+    },
+    {
+        "id": "67_HPC",
+        "internal_name": "inkcaster skates",
+        "name": "Inkcaster Skates",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 3,
+        "type": "item"
+    },
+    {
+        "id": "68_HPC",
+        "internal_name": "merlin's shop and smithy_magical market",
+        "name": "Merlin's Shop and Smithy",
+        "subtitle": "Magical Market",
+        "set": "HPC",
+        "ink_colors": [
+            "amethyst"
+        ],
+        "ink_cost": 2,
+        "type": "location"
+    },
+    {
+        "id": "69_HPC",
+        "internal_name": "trusty_along for the ride",
+        "name": "Trusty",
+        "subtitle": "Along for the Ride",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "70_HPC",
+        "internal_name": "don karnage_khan's courier",
+        "name": "Don Karnage",
+        "subtitle": "Khan's Courier",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "71_HPC",
+        "internal_name": "hiro hamada_versatile inventor",
+        "name": "Hiro Hamada",
+        "subtitle": "Versatile Inventor",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "72_HPC",
+        "internal_name": "go go tomago_extreme tester",
+        "name": "Go Go Tomago",
+        "subtitle": "Extreme Tester",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "73_HPC",
+        "internal_name": "molly cunningham_remembers to share",
+        "name": "Molly Cunningham",
+        "subtitle": "Remembers to Share",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "74_HPC",
+        "internal_name": "kit cloudkicker_irrepressible bear",
+        "name": "Kit Cloudkicker",
+        "subtitle": "Irrepressible Bear",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "75_HPC",
+        "internal_name": "belle_reflective writer",
+        "name": "Belle",
+        "subtitle": "Reflective Writer",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "76_HPC",
+        "internal_name": "fred_assembling the team",
+        "name": "Fred",
+        "subtitle": "Assembling the Team",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "77_HPC",
+        "internal_name": "captain hook_concerned captain",
+        "name": "Captain Hook",
+        "subtitle": "Concerned Captain",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 8,
+        "type": "character"
+    },
+    {
+        "id": "78_HPC",
+        "internal_name": "jock_enjoying the sights",
+        "name": "Jock",
+        "subtitle": "Enjoying the Sights",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "79_HPC",
+        "internal_name": "lady_relaxed and rested",
+        "name": "Lady",
+        "subtitle": "Relaxed and Rested",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "80_HPC",
+        "internal_name": "rebecca cunningham_savvy manager",
+        "name": "Rebecca Cunningham",
+        "subtitle": "Savvy Manager",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "81_HPC",
+        "internal_name": "shere khan_opportunistic tycoon",
+        "name": "Shere Khan",
+        "subtitle": "Opportunistic Tycoon",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "82_HPC",
+        "internal_name": "horace_clumsy clod",
+        "name": "Horace",
+        "subtitle": "Clumsy Clod",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "83_HPC",
+        "internal_name": "shere khan_ruthless entrepreneur",
+        "name": "Shere Khan",
+        "subtitle": "Ruthless Entrepreneur",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 7,
+        "type": "character"
+    },
+    {
+        "id": "84_HPC",
+        "internal_name": "bobby zimuruski_soundboard whiz",
+        "name": "Bobby Zimuruski",
+        "subtitle": "Soundboard Whiz",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "85_HPC",
+        "internal_name": "baymax_lab assistant",
+        "name": "Baymax",
+        "subtitle": "Lab Assistant",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "86_HPC",
+        "internal_name": "fred_awesome boss",
+        "name": "Fred",
+        "subtitle": "Awesome Boss",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "87_HPC",
+        "internal_name": "lester the possum_park mascot",
+        "name": "Lester the Possum",
+        "subtitle": "Park Mascot",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "88_HPC",
+        "internal_name": "don karnage_debonair pirate",
+        "name": "Don Karnage",
+        "subtitle": "Debonair Pirate",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "89_HPC",
+        "internal_name": "max goof_karaoke star",
+        "name": "Max Goof",
+        "subtitle": "Karaoke Star",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "90_HPC",
+        "internal_name": "belle_exceptional writer",
+        "name": "Belle",
+        "subtitle": "Exceptional Writer",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "91_HPC",
+        "internal_name": "fred_big stomper",
+        "name": "Fred",
+        "subtitle": "Big Stomper",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "92_HPC",
+        "internal_name": "minnie mouse_busy go-getter",
+        "name": "Minnie Mouse",
+        "subtitle": "Busy Go-Getter",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "93_HPC",
+        "internal_name": "honey lemon_testing the limits",
+        "name": "Honey Lemon",
+        "subtitle": "Testing the Limits",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "94_HPC",
+        "internal_name": "air drop",
+        "name": "Air Drop",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 4,
+        "type": "action"
+    },
+    {
+        "id": "95_HPC",
+        "internal_name": "above the crowd",
+        "name": "Above the Crowd",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 5,
+        "type": "song"
+    },
+    {
+        "id": "96_HPC",
+        "internal_name": "another tale to spin",
+        "name": "Another Tale to Spin",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 2,
+        "type": "song"
+    },
+    {
+        "id": "97_HPC",
+        "internal_name": "this is business",
+        "name": "This Is Business",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 3,
+        "type": "action"
+    },
+    {
+        "id": "98_HPC",
+        "internal_name": "flippant taunt",
+        "name": "Flippant Taunt",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 1,
+        "type": "action"
+    },
+    {
+        "id": "99_HPC",
+        "internal_name": "chemical reaction",
+        "name": "Chemical Reaction",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 2,
+        "type": "action"
+    },
+    {
+        "id": "100_HPC",
+        "internal_name": "belle's city guide",
+        "name": "Belle's City Guide",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 2,
+        "type": "item"
+    },
+    {
+        "id": "101_HPC",
+        "internal_name": "leaning tower of cheese-a",
+        "name": "Leaning Tower of Cheese-a",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 1,
+        "type": "item"
+    },
+    {
+        "id": "102_HPC",
+        "internal_name": "the beanstalk_onward and upward",
+        "name": "The Beanstalk",
+        "subtitle": "Onward and Upward",
+        "set": "HPC",
+        "ink_colors": [
+            "emerald"
+        ],
+        "ink_cost": 1,
+        "type": "location"
+    },
+    {
+        "id": "103_HPC",
+        "internal_name": "heihei_at the crosswalk",
+        "name": "Heihei",
+        "subtitle": "At the Crosswalk",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "104_HPC",
+        "internal_name": "abby park_intense fan",
+        "name": "Abby Park",
+        "subtitle": "Intense Fan",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "105_HPC",
+        "internal_name": "goofy_dancing superstar",
+        "name": "Goofy",
+        "subtitle": "Dancing Superstar",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "106_HPC",
+        "internal_name": "héctor rivera_worldwide sensation",
+        "name": "Héctor Rivera",
+        "subtitle": "Worldwide Sensation",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "107_HPC",
+        "internal_name": "yama_notorious criminal",
+        "name": "Yama",
+        "subtitle": "Notorious Criminal",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "108_HPC",
+        "internal_name": "abigail callaghan_seasoned test pilot",
+        "name": "Abigail Callaghan",
+        "subtitle": "Seasoned Test Pilot",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "109_HPC",
+        "internal_name": "pepita_sweet kitty",
+        "name": "Pepita",
+        "subtitle": "Sweet Kitty",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "110_HPC",
+        "internal_name": "donald duck_taxi driver",
+        "name": "Donald Duck",
+        "subtitle": "Taxi Driver",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "111_HPC",
+        "internal_name": "goofy_enthusiastic tourist",
+        "name": "Goofy",
+        "subtitle": "Enthusiastic Tourist",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "112_HPC",
+        "internal_name": "tadashi hamada_making waves",
+        "name": "Tadashi Hamada",
+        "subtitle": "Making Waves",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "113_HPC",
+        "internal_name": "cruella de vil_dodging traffic",
+        "name": "Cruella De Vil",
+        "subtitle": "Dodging Traffic",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "114_HPC",
+        "internal_name": "jasper_dodgy boater",
+        "name": "Jasper",
+        "subtitle": "Dodgy Boater",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "115_HPC",
+        "internal_name": "peg_late-night vocalist",
+        "name": "Peg",
+        "subtitle": "Late-Night Vocalist",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "116_HPC",
+        "internal_name": "stacey_powerline superfan",
+        "name": "Stacey",
+        "subtitle": "Powerline Superfan",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "117_HPC",
+        "internal_name": "héctor rivera_street musician",
+        "name": "Héctor Rivera",
+        "subtitle": "Street Musician",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "118_HPC",
+        "internal_name": "ernesto de la cruz_idol of millions",
+        "name": "Ernesto de la Cruz",
+        "subtitle": "Idol of Millions",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "119_HPC",
+        "internal_name": "pepita_imelda's right hand",
+        "name": "Pepita",
+        "subtitle": "Imelda's Right Hand",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "120_HPC",
+        "internal_name": "ernesto de la cruz_ruthless musician",
+        "name": "Ernesto de la Cruz",
+        "subtitle": "Ruthless Musician",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "121_HPC",
+        "internal_name": "héctor rivera_gone to pieces",
+        "name": "Héctor Rivera",
+        "subtitle": "Gone to Pieces",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "122_HPC",
+        "internal_name": "tramp_quick on his feet",
+        "name": "Tramp",
+        "subtitle": "Quick on His Feet",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "123_HPC",
+        "internal_name": "meilin lee_ecstatic fan",
+        "name": "Meilin Lee",
+        "subtitle": "Ecstatic Fan",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "124_HPC",
+        "internal_name": "roxanne_concert lover",
+        "name": "Roxanne",
+        "subtitle": "Concert Lover",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "125_HPC",
+        "internal_name": "wasabi_called into battle",
+        "name": "Wasabi",
+        "subtitle": "Called into Battle",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "126_HPC",
+        "internal_name": "lady tremaine_scornful snob",
+        "name": "Lady Tremaine",
+        "subtitle": "Scornful Snob",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "127_HPC",
+        "internal_name": "mulan_martial arts master",
+        "name": "Mulan",
+        "subtitle": "Martial Arts Master",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "128_HPC",
+        "internal_name": "intimidation tactics",
+        "name": "Intimidation Tactics",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 2,
+        "type": "action"
+    },
+    {
+        "id": "129_HPC",
+        "internal_name": "pushing boundaries",
+        "name": "Pushing Boundaries",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 2,
+        "type": "action"
+    },
+    {
+        "id": "130_HPC",
+        "internal_name": "if she doesn't scare you",
+        "name": "If She Doesn't Scare You",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 4,
+        "type": "song"
+    },
+    {
+        "id": "131_HPC",
+        "internal_name": "though i have to say goodbye",
+        "name": "Though I Have to Say Goodbye",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 2,
+        "type": "song"
+    },
+    {
+        "id": "132_HPC",
+        "internal_name": "rivera family photo",
+        "name": "Rivera Family Photo",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 1,
+        "type": "item"
+    },
+    {
+        "id": "133_HPC",
+        "internal_name": "the torn corner",
+        "name": "The Torn Corner",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 3,
+        "type": "item"
+    },
+    {
+        "id": "134_HPC",
+        "internal_name": "jukebox",
+        "name": "Jukebox",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 2,
+        "type": "item"
+    },
+    {
+        "id": "135_HPC",
+        "internal_name": "land of the dead_marigold bridge",
+        "name": "Land of the Dead",
+        "subtitle": "Marigold Bridge",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 4,
+        "type": "location"
+    },
+    {
+        "id": "136_HPC",
+        "internal_name": "khan stadium_state of the art",
+        "name": "Khan Stadium",
+        "subtitle": "State of the Art",
+        "set": "HPC",
+        "ink_colors": [
+            "ruby"
+        ],
+        "ink_cost": 1,
+        "type": "location"
+    },
+    {
+        "id": "137_HPC",
+        "internal_name": "carl fredricksen_wilderness guide",
+        "name": "Carl Fredricksen",
+        "subtitle": "Wilderness Guide",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "138_HPC",
+        "internal_name": "cinderella_homespun dressmaker",
+        "name": "Cinderella",
+        "subtitle": "Homespun Dressmaker",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "139_HPC",
+        "internal_name": "wasabi_future thinker",
+        "name": "Wasabi",
+        "subtitle": "Future Thinker",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "140_HPC",
+        "internal_name": "baymax_qualified physician",
+        "name": "Baymax",
+        "subtitle": "Qualified Physician",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "141_HPC",
+        "internal_name": "king louie_ice cream virtuoso",
+        "name": "King Louie",
+        "subtitle": "Ice Cream Virtuoso",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "142_HPC",
+        "internal_name": "lafayette_all ears",
+        "name": "Lafayette",
+        "subtitle": "All Ears",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "143_HPC",
+        "internal_name": "abigail & amelia_gossiping geese",
+        "name": "Abigail & Amelia",
+        "subtitle": "Gossiping Geese",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "144_HPC",
+        "internal_name": "honey lemon_ingenious researcher",
+        "name": "Honey Lemon",
+        "subtitle": "Ingenious Researcher",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 7,
+        "type": "character"
+    },
+    {
+        "id": "145_HPC",
+        "internal_name": "go go tomago_working late",
+        "name": "Go Go Tomago",
+        "subtitle": "Working Late",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "146_HPC",
+        "internal_name": "madam mim_nosy neighbor",
+        "name": "Madam Mim",
+        "subtitle": "Nosy Neighbor",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "147_HPC",
+        "internal_name": "lionheart_cleaning up the city",
+        "name": "Lionheart",
+        "subtitle": "Cleaning Up the City",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "148_HPC",
+        "internal_name": "priscilla_efficient clerk",
+        "name": "Priscilla",
+        "subtitle": "Efficient Clerk",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "149_HPC",
+        "internal_name": "daisy duck_savvy investor",
+        "name": "Daisy Duck",
+        "subtitle": "Savvy Investor",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "150_HPC",
+        "internal_name": "hiro hamada_pioneering inventor",
+        "name": "Hiro Hamada",
+        "subtitle": "Pioneering Inventor",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "151_HPC",
+        "internal_name": "honey lemon_endlessly curious",
+        "name": "Honey Lemon",
+        "subtitle": "Endlessly Curious",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "152_HPC",
+        "internal_name": "thomas o'malley_savvy vagabond",
+        "name": "Thomas O'Malley",
+        "subtitle": "Savvy Vagabond",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "153_HPC",
+        "internal_name": "duchess_cosmopolitan cat",
+        "name": "Duchess",
+        "subtitle": "Cosmopolitan Cat",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "154_HPC",
+        "internal_name": "judy hopps_day camp instructor",
+        "name": "Judy Hopps",
+        "subtitle": "Day Camp Instructor",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "155_HPC",
+        "internal_name": "minnie mouse_urban visionary",
+        "name": "Minnie Mouse",
+        "subtitle": "Urban Visionary",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 8,
+        "type": "character"
+    },
+    {
+        "id": "156_HPC",
+        "internal_name": "ariel_collector of oddities",
+        "name": "Ariel",
+        "subtitle": "Collector of Oddities",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "157_HPC",
+        "internal_name": "cinderella_unintentional icon",
+        "name": "Cinderella",
+        "subtitle": "Unintentional Icon",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 7,
+        "type": "character"
+    },
+    {
+        "id": "158_HPC",
+        "internal_name": "baymax_amped up",
+        "name": "Baymax",
+        "subtitle": "Amped Up",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 7,
+        "type": "character"
+    },
+    {
+        "id": "159_HPC",
+        "internal_name": "bellwether_highly qualified",
+        "name": "Bellwether",
+        "subtitle": "Highly Qualified",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "160_HPC",
+        "internal_name": "clarabelle_out for a stroll",
+        "name": "Clarabelle",
+        "subtitle": "Out for a Stroll",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "161_HPC",
+        "internal_name": "doug_lying in wait",
+        "name": "Doug",
+        "subtitle": "Lying in Wait",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "162_HPC",
+        "internal_name": "a dark age no more",
+        "name": "A Dark Age No More",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 3,
+        "type": "action"
+    },
+    {
+        "id": "163_HPC",
+        "internal_name": "everything else is obsolete",
+        "name": "Everything Else Is Obsolete",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 3,
+        "type": "song"
+    },
+    {
+        "id": "164_HPC",
+        "internal_name": "intense research",
+        "name": "Intense Research",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 2,
+        "type": "action"
+    },
+    {
+        "id": "165_HPC",
+        "internal_name": "scram!",
+        "name": "Scram!",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 1,
+        "type": "action"
+    },
+    {
+        "id": "166_HPC",
+        "internal_name": "blinding chem ball",
+        "name": "Blinding Chem Ball",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 1,
+        "type": "item"
+    },
+    {
+        "id": "167_HPC",
+        "internal_name": "prototype chem ball",
+        "name": "Prototype Chem Ball",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 1,
+        "type": "item"
+    },
+    {
+        "id": "168_HPC",
+        "internal_name": "spyglass hat",
+        "name": "Spyglass Hat",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 3,
+        "type": "item"
+    },
+    {
+        "id": "169_HPC",
+        "internal_name": "upgraded chem purse",
+        "name": "Upgraded Chem Purse",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 2,
+        "type": "item"
+    },
+    {
+        "id": "170_HPC",
+        "internal_name": "institute of technology_honey lemon's lab",
+        "name": "Institute of Technology",
+        "subtitle": "Honey Lemon's Lab",
+        "set": "HPC",
+        "ink_colors": [
+            "sapphire"
+        ],
+        "ink_cost": 2,
+        "type": "location"
+    },
+    {
+        "id": "171_HPC",
+        "internal_name": "flash_efficient clerk",
+        "name": "Flash",
+        "subtitle": "Efficient Clerk",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "172_HPC",
+        "internal_name": "arthur_merlin's assistant",
+        "name": "Arthur",
+        "subtitle": "Merlin's Assistant",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "173_HPC",
+        "internal_name": "edgar balthazar_long-suffering butler",
+        "name": "Edgar Balthazar",
+        "subtitle": "Long-Suffering Butler",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "174_HPC",
+        "internal_name": "kit cloudkicker_unpredictable courier",
+        "name": "Kit Cloudkicker",
+        "subtitle": "Unpredictable Courier",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "175_HPC",
+        "internal_name": "tick-tock_canal croc",
+        "name": "Tick-Tock",
+        "subtitle": "Canal Croc",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 8,
+        "type": "character"
+    },
+    {
+        "id": "176_HPC",
+        "internal_name": "tiana_restauranteur",
+        "name": "Tiana",
+        "subtitle": "Restauranteur",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "177_HPC",
+        "internal_name": "raya_determined explorer",
+        "name": "Raya",
+        "subtitle": "Determined Explorer",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "178_HPC",
+        "internal_name": "woolter & jesse_bellwether's henchmen",
+        "name": "Woolter & Jesse",
+        "subtitle": "Bellwether's Henchmen",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "179_HPC",
+        "internal_name": "napoleon_patient watchdog",
+        "name": "Napoleon",
+        "subtitle": "Patient Watchdog",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "180_HPC",
+        "internal_name": "wildcat_unconventional mechanic",
+        "name": "Wildcat",
+        "subtitle": "Unconventional Mechanic",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "181_HPC",
+        "internal_name": "sir kay_determined to win",
+        "name": "Sir Kay",
+        "subtitle": "Determined to Win",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "182_HPC",
+        "internal_name": "toulouse_rough and tumble",
+        "name": "Toulouse",
+        "subtitle": "Rough and Tumble",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "183_HPC",
+        "internal_name": "chief bogo_police commissioner",
+        "name": "Chief Bogo",
+        "subtitle": "Police Commissioner",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 7,
+        "type": "character"
+    },
+    {
+        "id": "184_HPC",
+        "internal_name": "sir pellinore_tougher than he looks",
+        "name": "Sir Pellinore",
+        "subtitle": "Tougher Than He Looks",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 3,
+        "type": "character"
+    },
+    {
+        "id": "185_HPC",
+        "internal_name": "arthur_novice blacksmith",
+        "name": "Arthur",
+        "subtitle": "Novice Blacksmith",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "186_HPC",
+        "internal_name": "berlioz_tiny rascal",
+        "name": "Berlioz",
+        "subtitle": "Tiny Rascal",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "187_HPC",
+        "internal_name": "marie_caught in the act",
+        "name": "Marie",
+        "subtitle": "Caught in the Act",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 1,
+        "type": "character"
+    },
+    {
+        "id": "188_HPC",
+        "internal_name": "baloo_delivery pilot",
+        "name": "Baloo",
+        "subtitle": "Delivery Pilot",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "189_HPC",
+        "internal_name": "koslov_imposing enforcer",
+        "name": "Koslov",
+        "subtitle": "Imposing Enforcer",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "190_HPC",
+        "internal_name": "sir ector_blustery knight",
+        "name": "Sir Ector",
+        "subtitle": "Blustery Knight",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "191_HPC",
+        "internal_name": "baloo_freight pilot",
+        "name": "Baloo",
+        "subtitle": "Freight Pilot",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "192_HPC",
+        "internal_name": "kit cloudkicker_sure shot",
+        "name": "Kit Cloudkicker",
+        "subtitle": "Sure Shot",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 5,
+        "type": "character"
+    },
+    {
+        "id": "193_HPC",
+        "internal_name": "arthur_jousting knight",
+        "name": "Arthur",
+        "subtitle": "Jousting Knight",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 6,
+        "type": "character"
+    },
+    {
+        "id": "194_HPC",
+        "internal_name": "mr. big_distribution magnate",
+        "name": "Mr. Big",
+        "subtitle": "Distribution Magnate",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 2,
+        "type": "character"
+    },
+    {
+        "id": "195_HPC",
+        "internal_name": "shere khan_khan industries ceo",
+        "name": "Shere Khan",
+        "subtitle": "Khan Industries CEO",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 4,
+        "type": "character"
+    },
+    {
+        "id": "196_HPC",
+        "internal_name": "tiana_party hostess",
+        "name": "Tiana",
+        "subtitle": "Party Hostess",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 7,
+        "type": "character"
+    },
+    {
+        "id": "197_HPC",
+        "internal_name": "jousting match",
+        "name": "Jousting Match",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 3,
+        "type": "action"
+    },
+    {
+        "id": "198_HPC",
+        "internal_name": "ink explosion",
+        "name": "Ink Explosion",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 4,
+        "type": "action"
+    },
+    {
+        "id": "199_HPC",
+        "internal_name": "khan transport delivery",
+        "name": "Khan Transport Delivery",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 2,
+        "type": "action"
+    },
+    {
+        "id": "200_HPC",
+        "internal_name": "people gonna come here",
+        "name": "People Gonna Come Here",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 7,
+        "type": "song"
+    },
+    {
+        "id": "201_HPC",
+        "internal_name": "hyperia city express",
+        "name": "Hyperia City Express",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 1,
+        "type": "item"
+    },
+    {
+        "id": "202_HPC",
+        "internal_name": "pirate plane",
+        "name": "Pirate Plane",
+        "subtitle": "",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 3,
+        "type": "item"
+    },
+    {
+        "id": "203_HPC",
+        "internal_name": "central station_transportation hub",
+        "name": "Central Station",
+        "subtitle": "Transportation Hub",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 1,
+        "type": "location"
+    },
+    {
+        "id": "204_HPC",
+        "internal_name": "khan industries_greenway landmark",
+        "name": "Khan Industries",
+        "subtitle": "Greenway Landmark",
+        "set": "HPC",
+        "ink_colors": [
+            "steel"
+        ],
+        "ink_cost": 5,
+        "type": "location"
     }
 ]

@@ -1,0 +1,21 @@
+{
+  "name": "Chemical Reaction",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Draw a card. You may banish chosen item of yours. If you do, chosen opponent chooses and discards a card.",
+  "flavor_text": "“It <should> be safe.”",
+  "set_id": {
+    "set": "HPC",
+    "number": "99"
+  },
+  "rarity": "uncommon",
+  "id": "99_HPC",
+  "internal_name": "chemical reaction"
+}

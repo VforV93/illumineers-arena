@@ -1,0 +1,23 @@
+{
+  "name": "People Gonna Come Here",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 7 or more can {E} to sing this song for free.) \n\nPlay a location from your hand or discard for free. If a character sang this song, you may move them to that location for free.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "200"
+  },
+  "rarity": "rare",
+  "id": "200_HPC",
+  "internal_name": "people gonna come here"
+}

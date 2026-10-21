@@ -1,0 +1,28 @@
+{
+  "name": "Tinker Bell",
+  "subtitle": "Curious Fairy",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 0,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Fairy"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"Tink finds the most unusual things. It makes traveling together an adventure!\" \n—Cordelia, an Illumineer",
+  "set_id": {
+    "set": "HPC",
+    "number": "45"
+  },
+  "rarity": "common",
+  "id": "45_HPC",
+  "internal_name": "tinker bell_curious fairy"
+}

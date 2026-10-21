@@ -1,0 +1,27 @@
+{
+  "name": "Priya Mangal",
+  "subtitle": "Immovable Fan",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Back Off!\\ When you play this character, you may give chosen character -2 {S} until the start of your next turn.",
+  "flavor_text": "\"Front row is the best row!\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "7"
+  },
+  "rarity": "common",
+  "id": "7_HPC",
+  "internal_name": "priya mangal_immovable fan"
+}

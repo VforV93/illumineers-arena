@@ -1,0 +1,27 @@
+{
+  "name": "Fru Fru",
+  "subtitle": "VIP Guest",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Gazelle's soaring voice and epic performances made Fru Fru feel ten feet tall.",
+  "set_id": {
+    "set": "HPC",
+    "number": "1"
+  },
+  "rarity": "common",
+  "id": "1_HPC",
+  "internal_name": "fru fru_vip guest"
+}

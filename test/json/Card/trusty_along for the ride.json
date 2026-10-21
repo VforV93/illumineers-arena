@@ -1,0 +1,27 @@
+{
+  "name": "Trusty",
+  "subtitle": "Along for the Ride",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 7,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"You're awful excited, Jock. What's goin' on out there?\"\n—Trusty",
+  "set_id": {
+    "set": "HPC",
+    "number": "69"
+  },
+  "rarity": "common",
+  "id": "69_HPC",
+  "internal_name": "trusty_along for the ride"
+}

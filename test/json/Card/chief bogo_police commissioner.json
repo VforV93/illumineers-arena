@@ -1,0 +1,26 @@
+{
+  "name": "Chief Bogo",
+  "subtitle": "Police Commissioner",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 6,
+  "willpower": 6,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn"
+  ],
+  "rules_text": "\\I Know These Streets\\ Whenever this character quests, you may move him to a Hyperia City location for free.\n\n\\Stop Right There\\ 6 {I} — Chosen opposing character can't challenge until the start of your next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "183"
+  },
+  "rarity": "uncommon",
+  "id": "183_HPC",
+  "internal_name": "chief bogo_police commissioner"
+}

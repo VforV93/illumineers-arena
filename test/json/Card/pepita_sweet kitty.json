@@ -1,0 +1,27 @@
+{
+  "name": "Pepita",
+  "subtitle": "Sweet Kitty",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "The little kitten let the marigolds guide her, as she would one day guide others.",
+  "set_id": {
+    "set": "HPC",
+    "number": "109"
+  },
+  "rarity": "common",
+  "id": "109_HPC",
+  "internal_name": "pepita_sweet kitty"
+}

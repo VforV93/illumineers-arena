@@ -1,0 +1,27 @@
+{
+  "name": "Russell",
+  "subtitle": "Finding Adventure",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "\\Hide and Seek\\ {E} — Reveal the top 2 cards of your deck. Put revealed character cards into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "20"
+  },
+  "rarity": "rare",
+  "id": "20_HPC",
+  "internal_name": "russell_finding adventure"
+}

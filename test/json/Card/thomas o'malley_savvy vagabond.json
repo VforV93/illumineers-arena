@@ -1,0 +1,27 @@
+{
+  "name": "Thomas O'Malley",
+  "subtitle": "Savvy Vagabond",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "\\Lucky Break\\ Whenever this character quests, each player reveals the top card of their deck. Put the card with the highest cost revealed this way, or each card tied for highest cost, into its player's hand. Put the rest on the bottom of their players' decks.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "152"
+  },
+  "rarity": "super",
+  "id": "152_HPC",
+  "internal_name": "thomas o'malley_savvy vagabond"
+}

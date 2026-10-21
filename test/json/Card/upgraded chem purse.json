@@ -1,0 +1,21 @@
+{
+  "name": "Upgraded Chem Purse",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\It's Got Pockets!\\ {E}, 1 {I}, Banish one of your other items — Look at the top 4 cards of your deck. You may reveal an item card and put it into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "169"
+  },
+  "rarity": "rare",
+  "id": "169_HPC",
+  "internal_name": "upgraded chem purse"
+}

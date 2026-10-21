@@ -1,0 +1,21 @@
+{
+  "name": "Speaker Stack",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Pump It Up\\ Your characters with <Singer> get +1 {S} and +1 {W}.",
+  "flavor_text": "“You're gonna sound great, I promise! The cheese adds, uh, cheesification.”\n—Bobby Zimuruski",
+  "set_id": {
+    "set": "HPC",
+    "number": "32"
+  },
+  "rarity": "common",
+  "id": "32_HPC",
+  "internal_name": "speaker stack"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Max Goof",
+  "subtitle": "Music Lover",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "<Singer> 5 (This character counts as cost 5 to sing songs.)\n\n\\Best Night Ever\\ While you have another character with <Singer> in play, this character gets +1 {L}.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "3"
+  },
+  "rarity": "uncommon",
+  "id": "3_HPC",
+  "internal_name": "max goof_music lover"
+}

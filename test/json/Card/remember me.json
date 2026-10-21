@@ -1,0 +1,25 @@
+{
+  "name": "Remember Me",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [
+    "Sing Together"
+  ],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "<Sing Together> 6 (Any number of your or your teammates' characters with total cost 6 or more may {E} to sing this song for free.)\n\nFor the rest of this turn, you may play characters from your discard. If you do, they enter play exerted and you can't play characters with the same name as characters you played this way this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "29"
+  },
+  "rarity": "super",
+  "id": "29_HPC",
+  "internal_name": "remember me"
+}

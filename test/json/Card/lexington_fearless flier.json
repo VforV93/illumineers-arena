@@ -1,0 +1,30 @@
+{
+  "name": "Lexington",
+  "subtitle": "Fearless Flier",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 1,
+  "quest_value": 2,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Gargoyle"
+  ],
+  "rules_text": "<Evasive> (Only characters with Evasive can challenge this character.)\n\n\\Stone by Day\\ If you have 3 or more cards in your hand, this character can't ready.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "38"
+  },
+  "rarity": "common",
+  "id": "38_HPC",
+  "internal_name": "lexington_fearless flier"
+}

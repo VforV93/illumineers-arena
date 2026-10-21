@@ -1,0 +1,29 @@
+{
+  "name": "Miriam Mendelsohn",
+  "subtitle": "Front-Row Fan",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Support"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "<Support> (Whenever this character quests, you may add their {S} to another chosen character's {S} this turn.)",
+  "flavor_text": "\"He looked at me! He looked <right> at me!”",
+  "set_id": {
+    "set": "HPC",
+    "number": "6"
+  },
+  "rarity": "uncommon",
+  "id": "6_HPC",
+  "internal_name": "miriam mendelsohn_front-row fan"
+}

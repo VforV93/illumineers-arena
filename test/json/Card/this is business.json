@@ -1,0 +1,21 @@
+{
+  "name": "This Is Business",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Chosen opponent chooses one:\n• They reveal their hand and discard a card of your choice. They get 2 ink drops. (Each ink drop may be removed to pay 1 {I}.)\n• You draw a card and get 2 ink drops.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "97"
+  },
+  "rarity": "rare",
+  "id": "97_HPC",
+  "internal_name": "this is business"
+}

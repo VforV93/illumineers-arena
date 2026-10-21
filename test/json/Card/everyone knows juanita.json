@@ -1,0 +1,23 @@
+{
+  "name": "Everyone Knows Juanita",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 5 or more can {E} to sing this song for free.)\n\nDraw 2 cards. If you have 10 or more cards in your discard, draw 3 cards instead.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "60"
+  },
+  "rarity": "common",
+  "id": "60_HPC",
+  "internal_name": "everyone knows juanita"
+}

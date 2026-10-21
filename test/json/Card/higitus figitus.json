@@ -1,0 +1,23 @@
+{
+  "name": "Higitus Figitus",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 6 or more can {E} to sing this song for free.) \n\nGet 3 ink drops. (Each ink drop may be removed to pay 1 {I}.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "62"
+  },
+  "rarity": "common",
+  "id": "62_HPC",
+  "internal_name": "higitus figitus"
+}

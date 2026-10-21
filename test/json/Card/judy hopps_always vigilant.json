@@ -1,0 +1,30 @@
+{
+  "name": "Judy Hopps",
+  "subtitle": "Always Vigilant",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Detective"
+  ],
+  "rules_text": "<Shift> 2 {I} (You may pay 2 {I} to play this on top of one of your characters named Judy Hopps.)\n\n\\Got You Now\\ When you play this character, if you played another character this turn, you may banish chosen character with 5 {S} or more.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "24"
+  },
+  "rarity": "rare",
+  "id": "24_HPC",
+  "internal_name": "judy hopps_always vigilant"
+}

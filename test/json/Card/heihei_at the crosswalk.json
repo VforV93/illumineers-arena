@@ -1,0 +1,27 @@
+{
+  "name": "Heihei",
+  "subtitle": "At the Crosswalk",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Aimless Wandering\\ Once during your turn, if this character is at a location, you may move him to another location for free. If you do, gain 1 lore.",
+  "flavor_text": "That answers the <how>, but not the <why>.",
+  "set_id": {
+    "set": "HPC",
+    "number": "103"
+  },
+  "rarity": "common",
+  "id": "103_HPC",
+  "internal_name": "heihei_at the crosswalk"
+}

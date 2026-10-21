@@ -1,0 +1,28 @@
+{
+  "name": "Powerline",
+  "subtitle": "Megastar",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "<Singer> 9 \n\n\\Backup Singers\\ Once during your turn, whenever you play a song, return a character card with <Singer> from your discard to your hand.\n\n\\Perfect Harmony\\ This character gets +1 {L} for each other character with <Singer> you have in play.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "17"
+  },
+  "rarity": "legendary",
+  "id": "17_HPC",
+  "internal_name": "powerline_megastar"
+}

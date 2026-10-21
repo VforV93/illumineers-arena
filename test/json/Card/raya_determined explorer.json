@@ -1,0 +1,28 @@
+{
+  "name": "Raya",
+  "subtitle": "Determined Explorer",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "\\To the Ends of the Realm\\ This character gets +1 {L} for each location you have in play.",
+  "flavor_text": "\"There's still so much of Lorcana to explore.\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "177"
+  },
+  "rarity": "rare",
+  "id": "177_HPC",
+  "internal_name": "raya_determined explorer"
+}

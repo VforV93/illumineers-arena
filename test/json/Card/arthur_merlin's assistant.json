@@ -1,0 +1,27 @@
+{
+  "name": "Arthur",
+  "subtitle": "Merlin's Assistant",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "\\Magical Travel\\ When you play this character, you may move him to a location for free.\n\n\\Arcane Deliveries\\ Once during your turn, whenever this character moves to a location, get 1 ink drop. (You may remove an ink drop to pay 1 {I}.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "172"
+  },
+  "rarity": "rare",
+  "id": "172_HPC",
+  "internal_name": "arthur_merlin's assistant"
+}

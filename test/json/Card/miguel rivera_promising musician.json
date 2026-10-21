@@ -1,0 +1,27 @@
+{
+  "name": "Miguel Rivera",
+  "subtitle": "Promising Musician",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "\\Crowd Pleaser\\ Whenever this character sings a song, gain 1 lore.",
+  "flavor_text": "\"I'm gonna be a musician!\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "10"
+  },
+  "rarity": "common",
+  "id": "10_HPC",
+  "internal_name": "miguel rivera_promising musician"
+}

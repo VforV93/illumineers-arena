@@ -1,0 +1,27 @@
+{
+  "name": "Sir Ector",
+  "subtitle": "Blustery Knight",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 6,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Knight"
+  ],
+  "rules_text": "\\Well Deserved\\ During your turn, whenever this character banishes another character in a challenge, draw a card.",
+  "flavor_text": "“I tell you, I won't have any of Marvin's ink drop nonsense, and that's final!\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "190"
+  },
+  "rarity": "uncommon",
+  "id": "190_HPC",
+  "internal_name": "sir ector_blustery knight"
+}

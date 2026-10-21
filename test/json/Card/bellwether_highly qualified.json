@@ -1,0 +1,27 @@
+{
+  "name": "Bellwether",
+  "subtitle": "Highly Qualified",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "\\Clever Plan\\ When you play this character, you may put chosen opposing character with cost 2 or less into their player's inkwell facedown and exerted.",
+  "flavor_text": "Everything was falling into place.",
+  "set_id": {
+    "set": "HPC",
+    "number": "159"
+  },
+  "rarity": "rare",
+  "id": "159_HPC",
+  "internal_name": "bellwether_highly qualified"
+}

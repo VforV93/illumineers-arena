@@ -1,0 +1,27 @@
+{
+  "name": "Duchess",
+  "subtitle": "Cosmopolitan Cat",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "\\Upper Crust\\ While you have a character in play with the highest cost, or tied for highest cost, this character gets +1 {L}.\n\n\\Proper Etiquette\\ Whenever this character quests, look at the top card of your deck. Put that card on either the top or the bottom of your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "153"
+  },
+  "rarity": "rare",
+  "id": "153_HPC",
+  "internal_name": "duchess_cosmopolitan cat"
+}

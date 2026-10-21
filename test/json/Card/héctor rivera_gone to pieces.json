@@ -1,0 +1,29 @@
+{
+  "name": "Héctor Rivera",
+  "subtitle": "Gone to Pieces",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Mentor"
+  ],
+  "rules_text": "<Singer> 6 (This character counts as cost 6 to sing songs.)\n\n\\Feel the Music\\ While you have a song card in your discard, this character gets +1 {L} and gains <Evasive>. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "121"
+  },
+  "rarity": "rare",
+  "id": "121_HPC",
+  "internal_name": "héctor rivera_gone to pieces"
+}

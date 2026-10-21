@@ -1,0 +1,21 @@
+{
+  "name": "Belle's City Guide",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Insider Info\\ {E} — If you played an action this turn, gain 1 lore.",
+  "flavor_text": "\"It also has book recommendations <and> a recipe for something called 'the gray stuff'?\"\n—Cordelia, an Illumineer",
+  "set_id": {
+    "set": "HPC",
+    "number": "100"
+  },
+  "rarity": "rare",
+  "id": "100_HPC",
+  "internal_name": "belle's city guide"
+}

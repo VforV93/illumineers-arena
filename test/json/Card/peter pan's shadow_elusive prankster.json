@@ -1,0 +1,29 @@
+{
+  "name": "Peter Pan's Shadow",
+  "subtitle": "Elusive Prankster",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "<Evasive> (Only characters with Evasive can challenge this character.)\n\n\\Favorite Trick\\ When you play this character, you may exert chosen opposing character.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "47"
+  },
+  "rarity": "uncommon",
+  "id": "47_HPC",
+  "internal_name": "peter pan's shadow_elusive prankster"
+}

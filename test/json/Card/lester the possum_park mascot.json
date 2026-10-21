@@ -1,0 +1,26 @@
+{
+  "name": "Lester the Possum",
+  "subtitle": "Park Mascot",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 0,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "\\Beat It, Doofus!\\ When this character is challenged and banished, each opponent loses 2 lore.\n\n\\Maximum Cringe\\ 6 {I} — Chosen opposing character gains <Reckless> until the start of your next turn. (They can't quest and must challenge if able.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "87"
+  },
+  "rarity": "uncommon",
+  "id": "87_HPC",
+  "internal_name": "lester the possum_park mascot"
+}

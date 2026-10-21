@@ -1,0 +1,28 @@
+{
+  "name": "Madam Mim",
+  "subtitle": "Nosy Neighbor",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "\\No Hiding\\ When you play this character, look at chosen opponent's hand.",
+  "flavor_text": "“Yoo-hooo! Merlin! What are you playing with? Don't you know it's nice to share your toys?”",
+  "set_id": {
+    "set": "HPC",
+    "number": "146"
+  },
+  "rarity": "common",
+  "id": "146_HPC",
+  "internal_name": "madam mim_nosy neighbor"
+}

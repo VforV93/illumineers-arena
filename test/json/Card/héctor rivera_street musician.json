@@ -1,0 +1,29 @@
+{
+  "name": "Héctor Rivera",
+  "subtitle": "Street Musician",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Mentor"
+  ],
+  "rules_text": "<Singer> 2 (This character counts as cost 2 to sing songs.)\n\n\\Strike a Chord\\ When you play this character, you may put the top card of your deck into your discard.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "117"
+  },
+  "rarity": "uncommon",
+  "id": "117_HPC",
+  "internal_name": "héctor rivera_street musician"
+}

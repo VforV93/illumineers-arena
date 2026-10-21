@@ -1,0 +1,27 @@
+{
+  "name": "Arthur",
+  "subtitle": "Novice Blacksmith",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "\\Careful Crafting\\ When you play this character, you may pay 1 {I} to get 1 ink drop. (You may remove an ink drop to pay 1 {I}.)",
+  "flavor_text": "\"You need a strong arm and a strong mind to craft these ink drops.\"\n—Merlin",
+  "set_id": {
+    "set": "HPC",
+    "number": "185"
+  },
+  "rarity": "common",
+  "id": "185_HPC",
+  "internal_name": "arthur_novice blacksmith"
+}

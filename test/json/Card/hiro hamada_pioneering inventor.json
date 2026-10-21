@@ -1,0 +1,29 @@
+{
+  "name": "Hiro Hamada",
+  "subtitle": "Pioneering Inventor",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Hero",
+    "Inventor"
+  ],
+  "rules_text": "\\Nifty Tech\\ While you have an item in play, this character gets +1 {L}.",
+  "flavor_text": "“What Tadashi did with Baymax is incredible. But my brother never had access to ink drops.”",
+  "set_id": {
+    "set": "HPC",
+    "number": "150"
+  },
+  "rarity": "common",
+  "id": "150_HPC",
+  "internal_name": "hiro hamada_pioneering inventor"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Mim's Malice",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Move up to 3 damage from chosen character to chosen opposing character.",
+  "flavor_text": "\"This malevolent masterpiece is my best curse yet!”",
+  "set_id": {
+    "set": "HPC",
+    "number": "61"
+  },
+  "rarity": "common",
+  "id": "61_HPC",
+  "internal_name": "mim's malice"
+}

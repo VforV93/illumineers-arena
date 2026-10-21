@@ -1,0 +1,21 @@
+{
+  "name": "Ancestral Guitar",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Musical Legacy\\ When you play this item, draw a card.\n\n\\From the Heart\\ {E}, 1 {I} — Chosen character gains <Singer> and counts as having +2 cost to sing songs this turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "31"
+  },
+  "rarity": "common",
+  "id": "31_HPC",
+  "internal_name": "ancestral guitar"
+}

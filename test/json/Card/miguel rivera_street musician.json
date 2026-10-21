@@ -1,0 +1,27 @@
+{
+  "name": "Miguel Rivera",
+  "subtitle": "Street Musician",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "\\Share the Music\\ While you have a song card in your discard, this character gets +1 {L} and gains <Singer> 3. (They count as cost 3 to sing songs.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "21"
+  },
+  "rarity": "rare",
+  "id": "21_HPC",
+  "internal_name": "miguel rivera_street musician"
+}

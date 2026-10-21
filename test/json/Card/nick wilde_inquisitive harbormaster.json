@@ -1,0 +1,30 @@
+{
+  "name": "Nick Wilde",
+  "subtitle": "Inquisitive Harbormaster",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 3,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally",
+    "Detective"
+  ],
+  "rules_text": "<Shift> 4 {I} (You may pay 4 {I} to play this on top of one of your characters named Nick Wilde.)\n\n\\Restricted Route\\ Whenever this character quests, you may give chosen character <Adventurous> until the start of your next turn. (They can't challenge and must quest if able.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "11"
+  },
+  "rarity": "rare",
+  "id": "11_HPC",
+  "internal_name": "nick wilde_inquisitive harbormaster"
+}

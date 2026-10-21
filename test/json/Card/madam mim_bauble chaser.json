@@ -1,0 +1,28 @@
+{
+  "name": "Madam Mim",
+  "subtitle": "Bauble Chaser",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Villain",
+    "Sorcerer"
+  ],
+  "rules_text": "\\Hard to Handle\\ While you have an ink drop, this character gains <Evasive>. (Only characters with Evasive can challenge them.)",
+  "flavor_text": "“Aha! A lovely little drop of power to fuel my wickedness.”",
+  "set_id": {
+    "set": "HPC",
+    "number": "46"
+  },
+  "rarity": "common",
+  "id": "46_HPC",
+  "internal_name": "madam mim_bauble chaser"
+}

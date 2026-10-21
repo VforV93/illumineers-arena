@@ -1,0 +1,29 @@
+{
+  "name": "Gazelle",
+  "subtitle": "Pop Diva",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Ally"
+  ],
+  "rules_text": "<Singer> 4 (This character counts as cost 4 to sing songs.)",
+  "flavor_text": "\"A very special shout-out to Martin the Illumineer over on rhythm guitar!\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "4"
+  },
+  "rarity": "common",
+  "id": "4_HPC",
+  "internal_name": "gazelle_pop diva"
+}

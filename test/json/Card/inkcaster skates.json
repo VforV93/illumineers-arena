@@ -1,0 +1,21 @@
+{
+  "name": "Inkcaster Skates",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\The Latest Trend\\ {E} — If a character quested this turn, get 1 ink drop. (You may remove an ink drop to pay 1 {I}.)",
+  "flavor_text": "\"Part inkcaster. Part skates. All awesome.\"\n—Cordelia, an Illumineer",
+  "set_id": {
+    "set": "HPC",
+    "number": "67"
+  },
+  "rarity": "rare",
+  "id": "67_HPC",
+  "internal_name": "inkcaster skates"
+}

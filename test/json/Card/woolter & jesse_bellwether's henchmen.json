@@ -1,0 +1,30 @@
+{
+  "name": "Woolter & Jesse",
+  "subtitle": "Bellwether's Henchmen",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Bodyguard",
+    "Challenger"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "<Bodyguard> (This character may enter play exerted. An opposing character who challenges one of your characters must choose one with Bodyguard if able.)\n\n<Challenger> +2 (While challenging, this character gets +2 {S}.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "178"
+  },
+  "rarity": "uncommon",
+  "id": "178_HPC",
+  "internal_name": "woolter & jesse_bellwether's henchmen"
+}

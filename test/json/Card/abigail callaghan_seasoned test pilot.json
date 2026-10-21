@@ -1,0 +1,27 @@
+{
+  "name": "Abigail Callaghan",
+  "subtitle": "Seasoned Test Pilot",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 7,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"Ever wonder what's out in the Inklands? My Illumineer and I have seen so many things you wouldn't believe.\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "108"
+  },
+  "rarity": "common",
+  "id": "108_HPC",
+  "internal_name": "abigail callaghan_seasoned test pilot"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Shed Your Weary Load",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 5 or more can {E} to sing this song for free.) \n\nChosen opponent reveals their hand and discards each non-character card revealed this way.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "27"
+  },
+  "rarity": "rare",
+  "id": "27_HPC",
+  "internal_name": "shed your weary load"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Pepita",
+  "subtitle": "Watchful Alebrije",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Challenger"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "<Challenger> +2 (While challenging, this character gets +2 {S}.)",
+  "flavor_text": "Tío Oscar: \"<Real> alebrijes. Spirit creatures.\"\nTía Rosita: \"They guide souls on their journey.\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "40"
+  },
+  "rarity": "uncommon",
+  "id": "40_HPC",
+  "internal_name": "pepita_watchful alebrije"
+}

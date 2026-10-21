@@ -1,0 +1,27 @@
+{
+  "name": "Tía Victoria",
+  "subtitle": "Disapproving Ancestor",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 4,
+  "willpower": 7,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Withering Glare\\ When you play this character, chosen opposing character can't ready at the start of their next turn.",
+  "flavor_text": "“Sit down and listen to your elders before you cause even more trouble!\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "42"
+  },
+  "rarity": "common",
+  "id": "42_HPC",
+  "internal_name": "tía victoria_disapproving ancestor"
+}

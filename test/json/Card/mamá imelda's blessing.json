@@ -1,0 +1,21 @@
+{
+  "name": "Mamá Imelda's Blessing",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Familial Duty\\ {E}, 1 {I} — Chosen character gets -1 {S} and can't {E} to sing songs until the start of your next turn.",
+  "flavor_text": "“Well, technically, she can add any condition she wants.”\n—Department of Family Reunions clerk",
+  "set_id": {
+    "set": "HPC",
+    "number": "33"
+  },
+  "rarity": "common",
+  "id": "33_HPC",
+  "internal_name": "mamá imelda's blessing"
+}

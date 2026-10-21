@@ -1,0 +1,28 @@
+{
+  "name": "Goliath",
+  "subtitle": "Transformed Warrior",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Gargoyle"
+  ],
+  "rules_text": "\\When Night Falls\\ Once during your turn, you may choose and discard a card. If you do, move up to 2 damage from this character to chosen opposing character.\n\n\\Stone by Day\\ If you have 3 or more cards in your hand, this character can't ready.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "53"
+  },
+  "rarity": "rare",
+  "id": "53_HPC",
+  "internal_name": "goliath_transformed warrior"
+}

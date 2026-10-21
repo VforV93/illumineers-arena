@@ -1,0 +1,29 @@
+{
+  "name": "Cruella De Vil",
+  "subtitle": "Dodging Traffic",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 5,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "<Rush> (This character can challenge the turn they're played.)",
+  "flavor_text": "“Out of my way, imbeciles! I've got important business to see to!”",
+  "set_id": {
+    "set": "HPC",
+    "number": "113"
+  },
+  "rarity": "common",
+  "id": "113_HPC",
+  "internal_name": "cruella de vil_dodging traffic"
+}

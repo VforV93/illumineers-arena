@@ -1,0 +1,27 @@
+{
+  "name": "P.J. Pete",
+  "subtitle": "Devoted Fan",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 5,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Knows All the Words\\ While you have a character with <Singer> in play, this character gets +1 {L}.",
+  "flavor_text": "\"Powerline really <is> the best!\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "12"
+  },
+  "rarity": "common",
+  "id": "12_HPC",
+  "internal_name": "p.j. pete_devoted fan"
+}

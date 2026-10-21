@@ -1,0 +1,31 @@
+{
+  "name": "Hiro Hamada",
+  "subtitle": "Versatile Inventor",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 3,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [
+    "Evasive"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Super",
+    "Hero",
+    "Inventor"
+  ],
+  "rules_text": "<Evasive> (Only characters with Evasive can challenge this character.)\n\n\\Turbo Thrusters\\ When you play this character, you may pay 1 {I} to give chosen character of yours <Evasive> until the start of your next turn.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "71"
+  },
+  "rarity": "uncommon",
+  "id": "71_HPC",
+  "internal_name": "hiro hamada_versatile inventor"
+}

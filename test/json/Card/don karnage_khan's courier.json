@@ -1,0 +1,29 @@
+{
+  "name": "Don Karnage",
+  "subtitle": "Khan's Courier",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain",
+    "Prince",
+    "Pirate"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"I, Don Karnage, plunderer of treasures and thief extraordinaire, can never be caught by the likes of you!\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "70"
+  },
+  "rarity": "common",
+  "id": "70_HPC",
+  "internal_name": "don karnage_khan's courier"
+}

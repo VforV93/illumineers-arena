@@ -1,0 +1,21 @@
+{
+  "name": "Pirate Plane",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Dodge This!\\ When you play this item, you may deal 1 damage to chosen character.\n\n\\Barrel Roll\\ {E}, 1 {I} — Chosen character gains <Alert> this turn. (They can challenge as if they had Evasive.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "202"
+  },
+  "rarity": "uncommon",
+  "id": "202_HPC",
+  "internal_name": "pirate plane"
+}

@@ -23,6 +23,7 @@ enum LorcanaSet {
     WHI = 'whi',
     WSP = 'wsp',
     WIL = 'wil',
+    HPC = 'hpc',
 }
 
 enum LorcanaRotationBlock {

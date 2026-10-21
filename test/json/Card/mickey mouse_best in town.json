@@ -1,0 +1,29 @@
+{
+  "name": "Mickey Mouse",
+  "subtitle": "Best in Town",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 0,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Adventurous"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "<Adventurous> (This character can't challenge and must quest each turn if able.)\n\n\\Hot Dog!\\ At the end of your turn, if this character is exerted, each player gets 1 ink drop. (Each ink drop may be removed to pay 1 {I}.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "23"
+  },
+  "rarity": "super",
+  "id": "23_HPC",
+  "internal_name": "mickey mouse_best in town"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Kit Cloudkicker",
+  "subtitle": "Irrepressible Bear",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Lucky Day\\ When you play this character, you and another chosen player each get 1 ink drop. (Each ink drop may be removed to pay 1 {I}.)",
+  "flavor_text": "\"Louie's got ink drops? You think he'll mind sharing some with us?\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "74"
+  },
+  "rarity": "common",
+  "id": "74_HPC",
+  "internal_name": "kit cloudkicker_irrepressible bear"
+}

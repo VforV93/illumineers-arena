@@ -1,0 +1,29 @@
+{
+  "name": "Miguel Rivera",
+  "subtitle": "Accomplished Musician",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "<Shift> 3 {I} (You may pay 3 {I} to play this on top of one of your characters named Miguel Rivera.)\n\n\\Transcendent Performance\\ When you play this character, return a character card from your discard to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "26"
+  },
+  "rarity": "uncommon",
+  "id": "26_HPC",
+  "internal_name": "miguel rivera_accomplished musician"
+}

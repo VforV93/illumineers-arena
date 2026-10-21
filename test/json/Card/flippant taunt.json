@@ -1,0 +1,21 @@
+{
+  "name": "Flippant Taunt",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Until the start of your next turn, chosen opposing character gains <Reckless> and, if you have 2 or more opponents, can't challenge your characters or locations. (They can't quest and must challenge if able.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "98"
+  },
+  "rarity": "common",
+  "id": "98_HPC",
+  "internal_name": "flippant taunt"
+}

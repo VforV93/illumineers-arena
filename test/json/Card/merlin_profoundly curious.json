@@ -1,0 +1,28 @@
+{
+  "name": "Merlin",
+  "subtitle": "Profoundly Curious",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Mentor",
+    "Sorcerer"
+  ],
+  "rules_text": "\\Untapped Potential\\ When you play this character, get 1 ink drop. (You may remove an ink drop to pay 1 {I}.)\n\n\\Thrilling Discovery\\ Whenever this character quests, draw a card.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "57"
+  },
+  "rarity": "super",
+  "id": "57_HPC",
+  "internal_name": "merlin_profoundly curious"
+}

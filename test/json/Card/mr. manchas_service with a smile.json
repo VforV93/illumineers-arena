@@ -1,0 +1,27 @@
+{
+  "name": "Mr. Manchas",
+  "subtitle": "Service with a Smile",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Always on Time\\ Whenever this character quests, you pay 1 {I} less for the next character you play this turn.",
+  "flavor_text": "\"Your Nonstop Rooftop Pop-Up show was brilliant!\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "13"
+  },
+  "rarity": "common",
+  "id": "13_HPC",
+  "internal_name": "mr. manchas_service with a smile"
+}

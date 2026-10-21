@@ -1,0 +1,26 @@
+{
+  "name": "Yama",
+  "subtitle": "Notorious Criminal",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "\\Keep 'Em Coming\\ 6 {I} — Whenever one of your characters challenges another character this turn, get 1 ink drop. (You may remove an ink drop to pay 1 {I}.)",
+  "flavor_text": "“No one hustles Yama!”",
+  "set_id": {
+    "set": "HPC",
+    "number": "107"
+  },
+  "rarity": "uncommon",
+  "id": "107_HPC",
+  "internal_name": "yama_notorious criminal"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Mamá Coco",
+  "subtitle": "Visiting the Park",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Distant Memory\\ Whenever you put 1 or more cards into your discard from your deck, this character gets +1 {L} this turn.",
+  "flavor_text": "\"I remember the letters my papá would send. They were full of poems he wrote me—I kept them all!\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "44"
+  },
+  "rarity": "rare",
+  "id": "44_HPC",
+  "internal_name": "mamá coco_visiting the park"
+}

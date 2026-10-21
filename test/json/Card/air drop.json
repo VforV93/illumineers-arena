@@ -1,0 +1,21 @@
+{
+  "name": "Air Drop",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Deal 3 damage to chosen character. If that character has damage, deal 5 damage instead.",
+  "flavor_text": "\"We don't need to steal the cargo, boss. It's coming right to us!\"\n—Dumptruck",
+  "set_id": {
+    "set": "HPC",
+    "number": "94"
+  },
+  "rarity": "common",
+  "id": "94_HPC",
+  "internal_name": "air drop"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Lafayette",
+  "subtitle": "All Ears",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [
+    "Alert"
+  ],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "<Alert> (This character can challenge as if they had Evasive.)",
+  "flavor_text": "\"I don't know <what> I'm guarding or what I'm guarding it <from>, but by golly, I'm gonna guard it <good>.\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "142"
+  },
+  "rarity": "uncommon",
+  "id": "142_HPC",
+  "internal_name": "lafayette_all ears"
+}

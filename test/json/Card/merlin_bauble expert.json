@@ -1,0 +1,28 @@
+{
+  "name": "Merlin",
+  "subtitle": "Bauble Expert",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Mentor",
+    "Sorcerer"
+  ],
+  "rules_text": "\\Raw Material\\ When you play this character, if you have a character named Arthur in play, get 1 ink drop. (You may remove an ink drop to pay 1 {I}.)",
+  "flavor_text": "\"Ah, you finally found them, have you?\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "39"
+  },
+  "rarity": "common",
+  "id": "39_HPC",
+  "internal_name": "merlin_bauble expert"
+}

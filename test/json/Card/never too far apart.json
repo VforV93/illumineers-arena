@@ -1,0 +1,25 @@
+{
+  "name": "Never Too Far Apart",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 9,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "keywords": [
+    "Sing Together"
+  ],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "<Sing Together> 9 (Any number of your or your teammates' characters with total cost 9 or more may {E} to sing this song for free.)\n\nLook at the top 9 cards of your deck. Reveal up to 3 character cards with <Singer> and put them into your hand. Put the rest on the bottom of your deck in any order.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "28"
+  },
+  "rarity": "rare",
+  "id": "28_HPC",
+  "internal_name": "never too far apart"
+}

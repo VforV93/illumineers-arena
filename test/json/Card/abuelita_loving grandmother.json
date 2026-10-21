@@ -1,0 +1,27 @@
+{
+  "name": "Abuelita",
+  "subtitle": "Loving Grandmother",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "Shoes held the family together, but music will now bring the family joy.",
+  "set_id": {
+    "set": "HPC",
+    "number": "2"
+  },
+  "rarity": "common",
+  "id": "2_HPC",
+  "internal_name": "abuelita_loving grandmother"
+}

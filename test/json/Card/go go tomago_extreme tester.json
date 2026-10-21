@@ -1,0 +1,29 @@
+{
+  "name": "Go Go Tomago",
+  "subtitle": "Extreme Tester",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Super",
+    "Hero",
+    "Inventor"
+  ],
+  "rules_text": "\\Gathering Data\\ Whenever this character is challenged, get 1 ink drop. (You may remove an ink drop to pay 1 {I}.)",
+  "flavor_text": "\"If I go 6#% faster with <one> ink drop, what happens when I have <two>?\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "72"
+  },
+  "rarity": "common",
+  "id": "72_HPC",
+  "internal_name": "go go tomago_extreme tester"
+}

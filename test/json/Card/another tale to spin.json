@@ -1,0 +1,23 @@
+{
+  "name": "Another Tale to Spin",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 2 or more can {E} to sing this song for free.)\n\nDraw a card. You and another chosen player each get 1 ink drop. (Each ink drop may be removed to pay 1 {I}.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "96"
+  },
+  "rarity": "common",
+  "id": "96_HPC",
+  "internal_name": "another tale to spin"
+}

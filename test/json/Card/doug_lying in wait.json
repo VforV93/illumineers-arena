@@ -1,0 +1,29 @@
+{
+  "name": "Doug",
+  "subtitle": "Lying in Wait",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [
+    "Ward"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "<Ward> (Opponents can't choose this character except to challenge.)",
+  "flavor_text": "“Just watch it. Doug is the opposite of friendly. He's <un>friendly.”\n—Duke Weaselton",
+  "set_id": {
+    "set": "HPC",
+    "number": "161"
+  },
+  "rarity": "common",
+  "id": "161_HPC",
+  "internal_name": "doug_lying in wait"
+}

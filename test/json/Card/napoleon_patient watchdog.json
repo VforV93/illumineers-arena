@@ -1,0 +1,28 @@
+{
+  "name": "Napoleon",
+  "subtitle": "Patient Watchdog",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 5,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Alert"
+  ],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "<Alert> (This character can challenge as if they had Evasive.)",
+  "flavor_text": "\"Sonny, I was asked to guard this door by my Illumineer, and that's just what I'm gonna do.\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "179"
+  },
+  "rarity": "common",
+  "id": "179_HPC",
+  "internal_name": "napoleon_patient watchdog"
+}

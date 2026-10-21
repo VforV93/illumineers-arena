@@ -1,0 +1,21 @@
+{
+  "name": "Prototype Chem Ball",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Destabilize\\ {E}, 2 {I} — Banish this item.\n\n\\Enigma Burst\\ During your turn, when this item is banished, you may get 1 ink drop. If you do, chosen character of yours gains <Resist> +1 until the start of your next turn. (Damage dealt to them is reduced by 1. You may remove an ink drop to pay 1 {I}.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "167"
+  },
+  "rarity": "common",
+  "id": "167_HPC",
+  "internal_name": "prototype chem ball"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Lionheart",
+  "subtitle": "Cleaning Up the City",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Alert"
+  ],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "<Alert> (This character can challenge as if they had Evasive.)\n\n\\Civic Duty\\ 6 {I} — Remove all damage from chosen character or location.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "147"
+  },
+  "rarity": "uncommon",
+  "id": "147_HPC",
+  "internal_name": "lionheart_cleaning up the city"
+}

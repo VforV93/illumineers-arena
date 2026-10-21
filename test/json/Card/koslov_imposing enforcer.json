@@ -1,0 +1,27 @@
+{
+  "name": "Koslov",
+  "subtitle": "Imposing Enforcer",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "",
+  "flavor_text": "“Times were tough back then. Koslov and me, we were just two young mammals trying to make our way in the world. I helped him out, he helped me out.”\n—Mr. Big",
+  "set_id": {
+    "set": "HPC",
+    "number": "189"
+  },
+  "rarity": "common",
+  "id": "189_HPC",
+  "internal_name": "koslov_imposing enforcer"
+}

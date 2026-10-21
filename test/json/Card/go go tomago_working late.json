@@ -1,0 +1,29 @@
+{
+  "name": "Go Go Tomago",
+  "subtitle": "Working Late",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 2,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Hero",
+    "Inventor"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"The numbers on these ink drops are unreal. I wonder if there's a way to use them to juice up an inkcaster.\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "145"
+  },
+  "rarity": "uncommon",
+  "id": "145_HPC",
+  "internal_name": "go go tomago_working late"
+}

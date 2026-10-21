@@ -1,0 +1,27 @@
+{
+  "name": "Tramp",
+  "subtitle": "Quick on His Feet",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero"
+  ],
+  "rules_text": "\\Give Chase\\ When you play this character, choose one:\n• Exert chosen character with 1 {S} or less.\n• This character gains <Rush> this turn. (They can challenge the turn they're played.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "122"
+  },
+  "rarity": "rare",
+  "id": "122_HPC",
+  "internal_name": "tramp_quick on his feet"
+}

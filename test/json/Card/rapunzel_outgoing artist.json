@@ -1,0 +1,28 @@
+{
+  "name": "Rapunzel",
+  "subtitle": "Outgoing Artist",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 0,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "\\Picture Perfect\\ Whenever this character quests, you may choose another character and reveal a character card in your hand. If they have the same name, draw a card.",
+  "flavor_text": "\"Hold on, Eugene—I need to get your nose right.\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "55"
+  },
+  "rarity": "legendary",
+  "id": "55_HPC",
+  "internal_name": "rapunzel_outgoing artist"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Tiana",
+  "subtitle": "Restauranteur",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 1,
+  "willpower": 4,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "\\Handpicked\\ When you play this character, you may draw a card, then choose and discard a card.",
+  "flavor_text": "\"There's a little something for everyone here.\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "176"
+  },
+  "rarity": "common",
+  "id": "176_HPC",
+  "internal_name": "tiana_restauranteur"
+}

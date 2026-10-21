@@ -1,0 +1,21 @@
+{
+  "name": "Merlin's Wand",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Magic Touch\\ {E}, Reveal 2 cards with the same name in your hand — You pay 1 {I} less for the next card you play with that name this turn.",
+  "flavor_text": "\"Just a little shortcut to move things along.\"\n—Merlin",
+  "set_id": {
+    "set": "HPC",
+    "number": "66"
+  },
+  "rarity": "uncommon",
+  "id": "66_HPC",
+  "internal_name": "merlin's wand"
+}

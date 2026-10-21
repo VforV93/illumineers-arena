@@ -1,0 +1,27 @@
+{
+  "name": "Max Goof",
+  "subtitle": "Karaoke Star",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 1,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "\\Sweet Remix\\ When you play this character, you may choose and discard a song card. If you do, draw 2 cards.\n\n\\Brand-New Playlist\\ While you have 5 or more song cards in your discard, this character gets +3 {L}.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "89"
+  },
+  "rarity": "legendary",
+  "id": "89_HPC",
+  "internal_name": "max goof_karaoke star"
+}

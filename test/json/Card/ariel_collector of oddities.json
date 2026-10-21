@@ -1,0 +1,28 @@
+{
+  "name": "Ariel",
+  "subtitle": "Collector of Oddities",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "\\One of a Kind\\ Whenever you play an item, if the item you played has a different name than each other item you have in play, draw a card.\n\n\\Personal Collection\\ For each item with a different name you have in play, this character gets +1 {L}.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "156"
+  },
+  "rarity": "legendary",
+  "id": "156_HPC",
+  "internal_name": "ariel_collector of oddities"
+}

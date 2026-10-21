@@ -1,0 +1,28 @@
+{
+  "name": "Fred",
+  "subtitle": "Big Stomper",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "strength": 5,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Super",
+    "Hero"
+  ],
+  "rules_text": "\\Kaiju Crush\\ When you play this character, you may banish chosen location.",
+  "flavor_text": "\"I think I'm getting the hang of this.\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "91"
+  },
+  "rarity": "common",
+  "id": "91_HPC",
+  "internal_name": "fred_big stomper"
+}

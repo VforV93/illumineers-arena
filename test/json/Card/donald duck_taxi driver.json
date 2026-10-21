@@ -1,0 +1,27 @@
+{
+  "name": "Donald Duck",
+  "subtitle": "Taxi Driver",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 4,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "\\Rush Hour\\ When you play this character, chosen character gains <Rush> this turn. (They can challenge the turn they're played.)",
+  "flavor_text": "\"Move it, buster! I've got places to be!\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "110"
+  },
+  "rarity": "common",
+  "id": "110_HPC",
+  "internal_name": "donald duck_taxi driver"
+}

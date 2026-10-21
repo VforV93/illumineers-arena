@@ -1,0 +1,26 @@
+{
+  "name": "Mr. Big",
+  "subtitle": "Distribution Magnate",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 0,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn"
+  ],
+  "rules_text": "\\Ice Out\\ At the end of your turn, if all cards in your inkwell are exerted, chosen opposing character can't challenge until the start of your next turn.",
+  "flavor_text": "\"This stays between us.\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "194"
+  },
+  "rarity": "super",
+  "id": "194_HPC",
+  "internal_name": "mr. big_distribution magnate"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Rivera Family Photo",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Honor the Past\\ {E}, 1 {I} — Choose one:\n• Put the top 2 cards of your deck into your discard.\n• If you have 10 or more cards in your discard, gain 1 lore.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "132"
+  },
+  "rarity": "common",
+  "id": "132_HPC",
+  "internal_name": "rivera family photo"
+}

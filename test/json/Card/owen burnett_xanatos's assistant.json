@@ -1,0 +1,27 @@
+{
+  "name": "Owen Burnett",
+  "subtitle": "Xanatos's Assistant",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 2,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\Cut Your Losses\\ When you play this character, you may return chosen character, item, or location with cost 2 or less to their player's hand.",
+  "flavor_text": "“Mr. Xanatos is unconcerned with costs. Remove the obstacle at once.\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "35"
+  },
+  "rarity": "common",
+  "id": "35_HPC",
+  "internal_name": "owen burnett_xanatos's assistant"
+}

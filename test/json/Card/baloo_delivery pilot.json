@@ -1,0 +1,28 @@
+{
+  "name": "Baloo",
+  "subtitle": "Delivery Pilot",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 4,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Hero",
+    "Captain"
+  ],
+  "rules_text": "\\Payment Up Front\\ This character can't quest or challenge unless you got an ink drop this turn.",
+  "flavor_text": "\"I guess now's the best time to mention that the tip isn't included with the shippin' fee . . .”",
+  "set_id": {
+    "set": "HPC",
+    "number": "188"
+  },
+  "rarity": "uncommon",
+  "id": "188_HPC",
+  "internal_name": "baloo_delivery pilot"
+}

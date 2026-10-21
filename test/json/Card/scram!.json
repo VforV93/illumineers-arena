@@ -1,0 +1,21 @@
+{
+  "name": "Scram!",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Put chosen opposing character with cost 2 or less into their player's inkwell facedown and exerted.",
+  "flavor_text": "“For the last time, I don't take on apprentices!”",
+  "set_id": {
+    "set": "HPC",
+    "number": "165"
+  },
+  "rarity": "uncommon",
+  "id": "165_HPC",
+  "internal_name": "scram!"
+}

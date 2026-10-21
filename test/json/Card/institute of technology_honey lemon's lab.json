@@ -1,0 +1,24 @@
+{
+  "name": "Institute of Technology",
+  "subtitle": "Honey Lemon's Lab",
+  "type": "location",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "willpower": 5,
+  "quest_value": 1,
+  "move_cost": 1,
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Break Time\\ Once during your turn, whenever a Super character quests while here, return an item card from your discard to your hand.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "170"
+  },
+  "rarity": "uncommon",
+  "id": "170_HPC",
+  "internal_name": "institute of technology_honey lemon's lab"
+}

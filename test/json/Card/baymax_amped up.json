@@ -1,0 +1,31 @@
+{
+  "name": "Baymax",
+  "subtitle": "Amped Up",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 5,
+  "willpower": 8,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Super",
+    "Hero",
+    "Robot"
+  ],
+  "rules_text": "<Shift> Remove 2 ink drops (You may remove 2 ink drops to play this on top of one of your characters named Baymax.)\n\n\\Supercharge\\ If you would get an ink drop, you may put the top card of your deck into your inkwell facedown and exerted instead.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "158"
+  },
+  "rarity": "legendary",
+  "id": "158_HPC",
+  "internal_name": "baymax_amped up"
+}

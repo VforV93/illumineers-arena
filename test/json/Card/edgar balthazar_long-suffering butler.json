@@ -1,0 +1,27 @@
+{
+  "name": "Edgar Balthazar",
+  "subtitle": "Long-Suffering Butler",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "\\Trusty Umbrella\\ While this character has no damage, he gains <Resist> +2. (Damage dealt to them is reduced by 2.)",
+  "flavor_text": "“I don't mind a spot of villainy, but there's no excuse for rudeness!”",
+  "set_id": {
+    "set": "HPC",
+    "number": "173"
+  },
+  "rarity": "common",
+  "id": "173_HPC",
+  "internal_name": "edgar balthazar_long-suffering butler"
+}

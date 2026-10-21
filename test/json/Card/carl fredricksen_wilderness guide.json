@@ -1,0 +1,27 @@
+{
+  "name": "Carl Fredricksen",
+  "subtitle": "Wilderness Guide",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 5,
+  "willpower": 6,
+  "quest_value": 3,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "",
+  "flavor_text": "\"Do they give us badges for eating ice cream? Because they should!\"\n—Carl",
+  "set_id": {
+    "set": "HPC",
+    "number": "137"
+  },
+  "rarity": "common",
+  "id": "137_HPC",
+  "internal_name": "carl fredricksen_wilderness guide"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Archimedes",
+  "subtitle": "Messenger Owl",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "<Rush> (This character can challenge the turn they're played.)\n\n\\The Indignity!\\ When this character is banished in a challenge, get 1 ink drop. (You may remove an ink drop to pay 1 {I}.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "58"
+  },
+  "rarity": "rare",
+  "id": "58_HPC",
+  "internal_name": "archimedes_messenger owl"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Fox Xanatos",
+  "subtitle": "Charismatic Outlaw",
+  "type": "character",
+  "ink_cost": 5,
+  "ink_convertible": false,
+  "ink_colors": [
+    "amethyst"
+  ],
+  "strength": 5,
+  "willpower": 6,
+  "quest_value": 1,
+  "keywords": [
+    "Rush"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "<Rush> (This character can challenge the turn they're played.)",
+  "flavor_text": "\"Watch closely, Cordelia, and I'll show you how a star handles things.”",
+  "set_id": {
+    "set": "HPC",
+    "number": "49"
+  },
+  "rarity": "uncommon",
+  "id": "49_HPC",
+  "internal_name": "fox xanatos_charismatic outlaw"
+}

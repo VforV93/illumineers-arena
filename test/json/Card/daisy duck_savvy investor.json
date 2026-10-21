@@ -1,0 +1,27 @@
+{
+  "name": "Daisy Duck",
+  "subtitle": "Savvy Investor",
+  "type": "character",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 3,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Dreamborn",
+    "Hero"
+  ],
+  "rules_text": "\\Save for the Future\\ When you play this character, you may put a card from your hand into your inkwell facedown and exerted.",
+  "flavor_text": "Life in Hyperia City had never been better.",
+  "set_id": {
+    "set": "HPC",
+    "number": "149"
+  },
+  "rarity": "common",
+  "id": "149_HPC",
+  "internal_name": "daisy duck_savvy investor"
+}

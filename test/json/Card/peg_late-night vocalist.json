@@ -1,0 +1,29 @@
+{
+  "name": "Peg",
+  "subtitle": "Late-Night Vocalist",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 2,
+  "willpower": 3,
+  "quest_value": 1,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "<Singer> 4 (This character counts as cost 4 to sing songs.)",
+  "flavor_text": "Hyperia City always has the best shows.",
+  "set_id": {
+    "set": "HPC",
+    "number": "115"
+  },
+  "rarity": "common",
+  "id": "115_HPC",
+  "internal_name": "peg_late-night vocalist"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Above the Crowd",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 5,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 5 or more can {E} to sing this song for free.) \n\nPut chosen opposing character with 3 {S} or less on the bottom of their player's deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "95"
+  },
+  "rarity": "rare",
+  "id": "95_HPC",
+  "internal_name": "above the crowd"
+}

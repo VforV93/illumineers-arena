@@ -1,0 +1,31 @@
+{
+  "name": "Honey Lemon",
+  "subtitle": "Ingenious Researcher",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "strength": 4,
+  "willpower": 6,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Super",
+    "Hero",
+    "Inventor"
+  ],
+  "rules_text": "<Shift> 5 {I} (You may pay 5 {I} to play this on top of one of your characters named Honey Lemon.)\n\n\\Synthesize\\ Whenever this character quests, you may return an item card from your discard to your hand. If you do, get 1 ink drop. (You may remove an ink drop to pay 1 {I}.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "144"
+  },
+  "rarity": "uncommon",
+  "id": "144_HPC",
+  "internal_name": "honey lemon_ingenious researcher"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Ernesto de la Cruz",
+  "subtitle": "Ruthless Musician",
+  "type": "character",
+  "ink_cost": 6,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "strength": 6,
+  "willpower": 5,
+  "quest_value": 1,
+  "keywords": [
+    "Singer"
+  ],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "<Singer> 8 (This character counts as cost 8 to sing songs.)\n\n\\Whatever It Takes\\ When you play this character, you may banish chosen character with <Singer>.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "120"
+  },
+  "rarity": "rare",
+  "id": "120_HPC",
+  "internal_name": "ernesto de la cruz_ruthless musician"
+}

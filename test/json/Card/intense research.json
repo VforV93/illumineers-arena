@@ -1,0 +1,21 @@
+{
+  "name": "Intense Research",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Look at the top 2 cards of your deck, then put one into your hand and the rest on the bottom of your deck in any order. If you removed an ink drop to play this action, look at the top 5 cards of your deck instead.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "164"
+  },
+  "rarity": "rare",
+  "id": "164_HPC",
+  "internal_name": "intense research"
+}

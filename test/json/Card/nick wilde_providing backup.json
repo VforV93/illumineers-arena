@@ -1,0 +1,28 @@
+{
+  "name": "Nick Wilde",
+  "subtitle": "Providing Backup",
+  "type": "character",
+  "ink_cost": 2,
+  "ink_convertible": true,
+  "ink_colors": [
+    "amber"
+  ],
+  "strength": 3,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally",
+    "Detective"
+  ],
+  "rules_text": "\\I've Got This\\ While you have another Detective character in play, this character gains <Support>. (Whenever they quest, you may add their {S} to another chosen character's {S} this turn.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "25"
+  },
+  "rarity": "uncommon",
+  "id": "25_HPC",
+  "internal_name": "nick wilde_providing backup"
+}

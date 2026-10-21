@@ -1,0 +1,23 @@
+{
+  "name": "Everything Else Is Obsolete",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 3 or more can {E} to sing this song for free.) \n\nLook at the top 3 cards of your deck. Put one into your inkwell facedown and exerted, one on the top of your deck, and one on the bottom of your deck.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "163"
+  },
+  "rarity": "common",
+  "id": "163_HPC",
+  "internal_name": "everything else is obsolete"
+}

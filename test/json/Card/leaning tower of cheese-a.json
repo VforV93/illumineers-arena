@@ -1,0 +1,21 @@
+{
+  "name": "Leaning Tower of Cheese-a",
+  "subtitle": "",
+  "type": "item",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "emerald"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "\\Fair Trade\\ When you play this item, you may draw a card, then choose and discard a card.\n\n\\Extra Cheesy\\ While you have 4 items named Leaning Tower of Cheese-a in play, your items gain <Ward>. (Opponents can't choose them.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "101"
+  },
+  "rarity": "rare",
+  "id": "101_HPC",
+  "internal_name": "leaning tower of cheese-a"
+}

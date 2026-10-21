@@ -1,0 +1,21 @@
+{
+  "name": "Jousting Match",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Deal 2 damage to chosen character. If you removed an ink drop to play this action, deal 5 damage instead.",
+  "flavor_text": "“Jousting is a fine skill. It's . . . it's a highly developed science.”\n—Sir Pellinore",
+  "set_id": {
+    "set": "HPC",
+    "number": "197"
+  },
+  "rarity": "rare",
+  "id": "197_HPC",
+  "internal_name": "jousting match"
+}

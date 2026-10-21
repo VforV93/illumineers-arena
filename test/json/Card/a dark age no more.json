@@ -1,0 +1,21 @@
+{
+  "name": "A Dark Age No More",
+  "subtitle": "",
+  "type": "action",
+  "ink_cost": 3,
+  "ink_convertible": false,
+  "ink_colors": [
+    "sapphire"
+  ],
+  "keywords": [],
+  "subtypes": [],
+  "rules_text": "Put the top card of your deck into your inkwell facedown and exerted. Get 1 ink drop. (You may remove an ink drop to pay 1 {I}.)",
+  "flavor_text": "\"What strange rocks! I'd better take one to Merlin.\"",
+  "set_id": {
+    "set": "HPC",
+    "number": "162"
+  },
+  "rarity": "rare",
+  "id": "162_HPC",
+  "internal_name": "a dark age no more"
+}

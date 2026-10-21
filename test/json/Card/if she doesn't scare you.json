@@ -1,0 +1,23 @@
+{
+  "name": "If She Doesn't Scare You",
+  "subtitle": "",
+  "type": "song",
+  "ink_cost": 4,
+  "ink_convertible": true,
+  "ink_colors": [
+    "ruby"
+  ],
+  "keywords": [],
+  "subtypes": [
+    "Song"
+  ],
+  "rules_text": "(A character with cost 4 or more can {E} to sing this song for free.) \n\nBanish chosen character of yours to banish chosen character.",
+  "flavor_text": ". . . No evil thing will",
+  "set_id": {
+    "set": "HPC",
+    "number": "130"
+  },
+  "rarity": "uncommon",
+  "id": "130_HPC",
+  "internal_name": "if she doesn't scare you"
+}

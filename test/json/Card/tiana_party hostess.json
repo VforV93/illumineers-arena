@@ -1,0 +1,30 @@
+{
+  "name": "Tiana",
+  "subtitle": "Party Hostess",
+  "type": "character",
+  "ink_cost": 7,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 5,
+  "quest_value": 2,
+  "keywords": [
+    "Shift"
+  ],
+  "subtypes": [
+    "Dreamborn",
+    "Hero",
+    "Princess"
+  ],
+  "rules_text": "<Shift> 5 {I} (You may pay 5 {I} to play this on top of one of your characters named Tiana.)\n\n\\Ideal Venue\\ When you play this character, you may draw 2 cards, then choose and discard a card. If you discarded a location card this way, you may play it from your discard for free.",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "196"
+  },
+  "rarity": "legendary",
+  "id": "196_HPC",
+  "internal_name": "tiana_party hostess"
+}

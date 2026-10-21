@@ -1,0 +1,27 @@
+{
+  "name": "Marie",
+  "subtitle": "Caught in the Act",
+  "type": "character",
+  "ink_cost": 1,
+  "ink_convertible": true,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 2,
+  "willpower": 1,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Ally"
+  ],
+  "rules_text": "\\A Little Treat\\ Whenever this character quests, if an opposing character took damage this turn, get 1 ink drop. (You may remove an ink drop to pay 1 {I}.)",
+  "flavor_text": "“Danger is no excuse to forget one's manners.”",
+  "set_id": {
+    "set": "HPC",
+    "number": "187"
+  },
+  "rarity": "rare",
+  "id": "187_HPC",
+  "internal_name": "marie_caught in the act"
+}

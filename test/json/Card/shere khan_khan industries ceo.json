@@ -1,0 +1,27 @@
+{
+  "name": "Shere Khan",
+  "subtitle": "Khan Industries CEO",
+  "type": "character",
+  "ink_cost": 4,
+  "ink_convertible": false,
+  "ink_colors": [
+    "steel"
+  ],
+  "strength": 4,
+  "willpower": 2,
+  "quest_value": 1,
+  "keywords": [],
+  "subtypes": [
+    "Storyborn",
+    "Villain"
+  ],
+  "rules_text": "\\New Incentive\\ When you play this character, chosen character can challenge ready characters this turn.\n\n\\Corner the Market\\ Once during your turn, whenever one of your other characters banishes another character in a challenge, get 1 ink drop. (You may remove an ink drop to pay 1 {I}.)",
+  "flavor_text": "",
+  "set_id": {
+    "set": "HPC",
+    "number": "195"
+  },
+  "rarity": "legendary",
+  "id": "195_HPC",
+  "internal_name": "shere khan_khan industries ceo"
+}
